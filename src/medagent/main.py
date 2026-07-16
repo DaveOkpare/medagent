@@ -1,0 +1,44 @@
+import sqlite3
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, HTTPException, Request
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Opened and used only on the event loop thread; the default
+    # check_same_thread=True guards against accidental threadpool use.
+    app.state.db = sqlite3.connect("file:medagent.db?mode=ro&immutable=1", uri=True)
+    app.state.db.execute("PRAGMA mmap_size=268435456")
+    app.state.db.row_factory = sqlite3.Row
+    yield
+    app.state.db.close()
+
+
+app = FastAPI(lifespan=lifespan)
+
+
+@app.get("/health")
+def health():
+    return {"ok": True}
+
+
+@app.get("/patients")
+async def list_patients(request: Request, condition: str | None = None):
+    if condition is not None:
+        rows = request.app.state.db.execute(
+            "SELECT * FROM patients WHERE condition = ?", (condition,)
+        ).fetchall()
+    else:
+        rows = request.app.state.db.execute("SELECT * FROM patients").fetchall()
+    return [dict(row) for row in rows]
+
+
+@app.get("/patients/{patient_id}")
+async def get_patient(request: Request, patient_id: int):
+    row = request.app.state.db.execute(
+        "SELECT * FROM patients WHERE id = ?", (patient_id,)
+    ).fetchone()
+    if row is None:
+        raise HTTPException(status_code=404, detail="patient not found")
+    return dict(row)
