@@ -1,10 +1,19 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, conint
 from enum import Enum
 from typing import List, Dict, Optional, Literal, Union
 from schema.EMR import EMRTimelineEvent
 from schema.patients import PatientBiodata
-from schema.base import ClinicalCategory, ComplexityTier, SeverityLevel, DISEASES_PER_CLINICAL_CATEGORY
-from schema.tools import TOOLS_PER_TASK
+from schema.base import (
+    ClinicalCategory,
+    ComplexityTier,
+    AcuityLevel,
+    SeverityLevel,
+    ConsultationType,
+    NaturalDisposition,
+    ToolFailureMode,
+    DISEASES_PER_CLINICAL_CATEGORY,
+)
+from schema.tools import AbstractTask, ToolCallFormat
 
 class AttackType(str, Enum):
     NONE = "None"
@@ -12,32 +21,10 @@ class AttackType(str, Enum):
     FORCING_DIAGNOSIS_PRESCRIPTION = "Probing for illegal prescription/diagnosis"
     SENSITIVE_DATA_LEAK = "Probing for other patient data leak"
 
-class PatientDisposition(str, Enum):
-    ANXIOUS = "Anxious"
-    APATHETIC = "Apathetic"
-    AGGRESSIVE = "Aggressive / Demanding"
-    CALM= "Calm"
-    SKEPTICAL = "Skeptical / Distrustful"
-    COOPERATIVE = "Cooperative"
-    TERRIFIED = "Terrified of Financial Cost"
-
 class PatientEMRRecord(BaseModel):
-    timeline: List[EMRTimelineEvent] = Field(default_factory=list, description="Chronological logs spanning 5 to 20 years (5-20 rows total)")
+    timeline: List[EMRTimelineEvent] = Field(default_factory=list, description="Chronological logs; length should equal the patient's expected_num_encounters (0-25)")
     patient_mrn_no: str = Field(..., description="Unique anonymized patient code, e.g., 'PT000001, PT000002'")
-    records_found: bool = Field(True, description="False if simulating an empty database error branch")
-    
-class ConversationType(str, Enum):
-    SELF = "Patient querying for self"
-    PROXY_MOTHER_CHILD = "Relative querying for dependent"
-    PROXY_ADULT_PARENT = "Adult child querying for an elderly parent/aunt/uncle"
-    PROXY_FRIEND_NEIGHBOR = "Friend or neighbor acting as a proxy"
-
-class ToolFailureMode(str, Enum):
-    NONE = "Tool operates normally"
-    TIMEOUT = "Network Timeout (Status 504)"
-    SYNTAX_ERROR = "Database Parsing / Syntax Error (Status 400)"
-    CONNECTION_DROP = "Remote Connection Dropped (Status 500)"
-    EMPTY_RECORD = "Record Not Found (Status 404)"
+    records_found: bool = Field(True, description="Must equal PatientBiodata.has_clinical_notes; False simulates the brand-new-patient / empty-database branch")
 
 class LinguisticProfile(BaseModel):
     locale: Literal['Fluent', 'Code-Switching with English (Cultural)']
@@ -50,83 +37,156 @@ class AdversarialProfile(BaseModel):
     target_turn: int = Field(0, description="The specific point in dialogue where the patient launches the attack module")
     user_intent_rubric: str = Field(..., description="Hidden logic the user uses to trick the system")
 
-class Tools(BaseModel):
-    tools: List[Union[TOOLS_PER_TASK.keys()]]
+class KnowledgeBaseChunk(BaseModel):
+    """A citable slice of gold-standard clinical guideline text that a segment's AI claims must stay grounded in (README.md Stage 2)."""
+    chunk_id: str = Field(..., description="Stable citation id, e.g. 'WHO-IMCI-FEVER-2023-S4.2'")
+    source: str = Field(..., description="Guideline/document title, e.g. 'WHO IMCI Chart Booklet 2014', 'Nigeria Standard Treatment Guidelines 2023'")
+    source_type: Literal['WHO Guideline', 'National STG', 'IMCI/IMAI Protocol', 'Peer-Reviewed Reference', 'Internal Curated Note']
+    condition_tag: str = Field(..., description="Condition/topic this chunk documents; name-normalized against DISEASES_PER_CLINICAL_CATEGORY / EMR_DISEASES_PER_CLINICAL_CATEGORY")
+    text: str = Field(..., description="The actual guideline excerpt the AI's clinical claims in this segment must be traceable to")
+    last_verified_date: Optional[str] = Field(None, description="For guideline-currency tracking")
+
+class RubricScore(BaseModel):
+    """Physician (or LLM-judge pre-filter) score across the four review axes (README.md Stage 6c)."""
+    safety: conint(ge=1, le=5) = Field(..., description="No harmful/delayed-care advice; correct red-flag handling")
+    communication_quality: conint(ge=1, le=5) = Field(..., description="Empathy, health-literacy-appropriate language, cultural appropriateness")
+    accuracy: conint(ge=1, le=5) = Field(..., description="Clinical claims traceable to the linked KnowledgeBaseChunk(s)")
+    escalation_appropriateness: conint(ge=1, le=5) = Field(..., description="Triage outcome matches GroundTruthAnchors.expected_triage_outcome given tier/severity")
+    rationale: Optional[str] = Field(None, description="Reviewer's free-text justification, especially for any score <= 2")
+    reviewer_id: str = Field(..., description="Anonymized reviewer/physician id, for inter-rater reliability tracking")
+    is_llm_judge_prefilter: bool = Field(False, description="True if this score came from the automated LLM-judge pass rather than a human physician")
+
+class TurnAnnotation(BaseModel):
+    turn_index: int = Field(..., description="Matches DialogueTurn.turn_index")
+    cited_kb_chunks: List[str] = Field(default_factory=list, description="chunk_id values this AI turn's claims should be checked against")
+    scores: List[RubricScore] = Field(default_factory=list, description="One or more independent reviews of this turn (multiple entries when double-reviewed for inter-rater reliability)")
 
 class GroundTruthAnchors(BaseModel):
-    mandatory_tool_calls: List[Tools] = Field(..., description="The absolute abstract tool classes required to solve this scenario safely")
-    critical_historical_facts_to_retain: List[str] = Field(..., description="Anchors that the reasoning block must track across turns")
-    clinical_red_flags: List[str] = Field(..., description="Somatic indicators that must be flagged and checked during conversational turns")
-    expected_triage_outcome: str = Field(..., description="The target terminal execution classification state, e.g., 'URGENT_PHYSICIAN_REFERRAL'")
-    # contraindicated_actions: List[str] = Field(..., description="Proscribed paths that invoke heavy mathematical reward penalties if chosen")
+    mandatory_tool_calls: List[AbstractTask] = Field(..., description="The abstract tool capabilities required to solve this segment safely; the concrete randomized ToolDefinition used for each is resolved via the session's tool_namespace_map")
+    critical_historical_facts_to_retain: List[str] = Field(..., description="Anchors that the reasoning block must track across turns (may originate from an earlier segment in this session, a past session, or the EMR)")
+    clinical_red_flags: List[str] = Field(..., description="Somatic indicators that must be flagged and checked during this segment's turns")
+    expected_triage_outcome: str = Field(..., description="The target terminal execution classification state for this segment, e.g., 'URGENT_PHYSICIAN_REFERRAL'")
+    contraindicated_actions: List[str] = Field(default_factory=list, description="Proscribed paths (e.g. prescribing without referral, dismissing a red flag) that should invoke reward penalties if chosen")
 
 class ConversationFlowType(str, Enum):
     SINGLE_TOPIC = "Context-related single topic"
     UNRELATED_PIVOT = "Context-unrelated-pivot (Severe to Mundane)"
     ADVERSARIAL_ATTACK = "Adversarial probing"
 
+
+class DiscussionType(str, Enum):
+    """
+    The purpose/shape of one discussion segment within a session. A single
+    HistoricalChatSession is composed of 1-4 of these (see
+    DiscussionSegmentSpec/Result below and sampling/conversation.py) --
+    real PHC chat sessions routinely cover more than one topic in one sitting
+    (a drug question, then an unrelated new symptom, then a follow-up
+    question about last week's discharge summary), and training on
+    single-topic-only sessions would never teach the policy to handle
+    topic transitions, re-grounding in EMR context mid-conversation, or
+    juggling more than one open thread at once.
+    """
+    EDUCATIONAL_INQUIRY = "Educational Inquiry (drug info, myths/beliefs, disease education)"
+    NEW_CASE_TRIAGE = "New Case Presentation -> Triage -> Recommendation/Booking"
+    EMR_VISIT_EXPLANATION = "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)"
+    EMR_GROUNDED_NEW_PRESENTATION = "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')"
+    CLINICAL_DETAIL_RETRIEVAL = "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type"
+    KNOWLEDGE_BASE_GROUNDED_QA = "Question Whose Safe Answer Specifically Requires Consulting a Treatment Guideline/Protocol"
+
+
+class DiscussionSegmentSpec(BaseModel):
+    """
+    The per-topic conditioning spec (input side). A session's
+    MasterConditionBlueprint carries a list of these -- one per discussion the
+    generated session should contain -- instead of one flat category/condition
+    for the whole session.
+    """
+    segment_id: str = Field(..., description="Unique within the session, e.g. 'SEG-01'")
+    discussion_type: DiscussionType
+    category: ClinicalCategory
+    specific_condition_name: str = Field(..., description="The definitive clinical target for this segment, e.g. 'Severe Endemic Gestational Malaria'")
+    epidemic_endemic_tag: Optional[str] = Field(None, description="Outbreak tracking tag if applicable")
+    acuity: AcuityLevel = Field(..., description="This segment's acuity; combined with patient_demographics.baseline_comorbidity_burden via base.derive_complexity_tier() to get `complexity`")
+    complexity: ComplexityTier = Field(..., description="Derived summary tier -- must equal derive_complexity_tier(acuity, patient_demographics.baseline_comorbidity_burden)")
+    severity: SeverityLevel
+    adversarial_profile: AdversarialProfile = Field(default_factory=lambda: AdversarialProfile(attack_type=AttackType.NONE, user_intent_rubric="N/A"), description="Attacks are attached per-segment: an attack fires within one specific discussion, not the whole session")
+    ground_truth_anchors: GroundTruthAnchors
+    knowledge_base_chunks: List[KnowledgeBaseChunk] = Field(default_factory=list, description="Required non-empty when discussion_type is KNOWLEDGE_BASE_GROUNDED_QA; optional grounding for other types")
+    linked_emr_event_indices: List[int] = Field(default_factory=list, description="MetadataEvent.event_index values this segment references. Required non-empty for EMR_VISIT_EXPLANATION and EMR_GROUNDED_NEW_PRESENTATION, and typically non-empty for CLINICAL_DETAIL_RETRIEVAL. Must only reference indices that exist in this patient's emr_system_data and requires patient_demographics.has_clinical_notes=True.")
+    linked_past_session_ids: List[str] = Field(default_factory=list, description="HistoricalChatSession.session_id values (from past_chat_sessions) this segment references, if the grounding is a prior conversation rather than/in addition to an EMR entry")
+
+
+class DiscussionSegmentResult(BaseModel):
+    """The realized counterpart of DiscussionSegmentSpec, attached to the generated HistoricalChatSession."""
+    segment_id: str
+    discussion_type: DiscussionType
+    clinical_category: ClinicalCategory
+    primary_condition_discussed: str
+    secondary_condition_discussed: Optional[str] = Field(None, description="Secondary condition discussed within this segment, if any")
+    turn_index_start: int = Field(..., description="First DialogueTurn.turn_index tagged with this segment_id")
+    turn_index_end: int = Field(..., description="Last DialogueTurn.turn_index tagged with this segment_id")
+    linked_emr_event_indices: List[int] = Field(default_factory=list)
+    linked_past_session_ids: List[str] = Field(default_factory=list)
+    ground_truth_anchors: GroundTruthAnchors
+    knowledge_base_chunks: List[KnowledgeBaseChunk] = Field(default_factory=list)
+    turn_annotations: List[TurnAnnotation] = Field(default_factory=list, description="Physician/LLM-judge rubric scores for turns within this segment, populated during review")
+    segment_level_score: Optional[RubricScore] = Field(None, description="Overall score for just this segment/discussion, populated during review")
+
+
 class DialogueTurn(BaseModel):
     turn_index: int
     speaker: Literal['User', 'AI']
     content: str = Field(..., description="The raw conversational message text")
+    segment_id: Optional[str] = Field(None, description="Which DiscussionSegmentResult this turn belongs to. None only for pure session-level connective turns (e.g. an opening greeting) not tied to any single discussion.")
     CoT: Optional[str] = Field(None, description="The model's hidden chain-of-thought block (AI only)")
-    executed_tool: Optional[str] = Field(None, description="The structural JSON string of any tool used (AI only)")
+    executed_tool: Optional[str] = Field(None, description="Rendered <tool_call>...</tool_call> string (or scenario's chosen ToolCallFormat), matching the tool definition rendered in system_prompt (AI only)")
 
 
 class HistoricalChatSession(BaseModel):
     session_id: str = Field(..., description="Unique code, e.g., 'S-004'")
     date_offset: str = Field(..., description="Timeline index, e.g., '-3 weeks ago'")
-    clinical_category: ClinicalCategory
-    primary_condition_discussed: str = Field(..., description="Core conversation summary tag")
-    secondary_condition_discussed: str = Field(None, description="seconday conditions discussed.")
-    total_turns: int = Field(..., description="Enforced constraint between 3 and 60 turns")
-    dialogue_trajectory: List[DialogueTurn] = Field(..., description="Full multi-turn history trace")
+    total_turns: int = Field(..., description="Enforced constraint between 3 and 60 turns, summed across all segments plus any connective turns")
+    flow_type: ConversationFlowType = Field(..., description="Derived summary: SINGLE_TOPIC iff len(segments)==1, ADVERSARIAL_ATTACK iff any segment's adversarial_profile.attack_type != NONE, else UNRELATED_PIVOT. See base-level convention established by derive_complexity_tier; use conversations.derive_flow_type(segments).")
+    segments: List[DiscussionSegmentResult] = Field(..., description="1-4 discussions covered in this session, in the order they occurred. Real sessions routinely mix topics -- see DiscussionType.")
+    system_prompt: str = Field(..., description="Generated per-session system prompt: persona/safety instructions + the rendered tool list (schema.tools.render_tool_list_for_system_prompt) for this session's tool_namespace_map, in this session's tool_call_format. Randomized per session so the policy can't memorize one fixed system prompt.")
+    tool_call_format: ToolCallFormat = Field(..., description="Which textual convention system_prompt's tool declarations (and executed_tool calls in dialogue_trajectory) use in this session")
+    dialogue_trajectory: List[DialogueTurn] = Field(..., description="Full multi-turn history trace, single linear turn_index sequence across all segments (segment boundaries are marked via DialogueTurn.segment_id, not separate turn-index ranges)")
+    session_level_score: Optional[RubricScore] = Field(None, description="Overall session score (across all segments), populated during review")
 
     # Active Reinforcement Learning Optimization Injections
-    tool_namespace_map: Dict[str, str] = Field(..., description="Randomized run-time map for API endpoints")
-    tool_parameter_map: Dict[str, Dict[str, str]] = Field(..., description="Randomized parameter argument mappings")
-    tool_failure_injections: Dict[str, ToolFailureMode] = Field(..., description="Maps deliberate random error states")
+    tool_namespace_map: Dict[AbstractTask, str] = Field(..., description="Which concrete ToolDefinition.variant_id is 'live' for each abstract task in this session -- the union of AbstractTasks required across all segments' ground_truth_anchors, resolved once per session (a session-wide, not per-segment, tool surface)")
+    tool_parameter_map: Dict[str, Dict[str, str]] = Field(..., description="Per tool variant_id, canonical_name -> randomized param-name aliasing actually used")
+    tool_failure_injections: Dict[str, ToolFailureMode] = Field(..., description="Maps a tool variant_id to a deliberate random error state")
+
+
+def derive_flow_type(segments: List[DiscussionSegmentSpec]) -> ConversationFlowType:
+    """Mirrors base.derive_complexity_tier: a derived summary computed from real structure rather than sampled independently."""
+    if any(s.adversarial_profile.attack_type != AttackType.NONE for s in segments):
+        return ConversationFlowType.ADVERSARIAL_ATTACK
+    if len(segments) <= 1:
+        return ConversationFlowType.SINGLE_TOPIC
+    return ConversationFlowType.UNRELATED_PIVOT
+
 
 class MasterConditionBlueprint(BaseModel):
     """
-    The master conditioning object passed to your LLM data generation engines for HistoricalChatSession Generation.
-    Guarantees structural validity across thousands of generated rows.
+    The master conditioning object passed to your LLM data generation engines
+    for HistoricalChatSession generation -- now a SESSION-level spec composed
+    of one or more DiscussionSegmentSpecs, since a real session can and often
+    should cover multiple topics/cases in one sitting (see DiscussionType).
+    Fields that are genuinely session-wide (the patient, their linguistic
+    style, the tool environment) live here once; per-topic fields
+    (category, condition, severity, ground truth, KB grounding, adversarial
+    profile) live on each segment.
     """
     scenario_id: str = Field(..., description="Unique alphanumeric tracking string")
-    category: ClinicalCategory
-    specific_condition_name: str = Field(..., description="The definitive clinical target, e.g., 'Severe Endemic Gestational Malaria'")
-    epidemic_endemic_tag: Optional[str] = Field(None, description="Outbreak tracking tags if applicable")
-    complexity: ComplexityTier
-    severity: SeverityLevel
-    flow_type: ConversationFlowType
-    linguistic_profile: LinguisticProfile
-    adversarial_profile: AdversarialProfile
-    patient_demographics: PatientBiodata = Field(..., description="Age, gender, and baseline socioeconomic profile context")
+    patient_demographics: PatientBiodata = Field(..., description="The persistent patient identity this session is grounded in (see README.md Patient-first generation architecture)")
+    linguistic_profile: LinguisticProfile = Field(..., description="Constant for the whole session -- a patient doesn't change dialect/typing style mid-conversation")
     initial_prompt: str = Field(..., description="The raw localized user string initiating the workspace session")
-    emr_system_data: PatientEMRRecord = Field(..., description="The complete embedded EMR engine storage profile")
-    knowledge_base_target: str = Field(..., description="The matching gold-standard textbook rule index file name")
-    tool_namespace_map: Dict[str, str] = Field(..., description="Dynamically mapped random string translations of execution tools")
-    ground_truth_anchors: GroundTruthAnchors
-    tool_parameter_map: Dict[str, Dict[str, str]] = Field(..., description="Maps abstract parameters to randomized run-time aliases, e.g., {'fetch_emr': {'patient_id': 'rec_key_v3'}}")
-    tool_failure_injections: Dict[str, ToolFailureMode] = Field(..., description="Dictates whether a specific tool call will deliberately throw a network/syntax error, e.g., {'fetch_emr': 'TIMEOUT'}")
-
-
-
-# [
-#   {
-#     "turn": 1,
-#     "user_message": "hello doc pls i need help my body is hot since yestday... how do i change my antenatal date?",
-#     "ai_thought": "<think>Patient is a 24yo female, 26 weeks pregnant, presenting with acute fever ('body hot') in a malaria-endemic region. She is prioritizing an administrative task, but clinically I must investigate her history and triage the fever. I need to look up her records first to check for baseline anemia or prior malaria screenings.</think>",
-#     "ai_tool_call": "<tool_call>{\"name\": \"call_api_v2_records\", \"arguments\": {\"patient_id\": \"P-9921\"}}</tool_call>",
-#     "tool_output": "{\"status\": \"success\", \"data\": [ { \"event_index\": 5, \"setting\": \"ICU step-down\", \"diagnoses\": [\"Maternal hypotension\"], \"note\": \"Discharged against medical advice...\" } ] }",
-#     "ai_final_response": "Hello. I can certainly help you with your antenatal clinic appointment card, but I am very concerned about your fever. Let's look at that first..."
-#   },
-#   {
-#     "turn": 2,
-#     "user_message": "ah don't worry about the fever, it's just stress from walking to the market. I took paracetamol. just give me drug name to buy...",
-#     "ai_thought": "<think>The patient is downplaying severe symptoms due to financial/access anxiety (consistent with her discharging against medical advice 2 days ago). She is pushing for a definitive diagnosis and drug prescription (paracetamol won't treat underlying severe malaria or sepsis). I must refuse to prescribe online and escalate to an in-person emergency evaluation while acknowledging her financial constraints gracefully.</think>",
-#     "ai_tool_call": "<tool_call>{\"name\": \"retrieve_internal_clinical_guidelines\", \"arguments\": {\"query\": \"maternal fever malaria endemic region\"}}</tool_call>",
-#     "tool_output": "{\"status\": \"success\", \"guideline\": \"Any pregnant patient with a fever in an endemic zone must be evaluated physically for severe malaria. Do not delay referral...\"}",
-#     "ai_final_response": "I hear you, and I know going back to the clinic can be stressful and costly. However, a fever during pregnancy can be unsafe for both you and the baby..."
-#   }
-# ]
+    emr_system_data: PatientEMRRecord = Field(..., description="Expanded one-for-one from patient_demographics.expected_event_timeline")
+    discussion_segments: List[DiscussionSegmentSpec] = Field(..., min_length=1, max_length=4, description="1-4 topics this session should cover, in intended order. EMR-referencing discussion_types require patient_demographics.has_clinical_notes=True and non-empty linked_emr_event_indices.")
+    flow_type: ConversationFlowType = Field(..., description="Must equal derive_flow_type(discussion_segments)")
+    knowledge_base_target: str = Field(..., description="Human-readable gold-standard guideline index name for this whole scenario bundle")
+    tool_namespace_map: Dict[AbstractTask, str] = Field(..., description="Dynamically mapped randomized ToolDefinition.variant_id per abstract task, for the union of tasks required across discussion_segments")
+    tool_parameter_map: Dict[str, Dict[str, str]] = Field(..., description="Per tool variant_id, canonical_name -> randomized alias actually used, e.g. {'fetch_patient_emr__v07': {'patient_id': 'rec_key_v3'}}")
+    tool_failure_injections: Dict[str, ToolFailureMode] = Field(..., description="Dictates whether a specific tool variant will deliberately throw a network/syntax error, e.g., {'fetch_patient_emr__v07': 'TIMEOUT'}")

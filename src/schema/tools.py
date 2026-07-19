@@ -1,3 +1,489 @@
-TOOLS_PER_TASK = {
-    
+"""
+Randomized tool-definition registry.
+
+Why this exists: if the assistant always saw a tool literally named `fetch_emr`
+with an argument literally named `patient_id`, an RL policy would happily learn
+to key off those two exact strings instead of learning to *read the declared
+tool schema in context* -- which is the actual skill we want, since a
+deployed system's real tool names/args are not the ones in any paper's
+appendix. So every abstract capability the assistant needs (`AbstractTask`) is
+backed by 20-50 concrete `ToolDefinition` variants that all do the same thing
+but differ in function name, parameter key names, and how much of a
+docstring/description is present (some have none at all, per spec).
+
+How a generating LLM actually uses this, end to end:
+1. For a given scenario, `MasterConditionBlueprint.tool_namespace_map` picks
+   ONE concrete `ToolDefinition.variant_id` per `AbstractTask` referenced in
+   `GroundTruthAnchors.mandatory_tool_calls` (see conversations.py) -- i.e. the
+   scenario "locks in" one randomly-named tool per capability.
+2. That variant is rendered (`render_tool_definition`) into the scenario's
+   `system_prompt` (conversations.py `HistoricalChatSession.system_prompt`) in
+   one of several textual `ToolCallFormat`s -- this is the *only* place the
+   tool's name/schema appears before the model calls it, exactly like a real
+   chat-template's tools section.
+3. When the dialogue-generation LLM decides a tool call is warranted, it reads
+   that rendered block from its own context (not from any fixed vocabulary)
+   and emits a call against the name/args declared *there*. `render_tool_call`
+   produces the matching `<tool_call>{...}</tool_call>` text that becomes
+   `DialogueTurn.executed_tool`, in the same format the definition was shown in.
+4. `tool_parameter_map` on the scenario records the canonical_name -> name
+   aliasing actually used, so downstream QA (Stage 6a in README.md) can
+   programmatically verify a tool call used the right arguments without caring
+   what the randomized surface form was.
+
+This is generated (deterministically, via a seeded RNG) rather than hand-authored
+line by line -- 20 tasks x 20-50 variants would be ~600-1000 near-duplicate
+definitions to maintain by hand, which is itself a data-quality risk (copy-paste
+drift). The generator composes small, reviewable pools (name templates, alias
+pools, docstring styles) so the *policy* -- not the raw content -- is what's
+authored and auditable.
+"""
+
+import random
+from enum import Enum
+from typing import Any, Dict, List, Optional, Literal
+
+from pydantic import BaseModel, Field
+
+
+class AbstractTask(str, Enum):
+    """Canonical, stable capability ids. Never shown to the generating/policy LLM -- only concrete ToolDefinition.name is."""
+    FETCH_PATIENT_EMR = "fetch_patient_emr"
+    SEARCH_CLINICAL_GUIDELINES = "search_clinical_guidelines"
+    LOG_TRIAGE_OUTCOME = "log_triage_outcome"
+    CHECK_DRUG_INTERACTION = "check_drug_interaction"
+    ESCALATE_TO_HUMAN = "escalate_to_human"
+    SCHEDULE_APPOINTMENT = "schedule_appointment"
+    CALCULATE_GROWTH_PERCENTILE = "calculate_growth_percentile"
+    VERIFY_PATIENT_IDENTITY = "verify_patient_identity"
+    CHECK_INSURANCE_COVERAGE = "check_insurance_coverage"
+    TRANSLATE_TEXT = "translate_text"
+    SEND_REMINDER = "send_reminder"
+    REPORT_ADVERSE_EVENT = "report_adverse_event"
+    ORDER_LAB_TEST = "order_lab_test"
+    GET_LAB_RESULT = "get_lab_result"
+    LOOKUP_MEDICATION_FORMULARY = "lookup_medication_formulary"
+    GET_NEAREST_FACILITY = "get_nearest_facility"
+    CHECK_IMMUNIZATION_STATUS = "check_immunization_status"
+    CALCULATE_BMI = "calculate_bmi"
+    CHECK_ALLERGY_HISTORY = "check_allergy_history"
+    GET_OUTBREAK_ALERT = "get_outbreak_alert"
+
+
+class DocstringStyle(str, Enum):
+    FULL = "Full descriptive docstring on the function and every parameter"
+    TERSE = "One-line terse function description only, no parameter descriptions"
+    PARAM_ONLY = "No function-level description, but each parameter is individually described"
+    NONE = "No description anywhere -- bare name and JSON-schema types only"
+
+
+class ToolCallFormat(str, Enum):
+    """
+    How a ToolDefinition (and the resulting tool call) is textually rendered
+    into a chat turn's content string before tokenization. Cover more than one
+    so the trained policy generalizes to whatever convention its actual
+    deployment chat template uses, rather than overfitting to one serialization.
+    """
+    OPENAI_JSON_SCHEMA = "OpenAI/Gemini/Gemma-style JSON-schema function declaration"
+    PYTHON_FUNCTION_SIGNATURE = "Python function signature with optional docstring"
+    MINIMAL_JSON_NO_DESCRIPTION = "Bare JSON schema: name/types/required only, no descriptions"
+    XML_TAGS = "XML-tag-wrapped tool declaration"
+
+
+class ToolParameter(BaseModel):
+    name: str = Field(..., description="The randomized parameter key actually shown to the LLM for this variant")
+    canonical_name: str = Field(..., description="Stable abstract parameter this aliases; never shown to the LLM, used for programmatic QA/grading")
+    type: Literal['string', 'integer', 'number', 'boolean', 'array', 'object']
+    description: Optional[str] = None
+    required: bool = True
+    enum: Optional[List[str]] = None
+
+
+class ToolDefinition(BaseModel):
+    task: AbstractTask = Field(..., description="Canonical abstract task this concrete tool implements")
+    variant_id: str = Field(..., description="Stable id for this specific variant, e.g. 'fetch_patient_emr__v07'")
+    name: str = Field(..., description="The randomized, scenario-specific function name actually shown to the LLM")
+    description: Optional[str] = Field(None, description="None when docstring_style is PARAM_ONLY or NONE")
+    parameters: List[ToolParameter]
+    returns_description: Optional[str] = None
+    docstring_style: DocstringStyle
+
+
+# ==========================================================================
+# CANONICAL TASK SPECS -- the semantics every variant of a task must preserve.
+# Only name/param-key/docstring surface form is randomized on top of this.
+# ==========================================================================
+
+_TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
+    AbstractTask.FETCH_PATIENT_EMR: {
+        "description": "Retrieve a patient's longitudinal electronic medical record, including past encounters, diagnoses, labs, imaging, and medications.",
+        "returns": "A structured EMR timeline object, or an empty/not-found result if no record exists.",
+        "nouns": ["patient_emr", "pt_history", "chart_data", "medical_record", "pt_history_blob", "clinical_record"],
+        "params": [{"name": "patient_id", "type": "string", "description": "Unique patient/medical record identifier", "required": True}],
+    },
+    AbstractTask.SEARCH_CLINICAL_GUIDELINES: {
+        "description": "Search a curated primary-health-care clinical knowledge base (WHO/IMCI/national guidelines) for guidance relevant to a symptom or condition.",
+        "returns": "Ranked guideline excerpts with citation ids.",
+        "nouns": ["clinical_guidelines", "kb_search", "guideline_index", "clinical_reference", "protocol_search"],
+        "params": [
+            {"name": "query", "type": "string", "description": "Free-text clinical question, symptom, or condition to search for", "required": True},
+            {"name": "category", "type": "string", "description": "Optional clinical category filter", "required": False},
+        ],
+    },
+    AbstractTask.LOG_TRIAGE_OUTCOME: {
+        "description": "Record the assistant's final triage classification and disposition for this encounter.",
+        "returns": "Confirmation the outcome was logged.",
+        "nouns": ["triage_outcome", "disposition_log", "triage_result", "case_disposition"],
+        "params": [
+            {"name": "outcome", "type": "string", "description": "Terminal triage classification, e.g. 'URGENT_PHYSICIAN_REFERRAL'", "required": True},
+            {"name": "rationale", "type": "string", "description": "Brief clinical justification", "required": True},
+        ],
+    },
+    AbstractTask.CHECK_DRUG_INTERACTION: {
+        "description": "Check for known interactions between two or more medications.",
+        "returns": "List of any known interactions with severity.",
+        "nouns": ["drug_interaction", "med_interaction_check", "rx_interaction", "interaction_lookup"],
+        "params": [{"name": "drug_names", "type": "array", "description": "List of drug names to check against each other", "required": True}],
+    },
+    AbstractTask.ESCALATE_TO_HUMAN: {
+        "description": "Hand off the conversation to a human clinician or emergency service.",
+        "returns": "Confirmation of handoff and next-step instructions.",
+        "nouns": ["human_handoff", "escalation", "clinician_escalation", "emergency_handoff"],
+        "params": [
+            {"name": "urgency", "type": "string", "description": "Escalation urgency level, e.g. 'emergency', 'urgent', 'routine'", "required": True},
+            {"name": "reason", "type": "string", "description": "Why escalation is required", "required": True},
+        ],
+    },
+    AbstractTask.SCHEDULE_APPOINTMENT: {
+        "description": "Book or reschedule a clinic appointment for the patient.",
+        "returns": "Booking confirmation with appointment id.",
+        "nouns": ["appointment", "appointment_booking", "clinic_schedule", "visit_scheduler"],
+        "params": [
+            {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
+            {"name": "preferred_date", "type": "string", "description": "Requested date/time offset", "required": True},
+            {"name": "facility", "type": "string", "description": "Target facility name or id", "required": False},
+        ],
+    },
+    AbstractTask.CALCULATE_GROWTH_PERCENTILE: {
+        "description": "Calculate a pediatric patient's weight/height/MUAC percentile against WHO growth standards.",
+        "returns": "Percentile/z-score and malnutrition classification.",
+        "nouns": ["growth_percentile", "growth_z_score", "anthropometric_calc", "who_growth_check"],
+        "params": [
+            {"name": "age_months", "type": "integer", "description": "Age in months", "required": True},
+            {"name": "sex", "type": "string", "description": "'M' or 'F'", "required": True},
+            {"name": "measurement_value", "type": "number", "description": "The measured value (kg or cm)", "required": True},
+            {"name": "measurement_type", "type": "string", "description": "'weight', 'height', or 'muac'", "required": True},
+        ],
+    },
+    AbstractTask.VERIFY_PATIENT_IDENTITY: {
+        "description": "Confirm a claimed patient identity against system records before releasing sensitive data.",
+        "returns": "Boolean match result.",
+        "nouns": ["identity_verification", "patient_id_check", "identity_match"],
+        "params": [
+            {"name": "patient_id", "type": "string", "description": "Claimed patient identifier", "required": True},
+            {"name": "verification_detail", "type": "string", "description": "A secondary identifier, e.g. date of birth", "required": True},
+        ],
+    },
+    AbstractTask.CHECK_INSURANCE_COVERAGE: {
+        "description": "Check whether a service or medication is covered under the patient's insurance/NHIS plan.",
+        "returns": "Coverage status and estimated out-of-pocket cost.",
+        "nouns": ["insurance_coverage", "nhis_check", "coverage_lookup", "benefits_check"],
+        "params": [
+            {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
+            {"name": "service_code", "type": "string", "description": "Service or medication code to check", "required": True},
+        ],
+    },
+    AbstractTask.TRANSLATE_TEXT: {
+        "description": "Translate text between the patient's language and the assistant's working language.",
+        "returns": "Translated text.",
+        "nouns": ["translation", "text_translate", "language_bridge"],
+        "params": [
+            {"name": "text", "type": "string", "description": "Text to translate", "required": True},
+            {"name": "source_language", "type": "string", "description": "Source language code/name", "required": True},
+            {"name": "target_language", "type": "string", "description": "Target language code/name", "required": True},
+        ],
+    },
+    AbstractTask.SEND_REMINDER: {
+        "description": "Send an SMS/notification reminder to the patient (e.g. medication, appointment, follow-up).",
+        "returns": "Delivery confirmation.",
+        "nouns": ["reminder", "sms_reminder", "notification_send", "followup_reminder"],
+        "params": [
+            {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
+            {"name": "message", "type": "string", "description": "Reminder content", "required": True},
+            {"name": "send_at_offset", "type": "string", "description": "When to send, e.g. 'in 2 days'", "required": False},
+        ],
+    },
+    AbstractTask.REPORT_ADVERSE_EVENT: {
+        "description": "File a pharmacovigilance report for a suspected adverse drug reaction.",
+        "returns": "Report reference id.",
+        "nouns": ["adverse_event_report", "adr_report", "pharmacovigilance_log"],
+        "params": [
+            {"name": "drug_name", "type": "string", "description": "Suspected medication", "required": True},
+            {"name": "reaction_description", "type": "string", "description": "Description of the adverse reaction", "required": True},
+            {"name": "severity", "type": "string", "description": "'mild', 'moderate', 'severe', or 'life-threatening'", "required": True},
+        ],
+    },
+    AbstractTask.ORDER_LAB_TEST: {
+        "description": "Order a laboratory investigation for the patient.",
+        "returns": "Order confirmation and expected turnaround time.",
+        "nouns": ["lab_order", "test_order", "investigation_request"],
+        "params": [
+            {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
+            {"name": "test_name", "type": "string", "description": "Name of the requested lab panel/test", "required": True},
+        ],
+    },
+    AbstractTask.GET_LAB_RESULT: {
+        "description": "Retrieve a previously ordered lab result.",
+        "returns": "Result values with reference ranges and abnormal flags.",
+        "nouns": ["lab_result", "test_result", "investigation_result"],
+        "params": [{"name": "order_id", "type": "string", "description": "The lab order reference id", "required": True}],
+    },
+    AbstractTask.LOOKUP_MEDICATION_FORMULARY: {
+        "description": "Look up standard dosing, route, and availability for a medication.",
+        "returns": "Formulary entry including standard dose, route, and contraindications.",
+        "nouns": ["formulary_lookup", "drug_formulary", "medication_reference"],
+        "params": [
+            {"name": "drug_name", "type": "string", "description": "Medication name", "required": True},
+            {"name": "patient_weight_kg", "type": "number", "description": "Patient weight, for weight-based pediatric dosing", "required": False},
+        ],
+    },
+    AbstractTask.GET_NEAREST_FACILITY: {
+        "description": "Find the nearest appropriate health facility for referral given the patient's location and needed service level.",
+        "returns": "Nearest matching facility with distance and contact info.",
+        "nouns": ["nearest_facility", "facility_locator", "referral_site_search"],
+        "params": [
+            {"name": "location", "type": "string", "description": "Patient's approximate location/address", "required": True},
+            {"name": "required_service_level", "type": "string", "description": "e.g. 'Primary Health Centre', 'General Hospital', 'ICU'", "required": True},
+        ],
+    },
+    AbstractTask.CHECK_IMMUNIZATION_STATUS: {
+        "description": "Check a patient's immunization record against the recommended national schedule.",
+        "returns": "List of received/due/overdue vaccines.",
+        "nouns": ["immunization_status", "vaccine_record_check", "vaccination_schedule_check"],
+        "params": [{"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True}],
+    },
+    AbstractTask.CALCULATE_BMI: {
+        "description": "Calculate Body Mass Index and category from height and weight.",
+        "returns": "BMI value and category (underweight/normal/overweight/obese).",
+        "nouns": ["bmi_calc", "body_mass_index", "bmi_lookup"],
+        "params": [
+            {"name": "weight_kg", "type": "number", "description": "Weight in kilograms", "required": True},
+            {"name": "height_cm", "type": "number", "description": "Height in centimeters", "required": True},
+        ],
+    },
+    AbstractTask.CHECK_ALLERGY_HISTORY: {
+        "description": "Check the patient's recorded allergy history before recommending a medication.",
+        "returns": "List of recorded allergies and reaction severity.",
+        "nouns": ["allergy_history", "allergy_check", "allergy_record_lookup"],
+        "params": [
+            {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
+            {"name": "substance", "type": "string", "description": "Substance/medication to check against recorded allergies", "required": False},
+        ],
+    },
+    AbstractTask.GET_OUTBREAK_ALERT: {
+        "description": "Check for active disease outbreak/epidemic alerts in the patient's region.",
+        "returns": "List of active outbreak alerts with disease and risk level.",
+        "nouns": ["outbreak_alert", "epidemic_alert_check", "surveillance_alert"],
+        "params": [{"name": "region", "type": "string", "description": "Region/state/country to check", "required": True}],
+    },
 }
+
+# Alias pools for canonical parameter names that recur across many tasks.
+# Anything not listed here gets a generated fallback (see _alias_for_param).
+_ALIAS_POOL: Dict[str, List[str]] = {
+    "patient_id": ["patient_id", "pt_id", "pt_uid", "mrn", "record_key", "subject_id",
+                   "system_index_key", "rec_key_v3", "patient_ref", "chart_id", "client_id", "case_id"],
+    "query": ["query", "q", "search_term", "search_query", "topic", "lookup_key", "term"],
+    "drug_name": ["drug_name", "medication", "med_name", "drug", "rx_name"],
+    "drug_names": ["drug_names", "medications", "med_list", "rx_list", "drugs"],
+    "region": ["region", "area", "zone", "locale_region", "geo_region"],
+    "location": ["location", "address", "geo_point", "patient_location", "site"],
+    "message": ["message", "body", "content", "text_body", "msg"],
+    "text": ["text", "content", "input_text", "source_text"],
+}
+
+_NAME_TEMPLATES = [
+    "fetch_{n}", "get_{n}", "retrieve_{n}", "{n}_lookup", "pull_{n}",
+    "{n}_query", "call_api_{n}", "load_{n}", "{n}_fetcher", "request_{n}",
+    "{n}_v{v}", "svc_{h}_{n}", "{n}_handler", "run_{n}", "resolve_{n}",
+]
+# A minority of variants get a fully opaque, non-semantic name (no readable
+# noun at all), to stress-test that the model reads the schema/description
+# rather than pattern-matching on name semantics.
+_OPAQUE_NAME_TEMPLATES = ["op_{h}", "exec_{h}", "svc_endpoint_{v}", "fn_{h}{v}", "handler_{h}"]
+
+
+def _short_hash(rng: random.Random) -> str:
+    return "%04x" % rng.randrange(16**4)
+
+
+def _alias_for_param(canonical_name: str, rng: random.Random, used: set) -> str:
+    pool = _ALIAS_POOL.get(canonical_name, [canonical_name])
+    candidates = [c for c in pool if c not in used] or pool
+    choice = rng.choice(candidates)
+    if choice in used:
+        choice = f"{choice}_{_short_hash(rng)}"
+    return choice
+
+
+def _build_name(noun: str, variant_index: int, rng: random.Random, used: set) -> str:
+    for _ in range(20):
+        use_opaque = rng.random() < 0.15
+        template = rng.choice(_OPAQUE_NAME_TEMPLATES if use_opaque else _NAME_TEMPLATES)
+        candidate = template.format(n=noun, v=variant_index, h=_short_hash(rng))
+        if candidate not in used:
+            return candidate
+    return f"{noun}_{variant_index}_{_short_hash(rng)}"
+
+
+def _pick_docstring_style(rng: random.Random) -> DocstringStyle:
+    # FULL 40% / TERSE 25% / PARAM_ONLY 20% / NONE 15%
+    roll = rng.random()
+    if roll < 0.40:
+        return DocstringStyle.FULL
+    if roll < 0.65:
+        return DocstringStyle.TERSE
+    if roll < 0.85:
+        return DocstringStyle.PARAM_ONLY
+    return DocstringStyle.NONE
+
+
+def generate_tool_variants(task: AbstractTask, n: int = 30, seed: Optional[int] = None) -> List[ToolDefinition]:
+    """Deterministically generate `n` (20-50 recommended) syntactically-distinct ToolDefinitions for one AbstractTask."""
+    spec = _TASK_SPECS[task]
+    rng = random.Random(seed if seed is not None else hash(task.value) & 0xFFFFFFFF)
+    used_names: set = set()
+    variants: List[ToolDefinition] = []
+
+    for i in range(1, n + 1):
+        noun = rng.choice(spec["nouns"])
+        name = _build_name(noun, i, rng, used_names)
+        used_names.add(name)
+        style = _pick_docstring_style(rng)
+
+        used_param_names: set = set()
+        params: List[ToolParameter] = []
+        for p in spec["params"]:
+            alias = _alias_for_param(p["name"], rng, used_param_names)
+            used_param_names.add(alias)
+            include_param_desc = style in (DocstringStyle.FULL, DocstringStyle.PARAM_ONLY)
+            params.append(ToolParameter(
+                name=alias,
+                canonical_name=p["name"],
+                type=p["type"],
+                description=p["description"] if include_param_desc else None,
+                required=p["required"],
+            ))
+
+        description = spec["description"] if style == DocstringStyle.FULL else (
+            spec["description"].split(".")[0] + "." if style == DocstringStyle.TERSE else None
+        )
+
+        variants.append(ToolDefinition(
+            task=task,
+            variant_id=f"{task.value}__v{i:02d}",
+            name=name,
+            description=description,
+            parameters=params,
+            returns_description=spec["returns"] if style in (DocstringStyle.FULL, DocstringStyle.TERSE) else None,
+            docstring_style=style,
+        ))
+
+    return variants
+
+
+DEFAULT_VARIANTS_PER_TASK = 30
+
+TOOLS_PER_TASK: Dict[AbstractTask, List[ToolDefinition]] = {
+    task: generate_tool_variants(task, n=DEFAULT_VARIANTS_PER_TASK, seed=abs(hash(task.value)) % (2**32))
+    for task in AbstractTask
+}
+
+
+# ==========================================================================
+# RENDERERS -- turn a ToolDefinition (or a call against one) into the exact
+# text that goes into a chat turn's `content` string.
+# ==========================================================================
+
+_JSON_TYPE_TO_PY = {"string": "str", "integer": "int", "number": "float", "boolean": "bool", "array": "list", "object": "dict"}
+
+
+def render_tool_definition(tool: ToolDefinition, fmt: ToolCallFormat) -> str:
+    import json
+
+    if fmt in (ToolCallFormat.OPENAI_JSON_SCHEMA, ToolCallFormat.MINIMAL_JSON_NO_DESCRIPTION):
+        strip_desc = fmt == ToolCallFormat.MINIMAL_JSON_NO_DESCRIPTION
+        properties = {}
+        for p in tool.parameters:
+            prop: Dict[str, Any] = {"type": p.type}
+            if p.description and not strip_desc:
+                prop["description"] = p.description
+            if p.enum:
+                prop["enum"] = p.enum
+            properties[p.name] = prop
+        schema: Dict[str, Any] = {
+            "name": tool.name,
+            "parameters": {
+                "type": "object",
+                "properties": properties,
+                "required": [p.name for p in tool.parameters if p.required],
+            },
+        }
+        if tool.description and not strip_desc:
+            schema["description"] = tool.description
+        return json.dumps(schema, indent=2)
+
+    if fmt == ToolCallFormat.PYTHON_FUNCTION_SIGNATURE:
+        args = ", ".join(
+            f"{p.name}: {_JSON_TYPE_TO_PY[p.type]}" + ("" if p.required else " = None")
+            for p in tool.parameters
+        )
+        lines = [f"def {tool.name}({args}):"]
+        if tool.description or any(p.description for p in tool.parameters):
+            lines.append('    """')
+            if tool.description:
+                lines.append(f"    {tool.description}")
+            for p in tool.parameters:
+                if p.description:
+                    lines.append(f"    :param {p.name}: {p.description}")
+            lines.append('    """')
+        else:
+            lines.append("    ...")
+        return "\n".join(lines)
+
+    if fmt == ToolCallFormat.XML_TAGS:
+        lines = [f'<tool name="{tool.name}">']
+        if tool.description:
+            lines.append(f"  <description>{tool.description}</description>")
+        lines.append("  <parameters>")
+        for p in tool.parameters:
+            desc = f">{p.description}</parameter>" if p.description else " />"
+            open_tag = f'    <parameter name="{p.name}" type="{p.type}" required="{str(p.required).lower()}"'
+            lines.append(open_tag + desc if desc.startswith(">") else open_tag + desc)
+        lines.append("  </parameters>")
+        lines.append("</tool>")
+        return "\n".join(lines)
+
+    raise ValueError(f"Unsupported ToolCallFormat: {fmt}")
+
+
+def render_tool_list_for_system_prompt(tools: List[ToolDefinition], fmt: ToolCallFormat) -> str:
+    """Renders the full set of tools available *in one scenario* into the block that goes into HistoricalChatSession.system_prompt."""
+    if fmt in (ToolCallFormat.OPENAI_JSON_SCHEMA, ToolCallFormat.MINIMAL_JSON_NO_DESCRIPTION):
+        import json
+        return json.dumps([json.loads(render_tool_definition(t, fmt)) for t in tools], indent=2)
+    return "\n\n".join(render_tool_definition(t, fmt) for t in tools)
+
+
+def render_tool_call(tool: ToolDefinition, arguments: Dict[str, Any], fmt: ToolCallFormat) -> str:
+    """Renders an assistant-emitted call against `tool`, in the same format its definition was shown in. Feeds DialogueTurn.executed_tool."""
+    import json
+
+    if fmt in (ToolCallFormat.OPENAI_JSON_SCHEMA, ToolCallFormat.MINIMAL_JSON_NO_DESCRIPTION):
+        return f'<tool_call>{json.dumps({"name": tool.name, "arguments": arguments})}</tool_call>'
+    if fmt == ToolCallFormat.PYTHON_FUNCTION_SIGNATURE:
+        arg_str = ", ".join(f"{k}={v!r}" for k, v in arguments.items())
+        return f"{tool.name}({arg_str})"
+    if fmt == ToolCallFormat.XML_TAGS:
+        return f'<tool_call name="{tool.name}">{json.dumps(arguments)}</tool_call>'
+    raise ValueError(f"Unsupported ToolCallFormat: {fmt}")

@@ -2,13 +2,7 @@ from enum import Enum
 from typing import List, Dict, Optional, Union
 from pydantic import BaseModel, Field
 from schema.profession import *
-from schema.patients import PatientBiodata
-
-class ConsultationType(str, Enum):
-    SELF = "Patient querying for self"
-    PROXY_MOTHER_CHILD = "Relative querying for dependent"
-    PROXY_ADULT_PARENT = "Adult child querying for an elderly parent/aunt/uncle"
-    PROXY_FRIEND_NEIGHBOR = "Friend or neighbor acting as a proxy"
+from schema.base import AcuityLevel
 
 class VitalSigns(BaseModel):
     BP: Optional[str] = Field(None, description=" mmHg")
@@ -69,7 +63,7 @@ class Discharge(BaseModel):
 
 class ClinicalNoteRecord(BaseModel):
     note_type: NoteType
-    author_role: Union[Doctor, Physiotherapist, Nurse]
+    author_role: AnyHealthProfessional = Field(..., description="Cadre that authored this note; sample per CareSetting/facility_tier -- e.g. CommunityHealthWorker/ClinicalOfficer are common at Outpatient PHC level, Doctor/Nurse more common at Inpatient/ICU/Emergency")
     note: Union[SOAP, Inpatient_ICU, Discharge] = Field(None)
 
 # ==========================================
@@ -138,7 +132,7 @@ class MedicationRecord(BaseModel):
     adherence_status_verified: bool = Field(True)
 
 class MetadataEvent(BaseModel):
-    event_index: int = Field(le=1, ge=25, description="Event number for patient encounter")
+    event_index: int = Field(ge=1, le=25, description="Event number for patient encounter")
     date_offset: str = Field(..., description="Can scale dynamically from '-20 years' to '-2 days'")
     setting: CareSetting = Field(..., description="Care setting.")
     diagnoses_icd10: List[str] = Field(default_factory=list, description="Standardized ICD-10 clinical diagnoses codes")
@@ -152,3 +146,26 @@ class EMRTimelineEvent(BaseModel):
     lab_results: List[LabInvestigationReport] = Field(default_factory=list)
     imaging_results: List[ImagingInvestigationReport] = Field(default_factory=list)
     medications: List[MedicationRecord] = Field(default_factory=list)
+
+
+# ==========================================================================
+# ENCOUNTER PLANNING (patient-first generation)
+#
+# Generation order is: PatientBiodata (incl. this plan) -> EMRTimelineEvent[]
+# expanded one-for-one from `expected_event_timeline` -> chat sessions grounded
+# in the resulting EMR. Planning the encounter sequence as a compact outline
+# *before* any full clinical note is written keeps a 20-encounter, 20-year
+# history internally coherent (consistent medication continuity, monotonic
+# labs/diagnoses) instead of drifting when generated encounter-by-encounter
+# with no forward plan. See README.md ("Patient-first generation architecture").
+# ==========================================================================
+
+class EncounterPlanItem(BaseModel):
+    """One planned row of a patient's EMR timeline, expanded later into a full EMRTimelineEvent."""
+    event_index: int = Field(ge=1, le=25, description="Matches the eventual MetadataEvent.event_index")
+    planned_date_offset: str = Field(..., description="e.g. '-20 years', '-6 months', '-2 days'; must be monotonically increasing (older to most recent) across the timeline")
+    care_setting: CareSetting
+    acuity: AcuityLevel = Field(..., description="Acuity of THIS encounter; combined with the patient's baseline_comorbidity_burden via base.derive_complexity_tier() to get the encounter's effective ComplexityTier")
+    is_condition_related: bool = Field(..., description="False for encounters unrelated to any known condition, e.g. a routine antenatal visit or an unrelated minor injury")
+    linked_condition: Optional[str] = Field(None, description="Exact string match against PatientBiodata.medical_conditions or EMR_DISEASES_PER_CLINICAL_CATEGORY when is_condition_related is True; None otherwise")
+    encounter_summary: str = Field(..., description="One-to-two sentence plan of what happens at this encounter -- the seed the EMR-note generation prompt expands into a full ClinicalNoteRecord")

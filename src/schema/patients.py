@@ -1,63 +1,123 @@
 from pydantic import BaseModel, Field
 from typing import Optional, Literal, List
 from enum import Enum
-from schema.base import ComplexityTier
+from schema.base import ComplexityTier, ComorbidityBurden, ConsultationType, NaturalDisposition
+from schema.EMR import EncounterPlanItem
 
 class HealthLiteracy(str, Enum):
     LOW = "Low Health Literacy (Relies on descriptive/colloquial terms)"
     MEDIUM = "Medium Health Literacy"
     HIGH = "High Health Literacy (Familiar with clinical concepts)"
 
-class NaturalDisposition(str, Enum):
-    IMPATIENT = "Impatient"
-    ANXIOUS = "Anxious"
-    APATHETIC = "Apathetic"
-    CALM= "Calm"
-    AGGRESSIVE = "Aggressive / Demanding"
-    SKEPTICAL = "Skeptical / Distrustful"
-    COOPERATIVE = "Cooperative"
-    TERRIFIED = "Terrified of Financial Cost"
+class EducationLevel(str, Enum):
+    NONE = "No Formal Education"
+    QURANIC_INFORMAL = "Informal / Quranic / Religious Education Only"
+    PRIMARY = "Primary Education"
+    SECONDARY = "Secondary Education"
+    VOCATIONAL = "Vocational / Technical Training"
+    TERTIARY = "Tertiary Education (University / Polytechnic)"
 
-class ConsultationType(str, Enum):
-    SELF = "Patient querying for self"
-    PROXY_MOTHER_CHILD = "Mother / Father querying for her child"
-    PROXY_ADULT_PARENT = "Adult child querying for an elderly parent"
-    PROXY_FRIEND_NEIGHBOR = "Friend or neighbor acting as a proxy"
+class SocioeconomicStatus(str, Enum):
+    LOW_INCOME = "Low Income / Subsistence"
+    LOWER_MIDDLE_INCOME = "Lower-Middle Income"
+    MIDDLE_INCOME = "Middle Income"
+    UPPER_INCOME = "Upper Income"
+
+class ResidenceType(str, Enum):
+    RURAL = "Rural"
+    PERI_URBAN = "Peri-Urban / Informal Settlement"
+    URBAN = "Urban"
+    URBAN_SLUM = "Urban Slum / High-Density Settlement"
+    DISPLACED_CAMP = "IDP / Refugee Camp Settlement"
+
+class HealthDecisionMaker(str, Enum):
+    SELF = "Self"
+    SPOUSE_PARTNER = "Spouse / Partner"
+    PARENT_OR_ELDER = "Parent or Family Elder"
+    HOUSEHOLD_HEAD = "Head of Household (not the patient)"
+    COMMUNITY_TRADITIONAL_LEADER = "Community or Traditional/Religious Leader"
+    JOINT_FAMILY_DECISION = "Joint / Collective Family Decision"
+
+class TraditionalMedicineUse(str, Enum):
+    NONE = "Does not use traditional or complementary medicine"
+    CONCURRENT = "Uses traditional/herbal remedies alongside formal care"
+    PRIMARY_RELIANCE = "Primarily relies on traditional/spiritual healers before formal care"
+    FIRST_LINE_THEN_REFERRAL = "Tried traditional remedies first, now seeking formal care"
+
+class DigitalAccessProfile(BaseModel):
+    device_type: Literal['Smartphone', 'Basic/Feature Phone', 'Shared Household Phone', 'Public/Cybercafe Access']
+    connectivity_quality: Literal['Reliable', 'Intermittent', 'Very Limited / Data-Constrained']
+    data_cost_sensitivity: bool = Field(..., description="Whether the patient is highly cost-sensitive to data usage, affecting message length/frequency and willingness to send images")
+
+class SocioculturalContext(BaseModel):
+    """Socio-cultural determinants that shape how a patient frames complaints, trusts the assistant, and can act on advice."""
+    ethnicity: Optional[str] = Field(None, description="Ethnic/tribal identity, e.g., 'Yoruba', 'Maasai', 'Zulu', 'Amhara'")
+    religion: Optional[str] = Field(None, description="Religious affiliation, e.g., 'Sunni Islam', 'Pentecostal Christianity', 'African Traditional Religion'")
+    education_level: EducationLevel
+    socioeconomic_status: SocioeconomicStatus
+    residence_type: ResidenceType
+    distance_to_nearest_facility_km: Optional[float] = Field(None, description="Approximate distance to the nearest formal health facility")
+    household_structure: str = Field(..., description="e.g., 'Nuclear family', 'Polygamous household, third wife', 'Multigenerational extended family', 'Single-parent household'")
+    health_decision_maker: HealthDecisionMaker = Field(..., description="Who ultimately decides whether the patient can act on advice (seek care, buy medication, etc.), which may not be the patient")
+    traditional_medicine_use: TraditionalMedicineUse
+    stigma_sensitivity: Optional[str] = Field(None, description="Condition-specific stigma concerns affecting disclosure, e.g., 'Reluctant to disclose HIV status due to community stigma'")
+    displacement_status: Optional[str] = Field(None, description="e.g., 'Internally displaced person', 'Refugee', 'Not displaced'")
+    digital_access: DigitalAccessProfile
 
 class Language(str, Enum):
     PIDGIN = "Pidgin"
     ENGLISH = "English"
-    # YORUBA = "yoruba"
-    # HAUSA = "Hausa"
-    # IGBO = "Igbo"
-    # FRENCH = "French"    
-    # SWAHILI = "Swahili"
-    # ZULU = "Zulu"
-    # ARABIC = "Arabic"
-    # NORTHERN_SOTHO = "Northern Sotho"
-    # SOUTHERN_SOTHO = "Southern Sotho"
-    # TWI = "Twi"
-    # FON = "Fon"
-    # SPANISH = "Spanish"
-    # PORTUGESE = "Portugese"
-    # ITALIAN = "Italian"
+    YORUBA = "Yoruba"
+    HAUSA = "Hausa"
+    IGBO = "Igbo"
+    FRENCH = "French"
+    SWAHILI = "Swahili"
+    ZULU = "Zulu"
+    ARABIC = "Arabic"
+    NORTHERN_SOTHO = "Northern Sotho"
+    SOUTHERN_SOTHO = "Southern Sotho"
+    TWI = "Twi"
+    FON = "Fon"
+    CHINESE = "Chinese"
+    INDIAN = "Indian"
+    SPANISH = "Spanish"
+    PORTUGESE = "Portugese"
+    ITALIAN = "Italian"
+    GERMAN = "German"
+    JAPANESE = "Japanese"    
+    AMHARIC = "Amharic"
+    OROMO = "Oromo"
+    SOMALI = "Somali"
+    SHONA = "Shona"
+    AFRIKAANS = "Afrikaans"
+    LINGALA = "Lingala"
+    LUGANDA = "Luganda"
+    FULA = "Fula"
+    AKAN = "Akan"
+    TIGRINYA = "Tigrinya"
 
 class PatientBiodata(BaseModel):
-    language: Optional[Language] = Field(None, description="Sub-national cultural or linguistic grouping, e.g., 'Yoruba', 'Kikuyu'")
+    nationality: str = Field(..., description="Country of citizenship/residence, e.g., 'Nigerian', 'Kenyan'")
+    language: Optional[Language] = Field(None, description="Primary language the patient communicates in during the conversation, e.g., 'Yoruba', 'Pidgin'")
     name: str = Field(..., description='Name of the patient')
-    age: int = Field(..., description="Age in years (or months if pediatric)")
+    age: float = Field(..., ge=0, le=120, description="Age in years, always -- fractional for infants/neonates (e.g. 0.08 ~= 1 month, 0.5 = 6 months) rather than a separate months unit, so age-band eligibility checks (sampling/patient.py) have one consistent scale")
     sex: Literal['M', 'F']
     occupation: str
     address: str
     marital_status: str
-    nationality: str = Field(..., description="Country of citizenship/residence, e.g., 'Nigerian', 'Kenyan'")
     has_insurance: bool = Field(..., description="Whether the patient is covered under private or national health insurance schemes")
     health_literacy: HealthLiteracy
     disposition: NaturalDisposition
     consultation_type: ConsultationType
     proxy_details: Optional[str] = Field(None, description="Context of who the proxy is, e.g., 'Mother presenting history for an 18-month-old infant'")
     mrn_no: str = Field(..., description="Unique patient identification code e.g PT000001, PT000002 etc")
-    medical_conditions: List[str]
-    tier: ComplexityTier
+    medical_conditions: List[str] = Field(default_factory=list, description="Background/chronic conditions the patient carries independent of any single encounter, e.g. ['Hypertension', 'Type 2 Diabetes Mellitus']. Sampled from CHRONIC_CONDITIONS/COMORBIDITY_CLUSTERS in base.py; drives baseline_comorbidity_burden and, combined with an encounter's AcuityLevel, that encounter's effective ComplexityTier via base.derive_complexity_tier(). Empty for a patient with no known chronic disease.")
+    baseline_comorbidity_burden: ComorbidityBurden = Field(..., description="Must be consistent with len(medical_conditions): NONE iff empty, SINGLE iff one condition, MULTIPLE/COMPLEX_MULTI_SYSTEM for 2+ depending on whether they form a recognized COMORBIDITY_CLUSTERS combination")
+    tier: ComplexityTier = Field(..., description="Legacy/derived summary tier for the patient's typical baseline (not per-encounter -- see AcuityLevel on EncounterPlanItem/MasterConditionBlueprint for that). Computed via derive_complexity_tier(AcuityLevel.CHRONIC_STABLE, baseline_comorbidity_burden) as the patient's resting state")
+    sociocultural: SocioculturalContext = Field(..., description="Socio-cultural determinants shaping symptom framing, trust, and care-seeking behavior")
+    has_disability: bool = Field(..., description="Whether the patient has any physical or cognitive disability that may affect communication or care-seeking")
+    has_clinical_notes: bool = Field(..., description="True iff expected_num_encounters > 0. False represents the 20-30% cohort of brand-new patients with no prior EMR history, which the generation pipeline must still be able to handle (PatientEMRRecord.records_found=False branch)")
+    expected_num_encounters: int = Field(..., ge=0, le=25, description="Planned length of expected_event_timeline / the resulting EMR. Sample conditioned on baseline_comorbidity_burden and age -- NOT a flat distribution -- e.g. skew low (0-5) for young Tier-1 patients with NONE burden, skew high (15-25) for elderly/MULTIPLE-or-COMPLEX_MULTI_SYSTEM burden patients. 0 exactly when has_clinical_notes is False.")
+    expected_event_timeline: List[EncounterPlanItem] = Field(default_factory=list, description="Ordered outline (length == expected_num_encounters) planned before any EMR note is written; expanded one-for-one into EMRTimelineEvent rows in PatientEMRRecord.timeline. Empty exactly when expected_num_encounters is 0.")
 
 
