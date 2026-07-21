@@ -1,0 +1,31 @@
+"""Flattens a data/patients.json record (nested `sociocultural`) into the flat kwargs dict
+both prompt templates' .format(**fields) calls expect. Shared so eventplan and event_timeline
+pull identical values for the fields they have in common -- one place to fix if a template
+gains a new placeholder."""
+
+from typing import Any, Dict
+
+
+def flatten_patient_for_prompt(patient: Dict[str, Any]) -> Dict[str, Any]:
+    sc = patient["sociocultural"]
+    return {
+        "patient_name": patient["name"],
+        "mrn_no": patient["mrn_no"],
+        "age": patient["age"],
+        "sex": patient["sex"],
+        "nationality": patient["nationality"],
+        "language": patient["language"],
+        "background_conditions": ", ".join(patient["medical_conditions"]) or "None",
+        "baseline_comorbidity_burden": patient["baseline_comorbidity_burden"],
+        "tier": patient["tier"],
+        "health_literacy": patient["health_literacy"],
+        "has_disability": patient["has_disability"],
+        "has_insurance": patient["has_insurance"],
+        "residence_type": sc["residence_type"],
+        "distance_to_nearest_facility_km": sc.get("distance_to_nearest_facility_km"),
+        "traditional_medicine_use": sc["traditional_medicine_use"],
+        "health_decision_maker": sc["health_decision_maker"],
+        "socioeconomic_status": sc["socioeconomic_status"],
+        "displacement_status": sc.get("displacement_status") or "Not displaced",
+        "expected_num_encounters": patient["expected_num_encounters"],
+    }

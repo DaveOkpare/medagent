@@ -9,12 +9,17 @@ axes already defined in schema/conversations.py. It does NOT write any
 dialogue, ground-truth-anchor text, or KB chunk content -- that's the LLM
 generation stage (prompts.py), fed by the plan this module produces.
 
-Usage: plan_session_segments(patient, rng) -> List[dict], one dict per
-DiscussionSegmentSpec with every field the LLM generation prompt needs
-already resolved *except* specific_condition_name refinement,
-ground_truth_anchors, knowledge_base_chunks, and adversarial_profile.
+Usage: plan_session(patient, past_session_ids, rng) -> {"segments": List[dict],
+"total_turns": int}. Each segment dict has every DiscussionSegmentSpec field
+the LLM generation prompt needs already resolved *except* specific_condition_name
+refinement, ground_truth_anchors, knowledge_base_chunks, and adversarial_profile.
 user_intent_rubric -- those need clinical/narrative content an RNG can't
-produce and are left for the LLM stage.
+produce and are left for the LLM stage. total_turns (HistoricalChatSession's
+[40, 80]-bounded field -- a product-mandated minimum session depth, not the
+schema's old [3, 60] range) is pre-sampled here too, from session shape +
+patient disposition/health_literacy, rather than left to the LLM's free
+choice -- see sample_total_turns. Call plan_session_segments(patient, past_session_ids, rng)
+directly instead if you only need the segment list on its own.
 """
 
 import random
@@ -103,14 +108,36 @@ def _discussion_type_weights_for_patient(patient: PatientBiodata) -> Dict[Discus
     return weights
 
 
-def sample_discussion_type_mix(patient: PatientBiodata, n_segments: int, rng: random.Random) -> List[DiscussionType]:
+def sample_discussion_type_mix(patient: PatientBiodata, n_segments: int, rng: random.Random,
+                                type_history: Optional[Dict[DiscussionType, int]] = None) -> List[DiscussionType]:
+    """
+    `type_history`, when passed, is a running count of how many times each
+    DiscussionType has already been used across THIS PATIENT'S session
+    history so far (not just this one session) -- mutated in place as this
+    call samples, so a caller looping over a patient's 12+ sessions and
+    reusing the same dict gets real coverage-spanning across the whole
+    history instead of 12 independent i.i.d. draws that could, by chance,
+    concentrate on 1-2 types. Omit (None) for the old i.i.d.-per-session
+    behavior.
+    """
     eligible = eligible_discussion_types(patient)
     weights_map = _discussion_type_weights_for_patient(patient)
     pool = [d for d in eligible]
+    counts = type_history if type_history is not None else {}
     result: List[DiscussionType] = []
     for _ in range(n_segments):
-        w = [weights_map[d] * (0.35 if result and d == result[-1] else 1.0) for d in pool]  # discourage immediate repeats, don't forbid
-        result.append(rng.choices(pool, weights=w, k=1)[0])
+        w = []
+        for d in pool:
+            weight = weights_map[d] * (0.35 if result and d == result[-1] else 1.0)  # discourage immediate repeats, don't forbid
+            # coverage-balancing across the patient's whole session history: a
+            # type already used many times gets progressively downweighted so
+            # a long session history spreads across DiscussionType instead of
+            # randomly concentrating.
+            weight /= (1.0 + 0.5 * counts.get(d, 0))
+            w.append(weight)
+        choice = rng.choices(pool, weights=w, k=1)[0]
+        result.append(choice)
+        counts[choice] = counts.get(choice, 0) + 1
     return result
 
 
@@ -143,9 +170,27 @@ def _category_for_condition(condition_name: str) -> Optional[ClinicalCategory]:
     return None
 
 
+def _weighted_choice_by_history(pool: List[ClinicalCategory], rng: random.Random,
+                                 category_history: Optional[Dict[ClinicalCategory, int]]) -> ClinicalCategory:
+    """Uniform choice biased away from categories already heavily used in category_history (mutated in
+    place, same running-count convention as sample_discussion_type_mix's type_history) -- only applied to
+    the "freely choosable" category pools below, never to a category derived from the patient's own real
+    EMR/medical_conditions, since forcing diversity there would fabricate coverage the patient doesn't have."""
+    if category_history is None:
+        return rng.choice(pool)
+    weights = [1.0 / (1.0 + 0.5 * category_history.get(c, 0)) for c in pool]
+    choice = rng.choices(pool, weights=weights, k=1)[0]
+    category_history[choice] = category_history.get(choice, 0) + 1
+    return choice
+
+
 def _sample_category_and_condition(discussion_type: DiscussionType, patient: PatientBiodata,
-                                    rng: random.Random) -> Tuple[ClinicalCategory, str, List[int]]:
-    """Returns (category, specific_condition_name, linked_emr_event_indices)."""
+                                    rng: random.Random,
+                                    category_history: Optional[Dict[ClinicalCategory, int]] = None
+                                    ) -> Tuple[ClinicalCategory, str, List[int]]:
+    """Returns (category, specific_condition_name, linked_emr_event_indices). `category_history`, when
+    passed, spans coverage across a patient's full session history the same way sample_discussion_type_mix's
+    type_history does -- see _weighted_choice_by_history."""
     timeline = patient.expected_event_timeline
 
     if discussion_type in _EMR_DEPENDENT_TYPES and timeline:
@@ -163,12 +208,12 @@ def _sample_category_and_condition(discussion_type: DiscussionType, patient: Pat
         return category, condition, linked_indices
 
     if discussion_type == DiscussionType.EDUCATIONAL_INQUIRY:
-        category = rng.choice(_EDUCATIONAL_CATEGORY_POOL)
+        category = _weighted_choice_by_history(_EDUCATIONAL_CATEGORY_POOL, rng, category_history)
         condition = rng.choice(DISEASES_PER_CLINICAL_CATEGORY[category])
         return category, condition, []
 
     if discussion_type == DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA:
-        category = rng.choice(_KB_QA_CATEGORY_POOL)
+        category = _weighted_choice_by_history(_KB_QA_CATEGORY_POOL, rng, category_history)
         condition = rng.choice(DISEASES_PER_CLINICAL_CATEGORY[category])
         return category, condition, []
 
@@ -177,9 +222,9 @@ def _sample_category_and_condition(discussion_type: DiscussionType, patient: Pat
     # otherwise a fresh unrelated acute presentation.
     if patient.medical_conditions and rng.random() < 0.4:
         condition = rng.choice(patient.medical_conditions)
-        category = _category_for_condition(condition) or rng.choice(_PRESENTING_CATEGORY_POOL)
+        category = _category_for_condition(condition) or _weighted_choice_by_history(_PRESENTING_CATEGORY_POOL, rng, category_history)
         return category, condition, []
-    category = rng.choice(_PRESENTING_CATEGORY_POOL)
+    category = _weighted_choice_by_history(_PRESENTING_CATEGORY_POOL, rng, category_history)
     condition = rng.choice(DISEASES_PER_CLINICAL_CATEGORY[category])
     return category, condition, []
 
@@ -267,19 +312,24 @@ def sample_adversarial_attachment(patient: PatientBiodata, segment_types: List[D
 # less Tier-1-dominated than the raw population without ever lying about the
 # population itself.
 #
-# Ranges are wide and probabilistic rather than a hard low cap for Tier 1 --
-# a patient with zero chronic disease can still rack up a real number of
-# sessions over time from repeated, unrelated acute visits (a cold, then a
-# minor injury, then a UTI), so "lower than the rest" should show up in the
-# probability mass/mean, not in an artificially clipped ceiling.
+# Product requirement: every patient gets >= 12 sessions, full stop, spanning
+# the different discussion types/clinical categories the coverage matrix
+# establishes (see the coverage-spanning machinery below) -- there is no
+# longer a "too simple/too new to have much history" low branch. Ranges below
+# still climb with tier (a higher-tier patient plausibly uses the assistant
+# even more), but the floor is uniform. A brand-new (no-EMR) patient still
+# gets >= 12 sessions too: three of the six DiscussionTypes
+# (NEW_CASE_TRIAGE, EDUCATIONAL_INQUIRY, KNOWLEDGE_BASE_GROUNDED_QA) never
+# require EMR history, so a frequent chat user with zero clinic visits on
+# file is a realistic, useful training case, not a degenerate one.
 # ==========================================================================
 
 _SESSION_COUNT_RANGE_BY_TIER: Dict[ComplexityTier, Tuple[int, int]] = {
-    ComplexityTier.TIER_1: (1, 6),
-    ComplexityTier.TIER_2: (2, 8),
-    ComplexityTier.TIER_3: (3, 9),
-    ComplexityTier.TIER_4: (4, 10),
-    ComplexityTier.TIER_5: (5, 12),
+    ComplexityTier.TIER_1: (12, 16),
+    ComplexityTier.TIER_2: (13, 19),
+    ComplexityTier.TIER_3: (14, 21),
+    ComplexityTier.TIER_4: (16, 24),
+    ComplexityTier.TIER_5: (18, 28),
 }
 _SESSION_COUNT_MODE_FRACTION_BY_TIER: Dict[ComplexityTier, float] = {
     # Where in [lo, hi] the distribution's peak sits -- climbs with tier, so
@@ -290,6 +340,10 @@ _SESSION_COUNT_MODE_FRACTION_BY_TIER: Dict[ComplexityTier, float] = {
     ComplexityTier.TIER_4: 0.55,
     ComplexityTier.TIER_5: 0.65,
 }
+# Brand-new (no-EMR) patients get their own, slightly narrower range at the
+# floor -- still >= 12, but not stretched as wide as an established Tier-5
+# patient's, since 3 of 6 DiscussionTypes are structurally unavailable to them.
+_SESSION_COUNT_RANGE_NEW_PATIENT: Tuple[int, int] = (12, 15)
 
 # A rare "super-utilizer" outlier, independent of tier: real chat-usage
 # distributions have a long tail of high-frequency users regardless of
@@ -298,29 +352,112 @@ _SESSION_COUNT_MODE_FRACTION_BY_TIER: Dict[ComplexityTier, float] = {
 # own range would understate that. Applies even to Tier 1 and to brand-new
 # (no-EMR) patients, deliberately: a heavy chat user who's never once
 # translated into a clinic visit is itself a useful, realistic training case.
+# Range bumped well above the new >= 12 floor so it stays a real outlier.
 _OUTLIER_SESSION_PROBABILITY = 0.04
-_OUTLIER_SESSION_RANGE = (12, 20)
+_OUTLIER_SESSION_RANGE = (30, 45)
 
 
 def sample_num_sessions_for_patient(patient: PatientBiodata, rng: random.Random) -> int:
-    """How many HistoricalChatSessions (past + current, combined) to generate for this patient."""
+    """How many HistoricalChatSessions (past + current, combined) to generate for this patient.
+    Always >= 12 (product requirement) -- see module section header."""
     if rng.random() < _OUTLIER_SESSION_PROBABILITY:
         return rng.randint(*_OUTLIER_SESSION_RANGE)
     if not patient.has_clinical_notes:
-        # a brand-new patient can still have exactly one (their current, first-ever) session,
-        # but by definition has no PAST sessions to draw on -- keep this low and separate
-        # from the tier-based range, which assumes an established care history.
-        return 1 if rng.random() < 0.6 else 2
+        return rng.randint(*_SESSION_COUNT_RANGE_NEW_PATIENT)
     lo, hi = _SESSION_COUNT_RANGE_BY_TIER[patient.tier]
     mode = lo + (hi - lo) * _SESSION_COUNT_MODE_FRACTION_BY_TIER[patient.tier]
     return int(round(rng.triangular(lo, hi, mode)))
 
 
 # ==========================================================================
+# SESSION LENGTH (total_turns)
+#
+# Every other DiscussionSegmentSpec field above is pre-sampled structurally
+# so the LLM generation stage receives it as fixed context rather than a
+# free choice -- total_turns was the one exception, left to the LLM's own
+# discretion at generation time. Product requirement: every session must be a
+# genuinely long, in-depth conversation -- total_turns is hard-bounded to
+# [40, 80] (schema.conversations.HistoricalChatSession.total_turns), not a
+# soft target with a low floor. Segment types/count, whether an attack fires,
+# and the patient's own health_literacy/disposition no longer decide the BAND
+# (that's now fixed) -- they decide WHERE within [40, 80] a given session
+# lands, via a 0-1 "depth" score mapped linearly onto the band, so a single
+# quick CLINICAL_DETAIL_RETRIEVAL segment still reads as shorter/simpler than
+# a 4-segment adversarial NEW_CASE_TRIAGE session, just never below 40 turns.
+# ==========================================================================
+
+_DEPTH_WEIGHT_PER_SEGMENT_TYPE: Dict[DiscussionType, float] = {
+    # Relative conversational-depth weight, not absolute turns -- full symptom
+    # elicitation + triage reasoning + recommendation is inherently the
+    # richest; a single lab-value lookup is inherently the leanest, but even
+    # the leanest single-segment session still lands at >= 40 turns overall.
+    DiscussionType.NEW_CASE_TRIAGE: 1.0,
+    DiscussionType.EMR_GROUNDED_NEW_PRESENTATION: 0.9,
+    DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA: 0.6,
+    DiscussionType.EMR_VISIT_EXPLANATION: 0.5,
+    DiscussionType.EDUCATIONAL_INQUIRY: 0.45,
+    DiscussionType.CLINICAL_DETAIL_RETRIEVAL: 0.3,
+}
+# A 4-segment, all-NEW_CASE_TRIAGE session is roughly the richest plausible
+# session (DiscussionSegmentSpec caps a session at 4 segments) -- used as the
+# denominator that normalizes summed depth weight onto a 0-1 fraction.
+_MAX_PLAUSIBLE_DEPTH = 4 * 1.0
+
+# LOW health_literacy needs more clarifying back-and-forth to land the same
+# information; HIGH needs less. Matches the same axis sampling/patient.py and
+# this module already lean on elsewhere (e.g. EDUCATIONAL_INQUIRY weighting).
+_LITERACY_TURNS_MULTIPLIER: Dict[str, float] = {"LOW": 1.25, "MEDIUM": 1.0, "HIGH": 0.9}
+
+# Mirrors _DISPOSITION_ATTACK_BOOST's intuition but for raw conversational
+# length rather than attack likelihood: an anxious/skeptical/terrified patient
+# asks more follow-up questions and needs more reassurance turns; an
+# impatient one cuts a conversation short regardless of clinical complexity.
+_DISPOSITION_TURNS_MULTIPLIER: Dict[str, float] = {
+    "ANXIOUS": 1.25, "TERRIFIED": 1.25, "SKEPTICAL": 1.2, "AGGRESSIVE": 1.15,
+    "IMPATIENT": 0.85, "APATHETIC": 0.9, "CALM": 0.95, "COOPERATIVE": 1.0,
+}
+
+_ATTACK_DEPTH_BONUS = 0.6  # an adversarial exchange adds real depth on top of the base discussion
+
+_TOTAL_TURNS_MIN = 40
+_TOTAL_TURNS_MAX = 80
+
+
+def sample_total_turns(patient: PatientBiodata, segment_types: List[DiscussionType],
+                        has_attack: bool, rng: random.Random) -> int:
+    """Structurally pre-samples HistoricalChatSession.total_turns, hard-bounded to
+    [40, 80] -- see module section header for how segment shape/attack/patient
+    traits place a session within that band rather than setting the band itself."""
+    depth = sum(_DEPTH_WEIGHT_PER_SEGMENT_TYPE[dt] for dt in segment_types)
+    if has_attack:
+        depth += _ATTACK_DEPTH_BONUS
+    depth *= _LITERACY_TURNS_MULTIPLIER.get(patient.health_literacy.name, 1.0)
+    depth *= _DISPOSITION_TURNS_MULTIPLIER.get(patient.disposition.name, 1.0)
+
+    fraction = max(0.05, min(1.0, depth / _MAX_PLAUSIBLE_DEPTH))
+    # jitter around the computed fraction so sessions with identical segment
+    # shape still don't all land on the exact same turn count
+    jittered = rng.triangular(max(0.0, fraction - 0.15), min(1.0, fraction + 0.15), fraction)
+
+    turns = _TOTAL_TURNS_MIN + jittered * (_TOTAL_TURNS_MAX - _TOTAL_TURNS_MIN)
+    return max(_TOTAL_TURNS_MIN, min(_TOTAL_TURNS_MAX, int(round(turns))))
+
+
+# ==========================================================================
 # TOP-LEVEL ORCHESTRATOR
 # ==========================================================================
 
-def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], rng: random.Random) -> List[dict]:
+def new_coverage_state() -> Dict[str, Dict]:
+    """Fresh, empty coverage-tracking state for one patient's whole session history -- create once per
+    patient, then pass the SAME dict into every plan_session()/plan_session_segments() call for that
+    patient's sessions (in chronological order) so DiscussionType/ClinicalCategory usage counts
+    accumulate across their >= 12 sessions instead of resetting each call. See sample_discussion_type_mix
+    and _sample_category_and_condition's category_history for how the counts get used."""
+    return {"discussion_type": {}, "category": {}}
+
+
+def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], rng: random.Random,
+                           coverage_state: Optional[Dict[str, Dict]] = None) -> List[dict]:
     """
     Produces one structural plan-dict per discussion segment, in session order.
     Each dict has every DiscussionSegmentSpec field the sampler can determine
@@ -329,15 +466,26 @@ def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], 
     linked_past_session_ids, and an adversarial_profile skeleton
     (attack_type + target_turn placeholder -- user_intent_rubric and the full
     dialogue-level target_turn are filled in by the LLM generation stage,
-    which knows the actual turn count).
+    which knows the actual turn count). Called internally by plan_session();
+    call this directly instead if you only need the segment list, e.g. for
+    testing one axis of the sampler in isolation.
+
+    `coverage_state` (see new_coverage_state()), when passed, biases
+    discussion_type/category selection away from what this patient's session
+    history has already used a lot -- pass the SAME dict across all of one
+    patient's sessions to get real DiscussionType/ClinicalCategory spread
+    across their >= 12 sessions instead of 12 independent i.i.d. draws.
     """
+    type_history = coverage_state["discussion_type"] if coverage_state is not None else None
+    category_history = coverage_state["category"] if coverage_state is not None else None
+
     n = sample_segment_count(patient, rng)
-    segment_types = sample_discussion_type_mix(patient, n, rng)
+    segment_types = sample_discussion_type_mix(patient, n, rng, type_history=type_history)
     attack_idx, attack_type = sample_adversarial_attachment(patient, segment_types, rng)
 
     plans = []
     for i, dtype in enumerate(segment_types):
-        category, condition, linked_emr = _sample_category_and_condition(dtype, patient, rng)
+        category, condition, linked_emr = _sample_category_and_condition(dtype, patient, rng, category_history=category_history)
         acuity = _sample_acuity(dtype, rng)
         severity = _sample_severity(dtype, rng)
         complexity = derive_complexity_tier(acuity, patient.baseline_comorbidity_burden)
@@ -358,3 +506,24 @@ def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], 
             "attack_type": attack_type if i == attack_idx else AttackType.NONE,
         })
     return plans
+
+
+def plan_session(patient: PatientBiodata, past_session_ids: List[str], rng: random.Random,
+                  coverage_state: Optional[Dict[str, Dict]] = None) -> dict:
+    """
+    Full session-level structural plan: {"segments": [...], "total_turns": int}.
+    This is the actual top-level entry point -- plan_session_segments() alone
+    omits total_turns, which needs the realized segment-type list (and
+    whether an attack landed on one of them) to sample correctly, so it has
+    to be computed after segments are known rather than independently.
+
+    Pass a single new_coverage_state() dict across ALL of one patient's
+    session-planning calls (in chronological order) to make their >= 12
+    sessions span DiscussionType/ClinicalCategory coverage instead of
+    resampling independently each time -- see plan_session_segments.
+    """
+    segments = plan_session_segments(patient, past_session_ids, rng, coverage_state=coverage_state)
+    segment_types = [s["discussion_type"] for s in segments]
+    has_attack = any(s["attack_type"] != AttackType.NONE for s in segments)
+    total_turns = sample_total_turns(patient, segment_types, has_attack, rng)
+    return {"segments": segments, "total_turns": total_turns}

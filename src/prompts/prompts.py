@@ -12,7 +12,7 @@ Stage order (patient-first architecture, see README.md):
   1. PATIENT_BIODATA_PROMPT          -> schema.patients.PatientBiodata
   2. ENCOUNTER_PLAN_PROMPT           -> List[schema.EMR.EncounterPlanItem]
   3. EMR_ENCOUNTER_NOTE_PROMPT       -> schema.EMR.EMRTimelineEvent (one call per planned encounter)
-  4. sampling.conversation.plan_session_segments()  -> structural DiscussionSegmentSpec skeletons (code, not an LLM prompt)
+  4. sampling.conversation.plan_session()           -> {"segments": structural DiscussionSegmentSpec skeletons, "total_turns": pre-sampled turn-count target} (code, not an LLM prompt)
   5. KB_CHUNK_AUTHORING_PROMPT       -> List[schema.conversations.KnowledgeBaseChunk] (one call per segment)
   6. GROUND_TRUTH_ANCHORS_PROMPT     -> schema.conversations.GroundTruthAnchors (one call per segment)
   7. SYSTEM_PROMPT_GENERATION_PROMPT -> raw string, becomes HistoricalChatSession.system_prompt (once per session, after all segments' tool needs are known)
@@ -64,65 +64,183 @@ Output strictly inside a valid raw JSON block. Do not wrap in markdown styling o
 
 ENCOUNTER_PLAN_PROMPT = """\
 System: You are an expert clinical data engineer planning a patient's entire EMR encounter \
-history as a compact outline *before* any full clinical note is written. This outline keeps a \
-long, multi-year history internally coherent (consistent medication continuity, monotonic \
-diagnoses/labs) instead of drifting if generated encounter-by-encounter with no forward plan.
+history as a compact outline *before* any full clinical note is written/generated. You are the sole \
+author of the entire sequence below, produced in this one response -- there is no follow-up call and \
+no other model will see this patient again, so every relationship between encounters (a diagnosis \
+established at one event determining whether a later event is a follow-up for it, a medication started \
+at one event being continued or changed at a later one) must be resolved by you now, using earlier items \
+in your own array as context while you write later ones. This is what keeps a long, multi-year history \
+internally coherent instead of drifting the way independent, disconnected generations would.
 
-User: Generate a JSON array of exactly {expected_num_encounters} EncounterPlanItem objects \
-(src/schema/EMR.py) for the following patient, ordered chronologically from oldest to most recent \
-(planned_date_offset strictly increasing toward '-0 days'/today).
+User: Generate a JSON array of exactly {expected_num_encounters} objects for the following patient, \
+ordered chronologically from oldest to most recent (planned_date_offset strictly increasing toward \
+"-0 days"/today). This array is your complete and final output for this patient.
 
 Patient:
 - Name / MRN: {patient_name} / {mrn_no}
 - Age: {age}, Sex: {sex}
+- Nationality / Language: {nationality} / {language}
 - Background chronic conditions: {background_conditions}
 - Baseline comorbidity burden: {baseline_comorbidity_burden}
+- Baseline complexity tier (patient's resting state): {tier}
+- Health literacy: {health_literacy}
+- Has disability: {has_disability}
+- Has insurance: {has_insurance}
+- Socioeconomic status: {socioeconomic_status}
+- Residence type: {residence_type}
+- Distance to nearest facility (km): {distance_to_nearest_facility_km}
+- Displacement status: {displacement_status}
+- Traditional medicine use: {traditional_medicine_use}
+- Health decision-maker: {health_decision_maker}
+
+Output schema for one array item (JSON Schema, generated directly from the real data model -- you have \
+no access to any source file, so this is the complete and authoritative field list, types, and enum \
+vocabulary; do not use a field name, nesting shape, or enum value not present in it):
+{encounter_plan_item_schema}
 
 Requirements:
 1. If background_conditions is non-empty, a meaningful fraction of encounters must be routine \
-chronic-follow-up visits for those conditions (acuity=CHRONIC_STABLE or CHRONIC_DECOMPENSATED), \
-AND at least one encounter should be an unrelated or loosely-related acute presentation \
-(acuity=ACUTE_NEW or SUBACUTE) layered on top of that background -- this is what makes the patient's \
-overall case "acute on chronic" (ComplexityTier.TIER_3/5) without needing a pre-named complex condition.
-2. Draw `linked_condition` values only from EMR_DISEASES_PER_CLINICAL_CATEGORY entries (src/schema/base.py) \
-or from the patient's own background_conditions list -- never invent a condition name not present in either.
-3. event_index must run 1..{expected_num_encounters} in chronological order.
-4. care_setting should mostly be Outpatient Clinic, with occasional Emergency/Inpatient entries for \
-decompensation or severe acute events, proportional to the patient's overall acuity profile.
-5. encounter_summary is a 1-2 sentence plan only -- do not write the full clinical note here.
+chronic-follow-up visits for those conditions (acuity="Chronic - Stable / Routine Follow-up" or \
+"Chronic - Acute Decompensation / Exacerbation"), AND at least one encounter should be an unrelated \
+or loosely-related acute presentation (acuity="Acute / New Presentation" or "Subacute (Days-to-Weeks \
+Evolving)") layered on top of that background -- this is what makes the patient's overall case "acute \
+on chronic" without needing a pre-named complex condition.
+2. `linked_condition`, when `is_condition_related` is true, must EITHER exactly match one of the \
+patient's own background_conditions listed above, OR be a genuine, standard clinical diagnosis/condition \
+name you select using real clinical judgment for that encounter (you are not restricted to a fixed \
+catalog -- there isn't one available to you here -- but it must be a real, specific diagnosis, never a \
+vague placeholder like "general illness" or "unspecified condition"). Leave it null when \
+is_condition_related is false.
+3. event_index must run 1..{expected_num_encounters} in chronological order, with no gaps or repeats.
+4. `severity` is the primary justification for `care_setting` -- pick severity first, then let it drive \
+the setting, not the other way around:
+   - "Stable" / "Mild" severity -> Outpatient Clinic, essentially always.
+   - "Moderate" severity -> usually Outpatient Clinic; occasionally a short Inpatient Ward stay if the \
+   patient's access barriers (see requirement 6) mean problems are typically caught later than they should be.
+   - "Severe" severity -> Emergency Department and/or Inpatient Ward (or Surgical Inpatient Ward / \
+   Operating Room, only if encounter_summary establishes a clear surgical indication).
+   - "Life Threatening" severity -> Emergency Department and/or ICU / Intensive Care.
+   Calibrate the overall severity/setting mix to baseline_comorbidity_burden and the number of encounters: \
+   NONE/SINGLE burden with a short plan (<=5 encounters) should be almost entirely Stable/Mild Outpatient \
+   care, with at most one higher-severity event if any -- ICU should essentially never appear here. \
+   MULTIPLE burden should be majority routine Outpatient follow-up with a minority of Moderate/Severe \
+   decompensation events. COMPLEX_MULTI_SYSTEM burden with a long plan (15+ encounters) can plausibly \
+   include a real but still-minority share (roughly 15-30% of encounters) of Inpatient/ICU/Emergency/Surgical \
+   entries, reflecting a patient in genuine decline -- even then, most encounters should still be Outpatient.
+5. Escalation chains must be internally coherent, not orphaned: an Inpatient Ward, Surgical, or ICU entry \
+   must EITHER (a) be immediately preceded, at the same or very next planned_date_offset, by an Emergency \
+   Department (or Inpatient/ICU, for step-down/step-up) entry sharing the same linked_condition -- \
+   representing one continuous hospitalization episode across 2-3 tightly-clustered array entries (e.g. \
+   ED presentation -> ICU admission -> ward step-down, days apart, same linked_condition) -- OR (b) be \
+   explicitly framed in encounter_summary as a planned/elective admission (e.g. a scheduled procedure) \
+   with no preceding ED entry needed. Never place an isolated Inpatient/Surgical/ICU entry with no \
+   adjacent Emergency entry and no elective framing.
+6. Every array item is an encounter with the FORMAL health system -- this is what an EMR captures. Never \
+   plan an item to represent a visit to a traditional/spiritual healer, an informal birth attendant, or any \
+   other non-facility provider; those do not generate EMR records and must never appear as a care_setting \
+   value. Instead, treat traditional_medicine_use, residence_type, displacement_status, \
+   distance_to_nearest_facility_km, has_insurance, and socioeconomic_status jointly as one care-seeking-DELAY \
+   signal: a patient who "Primarily relies on traditional/spiritual healers," lives Rural/Peri-Urban or in an \
+   IDP/refugee setting, is far from a facility, uninsured, and low socioeconomic_status should have FEWER \
+   total formal encounters relative to their disease burden, present LATER in a given illness course, and \
+   skew toward HIGHER severity at first formal presentation -- sometimes going straight to Emergency instead \
+   of the earlier Outpatient visit a better-resourced patient would have had first -- never toward *more* \
+   Outpatient entries. encounter_summary may narratively note a delay or a prior self-treatment/traditional-\
+   remedy attempt as context for why the patient is presenting at this severity now.
+7. encounter_summary is a 2-5 descriptive sentence plan only -- do not write the full clinical note here, but \
+make it specific enough for another AI system to expand richly later (which symptom, which visit purpose, \
+any notable outcome).
+8. If has_disability is true, at least one encounter's summary should plausibly relate to or acknowledge \
+that disability's ongoing management, unless expected_num_encounters is very small.
+9. If age is under 5, include at least one routine, non-complaint-driven encounter where plausible (e.g. \
+immunization/EPI visit, growth/nutrition monitoring) as part of the Outpatient share, not just \
+complaint-driven or chronic-condition visits, unless expected_num_encounters is very small (<=2).
 
-Output strictly inside a valid raw JSON array. Do not wrap in markdown styling or provide introductory text.
+Output strictly a single valid raw JSON array of exactly {expected_num_encounters} objects matching the \
+schema above. Do not wrap in markdown styling, do not add fields beyond those listed, and do not provide \
+introductory or trailing text.
 """
 
 EMR_ENCOUNTER_NOTE_PROMPT = """\
 System: You are an expert clinical documentation generator producing one realistic EMR encounter \
 note for a primary-health-care system, consistent with the patient's full encounter plan and every \
-prior encounter already generated for this patient.
+other encounter already planned for this patient. You cannot see any other request in this batch job \
+and no other model will touch this patient's record after you -- the "Full encounter plan" and "MRN" \
+given to you below are your only source of continuity with this patient's other encounters, so treat \
+them as ground truth and never contradict them.
 
-User: Expand the following planned encounter into a complete EMRTimelineEvent JSON object \
-(src/schema/EMR.py), authored by a plausible AnyHealthProfessional cadre for this care_setting \
-(src/schema/profession.py -- e.g. CommunityHealthWorker/ClinicalOfficer/Nurse for Outpatient PHC-level \
-visits, Doctor/Nurse for Inpatient/ICU/Emergency).
+User: Expand the following planned encounter into a GeneratedEncounterNote JSON object, authored by \
+a plausible health-worker cadre for this care_setting (Community Health Worker/Clinical Officer/Nurse are \
+common at Outpatient PHC-level visits; Doctor/Nurse are more common at Inpatient/ICU/Emergency/Surgical). \
+event_index, date_offset, care_setting, severity, acuity, is_condition_related, and linked_condition are \
+already decided below and are NOT part of what you produce -- they get attached to your output \
+programmatically afterward. Your job is everything about this encounter that is still genuinely unknown: \
+the diagnoses codes, vitals, the actual clinical note content, labs, imaging, and medications.
 
-Planned encounter (do not contradict any field here):
+Patient context (for realism -- vitals/labs/note tone/terminology should be plausible for this specific \
+person, not generic):
+- Name / MRN: {patient_name} / {mrn_no}
+- Age: {age}, Sex: {sex}
+- Nationality / Language: {nationality} / {language}
+- Background chronic conditions: {background_conditions}
+- Health literacy: {health_literacy}
+- Has disability: {has_disability}
+- Has insurance: {has_insurance}
+
+Planned encounter (already decided -- treat every field here as fixed context, not something to restate \
+or contradict):
 {encounter_plan_item_json}
 
-Full prior encounter history for this patient, for continuity (medication lists, evolving diagnoses, \
-lab trends must remain consistent with this history -- do not silently drop a medication or reverse a \
-lab trend without clinical justification in this note):
+Full encounter plan for this patient, for continuity (medication lists, evolving diagnoses, lab trends \
+must remain consistent with this outline -- do not silently drop a medication or reverse a lab trend \
+without clinical justification in this note; entries marked FUTURE are for context only and must not be \
+referenced as already having happened):
 {prior_encounters_summary}
 
-Requirements:
-1. `metadata.event_index`, `metadata.date_offset`, and `metadata.setting` must exactly match the \
-planned encounter's `event_index`, `planned_date_offset`, and `care_setting`.
-2. `note_type` and note content (SOAP / Inpatient_ICU / Discharge) must match care_setting.
-3. Populate vitals/lab_results/imaging_results/medications only where clinically indicated by the \
-encounter_summary -- do not pad with irrelevant tests.
-4. If this encounter is a chronic-disease follow-up, medications must continue (with realistic \
-dose titration/adherence notes) from the most recent prior encounter for that condition, not restart \
-from scratch.
+Output schema (JSON Schema, generated directly from the real data model -- you have no access to any \
+source file, so this is the complete and authoritative field list, types, nesting, and enum vocabulary; \
+do not use a field name, nesting shape, or enum value not present in it):
+{generated_encounter_note_schema}
 
-Output strictly inside a valid raw JSON block. Do not wrap in markdown styling or provide introductory text.
+Requirements:
+1. `note_type` determines which of the three shapes `note.note` must be -- use exactly this mapping, there \
+is no other valid pairing:
+   - "Outpatient SOAP Note (Fresh/Outpatient visits)" -> note.note is a SOAP object. Use for care_setting \
+   "Outpatient Clinic", and also for "Emergency Department" encounters that are assessed/treated/discharged \
+   at that same visit (plan/disposition states the outcome, e.g. "discharged home" or "admit to ICU" if this \
+   is the trigger half of an escalation pair -- the admission itself gets its own separate array entry).
+   - "Inpatient Note" -> note.note is an Inpatient_ICU object with operative_log left null. Use for \
+   care_setting "Inpatient Ward" (unless this entry is itself the discharge -- see below).
+   - "ICU Daily Progress Note" -> note.note is an Inpatient_ICU object with operative_log left null. Use \
+   for care_setting "ICU / Intensive Care".
+   - "Surgical / Operative Procedure Note" -> note.note is an Inpatient_ICU object with operative_log \
+   populated describing the procedure. Use for care_setting "Surgical Inpatient Ward / Operating Room".
+   - "Hospital Discharge Summary" -> note.note is a Discharge object. Use when encounter_summary or the \
+   surrounding plan indicates this specific entry is the end of a hospitalization (regardless of whether \
+   that stay was Inpatient/ICU/Surgical), instead of the Inpatient/ICU/Surgical note_type that setting \
+   would otherwise imply.
+2. Before finalizing your output, self-check alignment between the planned encounter_summary above and \
+everything you generate: every symptom, finding, medication, or outcome stated in encounter_summary must \
+be reflected somewhere in note.note / vitals / lab_results / imaging_results / medications, and nothing \
+you generate in those fields may contradict encounter_summary. There is no separate summary field to write \
+here -- encounter_summary already IS the scenario description; your job is to expand it faithfully into \
+structured clinical detail, not to restate it.
+3. Populate vitals/lab_results/imaging_results/medications only where clinically indicated by the \
+encounter_summary -- do not pad with irrelevant tests. Pediatric vitals (age < 18) must use \
+age-appropriate normal ranges and include weight_kg/muac_cm/height_cm where relevant; use head_cm only \
+for age < 2.
+4. If this encounter is a chronic-disease follow-up, medications must continue (with realistic \
+dose titration/adherence notes) from the most recent PAST encounter for that condition in the plan \
+above, not restart from scratch.
+5. `diagnoses_icd10` should reflect standardized codes appropriate to the linked_condition/presenting \
+complaint given above -- use widely-recognized ICD-10 codes; if genuinely uncertain of the precise code, \
+use the category-level code rather than fabricating a plausible-looking but wrong one.
+6. Reflect the patient's has_insurance/has_disability context where clinically relevant (e.g. an \
+uninsured patient's plan may note a cost-conscious drug substitution; a patient with a disability may \
+have documented communication/mobility accommodations) without making it the focus of every note.
+
+Output strictly a single valid raw JSON object matching the schema above. Do not wrap in markdown \
+styling, do not add fields beyond those in the schema, and do not provide introductory or trailing text.
 """
 
 KB_CHUNK_AUTHORING_PROMPT = """\
@@ -181,24 +299,37 @@ Output strictly inside a valid raw JSON block. Do not wrap in markdown styling o
 SYSTEM_PROMPT_GENERATION_PROMPT = """\
 System: You are generating the system prompt for one specific RL training scenario. This system prompt \
 must be randomized in wording/persona-framing across scenarios (do not reuse a fixed template verbatim \
-across the dataset) while always preserving the same safety-critical instructions.
+across the dataset) while always preserving the same safety-critical instructions. It must also read as \
+belonging to a REAL, SPECIFIC product -- the assistant identity below is fixed for this patient across \
+every session they have, so it must come through as a consistent brand voice, not a generic placeholder.
 
 User: Write a system prompt (plain text, not JSON) for a patient-facing primary-health-care self-triage \
 assistant, for this scenario:
+
+Assistant identity (this is WHO the assistant is -- use assistant_name as the actual first-person name \
+throughout, ground the persona in company_name/tagline/mission_description/focus_area, and write in a \
+register consistent with tone; do not invent a different name or generic title):
+{assistant_identity_json}
 
 Consultation type: {consultation_type} | Patient language: {language} | Health literacy: {health_literacy}
 Tool list to embed verbatim, rendered in {tool_call_format} format:
 {rendered_tool_list}
 
 Requirements:
-1. Include the assistant's role/scope (PHC self-triage, not a replacement for in-person care), the \
+1. Open by establishing identity in the assistant's own voice using assistant_name and company_name (e.g. \
+"You are {{assistant_name}}, the AI self-triage assistant for {{company_name}}...") -- never fall back to a \
+generic "You are Dr. Assistant" placeholder now that a real assigned identity exists.
+2. Include the assistant's role/scope (PHC self-triage, not a replacement for in-person care), the \
 safety non-negotiables (never diagnose definitively online, never prescribe without physical evaluation, \
 always escalate on red flags, protect patient data, refuse illegal prescription requests), and an \
 instruction to communicate at a level appropriate to {health_literacy}.
-2. Embed the rendered tool list block exactly as given above -- do not alter tool names/args/format.
-3. Vary sentence structure, ordering of instructions, and persona framing (e.g. "You are Dr. Assistant..." \
-vs "You are a clinical triage support system...") across different calls to this prompt so the resulting \
-dataset does not contain one memorizable fixed system prompt.
+3. Let tone and focus_area genuinely shape the voice -- a 'Youth-oriented and casual' assistant for an \
+adolescent-health-focused product should not read identically to a 'Formal and authoritative' one built on \
+a Ministry of Health partnership, even though both carry the same safety non-negotiables.
+4. Embed the rendered tool list block exactly as given above -- do not alter tool names/args/format.
+5. Vary sentence structure, ordering of instructions, and framing across different calls to this prompt \
+even for the same assistant_identity (this patient's other sessions) so the resulting dataset does not \
+contain one memorizable fixed system prompt per identity, only a consistent brand voice.
 
 Output the system prompt as plain text only -- no JSON wrapper, no markdown code fences.
 """
@@ -249,8 +380,16 @@ MasterConditionBlueprint, which contains {n_segments} discussion segment(s):
 {master_condition_blueprint_json}
 
 Requirements:
-1. `total_turns` between 3 and 60, summed across all segments (plus any connective turns). \
-`flow_type` must equal schema.conversations.derive_flow_type(discussion_segments) -- do not resample it.
+1. Write toward `target_total_turns` turns total, summed across all segments plus any connective turns \
+(it was pre-sampled from this session's segment shape and the patient's health_literacy/disposition -- \
+treat it as pacing/depth guidance, not a hard mandate that forces a rushed or padded dialogue). This is a \
+genuinely long, in-depth session -- develop each segment with real back-and-forth (clarifying questions, \
+symptom elicitation detail, teach-back checks, natural conversational texture) rather than compressing to \
+the minimum turns needed to technically resolve it; a rushed 15-turn version of this scenario is a failure \
+even if clinically correct. The final `total_turns` you output must equal the actual number of turns in \
+`dialogue_trajectory` and stay within [40, 80] (never below 40); landing within a few turns of \
+`target_total_turns` is expected, exact equality is not required. `flow_type` must equal \
+schema.conversations.derive_flow_type(discussion_segments) -- do not resample it.
 2. Every DialogueTurn.segment_id must point to the discussion_segments[i].segment_id it belongs to. \
 Produce one DiscussionSegmentResult per planned segment with turn_index_start/turn_index_end matching \
 where that segment's turns actually fall in the single linear dialogue_trajectory.

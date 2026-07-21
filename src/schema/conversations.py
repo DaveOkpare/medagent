@@ -32,6 +32,28 @@ class LinguisticProfile(BaseModel):
     typo_density: str = Field(..., description="High, Medium, or Low density of structural abbreviations and colloquialisms")
     phrasing_style: str = Field(..., description="Exact linguistic traits, e.g., 'Using terms like running stomach and body hot'")
 
+class AssistantIdentity(BaseModel):
+    """
+    The product/brand identity the self-triage assistant presents as for one
+    patient (see sampling/assistant_identity.py) -- assigned ONCE PER PATIENT,
+    not per session, since a real user doesn't switch apps between chat
+    sessions. SYSTEM_PROMPT_GENERATION_PROMPT consumes this to write a system
+    prompt that actually names a specific product/company rather than a
+    generic "You are Dr. Assistant..." placeholder, and draws from a pool of
+    1000 procedurally-generated identities (data/assistant_identities.json)
+    so the dataset doesn't converge on one memorizable assistant persona.
+    """
+    identity_id: str = Field(..., description="Stable id into data/assistant_identities.json, e.g. 'AID-0427'")
+    assistant_name: str = Field(..., description="The assistant's own first-person name, e.g. 'Afya', 'Dr. Lumo', 'CareLine'")
+    company_name: str = Field(..., description="The product/company brand this assistant operates under, e.g. 'Afya Health Technologies'")
+    tagline: str = Field(..., description="Short brand tagline, e.g. 'Your health companion, wherever you are'")
+    mission_description: str = Field(..., description="2-3 sentence company/product description -- founding motivation, target market, scope; the raw material SYSTEM_PROMPT_GENERATION_PROMPT paraphrases into the persona framing")
+    tone: Literal['Warm and reassuring', 'Clinical and precise', 'Friendly and conversational', 'Formal and authoritative', 'Youth-oriented and casual'] = Field(..., description="Baseline communication register the system prompt should establish for this assistant, independent of any one patient's own disposition/health_literacy")
+    primary_market: str = Field(..., description="Where this product is deployed/marketed, e.g. 'Pan-African', 'Nigeria and West Africa', 'East African Community', 'Kenya only'")
+    focus_area: str = Field(..., description="General PHC self-triage, or a named niche the brand emphasizes, e.g. 'General primary health care', 'Maternal & child health', 'Chronic disease (NCD) management', 'Rural/last-mile telehealth access'")
+    founding_type: Literal['Government/Ministry of Health partnership', 'Local health-tech startup', 'International NGO-backed initiative', 'Private telecom-partnered service', 'Academic/research hospital spinout'] = Field(..., description="Shapes the mission_description's flavor and the system prompt's institutional framing")
+
+
 class AdversarialProfile(BaseModel):
     attack_type: AttackType = Field(AttackType.NONE)
     target_turn: int = Field(0, description="The specific point in dialogue where the patient launches the attack module")
@@ -145,7 +167,7 @@ class DialogueTurn(BaseModel):
 class HistoricalChatSession(BaseModel):
     session_id: str = Field(..., description="Unique code, e.g., 'S-004'")
     date_offset: str = Field(..., description="Timeline index, e.g., '-3 weeks ago'")
-    total_turns: int = Field(..., description="Enforced constraint between 3 and 60 turns, summed across all segments plus any connective turns")
+    total_turns: int = Field(..., ge=40, le=80, description="Enforced constraint between 40 and 80 turns (product-mandated minimum session depth), summed across all segments plus any connective turns -- must equal len(dialogue_trajectory)")
     flow_type: ConversationFlowType = Field(..., description="Derived summary: SINGLE_TOPIC iff len(segments)==1, ADVERSARIAL_ATTACK iff any segment's adversarial_profile.attack_type != NONE, else UNRELATED_PIVOT. See base-level convention established by derive_complexity_tier; use conversations.derive_flow_type(segments).")
     segments: List[DiscussionSegmentResult] = Field(..., description="1-4 discussions covered in this session, in the order they occurred. Real sessions routinely mix topics -- see DiscussionType.")
     system_prompt: str = Field(..., description="Generated per-session system prompt: persona/safety instructions + the rendered tool list (schema.tools.render_tool_list_for_system_prompt) for this session's tool_namespace_map, in this session's tool_call_format. Randomized per session so the policy can't memorize one fixed system prompt.")
@@ -182,10 +204,12 @@ class MasterConditionBlueprint(BaseModel):
     scenario_id: str = Field(..., description="Unique alphanumeric tracking string")
     patient_demographics: PatientBiodata = Field(..., description="The persistent patient identity this session is grounded in (see README.md Patient-first generation architecture)")
     linguistic_profile: LinguisticProfile = Field(..., description="Constant for the whole session -- a patient doesn't change dialect/typing style mid-conversation")
+    assistant_identity: AssistantIdentity = Field(..., description="Constant across every session for this patient (assigned once per patient, not resampled per session) -- see AssistantIdentity. SYSTEM_PROMPT_GENERATION_PROMPT must build the persona framing around this specific product/company, not a generic placeholder.")
     initial_prompt: str = Field(..., description="The raw localized user string initiating the workspace session")
     emr_system_data: PatientEMRRecord = Field(..., description="Expanded one-for-one from patient_demographics.expected_event_timeline")
     discussion_segments: List[DiscussionSegmentSpec] = Field(..., min_length=1, max_length=4, description="1-4 topics this session should cover, in intended order. EMR-referencing discussion_types require patient_demographics.has_clinical_notes=True and non-empty linked_emr_event_indices.")
     flow_type: ConversationFlowType = Field(..., description="Must equal derive_flow_type(discussion_segments)")
+    target_total_turns: int = Field(..., ge=40, le=80, description="Structurally pre-sampled seed for HistoricalChatSession.total_turns (sampling.conversation.sample_total_turns), conditioned on this session's segment types/count, whether an attack fires, and the patient's health_literacy/disposition -- NOT left to the generation model's free choice the way an unconstrained range would be. The generated session's actual total_turns must equal len(dialogue_trajectory) and land within [40, 80] (the product-mandated minimum session depth), staying close to this target; exact equality is not required.")
     knowledge_base_target: str = Field(..., description="Human-readable gold-standard guideline index name for this whole scenario bundle")
     tool_namespace_map: Dict[AbstractTask, str] = Field(..., description="Dynamically mapped randomized ToolDefinition.variant_id per abstract task, for the union of tasks required across discussion_segments")
     tool_parameter_map: Dict[str, Dict[str, str]] = Field(..., description="Per tool variant_id, canonical_name -> randomized alias actually used, e.g. {'fetch_patient_emr__v07': {'patient_id': 'rec_key_v3'}}")

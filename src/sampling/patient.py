@@ -425,8 +425,13 @@ def sample_expected_num_encounters(burden: ComorbidityBurden, age: float, rng: r
     elif age >= 65:
         lo, hi = min(lo + 3, 25), min(hi + 3, 25)
 
-    # triangular skew toward the middle-upper part of the band rather than uniform
-    return int(round(rng.triangular(lo, hi, (lo + hi) / 2 + (hi - lo) * 0.15)))
+    # triangular skew toward the middle-upper part of the band rather than uniform.
+    # Floor of 1 (not lo, which can be 0 for NONE burden): is_new_patient already
+    # owns the 0-encounter case above, so a non-new patient reaching this branch
+    # must have at least one prior encounter, or has_clinical_notes=True /
+    # expected_num_encounters=0 would contradict each other (PatientBiodata's
+    # documented invariant: "0 exactly when has_clinical_notes is False").
+    return max(1, int(round(rng.triangular(lo, hi, (lo + hi) / 2 + (hi - lo) * 0.15))))
 
 
 def sample_language(rng: random.Random) -> str:
@@ -644,8 +649,15 @@ def sample_consultation_type(rng: random.Random, age: float, current_friend_neig
     first 225 patients since it was never deliberately reached for during
     persona authoring, not because it's implausible.
     """
-    if age < 12:
-        base = {ConsultationType.SELF: 0.05, ConsultationType.PROXY_MOTHER_CHILD: 0.90,
+    if age < 6:
+        # An infant/toddler/pre-schooler cannot plausibly be "querying for self" under any
+        # framing -- caught via a 6-week-old sampled as SELF under the old flat age<12 band,
+        # which gave every child under 12 the same 5% SELF chance regardless of whether they
+        # were 6 weeks or 11 years old.
+        base = {ConsultationType.SELF: 0.0, ConsultationType.PROXY_MOTHER_CHILD: 0.92,
+                ConsultationType.PROXY_ADULT_PARENT: 0.0, ConsultationType.PROXY_FRIEND_NEIGHBOR: 0.08}
+    elif age < 12:
+        base = {ConsultationType.SELF: 0.03, ConsultationType.PROXY_MOTHER_CHILD: 0.92,
                 ConsultationType.PROXY_ADULT_PARENT: 0.0, ConsultationType.PROXY_FRIEND_NEIGHBOR: 0.05}
     elif age < 18:
         base = {ConsultationType.SELF: 0.55, ConsultationType.PROXY_MOTHER_CHILD: 0.35,

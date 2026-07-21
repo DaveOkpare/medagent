@@ -216,3 +216,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Batch job run artifacts (src/jobs/*/runs/<timestamp>/{input,output,errors}.jsonl,
+# batch_state.json) -- regenerable from data/patients.json + these scripts, and can
+# get large; remove this line if you'd rather keep them for audit/reproducibility.
+src/jobs/*/runs/
