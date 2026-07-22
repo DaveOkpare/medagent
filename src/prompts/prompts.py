@@ -249,8 +249,8 @@ already decided below and are NOT part of what you produce -- they get attached 
 programmatically afterward. Your job is everything about this encounter that is still genuinely unknown: \
 the diagnoses (name + ICD-10 code), vitals, the actual clinical note content, labs, imaging, and medications.
 
-Patient context (for realism -- vitals/labs/note tone/terminology should be plausible for this specific \
-person and encounter, not generic):
+Patient context (for realism -- vitals/labs/note tone/terminology should be plausible and intelligently extrapolated for this specific \
+person and encounter details, not generic):
 - Name / MRN: {patient_name} / {mrn_no}
 - Age: {age}, Sex: {sex}
 - Nationality / Language: {nationality} / {language}
@@ -274,7 +274,7 @@ source file, so this is the complete and authoritative field list, types, nestin
 do not use a field name, nesting shape, or enum value not present in it):
 {generated_encounter_note_schema}
 
-Worked example (a DIFFERENT patient/scenario, shown only to calibrate the level of clinical \
+Here is a worked example (a DIFFERENT patient/scenario, shown only to calibrate the level of clinical \
 comprehensiveness expected -- do not reuse any content from it, this encounter has its own patient/plan above):
 {worked_example}
 
@@ -305,7 +305,7 @@ entry; `medication_highlights` -> each becomes a `medications` entry (you choose
 route/frequency; key_highlights only fixes the class/choice); `note_highlights` -> woven into \
 `note.note`'s narrative. Nothing you generate may CONTRADICT a category's listed entries, and an empty \
 list means nothing DECISIVE/ABNORMAL was specified there -- it is never an instruction to leave that \
-category thin or empty (see requirement 3).
+category thin or empty (see requirement 3). 
 3. You are expected to use your own clinical knowledge to EXTRAPOLATE the full realistic picture beyond \
 key_highlights, the same way an experienced clinician's documentation naturally fills in more than the \
 headline diagnosis. A note containing only what key_highlights lists, with everything else left minimal \
