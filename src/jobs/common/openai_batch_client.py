@@ -14,25 +14,33 @@ Batch API lifecycle used here:
   5. files.content(error_file_id)   -- download the JSONL of per-request errors, if any
 """
 
+import os
 import time
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+from dotenv import load_dotenv
 from openai import OpenAI
 
 from .config import BatchJobConfig
 
 TERMINAL_STATUSES = {"completed", "failed", "expired", "cancelled"}
 
+# Repo-root .env, regardless of the CWD a script is invoked from --
+# src/jobs/common/openai_batch_client.py -> parents[3] == repo root.
+_REPO_ROOT_ENV = Path(__file__).resolve().parents[3] / ".env"
+
 
 def get_client(config: BatchJobConfig) -> OpenAI:
-    import os
+    # Idempotent and safe to call repeatedly; override=False (the default) means
+    # a real environment variable already set takes precedence over .env's value.
+    load_dotenv(_REPO_ROOT_ENV)
 
     api_key = os.environ.get(config.api_key_env)
     if not api_key:
         raise RuntimeError(
-            f"Set the {config.api_key_env} environment variable before submitting a batch job "
-            f"(or point BatchJobConfig.api_key_env at whichever variable holds your provider's key)."
+            f"Set {config.api_key_env} in your environment or in {_REPO_ROOT_ENV} before submitting a "
+            f"batch job (or point BatchJobConfig.api_key_env at whichever variable holds your provider's key)."
         )
     kwargs: Dict[str, Any] = {"api_key": api_key}
     if config.base_url:
@@ -43,13 +51,21 @@ def get_client(config: BatchJobConfig) -> OpenAI:
 def build_chat_request(custom_id: str, system_prompt: str, user_prompt: str, config: BatchJobConfig) -> Dict[str, Any]:
     body: Dict[str, Any] = {
         "model": config.model,
-        "temperature": config.temperature,
-        "max_tokens": config.max_output_tokens,
+        # Reasoning-class models (o-series, gpt-5.x) reject the legacy `max_tokens` param --
+        # `max_completion_tokens` is the current Chat Completions name for both reasoning and
+        # non-reasoning models, so use it unconditionally rather than branching on model name.
+        "max_completion_tokens": config.max_output_tokens,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
     }
+    # Reasoning-class models only accept the default temperature (1) -- the API rejects any
+    # other explicit value outright, so omit the param entirely rather than sending a value
+    # the model can't honor. config.reasoning_effort being set is the same "this is a
+    # reasoning-class model" signal already used to attach reasoning_effort below.
+    if not config.reasoning_effort:
+        body["temperature"] = config.temperature
     if config.response_format:
         body["response_format"] = config.response_format
     if config.reasoning_effort:

@@ -65,9 +65,9 @@ to override any field; defaults shown:
 ```python
 class BatchJobConfig(BaseModel):
     model: str = "gpt-5.5"
-    base_url: Optional[str] = None       # point at Azure OpenAI / OpenRouter / a self-hosted
-                                          # OpenAI-compatible gateway instead of api.openai.com
-    api_key_env: str = "OPENAI_API_KEY"  # which env var holds the key for that endpoint
+    base_url: Optional[str] = None  # point at Azure OpenAI / OpenRouter / a self-hosted
+                                     # OpenAI-compatible gateway instead of api.openai.com
+    api_key_env: str = "API_KEY"    # which env var holds the key for that endpoint
     temperature: float = 0.9
     max_output_tokens: int = 4000
     completion_window: Literal["24h"] = "24h"
@@ -75,7 +75,10 @@ class BatchJobConfig(BaseModel):
                                                                  # provider doesn't support JSON mode
 ```
 
-Set `OPENAI_API_KEY` (or whatever `api_key_env` points at) before running `submit`/`collect`.
+Set `API_KEY` (or whatever `api_key_env` points at) before running `submit`/`collect`. A repo-root
+`.env` file works too -- `jobs.common.openai_batch_client.get_client()` loads it automatically via
+`python-dotenv` (a real environment variable, if already set, takes precedence over `.env`'s value).
+See `.env.example` for the expected variable name.
 
 `base_url` is how this reaches "other platforms": the OpenAI Python SDK is a
 plain HTTP client, so any endpoint that implements `/v1/files`, `/v1/batches`,

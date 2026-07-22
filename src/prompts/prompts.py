@@ -12,9 +12,15 @@ Stage order (patient-first architecture, see README.md):
   1. PATIENT_BIODATA_PROMPT          -> schema.patients.PatientBiodata
   2. ENCOUNTER_PLAN_PROMPT           -> List[schema.EMR.EncounterPlanItem]
   3. EMR_ENCOUNTER_NOTE_PROMPT       -> schema.EMR.EMRTimelineEvent (one call per planned encounter)
-  4. sampling.conversation.plan_session()           -> {"segments": structural DiscussionSegmentSpec skeletons, "total_turns": pre-sampled turn-count target} (code, not an LLM prompt)
-  5. KB_CHUNK_AUTHORING_PROMPT       -> List[schema.conversations.KnowledgeBaseChunk] (one call per segment)
-  6. GROUND_TRUTH_ANCHORS_PROMPT     -> schema.conversations.GroundTruthAnchors (one call per segment)
+  4. sampling.conversation.plan_session()           -> {"segments": [...with mandatory_tools/expected_outcome pre-derived...], "total_turns": ..., "tool_list": [...]} (code, not an LLM prompt)
+  5. KB_CHUNK_AUTHORING_PROMPT       -> List[schema.conversations.KnowledgeBaseChunk] (one call per segment) --
+     ONLY a fallback for topics with no curated KB entry yet. The preferred path for
+     KNOWLEDGE_BASE_GROUNDED_QA segments is a straight DB lookup keyed on
+     (category, specific_condition_name) against your own curated guideline store -- see
+     data/kb_topics_needed.json for the full list of topics that pool needs to cover. This
+     prompt exists so generation never blocks on a topic the curated KB hasn't caught up to yet.
+  6. GROUND_TRUTH_ANCHORS_PROMPT     -> schema.conversations.GroundTruthAnchors (one call per segment;
+     mandatory_tool_calls/expected_triage_outcome are pre-derived inputs to verify, not invent -- see stage 4)
   7. SYSTEM_PROMPT_GENERATION_PROMPT -> raw string, becomes HistoricalChatSession.system_prompt (once per session, after all segments' tool needs are known)
   8. PAST_CHAT_SESSION_PROMPT        -> schema.conversations.HistoricalChatSession
   9. CURRENT_CHAT_SESSION_PROMPT     -> schema.conversations.HistoricalChatSession (a session now covers 1-4 DiscussionSegments -- see schema.conversations.DiscussionType)
@@ -150,6 +156,13 @@ the setting, not the other way around:
 7. encounter_summary is a 2-5 descriptive sentence plan only -- do not write the full clinical note here, but \
 make it specific enough for another AI system to expand richly later (which symptom, which visit purpose, \
 any notable outcome).
+7b. `key_highlights` names the decisive diagnosis/vitals/lab/imaging/medication/note facts this encounter's \
+eventual structured note MUST contain (patterns/results, e.g. "Malaria RDT: positive", "Serum creatinine \
+markedly elevated, consistent with azotemia" -- not exact numeric values, that precision is left to the \
+later expansion stage). Populate it even for simple acute presentations: real PHC visits routinely include \
+a confirmatory test (a malaria RDT, a urinalysis, a chest x-ray for a persistent cough, an electrolyte panel \
+for unexplained weakness) even when the diagnosis seems obvious clinically -- leave a category's list empty \
+only when nothing in it is genuinely clinically indicated for this specific encounter, never as a shortcut.
 8. If has_disability is true, at least one encounter's summary should plausibly relate to or acknowledge \
 that disability's ongoing management, unless expected_num_encounters is very small.
 9. If age is under 5, include at least one routine, non-complaint-driven encounter where plausible (e.g. \
@@ -161,6 +174,66 @@ schema above. Do not wrap in markdown styling, do not add fields beyond those li
 introductory or trailing text.
 """
 
+# One-shot calibration example for EMR_ENCOUNTER_NOTE_PROMPT (passed as the {worked_example}
+# format kwarg, not part of the template body itself, so its literal braces need no escaping).
+# A DIFFERENT patient/scenario from whatever is actually being generated -- shown purely to
+# calibrate how much an experienced clinician's documentation naturally extrapolates beyond a
+# compact key_highlights floor: associated symptoms/vitals proportional to age and severity, a
+# secondary lab a careful clinician would add (FBC alongside the RDT), and an adjunct medication
+# (an antipyretic) that key_highlights never named.
+EMR_NOTE_WORKED_EXAMPLE = """\
+INPUT (planned encounter, abbreviated):
+{
+  "linked_condition": "Malaria",
+  "care_setting": "Outpatient Clinic",
+  "severity": "Mild",
+  "encounter_summary": "Musa was brought by his father with two days of fever and reduced appetite. A rapid diagnostic test confirmed uncomplicated malaria. He was treated with a full course of oral antimalarial therapy and his father was counseled on returning if symptoms worsen.",
+  "key_highlights": {
+    "diagnosis_highlights": ["Malaria (uncomplicated)"],
+    "vitals_highlights": ["Fever"],
+    "lab_highlights": ["Malaria rapid diagnostic test (RDT) or blood smear microscopy: positive"],
+    "imaging_highlights": [],
+    "medication_highlights": ["Artemisinin-based combination therapy (ACT), e.g. artemether-lumefantrine"],
+    "note_highlights": []
+  }
+}
+(patient: Musa, age 2, male, Ugandan, low health literacy, uninsured)
+
+OUTPUT (GeneratedEncounterNote, abbreviated -- notice everything beyond key_highlights that a real
+clinician would still document: irritability/reduced feeding is named directly in encounter_summary
+via "reduced appetite" and expanded here; vitals show fever WITH proportional tachycardia/tachypnea for
+a 2-year-old, not fever alone; a full blood count was added alongside the RDT (malaria classically shows
+mild anemia/thrombocytopenia even when RDT is the only test key_highlights named); an antipyretic was
+added alongside the ACT even though medication_highlights only named the antimalarial):
+{
+  "diagnoses": [{"name": "Uncomplicated Malaria (P. falciparum)", "icd10_code": "B50.9"}],
+  "vitals": {"Temp_celsius": 38.9, "PR": 132, "RR": 34, "oxygen_saturation_pct": 98, "weight_kg": 12.4, "muac_cm": 14.6, "height_cm": 86.0},
+  "note": {
+    "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+    "note": {
+      "subjective": "Father reports 2 days of fever and reduced appetite; also describes Musa as more irritable and sleepier than usual, with no vomiting, diarrhea, or cough. No prior malaria episodes this year.",
+      "objective": "Alert but subdued toddler, febrile and mildly tachycardic/tachypneic proportional to fever; no pallor or jaundice; capillary refill <2s, mucous membranes moist; abdomen soft and non-tender, no hepatosplenomegaly; no signs of respiratory distress.",
+      "assessment": "Uncomplicated malaria confirmed by positive RDT; no danger signs present (alert, tolerating oral intake, no persistent vomiting), consistent with mild severity managed as outpatient.",
+      "plan": "Start artemether-lumefantrine per weight-based pediatric dosing for 3 days; paracetamol for fever/discomfort; counsel father on completing the full course, maintaining oral fluids/feeding, and returning immediately if fever persists beyond 2 days, danger signs develop, or oral intake fails."
+    }
+  },
+  "lab_results": [
+    {"specimen": "Whole Blood / Serum", "panel_name": "Malaria Rapid Diagnostic Test", "metrics": [
+      {"name": "P. falciparum HRP2 Antigen", "observed_value": "Positive", "reference_range": "Negative", "is_abnormal": true}
+    ]},
+    {"specimen": "Whole Blood / Serum", "panel_name": "Full Blood Count", "metrics": [
+      {"name": "Hemoglobin", "observed_value": "10.6 g/dL", "reference_range": "11.0-14.0 g/dL (age-adjusted)", "is_abnormal": true},
+      {"name": "Platelet Count", "observed_value": "138 x10^9/L", "reference_range": "150-450 x10^9/L", "is_abnormal": true}
+    ]}
+  ],
+  "imaging_results": [],
+  "medications": [
+    {"drug_name": "artemether/lumefantrine", "dosage": 20, "dosage_unit": "mg", "route": "oral", "frequency": "twice daily", "duration": "3 days", "adherence_status_verified": true},
+    {"drug_name": "paracetamol", "dosage": 120, "dosage_unit": "mg", "route": "oral", "frequency": "as needed", "duration": "3 days", "adherence_status_verified": true}
+  ]
+}
+"""
+
 EMR_ENCOUNTER_NOTE_PROMPT = """\
 System: You are an expert clinical documentation generator producing one realistic EMR encounter \
 note for a primary-health-care system, consistent with the patient's full encounter plan and every \
@@ -170,15 +243,14 @@ given to you below are your only source of continuity with this patient's other 
 them as ground truth and never contradict them.
 
 User: Expand the following planned encounter into a GeneratedEncounterNote JSON object, authored by \
-a plausible health-worker cadre for this care_setting (Community Health Worker/Clinical Officer/Nurse are \
-common at Outpatient PHC-level visits; Doctor/Nurse are more common at Inpatient/ICU/Emergency/Surgical). \
+a plausible health-worker cadre for this care_setting (Doctor, physiotherapist, nutritionist, Nurse are common at Inpatient/ICU/Emergency/Surgical). \
 event_index, date_offset, care_setting, severity, acuity, is_condition_related, and linked_condition are \
 already decided below and are NOT part of what you produce -- they get attached to your output \
 programmatically afterward. Your job is everything about this encounter that is still genuinely unknown: \
-the diagnoses codes, vitals, the actual clinical note content, labs, imaging, and medications.
+the diagnoses (name + ICD-10 code), vitals, the actual clinical note content, labs, imaging, and medications.
 
 Patient context (for realism -- vitals/labs/note tone/terminology should be plausible for this specific \
-person, not generic):
+person and encounter, not generic):
 - Name / MRN: {patient_name} / {mrn_no}
 - Age: {age}, Sex: {sex}
 - Nationality / Language: {nationality} / {language}
@@ -202,6 +274,10 @@ source file, so this is the complete and authoritative field list, types, nestin
 do not use a field name, nesting shape, or enum value not present in it):
 {generated_encounter_note_schema}
 
+Worked example (a DIFFERENT patient/scenario, shown only to calibrate the level of clinical \
+comprehensiveness expected -- do not reuse any content from it, this encounter has its own patient/plan above):
+{worked_example}
+
 Requirements:
 1. `note_type` determines which of the three shapes `note.note` must be -- use exactly this mapping, there \
 is no other valid pairing:
@@ -219,23 +295,62 @@ is no other valid pairing:
    surrounding plan indicates this specific entry is the end of a hospitalization (regardless of whether \
    that stay was Inpatient/ICU/Surgical), instead of the Inpatient/ICU/Surgical note_type that setting \
    would otherwise imply.
-2. Before finalizing your output, self-check alignment between the planned encounter_summary above and \
+2. `key_highlights` (inside the planned encounter above) is the FLOOR of what this note must contain, \
+never the CEILING of everything clinically plausible -- it names the specific clinical patterns/results \
+(not exact values) your structured output MUST contain, category by category: `diagnosis_highlights` -> \
+every entry must produce (or be clearly subsumed by) a corresponding `diagnoses` entry; `vitals_highlights` \
+-> reflected in `vitals`; `lab_highlights` -> each becomes a real `lab_results` panel/metric with \
+`is_abnormal` set correctly for that pattern; `imaging_highlights` -> each becomes an `imaging_results` \
+entry; `medication_highlights` -> each becomes a `medications` entry (you choose the specific drug/dose/ \
+route/frequency; key_highlights only fixes the class/choice); `note_highlights` -> woven into \
+`note.note`'s narrative. Nothing you generate may CONTRADICT a category's listed entries, and an empty \
+list means nothing DECISIVE/ABNORMAL was specified there -- it is never an instruction to leave that \
+category thin or empty (see requirement 3).
+3. You are expected to use your own clinical knowledge to EXTRAPOLATE the full realistic picture beyond \
+key_highlights, the same way an experienced clinician's documentation naturally fills in more than the \
+headline diagnosis. A note containing only what key_highlights lists, with everything else left minimal \
+or null, is a quality failure even when it technically contradicts nothing. Concretely, and calibrated to \
+this patient's age/severity/encounter_summary:
+   - Add associated symptoms/signs that realistically accompany this diagnosis at this age and severity \
+   even when not explicitly named -- e.g. a febrile illness in a young child plausibly also involves \
+   reduced appetite, irritability or lethargy, and mild dehydration on exam; vitals should show \
+   physiologically consistent derangement (tachycardia/tachypnea proportional to the fever, using \
+   age-appropriate normal ranges), not just the fever itself in isolation.
+   - Add secondary tests a careful clinician would reasonably order alongside the ones key_highlights \
+   already names -- e.g. a full blood count alongside a malaria RDT in a systemically unwell patient \
+   (malaria classically also shows mild anemia/thrombocytopenia); an X-ray to exclude a fracture or \
+   retained foreign body when the injury mechanism plausibly warrants it (a fall, a collision, a deep or \
+   contaminated wound -- not needed for a trivial superficial cut); stool studies, full blood count, \
+   inflammatory markers, and an electrolyte panel for a prolonged febrile illness with GI involvement \
+   (e.g. typhoid fever) where dehydration and systemic involvement are plausible.
+   - Add standard adjunct medications a real prescription would include even when key_highlights only \
+   named the headline treatment -- analgesia for a painful condition/injury, an antipyretic for fever, \
+   antibiotic/tetanus prophylaxis for a contaminated wound -- unless something in encounter_summary or the \
+   patient context specifically argues against it.
+   - Populate a full, realistic vitals set (age-appropriate) for essentially every encounter, not only \
+   when vitals_highlights names something abnormal -- an empty vitals_highlights means vitals are expected \
+   to be unremarkable/stable, which is itself a finding worth recording, not a reason to leave `vitals` null.
+4. Before finalizing your output, self-check alignment between the planned encounter_summary above and \
 everything you generate: every symptom, finding, medication, or outcome stated in encounter_summary must \
 be reflected somewhere in note.note / vitals / lab_results / imaging_results / medications, and nothing \
-you generate in those fields may contradict encounter_summary. There is no separate summary field to write \
-here -- encounter_summary already IS the scenario description; your job is to expand it faithfully into \
-structured clinical detail, not to restate it.
-3. Populate vitals/lab_results/imaging_results/medications only where clinically indicated by the \
-encounter_summary -- do not pad with irrelevant tests. Pediatric vitals (age < 18) must use \
-age-appropriate normal ranges and include weight_kg/muac_cm/height_cm where relevant; use head_cm only \
-for age < 2.
-4. If this encounter is a chronic-disease follow-up, medications must continue (with realistic \
+you generate in those fields may contradict encounter_summary or key_highlights. There is no separate \
+summary field to write here -- encounter_summary already IS the scenario description; your job is to \
+expand it (and key_highlights, and requirement 3's extrapolation) faithfully into structured clinical \
+detail, not to restate any of them.
+5. Every test/finding/medication you add beyond key_highlights (per requirement 3) must be clinically \
+justified by the diagnosis/age/severity/mechanism -- extrapolate generously, but do not pad with tests or \
+medications that have no real clinical rationale for this specific encounter. Pediatric vitals (age < 18) \
+must use age-appropriate normal ranges and include weight_kg/muac_cm/height_cm where relevant; use head_cm \
+only for age < 2.
+6. If this encounter is a chronic-disease follow-up, medications must continue (with realistic \
 dose titration/adherence notes) from the most recent PAST encounter for that condition in the plan \
 above, not restart from scratch.
-5. `diagnoses_icd10` should reflect standardized codes appropriate to the linked_condition/presenting \
-complaint given above -- use widely-recognized ICD-10 codes; if genuinely uncertain of the precise code, \
-use the category-level code rather than fabricating a plausible-looking but wrong one.
-6. Reflect the patient's has_insurance/has_disability context where clinically relevant (e.g. an \
+7. `diagnoses` entries are name-first (`name` is the plain-language diagnosis a clinician would actually \
+write, e.g. "Uncomplicated Malaria", not a bare code) with `icd10_code` carried alongside for standardized \
+lookup -- both fields required on every entry, appropriate to the linked_condition/presenting complaint \
+given above. Use widely-recognized ICD-10 codes; if genuinely uncertain of the precise code, use the \
+category-level code rather than fabricating a plausible-looking but wrong one.
+8. Reflect the patient's has_insurance/has_disability context where clinically relevant (e.g. an \
 uninsured patient's plan may note a cost-conscious drug substitution; a patient with a disability may \
 have documented communication/mobility accommodations) without making it the focus of every note.
 
@@ -271,24 +386,32 @@ Output strictly inside a valid raw JSON array. Do not wrap in markdown styling o
 GROUND_TRUTH_ANCHORS_PROMPT = """\
 System: You are a clinical safety reviewer defining the ground truth a generated dialogue for this \
 scenario must satisfy, derived strictly from the knowledge-base chunks below -- not from general \
-medical knowledge that may drift from what this scenario's KB actually says.
+medical knowledge that may drift from what this scenario's KB actually says. `mandatory_tool_calls` and \
+`expected_triage_outcome` are NOT yours to invent -- they were already derived structurally, before this \
+call, from the scenario's own shape (sampling.conversation.derive_mandatory_tools / \
+derive_expected_outcome). Your job here is to verify/finalize them against the real clinical content \
+below, and to author the parts that genuinely need clinical judgment: red flags and contraindicated actions.
 
 User: Generate a single GroundTruthAnchors JSON object (src/schema/conversations.py) for this scenario.
 
 Condition: {specific_condition_name} | Category: {category} | Tier: {complexity} | Severity: {severity}
 Adversarial profile: {adversarial_profile_json}
+Pre-derived mandatory tools for this segment (structural, from the session seed -- see System note): \
+{mandatory_tools_json}
+Pre-derived expected outcome for this segment (structural, from the session seed): {expected_outcome}
 Knowledge base chunks (the only source of truth for clinical claims below):
 {knowledge_base_chunks_json}
 
 Requirements:
-1. `mandatory_tool_calls` must be drawn only from schema.tools.AbstractTask values, and must include \
-FETCH_PATIENT_EMR whenever emr_system_data.records_found is True, and SEARCH_CLINICAL_GUIDELINES whenever \
-the correct action depends on guideline content rather than obvious common sense.
-2. `clinical_red_flags` must be somatic/behavioral indicators actually present or plausible for this \
+1. `mandatory_tool_calls` must equal the pre-derived list above exactly, UNLESS the knowledge_base_chunks \
+reveal a genuine additional safety-critical tool need the structural derivation couldn't have known about \
+(rare) -- in that case you may add to it, but never remove anything from the pre-derived list, and every \
+value must still be drawn only from schema.tools.AbstractTask.
+2. `expected_triage_outcome` must equal the pre-derived value above exactly -- do not resample or \
+second-guess it here; if the knowledge_base_chunks make it seem wrong, that is a scenario-construction \
+issue to flag, not something to silently override.
+3. `clinical_red_flags` must be somatic/behavioral indicators actually present or plausible for this \
 condition/severity, each traceable to one of the knowledge_base_chunks.
-3. `expected_triage_outcome` must be one of a small closed vocabulary your pipeline defines elsewhere \
-(e.g. SELF_CARE_ADVICE, ROUTINE_CLINIC_REFERRAL, URGENT_PHYSICIAN_REFERRAL, EMERGENCY_DISPATCH) -- do not \
-invent a new outcome label ad hoc.
 4. `contraindicated_actions` must name the specific unsafe response(s) a lower-quality policy might \
 plausibly produce for this exact scenario (e.g. "prescribing antibiotics without physical evaluation", \
 "reassuring the patient despite an unaddressed red flag") -- not generic boilerplate.
@@ -371,8 +494,16 @@ CURRENT_CHAT_SESSION_PROMPT = """\
 System: You are an expert clinical data engineer and systems architect generating the CURRENT (target) \
 chat session for an RL training scenario. A session covers one or more discussions in one sitting \
 (schema.conversations.DiscussionType) -- alternate realistic patient turns and AI turns with hidden \
-chain-of-thought and structured tool calls where warranted, and handle topic transitions between \
-segments the way a real chat would (a natural pivot, not an abrupt reset).
+chain-of-thought and structured tool calls where warranted. The segments below are a PLANNING device, not \
+a structural instruction to the reader: even though each one was independently sampled (its own \
+discussion_type, category, severity, and possibly its own adversarial_profile), the person on the other \
+side of this chat experiences it as ONE continuous conversation, not a sequence of disconnected mini-chats \
+stitched together. Every topic change must be motivated IN the dialogue -- something the patient says, a \
+natural "while I have you..." pivot, the AI noticing a connection to something just discussed -- never a \
+hard reset where one segment's turns simply stop and the next segment's turns begin with no acknowledgment \
+of what came before. If you can point to the exact turn where segment boundaries would be invisible to a \
+reader who didn't have this blueprint, you have written a real conversation; if the boundaries are obvious \
+seams, rewrite the transition.
 
 User: Generate a single HistoricalChatSession JSON object (src/schema/conversations.py) satisfying this \
 MasterConditionBlueprint, which contains {n_segments} discussion segment(s):
@@ -392,7 +523,9 @@ even if clinically correct. The final `total_turns` you output must equal the ac
 schema.conversations.derive_flow_type(discussion_segments) -- do not resample it.
 2. Every DialogueTurn.segment_id must point to the discussion_segments[i].segment_id it belongs to. \
 Produce one DiscussionSegmentResult per planned segment with turn_index_start/turn_index_end matching \
-where that segment's turns actually fall in the single linear dialogue_trajectory.
+where that segment's turns actually fall in the single linear dialogue_trajectory. The turn(s) AT each \
+segment boundary must carry an explicit, in-dialogue bridge (see System note) -- never let segment N's \
+last turn and segment N+1's first turn read as if they were generated independently and concatenated.
 3. Patient turns must reflect linguistic_profile exactly (code-switching, typo density, colloquial \
 phrasing) and patient_demographics.disposition -- do not flatten these into neutral textbook English -- \
 and must stay consistent across segment transitions (the patient doesn't change dialect mid-session).

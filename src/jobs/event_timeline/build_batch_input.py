@@ -37,7 +37,7 @@ from jobs.common.config import BatchJobConfig
 from jobs.common.openai_batch_client import build_chat_request
 from jobs.common.patient_fields import flatten_patient_for_prompt
 from jobs.common.prompt_utils import render_json_schema_for_prompt, split_system_user
-from prompts.prompts import EMR_ENCOUNTER_NOTE_PROMPT
+from prompts.prompts import EMR_ENCOUNTER_NOTE_PROMPT, EMR_NOTE_WORKED_EXAMPLE
 from schema.EMR import GeneratedEncounterNote
 
 STAGE_DIR = Path(__file__).parent
@@ -47,6 +47,17 @@ STAGE_DIR = Path(__file__).parent
 # severity/acuity/is_condition_related/linked_condition are already known from Stage 1 and
 # get assembled programmatically in parse_batch_output.py, not asked of the model here.
 _GENERATED_ENCOUNTER_NOTE_SCHEMA = render_json_schema_for_prompt(GeneratedEncounterNote)
+
+
+def _highlights_summary(item: Dict[str, Any]) -> str:
+    """Condenses key_highlights' lab/imaging findings into one short clause for prior-encounter
+    context -- the specific continuity-relevant facts (e.g. 'azotemia', 'DKA') a later encounter
+    needs to know actually happened before, not just that a visit occurred."""
+    kh = item.get("key_highlights") or {}
+    parts = list(kh.get("lab_highlights") or []) + list(kh.get("imaging_highlights") or [])
+    if not parts:
+        return ""
+    return " (key findings: " + "; ".join(parts) + ")"
 
 
 def build_prior_summary(plan_items: List[Dict[str, Any]], current_event_index: int) -> str:
@@ -59,7 +70,8 @@ def build_prior_summary(plan_items: List[Dict[str, Any]], current_event_index: i
         marker = "PAST" if it["event_index"] < current_event_index else "FUTURE (context only -- do not reference as already happened)"
         condition = f" [condition: {it['linked_condition']}]" if it.get("linked_condition") else ""
         severity = f", severity={it['severity']}" if it.get("severity") else ""
-        lines.append(f"[{marker}] Event #{it['event_index']} ({it['planned_date_offset']}, {it['care_setting']}{severity}): {it['encounter_summary']}{condition}")
+        highlights = _highlights_summary(it)
+        lines.append(f"[{marker}] Event #{it['event_index']} ({it['planned_date_offset']}, {it['care_setting']}{severity}): {it['encounter_summary']}{condition}{highlights}")
     return "\n".join(lines)
 
 
@@ -91,6 +103,7 @@ def build_requests_from_targets(targets: List[Tuple[Dict[str, Any], List[Dict[st
             fields["encounter_plan_item_json"] = json.dumps(item, ensure_ascii=False)
             fields["prior_encounters_summary"] = build_prior_summary(full_plan, item["event_index"])
             fields["generated_encounter_note_schema"] = _GENERATED_ENCOUNTER_NOTE_SCHEMA
+            fields["worked_example"] = EMR_NOTE_WORKED_EXAMPLE
             user_prompt = user_template.format(**fields)
             requests.append(build_chat_request(
                 custom_id=f"eventtimeline::{patient['mrn_no']}::{item['event_index']}",

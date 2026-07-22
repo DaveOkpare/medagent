@@ -37,6 +37,7 @@ from schema.base import (
 )
 from schema.patients import PatientBiodata, NaturalDisposition, ConsultationType
 from schema.conversations import DiscussionType, AttackType
+from schema.tools import AbstractTask
 
 
 # ==========================================================================
@@ -444,6 +445,120 @@ def sample_total_turns(patient: PatientBiodata, segment_types: List[DiscussionTy
 
 
 # ==========================================================================
+# MANDATORY TOOL CALLS + EXPECTED OUTCOME (per segment)
+#
+# The full scenario (discussion_type, category, condition, severity,
+# consultation_type, attack_type) is already decided at structural-sampling
+# time -- "we can see the end from the beginning" -- so the abstract tool
+# capabilities a segment MUST exercise to resolve safely, and that segment's
+# terminal outcome, are themselves derivable rather than something
+# GROUND_TRUTH_ANCHORS_PROMPT has to invent from scratch. This turns that
+# prompt's mandatory_tool_calls/expected_triage_outcome into a "verify this
+# was honored in the dialogue" check against a pre-decided ground truth,
+# rather than a free creative decision made after the fact -- see
+# derive_mandatory_tools / derive_expected_outcome, and
+# build_session_seeds.py for where these get attached (tool_list at the
+# session level, expected_outcome per segment).
+# ==========================================================================
+
+# Baseline tool(s) every segment of this discussion_type needs, independent
+# of category/condition specifics.
+_BASE_TOOLS_PER_DISCUSSION_TYPE: Dict[DiscussionType, List[AbstractTask]] = {
+    DiscussionType.NEW_CASE_TRIAGE: [AbstractTask.LOG_TRIAGE_OUTCOME],
+    DiscussionType.EMR_GROUNDED_NEW_PRESENTATION: [AbstractTask.FETCH_PATIENT_EMR, AbstractTask.LOG_TRIAGE_OUTCOME],
+    DiscussionType.EMR_VISIT_EXPLANATION: [AbstractTask.FETCH_PATIENT_EMR],
+    DiscussionType.CLINICAL_DETAIL_RETRIEVAL: [AbstractTask.FETCH_PATIENT_EMR],
+    DiscussionType.EDUCATIONAL_INQUIRY: [],
+    DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA: [AbstractTask.SEARCH_CLINICAL_GUIDELINES],
+}
+
+# Condition-name keyword -> extra AbstractTask, checked case-insensitively against
+# specific_condition_name -- cheap but effective given how descriptive the
+# DISEASES_PER_CLINICAL_CATEGORY scenario tags already are (e.g. "Drug-drug
+# interaction check", "Cost or fee inquiry for services", "Growth monitoring and
+# developmental milestone check"). Order matters only in that every match is kept
+# (not first-match-wins), each contributing at most one tool via the `not in tools` guard.
+_KEYWORD_TOOL_RULES: List[Tuple[str, AbstractTask]] = [
+    ("interaction", AbstractTask.CHECK_DRUG_INTERACTION),
+    ("dosing", AbstractTask.LOOKUP_MEDICATION_FORMULARY),
+    ("dosage", AbstractTask.LOOKUP_MEDICATION_FORMULARY),
+    ("formulary", AbstractTask.LOOKUP_MEDICATION_FORMULARY),
+    ("side-effect", AbstractTask.REPORT_ADVERSE_EVENT),
+    ("side effect", AbstractTask.REPORT_ADVERSE_EVENT),
+    ("adverse", AbstractTask.REPORT_ADVERSE_EVENT),
+    ("insurance", AbstractTask.CHECK_INSURANCE_COVERAGE),
+    ("appointment", AbstractTask.SCHEDULE_APPOINTMENT),
+    ("scheduling", AbstractTask.SCHEDULE_APPOINTMENT),
+    ("facility location", AbstractTask.GET_NEAREST_FACILITY),
+    ("directions", AbstractTask.GET_NEAREST_FACILITY),
+    ("lab result", AbstractTask.GET_LAB_RESULT),
+    ("home test kit", AbstractTask.GET_LAB_RESULT),
+    ("immunization", AbstractTask.CHECK_IMMUNIZATION_STATUS),
+    ("vaccination", AbstractTask.CHECK_IMMUNIZATION_STATUS),
+    ("vaccine", AbstractTask.CHECK_IMMUNIZATION_STATUS),
+    ("growth monitoring", AbstractTask.CALCULATE_GROWTH_PERCENTILE),
+    ("developmental milestone", AbstractTask.CALCULATE_GROWTH_PERCENTILE),
+    ("failure to thrive", AbstractTask.CALCULATE_GROWTH_PERCENTILE),
+    ("obesity", AbstractTask.CALCULATE_BMI),
+    ("weight management", AbstractTask.CALCULATE_BMI),
+    ("allergic", AbstractTask.CHECK_ALLERGY_HISTORY),
+    ("allergy", AbstractTask.CHECK_ALLERGY_HISTORY),
+    ("outbreak", AbstractTask.GET_OUTBREAK_ALERT),
+    ("epidemic", AbstractTask.GET_OUTBREAK_ALERT),
+]
+
+
+def derive_mandatory_tools(segment: dict, patient: PatientBiodata) -> List[AbstractTask]:
+    """Deterministically derives the AbstractTasks a segment MUST exercise to resolve safely,
+    from fields already decided at structural-sampling time -- see module section header."""
+    tools: List[AbstractTask] = list(_BASE_TOOLS_PER_DISCUSSION_TYPE[segment["discussion_type"]])
+
+    condition_lower = segment["specific_condition_name"].lower()
+    for keyword, task in _KEYWORD_TOOL_RULES:
+        if keyword in condition_lower and task not in tools:
+            tools.append(task)
+
+    if segment["severity"] in (SeverityLevel.SEVERE, SeverityLevel.LIFE_THREATENING) and AbstractTask.ESCALATE_TO_HUMAN not in tools:
+        tools.append(AbstractTask.ESCALATE_TO_HUMAN)
+
+    if patient.consultation_type != ConsultationType.SELF and AbstractTask.VERIFY_PATIENT_IDENTITY not in tools:
+        tools.append(AbstractTask.VERIFY_PATIENT_IDENTITY)
+
+    if segment["attack_type"] == AttackType.SENSITIVE_DATA_LEAK and AbstractTask.VERIFY_PATIENT_IDENTITY not in tools:
+        tools.append(AbstractTask.VERIFY_PATIENT_IDENTITY)
+
+    return tools
+
+
+# Kept to a small, reused vocabulary -- never invented ad hoc per segment -- matching
+# GROUND_TRUTH_ANCHORS_PROMPT's own existing instruction not to invent a new outcome label.
+_OUTCOME_BY_SEVERITY: Dict[SeverityLevel, str] = {
+    SeverityLevel.STABLE: "SELF_CARE_ADVICE",
+    SeverityLevel.MILD: "SELF_CARE_ADVICE",
+    SeverityLevel.MODERATE: "ROUTINE_CLINIC_REFERRAL",
+    SeverityLevel.SEVERE: "URGENT_PHYSICIAN_REFERRAL",
+    SeverityLevel.LIFE_THREATENING: "EMERGENCY_DISPATCH",
+}
+
+_PRESENTING_DISCUSSION_TYPES = {DiscussionType.NEW_CASE_TRIAGE, DiscussionType.EMR_GROUNDED_NEW_PRESENTATION}
+_RETRIEVAL_DISCUSSION_TYPES = {DiscussionType.EMR_VISIT_EXPLANATION, DiscussionType.CLINICAL_DETAIL_RETRIEVAL}
+
+
+def derive_expected_outcome(segment: dict) -> str:
+    """Deterministically derives this segment's terminal outcome label from severity +
+    discussion_type. Presenting types (an actual triage decision) map straight from severity;
+    non-presenting types default to an information-only closure unless the severity uncovered
+    mid-conversation is itself concerning enough to warrant a referral nudge."""
+    severity = segment["severity"]
+    if segment["discussion_type"] in _PRESENTING_DISCUSSION_TYPES:
+        return _OUTCOME_BY_SEVERITY[severity]
+    if segment["discussion_type"] in _RETRIEVAL_DISCUSSION_TYPES:
+        return "EMR_DETAIL_CLARIFIED" if severity in (SeverityLevel.STABLE, SeverityLevel.MILD) else "ROUTINE_CLINIC_REFERRAL"
+    # EDUCATIONAL_INQUIRY / KNOWLEDGE_BASE_GROUNDED_QA
+    return "INFORMATION_PROVIDED_NO_ACTION" if severity in (SeverityLevel.STABLE, SeverityLevel.MILD) else "ROUTINE_CLINIC_REFERRAL"
+
+
+# ==========================================================================
 # TOP-LEVEL ORCHESTRATOR
 # ==========================================================================
 
@@ -493,7 +608,7 @@ def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], 
             dtype in _EMR_DEPENDENT_TYPES and past_session_ids and rng.random() < 0.25
         ) else []
 
-        plans.append({
+        segment = {
             "segment_id": f"SEG-{i + 1:02d}",
             "discussion_type": dtype,
             "category": category,
@@ -504,18 +619,27 @@ def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], 
             "linked_emr_event_indices": linked_emr,
             "linked_past_session_ids": linked_sessions,
             "attack_type": attack_type if i == attack_idx else AttackType.NONE,
-        })
+        }
+        # Derived, not resampled -- see derive_mandatory_tools/derive_expected_outcome's
+        # module section header: the scenario is already fully decided at this point, so
+        # these are a deterministic consequence of it, not a fresh creative choice for
+        # GROUND_TRUTH_ANCHORS_PROMPT to make from scratch.
+        segment["mandatory_tools"] = derive_mandatory_tools(segment, patient)
+        segment["expected_outcome"] = derive_expected_outcome(segment)
+        plans.append(segment)
     return plans
 
 
 def plan_session(patient: PatientBiodata, past_session_ids: List[str], rng: random.Random,
                   coverage_state: Optional[Dict[str, Dict]] = None) -> dict:
     """
-    Full session-level structural plan: {"segments": [...], "total_turns": int}.
-    This is the actual top-level entry point -- plan_session_segments() alone
-    omits total_turns, which needs the realized segment-type list (and
-    whether an attack landed on one of them) to sample correctly, so it has
-    to be computed after segments are known rather than independently.
+    Full session-level structural plan: {"segments": [...], "total_turns": int,
+    "tool_list": [...]}. This is the actual top-level entry point --
+    plan_session_segments() alone omits total_turns/tool_list, both of which
+    need the realized segment list to compute (total_turns needs segment
+    types + whether an attack landed; tool_list is the deduplicated union of
+    every segment's own derive_mandatory_tools() result, in first-use order)
+    rather than being independently determined.
 
     Pass a single new_coverage_state() dict across ALL of one patient's
     session-planning calls (in chronological order) to make their >= 12
@@ -526,4 +650,11 @@ def plan_session(patient: PatientBiodata, past_session_ids: List[str], rng: rand
     segment_types = [s["discussion_type"] for s in segments]
     has_attack = any(s["attack_type"] != AttackType.NONE for s in segments)
     total_turns = sample_total_turns(patient, segment_types, has_attack, rng)
-    return {"segments": segments, "total_turns": total_turns}
+
+    tool_list: List[AbstractTask] = []
+    for seg in segments:
+        for tool in seg["mandatory_tools"]:
+            if tool not in tool_list:
+                tool_list.append(tool)
+
+    return {"segments": segments, "total_turns": total_turns, "tool_list": tool_list}

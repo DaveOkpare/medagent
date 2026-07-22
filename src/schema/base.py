@@ -937,7 +937,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
 # EMR DISEASES PER CLINICAL CATEGORY
 #
 # A second, EMR-specific view of the same taxonomy: clean, ICD-mappable
-# diagnosis labels suitable for MetadataEvent.diagnoses_icd10 / EMRTimelineEvent
+# diagnosis labels suitable for MetadataEvent.diagnoses / EMRTimelineEvent
 # note content -- not the conversational/query framing used above (a chart
 # cannot carry a diagnosis of "insurance enrollment query"). Name-normalized
 # against DISEASES_PER_CLINICAL_CATEGORY: categories that were already clean

@@ -23,9 +23,15 @@ from pydantic import BaseModel
 class BatchJobConfig(BaseModel):
     model: str = "gpt-5.5"
     base_url: Optional[str] = None
-    api_key_env: str = "OPENAI_API_KEY"
+    api_key_env: str = "API_KEY"  # matches this repo's .env / .env.example convention; openai_batch_client.get_client() loads .env automatically
     temperature: float = 0.9
-    max_output_tokens: int = 4000
+    # 4000 was too tight for Inpatient/ICU/Emergency encounters (long daily_notes /
+    # hospital_course_narrative + more extensive labs/meds) -- confirmed empirically via
+    # smoke_test.py, where an Inpatient Ward note hit 4000/4000 completion tokens and the
+    # response truncated mid-JSON (JSONDecodeError). Outpatient SOAP notes typically use
+    # 1200-2000, so this leaves real headroom without materially changing per-request cost
+    # for the common case.
+    max_output_tokens: int = 8000
     completion_window: Literal["24h"] = "24h"
     endpoint: str = "/v1/chat/completions"
     # None disables JSON mode entirely (some third-party endpoints don't support it) --

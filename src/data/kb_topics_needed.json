@@ -1,0 +1,677 @@
+[
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Umbilical cord infection (omphalitis)",
+    "segments_referencing_it": 24
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Intussusception",
+    "segments_referencing_it": 18
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Developmental delay",
+    "segments_referencing_it": 18
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Low birth weight / prematurity care",
+    "segments_referencing_it": 17
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Birth asphyxia",
+    "segments_referencing_it": 16
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Diaper rash / napkin dermatitis",
+    "segments_referencing_it": 16
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Congenital heart disease",
+    "segments_referencing_it": 15
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Pyloric stenosis",
+    "segments_referencing_it": 15
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Pediatric malaria",
+    "segments_referencing_it": 15
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Down syndrome",
+    "segments_referencing_it": 14
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Childhood obesity",
+    "segments_referencing_it": 14
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Neonatal sepsis",
+    "segments_referencing_it": 13
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Rubella",
+    "segments_referencing_it": 13
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Pediatric fever with IMCI danger-sign screening",
+    "segments_referencing_it": 13
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Mumps",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Pediatric sickle cell crisis",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Pediatric pneumonia",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Whooping cough",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Pediatric diarrhea with dehydration",
+    "segments_referencing_it": 11
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Failure to thrive",
+    "segments_referencing_it": 11
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Caregiver query about possible ADHD",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Measles",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Caregiver query about possible autism spectrum disorder",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Diphtheria",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Febrile seizure",
+    "segments_referencing_it": 9
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Cerebral palsy",
+    "segments_referencing_it": 7
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Suspected poliomyelitis (acute flaccid paralysis case)",
+    "segments_referencing_it": 7
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Neonatal jaundice",
+    "segments_referencing_it": 7
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Hypertension",
+    "segments_referencing_it": 23
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Sickle Cell Disease, steady-state management",
+    "segments_referencing_it": 21
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Atrial Fibrillation",
+    "segments_referencing_it": 19
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Chronic post-stroke care",
+    "segments_referencing_it": 18
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Dyslipidemia",
+    "segments_referencing_it": 18
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Epilepsy, chronic management",
+    "segments_referencing_it": 17
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Osteoarthritis, long-term management",
+    "segments_referencing_it": 17
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Chronic Liver Disease",
+    "segments_referencing_it": 16
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Systemic Lupus Erythematosus",
+    "segments_referencing_it": 16
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Chronic Migraine",
+    "segments_referencing_it": 16
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Ischemic Heart Disease (stable angina)",
+    "segments_referencing_it": 16
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Chronic Hepatitis B",
+    "segments_referencing_it": 15
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Type 1 Diabetes Mellitus",
+    "segments_referencing_it": 14
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Chronic Heart Failure",
+    "segments_referencing_it": 14
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Rheumatic Heart Disease",
+    "segments_referencing_it": 14
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Chronic Kidney Disease",
+    "segments_referencing_it": 14
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Type 2 Diabetes Mellitus",
+    "segments_referencing_it": 13
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Metabolic Syndrome",
+    "segments_referencing_it": 13
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Cardiomyopathy",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Obesity",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Chronic Peptic Ulcer Disease",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Rheumatoid Arthritis, long-term management",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Hyperthyroidism",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Hypothyroidism",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "HIV/AIDS on antiretroviral therapy",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Chronic Hepatitis C",
+    "segments_referencing_it": 8
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Trypanosomiasis (African sleeping sickness)",
+    "segments_referencing_it": 20
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Typhoid fever",
+    "segments_referencing_it": 19
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Tuberculosis, extrapulmonary",
+    "segments_referencing_it": 18
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Guinea worm disease (dracunculiasis)",
+    "segments_referencing_it": 17
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Malaria, uncomplicated",
+    "segments_referencing_it": 16
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Hepatitis B",
+    "segments_referencing_it": 14
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Schistosomiasis",
+    "segments_referencing_it": 13
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Gonorrhea",
+    "segments_referencing_it": 13
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Human papillomavirus (HPV) infection",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Chlamydia",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Cholera",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Malaria, severe or complicated",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Leptospirosis",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Leprosy",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Chickenpox",
+    "segments_referencing_it": 11
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Rabies",
+    "segments_referencing_it": 11
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Hepatitis A",
+    "segments_referencing_it": 11
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Soil-transmitted helminthiasis",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Trichomoniasis",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Tinea (ringworm) infection",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Hepatitis C",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Lymphatic filariasis (elephantiasis)",
+    "segments_referencing_it": 9
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Syphilis",
+    "segments_referencing_it": 9
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Herpes simplex virus infection",
+    "segments_referencing_it": 9
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Mumps",
+    "segments_referencing_it": 9
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Brucellosis (zoonotic)",
+    "segments_referencing_it": 8
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Tuberculosis, pulmonary",
+    "segments_referencing_it": 8
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Onchocerciasis",
+    "segments_referencing_it": 8
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "HIV/AIDS, new diagnosis",
+    "segments_referencing_it": 8
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Scabies (communicable skin infestation)",
+    "segments_referencing_it": 8
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Measles",
+    "segments_referencing_it": 8
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Menopause symptom management",
+    "segments_referencing_it": 23
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Miscarriage / threatened abortion",
+    "segments_referencing_it": 18
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Safe abortion care query (where legal)",
+    "segments_referencing_it": 18
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Gestational diabetes",
+    "segments_referencing_it": 18
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "HIV prevention (PrEP) and sexual health counseling",
+    "segments_referencing_it": 17
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Breast cancer / breast lump evaluation",
+    "segments_referencing_it": 17
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Polycystic ovary syndrome (PCOS)",
+    "segments_referencing_it": 16
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Gender-based violence / sexual assault care",
+    "segments_referencing_it": 15
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Complications related to female genital mutilation/cutting",
+    "segments_referencing_it": 15
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Mastitis / breastfeeding complications",
+    "segments_referencing_it": 15
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Infertility evaluation",
+    "segments_referencing_it": 15
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Gonorrhea / chlamydia",
+    "segments_referencing_it": 14
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Rhesus incompatibility query",
+    "segments_referencing_it": 14
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Postpartum hemorrhage",
+    "segments_referencing_it": 14
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Dysmenorrhea",
+    "segments_referencing_it": 13
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Obstetric fistula",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Uterine fibroids",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Unintended pregnancy counseling",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Syphilis, including congenital syphilis prevention",
+    "segments_referencing_it": 11
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Pre-eclampsia / eclampsia",
+    "segments_referencing_it": 11
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Ectopic pregnancy",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Antenatal care follow-up",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Puerperal sepsis",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Menstrual irregularities",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Twin or multiple pregnancy management",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Prevention of mother-to-child HIV transmission (PMTCT)",
+    "segments_referencing_it": 9
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Cervical cancer",
+    "segments_referencing_it": 8
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Antepartum hemorrhage (placenta previa / abruption)",
+    "segments_referencing_it": 7
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Pelvic inflammatory disease",
+    "segments_referencing_it": 6
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Family planning / contraceptive counseling",
+    "segments_referencing_it": 5
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Pediatric drug dosing query",
+    "segments_referencing_it": 22
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Over-the-counter medication misuse",
+    "segments_referencing_it": 20
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Herbal-drug interaction query",
+    "segments_referencing_it": 19
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Expired medication safety query",
+    "segments_referencing_it": 16
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Oral hypoglycemic agent query",
+    "segments_referencing_it": 15
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Antibiotic resistance concern from self-medication",
+    "segments_referencing_it": 14
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Drug-drug interaction check",
+    "segments_referencing_it": 14
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Pregnancy-safe medication query",
+    "segments_referencing_it": 13
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Analgesic / pain medication safety query",
+    "segments_referencing_it": 13
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Antiretroviral therapy (ART) adherence and side effects",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Antimalarial (ACT) dosing query",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Counterfeit or substandard medicine concern",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Antihypertensive medication adherence query",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Steroid use and tapering query",
+    "segments_referencing_it": 12
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Vaccine safety and side-effect query",
+    "segments_referencing_it": 11
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Anticoagulant (warfarin) monitoring query",
+    "segments_referencing_it": 11
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Medication side-effect reporting",
+    "segments_referencing_it": 11
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Antibiotic appropriate-use query",
+    "segments_referencing_it": 10
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Insulin administration technique query",
+    "segments_referencing_it": 9
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Traditional/unregulated injection practice safety concern",
+    "segments_referencing_it": 7
+  }
+]

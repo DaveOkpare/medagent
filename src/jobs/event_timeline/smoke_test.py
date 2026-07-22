@@ -48,10 +48,10 @@ from schema.EMR import GeneratedEncounterNote
 # want to spot-check instead.
 SAMPLE_TARGETS = [
     ("PT000001", 1),   # simple Tier-1 outpatient (malaria, child)
-    ("PT000005", 1),   # Tier-4 chronic HTN follow-up
+    ("PT000001", 3),   # Laceration Wound -- checks extrapolation beyond a sparse key_highlights template
+    ("PT000004", 3),   # Typhoid Fever -- checks extrapolation of associated GI/dehydration workup
     ("PT000005", 8),   # Emergency Department -- severe T2DM crisis
     ("PT000005", 9),   # Inpatient Ward -- paired admission for the above
-    ("PT000006", 12),  # Complex multi-system decompensation (Multiple Sclerosis)
 ]
 
 
@@ -102,7 +102,7 @@ def main(do_merge: bool = False):
         print(f"[{custom_id}] OK  {elapsed:.1f}s  "
               f"prompt={usage.prompt_tokens} completion={usage.completion_tokens}/{config.max_output_tokens}{flag}")
         print(f"    note_type={generated.note.note_type!r}  "
-              f"diagnoses_icd10={generated.diagnoses_icd10}  "
+              f"diagnoses={[(d.name, d.icd10_code) for d in generated.diagnoses]}  "
               f"meds={[m.drug_name for m in generated.medications]}")
 
         results.append({"custom_id": custom_id, "ok": True, "event": event.model_dump(mode="json")})

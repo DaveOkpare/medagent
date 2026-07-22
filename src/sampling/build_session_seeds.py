@@ -109,6 +109,7 @@ def build_seeds_for_patient(raw_patient: Dict[str, Any], identity_pool: List[Dic
             "is_current": i == n_sessions - 1,
             "segments": plan["segments"],
             "total_turns": plan["total_turns"],
+            "tool_list": plan["tool_list"],
         })
         session_ids_so_far.append(session_id)
 
