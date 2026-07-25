@@ -510,6 +510,12 @@ MasterConditionBlueprint, which contains {n_segments} discussion segment(s):
 
 {master_condition_blueprint_json}
 
+This session's already-generated system_prompt (produced by SYSTEM_PROMPT_GENERATION_PROMPT for this same \
+scenario -- copy verbatim into HistoricalChatSession.system_prompt, do not regenerate or alter it) and \
+tool_call_format:
+{rendered_system_prompt}
+tool_call_format = {tool_call_format}
+
 Requirements:
 1. Write toward `target_total_turns` turns total, summed across all segments plus any connective turns \
 (it was pre-sampled from this session's segment shape and the patient's health_literacy/disposition -- \
