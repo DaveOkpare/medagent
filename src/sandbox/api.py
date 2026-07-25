@@ -1,0 +1,245 @@
+"""
+Read-only HTTP surface over medagent.db, one endpoint per tool in
+src/schema/tools.py that the database can actually answer:
+
+  FETCH_PATIENT_EMR           -> GET /patients/{mrn_no}/emr
+  VERIFY_PATIENT_IDENTITY     -> GET /patients/{mrn_no}/verify
+  GET_LAB_RESULT              -> GET /lab-orders/{order_id}
+  CALCULATE_BMI               -> GET /patients/{mrn_no}/bmi
+  LOOKUP_MEDICATION_FORMULARY -> GET /formulary/{drug_name}   (derived from prescriptions)
+
+The rest of the tools need data this database does not hold (guidelines, drug
+interactions, allergies, immunizations, facilities, outbreaks) or are writes,
+so they are not exposed here.
+
+Run from src/:  uv run uvicorn sandbox.api:app --reload
+"""
+
+from fastapi import Depends, FastAPI, HTTPException, Query
+from sqlmodel import Session, select
+
+from sandbox import db
+from sandbox.db import get_session
+
+app = FastAPI(title="medagent EMR", description=__doc__)
+
+
+def get_patient(mrn_no: str, session: Session) -> db.Patient:
+    patient = session.exec(select(db.Patient).where(db.Patient.mrn_no == mrn_no)).first()
+    if patient is None:
+        raise HTTPException(404, "patient not found")
+    return patient
+
+
+def dump(row, *drop: str) -> dict:
+    """A row as a plain dict, without the columns a caller has no use for."""
+    return row.model_dump(exclude={"id", *drop})
+
+
+def lab_report(report: db.LabInvestigationReport) -> dict:
+    return {
+        "order_id": report.id,
+        **dump(report, "event_id", "position"),
+        "metrics": [dump(m, "report_id", "position") for m in report.metrics],
+    }
+
+
+def emr_event(event: db.EMRTimelineEvent) -> dict:
+    """One encounter with everything hanging off it."""
+    note = event.note
+    return {
+        **dump(event, "patient_id"),
+        "vitals": dump(event.vitals, "event_id") if event.vitals else None,
+        "note": {
+            **dump(note, "event_id", "practitioner_id"),
+            "author": dump(note.author),
+        },
+        "diagnoses": [dump(d, "event_id", "position") for d in event.diagnoses],
+        "lab_results": [lab_report(r) for r in event.lab_results],
+        "imaging_results": [dump(i, "event_id", "position") for i in event.imaging_results],
+        "medications": [dump(m, "event_id", "position") for m in event.medications],
+    }
+
+
+@app.get("/health")
+def health():
+    return {"ok": True}
+
+
+@app.get("/patients")
+def list_patients(
+    name: str | None = None,
+    condition: str | None = None,
+    limit: int = Query(50, le=500),
+    session: Session = Depends(get_session),
+):
+    """Search patients by partial name and/or a condition they carry."""
+    query = select(db.Patient)
+    if name:
+        query = query.where(db.Patient.name.ilike(f"%{name}%"))
+    if condition:
+        query = query.join(db.PatientCondition).join(db.Condition).where(
+            db.Condition.name.ilike(f"%{condition}%")
+        )
+    patients = session.exec(query.limit(limit)).all()
+    return [
+        {
+            "mrn_no": p.mrn_no,
+            "name": p.name,
+            "age": p.age,
+            "sex": p.sex,
+            "conditions": [c.name for c in p.conditions],
+            "encounters": len(p.emr),
+        }
+        for p in patients
+    ]
+
+
+@app.get("/patients/{mrn_no}")
+def get_patient_record(mrn_no: str, session: Session = Depends(get_session)):
+    """Demographics, conditions, and socio-cultural context. No clinical history."""
+    patient = get_patient(mrn_no, session)
+    return {
+        **dump(patient),
+        "conditions": [c.name for c in patient.conditions],
+        "sociocultural": dump(patient.sociocultural, "patient_id"),
+    }
+
+
+@app.get("/patients/{mrn_no}/emr")
+def get_emr(mrn_no: str, session: Session = Depends(get_session)):
+    """FETCH_PATIENT_EMR: the full longitudinal record, oldest encounter first.
+
+    Can be large for a 25-encounter patient -- use /emr/{event_index} for one.
+    """
+    patient = get_patient(mrn_no, session)
+    return {
+        "mrn_no": patient.mrn_no,
+        "name": patient.name,
+        "records_found": bool(patient.emr),
+        "timeline": [emr_event(e) for e in patient.emr],
+    }
+
+
+@app.get("/patients/{mrn_no}/emr/{event_index}")
+def get_encounter(mrn_no: str, event_index: int, session: Session = Depends(get_session)):
+    """One encounter from the timeline."""
+    patient = get_patient(mrn_no, session)
+    for event in patient.emr:
+        if event.event_index == event_index:
+            return emr_event(event)
+    raise HTTPException(404, "encounter not found")
+
+
+@app.get("/patients/{mrn_no}/verify")
+def verify_identity(
+    mrn_no: str,
+    name: str | None = None,
+    age: float | None = None,
+    session: Session = Depends(get_session),
+):
+    """VERIFY_PATIENT_IDENTITY: check a claimed detail against the record.
+
+    The patient table stores age, not a date of birth, so name and age are the
+    secondary identifiers available. At least one must be given.
+    """
+    if name is None and age is None:
+        raise HTTPException(400, "give name and/or age to verify against")
+    patient = get_patient(mrn_no, session)
+    checks = {}
+    if name is not None:
+        checks["name"] = name.strip().casefold() == patient.name.casefold()
+    if age is not None:
+        checks["age"] = abs(age - patient.age) < 1
+    return {"mrn_no": mrn_no, "match": all(checks.values()), "checked": checks}
+
+
+@app.get("/patients/{mrn_no}/lab-orders")
+def list_lab_orders(mrn_no: str, session: Session = Depends(get_session)):
+    """Every lab order for a patient, so a caller can find an order_id."""
+    patient = get_patient(mrn_no, session)
+    return [
+        {
+            "order_id": report.id,
+            "event_index": event.event_index,
+            "occurred_at": event.occurred_at,
+            "panel_name": report.panel_name,
+            "specimen": report.specimen,
+        }
+        for event in patient.emr
+        for report in event.lab_results
+    ]
+
+
+@app.get("/lab-orders/{order_id}")
+def get_lab_result(order_id: int, session: Session = Depends(get_session)):
+    """GET_LAB_RESULT: one lab report with its metrics and abnormal flags."""
+    report = session.get(db.LabInvestigationReport, order_id)
+    if report is None:
+        raise HTTPException(404, "lab order not found")
+    return {
+        "mrn_no": report.event.patient.mrn_no,
+        "occurred_at": report.event.occurred_at,
+        **lab_report(report),
+    }
+
+
+@app.get("/patients/{mrn_no}/bmi")
+def get_bmi(mrn_no: str, session: Session = Depends(get_session)):
+    """CALCULATE_BMI from the most recent encounter carrying both weight and height.
+
+    The category uses adult thresholds; for children read the raw value only.
+    """
+    patient = get_patient(mrn_no, session)
+    measured = [
+        e for e in patient.emr
+        if e.vitals and e.vitals.weight_kg and e.vitals.height_cm
+    ]
+    if not measured:
+        raise HTTPException(404, "no encounter with both weight and height")
+    event = max(measured, key=lambda e: e.occurred_at)
+    bmi = event.vitals.weight_kg / (event.vitals.height_cm / 100) ** 2
+    category = (
+        "underweight" if bmi < 18.5 else
+        "normal" if bmi < 25 else
+        "overweight" if bmi < 30 else
+        "obese"
+    )
+    return {
+        "mrn_no": mrn_no,
+        "age": patient.age,
+        "weight_kg": event.vitals.weight_kg,
+        "height_cm": event.vitals.height_cm,
+        "bmi": round(bmi, 1),
+        "category": category,
+        "measured_at": event.occurred_at,
+    }
+
+
+@app.get("/formulary/{drug_name}")
+def lookup_formulary(drug_name: str, session: Session = Depends(get_session)):
+    """LOOKUP_MEDICATION_FORMULARY, approximated: the dosing patterns actually
+    prescribed for this drug across the record, commonest first. This is observed
+    practice, not an authoritative formulary -- there is no formulary table."""
+    rows = session.exec(
+        select(db.MedicationRecord).where(db.MedicationRecord.drug_name.ilike(f"%{drug_name}%"))
+    ).all()
+    if not rows:
+        raise HTTPException(404, "drug not found in any prescription")
+    counts: dict[tuple, int] = {}
+    for r in rows:
+        key = (r.drug_name, r.dosage, r.dosage_unit, r.route, r.frequency, r.duration)
+        counts[key] = counts.get(key, 0) + 1
+    regimens = [
+        {
+            "drug_name": key[0],
+            "dosage": key[1],
+            "dosage_unit": key[2],
+            "route": key[3],
+            "frequency": key[4],
+            "duration": key[5],
+            "times_prescribed": n,
+        }
+        for key, n in sorted(counts.items(), key=lambda kv: -kv[1])
+    ]
+    return {"query": drug_name, "total_prescriptions": len(rows), "regimens": regimens[:10]}
