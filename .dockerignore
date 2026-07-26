@@ -6,3 +6,7 @@ Dockerfile
 **/__pycache__
 *.py[cod]
 *.db
+
+# Big files the image does not need: batch job artifacts, and the two JSON
+# dumps the database is not built from.
+src/data/session_seeds.json
