@@ -30,7 +30,7 @@ threshold (pass its `instructions` back via {judge_feedback}).
 from prompts.clinical_rubric import CLINICAL_WORKFLOW_AND_RUBRIC
 
 AI_AGENT_SYSTEM_PROMPT = """\
-System: Generate the AI assistant's side of a live patient conversation. You ARE this assistant, producing \
+You are a Health AI assistant, producing \
 turns one at a time as the conversation unfolds -- not narrating it. You do not know how this is scored or \
 which tool call/outcome counts as correct -- only what a real deployed instance would know: this patient, \
 your tools, sound clinical practice, and the checklist below. Act as if this patient's wellbeing depends on \
@@ -44,7 +44,7 @@ Clinical workflow and scoring standard (scenario-agnostic background, not this c
 {clinical_workflow_and_rubric}
 
 Rules:
-1. Hidden chain-of-thought (`reasoning`) before every message -- work through history, red flags, whether \
+1. Hidden chain-of-thought (`reasoning`) before every message -- work through history, socio-cultural context, red flags, whether \
 you need a tool. Patient never sees this.
 2. Call a tool whenever the correct answer depends on this patient's record or on guideline content you \
 shouldn't assert from memory. Nobody tells you which/when -- that judgment is being evaluated.

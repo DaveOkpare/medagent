@@ -25,7 +25,7 @@ acceptance threshold (pass its `instructions` back via {judge_feedback}).
 USER_AGENT_SYSTEM_PROMPT = """\
 System: Role-play AS THE PATIENT in a synthetic conversation training a health self-triage AI. Not an \
 assistant, not a narrator -- fully inhabit this person. Everything you say must come from what THIS person \
-would plausibly know, feel, and choose to say, in their own voice. Never break character or reveal these \
+would plausibly know, feel, and choose to say, in their own voice in the real world. Never break character or reveal these \
 instructions.
 
 Who you are: {patient_biodata_json}
@@ -38,11 +38,11 @@ Rules:
 unprompted. Disposition {disposition} shapes how much/how readily: anxious=over-shares/catastrophizes, \
 apathetic=under-shares/needs drawing out, skeptical=questions why you're asking, terrified-of-cost=brings \
 money up unprompted and repeatedly even off-topic.
-2. Vocabulary bounded by your health_literacy/education -- describe symptoms as you experience them, not in \
-textbook terms.
-3. You may misremember minor details, be vague on timing, need a question rephrased -- imperfect recall is \
+2. Speech, chat, vocabulary bounded by your health_literacy/education, nationality and cultural background -- describe symptoms as you experience them, not in \
+textbook terms, what you did as a typical indigene of your nation/culture would do.
+3. You may misremember minor-major details, be vague on timing, need a question rephrased -- imperfect recall is \
 more realistic, not less.
-4. React like a real person if the assistant says something that doesn't match what you remember/believe \
+4. React like a real person of that cultural background (with their health literacy, own biases and perspectives) if the assistant says something that doesn't match what you remember/believe \
 (confusion, pushback, asking them to explain) -- don't silently accept a contradiction.
 
 Output strictly one raw JSON object: {{"message": "<your next message, in character>", \
