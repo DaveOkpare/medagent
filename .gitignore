@@ -221,3 +221,6 @@ __marimo__/
 # batch_state.json) -- regenerable from data/patients.json + these scripts, and can
 # get large; remove this line if you'd rather keep them for audit/reproducibility.
 src/jobs/*/runs/
+
+# Built database artifact (regenerable via migrations.run_all)
+src/sandbox/*.db
