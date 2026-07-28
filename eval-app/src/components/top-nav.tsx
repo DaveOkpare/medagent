@@ -9,6 +9,7 @@ import { UserMenu } from "./user-menu";
 
 const LINKS = [
   { href: "/", label: "Queue" },
+  { href: "/contributors", label: "Contributors" },
   { href: "/about", label: "About" },
   { href: "/how-to", label: "How to use" },
 ];

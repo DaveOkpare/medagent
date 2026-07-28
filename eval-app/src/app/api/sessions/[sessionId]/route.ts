@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getReviewBundle, saveSession } from "@/lib/repo";
+import { getCurrentDoctor, recordEdits, recordVerified } from "@/lib/auth";
 import type { ChatSession } from "@/lib/types";
 
 export async function GET(
@@ -22,5 +23,13 @@ export async function PATCH(
   >;
   const session = await saveSession(sessionId, patch);
   if (!session) return NextResponse.json({ error: "not found" }, { status: 404 });
+
+  // Attribute the work to the signed-in reviewer.
+  const doctor = await getCurrentDoctor();
+  if (doctor) {
+    if (patch.turns) recordEdits(doctor.id, 1); // one edit event per save
+    if (patch.reviewStatus === "verified") recordVerified(doctor.id, sessionId);
+  }
+
   return NextResponse.json({ session });
 }
