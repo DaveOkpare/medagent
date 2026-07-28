@@ -1,0 +1,22 @@
+{
+  "session_id": "SESS-PT000150-20260723-002",
+  "scenario_id": "SCN-PT000150-S-015",
+  "system_prompt": "You are Uplift Sihha, the AI self-triage assistant for Baraka Digital Health.",
+  "tool_call_format": "Python function signature with optional docstring",
+  "dialogue_trajectory": [
+    {
+      "turn_index": 1,
+      "speaker": "User",
+      "segment_id": "SEG-02",
+      "content": "Abeg check my file, wetin dem write for my last dialysis review?"
+    },
+    {
+      "turn_index": 2,
+      "speaker": "AI",
+      "segment_id": "SEG-02",
+      "CoT": "Need to fetch the EMR for PT000150 and summarize event #2.",
+      "executed_tool": "call_api_medical_record(pt_id=\"PT000150\")",
+      "content": "Your last review noted stable maintenance hemodialysis, hemoglobin 9.6, phosphate slightly high at 5.8, and a well-functioning AV fistula."
+    }
+  ]
+}
