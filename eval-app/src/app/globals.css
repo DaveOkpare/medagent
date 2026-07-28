@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Calm clinical theme. Colors are RGB triplets so Tailwind can apply opacity
+ * (rgb(var(--x) / <alpha-value>)). Light is the default; .dark on <html> flips
+ * every token at once.
+ */
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+
+  --canvas: 246 248 250;
+  --surface: 255 255 255;
+  --surface-2: 240 243 246;
+  --border: 224 229 235;
+  --ink: 22 30 42;
+  --ink-muted: 88 99 114;
+  --ink-faint: 140 150 163;
+
+  --accent: 13 148 136;
+  --accent-soft: 209 236 232;
+
+  --user: 37 99 235;
+  --ai: 13 148 136;
+  --reason: 124 92 246;
+  --tool: 202 121 24;
+
+  --danger: 220 38 38;
+  --warn: 180 120 10;
+  --ok: 21 148 71;
+}
+
+.dark {
+  --canvas: 14 17 22;
+  --surface: 21 26 33;
+  --surface-2: 29 36 45;
+  --border: 44 52 63;
+  --ink: 224 230 240;
+  --ink-muted: 150 164 184;
+  --ink-faint: 104 118 140;
+
+  --accent: 45 212 191;
+  --accent-soft: 17 68 64;
+
+  --user: 96 165 250;
+  --ai: 45 212 191;
+  --reason: 167 139 250;
+  --tool: 234 165 66;
+
+  --danger: 248 113 113;
+  --warn: 234 179 8;
+  --ok: 74 201 126;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Quiet, thin scrollbars so long transcripts/context don't feel busy. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--border)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--border));
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(var(--ink-faint));
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-border bg-surface shadow-card;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-border bg-surface-2
+           px-2.5 py-0.5 text-xs font-medium text-ink-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm
+           font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:opacity-90;
+  }
+  .btn-ghost {
+    @apply btn border border-border bg-surface text-ink hover:bg-surface-2;
+  }
+  .btn-subtle {
+    @apply btn text-ink-muted hover:bg-surface-2 hover:text-ink;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-ink
+           outline-none transition placeholder:text-ink-faint
+           focus:border-accent focus:ring-2 focus:ring-accent/25;
+  }
+
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wide text-ink-faint;
+  }
+
+  /* Editable regions get a subtle affordance on hover/focus without shouting. */
+  .editable {
+    @apply -mx-1 rounded-md px-1 transition-colors hover:bg-accent/5
+           focus-within:bg-accent/5;
+  }
+}
