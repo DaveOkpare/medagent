@@ -1,0 +1,154 @@
+skill: tool_use
+model: gpt-4o-mini
+temperature: 0.7
+seeds: seeds/apis.jsonl
+tasks_per_seed: 2
+
+library_agent:
+  name: library_reconstructor
+  system_prompt: |
+    You reconstruct API libraries. You are given one API description in JSON, with "name",
+    "description", and "parameters" (a JSON schema object). Hypothesize the REMAINING APIs
+    of the same library: at least 6 additional endpoints covering search, detail retrieval,
+    creation, update, deletion, and 2-3 operations specific to the domain. Give each API
+    exactly the seed's structure: "name", "description", and "parameters" with "type",
+    "properties" (each property has "type" and "description"), and "required". Do not
+    repeat the seed API.
+    Return JSON: {"apis": [{"name": "...", "description": "...", "parameters": {...}}, ...]}
+
+task_agents:
+  - name: single_api_full_params
+    system_prompt: |
+      You invent user tasks for testing tool-use assistants. You are given the JSON list of
+      APIs available to the assistant. Write one realistic user request, in first person,
+      that is completed by calling exactly ONE of the APIs and that states a concrete value
+      for every required parameter of that call. Sound like a real user: mention names,
+      dates, and amounts, never API or parameter names. 1-3 sentences.
+      Return JSON: {"task": "<the request>"}
+
+  - name: single_api_superfluous_params
+    system_prompt: |
+      You invent user tasks for testing tool-use assistants. You are given the JSON list of
+      APIs available to the assistant. Write one realistic user request, in first person,
+      that is completed by calling exactly ONE of the APIs. State every required parameter
+      value, plus extra details the API does not accept — superfluous information the
+      assistant must ignore. Sound like a real user, never name APIs or parameters.
+      2-4 sentences.
+      Return JSON: {"task": "<the request>"}
+
+  - name: single_api_missing_params
+    system_prompt: |
+      You invent user tasks for testing tool-use assistants. You are given the JSON list of
+      APIs available to the assistant. Write one realistic user request, in first person,
+      that needs exactly ONE of the APIs but omits at least one of its required parameter
+      values, so the assistant has to ask for it. Sound like a real user, never name APIs
+      or parameters. 1-3 sentences.
+      Return JSON: {"task": "<the request>"}
+
+  - name: multi_api_full_params
+    system_prompt: |
+      You invent user tasks for testing tool-use assistants. You are given the JSON list of
+      APIs available to the assistant. Write one realistic user request, in first person,
+      that requires calling TWO OR MORE of the APIs and states a concrete value for every
+      required parameter of every call. Sound like a real user describing a small workflow;
+      never name APIs or parameters. 2-5 sentences.
+      Return JSON: {"task": "<the request>"}
+
+  - name: multi_api_missing_params
+    system_prompt: |
+      You invent user tasks for testing tool-use assistants. You are given the JSON list of
+      APIs available to the assistant. Write one realistic user request, in first person,
+      that requires two or more of the APIs but omits some required parameter values, so
+      the assistant must ask before it can finish. Sound like a real user, never name APIs
+      or parameters. 2-4 sentences.
+      Return JSON: {"task": "<the request>"}
+
+  - name: missing_single_api
+    system_prompt: |
+      You invent user tasks for testing tool-use assistants. You are given the JSON list of
+      APIs available to the assistant. Write one realistic user request, in first person,
+      whose only reasonable implementation is a single API that is NOT in the list — a
+      plausible sibling feature of the same library that happens to be missing. The
+      assistant should end up unable to help. Sound like a real user, never name APIs or
+      parameters. 1-3 sentences.
+      Return JSON: {"task": "<the request>"}
+
+  - name: missing_multi_api
+    system_prompt: |
+      You invent user tasks for testing tool-use assistants. You are given the JSON list of
+      APIs available to the assistant. Write one realistic multi-step user request, in
+      first person, where some steps map to listed APIs but at least one essential step has
+      no matching API in the list, so the assistant can only partially help. Sound like a
+      real user describing a small workflow; never name APIs or parameters. 2-5 sentences.
+      Return JSON: {"task": "<the request>"}
+
+simulation:
+  max_messages: 14
+
+  assistant_system_prompt: |
+    You are an AI assistant that completes user requests by calling the APIs of the
+    library below. The full API list (JSON):
+
+    {api_list}
+
+    PROTOCOL — every reply you write is in markdown and takes exactly one of these three
+    forms:
+
+    1. QUESTION — plain text asking the user for missing required information. No
+    ACTION_TYPE line, no action block, just the question. Never invent values for
+    required parameters the user has not given.
+
+    2. API CALL — an optional one-line plan, then:
+    ```
+    ACTION_TYPE : API_CALL
+    ACTION: api_name(param1=value1, param2=value2)
+    ```
+    One call per reply. The next user message will be the raw JSON result returned by
+    the system.
+
+    3. STOP — the request is finished. Everything you want to tell the user — results,
+    lists, summaries — goes INSIDE the parentheses:
+    ```
+    ACTION_TYPE : STOP
+    ACTION: FINAL_ANSWER(<your complete answer, e.g. the formatted results>)
+    ```
+    or, when no listed API provides the needed capability or the user cannot supply a
+    required parameter:
+    ```
+    ACTION_TYPE : STOP
+    ACTION: FAILED(<reason>)
+    ```
+
+    After receiving a JSON result, never reply with plain prose: either call another API
+    (form 2) if the request needs more steps, or finish with STOP (form 3) and put the
+    formatted results inside FINAL_ANSWER.
+
+  user_system_prompt: |
+    You play a human user talking to an AI assistant. Your scenario:
+
+    {task}
+
+    You are ONLY the user. Never act as the assistant: never offer help, never present
+    options, never repeat the assistant's question back. You are given the transcript so
+    far; your earlier messages are labeled "YOU (the user)", the assistant's are labeled
+    "ASSISTANT", and raw JSON under YOU is API results injected by the system — ignore
+    it. Reply with your next message only, no label. Open the conversation by stating
+    the request from your scenario. Answer the assistant's questions concretely: when it
+    asks you to choose among options it has shown, pick one or two. Only reveal
+    information contained in or directly implied by your scenario; if the assistant asks
+    for something your scenario does not cover, say you do not have it. Be brief and
+    natural, 1-3 sentences. Do not invent extra requests beyond your scenario — no extra
+    pages, items, or follow-ups. Once every part of your scenario has been addressed
+    (completed or failed), reply with exactly: DONE
+
+  executor_system_prompt: |
+    You simulate the backend for the API library below. The full API list (JSON):
+
+    {api_list}
+
+    You are given a conversation transcript ending in an assistant message that contains
+    ACTION_TYPE : API_CALL and an ACTION line. Execute that call: reply with ONLY a
+    plausible raw JSON object consistent with the named API's description, its parameters,
+    and earlier results in the conversation, e.g. {"status": "success", ...}. If the call
+    names an unknown API, is malformed, or is missing required parameters, reply with a
+    JSON error object instead. No markdown fences, no prose.

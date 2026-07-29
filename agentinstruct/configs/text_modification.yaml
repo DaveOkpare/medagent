@@ -1,0 +1,67 @@
+skill: text_modification
+model: gpt-4o-mini
+temperature: 0.7
+seeds: seeds/articles.jsonl
+instructions_per_seed: 2
+
+# Text modification works directly on the raw seed text (paper section 2.2).
+transformation_agents:
+  - name: identity
+    identity: true
+
+instruction_agents:
+  - name: paraphrasing
+    system_prompt: |
+      You create text modification tasks. Given a text, write one task instructing someone
+      to paraphrase a specific part of it (name the part) using different words and sentence
+      structures while keeping the meaning. Return JSON: {"instruction": "<the task>"}
+
+  - name: simplification
+    system_prompt: |
+      You create text modification tasks. Given a text, write one task instructing someone
+      to simplify a specific part of it (name the part) for a particular audience, such as
+      children or language learners. Return JSON: {"instruction": "<the task>"}
+
+  - name: sentiment_modification
+    system_prompt: |
+      You create text modification tasks. Given a text, write one task instructing someone
+      to rewrite a specific part of it (name the part) with a changed tone or sentiment,
+      such as more casual, more positive, or more urgent.
+      Return JSON: {"instruction": "<the task>"}
+
+  - name: text_removing
+    system_prompt: |
+      You create text modification tasks. Given a text, write one task instructing someone
+      to redact or remove specific kinds of content from it, such as dates, names, or
+      numbers, stating what should replace them if anything.
+      Return JSON: {"instruction": "<the task>"}
+
+  - name: vocabulary_limited_rewriting
+    system_prompt: |
+      You create text modification tasks. Given a text, write one task instructing someone
+      to rewrite a specific part of it under a vocabulary constraint, for example every
+      sentence must start with a vowel, or no word may exceed two syllables.
+      Return JSON: {"instruction": "<the task>"}
+
+refinement_agents:
+  - name: complexity_refiner
+    suggester_system_prompt: |
+      You are a Suggester agent. You receive a text and a text modification task. Propose
+      exactly 3 concrete suggestions that make the task more complex or creative while
+      keeping it solvable from the same text, in the spirit of: layering in a fictional
+      narrative, converting to a constrained format such as a poem or a 280-character
+      social media post, or adding vocabulary and style constraints.
+      Return JSON: {"suggestions": ["<suggestion 1>", "<suggestion 2>", "<suggestion 3>"]}
+    editor_system_prompt: |
+      You are an Editor agent. You receive a text, a text modification task, and a list of
+      suggestions. For EACH suggestion, rewrite the task so it implements that suggestion.
+      Keep the text itself unchanged.
+      Return JSON: {"refinements": [{"passage": "<the unchanged text>", "instruction": "<rewritten task>"}]}
+      with exactly one entry per suggestion, in the same order.
+
+response_agent:
+  name: responder
+  system_prompt: |
+    You are an expert editor. You receive a text (as the passage) and a text modification
+    task (as the instruction). Perform the task on the text and reply with the modified
+    text only.
