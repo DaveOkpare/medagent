@@ -1,7 +1,7 @@
 import argparse
+import importlib.util
 import json
 import random
-import re
 from pathlib import Path
 
 import llm
@@ -9,16 +9,29 @@ from agents import Agent, agents_from_config
 from pipeline import BASE_DIR, load_config, load_seeds
 from tracing import TraceWriter
 
-ACTION_RE = re.compile(r"ACTION_TYPE\s*:\s*(API_CALL|STOP)", re.IGNORECASE)
+
+def to_tools(apis: list[dict]) -> list[dict]:
+    return [{"type": "function", "function": api} for api in apis]
 
 
-def parse_action(text: str) -> str | None:
-    match = ACTION_RE.search(text)
-    return match.group(1).upper() if match else None
+def load_tools_module(path: Path):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def transcript(conversation: list[dict]) -> str:
-    return "\n\n".join(f"{m['role'].upper()}: {m['content']}" for m in conversation[1:])
+    lines = []
+    for m in conversation[1:]:
+        if m.get("tool_calls"):
+            calls = ", ".join(f"{c['function']['name']}({c['function']['arguments']})" for c in m["tool_calls"])
+            lines.append(f"ASSISTANT CALLS: {calls}")
+        elif m["role"] == "tool":
+            lines.append(f"TOOL RESULT: {m['content']}")
+        elif m["content"]:
+            lines.append(f"{m['role'].upper()}: {m['content']}")
+    return "\n\n".join(lines)
 
 
 def reconstruct_library(seed: dict, library_agent: Agent, trace: TraceWriter) -> list[dict]:
@@ -31,6 +44,16 @@ def reconstruct_library(seed: dict, library_agent: Agent, trace: TraceWriter) ->
         output=result,
     )
     return [seed["api"]] + result["apis"]
+
+
+def build_libraries(config: dict, max_seeds: int | None, trace: TraceWriter) -> list[tuple[str, list[dict]]]:
+    if "tools_file" in config:
+        with open(BASE_DIR / config["tools_file"]) as f:
+            apis = [tool["function"] for tool in json.load(f)]
+        return [(Path(config["tools_file"]).stem, apis)]
+    library_agent = agents_from_config([config["library_agent"]], config["model"], config["temperature"])[0]
+    seeds = load_seeds(BASE_DIR / config["seeds"], max_seeds)
+    return [(seed["id"], reconstruct_library(seed, library_agent, trace)) for seed in seeds]
 
 
 def generate_tasks(
@@ -52,10 +75,36 @@ def generate_tasks(
 
 def user_turn(user_sim: Agent, conversation: list[dict], seed_id: str, trace: TraceWriter) -> str:
     labels = {"user": "YOU (the user)", "assistant": "ASSISTANT"}
-    prompt = "\n\n".join(f"{labels[m['role']]}: {m['content']}" for m in conversation[1:])
+    texts = [m for m in conversation[1:] if m["role"] in labels and m.get("content")]
+    prompt = "\n\n".join(f"{labels[m['role']]}: {m['content']}" for m in texts)
     reply = user_sim.run(prompt or "The conversation has not started. Send your opening request.")
     trace.write(stage="simulation_turn", agent=user_sim.name, seed_id=seed_id, message=reply)
     return reply
+
+
+def assistant_turn(conversation: list[dict], tools: list[dict], model: str, temperature: float, seed_id: str, trace: TraceWriter, tool_choice: str = "auto") -> dict:
+    message = llm.chat_with_tools(conversation, tools, model, temperature, tool_choice)
+    entry = {"role": "assistant", "content": message.content}
+    if message.tool_calls:
+        entry["tool_calls"] = [
+            {"id": c.id, "type": "function", "function": {"name": c.function.name, "arguments": c.function.arguments}}
+            for c in message.tool_calls
+        ]
+    trace.write(stage="simulation_turn", agent="assistant", seed_id=seed_id, message=entry)
+    return entry
+
+
+def execute_call(call: dict, executor: Agent, tools_module, conversation: list[dict], seed_id: str, trace: TraceWriter) -> str:
+    name, arguments = call["function"]["name"], call["function"]["arguments"]
+    if tools_module:
+        try:
+            result = json.dumps(getattr(tools_module, name)(**json.loads(arguments)))
+        except Exception as error:
+            result = json.dumps({"error": str(error)})
+    else:
+        result = executor.run(f"{transcript(conversation)}\n\nExecute this call:\n{name}({arguments})")
+    trace.write(stage="simulation_turn", agent="tool", seed_id=seed_id, message={"call": f"{name}({arguments})", "result": result})
+    return result
 
 
 def simulate_conversation(
@@ -65,55 +114,57 @@ def simulate_conversation(
     sim: dict,
     model: str,
     temperature: float,
+    tools_module,
     trace: TraceWriter,
 ) -> list[dict]:
-    api_list = json.dumps(apis, indent=2)
+    tools = to_tools(apis)
     user_sim = Agent("user_simulator", sim["user_system_prompt"].replace("{task}", task), model, temperature)
-    executor = Agent("environment_executor", sim["executor_system_prompt"].replace("{api_list}", api_list), model, temperature)
-    conversation = [{"role": "system", "content": sim["assistant_system_prompt"].replace("{api_list}", api_list)}]
+    executor = Agent("environment_executor", sim["executor_system_prompt"].replace("{api_list}", json.dumps(apis, indent=2)), model, temperature)
+    conversation = [{"role": "system", "content": sim["assistant_system_prompt"]}]
     conversation.append({"role": "user", "content": user_turn(user_sim, conversation, seed_id, trace)})
 
+    # max_messages is a soft cap; the loop always closes on an assistant text turn
     while True:
-        reply = llm.chat(conversation, model, temperature)
-        trace.write(stage="simulation_turn", agent="assistant", seed_id=seed_id, message=reply)
-        conversation.append({"role": "assistant", "content": reply})
+        entry = assistant_turn(conversation, tools, model, temperature, seed_id, trace)
+        conversation.append(entry)
+        if entry.get("tool_calls"):
+            for call in entry["tool_calls"]:
+                result = execute_call(call, executor, tools_module, conversation, seed_id, trace)
+                conversation.append({"role": "tool", "tool_call_id": call["id"], "content": result})
+            if len(conversation) >= sim["max_messages"]:
+                conversation.append(assistant_turn(conversation, tools, model, temperature, seed_id, trace, tool_choice="none"))
+                break
+            continue
         if len(conversation) >= sim["max_messages"]:
             break
-        if parse_action(reply) == "API_CALL":
-            result = executor.run(transcript(conversation))
-            trace.write(stage="simulation_turn", agent=executor.name, seed_id=seed_id, message=result)
-            conversation.append({"role": "user", "content": result})
-        else:
-            user_reply = user_turn(user_sim, conversation, seed_id, trace)
-            if user_reply.strip().strip('".').upper() == "DONE":
-                break
-            conversation.append({"role": "user", "content": user_reply})
+        user_reply = user_turn(user_sim, conversation, seed_id, trace)
+        if user_reply.strip().strip('".').upper() == "DONE":
+            break
+        conversation.append({"role": "user", "content": user_reply})
     return conversation
 
 
 def run_tool_use(config_path: str | Path, max_seeds: int | None = None) -> Path:
     config = load_config(config_path)
     model, temperature = config["model"], config["temperature"]
-    library_agent = agents_from_config([config["library_agent"]], model, temperature)[0]
     task_agents = agents_from_config(config["task_agents"], model, temperature)
-    seeds = load_seeds(BASE_DIR / config["seeds"], max_seeds)
+    tools_module = load_tools_module(BASE_DIR / config["tools_module"]) if "tools_module" in config else None
 
     trace = TraceWriter(BASE_DIR / "output" / "traces")
     data = TraceWriter(BASE_DIR / "output" / "data", run_id=trace.run_id)
 
-    for seed in seeds:
-        apis = reconstruct_library(seed, library_agent, trace)
-        tasks = generate_tasks(seed["id"], apis, task_agents, config["tasks_per_seed"], trace)
+    for library_id, apis in build_libraries(config, max_seeds, trace):
+        tasks = generate_tasks(library_id, apis, task_agents, config["tasks_per_seed"], trace)
         for item in tasks:
             messages = simulate_conversation(
-                seed["id"], item["task"], apis, config["simulation"], model, temperature, trace
+                library_id, item["task"], apis, config["simulation"], model, temperature, tools_module, trace
             )
             data.write(
                 skill=config["skill"],
-                seed_id=seed["id"],
+                seed_id=library_id,
                 task_agent=item["agent"],
                 task=item["task"],
-                api_list=apis,
+                tools=to_tools(apis),
                 messages=messages,
             )
 
