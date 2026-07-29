@@ -83,7 +83,8 @@ task_agents:
       Return JSON: {"task": "<the request>"}
 
 simulation:
-  max_messages: 14
+  min_messages: 10
+  max_messages: 20
 
   assistant_system_prompt: |
     You are an AI assistant that completes user requests using the tools available to

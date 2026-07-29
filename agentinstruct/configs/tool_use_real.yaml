@@ -27,6 +27,7 @@ task_agents:
       Return JSON: {"task": "<the request>"}
 
 simulation:
+  min_messages: 8
   max_messages: 14
 
   assistant_system_prompt: |

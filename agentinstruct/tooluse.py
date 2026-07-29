@@ -46,14 +46,18 @@ def reconstruct_library(seed: dict, library_agent: Agent, trace: TraceWriter) ->
     return [seed["api"]] + result["apis"]
 
 
-def build_libraries(config: dict, max_seeds: int | None, trace: TraceWriter) -> list[tuple[str, list[dict]]]:
+def build_jobs(config: dict, max_seeds: int | None, trace: TraceWriter) -> list[tuple[str, list[dict], str | None]]:
+    """One job = (seed_id, apis, scenario). Scenario seeds only apply with a fixed tools_file."""
     if "tools_file" in config:
         with open(BASE_DIR / config["tools_file"]) as f:
             apis = [tool["function"] for tool in json.load(f)]
-        return [(Path(config["tools_file"]).stem, apis)]
+        if "seeds" in config:
+            seeds = load_seeds(BASE_DIR / config["seeds"], max_seeds)
+            return [(seed["id"], apis, json.dumps(seed, indent=2)) for seed in seeds]
+        return [(Path(config["tools_file"]).stem, apis, None)]
     library_agent = agents_from_config([config["library_agent"]], config["model"], config["temperature"])[0]
     seeds = load_seeds(BASE_DIR / config["seeds"], max_seeds)
-    return [(seed["id"], reconstruct_library(seed, library_agent, trace)) for seed in seeds]
+    return [(seed["id"], reconstruct_library(seed, library_agent, trace), None) for seed in seeds]
 
 
 def generate_tasks(
@@ -62,24 +66,37 @@ def generate_tasks(
     task_agents: list[Agent],
     count: int,
     trace: TraceWriter,
+    scenario: str | None = None,
 ) -> list[dict]:
     chosen = random.sample(task_agents, min(count, len(task_agents)))
-    api_list = json.dumps(apis, indent=2)
+    agent_input = json.dumps(apis, indent=2)
+    if scenario:
+        agent_input = f"Available tools (JSON):\n{agent_input}\n\nScenario source material (JSON):\n{scenario}"
     tasks = []
     for agent in chosen:
-        result = agent.run_json(api_list)
-        trace.write(stage="seed_task", agent=agent.name, seed_id=seed_id, input=api_list, output=result)
+        result = agent.run_json(agent_input)
+        trace.write(stage="seed_task", agent=agent.name, seed_id=seed_id, input=agent_input, output=result)
         tasks.append({"agent": agent.name, "task": result["task"]})
     return tasks
 
 
-def user_turn(user_sim: Agent, conversation: list[dict], seed_id: str, trace: TraceWriter) -> str:
+NUDGE = "[The conversation must continue. Do not reply DONE: follow up naturally on your scenario or on what the assistant just told you.]"
+
+
+def user_turn(user_sim: Agent, conversation: list[dict], seed_id: str, trace: TraceWriter, nudge: bool = False) -> str:
     labels = {"user": "YOU (the user)", "assistant": "ASSISTANT"}
     texts = [m for m in conversation[1:] if m["role"] in labels and m.get("content")]
     prompt = "\n\n".join(f"{labels[m['role']]}: {m['content']}" for m in texts)
-    reply = user_sim.run(prompt or "The conversation has not started. Send your opening request.")
+    prompt = prompt or "The conversation has not started. Send your opening request."
+    if nudge:
+        prompt = f"{prompt}\n\n{NUDGE}"
+    reply = user_sim.run(prompt)
     trace.write(stage="simulation_turn", agent=user_sim.name, seed_id=seed_id, message=reply)
     return reply
+
+
+def is_done(reply: str) -> bool:
+    return reply.strip().strip('".').upper() == "DONE"
 
 
 def assistant_turn(conversation: list[dict], tools: list[dict], model: str, temperature: float, seed_id: str, trace: TraceWriter, tool_choice: str = "auto") -> dict:
@@ -138,7 +155,9 @@ def simulate_conversation(
         if len(conversation) >= sim["max_messages"]:
             break
         user_reply = user_turn(user_sim, conversation, seed_id, trace)
-        if user_reply.strip().strip('".').upper() == "DONE":
+        if is_done(user_reply) and len(conversation) < sim.get("min_messages", 0):
+            user_reply = user_turn(user_sim, conversation, seed_id, trace, nudge=True)
+        if is_done(user_reply):
             break
         conversation.append({"role": "user", "content": user_reply})
     return conversation
@@ -153,15 +172,15 @@ def run_tool_use(config_path: str | Path, max_seeds: int | None = None) -> Path:
     trace = TraceWriter(BASE_DIR / "output" / "traces")
     data = TraceWriter(BASE_DIR / "output" / "data", run_id=trace.run_id)
 
-    for library_id, apis in build_libraries(config, max_seeds, trace):
-        tasks = generate_tasks(library_id, apis, task_agents, config["tasks_per_seed"], trace)
+    for seed_id, apis, scenario in build_jobs(config, max_seeds, trace):
+        tasks = generate_tasks(seed_id, apis, task_agents, config["tasks_per_seed"], trace, scenario)
         for item in tasks:
             messages = simulate_conversation(
-                library_id, item["task"], apis, config["simulation"], model, temperature, tools_module, trace
+                seed_id, item["task"], apis, config["simulation"], model, temperature, tools_module, trace
             )
             data.write(
                 skill=config["skill"],
-                seed_id=library_id,
+                seed_id=seed_id,
                 task_agent=item["agent"],
                 task=item["task"],
                 tools=to_tools(apis),

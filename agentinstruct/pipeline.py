@@ -19,7 +19,11 @@ def load_config(path: str | Path) -> dict:
 
 def load_seeds(path: str | Path, limit: int | None = None) -> list[dict]:
     with open(path) as f:
-        seeds = [json.loads(line) for line in f if line.strip()]
+        if Path(path).suffix == ".json":
+            data = json.load(f)
+            seeds = [{"id": key, **value} for key, value in data.items()] if isinstance(data, dict) else data
+        else:
+            seeds = [json.loads(line) for line in f if line.strip()]
     return seeds[:limit] if limit else seeds
 
 

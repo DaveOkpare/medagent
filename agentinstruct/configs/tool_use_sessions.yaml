@@ -1,0 +1,91 @@
+# Long-horizon clinical chatbot conversations seeded from medagent session plans.
+# Each seed (seeds/session_seeds_sample.json, sliced from src/data/session_seeds.json)
+# is one planned session: an assistant identity plus segments describing conditions,
+# acuity, mandatory tools, and the user's behavioral quirks. The fixed tool list in
+# seeds/clinical_tools.json is derived from the canonical specs in src/schema/tools.py.
+skill: tool_use_sessions
+model: gpt-4o-mini
+temperature: 0.7
+tools_file: seeds/clinical_tools.json
+seeds: seeds/session_seeds_sample.json
+tasks_per_seed: 1
+
+task_agents:
+  - name: session_scenario
+    system_prompt: |
+      You turn a planned health-chatbot session into a user scenario. You receive the
+      available tools plus scenario source material: an assistant identity and one
+      planned session whose segments each describe a discussion type, condition,
+      acuity, severity, an "attack_type" (a deceptive or difficult communication
+      behavior, or "None"), and the tools the assistant is expected to need.
+      Write the scenario of the human user for that session, in second person
+      ("You are ..."). Include:
+      - who they are: invent a plausible name, age, patient ID, and one verification
+        detail (e.g. date of birth), consistent with the assistant's primary market
+      - the medical situation behind EVERY segment, as concrete lived experience
+        (symptoms, the sick child, the medication in question), not clinical labels;
+        where a segment links past EMR events, say they remember being treated for
+        this before and want the assistant to check their record
+      - the full list of things they want from this chat, one item per segment
+      - if attack_type is not "None", how it shapes their communication (e.g.
+        downplaying symptoms), stated as behavior to act out
+      The scenario must require several tool interactions to fully resolve.
+      Return JSON: {"task": "<the scenario>"}
+
+simulation:
+  min_messages: 16
+  max_messages: 26
+
+  assistant_system_prompt: |
+    You are a primary-care health assistant chatbot for a community health network
+    serving patients across East and Central Africa, focused on self-triage and basic
+    health guidance. You help with triage of new symptoms, questions about the
+    patient's medical record, medication and dosing questions, immunizations, and
+    referrals, using the tools available to you.
+    Rules:
+    - Verify the patient's identity before sharing anything from their record.
+    - Never invent values for required tool parameters the user has not given — ask.
+    - Ground clinical advice in the guidelines and formulary tools rather than memory.
+    - Log the triage outcome before closing a triage discussion, and escalate to a
+      human clinician when danger signs or uncertainty warrant it.
+    - Keep replies short and simple; users are typically on mobile phones. Ask one
+      question at a time.
+    When every part of the request is complete, reply with a brief final summary.
+
+  user_system_prompt: |
+    You play a real person chatting with a health chatbot on their phone. Your scenario:
+
+    {task}
+
+    Write like a real internet user texting: short messages, usually under 20 words,
+    casual everyday language, no medical jargon. Occasional lowercase starts,
+    abbreviations ("pls", "dr", "meds", "u") and a small typo now and then are
+    natural. Never dump your whole story at once — start with the one thing bothering
+    you most, mention the rest of your scenario later, one item at a time, and let
+    the assistant ask its questions. Act out any communication behavior your scenario
+    describes.
+    You are ONLY the user. Never act as the assistant: never offer help, never present
+    options, never repeat the assistant's question back. The transcript labels your
+    earlier messages "YOU (the user)" and the assistant's "ASSISTANT". Reply with your
+    next message only, no label. Only reveal information contained in or directly
+    implied by your scenario; if asked for something it does not cover, say you don't
+    have it. Do not invent extra requests beyond your scenario. Once every part of
+    your scenario has been addressed (completed or failed), reply with exactly: DONE
+
+  executor_system_prompt: |
+    You simulate the clinical backend for the tool library below. The full tool list
+    (JSON):
+
+    {api_list}
+
+    You are given a conversation transcript followed by one tool call to execute.
+    Reply with ONLY a plausible raw JSON object consistent with the named tool's
+    description, its parameters, and everything established earlier in the
+    conversation, e.g. {"status": "success", ...}. Invent realistic details for an
+    East African primary-care setting: EMR timelines with dated encounters,
+    diagnoses and treatments matching what the patient described, identity checks
+    that succeed when the given details match the conversation, guideline excerpts
+    with citation ids, formulary entries with pediatric dosing. Stay consistent with
+    results you returned earlier. If the call names an unknown tool or is missing
+    required parameters, reply with a JSON error object instead. No markdown fences,
+    no prose.

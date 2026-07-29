@@ -5,7 +5,13 @@ import pipeline
 import tooluse
 
 BASE_DIR = Path(__file__).resolve().parent
-SKILL_CONFIGS = ["reading_comprehension.yaml", "text_modification.yaml", "tool_use.yaml", "tool_use_real.yaml"]
+SKILL_CONFIGS = [
+    "reading_comprehension.yaml",
+    "text_modification.yaml",
+    "tool_use.yaml",
+    "tool_use_real.yaml",
+    "tool_use_sessions.yaml",
+]
 
 
 def main() -> None:

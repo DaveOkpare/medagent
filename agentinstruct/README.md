@@ -71,20 +71,30 @@ Each run writes two files named by run id:
 
 The assistant in `tooluse.py` uses native tool calling (the API's `tools` parameter)
 rather than the paper's `ACTION_TYPE : API_CALL` markdown protocol — a deliberate
-deviation so the generated conversations are chat-template-ready. `simulation.max_messages`
-soft-caps conversation length; conversations also end early when the user simulator's
-scenario is exhausted (it replies `DONE`, which is traced but not stored). Every
-conversation ends on an assistant text turn.
+deviation so the generated conversations are chat-template-ready.
+`simulation.min_messages` / `max_messages` bound conversation length: the user
+simulator ends the conversation by replying `DONE` (traced, not stored) once its
+scenario is exhausted, but a `DONE` below the floor gets nudged into a natural
+follow-up instead; the cap is soft. Every conversation ends on an assistant text
+turn — never on a tool result or a dangling user message.
 
 By default the tool library is hypothesized from a seed API description and results are
 simulated by the executor agent. Two optional config keys replace either side with real
 definitions and real code (see `configs/tool_use_real.yaml`):
 
 - `tools_file`: JSON file of function-calling tool definitions used verbatim (skips
-  seeds + library reconstruction).
+  library reconstruction).
 - `tools_module`: Python file with one function per tool name; calls are executed for
   real and their return values become the `role: tool` messages (errors come back as
   `{"error": ...}`).
+
+When `tools_file` and `seeds` are both set, seeds become *scenario* seeds instead of
+API seeds: each seed is handed to the task agents alongside the tool list, so rich
+planning data can drive long-horizon conversations. `configs/tool_use_sessions.yaml`
+demonstrates this with medagent session plans (`src/data/session_seeds.json`, sampled
+into `seeds/session_seeds_sample.json`) over clinical tools derived from
+`src/schema/tools.py`, with a user simulator written to text like a real internet
+user.
 
 ## Configuration
 
