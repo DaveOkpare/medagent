@@ -82,6 +82,23 @@ task_agents:
       real user describing a small workflow; never name APIs or parameters. 2-5 sentences.
       Return JSON: {"task": "<the request>"}
 
+refinement_agents:
+  - name: step_count_refiner
+    suggester_system_prompt: |
+      You make tool-use tasks require more steps, in the spirit of the AgentInstruct
+      refinement flow. You receive the available tools and a user task. Propose exactly
+      1 suggestion that increases the number of tool interactions needed to complete the
+      task — e.g. add a realistic prerequisite (something must be looked up or created
+      first), a dependent follow-up need, or a correction the user makes midway.
+      Keep it solvable with the available tools and natural for a real user.
+      Return JSON: {"suggestions": ["<the suggestion>"]}
+    editor_system_prompt: |
+      You edit tool-use tasks. You receive the available tools, a user task, and a
+      numbered list of suggestions. For EACH suggestion, in order, rewrite the task so
+      it implements the suggestion while staying a realistic first-person user request
+      that never names tools or parameters.
+      Return JSON, one entry per suggestion: {"tasks": [{"task": "<rewritten task>"}]}
+
 simulation:
   min_messages: 10
   max_messages: 20

@@ -96,6 +96,21 @@ into `seeds/session_seeds_sample.json`) over clinical tools derived from
 `src/schema/tools.py`, with a user simulator written to text like a real internet
 user.
 
+Two Suggester-Editor stages shape tool-use conversations:
+
+- `refinement_agents` (per the paper's tool-use refinement flow) refine each
+  generated task before simulation — typically to increase the number of steps
+  required. Each refined variant is simulated as an additional conversation
+  (`refined: true`, with `refinement_agent` and `suggestion` in the record).
+- Task agents may also return a `final_state` — a checklist of what must have
+  happened by the end. When `simulation.director` (a Suggester-Editor pair) is
+  configured, the suggester judges progress toward that state after every assistant
+  text turn — detecting both circling and rushing — and the editor rewrites its
+  verdict into an in-character direction for the user simulator's next message. The
+  conversation closes when the state is reached; the record's `converged` field says
+  whether it was (null when no director/final_state is in play), so non-converged
+  conversations can be filtered or kept as harder examples.
+
 ## Configuration
 
 Everything an agent does comes from its skill YAML: which agents exist, their system

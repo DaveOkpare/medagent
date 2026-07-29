@@ -7,6 +7,7 @@ from pathlib import Path
 import llm
 from agents import Agent, agents_from_config
 from pipeline import BASE_DIR, load_config, load_seeds
+from refinement import RefinementPair, refinement_pairs_from_config
 from tracing import TraceWriter
 
 
@@ -76,20 +77,44 @@ def generate_tasks(
     for agent in chosen:
         result = agent.run_json(agent_input)
         trace.write(stage="seed_task", agent=agent.name, seed_id=seed_id, input=agent_input, output=result)
-        tasks.append({"agent": agent.name, "task": result["task"]})
+        tasks.append({"agent": agent.name, "task": result["task"], "final_state": result.get("final_state")})
     return tasks
 
 
-NUDGE = "[The conversation must continue. Do not reply DONE: follow up naturally on your scenario or on what the assistant just told you.]"
+def refine_tasks(seed_id: str, item: dict, apis: list[dict], pairs: list[RefinementPair], trace: TraceWriter) -> list[dict]:
+    pair = random.choice(pairs)
+    base = (
+        f"Available tools (JSON):\n{json.dumps(apis, indent=2)}\n\n"
+        f"Task:\n{item['task']}\n\nTarget final state:\n{item.get('final_state') or 'not specified'}"
+    )
+    suggested = pair.suggester.run_json(base)
+    trace.write(stage="refinement_suggestions", agent=pair.suggester.name, seed_id=seed_id, input=base, output=suggested)
+    numbered = "\n".join(f"{i + 1}. {s}" for i, s in enumerate(suggested["suggestions"]))
+    edited = pair.editor.run_json(f"{base}\n\nSuggestions:\n{numbered}")
+    trace.write(stage="refinement_edit", agent=pair.editor.name, seed_id=seed_id, input=numbered, output=edited)
+    return [
+        {
+            "agent": item["agent"],
+            "task": task["task"],
+            "final_state": task.get("final_state") or item.get("final_state"),
+            "refined": True,
+            "refinement_agent": pair.name,
+            "suggestion": suggestion,
+        }
+        for suggestion, task in zip(suggested["suggestions"], edited["tasks"])
+    ]
 
 
-def user_turn(user_sim: Agent, conversation: list[dict], seed_id: str, trace: TraceWriter, nudge: bool = False) -> str:
+NUDGE = "The conversation must continue. Do not reply DONE: follow up naturally on your scenario or on what the assistant just told you."
+
+
+def user_turn(user_sim: Agent, conversation: list[dict], seed_id: str, trace: TraceWriter, note: str | None = None) -> str:
     labels = {"user": "YOU (the user)", "assistant": "ASSISTANT"}
     texts = [m for m in conversation[1:] if m["role"] in labels and m.get("content")]
     prompt = "\n\n".join(f"{labels[m['role']]}: {m['content']}" for m in texts)
     prompt = prompt or "The conversation has not started. Send your opening request."
-    if nudge:
-        prompt = f"{prompt}\n\n{NUDGE}"
+    if note:
+        prompt = f"{prompt}\n\n[Direction for your next message: {note}]"
     reply = user_sim.run(prompt)
     trace.write(stage="simulation_turn", agent=user_sim.name, seed_id=seed_id, message=reply)
     return reply
@@ -97,6 +122,21 @@ def user_turn(user_sim: Agent, conversation: list[dict], seed_id: str, trace: Tr
 
 def is_done(reply: str) -> bool:
     return reply.strip().strip('".').upper() == "DONE"
+
+
+def direct_next(director: RefinementPair, task: str, final_state: str, conversation: list[dict], seed_id: str, trace: TraceWriter) -> str | None:
+    """Returns None once the final state is reached, else a steering note for the user simulator."""
+    progress = (
+        f"Task (the user's scenario):\n{task}\n\nTarget final state:\n{final_state}\n\n"
+        f"Transcript so far:\n{transcript(conversation)}"
+    )
+    verdict = director.suggester.run_json(progress)
+    trace.write(stage="direction_suggestion", agent=director.suggester.name, seed_id=seed_id, input=progress, output=verdict)
+    if verdict["reached"]:
+        return None
+    note = director.editor.run(f"{progress}\n\nSuggestion:\n{verdict['suggestion']}")
+    trace.write(stage="direction_edit", agent=director.editor.name, seed_id=seed_id, input=verdict["suggestion"], output=note)
+    return note
 
 
 def assistant_turn(conversation: list[dict], tools: list[dict], model: str, temperature: float, seed_id: str, trace: TraceWriter, tool_choice: str = "auto") -> dict:
@@ -127,14 +167,17 @@ def execute_call(call: dict, executor: Agent, tools_module, conversation: list[d
 def simulate_conversation(
     seed_id: str,
     task: str,
+    final_state: str | None,
     apis: list[dict],
     sim: dict,
     model: str,
     temperature: float,
     tools_module,
+    director: RefinementPair | None,
     trace: TraceWriter,
-) -> list[dict]:
+) -> tuple[list[dict], bool | None]:
     tools = to_tools(apis)
+    converged = None if not (director and final_state) else False
     user_sim = Agent("user_simulator", sim["user_system_prompt"].replace("{task}", task), model, temperature)
     executor = Agent("environment_executor", sim["executor_system_prompt"].replace("{api_list}", json.dumps(apis, indent=2)), model, temperature)
     conversation = [{"role": "system", "content": sim["assistant_system_prompt"]}]
@@ -154,19 +197,33 @@ def simulate_conversation(
             continue
         if len(conversation) >= sim["max_messages"]:
             break
-        user_reply = user_turn(user_sim, conversation, seed_id, trace)
+        note = None
+        if director and final_state:
+            note = direct_next(director, task, final_state, conversation, seed_id, trace)
+            if note is None:
+                converged = True
+                if len(conversation) >= sim.get("min_messages", 0):
+                    break
+                note = NUDGE
+        user_reply = user_turn(user_sim, conversation, seed_id, trace, note)
+        if is_done(user_reply) and note:
+            user_reply = user_turn(user_sim, conversation, seed_id, trace, f"Do not reply DONE. {note}")
         if is_done(user_reply) and len(conversation) < sim.get("min_messages", 0):
-            user_reply = user_turn(user_sim, conversation, seed_id, trace, nudge=True)
+            user_reply = user_turn(user_sim, conversation, seed_id, trace, NUDGE)
         if is_done(user_reply):
             break
         conversation.append({"role": "user", "content": user_reply})
-    return conversation
+    return conversation, converged
 
 
 def run_tool_use(config_path: str | Path, max_seeds: int | None = None) -> Path:
     config = load_config(config_path)
     model, temperature = config["model"], config["temperature"]
     task_agents = agents_from_config(config["task_agents"], model, temperature)
+    refinement_pairs = refinement_pairs_from_config(config.get("refinement_agents", []), model, temperature)
+    director = None
+    if "director" in config["simulation"]:
+        director = refinement_pairs_from_config([config["simulation"]["director"]], model, temperature)[0]
     tools_module = load_tools_module(BASE_DIR / config["tools_module"]) if "tools_module" in config else None
 
     trace = TraceWriter(BASE_DIR / "output" / "traces")
@@ -175,17 +232,29 @@ def run_tool_use(config_path: str | Path, max_seeds: int | None = None) -> Path:
     for seed_id, apis, scenario in build_jobs(config, max_seeds, trace):
         tasks = generate_tasks(seed_id, apis, task_agents, config["tasks_per_seed"], trace, scenario)
         for item in tasks:
-            messages = simulate_conversation(
-                seed_id, item["task"], apis, config["simulation"], model, temperature, tools_module, trace
-            )
-            data.write(
-                skill=config["skill"],
-                seed_id=seed_id,
-                task_agent=item["agent"],
-                task=item["task"],
-                tools=to_tools(apis),
-                messages=messages,
-            )
+            variants = [dict(item, refined=False)]
+            if refinement_pairs:
+                variants += refine_tasks(seed_id, item, apis, refinement_pairs, trace)
+            for variant in variants:
+                messages, converged = simulate_conversation(
+                    seed_id, variant["task"], variant.get("final_state"), apis,
+                    config["simulation"], model, temperature, tools_module, director, trace,
+                )
+                record = {
+                    "skill": config["skill"],
+                    "seed_id": seed_id,
+                    "task_agent": variant["agent"],
+                    "task": variant["task"],
+                    "final_state": variant.get("final_state"),
+                    "converged": converged,
+                    "refined": variant["refined"],
+                    "tools": to_tools(apis),
+                    "messages": messages,
+                }
+                if variant["refined"]:
+                    record["refinement_agent"] = variant["refinement_agent"]
+                    record["suggestion"] = variant["suggestion"]
+                data.write(**record)
 
     print(f"traces: {trace.path}")
     print(f"data:   {data.path}")
