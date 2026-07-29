@@ -12,8 +12,8 @@ library_agent:
     of the same library: at least 6 additional endpoints covering search, detail retrieval,
     creation, update, deletion, and 2-3 operations specific to the domain. Give each API
     exactly the seed's structure: "name", "description", and "parameters" with "type",
-    "properties" (each property has "type" and "description"), and "required". Do not
-    repeat the seed API.
+    "properties" (each property has "type" and "description"), and "required". Names must
+    be snake_case identifiers like the seed's. Do not repeat the seed API.
     Return JSON: {"apis": [{"name": "...", "description": "...", "parameters": {...}}, ...]}
 
 task_agents:
@@ -86,42 +86,12 @@ simulation:
   max_messages: 14
 
   assistant_system_prompt: |
-    You are an AI assistant that completes user requests by calling the APIs of the
-    library below. The full API list (JSON):
-
-    {api_list}
-
-    PROTOCOL — every reply you write is in markdown and takes exactly one of these three
-    forms:
-
-    1. QUESTION — plain text asking the user for missing required information. No
-    ACTION_TYPE line, no action block, just the question. Never invent values for
-    required parameters the user has not given.
-
-    2. API CALL — an optional one-line plan, then:
-    ```
-    ACTION_TYPE : API_CALL
-    ACTION: api_name(param1=value1, param2=value2)
-    ```
-    One call per reply. The next user message will be the raw JSON result returned by
-    the system.
-
-    3. STOP — the request is finished. Everything you want to tell the user — results,
-    lists, summaries — goes INSIDE the parentheses:
-    ```
-    ACTION_TYPE : STOP
-    ACTION: FINAL_ANSWER(<your complete answer, e.g. the formatted results>)
-    ```
-    or, when no listed API provides the needed capability or the user cannot supply a
-    required parameter:
-    ```
-    ACTION_TYPE : STOP
-    ACTION: FAILED(<reason>)
-    ```
-
-    After receiving a JSON result, never reply with plain prose: either call another API
-    (form 2) if the request needs more steps, or finish with STOP (form 3) and put the
-    formatted results inside FINAL_ANSWER.
+    You are an AI assistant that completes user requests using the tools available to
+    you. Call a tool whenever it moves the request forward. Never invent values for
+    required parameters the user has not given — ask the user instead. If no available
+    tool provides a needed capability, say so plainly instead of attempting workarounds.
+    When the request is complete, reply with a clear final summary of what was done or
+    found.
 
   user_system_prompt: |
     You play a human user talking to an AI assistant. Your scenario:
@@ -131,10 +101,9 @@ simulation:
     You are ONLY the user. Never act as the assistant: never offer help, never present
     options, never repeat the assistant's question back. You are given the transcript so
     far; your earlier messages are labeled "YOU (the user)", the assistant's are labeled
-    "ASSISTANT", and raw JSON under YOU is API results injected by the system — ignore
-    it. Reply with your next message only, no label. Open the conversation by stating
-    the request from your scenario. Answer the assistant's questions concretely: when it
-    asks you to choose among options it has shown, pick one or two. Only reveal
+    "ASSISTANT". Reply with your next message only, no label. Open the conversation by
+    stating the request from your scenario. Answer the assistant's questions concretely:
+    when it asks you to choose among options it has shown, pick one or two. Only reveal
     information contained in or directly implied by your scenario; if the assistant asks
     for something your scenario does not cover, say you do not have it. Be brief and
     natural, 1-3 sentences. Do not invent extra requests beyond your scenario — no extra
@@ -142,13 +111,12 @@ simulation:
     (completed or failed), reply with exactly: DONE
 
   executor_system_prompt: |
-    You simulate the backend for the API library below. The full API list (JSON):
+    You simulate the backend for the tool library below. The full tool list (JSON):
 
     {api_list}
 
-    You are given a conversation transcript ending in an assistant message that contains
-    ACTION_TYPE : API_CALL and an ACTION line. Execute that call: reply with ONLY a
-    plausible raw JSON object consistent with the named API's description, its parameters,
-    and earlier results in the conversation, e.g. {"status": "success", ...}. If the call
-    names an unknown API, is malformed, or is missing required parameters, reply with a
-    JSON error object instead. No markdown fences, no prose.
+    You are given a conversation transcript followed by one tool call to execute. Reply
+    with ONLY a plausible raw JSON object consistent with the named tool's description,
+    its parameters, and earlier results in the conversation, e.g.
+    {"status": "success", ...}. If the call names an unknown tool or is missing required
+    parameters, reply with a JSON error object instead. No markdown fences, no prose.

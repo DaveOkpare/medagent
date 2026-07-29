@@ -1,0 +1,46 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "calculate_bmi",
+      "description": "Calculates body mass index and its clinical category from weight and height.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "weight_kg": {"type": "number", "description": "Body weight in kilograms."},
+          "height_cm": {"type": "number", "description": "Height in centimeters."}
+        },
+        "required": ["weight_kg", "height_cm"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "convert_weight",
+      "description": "Converts a weight value between pounds and kilograms.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "value": {"type": "number", "description": "The weight value to convert."},
+          "to_unit": {"type": "string", "description": "Target unit: 'kg' or 'lb'."}
+        },
+        "required": ["value", "to_unit"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "daily_fluid_requirement",
+      "description": "Calculates the daily maintenance fluid requirement in milliliters for a patient of a given weight, using the Holliday-Segar method.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "weight_kg": {"type": "number", "description": "Patient weight in kilograms."}
+        },
+        "required": ["weight_kg"]
+      }
+    }
+  }
+]

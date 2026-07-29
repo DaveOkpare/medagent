@@ -5,7 +5,7 @@ import pipeline
 import tooluse
 
 BASE_DIR = Path(__file__).resolve().parent
-SKILL_CONFIGS = ["reading_comprehension.yaml", "text_modification.yaml", "tool_use.yaml"]
+SKILL_CONFIGS = ["reading_comprehension.yaml", "text_modification.yaml", "tool_use.yaml", "tool_use_real.yaml"]
 
 
 def main() -> None:
@@ -16,7 +16,7 @@ def main() -> None:
     for name in SKILL_CONFIGS:
         config_path = BASE_DIR / "configs" / name
         print(f"=== {name} ===")
-        if name == "tool_use.yaml":
+        if name.startswith("tool_use"):
             tooluse.run_tool_use(config_path, args.max_seeds)
         else:
             pipeline.run_skill(config_path, args.max_seeds)
