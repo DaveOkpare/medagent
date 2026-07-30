@@ -1,7 +1,7 @@
 [
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Kato Emmanuel",
     "age": 12,
     "sex": "M",
@@ -155,7 +155,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Chidinma Okafor",
     "age": 28,
     "sex": "F",
@@ -239,7 +239,7 @@
   },
   {
     "nationality": "Guinean",
-    "language": "French",
+    "language": "Fula",
     "name": "Mamadou Diallo",
     "age": 28,
     "sex": "M",
@@ -359,7 +359,7 @@
   },
   {
     "nationality": "Beninese",
-    "language": "French",
+    "language": "Fon",
     "name": "Rachelle Dossou",
     "age": 64,
     "sex": "F",
@@ -3250,7 +3250,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Wanjiru Kamau",
     "age": 43,
     "sex": "F",
@@ -4671,7 +4671,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Grace Nakato",
     "age": 9,
     "sex": "F",
@@ -4793,7 +4793,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Emeka Okonkwo",
     "age": 29,
     "sex": "M",
@@ -5069,7 +5069,7 @@
   },
   {
     "nationality": "Togolese",
-    "language": "Fon",
+    "language": "Akan",
     "name": "Komla Adjei",
     "age": 7,
     "sex": "M",
@@ -5153,7 +5153,7 @@
   },
   {
     "nationality": "Basotho (Lesotho)",
-    "language": "Northern Sotho",
+    "language": "Southern Sotho",
     "name": "Mamello Ntsihlele",
     "age": 34,
     "sex": "F",
@@ -5266,7 +5266,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Hausa",
     "name": "Terungwa Ityavyar",
     "age": 13,
     "sex": "M",
@@ -6352,7 +6352,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Southern Sotho",
     "name": "Thabo Mokoena",
     "age": 66,
     "sex": "M",
@@ -7542,7 +7542,7 @@
   },
   {
     "nationality": "Congolese (DRC)",
-    "language": "French",
+    "language": "Swahili",
     "name": "Jean-Claude Kabongo",
     "age": 52,
     "sex": "M",
@@ -8126,7 +8126,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "Swahili",
+    "language": "Arabic",
     "name": "Rashid Mugisha",
     "age": 38,
     "sex": "M",
@@ -8304,7 +8304,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Consolata Wambui",
     "age": 47,
     "sex": "F",
@@ -8426,7 +8426,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Yoruba",
     "name": "Olumide Bakare",
     "age": 40,
     "sex": "M",
@@ -8932,7 +8932,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Twi",
     "name": "Abena Owusu",
     "age": 24,
     "sex": "F",
@@ -9000,7 +9000,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Godwin Uzoma",
     "age": 21,
     "sex": "M",
@@ -9041,7 +9041,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Efua Asante",
     "age": 35,
     "sex": "F",
@@ -10010,7 +10010,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Twi",
     "name": "Adjoa Boateng",
     "age": 77,
     "sex": "F",
@@ -13206,7 +13206,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Chiamaka Nnamdi",
     "age": 23,
     "sex": "F",
@@ -13626,7 +13626,7 @@
   },
   {
     "nationality": "Tanzanian",
-    "language": "English",
+    "language": "Swahili",
     "name": "Grace Mahenge",
     "age": 35,
     "sex": "F",
@@ -14245,7 +14245,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Faith Chebet",
     "age": 24,
     "sex": "F",
@@ -14672,7 +14672,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Esther Nyambura",
     "age": 42,
     "sex": "F",
@@ -15230,7 +15230,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Abigail Tetteh",
     "age": 16,
     "sex": "F",
@@ -15929,7 +15929,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Anthony Nwosu",
     "age": 69,
     "sex": "M",
@@ -16150,7 +16150,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Yoruba",
     "name": "Feyisayo Alabi",
     "age": 31,
     "sex": "F",
@@ -16639,7 +16639,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "Akan",
+    "language": "Twi",
     "name": "Ama Serwaa",
     "age": 0.29,
     "sex": "F",
@@ -17339,7 +17339,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Hausa",
     "name": "Michael Danjuma",
     "age": 26,
     "sex": "M",
@@ -17508,7 +17508,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Yoruba",
     "name": "Bukola Fashola",
     "age": 49,
     "sex": "F",
@@ -18056,7 +18056,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Eseza Namuli",
     "age": 91,
     "sex": "F",
@@ -18288,7 +18288,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Afrikaans",
     "name": "Craig Fortune",
     "age": 45,
     "sex": "M",
@@ -18399,7 +18399,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Peter Kiptoo",
     "age": 44,
     "sex": "M",
@@ -18440,7 +18440,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Daniel Mutiso",
     "age": 54,
     "sex": "M",
@@ -18611,7 +18611,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Yoruba",
     "name": "Grace Adeyemi",
     "age": 80,
     "sex": "F",
@@ -21333,7 +21333,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Rose Namusoke",
     "age": 53,
     "sex": "F",
@@ -21484,7 +21484,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "Swahili",
+    "language": "English",
     "name": "Erick Omondi",
     "age": 32,
     "sex": "M",
@@ -21527,7 +21527,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Zulu",
     "name": "Lindiwe Khumalo",
     "age": 33,
     "sex": "F",
@@ -21857,7 +21857,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Yoruba",
     "name": "Samuel Adewale",
     "age": 69,
     "sex": "M",
@@ -22230,7 +22230,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "David Okoro",
     "age": 28,
     "sex": "M",
@@ -22418,7 +22418,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Lucy Wangari",
     "age": 34,
     "sex": "F",
@@ -22696,7 +22696,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Brian Kiplangat",
     "age": 20,
     "sex": "M",
@@ -22847,7 +22847,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Moses Ssemwogerere",
     "age": 40,
     "sex": "M",
@@ -23306,7 +23306,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Kwame Mensah",
     "age": 42,
     "sex": "M",
@@ -23744,7 +23744,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Jane Wairimu",
     "age": 49,
     "sex": "F",
@@ -24122,7 +24122,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Yoruba",
     "name": "Christopher Adeyemi",
     "age": 74,
     "sex": "M",
@@ -24791,7 +24791,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Sarah Nabirye",
     "age": 33,
     "sex": "F",
@@ -25163,7 +25163,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Yoruba",
     "name": "Emmanuel Adeleke",
     "age": 72,
     "sex": "M",
@@ -25667,7 +25667,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Chidinma Uzo",
     "age": 30,
     "sex": "F",
@@ -26031,7 +26031,7 @@
   },
   {
     "nationality": "Guinean",
-    "language": "French",
+    "language": "Fula",
     "name": "Aissatou Bah",
     "age": 52,
     "sex": "F",
@@ -27067,7 +27067,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Victor Kamau",
     "age": 35,
     "sex": "M",
@@ -27214,7 +27214,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "Akan",
+    "language": "Twi",
     "name": "Akosua Boateng",
     "age": 72,
     "sex": "F",
@@ -27915,7 +27915,7 @@
   },
   {
     "nationality": "Tanzanian",
-    "language": "English",
+    "language": "Swahili",
     "name": "Emmanuel Mrema",
     "age": 42,
     "sex": "M",
@@ -28092,7 +28092,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Caroline Njoroge",
     "age": 39,
     "sex": "F",
@@ -28160,7 +28160,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Josephine Antwi",
     "age": 44,
     "sex": "F",
@@ -29135,7 +29135,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Beatrice Wafula",
     "age": 37,
     "sex": "F",
@@ -29582,7 +29582,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "Pidgin",
+    "language": "Akan",
     "name": "Kwesi Appiah",
     "age": 62,
     "sex": "M",
@@ -29849,7 +29849,7 @@
   },
   {
     "nationality": "Tanzanian",
-    "language": "English",
+    "language": "Swahili",
     "name": "Elias Mwakasege",
     "age": 30,
     "sex": "M",
@@ -30015,7 +30015,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Peter Eze",
     "age": 41,
     "sex": "M",
@@ -30203,7 +30203,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Blessing Nwankwo",
     "age": 59,
     "sex": "F",
@@ -30326,7 +30326,7 @@
   },
   {
     "nationality": "Beninese",
-    "language": "French",
+    "language": "Fon",
     "name": "Chantal Houngbedji",
     "age": 25,
     "sex": "F",
@@ -30596,7 +30596,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Hausa",
     "name": "Rejoice Danladi",
     "age": 20,
     "sex": "F",
@@ -31076,7 +31076,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Afrikaans",
     "name": "Ryan Pretorius",
     "age": 35,
     "sex": "M",
@@ -31455,7 +31455,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Chibuzor Nnaji",
     "age": 33,
     "sex": "M",
@@ -31496,7 +31496,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Afrikaans",
     "name": "Emma van der Merwe",
     "age": 16,
     "sex": "F",
@@ -32251,7 +32251,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "Pidgin",
+    "language": "Akan",
     "name": "Kojo Darko",
     "age": 41,
     "sex": "M",
@@ -32865,7 +32865,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Yoruba",
     "name": "Tunde Bamgbose",
     "age": 32,
     "sex": "M",
@@ -33642,7 +33642,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Fred Ssekandi",
     "age": 65,
     "sex": "M",
@@ -33688,7 +33688,7 @@
   },
   {
     "nationality": "Congolese (DRC)",
-    "language": "French",
+    "language": "Swahili",
     "name": "Alphonse Ilunga",
     "age": 61,
     "sex": "M",
@@ -34552,7 +34552,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Joy Okwuosa",
     "age": 10,
     "sex": "F",
@@ -35765,7 +35765,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Beatrice Ofori",
     "age": 53,
     "sex": "F",
@@ -36152,7 +36152,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Success Ogbonna",
     "age": 23,
     "sex": "M",
@@ -36584,7 +36584,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Faith Ikechukwu",
     "age": 31,
     "sex": "F",
@@ -36935,7 +36935,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Godfrey Kavuma",
     "age": 74,
     "sex": "M",
@@ -37962,7 +37962,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Charles Mwangi",
     "age": 46,
     "sex": "M",
@@ -38644,7 +38644,7 @@
   },
   {
     "nationality": "Somali",
-    "language": "Arabic",
+    "language": "Somali",
     "name": "Yusuf Ali Nur",
     "age": 43,
     "sex": "M",
@@ -39171,7 +39171,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Kwabena Asare",
     "age": 3,
     "sex": "M",
@@ -40658,7 +40658,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Yoruba",
     "name": "Praise Adeyanju",
     "age": 12,
     "sex": "F",
@@ -40983,7 +40983,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Zulu",
     "name": "Nomvula Dube",
     "age": 25,
     "sex": "F",
@@ -41423,7 +41423,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Nana Yaw Adjei",
     "age": 5,
     "sex": "M",
@@ -41912,7 +41912,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Robert Tumusiime",
     "age": 46,
     "sex": "M",
@@ -42790,7 +42790,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Blessing Iwuchukwu",
     "age": 11,
     "sex": "F",
@@ -42907,7 +42907,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Joel Mugerwa",
     "age": 0.4,
     "sex": "M",
@@ -43325,7 +43325,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Rita Dike",
     "age": 37,
     "sex": "F",
@@ -45228,7 +45228,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Daniel Okorie",
     "age": 0.27,
     "sex": "M",
@@ -45514,7 +45514,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Yoruba",
     "name": "Baba Adisa",
     "age": 87,
     "sex": "M",
@@ -46018,7 +46018,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Ngozi Umeh",
     "age": 27,
     "sex": "F",
@@ -46161,7 +46161,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Trevor Kiggundu",
     "age": 20,
     "sex": "M",
@@ -46358,7 +46358,7 @@
   },
   {
     "nationality": "Tanzanian",
-    "language": "English",
+    "language": "Swahili",
     "name": "Godwin Massawe",
     "age": 36,
     "sex": "M",
@@ -46953,7 +46953,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Chiamaka Duru",
     "age": 29,
     "sex": "F",
@@ -47100,7 +47100,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Ivy Nabatanzi",
     "age": 0.94,
     "sex": "F",
@@ -47767,7 +47767,7 @@
   },
   {
     "nationality": "Congolese (DRC)",
-    "language": "French",
+    "language": "Swahili",
     "name": "Antoine Mbuyi",
     "age": 61,
     "sex": "M",
@@ -48240,7 +48240,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Ian Mutua",
     "age": 9,
     "sex": "M",
@@ -48896,7 +48896,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Emeka Chukwu",
     "age": 16,
     "sex": "M",
@@ -49039,7 +49039,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "Swahili",
+    "language": "Luganda",
     "name": "Fatuma Namulindwa",
     "age": 34,
     "sex": "F",
@@ -49107,7 +49107,7 @@
   },
   {
     "nationality": "Basotho (Lesotho)",
-    "language": "Northern Sotho",
+    "language": "Southern Sotho",
     "name": "Thabang Mokete",
     "age": 4,
     "sex": "M",
@@ -49644,7 +49644,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Victoria Nwachukwu",
     "age": 63,
     "sex": "F",
@@ -50069,7 +50069,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Adaobi Nnamani",
     "age": 46,
     "sex": "F",
@@ -50649,7 +50649,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Kofi Amankwah",
     "age": 91,
     "sex": "M",
@@ -50982,7 +50982,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Afrikaans",
     "name": "Kelly van der Merwe",
     "age": 26,
     "sex": "F",
@@ -51907,7 +51907,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Grace Amoah",
     "age": 65,
     "sex": "F",
@@ -52290,7 +52290,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Zulu",
     "name": "Amahle Ngcobo",
     "age": 5,
     "sex": "F",
@@ -52331,7 +52331,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Agnes Chepkoech",
     "age": 57,
     "sex": "F",
@@ -52484,7 +52484,7 @@
   },
   {
     "nationality": "Chadian",
-    "language": "Arabic",
+    "language": "French",
     "name": "Idriss Youssouf",
     "age": 27,
     "sex": "M",
@@ -52555,7 +52555,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Afrikaans",
     "name": "Andre Botha",
     "age": 50,
     "sex": "M",
@@ -52899,7 +52899,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Afrikaans",
     "name": "Trevor Adams",
     "age": 51,
     "sex": "M",
@@ -53650,7 +53650,7 @@
   },
   {
     "nationality": "Congolese (DRC)",
-    "language": "Lingala",
+    "language": "Swahili",
     "name": "Grace Ilunga",
     "age": 20,
     "sex": "F",
@@ -53913,7 +53913,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Zulu",
     "name": "Desmond Ntuli",
     "age": 84,
     "sex": "M",
@@ -53954,7 +53954,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "David Ilo",
     "age": 6,
     "sex": "M",
@@ -55445,7 +55445,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Mercy Njeri",
     "age": 28,
     "sex": "F",
@@ -55899,7 +55899,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Abena Frimpong",
     "age": 35,
     "sex": "F",
@@ -56924,7 +56924,7 @@
   },
   {
     "nationality": "Congolese (DRC)",
-    "language": "French",
+    "language": "Lingala",
     "name": "Christelle Mbala",
     "age": 22,
     "sex": "F",
@@ -57773,7 +57773,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Samuel Boakye",
     "age": 37,
     "sex": "M",
@@ -59907,7 +59907,7 @@
   },
   {
     "nationality": "Beninese",
-    "language": "French",
+    "language": "Fon",
     "name": "Innocent Houngbo",
     "age": 42,
     "sex": "M",
@@ -60039,7 +60039,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Rose Wanjala",
     "age": 51,
     "sex": "F",
@@ -60125,7 +60125,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Kwaku Osei",
     "age": 5,
     "sex": "M",
@@ -60644,7 +60644,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Yoruba",
     "name": "Funmilayo Adeoye",
     "age": 45,
     "sex": "F",
@@ -61839,7 +61839,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Zulu",
     "name": "Sizwe Dlamini",
     "age": 49,
     "sex": "M",
@@ -62467,7 +62467,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Diana Wanjiru",
     "age": 22,
     "sex": "F",
@@ -62612,7 +62612,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Peter Wafula",
     "age": 48,
     "sex": "M",
@@ -62765,7 +62765,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "Pidgin",
+    "language": "Akan",
     "name": "Emmanuel Yeboah",
     "age": 38,
     "sex": "M",
@@ -62982,7 +62982,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "Swahili",
+    "language": "Luganda",
     "name": "Zaituni Namusisi",
     "age": 70,
     "sex": "F",
@@ -63964,7 +63964,7 @@
   },
   {
     "nationality": "Tanzanian",
-    "language": "English",
+    "language": "Swahili",
     "name": "Frank Mtui",
     "age": 27,
     "sex": "M",
@@ -64194,7 +64194,7 @@
   },
   {
     "nationality": "Tanzanian",
-    "language": "English",
+    "language": "Swahili",
     "name": "Elia Mushi",
     "age": 0.35,
     "sex": "M",
@@ -64405,7 +64405,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Isaac Mukasa",
     "age": 28,
     "sex": "M",
@@ -64446,7 +64446,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Blessing Nnamdi",
     "age": 31,
     "sex": "F",
@@ -65091,7 +65091,7 @@
   },
   {
     "nationality": "Congolese (DRC)",
-    "language": "French",
+    "language": "Swahili",
     "name": "Divin Kalala",
     "age": 4,
     "sex": "M",
@@ -65448,7 +65448,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Onyinye Chukwuka",
     "age": 32,
     "sex": "F",
@@ -65636,7 +65636,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "Swahili",
+    "language": "Luganda",
     "name": "Juma Ssali",
     "age": 1.77,
     "sex": "M",
@@ -65873,7 +65873,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Peace Obi",
     "age": 9,
     "sex": "F",
@@ -65941,7 +65941,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Emmanuel Nweke",
     "age": 1.73,
     "sex": "M",
@@ -66141,7 +66141,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Kwame Darko",
     "age": 2,
     "sex": "M",
@@ -66265,7 +66265,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Patrick Musoke",
     "age": 55,
     "sex": "M",
@@ -67188,7 +67188,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Hausa",
     "name": "Zainab Yusuf",
     "age": 23,
     "sex": "F",
@@ -68091,7 +68091,7 @@
   },
   {
     "nationality": "Tanzanian",
-    "language": "English",
+    "language": "Swahili",
     "name": "Consolata Mushi",
     "age": 62,
     "sex": "F",
@@ -68134,7 +68134,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Margaret Nwankwo",
     "age": 86,
     "sex": "F",
@@ -69075,7 +69075,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Gabriel Okoro",
     "age": 73,
     "sex": "M",
@@ -69548,7 +69548,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Yoruba",
     "name": "Folake Aderibigbe",
     "age": 38,
     "sex": "F",
@@ -69737,7 +69737,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Dennis Kimani",
     "age": 36,
     "sex": "M",
@@ -70266,7 +70266,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Isaac Amoah",
     "age": 35,
     "sex": "M",
@@ -70606,7 +70606,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Kwabena Mensah",
     "age": 4,
     "sex": "M",
@@ -73001,7 +73001,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Winnie Nakimuli",
     "age": 2,
     "sex": "F",
@@ -73171,7 +73171,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Esther Muthoni",
     "age": 40,
     "sex": "F",
@@ -73360,7 +73360,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Comfort Yankson",
     "age": 44,
     "sex": "F",
@@ -73669,7 +73669,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Afrikaans",
     "name": "Ashley Meyer",
     "age": 29,
     "sex": "M",
@@ -75134,7 +75134,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Afrikaans",
     "name": "Deborah van Wyk",
     "age": 54,
     "sex": "F",
@@ -76248,7 +76248,7 @@
   },
   {
     "nationality": "Somali",
-    "language": "Arabic",
+    "language": "Somali",
     "name": "Abdirahman Yusuf",
     "age": 30,
     "sex": "M",
@@ -77358,7 +77358,7 @@
   },
   {
     "nationality": "Congolese (DRC)",
-    "language": "Lingala",
+    "language": "Swahili",
     "name": "Bijoux Kalonji",
     "age": 37,
     "sex": "F",
@@ -77594,7 +77594,7 @@
   },
   {
     "nationality": "Congolese (DRC)",
-    "language": "Lingala",
+    "language": "Swahili",
     "name": "Patrick Mbuyi",
     "age": 27,
     "sex": "M",
@@ -77635,7 +77635,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Emmanuel Asante",
     "age": 53,
     "sex": "M",
@@ -78570,7 +78570,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Margaret Wambui",
     "age": 78,
     "sex": "F",
@@ -79091,7 +79091,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Blessing Eze",
     "age": 10,
     "sex": "F",
@@ -79132,7 +79132,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Faith Wanjala",
     "age": 19,
     "sex": "F",
@@ -81051,7 +81051,7 @@
   },
   {
     "nationality": "Senegalese",
-    "language": "French",
+    "language": "Fula",
     "name": "Aissatou Diallo",
     "age": 21,
     "sex": "F",
@@ -81596,7 +81596,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Brian Kiptoo",
     "age": 16,
     "sex": "M",
@@ -81943,7 +81943,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Peter Mwangi",
     "age": 67,
     "sex": "M",
@@ -82338,7 +82338,7 @@
   },
   {
     "nationality": "Congolese (DRC)",
-    "language": "French",
+    "language": "Swahili",
     "name": "Chantal Kabeya",
     "age": 14,
     "sex": "F",
@@ -82905,7 +82905,7 @@
   },
   {
     "nationality": "Zimbabwean",
-    "language": "Shona",
+    "language": "Zulu",
     "name": "Tapiwa Moyo",
     "age": 29,
     "sex": "M",
@@ -83504,7 +83504,7 @@
   },
   {
     "nationality": "Congolese (DRC)",
-    "language": "French",
+    "language": "Swahili",
     "name": "Junior Kabongo",
     "age": 29,
     "sex": "M",
@@ -84331,7 +84331,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Emeka Anyanwu",
     "age": 17,
     "sex": "M",
@@ -84750,7 +84750,7 @@
   },
   {
     "nationality": "South African",
-    "language": "English",
+    "language": "Afrikaans",
     "name": "Ryan Fortune",
     "age": 39,
     "sex": "M",
@@ -85001,7 +85001,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Grace Ibekwe",
     "age": 55,
     "sex": "F",
@@ -86448,7 +86448,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Sarah Namusoke",
     "age": 34,
     "sex": "F",
@@ -87466,7 +87466,7 @@
   },
   {
     "nationality": "Zambian",
-    "language": "English",
+    "language": "Zulu",
     "name": "Kondwani Phiri",
     "age": 40,
     "sex": "M",
@@ -87655,7 +87655,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Daniel Okoye",
     "age": 14,
     "sex": "M",
@@ -88566,7 +88566,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Pidgin",
     "name": "Rita Osayande",
     "age": 26,
     "sex": "F",
@@ -89042,7 +89042,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Esther Chebet",
     "age": 27,
     "sex": "F",
@@ -89371,7 +89371,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Ifeanyi Nwafor",
     "age": 17,
     "sex": "M",
@@ -89546,7 +89546,7 @@
   },
   {
     "nationality": "Somali",
-    "language": "Arabic",
+    "language": "Somali",
     "name": "Ali Warsame",
     "age": 50,
     "sex": "M",
@@ -89862,7 +89862,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Comfort Asare",
     "age": 79,
     "sex": "F",
@@ -89905,7 +89905,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Naomi Wafula",
     "age": 31,
     "sex": "F",
@@ -90053,7 +90053,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "Swahili",
+    "language": "Luganda",
     "name": "Aisha Nabatanzi",
     "age": 16,
     "sex": "F",
@@ -90096,7 +90096,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Grace Namuli",
     "age": 33,
     "sex": "F",
@@ -91057,7 +91057,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Pidgin",
     "name": "Godswill Peters",
     "age": 15,
     "sex": "M",
@@ -91098,7 +91098,7 @@
   },
   {
     "nationality": "Ugandan",
-    "language": "English",
+    "language": "Luganda",
     "name": "Rose Nakato",
     "age": 62,
     "sex": "F",
@@ -91141,7 +91141,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Samuel Ofori",
     "age": 43,
     "sex": "M",
@@ -91182,7 +91182,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Chidi Nnoli",
     "age": 19,
     "sex": "M",
@@ -91507,7 +91507,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Yoruba",
     "name": "Tobi Fashanu",
     "age": 30,
     "sex": "M",
@@ -92372,7 +92372,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "Pidgin",
+    "language": "Akan",
     "name": "Abena Owusu-Ansah",
     "age": 40,
     "sex": "F",
@@ -93271,7 +93271,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Pidgin",
     "name": "Ese Ighodaro",
     "age": 29,
     "sex": "F",
@@ -93516,7 +93516,7 @@
   },
   {
     "nationality": "Congolese (DRC)",
-    "language": "French",
+    "language": "Swahili",
     "name": "Etienne Mwamba",
     "age": 51,
     "sex": "M",
@@ -93639,7 +93639,7 @@
   },
   {
     "nationality": "Kenyan",
-    "language": "English",
+    "language": "Swahili",
     "name": "Joseph Maina",
     "age": 46,
     "sex": "M",
@@ -94282,7 +94282,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "Pidgin",
+    "language": "Igbo",
     "name": "Blessing Amadi",
     "age": 38,
     "sex": "F",
@@ -94470,7 +94470,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Pidgin",
     "name": "Roseline Ekanem",
     "age": 54,
     "sex": "F",
@@ -94747,7 +94747,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Igbo",
     "name": "Ijeoma Anozie",
     "age": 43,
     "sex": "F",
@@ -94998,7 +94998,7 @@
   },
   {
     "nationality": "Tanzanian",
-    "language": "English",
+    "language": "Swahili",
     "name": "Erasto Massawe",
     "age": 38,
     "sex": "M",
@@ -95477,7 +95477,7 @@
   },
   {
     "nationality": "Ghanaian",
-    "language": "English",
+    "language": "Akan",
     "name": "Abigail Mensah",
     "age": 14,
     "sex": "F",
@@ -95631,7 +95631,7 @@
   },
   {
     "nationality": "Nigerian",
-    "language": "English",
+    "language": "Yoruba",
     "name": "Funmilayo Adebisi",
     "age": 44,
     "sex": "F",

@@ -299,7 +299,15 @@ function turn(partial: Partial<ChatTurn> & Pick<ChatTurn, "id" | "turnIndex" | "
   };
 }
 
-const SESSIONS: Record<string, ChatSession> = {
+// Pinned to `globalThis`, not a plain module-scope `const`: Next.js's dev
+// server compiles each route/page as its own on-demand entry, and a mutable
+// module-level singleton can end up instantiated more than once across
+// different bundles in the same process (e.g. the review page's server
+// component and the PATCH /api/sessions/[sessionId] route silently holding
+// two separate copies -- a save that "succeeds" but never shows up on
+// reload). See eval-app/src/lib/auth.ts for the same pattern and fuller
+// rationale.
+const INITIAL_SESSIONS: Record<string, ChatSession> = {
   "S-001": {
     sessionId: "S-001",
     scenarioId: "SCN-2026-0114",
@@ -618,6 +626,9 @@ const SESSIONS: Record<string, ChatSession> = {
     ],
   },
 };
+
+const globalForRepo = globalThis as unknown as { __medagentSessions?: Record<string, ChatSession> };
+const SESSIONS: Record<string, ChatSession> = globalForRepo.__medagentSessions ?? (globalForRepo.__medagentSessions = INITIAL_SESSIONS);
 
 // ---------------------------------------------------------------------------
 // Public repo functions

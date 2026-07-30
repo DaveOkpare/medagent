@@ -6,10 +6,21 @@
  * implementation doesn't need to be, so swapping in real DB queries later
  * touches no caller.
  *
- * Known mock-phase limitation: module-level state does not survive a
- * serverless cold start or persist across multiple instances. Fine for local
- * dev / a single long-lived process; not fine for a multi-instance Vercel
- * deploy — that's exactly the gap DATABASE_URL wiring closes.
+ * Known mock-phase limitation: this state does not survive a serverless cold
+ * start or persist across multiple deployed instances. Fine for local dev /
+ * a single long-lived process; not fine for a multi-instance Vercel deploy —
+ * that's exactly the gap DATABASE_URL wiring closes.
+ *
+ * Pinned to `globalThis`, not plain module-scope `const`s: Next.js's dev
+ * server compiles each route handler as its own on-demand entry, and a
+ * plain module-level singleton can end up instantiated more than once across
+ * different route bundles in the same process (e.g. /api/auth/register and
+ * /api/auth/login silently holding two separate, empty Maps) -- a register
+ * that "succeeds" but a login that then can't find the account. `globalThis`
+ * is the one object actually shared process-wide regardless of which bundle
+ * created it; this is the same fix commonly used for Prisma-client
+ * singletons in Next.js apps. See eval-app/src/lib/repo.ts for the same
+ * pattern applied to session data.
  */
 import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
@@ -20,10 +31,25 @@ interface DoctorRecord extends Doctor {
   passwordHash: string;
 }
 
-const doctorsById = new Map<string, DoctorRecord>();
-const doctorsByEmail = new Map<string, string>(); // normalized email -> id
-const contributions = new Map<string, Contribution>(); // doctorId -> counts
-const verifiedSessionKeys = new Set<string>(); // `${doctorId}:${sessionId}`, dedupes recordVerified
+interface AuthStore {
+  doctorsById: Map<string, DoctorRecord>;
+  doctorsByEmail: Map<string, string>; // normalized email -> id
+  contributions: Map<string, Contribution>; // doctorId -> counts
+  verifiedSessionKeys: Set<string>; // `${doctorId}:${sessionId}`, dedupes recordVerified
+}
+
+const globalForAuth = globalThis as unknown as { __medagentAuthStore?: AuthStore };
+
+const store: AuthStore =
+  globalForAuth.__medagentAuthStore ??
+  (globalForAuth.__medagentAuthStore = {
+    doctorsById: new Map(),
+    doctorsByEmail: new Map(),
+    contributions: new Map(),
+    verifiedSessionKeys: new Set(),
+  });
+
+const { doctorsById, doctorsByEmail, contributions, verifiedSessionKeys } = store;
 
 function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();

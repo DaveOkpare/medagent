@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import clsx from "clsx";
 
 /**
@@ -31,7 +31,30 @@ export function EditableText({
     el.style.height = `${el.scrollHeight}px`;
   }
 
-  useEffect(resize, [value]);
+  // Layout effect, not a plain effect: measuring before paint avoids a
+  // visible flash at the wrong height.
+  useLayoutEffect(resize, [value]);
+
+  // A width-dependent measurement taken once on mount can be wrong if the
+  // surrounding grid/flex layout hasn't reached its final column width yet
+  // (e.g. this card mounts before the review workspace's grid settles) --
+  // that wrong height then never self-corrects since nothing re-triggers it.
+  // Re-measure whenever this textarea's own width actually changes; ignore
+  // notifications caused by our own height writes above.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let lastWidth = el.getBoundingClientRect().width;
+    const observer = new ResizeObserver(([entry]) => {
+      const width = entry.contentRect.width;
+      if (Math.abs(width - lastWidth) > 0.5) {
+        lastWidth = width;
+        resize();
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <textarea
