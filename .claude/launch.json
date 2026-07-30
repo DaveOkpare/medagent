@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "eval-app",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "eval-app", "run", "dev"],
+      "port": 3000,
+      "autoPort": true
+    }
+  ]
+}

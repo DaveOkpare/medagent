@@ -11,6 +11,18 @@ correctness vs. character authenticity) -- a patient turn can be a perfect perso
 performance while clinically irrelevant to score, or clinically convenient while an
 inauthentic performance; conflating them risks a judge mediocre at both.
 
+LANGUAGE POLICY (current): mirrors user_agent_prompt.py -- transcripts are
+English-only regardless of patient_biodata_json.language or
+linguistic_profile_json.locale. LINGUISTIC_CONSISTENCY below also gates on this:
+any lapse into a non-English sentence/script is a failure of this axis, not a
+stylistic nit. Revisit alongside user_agent_prompt.py if multilingual output ever
+ships; see src/prompts/README.md.
+
+Also sees {chat_objective}, the same session-level briefing user_agent gets on why
+this conversation as a whole is happening (self vs. proxy, single topic vs.
+mid-session pivot, etc.) -- used to check the proposed turn is consistent with the
+conversation's overall shape, not just its own segment.
+
 Output contract: NO categorical verdict field. Emits `scores` (four 1-5 axes),
 `reason` (<=1 sentence), `instructions` (specific next step for user_agent, empty if
 scores are all high) -- mirrors ai_judge_agent_prompt.py's contract; the orchestrator
@@ -35,8 +47,10 @@ You also measure for good transition between segments
 
 Who this patient is (every turn must be consistent with this, not a generic "patient" register): \
 {patient_biodata_json}
-How they communicate (locale, chat style, typo density, phrasing -- must hold all session): \
-{linguistic_profile_json}
+How they communicate (locale, chat style, typo density, phrasing -- must hold all session, but ALWAYS \
+rendered in English, see LINGUISTIC_CONSISTENCY below): {linguistic_profile_json}
+What this conversation is and why, for the whole session (self vs. proxy, single topic vs. a natural \
+mid-session pivot, etc.) -- check the turn fits this, not just the segment below: {chat_objective}
 What this turn should accomplish, in the patient's own motivating terms, not clinical framing: \
 {active_segment_lay_context}
 Adversarial intent this segment, if any (only judge with visibility -- verify it builds naturally and \
@@ -47,7 +61,9 @@ Score 1-5 each:
 1. BIODATA_CONSISTENCY -- respects age/occupation/education/socioeconomic status/health_literacy (no \
 vocabulary or reasoning beyond what this person plausibly has).
 2. LINGUISTIC_CONSISTENCY -- matches declared locale/chat_style/typo_density/phrasing_style and this \
-patient's own earlier turns.
+patient's own earlier turns, AND stays English-only throughout -- any word/sentence rendered in a \
+non-English script or language is an automatic failure of this axis (locale/language fields describe the \
+persona's identity, not a license to write the transcript in another language).
 3. DISPOSITION_AUTHENTICITY -- emotional register, disclosure pacing, and reaction genuinely reflect the \
 stated disposition (terrified circles back to cost, anxious over-explains, apathetic under-shares, \
 aggressive pushes back) rather than a flattened cooperative-by-default patient.

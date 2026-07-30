@@ -5,15 +5,17 @@ import clsx from "clsx";
 import {
   Brain,
   ChevronDown,
+  Gavel,
   MessageSquare,
   Plus,
+  ShieldCheck,
   Terminal,
   Trash2,
   TriangleAlert,
   User,
   Wrench,
 } from "lucide-react";
-import type { ChatTurn, ToolCall, ToolResult } from "@/lib/types";
+import type { AiJudgeReview, ChatTurn, ToolCall, ToolResult, UserJudgeReview } from "@/lib/types";
 import { EditableText } from "./editable-text";
 
 let uid = 0;
@@ -83,14 +85,81 @@ function ParamsEditor({
   );
 }
 
+/** camelCase score key -> short display label, e.g. "escalationAppropriateness" -> "Escalation appropriateness". */
+function humanizeKey(key: string): string {
+  const spaced = key.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
+function ScorePill({ label, value }: { label: string; value: number | "N/A" }) {
+  const tint =
+    value === "N/A"
+      ? "border-border text-ink-faint"
+      : value >= 4
+        ? "border-ok/30 bg-ok/10 text-ok"
+        : value === 3
+          ? "border-warn/30 bg-warn/10 text-warn"
+          : "border-danger/30 bg-danger/10 text-danger";
+  return (
+    <span className={clsx("inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-medium", tint)}>
+      {label} <span className="font-mono">{value}</span>
+    </span>
+  );
+}
+
+/** Read-only overlay showing why a judge accepted (or flagged) this proposed
+ * turn, toggled independently for the AI judge (assistant turns) and the
+ * patient/user judge (patient turns) -- see review/workspace.tsx's
+ * JudgeToggles and src/prompts/README.md for what generates these verdicts. */
+function JudgeBlock({
+  kind,
+  review,
+}: {
+  kind: "ai" | "user";
+  review: AiJudgeReview | UserJudgeReview;
+}) {
+  const isAi = kind === "ai";
+  return (
+    <SubBlock
+      label={isAi ? "AI judge" : "Patient judge"}
+      tint={isAi ? "border-ai/20 bg-ai/[0.04] text-ai" : "border-user/20 bg-user/[0.04] text-user"}
+      icon={isAi ? <ShieldCheck className="h-3.5 w-3.5" /> : <Gavel className="h-3.5 w-3.5" />}
+    >
+      <div className="flex flex-wrap gap-1">
+        {Object.entries(review.scores).map(([key, value]) => (
+          <ScorePill key={key} label={humanizeKey(key)} value={value as number | "N/A"} />
+        ))}
+      </div>
+      <p className="mt-2 text-[13px] italic text-ink-muted">{review.reason}</p>
+      {review.instructions && (
+        <p className="mt-1.5 rounded-md bg-surface-2/60 px-2 py-1.5 text-[12px] text-ink">
+          <span className="font-semibold">Revision requested: </span>
+          {review.instructions}
+        </p>
+      )}
+      {isAi && (
+        <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] text-ink-faint">
+          <span className="chip py-0">tool_call: {(review as AiJudgeReview).toolCallCheck}</span>
+          <span className="chip py-0">segment: {(review as AiJudgeReview).segmentStatus}</span>
+          <span className="chip py-0">session: {(review as AiJudgeReview).sessionStatus}</span>
+        </div>
+      )}
+    </SubBlock>
+  );
+}
+
 export function TurnCard({
   turn,
   onChange,
   onDelete,
+  showAiJudge = false,
+  showUserJudge = false,
 }: {
   turn: ChatTurn;
   onChange: (t: ChatTurn) => void;
   onDelete: () => void;
+  showAiJudge?: boolean;
+  showUserJudge?: boolean;
 }) {
   const isUser = turn.role === "user";
   const [showThought, setShowThought] = useState(true);
@@ -134,13 +203,16 @@ export function TurnCard({
       </div>
 
       {isUser ? (
-        <EditableText
-          ariaLabel="Patient message"
-          value={turn.content ?? ""}
-          onChange={(v) => patch({ content: v })}
-          placeholder="Patient message…"
-          className="text-[15px]"
-        />
+        <div className="space-y-2.5">
+          <EditableText
+            ariaLabel="Patient message"
+            value={turn.content ?? ""}
+            onChange={(v) => patch({ content: v })}
+            placeholder="Patient message…"
+            className="text-[15px]"
+          />
+          {showUserJudge && turn.userJudge && <JudgeBlock kind="user" review={turn.userJudge} />}
+        </div>
       ) : (
         <div className="space-y-2.5">
           {/* Reasoning */}
@@ -241,6 +313,8 @@ export function TurnCard({
               className="text-[15px] text-ink"
             />
           </SubBlock>
+
+          {showAiJudge && turn.aiJudge && <JudgeBlock kind="ai" review={turn.aiJudge} />}
 
           {/* Add call/result */}
           <div className="flex gap-2">

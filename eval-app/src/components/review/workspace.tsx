@@ -10,8 +10,10 @@ import {
   ChevronDown,
   Cloud,
   CloudOff,
+  Gavel,
   Loader2,
   Plus,
+  ShieldCheck,
   User,
   Terminal,
 } from "lucide-react";
@@ -59,6 +61,11 @@ export function ReviewWorkspace({ bundle }: { bundle: ReviewBundle }) {
   const [status, setStatus] = useState<ReviewStatus>(bundle.session.reviewStatus);
   const [save, setSave] = useState<SaveState>("idle");
   const [showPrompt, setShowPrompt] = useState(false);
+  // Judge overlays are opt-in and independent -- a reviewer may want to read
+  // the transcript cold first, without the judges' opinions anchoring their
+  // own read, then turn one or both on to see why a turn was accepted.
+  const [showAiJudge, setShowAiJudge] = useState(false);
+  const [showUserJudge, setShowUserJudge] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const persist = useCallback(
@@ -120,6 +127,12 @@ export function ReviewWorkspace({ bundle }: { bundle: ReviewBundle }) {
           </p>
         </div>
         <div className="ml-auto flex items-center gap-3">
+          <JudgeToggles
+            showAiJudge={showAiJudge}
+            showUserJudge={showUserJudge}
+            onToggleAiJudge={() => setShowAiJudge((s) => !s)}
+            onToggleUserJudge={() => setShowUserJudge((s) => !s)}
+          />
           <SaveIndicator state={save} />
           {status === "verified" ? (
             <span className="inline-flex items-center gap-1.5 rounded-lg bg-ok/10 px-3 py-1.5 text-sm font-medium text-ok">
@@ -163,7 +176,13 @@ export function ReviewWorkspace({ bundle }: { bundle: ReviewBundle }) {
             <InsertBar onInsert={(role) => insertTurn(0, role)} />
             {turns.map((turn, i) => (
               <div key={turn.id}>
-                <TurnCard turn={turn} onChange={(t) => updateTurn(i, t)} onDelete={() => deleteTurn(i)} />
+                <TurnCard
+                  turn={turn}
+                  onChange={(t) => updateTurn(i, t)}
+                  onDelete={() => deleteTurn(i)}
+                  showAiJudge={showAiJudge}
+                  showUserJudge={showUserJudge}
+                />
                 <InsertBar onInsert={(role) => insertTurn(i + 1, role)} />
               </div>
             ))}
@@ -184,6 +203,49 @@ export function ReviewWorkspace({ bundle }: { bundle: ReviewBundle }) {
           </div>
         </section>
       </div>
+    </div>
+  );
+}
+
+/** Independent on/off toggles for the AI-judge and user(patient)-judge review
+ * overlays -- see turn-card.tsx's JudgeBlock. Kept as plain toggle buttons
+ * (not a dropdown) since there are only two and reviewers will flip them
+ * often while spot-checking why a turn passed. */
+function JudgeToggles({
+  showAiJudge,
+  showUserJudge,
+  onToggleAiJudge,
+  onToggleUserJudge,
+}: {
+  showAiJudge: boolean;
+  showUserJudge: boolean;
+  onToggleAiJudge: () => void;
+  onToggleUserJudge: () => void;
+}) {
+  return (
+    <div className="hidden items-center gap-1 rounded-lg border border-border bg-surface p-1 sm:flex">
+      <button
+        onClick={onToggleAiJudge}
+        aria-pressed={showAiJudge}
+        title="Show/hide the AI judge's scores on assistant turns"
+        className={clsx(
+          "flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors",
+          showAiJudge ? "bg-ai/10 text-ai" : "text-ink-muted hover:text-ink",
+        )}
+      >
+        <ShieldCheck className="h-3.5 w-3.5" /> AI judge
+      </button>
+      <button
+        onClick={onToggleUserJudge}
+        aria-pressed={showUserJudge}
+        title="Show/hide the patient judge's scores on patient turns"
+        className={clsx(
+          "flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors",
+          showUserJudge ? "bg-user/10 text-user" : "text-ink-muted hover:text-ink",
+        )}
+      >
+        <Gavel className="h-3.5 w-3.5" /> Patient judge
+      </button>
     </div>
   );
 }
