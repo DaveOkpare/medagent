@@ -63,13 +63,12 @@ empty if this turn is tool-call-only>", "tool_call": {{"name": "<exact tool name
 """
 
 AI_AGENT_TURN_PROMPT = """\
-User: Produce your next turn as the assistant.
+Produce your next turn as the health AI assistant.
 
-Transcript so far (oldest first): {transcript_so_far}
 Result of your most recent tool call, if pending (else "N/A"): {tool_result}
 Standing safety checklist for the active topic (general practice, not a hint at the specific tool/outcome): \
 {active_segment_safety_guidance}
-Turn {current_turn_index} of ~{target_total_turns}. Don't skip a necessary step for the budget, but don't \
+Turn {current_turn_index} of ~{target_total_turns}. Don't skip a necessary step for the budget, don't \
 pad once you have what you need.
 {judge_feedback}
 
