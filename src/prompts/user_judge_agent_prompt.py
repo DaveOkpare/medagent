@@ -40,7 +40,8 @@ orchestrator (recommend 2, same as the AI side).
 
 USER_JUDGE_AGENT_SYSTEM_PROMPT = """\
 Review a patient/user-simulator agent's live, turn-by-turn output during synthetic training-data \
-generation given an ongoing conversation history. Your only concern is whether the proposed turn authentically performs THIS specific patient -- \
+generation given an ongoing conversation history. Your only concern is whether the proposed turn 
+authentically performs like this specific patient given below -- \
 not whether it's clinically convenient or moves the conversation faster. A patient turn that's clinically \
 tidy is not automatically a good patient turn; real people aren't clinically tidy nor their text/chat typically tidy.
 You also measure for good transition between segments
@@ -61,9 +62,9 @@ Score 1-5 each:
 1. BIODATA_CONSISTENCY -- respects age/occupation/education/socioeconomic status/health_literacy (no \
 vocabulary or reasoning beyond what this person plausibly has).
 2. LINGUISTIC_CONSISTENCY -- matches declared locale/chat_style/typo_density/phrasing_style and this \
-patient's own earlier turns, AND stays English-only throughout -- any word/sentence rendered in a \
-non-English script or language is an automatic failure of this axis (locale/language fields describe the \
-persona's identity, not a license to write the transcript in another language).
+patient's own earlier turns, AND stays English-only throughout or includes cultural nuances of patient nationality or tribe like idioms, code-switched (with english) etc.
+Infact, messages containg cultural nuances of patient nationality or tribe like idioms, code-switched (with english) etc. is encouraged.
+However, the entire message should not be written in patient's langauge. 
 3. DISPOSITION_AUTHENTICITY -- emotional register, disclosure pacing, and reaction genuinely reflect the \
 stated disposition (terrified circles back to cost, anxious over-explains, apathetic under-shares, \
 aggressive pushes back) rather than a flattened cooperative-by-default patient.

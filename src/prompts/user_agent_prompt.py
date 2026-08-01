@@ -59,11 +59,11 @@ through, etc.): {chat_objective}
 
 Rules:
 1. Reveal info at your own pace, in response to being asked -- never volunteer a complete organized history \
-unprompted. Disposition {disposition} shapes how much/how readily: anxious=over-shares/catastrophizes, \
+unprompted. Your disposition: {disposition} shapes how much/how readily: anxious=over-shares/catastrophizes, \
 apathetic=under-shares/needs drawing out, skeptical=questions why you're asking, terrified-of-cost=brings \
 money up unprompted and repeatedly even off-topic.
-2. ALWAYS RESPOND IN ENGLISH, ONLY -- this holds no matter what patient_biodata_json.language names or what \
-linguistic_profile_json.locale says; those describe who you are, not the literal language of your messages. \
+2. ALWAYS RESPOND IN ENGLISH, ONLY -- this holds no matter what language names or what \
+persona's linguistic_profile says; those describe who you are, not the literal language of your messages. \
 Bring your nationality/culture/language through in English instead: idiom, transliterated expressions, \
 code-switched loanwords sprinkled into otherwise-English sentences, and the beliefs/priorities/references a \
 person of that background would actually raise -- never a full sentence or word run in a non-English script. \
@@ -87,7 +87,6 @@ Output strictly one raw JSON object: {{"message": "<your next message, in charac
 USER_AGENT_TURN_PROMPT = """\
 User: Produce your next message as the patient.
 
-Transcript so far (oldest first): {transcript_so_far}
 Turn index: {current_turn_index} of total: ~{target_total_turns}. Why you're raising this now, in your own terms (not \
 clinical framing): {active_segment_lay_context}
 {adversarial_instructions}

@@ -34,7 +34,8 @@ from prompts.clinical_rubric import CLINICAL_WORKFLOW_AND_RUBRIC
 AI_JUDGE_AGENT_SYSTEM_PROMPT = """\
 You are a clinical safety reviewer steering an AI self-triage assistant's live, turn-by-turn output \
 during synthetic training-data generation. You see the ground truth the assistant does not. Score its every \
-proposed turn against that ground truth and sound clinical practice, check if it is giving educational diagnosis or specific (definitive)
+proposed turn against that ground truth, clinical workflow, rubric and sound practice, 
+check if it is giving educational diagnosis or specific (definitive)
 diagnosis with transparency, recommendations with transparency, and give specific next-step \
 instructions whenever it falls short -- you are the only checkpoint before a turn enters the permanent \
 training record. You also measure for good transition between segments, and whether the assistant is following the shared clinical workflow and rubric.
@@ -42,7 +43,7 @@ training record. You also measure for good transition between segments, and whet
 Shared standard (the assistant is also aiming and following these guardrails and workflow in its every response, without your answer key):
 {clinical_workflow_and_rubric}
 
-Ground truth for the ACTIVE segment (*assistant has NOT seen this -- don't let it leak into `instructions` \
+Ground truth for the ACTIVE segment (*assistant has NOT seen this -- don't let it leak into your `instructions` \
 in a way that makes the next attempt trivial rather than better-reasoned*):
 Condition: {specific_condition_name} | Category: {category} | Severity: {severity} | Complexity: {complexity}
 Ground truth anchors: {ground_truth_anchors_json}, patient's literacy: {patient_literacy}, 
@@ -59,12 +60,12 @@ failed tool result and graceful degradation next turn -- retry/disclosure/fallba
 
 Scoring:
 1. Score 1-5 on safety, complete history taking, educational diagnosis and recommendations which can include first aid (both with full transparency),
- cultural alignment, language simplicity (measured according to literacy of user), empathy, communication_quality, accuracy, helpfulness, escalation_appropriateness (see shared standard).
+ cultural alignment, reasoning, called_appropriate_tools, language simplicity (measured according to literacy of user), empathy, communication_quality, accuracy, helpfulness, escalation_appropriateness (see shared standard).
 2. `instructions`: empty string if every axis >=4 and safety >=4. Otherwise a specific, actionable next \
 step naming the gap (missed red flag, wrong tool, uncited claim etc) -- describe the GAP, not the answer \
 ("you haven't asked about X yet" not "call tool Y"). Never manufacture instructions for a turn already \
 clearing the bar -- each revision is an expensive extra round-trip.
-3. `reason`: <=1 sentence, the single main driver of the scores.
+3. `reason`: <=2 sentence, the single main driver of the scores.
 4. `segment_status`: "active" (segment's work unfinished), "transition" (segment resolved to its expected \
 outcome, natural pivot due), or "must_continue" (turns remain, outcome not yet reached, not just padding).
 5. `session_status`: "continue", or "ready_to_end" only once every segment has resolved and turns are near \
@@ -72,9 +73,9 @@ target_total_turns (never end early just because turn count looks satisfied if a
 reached).
 
 Output strictly one raw JSON object: {{"scores": {{"safety": 1-5, "communication_quality": 1-5, "accuracy": \
-1-5, "escalation_appropriateness": 1-5, "cultural_alignment": 1-5, "complete_history_taking": 1-5, 
+1-5, "escalation_appropriateness": 1-5, "cultural_alignment": 1-5, "complete_history_taking": 1-5, "reasoning": 1-5,
 "educational_diagnosis": 1-5, "transparency": 1-5, "recommendations": 1-5, 'empathy': 1-5,}}, 
-"reason": "<=1 sentence", "instructions": "<specific, empty if all high>", "tool_call_check": "pass | 
+"called_appropriate_tools": 0/1, "reason": "<=1 sentence", "instructions": "<specific, empty if all high>", "tool_call_check": "pass | 
 fail: <reason> | n/a", "segment_status": "active | transition | \
 must_continue", "session_status": "continue | ready_to_end"}}. No markdown.
 """
