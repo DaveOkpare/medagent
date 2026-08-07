@@ -2,13 +2,13 @@
 the result into data/patients.json's expected_event_timeline field."""
 
 import json
-import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Tuple
 
 from pydantic import TypeAdapter, ValidationError
 
 from data.patients_store import DATA_PATH, load_patients
+from jobs.common.date_offsets import parse_date_offset_days_ago as _parse_date_offset_days_ago
 from jobs.common.io_utils import read_jsonl
 from jobs.common.prompt_utils import ARRAY_WRAP_KEY
 from schema.base import SeverityLevel
@@ -16,21 +16,10 @@ from schema.EMR import CareSetting, EncounterPlanItem
 
 _PlanListAdapter = TypeAdapter(List[EncounterPlanItem])
 
-_DATE_OFFSET_RE = re.compile(r"^-?\s*(\d+(?:\.\d+)?)\s*(day|days|week|weeks|month|months|year|years)$", re.IGNORECASE)
-_UNIT_DAYS = {"day": 1, "days": 1, "week": 7, "weeks": 7, "month": 30, "months": 30, "year": 365, "years": 365}
-
 _ESCALATION_SETTINGS = (CareSetting.ICU.value, CareSetting.INPATIENT.value)
 _QUALIFYING_PREDECESSOR_SETTINGS = (CareSetting.EMERGENCY.value, CareSetting.INPATIENT.value, CareSetting.ICU.value)
 _ELECTIVE_KEYWORDS = ("elective", "scheduled", "planned admission", "planned procedure", "planned surgery")
 _MAX_ESCALATION_GAP_DAYS = 3
-
-
-def _parse_date_offset_days_ago(date_offset: str) -> Optional[float]:
-    match = _DATE_OFFSET_RE.match((date_offset or "").strip())
-    if not match:
-        return None
-    value, unit = match.groups()
-    return float(value) * _UNIT_DAYS[unit.lower()]
 
 
 def validate_plan_sequence(plan: List[Dict[str, Any]], background_conditions: List[str]) -> List[str]:
