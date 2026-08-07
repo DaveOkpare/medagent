@@ -9,6 +9,10 @@ This directory has two generations of prompts:
   fidelity before it's accepted; `ai_agent` proposes the next assistant turn,
   `ai_judge_agent` scores it against ground truth before *it's* accepted. Nothing
   reaches the permanent transcript unbudged by its judge.
+  `ai_agent_system_prompt_templates.py` holds 40 wording variants of
+  `AI_AGENT_SYSTEM_PROMPT` itself (same anti-memorization rationale as
+  `schema/tools.py`'s randomized tool declarations) plus `render_system_prompt()` /
+  `build_random_system_prompt()` to fill one at session start.
 - **Legacy single-shot batch generator** (`prompts.py`): generates a whole
   `HistoricalChatSession` in one completion instead of turn-by-turn. Not covered
   below except where it explains where a value originates.
@@ -171,6 +175,37 @@ containing another system prompt": `AI_AGENT_SYSTEM_PROMPT` is the meta-
 instructions for *simulating* an assistant; `rendered_system_prompt` is the
 actual persona/tools that simulated assistant is supposed to follow "exactly,
 tool names/args verbatim."
+
+### `agent_persona_description` — new
+**Where:** `ai_agent_system_prompt_templates.py`'s `AI_AGENT_SYSTEM_PROMPT_VARIANTS`
+only (not in the base `AI_AGENT_SYSTEM_PROMPT` in `ai_agent_prompt.py`).
+Optional brand/persona blurb for `ai_agent`'s own outer wrapper, filled by
+`render_system_prompt()` from an `AssistantIdentity` dict
+(`data/assistant_identities.json`, same pool `SYSTEM_PROMPT_GENERATION_PROMPT` draws
+`rendered_system_prompt`'s identity from) when one is passed, or `""` when it isn't —
+every variant reads fine either way, since not every simulated session should carry
+a fixed, memorizable persona at this outer layer. Distinct from `rendered_system_prompt`
+above, which already carries its own persona/brand voice for the *simulated assistant*;
+this placeholder is for the wrapper prompt that does the simulating.
+
+### `themes`, `theme_based_rubric`
+**Where:** `AI_AGENT_SYSTEM_PROMPT` (`## Theme-based rubric` section).
+Assembled by `data/theme_rubrics_store.py` — `themes_in_session()` for `themes` (every
+distinct `discussion_type` across the session's segments) and
+`render_theme_rubric_text()` for `theme_based_rubric` (the matching
+`RubricCriterion` bullets from `data/theme_based_rubrics.json`, `ai_agent` side).
+Same "standing checklist, not a cheat sheet" register as
+`active_segment_safety_guidance` — never raises on an unmapped/new `discussion_type`,
+degrades to `""`/`[]` instead.
+
+### `patient_id`, `patient_name`, `age`, `sex`, `language`, `locale`
+**Where:** `AI_AGENT_SYSTEM_PROMPT` (`## User Details` section).
+The orchestrator's own patient-identity values, passed straight through in the exact
+line layout `ai_agent_prompt.py` uses — `patient_id` and `patient_name` each on their
+own line, `age`/`sex`/`language`/`locale` comma-joined on one line. Whether/how these
+are individually labeled (e.g. `patient_id` arriving as `"Patient ID: PT000001"`
+rather than the bare id) is an upstream decision, not something this file or
+`ai_agent_system_prompt_templates.py` relabels.
 
 ### `tool_result`
 **Where:** `AI_AGENT_TURN_PROMPT` only.

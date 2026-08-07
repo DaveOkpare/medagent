@@ -6,6 +6,7 @@ import {
   Brain,
   ChevronDown,
   Gavel,
+  ListChecks,
   MessageSquare,
   Plus,
   ShieldCheck,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 import type { AiJudgeReview, ChatTurn, ToolCall, ToolResult, UserJudgeReview } from "@/lib/types";
 import { EditableText } from "./editable-text";
+import { RubricVerdictModal } from "./rubric-verdict-modal";
 
 let uid = 0;
 const nextId = () => `n${Date.now()}-${uid++}`;
@@ -163,6 +165,7 @@ export function TurnCard({
 }) {
   const isUser = turn.role === "user";
   const [showThought, setShowThought] = useState(true);
+  const [showRubricModal, setShowRubricModal] = useState(false);
 
   function patch(p: Partial<ChatTurn>) {
     onChange({ ...turn, ...p });
@@ -193,6 +196,15 @@ export function TurnCard({
         <span className="text-xs font-semibold text-ink">{isUser ? "Patient" : "AI assistant"}</span>
         <span className="text-xs text-ink-faint">#{turn.turnIndex}</span>
         {turn.segmentId && <span className="chip ml-1 py-0 text-[10px]">{turn.segmentId}</span>}
+        <button
+          onClick={() => setShowRubricModal(true)}
+          className="chip ml-1 py-0 text-[10px] text-ink-faint hover:text-accent"
+          title="View rubric scores for this turn"
+        >
+          <ListChecks className="h-3 w-3" />
+          {turn.rubricVerdicts && turn.rubricVerdicts.length > 0 ? turn.rubricVerdicts.length : ""}
+        </button>
+        {showRubricModal && <RubricVerdictModal turn={turn} onClose={() => setShowRubricModal(false)} />}
         <button
           onClick={onDelete}
           className="ml-auto text-ink-faint opacity-0 transition-opacity hover:text-danger group-hover:opacity-100"
