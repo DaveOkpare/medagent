@@ -151,7 +151,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 47.4,
+    "height_cm": 158.1
   },
   {
     "nationality": "Nigerian",
@@ -192,7 +194,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 54.3,
+    "height_cm": 158.6
   },
   {
     "nationality": "Sudanese",
@@ -235,7 +239,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 72.9,
+    "height_cm": 171.8
   },
   {
     "nationality": "Guinean",
@@ -355,7 +361,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 85.0,
+    "height_cm": 183.3
   },
   {
     "nationality": "Beninese",
@@ -947,7 +955,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 51.4,
+    "height_cm": 150.0
   },
   {
     "nationality": "Sudanese",
@@ -1407,7 +1417,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 73.6,
+    "height_cm": 157.2
   },
   {
     "nationality": "Sierra Leonean",
@@ -1498,7 +1510,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 67.5,
+    "height_cm": 157.7
   },
   {
     "nationality": "South African",
@@ -1742,7 +1756,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 90.0,
+    "height_cm": 156.5
   },
   {
     "nationality": "Nigerian",
@@ -1915,7 +1931,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 59.2,
+    "height_cm": 157.9
   },
   {
     "nationality": "Nigerian",
@@ -1956,7 +1974,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 21.2,
+    "height_cm": 113.4
   },
   {
     "nationality": "Ghanaian",
@@ -2068,7 +2088,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 64.4,
+    "height_cm": 166.4
   },
   {
     "nationality": "Beninese",
@@ -2399,7 +2421,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 59.4,
+    "height_cm": 175.4
   },
   {
     "nationality": "South African",
@@ -2885,7 +2909,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 73.5,
+    "height_cm": 172.6
   },
   {
     "nationality": "Nigerian",
@@ -2926,7 +2952,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 60.6,
+    "height_cm": 171.0
   },
   {
     "nationality": "Nigerien",
@@ -2969,7 +2997,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 17.7,
+    "height_cm": 104.7
   },
   {
     "nationality": "Ugandan",
@@ -3010,7 +3040,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 45.4,
+    "height_cm": 150.1
   },
   {
     "nationality": "Kenyan",
@@ -3246,7 +3278,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 50.2,
+    "height_cm": 157.3
   },
   {
     "nationality": "Kenyan",
@@ -3793,7 +3827,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 58.6,
+    "height_cm": 156.7
   },
   {
     "nationality": "Congolese (DRC)",
@@ -4001,7 +4037,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 3.6,
+    "height_cm": 57.1
   },
   {
     "nationality": "Cameroonian",
@@ -4354,7 +4392,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 76.2,
+    "height_cm": 172.7
   },
   {
     "nationality": "Burkinabe",
@@ -4494,7 +4534,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 10.9,
+    "height_cm": 88.5
   },
   {
     "nationality": "Zambian",
@@ -4667,7 +4709,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 50.5,
+    "height_cm": 163.6
   },
   {
     "nationality": "Ugandan",
@@ -4789,7 +4833,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 25.5,
+    "height_cm": 126.9
   },
   {
     "nationality": "Nigerian",
@@ -4971,7 +5017,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 53.9,
+    "height_cm": 181.8
   },
   {
     "nationality": "Nigerian",
@@ -5065,7 +5113,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 43.9,
+    "height_cm": 154.6
   },
   {
     "nationality": "Togolese",
@@ -5106,7 +5156,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 22.4,
+    "height_cm": 131.5
   },
   {
     "nationality": "Ethiopian",
@@ -5149,7 +5201,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 65.7,
+    "height_cm": 168.5
   },
   {
     "nationality": "Basotho (Lesotho)",
@@ -5221,7 +5275,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 66.3,
+    "height_cm": 169.0
   },
   {
     "nationality": "Kenyan",
@@ -5262,7 +5318,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 65.1,
+    "height_cm": 159.0
   },
   {
     "nationality": "Nigerian",
@@ -5360,7 +5418,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 53.0,
+    "height_cm": 156.5
   },
   {
     "nationality": "Somali",
@@ -5976,7 +6036,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 45.3,
+    "height_cm": 167.4
   },
   {
     "nationality": "Egyptian",
@@ -6254,7 +6316,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 57.0,
+    "height_cm": 153.7
   },
   {
     "nationality": "Congolese (DRC)",
@@ -6348,7 +6412,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 57.6,
+    "height_cm": 169.9
   },
   {
     "nationality": "South African",
@@ -6917,7 +6983,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 67.3,
+    "height_cm": 173.7
   },
   {
     "nationality": "Ethiopian",
@@ -7189,7 +7257,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 60.8,
+    "height_cm": 158.3
   },
   {
     "nationality": "South African",
@@ -7409,7 +7479,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 72.0,
+    "height_cm": 178.7
   },
   {
     "nationality": "Guinean",
@@ -7454,7 +7526,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 83.6,
+    "height_cm": 168.6
   },
   {
     "nationality": "South African",
@@ -7497,7 +7571,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 42.0,
+    "height_cm": 155.2
   },
   {
     "nationality": "Zambian",
@@ -7538,7 +7614,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 65.4,
+    "height_cm": 168.1
   },
   {
     "nationality": "Congolese (DRC)",
@@ -7712,7 +7790,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 67.8,
+    "height_cm": 159.0
   },
   {
     "nationality": "Nigerian",
@@ -8034,7 +8114,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 61.6,
+    "height_cm": 150.7
   },
   {
     "nationality": "South African",
@@ -8122,7 +8204,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 66.9,
+    "height_cm": 172.5
   },
   {
     "nationality": "Ugandan",
@@ -8300,7 +8384,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 87.3,
+    "height_cm": 181.6
   },
   {
     "nationality": "Kenyan",
@@ -8422,7 +8508,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 70.6,
+    "height_cm": 168.2
   },
   {
     "nationality": "Nigerian",
@@ -8928,7 +9016,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 62.4,
+    "height_cm": 158.0
   },
   {
     "nationality": "Ghanaian",
@@ -8996,7 +9086,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 59.5,
+    "height_cm": 160.4
   },
   {
     "nationality": "Nigerian",
@@ -9037,7 +9129,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 83.7,
+    "height_cm": 168.2
   },
   {
     "nationality": "Ghanaian",
@@ -9299,7 +9393,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 68.9,
+    "height_cm": 164.7
   },
   {
     "nationality": "Tanzanian",
@@ -9863,7 +9959,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 70.0,
+    "height_cm": 173.7
   },
   {
     "nationality": "Beninese",
@@ -10006,7 +10104,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 50.3,
+    "height_cm": 147.6
   },
   {
     "nationality": "Ghanaian",
@@ -10500,7 +10600,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 56.1,
+    "height_cm": 168.0
   },
   {
     "nationality": "Nigerian",
@@ -10751,7 +10853,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 107.6,
+    "height_cm": 161.1
   },
   {
     "nationality": "Ethiopian",
@@ -11011,7 +11115,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 82.7,
+    "height_cm": 166.0
   },
   {
     "nationality": "South African",
@@ -11556,7 +11662,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 59.1,
+    "height_cm": 154.4
   },
   {
     "nationality": "Somali",
@@ -11768,7 +11876,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 56.7,
+    "height_cm": 173.2
   },
   {
     "nationality": "Ethiopian",
@@ -12363,7 +12473,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 57.0,
+    "height_cm": 158.0
   },
   {
     "nationality": "Senegalese",
@@ -12942,7 +13054,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 48.8,
+    "height_cm": 156.3
   },
   {
     "nationality": "Nigerian",
@@ -13010,7 +13124,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 56.1,
+    "height_cm": 161.7
   },
   {
     "nationality": "Eritrean",
@@ -13053,7 +13169,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 54.7,
+    "height_cm": 159.5
   },
   {
     "nationality": "Nigerian",
@@ -13202,7 +13320,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 61.5,
+    "height_cm": 159.3
   },
   {
     "nationality": "Nigerian",
@@ -13622,7 +13742,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 48.8,
+    "height_cm": 157.4
   },
   {
     "nationality": "Tanzanian",
@@ -13767,7 +13889,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 57.9,
+    "height_cm": 153.9
   },
   {
     "nationality": "Nigerian",
@@ -13808,7 +13932,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 52.1,
+    "height_cm": 167.7
   },
   {
     "nationality": "Ugandan",
@@ -14010,7 +14136,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 6.8,
+    "height_cm": 59.0
   },
   {
     "nationality": "Nigerian",
@@ -14126,7 +14254,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 70.6,
+    "height_cm": 173.8
   },
   {
     "nationality": "South African",
@@ -14241,7 +14371,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 56.6,
+    "height_cm": 165.7
   },
   {
     "nationality": "Kenyan",
@@ -14388,7 +14520,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 59.0,
+    "height_cm": 163.8
   },
   {
     "nationality": "Egyptian",
@@ -14668,7 +14802,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 58.1,
+    "height_cm": 169.0
   },
   {
     "nationality": "Kenyan",
@@ -15226,7 +15362,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 81.1,
+    "height_cm": 160.2
   },
   {
     "nationality": "Ghanaian",
@@ -15365,7 +15503,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 51.8,
+    "height_cm": 164.5
   },
   {
     "nationality": "Ethiopian",
@@ -15406,7 +15546,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 61.7,
+    "height_cm": 164.1
   },
   {
     "nationality": "Nigerian",
@@ -15474,7 +15616,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 51.8,
+    "height_cm": 165.8
   },
   {
     "nationality": "Nigerian",
@@ -15751,7 +15895,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 46.4,
+    "height_cm": 155.0
   },
   {
     "nationality": "Moroccan",
@@ -15925,7 +16071,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 48.7,
+    "height_cm": 158.0
   },
   {
     "nationality": "Nigerian",
@@ -16146,7 +16294,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 77.0,
+    "height_cm": 169.7
   },
   {
     "nationality": "Nigerian",
@@ -16187,7 +16337,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 49.5,
+    "height_cm": 155.2
   },
   {
     "nationality": "Sierra Leonean",
@@ -16283,7 +16435,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 60.6,
+    "height_cm": 166.6
   },
   {
     "nationality": "Zambian",
@@ -16592,7 +16746,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 57.2,
+    "height_cm": 152.0
   },
   {
     "nationality": "Ethiopian",
@@ -16635,7 +16791,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 57.7,
+    "height_cm": 165.6
   },
   {
     "nationality": "Ghanaian",
@@ -16839,7 +16997,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 5.1,
+    "height_cm": 53.9
   },
   {
     "nationality": "Kenyan",
@@ -16987,7 +17147,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 71.2,
+    "height_cm": 156.5
   },
   {
     "nationality": "Congolese (DRC)",
@@ -17158,7 +17320,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 45.2,
+    "height_cm": 154.5
   },
   {
     "nationality": "Nigerian",
@@ -17335,7 +17499,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 59.1,
+    "height_cm": 175.8
   },
   {
     "nationality": "Nigerian",
@@ -17504,7 +17670,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 75.6,
+    "height_cm": 174.0
   },
   {
     "nationality": "Nigerian",
@@ -17763,7 +17931,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 48.0,
+    "height_cm": 155.2
   },
   {
     "nationality": "Sierra Leonean",
@@ -17984,7 +18154,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 51.1,
+    "height_cm": 164.5
   },
   {
     "nationality": "Somali",
@@ -18052,7 +18224,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 56.3,
+    "height_cm": 162.4
   },
   {
     "nationality": "Ugandan",
@@ -18284,7 +18458,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 53.0,
+    "height_cm": 160.7
   },
   {
     "nationality": "South African",
@@ -18352,7 +18528,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 63.2,
+    "height_cm": 169.2
   },
   {
     "nationality": "Ethiopian",
@@ -18395,7 +18573,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 44.1,
+    "height_cm": 146.9
   },
   {
     "nationality": "Kenyan",
@@ -18436,7 +18616,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 55.0,
+    "height_cm": 163.9
   },
   {
     "nationality": "Kenyan",
@@ -18607,7 +18789,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 65.4,
+    "height_cm": 165.9
   },
   {
     "nationality": "Nigerian",
@@ -19076,7 +19260,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 51.7,
+    "height_cm": 156.4
   },
   {
     "nationality": "Congolese (DRC)",
@@ -19227,7 +19413,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 67.8,
+    "height_cm": 166.0
   },
   {
     "nationality": "Nigerian",
@@ -19556,7 +19744,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 60.9,
+    "height_cm": 166.8
   },
   {
     "nationality": "Ivorian",
@@ -19975,7 +20165,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 61.6,
+    "height_cm": 167.4
   },
   {
     "nationality": "Tanzanian",
@@ -20136,7 +20328,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 45.3,
+    "height_cm": 183.2
   },
   {
     "nationality": "Ugandan",
@@ -20465,7 +20659,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 45.8,
+    "height_cm": 156.8
   },
   {
     "nationality": "South African",
@@ -20511,7 +20707,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 39.6,
+    "height_cm": 157.1
   },
   {
     "nationality": "Nigerian",
@@ -20797,7 +20995,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 8.3,
+    "height_cm": 82.5
   },
   {
     "nationality": "South African",
@@ -20840,7 +21040,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 52.3,
+    "height_cm": 162.4
   },
   {
     "nationality": "Nigerian",
@@ -20886,7 +21088,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 83.4,
+    "height_cm": 174.9
   },
   {
     "nationality": "South African",
@@ -21190,7 +21394,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 85.6,
+    "height_cm": 157.2
   },
   {
     "nationality": "Ethiopian",
@@ -21233,7 +21439,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 70.0,
+    "height_cm": 166.5
   },
   {
     "nationality": "Tanzanian",
@@ -21329,7 +21537,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 24.6,
+    "height_cm": 129.2
   },
   {
     "nationality": "Ugandan",
@@ -21480,7 +21690,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 70.1,
+    "height_cm": 171.0
   },
   {
     "nationality": "Kenyan",
@@ -21523,7 +21735,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 76.3,
+    "height_cm": 164.1
   },
   {
     "nationality": "South African",
@@ -21662,7 +21876,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 74.8,
+    "height_cm": 166.2
   },
   {
     "nationality": "Nigerian",
@@ -21809,7 +22025,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 22.0,
+    "height_cm": 133.2
   },
   {
     "nationality": "Ethiopian",
@@ -21853,7 +22071,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 73.8,
+    "height_cm": 178.8
   },
   {
     "nationality": "Nigerian",
@@ -22183,7 +22403,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 51.9,
+    "height_cm": 162.7
   },
   {
     "nationality": "Nigerian",
@@ -22226,7 +22448,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 71.4,
+    "height_cm": 175.0
   },
   {
     "nationality": "Nigerian",
@@ -22373,7 +22597,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 66.0,
+    "height_cm": 170.3
   },
   {
     "nationality": "Nigerian",
@@ -22414,7 +22640,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 51.3,
+    "height_cm": 159.9
   },
   {
     "nationality": "Kenyan",
@@ -22692,7 +22920,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 61.4,
+    "height_cm": 165.6
   },
   {
     "nationality": "Kenyan",
@@ -22843,7 +23073,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 52.0,
+    "height_cm": 161.1
   },
   {
     "nationality": "Ugandan",
@@ -23302,7 +23534,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 65.3,
+    "height_cm": 174.9
   },
   {
     "nationality": "Ghanaian",
@@ -23740,7 +23974,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 58.1,
+    "height_cm": 171.4
   },
   {
     "nationality": "Kenyan",
@@ -23785,7 +24021,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 51.7,
+    "height_cm": 162.9
   },
   {
     "nationality": "South African",
@@ -23936,7 +24174,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 72.7,
+    "height_cm": 160.9
   },
   {
     "nationality": "Zambian",
@@ -24029,7 +24269,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 47.9,
+    "height_cm": 161.0
   },
   {
     "nationality": "Nigerian",
@@ -24072,7 +24314,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 42.4,
+    "height_cm": 161.3
   },
   {
     "nationality": "Sudanese",
@@ -24118,7 +24362,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 54.7,
+    "height_cm": 151.1
   },
   {
     "nationality": "Nigerian",
@@ -24787,7 +25033,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 56.0,
+    "height_cm": 158.1
   },
   {
     "nationality": "Ugandan",
@@ -25159,7 +25407,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 57.3,
+    "height_cm": 154.6
   },
   {
     "nationality": "Nigerian",
@@ -25663,7 +25913,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 48.3,
+    "height_cm": 162.4
   },
   {
     "nationality": "Nigerian",
@@ -25786,7 +26038,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 50.6,
+    "height_cm": 156.6
   },
   {
     "nationality": "Nigerien",
@@ -25931,7 +26185,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 110.4,
+    "height_cm": 164.2
   },
   {
     "nationality": "Ivorian",
@@ -26027,7 +26283,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 60.3,
+    "height_cm": 159.6
   },
   {
     "nationality": "Guinean",
@@ -26176,7 +26434,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 49.4,
+    "height_cm": 151.0
   },
   {
     "nationality": "Ethiopian",
@@ -26266,7 +26526,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 51.0,
+    "height_cm": 162.3
   },
   {
     "nationality": "Malian",
@@ -26797,7 +27059,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 63.6,
+    "height_cm": 177.9
   },
   {
     "nationality": "Nigerian",
@@ -26944,7 +27208,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 64.7,
+    "height_cm": 159.5
   },
   {
     "nationality": "Ghanaian",
@@ -27063,7 +27329,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 64.8,
+    "height_cm": 166.2
   },
   {
     "nationality": "Kenyan",
@@ -27210,7 +27478,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 43.6,
+    "height_cm": 167.0
   },
   {
     "nationality": "Ghanaian",
@@ -27813,7 +28083,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 47.2,
+    "height_cm": 157.2
   },
   {
     "nationality": "Congolese (DRC)",
@@ -27911,7 +28183,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 21.2,
+    "height_cm": 131.9
   },
   {
     "nationality": "Tanzanian",
@@ -27979,7 +28253,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 60.6,
+    "height_cm": 166.9
   },
   {
     "nationality": "Nigerian",
@@ -28020,7 +28296,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 71.2,
+    "height_cm": 171.3
   },
   {
     "nationality": "Nigerian",
@@ -28088,7 +28366,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 77.2,
+    "height_cm": 162.3
   },
   {
     "nationality": "Kenyan",
@@ -28156,7 +28436,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 63.7,
+    "height_cm": 161.8
   },
   {
     "nationality": "Ghanaian",
@@ -28197,7 +28479,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 60.6,
+    "height_cm": 147.6
   },
   {
     "nationality": "Nigerian",
@@ -28342,7 +28626,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 62.6,
+    "height_cm": 160.3
   },
   {
     "nationality": "Kenyan",
@@ -28584,7 +28870,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 45.9,
+    "height_cm": 170.6
   },
   {
     "nationality": "Nigerian",
@@ -28627,7 +28915,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 80.7,
+    "height_cm": 161.8
   },
   {
     "nationality": "Nigerian",
@@ -29131,7 +29421,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 69.6,
+    "height_cm": 166.3
   },
   {
     "nationality": "Kenyan",
@@ -29254,7 +29546,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 78.5,
+    "height_cm": 161.9
   },
   {
     "nationality": "Tanzanian",
@@ -29429,7 +29723,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 50.5,
+    "height_cm": 168.0
   },
   {
     "nationality": "Ugandan",
@@ -29578,7 +29874,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 53.3,
+    "height_cm": 162.1
   },
   {
     "nationality": "Ghanaian",
@@ -29802,7 +30100,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 70.3,
+    "height_cm": 178.9
   },
   {
     "nationality": "Nigerian",
@@ -29845,7 +30145,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 97.4,
+    "height_cm": 182.8
   },
   {
     "nationality": "Tanzanian",
@@ -29968,7 +30270,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 66.8,
+    "height_cm": 166.7
   },
   {
     "nationality": "Beninese",
@@ -30011,7 +30315,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 73.0,
+    "height_cm": 168.8
   },
   {
     "nationality": "Nigerian",
@@ -30158,7 +30464,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 60.6,
+    "height_cm": 161.7
   },
   {
     "nationality": "Sudanese",
@@ -30199,7 +30507,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 75.7,
+    "height_cm": 159.9
   },
   {
     "nationality": "Nigerian",
@@ -30240,7 +30550,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 46.3,
+    "height_cm": 155.3
   },
   {
     "nationality": "Nigerian",
@@ -30281,7 +30593,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 62.4,
+    "height_cm": 170.0
   },
   {
     "nationality": "Nigerian",
@@ -30322,7 +30636,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 33.3,
+    "height_cm": 138.6
   },
   {
     "nationality": "Beninese",
@@ -30444,7 +30760,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 55.6,
+    "height_cm": 154.1
   },
   {
     "nationality": "South African",
@@ -30592,7 +30910,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 11.1,
+    "height_cm": 82.3
   },
   {
     "nationality": "Nigerian",
@@ -30739,7 +31059,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 55.9,
+    "height_cm": 165.3
   },
   {
     "nationality": "Nigerian",
@@ -31072,7 +31394,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 58.3,
+    "height_cm": 167.1
   },
   {
     "nationality": "South African",
@@ -31451,7 +31775,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 72.3,
+    "height_cm": 175.0
   },
   {
     "nationality": "Nigerian",
@@ -31492,7 +31818,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 64.0,
+    "height_cm": 168.2
   },
   {
     "nationality": "South African",
@@ -31606,7 +31934,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 49.4,
+    "height_cm": 159.5
   },
   {
     "nationality": "Kenyan",
@@ -31652,7 +31982,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 77.2,
+    "height_cm": 182.0
   },
   {
     "nationality": "Nigerian",
@@ -32247,7 +32579,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 51.9,
+    "height_cm": 145.6
   },
   {
     "nationality": "Ghanaian",
@@ -32345,7 +32679,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 57.7,
+    "height_cm": 172.7
   },
   {
     "nationality": "Chadian",
@@ -32820,7 +33156,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 75.2,
+    "height_cm": 170.1
   },
   {
     "nationality": "Kenyan",
@@ -32861,7 +33199,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 13.7,
+    "height_cm": 104.2
   },
   {
     "nationality": "Nigerian",
@@ -33030,7 +33370,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 71.3,
+    "height_cm": 172.9
   },
   {
     "nationality": "Ethiopian",
@@ -33073,7 +33415,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 78.1,
+    "height_cm": 163.9
   },
   {
     "nationality": "Ghanaian",
@@ -33638,7 +33982,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 55.0,
+    "height_cm": 157.2
   },
   {
     "nationality": "Ugandan",
@@ -33684,7 +34030,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 138.7,
+    "height_cm": 184.1
   },
   {
     "nationality": "Congolese (DRC)",
@@ -34013,7 +34361,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 73.4,
+    "height_cm": 166.6
   },
   {
     "nationality": "Congolese (DRC)",
@@ -34163,7 +34513,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 40.3,
+    "height_cm": 153.2
   },
   {
     "nationality": "South African",
@@ -34311,7 +34663,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 23.9,
+    "height_cm": 119.5
   },
   {
     "nationality": "Ugandan",
@@ -34548,7 +34902,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 44.9,
+    "height_cm": 164.2
   },
   {
     "nationality": "Nigerian",
@@ -34641,7 +34997,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 31.4,
+    "height_cm": 135.1
   },
   {
     "nationality": "Nigerian",
@@ -34792,7 +35150,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 84.4,
+    "height_cm": 178.5
   },
   {
     "nationality": "South African",
@@ -34913,7 +35273,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 30.8,
+    "height_cm": 145.5
   },
   {
     "nationality": "South African",
@@ -35386,7 +35748,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 55.8,
+    "height_cm": 168.2
   },
   {
     "nationality": "Nigerian",
@@ -35761,7 +36125,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 51.9,
+    "height_cm": 157.0
   },
   {
     "nationality": "Ghanaian",
@@ -36012,7 +36378,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 52.6,
+    "height_cm": 162.4
   },
   {
     "nationality": "South African",
@@ -36148,7 +36516,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 56.6,
+    "height_cm": 177.2
   },
   {
     "nationality": "Nigerian",
@@ -36271,7 +36641,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 108.0,
+    "height_cm": 173.2
   },
   {
     "nationality": "Nigerian",
@@ -36580,7 +36952,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 61.6,
+    "height_cm": 175.0
   },
   {
     "nationality": "Nigerian",
@@ -36621,7 +36995,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 65.6,
+    "height_cm": 163.4
   },
   {
     "nationality": "Nigerian",
@@ -36931,7 +37307,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 11.4,
+    "height_cm": 99.9
   },
   {
     "nationality": "Ugandan",
@@ -37472,7 +37850,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 86.6,
+    "height_cm": 162.3
   },
   {
     "nationality": "Tanzanian",
@@ -37516,7 +37896,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 61.1,
+    "height_cm": 173.4
   },
   {
     "nationality": "Nigerian",
@@ -37958,7 +38340,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 51.8,
+    "height_cm": 166.9
   },
   {
     "nationality": "Kenyan",
@@ -38195,7 +38579,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 52.8,
+    "height_cm": 163.6
   },
   {
     "nationality": "Ethiopian",
@@ -38640,7 +39026,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 44.5,
+    "height_cm": 153.8
   },
   {
     "nationality": "Somali",
@@ -39167,7 +39555,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 90.3,
+    "height_cm": 174.3
   },
   {
     "nationality": "Ghanaian",
@@ -39315,7 +39705,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 15.2,
+    "height_cm": 103.5
   },
   {
     "nationality": "Congolese (DRC)",
@@ -39383,7 +39775,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 63.2,
+    "height_cm": 151.3
   },
   {
     "nationality": "Ugandan",
@@ -39504,7 +39898,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 73.0,
+    "height_cm": 157.2
   },
   {
     "nationality": "Zimbabwean",
@@ -40052,7 +40448,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 75.3,
+    "height_cm": 159.4
   },
   {
     "nationality": "Ethiopian",
@@ -40654,7 +41052,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 71.9,
+    "height_cm": 176.2
   },
   {
     "nationality": "Nigerian",
@@ -40769,7 +41169,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 29.4,
+    "height_cm": 157.0
   },
   {
     "nationality": "Nigerian",
@@ -40810,7 +41212,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 11.3,
+    "height_cm": 96.8
   },
   {
     "nationality": "Sierra Leonean",
@@ -40979,7 +41383,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 62.3,
+    "height_cm": 167.8
   },
   {
     "nationality": "South African",
@@ -41124,7 +41530,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 58.4,
+    "height_cm": 165.1
   },
   {
     "nationality": "Tanzanian",
@@ -41337,7 +41745,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 113.4,
+    "height_cm": 173.7
   },
   {
     "nationality": "Nigerian",
@@ -41378,7 +41788,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 61.4,
+    "height_cm": 169.8
   },
   {
     "nationality": "South African",
@@ -41419,7 +41831,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 12.9,
+    "height_cm": 97.1
   },
   {
     "nationality": "Ghanaian",
@@ -41517,7 +41931,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 18.8,
+    "height_cm": 107.6
   },
   {
     "nationality": "Ethiopian",
@@ -41908,7 +42324,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 63.7,
+    "height_cm": 162.2
   },
   {
     "nationality": "Ugandan",
@@ -42313,7 +42731,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 106.1,
+    "height_cm": 174.6
   },
   {
     "nationality": "Ethiopian",
@@ -42786,7 +43206,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 71.3,
+    "height_cm": 174.6
   },
   {
     "nationality": "Nigerian",
@@ -42903,7 +43325,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 32.7,
+    "height_cm": 143.9
   },
   {
     "nationality": "Ugandan",
@@ -43107,7 +43531,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 6.7,
+    "height_cm": 56.9
   },
   {
     "nationality": "South African",
@@ -43148,7 +43574,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 20.2,
+    "height_cm": 121.5
   },
   {
     "nationality": "Ethiopian",
@@ -43321,7 +43749,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 62.6,
+    "height_cm": 168.4
   },
   {
     "nationality": "Nigerian",
@@ -43534,7 +43964,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 56.9,
+    "height_cm": 158.8
   },
   {
     "nationality": "South African",
@@ -43580,7 +44012,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 119.1,
+    "height_cm": 171.1
   },
   {
     "nationality": "Congolese (Republic)",
@@ -43816,7 +44250,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 52.6,
+    "height_cm": 153.1
   },
   {
     "nationality": "South African",
@@ -43963,7 +44399,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 22.4,
+    "height_cm": 132.6
   },
   {
     "nationality": "Ivorian",
@@ -44188,7 +44626,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 57.8,
+    "height_cm": 151.0
   },
   {
     "nationality": "Ethiopian",
@@ -44256,7 +44696,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 23.1,
+    "height_cm": 127.6
   },
   {
     "nationality": "South African",
@@ -44686,7 +45128,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 65.3,
+    "height_cm": 182.9
   },
   {
     "nationality": "Nigerian",
@@ -45109,7 +45553,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 124.2,
+    "height_cm": 172.0
   },
   {
     "nationality": "Ghanaian",
@@ -45224,7 +45670,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 41.6,
+    "height_cm": 162.2
   },
   {
     "nationality": "Nigerian",
@@ -45424,7 +45872,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 5.8,
+    "height_cm": 54.3
   },
   {
     "nationality": "Nigerian",
@@ -45510,7 +45960,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 63.6,
+    "height_cm": 161.0
   },
   {
     "nationality": "Nigerian",
@@ -46014,7 +46466,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 65.1,
+    "height_cm": 181.5
   },
   {
     "nationality": "Nigerian",
@@ -46157,7 +46611,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 56.2,
+    "height_cm": 155.4
   },
   {
     "nationality": "Ugandan",
@@ -46310,7 +46766,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 91.9,
+    "height_cm": 186.0
   },
   {
     "nationality": "Nigerian",
@@ -46354,7 +46812,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 52.4,
+    "height_cm": 167.9
   },
   {
     "nationality": "Tanzanian",
@@ -46497,7 +46957,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 53.3,
+    "height_cm": 176.6
   },
   {
     "nationality": "Somali",
@@ -46620,7 +47082,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 114.1,
+    "height_cm": 178.5
   },
   {
     "nationality": "Sudanese",
@@ -46664,7 +47128,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 40.2,
+    "height_cm": 153.4
   },
   {
     "nationality": "Ugandan",
@@ -46949,7 +47415,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 49.2,
+    "height_cm": 176.7
   },
   {
     "nationality": "Nigerian",
@@ -47096,7 +47564,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 94.5,
+    "height_cm": 157.4
   },
   {
     "nationality": "Ugandan",
@@ -47292,7 +47762,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 9.6,
+    "height_cm": 66.5
   },
   {
     "nationality": "Kenyan",
@@ -47441,7 +47913,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 60.5,
+    "height_cm": 165.3
   },
   {
     "nationality": "South African",
@@ -47594,7 +48068,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 67.2,
+    "height_cm": 173.3
   },
   {
     "nationality": "South African",
@@ -47763,7 +48239,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 45.4,
+    "height_cm": 150.2
   },
   {
     "nationality": "Congolese (DRC)",
@@ -48236,7 +48714,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 62.7,
+    "height_cm": 169.4
   },
   {
     "nationality": "Kenyan",
@@ -48357,7 +48837,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 27.1,
+    "height_cm": 131.8
   },
   {
     "nationality": "Nigerian",
@@ -48608,7 +49090,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 54.5,
+    "height_cm": 166.1
   },
   {
     "nationality": "Ethiopian",
@@ -48753,7 +49237,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 50.1,
+    "height_cm": 158.6
   },
   {
     "nationality": "Nigerian",
@@ -48892,7 +49378,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 53.3,
+    "height_cm": 164.7
   },
   {
     "nationality": "Nigerian",
@@ -49035,7 +49523,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 57.5,
+    "height_cm": 169.7
   },
   {
     "nationality": "Ugandan",
@@ -49103,7 +49593,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 74.3,
+    "height_cm": 165.2
   },
   {
     "nationality": "Basotho (Lesotho)",
@@ -49274,7 +49766,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 17.2,
+    "height_cm": 110.3
   },
   {
     "nationality": "Kenyan",
@@ -49525,7 +50019,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 66.2,
+    "height_cm": 163.5
   },
   {
     "nationality": "Beninese",
@@ -49640,7 +50136,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 63.0,
+    "height_cm": 173.3
   },
   {
     "nationality": "Nigerian",
@@ -50065,7 +50563,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 58.8,
+    "height_cm": 168.1
   },
   {
     "nationality": "Nigerian",
@@ -50210,7 +50710,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 77.4,
+    "height_cm": 164.8
   },
   {
     "nationality": "Tanzanian",
@@ -50351,7 +50853,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 19.9,
+    "height_cm": 109.1
   },
   {
     "nationality": "South African",
@@ -50496,7 +51000,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 55.4,
+    "height_cm": 161.3
   },
   {
     "nationality": "Nigerian",
@@ -50645,7 +51151,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 75.9,
+    "height_cm": 168.5
   },
   {
     "nationality": "Ghanaian",
@@ -50935,7 +51443,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 69.3,
+    "height_cm": 172.6
   },
   {
     "nationality": "Sierra Leonean",
@@ -50978,7 +51488,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 64.7,
+    "height_cm": 178.9
   },
   {
     "nationality": "South African",
@@ -51071,7 +51583,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 42.4,
+    "height_cm": 146.4
   },
   {
     "nationality": "Nigerian",
@@ -51216,7 +51730,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 89.9,
+    "height_cm": 182.0
   },
   {
     "nationality": "South African",
@@ -51393,7 +51909,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 61.9,
+    "height_cm": 159.1
   },
   {
     "nationality": "Nigerian",
@@ -51903,7 +52421,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 61.9,
+    "height_cm": 155.5
   },
   {
     "nationality": "Ghanaian",
@@ -52286,7 +52806,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 53.0,
+    "height_cm": 160.9
   },
   {
     "nationality": "South African",
@@ -52327,7 +52849,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 20.9,
+    "height_cm": 111.8
   },
   {
     "nationality": "Kenyan",
@@ -52480,7 +53004,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 105.1,
+    "height_cm": 164.1
   },
   {
     "nationality": "Chadian",
@@ -52551,7 +53077,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 46.6,
+    "height_cm": 157.8
   },
   {
     "nationality": "South African",
@@ -52802,7 +53330,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 85.1,
+    "height_cm": 181.4
   },
   {
     "nationality": "South African",
@@ -52895,7 +53425,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 79.9,
+    "height_cm": 172.2
   },
   {
     "nationality": "South African",
@@ -52936,7 +53468,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 84.9,
+    "height_cm": 175.4
   },
   {
     "nationality": "Ethiopian",
@@ -53081,7 +53615,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 59.7,
+    "height_cm": 155.5
   },
   {
     "nationality": "Nigerian",
@@ -53464,7 +54000,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 77.6,
+    "height_cm": 177.1
   },
   {
     "nationality": "Zimbabwean",
@@ -53531,7 +54069,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 51.6,
+    "height_cm": 165.7
   },
   {
     "nationality": "Senegalese",
@@ -53646,7 +54186,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 28.6,
+    "height_cm": 133.9
   },
   {
     "nationality": "Congolese (DRC)",
@@ -53761,7 +54303,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 80.6,
+    "height_cm": 168.0
   },
   {
     "nationality": "Nigerien",
@@ -53909,7 +54453,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 63.2,
+    "height_cm": 168.3
   },
   {
     "nationality": "South African",
@@ -53950,7 +54496,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 57.4,
+    "height_cm": 162.9
   },
   {
     "nationality": "Nigerian",
@@ -54067,7 +54615,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 21.1,
+    "height_cm": 111.7
   },
   {
     "nationality": "Ethiopian",
@@ -54445,7 +54995,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 67.6,
+    "height_cm": 172.8
   },
   {
     "nationality": "Somali",
@@ -54614,7 +55166,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 27.6,
+    "height_cm": 159.3
   },
   {
     "nationality": "Congolese (DRC)",
@@ -55115,7 +55669,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 64.1,
+    "height_cm": 159.7
   },
   {
     "nationality": "South African",
@@ -55156,7 +55712,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 58.2,
+    "height_cm": 169.7
   },
   {
     "nationality": "Zambian",
@@ -55441,7 +55999,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 67.8,
+    "height_cm": 153.6
   },
   {
     "nationality": "Kenyan",
@@ -55750,7 +56310,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 48.1,
+    "height_cm": 159.6
   },
   {
     "nationality": "South African",
@@ -55895,7 +56457,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 50.3,
+    "height_cm": 165.5
   },
   {
     "nationality": "Ghanaian",
@@ -56368,7 +56932,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 50.3,
+    "height_cm": 160.8
   },
   {
     "nationality": "Nigerien",
@@ -56414,7 +56980,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 39.1,
+    "height_cm": 151.8
   },
   {
     "nationality": "Nigerian",
@@ -56773,7 +57341,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 57.2,
+    "height_cm": 179.1
   },
   {
     "nationality": "Nigerian",
@@ -56920,7 +57490,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 59.9,
+    "height_cm": 157.9
   },
   {
     "nationality": "Congolese (DRC)",
@@ -56961,7 +57533,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 66.3,
+    "height_cm": 156.7
   },
   {
     "nationality": "Ghanaian",
@@ -57495,7 +58069,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 48.4,
+    "height_cm": 158.6
   },
   {
     "nationality": "Nigerian",
@@ -57567,7 +58143,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 59.7,
+    "height_cm": 169.8
   },
   {
     "nationality": "Ethiopian",
@@ -57613,7 +58191,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 71.6,
+    "height_cm": 169.4
   },
   {
     "nationality": "Ugandan",
@@ -57728,7 +58308,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 54.3,
+    "height_cm": 154.6
   },
   {
     "nationality": "South African",
@@ -57769,7 +58351,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 15.9,
+    "height_cm": 120.7
   },
   {
     "nationality": "Ghanaian",
@@ -57812,7 +58396,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 91.0,
+    "height_cm": 173.8
   },
   {
     "nationality": "Nigerian",
@@ -57960,7 +58546,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 111.2,
+    "height_cm": 171.2
   },
   {
     "nationality": "Egyptian",
@@ -58077,7 +58665,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 43.7,
+    "height_cm": 163.5
   },
   {
     "nationality": "Egyptian",
@@ -58558,7 +59148,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 52.8,
+    "height_cm": 158.6
   },
   {
     "nationality": "Zimbabwean",
@@ -59092,7 +59684,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 56.8,
+    "height_cm": 171.4
   },
   {
     "nationality": "Nigerian",
@@ -59256,7 +59850,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 55.6,
+    "height_cm": 154.4
   },
   {
     "nationality": "Nigerian",
@@ -59302,7 +59898,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 79.6,
+    "height_cm": 179.5
   },
   {
     "nationality": "Kenyan",
@@ -59343,7 +59941,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 19.8,
+    "height_cm": 98.0
   },
   {
     "nationality": "Ethiopian",
@@ -59903,7 +60503,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 63.5,
+    "height_cm": 166.5
   },
   {
     "nationality": "Beninese",
@@ -60035,7 +60637,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 83.2,
+    "height_cm": 180.2
   },
   {
     "nationality": "Kenyan",
@@ -60078,7 +60682,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 65.9,
+    "height_cm": 160.2
   },
   {
     "nationality": "Nigerian",
@@ -60121,7 +60727,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 61.0,
+    "height_cm": 167.4
   },
   {
     "nationality": "Ghanaian",
@@ -60219,7 +60827,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 15.6,
+    "height_cm": 122.6
   },
   {
     "nationality": "Beninese",
@@ -60260,7 +60870,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 65.8,
+    "height_cm": 173.6
   },
   {
     "nationality": "Ethiopian",
@@ -60435,7 +61047,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 32.8,
+    "height_cm": 131.9
   },
   {
     "nationality": "Moroccan",
@@ -60502,7 +61116,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 28.4,
+    "height_cm": 152.4
   },
   {
     "nationality": "Nigerian",
@@ -60569,7 +61185,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 64.5,
+    "height_cm": 169.3
   },
   {
     "nationality": "Kenyan",
@@ -60640,7 +61258,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 98.5,
+    "height_cm": 163.7
   },
   {
     "nationality": "Nigerian",
@@ -60733,7 +61353,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 48.3,
+    "height_cm": 160.6
   },
   {
     "nationality": "Ethiopian",
@@ -60779,7 +61401,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 63.0,
+    "height_cm": 151.2
   },
   {
     "nationality": "South African",
@@ -61266,7 +61890,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 86.3,
+    "height_cm": 172.8
   },
   {
     "nationality": "Zambian",
@@ -61794,7 +62420,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 61.8,
+    "height_cm": 164.8
   },
   {
     "nationality": "South African",
@@ -61835,7 +62463,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 60.4,
+    "height_cm": 160.8
   },
   {
     "nationality": "South African",
@@ -62463,7 +63093,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 45.8,
+    "height_cm": 169.3
   },
   {
     "nationality": "Kenyan",
@@ -62608,7 +63240,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 55.9,
+    "height_cm": 160.3
   },
   {
     "nationality": "Kenyan",
@@ -62761,7 +63395,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 74.1,
+    "height_cm": 183.6
   },
   {
     "nationality": "Ghanaian",
@@ -62804,7 +63440,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 71.8,
+    "height_cm": 161.3
   },
   {
     "nationality": "Nigerian",
@@ -62978,7 +63616,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 11.7,
+    "height_cm": 79.4
   },
   {
     "nationality": "Ugandan",
@@ -63451,7 +64091,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 62.9,
+    "height_cm": 170.3
   },
   {
     "nationality": "South African",
@@ -63651,7 +64293,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 39.1,
+    "height_cm": 171.5
   },
   {
     "nationality": "Congolese (DRC)",
@@ -63960,7 +64604,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 93.6,
+    "height_cm": 166.0
   },
   {
     "nationality": "Tanzanian",
@@ -64075,7 +64721,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 66.7,
+    "height_cm": 169.8
   },
   {
     "nationality": "South African",
@@ -64190,7 +64838,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 55.8,
+    "height_cm": 163.7
   },
   {
     "nationality": "Tanzanian",
@@ -64360,7 +65010,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 6.1,
+    "height_cm": 59.7
   },
   {
     "nationality": "Ethiopian",
@@ -64401,7 +65053,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 17.0,
+    "height_cm": 108.0
   },
   {
     "nationality": "Ugandan",
@@ -64442,7 +65096,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 47.9,
+    "height_cm": 163.3
   },
   {
     "nationality": "Nigerian",
@@ -64685,7 +65341,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 52.4,
+    "height_cm": 167.2
   },
   {
     "nationality": "Nigerian",
@@ -65044,7 +65702,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 72.6,
+    "height_cm": 180.5
   },
   {
     "nationality": "Beninese",
@@ -65087,7 +65747,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 69.9,
+    "height_cm": 172.3
   },
   {
     "nationality": "Congolese (DRC)",
@@ -65202,7 +65864,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 17.6,
+    "height_cm": 105.1
   },
   {
     "nationality": "Togolese",
@@ -65243,7 +65907,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 65.4,
+    "height_cm": 172.9
   },
   {
     "nationality": "South African",
@@ -65444,7 +66110,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 55.0,
+    "height_cm": 154.2
   },
   {
     "nationality": "Nigerian",
@@ -65485,7 +66153,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 95.5,
+    "height_cm": 165.5
   },
   {
     "nationality": "Senegalese",
@@ -65632,7 +66302,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 54.4,
+    "height_cm": 172.7
   },
   {
     "nationality": "Ugandan",
@@ -65828,7 +66500,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 12.7,
+    "height_cm": 84.9
   },
   {
     "nationality": "Cameroonian",
@@ -65869,7 +66543,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 23.6,
+    "height_cm": 123.8
   },
   {
     "nationality": "Nigerian",
@@ -65937,7 +66613,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 32.3,
+    "height_cm": 135.0
   },
   {
     "nationality": "Nigerian",
@@ -66137,7 +66815,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 10.5,
+    "height_cm": 72.0
   },
   {
     "nationality": "Ghanaian",
@@ -66261,7 +66941,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 12.9,
+    "height_cm": 84.7
   },
   {
     "nationality": "Ugandan",
@@ -66812,7 +67494,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 51.3,
+    "height_cm": 158.4
   },
   {
     "nationality": "Beninese",
@@ -66855,7 +67539,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 87.4,
+    "height_cm": 176.7
   },
   {
     "nationality": "Nigerian",
@@ -67184,7 +67870,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 65.9,
+    "height_cm": 162.0
   },
   {
     "nationality": "Nigerian",
@@ -67331,7 +68019,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 54.3,
+    "height_cm": 156.4
   },
   {
     "nationality": "Ethiopian",
@@ -67480,7 +68170,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 73.1,
+    "height_cm": 169.6
   },
   {
     "nationality": "Ghanaian",
@@ -67521,7 +68213,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 70.8,
+    "height_cm": 159.3
   },
   {
     "nationality": "Nigerian",
@@ -68087,7 +68781,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 72.7,
+    "height_cm": 167.8
   },
   {
     "nationality": "Tanzanian",
@@ -68130,7 +68826,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 60.7,
+    "height_cm": 161.4
   },
   {
     "nationality": "Nigerian",
@@ -68609,7 +69307,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 54.7,
+    "height_cm": 160.4
   },
   {
     "nationality": "Nigerian",
@@ -68779,7 +69479,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 3.3,
+    "height_cm": 56.4
   },
   {
     "nationality": "Ghanaian",
@@ -68926,7 +69628,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 61.9,
+    "height_cm": 180.1
   },
   {
     "nationality": "Nigerian",
@@ -69071,7 +69775,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 69.6,
+    "height_cm": 172.8
   },
   {
     "nationality": "Nigerian",
@@ -69544,7 +70250,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 57.3,
+    "height_cm": 164.2
   },
   {
     "nationality": "Nigerian",
@@ -69733,7 +70441,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 63.9,
+    "height_cm": 163.2
   },
   {
     "nationality": "Kenyan",
@@ -69774,7 +70484,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 81.7,
+    "height_cm": 165.4
   },
   {
     "nationality": "Zimbabwean",
@@ -69974,7 +70686,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 45.7,
+    "height_cm": 153.8
   },
   {
     "nationality": "Zambian",
@@ -70089,7 +70803,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 46.9,
+    "height_cm": 156.9
   },
   {
     "nationality": "Senegalese",
@@ -70262,7 +70978,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 15.9,
+    "height_cm": 102.2
   },
   {
     "nationality": "Ghanaian",
@@ -70431,7 +71149,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 56.7,
+    "height_cm": 156.7
   },
   {
     "nationality": "Nigerian",
@@ -70602,7 +71322,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 15.8,
+    "height_cm": 101.0
   },
   {
     "nationality": "Ghanaian",
@@ -70745,7 +71467,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 16.0,
+    "height_cm": 91.8
   },
   {
     "nationality": "Nigerian",
@@ -71030,7 +71754,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 94.8,
+    "height_cm": 179.3
   },
   {
     "nationality": "Nigerian",
@@ -71530,7 +72256,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 70.6,
+    "height_cm": 169.8
   },
   {
     "nationality": "Egyptian",
@@ -71694,7 +72422,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 54.9,
+    "height_cm": 157.8
   },
   {
     "nationality": "Sudanese",
@@ -71839,7 +72569,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 50.9,
+    "height_cm": 144.9
   },
   {
     "nationality": "Ethiopian",
@@ -72295,7 +73027,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 72.7,
+    "height_cm": 172.4
   },
   {
     "nationality": "Cameroonian",
@@ -72446,7 +73180,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 38.0,
+    "height_cm": 156.4
   },
   {
     "nationality": "Ethiopian",
@@ -72997,7 +73733,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 52.3,
+    "height_cm": 162.1
   },
   {
     "nationality": "Ugandan",
@@ -73167,7 +73905,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 11.3,
+    "height_cm": 94.2
   },
   {
     "nationality": "Kenyan",
@@ -73356,7 +74096,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 53.5,
+    "height_cm": 156.5
   },
   {
     "nationality": "Ghanaian",
@@ -73507,7 +74249,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 40.5,
+    "height_cm": 150.1
   },
   {
     "nationality": "South African",
@@ -73624,7 +74368,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 51.9,
+    "height_cm": 177.5
   },
   {
     "nationality": "Nigerian",
@@ -73665,7 +74411,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 36.9,
+    "height_cm": 148.8
   },
   {
     "nationality": "South African",
@@ -73818,7 +74566,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 56.6,
+    "height_cm": 161.5
   },
   {
     "nationality": "Nigerian",
@@ -74193,7 +74943,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 58.8,
+    "height_cm": 160.3
   },
   {
     "nationality": "Ghanaian",
@@ -74496,7 +75248,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 69.0,
+    "height_cm": 172.9
   },
   {
     "nationality": "Nigerian",
@@ -74719,7 +75473,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 90.2,
+    "height_cm": 155.9
   },
   {
     "nationality": "Beninese",
@@ -74970,7 +75726,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 87.8,
+    "height_cm": 177.9
   },
   {
     "nationality": "Egyptian",
@@ -75130,7 +75888,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 43.5,
+    "height_cm": 158.4
   },
   {
     "nationality": "South African",
@@ -75223,7 +75983,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 55.2,
+    "height_cm": 157.6
   },
   {
     "nationality": "Tanzanian",
@@ -75264,7 +76026,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 73.0,
+    "height_cm": 169.7
   },
   {
     "nationality": "Nigerian",
@@ -75713,7 +76477,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 47.9,
+    "height_cm": 165.3
   },
   {
     "nationality": "Nigerian",
@@ -76198,7 +76964,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 56.9,
+    "height_cm": 166.5
   },
   {
     "nationality": "Beninese",
@@ -76244,7 +77012,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 79.0,
+    "height_cm": 162.5
   },
   {
     "nationality": "Somali",
@@ -76359,7 +77129,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 60.3,
+    "height_cm": 170.3
   },
   {
     "nationality": "Ethiopian",
@@ -76662,7 +77434,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 62.8,
+    "height_cm": 166.0
   },
   {
     "nationality": "Tanzanian",
@@ -76832,7 +77606,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 5.6,
+    "height_cm": 53.6
   },
   {
     "nationality": "Nigerian",
@@ -77311,7 +78087,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 59.1,
+    "height_cm": 161.8
   },
   {
     "nationality": "Nigerian",
@@ -77354,7 +78132,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 53.0,
+    "height_cm": 162.7
   },
   {
     "nationality": "Congolese (DRC)",
@@ -77549,7 +78329,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 59.7,
+    "height_cm": 162.2
   },
   {
     "nationality": "Zimbabwean",
@@ -77590,7 +78372,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 52.1,
+    "height_cm": 181.9
   },
   {
     "nationality": "Congolese (DRC)",
@@ -77631,7 +78415,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 91.4,
+    "height_cm": 175.8
   },
   {
     "nationality": "Ghanaian",
@@ -78006,7 +78792,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 114.5,
+    "height_cm": 172.3
   },
   {
     "nationality": "Beninese",
@@ -78151,7 +78939,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 58.2,
+    "height_cm": 164.5
   },
   {
     "nationality": "Nigerian",
@@ -78480,7 +79270,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 45.5,
+    "height_cm": 189.7
   },
   {
     "nationality": "Ugandan",
@@ -78525,7 +79317,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 48.2,
+    "height_cm": 158.0
   },
   {
     "nationality": "South African",
@@ -78566,7 +79360,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 70.2,
+    "height_cm": 167.6
   },
   {
     "nationality": "Kenyan",
@@ -79046,7 +79842,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 52.9,
+    "height_cm": 160.2
   },
   {
     "nationality": "Nigerian",
@@ -79087,7 +79885,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 10.6,
+    "height_cm": 72.7
   },
   {
     "nationality": "Nigerian",
@@ -79128,7 +79928,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 26.4,
+    "height_cm": 135.9
   },
   {
     "nationality": "Kenyan",
@@ -79169,7 +79971,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 50.5,
+    "height_cm": 153.3
   },
   {
     "nationality": "Nigerian",
@@ -79262,7 +80066,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 17.8,
+    "height_cm": 100.9
   },
   {
     "nationality": "Sierra Leonean",
@@ -79513,7 +80319,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 64.9,
+    "height_cm": 169.5
   },
   {
     "nationality": "Sudanese",
@@ -79658,7 +80466,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 60.9,
+    "height_cm": 150.3
   },
   {
     "nationality": "Zimbabwean",
@@ -80182,7 +80992,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 76.9,
+    "height_cm": 166.8
   },
   {
     "nationality": "Ugandan",
@@ -80327,7 +81139,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 65.1,
+    "height_cm": 167.6
   },
   {
     "nationality": "Ugandan",
@@ -80446,7 +81260,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 16.1,
+    "height_cm": 93.3
   },
   {
     "nationality": "Zambian",
@@ -80561,7 +81377,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 104.1,
+    "height_cm": 175.0
   },
   {
     "nationality": "Nigerian",
@@ -80712,7 +81530,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 55.0,
+    "height_cm": 173.8
   },
   {
     "nationality": "Ethiopian",
@@ -80859,7 +81679,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 66.1,
+    "height_cm": 162.5
   },
   {
     "nationality": "Nigerian",
@@ -81047,7 +81869,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 53.5,
+    "height_cm": 161.5
   },
   {
     "nationality": "Senegalese",
@@ -81162,7 +81986,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 72.5,
+    "height_cm": 174.1
   },
   {
     "nationality": "Egyptian",
@@ -81592,7 +82418,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 53.5,
+    "height_cm": 162.5
   },
   {
     "nationality": "Kenyan",
@@ -81688,7 +82516,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 47.8,
+    "height_cm": 162.4
   },
   {
     "nationality": "Nigerian",
@@ -81939,7 +82769,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 42.8,
+    "height_cm": 148.0
   },
   {
     "nationality": "Kenyan",
@@ -82183,7 +83015,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 64.6,
+    "height_cm": 167.4
   },
   {
     "nationality": "Nigerien",
@@ -82334,7 +83168,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 62.2,
+    "height_cm": 165.6
   },
   {
     "nationality": "Congolese (DRC)",
@@ -82450,7 +83286,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 58.9,
+    "height_cm": 155.6
   },
   {
     "nationality": "Nigerian",
@@ -82614,7 +83452,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 46.8,
+    "height_cm": 146.2
   },
   {
     "nationality": "Nigerian",
@@ -82778,7 +83618,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 54.8,
+    "height_cm": 164.5
   },
   {
     "nationality": "South African",
@@ -82901,7 +83743,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 63.8,
+    "height_cm": 160.5
   },
   {
     "nationality": "Zimbabwean",
@@ -82942,7 +83786,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 73.0,
+    "height_cm": 172.5
   },
   {
     "nationality": "Nigerian",
@@ -83087,7 +83933,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 54.6,
+    "height_cm": 156.6
   },
   {
     "nationality": "Nigerian",
@@ -83185,7 +84033,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 30.0,
+    "height_cm": 145.2
   },
   {
     "nationality": "Zambian",
@@ -83301,7 +84151,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 3.9,
+    "height_cm": 52.5
   },
   {
     "nationality": "Egyptian",
@@ -83500,7 +84352,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 73.2,
+    "height_cm": 165.0
   },
   {
     "nationality": "Congolese (DRC)",
@@ -84036,7 +84890,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 68.6,
+    "height_cm": 161.7
   },
   {
     "nationality": "South African",
@@ -84286,7 +85142,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 50.5,
+    "height_cm": 162.0
   },
   {
     "nationality": "Zimbabwean",
@@ -84327,7 +85185,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 13.3,
+    "height_cm": 86.1
   },
   {
     "nationality": "Nigerian",
@@ -84399,7 +85259,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 63.1,
+    "height_cm": 151.9
   },
   {
     "nationality": "Nigerian",
@@ -84702,7 +85564,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 122.1,
+    "height_cm": 177.4
   },
   {
     "nationality": "South African",
@@ -84746,7 +85610,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 60.5,
+    "height_cm": 176.4
   },
   {
     "nationality": "South African",
@@ -84787,7 +85653,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 57.2,
+    "height_cm": 171.5
   },
   {
     "nationality": "Nigerian",
@@ -84956,7 +85824,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 65.3,
+    "height_cm": 170.9
   },
   {
     "nationality": "Nigerian",
@@ -84997,7 +85867,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 67.0,
+    "height_cm": 170.0
   },
   {
     "nationality": "Nigerian",
@@ -85553,7 +86425,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 50.8,
+    "height_cm": 151.4
   },
   {
     "nationality": "South African",
@@ -85668,7 +86542,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 50.1,
+    "height_cm": 152.8
   },
   {
     "nationality": "Ethiopian",
@@ -85709,7 +86585,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 55.0,
+    "height_cm": 159.2
   },
   {
     "nationality": "Nigerien",
@@ -85860,7 +86738,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 75.3,
+    "height_cm": 158.7
   },
   {
     "nationality": "South African",
@@ -86360,7 +87240,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 60.2,
+    "height_cm": 176.5
   },
   {
     "nationality": "South African",
@@ -86403,7 +87285,9 @@
     "has_disability": true,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 59.5,
+    "height_cm": 171.2
   },
   {
     "nationality": "Nigerian",
@@ -86444,7 +87328,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 63.3,
+    "height_cm": 163.7
   },
   {
     "nationality": "Ugandan",
@@ -86537,7 +87423,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 50.3,
+    "height_cm": 160.6
   },
   {
     "nationality": "Nigerian",
@@ -86578,7 +87466,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 54.8,
+    "height_cm": 154.5
   },
   {
     "nationality": "Sierra Leonean",
@@ -86917,7 +87807,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 60.9,
+    "height_cm": 167.3
   },
   {
     "nationality": "South African",
@@ -87081,7 +87973,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 42.5,
+    "height_cm": 170.3
   },
   {
     "nationality": "Nigerian",
@@ -87250,7 +88144,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 70.9,
+    "height_cm": 174.5
   },
   {
     "nationality": "Ethiopian",
@@ -87395,7 +88291,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 56.1,
+    "height_cm": 169.7
   },
   {
     "nationality": "Kenyan",
@@ -87462,7 +88360,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 62.7,
+    "height_cm": 159.0
   },
   {
     "nationality": "Zambian",
@@ -87651,7 +88551,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 74.6,
+    "height_cm": 165.2
   },
   {
     "nationality": "Nigerian",
@@ -87794,7 +88696,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 44.3,
+    "height_cm": 154.7
   },
   {
     "nationality": "Cameroonian",
@@ -88057,7 +88961,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 71.4,
+    "height_cm": 168.3
   },
   {
     "nationality": "South African",
@@ -88227,7 +89133,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 4.4,
+    "height_cm": 48.1
   },
   {
     "nationality": "South African",
@@ -88374,7 +89282,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 28.6,
+    "height_cm": 112.8
   },
   {
     "nationality": "Kenyan",
@@ -88562,7 +89472,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 49.5,
+    "height_cm": 161.9
   },
   {
     "nationality": "Nigerian",
@@ -89038,7 +89950,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 67.9,
+    "height_cm": 156.8
   },
   {
     "nationality": "Kenyan",
@@ -89324,7 +90238,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 59.3,
+    "height_cm": 164.4
   },
   {
     "nationality": "Nigerian",
@@ -89367,7 +90283,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 50.7,
+    "height_cm": 147.1
   },
   {
     "nationality": "Nigerian",
@@ -89542,7 +90460,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 50.0,
+    "height_cm": 157.1
   },
   {
     "nationality": "Somali",
@@ -89858,7 +90778,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 64.3,
+    "height_cm": 172.3
   },
   {
     "nationality": "Ghanaian",
@@ -89901,7 +90823,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 57.4,
+    "height_cm": 160.6
   },
   {
     "nationality": "Kenyan",
@@ -90049,7 +90973,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 57.3,
+    "height_cm": 158.0
   },
   {
     "nationality": "Ugandan",
@@ -90092,7 +91018,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 55.6,
+    "height_cm": 168.5
   },
   {
     "nationality": "Ugandan",
@@ -90317,7 +91245,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 59.9,
+    "height_cm": 165.8
   },
   {
     "nationality": "Nigerian",
@@ -90568,7 +91498,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 35.9,
+    "height_cm": 149.4
   },
   {
     "nationality": "Zimbabwean",
@@ -91053,7 +91985,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 54.4,
+    "height_cm": 156.3
   },
   {
     "nationality": "Nigerian",
@@ -91094,7 +92028,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 45.4,
+    "height_cm": 167.3
   },
   {
     "nationality": "Ugandan",
@@ -91137,7 +92073,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 49.3,
+    "height_cm": 151.1
   },
   {
     "nationality": "Ghanaian",
@@ -91178,7 +92116,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 72.2,
+    "height_cm": 169.7
   },
   {
     "nationality": "Nigerian",
@@ -91330,7 +92270,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 58.6,
+    "height_cm": 167.5
   },
   {
     "nationality": "Nigerian",
@@ -91503,7 +92445,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 70.0,
+    "height_cm": 153.4
   },
   {
     "nationality": "Nigerian",
@@ -91613,7 +92557,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 81.3,
+    "height_cm": 166.3
   },
   {
     "nationality": "Nigerien",
@@ -91654,7 +92600,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 65.3,
+    "height_cm": 170.9
   },
   {
     "nationality": "Sudanese",
@@ -92282,7 +93230,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 86.3,
+    "height_cm": 173.1
   },
   {
     "nationality": "Tanzanian",
@@ -92327,7 +93277,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 108.3,
+    "height_cm": 167.3
   },
   {
     "nationality": "Nigerian",
@@ -92368,7 +93320,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 3.9,
+    "height_cm": 53.3
   },
   {
     "nationality": "Ghanaian",
@@ -92519,7 +93473,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 53.9,
+    "height_cm": 170.5
   },
   {
     "nationality": "Nigerian",
@@ -92634,7 +93590,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 72.7,
+    "height_cm": 171.5
   },
   {
     "nationality": "Nigerian",
@@ -92675,7 +93633,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 64.2,
+    "height_cm": 177.6
   },
   {
     "nationality": "Ethiopian",
@@ -92815,7 +93775,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 3.4,
+    "height_cm": 48.1
   },
   {
     "nationality": "Congolese (Republic)",
@@ -92960,7 +93922,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 57.1,
+    "height_cm": 172.0
   },
   {
     "nationality": "Somali",
@@ -93133,7 +94097,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 59.2,
+    "height_cm": 162.3
   },
   {
     "nationality": "Nigerian",
@@ -93174,7 +94140,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 26.0,
+    "height_cm": 123.5
   },
   {
     "nationality": "Kenyan",
@@ -93267,7 +94235,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 56.0,
+    "height_cm": 161.6
   },
   {
     "nationality": "Nigerian",
@@ -93512,7 +94482,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 80.3,
+    "height_cm": 166.1
   },
   {
     "nationality": "Congolese (DRC)",
@@ -93635,7 +94607,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 56.4,
+    "height_cm": 163.8
   },
   {
     "nationality": "Kenyan",
@@ -93676,7 +94650,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 59.0,
+    "height_cm": 165.5
   },
   {
     "nationality": "Ugandan",
@@ -93799,7 +94775,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 71.2,
+    "height_cm": 154.3
   },
   {
     "nationality": "Nigerian",
@@ -94235,7 +95213,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 54.2,
+    "height_cm": 168.9
   },
   {
     "nationality": "Ethiopian",
@@ -94278,7 +95258,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 19.7,
+    "height_cm": 106.5
   },
   {
     "nationality": "Nigerian",
@@ -94423,7 +95405,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 78.7,
+    "height_cm": 162.1
   },
   {
     "nationality": "Ivorian",
@@ -94466,7 +95450,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 49.5,
+    "height_cm": 162.5
   },
   {
     "nationality": "Nigerian",
@@ -94743,7 +95729,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 59.9,
+    "height_cm": 164.4
   },
   {
     "nationality": "Nigerian",
@@ -94994,7 +95982,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 58.7,
+    "height_cm": 156.3
   },
   {
     "nationality": "Tanzanian",
@@ -95279,7 +96269,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 62.3,
+    "height_cm": 160.0
   },
   {
     "nationality": "Ugandan",
@@ -95430,7 +96422,9 @@
           ]
         }
       }
-    ]
+    ],
+    "weight_kg": 75.6,
+    "height_cm": 187.1
   },
   {
     "nationality": "Somali",
@@ -95473,7 +96467,9 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": []
+    "expected_event_timeline": [],
+    "weight_kg": 62.6,
+    "height_cm": 173.8
   },
   {
     "nationality": "Ghanaian",
@@ -95627,7 +96623,9 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 55.4,
+    "height_cm": 153.1
   },
   {
     "nationality": "Nigerian",
@@ -95746,6 +96744,8 @@
           "note_highlights": []
         }
       }
-    ]
+    ],
+    "weight_kg": 47.9,
+    "height_cm": 157.2
   }
 ]
