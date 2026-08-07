@@ -9,11 +9,13 @@ import {
   ChevronDown,
   Layers,
   ExternalLink,
+  ListChecks,
   Sparkles,
+  Tags,
   Target,
   Wrench,
 } from "lucide-react";
-import type { EncounterSummary, Patient, SegmentObjective } from "@/lib/types";
+import type { EncounterSummary, Patient, RubricCriterion, SegmentObjective, SessionRubrics } from "@/lib/types";
 
 function Section({
   title,
@@ -57,14 +59,42 @@ function KV({ k, v }: { k: string; v?: string | number | null }) {
   );
 }
 
+function RubricList({ criteria }: { criteria: RubricCriterion[] }) {
+  return (
+    <ul className="space-y-2">
+      {criteria.map((c) => (
+        <li key={c.id} className="rounded-lg border border-border bg-surface-2/50 p-2.5">
+          <div className="flex items-start gap-2">
+            <span
+              className={clsx(
+                "shrink-0 rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold",
+                c.weight > 0 ? "bg-ok/10 text-ok" : "bg-danger/10 text-danger",
+              )}
+              title="Weight: how much this criterion is worth if satisfied (positive) or violated (negative)"
+            >
+              {c.weight > 0 ? "+" : ""}
+              {c.weight}
+            </span>
+            <p className="text-xs leading-relaxed text-ink-muted">{c.matchCriteria}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function ContextPanel({
   patient,
   encounterSummaries,
   objectives,
+  themes,
+  rubrics,
 }: {
   patient: Patient;
   encounterSummaries: EncounterSummary[];
   objectives: SegmentObjective[];
+  themes: string[];
+  rubrics: SessionRubrics | null;
 }) {
   const sc = patient.sociocultural;
   const ageLabel = patient.age < 2 ? `${Math.round(patient.age * 12)} months` : `${patient.age}y`;
@@ -229,6 +259,41 @@ export function ContextPanel({
               </div>
             ))}
           </div>
+        </Section>
+
+        {themes.length > 0 && (
+          <Section title="Themes" icon={<Tags className="h-4 w-4" />} defaultOpen={false}>
+            <div className="flex flex-wrap gap-1.5">
+              {themes.map((t) => (
+                <span key={t} className="chip" title={t}>
+                  {t.length > 40 ? `${t.slice(0, 40)}…` : t}
+                </span>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-ink-faint">
+              Every discussion type this session covers (data/theme_based_rubrics.json) -- used to pull in the
+              matching theme-specific rubric criteria below.
+            </p>
+          </Section>
+        )}
+
+        <Section title="Rubrics" icon={<ListChecks className="h-4 w-4" />} defaultOpen={false}>
+          {rubrics ? (
+            <div className="space-y-4">
+              <div>
+                <p className="label mb-1.5">Patient (user_agent) · {rubrics.userAgent.length}</p>
+                <RubricList criteria={rubrics.userAgent} />
+              </div>
+              <div>
+                <p className="label mb-1.5">AI assistant (ai_agent) · {rubrics.aiAgent.length}</p>
+                <RubricList criteria={rubrics.aiAgent} />
+              </div>
+            </div>
+          ) : (
+            <p className="text-sm text-ink-muted">
+              Not yet generated -- this session's specific rubric hasn&apos;t run through jobs/rubrics/ yet.
+            </p>
+          )}
         </Section>
       </div>
     </div>

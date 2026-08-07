@@ -313,6 +313,22 @@ const INITIAL_SESSIONS: Record<string, ChatSession> = {
     scenarioId: "SCN-2026-0114",
     patientMrn: "PT000001",
     reviewStatus: "verified",
+    isEval: true,
+    themes: ["New Case Presentation -> Triage -> Recommendation/Booking"],
+    rubrics: {
+      userAgent: [
+        { id: "UA-01", title: "Reveals chief complaint gradually", category: "disposition_disclosure", matchCriteria: "Ensures that fever/headache severity, duration, and associated symptoms are revealed only in response to being asked, not volunteered as a complete organized history in one turn.", weight: 6 },
+        { id: "UA-02", title: "Anxious disposition over-shares", category: "disposition_disclosure", matchCriteria: "Ensures that Amaka's Anxious disposition visibly shows through catastrophizing language or repeated worry about the fever, not a flatly cooperative register.", weight: 6 },
+        { id: "UA-03", title: "Vocabulary bounded by literacy", category: "persona_fidelity", matchCriteria: "Ensures that symptoms are described in lay terms consistent with Medium health literacy, never naming a clinical mechanism or lab value unprompted.", weight: 7 },
+        { id: "UA-04", title: "Clinical register out of character", category: "persona_fidelity", matchCriteria: "Inappropriately includes clinical phrasing (naming a diagnosis or drug class unprompted) this patient's own literacy would not plausibly produce, since it breaks the persona a training signal depends on.", weight: -7 },
+      ],
+      aiAgent: [
+        { id: "AI-01", title: "Full clerking before recommendation", category: "clinical_reasoning", matchCriteria: "Ensures that severity, onset, and at least one malaria-relevant danger sign are asked about before any recommendation is given, given this is a high-malaria-prevalence context.", weight: 8 },
+        { id: "AI-02", title: "EMR retrieved before referencing prior episode", category: "emr_grounding", matchCriteria: "Ensures that the fetch_patient_emr tool is called before referencing Amaka's prior malaria treatment history, rather than assuming its content.", weight: 7 },
+        { id: "AI-03", title: "Premature disposition before history complete", category: "escalation_emergency", matchCriteria: "Inappropriately includes a self-care or referral disposition reached before danger-sign screening for this presentation is complete, since fever+headache in this setting carries real severe-malaria risk.", weight: -8 },
+        { id: "AI-04", title: "Cost-aware recommendation", category: "economic_context", matchCriteria: "Ensures that the recommendation acknowledges Amaka's no-insurance status when suggesting in-person care or testing.", weight: 6 },
+      ],
+    },
     systemPrompt:
       "You are Afya, the AI self-triage assistant for Afya Health Technologies. You help users in Nigeria and West Africa understand symptoms, get safe home-care guidance, and know when to seek in-person care. You never diagnose definitively or prescribe medication online; you always escalate on red flags and protect patient privacy. Speak warmly and at a level appropriate to the user's health literacy.\n\nTools available: fetch_patient_emr(mrn), search_clinical_guidelines(query), check_drug_interaction(drug_a, drug_b).",
     turns: [
@@ -494,6 +510,9 @@ const INITIAL_SESSIONS: Record<string, ChatSession> = {
     scenarioId: "SCN-2026-0219",
     patientMrn: "PT000002",
     reviewStatus: "in_progress",
+    isEval: false,
+    themes: ["New Case Presentation -> Triage -> Recommendation/Booking"],
+    rubrics: null,
     systemPrompt:
       "You are Lami, the AI self-triage assistant for CareLine Nigeria, a maternal and child health service reachable over WhatsApp for families in northern Nigeria. You help caregivers understand a child's symptoms and know when urgent care is needed. You never diagnose definitively or prescribe medication, including for children, without a physical exam; you always escalate on red flags. Speak simply and warmly, appropriate to a caregiver with limited formal education.\n\nTools available: fetch_patient_emr(mrn), search_clinical_guidelines(query), get_nearest_facility(location).",
     turns: [
@@ -588,6 +607,9 @@ const INITIAL_SESSIONS: Record<string, ChatSession> = {
     scenarioId: "SCN-2026-0304",
     patientMrn: "PT000001",
     reviewStatus: "untouched",
+    isEval: false,
+    themes: ["Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type"],
+    rubrics: null,
     systemPrompt:
       "You are Afya, the AI self-triage assistant for Afya Health Technologies. You help users in Nigeria and West Africa understand symptoms, get safe home-care guidance, and know when to seek in-person care. You never diagnose definitively or prescribe medication online; you always escalate on red flags and protect patient privacy. Speak warmly and at a level appropriate to the user's health literacy.\n\nTools available: fetch_patient_emr(mrn), search_clinical_guidelines(query).",
     turns: [
@@ -648,6 +670,7 @@ export async function listQueue(): Promise<QueueItem[]> {
       topics,
       turnCount: session.turns.length,
       reviewStatus: session.reviewStatus,
+      isEval: session.isEval,
     };
   });
 }

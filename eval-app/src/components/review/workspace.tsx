@@ -121,7 +121,17 @@ export function ReviewWorkspace({ bundle }: { bundle: ReviewBundle }) {
           <ArrowLeft className="h-4 w-4" />
         </Link>
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-ink">{bundle.session.sessionId}</p>
+          <p className="truncate text-sm font-medium text-ink">
+            {bundle.session.sessionId}
+            {bundle.session.isEval && (
+              <span
+                className="chip ml-2 border-warn/30 bg-warn/10 text-warn"
+                title="Selected for the hard benchmark set (sampling/select_benchmark_sessions.py)"
+              >
+                Eval
+              </span>
+            )}
+          </p>
           <p className="truncate text-xs text-ink-faint">
             {bundle.session.scenarioId} · {patient.name} · {turns.length} turns
           </p>
@@ -149,7 +159,13 @@ export function ReviewWorkspace({ bundle }: { bundle: ReviewBundle }) {
       <div className="grid min-h-0 flex-1 grid-cols-1 md:grid-cols-[minmax(320px,380px)_1fr]">
         {/* Context */}
         <aside className="hidden min-h-0 overflow-hidden border-r border-border bg-surface md:block">
-          <ContextPanel patient={patient} encounterSummaries={encounterSummaries} objectives={objectives} />
+          <ContextPanel
+            patient={patient}
+            encounterSummaries={encounterSummaries}
+            objectives={objectives}
+            themes={bundle.session.themes}
+            rubrics={bundle.session.rubrics}
+          />
         </aside>
 
         {/* Transcript */}

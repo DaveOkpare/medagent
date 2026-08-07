@@ -86,6 +86,14 @@ export function QueueClient({ items }: { items: QueueItem[] }) {
                         {i.patientAge < 2 ? `${Math.round(i.patientAge * 12)} mo` : `${i.patientAge}y`} · {i.patientSex}
                         {i.language ? ` · ${i.language}` : ""}
                       </span>
+                      {i.isEval && (
+                        <span
+                          className="chip border-warn/30 bg-warn/10 text-warn"
+                          title="Selected for the hard benchmark set (sampling/select_benchmark_sessions.py)"
+                        >
+                          Eval
+                        </span>
+                      )}
                     </div>
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                       {i.topics.map((t) => (
