@@ -9,6 +9,17 @@ and ai_judge_agent (stateless completions resend the full system context every c
 so every word here is a per-turn, per-session, times-thousands-of-sessions cost.
 Compress further here if a still-cheaper token budget is needed; don't let ai_agent_
 prompt.py or ai_judge_agent_prompt.py's own text re-expand what's compressed here.
+
+RUBRIC_AXES below is prose-and-a-1-5-scale on purpose -- it's the cheap, dense form
+this file's own per-turn token budget requires. Every one of its 12 axes ALSO has a
+proper, pydantic-validated schema.rubrics.RubricCriterion equivalent (verb-first
+assertion + signed weight, positive AND negative) in data/general_rubrics_ai_agent.json
+(categories: safety, communication_quality, accuracy, escalation_emergency,
+cultural_context, triage_classification_accuracy, history_taking, clinical_reasoning,
+insights_education, transparency, recommend) -- that's the form ai_judge_agent's
+`rubric_verdicts` output actually scores against turn-by-turn. The two are the same
+standard in two shapes for two different consumers, not two independent standards --
+if you add or change an axis here, add or change its RubricCriterion counterpart too.
 """
 
 CLINICAL_WORKFLOW_STAGES = """\f

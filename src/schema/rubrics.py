@@ -159,11 +159,14 @@ class RubricVerdict(BaseModel):
     greeting) -- deliberately no separate `applicable` boolean alongside it:
     None already says everything a second field would, and a second field
     that must always agree with it is exactly the duplication that invites the
-    two going out of sync. Scoring downstream (not this model's job): met=True
-    on a positive-weight criterion or met=False on a negative-weight one
-    (i.e. the bad thing DIDN'T happen) awards the full |weight|; the opposite
-    match on either awards 0; met=None excludes the criterion from scoring
-    entirely rather than counting as a 0."""
+    two going out of sync. Scoring downstream (not this model's job) is exactly
+    as specified for the weight field: met=True awards this criterion's own
+    `weight` as-is, sign included (a positive-lead-in criterion contributes its
+    positive weight; a negative-lead-in criterion -- "Fails to include"/
+    "Inappropriately includes" -- being met means the bad thing actually
+    happened, so it contributes its own negative weight, i.e. a penalty).
+    met=False awards 0 regardless of the criterion's polarity. met=None
+    excludes the criterion from scoring entirely rather than counting as a 0."""
 
     criterion_id: str = Field(..., description="Matches a RubricCriterion.id from one of the candidate lists this judge was given for this turn")
     met: Optional[bool] = Field(None, description="True if this turn satisfies the criterion's match_criteria assertion, False if it violates it, None (default) if the criterion doesn't apply to this turn at all -- judges must leave this None rather than guess when a criterion isn't actually being tested by the turn in front of them")
