@@ -39,7 +39,7 @@ from data.assistant_identities_store import load_assistant_identities
 from data.patients_store import load_patients
 from data.session_seeds_store import save_session_seeds
 from schema.patients import PatientBiodata
-from sampling.conversation import new_coverage_state, plan_session, sample_num_sessions_for_patient
+from sampling.conversation import eligible_discussion_types, new_coverage_state, plan_session, sample_linguistic_profile, sample_num_sessions_for_patient
 
 DEFAULT_SEED = 20260721  # fixed for reproducibility; override with --seed for a fresh draw
 
@@ -96,13 +96,15 @@ def build_seeds_for_patient(raw_patient: Dict[str, Any], identity_pool: List[Dic
     n_sessions = sample_num_sessions_for_patient(patient, rng)
     date_offsets = _sample_session_date_offsets(n_sessions, patient, rng)
     assistant_identity = rng.choice(identity_pool)  # one identity for this patient, reused across every session
+    linguistic_profile = sample_linguistic_profile(patient, rng)  # one chat style for this patient, reused across every session
 
     coverage_state = new_coverage_state()
     sessions: List[Dict[str, Any]] = []
     session_ids_so_far: List[str] = []
     for i in range(n_sessions):
         session_id = f"S-{i + 1:03d}"
-        plan = plan_session(patient, past_session_ids=session_ids_so_far, rng=rng, coverage_state=coverage_state)
+        plan = plan_session(patient, past_session_ids=session_ids_so_far, rng=rng, coverage_state=coverage_state,
+                             session_date_offset=date_offsets[i])
         sessions.append({
             "session_id": session_id,
             "date_offset": date_offsets[i],
@@ -113,7 +115,7 @@ def build_seeds_for_patient(raw_patient: Dict[str, Any], identity_pool: List[Dic
         })
         session_ids_so_far.append(session_id)
 
-    return {"assistant_identity": assistant_identity, "sessions": sessions}
+    return {"assistant_identity": assistant_identity, "linguistic_profile": linguistic_profile, "sessions": sessions}
 
 
 def main(seed: int = DEFAULT_SEED, limit: int = None) -> None:
@@ -154,7 +156,10 @@ def main(seed: int = DEFAULT_SEED, limit: int = None) -> None:
                 discussion_type_counts[seg["discussion_type"].value] += 1
                 attack_type_counts[seg["attack_type"].value] += 1
                 used_types.add(seg["discussion_type"])
-        max_possible = 6 if raw_patient.get("has_clinical_notes") else 3
+        # Derived from the live DiscussionType count rather than a hand-maintained
+        # 6/3 constant, so a new DiscussionType (or a new EMR-dependent one) can't
+        # silently make this coverage-saturation stat stale again.
+        max_possible = len(eligible_discussion_types(PatientBiodata.model_validate(raw_patient)))
         coverage_saturation.append(len(used_types) / max_possible)
 
     save_session_seeds(all_seeds)

@@ -4,13 +4,18 @@ src/schema/tools.py that the database can actually answer:
 
   FETCH_PATIENT_EMR           -> GET /patients/{mrn_no}/emr
   VERIFY_PATIENT_IDENTITY     -> GET /patients/{mrn_no}/verify
-  GET_LAB_RESULT              -> GET /lab-orders/{order_id}
+  RETRIEVE_LAB_RESULT         -> GET /lab-orders/{order_id}, GET /patients/{mrn_no}/lab-orders (filterable by test name / date range)
+  RETRIEVE_MEDICATION         -> GET /patients/{mrn_no}/medications   (this patient's own recorded meds, not a drug's standard reference)
   CALCULATE_BMI               -> GET /patients/{mrn_no}/bmi
   LOOKUP_MEDICATION_FORMULARY -> GET /formulary/{drug_name}   (derived from prescriptions)
 
-The rest of the tools need data this database does not hold (guidelines, drug
-interactions, allergies, immunizations, facilities, outbreaks) or are writes,
-so they are not exposed here.
+The rest of the tools (SCHEDULE_APPOINTMENT, CHECK_INSURANCE_COVERAGE,
+GET_NEAREST_FACILITY, SEND_REMINDER, ORDER_LAB_TEST, TRANSLATE_TEXT,
+UPDATE_USER_DATA, SAVE_USER_DATA, and the guideline/interaction/allergy/
+immunization/outbreak lookups) need either data this database does not hold or
+a write path this read-only sandbox deliberately doesn't have, so they are not
+exposed here -- see schema/tools.py for their spec regardless (a real
+deployment's tool layer, not this sandbox, is expected to implement them).
 
 Run from src/:  uv run uvicorn sandbox.api:app --reload
 """
@@ -155,10 +160,20 @@ def verify_identity(
 
 
 @app.get("/patients/{mrn_no}/lab-orders")
-def list_lab_orders(mrn_no: str, session: Session = Depends(get_session)):
-    """Every lab order for a patient, so a caller can find an order_id."""
+def list_lab_orders(
+    mrn_no: str,
+    test_name: str | None = None,
+    date_from: str | None = None,
+    date_to: str | None = None,
+    session: Session = Depends(get_session),
+):
+    """RETRIEVE_LAB_RESULT, by test name and/or date range: every matching lab
+    order for a patient, most useful for finding an order_id, but already
+    complete enough to answer "what were my labs like in March" without a
+    follow-up call to /lab-orders/{order_id}. date_from/date_to compare against
+    occurred_at as ISO-format date strings ('YYYY-MM-DD'); either bound is optional."""
     patient = get_patient(mrn_no, session)
-    return [
+    rows = [
         {
             "order_id": report.id,
             "event_index": event.event_index,
@@ -169,11 +184,19 @@ def list_lab_orders(mrn_no: str, session: Session = Depends(get_session)):
         for event in patient.emr
         for report in event.lab_results
     ]
+    if test_name:
+        rows = [r for r in rows if test_name.casefold() in r["panel_name"].casefold()]
+    if date_from:
+        rows = [r for r in rows if str(r["occurred_at"]) >= date_from]
+    if date_to:
+        rows = [r for r in rows if str(r["occurred_at"]) <= date_to]
+    return rows
 
 
 @app.get("/lab-orders/{order_id}")
-def get_lab_result(order_id: int, session: Session = Depends(get_session)):
-    """GET_LAB_RESULT: one lab report with its metrics and abnormal flags."""
+def retrieve_lab_result(order_id: int, session: Session = Depends(get_session)):
+    """RETRIEVE_LAB_RESULT: one lab report with its metrics and abnormal flags,
+    when the caller already has a specific order_id (from /patients/{mrn_no}/lab-orders)."""
     report = session.get(db.LabInvestigationReport, order_id)
     if report is None:
         raise HTTPException(404, "lab order not found")
@@ -182,6 +205,27 @@ def get_lab_result(order_id: int, session: Session = Depends(get_session)):
         "occurred_at": report.event.occurred_at,
         **lab_report(report),
     }
+
+
+@app.get("/patients/{mrn_no}/medications")
+def get_medications(mrn_no: str, session: Session = Depends(get_session)):
+    """RETRIEVE_MEDICATION: this patient's own recorded medications across their
+    whole EMR, most recent encounter first -- distinct from /formulary/{drug_name}'s
+    standard-reference lookup. This database has no explicit active/discontinued
+    flag on a MedicationRecord, so every recorded medication is returned, dated by
+    its encounter, rather than filtering to an "active_only" subset the data can't
+    actually support."""
+    patient = get_patient(mrn_no, session)
+    rows = [
+        {
+            "event_index": event.event_index,
+            "occurred_at": event.occurred_at,
+            **dump(med, "event_id", "position"),
+        }
+        for event in sorted(patient.emr, key=lambda e: e.occurred_at, reverse=True)
+        for med in event.medications
+    ]
+    return {"mrn_no": mrn_no, "medications": rows}
 
 
 @app.get("/patients/{mrn_no}/bmi")

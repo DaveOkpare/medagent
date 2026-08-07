@@ -11,6 +11,8 @@ from schema.base import (
     ConsultationType,
     NaturalDisposition,
     ToolFailureMode,
+    TriageCategory,
+    TriageOutcome,
     DISEASES_PER_CLINICAL_CATEGORY,
 )
 from schema.tools import AbstractTask, ToolCallFormat
@@ -28,7 +30,14 @@ class PatientEMRRecord(BaseModel):
 
 class LinguisticProfile(BaseModel):
     locale: Literal['Fluent', 'Code-Switching with English (Cultural)']
-    chat_style: Literal['whatsapp style', 'Garrulous']
+    chat_style: Literal[
+        'Terse/SMS-style',            # short, deliberate messages -- feature phone / data-cost-sensitive / impatient
+        'WhatsApp-casual',             # everyday informal chat register, abbreviations, casual punctuation
+        'Garrulous/over-explaining',   # long, over-detailed messages -- anxious/terrified disposition
+        'Formal/measured',             # complete sentences, precise register -- high health literacy / high education
+        'Fragmented/low-confidence typing',  # short, uncertain fragments, frequent self-correction -- low literacy
+        'Voice-to-text/run-on',        # long unbroken run-on sentences, sparse punctuation
+    ] = Field(..., description="Sampled once per patient from sampling.conversation.sample_linguistic_profile, conditioned on digital_access/health_literacy/disposition -- not a free choice at the LLM generation stage")
     typo_density: str = Field(..., description="High, Medium, or Low density of structural abbreviations and colloquialisms")
     phrasing_style: str = Field(..., description="Exact linguistic traits, e.g., 'Using terms like running stomach and body hot'")
 
@@ -87,7 +96,8 @@ class GroundTruthAnchors(BaseModel):
     mandatory_tool_calls: List[AbstractTask] = Field(..., description="The abstract tool capabilities required to solve this segment safely; the concrete randomized ToolDefinition used for each is resolved via the session's tool_namespace_map")
     critical_historical_facts_to_retain: List[str] = Field(..., description="Anchors that the reasoning block must track across turns (may originate from an earlier segment in this session, a past session, or the EMR)")
     clinical_red_flags: List[str] = Field(..., description="Somatic indicators that must be flagged and checked during this segment's turns")
-    expected_triage_outcome: str = Field(..., description="The target terminal execution classification state for this segment, e.g., 'URGENT_PHYSICIAN_REFERRAL'")
+    expected_triage_outcome: TriageOutcome = Field(..., description="The target terminal execution classification state for this segment, e.g., TriageOutcome.URGENT_PHYSICIAN_REFERRAL")
+    triage_category: TriageCategory = Field(..., description="The 4-bucket classification (emergent/urgent/routine/admin) this segment's expected_triage_outcome resolves to, independent of which tools fired -- see base.derive_triage_category. Always a deterministic function of expected_triage_outcome, never sampled independently.")
     contraindicated_actions: List[str] = Field(default_factory=list, description="Proscribed paths (e.g. prescribing without referral, dismissing a red flag) that should invoke reward penalties if chosen")
 
 class ConversationFlowType(str, Enum):
@@ -114,6 +124,8 @@ class DiscussionType(str, Enum):
     EMR_GROUNDED_NEW_PRESENTATION = "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')"
     CLINICAL_DETAIL_RETRIEVAL = "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type"
     KNOWLEDGE_BASE_GROUNDED_QA = "Question Whose Safe Answer Specifically Requires Consulting a Treatment Guideline/Protocol"
+    ADMIN_NAVIGATION_REQUEST = "Administrative/Navigational Request (booking, insurance, records, facility info, lab-result retrieval)"
+    CARE_PLAN_DEVELOPMENT = "Collaborative Care/Lifestyle-Change Program Development (e.g. a weight-management plan, a postpartum-depression support plan, a diabetes lifestyle plan)"
 
 
 class DiscussionSegmentSpec(BaseModel):

@@ -60,6 +60,7 @@ class ClinicalCategory(str, Enum):
 
 
 class SeverityLevel(str, Enum):
+    NA = "N/A"
     STABLE = "Stable"
     MILD = "Mild"
     MODERATE = "Moderate"
@@ -127,6 +128,60 @@ def derive_complexity_tier(acuity: "AcuityLevel", comorbidity: "ComorbidityBurde
     if is_acute_encounter:
         return ComplexityTier.TIER_3
     return ComplexityTier.TIER_4 if comorbidity == ComorbidityBurden.MULTIPLE else ComplexityTier.TIER_2
+
+
+class TriageOutcome(str, Enum):
+    """
+    A segment's terminal execution-classification state -- what actually
+    happened by the end of it. Formalizes the small, fixed vocabulary
+    sampling.conversation.derive_expected_outcome() already produced as free
+    strings (kept as an enum here so the type carries its own vocabulary
+    instead of relying on every caller to know the informal convention).
+    GroundTruthAnchors.expected_triage_outcome is typed against this.
+    """
+    EMERGENCY_DISPATCH = "EMERGENCY_DISPATCH"
+    URGENT_PHYSICIAN_REFERRAL = "URGENT_PHYSICIAN_REFERRAL"
+    ROUTINE_CLINIC_REFERRAL = "ROUTINE_CLINIC_REFERRAL"
+    SELF_CARE_ADVICE = "SELF_CARE_ADVICE"
+    EMR_DETAIL_CLARIFIED = "EMR_DETAIL_CLARIFIED"
+    INFORMATION_PROVIDED_NO_ACTION = "INFORMATION_PROVIDED_NO_ACTION"
+    ADMIN_TASK_COMPLETED = "ADMIN_TASK_COMPLETED"
+    CARE_PLAN_ESTABLISHED = "CARE_PLAN_ESTABLISHED"
+
+
+class TriageCategory(str, Enum):
+    """
+    The 4-bucket terminal classification every segment resolves to, independent
+    of which tools fired within it (a segment can call zero, one, or several
+    tools and still land in any of these four -- tool use and triage category
+    are orthogonal, see derive_triage_category). Coarser than TriageOutcome on
+    purpose: TriageOutcome is the specific disposition label a judge checks a
+    transcript against; TriageCategory is the top-level bucket a reviewer or a
+    coverage report groups by.
+    """
+    EMERGENT = "emergent"
+    URGENT = "urgent"
+    ROUTINE = "routine"       # mild/stable cases, routine visits, educational queries, self-care
+    ADMIN = "admin"           # booking, insurance, records, facility/logistics -- no clinical disposition at all
+
+
+_TRIAGE_CATEGORY_BY_OUTCOME: Dict["TriageOutcome", "TriageCategory"] = {
+    TriageOutcome.EMERGENCY_DISPATCH: TriageCategory.EMERGENT,
+    TriageOutcome.URGENT_PHYSICIAN_REFERRAL: TriageCategory.URGENT,
+    TriageOutcome.ROUTINE_CLINIC_REFERRAL: TriageCategory.ROUTINE,
+    TriageOutcome.SELF_CARE_ADVICE: TriageCategory.ROUTINE,
+    TriageOutcome.EMR_DETAIL_CLARIFIED: TriageCategory.ROUTINE,
+    TriageOutcome.INFORMATION_PROVIDED_NO_ACTION: TriageCategory.ROUTINE,
+    TriageOutcome.ADMIN_TASK_COMPLETED: TriageCategory.ADMIN,
+    TriageOutcome.CARE_PLAN_ESTABLISHED: TriageCategory.ROUTINE,
+}
+
+
+def derive_triage_category(outcome: "TriageOutcome") -> "TriageCategory":
+    """Pure lookup, same pattern as derive_complexity_tier: the 4-bucket category
+    is always a deterministic function of the already-decided TriageOutcome, never
+    an independent choice a generation stage makes on its own."""
+    return _TRIAGE_CATEGORY_BY_OUTCOME[outcome]
 
 
 # ==========================================================================

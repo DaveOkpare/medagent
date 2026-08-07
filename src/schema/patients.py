@@ -102,6 +102,8 @@ class PatientBiodata(BaseModel):
     name: str = Field(..., description='Name of the patient')
     age: float = Field(..., ge=0, le=120, description="Age in years, always -- fractional for infants/neonates (e.g. 0.08 ~= 1 month, 0.5 = 6 months) rather than a separate months unit, so age-band eligibility checks (sampling/patient.py) have one consistent scale")
     sex: Literal['M', 'F']
+    weight_kg: Optional[float] = Field(None, ge=0.5, le=300, description="Most recent known weight in kilograms. Approximate -- see sampling.patient.sample_anthropometrics: age/sex-banded pediatric medians + adult BMI-distribution sampling, not clinically-precise WHO growth-chart percentiles. None only for a legacy/pre-anthropometric record that hasn't been backfilled.")
+    height_cm: Optional[float] = Field(None, ge=30, le=250, description="Most recent known height in centimeters. Same approximation caveat as weight_kg.")
     occupation: str
     address: str
     marital_status: str

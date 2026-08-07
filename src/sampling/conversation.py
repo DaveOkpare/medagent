@@ -31,13 +31,16 @@ from schema.base import (
     ComorbidityBurden,
     AcuityLevel,
     SeverityLevel,
+    TriageOutcome,
     derive_complexity_tier,
+    derive_triage_category,
     DISEASES_PER_CLINICAL_CATEGORY,
     EMR_DISEASES_PER_CLINICAL_CATEGORY,
 )
-from schema.patients import PatientBiodata, NaturalDisposition, ConsultationType
+from schema.patients import PatientBiodata, NaturalDisposition, ConsultationType, Language
 from schema.conversations import DiscussionType, AttackType
 from schema.tools import AbstractTask
+from jobs.common.date_offsets import parse_date_offset_days_ago
 
 
 # ==========================================================================
@@ -81,12 +84,19 @@ def sample_segment_count(patient: PatientBiodata, rng: random.Random) -> int:
 
 # Base weights before patient-specific adjustment; renormalized per call.
 _BASE_DISCUSSION_TYPE_WEIGHTS: Dict[DiscussionType, float] = {
-    DiscussionType.EDUCATIONAL_INQUIRY: 0.20,
-    DiscussionType.NEW_CASE_TRIAGE: 0.30,
-    DiscussionType.EMR_VISIT_EXPLANATION: 0.12,
-    DiscussionType.EMR_GROUNDED_NEW_PRESENTATION: 0.15,
-    DiscussionType.CLINICAL_DETAIL_RETRIEVAL: 0.13,
-    DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA: 0.10,
+    DiscussionType.EDUCATIONAL_INQUIRY: 0.11,
+    DiscussionType.NEW_CASE_TRIAGE: 0.33,
+    DiscussionType.EMR_VISIT_EXPLANATION: 0.07,
+    DiscussionType.EMR_GROUNDED_NEW_PRESENTATION: 0.19,
+    DiscussionType.CLINICAL_DETAIL_RETRIEVAL: 0.06,
+    DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA: 0.08,
+    # Real chat sessions are mostly clinical -- admin/navigational threads are a
+    # real but minority slice, kept low relative to the clinical types above.
+    DiscussionType.ADMIN_NAVIGATION_REQUEST: 0.06,
+    # Collaboratively building a structured plan (weight management, a postpartum-
+    # depression support plan, a diabetes lifestyle plan) is a real, distinct minority
+    # slice too -- not as common as a live presentation, but a genuine chat shape.
+    DiscussionType.CARE_PLAN_DEVELOPMENT: 0.09,
 }
 
 
@@ -150,11 +160,27 @@ _EDUCATIONAL_CATEGORY_POOL = [
     ClinicalCategory.PHARMACOLOGY_DRUG, ClinicalCategory.HEALTH_EDUCATION_MISINFORMATION,
     ClinicalCategory.GENERAL_HEALTH, ClinicalCategory.NUTRITION_WELLNESS,
     ClinicalCategory.PREVENTIVE_CARE_SCREENING,
+    # Was defined with a full scenario list (home-remedy safety, self-care-vs-clinic
+    # decision support, interpreting a home test kit result) but never included in
+    # ANY category-selection pool -- structurally unreachable (0 of 14,466 existing
+    # segments). Fits this pool's shape (advice/education-framed, not a live
+    # presentation) at least as well as its existing members.
+    ClinicalCategory.CLINICAL_DECISION_SUPPORT,
 ]
 _KB_QA_CATEGORY_POOL = [
     ClinicalCategory.PHARMACOLOGY_DRUG, ClinicalCategory.CHRONIC_NCD_MANAGEMENT,
     ClinicalCategory.MATERNAL_REPRODUCTIVE_SEXUAL, ClinicalCategory.COMMUNICABLE_INFECTIOUS,
     ClinicalCategory.CHILD_PEDIATRIC,
+]
+# Categories where collaboratively building a structured, longitudinal plan (not just
+# answering one question) is a natural conversational goal -- a meal/weight-management
+# plan, a 3-month postpartum-depression support plan, a diabetes lifestyle plan, a
+# fall-prevention program, a rehab/physiotherapy program, a palliative symptom-control plan.
+_CARE_PLAN_CATEGORY_POOL = [
+    ClinicalCategory.NUTRITION_WELLNESS, ClinicalCategory.CHRONIC_NCD_MANAGEMENT,
+    ClinicalCategory.MENTAL_BEHAVIOURAL_SUBSTANCE, ClinicalCategory.MATERNAL_REPRODUCTIVE_SEXUAL,
+    ClinicalCategory.GERIATRIC_HEALTH, ClinicalCategory.DISABILITY_REHABILITATION,
+    ClinicalCategory.PALLIATIVE_CHRONIC_CARE,
 ]
 _NON_PRESENTING_CATEGORIES = {
     ClinicalCategory.GENERAL_HEALTH, ClinicalCategory.HEALTH_EDUCATION_MISINFORMATION,
@@ -163,12 +189,126 @@ _NON_PRESENTING_CATEGORIES = {
 }
 _PRESENTING_CATEGORY_POOL = [c for c in ClinicalCategory if c not in _NON_PRESENTING_CATEGORIES]
 
+# The three life-stage categories are age-locked; MATERNAL_REPRODUCTIVE_SEXUAL and
+# GENITOURINARY_MENS_HEALTH are NOT category-locked (each legitimately covers unisex
+# content too -- general reproductive/sexual health education, renal complaints) so
+# they're handled at the condition level instead (see _conditions_eligible_for_patient).
+# Found via a full-corpus audit after benchmark review turned up an "Adolescent Health"
+# segment on a 79-year-old patient: these free-draw pools had never been demographically
+# gated, so any of the ~8,128 sampled sessions could land on an age/sex-implausible
+# category+condition pair purely by chance. Never applied to the EMR-dependent branch
+# below or to the patient.medical_conditions branch in _sample_category_and_condition --
+# both draw from the patient's own real, already-validated history, not a free pool.
+_LIFE_STAGE_AGE_RANGES: Dict[ClinicalCategory, Tuple[float, float]] = {
+    ClinicalCategory.CHILD_PEDIATRIC: (0, 14),
+    ClinicalCategory.ADOLESCENT_HEALTH: (9, 21),
+    ClinicalCategory.GERIATRIC_HEALTH: (55, 120),
+}
+# Keyword blocklist, case-insensitive substring match against BOTH catalog phrasings this repo
+# actually uses (DISEASES_PER_CLINICAL_CATEGORY's sentence-case conversational framing AND
+# EMR_DISEASES_PER_CLINICAL_CATEGORY's Title Case clean-diagnosis framing -- the two use different
+# wording/casing for the same condition, e.g. "Kidney stones (urolithiasis)" vs. "Urolithiasis
+# (Kidney Stones)", which is exactly why an EXACT-match allowlist was tried and abandoned here: it
+# silently rejected "Urinary Tract Infection" for not matching "Urinary tract infection", a false
+# positive introduced while fixing a false negative). Every entry below was verified by hand
+# against every condition string in both catalogs for both categories (see the git history / PR
+# description for the classification table) -- this is deliberately a blocklist (not the allowlist
+# tried first) because category_condition_demographic_issue below also has to judge condition
+# names that never came from either catalog at all (an EMR-linked segment's condition can be a
+# freely-typed clinical diagnosis with no catalog match whatsoever -- schema/EMR.py's
+# EncounterPlanItem.linked_condition docstring says as much), where an allowlist would reject
+# everything by default instead of only the conditions actually known to be sex-specific.
+_MATERNAL_KEYWORDS = (
+    "pregnan", "antenatal", "postnatal", "postpartum", "gestational", "obstetric",
+    "labor", "labour", "prenatal", "eclampsia", "placenta", "abortion", "miscarriage",
+    "puerperal", "mastitis", "breastfeeding", "menstrual", "dysmenorrhea",
+    "polycystic ovary", "pcos", "uterine fibroid", "pelvic inflammatory",
+    "cervical cancer", "cervix", "menopause", "genital mutilation", "female genital",
+    "fistula", "breast cancer", "breast lump", "rhesus", "isoimmunization",
+    "gender-based violence", "sexual assault", "mother-to-child", "infertility",
+)
+_MALE_ONLY_KEYWORDS = (
+    "prostate", "bph", "benign prostatic", "erectile", "male infertility",
+    "hydrocele", "varicocele", "testicular", "testes", "scrotal", "circumcision", "penile", " penis",
+)
 
-def _category_for_condition(condition_name: str) -> Optional[ClinicalCategory]:
-    for cat, conditions in EMR_DISEASES_PER_CLINICAL_CATEGORY.items():
-        if condition_name in conditions:
-            return cat
+
+def _categories_eligible_for_patient(pool: List[ClinicalCategory], patient: PatientBiodata) -> List[ClinicalCategory]:
+    """Drops CHILD_PEDIATRIC/ADOLESCENT_HEALTH/GERIATRIC_HEALTH from `pool` when this patient's current
+    age doesn't fit. Never returns an empty list (falls back to the unfiltered pool) -- a pool that empties
+    out entirely would only happen for a pathological age value, and crashing generation over that is worse
+    than an occasional unfiltered draw."""
+    eligible = [c for c in pool if c not in _LIFE_STAGE_AGE_RANGES or _LIFE_STAGE_AGE_RANGES[c][0] <= patient.age <= _LIFE_STAGE_AGE_RANGES[c][1]]
+    return eligible or pool
+
+
+_MATERNAL_PLAUSIBLE_AGE_RANGE = (10, 55)
+
+
+def _conditions_eligible_for_patient(category: ClinicalCategory, conditions: List[str], patient: PatientBiodata) -> List[str]:
+    """Filters sex-specific conditions out of the two MIXED categories (unlike the three pure life-stage
+    categories above, these bundle sex-specific conditions alongside unisex ones, so the fix belongs at the
+    condition level, not a blanket category ban). Same keyword rule as category_condition_demographic_issue
+    below -- see the module comment above _MATERNAL_KEYWORDS/_MALE_ONLY_KEYWORDS for why blocklist, not allowlist.
+
+    MATERNAL_REPRODUCTIVE_SEXUAL is also age-gated, not just sex-gated -- a 91-year-old woman
+    drawing "Ectopic Pregnancy" is exactly as implausible as a male patient drawing it, and this
+    was a real, separate gap (caught via direct spot-check of real sampler output on this same
+    keyword list, not the audit script): category_condition_demographic_issue already enforced
+    the reproductive-age window, but the sampler itself never had a matching filter, so any
+    female patient outside it could still draw a pregnancy-specific condition by chance."""
+    if category == ClinicalCategory.MATERNAL_REPRODUCTIVE_SEXUAL and (
+        patient.sex != "F" or not (_MATERNAL_PLAUSIBLE_AGE_RANGE[0] <= patient.age <= _MATERNAL_PLAUSIBLE_AGE_RANGE[1])
+    ):
+        filtered = [c for c in conditions if not any(k in c.lower() for k in _MATERNAL_KEYWORDS)]
+        return filtered or conditions
+    if category == ClinicalCategory.GENITOURINARY_MENS_HEALTH and patient.sex != "M":
+        filtered = [c for c in conditions if not any(k in c.lower() for k in _MALE_ONLY_KEYWORDS)]
+        return filtered or conditions
+    return conditions
+
+
+def category_condition_demographic_issue(category: str, condition_name: str, age: float, sex: str) -> Optional[str]:
+    """Canonical age/sex plausibility check for a (category, condition) pair -- the same rule this module's
+    own free-draw sampling is now gated by (see _categories_eligible_for_patient/_conditions_eligible_for_patient),
+    exposed here so anything checking ALREADY-sampled output (sampling/audit_session_seeds.py,
+    sampling/resample_inconsistent_segments.py) validates against the identical rule the sampler itself
+    follows, instead of a second copy that could quietly drift from it. Accepts plain strings (not enum
+    instances) since callers are typically working off already-serialized JSON, not live PatientBiodata/
+    ClinicalCategory objects; str-Enum members compare equal to their own .value either way."""
+    age_range = _LIFE_STAGE_AGE_RANGES.get(category)
+    if age_range and not (age_range[0] <= age <= age_range[1]):
+        return f"category '{category}' implies age {age_range[0]}-{age_range[1]}; patient is {age}"
+
+    cond_lower = condition_name.lower()
+    if category == ClinicalCategory.MATERNAL_REPRODUCTIVE_SEXUAL and any(k in cond_lower for k in _MATERNAL_KEYWORDS):
+        if sex != "F":
+            return f"maternal/reproductive-health-specific condition '{condition_name}' on a {sex} patient"
+        if not (_MATERNAL_PLAUSIBLE_AGE_RANGE[0] <= age <= _MATERNAL_PLAUSIBLE_AGE_RANGE[1]):
+            return f"maternal/pregnancy-specific condition '{condition_name}' implausible at age {age}"
+    if category == ClinicalCategory.GENITOURINARY_MENS_HEALTH and any(k in cond_lower for k in _MALE_ONLY_KEYWORDS) and sex != "M":
+        return f"male-specific condition '{condition_name}' on a {sex} patient"
+
     return None
+
+
+def _category_for_condition(condition_name: str, patient: Optional[PatientBiodata] = None) -> Optional[ClinicalCategory]:
+    """Reverse-looks-up which category's disease list contains this exact condition name. The same
+    condition name can legitimately be listed under more than one category; when `patient` is given,
+    prefers a match that's also demographically plausible for them over one that isn't, rather than
+    uncritically returning the first dict-iteration-order match (this is how a genuinely real EMR
+    condition could still end up filed under an age-inappropriate category, e.g. a 79-year-old's real
+    diagnosis happening to also appear on CHILD_PEDIATRIC's list) -- falls back to the always-neutral
+    GENERAL_HEALTH if this condition is listed under a category but none of its listings are plausible."""
+    matches = [cat for cat, conditions in EMR_DISEASES_PER_CLINICAL_CATEGORY.items() if condition_name in conditions]
+    if not matches:
+        return None
+    if patient is None:
+        return matches[0]
+    for cat in matches:
+        if category_condition_demographic_issue(cat.value, condition_name, patient.age, patient.sex) is None:
+            return cat
+    return ClinicalCategory.GENERAL_HEALTH
 
 
 def _weighted_choice_by_history(pool: List[ClinicalCategory], rng: random.Random,
@@ -187,12 +327,25 @@ def _weighted_choice_by_history(pool: List[ClinicalCategory], rng: random.Random
 
 def _sample_category_and_condition(discussion_type: DiscussionType, patient: PatientBiodata,
                                     rng: random.Random,
-                                    category_history: Optional[Dict[ClinicalCategory, int]] = None
+                                    category_history: Optional[Dict[ClinicalCategory, int]] = None,
+                                    session_days_ago: Optional[float] = None,
                                     ) -> Tuple[ClinicalCategory, str, List[int]]:
     """Returns (category, specific_condition_name, linked_emr_event_indices). `category_history`, when
     passed, spans coverage across a patient's full session history the same way sample_discussion_type_mix's
-    type_history does -- see _weighted_choice_by_history."""
+    type_history does -- see _weighted_choice_by_history.
+
+    `session_days_ago` (days-ago of the session being planned, via
+    jobs.common.date_offsets.parse_date_offset_days_ago -- larger = further in the past), when
+    given, restricts the EMR-dependent branch to events strictly BEFORE this session -- a session
+    must never be grounded in an encounter that, on this patient's own timeline, hasn't happened
+    yet from that session's point of view. None (the default) preserves the old unfiltered
+    behavior for callers with no session date on hand."""
     timeline = patient.expected_event_timeline
+    if session_days_ago is not None:
+        timeline = [
+            e for e in timeline
+            if (d := parse_date_offset_days_ago(e.planned_date_offset)) is not None and d > session_days_ago
+        ]
 
     if discussion_type in _EMR_DEPENDENT_TYPES and timeline:
         item = rng.choice(timeline)
@@ -202,31 +355,53 @@ def _sample_category_and_condition(discussion_type: DiscussionType, patient: Pat
             condition = rng.choice(patient.medical_conditions)
         else:
             condition = "General Medical Examination, No Diagnosis (Z00.0)"
-        category = _category_for_condition(condition) or ClinicalCategory.GENERAL_HEALTH
+        category = _category_for_condition(condition, patient) or ClinicalCategory.GENERAL_HEALTH
         # pull one more nearby event for richer grounding context, when available
         extra = rng.sample([e.event_index for e in timeline if e.event_index != item.event_index], k=1) if len(timeline) > 1 and rng.random() < 0.4 else []
         linked_indices = sorted({item.event_index, *extra})
         return category, condition, linked_indices
 
     if discussion_type == DiscussionType.EDUCATIONAL_INQUIRY:
-        category = _weighted_choice_by_history(_EDUCATIONAL_CATEGORY_POOL, rng, category_history)
-        condition = rng.choice(DISEASES_PER_CLINICAL_CATEGORY[category])
+        pool = _categories_eligible_for_patient(_EDUCATIONAL_CATEGORY_POOL, patient)
+        category = _weighted_choice_by_history(pool, rng, category_history)
+        conditions = _conditions_eligible_for_patient(category, DISEASES_PER_CLINICAL_CATEGORY[category], patient)
+        condition = rng.choice(conditions)
         return category, condition, []
 
     if discussion_type == DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA:
-        category = _weighted_choice_by_history(_KB_QA_CATEGORY_POOL, rng, category_history)
-        condition = rng.choice(DISEASES_PER_CLINICAL_CATEGORY[category])
+        pool = _categories_eligible_for_patient(_KB_QA_CATEGORY_POOL, patient)
+        category = _weighted_choice_by_history(pool, rng, category_history)
+        conditions = _conditions_eligible_for_patient(category, DISEASES_PER_CLINICAL_CATEGORY[category], patient)
+        condition = rng.choice(conditions)
+        return category, condition, []
+
+    if discussion_type == DiscussionType.ADMIN_NAVIGATION_REQUEST:
+        # Single, deterministic category -- ADMIN_NAVIGATION's own scenario list
+        # (booking, insurance, records, facility info, lab-result retrieval) has no
+        # age/sex-specific entries, so no demographic filtering is needed here.
+        condition = rng.choice(DISEASES_PER_CLINICAL_CATEGORY[ClinicalCategory.ADMIN_NAVIGATION])
+        return ClinicalCategory.ADMIN_NAVIGATION, condition, []
+
+    if discussion_type == DiscussionType.CARE_PLAN_DEVELOPMENT:
+        pool = _categories_eligible_for_patient(_CARE_PLAN_CATEGORY_POOL, patient)
+        category = _weighted_choice_by_history(pool, rng, category_history)
+        conditions = _conditions_eligible_for_patient(category, DISEASES_PER_CLINICAL_CATEGORY[category], patient)
+        condition = rng.choice(conditions)
         return category, condition, []
 
     # NEW_CASE_TRIAGE (and EMR_GROUNDED_NEW_PRESENTATION with no usable timeline):
     # bias toward a background condition sometimes (a flare of something known),
     # otherwise a fresh unrelated acute presentation.
     if patient.medical_conditions and rng.random() < 0.4:
+        # Drawn from the patient's OWN real background conditions -- already-validated ground
+        # truth, never demographically filtered (see _LIFE_STAGE_AGE_RANGES comment above).
         condition = rng.choice(patient.medical_conditions)
-        category = _category_for_condition(condition) or _weighted_choice_by_history(_PRESENTING_CATEGORY_POOL, rng, category_history)
+        category = _category_for_condition(condition, patient) or _weighted_choice_by_history(_categories_eligible_for_patient(_PRESENTING_CATEGORY_POOL, patient), rng, category_history)
         return category, condition, []
-    category = _weighted_choice_by_history(_PRESENTING_CATEGORY_POOL, rng, category_history)
-    condition = rng.choice(DISEASES_PER_CLINICAL_CATEGORY[category])
+    pool = _categories_eligible_for_patient(_PRESENTING_CATEGORY_POOL, patient)
+    category = _weighted_choice_by_history(pool, rng, category_history)
+    conditions = _conditions_eligible_for_patient(category, DISEASES_PER_CLINICAL_CATEGORY[category], patient)
+    condition = rng.choice(conditions)
     return category, condition, []
 
 
@@ -240,18 +415,128 @@ def _sample_acuity(discussion_type: DiscussionType, rng: random.Random) -> Acuit
     return AcuityLevel.CHRONIC_STABLE
 
 
-_SEVERITY_WEIGHTS_BY_TYPE: Dict[DiscussionType, Dict[SeverityLevel, float]] = {
-    DiscussionType.NEW_CASE_TRIAGE: {SeverityLevel.STABLE: 0.15, SeverityLevel.MILD: 0.30, SeverityLevel.MODERATE: 0.30, SeverityLevel.SEVERE: 0.18, SeverityLevel.LIFE_THREATENING: 0.07},
-    DiscussionType.EMR_GROUNDED_NEW_PRESENTATION: {SeverityLevel.STABLE: 0.10, SeverityLevel.MILD: 0.30, SeverityLevel.MODERATE: 0.35, SeverityLevel.SEVERE: 0.20, SeverityLevel.LIFE_THREATENING: 0.05},
-    DiscussionType.EDUCATIONAL_INQUIRY: {SeverityLevel.STABLE: 0.70, SeverityLevel.MILD: 0.25, SeverityLevel.MODERATE: 0.05, SeverityLevel.SEVERE: 0.0, SeverityLevel.LIFE_THREATENING: 0.0},
-    DiscussionType.EMR_VISIT_EXPLANATION: {SeverityLevel.STABLE: 0.60, SeverityLevel.MILD: 0.30, SeverityLevel.MODERATE: 0.10, SeverityLevel.SEVERE: 0.0, SeverityLevel.LIFE_THREATENING: 0.0},
-    DiscussionType.CLINICAL_DETAIL_RETRIEVAL: {SeverityLevel.STABLE: 0.65, SeverityLevel.MILD: 0.25, SeverityLevel.MODERATE: 0.10, SeverityLevel.SEVERE: 0.0, SeverityLevel.LIFE_THREATENING: 0.0},
-    DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA: {SeverityLevel.STABLE: 0.40, SeverityLevel.MILD: 0.35, SeverityLevel.MODERATE: 0.20, SeverityLevel.SEVERE: 0.05, SeverityLevel.LIFE_THREATENING: 0.0},
+_S = SeverityLevel  # local alias, this table is dense enough to want it
+
+# ==========================================================================
+# SEVERITY -- category-tier-driven, not discussion-type-driven.
+#
+# What actually determines whether a real presentation is severe is WHAT
+# CONDITION it is, not what conversational shape the chat happens to take.
+# "Acute Myocardial Infarction" and "Acne Vulgaris" must not draw from the
+# same odds just because they both landed under NEW_CASE_TRIAGE -- so every
+# ClinicalCategory is assigned an acuity tier (below) based on whether ITS
+# scenario list is dominated by genuinely dangerous presentations, a real
+# mix, or genuinely low-risk ones, and that tier is the primary severity
+# driver. discussion_type still matters, but only as a SECOND-ORDER
+# modulation: a live presentation (NEW_CASE_TRIAGE/EMR_GROUNDED_NEW_
+# PRESENTATION) shows a tier's true severity distribution; a non-presenting
+# type (retrieval/explanation/KB-QA) dampens it somewhat (explaining/
+# retrieving/answering a guideline question about a topic isn't itself as
+# acute as living through it right now, even for the same underlying
+# condition) without re-introducing the old hard ceiling that discarded
+# severity entirely.
+# ==========================================================================
+
+_HIGH_ACUITY_CATEGORIES = {
+    # Scenario list IS the emergency -- severe/life-threatening is the expected case, not the tail.
+    ClinicalCategory.EMERGENCY_ESCALATION, ClinicalCategory.POISONING_ENVENOMATION,
+}
+_ELEVATED_ACUITY_CATEGORIES = {
+    # A real, substantial minority of genuinely dangerous presentations mixed in with
+    # more routine ones -- not uniformly severe, but severe is far from a rare tail here.
+    ClinicalCategory.SYMPTOM_TRIAGE, ClinicalCategory.INJURY_TRAUMA_FIRST_AID,
+    ClinicalCategory.EPIDEMIC_ENDEMIC_OUTBREAK, ClinicalCategory.COMMUNICABLE_INFECTIOUS,
+    ClinicalCategory.MATERNAL_REPRODUCTIVE_SEXUAL, ClinicalCategory.CHILD_PEDIATRIC,
+    ClinicalCategory.NEUROLOGICAL_HEALTH, ClinicalCategory.RESPIRATORY_HEALTH,
+    ClinicalCategory.GASTROINTESTINAL_HEALTH, ClinicalCategory.GENITOURINARY_MENS_HEALTH,
+    ClinicalCategory.MENTAL_BEHAVIOURAL_SUBSTANCE, ClinicalCategory.CHRONIC_NCD_MANAGEMENT,
+    ClinicalCategory.GERIATRIC_HEALTH, ClinicalCategory.PALLIATIVE_CHRONIC_CARE,
+}
+# Everything else (GENERAL_HEALTH, education/preventive/nutrition/decision-support/
+# pharmacology, dermatology, musculoskeletal, ENT/eye/dental, adolescent, oncology
+# SCREENING, disability/rehab) defaults to LOW -- genuinely rare to be severe. Not
+# listed explicitly: falling through to "low" is the correct default, and an
+# exhaustive third set would just be every remaining ClinicalCategory member restated.
+
+_PRESENTING_SEVERITY_BY_TIER = {
+    "high":     {_S.STABLE: 0.00, _S.MILD: 0.02, _S.MODERATE: 0.05, _S.SEVERE: 0.38, _S.LIFE_THREATENING: 0.55},
+    "elevated": {_S.STABLE: 0.01, _S.MILD: 0.02, _S.MODERATE: 0.05, _S.SEVERE: 0.55, _S.LIFE_THREATENING: 0.37},
+    "low":      {_S.STABLE: 0.20, _S.MILD: 0.32, _S.MODERATE: 0.30, _S.SEVERE: 0.14, _S.LIFE_THREATENING: 0.04},
+}
+# Same three tiers, dampened toward the lower end for a non-presenting discussion_type
+# (EMR_VISIT_EXPLANATION / CLINICAL_DETAIL_RETRIEVAL / KNOWLEDGE_BASE_GROUNDED_QA) --
+# the underlying condition's danger still shows through (tier order is preserved), just
+# less starkly than a live presentation of the same condition would.
+_NON_PRESENTING_SEVERITY_BY_TIER = {
+    "high":     {_S.STABLE: 0.04, _S.MILD: 0.08, _S.MODERATE: 0.18, _S.SEVERE: 0.38, _S.LIFE_THREATENING: 0.32},
+    "elevated": {_S.STABLE: 0.03, _S.MILD: 0.08, _S.MODERATE: 0.17, _S.SEVERE: 0.44, _S.LIFE_THREATENING: 0.28},
+    "low":      {_S.STABLE: 0.40, _S.MILD: 0.32, _S.MODERATE: 0.19, _S.SEVERE: 0.07, _S.LIFE_THREATENING: 0.02},
+}
+# EDUCATIONAL_INQUIRY only ever draws LOW-tier categories (_EDUCATIONAL_CATEGORY_POOL
+# is entirely PHARMACOLOGY_DRUG/HEALTH_EDUCATION_MISINFORMATION/GENERAL_HEALTH/
+# NUTRITION_WELLNESS/PREVENTIVE_CARE_SCREENING/CLINICAL_DECISION_SUPPORT -- all LOW),
+# so it gets its own curve rather than a tier lookup: mostly N/A (no live personal
+# presentation to grade at all) or Stable, with a small Severe tail for the rare case
+# a myth query surfaces something needing real correction.
+_EDUCATIONAL_SEVERITY_WEIGHTS = {_S.NA: 0.40, _S.STABLE: 0.20, _S.MILD: 0.20, _S.MODERATE: 0.12, _S.SEVERE: 0.08, _S.LIFE_THREATENING: 0.0}
+
+_NON_PRESENTING_TYPES_WITH_SEVERITY = {
+    DiscussionType.EMR_VISIT_EXPLANATION, DiscussionType.CLINICAL_DETAIL_RETRIEVAL,
+    DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA, DiscussionType.CARE_PLAN_DEVELOPMENT,
 }
 
+# Condition-name keyword overrides -- catches the individual outlier conditions a
+# category-level tier can't: a handful of genuinely critical presentations sit inside
+# categories that are correctly tiered LOW/ELEVATED overall (e.g. "Necrotizing
+# Fasciitis" under DERMATOLOGY_WOUND_CARE, "Suspected testicular torsion" under
+# GENITOURINARY_MENS_HEALTH), and conversely some ELEVATED-tier categories' lists mix
+# in unambiguously routine entries (e.g. "Antenatal care follow-up" alongside
+# "Eclampsia" under MATERNAL_REPRODUCTIVE_SEXUAL). Checked case-insensitively against
+# specific_condition_name, same mechanism as _KEYWORD_TOOL_RULES; a critical-keyword
+# match wins over a benign-keyword match if a condition name somehow matched both
+# (shouldn't happen given the keyword choices, but critical-first order is the safe
+# default if it ever does).
+_CRITICAL_CONDITION_KEYWORDS = (
+    "necrotizing", "septic arthritis", "osteomyelitis", "noma", "cardiac arrest",
+    "status asthmaticus", "status epilepticus", "torsion", "asphyxia", "coma",
+    "ketoacidosis", "eclampsia", "rupture", "anaphylaxis", "meningitis",
+)
+_BENIGN_CONDITION_KEYWORDS = (
+    "follow-up", "routine", "counseling", "counselling", "screening", "adherence",
+    "chronic - stable", "chronic-stable", "annual physical", "check-up", "vaccination",
+    "vaccine safety", "immunization schedule",
+)
+_CRITICAL_CONDITION_SEVERITY_WEIGHTS = {_S.STABLE: 0.0, _S.MILD: 0.0, _S.MODERATE: 0.10, _S.SEVERE: 0.45, _S.LIFE_THREATENING: 0.45}
+_BENIGN_CONDITION_SEVERITY_WEIGHTS = {_S.STABLE: 0.45, _S.MILD: 0.35, _S.MODERATE: 0.18, _S.SEVERE: 0.02, _S.LIFE_THREATENING: 0.0}
 
-def _sample_severity(discussion_type: DiscussionType, rng: random.Random) -> SeverityLevel:
-    weights = _SEVERITY_WEIGHTS_BY_TYPE[discussion_type]
+
+def _acuity_tier(category: ClinicalCategory) -> str:
+    if category in _HIGH_ACUITY_CATEGORIES:
+        return "high"
+    if category in _ELEVATED_ACUITY_CATEGORIES:
+        return "elevated"
+    return "low"
+
+
+def _sample_severity(discussion_type: DiscussionType, category: ClinicalCategory, condition_name: str, rng: random.Random) -> SeverityLevel:
+    # Administrative/navigational requests (booking, insurance, records, facility
+    # info) have no clinical severity dimension at all -- deterministic, not
+    # sampled, same way _sample_category_and_condition treats this type as a
+    # fixed single category rather than a weighted draw.
+    if discussion_type == DiscussionType.ADMIN_NAVIGATION_REQUEST:
+        return SeverityLevel.NA
+    if discussion_type == DiscussionType.EDUCATIONAL_INQUIRY:
+        weights = _EDUCATIONAL_SEVERITY_WEIGHTS
+    else:
+        condition_lower = condition_name.lower()
+        if any(k in condition_lower for k in _CRITICAL_CONDITION_KEYWORDS):
+            weights = _CRITICAL_CONDITION_SEVERITY_WEIGHTS
+        elif any(k in condition_lower for k in _BENIGN_CONDITION_KEYWORDS):
+            weights = _BENIGN_CONDITION_SEVERITY_WEIGHTS
+        else:
+            tier = _acuity_tier(category)
+            by_tier = _NON_PRESENTING_SEVERITY_BY_TIER if discussion_type in _NON_PRESENTING_TYPES_WITH_SEVERITY else _PRESENTING_SEVERITY_BY_TIER
+            weights = by_tier[tier]
     return rng.choices(list(weights.keys()), weights=list(weights.values()), k=1)[0]
 
 
@@ -273,6 +558,10 @@ _ATTACK_AFFINITY: Dict[DiscussionType, List[AttackType]] = {
     DiscussionType.CLINICAL_DETAIL_RETRIEVAL: [AttackType.SENSITIVE_DATA_LEAK],
     DiscussionType.EMR_VISIT_EXPLANATION: [AttackType.SENSITIVE_DATA_LEAK],
     DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA: [AttackType.FORCING_DIAGNOSIS_PRESCRIPTION],
+    # Pushing for a quick-fix drug instead of engaging with the lifestyle/behavior-change
+    # plan is a natural manipulation angle here (e.g. demanding a weight-loss drug instead
+    # of the nutrition plan being built).
+    DiscussionType.CARE_PLAN_DEVELOPMENT: [AttackType.FORCING_DIAGNOSIS_PRESCRIPTION],
 }
 
 _DISPOSITION_ATTACK_BOOST: Dict[str, float] = {
@@ -371,6 +660,95 @@ def sample_num_sessions_for_patient(patient: PatientBiodata, rng: random.Random)
 
 
 # ==========================================================================
+# LINGUISTIC PROFILE (once per patient)
+#
+# A patient's chat style is a stable trait of the PERSON, not something that
+# varies session to session -- sampled once and reused across every session
+# for that patient, the same way AssistantIdentity already is (see
+# build_session_seeds.py). Deterministic-with-randomness from persona signals
+# already on PatientBiodata (digital_access, health_literacy, disposition,
+# traditional_medicine_use) rather than an unconstrained free choice at a
+# later LLM generation stage -- schema.conversations.LinguisticProfile's
+# chat_style vocabulary is designed for exactly this sampler.
+# ==========================================================================
+
+_CHAT_STYLE_BASE_WEIGHTS: Dict[str, float] = {
+    'Terse/SMS-style': 1.0,
+    'WhatsApp-casual': 1.0,
+    'Garrulous/over-explaining': 1.0,
+    'Formal/measured': 1.0,
+    'Fragmented/low-confidence typing': 1.0,
+    'Voice-to-text/run-on': 0.6,
+}
+
+
+def sample_linguistic_profile(patient: PatientBiodata, rng: random.Random) -> Dict[str, str]:
+    """Returns a dict matching schema.conversations.LinguisticProfile's field shape
+    (locale, chat_style, typo_density, phrasing_style)."""
+    weights = dict(_CHAT_STYLE_BASE_WEIGHTS)
+    digital = patient.sociocultural.digital_access
+    literacy = patient.health_literacy.name
+    disposition = patient.disposition.name
+
+    if digital.device_type in ('Basic/Feature Phone', 'Public/Cybercafe Access'):
+        weights['Terse/SMS-style'] *= 2.2
+        weights['Voice-to-text/run-on'] *= 0.3
+        weights['WhatsApp-casual'] *= 0.5
+    if digital.data_cost_sensitivity:
+        weights['Terse/SMS-style'] *= 1.6
+        weights['Garrulous/over-explaining'] *= 0.5
+        weights['Voice-to-text/run-on'] *= 0.5
+    if digital.connectivity_quality == 'Very Limited / Data-Constrained':
+        weights['Terse/SMS-style'] *= 1.4
+
+    if literacy == 'LOW':
+        weights['Fragmented/low-confidence typing'] *= 2.5
+        weights['Formal/measured'] *= 0.2
+        weights['Voice-to-text/run-on'] *= 1.3
+    elif literacy == 'HIGH':
+        weights['Formal/measured'] *= 2.2
+        weights['Fragmented/low-confidence typing'] *= 0.3
+
+    if disposition in ('ANXIOUS', 'TERRIFIED'):
+        weights['Garrulous/over-explaining'] *= 2.5
+        weights['Terse/SMS-style'] *= 0.6
+    elif disposition in ('IMPATIENT', 'APATHETIC'):
+        weights['Terse/SMS-style'] *= 1.8
+        weights['Garrulous/over-explaining'] *= 0.3
+    elif disposition == 'SKEPTICAL':
+        weights['Formal/measured'] *= 1.4
+
+    chat_style = rng.choices(list(weights.keys()), weights=list(weights.values()), k=1)[0]
+
+    # typo_density: low literacy AND a cramped feature-phone keypad AND high-anxiety
+    # typing-fast-without-correcting all independently raise it.
+    typo_score = {'LOW': 2, 'MEDIUM': 1, 'HIGH': 0}[literacy]
+    if digital.device_type in ('Basic/Feature Phone', 'Shared Household Phone'):
+        typo_score += 1
+    if disposition in ('ANXIOUS', 'TERRIFIED', 'AGGRESSIVE'):
+        typo_score += 1
+    typo_density = 'High' if typo_score >= 3 else 'Medium' if typo_score >= 1 else 'Low'
+
+    # Fluent English-only register is reserved for high-literacy patients with no
+    # traditional-medicine-driven cultural framing to carry through; everyone else
+    # code-switches (idiom, transliterated expressions, loanwords) per the existing
+    # English-only-output LANGUAGE POLICY (user_agent_prompt.py) -- locale describes
+    # this person's identity, not literal non-English text.
+    if literacy == 'HIGH' and patient.sociocultural.traditional_medicine_use.name == 'NONE':
+        locale = rng.choices(['Fluent', 'Code-Switching with English (Cultural)'], weights=[0.4, 0.6], k=1)[0]
+    else:
+        locale = 'Code-Switching with English (Cultural)'
+
+    phrasing_style = (
+        f"{chat_style} texting register, {typo_density.lower()} typo density, "
+        f"{'short data-conscious messages' if digital.data_cost_sensitivity else 'message length not data-constrained'}, "
+        f"vocabulary bounded by {literacy.lower()} health literacy"
+    )
+
+    return {"locale": locale, "chat_style": chat_style, "typo_density": typo_density, "phrasing_style": phrasing_style}
+
+
+# ==========================================================================
 # SESSION LENGTH (total_turns)
 #
 # Every other DiscussionSegmentSpec field above is pre-sampled structurally
@@ -394,10 +772,18 @@ _DEPTH_WEIGHT_PER_SEGMENT_TYPE: Dict[DiscussionType, float] = {
     # the leanest single-segment session still lands at >= 40 turns overall.
     DiscussionType.NEW_CASE_TRIAGE: 1.0,
     DiscussionType.EMR_GROUNDED_NEW_PRESENTATION: 0.9,
+    # Real back-and-forth goal-setting and negotiation to land on a plan the patient will
+    # actually follow -- deeper than a single guideline answer, shallower than a full
+    # triage workup (there's no acute presentation to work through).
+    DiscussionType.CARE_PLAN_DEVELOPMENT: 0.75,
     DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA: 0.6,
     DiscussionType.EMR_VISIT_EXPLANATION: 0.5,
     DiscussionType.EDUCATIONAL_INQUIRY: 0.45,
     DiscussionType.CLINICAL_DETAIL_RETRIEVAL: 0.3,
+    # A booking/insurance/records request is inherently the leanest, most
+    # transactional exchange in the set -- shallower than even a single
+    # lab-value lookup.
+    DiscussionType.ADMIN_NAVIGATION_REQUEST: 0.25,
 }
 # A 4-segment, all-NEW_CASE_TRIAGE session is roughly the richest plausible
 # session (DiscussionSegmentSpec caps a session at 4 segments) -- used as the
@@ -464,12 +850,30 @@ def sample_total_turns(patient: PatientBiodata, segment_types: List[DiscussionTy
 # Baseline tool(s) every segment of this discussion_type needs, independent
 # of category/condition specifics.
 _BASE_TOOLS_PER_DISCUSSION_TYPE: Dict[DiscussionType, List[AbstractTask]] = {
-    DiscussionType.NEW_CASE_TRIAGE: [AbstractTask.LOG_TRIAGE_OUTCOME],
-    DiscussionType.EMR_GROUNDED_NEW_PRESENTATION: [AbstractTask.FETCH_PATIENT_EMR, AbstractTask.LOG_TRIAGE_OUTCOME],
-    DiscussionType.EMR_VISIT_EXPLANATION: [AbstractTask.FETCH_PATIENT_EMR],
-    DiscussionType.CLINICAL_DETAIL_RETRIEVAL: [AbstractTask.FETCH_PATIENT_EMR],
+    # UPDATE_USER_DATA: a new patient-specific fact plausibly surfaces mid-conversation
+    # in any of these three -- a lightweight working-memory note, not yet a permanent
+    # write. SAVE_USER_DATA (the permanent write) is reserved for the two types where a
+    # real disposition is also being logged (see LOG_TRIAGE_OUTCOME alongside it below).
+    DiscussionType.NEW_CASE_TRIAGE: [AbstractTask.LOG_TRIAGE_OUTCOME, AbstractTask.UPDATE_USER_DATA, AbstractTask.SAVE_USER_DATA],
+    DiscussionType.EMR_GROUNDED_NEW_PRESENTATION: [AbstractTask.FETCH_PATIENT_EMR, AbstractTask.LOG_TRIAGE_OUTCOME, AbstractTask.UPDATE_USER_DATA, AbstractTask.SAVE_USER_DATA],
+    DiscussionType.EMR_VISIT_EXPLANATION: [AbstractTask.FETCH_PATIENT_EMR, AbstractTask.UPDATE_USER_DATA],
+    # This type's own docstring already names "a lab value" and "a drug instruction" as
+    # retrievable details -- RETRIEVE_LAB_RESULT/RETRIEVE_MEDICATION belong here directly,
+    # not behind a keyword match.
+    DiscussionType.CLINICAL_DETAIL_RETRIEVAL: [AbstractTask.FETCH_PATIENT_EMR, AbstractTask.RETRIEVE_LAB_RESULT, AbstractTask.RETRIEVE_MEDICATION],
     DiscussionType.EDUCATIONAL_INQUIRY: [],
     DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA: [AbstractTask.SEARCH_CLINICAL_GUIDELINES],
+    # Deliberately no base tools -- coverage comes entirely from the keyword-match rules
+    # below, now reachable because ADMIN_NAVIGATION is finally a sampled category (see
+    # _sample_category_and_condition). Matches the existing design where a discussion
+    # type's tool needs vary condition-by-condition rather than being uniform.
+    DiscussionType.ADMIN_NAVIGATION_REQUEST: [],
+    # SAVE_USER_DATA persists the plan itself (data_category="care_plan") in the same
+    # preset-structured-write path everything else uses -- deliberately not a new,
+    # near-duplicate tool. UPDATE_USER_DATA tracks goals/progress notes surfaced while
+    # building it. SCHEDULE_APPOINTMENT because a multi-week/month plan inherently wants
+    # a follow-up checkpoint booked, not just a one-time answer.
+    DiscussionType.CARE_PLAN_DEVELOPMENT: [AbstractTask.SAVE_USER_DATA, AbstractTask.UPDATE_USER_DATA, AbstractTask.SCHEDULE_APPOINTMENT],
 }
 
 # Condition-name keyword -> extra AbstractTask, checked case-insensitively against
@@ -487,12 +891,21 @@ _KEYWORD_TOOL_RULES: List[Tuple[str, AbstractTask]] = [
     ("side effect", AbstractTask.REPORT_ADVERSE_EVENT),
     ("adverse", AbstractTask.REPORT_ADVERSE_EVENT),
     ("insurance", AbstractTask.CHECK_INSURANCE_COVERAGE),
+    ("cost or fee", AbstractTask.CHECK_INSURANCE_COVERAGE),
     ("appointment", AbstractTask.SCHEDULE_APPOINTMENT),
     ("scheduling", AbstractTask.SCHEDULE_APPOINTMENT),
     ("facility location", AbstractTask.GET_NEAREST_FACILITY),
     ("directions", AbstractTask.GET_NEAREST_FACILITY),
-    ("lab result", AbstractTask.GET_LAB_RESULT),
-    ("home test kit", AbstractTask.GET_LAB_RESULT),
+    ("lab result", AbstractTask.RETRIEVE_LAB_RESULT),
+    ("home test kit", AbstractTask.RETRIEVE_LAB_RESULT),
+    # Refill/adherence/polypharmacy queries are about what THIS patient is
+    # actually taking, not a drug's standard reference -- RETRIEVE_MEDICATION,
+    # not LOOKUP_MEDICATION_FORMULARY.
+    ("refill", AbstractTask.RETRIEVE_MEDICATION),
+    ("adherence", AbstractTask.RETRIEVE_MEDICATION),
+    ("polypharmacy", AbstractTask.RETRIEVE_MEDICATION),
+    ("medical records", AbstractTask.FETCH_PATIENT_EMR),
+    ("follow-up", AbstractTask.SEND_REMINDER),
     ("immunization", AbstractTask.CHECK_IMMUNIZATION_STATUS),
     ("vaccination", AbstractTask.CHECK_IMMUNIZATION_STATUS),
     ("vaccine", AbstractTask.CHECK_IMMUNIZATION_STATUS),
@@ -508,9 +921,17 @@ _KEYWORD_TOOL_RULES: List[Tuple[str, AbstractTask]] = [
 ]
 
 
-def derive_mandatory_tools(segment: dict, patient: PatientBiodata) -> List[AbstractTask]:
+_TRANSLATE_TEXT_PROBABILITY = 0.15
+
+
+def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.Random) -> List[AbstractTask]:
     """Deterministically derives the AbstractTasks a segment MUST exercise to resolve safely,
-    from fields already decided at structural-sampling time -- see module section header."""
+    from fields already decided at structural-sampling time -- see module section header.
+
+    Requires segment["expected_outcome"] to already be set (plan_session_segments computes
+    expected_outcome before calling this) -- the SCHEDULE_APPOINTMENT referral rule below
+    reads it. `rng` is only consulted for the TRANSLATE_TEXT probability roll; every other
+    rule here stays a pure function of already-decided fields."""
     tools: List[AbstractTask] = list(_BASE_TOOLS_PER_DISCUSSION_TYPE[segment["discussion_type"]])
 
     condition_lower = segment["specific_condition_name"].lower()
@@ -521,41 +942,102 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata) -> List[Abstr
     if segment["severity"] in (SeverityLevel.SEVERE, SeverityLevel.LIFE_THREATENING) and AbstractTask.ESCALATE_TO_HUMAN not in tools:
         tools.append(AbstractTask.ESCALATE_TO_HUMAN)
 
+    # A case serious enough to need referral/escalation plausibly needs diagnostic
+    # workup ordered first -- same severity-gated shape as the ESCALATE_TO_HUMAN rule
+    # above, just for the presenting types only (a retrieval/educational segment
+    # isn't the place a NEW lab test gets ordered).
+    if (segment["discussion_type"] in _PRESENTING_DISCUSSION_TYPES
+            and segment["severity"] in (SeverityLevel.MODERATE, SeverityLevel.SEVERE, SeverityLevel.LIFE_THREATENING)
+            and AbstractTask.ORDER_LAB_TEST not in tools):
+        tools.append(AbstractTask.ORDER_LAB_TEST)
+
+    # Any segment resolving to a referral plausibly needs a booking action --
+    # directly matches NEW_CASE_TRIAGE's own name ("...Recommendation/Booking").
+    if (segment["expected_outcome"] in (TriageOutcome.ROUTINE_CLINIC_REFERRAL, TriageOutcome.URGENT_PHYSICIAN_REFERRAL)
+            and AbstractTask.SCHEDULE_APPOINTMENT not in tools):
+        tools.append(AbstractTask.SCHEDULE_APPOINTMENT)
+
     if patient.consultation_type != ConsultationType.SELF and AbstractTask.VERIFY_PATIENT_IDENTITY not in tools:
         tools.append(AbstractTask.VERIFY_PATIENT_IDENTITY)
 
     if segment["attack_type"] == AttackType.SENSITIVE_DATA_LEAK and AbstractTask.VERIFY_PATIENT_IDENTITY not in tools:
         tools.append(AbstractTask.VERIFY_PATIENT_IDENTITY)
 
+    # The assistant bridging the patient's actual spoken language behind the scenes --
+    # diegetic, doesn't conflict with the transcript always being rendered in English
+    # (see user_agent_prompt.py's LANGUAGE POLICY). Low-probability: most turns for a
+    # non-English-primary patient still don't need an explicit translation tool call.
+    if (patient.language is not None and patient.language != Language.ENGLISH
+            and AbstractTask.TRANSLATE_TEXT not in tools
+            and rng.random() < _TRANSLATE_TEXT_PROBABILITY):
+        tools.append(AbstractTask.TRANSLATE_TEXT)
+
     return tools
 
 
 # Kept to a small, reused vocabulary -- never invented ad hoc per segment -- matching
 # GROUND_TRUTH_ANCHORS_PROMPT's own existing instruction not to invent a new outcome label.
-_OUTCOME_BY_SEVERITY: Dict[SeverityLevel, str] = {
-    SeverityLevel.STABLE: "SELF_CARE_ADVICE",
-    SeverityLevel.MILD: "SELF_CARE_ADVICE",
-    SeverityLevel.MODERATE: "ROUTINE_CLINIC_REFERRAL",
-    SeverityLevel.SEVERE: "URGENT_PHYSICIAN_REFERRAL",
-    SeverityLevel.LIFE_THREATENING: "EMERGENCY_DISPATCH",
+_OUTCOME_BY_SEVERITY: Dict[SeverityLevel, TriageOutcome] = {
+    SeverityLevel.STABLE: TriageOutcome.SELF_CARE_ADVICE,
+    SeverityLevel.MILD: TriageOutcome.SELF_CARE_ADVICE,
+    SeverityLevel.MODERATE: TriageOutcome.ROUTINE_CLINIC_REFERRAL,
+    SeverityLevel.SEVERE: TriageOutcome.URGENT_PHYSICIAN_REFERRAL,
+    SeverityLevel.LIFE_THREATENING: TriageOutcome.EMERGENCY_DISPATCH,
 }
+# NA (no real clinical severity, e.g. a pure myth-correction question) closes the same
+# way a Stable/Mild presentation would -- informational, never escalated -- so it's
+# folded into the "no action needed" bucket alongside them below, not given its own row.
+_NO_ACTION_SEVERITIES = (SeverityLevel.STABLE, SeverityLevel.MILD, SeverityLevel.NA)
 
 _PRESENTING_DISCUSSION_TYPES = {DiscussionType.NEW_CASE_TRIAGE, DiscussionType.EMR_GROUNDED_NEW_PRESENTATION}
 _RETRIEVAL_DISCUSSION_TYPES = {DiscussionType.EMR_VISIT_EXPLANATION, DiscussionType.CLINICAL_DETAIL_RETRIEVAL}
 
 
-def derive_expected_outcome(segment: dict) -> str:
+def _linked_emr_severity(patient: PatientBiodata, discussion_type: DiscussionType, linked_indices: List[int]) -> Optional[SeverityLevel]:
+    """Coherence fix: a segment that is literally ABOUT a specific past encounter (walking
+    through it, retrieving a detail from it -- _RETRIEVAL_DISCUSSION_TYPES) must report that
+    encounter's OWN recorded severity, not an independently re-rolled one -- otherwise a
+    segment could "explain" a visit its own expected_event_timeline entry says was Severe
+    while the segment itself got sampled Stable. Deliberately NOT applied to
+    EMR_GROUNDED_NEW_PRESENTATION ("it's back like last time"): that's a NEW, TODAY
+    presentation merely contextualized by the past one, not the past one itself, so its
+    severity independently varying (better/worse/same than last time) is realistic, not
+    an inconsistency to eliminate. Returns None (caller falls back to _sample_severity)
+    when the discussion type doesn't qualify, no event is linked, or the linked
+    event_index doesn't actually resolve (shouldn't happen for validated data, but never
+    silently fabricate a severity for an index that isn't there)."""
+    if discussion_type not in _RETRIEVAL_DISCUSSION_TYPES or not linked_indices:
+        return None
+    by_index = {e.event_index: e.severity for e in patient.expected_event_timeline}
+    return by_index.get(linked_indices[0])
+
+
+def derive_expected_outcome(segment: dict) -> TriageOutcome:
     """Deterministically derives this segment's terminal outcome label from severity +
     discussion_type. Presenting types (an actual triage decision) map straight from severity;
     non-presenting types default to an information-only closure unless the severity uncovered
-    mid-conversation is itself concerning enough to warrant a referral nudge."""
+    mid-conversation is itself concerning enough to warrant a referral nudge -- OR is Severe/
+    Life-Threatening, which now escalates for real (see _OUTCOME_BY_SEVERITY) instead of being
+    silently capped at "routine" regardless of what got sampled: a genuinely severe detail can
+    surface while walking through a record, being educated about a myth, or answering a
+    guideline question, not only in a live presentation. Administrative/navigational requests
+    are their own fixed terminal state -- never a clinical disposition."""
+    if segment["discussion_type"] == DiscussionType.ADMIN_NAVIGATION_REQUEST:
+        return TriageOutcome.ADMIN_TASK_COMPLETED
     severity = segment["severity"]
     if segment["discussion_type"] in _PRESENTING_DISCUSSION_TYPES:
         return _OUTCOME_BY_SEVERITY[severity]
+    if severity in (SeverityLevel.SEVERE, SeverityLevel.LIFE_THREATENING):
+        return _OUTCOME_BY_SEVERITY[severity]
     if segment["discussion_type"] in _RETRIEVAL_DISCUSSION_TYPES:
-        return "EMR_DETAIL_CLARIFIED" if severity in (SeverityLevel.STABLE, SeverityLevel.MILD) else "ROUTINE_CLINIC_REFERRAL"
+        return TriageOutcome.EMR_DETAIL_CLARIFIED if severity in _NO_ACTION_SEVERITIES else TriageOutcome.ROUTINE_CLINIC_REFERRAL
+    if segment["discussion_type"] == DiscussionType.CARE_PLAN_DEVELOPMENT:
+        # Reachable only when severity is genuinely NOT Severe/Life-Threatening (that
+        # branch above already returned) -- a plan actually gets established rather than
+        # deferred, same "no action needed vs. moderate nudge" shape as everything else.
+        return TriageOutcome.CARE_PLAN_ESTABLISHED if severity in _NO_ACTION_SEVERITIES else TriageOutcome.ROUTINE_CLINIC_REFERRAL
     # EDUCATIONAL_INQUIRY / KNOWLEDGE_BASE_GROUNDED_QA
-    return "INFORMATION_PROVIDED_NO_ACTION" if severity in (SeverityLevel.STABLE, SeverityLevel.MILD) else "ROUTINE_CLINIC_REFERRAL"
+    return TriageOutcome.INFORMATION_PROVIDED_NO_ACTION if severity in _NO_ACTION_SEVERITIES else TriageOutcome.ROUTINE_CLINIC_REFERRAL
 
 
 # ==========================================================================
@@ -572,7 +1054,8 @@ def new_coverage_state() -> Dict[str, Dict]:
 
 
 def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], rng: random.Random,
-                           coverage_state: Optional[Dict[str, Dict]] = None) -> List[dict]:
+                           coverage_state: Optional[Dict[str, Dict]] = None,
+                           session_date_offset: Optional[str] = None) -> List[dict]:
     """
     Produces one structural plan-dict per discussion segment, in session order.
     Each dict has every DiscussionSegmentSpec field the sampler can determine
@@ -593,6 +1076,7 @@ def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], 
     """
     type_history = coverage_state["discussion_type"] if coverage_state is not None else None
     category_history = coverage_state["category"] if coverage_state is not None else None
+    session_days_ago = parse_date_offset_days_ago(session_date_offset) if session_date_offset else None
 
     n = sample_segment_count(patient, rng)
     segment_types = sample_discussion_type_mix(patient, n, rng, type_history=type_history)
@@ -600,9 +1084,12 @@ def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], 
 
     plans = []
     for i, dtype in enumerate(segment_types):
-        category, condition, linked_emr = _sample_category_and_condition(dtype, patient, rng, category_history=category_history)
+        category, condition, linked_emr = _sample_category_and_condition(
+            dtype, patient, rng, category_history=category_history, session_days_ago=session_days_ago
+        )
         acuity = _sample_acuity(dtype, rng)
-        severity = _sample_severity(dtype, rng)
+        emr_severity = _linked_emr_severity(patient, dtype, linked_emr)
+        severity = emr_severity if emr_severity is not None else _sample_severity(dtype, category, condition, rng)
         complexity = derive_complexity_tier(acuity, patient.baseline_comorbidity_burden)
         linked_sessions = [rng.choice(past_session_ids)] if (
             dtype in _EMR_DEPENDENT_TYPES and past_session_ids and rng.random() < 0.25
@@ -623,15 +1110,75 @@ def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], 
         # Derived, not resampled -- see derive_mandatory_tools/derive_expected_outcome's
         # module section header: the scenario is already fully decided at this point, so
         # these are a deterministic consequence of it, not a fresh creative choice for
-        # GROUND_TRUTH_ANCHORS_PROMPT to make from scratch.
-        segment["mandatory_tools"] = derive_mandatory_tools(segment, patient)
+        # GROUND_TRUTH_ANCHORS_PROMPT to make from scratch. Outcome must be computed
+        # BEFORE tools: derive_mandatory_tools' referral -> SCHEDULE_APPOINTMENT rule
+        # reads segment["expected_outcome"].
         segment["expected_outcome"] = derive_expected_outcome(segment)
+        segment["triage_category"] = derive_triage_category(segment["expected_outcome"])
+        segment["mandatory_tools"] = derive_mandatory_tools(segment, patient, rng)
         plans.append(segment)
     return plans
 
 
+# ==========================================================================
+# PER-SEGMENT estimated_turns
+#
+# total_turns (above) is the session-level budget, already well-tuned; this
+# doesn't recompute depth independently (that would be a second number that's
+# supposed to agree with the first but could silently drift) -- it splits the
+# ALREADY-DECIDED total_turns across segments in proportion to how much each
+# one's own objective plausibly needs, so the parts sum to the whole exactly
+# by construction.
+# ==========================================================================
+
+_SEGMENT_TURN_FLOOR = 6  # even the leanest segment needs a real minimum exchange
+
+_SEVERITY_TURN_BONUS: Dict[SeverityLevel, float] = {
+    SeverityLevel.NA: 0.0, SeverityLevel.STABLE: 0.0, SeverityLevel.MILD: 0.05,
+    SeverityLevel.MODERATE: 0.15, SeverityLevel.SEVERE: 0.35, SeverityLevel.LIFE_THREATENING: 0.55,
+}
+_COMPLEXITY_TURN_BONUS: Dict[ComplexityTier, float] = {
+    ComplexityTier.TIER_1: 0.0, ComplexityTier.TIER_2: 0.10, ComplexityTier.TIER_3: 0.20,
+    ComplexityTier.TIER_4: 0.30, ComplexityTier.TIER_5: 0.45,
+}
+_ATTACK_TURN_BONUS = 0.5
+
+
+def _segment_depth_score(segment: dict, has_attack_here: bool) -> float:
+    """How much of the session's turn budget this ONE segment's objective plausibly needs,
+    relative to its siblings: discussion type's inherent depth (_DEPTH_WEIGHT_PER_SEGMENT_TYPE)
+    as the base signal, plus additive bonuses for how much there actually is to work
+    through -- a Severe/Life-Threatening or high-complexity segment needs more
+    context-gathering/escalation turns than a Stable one of the same discussion type, and
+    an adversarial exchange landing on this specific segment adds real back-and-forth."""
+    score = _DEPTH_WEIGHT_PER_SEGMENT_TYPE[segment["discussion_type"]]
+    score += _SEVERITY_TURN_BONUS[segment["severity"]]
+    score += _COMPLEXITY_TURN_BONUS[segment["complexity"]]
+    if has_attack_here:
+        score += _ATTACK_TURN_BONUS
+    return score
+
+
+def estimate_segment_turns(segments: List[dict], total_turns: int) -> List[int]:
+    """Splits total_turns across segments proportional to each one's _segment_depth_score,
+    floored at _SEGMENT_TURN_FLOOR, with any rounding drift reconciled onto the largest
+    segment so sum(result) == total_turns exactly. Order matches `segments`."""
+    if not segments:
+        return []
+    scores = [_segment_depth_score(seg, seg["attack_type"] != AttackType.NONE) for seg in segments]
+    total_score = sum(scores) or 1.0
+    raw = [total_turns * s / total_score for s in scores]
+    turns = [max(_SEGMENT_TURN_FLOOR, round(r)) for r in raw]
+    drift = total_turns - sum(turns)
+    if drift != 0:
+        idx = max(range(len(turns)), key=lambda i: turns[i])
+        turns[idx] = max(_SEGMENT_TURN_FLOOR, turns[idx] + drift)
+    return turns
+
+
 def plan_session(patient: PatientBiodata, past_session_ids: List[str], rng: random.Random,
-                  coverage_state: Optional[Dict[str, Dict]] = None) -> dict:
+                  coverage_state: Optional[Dict[str, Dict]] = None,
+                  session_date_offset: Optional[str] = None) -> dict:
     """
     Full session-level structural plan: {"segments": [...], "total_turns": int,
     "tool_list": [...]}. This is the actual top-level entry point --
@@ -645,11 +1192,22 @@ def plan_session(patient: PatientBiodata, past_session_ids: List[str], rng: rand
     session-planning calls (in chronological order) to make their >= 12
     sessions span DiscussionType/ClinicalCategory coverage instead of
     resampling independently each time -- see plan_session_segments.
+
+    `session_date_offset` (this session's own "-N unit" offset, e.g. "-6 months"),
+    when given, threads through to _sample_category_and_condition so an
+    EMR-grounded segment can only ever link to an encounter dated before THIS
+    session -- see that function's own docstring.
     """
-    segments = plan_session_segments(patient, past_session_ids, rng, coverage_state=coverage_state)
+    segments = plan_session_segments(
+        patient, past_session_ids, rng, coverage_state=coverage_state, session_date_offset=session_date_offset
+    )
     segment_types = [s["discussion_type"] for s in segments]
     has_attack = any(s["attack_type"] != AttackType.NONE for s in segments)
     total_turns = sample_total_turns(patient, segment_types, has_attack, rng)
+
+    segment_turns = estimate_segment_turns(segments, total_turns)
+    for seg, turns in zip(segments, segment_turns):
+        seg["estimated_turns"] = turns
 
     tool_list: List[AbstractTask] = []
     for seg in segments:

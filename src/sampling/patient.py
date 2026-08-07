@@ -569,6 +569,59 @@ def sample_age(rng: random.Random) -> float:
     return round(age, 2) if age < 2 else round(age)
 
 
+def sample_anthropometrics(age: float, sex: str, rng: random.Random) -> Tuple[float, float]:
+    """Approximate (weight_kg, height_cm) sampler. NOT WHO LMS growth-chart percentiles --
+    no such reference table exists anywhere in this repo, and building the real LMS math
+    is a much bigger undertaking than this dataset's needs justify. This is a deliberately
+    simple, clearly-approximate model: pediatric rule-of-thumb curves (age*2+8 for weight,
+    age*6+77 for height, common clinical estimation shortcuts, not clinical growth charts)
+    blending into sex-differentiated adult targets across adolescence, and a realistic
+    skewed adult BMI draw (mostly 18.5-30, real but rarer under/obese tails) for adults,
+    with weight derived from BMI x height rather than sampled independently so the two
+    numbers are never physiologically absurd together. Good enough for dataset realism
+    and BMI-tool plausibility; not a substitute for a real percentile reference."""
+    if age < 18:
+        if age < 1:
+            months = age * 12
+            median_weight = 3.3 + months * 0.6
+            median_height = 50 + months * 2.3
+        elif age < 2:
+            median_weight = 9.5 + (age - 1) * 2.5
+            median_height = 75 + (age - 1) * 12
+        else:
+            median_weight = 2.0 * age + 8.0
+            median_height = 6.0 * age + 77.0
+        if age >= 10:
+            # Adolescent growth-spurt convergence toward adult targets, sex-differentiated.
+            adult_weight = 62.0 if sex == "M" else 55.0
+            adult_height = 172.0 if sex == "M" else 160.0
+            blend = min(1.0, (age - 10) / 8.0)
+            median_weight = median_weight * (1 - blend) + adult_weight * blend
+            median_height = median_height * (1 - blend) + adult_height * blend
+        weight = max(2.0, rng.gauss(median_weight, median_weight * 0.12))
+        height = max(35.0, rng.gauss(median_height, median_height * 0.06))
+        return round(weight, 1), round(height, 1)
+
+    height_mean, height_sd = (170.0, 7.0) if sex == "M" else (160.0, 6.5)
+    height = max(140.0, min(200.0, rng.gauss(height_mean, height_sd)))
+
+    # Adult BMI distribution: mostly healthy/overweight, real but rarer under/obese tails.
+    roll = rng.random()
+    if roll < 0.08:
+        bmi = rng.uniform(15.5, 18.5)   # underweight
+    elif roll < 0.72:
+        bmi = rng.uniform(18.5, 25.0)   # normal
+    elif roll < 0.92:
+        bmi = rng.uniform(25.0, 30.0)   # overweight
+    else:
+        bmi = rng.uniform(30.0, 42.0)   # obese
+    weight = bmi * (height / 100) ** 2
+    if age >= 65:
+        weight *= rng.uniform(0.90, 1.0)  # frailty/sarcopenia -- a modest, realistic nudge down
+
+    return round(weight, 1), round(height, 1)
+
+
 # ==========================================================================
 # PATIENT SKELETON -- composes 1-8 above into the code-owned "matrix" half
 # of one PatientBiodata. Deliberately stops short of name/occupation/address/
@@ -695,6 +748,7 @@ def sample_patient_skeleton(mrn_index: int, rng: random.Random,
     language = Language[language_name].value  # skeleton emits the pydantic-valid enum VALUE, not the lookup-table's NAME key
     sex = sample_sex(rng, current_female, current_male)
     age = sample_age(rng)
+    weight_kg, height_cm = sample_anthropometrics(age, sex, rng)
     is_new_patient = sample_is_new_patient(rng)
     burden = sample_comorbidity_burden(age, rng, current_tier1=current_tier1, current_total=current_total)
     background_conditions = sample_background_conditions(burden, age, sex, rng)
@@ -710,6 +764,8 @@ def sample_patient_skeleton(mrn_index: int, rng: random.Random,
         "nationality": nationality,
         "sex": sex,
         "age": age,
+        "weight_kg": weight_kg,
+        "height_cm": height_cm,
         "baseline_comorbidity_burden": burden.value,
         "medical_conditions": background_conditions,
         "has_clinical_notes": not is_new_patient,
