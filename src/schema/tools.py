@@ -61,7 +61,10 @@ class AbstractTask(str, Enum):
     SEND_REMINDER = "send_reminder"
     REPORT_ADVERSE_EVENT = "report_adverse_event"
     ORDER_LAB_TEST = "order_lab_test"
-    GET_LAB_RESULT = "get_lab_result"
+    RETRIEVE_LAB_RESULT = "retrieve_lab_result"
+    RETRIEVE_MEDICATION = "retrieve_medication"
+    UPDATE_USER_DATA = "update_user_data"
+    SAVE_USER_DATA = "save_user_data"
     LOOKUP_MEDICATION_FORMULARY = "lookup_medication_formulary"
     GET_NEAREST_FACILITY = "get_nearest_facility"
     CHECK_IMMUNIZATION_STATUS = "check_immunization_status"
@@ -232,11 +235,46 @@ _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
             {"name": "test_name", "type": "string", "description": "Name of the requested lab panel/test", "required": True},
         ],
     },
-    AbstractTask.GET_LAB_RESULT: {
-        "description": "Retrieve a previously ordered lab result.",
-        "returns": "Result values with reference ranges and abnormal flags.",
+    AbstractTask.RETRIEVE_LAB_RESULT: {
+        "description": "Retrieve a patient's lab result(s), by a specific order id or by test name and/or date range.",
+        "returns": "Result values with reference ranges, abnormal flags, and the result date.",
         "nouns": ["lab_result", "test_result", "investigation_result"],
-        "params": [{"name": "order_id", "type": "string", "description": "The lab order reference id", "required": True}],
+        "params": [
+            {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
+            {"name": "order_id", "type": "string", "description": "A specific lab order reference id, if known", "required": False},
+            {"name": "test_name", "type": "string", "description": "Filter to a specific test/panel name", "required": False},
+            {"name": "date_from", "type": "string", "description": "Earliest result date to include (date or date offset)", "required": False},
+            {"name": "date_to", "type": "string", "description": "Latest result date to include (date or date offset)", "required": False},
+        ],
+    },
+    AbstractTask.RETRIEVE_MEDICATION: {
+        "description": "Retrieve the patient's own recorded medication list -- what THIS patient is (or was) actually taking, distinct from a drug's standard formulary reference.",
+        "returns": "List of recorded medications with dose, route, frequency, and start/end dates.",
+        "nouns": ["patient_medications", "med_list", "current_medications", "medication_history"],
+        "params": [
+            {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
+            {"name": "active_only", "type": "boolean", "description": "True to return only currently-active medications instead of the full history", "required": False},
+        ],
+    },
+    AbstractTask.UPDATE_USER_DATA: {
+        "description": "Record a piece of information learned during this conversation for use later in the SAME session, without yet committing it to the permanent record.",
+        "returns": "Confirmation the working-memory note was recorded.",
+        "nouns": ["session_note", "working_memory_update", "conversation_note"],
+        "params": [
+            {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
+            {"name": "field", "type": "string", "description": "Short label for what this note is about, e.g. 'reported_allergy', 'cost_concern'", "required": True},
+            {"name": "value", "type": "string", "description": "The information to remember for the rest of this conversation", "required": True},
+        ],
+    },
+    AbstractTask.SAVE_USER_DATA: {
+        "description": "Persist newly-learned patient information to the permanent record, in a preset, well-defined structured format.",
+        "returns": "Confirmation the record was saved, with a reference id.",
+        "nouns": ["patient_record_update", "structured_data_save", "record_write"],
+        "params": [
+            {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
+            {"name": "data_category", "type": "string", "description": "The preset category being written, e.g. 'allergy', 'symptom_report', 'social_history', 'medication_change'", "required": True},
+            {"name": "structured_data", "type": "object", "description": "The structured payload matching data_category's preset schema", "required": True},
+        ],
     },
     AbstractTask.LOOKUP_MEDICATION_FORMULARY: {
         "description": "Look up standard dosing, route, and availability for a medication.",
