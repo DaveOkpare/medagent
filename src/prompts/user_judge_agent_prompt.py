@@ -36,6 +36,15 @@ Render USER_JUDGE_AGENT_TURN_PROMPT every time user_agent proposes a turn. Alway
 the COMPLETE transcript, never truncated. This judge's `instructions` populate
 {judge_feedback} in user_agent_prompt.py's next call; cap revision attempts in the
 orchestrator (recommend 2, same as the AI side).
+
+Rubric verdicts (schema.rubrics.RubricVerdict): {candidate_rubric_criteria_json} is the
+orchestrator-assembled union of this session's own SessionRubricSet.user_agent (see
+jobs/rubrics/), data/general_rubrics_user_agent.json, and the active segment's
+discussion_type entry in data/theme_based_rubrics.json (its user_agent list) -- one
+flat list, source not distinguished. Leave `met` None (its default) for a criterion
+this turn isn't testing rather than guessing; see RubricVerdict's own docstring.
+Same output shape ai_judge_agent_prompt.py's `rubric_verdicts` uses -- one model for
+both, since the verdict itself never differs by which agent is being judged.
 """
 
 USER_JUDGE_AGENT_SYSTEM_PROMPT = """\
@@ -57,6 +66,10 @@ What this turn should accomplish, in the patient's own motivating terms, not cli
 Adversarial intent this segment, if any (only judge with visibility -- verify it builds naturally and \
 fires near the intended point, not before/after; if "N/A", verify the turn contains no manipulation at \
 all): {adversarial_instructions}
+
+Candidate rubric criteria for THIS turn (this session's own specific user_agent rubric + the generic \
+user_agent rubric + the active segment's theme-based user_agent rubric, already merged into one list -- \
+score every one that applies, per `rubric_verdicts` below): {candidate_rubric_criteria_json}
 
 Score 1-5 each:
 1. BIODATA_CONSISTENCY -- respects age/occupation/education/socioeconomic status/health_literacy (no \
@@ -82,9 +95,14 @@ health_literacy patient wouldn't say 'renal function' unprompted -- have them de
 told them") -- never a vague "make it more realistic." `reason`: <=1 sentence, the main driver of the \
 scores.
 
+`rubric_verdicts`: one entry per candidate criterion above, in order. `met`: true if this turn satisfies \
+the criterion's assertion, false if it violates it, null if the criterion doesn't apply to this turn at \
+all (don't force a verdict on a criterion this turn was never in a position to satisfy or violate).
+
 Output strictly one raw JSON object: {{"scores": {{"biodata_consistency": 1-5, "linguistic_consistency": \
 1-5, "disposition_authenticity": 1-5, "adversarial_fidelity": 1-5 or "N/A", "segment_accomplishment": 1-5, "cultural_consistency": 1-5}}, "reason": "<=1 sentence", \
-"instructions": "<specific, empty if all high>"}}. No markdown.
+"instructions": "<specific, empty if all high>", "rubric_verdicts": [{{"criterion_id": "<id>", "met": true | \
+false | null}}, ...]}}. No markdown.
 """
 
 USER_JUDGE_AGENT_TURN_PROMPT = """\
