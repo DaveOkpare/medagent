@@ -253,6 +253,7 @@ Patient context (for realism -- vitals/labs/note tone/terminology should be plau
 person and encounter details, not generic):
 - Name / MRN: {patient_name} / {mrn_no}
 - Age: {age}, Sex: {sex}
+- Baseline weight/height (most recent known -- anchor this encounter's vitals to it, see requirement 9 below): {weight_kg} kg / {height_cm} cm
 - Nationality / Language: {nationality} / {language}
 - Background chronic conditions: {background_conditions}
 - Health literacy: {health_literacy}
@@ -353,6 +354,22 @@ category-level code rather than fabricating a plausible-looking but wrong one.
 8. Reflect the patient's has_insurance/has_disability context where clinically relevant (e.g. an \
 uninsured patient's plan may note a cost-conscious drug substitution; a patient with a disability may \
 have documented communication/mobility accommodations) without making it the focus of every note.
+9. Anchor this encounter's `vitals.weight_kg`/`vitals.height_cm` to the baseline weight/height given \
+above, not an independently-invented value -- a stable adult's weight across encounters should vary only \
+plausibly (a few kg at most, more if this encounter's diagnosis itself explains a bigger swing, e.g. \
+severe dehydration, malnutrition, or a wasting illness), and a pediatric patient's height/weight across \
+encounters spanning real time must follow a genuine growth trajectory (increasing, never regressing, \
+absent a specific illness that explains a drop) consistent with that baseline and this encounter's own \
+date_offset relative to it. If baseline weight/height reads "Not recorded" (a legacy record with no \
+baseline yet), use ordinary age/sex-appropriate clinical judgement instead.
+10. Ground drug names, dosing conventions, and cost/insurance framing in real West/Sub-Saharan African \
+primary-health-care practice, matching this patient's own nationality/sociocultural context above -- \
+generic names over Western brand names (paracetamol, not brand equivalents), artemisinin-based \
+combination therapy (ACT) as first-line for malaria, national/community health insurance scheme framing \
+(not a Western private-insurance model) when cost or coverage comes up, and locally-plausible care \
+pathways (patent/road-side medicine vendors, traditional healers alongside formal care, community health \
+worker referral) where the encounter_summary or patient context makes them relevant -- never a generic, \
+region-agnostic PHC encounter that could be pasted into any country's chart unchanged.
 
 Output strictly a single valid raw JSON object matching the schema above. Do not wrap in markdown \
 styling, do not add fields beyond those in the schema, and do not provide introductory or trailing text.
