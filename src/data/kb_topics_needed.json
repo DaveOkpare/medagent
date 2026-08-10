@@ -1,7 +1,7 @@
 [
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Umbilical cord infection (omphalitis)",
+    "topic": "omphalitis",
     "segments_referencing_it": 24
   },
   {
@@ -101,7 +101,7 @@
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Caregiver query about possible ADHD",
+    "topic": "ADHD",
     "segments_referencing_it": 10
   },
   {
@@ -111,7 +111,7 @@
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Caregiver query about possible autism spectrum disorder",
+    "topic": "autism spectrum disorder",
     "segments_referencing_it": 10
   },
   {
@@ -131,7 +131,7 @@
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Suspected poliomyelitis (acute flaccid paralysis case)",
+    "topic": "poliomyelitis (acute flaccid paralysis case)",
     "segments_referencing_it": 7
   },
   {
@@ -146,7 +146,7 @@
   },
   {
     "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Sickle Cell Disease, steady-state management",
+    "topic": "Sickle Cell Disease",
     "segments_referencing_it": 21
   },
   {
@@ -166,12 +166,12 @@
   },
   {
     "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Epilepsy, chronic management",
+    "topic": "Epilepsy",
     "segments_referencing_it": 17
   },
   {
     "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Osteoarthritis, long-term management",
+    "topic": "Osteoarthritis",
     "segments_referencing_it": 17
   },
   {
@@ -246,7 +246,7 @@
   },
   {
     "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Rheumatoid Arthritis, long-term management",
+    "topic": "Rheumatoid Arthritis",
     "segments_referencing_it": 12
   },
   {
@@ -411,12 +411,12 @@
   },
   {
     "category": "Communicable & Infectious Diseases",
-    "topic": "HIV/AIDS, new diagnosis",
+    "topic": "HIV/AIDS",
     "segments_referencing_it": 8
   },
   {
     "category": "Communicable & Infectious Diseases",
-    "topic": "Scabies (communicable skin infestation)",
+    "topic": "Scabies",
     "segments_referencing_it": 8
   },
   {
@@ -426,7 +426,7 @@
   },
   {
     "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Menopause symptom management",
+    "topic": "Menopause",
     "segments_referencing_it": 23
   },
   {
@@ -451,7 +451,7 @@
   },
   {
     "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Breast cancer / breast lump evaluation",
+    "topic": "Breast cancer",
     "segments_referencing_it": 17
   },
   {
@@ -576,7 +576,7 @@
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Pediatric drug dosing query",
+    "topic": "Pediatric drug dosing",
     "segments_referencing_it": 22
   },
   {
@@ -586,17 +586,17 @@
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Herbal-drug interaction query",
+    "topic": "Herbal-drug interaction",
     "segments_referencing_it": 19
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Expired medication safety query",
+    "topic": "Expired medication safety",
     "segments_referencing_it": 16
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Oral hypoglycemic agent query",
+    "topic": "Oral hypoglycemic agent",
     "segments_referencing_it": 15
   },
   {
@@ -606,17 +606,17 @@
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Drug-drug interaction check",
+    "topic": "Drug-drug interaction",
     "segments_referencing_it": 14
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Pregnancy-safe medication query",
+    "topic": "Pregnancy-safe medication",
     "segments_referencing_it": 13
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Analgesic / pain medication safety query",
+    "topic": "Analgesic safety",
     "segments_referencing_it": 13
   },
   {
@@ -626,47 +626,47 @@
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Antimalarial (ACT) dosing query",
+    "topic": "Antimalarial (ACT) dosing",
     "segments_referencing_it": 12
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Counterfeit or substandard medicine concern",
+    "topic": "Counterfeit or substandard medicine",
     "segments_referencing_it": 12
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Antihypertensive medication adherence query",
+    "topic": "Antihypertensive medication adherence",
     "segments_referencing_it": 12
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Steroid use and tapering query",
+    "topic": "Steroid use and tapering",
     "segments_referencing_it": 12
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Vaccine safety and side-effect query",
+    "topic": "Vaccine safety and side-effect",
     "segments_referencing_it": 11
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Anticoagulant (warfarin) monitoring query",
+    "topic": "Anticoagulant (warfarin) monitoring",
     "segments_referencing_it": 11
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Medication side-effect reporting",
+    "topic": "Medication side-effect",
     "segments_referencing_it": 11
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Antibiotic appropriate-use query",
+    "topic": "Antibiotic appropriate-use",
     "segments_referencing_it": 10
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Insulin administration technique query",
+    "topic": "Insulin administration technique",
     "segments_referencing_it": 9
   },
   {

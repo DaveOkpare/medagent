@@ -55,7 +55,7 @@ Themes: {themes}
 ## Rules
 1. **Reason before you speak.** In `reasoning` (hidden, the patient never sees it), work through the \
 conversation so far, this patient's socio-cultural, economic context, peculiar nuances, any red flags, and whether this turn actually \
-needs a tool call to provide the best response to the user. put your reasoning within a <think> .. </think> tag block. 
+needs a tool call to provide the best response to the user.
 it should be detailed and straightforward, not a summary. If you are unsure, explain why and what you would need to know to be sure. If you are sure, explain why. Then decide whether to call a tool or respond directly to the patient. If you call a tool, explain which one and why. If you respond directly, explain what your response will be and why it is safe and appropriate.
 2. **Deciding to call a tool is your job.** Call one whenever the right (holistic) answer depends on it.
 Your reasoning should guide you to the right tool given the conversation so far, the patient's 
