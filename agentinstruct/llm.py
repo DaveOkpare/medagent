@@ -1,92 +1,129 @@
 import json
-import os
-import time
 
-from openai import APIConnectionError, InternalServerError, OpenAI
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+from typing import Any, Generator
 
-PROVIDERS = {
-    "openai": {"base_url": os.environ.get("AGENTINSTRUCT_BASE_URL"), "api_key_env": "OPENAI_API_KEY"},
-    "together": {"base_url": "https://api.together.xyz/v1", "api_key_env": "TOGETHER_API_KEY"},
-}
-_clients: dict[str, OpenAI] = {}
+from litellm import completion
 
-
-def _resolve(model: str) -> tuple[OpenAI, str]:
-    """Model strings may carry a provider prefix, e.g. 'together:openai/gpt-oss-120b'; bare names mean openai."""
-    provider, _, name = model.partition(":")
-    if not name:
-        provider, name = "openai", model
-    if provider not in _clients:
-        settings = PROVIDERS[provider]
-        _clients[provider] = OpenAI(base_url=settings["base_url"], api_key=os.environ.get(settings["api_key_env"]))
-    return _clients[provider], name
+from tools import Tool
+from utils import ChatTurn, ModelProvider
 
 
-def _create(client: OpenAI, **kwargs):
-    for attempt in range(3):
+
+class LLM:
+    def __init__(self, model: str, provider: ModelProvider, tools: dict[str, Tool] | None = None):
+        self.tools: dict[str, Tool] = tools or {}
+        self.model = model
+        self.provider: ModelProvider = provider
+    
+    @property
+    def model_name(self) -> str:
+        return f"{self.provider.value}/{self.model}"
+    
+    @property
+    def tool_schemas(self) -> list[dict]:
+        return [tool.to_openai() for tool in self.tools.values()]
+
+    def call_tool(self, name: str, arguments: str | None) -> Any:
+        tool = self.tools.get(name)
+        if tool is None:
+            available = ", ".join(self.tools) or "none"
+            return f"Error: unknown tool '{name}'. Available tools: {available}."
+
         try:
-            return client.chat.completions.create(**kwargs)
-        except (APIConnectionError, InternalServerError):
-            if attempt == 2:
-                raise
-            time.sleep(5 * (attempt + 1))
+            tool_args = json.loads(arguments or "{}")
+        except json.JSONDecodeError as exc:
+            return f"Error: arguments for tool '{name}' are not valid JSON: {exc}"
+
+        return tool(**tool_args)
+
+    def chat(self, messages: list[dict]) -> ChatTurn:
+        res = completion(model=self.model_name, messages=messages, tools=self.tool_schemas or None)
+        msg = res.choices[0].message
+        cost = getattr(res, "_hidden_params", None) or {}
+        cost = cost.get("response_cost") or 0.0
+
+        assistant = {"role": "assistant", "content": msg.content}
+        tool_calls = getattr(msg, "tool_calls", None)
+
+        if tool_calls:
+            assistant["tool_calls"] = [
+                {
+                    "id": tc.id,
+                    "type": "function",
+                    "function": {
+                        "name": tc.function.name,
+                        "arguments": tc.function.arguments,
+                    },
+                }
+                for tc in tool_calls
+            ]
+
+            tool_results = []
+
+            for tool_call in tool_calls:
+                tool_name = tool_call.function.name
+                tool_result = self.call_tool(tool_name, tool_call.function.arguments)
+
+                if not isinstance(tool_result, str):
+                    tool_result = json.dumps(tool_result)
+
+                tool_results.append({
+                        "tool_call_id": tool_call.id,
+                        "role": "tool",
+                        "name": tool_name,
+                        "content": tool_result,
+                })
+
+            return ChatTurn(messages=[assistant, *tool_results], done=False, content=None, cost=cost)
+
+        return ChatTurn(messages=[assistant], done=True, content=msg.content, cost=cost)
 
 
-def complete(system: str, user: str, model: str, temperature: float = 0.7) -> str:
-    client, name = _resolve(model)
-    response = _create(
-        client,
-        model=name,
-        temperature=temperature,
-        messages=[
-            {"role": "system", "content": system},
-            {"role": "user", "content": user},
-        ],
-    )
-    return response.choices[0].message.content
+@dataclass
+class Agent:
+    name: str
+    system_prompt: str
+    llm: LLM
+    tools: list[Tool] = field(default_factory=list)
+    messages: list[dict] = field(default_factory=list)
+    total_cost: float = 0.0
 
 
-def chat(messages: list[dict], model: str, temperature: float = 0.7) -> str:
-    client, name = _resolve(model)
-    response = _create(client, model=name, temperature=temperature, messages=messages)
-    return response.choices[0].message.content
+    def __post_init__(self):
+        if not self.messages:
+            self.messages = [{"role": "system", "content": self.system_prompt}]
 
+        if self.tools:
+            self.llm.tools = {t.name: t for t in self.tools}
 
-def chat_with_tools(messages: list[dict], tools: list[dict], model: str, temperature: float = 0.7, tool_choice: str = "auto"):
-    client, name = _resolve(model)
-    response = _create(
-        client,
-        model=name,
-        temperature=temperature,
-        messages=messages,
-        tools=tools,
-        tool_choice=tool_choice,
-    )
-    return response.choices[0].message
-
-
-def _parse_json(text: str) -> dict:
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        return json.loads(text[text.find("{"): text.rfind("}") + 1])
-
-
-def complete_json(system: str, user: str, model: str, temperature: float = 0.7) -> dict:
-    client, name = _resolve(model)
-    for attempt in range(2):
-        response = _create(
-            client,
-            model=name,
-            temperature=temperature,
-            response_format={"type": "json_object"},
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-        )
+    @contextmanager
+    def transaction(self) -> Generator[None, None, None]:
+        """Transactional context manager: automatically rolls back message history 
+        if an unhandled exception or rejected attempt occurs during a turn."""
+        mark = len(self.messages)
         try:
-            return _parse_json(response.choices[0].message.content)
-        except json.JSONDecodeError:
-            if attempt:
-                raise
+            yield
+        except Exception:
+            del self.messages[mark:]
+            raise
+
+    def step(self, content: str, max_tool_steps: int = 10):
+        self.messages.append({"role": "user", "content": content})
+        for _ in range(max_tool_steps):
+            res = self.llm.chat(self.messages)
+            self.messages.extend(res.messages)
+            self.total_cost += res.cost
+            if res.done:
+                return res.content
+        return None
+    
+
+    @property
+    def traces(self):
+        return self.messages
+    
+
+
+
