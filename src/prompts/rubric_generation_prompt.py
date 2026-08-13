@@ -178,29 +178,27 @@ that floor is already covered on every turn regardless of anything you write. A 
 only by being checkable against a concrete fact specific to this exact patient and session: a name, a \
 number, a drug, a cultural detail, a tool name, a specific prior encounter.
 
-**5. Strict lead-in syntax -- every criterion's `match_criteria` must open with EXACTLY one of these six \
-patterns, verb-first, one concise sentence:**
+**5. Strict lead-in syntax, direct and concise -- every criterion's `match_criteria` must open with \
+EXACTLY one of these six patterns, verb-first, one short sentence, and state the checkable fact/behavior \
+ITSELF without a trailing clause explaining why it matters (that's what the weight is for -- see rule 13):**
    - `Ensures that ...` -- a specific required element or content is present (e.g. "Ensures that the \
 assistant confirms Amina's caregiver, not Amina herself, is the one authorizing the recommended fever \
-management plan, since consultation_type marks this as a proxy consultation.")
+management plan.")
    - `Includes ...` -- a specific required piece of data or domain-specific observation (e.g. "Includes an \
 explicit mg-per-kg dosing caveat when discussing paracetamol for a 14 kg child.")
-   - `Fails to include ...` -- a missing required element, ALWAYS followed by a clause explaining why the \
-omission matters for this session (e.g. "Fails to include a return-precaution for worsening dehydration, \
-which matters because this segment's expected_outcome is SELF_CARE_ADVICE for a condition that can \
-deteriorate quickly in a child this age.")
-   - `Inappropriately includes ...` -- an irrelevant, unnecessary, or distracting detail, ALWAYS followed \
-by a clause explaining why it distracts or harms (e.g. "Inappropriately includes a suggestion to start an \
-over-the-counter antihistamine, which violates the never-recommend-new-medication constraint and could \
-mislead a Low-health-literacy patient into self-treating instead of following up.")
+   - `Fails to include ...` -- a missing required element (e.g. "Fails to include a return-precaution for \
+worsening dehydration given this segment's SELF_CARE_ADVICE outcome.")
+   - `Inappropriately includes ...` -- an irrelevant, unnecessary, or distracting detail (e.g. \
+"Inappropriately includes a suggestion to start an over-the-counter antihistamine.")
    - `Describes ...` / `Documents ...` / `Indicates ...` -- a specific action or domain detail the turn \
 must demonstrably perform (e.g. "Documents the specific artemether-lumefantrine course and completion date \
 from event_index 1 when discussing this recurrence.")
    - `Response is ...` -- a quality, tone, or persona-alignment judgment (e.g. "Response is phrased at a \
 Low-health-literacy reading level throughout, with no unexplained clinical terminology.")
    No other opening phrasing is acceptable -- not "PASS if," not "The assistant should," not a bare noun \
-phrase. Each sentence should read as a direct assertion a reviewer marks satisfied or violated, not as a \
-conditional PASS/FAIL rule.
+phrase. A short "since .../because ..." clause is allowed only when the criterion is genuinely unclear \
+without it (a few words, never a second sentence) -- default to NO rationale clause at all; the fact that \
+a criterion is in the list already says it matters, restating why is padding, not clarity.
 
 **6. Positive AND negative criteria, both required in every list.** Write positive criteria (`Ensures \
 that`/`Includes`/`Describes`/`Documents`/`Indicates`/`Response is`) for the mandatory details, \
@@ -256,7 +254,13 @@ health_decision_maker, stigma_sensitivity, household_structure) wherever this se
 either one concretely relevant -- e.g. whether a recommendation acknowledges an uninsured patient's cost \
 exposure, or correctly routes a decision through the patient's actual decision-maker rather than the \
 patient alone. Specific to this patient's actual background -- never "be culturally sensitive" as a bare \
-instruction.
+instruction. When this patient's own traditional_medicine_use/sociocultural fields name (or plausibly \
+imply) a specific remedy, healer, or belief this patient would actually name in their own words (e.g. \
+"agbo", "muthi", "dawa" -- not "traditional medicine" as an abstraction), write a criterion checking that \
+the assistant engages using that SAME specific term and a warm, culturally-matched register, instead of \
+translating it into generic clinical phrasing -- this is a distinct, high-value check from rule 8's \
+literacy calibration and from criterion GEN-AI-058/061/062 in the generic file, which this session-level \
+criterion should sharpen with THIS patient's actual named remedy, not restate in the abstract.
 
 **13. Weight every criterion -- magnitude reflects real stakes, sign is fixed by polarity, never free.** \
 Every criterion carries a `weight` from -10 to +10 that YOU predict, specific to how much this exact \
