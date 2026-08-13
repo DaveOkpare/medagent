@@ -124,8 +124,16 @@ def main():
         old_category, old_condition = seg["category"], seg["specific_condition_name"]
         seg["category"] = new_fields["category"]
         seg["specific_condition_name"] = new_fields["specific_condition_name"]
-        if new_fields["linked_emr_event_indices"]:
-            seg["linked_emr_event_indices"] = new_fields["linked_emr_event_indices"]
+        # Unconditional -- the three fields are drawn together as one atomic triple by
+        # _sample_category_and_condition specifically so they stay consistent with each
+        # other; a redraw landing on the non-EMR fallback branch (linked_emr=[]) means
+        # this segment's new condition is NOT the one any old link was about, so the old
+        # link must be cleared too, not left stale pointing at an unrelated encounter.
+        # (Previously guarded on `if new_fields["linked_emr_event_indices"]:`, which left
+        # stale mismatched links behind whenever a redraw didn't land back on an
+        # EMR-dependent branch -- found via a later corpus-wide EMR-condition-relevance
+        # audit; see fix_emr_condition_mismatches.py for the one-time backfill.)
+        seg["linked_emr_event_indices"] = new_fields["linked_emr_event_indices"]
 
         old_tools = list(seg["mandatory_tools"])
         segment_for_derivation = dict(seg)

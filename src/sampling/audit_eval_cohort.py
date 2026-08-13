@@ -1,0 +1,114 @@
+"""
+Full verification/audit pass over the eval-only cohort (data/patientbiodata_eval.json,
+data/emr_eval.json, data/session_seeds_eval.json), built by build_eval_patients.py /
+build_eval_emr.py / build_eval_sessions.py. Reuses the exact same structural-integrity
+checker (sampling/audit_session_seeds.py's audit_and_fix -- category/demographic
+plausibility, complexity-tier correctness, linked_past_session_ids and
+linked_emr_event_indices referential integrity, mandatory_tools/tool_list consistency)
+already proven correct on the 8,128-session main corpus, plus eval-cohort-specific
+checks the main corpus doesn't need: zero patient/MRN/name overlap with data/patients.json,
+full Pydantic re-validation of all three files, and a report on the difficulty split
+and outlier/important-case coverage the user explicitly asked for.
+
+Usage:
+    python src/sampling/audit_eval_cohort.py [--dry-run]
+"""
+
+import argparse
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Any, Dict
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
+
+from data.eval_clinical_templates import CONDITION_LIBRARY
+from data.patients_store import load_patients as load_main_patients
+from schema.EMR import EMRTimelineEvent
+from schema.patients import PatientBiodata
+from sampling.audit_session_seeds import audit_and_fix
+
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+PATIENTS_PATH = DATA_DIR / "patientbiodata_eval.json"
+EMR_PATH = DATA_DIR / "emr_eval.json"
+SESSIONS_PATH = DATA_DIR / "session_seeds_eval.json"
+
+
+def main(dry_run: bool = False) -> None:
+    patients = json.loads(PATIENTS_PATH.read_text(encoding="utf-8"))
+    emr = json.loads(EMR_PATH.read_text(encoding="utf-8"))
+    session_seeds = json.loads(SESSIONS_PATH.read_text(encoding="utf-8"))
+    patients_by_mrn = {p["mrn_no"]: p for p in patients}
+
+    print("=== 1. Schema validation ===")
+    for p in patients:
+        PatientBiodata.model_validate(p)
+    for mrn, events in emr.items():
+        for e in events:
+            EMRTimelineEvent.model_validate(e)
+    print(f"  {len(patients)} patients, {sum(len(v) for v in emr.values())} EMR events: all valid.")
+
+    print("\n=== 2. Zero train/eval leakage ===")
+    main_patients = load_main_patients()
+    main_names = {p["name"].strip() for p in main_patients}
+    main_mrns = {p["mrn_no"] for p in main_patients}
+    eval_names = {p["name"].strip() for p in patients}
+    eval_mrns = {p["mrn_no"] for p in patients}
+    name_overlap = eval_names & main_names
+    mrn_overlap = eval_mrns & main_mrns
+    print(f"  name collisions with main corpus: {len(name_overlap)}")
+    print(f"  mrn collisions with main corpus: {len(mrn_overlap)}")
+    assert not name_overlap and not mrn_overlap, "LEAKAGE DETECTED between eval and train cohorts"
+
+    print("\n=== 3. Structural/demographic audit (sampling/audit_session_seeds.py logic) ===")
+    report = audit_and_fix(session_seeds, patients_by_mrn, emr)
+    for k, v in report["counts"].items():
+        print(f"  {k}: {v}")
+    print(f"  unresolved issues: {len(report['unresolved'])}")
+    for u in report["unresolved"][:20]:
+        print(f"    {u}")
+
+    print("\n=== 4. Patient/EMR coherence (linked_condition <-> emr_eval.json diagnosis) ===")
+    mismatches = 0
+    for p in patients:
+        events_by_idx = {e["metadata"]["event_index"]: e for e in emr.get(p["mrn_no"], [])}
+        for item in p["expected_event_timeline"]:
+            e = events_by_idx.get(item["event_index"])
+            if e is None or e["metadata"]["linked_condition"] != item["linked_condition"] or e["metadata"]["severity"] != item["severity"]:
+                mismatches += 1
+    print(f"  mismatches between patient.expected_event_timeline and emr_eval.json: {mismatches}")
+
+    print("\n=== 5. Cohort composition ===")
+    n_sessions = sum(len(r["sessions"]) for r in session_seeds.values())
+    n_encounters = sum(len(v) for v in emr.values())
+    diff_dist = Counter(s["difficulty"] for r in session_seeds.values() for s in r["sessions"])
+    n_outlier_patients = sum(
+        1 for p in patients if any(
+            (item["linked_condition"] and CONDITION_LIBRARY.get(item["linked_condition"], {}).get("outlier"))
+            for item in p["expected_event_timeline"]
+        )
+    )
+    print(f"  patients: {len(patients)} (target 50-100)")
+    print(f"  EMR encounters: {n_encounters} (target 250-500)")
+    print(f"  chat sessions: {n_sessions} (target 250-500)")
+    print(f"  difficulty split: {dict(diff_dist)} "
+          f"({', '.join(f'{k}={100*v/n_sessions:.1f}%' for k, v in diff_dist.items())}) (target 10/30/60)")
+    print(f"  patients with >=1 outlier/emergency condition: {n_outlier_patients} ({100*n_outlier_patients/len(patients):.1f}%)")
+
+    if dry_run:
+        print("\n--dry-run: not writing fixes back to disk.")
+        return
+
+    if report["counts"]:
+        SESSIONS_PATH.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"\nWrote fixes back to {SESSIONS_PATH}")
+    else:
+        print("\nNo fixes needed -- session_seeds_eval.json unchanged.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    main(dry_run=args.dry_run)

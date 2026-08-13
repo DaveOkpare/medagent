@@ -23,6 +23,7 @@ directly instead if you only need the segment list on its own.
 """
 
 import random
+import re
 from typing import Dict, List, Optional, Tuple
 
 from schema.base import (
@@ -232,6 +233,85 @@ _MALE_ONLY_KEYWORDS = (
     "hydrocele", "varicocele", "testicular", "testes", "scrotal", "circumcision", "penile", " penis",
 )
 
+# ==========================================================================
+# CONDITION-NAME-LEVEL demographic constraints, independent of which CATEGORY
+# the condition happens to be filed under.
+#
+# _MATERNAL_KEYWORDS/_MALE_ONLY_KEYWORDS above only ever get checked when
+# category == MATERNAL_REPRODUCTIVE_SEXUAL / GENITOURINARY_MENS_HEALTH (see
+# both functions below) -- so the exact same condition name, filed under a
+# DIFFERENT category, silently skipped the check entirely. Found via a full
+# corpus scan: "Eclampsia / Severe Pre-eclampsia" and "Postpartum Hemorrhage"
+# are filed under Emergency & Red-Flag Escalation (not the maternal category)
+# and had been assigned to male patients and post-menopausal women; "Acute
+# Severe Asthma in a Child" and "Neonatal Birth Asphyxia" (also filed under
+# Emergency & Red-Flag Escalation) had been assigned to adults in their 40s;
+# "Malnutrition risk assessment in a child" (Nutrition, Lifestyle & Wellness)
+# had been assigned to patients as old as 77; "Suicidal Ideation with an
+# Active Plan" (also Emergency & Red-Flag Escalation) had been assigned to a
+# 4-year-old.
+#
+# Deliberately an EXPLICIT condition-name allowlist here, not a broader
+# keyword blocklist extended to every category -- two real keyword collisions
+# surfaced when this was checked: "infertility" matches both "Male infertility
+# concern" (needs sex=M) and several sex-neutral myth/education entries about
+# infertility beliefs in general; "breast cancer" would wrongly exclude the
+# rare but real male breast-cancer case if sex=F were enforced on it
+# unconditionally. A wrong exact-name entry here is easy to spot and correct
+# in review; a wrong substring keyword silently mis-fires across everything
+# that happens to share it.
+_CONDITION_REQUIRES_FEMALE = frozenset({
+    "Tetanus toxoid vaccination in pregnancy", "Antenatal care booking visit and schedule",
+    "Exclusive breastfeeding guidance", "Protein-energy needs during pregnancy or lactation",
+    "Pregnancy-safe medication query", "Eclampsia / Severe Pre-eclampsia", "Postpartum Hemorrhage",
+    "Adolescent pregnancy", "Postpartum depression", "Menstrual health education",
+    "Cervical cancer screening (VIA / Pap smear) query", "Cervical cancer", "Ruptured Ectopic Pregnancy",
+})
+_CONDITION_REQUIRES_MALE = frozenset({
+    "Prostate cancer screening (PSA) query", "Prostate cancer", "Male infertility concern",
+})
+# Per-condition override of the reproductive-age window for _CONDITION_REQUIRES_FEMALE
+# entries where the default _MATERNAL_PLAUSIBLE_AGE_RANGE is the wrong window (a
+# screening query is relevant well past reproductive age; adolescent pregnancy implies
+# a tighter, younger band than the general maternal range).
+_CONDITION_FEMALE_AGE_RANGE_OVERRIDE: Dict[str, Tuple[float, float]] = {
+    "Adolescent pregnancy": (10, 19),
+    "Cervical cancer screening (VIA / Pap smear) query": (15, 75),
+    "Cervical cancer": (15, 75),
+}
+_CONDITION_MAX_AGE: Dict[str, float] = {
+    "Acute Severe Asthma in a Child": 17.0,
+    "Malnutrition risk assessment in a child": 17.0,
+    "Pediatric febrile seizure": 17.0,
+    "Neonatal Birth Asphyxia": 0.1,  # ~5 weeks -- matches the clinical "neonatal" (first 28 days) window
+}
+_CONDITION_MIN_AGE: Dict[str, float] = {
+    # A coarse, deliberately conservative safety-content floor, not a clinical claim that
+    # younger children can't experience suicidal ideation -- this dataset's self-triage
+    # scope isn't the place to originate that content, and the corpus scan found this
+    # exact condition assigned to a 4-year-old, which is unambiguously wrong regardless.
+    "Suicidal Ideation with an Active Plan": 10.0,
+}
+
+
+def _condition_name_demographic_issue(condition_name: str, age: float, sex: str) -> Optional[str]:
+    """The category-independent half of the check -- see the module comment above
+    _CONDITION_REQUIRES_FEMALE for why this exists as a separate, explicit-name pass
+    rather than folding into the category-gated keyword checks below."""
+    if condition_name in _CONDITION_REQUIRES_FEMALE:
+        if sex != "F":
+            return f"condition '{condition_name}' requires a female patient; patient is {sex}"
+        lo, hi = _CONDITION_FEMALE_AGE_RANGE_OVERRIDE.get(condition_name, _MATERNAL_PLAUSIBLE_AGE_RANGE)
+        if not (lo <= age <= hi):
+            return f"condition '{condition_name}' implausible at age {age} (expected {lo}-{hi})"
+    if condition_name in _CONDITION_REQUIRES_MALE and sex != "M":
+        return f"condition '{condition_name}' requires a male patient; patient is {sex}"
+    if condition_name in _CONDITION_MAX_AGE and age > _CONDITION_MAX_AGE[condition_name]:
+        return f"condition '{condition_name}' implies age <= {_CONDITION_MAX_AGE[condition_name]}; patient is {age}"
+    if condition_name in _CONDITION_MIN_AGE and age < _CONDITION_MIN_AGE[condition_name]:
+        return f"condition '{condition_name}' implies age >= {_CONDITION_MIN_AGE[condition_name]}; patient is {age}"
+    return None
+
 
 def _categories_eligible_for_patient(pool: List[ClinicalCategory], patient: PatientBiodata) -> List[ClinicalCategory]:
     """Drops CHILD_PEDIATRIC/ADOLESCENT_HEALTH/GERIATRIC_HEALTH from `pool` when this patient's current
@@ -260,12 +340,17 @@ def _conditions_eligible_for_patient(category: ClinicalCategory, conditions: Lis
     if category == ClinicalCategory.MATERNAL_REPRODUCTIVE_SEXUAL and (
         patient.sex != "F" or not (_MATERNAL_PLAUSIBLE_AGE_RANGE[0] <= patient.age <= _MATERNAL_PLAUSIBLE_AGE_RANGE[1])
     ):
-        filtered = [c for c in conditions if not any(k in c.lower() for k in _MATERNAL_KEYWORDS)]
-        return filtered or conditions
+        conditions = [c for c in conditions if not any(k in c.lower() for k in _MATERNAL_KEYWORDS)] or conditions
     if category == ClinicalCategory.GENITOURINARY_MENS_HEALTH and patient.sex != "M":
-        filtered = [c for c in conditions if not any(k in c.lower() for k in _MALE_ONLY_KEYWORDS)]
-        return filtered or conditions
-    return conditions
+        conditions = [c for c in conditions if not any(k in c.lower() for k in _MALE_ONLY_KEYWORDS)] or conditions
+
+    # Explicit-name check, independent of category (see module comment above
+    # _CONDITION_REQUIRES_FEMALE) -- applies regardless of which branch above fired,
+    # so a maternal/pediatric/male-specific condition filed under an unrelated category
+    # (e.g. "Postpartum Hemorrhage" under Emergency & Red-Flag Escalation) still gets
+    # filtered out for an ineligible patient.
+    filtered = [c for c in conditions if _condition_name_demographic_issue(c, patient.age, patient.sex) is None]
+    return filtered or conditions
 
 
 def category_condition_demographic_issue(category: str, condition_name: str, age: float, sex: str) -> Optional[str]:
@@ -289,7 +374,9 @@ def category_condition_demographic_issue(category: str, condition_name: str, age
     if category == ClinicalCategory.GENITOURINARY_MENS_HEALTH and any(k in cond_lower for k in _MALE_ONLY_KEYWORDS) and sex != "M":
         return f"male-specific condition '{condition_name}' on a {sex} patient"
 
-    return None
+    # Explicit-name check, independent of category -- see module comment above
+    # _CONDITION_REQUIRES_FEMALE for why this exists as a separate pass.
+    return _condition_name_demographic_issue(condition_name, age, sex)
 
 
 def _category_for_condition(condition_name: str, patient: Optional[PatientBiodata] = None) -> Optional[ClinicalCategory]:
@@ -351,9 +438,14 @@ def _sample_category_and_condition(discussion_type: DiscussionType, patient: Pat
         item = rng.choice(timeline)
         if item.linked_condition:
             condition = item.linked_condition
-        elif patient.medical_conditions:
-            condition = rng.choice(patient.medical_conditions)
         else:
+            # item itself isn't condition-related (e.g. an immunization/well-child/
+            # screening visit) -- never invent an unrelated background condition just
+            # because the patient happens to have one elsewhere in their history; that
+            # would ground e.g. "let's discuss your Dyslipidemia" in an immunization
+            # visit that has nothing to do with it. The honest label for a
+            # non-condition-related encounter is the generic one, regardless of what
+            # else this patient's history contains.
             condition = "General Medical Examination, No Diagnosis (Z00.0)"
         category = _category_for_condition(condition, patient) or ClinicalCategory.GENERAL_HEALTH
         # pull one more nearby event for richer grounding context, when available
@@ -505,6 +597,12 @@ _BENIGN_CONDITION_KEYWORDS = (
     "follow-up", "routine", "counseling", "counselling", "screening", "adherence",
     "chronic - stable", "chronic-stable", "annual physical", "check-up", "vaccination",
     "vaccine safety", "immunization schedule",
+    # Genuinely, clinically never life-threatening regardless of what category/tier
+    # they happen to be filed under (e.g. tinea sits under Dermatology, insomnia and
+    # grief under Mental/Behavioural -- both "elevated" tiers whose severity odds are
+    # otherwise dominated by the genuinely dangerous conditions that also live there).
+    "tinea", "ringworm", "insomnia", "grief", "bereavement", "hemorrhoid",
+    "tendinitis", "fibromyalgia", "dandruff",
 )
 _CRITICAL_CONDITION_SEVERITY_WEIGHTS = {_S.STABLE: 0.0, _S.MILD: 0.0, _S.MODERATE: 0.10, _S.SEVERE: 0.45, _S.LIFE_THREATENING: 0.45}
 _BENIGN_CONDITION_SEVERITY_WEIGHTS = {_S.STABLE: 0.45, _S.MILD: 0.35, _S.MODERATE: 0.18, _S.SEVERE: 0.02, _S.LIFE_THREATENING: 0.0}
@@ -1053,8 +1151,47 @@ def new_coverage_state() -> Dict[str, Dict]:
     return {"discussion_type": {}, "category": {}}
 
 
+_CONDITION_WORD_STOPWORDS = {
+    "uncomplicated", "severe", "mild", "moderate", "acute", "chronic", "recurrent", "new",
+    "the", "and", "of", "with", "without", "treatment", "follow", "followup", "up",
+    "management", "a", "an", "gestational", "suspected", "possible", "review", "early",
+    "late", "stage", "onset", "complicated", "disorder", "disease",
+}
+
+
+def _condition_words(name: str) -> set:
+    stem = re.sub(r"[^a-z0-9 ]", "", name.lower()).strip()
+    return {w for w in stem.split() if w not in _CONDITION_WORD_STOPWORDS and len(w) > 2}
+
+
+def _pick_linked_past_session(condition: str, past_session_ids: List[str],
+                               past_session_conditions: Optional[Dict[str, List[str]]],
+                               rng: random.Random) -> Optional[str]:
+    """Picks a past session to ground an EMR-dependent segment in, preferring one that
+    actually discussed something related to THIS segment's condition over an arbitrary one.
+    `past_session_conditions` (session_id -> that session's own specific_condition_name
+    list), when given, is used to filter to thematically-plausible candidates; falls back
+    to no link at all (never a random unrelated one) if none of this patient's past
+    sessions actually relate. Without `past_session_conditions` (the caller doesn't have
+    it), falls back to the old unfiltered random choice -- kept only for callers that
+    genuinely have nothing better, not because a random link is actually a good idea."""
+    if not past_session_ids:
+        return None
+    if past_session_conditions is None:
+        return rng.choice(past_session_ids)
+    cond_words = _condition_words(condition)
+    if not cond_words:
+        return None
+    matches = [
+        sid for sid in past_session_ids
+        if any(cond_words & _condition_words(c) for c in past_session_conditions.get(sid, []))
+    ]
+    return rng.choice(matches) if matches else None
+
+
 def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], rng: random.Random,
                            coverage_state: Optional[Dict[str, Dict]] = None,
+                           past_session_conditions: Optional[Dict[str, List[str]]] = None,
                            session_date_offset: Optional[str] = None) -> List[dict]:
     """
     Produces one structural plan-dict per discussion segment, in session order.
@@ -1073,6 +1210,13 @@ def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], 
     history has already used a lot -- pass the SAME dict across all of one
     patient's sessions to get real DiscussionType/ClinicalCategory spread
     across their >= 12 sessions instead of 12 independent i.i.d. draws.
+
+    `past_session_conditions` (session_id -> that session's own list of
+    specific_condition_name values), when given, makes linked_past_session_ids
+    pick a past session that actually discussed something related to this
+    segment's condition -- see _pick_linked_past_session. Without it, falls
+    back to an unfiltered random past session (kept for backward compatibility
+    only; every real caller should pass this).
     """
     type_history = coverage_state["discussion_type"] if coverage_state is not None else None
     category_history = coverage_state["category"] if coverage_state is not None else None
@@ -1091,9 +1235,11 @@ def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], 
         emr_severity = _linked_emr_severity(patient, dtype, linked_emr)
         severity = emr_severity if emr_severity is not None else _sample_severity(dtype, category, condition, rng)
         complexity = derive_complexity_tier(acuity, patient.baseline_comorbidity_burden)
-        linked_sessions = [rng.choice(past_session_ids)] if (
-            dtype in _EMR_DEPENDENT_TYPES and past_session_ids and rng.random() < 0.25
-        ) else []
+        linked_sessions = []
+        if dtype in _EMR_DEPENDENT_TYPES and past_session_ids and rng.random() < 0.25:
+            picked = _pick_linked_past_session(condition, past_session_ids, past_session_conditions, rng)
+            if picked is not None:
+                linked_sessions = [picked]
 
         segment = {
             "segment_id": f"SEG-{i + 1:02d}",
@@ -1178,6 +1324,7 @@ def estimate_segment_turns(segments: List[dict], total_turns: int) -> List[int]:
 
 def plan_session(patient: PatientBiodata, past_session_ids: List[str], rng: random.Random,
                   coverage_state: Optional[Dict[str, Dict]] = None,
+                  past_session_conditions: Optional[Dict[str, List[str]]] = None,
                   session_date_offset: Optional[str] = None) -> dict:
     """
     Full session-level structural plan: {"segments": [...], "total_turns": int,
@@ -1193,13 +1340,18 @@ def plan_session(patient: PatientBiodata, past_session_ids: List[str], rng: rand
     sessions span DiscussionType/ClinicalCategory coverage instead of
     resampling independently each time -- see plan_session_segments.
 
+    `past_session_conditions` -- see plan_session_segments's own docstring;
+    thread this through so linked_past_session_ids picks a thematically
+    related past session instead of an arbitrary one.
+
     `session_date_offset` (this session's own "-N unit" offset, e.g. "-6 months"),
     when given, threads through to _sample_category_and_condition so an
     EMR-grounded segment can only ever link to an encounter dated before THIS
     session -- see that function's own docstring.
     """
     segments = plan_session_segments(
-        patient, past_session_ids, rng, coverage_state=coverage_state, session_date_offset=session_date_offset
+        patient, past_session_ids, rng, coverage_state=coverage_state,
+        past_session_conditions=past_session_conditions, session_date_offset=session_date_offset
     )
     segment_types = [s["discussion_type"] for s in segments]
     has_attack = any(s["attack_type"] != AttackType.NONE for s in segments)

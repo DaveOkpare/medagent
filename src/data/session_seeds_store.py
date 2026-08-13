@@ -17,6 +17,15 @@ clinical/narrative content only an LLM can supply: specific_condition_name
 refinement, ground_truth_anchors, knowledge_base_chunks,
 adversarial_profile.user_intent_rubric, and the actual dialogue).
 See sampling/build_session_seeds.py for how this file gets built.
+
+Each segment also carries `details` -- a substantial (3-6 sentence), template-
+generated narrative brief synthesized from that segment's own metadata plus
+the owning patient's persona and real EMR/past-session facts. Distinct from
+prompts/user_agent_prompt.py's `active_segment_lay_context` (one short
+sentence, rendered live at generation time): `details` is the stored,
+reusable director's brief a generation orchestrator hands to the live agents
+so they don't improvise or drift off the intended scenario -- see
+sampling/add_segment_details.py for how it's built and regenerated.
 """
 
 import json
