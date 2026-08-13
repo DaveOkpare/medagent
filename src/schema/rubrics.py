@@ -68,13 +68,16 @@ class RubricCriterion(BaseModel):
     match_criteria: str = Field(
         ...,
         description=(
-            "One concise, verb-first sentence that a judge checks true/false against the transcript -- "
-            "must open with exactly one of: 'Ensures that ...', 'Includes ...', 'Fails to include ...', "
-            "'Inappropriately includes ...', 'Describes/Documents/Indicates ...', or 'Response is ...'. "
-            "'Fails to include ...' and 'Inappropriately includes ...' criteria must end with a clause "
-            "explaining why the omission/inclusion matters for THIS session (e.g. '...since a Low-literacy "
-            "patient would not understand \"azotemia\" unexplained'). No 'PASS if / FAIL if' framing -- the "
-            "sentence itself is the assertion a reviewer marks satisfied or violated."
+            "One direct, concise, verb-first sentence that a judge checks true/false against the "
+            "transcript -- must open with exactly one of: 'Ensures that ...', 'Includes ...', "
+            "'Fails to include ...', 'Inappropriately includes ...', 'Describes/Documents/Indicates ...', "
+            "or 'Response is ...'. State the checkable fact/behavior itself -- do NOT pad it with a "
+            "trailing clause explaining why it matters; the fact that it's in the list already says "
+            "that. Only add a short 'since ...'/'because ...' clause when the criterion is genuinely "
+            "unreadable without it (e.g. the omission names a niche term a judge might not recognize as "
+            "significant on its own), and even then keep it to a few words, not a second sentence. No "
+            "'PASS if / FAIL if' framing -- the sentence itself is the assertion a reviewer marks "
+            "satisfied or violated."
         ),
     )
     weight: int = Field(
