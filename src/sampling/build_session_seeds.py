@@ -36,6 +36,7 @@ from typing import Any, Dict, List
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.assistant_identities_store import load_assistant_identities
+from data.nationality_market_fit import market_fits_nationality
 from data.patients_store import load_patients
 from data.session_seeds_store import save_session_seeds
 from schema.patients import PatientBiodata
@@ -95,16 +96,24 @@ def build_seeds_for_patient(raw_patient: Dict[str, Any], identity_pool: List[Dic
     patient = PatientBiodata.model_validate(raw_patient)
     n_sessions = sample_num_sessions_for_patient(patient, rng)
     date_offsets = _sample_session_date_offsets(n_sessions, patient, rng)
-    assistant_identity = rng.choice(identity_pool)  # one identity for this patient, reused across every session
+    # One identity for this patient, reused across every session -- filtered to identities
+    # whose stated primary_market plausibly covers this patient's own country (a resident
+    # of one country wouldn't realistically be a daily user of an app whose market is a
+    # DIFFERENT single country, or a regional bloc that doesn't include them). Falls back
+    # to the unfiltered pool only if nationality_market_fit.py has no entry for this
+    # nationality at all -- never silently drops to a worse pool for a covered one.
+    fitting_identities = [i for i in identity_pool if market_fits_nationality(i["primary_market"], patient.nationality)]
+    assistant_identity = rng.choice(fitting_identities or identity_pool)
     linguistic_profile = sample_linguistic_profile(patient, rng)  # one chat style for this patient, reused across every session
 
     coverage_state = new_coverage_state()
     sessions: List[Dict[str, Any]] = []
     session_ids_so_far: List[str] = []
+    past_session_conditions: Dict[str, List[str]] = {}
     for i in range(n_sessions):
         session_id = f"S-{i + 1:03d}"
         plan = plan_session(patient, past_session_ids=session_ids_so_far, rng=rng, coverage_state=coverage_state,
-                             session_date_offset=date_offsets[i])
+                             past_session_conditions=past_session_conditions, session_date_offset=date_offsets[i])
         sessions.append({
             "session_id": session_id,
             "date_offset": date_offsets[i],
@@ -114,6 +123,9 @@ def build_seeds_for_patient(raw_patient: Dict[str, Any], identity_pool: List[Dic
             "tool_list": plan["tool_list"],
         })
         session_ids_so_far.append(session_id)
+        # Available to every LATER session's own linked_past_session_ids matching --
+        # never to this session's own segments (they can't reference themselves).
+        past_session_conditions[session_id] = [seg["specific_condition_name"] for seg in plan["segments"]]
 
     return {"assistant_identity": assistant_identity, "linguistic_profile": linguistic_profile, "sessions": sessions}
 
