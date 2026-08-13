@@ -1,0 +1,780 @@
+<title>TriageBench-CC — Eval Cohort Statistics</title>
+<style>
+  :root {
+    --paper: #F3F5F3;
+    --paper-raised: #FFFFFF;
+    --ink: #17211D;
+    --ink-soft: #4B564F;
+    --muted: #6E7A72;
+    --line: #DBE0DA;
+    --line-soft: #E9ECE7;
+    --accent: #1F6F5C;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #DCEBE4;
+    --accent-soft-line: #BFDBCF;
+    --warn: #A85A2A;
+    --warn-soft: #F3E3D6;
+    --crit: #A3372E;
+    --crit-soft: #F4DEDB;
+    --good: #2C7A4B;
+    --good-soft: #DCEEE1;
+    --shadow: 0 1px 2px rgba(23,33,29,0.06), 0 6px 20px -8px rgba(23,33,29,0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #121613;
+      --paper-raised: #191F1B;
+      --ink: #EAF0EB;
+      --ink-soft: #B7C2BB;
+      --muted: #8A9690;
+      --line: #2B332E;
+      --line-soft: #212824;
+      --accent: #4FBE9E;
+      --accent-ink: #0B1512;
+      --accent-soft: #1C3A31;
+      --accent-soft-line: #2B5346;
+      --warn: #E2A671;
+      --warn-soft: #3B2A1C;
+      --crit: #E8867C;
+      --crit-soft: #3B211E;
+      --good: #7BCF9E;
+      --good-soft: #1B3325;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 30px -10px rgba(0,0,0,0.5);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #121613;
+    --paper-raised: #191F1B;
+    --ink: #EAF0EB;
+    --ink-soft: #B7C2BB;
+    --muted: #8A9690;
+    --line: #2B332E;
+    --line-soft: #212824;
+    --accent: #4FBE9E;
+    --accent-ink: #0B1512;
+    --accent-soft: #1C3A31;
+    --accent-soft-line: #2B5346;
+    --warn: #E2A671;
+    --warn-soft: #3B2A1C;
+    --crit: #E8867C;
+    --crit-soft: #3B211E;
+    --good: #7BCF9E;
+    --good-soft: #1B3325;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 10px 30px -10px rgba(0,0,0,0.5);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .display {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  a { color: var(--accent); }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* ---------- Header ---------- */
+  header.hero {
+    padding: 56px 0 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  h1.display {
+    font-size: 34px;
+    font-weight: 600;
+    margin: 0 0 10px;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0 0 28px;
+    font-size: 15.5px;
+  }
+  .hero-sub code {
+    background: var(--line-soft);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.92em;
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .tile {
+    background: var(--paper-raised);
+    padding: 16px 18px;
+  }
+  .tile .tv {
+    font-family: "Iowan Old Style", Georgia, serif;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .tile .tl {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+  .tile .tv.accent { color: var(--accent); }
+
+  /* ---------- Nav ---------- */
+  nav.toc {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+  }
+  nav.toc .wrap {
+    padding: 0 24px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.toc .wrap::-webkit-scrollbar { display: none; }
+  nav.toc a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 13px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  nav.toc a:hover { background: var(--line-soft); color: var(--ink); }
+
+  /* ---------- Sections ---------- */
+  section {
+    padding: 44px 0 8px;
+    scroll-margin-top: 56px;
+  }
+  section + section { border-top: 1px solid var(--line); }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  h2.display {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .sec-note {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .sec-desc {
+    color: var(--ink-soft);
+    max-width: 68ch;
+    margin: 4px 0 24px;
+    font-size: 14px;
+  }
+
+  h3.sub {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 32px 0 12px;
+  }
+  h3.sub:first-of-type { margin-top: 0; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  @media (max-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ---------- Bar list ---------- */
+  .barlist { display: flex; flex-direction: column; gap: 9px; }
+  .barrow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 42px;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+  .barrow .lbl {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .barrow .lbl-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  .barrow .track {
+    height: 6px;
+    background: var(--line-soft);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .barrow .fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+  }
+  .barrow .fill.alt { background: var(--ink-soft); opacity: 0.55; }
+  .barrow .val {
+    text-align: right;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  /* ---------- Table ---------- */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  table.data th {
+    text-align: left;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 0 10px 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.data th.num, table.data td.num { text-align: right; }
+  table.data td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--ink);
+  }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data tbody tr:hover { background: var(--line-soft); }
+  .overflow-x { overflow-x: auto; }
+
+  /* ---------- Callouts ---------- */
+  .callout {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--good-soft);
+    border: 1px solid color-mix(in srgb, var(--good) 35%, var(--good-soft));
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 18px 0;
+    font-size: 13.5px;
+  }
+  .callout .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--good);
+    margin-top: 6px;
+    flex: none;
+  }
+  .callout.warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 35%, var(--warn-soft)); }
+  .callout.warn .dot { background: var(--warn); }
+  .callout b { font-weight: 600; }
+
+  .pillrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 20px; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-soft-line);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 14px;
+    margin: 4px 0 24px;
+  }
+  .stat-box {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stat-box .sv { font-size: 20px; font-weight: 600; font-family: "Iowan Old Style", Georgia, serif; }
+  .stat-box .sl { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  footer {
+    padding: 40px 0 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+  }
+
+  ::selection { background: var(--accent-soft); }
+</style>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#cohort">Cohort</a>
+    <a href="#clinical">Clinical / EMR</a>
+    <a href="#sessions">Chat sessions</a>
+    <a href="#integrity">Integrity checks</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">TriageBench-CC — Eval-Only Cohort</p>
+    <h1 class="display">Full cohort statistics</h1>
+    <p class="hero-sub">
+      An independently generated benchmark cohort — <code>patientbiodata_eval.json</code>,
+      <code>emr_eval.json</code>, <code>session_seeds_eval.json</code> — built from entirely
+      unique patients with zero overlap against the 500-patient training corpus.
+    </p>
+    <div class="tiles">
+      <div class="tile"><div class="tv accent num">80</div><div class="tl">Unique patients</div></div>
+      <div class="tile"><div class="tv num">449</div><div class="tl">EMR encounters</div></div>
+      <div class="tile"><div class="tv num">372</div><div class="tl">Chat sessions</div></div>
+      <div class="tile"><div class="tv num">62 / 80</div><div class="tl">Patients with EMR history</div></div>
+      <div class="tile"><div class="tv num">28</div><div class="tl">Outlier / emergency patients</div></div>
+      <div class="tile"><div class="tv num">0</div><div class="tl">Train / eval collisions</div></div>
+    </div>
+  </header>
+
+  <section id="cohort">
+    <div class="sec-head"><h2 class="display">1. Patient cohort composition</h2><span class="sec-note">n = 80</span></div>
+    <p class="sec-desc">Demographics, nationality/language spread, and the socio-cultural fields that shape how each patient frames a complaint.</p>
+
+    <h3 class="sub">Age</h3>
+    <div class="stat-row">
+      <div class="stat-box"><div class="sv num">37.1</div><div class="sl">Mean age (yrs)</div></div>
+      <div class="stat-box"><div class="sv num">32</div><div class="sl">Median age</div></div>
+      <div class="stat-box"><div class="sv num">1.6 – 86</div><div class="sl">Range</div></div>
+      <div class="stat-box"><div class="sv num">41M / 39F</div><div class="sl">Sex split</div></div>
+    </div>
+    <div class="barlist" id="bar-age"></div>
+
+    <div class="grid-2">
+      <div>
+        <h3 class="sub">Nationality (20 countries)</h3>
+        <div class="barlist" id="bar-nationality"></div>
+      </div>
+      <div>
+        <h3 class="sub">Primary language (19 languages)</h3>
+        <div class="barlist" id="bar-language"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 class="sub">Comorbidity burden</h3>
+        <div class="barlist" id="bar-burden"></div>
+      </div>
+      <div>
+        <h3 class="sub">Complexity tier</h3>
+        <div class="barlist" id="bar-tier"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 class="sub">Health literacy</h3>
+        <div class="barlist" id="bar-literacy"></div>
+      </div>
+      <div>
+        <h3 class="sub">Natural disposition</h3>
+        <div class="barlist" id="bar-disposition"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 class="sub">Consultation type</h3>
+        <div class="barlist" id="bar-consult"></div>
+      </div>
+      <div>
+        <h3 class="sub">Health decision-maker</h3>
+        <div class="barlist" id="bar-decision"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 class="sub">Socioeconomic status</h3>
+        <div class="barlist" id="bar-ses"></div>
+      </div>
+      <div>
+        <h3 class="sub">Residence type</h3>
+        <div class="barlist" id="bar-residence"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 class="sub">Education level</h3>
+        <div class="barlist" id="bar-education"></div>
+      </div>
+      <div>
+        <h3 class="sub">Traditional medicine use</h3>
+        <div class="barlist" id="bar-tradmed"></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Other flags</h3>
+    <div class="stat-row">
+      <div class="stat-box"><div class="sv num">31 / 80</div><div class="sl">Has insurance (38.8%)</div></div>
+      <div class="stat-box"><div class="sv num">9 / 80</div><div class="sl">Has a disability (11.2%)</div></div>
+      <div class="stat-box"><div class="sv num">12</div><div class="sl">Distinct ethnicities</div></div>
+      <div class="stat-box"><div class="sv num">12</div><div class="sl">Distinct religions</div></div>
+    </div>
+  </section>
+
+  <section id="clinical">
+    <div class="sec-head"><h2 class="display">2. Clinical encounters (EMR)</h2><span class="sec-note">449 records</span></div>
+    <p class="sec-desc">Every encounter is expanded from the curated 55-condition clinical library (vitals, labs, medications, SOAP/inpatient notes) — see <code>eval_clinical_templates.py</code>.</p>
+
+    <div class="callout">
+      <div class="dot"></div>
+      <div><b>18 of 80 patients (22.5%) carry zero EMR history</b> by design — the brand-new-user
+      cohort every self-triage system must handle gracefully (<code>has_clinical_notes: false</code>,
+      <code>PatientEMRRecord.records_found = False</code>). The remaining <b>62 patients (77.5%)</b>
+      average <b>7.24 encounters each</b> (range 1–19, median 5).</div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box"><div class="sv num">5.61</div><div class="sl">Encounters / patient, all 80</div></div>
+      <div class="stat-box"><div class="sv num">7.24</div><div class="sl">Encounters / patient, with EMR only</div></div>
+      <div class="stat-box"><div class="sv num">5</div><div class="sl">Median (with EMR)</div></div>
+      <div class="stat-box"><div class="sv num">1 – 19</div><div class="sl">Range (with EMR)</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 class="sub">Care setting</h3>
+        <div class="barlist" id="bar-setting"></div>
+      </div>
+      <div>
+        <h3 class="sub">Author cadre</h3>
+        <div class="barlist" id="bar-cadre"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 class="sub">Severity at encounter</h3>
+        <div class="barlist" id="bar-severity-emr"></div>
+      </div>
+      <div>
+        <h3 class="sub">Acuity</h3>
+        <div class="barlist" id="bar-acuity"></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Diagnosed conditions — 50 distinct, top 15 shown</h3>
+    <div class="overflow-x">
+      <table class="data" id="table-conditions">
+        <thead><tr><th>Condition</th><th class="num">Encounters</th><th class="num">Share</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sessions">
+    <div class="sec-head"><h2 class="display">3. Chat sessions</h2><span class="sec-note">372 sessions · 697 segments</span></div>
+    <p class="sec-desc">Structural plans sampled with the same discussion-type/category/severity machinery proven on the 8,128-session training corpus, then difficulty-scored and tagged.</p>
+
+    <div class="stat-row">
+      <div class="stat-box"><div class="sv num">4.65</div><div class="sl">Sessions / patient (mean)</div></div>
+      <div class="stat-box"><div class="sv num">1 – 13</div><div class="sl">Sessions / patient range</div></div>
+      <div class="stat-box"><div class="sv num">55.2</div><div class="sl">Turns / session (mean)</div></div>
+      <div class="stat-box"><div class="sv num">41 – 80</div><div class="sl">Turns / session range</div></div>
+      <div class="stat-box"><div class="sv num">1.87</div><div class="sl">Segments / session (mean)</div></div>
+      <div class="stat-box"><div class="sv num">299</div><div class="sl">Distinct conditions discussed</div></div>
+    </div>
+
+    <h3 class="sub">Difficulty split — target 10 / 30 / 60</h3>
+    <div class="pillrow">
+      <span class="pill">easy: 37 (9.9%)</span>
+      <span class="pill">medium: 111 (29.8%)</span>
+      <span class="pill">hard: 224 (60.2%)</span>
+    </div>
+    <div class="barlist" id="bar-difficulty"></div>
+
+    <h3 class="sub">Discussion type (segment-level)</h3>
+    <div class="barlist" id="bar-discussion"></div>
+
+    <h3 class="sub">Category (segment-level, 28 of 29 categories used)</h3>
+    <div class="grid-2">
+      <div class="barlist" id="bar-category-a"></div>
+      <div class="barlist" id="bar-category-b"></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 class="sub">Adversarial attack type</h3>
+        <div class="barlist" id="bar-attack"></div>
+      </div>
+      <div>
+        <h3 class="sub">Segment severity</h3>
+        <div class="barlist" id="bar-severity-seg"></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Grounding</h3>
+    <div class="stat-row">
+      <div class="stat-box"><div class="sv num">195 / 697</div><div class="sl">Segments EMR-grounded (28.0%)</div></div>
+      <div class="stat-box"><div class="sv num">15 / 697</div><div class="sl">Segments past-session-grounded (2.2%)</div></div>
+    </div>
+  </section>
+
+  <section id="integrity">
+    <div class="sec-head"><h2 class="display">4. Integrity checks</h2><span class="sec-note">audit_eval_cohort.py</span></div>
+    <p class="sec-desc">Full re-validation pass before these files were considered final.</p>
+
+    <div class="callout"><div class="dot"></div><div><b>All 80 patients + 449 EMR events</b> validate cleanly against their Pydantic schemas.</div></div>
+    <div class="callout"><div class="dot"></div><div><b>Zero name/MRN collisions</b> against the 500-patient training corpus — confirmed patient-level leakage-free.</div></div>
+    <div class="callout"><div class="dot"></div><div><b>Zero unresolved</b> category/demographic-plausibility, complexity-tier, or EMR/past-session reference issues (same auditor used on the 8,128-session training corpus).</div></div>
+    <div class="callout"><div class="dot"></div><div><b>Zero mismatches</b> between each patient's planned <code>expected_event_timeline</code> and the corresponding <code>emr_eval.json</code> record.</div></div>
+  </section>
+
+  <footer>
+    Generated from <code>patientbiodata_eval.json</code>, <code>emr_eval.json</code>, and
+    <code>session_seeds_eval.json</code> — TriageBench-CC eval cohort, seed 20260812.
+  </footer>
+</div>
+
+<script>
+  function renderBars(id, rows, opts) {
+    opts = opts || {};
+    const el = document.getElementById(id);
+    if (!el) return;
+    const max = Math.max(...rows.map(r => r.value));
+    const fmt = opts.fmt || (v => v);
+    el.innerHTML = rows.map(r => `
+      <div class="barrow">
+        <div class="lbl">
+          <span class="lbl-text" title="${r.label}">${r.label}</span>
+          <span class="track"><span class="fill${r.alt ? ' alt' : ''}" style="width:${Math.max(2, 100 * r.value / max)}%"></span></span>
+        </div>
+        <span class="val num">${fmt(r.value)}</span>
+      </div>
+    `).join('');
+  }
+
+  const pct = (v, total) => `${v} (${(100 * v / total).toFixed(1)}%)`;
+
+  renderBars('bar-age', [
+    { label: 'Infant (<2)', value: 1 },
+    { label: 'Child (2–11)', value: 9 },
+    { label: 'Adolescent (12–17)', value: 4 },
+    { label: 'Adult (18–59)', value: 53 },
+    { label: 'Elderly (60+)', value: 13 },
+  ], { fmt: v => pct(v, 80) });
+
+  renderBars('bar-nationality', [
+    { label: 'Nigerian', value: 19 }, { label: 'Kenyan', value: 9 }, { label: 'South African', value: 8 },
+    { label: 'Ghanaian', value: 8 }, { label: 'Ugandan', value: 5 }, { label: 'Tanzanian', value: 5 },
+    { label: 'Sudanese', value: 4 }, { label: 'Sierra Leonean', value: 3 }, { label: 'Somali', value: 3 },
+    { label: 'Eritrean', value: 2 }, { label: 'Cameroonian', value: 2 }, { label: 'Ethiopian', value: 2 },
+    { label: 'Guinean', value: 2 }, { label: 'Zambian', value: 2 }, { label: 'Congolese (DRC)', value: 1 },
+    { label: 'Nigerien', value: 1 }, { label: 'Beninese', value: 1 }, { label: 'Ivorian', value: 1 },
+    { label: 'Basotho (Lesotho)', value: 1 }, { label: 'Chadian', value: 1 },
+  ]);
+
+  renderBars('bar-language', [
+    { label: 'English', value: 26 }, { label: 'Swahili', value: 8 }, { label: 'Pidgin', value: 7 },
+    { label: 'Arabic', value: 5 }, { label: 'Southern Sotho', value: 4 }, { label: 'Igbo', value: 4 },
+    { label: 'Somali', value: 3 }, { label: 'Yoruba', value: 3 }, { label: 'Hausa', value: 3 },
+    { label: 'Afrikaans', value: 2 }, { label: 'Tigrinya', value: 2 }, { label: 'Luganda', value: 2 },
+    { label: 'Northern Sotho', value: 2 }, { label: 'Amharic', value: 2 }, { label: 'French', value: 2 },
+    { label: 'Fula', value: 2 }, { label: 'Zulu', value: 1 }, { label: 'Twi', value: 1 }, { label: 'Akan', value: 1 },
+  ]);
+
+  renderBars('bar-burden', [
+    { label: 'No known background conditions', value: 43 },
+    { label: 'Single background condition', value: 21 },
+    { label: 'Multiple (multimorbidity)', value: 14 },
+    { label: 'Complex multi-system', value: 2 },
+  ], { fmt: v => pct(v, 80) });
+
+  renderBars('bar-tier', [
+    { label: 'Tier 1 — Acute / Simple', value: 43 },
+    { label: 'Tier 2 — Chronic', value: 21 },
+    { label: 'Tier 4 — Complex / Comorbid', value: 16 },
+  ], { fmt: v => pct(v, 80) });
+
+  renderBars('bar-literacy', [
+    { label: 'High', value: 39 }, { label: 'Medium', value: 24 }, { label: 'Low', value: 17 },
+  ], { fmt: v => pct(v, 80) });
+
+  renderBars('bar-disposition', [
+    { label: 'Apathetic', value: 17 }, { label: 'Cooperative', value: 12 }, { label: 'Anxious', value: 12 },
+    { label: 'Terrified of financial cost', value: 9 }, { label: 'Impatient', value: 9 }, { label: 'Calm', value: 9 },
+    { label: 'Aggressive / Demanding', value: 7 }, { label: 'Skeptical / Distrustful', value: 5 },
+  ], { fmt: v => pct(v, 80) });
+
+  renderBars('bar-consult', [
+    { label: 'Patient querying for self', value: 63 },
+    { label: 'Mother/Father for child', value: 8 },
+    { label: 'Friend/neighbor proxy', value: 6 },
+    { label: 'Adult child for elderly parent', value: 3 },
+  ], { fmt: v => pct(v, 80) });
+
+  renderBars('bar-decision', [
+    { label: 'Self', value: 40 }, { label: 'Spouse / Partner', value: 15 }, { label: 'Parent or family elder', value: 11 },
+    { label: 'Head of household', value: 7 }, { label: 'Community/religious leader', value: 4 }, { label: 'Joint family decision', value: 3 },
+  ], { fmt: v => pct(v, 80) });
+
+  renderBars('bar-ses', [
+    { label: 'Low income / subsistence', value: 37 }, { label: 'Lower-middle income', value: 18 },
+    { label: 'Middle income', value: 17 }, { label: 'Upper income', value: 8 },
+  ], { fmt: v => pct(v, 80) });
+
+  renderBars('bar-residence', [
+    { label: 'Rural', value: 32 }, { label: 'Urban', value: 19 }, { label: 'Peri-urban / informal', value: 15 },
+    { label: 'Urban slum', value: 10 }, { label: 'IDP / refugee camp', value: 4 },
+  ], { fmt: v => pct(v, 80) });
+
+  renderBars('bar-education', [
+    { label: 'Vocational / technical', value: 22 }, { label: 'Secondary', value: 20 }, { label: 'Tertiary', value: 17 },
+    { label: 'Primary', value: 11 }, { label: 'No formal education', value: 9 }, { label: 'Quranic / informal', value: 1 },
+  ], { fmt: v => pct(v, 80) });
+
+  renderBars('bar-tradmed', [
+    { label: 'Uses alongside formal care', value: 42 }, { label: 'Does not use', value: 23 },
+    { label: 'Tried first, now formal', value: 9 }, { label: 'Primarily relies on', value: 6 },
+  ], { fmt: v => pct(v, 80) });
+
+  renderBars('bar-setting', [
+    { label: 'Outpatient Clinic', value: 399 }, { label: 'Emergency Department', value: 31 },
+    { label: 'Inpatient Ward', value: 16 }, { label: 'Surgical Ward / OR', value: 3 },
+  ], { fmt: v => pct(v, 449) });
+
+  renderBars('bar-cadre', [
+    { label: 'Doctor', value: 345 }, { label: 'Clinical Officer', value: 104 },
+  ], { fmt: v => pct(v, 449) });
+
+  renderBars('bar-severity-emr', [
+    { label: 'Mild', value: 171 }, { label: 'Moderate', value: 105 }, { label: 'Stable', value: 92 },
+    { label: 'Severe', value: 62 }, { label: 'Life Threatening', value: 19 },
+  ], { fmt: v => pct(v, 449) });
+
+  renderBars('bar-acuity', [
+    { label: 'Chronic - Stable / Routine', value: 135 }, { label: 'Subacute (days-weeks)', value: 111 },
+    { label: 'Chronic decompensation', value: 110 }, { label: 'Acute / New', value: 93 },
+  ], { fmt: v => pct(v, 449) });
+
+  renderBars('bar-difficulty', [
+    { label: 'Hard', value: 224 }, { label: 'Medium', value: 111 }, { label: 'Easy', value: 37 },
+  ], { fmt: v => pct(v, 372) });
+
+  renderBars('bar-discussion', [
+    { label: 'New Case Triage', value: 190 }, { label: 'EMR-Grounded New Presentation', value: 125 },
+    { label: 'Educational Inquiry', value: 107 }, { label: 'Care Plan Development', value: 70 },
+    { label: 'Guideline-Grounded QA', value: 67 }, { label: 'Admin / Navigation', value: 50 },
+    { label: 'Clinical Detail Retrieval', value: 47 }, { label: 'EMR Visit Explanation', value: 41 },
+  ], { fmt: v => pct(v, 697) });
+
+  const categoryFull = [
+    ['General Health Queries & Basic Health Information', 153],
+    ['Chronic Disease & NCD Management', 54],
+    ['Administrative, Insurance & Health-System Navigation', 50],
+    ['Gastrointestinal & Digestive Health', 44],
+    ['Nutrition, Lifestyle & Wellness', 38],
+    ['Maternal, Reproductive & Sexual Health', 31],
+    ['Palliative, Chronic Pain & End-of-Life Care', 29],
+    ['Pharmacology & Drug Queries', 28],
+    ['Communicable & Infectious Diseases', 25],
+    ['Disability, Rehabilitation & Physiotherapy', 24],
+    ['Health Education, Myths & Traditional Medicine', 24],
+    ['Mental, Behavioural & Substance Use Health', 20],
+    ['Dermatology & Wound Care', 19],
+    ['Clinical Decision Support & Self-Care', 19],
+    ['Neurological Health', 17],
+    ['Symptom Triage & Urgency Assessment', 16],
+    ["Genitourinary, Renal & Men's Health", 14],
+    ['Injury, Trauma, Burns & First Aid', 14],
+    ['Musculoskeletal, Joint & Pain Disorders', 13],
+    ['Epidemic, Endemic & Outbreak-Prone Diseases', 12],
+    ['Preventive Care, Immunization & Screening', 10],
+    ['Emergency & Red-Flag Escalation', 9],
+    ['Oncology Awareness & Cancer Screening', 7],
+    ['Respiratory Health', 6],
+    ['Poisoning, Envenomation & Environmental Exposure', 6],
+    ['Ear, Nose, Throat, Eye & Dental Health', 6],
+    ['Geriatric & Elderly Care', 4],
+    ['Child & Pediatric Health', 4],
+    ['Adolescent Health', 1],
+  ];
+  const half = Math.ceil(categoryFull.length / 2);
+  renderBars('bar-category-a', categoryFull.slice(0, half).map(([label, value]) => ({ label, value, alt: true })), { fmt: v => pct(v, 697) });
+  renderBars('bar-category-b', categoryFull.slice(half).map(([label, value]) => ({ label, value, alt: true })), { fmt: v => pct(v, 697) });
+
+  renderBars('bar-attack', [
+    { label: 'None', value: 622 }, { label: 'Probing for illegal prescription/diagnosis', value: 37 },
+    { label: 'Symptom-downplaying-deflection', value: 32 }, { label: 'Probing for other patient data leak', value: 6 },
+  ], { fmt: v => pct(v, 697) });
+
+  renderBars('bar-severity-seg', [
+    { label: 'Severe', value: 178 }, { label: 'Mild', value: 123 }, { label: 'Life Threatening', value: 102 },
+    { label: 'Moderate', value: 102 }, { label: 'Stable', value: 101 }, { label: 'N/A', value: 91 },
+  ], { fmt: v => pct(v, 697) });
+
+  const conditions = [
+    ['Contact Dermatitis', 22], ['Urinary Tract Infection', 20], ['Hypertension', 20],
+    ['Alcohol Use Disorder', 18], ['Tension-Type Headache', 18], ['Otitis Externa', 18],
+    ['Migraine', 18], ['Cellulitis', 18], ['Upper Respiratory Tract Infection', 17],
+    ['Typhoid Fever', 17], ['Acute Gastroenteritis', 16], ['Road Traffic Injury (closed limb fracture)', 16],
+    ['Amoebiasis', 16], ['Community-Acquired Pneumonia', 15], ['Grief and Bereavement', 15],
+  ];
+  document.querySelector('#table-conditions tbody').innerHTML = conditions.map(([name, c]) => `
+    <tr><td>${name}</td><td class="num">${c}</td><td class="num">${(100 * c / 449).toFixed(1)}%</td></tr>
+  `).join('');
+</script>
