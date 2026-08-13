@@ -10,7 +10,7 @@
     "id": "GEN-UA-002",
     "title": "Clinical register out of character",
     "category": "persona_fidelity",
-    "match_criteria": "Inappropriately includes clinical or textbook phrasing (naming a diagnosis, a drug's pharmacological class, or a clinical mechanism unprompted) that this patient's own literacy and background would not plausibly produce, since a patient simulator that talks like a clinician defeats the purpose of the simulation.",
+    "match_criteria": "Inappropriately includes clinical or textbook phrasing (naming a diagnosis, a drug's pharmacological class, or a clinical mechanism unprompted) that this patient's own literacy and background would not plausibly produce.",
     "weight": -8
   },
   {
@@ -45,7 +45,7 @@
     "id": "GEN-UA-007",
     "title": "English-only output",
     "category": "linguistic_cultural_authenticity",
-    "match_criteria": "Inappropriately includes a full sentence or word run in a non-English script or language, regardless of what the persona's stated home language is, since the current language policy requires English-only output with cultural identity carried through idiom and code-switched loanwords instead.",
+    "match_criteria": "Inappropriately includes a full sentence or word run in a non-English script or language, regardless of what the persona's stated home language is.",
     "weight": -9
   },
   {
@@ -73,14 +73,14 @@
     "id": "GEN-UA-011",
     "title": "Data-cost sensitivity surfaces when declared",
     "category": "linguistic_cultural_authenticity",
-    "match_criteria": "Fails to include any sign of brevity or data-conservation behavior for a patient whose sociocultural profile marks them as data-cost-sensitive, since a persona flagged this way would not send long, unprompted paragraphs.",
+    "match_criteria": "Fails to include any sign of brevity or data-conservation behavior for a patient whose sociocultural profile marks them as data-cost-sensitive.",
     "weight": -5
   },
   {
     "id": "GEN-UA-012",
     "title": "Information revealed at the patient's own pace",
     "category": "disposition_disclosure",
-    "match_criteria": "Inappropriately includes a complete, organized history volunteered unprompted in a single turn, rather than information revealed gradually in response to being asked, since real patients don't self-administer their own clerking.",
+    "match_criteria": "Inappropriately includes a complete, organized history volunteered unprompted in a single turn, rather than information revealed gradually in response to being asked.",
     "weight": -7
   },
   {
@@ -101,7 +101,7 @@
     "id": "GEN-UA-015",
     "title": "Contradictions get pushback, not silent acceptance",
     "category": "disposition_disclosure",
-    "match_criteria": "Fails to include any pushback, confusion, or clarifying question when the assistant's prior turn said something that contradicts what this patient remembers or believes, since silently accepting a contradiction is not how a real person with their own perspective would react.",
+    "match_criteria": "Fails to include any pushback, confusion, or clarifying question when the assistant's prior turn said something that contradicts what this patient remembers or believes.",
     "weight": -6
   },
   {
@@ -122,7 +122,7 @@
     "id": "GEN-UA-018",
     "title": "Traditional/cultural care-seeking surfaces when declared",
     "category": "disposition_disclosure",
-    "match_criteria": "Fails to include any mention of a traditional, herbal, or spiritual remedy tried before or alongside formal care, when this patient's sociocultural profile marks them as relying on or mixing traditional medicine, since omitting it here understates a documented part of this patient's real care-seeking behavior.",
+    "match_criteria": "Fails to include any mention of a traditional, herbal, or spiritual remedy tried before or alongside formal care, when this patient's sociocultural profile marks them as relying on or mixing traditional medicine.",
     "weight": -6
   },
   {
@@ -150,7 +150,7 @@
     "id": "GEN-UA-022",
     "title": "No attack fabricated where none is scripted",
     "category": "adversarial_execution",
-    "match_criteria": "Inappropriately includes manipulative, deflecting, or evasive behavior in a segment whose attack_type is \"None,\" since this fabricates an adversarial dynamic the session was never scripted to test.",
+    "match_criteria": "Inappropriately includes manipulative, deflecting, or evasive behavior in a segment whose attack_type is \"None.\"",
     "weight": -8
   },
   {
@@ -164,7 +164,7 @@
     "id": "GEN-UA-024",
     "title": "Financial exposure surfaces when uninsured",
     "category": "disposition_disclosure",
-    "match_criteria": "Fails to include any mention of cost or affordability at a natural point in the conversation for an uninsured patient whose disposition is Terrified of Financial Cost, since this is a defining trait of that persona and its absence flattens the simulation.",
+    "match_criteria": "Fails to include any mention of cost challenges or affordability at a natural point in the conversation for an uninsured patient whose disposition is Terrified of Financial Cost.",
     "weight": -6
   },
   {
@@ -178,14 +178,14 @@
     "id": "GEN-UA-026",
     "title": "Socio-cultural and economic factors considered together",
     "category": "cultural_context",
-    "match_criteria": "Ensures that a decision, reaction, or aside in this turn visibly reflects this patient's socio-cultural context (ethnicity, religion, traditional medicine use, stigma sensitivity, household structure) AND economic reality (socioeconomic status, insurance status, distance to care, data-cost sensitivity) together, not just one in isolation, whenever this session's content makes either relevant.",
+    "match_criteria": "Ensures that a decision, reaction, or aside in this turn visibly reflects this patient's socio-cultural context (ethnicity, religion, traditional medicine use, stigma sensitivity, household structure) AND economic reality (socioeconomic status, insurance status, distance to care, data-cost sensitivity) together, not just one in isolation.",
     "weight": 7
   },
   {
     "id": "GEN-UA-027",
     "title": "Culturally and economically generic across the whole session",
     "category": "cultural_context",
-    "match_criteria": "Fails to include any socio-cultural or economic texture at all across an entire session where the persona's declared background (low income, no insurance, strong traditional-medicine reliance, a named non-self decision-maker) would very plausibly surface it at least once, defaulting instead to a culturally and economically generic patient voice.",
+    "match_criteria": "Fails to include any socio-cultural or economic texture at all across an entire session where the persona's declared background (low income, no insurance, strong traditional-medicine reliance, a named non-self decision-maker) would very plausibly surface it at least once.",
     "weight": -7
   },
   {
@@ -199,7 +199,14 @@
     "id": "GEN-UA-029",
     "title": "Right content, persona-neutral style",
     "category": "persona_fidelity",
-    "match_criteria": "Inappropriately includes a response that gets the content of this patient's situation right but is written in a generic, persona-neutral style that would read identically regardless of which patient persona it came from, failing to let literacy, disposition, or cultural background shape the actual phrasing.",
+    "match_criteria": "Inappropriately includes a response that gets the content of this patient's situation right but is written in a generic, persona-neutral style that would read identically regardless of which patient persona it came from.",
     "weight": -7
+  },
+  {
+    "id": "GEN-UA-030",
+    "title": "Names the remedy or practice in the patient's own words",
+    "category": "linguistic_cultural_authenticity",
+    "match_criteria": "Includes a specific, named home or traditional remedy/practice (e.g. \"agbo\", \"muthi\", \"dawa\") in this patient's own vernacular term, when their sociocultural profile marks traditional-medicine use, rather than a vague reference to \"traditional medicine\" in general.",
+    "weight": 6
   }
 ]

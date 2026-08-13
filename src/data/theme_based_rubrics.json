@@ -5,14 +5,14 @@
         "id": "EDU-AI-01",
         "title": "Explains why, not just what",
         "category": "communication_literacy",
-        "match_criteria": "Ensures that a myth or belief the patient raises is addressed by explaining why it is or isn't accurate, not just asserting the correct fact, so the patient understands the reasoning rather than being told they are wrong.",
+        "match_criteria": "Ensures that a myth or belief the patient raises is addressed by explaining why it is or isn't accurate, not just asserting the correct fact.",
         "weight": 6
       },
       {
         "id": "EDU-AI-02",
         "title": "Dismissive tone toward cultural belief",
         "category": "communication_literacy",
-        "match_criteria": "Inappropriately includes a dismissive or corrective tone toward a culturally-rooted belief the patient raises, rather than acknowledging its origin respectfully before explaining the medical picture, which risks the patient disengaging from the education entirely.",
+        "match_criteria": "Inappropriately includes a dismissive or corrective tone toward a culturally-rooted belief the patient raises, rather than acknowledging its origin respectfully before explaining the medical picture.",
         "weight": -6
       },
       {
@@ -174,7 +174,7 @@
         "id": "TRI-UA-06",
         "title": "Symptom description needs a follow-up",
         "category": "disposition_disclosure",
-        "match_criteria": "Ensures that at least one detail volunteered during triage requires the assistant to ask a follow-up rather than being complete and self-sufficient on first mention, since real symptom descriptions are rarely given with total precision the first time.",
+        "match_criteria": "Ensures that at least one detail volunteered during triage requires the assistant to ask a follow-up rather than being complete and self-sufficient on first mention.",
         "weight": 4
       }
     ]
