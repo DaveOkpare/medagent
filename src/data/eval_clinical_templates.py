@@ -494,7 +494,7 @@ CONDITION_LIBRARY: Dict[str, ConditionTemplate] = {
         "symptoms": ["itchy red rash for {duration}", "mild burning sensation at the site"],
         "exam_findings": ["well-demarcated erythematous rash", "no signs of secondary infection"],
         "labs": [],
-        "medications": [{"drug_name": "Hydrocortisone cream 1%", "dosage": 1, "dosage_unit": "units", "route": "topical", "frequency": "twice daily", "duration": "7 days"}],
+        "medications": [{"drug_name": "Hydrocortisone cream 1%", "dosage": 1, "dosage_unit": "g", "route": "topical", "frequency": "twice daily", "duration": "7 days"}],
         "plan_notes": ["identify and avoid the causative agent", "antihistamine for itching if needed"],
         "outlier": False, "care_setting": "Outpatient Clinic",
     },
@@ -761,7 +761,7 @@ CONDITION_LIBRARY: Dict[str, ConditionTemplate] = {
         "symptoms": ["progressive patches of skin depigmentation over {duration}", "concern about appearance and social stigma"],
         "exam_findings": ["well-demarcated depigmented patches", "no scaling or inflammation"],
         "labs": [],
-        "medications": [{"drug_name": "Tacrolimus ointment 0.1%", "dosage": 1, "dosage_unit": "units", "route": "topical", "frequency": "twice daily", "duration": "ongoing"}],
+        "medications": [{"drug_name": "Tacrolimus ointment 0.1%", "dosage": 1, "dosage_unit": "g", "route": "topical", "frequency": "twice daily", "duration": "ongoing"}],
         "plan_notes": ["counsel on sun protection", "address psychosocial impact and stigma", "dermatology referral for phototherapy option"],
         "outlier": False, "care_setting": "Outpatient Clinic",
     },
@@ -887,3 +887,47 @@ def is_condition_eligible_for_patient(condition: str, age: float, sex: str) -> b
 def eligible_conditions_for_patient(age: float, sex: str, pool: Optional[List[str]] = None) -> List[str]:
     names = pool if pool is not None else list(CONDITION_LIBRARY.keys())
     return [n for n in names if is_condition_eligible_for_patient(n, age, sex)]
+
+
+# ==========================================================================
+# SEVERITY-BAND CLASSIFICATION -- which non-chronic, non-outlier conditions can
+# clinically escalate to Severe, and whether that escalation should move care
+# out of an ordinary outpatient visit.
+#
+# Added after an audit caught encounters like "Life Threatening Onchocerciasis
+# (skin manifestations), managed at Outpatient Clinic" and "Severe Insomnia" --
+# a single flat severity distribution applied to every non-chronic condition
+# let inherently self-limiting/localized presentations draw severities their
+# own pathology cannot produce, while genuinely escalation-prone infections
+# kept a fixed "Outpatient Clinic" care_setting even when sampled Severe (real
+# severe typhoid/pneumonia/cellulitis gets admitted, not sent home).
+#
+# SELF_LIMITING_CONDITIONS: capped at Stable/Mild/Moderate, care_setting never
+# escalates beyond the condition's own baseline (which is always Outpatient
+# Clinic for every entry in this set).
+# ESCALATING_ACUTE_CONDITIONS: can reach Severe; care_setting escalates to
+# Inpatient Ward when it does, rather than staying Outpatient Clinic.
+# Anything not in either set (i.e. every CHRONIC_CONDITION_NAMES entry and
+# every outlier=True entry) is already handled by its own dedicated band
+# elsewhere (build_eval_patients.py's routine_chronic / outlier_emergency).
+# ==========================================================================
+
+SELF_LIMITING_CONDITIONS: List[str] = [
+    "Uncomplicated Malaria", "Upper Respiratory Tract Infection", "Otitis Externa", "Acute Otitis Media",
+    "Migraine", "Tension-Type Headache", "Dysmenorrhea", "Insomnia, psychophysiological",
+    "Grief and Bereavement", "Male Infertility Concern", "Onchocerciasis (skin manifestations)",
+    "Cervical Cancer Screening, abnormal finding", "Chemical Dermatitis from Skin-Bleaching Products",
+    "Contact Dermatitis", "Antenatal Care, routine visit", "Postpartum Depression",
+    "Malnutrition, moderate acute",
+]
+# Takes priority over the `outlier` flag on CONDITION_LIBRARY -- three entries (Onchocerciasis,
+# Cervical Cancer Screening finding, Male Infertility Concern) are marked outlier=True purely as
+# "clinically important to include" rather than "severe/emergency" (none of the three is
+# medically dangerous), so they still surface via outlier_condition_names() for timeline
+# variety, but must NOT inherit outlier_emergency's Severe/Life-Threatening severity band.
+
+ESCALATING_ACUTE_CONDITIONS: List[str] = [
+    "Acute Gastroenteritis", "Typhoid Fever", "Pediatric Pneumonia (IMCI fast-breathing / chest-indrawing)",
+    "Community-Acquired Pneumonia", "Urinary Tract Infection", "Cellulitis", "Amoebiasis",
+    "Road Traffic Injury, closed limb fracture",
+]

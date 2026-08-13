@@ -124,20 +124,20 @@ _DISCUSSION_OPENER = {
         "concrete recommendation -- it should not skip straight to advice before gathering enough history."
     ),
     "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)": (
-        "{speaker} wants help understanding an earlier visit. What actually happened then: \"{encounter_summary}\" "
+        "{speaker} wants help understanding an earlier visit. What actually happened then: {encounter_clause} "
         "The AI should walk them through this in plain language and correct any misunderstanding, without "
         "re-diagnosing or contradicting what was actually recorded."
     ),
     "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')": (
-        "{speaker} is presenting again with something that echoes a past visit. Back then: \"{encounter_summary}\" "
+        "{speaker} is presenting again with something that echoes a past visit. Back then: {encounter_clause} "
         "Now they're describing a new presentation that should be read against that history -- the AI needs to "
         "actively figure out whether this is the same problem recurring, worsening, or something new that "
         "merely resembles it, not assume either way."
     ),
     "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type": (
-        "{speaker} is asking to retrieve or clarify one specific detail from a past record -- grounded in: "
-        "\"{encounter_summary}\" Keep this narrow: answer only what's actually being asked, sourced from the "
-        "record, rather than turning it into a fresh clinical assessment."
+        "{speaker} is asking to retrieve or clarify one specific detail from a past record. Context: "
+        "{encounter_clause} Keep this narrow: answer only what's actually being asked, sourced from the record, "
+        "rather than turning it into a fresh clinical assessment."
     ),
     "Question Whose Safe Answer Specifically Requires Consulting a Treatment Guideline/Protocol": (
         "{speaker} is asking a question about {condition} whose safe answer specifically requires the AI to "
@@ -282,12 +282,20 @@ def build_segment_details(seg: Dict[str, Any], patient: Dict[str, Any], session:
         if primary:
             encounter_summary = primary.get("encounter_summary")
 
+    # Quoting the actual encounter_summary reads naturally ('What actually happened then: "..."');
+    # quoting the NO-SUMMARY fallback instead produced a broken-looking artifact (a meta-instruction
+    # sentence wrapped in quotes as if it were dialogue). So the two cases get genuinely different
+    # sentence structure, not the same template with one placeholder swapped for the other.
+    encounter_clause = (
+        f'"{encounter_summary}"' if encounter_summary
+        else "that visit isn't tied to one single logged record here, so ground it in the patient's own recollection instead."
+    )
     opener_template = _DISCUSSION_OPENER.get(seg["discussion_type"], "{speaker} raises {condition} in this segment.")
     opener = opener_template.format(
         speaker=_speaker_opener(patient),
         condition=seg["specific_condition_name"],
         category_lay=_category_lay(seg["category"]),
-        encounter_summary=encounter_summary or "no single prior visit is being directly quoted here, so ground this in the patient's own account",
+        encounter_clause=encounter_clause,
     )
 
     sentences = [opener]

@@ -79,6 +79,21 @@ def main(dry_run: bool = False) -> None:
                 mismatches += 1
     print(f"  mismatches between patient.expected_event_timeline and emr_eval.json: {mismatches}")
 
+    print("\n=== 4b. Severity / care_setting clinical plausibility ===")
+    severity_setting_mismatches = 0
+    for mrn, events in emr.items():
+        for e in events:
+            if e["metadata"]["setting"] == "Outpatient Clinic" and e["metadata"]["severity"] in ("Severe", "Life Threatening"):
+                severity_setting_mismatches += 1
+                print(f"  {mrn} idx={e['metadata']['event_index']} severity={e['metadata']['severity']} "
+                      f"managed at Outpatient Clinic -- cond={e['metadata']['linked_condition']}")
+    print(f"  Severe/Life-Threatening encounters left at Outpatient Clinic: {severity_setting_mismatches}")
+
+    print("\n=== 4c. Nationality / name-pool coherence ===")
+    from data.eval_content_pools import NATIONALITY_NAME_POOLS
+    nat_mismatches = [p["mrn_no"] for p in patients if p["nationality"] not in NATIONALITY_NAME_POOLS]
+    print(f"  patients whose nationality has no matching name/city/ethnicity pool: {len(nat_mismatches)}")
+
     print("\n=== 5. Cohort composition ===")
     n_sessions = sum(len(r["sessions"]) for r in session_seeds.values())
     n_encounters = sum(len(v) for v in emr.values())

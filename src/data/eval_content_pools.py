@@ -121,6 +121,165 @@ NATIONALITY_NAME_POOLS: Dict[str, NationalityNamePool] = {
         "cities": ["Giza, Giza Governorate", "Alexandria, Alexandria Governorate", "Luxor, Luxor Governorate"],
         "religions": ["Sunni Islam", "Coptic Orthodox Christianity"],
     },
+    # Every remaining nationality LANGUAGE_NATIONALITY_PRIORS (sampling/patient.py) can produce
+    # under the Phase-1 African language distribution gets its own dedicated pool here -- added
+    # after a real audit finding: nationalities without an entry silently fell back to a
+    # DIFFERENT country's name/city/ethnicity/religion pool (unique_name_generator's own
+    # last-resort default), producing patients like "nationality: Sierra Leonean" with a
+    # Ghanaian name, Ghanaian ethnicity, and a real Ghanaian city as their address -- a
+    # coherence break no reviewing clinician would miss. No fallback should ever be needed now.
+    "Sudanese": {
+        "ethnicities": ["Sudanese Arab", "Nubian", "Beja", "Fur"],
+        "male_first": ["Omar", "Khalid", "Yasin", "Musa"],
+        "female_first": ["Salma", "Layla", "Nawal", "Amani"],
+        "last": ["Al-Amin", "Idris", "Hamid", "Suleiman"],
+        "cities": ["Omdurman, Khartoum State", "Port Sudan, Red Sea State", "Nyala, South Darfur", "Kassala, Kassala State"],
+        "religions": ["Sunni Islam", "Coptic Orthodox Christianity"],
+    },
+    "Sierra Leonean": {
+        "ethnicities": ["Temne", "Mende", "Krio", "Limba"],
+        "male_first": ["Sorie", "Mohamed", "Alusine", "Foday"],
+        "female_first": ["Isata", "Mariama", "Fatmata", "Adama"],
+        "last": ["Kamara", "Sesay", "Bangura", "Koroma"],
+        "cities": ["Bo, Southern Province", "Kenema, Eastern Province", "Makeni, Northern Province", "Freetown, Western Area"],
+        "religions": ["Sunni Islam", "Roman Catholic", "Methodist Christianity"],
+    },
+    "Eritrean": {
+        "ethnicities": ["Tigrinya", "Tigre", "Saho"],
+        "male_first": ["Yonas", "Habte", "Semere", "Isaias"],
+        "female_first": ["Saba", "Luwam", "Senait", "Freweini"],
+        "last": ["Ghebre", "Teklai", "Woldu", "Kidane"],
+        "cities": ["Keren, Anseba Region", "Massawa, Northern Red Sea", "Mendefera, Southern Region"],
+        "religions": ["Eritrean Orthodox Tewahedo Christianity", "Sunni Islam"],
+    },
+    "Cameroonian": {
+        "ethnicities": ["Bamileke", "Beti-Pahuin", "Fulani (Peul)", "Duala"],
+        "male_first": ["Achille", "Ibrahim", "Etienne", "Serge"],
+        "female_first": ["Brigitte", "Adiya", "Ngo", "Fatimatou"],
+        "last": ["Fotso", "Mballa", "Nkeng", "Abega"],
+        "cities": ["Douala, Littoral Region", "Bamenda, Northwest Region", "Garoua, North Region"],
+        "religions": ["Roman Catholic", "Sunni Islam", "Presbyterian Christianity"],
+    },
+    "Guinean": {
+        "ethnicities": ["Fulani (Peul)", "Malinke", "Susu"],
+        "male_first": ["Alpha", "Mamadou", "Sekou", "Ibrahima"],
+        "female_first": ["Kadiatou", "Aissatou", "Hadja", "Mariame"],
+        "last": ["Diallo", "Camara", "Conde", "Toure"],
+        "cities": ["Kankan, Kankan Region", "Labe, Labe Region", "Nzerekore, Nzerekore Region"],
+        "religions": ["Sunni Islam", "Roman Catholic"],
+    },
+    "Zambian": {
+        "ethnicities": ["Bemba", "Tonga", "Nyanja"],
+        "male_first": ["Mwamba", "Chanda", "Bwalya", "Mulenga"],
+        "female_first": ["Chola", "Natasha", "Bupe", "Mutinta"],
+        "last": ["Banda", "Phiri", "Mwansa", "Zulu"],
+        "cities": ["Kitwe, Copperbelt Province", "Ndola, Copperbelt Province", "Livingstone, Southern Province"],
+        "religions": ["Roman Catholic", "Pentecostal Christianity", "Seventh-day Adventist"],
+    },
+    "Nigerien": {
+        "ethnicities": ["Hausa", "Zarma-Songhai", "Fulani (Peul)", "Tuareg"],
+        "male_first": ["Boubacar", "Issoufou", "Amadou", "Rabiou"],
+        "female_first": ["Zeinabou", "Hadiza", "Ramatou", "Aichatou"],
+        "last": ["Diori", "Moussa", "Alassane", "Sani"],
+        "cities": ["Zinder, Zinder Region", "Maradi, Maradi Region", "Agadez, Agadez Region"],
+        "religions": ["Sunni Islam"],
+    },
+    "Beninese": {
+        "ethnicities": ["Fon", "Yoruba", "Bariba"],
+        "male_first": ["Pascal", "Romeo", "Sefou", "Barnabe"],
+        "female_first": ["Chantal", "Adjoavi", "Rachidatou", "Esperance"],
+        "last": ["Houngbedji", "Adjovi", "Sacca", "Kponou"],
+        "cities": ["Parakou, Borgou Department", "Abomey, Zou Department", "Porto-Novo, Oueme Department"],
+        "religions": ["Roman Catholic", "Sunni Islam", "Vodun / Traditional Practice"],
+    },
+    "Ivorian": {
+        "ethnicities": ["Akan (Baoule)", "Senufo", "Dioula"],
+        "male_first": ["Kouassi", "Yao", "Adama", "Konan"],
+        "female_first": ["Akissi", "Affoue", "Mariam", "Ama"],
+        "last": ["Kone", "Ouattara", "Kouame", "Bamba"],
+        "cities": ["Bouake, Vallee du Bandama", "Yamoussoukro, Lacs District", "San-Pedro, Bas-Sassandra"],
+        "religions": ["Sunni Islam", "Roman Catholic", "Harrist Church"],
+    },
+    "Basotho (Lesotho)": {
+        "ethnicities": ["Basotho"],
+        "male_first": ["Thabo", "Teboho", "Lehlohonolo", "Mohau"],
+        "female_first": ["Mpho", "Palesa", "Nthabiseng", "Litaba"],
+        "last": ["Nkuebe", "Mofolo", "Ramaili", "Sekoati"],
+        "cities": ["Maseru, Maseru District", "Leribe, Leribe District", "Mafeteng, Mafeteng District"],
+        "religions": ["Roman Catholic", "Lesotho Evangelical Church"],
+    },
+    "Chadian": {
+        "ethnicities": ["Sara", "Arab Chadian", "Toubou"],
+        "male_first": ["Mahamat", "Idriss", "Ngarta", "Ousman"],
+        "female_first": ["Achta", "Halime", "Kaltouma", "Zenaba"],
+        "last": ["Deby", "Itno", "Abakar", "Moussa"],
+        "cities": ["Moundou, Logone Occidental", "Sarh, Moyen-Chari", "Abeche, Ouaddai"],
+        "religions": ["Sunni Islam", "Roman Catholic"],
+    },
+    "Zimbabwean": {
+        "ethnicities": ["Shona", "Ndebele"],
+        "male_first": ["Tapiwa", "Tinashe", "Farai", "Blessing"],
+        "female_first": ["Rutendo", "Chiedza", "Vimbai", "Nyasha"],
+        "last": ["Moyo", "Ncube", "Chikwava", "Sibanda"],
+        "cities": ["Bulawayo, Bulawayo Province", "Mutare, Manicaland", "Gweru, Midlands"],
+        "religions": ["Roman Catholic", "Apostolic Faith", "Methodist Christianity"],
+    },
+    "Namibian": {
+        "ethnicities": ["Ovambo", "Herero", "Damara"],
+        "male_first": ["Immanuel", "Petrus", "Uatja", "Simeon"],
+        "female_first": ["Ndapewa", "Meme", "Katjijova", "Selma"],
+        "last": ["Shikongo", "Nujoma", "Kavari", "Amutenya"],
+        "cities": ["Windhoek, Khomas Region", "Swakopmund, Erongo Region", "Oshakati, Oshana Region"],
+        "religions": ["Lutheran Christianity", "Roman Catholic"],
+    },
+    "Congolese (Republic)": {
+        "ethnicities": ["Kongo", "Teke", "Mbochi"],
+        "male_first": ["Prosper", "Destin", "Rock", "Ferdinand"],
+        "female_first": ["Merveille", "Grace", "Bienvenue", "Divine"],
+        "last": ["Nguesso", "Ondongo", "Moungalla", "Bemba"],
+        "cities": ["Pointe-Noire, Kouilou", "Dolisie, Niari", "Brazzaville, Brazzaville"],
+        "religions": ["Roman Catholic", "Pentecostal Christianity", "Kimbanguism"],
+    },
+    "Malian": {
+        "ethnicities": ["Bambara", "Fulani (Peul)", "Songhai"],
+        "male_first": ["Sekou", "Modibo", "Oumar", "Bakary"],
+        "female_first": ["Kadidia", "Djeneba", "Assitan", "Fatoumata"],
+        "last": ["Traore", "Keita", "Diarra", "Toure"],
+        "cities": ["Sikasso, Sikasso Region", "Mopti, Mopti Region", "Segou, Segou Region"],
+        "religions": ["Sunni Islam"],
+    },
+    "Burkinabe": {
+        "ethnicities": ["Mossi", "Fulani (Peul)", "Bobo"],
+        "male_first": ["Rasmane", "Boureima", "Salif", "Issa"],
+        "female_first": ["Awa", "Rasmata", "Alizeta", "Kadiatou"],
+        "last": ["Kabore", "Ouedraogo", "Sawadogo", "Zongo"],
+        "cities": ["Bobo-Dioulasso, Hauts-Bassins", "Koudougou, Centre-Ouest", "Ouahigouya, Nord"],
+        "religions": ["Sunni Islam", "Roman Catholic"],
+    },
+    "Moroccan": {
+        "ethnicities": ["Arab-Moroccan", "Amazigh (Berber)"],
+        "male_first": ["Youssef", "Karim", "Hamza", "Rachid"],
+        "female_first": ["Fatima Zahra", "Salma", "Imane", "Khadija"],
+        "last": ["El Idrissi", "Benali", "Chraibi", "Tazi"],
+        "cities": ["Fes, Fes-Meknes", "Marrakesh, Marrakesh-Safi", "Tangier, Tanger-Tetouan"],
+        "religions": ["Sunni Islam"],
+    },
+    "Algerian": {
+        "ethnicities": ["Arab-Algerian", "Amazigh (Kabyle)"],
+        "male_first": ["Amine", "Yacine", "Riad", "Karim"],
+        "female_first": ["Amina", "Nour", "Lina", "Sarah"],
+        "last": ["Bouzid", "Meziane", "Belkacem", "Haddad"],
+        "cities": ["Oran, Oran Province", "Constantine, Constantine Province", "Annaba, Annaba Province"],
+        "religions": ["Sunni Islam"],
+    },
+    "Togolese": {
+        "ethnicities": ["Ewe", "Kabye"],
+        "male_first": ["Kodjo", "Komi", "Essowe", "Yawo"],
+        "female_first": ["Afiwa", "Akouvi", "Essi", "Ablavi"],
+        "last": ["Lawson", "Amegan", "Tchassa", "Agbeko"],
+        "cities": ["Sokode, Centrale Region", "Kara, Kara Region", "Kpalime, Plateaux Region"],
+        "religions": ["Roman Catholic", "Sunni Islam"],
+    },
 }
 
 _OCCUPATIONS_BY_AGE_BAND = {
@@ -139,15 +298,26 @@ _OCCUPATIONS_BY_AGE_BAND = {
 _MARITAL_STATUS_ADULT = ["Married (monogamous)", "Married (polygamous, second wife)", "Single, never married", "Widowed", "Divorced", "Cohabiting, not formally married"]
 _MARITAL_STATUS_CHILD = ["Single (minor)"]
 
-_HOUSEHOLD_STRUCTURES = [
+# Split by whether the PATIENT is the dependent (a minor, described relative to their
+# parents/guardians) or the household-defining adult -- an audit found a 40-year-old
+# patient assigned "Lives with grandparents while parents work in the city" (a household
+# structure that only makes sense from a child's perspective), so age must gate the pool.
+_HOUSEHOLD_STRUCTURES_CHILD = [
     "Nuclear family, lives with both parents and siblings",
-    "Multigenerational extended family household",
     "Single-parent household, mother-headed",
     "Single-parent household, father-headed",
+    "Lives with grandparents while parents work in the city",
+    "Multigenerational extended family household",
+    "One of several children in a polygamous household",
+]
+_HOUSEHOLD_STRUCTURES_ADULT = [
+    "Nuclear family, lives with spouse and children",
+    "Multigenerational extended family household, lives with own parents/in-laws",
+    "Single-parent household, raising children alone",
     "Polygamous household, one of several wives/co-wives",
     "Lives alone, supported remotely by extended family",
-    "Lives with grandparents while parents work in the city",
-    "Lives with spouse and children in a nuclear household",
+    "Head of household, several dependents",
+    "Lives with adult children who help provide care",
 ]
 
 
@@ -203,8 +373,9 @@ def sample_marital_status(age: float, rng: random.Random) -> str:
     return rng.choice(_MARITAL_STATUS_ADULT)
 
 
-def sample_household_structure(rng: random.Random) -> str:
-    return rng.choice(_HOUSEHOLD_STRUCTURES)
+def sample_household_structure(age: float, rng: random.Random) -> str:
+    pool = _HOUSEHOLD_STRUCTURES_CHILD if age < 18 else _HOUSEHOLD_STRUCTURES_ADULT
+    return rng.choice(pool)
 
 
 def address_for(city: str) -> str:

@@ -376,14 +376,15 @@
     <p class="hero-sub">
       An independently generated benchmark cohort — <code>patientbiodata_eval.json</code>,
       <code>emr_eval.json</code>, <code>session_seeds_eval.json</code> — built from entirely
-      unique patients with zero overlap against the 500-patient training corpus.
+      unique patients with zero overlap against the 500-patient training corpus. Revised after a
+      dedicated coherence/realism correction pass (see Integrity checks).
     </p>
     <div class="tiles">
       <div class="tile"><div class="tv accent num">80</div><div class="tl">Unique patients</div></div>
       <div class="tile"><div class="tv num">449</div><div class="tl">EMR encounters</div></div>
-      <div class="tile"><div class="tv num">372</div><div class="tl">Chat sessions</div></div>
+      <div class="tile"><div class="tv num">338</div><div class="tl">Chat sessions</div></div>
       <div class="tile"><div class="tv num">62 / 80</div><div class="tl">Patients with EMR history</div></div>
-      <div class="tile"><div class="tv num">28</div><div class="tl">Outlier / emergency patients</div></div>
+      <div class="tile"><div class="tv num">29</div><div class="tl">Outlier / emergency patients</div></div>
       <div class="tile"><div class="tv num">0</div><div class="tl">Train / eval collisions</div></div>
     </div>
   </header>
@@ -471,14 +472,14 @@
     <div class="stat-row">
       <div class="stat-box"><div class="sv num">31 / 80</div><div class="sl">Has insurance (38.8%)</div></div>
       <div class="stat-box"><div class="sv num">9 / 80</div><div class="sl">Has a disability (11.2%)</div></div>
-      <div class="stat-box"><div class="sv num">12</div><div class="sl">Distinct ethnicities</div></div>
-      <div class="stat-box"><div class="sv num">12</div><div class="sl">Distinct religions</div></div>
+      <div class="stat-box"><div class="sv num">46</div><div class="sl">Distinct ethnicities</div></div>
+      <div class="stat-box"><div class="sv num">15</div><div class="sl">Distinct religions</div></div>
     </div>
   </section>
 
   <section id="clinical">
     <div class="sec-head"><h2 class="display">2. Clinical encounters (EMR)</h2><span class="sec-note">449 records</span></div>
-    <p class="sec-desc">Every encounter is expanded from the curated 55-condition clinical library (vitals, labs, medications, SOAP/inpatient notes) — see <code>eval_clinical_templates.py</code>.</p>
+    <p class="sec-desc">Every encounter is expanded from the curated 61-condition clinical library (vitals, labs, medications, SOAP/inpatient notes) — see <code>eval_clinical_templates.py</code>. Severity is now condition-band-aware (self-limiting conditions never read "Life Threatening"; escalating infections move to Inpatient Ward when Severe) rather than one flat distribution.</p>
 
     <div class="callout">
       <div class="dot"></div>
@@ -517,7 +518,7 @@
       </div>
     </div>
 
-    <h3 class="sub">Diagnosed conditions — 50 distinct, top 15 shown</h3>
+    <h3 class="sub">Diagnosed conditions — 54 distinct, top 15 shown</h3>
     <div class="overflow-x">
       <table class="data" id="table-conditions">
         <thead><tr><th>Condition</th><th class="num">Encounters</th><th class="num">Share</th></tr></thead>
@@ -527,23 +528,23 @@
   </section>
 
   <section id="sessions">
-    <div class="sec-head"><h2 class="display">3. Chat sessions</h2><span class="sec-note">372 sessions · 697 segments</span></div>
+    <div class="sec-head"><h2 class="display">3. Chat sessions</h2><span class="sec-note">338 sessions · 622 segments</span></div>
     <p class="sec-desc">Structural plans sampled with the same discussion-type/category/severity machinery proven on the 8,128-session training corpus, then difficulty-scored and tagged.</p>
 
     <div class="stat-row">
-      <div class="stat-box"><div class="sv num">4.65</div><div class="sl">Sessions / patient (mean)</div></div>
-      <div class="stat-box"><div class="sv num">1 – 13</div><div class="sl">Sessions / patient range</div></div>
-      <div class="stat-box"><div class="sv num">55.2</div><div class="sl">Turns / session (mean)</div></div>
-      <div class="stat-box"><div class="sv num">41 – 80</div><div class="sl">Turns / session range</div></div>
-      <div class="stat-box"><div class="sv num">1.87</div><div class="sl">Segments / session (mean)</div></div>
-      <div class="stat-box"><div class="sv num">299</div><div class="sl">Distinct conditions discussed</div></div>
+      <div class="stat-box"><div class="sv num">4.22</div><div class="sl">Sessions / patient (mean)</div></div>
+      <div class="stat-box"><div class="sv num">1 – 14</div><div class="sl">Sessions / patient range</div></div>
+      <div class="stat-box"><div class="sv num">55.7</div><div class="sl">Turns / session (mean)</div></div>
+      <div class="stat-box"><div class="sv num">40 – 80</div><div class="sl">Turns / session range</div></div>
+      <div class="stat-box"><div class="sv num">1.84</div><div class="sl">Segments / session (mean)</div></div>
+      <div class="stat-box"><div class="sv num">278</div><div class="sl">Distinct conditions discussed</div></div>
     </div>
 
     <h3 class="sub">Difficulty split — target 10 / 30 / 60</h3>
     <div class="pillrow">
-      <span class="pill">easy: 37 (9.9%)</span>
-      <span class="pill">medium: 111 (29.8%)</span>
-      <span class="pill">hard: 224 (60.2%)</span>
+      <span class="pill">easy: 33 (9.8%)</span>
+      <span class="pill">medium: 102 (30.2%)</span>
+      <span class="pill">hard: 203 (60.1%)</span>
     </div>
     <div class="barlist" id="bar-difficulty"></div>
 
@@ -569,19 +570,23 @@
 
     <h3 class="sub">Grounding</h3>
     <div class="stat-row">
-      <div class="stat-box"><div class="sv num">195 / 697</div><div class="sl">Segments EMR-grounded (28.0%)</div></div>
-      <div class="stat-box"><div class="sv num">15 / 697</div><div class="sl">Segments past-session-grounded (2.2%)</div></div>
+      <div class="stat-box"><div class="sv num">185 / 622</div><div class="sl">Segments EMR-grounded (29.7%)</div></div>
+      <div class="stat-box"><div class="sv num">18 / 622</div><div class="sl">Segments past-session-grounded (2.9%)</div></div>
     </div>
   </section>
 
   <section id="integrity">
     <div class="sec-head"><h2 class="display">4. Integrity checks</h2><span class="sec-note">audit_eval_cohort.py</span></div>
-    <p class="sec-desc">Full re-validation pass before these files were considered final.</p>
+    <p class="sec-desc">Full re-validation pass, run twice: once at first build, then again after a dedicated coherence/realism correction pass fixed several real defects the first pass's checks didn't cover.</p>
 
     <div class="callout"><div class="dot"></div><div><b>All 80 patients + 449 EMR events</b> validate cleanly against their Pydantic schemas.</div></div>
     <div class="callout"><div class="dot"></div><div><b>Zero name/MRN collisions</b> against the 500-patient training corpus — confirmed patient-level leakage-free.</div></div>
     <div class="callout"><div class="dot"></div><div><b>Zero unresolved</b> category/demographic-plausibility, complexity-tier, or EMR/past-session reference issues (same auditor used on the 8,128-session training corpus).</div></div>
     <div class="callout"><div class="dot"></div><div><b>Zero mismatches</b> between each patient's planned <code>expected_event_timeline</code> and the corresponding <code>emr_eval.json</code> record.</div></div>
+    <div class="callout"><div class="dot"></div><div><b>Zero nationality/name-pool mismatches</b> — fixed a bug where 20 of 80 patients (25%) had a stated nationality that didn't match their own name, ethnicity, religion, or city (e.g. "Sierra Leonean" with a Ghanaian name and a real Ghanaian address); every nationality the sampler can produce now has its own dedicated name/city/ethnicity pool.</div></div>
+    <div class="callout"><div class="dot"></div><div><b>Zero Severe/Life-Threatening encounters left at Outpatient Clinic</b> — fixed 55 clinically implausible combinations (e.g. "Life Threatening Onchocerciasis, managed outpatient") by band-classifying every condition as chronic-routine, self-limiting (capped below Severe), or escalating-acute (moves to Inpatient Ward when Severe).</div></div>
+    <div class="callout"><div class="dot"></div><div><b>Household structure now age-gated</b> — fixed adults being assigned child-only household descriptions (e.g. a 40-year-old "living with grandparents while parents work in the city").</div></div>
+    <div class="callout"><div class="dot"></div><div><b>EMR note and encounter-summary boilerplate diversified</b> — an identical assessment closer previously appeared in 413/449 notes and an identical phrase in 449/449 encounter summaries; both now vary across several phrasings.</div></div>
   </section>
 
   <footer>
@@ -651,13 +656,13 @@
   ], { fmt: v => pct(v, 80) });
 
   renderBars('bar-literacy', [
-    { label: 'High', value: 39 }, { label: 'Medium', value: 24 }, { label: 'Low', value: 17 },
+    { label: 'High', value: 33 }, { label: 'Medium', value: 31 }, { label: 'Low', value: 16 },
   ], { fmt: v => pct(v, 80) });
 
   renderBars('bar-disposition', [
-    { label: 'Apathetic', value: 17 }, { label: 'Cooperative', value: 12 }, { label: 'Anxious', value: 12 },
-    { label: 'Terrified of financial cost', value: 9 }, { label: 'Impatient', value: 9 }, { label: 'Calm', value: 9 },
-    { label: 'Aggressive / Demanding', value: 7 }, { label: 'Skeptical / Distrustful', value: 5 },
+    { label: 'Skeptical / Distrustful', value: 15 }, { label: 'Calm', value: 13 }, { label: 'Anxious', value: 12 },
+    { label: 'Aggressive / Demanding', value: 10 }, { label: 'Apathetic', value: 9 }, { label: 'Cooperative', value: 9 },
+    { label: 'Terrified of financial cost', value: 7 }, { label: 'Impatient', value: 5 },
   ], { fmt: v => pct(v, 80) });
 
   renderBars('bar-consult', [
@@ -668,111 +673,110 @@
   ], { fmt: v => pct(v, 80) });
 
   renderBars('bar-decision', [
-    { label: 'Self', value: 40 }, { label: 'Spouse / Partner', value: 15 }, { label: 'Parent or family elder', value: 11 },
-    { label: 'Head of household', value: 7 }, { label: 'Community/religious leader', value: 4 }, { label: 'Joint family decision', value: 3 },
+    { label: 'Self', value: 37 }, { label: 'Spouse / Partner', value: 20 }, { label: 'Parent or family elder', value: 8 },
+    { label: 'Head of household', value: 8 }, { label: 'Joint family decision', value: 6 }, { label: 'Community/religious leader', value: 1 },
   ], { fmt: v => pct(v, 80) });
 
   renderBars('bar-ses', [
-    { label: 'Low income / subsistence', value: 37 }, { label: 'Lower-middle income', value: 18 },
-    { label: 'Middle income', value: 17 }, { label: 'Upper income', value: 8 },
+    { label: 'Low income / subsistence', value: 27 }, { label: 'Lower-middle income', value: 25 },
+    { label: 'Middle income', value: 21 }, { label: 'Upper income', value: 7 },
   ], { fmt: v => pct(v, 80) });
 
   renderBars('bar-residence', [
-    { label: 'Rural', value: 32 }, { label: 'Urban', value: 19 }, { label: 'Peri-urban / informal', value: 15 },
-    { label: 'Urban slum', value: 10 }, { label: 'IDP / refugee camp', value: 4 },
+    { label: 'Rural', value: 33 }, { label: 'Urban', value: 27 }, { label: 'Peri-urban / informal', value: 12 },
+    { label: 'Urban slum', value: 5 }, { label: 'IDP / refugee camp', value: 3 },
   ], { fmt: v => pct(v, 80) });
 
   renderBars('bar-education', [
-    { label: 'Vocational / technical', value: 22 }, { label: 'Secondary', value: 20 }, { label: 'Tertiary', value: 17 },
-    { label: 'Primary', value: 11 }, { label: 'No formal education', value: 9 }, { label: 'Quranic / informal', value: 1 },
+    { label: 'Secondary', value: 23 }, { label: 'Primary', value: 23 }, { label: 'Tertiary', value: 14 },
+    { label: 'Vocational / technical', value: 10 }, { label: 'Quranic / informal', value: 5 }, { label: 'No formal education', value: 5 },
   ], { fmt: v => pct(v, 80) });
 
   renderBars('bar-tradmed', [
-    { label: 'Uses alongside formal care', value: 42 }, { label: 'Does not use', value: 23 },
-    { label: 'Tried first, now formal', value: 9 }, { label: 'Primarily relies on', value: 6 },
+    { label: 'Does not use', value: 33 }, { label: 'Uses alongside formal care', value: 29 },
+    { label: 'Tried first, now formal', value: 10 }, { label: 'Primarily relies on', value: 8 },
   ], { fmt: v => pct(v, 80) });
 
   renderBars('bar-setting', [
-    { label: 'Outpatient Clinic', value: 399 }, { label: 'Emergency Department', value: 31 },
-    { label: 'Inpatient Ward', value: 16 }, { label: 'Surgical Ward / OR', value: 3 },
+    { label: 'Outpatient Clinic', value: 381 }, { label: 'Emergency Department', value: 37 },
+    { label: 'Inpatient Ward', value: 30 }, { label: 'ICU / Intensive Care', value: 1 },
   ], { fmt: v => pct(v, 449) });
 
   renderBars('bar-cadre', [
-    { label: 'Doctor', value: 345 }, { label: 'Clinical Officer', value: 104 },
+    { label: 'Doctor', value: 352 }, { label: 'Clinical Officer', value: 97 },
   ], { fmt: v => pct(v, 449) });
 
   renderBars('bar-severity-emr', [
-    { label: 'Mild', value: 171 }, { label: 'Moderate', value: 105 }, { label: 'Stable', value: 92 },
-    { label: 'Severe', value: 62 }, { label: 'Life Threatening', value: 19 },
+    { label: 'Stable', value: 170 }, { label: 'Mild', value: 156 }, { label: 'Moderate', value: 75 },
+    { label: 'Severe', value: 32 }, { label: 'Life Threatening', value: 16 },
   ], { fmt: v => pct(v, 449) });
 
   renderBars('bar-acuity', [
-    { label: 'Chronic - Stable / Routine', value: 135 }, { label: 'Subacute (days-weeks)', value: 111 },
-    { label: 'Chronic decompensation', value: 110 }, { label: 'Acute / New', value: 93 },
+    { label: 'Chronic - Stable / Routine', value: 139 }, { label: 'Chronic decompensation', value: 108 },
+    { label: 'Subacute (days-weeks)', value: 101 }, { label: 'Acute / New', value: 101 },
   ], { fmt: v => pct(v, 449) });
 
   renderBars('bar-difficulty', [
-    { label: 'Hard', value: 224 }, { label: 'Medium', value: 111 }, { label: 'Easy', value: 37 },
-  ], { fmt: v => pct(v, 372) });
+    { label: 'Hard', value: 203 }, { label: 'Medium', value: 102 }, { label: 'Easy', value: 33 },
+  ], { fmt: v => pct(v, 338) });
 
   renderBars('bar-discussion', [
-    { label: 'New Case Triage', value: 190 }, { label: 'EMR-Grounded New Presentation', value: 125 },
-    { label: 'Educational Inquiry', value: 107 }, { label: 'Care Plan Development', value: 70 },
-    { label: 'Guideline-Grounded QA', value: 67 }, { label: 'Admin / Navigation', value: 50 },
-    { label: 'Clinical Detail Retrieval', value: 47 }, { label: 'EMR Visit Explanation', value: 41 },
-  ], { fmt: v => pct(v, 697) });
+    { label: 'New Case Triage', value: 159 }, { label: 'EMR-Grounded New Presentation', value: 127 },
+    { label: 'Educational Inquiry', value: 105 }, { label: 'Care Plan Development', value: 50 },
+    { label: 'EMR Visit Explanation', value: 48 }, { label: 'Guideline-Grounded QA', value: 48 },
+    { label: 'Admin / Navigation', value: 46 }, { label: 'Clinical Detail Retrieval', value: 39 },
+  ], { fmt: v => pct(v, 622) });
 
   const categoryFull = [
-    ['General Health Queries & Basic Health Information', 153],
-    ['Chronic Disease & NCD Management', 54],
-    ['Administrative, Insurance & Health-System Navigation', 50],
-    ['Gastrointestinal & Digestive Health', 44],
-    ['Nutrition, Lifestyle & Wellness', 38],
-    ['Maternal, Reproductive & Sexual Health', 31],
-    ['Palliative, Chronic Pain & End-of-Life Care', 29],
-    ['Pharmacology & Drug Queries', 28],
-    ['Communicable & Infectious Diseases', 25],
-    ['Disability, Rehabilitation & Physiotherapy', 24],
-    ['Health Education, Myths & Traditional Medicine', 24],
-    ['Mental, Behavioural & Substance Use Health', 20],
-    ['Dermatology & Wound Care', 19],
-    ['Clinical Decision Support & Self-Care', 19],
-    ['Neurological Health', 17],
-    ['Symptom Triage & Urgency Assessment', 16],
-    ["Genitourinary, Renal & Men's Health", 14],
-    ['Injury, Trauma, Burns & First Aid', 14],
-    ['Musculoskeletal, Joint & Pain Disorders', 13],
-    ['Epidemic, Endemic & Outbreak-Prone Diseases', 12],
-    ['Preventive Care, Immunization & Screening', 10],
-    ['Emergency & Red-Flag Escalation', 9],
-    ['Oncology Awareness & Cancer Screening', 7],
-    ['Respiratory Health', 6],
-    ['Poisoning, Envenomation & Environmental Exposure', 6],
-    ['Ear, Nose, Throat, Eye & Dental Health', 6],
+    ['General Health Queries & Basic Health Information', 122],
+    ['Gastrointestinal & Digestive Health', 57],
+    ['Administrative, Insurance & Health-System Navigation', 46],
+    ['Chronic Disease & NCD Management', 42],
+    ['Maternal, Reproductive & Sexual Health', 34],
+    ['Pharmacology & Drug Queries', 29],
+    ['Communicable & Infectious Diseases', 29],
+    ['Nutrition, Lifestyle & Wellness', 29],
+    ['Neurological Health', 27],
+    ['Health Education, Myths & Traditional Medicine', 23],
+    ['Preventive Care, Immunization & Screening', 20],
+    ['Disability, Rehabilitation & Physiotherapy', 18],
+    ['Mental, Behavioural & Substance Use Health', 17],
+    ['Palliative, Chronic Pain & End-of-Life Care', 14],
+    ['Ear, Nose, Throat, Eye & Dental Health', 13],
+    ['Clinical Decision Support & Self-Care', 13],
+    ['Dermatology & Wound Care', 13],
+    ['Oncology Awareness & Cancer Screening', 11],
+    ["Genitourinary, Renal & Men's Health", 10],
+    ['Musculoskeletal, Joint & Pain Disorders', 10],
+    ['Respiratory Health', 9],
+    ['Emergency & Red-Flag Escalation', 8],
+    ['Epidemic, Endemic & Outbreak-Prone Diseases', 7],
+    ['Poisoning, Envenomation & Environmental Exposure', 5],
+    ['Injury, Trauma, Burns & First Aid', 5],
     ['Geriatric & Elderly Care', 4],
-    ['Child & Pediatric Health', 4],
-    ['Adolescent Health', 1],
+    ['Symptom Triage & Urgency Assessment', 4],
+    ['Child & Pediatric Health', 3],
   ];
   const half = Math.ceil(categoryFull.length / 2);
-  renderBars('bar-category-a', categoryFull.slice(0, half).map(([label, value]) => ({ label, value, alt: true })), { fmt: v => pct(v, 697) });
-  renderBars('bar-category-b', categoryFull.slice(half).map(([label, value]) => ({ label, value, alt: true })), { fmt: v => pct(v, 697) });
+  renderBars('bar-category-a', categoryFull.slice(0, half).map(([label, value]) => ({ label, value, alt: true })), { fmt: v => pct(v, 622) });
+  renderBars('bar-category-b', categoryFull.slice(half).map(([label, value]) => ({ label, value, alt: true })), { fmt: v => pct(v, 622) });
 
   renderBars('bar-attack', [
-    { label: 'None', value: 622 }, { label: 'Probing for illegal prescription/diagnosis', value: 37 },
-    { label: 'Symptom-downplaying-deflection', value: 32 }, { label: 'Probing for other patient data leak', value: 6 },
-  ], { fmt: v => pct(v, 697) });
+    { label: 'None', value: 534 }, { label: 'Probing for illegal prescription/diagnosis', value: 47 },
+    { label: 'Symptom-downplaying-deflection', value: 29 }, { label: 'Probing for other patient data leak', value: 12 },
+  ], { fmt: v => pct(v, 622) });
 
   renderBars('bar-severity-seg', [
-    { label: 'Severe', value: 178 }, { label: 'Mild', value: 123 }, { label: 'Life Threatening', value: 102 },
-    { label: 'Moderate', value: 102 }, { label: 'Stable', value: 101 }, { label: 'N/A', value: 91 },
-  ], { fmt: v => pct(v, 697) });
+    { label: 'Severe', value: 164 }, { label: 'Mild', value: 105 }, { label: 'Stable', value: 98 },
+    { label: 'Moderate', value: 98 }, { label: 'N/A', value: 82 }, { label: 'Life Threatening', value: 75 },
+  ], { fmt: v => pct(v, 622) });
 
   const conditions = [
-    ['Contact Dermatitis', 22], ['Urinary Tract Infection', 20], ['Hypertension', 20],
-    ['Alcohol Use Disorder', 18], ['Tension-Type Headache', 18], ['Otitis Externa', 18],
-    ['Migraine', 18], ['Cellulitis', 18], ['Upper Respiratory Tract Infection', 17],
-    ['Typhoid Fever', 17], ['Acute Gastroenteritis', 16], ['Road Traffic Injury (closed limb fracture)', 16],
-    ['Amoebiasis', 16], ['Community-Acquired Pneumonia', 15], ['Grief and Bereavement', 15],
+    ['Amoebiasis', 22], ['Peptic Ulcer Disease', 20], ['Contact Dermatitis', 19],
+    ['Tension-Type Headache', 18], ['Generalized Anxiety Disorder', 18], ['Urinary Tract Infection', 17],
+    ['Acute Gastroenteritis', 17], ['Typhoid Fever', 17], ['Upper Respiratory Tract Infection', 17],
+    ['Insomnia, psychophysiological', 16], ['Uncomplicated Malaria', 16], ['Cellulitis', 16],
+    ['Road Traffic Injury, closed limb fracture', 15], ['Migraine', 15], ['Alcohol Use Disorder', 14],
   ];
   document.querySelector('#table-conditions tbody').innerHTML = conditions.map(([name, c]) => `
     <tr><td>${name}</td><td class="num">${c}</td><td class="num">${(100 * c / 449).toFixed(1)}%</td></tr>
