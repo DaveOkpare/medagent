@@ -1,0 +1,212 @@
+"""
+Audits data/patients.json for internal persona-coherence problems a validating
+clinician would notice as "this reads unrealistic/off," even though every
+field individually passes PatientBiodata's Pydantic validation -- the same
+"cross-reference, not per-field" audit category as audit_session_seeds.py and
+audit_emr_content.py, one level up: this checks the PERSONA itself, not the
+session segments or the EMR content built on top of it.
+
+Checks (each documented at its own function below):
+1. Age vs. occupation -- a bare age-band/keyword check, not a real occupation
+   taxonomy: flags a clearly adult professional title on a young child, and a
+   bare "pupil"/"student" occupation on someone well into adulthood.
+2. Age vs. marital_status -- flags Married/Divorced/Widowed under age 15 (a
+   deliberately low, conservative threshold: early marriage in the 15-17 band
+   is a real, documented regional pattern this dataset should be able to
+   represent, so only the clearly-impossible band is flagged).
+3. Age vs. education_level -- flags Tertiary education claimed at an age
+   before it could plausibly have been completed.
+4. consultation_type vs. proxy_details/age coherence -- proxy_details must be
+   populated iff consultation_type != SELF; PROXY_MOTHER_CHILD implies a
+   child patient, PROXY_ADULT_PARENT implies an older adult patient (both
+   generous bounds -- this is a coherence floor, not a strict age cutoff).
+5. household_structure vs. age -- flags "husband"/"wife"/"married" language
+   in household_structure for a patient too young for check #2 to already
+   have flagged via marital_status alone (catches the same problem stated in
+   free text instead of the enum field).
+6. SocioculturalContext.residence_type vs. displacement_status -- flags the
+   direct contradiction (DISPLACED_CAMP residence with a displacement_status
+   that explicitly says "not displaced", or the reverse: displacement_status
+   describing an IDP/refugee camp while residence_type isn't DISPLACED_CAMP).
+7. distance_to_nearest_facility_km vs. residence_type -- generous outlier
+   bounds only (an Urban patient >50km from any facility, or a Rural/Displaced
+   patient <0.2km from one), not a precise geographic claim.
+8. Name script consistency -- per-nationality character-profile self-
+   consistency check (not an external name database): flags a name using a
+   script wildly inconsistent with every other patient of the same
+   nationality in this corpus (e.g. non-Latin characters where every other
+   entry for that nationality is Latin-script).
+
+Fix policy: none of these are auto-fixed -- every one needs a human/clinical
+judgment call about what the CORRECT value should be (there's no formula for
+"the right occupation" the way there is for complexity tier), so this script
+only reports, with full detail written to --report for a follow-up pass.
+
+Usage:
+    python src/sampling/audit_persona_realism.py [--report PATH] [--examples N]
+"""
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
+
+from data.patients_store import load_patients
+
+_ADULT_PROFESSIONAL_KEYWORDS = (
+    "accountant", "engineer", "doctor", "lawyer", "driver", "manager", "teacher", "nurse",
+    "farmer", "trader", "mechanic", "electrician", "civil servant", "banker", "professor",
+    "pilot", "surgeon", "police", "soldier", "clerk", "secretary", "administrator", "technician",
+    "consultant", "supervisor", "executive", "entrepreneur", "businessman", "businesswoman",
+)
+_CHILD_OCCUPATION_KEYWORDS = ("pupil", "student", "schoolchild", "preschooler", "infant", "toddler", "none", "not applicable")
+_BARE_STUDENT_KEYWORDS = ("primary school pupil", "secondary school student", "schoolchild", "preschooler")
+
+_FAMILY_KEYWORDS = ("husband", "wife", "married", "spouse")
+
+
+def check_age_occupation(age: float, occupation: str) -> Optional[str]:
+    occ_lower = occupation.lower()
+    if age < 10 and any(k in occ_lower for k in _ADULT_PROFESSIONAL_KEYWORDS):
+        return f"age {age} with adult-professional occupation '{occupation}'"
+    if age >= 20 and any(k in occ_lower for k in _BARE_STUDENT_KEYWORDS):
+        return f"age {age} with child-school occupation '{occupation}'"
+    return None
+
+
+def check_age_marital_status(age: float, marital_status: str) -> Optional[str]:
+    ms_lower = marital_status.strip().lower()
+    if age < 15 and ms_lower != "single" and "not applicable" not in ms_lower and "n/a" not in ms_lower:
+        return f"age {age} with marital_status '{marital_status}'"
+    return None
+
+
+def check_age_education(age: float, education_level: str) -> Optional[str]:
+    if age < 18 and "tertiary" in education_level.lower():
+        return f"age {age} with education_level '{education_level}'"
+    return None
+
+
+def check_consultation_proxy(consultation_type: str, proxy_details: Optional[str], age: float) -> Optional[str]:
+    is_self = consultation_type == "Patient querying for self"
+    if is_self and proxy_details:
+        return f"consultation_type is SELF but proxy_details is populated: '{proxy_details}'"
+    if not is_self and not proxy_details:
+        return f"consultation_type '{consultation_type}' but proxy_details is empty"
+    if "Mother / Father" in consultation_type and age > 17:
+        return f"PROXY_MOTHER_CHILD consultation_type but patient age is {age}"
+    if "Adult child" in consultation_type and age < 40:
+        return f"PROXY_ADULT_PARENT consultation_type but patient age is {age}"
+    return None
+
+
+def check_household_age(age: float, household_structure: str) -> Optional[str]:
+    hs_lower = household_structure.lower()
+    if age < 15 and any(k in hs_lower for k in _FAMILY_KEYWORDS):
+        return f"age {age} with household_structure implying a spouse: '{household_structure}'"
+    return None
+
+
+def check_displacement(residence_type: str, displacement_status: Optional[str]) -> Optional[str]:
+    ds_lower = (displacement_status or "").lower()
+    if residence_type == "IDP / Refugee Camp Settlement" and "not displaced" in ds_lower:
+        return f"residence_type is a displaced-persons camp but displacement_status says '{displacement_status}'"
+    if residence_type != "IDP / Refugee Camp Settlement" and ("idp" in ds_lower or "refugee camp" in ds_lower):
+        return f"displacement_status describes a camp ('{displacement_status}') but residence_type is '{residence_type}'"
+    return None
+
+
+def check_distance(residence_type: str, distance_km: Optional[float]) -> Optional[str]:
+    if distance_km is None:
+        return None
+    if residence_type == "Urban" and distance_km > 50:
+        return f"residence_type Urban but distance_to_nearest_facility_km is {distance_km}"
+    if residence_type in ("Rural", "IDP / Refugee Camp Settlement") and distance_km < 0.2:
+        return f"residence_type '{residence_type}' but distance_to_nearest_facility_km is only {distance_km}"
+    return None
+
+
+_NON_LATIN_RE = re.compile(r"[^\x00-\x7FÀ-ſ‘’“”\-' .]")
+
+
+def check_name_script(name: str, nationality: str, nationality_has_nonlatin: Dict[str, bool]) -> Optional[str]:
+    has_nonlatin = bool(_NON_LATIN_RE.search(name))
+    if has_nonlatin and not nationality_has_nonlatin.get(nationality, False):
+        return f"name '{name}' uses non-Latin characters, inconsistent with every other {nationality} patient in this corpus"
+    return None
+
+
+def audit(patients: List[Dict[str, Any]]) -> Dict[str, Any]:
+    counts: Counter = Counter()
+    flagged: Dict[str, List[str]] = defaultdict(list)
+
+    # For the name-script check: does ANY other patient of this nationality use non-Latin script?
+    by_nat: Dict[str, List[str]] = defaultdict(list)
+    for p in patients:
+        by_nat[p["nationality"]].append(p["name"])
+    nationality_has_nonlatin = {
+        nat: any(_NON_LATIN_RE.search(n) for n in names) for nat, names in by_nat.items()
+    }
+
+    for p in patients:
+        mrn_no = p["mrn_no"]
+        age = p["age"]
+        sc = p["sociocultural"]
+
+        checks = [
+            ("age_occupation", check_age_occupation(age, p["occupation"])),
+            ("age_marital_status", check_age_marital_status(age, p["marital_status"])),
+            ("age_education", check_age_education(age, sc["education_level"])),
+            ("consultation_proxy", check_consultation_proxy(p["consultation_type"], p.get("proxy_details"), age)),
+            ("household_age", check_household_age(age, sc["household_structure"])),
+            ("displacement", check_displacement(sc["residence_type"], sc.get("displacement_status"))),
+            ("distance", check_distance(sc["residence_type"], sc.get("distance_to_nearest_facility_km"))),
+            ("name_script", check_name_script(p["name"], p["nationality"], nationality_has_nonlatin)),
+        ]
+        for key, issue in checks:
+            if issue:
+                counts[key] += 1
+                flagged[mrn_no].append(f"{key}: {issue}")
+
+    return {"counts": counts, "flagged": flagged}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--report", type=str, default=None)
+    parser.add_argument("--examples", type=int, default=15)
+    args = parser.parse_args()
+
+    patients = load_patients()
+    print(f"Auditing {len(patients)} patient personas...")
+
+    result = audit(patients)
+    print("\nIssue counts:")
+    for k, v in result["counts"].most_common():
+        print(f"  {k}: {v}")
+
+    n_flagged = len(result["flagged"])
+    print(f"\n{n_flagged}/{len(patients)} patients have >=1 flagged issue.")
+
+    if args.examples:
+        print(f"\nExample flagged patients (first {args.examples}):")
+        for mrn_no, issues in list(result["flagged"].items())[:args.examples]:
+            print(f"  {mrn_no}:")
+            for line in issues:
+                print(f"    - {line}")
+
+    if args.report:
+        Path(args.report).write_text(json.dumps({
+            "counts": dict(result["counts"]),
+            "flagged": result["flagged"],
+        }, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"\nFull report written to {args.report}")
+
+
+if __name__ == "__main__":
+    main()
