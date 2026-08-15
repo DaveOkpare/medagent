@@ -40,7 +40,7 @@ from sampling.conversation import eligible_discussion_types, new_coverage_state,
 from sampling.select_benchmark_sessions import build_corpus_frequencies, score_session
 
 DEFAULT_SEED = 20260812
-PATIENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "patientbiodata_eval.json"
+PATIENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
 OUT_PATH = Path(__file__).resolve().parents[1] / "data" / "session_seeds_eval.json"
 
 _HORIZON_DAYS_ESTABLISHED = {

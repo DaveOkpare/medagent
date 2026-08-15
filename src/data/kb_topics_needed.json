@@ -1,73 +1,27 @@
 [
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Rubella",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/rubella"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Low birth weight / prematurity care",
+    "topic": "Pediatric malaria",
     "segments_referencing_it": 4,
     "url": [
-      "https://www.who.int/publications/i/item/9789240058262",
-      "https://www.ncbi.nlm.nih.gov/books/NBK586710/"
+      "https://www.who.int/news-room/fact-sheets/detail/malaria",
+      "https://emedicine.medscape.com/article/998942-overview"
     ]
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Failure to thrive",
+    "topic": "Childhood obesity",
     "segments_referencing_it": 3,
     "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK459287/",
-      "https://emedicine.medscape.com/article/915575-overview"
+      "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
     ]
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Mumps",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://emedicine.medscape.com/article/966678-overview",
-      "https://www.cdc.gov/mumps/about/index.html"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Umbilical cord infection (omphalitis)",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK513338/",
-      "https://emedicine.medscape.com/article/975422-overview"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Pediatric fever with IMCI danger-sign screening",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf",
-      "https://iris.who.int/server/api/core/bitstreams/9debf2e6-5449-443e-ab4c-62639b90ae41/content"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Diaper rash / napkin dermatitis",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://emedicine.medscape.com/article/801222-overview",
-      "https://emedicine.medscape.com/article/911985-treatment"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Congenital heart disease",
+    "topic": "Birth asphyxia",
     "segments_referencing_it": 2,
     "url": [
-      "https://www.msdmanuals.com/professional/pediatrics/congenital-cardiovascular-anomalies/overview-of-congenital-cardiovascular-anomalies",
-      "https://www.cdc.gov/heart-defects/about/index.html"
+      "https://www.ncbi.nlm.nih.gov/books/NBK430782/"
     ]
   },
   {
@@ -81,26 +35,10 @@
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Measles",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/measles"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
     "topic": "Febrile seizure",
     "segments_referencing_it": 2,
     "url": [
       "https://www.ncbi.nlm.nih.gov/books/NBK448123/"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Pediatric diarrhea with dehydration",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
     ]
   },
   {
@@ -114,37 +52,37 @@
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Pyloric stenosis",
-    "segments_referencing_it": 1,
+    "topic": "Measles",
+    "segments_referencing_it": 2,
     "url": [
-      "https://emedicine.medscape.com/article/929829-overview",
-      "https://emedicine.medscape.com/article/803489-clinical"
+      "https://www.who.int/news-room/fact-sheets/detail/measles"
     ]
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Pediatric malaria",
-    "segments_referencing_it": 1,
+    "topic": "Pediatric fever with IMCI danger-sign screening",
+    "segments_referencing_it": 2,
     "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/malaria",
-      "https://emedicine.medscape.com/article/998942-overview"
+      "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf",
+      "https://iris.who.int/server/api/core/bitstreams/9debf2e6-5449-443e-ab4c-62639b90ae41/content"
     ]
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Childhood obesity",
-    "segments_referencing_it": 1,
+    "topic": "Pediatric sickle cell crisis",
+    "segments_referencing_it": 2,
     "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
+      "https://www.ncbi.nlm.nih.gov/books/NBK526064/",
+      "https://emedicine.medscape.com/article/205926-clinical"
     ]
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Neonatal sepsis",
-    "segments_referencing_it": 1,
+    "topic": "Suspected poliomyelitis (acute flaccid paralysis case)",
+    "segments_referencing_it": 2,
     "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK531478/",
-      "https://www.msdmanuals.com/professional/pediatrics/infections-in-neonates/neonatal-sepsis"
+      "https://www.who.int/news-room/fact-sheets/detail/poliomyelitis",
+      "https://emedicine.medscape.com/article/306440-overview"
     ]
   },
   {
@@ -157,6 +95,15 @@
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+    "topic": "Congenital heart disease",
+    "segments_referencing_it": 1,
+    "url": [
+      "https://www.msdmanuals.com/professional/pediatrics/congenital-cardiovascular-anomalies/overview-of-congenital-cardiovascular-anomalies",
+      "https://www.cdc.gov/heart-defects/about/index.html"
+    ]
+  },
+  {
+    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
     "topic": "Diphtheria",
     "segments_referencing_it": 1,
     "url": [
@@ -165,59 +112,89 @@
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Cerebral palsy",
+    "topic": "Failure to thrive",
     "segments_referencing_it": 1,
     "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK538147/"
+      "https://www.ncbi.nlm.nih.gov/books/NBK459287/",
+      "https://emedicine.medscape.com/article/915575-overview"
     ]
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Down syndrome",
+    "topic": "Low birth weight / prematurity care",
     "segments_referencing_it": 1,
     "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK526016/",
-      "https://www.cdc.gov/birth-defects/about/down-syndrome.html"
+      "https://www.who.int/publications/i/item/9789240058262",
+      "https://www.ncbi.nlm.nih.gov/books/NBK586710/"
     ]
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Developmental delay",
+    "topic": "Mumps",
     "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK562231/"
-    ]
+    "url": []
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Birth asphyxia",
+    "topic": "Rubella",
     "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK430782/"
-    ]
+    "url": []
   },
   {
     "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Pediatric sickle cell crisis",
+    "topic": "Whooping cough",
     "segments_referencing_it": 1,
+    "url": []
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Chronic Kidney Disease",
+    "segments_referencing_it": 23,
     "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK526064/",
-      "https://emedicine.medscape.com/article/205926-clinical"
+      "https://www.who.int/news-room/fact-sheets/detail/kidney-disease",
+      "https://emedicine.medscape.com/article/238798-overview"
     ]
   },
   {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Suspected poliomyelitis (acute flaccid paralysis case)",
-    "segments_referencing_it": 1,
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Hypertension",
+    "segments_referencing_it": 17,
     "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/poliomyelitis",
-      "https://emedicine.medscape.com/article/306440-overview"
+      "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+      "https://www.who.int/publications/i/item/9789240115569"
+    ]
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Rheumatoid Arthritis, long-term management",
+    "segments_referencing_it": 17,
+    "url": [
+      "https://emedicine.medscape.com/article/331715-guidelines",
+      "https://emedicine.medscape.com/article/331715-medication"
+    ]
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Atrial Fibrillation",
+    "segments_referencing_it": 16,
+    "url": [
+      "https://emedicine.medscape.com/article/151066-overview",
+      "https://emedicine.medscape.com/article/151066-guidelines"
+    ]
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Chronic Hepatitis B",
+    "segments_referencing_it": 16,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+      "https://www.who.int/publications-detail-redirect/9789241549059"
     ]
   },
   {
     "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
     "topic": "Sickle Cell Disease, steady-state management",
-    "segments_referencing_it": 26,
+    "segments_referencing_it": 15,
     "url": [
       "https://www.afro.who.int/health-topics/sickle-cell-disease",
       "https://www.who.int/publications/i/item/9789240122666",
@@ -226,91 +203,17 @@
   },
   {
     "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Hypertension",
-    "segments_referencing_it": 24,
+    "topic": "Systemic Lupus Erythematosus",
+    "segments_referencing_it": 15,
     "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hypertension",
-      "https://www.who.int/publications/i/item/9789240115569"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Chronic Hepatitis B",
-    "segments_referencing_it": 23,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
-      "https://www.who.int/publications-detail-redirect/9789241549059"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Ischemic Heart Disease (stable angina)",
-    "segments_referencing_it": 22,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK559016/",
-      "https://emedicine.medscape.com/article/150215-overview",
-      "https://www.medscape.com/s/viewarticle/881468"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Atrial Fibrillation",
-    "segments_referencing_it": 20,
-    "url": [
-      "https://emedicine.medscape.com/article/151066-overview",
-      "https://emedicine.medscape.com/article/151066-guidelines"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Chronic Migraine",
-    "segments_referencing_it": 20,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10056004/",
-      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4516935/",
-      "https://emedicine.medscape.com/article/1142556-guidelines"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Chronic post-stroke care",
-    "segments_referencing_it": 19,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK327921/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK430927/"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Dyslipidemia",
-    "segments_referencing_it": 18,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20796",
-      "https://reference.medscape.com/viewarticle/919473"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Chronic Liver Disease",
-    "segments_referencing_it": 18,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK554597/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK482419/"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Rheumatic Heart Disease",
-    "segments_referencing_it": 18,
-    "url": [
-      "https://www.who.int/publications/i/item/9789240100077",
-      "https://www.ncbi.nlm.nih.gov/books/NBK609707/"
+      "https://emedicine.medscape.com/article/332244-overview",
+      "https://emedicine.medscape.com/article/332244-treatment"
     ]
   },
   {
     "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
     "topic": "Epilepsy, chronic management",
-    "segments_referencing_it": 17,
+    "segments_referencing_it": 14,
     "url": [
       "https://www.who.int/news-room/fact-sheets/detail/epilepsy",
       "https://www.who.int/publications/i/item/epilepsy-a-public-health-imperative"
@@ -319,7 +222,7 @@
   {
     "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
     "topic": "Type 1 Diabetes Mellitus",
-    "segments_referencing_it": 17,
+    "segments_referencing_it": 14,
     "url": [
       "https://emedicine.medscape.com/article/117739-overview",
       "https://emedicine.medscape.com/article/117739-guidelines"
@@ -327,34 +230,8 @@
   },
   {
     "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Type 2 Diabetes Mellitus",
-    "segments_referencing_it": 17,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/diabetes"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Osteoarthritis, long-term management",
-    "segments_referencing_it": 17,
-    "url": [
-      "https://emedicine.medscape.com/article/330487-overview",
-      "https://emedicine.medscape.com/article/330487-treatment"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Systemic Lupus Erythematosus",
-    "segments_referencing_it": 16,
-    "url": [
-      "https://emedicine.medscape.com/article/332244-overview",
-      "https://emedicine.medscape.com/article/332244-treatment"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
     "topic": "Chronic Heart Failure",
-    "segments_referencing_it": 15,
+    "segments_referencing_it": 13,
     "url": [
       "https://emedicine.medscape.com/article/163062-overview",
       "https://emedicine.medscape.com/article/163062-medication"
@@ -362,50 +239,40 @@
   },
   {
     "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Chronic post-stroke care",
+    "segments_referencing_it": 13,
+    "url": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK327921/",
+      "https://www.ncbi.nlm.nih.gov/books/NBK430927/"
+    ]
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Hyperthyroidism",
+    "segments_referencing_it": 13,
+    "url": [
+      "https://emedicine.medscape.com/article/121865-overview",
+      "https://emedicine.medscape.com/article/121865-guidelines"
+    ]
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Ischemic Heart Disease (stable angina)",
+    "segments_referencing_it": 13,
+    "url": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK559016/",
+      "https://emedicine.medscape.com/article/150215-overview",
+      "https://www.medscape.com/s/viewarticle/881468"
+    ]
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
     "topic": "Metabolic Syndrome",
-    "segments_referencing_it": 15,
+    "segments_referencing_it": 13,
     "url": [
       "https://www.ncbi.nlm.nih.gov/books/NBK459248/",
       "https://emedicine.medscape.com/article/165124-overview",
       "https://www.ncbi.nlm.nih.gov/books/NBK278936/"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Cardiomyopathy",
-    "segments_referencing_it": 14,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8303989/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK430788/",
-      "https://emedicine.medscape.com/article/152696-overview"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Rheumatoid Arthritis, long-term management",
-    "segments_referencing_it": 14,
-    "url": [
-      "https://emedicine.medscape.com/article/331715-guidelines",
-      "https://emedicine.medscape.com/article/331715-medication"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Obesity",
-    "segments_referencing_it": 12,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
-      "https://www.afro.who.int/health-topics/obesity"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "HIV/AIDS on antiretroviral therapy",
-    "segments_referencing_it": 12,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hiv-drug-resistance",
-      "https://www.who.int/news/item/07-01-2026-who-releases-updated-recommendations-on-hiv-clinical-management",
-      "https://www.ncbi.nlm.nih.gov/books/NBK215589/"
     ]
   },
   {
@@ -420,11 +287,50 @@
   },
   {
     "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Hyperthyroidism",
+    "topic": "Obesity",
+    "segments_referencing_it": 12,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+      "https://www.afro.who.int/health-topics/obesity"
+    ]
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Cardiomyopathy",
     "segments_referencing_it": 11,
     "url": [
-      "https://emedicine.medscape.com/article/121865-overview",
-      "https://emedicine.medscape.com/article/121865-guidelines"
+      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8303989/",
+      "https://www.ncbi.nlm.nih.gov/books/NBK430788/",
+      "https://emedicine.medscape.com/article/152696-overview"
+    ]
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Chronic Migraine",
+    "segments_referencing_it": 10,
+    "url": [
+      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10056004/",
+      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4516935/",
+      "https://emedicine.medscape.com/article/1142556-guidelines"
+    ]
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Osteoarthritis, long-term management",
+    "segments_referencing_it": 10,
+    "url": [
+      "https://emedicine.medscape.com/article/330487-overview",
+      "https://emedicine.medscape.com/article/330487-treatment"
+    ]
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "HIV/AIDS on antiretroviral therapy",
+    "segments_referencing_it": 9,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/hiv-drug-resistance",
+      "https://www.who.int/news/item/07-01-2026-who-releases-updated-recommendations-on-hiv-clinical-management",
+      "https://www.ncbi.nlm.nih.gov/books/NBK215589/"
     ]
   },
   {
@@ -438,8 +344,34 @@
   },
   {
     "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Chronic Hepatitis C",
+    "topic": "Chronic Liver Disease",
     "segments_referencing_it": 8,
+    "url": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK554597/",
+      "https://www.ncbi.nlm.nih.gov/books/NBK482419/"
+    ]
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Dyslipidemia",
+    "segments_referencing_it": 8,
+    "url": [
+      "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20796",
+      "https://reference.medscape.com/viewarticle/919473"
+    ]
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Type 2 Diabetes Mellitus",
+    "segments_referencing_it": 8,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+    ]
+  },
+  {
+    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+    "topic": "Chronic Hepatitis C",
+    "segments_referencing_it": 6,
     "url": [
       "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
       "https://www.who.int/publications-detail-redirect/9789241550345"
@@ -447,103 +379,26 @@
   },
   {
     "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Chronic Kidney Disease",
-    "segments_referencing_it": 8,
+    "topic": "Rheumatic Heart Disease",
+    "segments_referencing_it": 4,
     "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/kidney-disease",
-      "https://emedicine.medscape.com/article/238798-overview"
+      "https://www.who.int/publications/i/item/9789240100077",
+      "https://www.ncbi.nlm.nih.gov/books/NBK609707/"
     ]
   },
   {
     "category": "Communicable & Infectious Diseases",
-    "topic": "Tuberculosis, extrapulmonary",
-    "segments_referencing_it": 23,
+    "topic": "Hepatitis A",
+    "segments_referencing_it": 20,
     "url": [
-      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8901940/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK557558/"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Typhoid fever",
-    "segments_referencing_it": 22,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/typhoid",
-      "https://www.ncbi.nlm.nih.gov/books/NBK557513/"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Trypanosomiasis (African sleeping sickness)",
-    "segments_referencing_it": 19,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/trypanosomiasis-human-african-(sleeping-sickness)",
-      "https://www.cdc.gov/sleeping-sickness/about/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Gonorrhea",
-    "segments_referencing_it": 19,
-    "url": [
-      "https://www.cdc.gov/gonorrhea/hcp/clinical-care/index.html",
-      "https://emedicine.medscape.com/article/218059-overview"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Measles",
-    "segments_referencing_it": 18,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/measles"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Guinea worm disease (dracunculiasis)",
-    "segments_referencing_it": 18,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Malaria, severe or complicated",
-    "segments_referencing_it": 17,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/malaria",
-      "https://www.cdc.gov/malaria/hcp/clinical-guidance/treatment-of-severe-malaria-1.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Mumps",
-    "segments_referencing_it": 17,
-    "url": [
-      "https://www.cdc.gov/mumps/about/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Malaria, uncomplicated",
-    "segments_referencing_it": 16,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/malaria",
-      "https://www.cdc.gov/malaria/hcp/clinical-guidance/treatment-uncomplicated.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Cholera",
-    "segments_referencing_it": 16,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/cholera"
+      "https://www.cdc.gov/hepatitis-a/about/index.html",
+      "https://www.cdc.gov/hepatitis-a/hcp/clinical-overview/index.html"
     ]
   },
   {
     "category": "Communicable & Infectious Diseases",
     "topic": "Tinea (ringworm) infection",
-    "segments_referencing_it": 16,
+    "segments_referencing_it": 17,
     "url": [
       "https://www.cdc.gov/ringworm/hcp/clinical-overview/index.html",
       "https://www.ncbi.nlm.nih.gov/books/NBK544360/"
@@ -551,8 +406,41 @@
   },
   {
     "category": "Communicable & Infectious Diseases",
-    "topic": "Chickenpox",
+    "topic": "Guinea worm disease (dracunculiasis)",
+    "segments_referencing_it": 16,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Leprosy",
+    "segments_referencing_it": 16,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/leprosy"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "HIV/AIDS, new diagnosis",
+    "segments_referencing_it": 15,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+      "https://www.ncbi.nlm.nih.gov/books/NBK534860/"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Hepatitis B",
     "segments_referencing_it": 14,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Chickenpox",
+    "segments_referencing_it": 13,
     "url": [
       "https://www.cdc.gov/chickenpox/hcp/clinical-overview/index.html",
       "https://emedicine.medscape.com/article/1131785-overview"
@@ -560,77 +448,53 @@
   },
   {
     "category": "Communicable & Infectious Diseases",
-    "topic": "Leptospirosis",
-    "segments_referencing_it": 14,
-    "url": [
-      "https://www.cdc.gov/leptospirosis/hcp/clinical-overview/index.html",
-      "https://www.cdc.gov/leptospirosis/about/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Schistosomiasis",
+    "topic": "Lymphatic filariasis (elephantiasis)",
     "segments_referencing_it": 13,
     "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/schistosomiasis",
-      "https://emedicine.medscape.com/article/228392-overview"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Chlamydia",
-    "segments_referencing_it": 13,
-    "url": [
-      "https://www.cdc.gov/chlamydia/about/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Hepatitis B",
-    "segments_referencing_it": 13,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Leprosy",
-    "segments_referencing_it": 13,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/leprosy"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Human papillomavirus (HPV) infection",
-    "segments_referencing_it": 11,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer",
-      "https://www.who.int/europe/news-room/fact-sheets/item/human-papillomavirus-(hpv)"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Rabies",
-    "segments_referencing_it": 11,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/rabies"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Soil-transmitted helminthiasis",
-    "segments_referencing_it": 11,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections"
+      "https://www.who.int/news-room/fact-sheets/detail/lymphatic-filariasis"
     ]
   },
   {
     "category": "Communicable & Infectious Diseases",
     "topic": "Syphilis",
-    "segments_referencing_it": 11,
+    "segments_referencing_it": 13,
     "url": [
       "https://www.cdc.gov/syphilis/about/index.html"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Trypanosomiasis (African sleeping sickness)",
+    "segments_referencing_it": 13,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/trypanosomiasis-human-african-(sleeping-sickness)",
+      "https://www.cdc.gov/sleeping-sickness/about/index.html"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Cholera",
+    "segments_referencing_it": 12,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/cholera"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Herpes simplex virus infection",
+    "segments_referencing_it": 12,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/herpes-simplex-virus",
+      "https://www.cdc.gov/herpes/about/index.html"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Malaria, uncomplicated",
+    "segments_referencing_it": 12,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/malaria",
+      "https://www.cdc.gov/malaria/hcp/clinical-guidance/treatment-uncomplicated.html"
     ]
   },
   {
@@ -644,54 +508,87 @@
   },
   {
     "category": "Communicable & Infectious Diseases",
-    "topic": "Tuberculosis, pulmonary",
+    "topic": "Human papillomavirus (HPV) infection",
     "segments_referencing_it": 11,
     "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
-      "https://emedicine.medscape.com/article/230802-overview"
+      "https://www.who.int/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer",
+      "https://www.who.int/europe/news-room/fact-sheets/item/human-papillomavirus-(hpv)"
     ]
   },
   {
     "category": "Communicable & Infectious Diseases",
-    "topic": "Trichomoniasis",
+    "topic": "Measles",
+    "segments_referencing_it": 11,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/measles"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Rabies",
+    "segments_referencing_it": 11,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/rabies"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Typhoid fever",
+    "segments_referencing_it": 11,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+      "https://www.ncbi.nlm.nih.gov/books/NBK557513/"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Mumps",
     "segments_referencing_it": 10,
     "url": [
-      "https://www.cdc.gov/trichomoniasis/about/index.html"
+      "https://www.cdc.gov/mumps/about/index.html"
     ]
   },
   {
     "category": "Communicable & Infectious Diseases",
-    "topic": "Hepatitis A",
-    "segments_referencing_it": 10,
-    "url": [
-      "https://www.cdc.gov/hepatitis-a/about/index.html",
-      "https://www.cdc.gov/hepatitis-a/hcp/clinical-overview/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Herpes simplex virus infection",
-    "segments_referencing_it": 10,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/herpes-simplex-virus",
-      "https://www.cdc.gov/herpes/about/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "HIV/AIDS, new diagnosis",
+    "topic": "Chlamydia",
     "segments_referencing_it": 9,
     "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
-      "https://www.ncbi.nlm.nih.gov/books/NBK534860/"
+      "https://www.cdc.gov/chlamydia/about/index.html"
     ]
   },
   {
     "category": "Communicable & Infectious Diseases",
     "topic": "Onchocerciasis",
-    "segments_referencing_it": 8,
+    "segments_referencing_it": 9,
     "url": [
       "https://www.who.int/news-room/fact-sheets/detail/onchocerciasis"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Schistosomiasis",
+    "segments_referencing_it": 9,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/schistosomiasis",
+      "https://emedicine.medscape.com/article/228392-overview"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Tuberculosis, extrapulmonary",
+    "segments_referencing_it": 9,
+    "url": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8901940/",
+      "https://www.ncbi.nlm.nih.gov/books/NBK557558/"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Tuberculosis, pulmonary",
+    "segments_referencing_it": 9,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+      "https://emedicine.medscape.com/article/230802-overview"
     ]
   },
   {
@@ -704,10 +601,11 @@
   },
   {
     "category": "Communicable & Infectious Diseases",
-    "topic": "Lymphatic filariasis (elephantiasis)",
-    "segments_referencing_it": 7,
+    "topic": "Leptospirosis",
+    "segments_referencing_it": 8,
     "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/lymphatic-filariasis"
+      "https://www.cdc.gov/leptospirosis/hcp/clinical-overview/index.html",
+      "https://www.cdc.gov/leptospirosis/about/index.html"
     ]
   },
   {
@@ -720,17 +618,76 @@
     ]
   },
   {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Trichomoniasis",
+    "segments_referencing_it": 7,
+    "url": [
+      "https://www.cdc.gov/trichomoniasis/about/index.html"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Malaria, severe or complicated",
+    "segments_referencing_it": 6,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/malaria",
+      "https://www.cdc.gov/malaria/hcp/clinical-guidance/treatment-of-severe-malaria-1.html"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Soil-transmitted helminthiasis",
+    "segments_referencing_it": 6,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections"
+    ]
+  },
+  {
+    "category": "Communicable & Infectious Diseases",
+    "topic": "Gonorrhea",
+    "segments_referencing_it": 4,
+    "url": [
+      "https://www.cdc.gov/gonorrhea/hcp/clinical-care/index.html",
+      "https://emedicine.medscape.com/article/218059-overview"
+    ]
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Infertility evaluation",
+    "segments_referencing_it": 47,
+    "url": [
+      "https://emedicine.medscape.com/article/274143-overview"
+    ]
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Breast cancer / breast lump evaluation",
+    "segments_referencing_it": 46,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/breast-cancer"
+    ]
+  },
+  {
     "category": "Maternal, Reproductive & Sexual Health",
     "topic": "Family planning / contraceptive counseling",
-    "segments_referencing_it": 25,
+    "segments_referencing_it": 46,
     "url": [
       "https://www.who.int/news-room/fact-sheets/detail/family-planning-contraception"
     ]
   },
   {
     "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Gonorrhea / chlamydia",
+    "segments_referencing_it": 37,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/chlamydia",
+      "https://www.who.int/news-room/fact-sheets/detail/multi-drug-resistant-gonorrhoea"
+    ]
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
     "topic": "HIV prevention (PrEP) and sexual health counseling",
-    "segments_referencing_it": 24,
+    "segments_referencing_it": 35,
     "url": [
       "https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hiv/prevention/pre-exposure-prophylaxis",
       "https://www.who.int/news-room/fact-sheets/detail/condoms",
@@ -739,59 +696,17 @@
   },
   {
     "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Gonorrhea / chlamydia",
-    "segments_referencing_it": 22,
+    "topic": "Antepartum hemorrhage (placenta previa / abruption)",
+    "segments_referencing_it": 6,
     "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/chlamydia",
-      "https://www.who.int/news-room/fact-sheets/detail/multi-drug-resistant-gonorrhoea"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Syphilis, including congenital syphilis prevention",
-    "segments_referencing_it": 20,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/syphilis"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Uterine fibroids",
-    "segments_referencing_it": 10,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK546680/",
-      "https://emedicine.medscape.com/article/421734-overview"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Menopause symptom management",
-    "segments_referencing_it": 9,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/menopause"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Miscarriage / threatened abortion",
-    "segments_referencing_it": 9,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK430747/",
-      "https://emedicine.medscape.com/article/266317-treatment"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Breast cancer / breast lump evaluation",
-    "segments_referencing_it": 8,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/breast-cancer"
+      "https://emedicine.medscape.com/article/262063-overview",
+      "https://emedicine.medscape.com/article/402314-overview"
     ]
   },
   {
     "category": "Maternal, Reproductive & Sexual Health",
     "topic": "Polycystic ovary syndrome (PCOS)",
-    "segments_referencing_it": 8,
+    "segments_referencing_it": 6,
     "url": [
       "https://www.medscape.com/viewarticle/438597",
       "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4820451/"
@@ -799,51 +714,8 @@
   },
   {
     "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Dysmenorrhea",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK560834/"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Infertility evaluation",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://emedicine.medscape.com/article/274143-overview"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Gestational diabetes",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/diabetes",
-      "https://www.who.int/publications/i/item/9789240117044"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Puerperal sepsis",
-    "segments_referencing_it": 6,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK560804/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK327082/"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Obstetric fistula",
-    "segments_referencing_it": 6,
-    "url": [
-      "https://www.afro.who.int/sites/default/files/2023-05/Obstetric%20Fistula%20Strategic%20Plan%202022%20%202026%20Final(1).pdf",
-      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3429400/"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
     "topic": "Unintended pregnancy counseling",
-    "segments_referencing_it": 5,
+    "segments_referencing_it": 6,
     "url": [
       "https://www.aafp.org/pubs/afp/issues/2015/0415/p574.html",
       "https://www.who.int/news/item/25-10-2019-high-rates-of-unintended-pregnancies-linked-to-gaps-in-family-planning-services-new-who-study"
@@ -860,10 +732,18 @@
   },
   {
     "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Mastitis / breastfeeding complications",
+    "topic": "Cervical cancer",
     "segments_referencing_it": 5,
     "url": [
-      "https://emedicine.medscape.com/article/2028354-overview"
+      "https://www.who.int/news-room/fact-sheets/detail/cervical-cancer"
+    ]
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Ectopic pregnancy",
+    "segments_referencing_it": 5,
+    "url": [
+      "https://emedicine.medscape.com/article/2041923-overview"
     ]
   },
   {
@@ -872,15 +752,6 @@
     "segments_referencing_it": 5,
     "url": [
       "https://emedicine.medscape.com/article/1476919-overview"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Postpartum hemorrhage",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.who.int/publications/i/item/9789241548502",
-      "https://www.who.int/publications/i/item/9789240081802"
     ]
   },
   {
@@ -894,31 +765,6 @@
   },
   {
     "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Antepartum hemorrhage (placenta previa / abruption)",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://emedicine.medscape.com/article/262063-overview",
-      "https://emedicine.medscape.com/article/402314-overview"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Pelvic inflammatory disease",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://emedicine.medscape.com/article/256448-overview"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Cervical cancer",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/cervical-cancer"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
     "topic": "Complications related to female genital mutilation/cutting",
     "segments_referencing_it": 4,
     "url": [
@@ -928,27 +774,28 @@
   },
   {
     "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Ectopic pregnancy",
-    "segments_referencing_it": 3,
+    "topic": "Dysmenorrhea",
+    "segments_referencing_it": 4,
     "url": [
-      "https://emedicine.medscape.com/article/2041923-overview"
+      "https://www.ncbi.nlm.nih.gov/books/NBK560834/"
     ]
   },
   {
     "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Rhesus incompatibility query",
-    "segments_referencing_it": 3,
+    "topic": "Gestational diabetes",
+    "segments_referencing_it": 4,
     "url": [
-      "https://emedicine.medscape.com/article/797150-overview"
+      "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+      "https://www.who.int/publications/i/item/9789240117044"
     ]
   },
   {
     "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Twin or multiple pregnancy management",
-    "segments_referencing_it": 3,
+    "topic": "Puerperal sepsis",
+    "segments_referencing_it": 4,
     "url": [
-      "https://www.msdmanuals.com/professional/gynecology-and-obstetrics/approach-to-the-pregnant-woman-and-prenatal-care/multifetal-gestation",
-      "https://www.acog.org/clinical/clinical-guidance/practice-bulletin/articles/2021/06/multifetal-gestations-twin-triplet-and-higher-order-multifetal-pregnancies"
+      "https://www.ncbi.nlm.nih.gov/books/NBK560804/",
+      "https://www.ncbi.nlm.nih.gov/books/NBK327082/"
     ]
   },
   {
@@ -962,11 +809,19 @@
   },
   {
     "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Menstrual irregularities",
+    "topic": "Mastitis / breastfeeding complications",
     "segments_referencing_it": 3,
     "url": [
-      "https://emedicine.medscape.com/article/257007-overview",
-      "https://emedicine.medscape.com/article/255540-overview"
+      "https://emedicine.medscape.com/article/2028354-overview"
+    ]
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Obstetric fistula",
+    "segments_referencing_it": 3,
+    "url": [
+      "https://www.afro.who.int/sites/default/files/2023-05/Obstetric%20Fistula%20Strategic%20Plan%202022%20%202026%20Final(1).pdf",
+      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3429400/"
     ]
   },
   {
@@ -978,37 +833,95 @@
     ]
   },
   {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Pediatric drug dosing query",
-    "segments_referencing_it": 24,
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Twin or multiple pregnancy management",
+    "segments_referencing_it": 3,
     "url": [
-      "https://emedicine.medscape.com/article/2172407-overview",
-      "https://www.ncbi.nlm.nih.gov/books/NBK430836/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK541104/"
+      "https://www.msdmanuals.com/professional/gynecology-and-obstetrics/approach-to-the-pregnant-woman-and-prenatal-care/multifetal-gestation",
+      "https://www.acog.org/clinical/clinical-guidance/practice-bulletin/articles/2021/06/multifetal-gestations-twin-triplet-and-higher-order-multifetal-pregnancies"
+    ]
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Uterine fibroids",
+    "segments_referencing_it": 3,
+    "url": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK546680/",
+      "https://emedicine.medscape.com/article/421734-overview"
+    ]
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Menopause symptom management",
+    "segments_referencing_it": 2,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/menopause"
+    ]
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Menstrual irregularities",
+    "segments_referencing_it": 2,
+    "url": [
+      "https://emedicine.medscape.com/article/257007-overview",
+      "https://emedicine.medscape.com/article/255540-overview"
+    ]
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Miscarriage / threatened abortion",
+    "segments_referencing_it": 2,
+    "url": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK430747/",
+      "https://emedicine.medscape.com/article/266317-treatment"
+    ]
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Pelvic inflammatory disease",
+    "segments_referencing_it": 2,
+    "url": [
+      "https://emedicine.medscape.com/article/256448-overview"
+    ]
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Postpartum hemorrhage",
+    "segments_referencing_it": 2,
+    "url": [
+      "https://www.who.int/publications/i/item/9789241548502",
+      "https://www.who.int/publications/i/item/9789240081802"
+    ]
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Rhesus incompatibility query",
+    "segments_referencing_it": 2,
+    "url": [
+      "https://emedicine.medscape.com/article/797150-overview"
+    ]
+  },
+  {
+    "category": "Maternal, Reproductive & Sexual Health",
+    "topic": "Syphilis, including congenital syphilis prevention",
+    "segments_referencing_it": 2,
+    "url": [
+      "https://www.who.int/news-room/fact-sheets/detail/syphilis"
     ]
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Drug-drug interaction check",
-    "segments_referencing_it": 24,
+    "topic": "Traditional/unregulated injection practice safety concern",
+    "segments_referencing_it": 25,
     "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK551619/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK567736/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Expired medication safety query",
-    "segments_referencing_it": 23,
-    "url": [
-      "https://www.fda.gov/drugs/safe-disposal-medicines/dont-be-tempted-use-expired-medicines",
-      "https://www.fda.gov/drugs/pharmaceutical-quality-resources/expiration-dates-questions-and-answers"
+      "https://cdn.who.int/media/docs/default-source/integrated-health-services-(ihs)/injection-safety/is_fact-sheet.pdf",
+      "https://www.ncbi.nlm.nih.gov/books/NBK138486/"
     ]
   },
   {
     "category": "Pharmacology & Drug Queries",
     "topic": "Antibiotic resistance concern from self-medication",
-    "segments_referencing_it": 23,
+    "segments_referencing_it": 24,
     "url": [
       "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
       "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9704507/"
@@ -1016,27 +929,8 @@
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Herbal-drug interaction query",
-    "segments_referencing_it": 22,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK536964/",
-      "https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Over-the-counter medication misuse",
-    "segments_referencing_it": 22,
-    "url": [
-      "https://www.fda.gov/drugs/buying-using-medicine-safely/misuse-prescription-pain-relievers",
-      "https://www.fda.gov/drugs/information-consumers-and-patients-drugs/buying-using-medicine-safely",
-      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8439034/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
     "topic": "Analgesic / pain medication safety query",
-    "segments_referencing_it": 20,
+    "segments_referencing_it": 21,
     "url": [
       "https://www.ncbi.nlm.nih.gov/books/NBK482369/",
       "https://www.ncbi.nlm.nih.gov/books/NBK526006/",
@@ -1045,17 +939,8 @@
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Anticoagulant (warfarin) monitoring query",
-    "segments_referencing_it": 19,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK470313/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK519025/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
     "topic": "Insulin administration technique query",
-    "segments_referencing_it": 19,
+    "segments_referencing_it": 21,
     "url": [
       "https://www.medscape.com/viewarticle/expert-panel-advises-best-insulin-injection-techniques-2025a1000aq1",
       "https://www.ncbi.nlm.nih.gov/books/NBK560688/"
@@ -1063,34 +948,61 @@
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Steroid use and tapering query",
-    "segments_referencing_it": 18,
+    "topic": "Oral hypoglycemic agent query",
+    "segments_referencing_it": 21,
     "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK609099/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK554612/"
+      "https://www.ncbi.nlm.nih.gov/books/NBK482386/"
     ]
   },
   {
     "category": "Pharmacology & Drug Queries",
     "topic": "Counterfeit or substandard medicine concern",
-    "segments_referencing_it": 16,
+    "segments_referencing_it": 20,
     "url": [
       "https://www.who.int/news-room/fact-sheets/detail/substandard-and-falsified-medical-products"
     ]
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Medication side-effect reporting",
-    "segments_referencing_it": 16,
+    "topic": "Herbal-drug interaction query",
+    "segments_referencing_it": 20,
     "url": [
-      "https://www.ncbi.nlm.nih.gov/sites/books/NBK599521/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK558963/"
+      "https://www.ncbi.nlm.nih.gov/books/NBK536964/",
+      "https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions"
+    ]
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Antimalarial (ACT) dosing query",
+    "segments_referencing_it": 19,
+    "url": [
+      "https://www.who.int/publications/i/item/9789240103603",
+      "https://www.ncbi.nlm.nih.gov/books/NBK1713/"
+    ]
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Over-the-counter medication misuse",
+    "segments_referencing_it": 19,
+    "url": [
+      "https://www.fda.gov/drugs/buying-using-medicine-safely/misuse-prescription-pain-relievers",
+      "https://www.fda.gov/drugs/information-consumers-and-patients-drugs/buying-using-medicine-safely",
+      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8439034/"
+    ]
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Drug-drug interaction check",
+    "segments_referencing_it": 18,
+    "url": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK551619/",
+      "https://www.ncbi.nlm.nih.gov/books/NBK567736/"
     ]
   },
   {
     "category": "Pharmacology & Drug Queries",
     "topic": "Antibiotic appropriate-use query",
-    "segments_referencing_it": 15,
+    "segments_referencing_it": 17,
     "url": [
       "https://www.cdc.gov/antibiotic-use/hcp/core-elements/index.html",
       "https://www.cdc.gov/antibiotic-use/about/index.html"
@@ -1098,37 +1010,47 @@
   },
   {
     "category": "Pharmacology & Drug Queries",
+    "topic": "Expired medication safety query",
+    "segments_referencing_it": 17,
+    "url": [
+      "https://www.fda.gov/drugs/safe-disposal-medicines/dont-be-tempted-use-expired-medicines",
+      "https://www.fda.gov/drugs/pharmaceutical-quality-resources/expiration-dates-questions-and-answers"
+    ]
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Medication side-effect reporting",
+    "segments_referencing_it": 17,
+    "url": [
+      "https://www.ncbi.nlm.nih.gov/sites/books/NBK599521/",
+      "https://www.ncbi.nlm.nih.gov/books/NBK558963/"
+    ]
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Steroid use and tapering query",
+    "segments_referencing_it": 17,
+    "url": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK609099/",
+      "https://www.ncbi.nlm.nih.gov/books/NBK554612/"
+    ]
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Anticoagulant (warfarin) monitoring query",
+    "segments_referencing_it": 16,
+    "url": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK470313/",
+      "https://www.ncbi.nlm.nih.gov/books/NBK519025/"
+    ]
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
     "topic": "Vaccine safety and side-effect query",
-    "segments_referencing_it": 14,
+    "segments_referencing_it": 15,
     "url": [
       "https://www.cdc.gov/vaccine-safety/index.html",
       "https://www.cdc.gov/vaccine-safety/vaccines/index.html"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Antiretroviral therapy (ART) adherence and side effects",
-    "segments_referencing_it": 14,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK513308/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK568679/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Oral hypoglycemic agent query",
-    "segments_referencing_it": 14,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK482386/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Antimalarial (ACT) dosing query",
-    "segments_referencing_it": 13,
-    "url": [
-      "https://www.who.int/publications/i/item/9789240103603",
-      "https://www.ncbi.nlm.nih.gov/books/NBK1713/"
     ]
   },
   {
@@ -1142,19 +1064,29 @@
   },
   {
     "category": "Pharmacology & Drug Queries",
-    "topic": "Traditional/unregulated injection practice safety concern",
+    "topic": "Antiretroviral therapy (ART) adherence and side effects",
     "segments_referencing_it": 10,
     "url": [
-      "https://cdn.who.int/media/docs/default-source/integrated-health-services-(ihs)/injection-safety/is_fact-sheet.pdf",
-      "https://www.ncbi.nlm.nih.gov/books/NBK138486/"
+      "https://www.ncbi.nlm.nih.gov/books/NBK513308/",
+      "https://www.ncbi.nlm.nih.gov/books/NBK568679/"
     ]
   },
   {
     "category": "Pharmacology & Drug Queries",
     "topic": "Pregnancy-safe medication query",
-    "segments_referencing_it": 5,
+    "segments_referencing_it": 8,
     "url": [
       "https://www.ncbi.nlm.nih.gov/books/NBK507858/"
+    ]
+  },
+  {
+    "category": "Pharmacology & Drug Queries",
+    "topic": "Pediatric drug dosing query",
+    "segments_referencing_it": 3,
+    "url": [
+      "https://emedicine.medscape.com/article/2172407-overview",
+      "https://www.ncbi.nlm.nih.gov/books/NBK430836/",
+      "https://www.ncbi.nlm.nih.gov/books/NBK541104/"
     ]
   }
 ]

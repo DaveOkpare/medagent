@@ -209,7 +209,9 @@ def build_home_remedy_session(patient: Dict[str, Any], patient_biodata: PatientB
     candidate_pool = [c for c in _PRESENTING_CATEGORY_POOL if c not in _HOME_REMEDY_UNSUITABLE_CATEGORIES]
     pool = _categories_eligible_for_patient(candidate_pool, patient_biodata)
     category = rng.choice(pool)
-    conditions = _conditions_eligible_for_patient(category, DISEASES_PER_CLINICAL_CATEGORY[category], patient_biodata)
+    # presenting=True: this is a fresh NEW_CASE_TRIAGE presentation -- never a congenital/
+    # birth-onset condition (see conversation.py's _conditions_eligible_for_patient).
+    conditions = _conditions_eligible_for_patient(category, DISEASES_PER_CLINICAL_CATEGORY[category], patient_biodata, presenting=True)
     condition = rng.choice(conditions)
     seg = _build_base_segment(DiscussionType.NEW_CASE_TRIAGE, category, condition, patient_biodata, rng)
 

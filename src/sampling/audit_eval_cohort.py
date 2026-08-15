@@ -30,7 +30,7 @@ from schema.patients import PatientBiodata
 from sampling.audit_session_seeds import audit_and_fix
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
-PATIENTS_PATH = DATA_DIR / "patientbiodata_eval.json"
+PATIENTS_PATH = DATA_DIR / "patient_eval.json"
 EMR_PATH = DATA_DIR / "emr_eval.json"
 SESSIONS_PATH = DATA_DIR / "session_seeds_eval.json"
 

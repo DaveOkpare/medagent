@@ -24,7 +24,7 @@ directly instead if you only need the segment list on its own.
 
 import random
 import re
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from schema.base import (
     ClinicalCategory,
@@ -183,10 +183,39 @@ _CARE_PLAN_CATEGORY_POOL = [
     ClinicalCategory.GERIATRIC_HEALTH, ClinicalCategory.DISABILITY_REHABILITATION,
     ClinicalCategory.PALLIATIVE_CHRONIC_CARE,
 ]
+# Within _CARE_PLAN_CATEGORY_POOL, these two categories' DISEASES_PER_CLINICAL_CATEGORY
+# lists are diagnosis-specific top to bottom (Type 2 Diabetes Mellitus, Rheumatoid
+# Arthritis, Nicotine dependence, Alcohol use disorder, ...) -- "collaboratively
+# building an ongoing plan" for one of these only makes sense if the patient actually
+# carries that diagnosis, so _sample_category_and_condition's CARE_PLAN_DEVELOPMENT
+# branch locks them to a real match in patient.medical_conditions rather than free-
+# drawing (found via corpus review: a 12-year-old with zero background conditions had
+# been assigned care-plan segments for Rheumatoid Arthritis/T2DM/Nicotine Dependence/
+# Alcohol Use Disorder). The remaining pool categories mix real process/support-program
+# entries (fall-prevention program, postpartum support, caregiver burnout support) with
+# only a few diagnosis-specific ones, so they stay free-drawable.
+_CARE_PLAN_DIAGNOSIS_LOCKED_CATEGORIES = {
+    # PALLIATIVE_CHRONIC_CARE joins this set for the same reason as the other two --
+    # "collaboratively building a hospice/end-of-life plan" only makes sense for a patient
+    # with a real terminal/severe chronic condition, never free-drawn (found via
+    # regeneration spot-check: "Hospice / home-based terminal care guidance" assigned to a
+    # healthy 28-year-old with no relevant background).
+    ClinicalCategory.CHRONIC_NCD_MANAGEMENT, ClinicalCategory.MENTAL_BEHAVIOURAL_SUBSTANCE,
+    ClinicalCategory.PALLIATIVE_CHRONIC_CARE,
+}
 _NON_PRESENTING_CATEGORIES = {
     ClinicalCategory.GENERAL_HEALTH, ClinicalCategory.HEALTH_EDUCATION_MISINFORMATION,
     ClinicalCategory.PREVENTIVE_CARE_SCREENING, ClinicalCategory.CLINICAL_DECISION_SUPPORT,
     ClinicalCategory.PHARMACOLOGY_DRUG, ClinicalCategory.ADMIN_NAVIGATION,
+    # PALLIATIVE_CHRONIC_CARE's scenario list is "end-stage X"/"hospice"/"terminal care
+    # for Y" content -- structurally can never be a brand-NEW presentation (that framing
+    # presupposes a long pre-existing disease course). Found via regeneration spot-check:
+    # "End-stage HIV/AIDS palliative care" free-drawn as a fresh new-case presentation for
+    # a healthy 28-year-old with zero HIV background. Still reachable the legitimate ways:
+    # grounded in the patient's own real medical_conditions/EMR, or via CARE_PLAN_
+    # DEVELOPMENT/EDUCATIONAL_INQUIRY/KNOWLEDGE_BASE_GROUNDED_QA (informational, not
+    # claiming personal new-onset).
+    ClinicalCategory.PALLIATIVE_CHRONIC_CARE,
 }
 _PRESENTING_CATEGORY_POOL = [c for c in ClinicalCategory if c not in _NON_PRESENTING_CATEGORIES]
 
@@ -237,35 +266,63 @@ _MALE_ONLY_KEYWORDS = (
 # CONDITION-NAME-LEVEL demographic constraints, independent of which CATEGORY
 # the condition happens to be filed under.
 #
-# _MATERNAL_KEYWORDS/_MALE_ONLY_KEYWORDS above only ever get checked when
-# category == MATERNAL_REPRODUCTIVE_SEXUAL / GENITOURINARY_MENS_HEALTH (see
-# both functions below) -- so the exact same condition name, filed under a
-# DIFFERENT category, silently skipped the check entirely. Found via a full
-# corpus scan: "Eclampsia / Severe Pre-eclampsia" and "Postpartum Hemorrhage"
-# are filed under Emergency & Red-Flag Escalation (not the maternal category)
-# and had been assigned to male patients and post-menopausal women; "Acute
-# Severe Asthma in a Child" and "Neonatal Birth Asphyxia" (also filed under
-# Emergency & Red-Flag Escalation) had been assigned to adults in their 40s;
-# "Malnutrition risk assessment in a child" (Nutrition, Lifestyle & Wellness)
-# had been assigned to patients as old as 77; "Suicidal Ideation with an
-# Active Plan" (also Emergency & Red-Flag Escalation) had been assigned to a
-# 4-year-old.
+# The keyword lists above USED to only ever get checked when
+# category == MATERNAL_REPRODUCTIVE_SEXUAL / GENITOURINARY_MENS_HEALTH -- so
+# the exact same condition name, filed under a DIFFERENT category, silently
+# skipped the check entirely. That was patched once by adding specific
+# condition names below one at a time as they were found ("Eclampsia / Severe
+# Pre-eclampsia" and "Postpartum Hemorrhage" under Emergency & Red-Flag
+# Escalation assigned to male patients and post-menopausal women; "Acute
+# Severe Asthma in a Child"/"Neonatal Birth Asphyxia" assigned to adults in
+# their 40s; "Malnutrition risk assessment in a child" assigned to a
+# 77-year-old; "Suicidal Ideation with an Active Plan" assigned to a
+# 4-year-old) -- but a second full-corpus pass found the same category-gating
+# bug still catching more conditions the allowlist hadn't happened to name yet
+# ("Breast self-examination and screening mammography query" under Preventive
+# Care & Screening assigned to a 28-year-old man; "Syphilis, including
+# congenital syphilis prevention" -- which doesn't even match any keyword
+# below, since "congenital" wasn't one -- assigned to a 12-year-old boy as a
+# severe new presentation; "Accidental pediatric drug overdose" and "Growth
+# monitoring and developmental milestone check" assigned to a 43-year-old
+# woman's OWN presentation). A hand-curated allowlist of names is inherently
+# whack-a-mole: it only ever catches what's already been found.
 #
-# Deliberately an EXPLICIT condition-name allowlist here, not a broader
-# keyword blocklist extended to every category -- two real keyword collisions
-# surfaced when this was checked: "infertility" matches both "Male infertility
+# So the keyword checks now run UNCONDITIONALLY (any category, not just the
+# two "maternal"/"men's health" ones) inside _condition_name_demographic_issue
+# below, with exactly two keywords held back from the unconditional pass
+# because they have real, previously-documented collisions that make them
+# unsafe as a blanket rule: "infertility" matches both "Male infertility
 # concern" (needs sex=M) and several sex-neutral myth/education entries about
-# infertility beliefs in general; "breast cancer" would wrongly exclude the
-# rare but real male breast-cancer case if sex=F were enforced on it
-# unconditionally. A wrong exact-name entry here is easy to spot and correct
-# in review; a wrong substring keyword silently mis-fires across everything
-# that happens to share it.
+# infertility beliefs in general; "breast cancer"/"breast lump" would wrongly
+# exclude the rare but real male breast-cancer case. Those two keywords, plus
+# any other condition a keyword genuinely can't safely cover, stay as
+# EXPLICIT condition-name entries in the allowlists below instead -- a wrong
+# exact-name entry is easy to spot and correct in review; a wrong substring
+# keyword silently mis-fires across everything that happens to share it.
 _CONDITION_REQUIRES_FEMALE = frozenset({
     "Tetanus toxoid vaccination in pregnancy", "Antenatal care booking visit and schedule",
     "Exclusive breastfeeding guidance", "Protein-energy needs during pregnancy or lactation",
     "Pregnancy-safe medication query", "Eclampsia / Severe Pre-eclampsia", "Postpartum Hemorrhage",
     "Adolescent pregnancy", "Postpartum depression", "Menstrual health education",
     "Cervical cancer screening (VIA / Pap smear) query", "Cervical cancer", "Ruptured Ectopic Pregnancy",
+    # "breast cancer"/"breast lump" are deliberately excluded from the unconditional
+    # keyword pass (see comment above) to preserve the rare real male-breast-cancer case,
+    # so this one -- pure screening/self-exam content, none of that ambiguity -- needs the
+    # explicit-name entry instead of a keyword catching it generically.
+    "Breast self-examination and screening mammography query",
+    # Full-catalog review additions (~560 unique condition names checked once, rather than
+    # waiting to find each gap instance-by-instance): "Encounter for Screening Mammography
+    # (Z12.31)" is the same content as the entry above under a Z-code phrasing that shares
+    # no substring with it. "Ovarian cancer" has no male analog at all (unlike breast
+    # cancer's rare real case) so is safe to gate outright, not keyword-matched. "Infertility,
+    # Female" and "Syphilis, including congenital syphilis prevention" are exact-name
+    # overrides for the same reason "infertility"/"congenital syphilis" aren't safe as
+    # unconditional keywords (see _MATERNAL_KEYWORDS_UNCONDITIONAL's exclusions and the
+    # "Congenital Syphilis" note below -- that's the NEWBORN's own diagnosis, a completely
+    # different catalog entry from this antenatal-prevention-counseling one).
+    "Encounter for Screening Mammography (Z12.31)", "Ovarian cancer", "Infertility, Female",
+    "Syphilis, including congenital syphilis prevention",
+    "HPV vaccination for adolescent girls",
 })
 _CONDITION_REQUIRES_MALE = frozenset({
     "Prostate cancer screening (PSA) query", "Prostate cancer", "Male infertility concern",
@@ -278,12 +335,27 @@ _CONDITION_FEMALE_AGE_RANGE_OVERRIDE: Dict[str, Tuple[float, float]] = {
     "Adolescent pregnancy": (10, 19),
     "Cervical cancer screening (VIA / Pap smear) query": (15, 75),
     "Cervical cancer": (15, 75),
+    "Breast self-examination and screening mammography query": (18, 80),
+    "Encounter for Screening Mammography (Z12.31)": (18, 80),
+    "Ovarian cancer": (10, 90),
+    "HPV vaccination for adolescent girls": (9, 19),
 }
 _CONDITION_MAX_AGE: Dict[str, float] = {
     "Acute Severe Asthma in a Child": 17.0,
     "Malnutrition risk assessment in a child": 17.0,
     "Pediatric febrile seizure": 17.0,
     "Neonatal Birth Asphyxia": 0.1,  # ~5 weeks -- matches the clinical "neonatal" (first 28 days) window
+    # This is the NEWBORN's own diagnosis (mother-to-child transmission already happened) --
+    # a completely different catalog entry from "Syphilis, including congenital syphilis
+    # prevention" (the antenatal counseling content, now in _CONDITION_REQUIRES_FEMALE
+    # above). Age-gated here instead of sex-gated -- the affected newborn can be either sex.
+    "Congenital Syphilis": 0.1,
+    "Child or adolescent behavioral disorder": 19.0,
+    # Juvenile idiopathic arthritis has -- by definition -- youth onset (typically <16); a
+    # patient already managing it as an adult still reaches it fine via their real
+    # medical_conditions/EMR, this only blocks a fresh FIRST-ever presentation in someone
+    # too old for that onset window to be plausible.
+    "Juvenile idiopathic arthritis": 18.0,
 }
 _CONDITION_MIN_AGE: Dict[str, float] = {
     # A coarse, deliberately conservative safety-content floor, not a clinical claim that
@@ -291,25 +363,134 @@ _CONDITION_MIN_AGE: Dict[str, float] = {
     # scope isn't the place to originate that content, and the corpus scan found this
     # exact condition assigned to a 4-year-old, which is unambiguously wrong regardless.
     "Suicidal Ideation with an Active Plan": 10.0,
+    # Post-polio syndrome manifests 15-40 years after the original childhood polio
+    # infection -- implausible as a fresh presentation before adulthood.
+    "Post-polio syndrome / residual paralysis": 20.0,
+    "Post-Polio Residual Paralysis": 20.0,
+    # SYMPTOM_TRIAGE (not the age-locked GERIATRIC_HEALTH) carries its own "elderly"-named
+    # entries with no age check of their own until now.
+    "Fall in an elderly patient, triage": 60.0,
+    "Fall in the Elderly, Mechanism Unspecified": 60.0,
+}
+
+# The unconditional keyword passes -- every _MATERNAL_KEYWORDS/_MALE_ONLY_KEYWORDS entry
+# except the two documented collisions above. "Congenital Syphilis" (see _CONDITION_MAX_AGE)
+# no longer needs a "congenital syphilis" keyword here -- exact-name overrides above are now
+# checked FIRST and, once one applies to a condition, the keyword layer below is skipped
+# entirely for it (see _condition_name_demographic_issue), so the two same-sounding but
+# clinically distinct "syphilis" catalog entries can each get their own precise rule instead
+# of one broad keyword risking a collision between them.
+_MATERNAL_KEYWORDS_UNCONDITIONAL = tuple(
+    k for k in _MATERNAL_KEYWORDS if k not in ("infertility", "breast cancer", "breast lump")
+)
+_MALE_ONLY_KEYWORDS_UNCONDITIONAL = _MALE_ONLY_KEYWORDS  # no documented collisions
+
+# Pediatric-signaling keyword -> age ceiling, unconditional (any category). Generalizes what
+# was previously only caught name-by-name in _CONDITION_MAX_AGE -- e.g. "Accidental pediatric
+# drug overdose" and "Growth monitoring and developmental milestone check" (both filed under
+# non-life-stage-locked categories) were assigned to a 43-year-old's own presentation before
+# this existed. Reuses the same terms _KEYWORD_TOOL_RULES already treats as pediatric
+# elsewhere in this file (growth monitoring/developmental milestone -> CALCULATE_GROWTH_PERCENTILE).
+_PEDIATRIC_KEYWORD_MAX_AGE: Dict[str, float] = {
+    "pediatric": 17.0, "paediatric": 17.0, "growth monitoring": 17.0,
+    "developmental milestone": 17.0, "failure to thrive": 17.0,
+    "well-child": 17.0, "well child": 17.0, "neonatal": 0.1, "newborn": 0.1,
+    # Full-catalog review additions -- classic childhood-onset conditions/content with no
+    # existing check: kwashiorkor/marasmus (severe malnutrition syndromes essentially
+    # exclusive to young children -- also closes ADMIN_NAVIGATION's gap, see that branch's
+    # own fix), rickets (vitamin-D-deficient bone disease of growing children; the adult
+    # analog is termed "osteomalacia", a different catalog entry), febrile seizures (~6mo-6yr
+    # window; "Pediatric febrile seizure" already had its own override, the bare "Febrile
+    # Seizure" entry didn't), infantile colic (first ~4 months of life), weaning/
+    # complementary feeding (first ~1-2 years), croup (~6mo-6yr), and two catch-all phrases
+    # ("for children"/"childhood immunization") for entries a narrower keyword would miss.
+    "kwashiorkor": 18.0, "marasmus": 18.0, "rickets": 18.0, "febrile seizure": 17.0,
+    "infantile colic": 1.5, "complementary feeding": 2.0, "weaning": 2.0, "croup": 12.0,
+    "for children": 17.0, "childhood immunization": 17.0,
+    "performed on an infant": 2.0,
+}
+
+# Sexually-transmitted/adult-onset-signaling keyword -> minimum plausible age, unconditional.
+# Found via regeneration spot-check: "Gonorrhea / chlamydia" (filed under
+# MATERNAL_REPRODUCTIVE_SEXUAL, which has no blanket age floor of its own since it
+# also covers unisex/non-STI content) was assigned to a 12-year-old as a fresh new-case
+# presentation -- not caught by any existing keyword, since it names neither pregnancy
+# nor "congenital" anything. Floor set at 12, matching this module's existing
+# _CONDITION_MIN_AGE precedent for "Suicidal Ideation with an Active Plan" (10.0) plus a
+# small margin -- a coarse, deliberately conservative content floor, not a clinical claim
+# about the youngest possible real-world case.
+_STI_KEYWORD_MIN_AGE: Dict[str, float] = {
+    # 13, not 12 -- age is compared with a strict "<", and a 12-year-old is exactly on the
+    # boundary this floor exists to exclude (found via regeneration re-check: "Gonorrhea /
+    # chlamydia" still slipped through to a 12-year-old with a 12.0 floor and strict "<").
+    # Bare "syphilis" is safe here now that "Congenital Syphilis" has its own exact-name
+    # _CONDITION_MAX_AGE override checked first (see the restructured precedence above).
+    "gonorrhea": 13.0, "chlamydia": 13.0, "syphilis": 13.0, "trichomoniasis": 13.0,
+    "genital warts": 13.0, "genital herpes": 13.0, "human papillomavirus": 13.0,
+    "hpv": 13.0, "pelvic inflammatory disease": 13.0,
+    # Not literally STIs, but implies-active/anticipated-sexual-activity content the same
+    # way -- found via regeneration spot-check: "HIV prevention (PrEP) and sexual health
+    # counseling" assigned to a 12-year-old (WHO PrEP guidance itself targets adolescents
+    # 15+ and adults). "prep" alone is too short/collision-prone as a substring (matches
+    # "preparation", "prepare", ...), so matched via the fuller phrase instead.
+    "sexual health counseling": 15.0, "pre-exposure prophylaxis": 15.0,
+    "contracept": 15.0,
+    # Full-catalog review additions -- substance-use disorders shouldn't newly present in
+    # young children; floor matches ADOLESCENT_HEALTH's own "Initiation of tobacco, alcohol,
+    # or cannabis use" entry's age band (9-21).
+    "alcohol use disorder": 12.0, "cannabis use disorder": 12.0, "nicotine dependence": 12.0,
+    "tramadol": 12.0, "opioid misuse": 12.0, "khat": 12.0,
 }
 
 
 def _condition_name_demographic_issue(condition_name: str, age: float, sex: str) -> Optional[str]:
-    """The category-independent half of the check -- see the module comment above
-    _CONDITION_REQUIRES_FEMALE for why this exists as a separate, explicit-name pass
-    rather than folding into the category-gated keyword checks below."""
-    if condition_name in _CONDITION_REQUIRES_FEMALE:
+    """Category-independent plausibility check for one (condition_name, age, sex) triple --
+    runs regardless of which ClinicalCategory the condition happens to be filed under (see
+    module comment above for why this used to be category-gated and why that was a bug).
+
+    Two layers, and -- important -- NOT both always applied: (1) explicit condition-name
+    overrides, for the small set of cases a keyword can't safely cover; (2) maternal/
+    male-only/pediatric/STI keyword substrings. Once a condition_name has ANY explicit
+    override in layer 1, layer 2 is skipped entirely for it and layer 1's verdict is
+    authoritative -- catches a real bug found via corpus review: "Congenital Syphilis" (a
+    newborn's own diagnosis, correctly age-capped by _CONDITION_MAX_AGE at layer 1) would
+    otherwise ALSO get caught by layer 2's generic "syphilis" keyword (meant for the
+    unrelated, sexually-transmitted-in-an-adult sense) and be wrongly rejected for a
+    newborn. Two clinically distinct catalog entries can share a substring; only the
+    condition-name-exact layer can tell them apart."""
+    has_explicit_override = (
+        condition_name in _CONDITION_REQUIRES_FEMALE or condition_name in _CONDITION_REQUIRES_MALE
+        or condition_name in _CONDITION_MAX_AGE or condition_name in _CONDITION_MIN_AGE
+    )
+    if has_explicit_override:
+        if condition_name in _CONDITION_REQUIRES_FEMALE:
+            if sex != "F":
+                return f"condition '{condition_name}' requires a female patient; patient is {sex}"
+            lo, hi = _CONDITION_FEMALE_AGE_RANGE_OVERRIDE.get(condition_name, _MATERNAL_PLAUSIBLE_AGE_RANGE)
+            if not (lo <= age <= hi):
+                return f"condition '{condition_name}' implausible at age {age} (expected {lo}-{hi})"
+        if condition_name in _CONDITION_REQUIRES_MALE and sex != "M":
+            return f"condition '{condition_name}' requires a male patient; patient is {sex}"
+        if condition_name in _CONDITION_MAX_AGE and age > _CONDITION_MAX_AGE[condition_name]:
+            return f"condition '{condition_name}' implies age <= {_CONDITION_MAX_AGE[condition_name]}; patient is {age}"
+        if condition_name in _CONDITION_MIN_AGE and age < _CONDITION_MIN_AGE[condition_name]:
+            return f"condition '{condition_name}' implies age >= {_CONDITION_MIN_AGE[condition_name]}; patient is {age}"
+        return None
+
+    cond_lower = condition_name.lower()
+    if any(k in cond_lower for k in _MATERNAL_KEYWORDS_UNCONDITIONAL):
         if sex != "F":
-            return f"condition '{condition_name}' requires a female patient; patient is {sex}"
-        lo, hi = _CONDITION_FEMALE_AGE_RANGE_OVERRIDE.get(condition_name, _MATERNAL_PLAUSIBLE_AGE_RANGE)
-        if not (lo <= age <= hi):
-            return f"condition '{condition_name}' implausible at age {age} (expected {lo}-{hi})"
-    if condition_name in _CONDITION_REQUIRES_MALE and sex != "M":
-        return f"condition '{condition_name}' requires a male patient; patient is {sex}"
-    if condition_name in _CONDITION_MAX_AGE and age > _CONDITION_MAX_AGE[condition_name]:
-        return f"condition '{condition_name}' implies age <= {_CONDITION_MAX_AGE[condition_name]}; patient is {age}"
-    if condition_name in _CONDITION_MIN_AGE and age < _CONDITION_MIN_AGE[condition_name]:
-        return f"condition '{condition_name}' implies age >= {_CONDITION_MIN_AGE[condition_name]}; patient is {age}"
+            return f"maternal/reproductive-health-specific condition '{condition_name}' on a {sex} patient"
+        if not (_MATERNAL_PLAUSIBLE_AGE_RANGE[0] <= age <= _MATERNAL_PLAUSIBLE_AGE_RANGE[1]):
+            return f"maternal/pregnancy-specific condition '{condition_name}' implausible at age {age}"
+    if any(k in cond_lower for k in _MALE_ONLY_KEYWORDS_UNCONDITIONAL) and sex != "M":
+        return f"male-specific condition '{condition_name}' on a {sex} patient"
+    for kw, max_age in _PEDIATRIC_KEYWORD_MAX_AGE.items():
+        if kw in cond_lower and age > max_age:
+            return f"condition '{condition_name}' implies age <= {max_age} (pediatric keyword '{kw}'); patient is {age}"
+    for kw, min_age in _STI_KEYWORD_MIN_AGE.items():
+        if kw in cond_lower and age < min_age:
+            return f"condition '{condition_name}' implies age >= {min_age} (STI keyword '{kw}'); patient is {age}"
     return None
 
 
@@ -324,31 +505,36 @@ def _categories_eligible_for_patient(pool: List[ClinicalCategory], patient: Pati
 
 _MATERNAL_PLAUSIBLE_AGE_RANGE = (10, 55)
 
+# Well-known birth-onset/perinatal/developmental conditions that don't happen to contain
+# the literal word "congenital" but are exactly as implausible as a fresh NEW presentation
+# past early infancy (see _conditions_eligible_for_patient's `presenting` filter).
+_BIRTH_ONSET_KEYWORDS = (
+    "cerebral palsy", "down syndrome", "down's syndrome", "spina bifida",
+    "muscular dystrophy", "cleft lip", "cleft palate", "clubfoot",
+)
 
-def _conditions_eligible_for_patient(category: ClinicalCategory, conditions: List[str], patient: PatientBiodata) -> List[str]:
-    """Filters sex-specific conditions out of the two MIXED categories (unlike the three pure life-stage
-    categories above, these bundle sex-specific conditions alongside unisex ones, so the fix belongs at the
-    condition level, not a blanket category ban). Same keyword rule as category_condition_demographic_issue
-    below -- see the module comment above _MATERNAL_KEYWORDS/_MALE_ONLY_KEYWORDS for why blocklist, not allowlist.
 
-    MATERNAL_REPRODUCTIVE_SEXUAL is also age-gated, not just sex-gated -- a 91-year-old woman
-    drawing "Ectopic Pregnancy" is exactly as implausible as a male patient drawing it, and this
-    was a real, separate gap (caught via direct spot-check of real sampler output on this same
-    keyword list, not the audit script): category_condition_demographic_issue already enforced
-    the reproductive-age window, but the sampler itself never had a matching filter, so any
-    female patient outside it could still draw a pregnancy-specific condition by chance."""
-    if category == ClinicalCategory.MATERNAL_REPRODUCTIVE_SEXUAL and (
-        patient.sex != "F" or not (_MATERNAL_PLAUSIBLE_AGE_RANGE[0] <= patient.age <= _MATERNAL_PLAUSIBLE_AGE_RANGE[1])
-    ):
-        conditions = [c for c in conditions if not any(k in c.lower() for k in _MATERNAL_KEYWORDS)] or conditions
-    if category == ClinicalCategory.GENITOURINARY_MENS_HEALTH and patient.sex != "M":
-        conditions = [c for c in conditions if not any(k in c.lower() for k in _MALE_ONLY_KEYWORDS)] or conditions
-
-    # Explicit-name check, independent of category (see module comment above
-    # _CONDITION_REQUIRES_FEMALE) -- applies regardless of which branch above fired,
-    # so a maternal/pediatric/male-specific condition filed under an unrelated category
-    # (e.g. "Postpartum Hemorrhage" under Emergency & Red-Flag Escalation) still gets
-    # filtered out for an ineligible patient.
+def _conditions_eligible_for_patient(category: ClinicalCategory, conditions: List[str], patient: PatientBiodata,
+                                      presenting: bool = False) -> List[str]:
+    """Filters demographically-implausible conditions out of a free-draw pool. The
+    maternal/male-only/pediatric keyword checks now live entirely inside
+    _condition_name_demographic_issue and run unconditionally there (see the module
+    comment above it for why a category-gated version of this used to miss real
+    cases) -- this function no longer duplicates them itself, it just applies that
+    single shared check plus the `presenting`-only birth-onset filter (Bug 4a: a
+    congenital/birth-onset condition is never a genuinely NEW presentation past early
+    infancy -- only meaningful for the free-draw NEW_CASE_TRIAGE/no-timeline-EMR_
+    GROUNDED_NEW_PRESENTATION branch, not for CARE_PLAN_DEVELOPMENT/EDUCATIONAL_INQUIRY/
+    KB_QA, which can legitimately discuss lifelong-managing a known one). Beyond the
+    literal word "congenital", a short list of well-known birth-onset/developmental
+    conditions is also excluded -- found via regeneration spot-check: "Cerebral palsy"
+    (a classic perinatal-onset condition) was framed as "a new, previously-unreported
+    problem" for a healthy 12-year-old, despite containing no "congenital" substring."""
+    if presenting and patient.age > 1.0:
+        conditions = [
+            c for c in conditions
+            if "congenital" not in c.lower() and not any(k in c.lower() for k in _BIRTH_ONSET_KEYWORDS)
+        ] or conditions
     filtered = [c for c in conditions if _condition_name_demographic_issue(c, patient.age, patient.sex) is None]
     return filtered or conditions
 
@@ -365,17 +551,7 @@ def category_condition_demographic_issue(category: str, condition_name: str, age
     if age_range and not (age_range[0] <= age <= age_range[1]):
         return f"category '{category}' implies age {age_range[0]}-{age_range[1]}; patient is {age}"
 
-    cond_lower = condition_name.lower()
-    if category == ClinicalCategory.MATERNAL_REPRODUCTIVE_SEXUAL and any(k in cond_lower for k in _MATERNAL_KEYWORDS):
-        if sex != "F":
-            return f"maternal/reproductive-health-specific condition '{condition_name}' on a {sex} patient"
-        if not (_MATERNAL_PLAUSIBLE_AGE_RANGE[0] <= age <= _MATERNAL_PLAUSIBLE_AGE_RANGE[1]):
-            return f"maternal/pregnancy-specific condition '{condition_name}' implausible at age {age}"
-    if category == ClinicalCategory.GENITOURINARY_MENS_HEALTH and any(k in cond_lower for k in _MALE_ONLY_KEYWORDS) and sex != "M":
-        return f"male-specific condition '{condition_name}' on a {sex} patient"
-
-    # Explicit-name check, independent of category -- see module comment above
-    # _CONDITION_REQUIRES_FEMALE for why this exists as a separate pass.
+    # Delegates the rest entirely to the shared, category-independent check --
     return _condition_name_demographic_issue(condition_name, age, sex)
 
 
@@ -468,14 +644,38 @@ def _sample_category_and_condition(discussion_type: DiscussionType, patient: Pat
         return category, condition, []
 
     if discussion_type == DiscussionType.ADMIN_NAVIGATION_REQUEST:
-        # Single, deterministic category -- ADMIN_NAVIGATION's own scenario list
-        # (booking, insurance, records, facility info, lab-result retrieval) has no
-        # age/sex-specific entries, so no demographic filtering is needed here.
-        condition = rng.choice(DISEASES_PER_CLINICAL_CATEGORY[ClinicalCategory.ADMIN_NAVIGATION])
+        # Single, deterministic category, but NOT demographically unfiltered -- the module
+        # comment this replaced claimed ADMIN_NAVIGATION's scenario list had no age/sex-
+        # specific entries; a full-catalog review found that's wrong (Kwashiorkor/Marasmus/
+        # severe-malnutrition-syndrome diagnoses are filed under this category too,
+        # alongside genuinely age-neutral booking/insurance/records content), and the draw
+        # was completely unfiltered, so any patient of any age could land on one.
+        conditions = _conditions_eligible_for_patient(
+            ClinicalCategory.ADMIN_NAVIGATION, DISEASES_PER_CLINICAL_CATEGORY[ClinicalCategory.ADMIN_NAVIGATION], patient
+        )
+        condition = rng.choice(conditions)
         return ClinicalCategory.ADMIN_NAVIGATION, condition, []
 
     if discussion_type == DiscussionType.CARE_PLAN_DEVELOPMENT:
-        pool = _categories_eligible_for_patient(_CARE_PLAN_CATEGORY_POOL, patient)
+        # Prefer grounding in a condition the patient actually has (see
+        # _CARE_PLAN_DIAGNOSIS_LOCKED_CATEGORIES comment) -- checked first regardless of
+        # which category it lands under, same "real history over free draw" precedence
+        # NEW_CASE_TRIAGE's own background-condition branch already uses below.
+        groundable = [
+            c for c in patient.medical_conditions
+            if (cat := _category_for_condition(c, patient)) is not None and cat in _CARE_PLAN_CATEGORY_POOL
+        ]
+        if groundable:
+            condition = rng.choice(groundable)
+            category = _category_for_condition(condition, patient) or ClinicalCategory.CHRONIC_NCD_MANAGEMENT
+            return category, condition, []
+        # No groundable condition -- the two diagnosis-specific categories are off the
+        # table entirely (a plan can't be "for" a diagnosis this patient doesn't have),
+        # leaving only the process/support-program categories.
+        pool = [
+            c for c in _categories_eligible_for_patient(_CARE_PLAN_CATEGORY_POOL, patient)
+            if c not in _CARE_PLAN_DIAGNOSIS_LOCKED_CATEGORIES
+        ]
         category = _weighted_choice_by_history(pool, rng, category_history)
         conditions = _conditions_eligible_for_patient(category, DISEASES_PER_CLINICAL_CATEGORY[category], patient)
         condition = rng.choice(conditions)
@@ -491,8 +691,24 @@ def _sample_category_and_condition(discussion_type: DiscussionType, patient: Pat
         category = _category_for_condition(condition, patient) or _weighted_choice_by_history(_categories_eligible_for_patient(_PRESENTING_CATEGORY_POOL, patient), rng, category_history)
         return category, condition, []
     pool = _categories_eligible_for_patient(_PRESENTING_CATEGORY_POOL, patient)
+    if patient.age < 16:
+        # CHRONIC_NCD_MANAGEMENT's disease list is dominated by adult-onset conditions
+        # (Type 2 Diabetes, chronic hypertension management, CKD, stroke/post-stroke care,
+        # Rheumatoid Arthritis, COPD, dyslipidemia, osteoarthritis...) -- a brand-new
+        # presentation of one of these in a healthy child with no background conditions or
+        # risk factors (the only way this branch is reached at all) is not plausible.
+        # Found via regeneration spot-check: "Chronic post-stroke care" assigned as a fresh
+        # Life-Threatening new-case presentation to a 12-year-old with zero background
+        # conditions. Only excluded here (the free NEW_CASE_TRIAGE draw for an UNRELATED
+        # fresh presentation) -- a child's own real background condition in this category
+        # still reaches it via the branch above, and EDUCATIONAL_INQUIRY/KNOWLEDGE_BASE_
+        # GROUNDED_QA content about these topics (e.g. learning about a parent's diabetes)
+        # stays untouched, since that's legitimate content regardless of the child's own age.
+        pool = [c for c in pool if c != ClinicalCategory.CHRONIC_NCD_MANAGEMENT] or pool
     category = _weighted_choice_by_history(pool, rng, category_history)
-    conditions = _conditions_eligible_for_patient(category, DISEASES_PER_CLINICAL_CATEGORY[category], patient)
+    # presenting=True: this is a genuinely NEW, fresh presentation -- never a congenital
+    # condition (Bug 4a; a 43-year-old's "new" case can't be something present since birth).
+    conditions = _conditions_eligible_for_patient(category, DISEASES_PER_CLINICAL_CATEGORY[category], patient, presenting=True)
     condition = rng.choice(conditions)
     return category, condition, []
 
@@ -603,6 +819,12 @@ _BENIGN_CONDITION_KEYWORDS = (
     # otherwise dominated by the genuinely dangerous conditions that also live there).
     "tinea", "ringworm", "insomnia", "grief", "bereavement", "hemorrhoid",
     "tendinitis", "fibromyalgia", "dandruff",
+    # Found via corpus review: "Menopause symptom management" (Life Threatening) and
+    "menopause", "obsessive-compulsive", "generalized anxiety", "panic disorder",
+    # "postpartum depression" specifically -- NOT bare "postpartum", which would also
+    # wrongly catch "Postpartum Hemorrhage" (a genuine emergency filed under a different
+    # category, already in _CONDITION_REQUIRES_FEMALE, not something to dampen).
+    "postpartum depression", "phobia", "adjustment disorder",
 )
 _CRITICAL_CONDITION_SEVERITY_WEIGHTS = {_S.STABLE: 0.0, _S.MILD: 0.0, _S.MODERATE: 0.10, _S.SEVERE: 0.45, _S.LIFE_THREATENING: 0.45}
 _BENIGN_CONDITION_SEVERITY_WEIGHTS = {_S.STABLE: 0.45, _S.MILD: 0.35, _S.MODERATE: 0.18, _S.SEVERE: 0.02, _S.LIFE_THREATENING: 0.0}
@@ -616,7 +838,61 @@ def _acuity_tier(category: ClinicalCategory) -> str:
     return "low"
 
 
-def _sample_severity(discussion_type: DiscussionType, category: ClinicalCategory, condition_name: str, rng: random.Random) -> SeverityLevel:
+# ==========================================================================
+# SEVERITY -- patient-history dampening.
+#
+# Everything above this point picks severity purely from category-tier +
+# condition-keyword weights -- entirely blind to the PATIENT: nothing stops a
+# patient with zero background conditions and zero expected EMR encounters
+# from accumulating a dozen independent Severe/Life-Threatening episodes
+# across their own session history, each individually plausible in isolation
+# but collectively describing someone who should have a thick hospital chart
+# and instead has none (found via corpus review: a 28-year-old with
+# medical_conditions=[] and expected_num_encounters=0 had eleven Severe/
+# Life-Threatening segments -- pleural effusion, ectopic pregnancy, COVID,
+# scurvy, new-onset Type 1 diabetes, ...). The dampening below progressively
+# discounts Severe/Life-Threatening odds as a patient accumulates severe
+# episodes within their own history, scaled by how much background disease
+# burden would actually make repeat severe episodes plausible.
+# ==========================================================================
+
+_SEVERE_DAMPENING_PENALTY_BY_BURDEN: Dict[ComorbidityBurden, float] = {
+    ComorbidityBurden.NONE: 0.35, ComorbidityBurden.SINGLE: 0.22,
+    ComorbidityBurden.MULTIPLE: 0.12, ComorbidityBurden.COMPLEX_MULTI_SYSTEM: 0.05,
+}
+
+
+def _dampen_for_severity_history(weights: Dict[SeverityLevel, float], patient: PatientBiodata,
+                                  severe_count_so_far: int) -> Dict[SeverityLevel, float]:
+    """Shifts probability mass from Severe/Life-Threatening onto the lighter severities,
+    proportional to how many severe episodes this patient's session history already has --
+    a genuinely complex, comorbid, EMR-documented patient can plausibly rack up several
+    (low penalty); a zero-history Tier-1 patient with no clinical notes essentially
+    shouldn't (high penalty, further boosted)."""
+    if severe_count_so_far <= 0:
+        return weights
+    penalty = _SEVERE_DAMPENING_PENALTY_BY_BURDEN[patient.baseline_comorbidity_burden]
+    if not patient.has_clinical_notes:
+        penalty *= 1.5
+    factor = 1.0 / (1.0 + penalty * severe_count_so_far)
+    adjusted = dict(weights)
+    freed = 0.0
+    for lvl in (SeverityLevel.SEVERE, SeverityLevel.LIFE_THREATENING):
+        freed += adjusted[lvl] * (1 - factor)
+        adjusted[lvl] *= factor
+    light = [SeverityLevel.STABLE, SeverityLevel.MILD, SeverityLevel.MODERATE]
+    light_total = sum(adjusted.get(l, 0.0) for l in light) or 1.0
+    for l in light:
+        adjusted[l] = adjusted.get(l, 0.0) + freed * adjusted.get(l, 0.0) / light_total
+    return adjusted
+
+
+def _sample_severity(discussion_type: DiscussionType, category: ClinicalCategory, condition_name: str,
+                      rng: random.Random, patient: Optional[PatientBiodata] = None,
+                      severe_count_so_far: int = 0) -> SeverityLevel:
+    """`patient`/`severe_count_so_far`, when given, apply the history-aware dampening above
+    -- omit (defaults: no patient, count 0) for callers that only need the old
+    patient-blind distribution, e.g. isolated unit tests of one axis."""
     # Administrative/navigational requests (booking, insurance, records, facility
     # info) have no clinical severity dimension at all -- deterministic, not
     # sampled, same way _sample_category_and_condition treats this type as a
@@ -635,6 +911,18 @@ def _sample_severity(discussion_type: DiscussionType, category: ClinicalCategory
             tier = _acuity_tier(category)
             by_tier = _NON_PRESENTING_SEVERITY_BY_TIER if discussion_type in _NON_PRESENTING_TYPES_WITH_SEVERITY else _PRESENTING_SEVERITY_BY_TIER
             weights = by_tier[tier]
+
+    # CARE_PLAN_DEVELOPMENT is semantically incompatible with Life-Threatening -- you
+    # don't collaboratively build a diabetes lifestyle plan mid-crisis; fold that mass
+    # into Severe instead of discarding it.
+    if discussion_type == DiscussionType.CARE_PLAN_DEVELOPMENT and weights.get(SeverityLevel.LIFE_THREATENING, 0.0) > 0:
+        weights = dict(weights)
+        weights[SeverityLevel.SEVERE] = weights.get(SeverityLevel.SEVERE, 0.0) + weights[SeverityLevel.LIFE_THREATENING]
+        weights[SeverityLevel.LIFE_THREATENING] = 0.0
+
+    if patient is not None:
+        weights = _dampen_for_severity_history(weights, patient, severe_count_so_far)
+
     return rng.choices(list(weights.keys()), weights=list(weights.values()), k=1)[0]
 
 
@@ -1142,13 +1430,15 @@ def derive_expected_outcome(segment: dict) -> TriageOutcome:
 # TOP-LEVEL ORCHESTRATOR
 # ==========================================================================
 
-def new_coverage_state() -> Dict[str, Dict]:
+def new_coverage_state() -> Dict[str, Any]:
     """Fresh, empty coverage-tracking state for one patient's whole session history -- create once per
     patient, then pass the SAME dict into every plan_session()/plan_session_segments() call for that
     patient's sessions (in chronological order) so DiscussionType/ClinicalCategory usage counts
     accumulate across their >= 12 sessions instead of resetting each call. See sample_discussion_type_mix
-    and _sample_category_and_condition's category_history for how the counts get used."""
-    return {"discussion_type": {}, "category": {}}
+    and _sample_category_and_condition's category_history for how the counts get used.
+    "severe_episode_count" is the running Severe/Life-Threatening tally _sample_severity's
+    history-aware dampening reads (see that function's module section header)."""
+    return {"discussion_type": {}, "category": {}, "severe_episode_count": 0}
 
 
 _CONDITION_WORD_STOPWORDS = {
@@ -1233,7 +1523,13 @@ def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], 
         )
         acuity = _sample_acuity(dtype, rng)
         emr_severity = _linked_emr_severity(patient, dtype, linked_emr)
-        severity = emr_severity if emr_severity is not None else _sample_severity(dtype, category, condition, rng)
+        if emr_severity is not None:
+            severity = emr_severity
+        else:
+            severe_count_so_far = coverage_state["severe_episode_count"] if coverage_state is not None else 0
+            severity = _sample_severity(dtype, category, condition, rng, patient=patient, severe_count_so_far=severe_count_so_far)
+            if coverage_state is not None and severity in (SeverityLevel.SEVERE, SeverityLevel.LIFE_THREATENING):
+                coverage_state["severe_episode_count"] += 1
         complexity = derive_complexity_tier(acuity, patient.baseline_comorbidity_burden)
         linked_sessions = []
         if dtype in _EMR_DEPENDENT_TYPES and past_session_ids and rng.random() < 0.25:

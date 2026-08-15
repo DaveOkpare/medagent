@@ -139,6 +139,12 @@ def find_quality_excluded_sessions(
             continue
         for session in record["sessions"]:
             for seg in session["segments"]:
+                # Skip segments grounded in a real linked EMR event -- they can
+                # legitimately discuss something that happened at a younger age (see
+                # audit_session_seeds.py's matching exemption for why this check
+                # shouldn't apply to them).
+                if seg["linked_emr_event_indices"]:
+                    continue
                 issue = check_category_demographics(seg["category"], seg["specific_condition_name"], patient["age"], patient["sex"])
                 if issue:
                     excluded[f"{mrn_no}::{session['session_id']}"] = issue

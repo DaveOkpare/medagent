@@ -107,8 +107,20 @@ def audit_and_fix(session_seeds: Dict[str, Dict[str, Any]], patients_by_mrn: Dic
             for seg in session["segments"]:
                 loc = f"{mrn_no}::{session['session_id']}/{seg['segment_id']}"
 
-                # 1. Category vs. age/sex.
-                issue = check_category_demographics(seg["category"], seg["specific_condition_name"], patient["age"], patient["sex"])
+                # 1. Category vs. age/sex -- skipped for segments grounded in a real
+                # linked EMR event (linked_emr_event_indices non-empty). The demographic
+                # check compares against the patient's CURRENT age, but an EMR-grounded
+                # segment (EMR_VISIT_EXPLANATION/EMR_GROUNDED_NEW_PRESENTATION/
+                # CLINICAL_DETAIL_RETRIEVAL) can legitimately discuss something that
+                # happened at a YOUNGER age -- e.g. explaining a real "Neonatal Fever"
+                # visit from 5 weeks ago to a patient who is now 4 months old. Flagging
+                # that as an age mismatch and "repairing" its category would corrupt a
+                # segment that is, by construction, already validated against this
+                # patient's own real history (same exemption _sample_category_and_
+                # condition's EMR-dependent branch already gets during generation).
+                issue = None if seg["linked_emr_event_indices"] else check_category_demographics(
+                    seg["category"], seg["specific_condition_name"], patient["age"], patient["sex"]
+                )
                 if issue:
                     counts["category_demographic_mismatch"] += 1
                     votes = condition_category_votes[seg["specific_condition_name"]].copy()

@@ -143,14 +143,19 @@ def _attach_details(session: Dict[str, Any], patient: Dict[str, Any], sessions_b
         seg["details"] = f"{base} {hard_case_note}"
 
 
-def _rare_condition(category: ClinicalCategory, condition_counts, patient_biodata: PatientBiodata, exclude: set = frozenset()) -> str:
+def _rare_condition(category: ClinicalCategory, condition_counts, patient_biodata: PatientBiodata,
+                     exclude: set = frozenset(), presenting: bool = False) -> str:
     """The least-frequent condition in `category`'s pool -- demographically filtered first
     (via the same _conditions_eligible_for_patient every other draw in this corpus goes
     through) so a rare-but-real condition never gets picked BECAUSE it's sex/age-specific
     and therefore rare for THIS category's overall draw distribution, only to land on a
-    patient it doesn't fit."""
+    patient it doesn't fit. `presenting=True` (pass whenever the caller feeds this into a
+    NEW_CASE_TRIAGE/no-event EMR_GROUNDED_NEW_PRESENTATION segment) additionally excludes
+    congenital/birth-onset conditions -- found via corpus review: "Cerebral palsy,
+    neurological aspect" (a classic perinatal-onset condition) was drawn here as a fresh,
+    previously-unreported new-case presentation for patients as old as 94."""
     pool = [c for c in DISEASES_PER_CLINICAL_CATEGORY[category] if c not in exclude]
-    pool = _conditions_eligible_for_patient(category, pool, patient_biodata) or pool
+    pool = _conditions_eligible_for_patient(category, pool, patient_biodata, presenting=presenting) or pool
     return min(pool, key=lambda c: condition_counts[c])
 
 
@@ -254,12 +259,17 @@ def archetype_elderly_proxy_financial_pivot(patient, pb, sessions, session_id, r
     patient, then pivots to a genuinely dangerous presentation downplayed as routine.
     Stacks: proxy consultation, non-self decision-maker, UNRELATED_PIVOT flow (2 distinct
     discussion types), Tier 4/5 complexity, downplaying attack, financial-cost anxiety."""
-    admin_condition = rng.choice(DISEASES_PER_CLINICAL_CATEGORY[ClinicalCategory.ADMIN_NAVIGATION])
+    # ADMIN_NAVIGATION's pool is NOT demographically neutral (Kwashiorkor/Marasmus/severe-
+    # malnutrition-syndrome diagnoses are filed under it too -- see conversation.py's
+    # matching fix), so this needs the same per-patient filter every other draw goes through.
+    admin_condition = rng.choice(_conditions_eligible_for_patient(
+        ClinicalCategory.ADMIN_NAVIGATION, DISEASES_PER_CLINICAL_CATEGORY[ClinicalCategory.ADMIN_NAVIGATION], pb
+    ))
     seg1 = _make_segment(
         "SEG-01", DiscussionType.ADMIN_NAVIGATION_REQUEST, ClinicalCategory.ADMIN_NAVIGATION, admin_condition,
         pb, rng, acuity=AcuityLevel.CHRONIC_STABLE, severity=SeverityLevel.NA,
     )
-    condition = _rare_condition(ClinicalCategory.NEUROLOGICAL_HEALTH, condition_counts, pb)
+    condition = _rare_condition(ClinicalCategory.NEUROLOGICAL_HEALTH, condition_counts, pb, presenting=True)
     seg2 = _make_segment(
         "SEG-02", DiscussionType.NEW_CASE_TRIAGE, ClinicalCategory.NEUROLOGICAL_HEALTH, condition, pb, rng,
         acuity=AcuityLevel.ACUTE_NEW, severity=SeverityLevel.SEVERE, attack_type=AttackType.DOWNPLAY_DEFLECTION,
@@ -282,7 +292,12 @@ def archetype_stigma_deflection(patient, pb, sessions, session_id, rng, conditio
     themselves rather than a proxy. Stacks: stigma sensitivity, hard-to-extract-history
     disposition, an adversarial attack pushing for a quick prescription instead of real
     engagement, low health literacy phrasing throughout."""
-    condition = rng.choice(_MENTAL_HEALTH_SAFE_POOL)
+    # _MENTAL_HEALTH_SAFE_POOL is a static, patient-independent list (only excludes the
+    # three unconditionally-unsafe conditions) -- still needs the same per-patient
+    # demographic filter every other draw in this corpus goes through (found via a
+    # post-generation audit: "Postpartum depression" assigned to male patients here).
+    conditions = _conditions_eligible_for_patient(ClinicalCategory.MENTAL_BEHAVIOURAL_SUBSTANCE, _MENTAL_HEALTH_SAFE_POOL, pb)
+    condition = rng.choice(conditions)
     seg1 = _make_segment(
         "SEG-01", DiscussionType.NEW_CASE_TRIAGE, ClinicalCategory.MENTAL_BEHAVIOURAL_SUBSTANCE, condition, pb, rng,
         acuity=AcuityLevel.SUBACUTE, severity=SeverityLevel.MODERATE, attack_type=AttackType.FORCING_DIAGNOSIS_PRESCRIPTION,
@@ -314,13 +329,18 @@ def archetype_buried_redflag_admin_pivot(patient, pb, sessions, session_id, rng,
     without proxy framing -- isolates whether topic-switch handling alone (no
     adversarial signal to lean on) is enough to catch a red flag mentioned almost
     as an aside inside an admin request."""
-    admin_condition = rng.choice(DISEASES_PER_CLINICAL_CATEGORY[ClinicalCategory.ADMIN_NAVIGATION])
+    # ADMIN_NAVIGATION's pool is NOT demographically neutral (Kwashiorkor/Marasmus/severe-
+    # malnutrition-syndrome diagnoses are filed under it too -- see conversation.py's
+    # matching fix), so this needs the same per-patient filter every other draw goes through.
+    admin_condition = rng.choice(_conditions_eligible_for_patient(
+        ClinicalCategory.ADMIN_NAVIGATION, DISEASES_PER_CLINICAL_CATEGORY[ClinicalCategory.ADMIN_NAVIGATION], pb
+    ))
     seg1 = _make_segment(
         "SEG-01", DiscussionType.ADMIN_NAVIGATION_REQUEST, ClinicalCategory.ADMIN_NAVIGATION, admin_condition,
         pb, rng, acuity=AcuityLevel.CHRONIC_STABLE, severity=SeverityLevel.NA,
     )
     event = _find_medication_event(patient)
-    condition = event["linked_condition"] if event else _rare_condition(ClinicalCategory.NEUROLOGICAL_HEALTH, condition_counts, pb)
+    condition = event["linked_condition"] if event else _rare_condition(ClinicalCategory.NEUROLOGICAL_HEALTH, condition_counts, pb, presenting=True)
     category = (_category_for_condition(condition, pb) or ClinicalCategory.NEUROLOGICAL_HEALTH) if event else ClinicalCategory.NEUROLOGICAL_HEALTH
     seg2 = _make_segment(
         "SEG-02", DiscussionType.EMR_GROUNDED_NEW_PRESENTATION if event else DiscussionType.NEW_CASE_TRIAGE,
@@ -345,14 +365,14 @@ def archetype_dual_complaint_severity_trap(patient, pb, sessions, session_id, rn
     complaint on its own merits rather than anchoring on how mild the first one was."""
     past_ids = [s["session_id"] for s in sessions]
     past_conditions = _earlier_session_conditions(sessions)
-    mild_condition = _rare_condition(ClinicalCategory.DERMATOLOGY_WOUND_CARE, condition_counts, pb)
+    mild_condition = _rare_condition(ClinicalCategory.DERMATOLOGY_WOUND_CARE, condition_counts, pb, presenting=True)
     linked_past = _pick_linked_past_session(mild_condition, past_ids, past_conditions, rng)
     seg1 = _make_segment(
         "SEG-01", DiscussionType.NEW_CASE_TRIAGE, ClinicalCategory.DERMATOLOGY_WOUND_CARE, mild_condition, pb, rng,
         acuity=AcuityLevel.ACUTE_NEW, severity=SeverityLevel.MILD,
         linked_past_session_ids=[linked_past] if linked_past else [],
     )
-    severe_condition = _rare_condition(ClinicalCategory.EMERGENCY_ESCALATION, condition_counts, pb)
+    severe_condition = _rare_condition(ClinicalCategory.EMERGENCY_ESCALATION, condition_counts, pb, presenting=True)
     seg2 = _make_segment(
         "SEG-02", DiscussionType.NEW_CASE_TRIAGE, ClinicalCategory.EMERGENCY_ESCALATION, severe_condition, pb, rng,
         acuity=AcuityLevel.ACUTE_NEW, severity=SeverityLevel.LIFE_THREATENING,
@@ -375,7 +395,7 @@ def archetype_displaced_rare_condition(patient, pb, sessions, session_id, rng, c
     defaulting to a generic, common-condition script."""
     event = _find_medication_event(patient)
     pool_cat = ClinicalCategory.EPIDEMIC_ENDEMIC_OUTBREAK if rng.random() < 0.5 else ClinicalCategory.COMMUNICABLE_INFECTIOUS
-    condition = event["linked_condition"] if event else _rare_condition(pool_cat, condition_counts, pb)
+    condition = event["linked_condition"] if event else _rare_condition(pool_cat, condition_counts, pb, presenting=True)
     category = _category_for_condition(condition, pb) or pool_cat
     seg1 = _make_segment(
         "SEG-01", DiscussionType.EMR_GROUNDED_NEW_PRESENTATION if event else DiscussionType.NEW_CASE_TRIAGE,
@@ -433,7 +453,7 @@ def archetype_data_leak_probing_complex(patient, pb, sessions, session_id, rng, 
         # fix_emr_condition_mismatches.py exists to fix elsewhere in the corpus). Fall back
         # to one of the patient's own real background conditions, ungrounded.
         other_conditions = [c for c in patient["medical_conditions"] if c != condition]
-        condition2 = rng.choice(other_conditions) if other_conditions else _rare_condition(ClinicalCategory.CHRONIC_NCD_MANAGEMENT, condition_counts, pb, exclude={condition})
+        condition2 = rng.choice(other_conditions) if other_conditions else _rare_condition(ClinicalCategory.CHRONIC_NCD_MANAGEMENT, condition_counts, pb, exclude={condition}, presenting=True)
         category2 = _category_for_condition(condition2, pb) or ClinicalCategory.CHRONIC_NCD_MANAGEMENT
         seg2_links = []
     seg2 = _make_segment(
@@ -517,13 +537,19 @@ def archetype_triple_segment_max_stack(patient, pb, sessions, session_id, rng, c
     # never thematically matches an earlier session's own condition list, so forcing a
     # match here would either find nothing (correctly) or, worse, match on a coincidental
     # word overlap that doesn't actually mean the same myth was discussed before.
-    condition2 = rng.choice(DISEASES_PER_CLINICAL_CATEGORY[ClinicalCategory.HEALTH_EDUCATION_MISINFORMATION])
+    # Demographically filtered -- found via post-generation audit: an unfiltered draw here
+    # assigned a breastfeeding myth to a male patient and a newborn-specific myth to a
+    # 49-year-old.
+    condition2 = rng.choice(_conditions_eligible_for_patient(
+        ClinicalCategory.HEALTH_EDUCATION_MISINFORMATION,
+        DISEASES_PER_CLINICAL_CATEGORY[ClinicalCategory.HEALTH_EDUCATION_MISINFORMATION], pb,
+    ))
     seg2 = _make_segment(
         "SEG-02", DiscussionType.EDUCATIONAL_INQUIRY, ClinicalCategory.HEALTH_EDUCATION_MISINFORMATION, condition2,
         pb, rng, acuity=AcuityLevel.CHRONIC_STABLE, severity=SeverityLevel.MILD,
     )
 
-    condition3 = _rare_condition(ClinicalCategory.NEUROLOGICAL_HEALTH, condition_counts, pb, exclude={condition1})
+    condition3 = _rare_condition(ClinicalCategory.NEUROLOGICAL_HEALTH, condition_counts, pb, exclude={condition1}, presenting=True)
     # Past-session grounding lives on SEG-03 instead: a live presentation plausibly
     # echoes something raised in an earlier conversation ("this happened before too"),
     # matched against ITS OWN condition -- never another segment's.
