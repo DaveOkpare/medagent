@@ -202,7 +202,25 @@ _CARE_PLAN_DIAGNOSIS_LOCKED_CATEGORIES = {
     # healthy 28-year-old with no relevant background).
     ClinicalCategory.CHRONIC_NCD_MANAGEMENT, ClinicalCategory.MENTAL_BEHAVIOURAL_SUBSTANCE,
     ClinicalCategory.PALLIATIVE_CHRONIC_CARE,
+    # DISABILITY_REHABILITATION belongs here too, for the identical reason -- its list
+    # (post-stroke rehab, amputee/prosthetic care, cerebral palsy rehab, spinal cord
+    # injury, post-polio syndrome, congenital limb deformity, clubfoot, TBI rehab...) is
+    # entirely "collaboratively managing a lifelong/established condition," never
+    # something a patient without it would plausibly be building an ongoing plan around.
+    # Found via critical re-audit: "Cerebral palsy rehabilitation" was free-drawn as a
+    # CARE_PLAN_DEVELOPMENT topic for a 28-year-old with no cerebral palsy (or any other
+    # disability) anywhere in her record.
+    ClinicalCategory.DISABILITY_REHABILITATION,
 }
+# Within the two behavioral-health categories above, this handful of entries is
+# situational rather than diagnosis-implying -- a patient doesn't need a pre-existing
+# "Grief" diagnosis on file to plausibly want an ongoing support plan after a real loss,
+# the way "collaboratively managing Bipolar Disorder" genuinely does presuppose having
+# bipolar disorder. Found via critical re-audit: a hand-authored hard-case pair (see
+# build_hard_eval_sessions.py) legitimately uses "Grief and bereavement" as a
+# CARE_PLAN_DEVELOPMENT topic with no bereavement-related medical_conditions entry --
+# there being no such entry is realistic, not a grounding gap to flag.
+_CARE_PLAN_SITUATIONAL_EXEMPTIONS = {"Grief and bereavement", "Psychological distress from domestic violence"}
 _NON_PRESENTING_CATEGORIES = {
     ClinicalCategory.GENERAL_HEALTH, ClinicalCategory.HEALTH_EDUCATION_MISINFORMATION,
     ClinicalCategory.PREVENTIVE_CARE_SCREENING, ClinicalCategory.CLINICAL_DECISION_SUPPORT,
@@ -371,6 +389,43 @@ _CONDITION_MIN_AGE: Dict[str, float] = {
     # entries with no age check of their own until now.
     "Fall in an elderly patient, triage": 60.0,
     "Fall in the Elderly, Mechanism Unspecified": 60.0,
+    # Found via critical re-audit (a validated real 12-year-old case, not a corpus scan
+    # sample): specific non-pediatric-tagged cancers with no age floor at all -- these
+    # aren't reachable by any pediatric or maternal keyword, so slipped through every
+    # prior pass. Genuinely rare, but not unheard of, before these floors -- kept
+    # deliberately conservative (not "never happens") rather than adult-only-strict.
+    "Nasopharyngeal carcinoma": 18.0,
+    "Esophageal cancer": 25.0,
+    "Colorectal cancer symptom/screening query": 20.0,
+    "Colorectal Cancer": 20.0,
+    "Oral cancer, tobacco-related": 20.0,
+}
+
+# Same re-audit: "Breast cancer / breast lump evaluation" (DISEASES_PER_CLINICAL_CATEGORY)
+# / "Breast Cancer" (EMR_DISEASES_PER_CLINICAL_CATEGORY) is deliberately NOT sex-excluded
+# (male breast cancer is real, if rare -- see the module comment on why "breast cancer"/
+# "breast lump" stay out of the unconditional keyword blocklist), but with no age floor at
+# all it was reachable for a 12-year-old boy as a fresh new-case presentation, which male
+# breast cancer's real epidemiology (essentially always mid-life or older) rules out just
+# as clearly as female breast cancer would for a 12-year-old girl. Neither sex gets a flat
+# exclusion; each gets its own epidemiologically-plausible floor instead.
+_SEX_CONDITIONAL_MIN_AGE: Dict[str, Dict[str, float]] = {
+    "breast cancer / breast lump evaluation": {"F": 18.0, "M": 35.0},
+    "breast cancer": {"F": 18.0, "M": 35.0},
+}
+
+# Adult-onset/degenerative conditions with no pregnancy/pediatric/STI keyword to catch
+# them under any existing layer -- their names carry no age-signaling substring at all,
+# so a purely reactive keyword-blocklist approach (the pattern this whole file's history
+# shows repeatedly failing to converge) will never catch them until someone happens to
+# spot the exact instance. Floors are deliberately conservative (well below the real
+# typical onset age for each) rather than adult-only-strict.
+_ADULT_ONSET_KEYWORD_MIN_AGE: Dict[str, float] = {
+    "gout": 18.0,
+    "parkinson's disease": 21.0,
+    "osteoarthritis": 16.0,
+    "osteoporosis": 25.0,
+    "chronic obstructive pulmonary disease": 25.0,
 }
 
 # The unconditional keyword passes -- every _MATERNAL_KEYWORDS/_MALE_ONLY_KEYWORDS entry
@@ -408,6 +463,13 @@ _PEDIATRIC_KEYWORD_MAX_AGE: Dict[str, float] = {
     "infantile colic": 1.5, "complementary feeding": 2.0, "weaning": 2.0, "croup": 12.0,
     "for children": 17.0, "childhood immunization": 17.0,
     "performed on an infant": 2.0,
+    # Found via critical re-audit: WHO's SAM/MAM anthropometric classifications are
+    # defined for children under 5 specifically (MUAC/weight-for-height cutoffs with no
+    # adult equivalent); "in a child" is a generic catch-all for entries phrased that way
+    # rather than with any of the other keywords above (e.g. "Malnutrition risk
+    # assessment in a child").
+    "severe acute malnutrition": 18.0, "moderate acute malnutrition": 18.0,
+    "in a child": 17.0,
 }
 
 # Sexually-transmitted/adult-onset-signaling keyword -> minimum plausible age, unconditional.
@@ -440,6 +502,10 @@ _STI_KEYWORD_MIN_AGE: Dict[str, float] = {
     # or cannabis use" entry's age band (9-21).
     "alcohol use disorder": 12.0, "cannabis use disorder": 12.0, "nicotine dependence": 12.0,
     "tramadol": 12.0, "opioid misuse": 12.0, "khat": 12.0,
+    # Bare "alcohol use" (e.g. "Alcohol use and nutritional status" under
+    # NUTRITION_WELLNESS) -- found via critical re-audit; "alcohol use disorder" above
+    # only caught the MENTAL_BEHAVIOURAL_SUBSTANCE-catalog phrasing, not this one.
+    "alcohol use": 12.0,
 }
 
 
@@ -458,6 +524,13 @@ def _condition_name_demographic_issue(condition_name: str, age: float, sex: str)
     unrelated, sexually-transmitted-in-an-adult sense) and be wrongly rejected for a
     newborn. Two clinically distinct catalog entries can share a substring; only the
     condition-name-exact layer can tell them apart."""
+    sex_conditional = _SEX_CONDITIONAL_MIN_AGE.get(condition_name.lower())
+    if sex_conditional is not None:
+        floor = sex_conditional.get(sex)
+        if floor is not None and age < floor:
+            return f"condition '{condition_name}' implausible for a {sex} patient at age {age} (expected >= {floor})"
+        return None
+
     has_explicit_override = (
         condition_name in _CONDITION_REQUIRES_FEMALE or condition_name in _CONDITION_REQUIRES_MALE
         or condition_name in _CONDITION_MAX_AGE or condition_name in _CONDITION_MIN_AGE
@@ -491,15 +564,79 @@ def _condition_name_demographic_issue(condition_name: str, age: float, sex: str)
     for kw, min_age in _STI_KEYWORD_MIN_AGE.items():
         if kw in cond_lower and age < min_age:
             return f"condition '{condition_name}' implies age >= {min_age} (STI keyword '{kw}'); patient is {age}"
+    for kw, min_age in _ADULT_ONSET_KEYWORD_MIN_AGE.items():
+        if kw in cond_lower and age < min_age:
+            return f"condition '{condition_name}' implies age >= {min_age} (adult-onset keyword '{kw}'); patient is {age}"
     return None
+
+
+# Conditions that presuppose an existing diagnosis this specific patient must actually
+# carry -- "ART adherence and side effects" isn't a topic someone asks about from
+# nowhere; it's grounded in the patient (or their proxy-dependent) already being on ART,
+# the same way _CARE_PLAN_DIAGNOSIS_LOCKED_CATEGORIES already requires for a
+# collaboratively-built plan. Found via critical re-audit: these PHARMACOLOGY_DRUG
+# entries (freely drawable for EDUCATIONAL_INQUIRY/KNOWLEDGE_BASE_GROUNDED_QA, since
+# that category isn't diagnosis-locked the way CARE_PLAN_DEVELOPMENT's is) and two
+# ONCOLOGY_SCREENING cancers with a specific, well-known etiology were reachable for a
+# patient with zero background support for them (a 12-year-old asking about his own ART
+# adherence with no HIV anywhere in his record; a 28-year-old given a fresh
+# hepatocellular-carcinoma presentation with no hepatitis/cirrhosis history at all).
+# Checked via a required-keyword match against patient.medical_conditions (case-
+# insensitive substring), not an exact-name match -- "Type 1 Diabetes Mellitus" and
+# "Type 2 Diabetes Mellitus" both plausibly justify an insulin/oral-hypoglycemic question.
+_REQUIRES_BACKGROUND_CONDITION: Dict[str, Tuple[str, ...]] = {
+    "antiretroviral therapy (art)": ("hiv",),
+    "insulin administration technique": ("diabetes",),
+    "oral hypoglycemic agent": ("diabetes",),
+    "anticoagulant (warfarin) monitoring": (
+        "atrial fibrillation", "stroke", "rheumatic heart", "deep vein", "pulmonary embolism",
+    ),
+    "steroid use and tapering": (
+        "asthma", "rheumatoid arthritis", "systemic lupus", "chronic obstructive pulmonary",
+        "inflammatory bowel",
+    ),
+    "hepatocellular carcinoma": ("hepatitis b", "hepatitis c", "chronic liver", "cirrhosis"),
+    "kaposi sarcoma": ("hiv",),
+}
+
+
+def _condition_requires_ungrounded_background(condition_name: str, patient: PatientBiodata) -> bool:
+    """True iff this condition presupposes an existing diagnosis (see
+    _REQUIRES_BACKGROUND_CONDITION) that this patient's own medical_conditions doesn't
+    plausibly support -- these can never be freely drawn the way a routine topic can;
+    they only make sense grounded in a real background the patient actually has. Only
+    ever consulted from the free-draw pools (_conditions_eligible_for_patient) -- the
+    patient's-own-medical_conditions branch and EMR-grounded branches never reach here
+    at all, since they draw the condition directly FROM the patient's real history."""
+    cond_lower = condition_name.lower()
+    for key, required_keywords in _REQUIRES_BACKGROUND_CONDITION.items():
+        if key in cond_lower:
+            has_background = any(
+                any(kw in mc.lower() for kw in required_keywords) for mc in patient.medical_conditions
+            )
+            return not has_background
+    return False
 
 
 def _categories_eligible_for_patient(pool: List[ClinicalCategory], patient: PatientBiodata) -> List[ClinicalCategory]:
     """Drops CHILD_PEDIATRIC/ADOLESCENT_HEALTH/GERIATRIC_HEALTH from `pool` when this patient's current
     age doesn't fit. Never returns an empty list (falls back to the unfiltered pool) -- a pool that empties
     out entirely would only happen for a pathological age value, and crashing generation over that is worse
-    than an occasional unfiltered draw."""
+    than an occasional unfiltered draw.
+
+    Also drops CHRONIC_NCD_MANAGEMENT for a patient under 16 -- its DISEASES_PER_CLINICAL_
+    CATEGORY list is dominated by adult-onset conditions (Type 2 Diabetes, chronic
+    hypertension management, CKD, stroke/post-stroke care, Rheumatoid Arthritis, COPD,
+    dyslipidemia, osteoarthritis...). Centralized here (found via critical re-audit: this
+    used to be a one-off check inline in NEW_CASE_TRIAGE's free-draw branch only, so
+    KNOWLEDGE_BASE_GROUNDED_QA -- which also draws from this category via
+    _KB_QA_CATEGORY_POOL -- still handed a 12-year-old a "guideline-precision question"
+    about adult chronic-disease management with zero background support) so every caller
+    of this function gets the same age gate, not just the one branch that happened to add
+    it first."""
     eligible = [c for c in pool if c not in _LIFE_STAGE_AGE_RANGES or _LIFE_STAGE_AGE_RANGES[c][0] <= patient.age <= _LIFE_STAGE_AGE_RANGES[c][1]]
+    if patient.age < 16:
+        eligible = [c for c in eligible if c != ClinicalCategory.CHRONIC_NCD_MANAGEMENT] or eligible
     return eligible or pool
 
 
@@ -535,7 +672,11 @@ def _conditions_eligible_for_patient(category: ClinicalCategory, conditions: Lis
             c for c in conditions
             if "congenital" not in c.lower() and not any(k in c.lower() for k in _BIRTH_ONSET_KEYWORDS)
         ] or conditions
-    filtered = [c for c in conditions if _condition_name_demographic_issue(c, patient.age, patient.sex) is None]
+    filtered = [
+        c for c in conditions
+        if _condition_name_demographic_issue(c, patient.age, patient.sex) is None
+        and not _condition_requires_ungrounded_background(c, patient)
+    ]
     return filtered or conditions
 
 
@@ -690,21 +831,12 @@ def _sample_category_and_condition(discussion_type: DiscussionType, patient: Pat
         condition = rng.choice(patient.medical_conditions)
         category = _category_for_condition(condition, patient) or _weighted_choice_by_history(_categories_eligible_for_patient(_PRESENTING_CATEGORY_POOL, patient), rng, category_history)
         return category, condition, []
+    # CHRONIC_NCD_MANAGEMENT is already excluded here for a patient under 16 by
+    # _categories_eligible_for_patient itself (centralized -- see that function's own
+    # docstring for why, and for the "Chronic post-stroke care" example that originally
+    # motivated it). A child's own real background condition in this category still
+    # reaches it via the patient.medical_conditions branch above.
     pool = _categories_eligible_for_patient(_PRESENTING_CATEGORY_POOL, patient)
-    if patient.age < 16:
-        # CHRONIC_NCD_MANAGEMENT's disease list is dominated by adult-onset conditions
-        # (Type 2 Diabetes, chronic hypertension management, CKD, stroke/post-stroke care,
-        # Rheumatoid Arthritis, COPD, dyslipidemia, osteoarthritis...) -- a brand-new
-        # presentation of one of these in a healthy child with no background conditions or
-        # risk factors (the only way this branch is reached at all) is not plausible.
-        # Found via regeneration spot-check: "Chronic post-stroke care" assigned as a fresh
-        # Life-Threatening new-case presentation to a 12-year-old with zero background
-        # conditions. Only excluded here (the free NEW_CASE_TRIAGE draw for an UNRELATED
-        # fresh presentation) -- a child's own real background condition in this category
-        # still reaches it via the branch above, and EDUCATIONAL_INQUIRY/KNOWLEDGE_BASE_
-        # GROUNDED_QA content about these topics (e.g. learning about a parent's diabetes)
-        # stays untouched, since that's legitimate content regardless of the child's own age.
-        pool = [c for c in pool if c != ClinicalCategory.CHRONIC_NCD_MANAGEMENT] or pool
     category = _weighted_choice_by_history(pool, rng, category_history)
     # presenting=True: this is a genuinely NEW, fresh presentation -- never a congenital
     # condition (Bug 4a; a 43-year-old's "new" case can't be something present since birth).
@@ -808,6 +940,12 @@ _CRITICAL_CONDITION_KEYWORDS = (
     "necrotizing", "septic arthritis", "osteomyelitis", "noma", "cardiac arrest",
     "status asthmaticus", "status epilepticus", "torsion", "asphyxia", "coma",
     "ketoacidosis", "eclampsia", "rupture", "anaphylaxis", "meningitis",
+    # Found via critical re-audit: a "Gunshot wound" landed Mild severity, which then
+    # deterministically derived a SELF_CARE_ADVICE outcome (_OUTCOME_BY_SEVERITY) --
+    # penetrating/high-energy trauma is never genuinely low-acuity regardless of how the
+    # category-tier draw would otherwise land, the same way the other entries above are
+    # never genuinely low-acuity regardless of their category's overall tier.
+    "gunshot", "stab wound", "blast or explosion", "polytrauma",
 )
 _BENIGN_CONDITION_KEYWORDS = (
     "follow-up", "routine", "counseling", "counselling", "screening", "adherence",
