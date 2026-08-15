@@ -7,6 +7,12 @@
       "runtimeArgs": ["--prefix", "eval-app", "run", "dev"],
       "port": 3000,
       "autoPort": true
+    },
+    {
+      "name": "cohort-graph",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4173", "--directory", "viz"],
+      "port": 4173
     }
   ]
 }

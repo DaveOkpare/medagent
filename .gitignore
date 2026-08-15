@@ -224,3 +224,6 @@ src/jobs/*/runs/
 
 # Built database artifact (regenerable via migrations.run_all)
 src/sandbox/*.db
+
+# generated cohort graph payloads (rebuild with viz/build_graph.py)
+viz/data/
