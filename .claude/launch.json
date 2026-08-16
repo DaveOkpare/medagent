@@ -11,7 +11,7 @@
     {
       "name": "cohort-graph",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "4173", "--directory", "viz"],
+      "runtimeArgs": ["viz/server.py", "--port", "4173"],
       "port": 4173
     }
   ]

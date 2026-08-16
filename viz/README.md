@@ -1,18 +1,22 @@
-# Cohort graph viewer
+# Cohort graph viewer / editor
 
 A node/edge view of the generated cohort — one graph per patient — for eyeballing
 coherence across `patients.json`, `emr.json` and `session_seeds.json` (and their
-`*_eval` counterparts).
+`*_eval` counterparts), with in-place editing of what you find.
 
 ## Run
 
 ```bash
-python viz/build_graph.py
-python -m http.server 4173 --directory viz   # then open http://localhost:4173
+python viz/server.py            # http://localhost:4173 — view and edit
 ```
 
-`build_graph.py` re-reads `src/data` and rewrites `viz/data/<cohort>/`, so rerun it
-after regenerating any cohort file. The page is static — no build step, no deps.
+The server loads the cohort files once (they are large), serves the page, and
+writes edits back to `src/data`. It runs `build_graph.py` for you if there is no
+graph data yet; rerun `python viz/build_graph.py` by hand after regenerating a
+cohort outside the app. Stdlib only — no build step, no dependencies.
+
+Serving the folder statically instead (`python -m http.server --directory viz`)
+still works and gives you the read-only viewer; the editing controls stay hidden.
 
 ## What you see
 
@@ -37,6 +41,59 @@ event or segment but not in the patient's chronic `medical_conditions` list. Tha
 is expected for acute events, so it is styled rather than flagged.
 
 Click a node for its full record; click a patient row or use ↑/↓ to sweep the cohort.
+
+The **discussion-type** dropdown filters on `segments[].discussion_type`: the patient
+list narrows to patients who have that type, and inside the selected patient the
+matching segments, the sessions containing them, and the conditions those segments
+are about stay lit while everything else dims. Planned events and EMR encounters are
+never dimmed — they are the timeline you read the conversation against. Tick **hide
+non-matching** to drop the dimmed nodes entirely.
+
+## Editing
+
+Selecting a segment, session, planned event, EMR encounter or the patient opens a
+form on its underlying record. Enum-ish fields (discussion type, category, acuity,
+severity, outcome, triage, tools, care setting…) suggest values already used
+elsewhere in the cohort; list fields take one value per line; nested structures
+(vitals, notes, labs, medications, key highlights) are edited as JSON and are
+validated before they can be queued.
+
+Nothing is written when you press **queue change** or **queue delete** — edits pile
+up in a queue at the bottom of the panel, and the affected nodes are outlined in the
+graph (blue for an edit, dashed red for a delete). The queue survives a page reload
+and is kept per patient, so you can queue work on several patients before applying
+any of it.
+
+- **preview** — dry-runs the whole queue on the server and reports exactly what would
+  change, cascades included. Nothing is written.
+- **apply** — asks for confirmation, then writes. Each touched file is copied to
+  `viz/backups/<timestamp>-<cohort>/` first, the change is appended to
+  `viz/edits/audit.jsonl`, and the patient's graph and coherence checks are rebuilt
+  immediately so you see the result of the edit.
+- **discard** — drops the queue.
+
+Both `viz/backups/` and `viz/edits/` are gitignored; the last 15 backups are kept.
+If a cohort file changes on disk behind the server's back, apply refuses with a 409
+rather than overwriting — restart the server to pick up the new file.
+
+### Cascades
+
+Deletes are not surgical removals; the engine keeps the three files consistent:
+
+| you delete | it also does |
+| --- | --- |
+| a segment | renumbers the remaining `SEG-` ids, recomputes `total_turns`, prunes `tool_list` to what the remaining segments need |
+| the last segment of a session | deletes the session too, strips it from every `linked_past_session_ids`, promotes another session to `is_current` if that one was current |
+| a session | the same reference stripping and `is_current` repair |
+| a planned event | deletes the matching EMR encounter, strips the index from every `linked_emr_event_indices`, resyncs `expected_num_encounters` |
+| an EMR encounter | leaves the planned event in place; flips `has_clinical_notes` to false if that was the last encounter |
+
+`event_index` is deliberately never renumbered — segments cite events by that
+number, so renumbering would silently repoint every citation. Segment ids carry no
+references, so they are renumbered.
+
+A field can only be written if it already exists on the record, so a mistyped key is
+reported as rejected rather than quietly adding a new field to the data.
 
 ## Checks
 

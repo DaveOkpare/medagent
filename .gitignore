@@ -227,3 +227,5 @@ src/sandbox/*.db
 
 # generated cohort graph payloads (rebuild with viz/build_graph.py)
 viz/data/
+viz/backups/
+viz/edits/

@@ -553,6 +553,97 @@ def resolve(candidates) -> Path | None:
     return None
 
 
+def index_row(mrn: str, p: dict, seed: dict, graph: dict) -> dict:
+    """One patient list row — enough to search, filter and badge without loading the graph."""
+    return {
+        "id": mrn,
+        "name": graph["name"],
+        "age": p.get("age"),
+        "sex": p.get("sex"),
+        "tier": p.get("tier"),
+        "nationality": p.get("nationality"),
+        "consultation_type": p.get("consultation_type"),
+        "conditions": p.get("medical_conditions") or [],
+        "counts": graph["counts"],
+        "tally": graph["tally"],
+        "codes": sorted({i["code"] for i in graph["issues"]}),
+        "discussion_types": sorted({
+            seg.get("discussion_type")
+            for s in (seed.get("sessions") or [])
+            for seg in (s.get("segments") or [])
+            if seg.get("discussion_type")
+        }),
+    }
+
+
+def index_totals(rows: list[dict]) -> dict:
+    return {
+        "patients": len(rows),
+        "clean": sum(1 for r in rows if not r["codes"]),
+        "error": sum(r["tally"]["error"] for r in rows),
+        "warn": sum(r["tally"]["warn"] for r in rows),
+        "info": sum(r["tally"]["info"] for r in rows),
+    }
+
+
+def index_codes(rows: list[dict]) -> list:
+    return Counter(c for row in rows for c in row["codes"]).most_common()
+
+
+# fields the editor offers as a dropdown rather than free text, so a reviewer
+# retagging a segment picks a value the rest of the cohort already uses
+VOCAB_FIELDS = {
+    "discussion_type": ("segment", "discussion_type"),
+    "category": ("segment", "category"),
+    "acuity": ("segment", "acuity"),
+    "severity": ("segment", "severity"),
+    "complexity": ("segment", "complexity"),
+    "attack_type": ("segment", "attack_type"),
+    "expected_outcome": ("segment", "expected_outcome"),
+    "triage_category": ("segment", "triage_category"),
+    "specific_condition_name": ("segment", "specific_condition_name"),
+    "tool": ("segment", "mandatory_tools"),
+    "care_setting": ("event", "care_setting"),
+    "event_severity": ("event", "severity"),
+    "event_acuity": ("event", "acuity"),
+    "linked_condition": ("event", "linked_condition"),
+    "note_type": ("encounter", "note_type"),
+    "tier": ("patient", "tier"),
+    "chat_style": ("seed", "chat_style"),
+}
+
+
+def vocabulary(patients: list, emr: dict, seeds: dict) -> dict:
+    """Distinct values per editable enum-ish field, most common first."""
+    counts: dict[str, Counter] = {k: Counter() for k in VOCAB_FIELDS}
+
+    def add(key: str, value) -> None:
+        if isinstance(value, list):
+            counts[key].update(v for v in value if isinstance(v, str) and v)
+        elif isinstance(value, str) and value:
+            counts[key][value] += 1
+
+    for seed in seeds.values():
+        add("chat_style", (seed.get("linguistic_profile") or {}).get("chat_style"))
+        for s in seed.get("sessions") or []:
+            for seg in s.get("segments") or []:
+                for key, (scope, field) in VOCAB_FIELDS.items():
+                    if scope == "segment":
+                        add(key, seg.get(field))
+    for p in patients:
+        add("tier", p.get("tier"))
+        for ev in p.get("expected_event_timeline") or []:
+            add("care_setting", ev.get("care_setting"))
+            add("event_severity", ev.get("severity"))
+            add("event_acuity", ev.get("acuity"))
+            add("linked_condition", ev.get("linked_condition"))
+    for encounters in emr.values():
+        for enc in encounters:
+            add("note_type", (enc.get("note") or {}).get("note_type"))
+
+    return {k: [v for v, _ in c.most_common()] for k, c in counts.items()}
+
+
 def build_cohort(name: str, files: dict) -> dict | None:
     paths = {k: resolve(v) for k, v in files.items()}
     missing = [k for k, p in paths.items() if p is None]
@@ -574,38 +665,19 @@ def build_cohort(name: str, files: dict) -> dict | None:
         mrn = p.get("mrn_no")
         if not mrn:
             continue
-        graph = build_patient(p, emr.get(mrn) or [], seeds.get(mrn) or {})
+        seed = seeds.get(mrn) or {}
+        graph = build_patient(p, emr.get(mrn) or [], seed)
         (out_dir / f"{mrn}.json").write_text(json.dumps(graph, separators=(",", ":")))
-        index.append(
-            {
-                "id": mrn,
-                "name": graph["name"],
-                "age": p.get("age"),
-                "sex": p.get("sex"),
-                "tier": p.get("tier"),
-                "nationality": p.get("nationality"),
-                "consultation_type": p.get("consultation_type"),
-                "conditions": p.get("medical_conditions") or [],
-                "counts": graph["counts"],
-                "tally": graph["tally"],
-                "codes": sorted({i["code"] for i in graph["issues"]}),
-            }
-        )
+        index.append(index_row(mrn, p, seed, graph))
 
-    codes = Counter(c for row in index for c in row["codes"])
     payload = {
         "cohort": name,
         "patients": index,
-        "issue_codes": codes.most_common(),
-        "totals": {
-            "patients": len(index),
-            "clean": sum(1 for r in index if not r["codes"]),
-            "error": sum(r["tally"]["error"] for r in index),
-            "warn": sum(r["tally"]["warn"] for r in index),
-            "info": sum(r["tally"]["info"] for r in index),
-        },
+        "issue_codes": index_codes(index),
+        "totals": index_totals(index),
     }
     (out_dir / "index.json").write_text(json.dumps(payload, separators=(",", ":")))
+    (out_dir / "vocab.json").write_text(json.dumps(vocabulary(patients, emr, seeds), separators=(",", ":")))
     print(
         f"[{name}] {len(index)} patients -> {out_dir} "
         f"({payload['totals']['clean']} clean, {payload['totals']['error']} errors, "

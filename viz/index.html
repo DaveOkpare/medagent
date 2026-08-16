@@ -105,6 +105,41 @@
   .issue.error { border-color: var(--error); }
   .issue.warn { border-color: var(--warn); }
   .issue .code { color: var(--ink-faint); font-size: 10px; letter-spacing: .4px; }
+  /* ---- editor ---- */
+  .field { margin-bottom: 8px; }
+  .field label { display: block; color: var(--ink-faint); font-size: 11px; margin-bottom: 2px; }
+  .field input[type=text], .field textarea, .field select {
+    width: 100%; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 5px; padding: 4px 6px; font: inherit; font-size: 12px;
+  }
+  .field textarea { resize: vertical; min-height: 54px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .field textarea.prose-input { font-family: inherit; min-height: 90px; }
+  .field.dirty input, .field.dirty textarea, .field.dirty select { border-color: var(--accent); }
+  .field .bad { color: var(--error); font-size: 11px; }
+  .btnrow { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .btn { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 6px; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .btn[disabled] { opacity: .4; cursor: default; border-color: var(--line); }
+  .btn.primary { background: #1d3a63; border-color: #2f5c99; }
+  .btn.danger { background: #3a1a1d; border-color: #7a3036; color: #ffb3b7; }
+  #pending { border-top: 1px solid var(--line); background: var(--panel-2); max-height: 46%;
+    display: flex; flex-direction: column; }
+  #pending[hidden] { display: none; }
+  #pending .col-head { border-bottom: 1px solid var(--line); border-top: 0; justify-content: space-between; }
+  #pending .scroll { padding: 8px 12px; }
+  .op { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; padding: 5px 7px; margin-bottom: 5px;
+    background: var(--panel); border-radius: 6px; border-left: 3px solid var(--accent); font-size: 12px; }
+  .op.del { border-left-color: var(--error); }
+  .op .code { color: var(--ink-faint); font-size: 10px; grid-column: 1 / -1; }
+  .op .x { cursor: pointer; color: var(--ink-faint); }
+  .op .x:hover { color: var(--error); }
+  .report { font-size: 12px; }
+  .report li { margin-left: 14px; color: var(--ink-dim); }
+  .report .cascade { color: var(--warn); }
+  .report .bad { color: var(--error); }
+  .node.pending-del rect { stroke: var(--error); stroke-dasharray: 4 2; stroke-width: 2; opacity: .55; }
+  .node.pending-edit rect { stroke: var(--accent); stroke-width: 2; }
   .legend { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; color: var(--ink-dim); font-size: 11px; }
   .swatch { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 4px; vertical-align: -1px; }
   .tip {
@@ -121,7 +156,11 @@
   <select id="cohort" title="cohort"></select>
   <input type="search" id="q" placeholder="name, MRN, condition…" style="width:190px">
   <select id="codeFilter" title="filter by issue code"><option value="">all patients</option></select>
+  <select id="discFilter" title="filter by discussion type" style="max-width:230px">
+    <option value="">all discussion types</option>
+  </select>
   <label class="chk"><input type="checkbox" id="onlyIssues"> only flagged</label>
+  <label class="chk"><input type="checkbox" id="hideOther"> hide non-matching</label>
   <span class="spacer"></span>
   <span class="legend" id="legend"></span>
   <label class="chk"><input type="checkbox" id="showCond" checked> condition links</label>
@@ -142,6 +181,15 @@
     <div class="scroll"><div class="body" id="detailBody">
       <div class="empty">Pick a patient, then click any node.</div>
     </div></div>
+    <div id="pending" hidden>
+      <div class="col-head">
+        <span id="pendingHead">queued changes</span>
+        <span><button class="btn" id="opPreview">preview</button>
+        <button class="btn primary" id="opApply">apply</button>
+        <button class="btn danger" id="opDiscard">discard</button></span>
+      </div>
+      <div class="scroll"><div id="opList"></div><div id="opReport"></div></div>
+    </div>
   </section>
 </main>
 <script>
@@ -151,9 +199,56 @@ const LANE_LABEL = {event:'planned timeline', encounter:'EMR encounters', sessio
 const COL_W = 68, GUTTER = 210, LANE_PAD = 24, NODE_W = 54, NODE_H = 22, SUB_H = 27;
 const COND_H = 19, COND_STEP = 22;
 
+/* Editable fields per node type. `kind` drives the input widget and how the
+   value is parsed back; `vocab` names a suggestion list from vocab.json.
+   Paths may be dotted — they are written straight through to the JSON. */
+const FORMS = {
+  segment: [
+    ['discussion_type', 'enum', 'discussion_type'],
+    ['category', 'enum', 'category'],
+    ['specific_condition_name', 'enum', 'specific_condition_name'],
+    ['acuity', 'enum', 'acuity'],
+    ['severity', 'enum', 'severity'],
+    ['complexity', 'enum', 'complexity'],
+    ['attack_type', 'enum', 'attack_type'],
+    ['expected_outcome', 'enum', 'expected_outcome'],
+    ['triage_category', 'enum', 'triage_category'],
+    ['estimated_turns', 'int'],
+    ['mandatory_tools', 'list', 'tool'],
+    ['linked_emr_event_indices', 'ints'],
+    ['linked_past_session_ids', 'list'],
+    ['details', 'prose'],
+  ],
+  session: [
+    ['date_offset', 'str'], ['is_current', 'bool'], ['is_eval', 'bool'],
+    ['total_turns', 'int'], ['tool_list', 'list', 'tool'], ['themes', 'list', 'discussion_type'],
+  ],
+  event: [
+    ['planned_date_offset', 'str'], ['care_setting', 'enum', 'care_setting'],
+    ['severity', 'enum', 'event_severity'], ['acuity', 'enum', 'event_acuity'],
+    ['is_condition_related', 'bool'], ['linked_condition', 'enum', 'linked_condition'],
+    ['encounter_summary', 'prose'], ['key_highlights', 'json'],
+  ],
+  encounter: [
+    ['metadata.date_offset', 'str'], ['metadata.setting', 'enum', 'care_setting'],
+    ['metadata.severity', 'enum', 'event_severity'], ['metadata.acuity', 'enum', 'event_acuity'],
+    ['metadata.is_condition_related', 'bool'], ['metadata.linked_condition', 'enum', 'linked_condition'],
+    ['metadata.diagnoses', 'json'], ['vitals', 'json'], ['note', 'json'],
+    ['lab_results', 'json'], ['imaging_results', 'json'], ['medications', 'json'],
+  ],
+  patient: [
+    ['name', 'str'], ['age', 'num'], ['sex', 'str'], ['weight_kg', 'num'], ['height_cm', 'num'],
+    ['medical_conditions', 'list'], ['tier', 'enum', 'tier'], ['baseline_comorbidity_burden', 'str'],
+    ['has_clinical_notes', 'bool'], ['expected_num_encounters', 'int'],
+    ['health_literacy', 'str'], ['disposition', 'str'], ['consultation_type', 'str'],
+    ['proxy_details', 'str'], ['sociocultural', 'json'],
+  ],
+};
+
 const state = {
   cohort: null, index: null, graph: null, selectedNode: null,
   view: {x: 0, y: 0, k: 1}, pos: new Map(), showCond: true,
+  vocab: {}, raw: null, live: false, queues: {}, discussion: '', hideOther: false,
 };
 
 const $ = s => document.querySelector(s);
@@ -166,6 +261,15 @@ async function j(url) {
   return r.json();
 }
 
+async function post(url, payload) {
+  const r = await fetch(url, {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload),
+  });
+  const data = await r.json().catch(() => ({error: r.status + ' ' + r.statusText}));
+  if (!r.ok || data.error) throw new Error(data.error || ('HTTP ' + r.status));
+  return data;
+}
+
 async function boot() {
   let cohorts;
   try { cohorts = await j('data/cohorts.json'); }
@@ -173,6 +277,9 @@ async function boot() {
     $('#rows').innerHTML = '<div class="empty">No data yet.<br><br>Run<br><code>python viz/build_graph.py</code></div>';
     return;
   }
+  // editing needs server.py; on a plain static server the page stays read-only
+  try { await j('api/state'); state.live = true; } catch (e) { state.live = false; }
+  state.queues = JSON.parse(localStorage.getItem('medagent-viz-queues') || '{}');
   $('#cohort').innerHTML = cohorts.map(c => `<option value="${c}">${c}</option>`).join('');
   await setCohort(cohorts[0]);
 }
@@ -180,9 +287,15 @@ async function boot() {
 async function setCohort(name) {
   state.cohort = name;
   state.index = await j(`data/${name}/index.json`);
+  state.vocab = await j(`data/${name}/vocab.json`).catch(() => ({}));
   const codes = state.index.issue_codes.map(([c, n]) => `<option value="${c}">${c} (${n})</option>`);
   $('#codeFilter').innerHTML = '<option value="">all patients</option>' + codes.join('');
+  const types = state.vocab.discussion_type || [];
+  $('#discFilter').innerHTML = '<option value="">all discussion types</option>' +
+    types.map(t => `<option value="${esc(t)}">${esc(clipText(t, 60))}</option>`).join('');
+  state.discussion = '';
   renderList();
+  renderQueue();
   const first = visibleRows()[0];
   if (first) selectPatient(first.id);
 }
@@ -191,9 +304,11 @@ function visibleRows() {
   const q = $('#q').value.trim().toLowerCase();
   const code = $('#codeFilter').value;
   const only = $('#onlyIssues').checked;
+  const disc = state.discussion;
   return state.index.patients.filter(p => {
     if (only && !p.codes.length) return false;
     if (code && !p.codes.includes(code)) return false;
+    if (disc && !(p.discussion_types || []).includes(disc)) return false;
     if (!q) return true;
     return (p.name || '').toLowerCase().includes(q)
       || p.id.toLowerCase().includes(q)
@@ -226,12 +341,14 @@ function renderList() {
 
 async function selectPatient(id) {
   state.graph = await j(`data/${state.cohort}/${id}.json`);
+  state.raw = state.live ? await j(`api/raw/${state.cohort}/${id}`).catch(() => null) : null;
   state.selectedNode = null;
   $('#rows').querySelectorAll('.row').forEach(r => r.classList.toggle('sel', r.dataset.id === id));
   layout();
   draw();
   fit();
   showPatientDetail();
+  renderQueue();
 }
 
 /* ---------- layout: time columns × type lanes ---------- */
@@ -312,13 +429,18 @@ function draw() {
     parts.push(`<text class="tick-label" x="${c.x}" y="${ax.height + 14}">${esc(c.label)}</text>`);
   }
 
-  // edges
   const hot = state.selectedNode;
+  const match = discussionMatch();          // null when no discussion filter is set
+  const pend = pendingByNode();
+  const hidden = id => state.hideOther && match && !match.has(id);
+
+  // edges
   const inc = new Set();
   for (const e of g.edges) {
     if (!pos.has(e.s) || !pos.has(e.t)) continue;
     if (e.kind === 'has_condition' || e.kind === 'planned' || e.kind === 'session' || e.kind === 'recorded') continue;
     if (!state.showCond && (e.kind === 'about' || e.kind === 'discusses')) continue;
+    if (hidden(e.s) || hidden(e.t)) continue;
     const a = pos.get(e.s), b = pos.get(e.t);
     const isHot = hot && (e.s === hot || e.t === hot);
     if (isHot) { inc.add(e.s); inc.add(e.t); }
@@ -327,10 +449,11 @@ function draw() {
 
   // nodes
   for (const n of g.nodes) {
-    if (!pos.has(n.id)) continue;
+    if (!pos.has(n.id) || hidden(n.id)) continue;
     const p = pos.get(n.id);
     const sev = worstSev(n);
-    const dim = hot && n.id !== hot && !inc.has(n.id);
+    const dim = (hot && n.id !== hot && !inc.has(n.id)) || (match && !match.has(n.id));
+    const pendClass = pend.get(n.id) === 'delete' ? 'pending-del' : pend.get(n.id) ? 'pending-edit' : '';
     // a condition the patient's record does not list is an intercurrent illness:
     // drawn as an outline so it reads differently from the chronic list
     const alt = n.type === 'condition' && n.meta.listed === false;
@@ -342,7 +465,7 @@ function draw() {
       segment: (n.meta.segment_id || '').replace('SEG-', 'g'),
     }[n.type] || n.label;
     parts.push(
-      `<g class="node ${dim ? 'dim' : ''} ${alt ? 'alt' : ''}" data-id="${n.id}">
+      `<g class="node ${dim ? 'dim' : ''} ${alt ? 'alt' : ''} ${pendClass}" data-id="${n.id}">
         <rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="5" fill="${fill}"
               stroke="${sev ? `var(--${sev})` : alt ? 'var(--condition)' : '#00000055'}"
               stroke-dasharray="${alt ? '3 2' : ''}" stroke-width="${sev ? 2 : 1}"/>
@@ -362,6 +485,30 @@ function draw() {
 }
 
 const laneH = lane => Math.max(1, state.axis.laneRows[lane]) * SUB_H;
+
+/* Node ids the discussion-type filter keeps lit: the matching segments, the
+   sessions holding them, and the conditions those segments are about. Events
+   and encounters are not filtered — they are the timeline you read against. */
+function discussionMatch() {
+  const d = state.discussion;
+  if (!d || !state.graph) return null;
+  const g = state.graph, keep = new Set();
+  const sessions = new Set();
+  for (const n of g.nodes) {
+    if (n.type === 'segment' && n.meta.discussion_type === d) {
+      keep.add(n.id);
+      sessions.add(n.meta.session_id);
+    }
+  }
+  for (const n of g.nodes) {
+    if (n.type === 'session' && sessions.has(n.meta.session_id)) keep.add(n.id);
+    if (n.type === 'patient' || n.type === 'event' || n.type === 'encounter') keep.add(n.id);
+  }
+  for (const e of g.edges) {
+    if (e.kind === 'discusses' && keep.has(e.s)) keep.add(e.t);
+  }
+  return keep;
+}
 
 function curve(a, b) {
   const x1 = a.x + a.w / 2, y1 = a.y + a.h / 2, x2 = b.x + b.w / 2, y2 = b.y + b.h / 2;
@@ -433,11 +580,238 @@ function selectNode(id) {
   const n = state.graph.nodes.find(x => x.id === id);
   if (!n) return;
   const issues = (n.issues || []).map(i => state.graph.issues[i]);
+  const edit = targetOf(n);
   $('#detailHead').textContent = `${n.type} · ${n.label}`;
   $('#detailBody').innerHTML =
     (issues.length ? `<div class="sect">issues on this node</div>` + issues.map(issueHtml).join('') : '') +
-    renderMeta(n) +
+    (edit ? editorHtml(n, edit) : renderMeta(n)) +
     `<div class="sect">connections</div>` + connectionsHtml(n);
+  if (edit) wireEditor(n, edit);
+}
+
+/* ---------- editing ---------- */
+
+/* Map a graph node back to the object it came from in src/data, plus the ids an
+   op needs to find it again server-side. Condition nodes are derived from other
+   records, so they have no editable object of their own. */
+function targetOf(n) {
+  const raw = state.raw;
+  if (!raw || !state.live) return null;
+  const sessions = (raw.seed && raw.seed.sessions) || [];
+  if (n.type === 'segment') {
+    const s = sessions.find(x => x.session_id === n.meta.session_id);
+    const seg = s && (s.segments || []).find(x => x.segment_id === n.meta.segment_id);
+    return seg && {target: 'segment', obj: seg,
+                   ids: {session_id: n.meta.session_id, segment_id: n.meta.segment_id}};
+  }
+  if (n.type === 'session') {
+    const s = sessions.find(x => x.session_id === n.meta.session_id);
+    return s && {target: 'session', obj: s, ids: {session_id: n.meta.session_id}};
+  }
+  if (n.type === 'event') {
+    const ev = (raw.patient.expected_event_timeline || []).find(x => x.event_index === n.meta.event_index);
+    return ev && {target: 'event', obj: ev, ids: {event_index: n.meta.event_index}};
+  }
+  if (n.type === 'encounter') {
+    const enc = (raw.emr || []).find(x => (x.metadata || {}).event_index === n.meta.event_index);
+    return enc && {target: 'encounter', obj: enc, ids: {event_index: n.meta.event_index}};
+  }
+  if (n.type === 'patient') return {target: 'patient', obj: raw.patient, ids: {}};
+  return null;
+}
+
+const getPath = (obj, path) => path.split('.').reduce((o, k) => (o === null || o === undefined ? o : o[k]), obj);
+
+function widget(path, kind, vocabKey, value) {
+  const id = 'f_' + path.replace(/\./g, '_');
+  const list = vocabKey && (state.vocab[vocabKey] || []).length
+    ? `<datalist id="${id}_l">${(state.vocab[vocabKey] || []).slice(0, 400)
+        .map(v => `<option value="${esc(v)}">`).join('')}</datalist>` : '';
+  if (kind === 'bool') {
+    return `<label class="chk"><input type="checkbox" id="${id}" data-path="${path}" data-kind="bool"
+            ${value ? 'checked' : ''}> ${esc(path)}</label>`;
+  }
+  const text =
+    kind === 'list' ? (value || []).join('\n') :
+    kind === 'ints' ? (value || []).join(', ') :
+    kind === 'json' ? JSON.stringify(value ?? null, null, 1) :
+    value === null || value === undefined ? '' : String(value);
+  const big = kind === 'json' || kind === 'prose' || kind === 'list';
+  const input = big
+    ? `<textarea id="${id}" data-path="${path}" data-kind="${kind}"
+        class="${kind === 'prose' ? 'prose-input' : ''}" rows="${kind === 'list' ? 3 : 6}">${esc(text)}</textarea>`
+    : `<input type="text" id="${id}" data-path="${path}" data-kind="${kind}" value="${esc(text)}"
+        ${vocabKey ? `list="${id}_l"` : ''}>`;
+  return `<label for="${id}">${esc(path)}${kind === 'list' ? ' (one per line)' : ''}</label>${input}${list}`;
+}
+
+function editorHtml(n, edit) {
+  const fields = (FORMS[edit.target] || []).map(([path, kind, vocabKey]) =>
+    `<div class="field" data-field="${path}">${widget(path, kind, vocabKey, getPath(edit.obj, path))}</div>`).join('');
+  const deletable = edit.target !== 'patient';
+  return `<div class="sect">edit ${edit.target}</div>
+    <form id="editForm">${fields}</form>
+    <div class="btnrow">
+      <button class="btn primary" id="btnQueue" disabled>queue change</button>
+      <button class="btn" id="btnReset" disabled>reset</button>
+      ${deletable ? `<button class="btn danger" id="btnDelete">queue delete</button>` : ''}
+    </div>`;
+}
+
+function parseField(el) {
+  const kind = el.dataset.kind;
+  if (kind === 'bool') return el.checked;
+  const v = el.value.trim();
+  if (kind === 'list') return el.value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (kind === 'ints') return v ? v.split(/[\s,]+/).filter(Boolean).map(Number) : [];
+  if (kind === 'json') return v ? JSON.parse(v) : null;
+  if (kind === 'int') return v === '' ? null : parseInt(v, 10);
+  if (kind === 'num') return v === '' ? null : parseFloat(v);
+  return v === '' ? null : el.value;
+}
+
+function collectFields(edit) {
+  const fields = {}, errors = [];
+  for (const el of $('#editForm').querySelectorAll('[data-path]')) {
+    const path = el.dataset.path;
+    let value;
+    try { value = parseField(el); }
+    catch (err) { errors.push(`${path}: ${err.message}`); el.closest('.field').classList.add('dirty'); continue; }
+    const before = getPath(edit.obj, path) ?? (el.dataset.kind === 'list' || el.dataset.kind === 'ints' ? [] : null);
+    const changed = JSON.stringify(value) !== JSON.stringify(before);
+    el.closest('.field').classList.toggle('dirty', changed);
+    if (changed) fields[path] = value;
+  }
+  return {fields, errors};
+}
+
+function wireEditor(n, edit) {
+  const form = $('#editForm');
+  const refresh = () => {
+    const {fields, errors} = collectFields(edit);
+    const dirty = Object.keys(fields).length > 0 || errors.length > 0;
+    $('#btnQueue').disabled = !dirty || errors.length > 0;
+    $('#btnReset').disabled = !dirty;
+  };
+  form.oninput = refresh;
+  form.onsubmit = e => e.preventDefault();
+  $('#btnQueue').onclick = () => {
+    const {fields, errors} = collectFields(edit);
+    if (errors.length) return report({rejected: errors});
+    if (!Object.keys(fields).length) return;
+    pushOp({op: 'update', target: edit.target, ...edit.ids, fields});
+    selectNode(n.id);
+  };
+  $('#btnReset').onclick = () => selectNode(n.id);
+  const del = $('#btnDelete');
+  if (del) del.onclick = () => {
+    pushOp({op: 'delete', target: edit.target, ...edit.ids});
+    selectNode(n.id);
+  };
+}
+
+/* ---------- change queue ---------- */
+const queueKey = () => `${state.cohort}:${state.graph ? state.graph.id : ''}`;
+const queue = () => state.queues[queueKey()] || [];
+
+function saveQueues() {
+  for (const k of Object.keys(state.queues)) if (!state.queues[k].length) delete state.queues[k];
+  localStorage.setItem('medagent-viz-queues', JSON.stringify(state.queues));
+}
+
+function pushOp(op) {
+  (state.queues[queueKey()] = queue()).push(op);
+  saveQueues();
+  renderQueue();
+  draw();
+}
+
+function dropOp(i) {
+  queue().splice(i, 1);
+  saveQueues();
+  renderQueue();
+  draw();
+}
+
+function opNode(op) {
+  const mrn = state.graph.id;
+  if (op.target === 'segment') return `${mrn}:S${op.session_id}:${op.segment_id}`;
+  if (op.target === 'session') return `${mrn}:S${op.session_id}`;
+  if (op.target === 'event') return `${mrn}:E${op.event_index}`;
+  if (op.target === 'encounter') return `${mrn}:X${op.event_index}`;
+  return mrn;
+}
+
+function pendingByNode() {
+  const m = new Map();
+  if (!state.graph) return m;
+  for (const op of queue()) {
+    const id = opNode(op);
+    if (op.op === 'delete' || m.get(id) !== 'delete') m.set(id, op.op);
+  }
+  return m;
+}
+
+function opLabel(op) {
+  const where = op.target === 'segment' ? `${op.session_id}/${op.segment_id}`
+    : op.target === 'session' ? op.session_id
+    : op.target === 'patient' ? state.graph.id
+    : `#${op.event_index}`;
+  return op.op === 'delete'
+    ? `delete ${op.target} ${where}`
+    : `edit ${op.target} ${where} — ${Object.keys(op.fields).join(', ')}`;
+}
+
+function renderQueue() {
+  const ops = queue();
+  const others = Object.entries(state.queues)
+    .filter(([k, v]) => k !== queueKey() && v.length)
+    .reduce((n, [, v]) => n + v.length, 0);
+  $('#pending').hidden = !ops.length;
+  if (!ops.length) return;
+  $('#pendingHead').textContent =
+    `${ops.length} queued change${ops.length > 1 ? 's' : ''} for ${state.graph.id}` +
+    (others ? ` · ${others} on other patients` : '');
+  $('#opList').innerHTML = ops.map((op, i) => `<div class="op ${op.op === 'delete' ? 'del' : ''}">
+      <div>${esc(opLabel(op))}</div><div class="x" data-i="${i}">✕</div>
+    </div>`).join('');
+  $('#opList').querySelectorAll('.x').forEach(el => el.onclick = () => dropOp(+el.dataset.i));
+}
+
+function report(summary, title) {
+  const li = (arr, cls) => (arr || []).map(x => `<li class="${cls || ''}">${esc(x)}</li>`).join('');
+  $('#opReport').innerHTML = `<div class="sect">${esc(title || 'preview')}</div><ul class="report">
+    ${li(summary.changes)}${li(summary.cascades, 'cascade')}${li(summary.rejected, 'bad')}
+    ${summary.files && summary.files.length ? `<li>files: ${esc(summary.files.join(', '))}</li>` : ''}
+  </ul>`;
+}
+
+async function previewQueue() {
+  try {
+    const res = await post('api/preview', {cohort: state.cohort, mrn: state.graph.id, ops: queue()});
+    report(res.summary, 'preview — nothing written yet');
+  } catch (e) { report({rejected: [String(e.message)]}, 'preview failed'); }
+}
+
+async function applyQueue() {
+  const ops = queue();
+  const deletes = ops.filter(o => o.op === 'delete').length;
+  const ok = confirm(`Write ${ops.length} change${ops.length > 1 ? 's' : ''}` +
+    (deletes ? ` (${deletes} deletion${deletes > 1 ? 's' : ''})` : '') +
+    ` for ${state.graph.id} into src/data?\n\nA backup of each file is taken first.`);
+  if (!ok) return;
+  try {
+    const res = await post('api/apply', {cohort: state.cohort, mrn: state.graph.id, ops});
+    state.queues[queueKey()] = [];
+    saveQueues();
+    state.graph = res.graph;
+    state.raw = await j(`api/raw/${state.cohort}/${state.graph.id}`);
+    state.index = await j(`data/${state.cohort}/index.json`);
+    state.selectedNode = null;
+    layout(); draw(); renderList(); renderQueue(); showPatientDetail();
+    $('#pending').hidden = false;
+    report({...res.summary, files: res.files}, `applied · backup in ${res.backup}`);
+  } catch (e) { report({rejected: [String(e.message)]}, 'apply failed'); }
 }
 
 function connectionsHtml(n) {
@@ -546,8 +920,17 @@ $('#cohort').onchange = e => setCohort(e.target.value);
 $('#q').oninput = renderList;
 $('#codeFilter').onchange = renderList;
 $('#onlyIssues').onchange = renderList;
+$('#discFilter').onchange = e => { state.discussion = e.target.value; renderList(); if (state.graph) draw(); };
+$('#hideOther').onchange = e => { state.hideOther = e.target.checked; if (state.graph) draw(); };
 $('#showCond').onchange = e => { state.showCond = e.target.checked; draw(); };
 $('#fit').onclick = fit;
+$('#opPreview').onclick = previewQueue;
+$('#opApply').onclick = applyQueue;
+$('#opDiscard').onclick = () => {
+  if (!confirm(`Discard ${queue().length} queued change(s)? Nothing has been written yet.`)) return;
+  state.queues[queueKey()] = [];
+  saveQueues(); renderQueue(); draw(); $('#opReport').innerHTML = '';
+};
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
   if (e.key === 'f') fit();
