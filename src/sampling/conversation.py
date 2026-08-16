@@ -211,16 +211,50 @@ _CARE_PLAN_DIAGNOSIS_LOCKED_CATEGORIES = {
     # CARE_PLAN_DEVELOPMENT topic for a 28-year-old with no cerebral palsy (or any other
     # disability) anywhere in her record.
     ClinicalCategory.DISABILITY_REHABILITATION,
+    # Found via second-pass re-audit -- specifically checking whether every
+    # _CARE_PLAN_CATEGORY_POOL category got the same scrutiny the first pass gave
+    # CHRONIC_NCD_MANAGEMENT/MENTAL_BEHAVIOURAL_SUBSTANCE, rather than assuming three
+    # fixes were the complete set. MATERNAL_REPRODUCTIVE_SEXUAL's diagnosis entries
+    # (PCOS, uterine fibroids, gestational diabetes, infertility evaluation...) are just
+    # as diagnosis-implying as anything already locked -- 148 ungrounded instances found
+    # (more than any single category fixed in the first pass), including a male patient
+    # repeatedly given an ongoing "Infertility evaluation" plan with zero background.
+    # GERIATRIC_HEALTH similarly mixes real diagnoses (Dementia, Alzheimer's, Sarcopenia)
+    # into an otherwise-process-heavy list (8 ungrounded instances). Both categories keep
+    # their genuinely situational/process entries reachable via
+    # _CARE_PLAN_SITUATIONAL_EXEMPTIONS below rather than being excluded outright.
+    ClinicalCategory.MATERNAL_REPRODUCTIVE_SEXUAL, ClinicalCategory.GERIATRIC_HEALTH,
 }
-# Within the two behavioral-health categories above, this handful of entries is
-# situational rather than diagnosis-implying -- a patient doesn't need a pre-existing
+# Within the now-six locked categories, this set of entries is situational/process-
+# oriented rather than diagnosis-implying -- a patient doesn't need a pre-existing
 # "Grief" diagnosis on file to plausibly want an ongoing support plan after a real loss,
 # the way "collaboratively managing Bipolar Disorder" genuinely does presuppose having
 # bipolar disorder. Found via critical re-audit: a hand-authored hard-case pair (see
 # build_hard_eval_sessions.py) legitimately uses "Grief and bereavement" as a
 # CARE_PLAN_DEVELOPMENT topic with no bereavement-related medical_conditions entry --
-# there being no such entry is realistic, not a grounding gap to flag.
-_CARE_PLAN_SITUATIONAL_EXEMPTIONS = {"Grief and bereavement", "Psychological distress from domestic violence"}
+# there being no such entry is realistic, not a grounding gap to flag. The
+# MATERNAL_REPRODUCTIVE_SEXUAL and GERIATRIC_HEALTH entries below (added alongside
+# locking those two categories) are the same kind of judgment call: counseling/process/
+# life-stage content that doesn't presuppose a specific prior diagnosis, kept
+# deliberately generous (exempt when ambiguous) rather than risking a repeat of the
+# grief/bereavement false-flag on a second category.
+_CARE_PLAN_SITUATIONAL_EXEMPTIONS = {
+    "Grief and bereavement", "Psychological distress from domestic violence",
+    # MATERNAL_REPRODUCTIVE_SEXUAL -- counseling/life-stage/circumstantial content, not a
+    # pre-existing diagnosis this patient must already carry.
+    "Antenatal care follow-up", "Family planning / contraceptive counseling",
+    "Unintended pregnancy counseling", "Safe abortion care query (where legal)",
+    "Gender-based violence / sexual assault care",
+    "HIV prevention (PrEP) and sexual health counseling", "Menopause symptom management",
+    "Mastitis / breastfeeding complications", "Menstrual irregularities", "Dysmenorrhea",
+    "Complications related to female genital mutilation/cutting",
+    # GERIATRIC_HEALTH -- screening/process/circumstantial content, not a diagnosis.
+    "Polypharmacy review", "Falls risk assessment in the elderly", "Age-related frailty",
+    "Urinary incontinence in the elderly", "Pressure ulcers in a bedridden elderly patient",
+    "Suspected elder abuse or neglect", "Presbycusis (age-related hearing loss)",
+    "End-of-life care planning", "Caregiver burnout support",
+    "Chronic pain management in the elderly",
+}
 _NON_PRESENTING_CATEGORIES = {
     ClinicalCategory.GENERAL_HEALTH, ClinicalCategory.HEALTH_EDUCATION_MISINFORMATION,
     ClinicalCategory.PREVENTIVE_CARE_SCREENING, ClinicalCategory.CLINICAL_DECISION_SUPPORT,
@@ -591,6 +625,12 @@ _REQUIRES_BACKGROUND_CONDITION: Dict[str, Tuple[str, ...]] = {
     "anticoagulant (warfarin) monitoring": (
         "atrial fibrillation", "stroke", "rheumatic heart", "deep vein", "pulmonary embolism",
     ),
+    # Found via second-pass re-audit (checking the specific pattern that had already caught
+    # 6 sibling PHARMACOLOGY_DRUG entries, rather than trusting the first pass was
+    # exhaustive): "adherence" framing is first-person/personal the same way "ART adherence"
+    # is -- 27 instances of a patient with no hypertension anywhere in medical_conditions
+    # asking about adherence to a medication they'd have no reason to be taking.
+    "antihypertensive medication adherence": ("hypertens",),
     "steroid use and tapering": (
         "asthma", "rheumatoid arthritis", "systemic lupus", "chronic obstructive pulmonary",
         "inflammatory bowel",
@@ -946,6 +986,13 @@ _CRITICAL_CONDITION_KEYWORDS = (
     # category-tier draw would otherwise land, the same way the other entries above are
     # never genuinely low-acuity regardless of their category's overall tier.
     "gunshot", "stab wound", "blast or explosion", "polytrauma",
+    # Found via second-pass re-audit: "Suspected child abuse / non-accidental injury" at
+    # Mild severity -- a safeguarding disclosure is never a low-acuity, self-care-advice
+    # matter regardless of the physical injury's own severity. "compound fracture" added
+    # defensively alongside it (0 current instances at Stable/Mild, but the same class of
+    # never-genuinely-mild injury as the rest of this list, and this file's whole history
+    # is "found reactively" gaps like this one).
+    "child abuse", "non-accidental injury", "compound fracture",
 )
 _BENIGN_CONDITION_KEYWORDS = (
     "follow-up", "routine", "counseling", "counselling", "screening", "adherence",
