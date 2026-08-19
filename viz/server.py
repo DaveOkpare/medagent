@@ -234,7 +234,7 @@ def main() -> None:
     if not COHORTS:
         raise SystemExit("no cohort files found under src/data")
 
-    server = ThreadingHTTPServer(("127.0.0.1", args.port),
+    server = ThreadingHTTPServer(("0.0.0.0", args.port),
                                  partial(Handler, directory=str(HERE)))
     print(f"cohort graph editor on http://localhost:{args.port}  (edits write to src/data)")
     try:
