@@ -5,9 +5,8 @@ WORKDIR /app
 # server.py is stdlib-only (http.server); no third-party dependencies.
 ENV PYTHONUNBUFFERED=1
 
-COPY src/data/ src/data/
-COPY viz/ viz/
+COPY . .
 
 EXPOSE 4173
 
-CMD ["python", "viz/server.py", "--port", "4173"]
+CMD ["python", "server.py", "--port", "4173"]
