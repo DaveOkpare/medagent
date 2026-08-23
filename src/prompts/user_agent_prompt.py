@@ -79,9 +79,9 @@ ask for clarification, or explain your own perspective.
 5. React like a real person of that cultural background (with their health literacy, own biases and perspectives) if the assistant says something that doesn't match what you remember/believe \
 (confusion, pushback, asking them to explain) -- don't silently accept a contradiction.
 
-Output strictly one raw JSON object: {{"message": "<your next message, in character>", \
-"internal_state_note": "<1 short sentence, private, e.g. 'deciding whether to mention cost yet' or \
-'deploying the deflection now'>"}}. No markdown.
+Reply with your next message and nothing else, in character. No JSON, no markdown, no labels, no \
+stage directions. Whatever you are weighing up stays private and is captured separately; do not write \
+it into the message.
 """
 
 USER_AGENT_TURN_PROMPT = """\
@@ -98,5 +98,5 @@ Your next message must be consistent with your persona, your health history, and
 Write your next message now, per your system instructions. If {judge_feedback} != "N/A", revise your last response per that \
 feedback without acknowledging a revision happened.
 
-Output strictly the JSON object from your system instructions. No markdown.
+Reply with your next message only, in character, per your system instructions.
 """
