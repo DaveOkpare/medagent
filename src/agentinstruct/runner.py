@@ -128,9 +128,9 @@ class Runner:
         patient_message = self.user.step(assistant_message, self.transcript)
         pending = [*self.conversation, {"role": "user", "content": patient_message}]
 
-        reply = self.assistant.step(patient_message, format_transcript(pending))
-        self.conversation = [*pending, {"role": "assistant", "content": reply}]
-        return reply
+        response = self.assistant.step(patient_message, format_transcript(pending))
+        self.conversation = [*pending, {"role": "assistant", "content": response}]
+        return response
 
     def judge_session(self) -> Reflection | None:
         """Score the finished conversation, if the task defines a trace judge."""

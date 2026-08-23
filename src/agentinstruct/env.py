@@ -13,35 +13,23 @@ turned down and the feedback that turned it down, because an agent that cannot
 see the correction cannot steer by it. The clean user/assistant exchange -- the
 accepted turns only -- is the runner's, and that is what a reader and a training
 set see.
-
-Every reply is shape-constrained at the provider: an agent's `response_format`
-is the model its answer must validate against, so nothing here guesses at where
-a JSON object starts. The wrapper is unwrapped out of both histories, so no
-agent ever reads another's private reasoning, or its own. The reasoning survives
-on the turn record.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, ClassVar, Self, TypeVar
+from typing import Any, ClassVar, Self
 
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, model_validator
 
 from schema.rubrics import RubricVerdict
 
-from agentinstruct.llm import LLM, Agent, ModelProvider
+from agentinstruct.llm import LLM, Agent, Provider, Response
 from agentinstruct.task import PromptKey, Task
 from agentinstruct.tools import Tool
 
 MAX_ATTEMPTS = 3
 NO_MESSAGE = ""
-
-MALFORMED_FEEDBACK = (
-    "Judge feedback: your last reply did not match the required schema. Reply "
-    "with exactly that object, and make any tool call through the tool interface "
-    "rather than by putting its arguments in your reply."
-)
 
 # Labelled so the model reads the message as a critique of what it just said
 # rather than as the other participant's next line -- both arrive in the same
@@ -60,15 +48,9 @@ JUDGE_REQUEST = (
 
 
 class MalformedAgentOutput(ValueError):
-    """An agent's reply did not validate against the schema it was constrained to."""
-
-
-class Draft(BaseModel):
-    """One proposed turn, split into what the other party may see and what it
-    may not."""
-
-    message: str = Field(min_length=1, description="The turn itself, as the other party sees it")
-    reasoning: str = Field(default="", description="Private working, never shown to anyone else")
+    """A schema-constrained agent returned no decoded object. The provider rejects
+    the wrong shape, so what is left is a refusal or a reply cut off by a length
+    limit -- neither of which is a verdict."""
 
 
 class Reflection(BaseModel):
@@ -89,53 +71,21 @@ class Reflection(BaseModel):
         default_factory=list, description="One entry per candidate criterion"
     )
 
+    @model_validator(mode="after")
+    def rejection_must_instruct(self) -> Reflection:
+        """A rejection with no instructions spends an attempt and buys nothing.
 
-Reply = TypeVar("Reply", bound=BaseModel)
+        The retry is built from `instructions`; blank feedback asks the model to
+        revise without saying toward what. Rejecting the judgement here costs one
+        judge call and gets a usable one back.
 
-
-def parse_reply(model: type[Reply], raw: str, agent_name: str) -> Reply:
-    """Read an agent's reply as the model it was constrained to emit.
-
-    Args:
-        model: The schema the reply must validate against.
-        raw: The model's reply, verbatim.
-        agent_name: Named in the error, so a failure says which agent misbehaved.
-
-    Raises:
-        MalformedAgentOutput: If the reply does not validate.
-    """
-    try:
-        return model.model_validate_json(raw)
-    except ValidationError as invalid:
-        msg = f"{agent_name}: reply is not a valid {model.__name__} -- {invalid}"
-        raise MalformedAgentOutput(msg) from invalid
-
-
-def spoken_only(messages: list[dict]) -> list[dict]:
-    """The same messages with each reply's wrapper unwrapped to its text.
-
-    Keeps the history an ordinary chat template: what an agent said stays, the
-    reasoning it said it under does not, and `tool_calls` are untouched -- a
-    model that cannot see the calls it made cannot follow up on their results.
-
-    A message whose content is not a `Draft` is left alone: a corrective prompt
-    and a tool result are part of the turn too, and neither is a reply.
-
-    Args:
-        messages: The slice one turn appended to an agent's history.
-    """
-    unwrapped = []
-    for message in messages:
-        content = message.get("content")
-        if message.get("role") != "assistant" or not content:
-            unwrapped.append(message)
-            continue
-        try:
-            spoken = Draft.model_validate_json(content).message
-        except ValidationError:
-            spoken = content
-        unwrapped.append(message | {"content": spoken})
-    return unwrapped
+        Raises:
+            ValueError: If the verdict rejects without saying what to change.
+        """
+        if not self.accepted and not self.instructions.strip():
+            msg = "a rejection must carry instructions saying what to change"
+            raise ValueError(msg)
+        return self
 
 
 @dataclass(frozen=True)
@@ -148,7 +98,7 @@ class Attempt:
     preference pair, if this ever trains on more than the accepted turns.
     """
 
-    draft: Draft
+    response: Response
     reflection: Reflection | None = None
 
     @property
@@ -157,7 +107,7 @@ class Attempt:
         return self.reflection is None or self.reflection.accepted
 
     def as_json(self) -> dict:
-        record = {"content": self.draft.message, "reasoning": self.draft.reasoning}
+        record = {"content": self.response.message, "reasoning": self.response.reasoning}
         if self.reflection is None:
             return record
         return record | self.reflection.model_dump()
@@ -194,7 +144,7 @@ class RunConfig:
     """What every agent in a run shares. Set once, in `main`."""
 
     model: str
-    provider: ModelProvider
+    provider: Provider
     toolset: list[Tool] = field(default_factory=list)
 
 
@@ -207,13 +157,14 @@ class Env:
     class serve a judged talker and an unjudged one.
     """
 
-    reply_model: ClassVar[type[BaseModel]] = Draft
-    """The schema this agent's replies are constrained to at the provider."""
+    response_model: ClassVar[type[BaseModel] | None] = None
+    """The schema this agent's replies are constrained to at the provider, or
+    `None` for an agent that owes a sentence rather than a decision."""
 
     name: str
     system: str
     model: str
-    provider: ModelProvider
+    provider: Provider
     toolset: list[Tool] = field(default_factory=list)
     judge: JudgeEnv | None = None
     max_attempts: int = MAX_ATTEMPTS
@@ -251,23 +202,23 @@ class Env:
                 model=self.model,
                 provider=self.provider,
                 tools={tool.name: tool for tool in self.toolset},
-                reply_model=self.reply_model,
+                response_model=self.response_model,
             ),
         )
         self._turns: list[dict] = []
         if self.judge is not None:
             self.judge.reset()
 
-    def reflect(self, draft: Draft, transcript: str) -> Reflection | None:
+    def reflect(self, response: Response, transcript: str) -> Reflection | None:
         """This agent's judge on a proposed turn, or `None` if nothing gates it.
 
         Args:
-            draft: The turn being proposed.
+            response: The turn being proposed.
             transcript: The conversation so far, as the judge should read it.
         """
         if self.judge is None:
             return None
-        return self.judge.rule(JUDGE_REQUEST.format(transcript=transcript, draft=draft.message))
+        return self.judge.rule(JUDGE_REQUEST.format(transcript=transcript, draft=response.message))
 
     def step(self, incoming: str, transcript: str = NO_MESSAGE) -> str:
         """Propose a turn, revise while the judge rejects it, keep the last try.
@@ -281,45 +232,36 @@ class Env:
         Args:
             incoming: The other party's last message.
             transcript: The conversation so far, for this agent's judge.
-
-        Raises:
-            MalformedAgentOutput: If every attempt came back off-schema.
         """
         mark = self.agent.checkpoint()
         prompt = incoming
         attempts: list[Attempt] = []
 
         for attempt_number in range(1, self.max_attempts + 1):
-            is_last = attempt_number == self.max_attempts
-            try:
-                draft = parse_reply(Draft, self.agent.step(prompt), self.name)
-            except MalformedAgentOutput:
-                # An off-schema reply is a bad draft, not a dead session:
-                # resample it like any other rejected attempt.
-                if is_last:
-                    raise
-                prompt = MALFORMED_FEEDBACK
-                continue
-
-            attempts.append(Attempt(draft, self.reflect(draft, transcript)))
-            if is_last or attempts[-1].accepted:
-                return self.keep(mark, attempts)
-            prompt = JUDGE_FEEDBACK.format(instructions=attempts[-1].reflection.instructions)
-
-        msg = f"{self.name}: exhausted {self.max_attempts} attempts without returning"
-        raise MalformedAgentOutput(msg)
+            response = self.agent.step(prompt)
+            attempts.append(Attempt(response, self.reflect(response, transcript)))
+            if attempts[-1].accepted:
+                break
+            if attempt_number < self.max_attempts:
+                prompt = JUDGE_FEEDBACK.format(
+                    instructions=attempts[-1].reflection.instructions
+                )
+        return self.keep(mark, attempts)
 
     def keep(self, mark: int, attempts: list[Attempt]) -> str:
-        """Close the turn: unwrap the reasoning out of the history, record it all.
+        """Close the turn: record every attempt, return the one that stands.
+
+        Nothing has to be stripped out of the history first. Reasoning arrives
+        beside the speech and is never written into a message, so what an agent
+        holds is what it said.
 
         Args:
             mark: Where in the history this turn started.
             attempts: Every draft made this turn, the last of which is kept.
         """
-        self.agent.messages[mark:] = spoken_only(self.agent.messages[mark:])
         turn = GeneratedTurn(attempts, self.agent.messages[mark:])
         self._turns.append(turn.as_json())
-        return turn.kept.draft.message
+        return turn.kept.response.message
 
     @property
     def total_cost(self) -> float:
@@ -376,7 +318,12 @@ class UserEnv(Env):
 class AgentEnv(Env):
     """The assistant under construction. Owns the toolset: the tools are
     advertised to the model, executed by the `Agent`'s own loop, and their calls
-    and results stay in the history and in the turn record."""
+    and results stay in the history and in the turn record.
+
+    Its replies are prose, like both other talkers': what it says to the patient
+    is the turn, and its private working comes back beside it in the provider's
+    own reasoning field.
+    """
 
     @classmethod
     def from_task(cls, task: Task, config: RunConfig) -> AgentEnv:
@@ -396,7 +343,7 @@ class JudgeEnv(Env):
     It does not converse, so it never uses the turn loop it inherits.
     """
 
-    reply_model: ClassVar[type[BaseModel]] = Reflection
+    response_model: ClassVar[type[BaseModel] | None] = Reflection
 
     @classmethod
     def from_task(cls, task: Task, key: PromptKey, config: RunConfig) -> JudgeEnv | None:
@@ -416,11 +363,14 @@ class JudgeEnv(Env):
             request: Everything to rule on, already rendered by the caller.
 
         Raises:
-            MalformedAgentOutput: If the reply is not a valid verdict.
+            MalformedAgentOutput: If the judge returned no decoded verdict.
         """
         mark = self.agent.checkpoint()
         try:
-            raw = self.agent.step(request)
+            response = self.agent.step(request)
         finally:
             self.agent.rollback(mark)
-        return parse_reply(Reflection, raw, self.name)
+        if not isinstance(response.parsed, Reflection):
+            msg = f"{self.name}: returned no verdict -- got {response.message!r}"
+            raise MalformedAgentOutput(msg)
+        return response.parsed

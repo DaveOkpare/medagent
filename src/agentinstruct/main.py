@@ -11,15 +11,15 @@ import dataclasses
 import logging
 from pathlib import Path
 
-import litellm
+from dotenv import load_dotenv
 
 from agentinstruct.env import RunConfig
-from agentinstruct.llm import ModelProvider
+from agentinstruct.llm import TOGETHER
 from agentinstruct.runner import Runner
 from agentinstruct.task import Task
 from agentinstruct.tools import toolset
 
-CONFIG = RunConfig(model="openai/gpt-oss-120b", provider=ModelProvider.TOGETHER, toolset=toolset)
+CONFIG = RunConfig(model="openai/gpt-oss-120b", provider=TOGETHER, toolset=toolset)
 
 TASK_FILE = Path("tasks/PT000001_S-001.json")
 OUTPUT_DIR = Path("simulation_traces")
@@ -42,10 +42,10 @@ def capped(task: Task, turns: int | None) -> Task:
 
 
 def main() -> None:
+    load_dotenv()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
-    # Two INFO lines per model call would bury the per-turn progress.
-    litellm.suppress_debug_info = True
-    logging.getLogger("LiteLLM").setLevel(logging.WARNING)
+    # One INFO line per HTTP request would bury the per-turn progress.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
 
     task = capped(Task.load(TASK_FILE), TURN_CAP)
     trace = Runner.from_task(task, CONFIG, OUTPUT_DIR).run()
