@@ -134,7 +134,13 @@ class Tool:
     handler: Callable[..., Any]
 
     def to_openai(self) -> dict[str, Any]:
-        """This tool as an OpenAI function-calling schema."""
+        """This tool as an OpenAI function-calling schema.
+
+        Deliberately not `strict`. Strict is what `chat.completions.parse`
+        demands, but it stops gpt-oss-120b calling tools at all -- measured: the
+        same prompt that runs `calculate_bmi` under a loose schema returns an
+        empty reply and no call under a strict one.
+        """
         properties = {
             param["name"]: {
                 "type": param.get("type", "string"),
