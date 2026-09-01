@@ -14,31 +14,35 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from agentinstruct.env import RunConfig
-from agentinstruct.llm import TOGETHER
+from agentinstruct.llm import DOUBLEWORD
 from agentinstruct.runner import Runner
 from agentinstruct.task import Task
-from agentinstruct.tools import toolset
 
-CONFIG = RunConfig(model="openai/gpt-oss-120b", provider=TOGETHER, toolset=toolset)
+CONFIG = RunConfig(model="meta-models/Muse-Glimmer-30B", provider=DOUBLEWORD)
 
-TASK_FILE = Path("tasks/PT000001_S-001.json")
+TASK_FILE = Path("tasks/PT000360_S-012.json")
 OUTPUT_DIR = Path("simulation_traces")
 
 # Every turn costs four model calls (two drafts, two judgements) before any
-# revision. None runs the task's own plan; set an integer to cap a trial run.
-TURN_CAP: int | None = 20
+# revision, and a segment is up to 70 turns. None runs the task's own plan; set
+# an integer to stop a trial run after that many segments.
+SEGMENT_CAP: int | None = 2
 
 
-def capped(task: Task, turns: int | None) -> Task:
-    """The task, run no longer than `turns`.
+def capped(task: Task, segments: int | None) -> Task:
+    """The task, run no further than its first `segments` segments.
+
+    Truncating the list rather than a turn total means a trial run stops on a
+    boundary and the trace says which segments were actually run, instead of
+    carrying four segments that were never reached.
 
     Args:
         task: The loaded task.
-        turns: A turn ceiling, or `None` to run the task's own plan.
+        segments: How many segments to run, or `None` to run the task's own plan.
     """
-    if turns is None:
+    if segments is None:
         return task
-    return dataclasses.replace(task, total_turns=min(turns, task.total_turns))
+    return dataclasses.replace(task, segments=task.segments[:segments])
 
 
 def main() -> None:
@@ -47,7 +51,7 @@ def main() -> None:
     # One INFO line per HTTP request would bury the per-turn progress.
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
-    task = capped(Task.load(TASK_FILE), TURN_CAP)
+    task = capped(Task.load(TASK_FILE), SEGMENT_CAP)
     trace = Runner.from_task(task, CONFIG, OUTPUT_DIR).run()
     logging.info("cost: $%.4f | accepted: %s", trace["metrics"]["total_cost_usd"], trace["metrics"]["accepted"])
 

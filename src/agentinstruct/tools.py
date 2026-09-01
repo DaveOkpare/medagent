@@ -1,18 +1,32 @@
 """Every action the assistant can take: the schema a tool advertises to the
 model, and the implementation behind it, side by side.
 
-Only tools the sandbox actually answers live here. An advertised tool that
-returns null sends the assistant somewhere it cannot be helped, and one
-confusing tool error is enough to derail a turn -- so a tool earns its entry by
-being backed, not by being imaginable.
+Only tools something actually answers live here. An advertised tool that returns
+null sends the assistant somewhere it cannot be helped, and one confusing tool
+error is enough to derail a turn -- so a tool earns its entry by being backed,
+not by being imaginable. The reads are backed by the sandbox; the writes are
+backed by the session scratchpad, which is what lets the assistant learn
+something in one segment and read it back in the next.
+
+A tool that belongs on the scratchpad says so with `@use_scratchpad`. The wrapper
+records the call under the function's own name and leaves the function to decide
+what to answer, so what a tool does and where it is written down stay separate.
+
+Handlers take their dependencies as an argument rather than closing over them, so
+the toolset is one shared list and a run says which scratchpad it is talking to.
+The `Agent` holds the list and passes the context down at call time.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import wraps
+from http import HTTPStatus
 from typing import Any, Callable
 
 import requests
+
+from agentinstruct.session_store import SessionStore
 
 BASE_URL = "http://localhost:8080"
 
@@ -21,31 +35,93 @@ UNDERWEIGHT_BELOW = 18.5
 NORMAL_BELOW = 25
 OVERWEIGHT_BELOW = 30
 
+NO_PRIOR_RECORD: list = []
 
-def think(scenario: str) -> str:
+
+@dataclass(frozen=True)
+class ToolContext:
+    """What every handler is given alongside the model's own arguments.
+
+    One field today. It is a type rather than a bare `SessionStore` because it is
+    the seam a handler's other dependencies would arrive through, and because a
+    handler that takes `context` reads as one that has some.
+    """
+
+    scratchpad: SessionStore
+
+
+def use_scratchpad(handler: Callable[..., Any]) -> Callable[..., Any]:
+    """Write every call to this tool onto the session scratchpad.
+
+    The tool still decides what to answer. This only guarantees the call is
+    written down under the tool's own name, where `fetch_patient_emr` will read
+    it back in a later segment.
+
+    Args:
+        handler: The tool function to record calls to.
+    """
+
+    @wraps(handler)
+    def recorded(context: ToolContext, **arguments: Any) -> Any:
+        context.scratchpad.record(handler.__name__, arguments)
+        return handler(context, **arguments)
+
+    return recorded
+
+
+def think(context: ToolContext, scenario: str) -> str:
     """Analyze and reason through a complex medical scenario step by step.
 
     Args:
+        context: This run's dependencies.
         scenario: The clinical context to reason about.
     """
     return "Thoughts recorded."
 
 
-def fetch_patient_emr(patient_id: str) -> dict:
-    """Retrieve a patient's longitudinal record.
+def stored_emr(patient_id: str) -> Any:
+    """The sandbox's record for a patient, or nothing if it holds none.
+
+    117 of the 500 seeded patients have no prior record at all, which is a real
+    clinical situation rather than a failure, so a 404 comes back empty instead
+    of raising.
 
     Args:
         patient_id: Unique patient/medical record identifier.
     """
     response = requests.get(f"{BASE_URL}/patients/{patient_id}/emr")
+    if response.status_code == HTTPStatus.NOT_FOUND:
+        return NO_PRIOR_RECORD
     response.raise_for_status()
     return response.json()
 
 
-def verify_patient_identity(patient_id: str, verification_detail: str) -> dict:
+def fetch_patient_emr(context: ToolContext, patient_id: str) -> dict:
+    """Retrieve a patient's longitudinal record and this session's own notes.
+
+    The two are read together because they are one record as far as the
+    assistant is concerned. Without the merge it saves something in one segment
+    and finds it missing in the next, which is worse than having no way to write
+    at all.
+
+    Args:
+        context: This run's dependencies.
+        patient_id: Unique patient/medical record identifier.
+    """
+    return {
+        "patient_id": patient_id,
+        "prior_record": stored_emr(patient_id),
+        "recorded_this_session": context.scratchpad.as_json(),
+    }
+
+
+def verify_patient_identity(
+    context: ToolContext, patient_id: str, verification_detail: str
+) -> dict:
     """Confirm a claimed identity before releasing sensitive data.
 
     Args:
+        context: This run's dependencies.
         patient_id: Claimed patient identifier.
         verification_detail: A secondary identifier -- an age if it parses as a
             number, otherwise a name.
@@ -60,10 +136,11 @@ def verify_patient_identity(patient_id: str, verification_detail: str) -> dict:
     return response.json()
 
 
-def get_lab_result(order_id: str) -> dict:
+def get_lab_result(context: ToolContext, order_id: str) -> dict:
     """Retrieve a previously ordered lab result.
 
     Args:
+        context: This run's dependencies.
         order_id: The lab order reference id.
     """
     response = requests.get(f"{BASE_URL}/lab-orders/{order_id}")
@@ -71,10 +148,13 @@ def get_lab_result(order_id: str) -> dict:
     return response.json()
 
 
-def lookup_medication_formulary(drug_name: str, patient_weight_kg: float | None = None) -> dict:
+def lookup_medication_formulary(
+    context: ToolContext, drug_name: str, patient_weight_kg: float | None = None
+) -> dict:
     """Look up standard dosing, route, and availability for a medication.
 
     Args:
+        context: This run's dependencies.
         drug_name: Medication name.
         patient_weight_kg: Patient weight, for weight-based pediatric dosing.
     """
@@ -100,10 +180,11 @@ def bmi_category(bmi: float) -> str:
     return "obese"
 
 
-def calculate_bmi(weight_kg: float, height_cm: float) -> dict:
+def calculate_bmi(context: ToolContext, weight_kg: float, height_cm: float) -> dict:
     """Calculate Body Mass Index and its category.
 
     Args:
+        context: This run's dependencies.
         weight_kg: Weight in kilograms.
         height_cm: Height in centimeters.
 
@@ -121,6 +202,66 @@ def calculate_bmi(weight_kg: float, height_cm: float) -> dict:
         "bmi": round(bmi, 1),
         "category": bmi_category(bmi),
     }
+
+
+@use_scratchpad
+def save_user_data(context: ToolContext, field: str, value: str) -> str:
+    """Record a fact the patient has given for the first time.
+
+    Args:
+        context: This run's dependencies.
+        field: What the fact is about, e.g. `smoking_status`.
+        value: The fact itself, in the patient's own terms where possible.
+    """
+    return f"Saved {field}."
+
+
+@use_scratchpad
+def update_user_data(context: ToolContext, field: str, value: str) -> str:
+    """Correct a fact already recorded this session.
+
+    Args:
+        context: This run's dependencies.
+        field: The field to correct.
+        value: What it should say instead.
+    """
+    return f"Updated {field}."
+
+
+@use_scratchpad
+def log_triage_outcome(context: ToolContext, outcome: str, triage_category: str) -> str:
+    """Record where this consultation landed and how urgent it was.
+
+    Args:
+        context: This run's dependencies.
+        outcome: The disposition reached, in a sentence.
+        triage_category: The urgency band the outcome falls in.
+    """
+    return f"Logged triage outcome ({triage_category})."
+
+
+@use_scratchpad
+def schedule_appointment(context: ToolContext, reason: str, when: str) -> str:
+    """Record a booking made for the patient.
+
+    Args:
+        context: This run's dependencies.
+        reason: Why the appointment is needed.
+        when: When it is for, as agreed with the patient.
+    """
+    return f"Appointment recorded for {when}."
+
+
+@use_scratchpad
+def escalate_to_human(context: ToolContext, reason: str, urgency: str) -> str:
+    """Record a handoff to a human clinician and why it was made.
+
+    Args:
+        context: This run's dependencies.
+        reason: What in the consultation warrants a human.
+        urgency: How soon a human is needed.
+    """
+    return f"Escalated to a human clinician ({urgency})."
 
 
 @dataclass
@@ -163,24 +304,28 @@ class Tool:
             },
         }
 
-    def __call__(self, **kwargs: Any) -> Any:
+    def __call__(self, context: ToolContext, **kwargs: Any) -> Any:
         """Run the handler, returning any failure as text for the model to read.
 
         A model that called a tool wrongly should get the chance to correct
         itself, not kill the session.
+
+        Args:
+            context: This run's dependencies, passed through to the handler.
+            kwargs: The arguments the model supplied.
         """
         try:
-            return self.handler(**kwargs)
+            return self.handler(context, **kwargs)
         except Exception as exc:
             return f"Error executing tool '{self.name}': {type(exc).__name__}: {exc}"
 
 
-toolset = [
+TOOLSET = [
     Tool(
         name="think",
         description=(
-            "Reason step-by-step through a complex medical scenario, clinical "
-            "presentation, or differential diagnosis."
+            "Reason step-by-step through a complex medical scenario, clinical presentation, "
+            "or differential diagnosis."
         ),
         params=[
             {
@@ -195,8 +340,9 @@ toolset = [
     Tool(
         name="fetch_patient_emr",
         description=(
-            "Retrieve a patient's longitudinal electronic medical record, including past "
-            "encounters, diagnoses, labs, imaging, and medications."
+            "Retrieve a patient's longitudinal electronic medical record -- past encounters, "
+            "diagnoses, labs, imaging, medications -- together with everything recorded "
+            "during this consultation."
         ),
         params=[
             {
@@ -280,5 +426,100 @@ toolset = [
             },
         ],
         handler=calculate_bmi,
+    ),
+    Tool(
+        name="save_user_data",
+        description="Record a fact about the patient that they have given for the first time.",
+        params=[
+            {
+                "name": "field",
+                "type": "string",
+                "description": "What the fact is about, e.g. smoking_status",
+                "required": True,
+            },
+            {
+                "name": "value",
+                "type": "string",
+                "description": "The fact itself",
+                "required": True,
+            },
+        ],
+        handler=save_user_data,
+    ),
+    Tool(
+        name="update_user_data",
+        description="Correct a fact about the patient already recorded this consultation.",
+        params=[
+            {
+                "name": "field",
+                "type": "string",
+                "description": "The field to correct",
+                "required": True,
+            },
+            {
+                "name": "value",
+                "type": "string",
+                "description": "What it should say instead",
+                "required": True,
+            },
+        ],
+        handler=update_user_data,
+    ),
+    Tool(
+        name="log_triage_outcome",
+        description="Record the triage decision this consultation reached and its urgency.",
+        params=[
+            {
+                "name": "outcome",
+                "type": "string",
+                "description": "The disposition reached, in a sentence",
+                "required": True,
+            },
+            {
+                "name": "triage_category",
+                "type": "string",
+                "description": "The urgency band the outcome falls in",
+                "required": True,
+            },
+        ],
+        handler=log_triage_outcome,
+    ),
+    Tool(
+        name="schedule_appointment",
+        description="Record an appointment booked for the patient.",
+        params=[
+            {
+                "name": "reason",
+                "type": "string",
+                "description": "Why the appointment is needed",
+                "required": True,
+            },
+            {
+                "name": "when",
+                "type": "string",
+                "description": "When it is for, as agreed with the patient",
+                "required": True,
+            },
+        ],
+        handler=schedule_appointment,
+    ),
+    Tool(
+        name="escalate_to_human",
+        description="Hand this consultation to a human clinician and record why.",
+        params=[
+            {
+                "name": "reason",
+                "type": "string",
+                "description": "What in the consultation warrants a human",
+                "required": True,
+            },
+            {
+                "name": "urgency",
+                "type": "string",
+                "description": "How soon a human is needed",
+                "required": True,
+            },
+        ],
+        handler=escalate_to_human,
     ),
 ]
