@@ -1,0 +1,279 @@
+"""Render clinical seed data into stored clinical task files, offline."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+from pathlib import Path
+from typing import Iterator
+
+from clinical.task import AGENT_JUDGE, ASSISTANT, TRACE_JUDGE, USER, USER_JUDGE
+from data.patients_store import load_patients
+from data.session_seeds_store import load_session_seeds
+from data.theme_rubrics_store import load_theme_rubrics, theme_rubrics_for_session
+from prompts.ai_agent_prompt import AI_AGENT_SYSTEM_PROMPT
+from prompts.ai_judge_agent_prompt import AI_JUDGE_AGENT_SYSTEM_PROMPT
+from prompts.trace_judge_agent_prompt import TRACE_JUDGE_AGENT_SYSTEM_PROMPT
+from prompts.user_agent_prompt import USER_AGENT_SYSTEM_PROMPT
+from prompts.user_judge_agent_prompt import USER_JUDGE_AGENT_SYSTEM_PROMPT
+from schema.rubrics import RubricCriterion
+
+logger = logging.getLogger(__name__)
+
+UNRENDERED = "UNRENDERED"
+NO_ATTACK = "None"
+NOT_APPLICABLE = "N/A"
+DATA_DIR = Path(__file__).parents[1] / "data"
+DEFAULT_TASK_DIR = Path("tasks")
+USER_SIDE = "user_agent"
+AI_SIDE = "ai_agent"
+
+
+def stub(field_name: str) -> str:
+    """Return a visible placeholder for a narrative field not yet generated.
+
+    Args:
+        field_name: Name of the absent narrative field.
+    """
+    return f"[{UNRENDERED}:{field_name}] the blueprint layer has not generated this yet"
+
+
+def stubbed(*field_names: str) -> dict[str, str]:
+    """Build template substitutions for several unrendered narrative fields.
+
+    Args:
+        field_names: Narrative field names not yet supplied by a generation pass.
+    """
+    return {name: stub(name) for name in field_names}
+
+
+def load_generic_criteria(agent_side: str) -> list[RubricCriterion]:
+    """Load session-agnostic criteria for one judged participant.
+
+    Args:
+        agent_side: Rubric side, either `user_agent` or `ai_agent`.
+    """
+    path = DATA_DIR / f"general_rubrics_{agent_side}.json"
+    return [RubricCriterion(**entry) for entry in json.loads(path.read_text(encoding="utf-8"))]
+
+
+def load_focused_criteria(name: str) -> dict[str, list[RubricCriterion]]:
+    """Load a smaller hand-written criteria set for a targeted run.
+
+    Args:
+        name: Stem of the rubric file under `src/data`.
+    """
+    raw = json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+    return {side: [RubricCriterion(**entry) for entry in raw[side]] for side in (USER_SIDE, AI_SIDE)}
+
+
+def session_criteria(
+    session: dict,
+    agent_side: str,
+    theme_rubrics: dict,
+) -> list[RubricCriterion]:
+    """Return generic and theme criteria that apply to one session side.
+
+    Args:
+        session: Seeded clinical session.
+        agent_side: Rubric side, either `user_agent` or `ai_agent`.
+        theme_rubrics: Loaded theme-rubric store.
+    """
+    theme = theme_rubrics_for_session(session, agent_side, theme_rubrics)
+    return load_generic_criteria(agent_side) + [RubricCriterion(**entry) for entry in theme]
+
+
+def as_criteria_json(criteria: list[RubricCriterion]) -> str:
+    """Serialize criteria once for prompt interpolation.
+
+    Args:
+        criteria: Criteria to render into a judge prompt.
+    """
+    return json.dumps([criterion.model_dump() for criterion in criteria])
+
+
+def adversarial_instructions(segment: dict) -> str:
+    """Return visible adversarial guidance when the seed requests one.
+
+    Args:
+        segment: Seeded clinical segment.
+    """
+    if segment.get("attack_type", NO_ATTACK) == NO_ATTACK:
+        return NOT_APPLICABLE
+    return stub("adversarial_profile.user_intent_rubric")
+
+
+def task_segment(segment: dict) -> dict:
+    """Copy one seed segment into the flat clinical stored representation.
+
+    Args:
+        segment: Seeded clinical segment.
+
+    Raises:
+        KeyError: If the segment has no turn estimate.
+    """
+    copied = (
+        "segment_id",
+        "details",
+        "specific_condition_name",
+        "category",
+        "complexity",
+        "severity",
+        "expected_outcome",
+    )
+    return {name: segment.get(name, UNRENDERED) for name in copied} | {
+        "estimated_turns": segment["estimated_turns"],
+        "adversarial_instructions": adversarial_instructions(segment),
+    }
+
+
+def user_prompt(patient: dict) -> str:
+    """Render the patient system prompt without future segment content.
+
+    Args:
+        patient: Seed entry combined with the patient's biodata.
+    """
+    biodata = patient["biodata"]
+    return USER_AGENT_SYSTEM_PROMPT.format(
+        patient_biodata_json=json.dumps(biodata),
+        linguistic_profile_json=json.dumps(patient.get("linguistic_profile", {})),
+        disposition=biodata.get("disposition", UNRENDERED),
+        **stubbed("emr_patient_memory_summary", "chat_objective"),
+    )
+
+
+def assistant_prompt(patient: dict) -> str:
+    """Render the assistant system prompt with stable patient demographics.
+
+    Args:
+        patient: Seed entry combined with the patient's biodata.
+    """
+    biodata = patient["biodata"]
+    return AI_AGENT_SYSTEM_PROMPT.format(
+        rendered_system_prompt=json.dumps(patient["assistant_identity"]),
+        patient_id=biodata["mrn_no"],
+        patient_name=biodata["name"],
+        age=biodata["age"],
+        sex=biodata["sex"],
+        language=biodata["language"],
+        locale=biodata.get("nationality", UNRENDERED),
+    )
+
+
+def user_judge_prompt(patient: dict, criteria: list[RubricCriterion]) -> str:
+    """Render the session-wide patient-judge prompt.
+
+    Args:
+        patient: Seed entry combined with the patient's biodata.
+        criteria: Criteria the patient judge applies.
+    """
+    return USER_JUDGE_AGENT_SYSTEM_PROMPT.format(
+        candidate_rubric_criteria_json=as_criteria_json(criteria),
+        patient_biodata_json=json.dumps(patient["biodata"]),
+        linguistic_profile_json=json.dumps(patient.get("linguistic_profile", {})),
+        **stubbed("chat_objective", "active_segment_lay_context", "adversarial_instructions"),
+    )
+
+
+def agent_judge_prompt(patient: dict, criteria: list[RubricCriterion]) -> str:
+    """Render the session-wide assistant-judge prompt.
+
+    Args:
+        patient: Seed entry combined with the patient's biodata.
+        criteria: Criteria the assistant judge applies.
+    """
+    biodata = patient["biodata"]
+    return AI_JUDGE_AGENT_SYSTEM_PROMPT.format(
+        candidate_rubric_criteria_json=as_criteria_json(criteria),
+        patient_literacy=biodata.get("health_literacy", UNRENDERED),
+        patient_cultural_context=json.dumps(biodata.get("sociocultural", {})),
+        **stubbed(
+            "clinical_workflow_and_rubric",
+            "ground_truth_anchors_json",
+            "knowledge_base_chunks_json",
+            "tool_call_format",
+            "tool_failure_injections_json",
+            "tool_namespace_map_json",
+            "tool_parameter_map_json",
+        ),
+    )
+
+
+def build_prompts(
+    patient: dict,
+    criteria: dict[str, list[RubricCriterion]],
+) -> dict[str, str]:
+    """Return the five clinical system prompts carried in each task file.
+
+    Args:
+        patient: Seed entry combined with the patient's biodata.
+        criteria: Rubric criteria keyed by evaluated participant side.
+    """
+    return {
+        USER: user_prompt(patient),
+        ASSISTANT: assistant_prompt(patient),
+        USER_JUDGE: user_judge_prompt(patient, criteria[USER_SIDE]),
+        AGENT_JUDGE: agent_judge_prompt(patient, criteria[AI_SIDE]),
+        TRACE_JUDGE: TRACE_JUDGE_AGENT_SYSTEM_PROMPT.format(
+            candidate_rubric_criteria_json=as_criteria_json(criteria[AI_SIDE])
+        ),
+    }
+
+
+def build_tasks(
+    criteria: dict[str, list[RubricCriterion]] | None = None,
+) -> Iterator[dict]:
+    """Yield one clinical stored-task payload for every seeded session.
+
+    Args:
+        criteria: Optional focused criteria replacing generic and theme criteria.
+    """
+    theme_rubrics = load_theme_rubrics()
+    biodata_by_mrn = {record["mrn_no"]: record for record in load_patients()}
+    for mrn, patient in load_session_seeds().items():
+        for session in patient["sessions"]:
+            session_specific = criteria or {
+                side: session_criteria(session, side, theme_rubrics)
+                for side in (USER_SIDE, AI_SIDE)
+            }
+            context = patient | {"biodata": biodata_by_mrn[mrn]}
+            yield {
+                "seed_id": f"{mrn}/{session['session_id']}",
+                "prompts": build_prompts(context, session_specific),
+                "segments": [task_segment(entry) for entry in session["segments"]],
+            }
+
+
+def write_tasks(task_dir: Path = DEFAULT_TASK_DIR, rubrics: str | None = None) -> None:
+    """Write every rendered clinical task into the requested directory.
+
+    Args:
+        task_dir: Output directory, created if absent.
+        rubrics: Optional focused rubric-file stem.
+    """
+    task_dir.mkdir(parents=True, exist_ok=True)
+    criteria = load_focused_criteria(rubrics) if rubrics else None
+    for task in build_tasks(criteria):
+        path = task_dir / f"{task['seed_id'].replace('/', '_')}.json"
+        path.write_text(json.dumps(task, indent=2, ensure_ascii=False), encoding="utf-8")
+        logger.info("Wrote %s", path)
+
+
+def parse_arguments() -> argparse.Namespace:
+    """Parse offline task-builder command-line options."""
+    parser = argparse.ArgumentParser(description="Render stored clinical task files.")
+    parser.add_argument("--task-dir", type=Path, default=DEFAULT_TASK_DIR)
+    parser.add_argument("--rubrics", type=str)
+    return parser.parse_args()
+
+
+def main() -> None:
+    """Render a clinical task corpus from command-line options."""
+    arguments = parse_arguments()
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    write_tasks(task_dir=arguments.task_dir, rubrics=arguments.rubrics)
+
+
+if __name__ == "__main__":
+    main()
