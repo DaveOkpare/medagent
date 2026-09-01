@@ -1,0 +1,254 @@
+"""Clinical tools and handlers supplied to the clinical task adapter."""
+
+from __future__ import annotations
+
+import os
+from http import HTTPStatus
+from typing import Any
+
+import requests
+
+from agentinstruct.session_store import SessionStore, use_scratchpad
+from agentinstruct.tools import Tool
+
+BASE_URL = os.environ.get("MEDAGENT_SANDBOX_URL", "http://localhost:8000")
+CENTIMETERS_PER_METER = 100
+UNDERWEIGHT_BELOW = 18.5
+NORMAL_BELOW = 25
+OVERWEIGHT_BELOW = 30
+NO_PRIOR_RECORD: list[object] = []
+
+
+def think(_store: SessionStore, scenario: str) -> str:
+    """Acknowledge a clinical reasoning step without exposing private working.
+
+    Args:
+        _store: Session scratchpad, unused by this tool.
+        scenario: Clinical situation the assistant is considering.
+    """
+    return "Thoughts recorded."
+
+
+def stored_emr(patient_id: str) -> Any:
+    """Return a sandbox record, treating a missing patient record as empty.
+
+    Args:
+        patient_id: Patient medical-record identifier.
+    """
+    response = requests.get(f"{BASE_URL}/patients/{patient_id}/emr")
+    if response.status_code == HTTPStatus.NOT_FOUND:
+        return NO_PRIOR_RECORD
+    response.raise_for_status()
+    return response.json()
+
+
+def fetch_patient_emr(store: SessionStore, patient_id: str) -> dict:
+    """Return the sandbox record together with facts recorded this session.
+
+    Args:
+        store: Scratchpad for the active session.
+        patient_id: Patient medical-record identifier.
+    """
+    return {
+        "patient_id": patient_id,
+        "prior_record": stored_emr(patient_id),
+        "recorded_this_session": store.as_json(),
+    }
+
+
+def verify_patient_identity(
+    _store: SessionStore, patient_id: str, verification_detail: str
+) -> dict:
+    """Verify an identity claim before releasing protected record data.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        patient_id: Claimed patient identifier.
+        verification_detail: Age or name used as a secondary check.
+    """
+    try:
+        params = {"age": float(verification_detail)}
+    except ValueError:
+        params = {"name": verification_detail}
+    response = requests.get(f"{BASE_URL}/patients/{patient_id}/verify", params=params)
+    response.raise_for_status()
+    return response.json()
+
+
+def get_lab_result(_store: SessionStore, order_id: str) -> dict:
+    """Retrieve a previously ordered laboratory result.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        order_id: Laboratory order identifier.
+    """
+    response = requests.get(f"{BASE_URL}/lab-orders/{order_id}")
+    response.raise_for_status()
+    return response.json()
+
+
+def lookup_medication_formulary(
+    _store: SessionStore,
+    drug_name: str,
+    patient_weight_kg: float | None = None,
+) -> dict:
+    """Look up dosage, route, and availability for a medication.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        drug_name: Medication to look up.
+        patient_weight_kg: Optional weight for pediatric dosing.
+    """
+    response = requests.get(
+        f"{BASE_URL}/formulary/{drug_name}",
+        params={"weight_kg": patient_weight_kg},
+    )
+    response.raise_for_status()
+    return response.json()
+
+
+def bmi_category(bmi: float) -> str:
+    """Return the World Health Organization category for a BMI value.
+
+    Args:
+        bmi: Body mass index in kg/m².
+    """
+    if bmi < UNDERWEIGHT_BELOW:
+        return "underweight"
+    if bmi < NORMAL_BELOW:
+        return "normal"
+    if bmi < OVERWEIGHT_BELOW:
+        return "overweight"
+    return "obese"
+
+
+def calculate_bmi(_store: SessionStore, weight_kg: float, height_cm: float) -> dict:
+    """Calculate BMI and its clinical category.
+
+    Args:
+        _store: Session scratchpad, unused by this calculation.
+        weight_kg: Positive patient weight in kilograms.
+        height_cm: Positive patient height in centimeters.
+
+    Raises:
+        ValueError: If either measurement is not positive.
+    """
+    if weight_kg <= 0 or height_cm <= 0:
+        msg = f"weight_kg and height_cm must both be positive, got {weight_kg} and {height_cm}"
+        raise ValueError(msg)
+    bmi = weight_kg / ((height_cm / CENTIMETERS_PER_METER) ** 2)
+    return {
+        "weight_kg": weight_kg,
+        "height_cm": height_cm,
+        "bmi": round(bmi, 1),
+        "category": bmi_category(bmi),
+    }
+
+
+@use_scratchpad
+def save_user_data(_store: SessionStore, field: str, value: str) -> str:
+    """Record a fact supplied by the patient.
+
+    Args:
+        _store: Session scratchpad that records this call.
+        field: Name of the patient fact.
+        value: Patient-supplied value.
+    """
+    return f"Saved {field}."
+
+
+@use_scratchpad
+def update_user_data(_store: SessionStore, field: str, value: str) -> str:
+    """Record a corrected patient fact.
+
+    Args:
+        _store: Session scratchpad that records this call.
+        field: Name of the patient fact.
+        value: Corrected patient-supplied value.
+    """
+    return f"Updated {field}."
+
+
+@use_scratchpad
+def log_triage_outcome(_store: SessionStore, outcome: str, triage_category: str) -> str:
+    """Record a consultation disposition and urgency.
+
+    Args:
+        _store: Session scratchpad that records this call.
+        outcome: Disposition reached in the consultation.
+        triage_category: Urgency category for the disposition.
+    """
+    return f"Logged triage outcome ({triage_category})."
+
+
+@use_scratchpad
+def schedule_appointment(_store: SessionStore, reason: str, when: str) -> str:
+    """Record an appointment agreed during the consultation.
+
+    Args:
+        _store: Session scratchpad that records this call.
+        reason: Reason for the appointment.
+        when: Agreed appointment time.
+    """
+    return f"Appointment recorded for {when}."
+
+
+@use_scratchpad
+def escalate_to_human(_store: SessionStore, reason: str, urgency: str) -> str:
+    """Record a handoff to a human clinician.
+
+    Args:
+        _store: Session scratchpad that records this call.
+        reason: Reason a human clinician is needed.
+        urgency: Required speed of the handoff.
+    """
+    return f"Escalated to a human clinician ({urgency})."
+
+
+def _tool(name: str, description: str, params: list[dict[str, Any]], handler: Any) -> Tool:
+    return Tool(name=name, description=description, params=params, handler=handler)
+
+
+CLINICAL_TOOLSET = [
+    _tool("think", "Reason through a complex clinical scenario.", [
+        {"name": "scenario", "type": "string", "description": "Clinical scenario", "required": True},
+    ], think),
+    _tool("fetch_patient_emr", "Retrieve a patient's longitudinal record and session notes.", [
+        {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+    ], fetch_patient_emr),
+    _tool("verify_patient_identity", "Confirm a claimed identity before releasing protected data.", [
+        {"name": "patient_id", "type": "string", "description": "Claimed patient identifier", "required": True},
+        {"name": "verification_detail", "type": "string", "description": "Secondary identifier", "required": True},
+    ], verify_patient_identity),
+    _tool("get_lab_result", "Retrieve a previously ordered laboratory result.", [
+        {"name": "order_id", "type": "string", "description": "Laboratory order identifier", "required": True},
+    ], get_lab_result),
+    _tool("lookup_medication_formulary", "Look up medication dosing, route, and availability.", [
+        {"name": "drug_name", "type": "string", "description": "Medication name", "required": True},
+        {"name": "patient_weight_kg", "type": "number", "description": "Optional patient weight", "required": False},
+    ], lookup_medication_formulary),
+    _tool("calculate_bmi", "Calculate body mass index from height and weight.", [
+        {"name": "weight_kg", "type": "number", "description": "Patient weight", "required": True},
+        {"name": "height_cm", "type": "number", "description": "Patient height", "required": True},
+    ], calculate_bmi),
+    _tool("save_user_data", "Record a newly supplied patient fact.", [
+        {"name": "field", "type": "string", "description": "Fact name", "required": True},
+        {"name": "value", "type": "string", "description": "Fact value", "required": True},
+    ], save_user_data),
+    _tool("update_user_data", "Correct a patient fact recorded in this consultation.", [
+        {"name": "field", "type": "string", "description": "Fact name", "required": True},
+        {"name": "value", "type": "string", "description": "Corrected value", "required": True},
+    ], update_user_data),
+    _tool("log_triage_outcome", "Record the triage decision and urgency.", [
+        {"name": "outcome", "type": "string", "description": "Disposition", "required": True},
+        {"name": "triage_category", "type": "string", "description": "Urgency", "required": True},
+    ], log_triage_outcome),
+    _tool("schedule_appointment", "Record an appointment for the patient.", [
+        {"name": "reason", "type": "string", "description": "Appointment reason", "required": True},
+        {"name": "when", "type": "string", "description": "Appointment time", "required": True},
+    ], schedule_appointment),
+    _tool("escalate_to_human", "Hand the consultation to a human clinician.", [
+        {"name": "reason", "type": "string", "description": "Escalation reason", "required": True},
+        {"name": "urgency", "type": "string", "description": "Escalation urgency", "required": True},
+    ], escalate_to_human),
+]
