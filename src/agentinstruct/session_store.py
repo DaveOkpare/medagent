@@ -29,7 +29,9 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
+from functools import wraps
 from pathlib import Path
+from typing import Any, Callable
 
 STORE_SUFFIX = ".scratch.json"
 
@@ -89,3 +91,18 @@ class SessionStore:
     def as_json(self) -> dict:
         """Every call this session has recorded, keyed by tool."""
         return dict(self.calls)
+
+
+def use_scratchpad(handler: Callable[..., Any]) -> Callable[..., Any]:
+    """Record each decorated handler call in its supplied session store.
+
+    Args:
+        handler: Domain handler whose first argument is a `SessionStore`.
+    """
+
+    @wraps(handler)
+    def recorded(store: SessionStore, **arguments: Any) -> Any:
+        store.record(handler.__name__, arguments)
+        return handler(store, **arguments)
+
+    return recorded
