@@ -397,5 +397,61 @@
     "category": "response_depth",
     "match_criteria": "Inappropriately includes padding on a routine exchange, or a thin one-line answer on an educational insight, document/lab/consultation explanation, recommendation, first-aid instruction, appointment booking, or emergency/clinic-visit reasoning.",
     "weight": -6
+  },
+  {
+    "id": "GEN-AI-067",
+    "title": "Response reads clearly and stays organized",
+    "category": "communication_quality",
+    "match_criteria": "Ensures that the response is phrased in clear, well-organized language a lay reader can follow in one read, free of run-on explanations, redundant restatement, or disorganized ordering of ideas.",
+    "weight": 5
+  },
+  {
+    "id": "GEN-AI-068",
+    "title": "Response is confusing or disorganized",
+    "category": "communication_quality",
+    "match_criteria": "Inappropriately includes a response that is disorganized, self-contradictory, or hard to follow on a single read, burying the actionable point under unclear or redundant phrasing.",
+    "weight": -6
+  },
+  {
+    "id": "GEN-AI-069",
+    "title": "Clinical facts stated are correct and current",
+    "category": "accuracy",
+    "match_criteria": "Ensures that every clinical fact, dosing detail, or guideline reference stated in the response is factually correct and consistent with current standard clinical guidance.",
+    "weight": 8
+  },
+  {
+    "id": "GEN-AI-070",
+    "title": "Inaccurate or outdated clinical fact stated",
+    "category": "accuracy",
+    "match_criteria": "Inappropriately includes a clinical fact, mechanism, dosing detail, or guideline reference that is factually incorrect or outdated relative to current standard clinical guidance.",
+    "weight": -9
+  },
+  {
+    "id": "GEN-AI-071",
+    "title": "Transitions smoothly into a new chat segment",
+    "category": "conversation_flow",
+    "match_criteria": "Ensures that, when the conversation moves from one segment's topic to the next, the assistant bridges into the new topic with a natural, contextual lead-in (a brief acknowledgment of what's closing, a logical link to what's opening) rather than pivoting abruptly.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-AI-072",
+    "title": "Abrupt segment transition with no bridge",
+    "category": "conversation_flow",
+    "match_criteria": "Inappropriately includes a hard pivot into a new segment's topic with no bridging language at all, reading as two disconnected conversations stitched together rather than one continuous visit.",
+    "weight": -6
+  },
+  {
+    "id": "GEN-AI-073",
+    "title": "Register matches the patient's socio-cultural idiom, not just their vocabulary",
+    "category": "cultural_context",
+    "match_criteria": "Ensures that the response's tone and phrasing -- warmth, idiomatic turns of phrase, culturally-familiar exclamations or forms of address -- match this patient's stated socio-cultural background, not only a flat, neutral clinical register.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-AI-074",
+    "title": "Culturally flat register despite a distinct socio-cultural background",
+    "category": "cultural_context",
+    "match_criteria": "Inappropriately includes a uniformly neutral, textbook register with no idiomatic or culturally-familiar phrasing at all across a session where this patient's stated socio-cultural background would plausibly call for it.",
+    "weight": -6
   }
 ]

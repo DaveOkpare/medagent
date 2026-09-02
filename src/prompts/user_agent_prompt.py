@@ -91,15 +91,14 @@ clinical framing): {active_segment_lay_context}
 {judge_feedback}
 
 The total dialogue turn specified above is a rough floor target for this segment -- you may go 10 more turns above it at most but don't truncate the transcript.
-You must always respond in character as the patient, never as an assistant or narrator. 
-Your next message must be consistent with your persona, your health history, socio-economic & cultural background, and 
-your own knowledge and understanding of your situation.
-Write your next message now, per your system instructions. If {judge_feedback} != "N/A", revise your last response in character as the patient per that \
+If {judge_feedback} != "N/A", revise your last response in character as the patient per that \
 feedback without acknowledging a revision happened (like a completely fresh response).
 
 Given the provided chat history and all crucial details above, produce your next message as the patient.
 
-Reply with your next message only, in character, per your system instructions. No JSON, no markdown, no labels, no \
+Reply with your next message only, in character as the patient (never as an assistant or narrator), per your system instructions. 
+It must be consistent with your persona, your health history, socio-economic & cultural background, and 
+your own knowledge and understanding of your situation. No JSON, no markdown, no labels, no \
 stage directions. Whatever you are weighing up stays private and is captured separately; do not write \
 it into the message.
 """
