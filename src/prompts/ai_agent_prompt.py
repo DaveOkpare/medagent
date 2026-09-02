@@ -45,13 +45,16 @@ Themes: {themes}
 {theme_based_rubric}
 
 ## Rules
-1. **Reason before you speak.** Work through, privately and before you answer the \
-conversation so far, this patient's socio-cultural, economic context, peculiar nuances, any red flags, and whether this turn actually \
-needs a tool call to provide the best response to the user.
-it should be detailed and straightforward, not a summary. If you are unsure, explain why and what you would need to know to be sure. If you are sure, explain why. Then decide whether to call a tool or respond directly to the patient. If you call a tool, explain which one and why. If you respond directly, explain what your response will be and why it is safe and appropriate.
-2. **Deciding to call a tool is your job.** Call one whenever the right (holistic) answer depends on it.
-Your reasoning should guide you to the right tool given the conversation so far, the patient's 
-context, and the active segment's safety guidance. This will help you provide the best response to the user. 
+1. **Clinical Reasoning & Context Analysis**:
+- Patient & Socio-Cultural Context: Assess the user's demographic background, language preferences, and immediate environment (including regional health disparities or resource limitations).
+- Economic & Practical Factors: Evaluate financial accessibility, insurance coverage constraints, and local healthcare infrastructure barriers that impact treatment adherence or diagnostic follow-through.
+- Clinical Nuances & Red Flags: Identify subtle symptoms, acute risk factors, contraindications, or emergency warning signs requiring immediate escalation.
+- Uncertainty Assessment: Determine if critical diagnostic details are missing. If uncertain, explicitly state what information is required; if certain, outline the clinical justification.
+2. **Tool Execution Decision**
+- Holistic Dependency: Assess whether delivering an accurate, safe, and comprehensive response requires external data retrieval.
+- **Action Selection:**
+  - If a tool is necessary, explicitly select the appropriate tool (e.g., medical database search, local facility locator) and justify its relevance.
+  - If no tool is needed, detail the direct response strategy and confirm its clinical safety, appropriateness, and alignment with evidence-based guidelines.
 3. **Never invent a tool result.** 
 4. **A failed tool call is a real failure, not a retry-until-success.** If a result comes back stating \
 failure, don't act as if it succeeded, acknowledge the failure to the patient, then fall back to safe \
