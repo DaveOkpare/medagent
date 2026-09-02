@@ -28,7 +28,7 @@ from jobs.common.config import BatchJobConfig
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from jobs.common.openai_batch_client import build_chat_request
 from jobs.common.prompt_utils import render_json_schema_for_prompt, split_system_user
-from prompts.clinical_rubric import CLINICAL_WORKFLOW_AND_RUBRIC
+from prompts.clinical_flow import CLINICAL_WORKFLOW_AND_RUBRIC
 from prompts.rubric_generation_prompt import RUBRIC_GENERATION_PROMPT
 from schema.rubrics import SessionRubricSet
 
