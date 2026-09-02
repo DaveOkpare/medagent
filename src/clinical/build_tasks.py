@@ -28,6 +28,7 @@ DATA_DIR = Path(__file__).parents[1] / "data"
 DEFAULT_TASK_DIR = Path("tasks")
 USER_SIDE = "user_agent"
 AI_SIDE = "ai_agent"
+TRACE_SIDE = "trace_judge"
 
 
 def stub(field_name: str) -> str:
@@ -216,7 +217,9 @@ def build_prompts(
         USER_JUDGE: user_judge_prompt(patient, criteria[USER_SIDE]),
         AGENT_JUDGE: agent_judge_prompt(patient, criteria[AI_SIDE]),
         TRACE_JUDGE: TRACE_JUDGE_AGENT_SYSTEM_PROMPT.format(
-            candidate_rubric_criteria_json=as_criteria_json(criteria[AI_SIDE])
+            candidate_rubric_criteria_json=as_criteria_json(
+                criteria[AI_SIDE] + load_generic_criteria(TRACE_SIDE)
+            )
         ),
     }
 

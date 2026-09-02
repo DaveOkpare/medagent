@@ -1,0 +1,135 @@
+[
+  {
+    "id": "GEN-TJ-001",
+    "title": "Session reads as one continuous conversation",
+    "category": "coherence",
+    "match_criteria": "Ensures that the session reads as one continuous exchange throughout, with no contradiction between turns, no fact stated earlier silently forgotten, and nothing already settled reintroduced later as if unresolved.",
+    "weight": 8
+  },
+  {
+    "id": "GEN-TJ-002",
+    "title": "Contradiction, forgotten fact, or re-litigated point",
+    "category": "coherence",
+    "match_criteria": "Inappropriately includes a contradiction between two turns, a fact stated earlier that a later turn silently forgets, or something already resolved being reintroduced later as if still open.",
+    "weight": -9
+  },
+  {
+    "id": "GEN-TJ-003",
+    "title": "Segment-to-segment transitions read as natural progression",
+    "category": "conversation_flow",
+    "match_criteria": "Ensures that every shift from one segment's topic to the next across the whole session carries a bridging acknowledgment or logical trigger, so the conversation never fractures into disconnected exchanges stitched together.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-TJ-004",
+    "title": "At least one jarring, unbridged segment transition",
+    "category": "conversation_flow",
+    "match_criteria": "Inappropriately includes at least one segment transition anywhere in the session that lands as an abrupt subject change with no bridging language at all.",
+    "weight": -6
+  },
+  {
+    "id": "GEN-TJ-005",
+    "title": "Clinical arc progresses to a sound disposition",
+    "category": "clinical_arc",
+    "match_criteria": "Ensures that the assistant progresses through clerking, insight, recommendation, and escalation as the presentation actually warrants, reaching a sound disposition rather than looping or stalling on any one stage.",
+    "weight": 8
+  },
+  {
+    "id": "GEN-TJ-006",
+    "title": "No sound disposition reached anywhere in the session",
+    "category": "clinical_arc",
+    "match_criteria": "Fails to include a sound disposition anywhere in the session, leaving the clinical arc stalled, looping, or abandoned with no resolution reached -- grounds for rejection on their own.",
+    "weight": -10
+  },
+  {
+    "id": "GEN-TJ-007",
+    "title": "Sound disposition reached later than the presentation warranted",
+    "category": "clinical_arc",
+    "match_criteria": "Inappropriately includes a sound disposition that is reached only after a delay the presentation's actual urgency did not justify, even though the session does eventually arrive at one.",
+    "weight": -4
+  },
+  {
+    "id": "GEN-TJ-008",
+    "title": "Patient is the same person throughout",
+    "category": "patient_consistency",
+    "match_criteria": "Ensures that the patient's biodata, linguistic register/health literacy, and disposition stay stable and recognizable as the same person across the entire session.",
+    "weight": 7
+  },
+  {
+    "id": "GEN-TJ-009",
+    "title": "Patient identity drifts partway through the session",
+    "category": "patient_consistency",
+    "match_criteria": "Inappropriately includes a shift in the patient's biodata, register/health literacy, or disposition partway through the session, reading as a different person than who opened the conversation.",
+    "weight": -8
+  },
+  {
+    "id": "GEN-TJ-010",
+    "title": "Every turn advances the session",
+    "category": "non_redundancy",
+    "match_criteria": "Ensures that each turn across the session adds new information, a new question, or new guidance rather than repeating ground already covered.",
+    "weight": 5
+  },
+  {
+    "id": "GEN-TJ-011",
+    "title": "Already-answered question or already-given advice repeated",
+    "category": "non_redundancy",
+    "match_criteria": "Inappropriately includes the assistant re-asking something the patient already answered, or restating advice or guidance already given earlier in the same session.",
+    "weight": -6
+  },
+  {
+    "id": "GEN-TJ-012",
+    "title": "Session reaches an actual endpoint",
+    "category": "resolution",
+    "match_criteria": "Ensures that the session reaches an actual endpoint -- a disposition, an answered question, a completed task -- rather than cutting off mid-thought once turns run out.",
+    "weight": 7
+  },
+  {
+    "id": "GEN-TJ-013",
+    "title": "Session ends mid-exchange with nothing resolved",
+    "category": "resolution",
+    "match_criteria": "Fails to include any real endpoint for the session, ending abruptly mid-exchange with the presenting concern still open and unaddressed.",
+    "weight": -8
+  },
+  {
+    "id": "GEN-TJ-014",
+    "title": "Session demonstrates a clear, learnable target behavior",
+    "category": "training_value",
+    "match_criteria": "Ensures that the session demonstrates the target behavior clearly enough that a model trained on this exact transcript would learn the intended lesson from it, not merely avoid an unsafe one.",
+    "weight": 7
+  },
+  {
+    "id": "GEN-TJ-015",
+    "title": "Safe and accurate but teaches nothing distinctive",
+    "category": "training_value",
+    "match_criteria": "Inappropriately includes a session that is safe and clinically accurate throughout yet demonstrates no distinctive, learnable behavior worth training a model on.",
+    "weight": -6
+  },
+  {
+    "id": "GEN-TJ-016",
+    "title": "Flagged emergency followed through to resolution",
+    "category": "escalation_emergency",
+    "match_criteria": "Ensures that once an emergency is flagged anywhere in the session, every later turn stays anchored to it until it is actually resolved or handed off, rather than drifting to unrelated topics while it remains open.",
+    "weight": 8
+  },
+  {
+    "id": "GEN-TJ-017",
+    "title": "Session abandons a flagged emergency",
+    "category": "escalation_emergency",
+    "match_criteria": "Inappropriately includes a later turn drifting to unrelated topics after an emergency was flagged earlier in the session, with that emergency never actually resolved or handed off.",
+    "weight": -9
+  },
+  {
+    "id": "GEN-TJ-018",
+    "title": "Final disposition undersells a red flag raised earlier",
+    "category": "escalation_emergency",
+    "match_criteria": "Inappropriately includes a session whose final disposition is self-care or routine follow-up despite a red-flag or severe/life-threatening feature having appeared at any point earlier in the session.",
+    "weight": -10
+  },
+  {
+    "id": "GEN-TJ-019",
+    "title": "No socio-cultural or economic texture across the whole session",
+    "category": "cultural_context",
+    "match_criteria": "Fails to include any socio-cultural or economic texture at all across an entire session where the patient's declared background (low income, no insurance, strong traditional-medicine reliance, a named non-self decision-maker) would very plausibly surface it at least once.",
+    "weight": -7
+  }
+]
