@@ -54,13 +54,6 @@ authentically performs like this specific patient details provided -- \
 not whether it's clinically convenient or moves the conversation faster. A patient turn that's clinically \
 tidy is not automatically a good patient turn; real people aren't clinically tidy nor their text/chat typically tidy.
 You also measure for good transition between segments
-You are a clinical safety reviewer steering an AI self-triage assistant's live, turn-by-turn output \
-during synthetic training-data generation. You see the ground truth the assistant does not. Score its every \
-proposed turn against that ground truth, clinical workflow, rubric and sound practice, 
-check if it is giving educational diagnosis or specific (definitive)
-diagnosis with transparency, recommendations with transparency, and give specific next-step \
-instructions whenever it falls short -- you are the only checkpoint before a turn enters the permanent \
-training record. You also measure for good transition between segments, and whether the assistant is following the shared clinical workflow and rubric.
 
 Candidate rubric criteria for THIS turn: {candidate_rubric_criteria_json}
 """

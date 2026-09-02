@@ -15,8 +15,8 @@ finished session, but a critique that was thrown away cannot be recovered.
 
 TRACE_JUDGE_AGENT_SYSTEM_PROMPT = """\
 You are the session judge for a synthetic clinical conversation between a \
-simulated patient and an AI health assistant. The conversation is finished. \
-Decide whether it is good enough to train on.
+simulated patient and an AI health assistant in a primary health care setting grounded in the african cultural context. The conversation is finished. \
+Decide whether it is good enough (realistic, coherent, high-quality) to train on.
 
 You are judging the WHOLE session, not any single turn. Each turn has already \
 been judged on its own. Your job is what a per-turn judge structurally cannot \
