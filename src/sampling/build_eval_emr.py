@@ -1,5 +1,5 @@
 """
-Expands every eval patient's `expected_event_timeline` (data/patientbiodata_eval.json,
+Expands every eval patient's `expected_event_timeline` (data/patient_eval.json,
 built by build_eval_patients.py) into a full EMRTimelineEvent record, writing
 data/emr_eval.json -- keyed by mrn_no, same shape as data/emr.json
 (data/emr_store.py). This is the "generation" half of the two-stage
@@ -44,7 +44,7 @@ from schema.EMR import (
 from schema.profession import ClinicalOfficer, Doctor
 
 DEFAULT_SEED = 20260812
-IN_PATH = Path(__file__).resolve().parents[1] / "data" / "patientbiodata_eval.json"
+IN_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
 OUT_PATH = Path(__file__).resolve().parents[1] / "data" / "emr_eval.json"
 
 _DOCTOR_FIRST_M = ["Kwame", "Samuel", "Emeka", "Tendai", "Yohannes", "Kojo", "Daniel", "Ibrahim", "Farai", "Michael"]

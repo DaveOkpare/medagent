@@ -978,7 +978,7 @@
       "Chronic Hepatitis B",
       "Chronic Liver Disease / Cirrhosis",
       "Type 2 Diabetes Mellitus",
-      "Multiple Sclerosis"
+      "Epilepsy"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -1140,11 +1140,11 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Fatima presented with several weeks of intermittent blurred vision in one eye and mild weakness in her left arm. Given the unusual neurological pattern, she was referred urgently to a specialist for further evaluation, which would go on to establish her multiple sclerosis diagnosis. She was anxious about what the new symptoms might mean on top of her existing health burden.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Fatima presented with several weeks of intermittent blurred vision in one eye and mild weakness in her left arm. Given the unusual neurological pattern, she was referred urgently to a specialist for further evaluation, which would go on to establish her Epilepsy diagnosis. She was anxious about what the new symptoms might mean on top of her existing health burden.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -1166,11 +1166,11 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Following specialist assessment and imaging, Fatima was diagnosed with multiple sclerosis and started on an appropriate disease-modifying treatment. She and her husband were counseled together on what to expect, given her limited formal schooling made some of the medical terminology difficult to follow at first. A simplified written plan was arranged for the household to reference.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Following specialist assessment and imaging, Fatima was diagnosed with Epilepsy and started on an appropriate disease-modifying treatment. She and her husband were counseled together on what to expect, given her limited formal schooling made some of the medical terminology difficult to follow at first. A simplified written plan was arranged for the household to reference.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -1192,11 +1192,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Combined follow-up covering all four of her conditions. Her neurological symptoms had settled since starting treatment, and her liver and glucose markers remained steady. She reported feeling somewhat overwhelmed by the number of medications but was managing with her husband's support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -1256,7 +1256,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Liver Disease / Cirrhosis",
-        "encounter_summary": "She was admitted for management of decompensated cirrhosis, including a therapeutic paracentesis to relieve her abdominal swelling and close monitoring of her liver function. Her diabetes and multiple sclerosis medications were reviewed and continued cautiously alongside her liver treatment. She improved over several days and was discharged with a clear follow-up plan.",
+        "encounter_summary": "She was admitted for management of decompensated cirrhosis, including a therapeutic paracentesis to relieve her abdominal swelling and close monitoring of her liver function. Her diabetes and Epilepsy medications were reviewed and continued cautiously alongside her liver treatment. She improved over several days and was discharged with a clear follow-up plan.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Decompensated Liver Cirrhosis with Upper Gastrointestinal Hemorrhage"
@@ -1319,11 +1319,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Fatima experienced a mild relapse of her multiple sclerosis with recurring vision changes and fatigue. It was managed on an outpatient basis with a short corticosteroid course rather than requiring admission. She recovered over the following weeks with close outpatient monitoring.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Fatima experienced a mild relapse of her Epilepsy with recurring vision changes and fatigue. It was managed on an outpatient basis with a short corticosteroid course rather than requiring admission. She recovered over the following weeks with close outpatient monitoring.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -15633,10 +15633,10 @@
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
     "consultation_type": "Adult child querying for an elderly parent",
-    "proxy_details": "Granddaughter presenting on behalf of her 83-year-old grandmother, who has longstanding multiple sclerosis",
+    "proxy_details": "Granddaughter presenting on behalf of her 83-year-old grandmother, who has longstanding Epilepsy",
     "mrn_no": "PT000073",
     "medical_conditions": [
-      "Multiple Sclerosis"
+      "Epilepsy"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -15669,11 +15669,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Comfort, who has lived with multiple sclerosis for many years, experienced a flare with worsening weakness in her legs. Her granddaughter, who is her primary caregiver, brought her in and helped provide the history given Comfort's own difficulty recalling the exact timeline. She was managed outpatient with medication adjustment and remained calm throughout despite the flare.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Comfort, who has lived with Epilepsy for many years, experienced a flare with worsening weakness in her legs. Her granddaughter, who is her primary caregiver, brought her in and helped provide the history given Comfort's own difficulty recalling the exact timeline. She was managed outpatient with medication adjustment and remained calm throughout despite the flare.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -15695,11 +15695,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Follow-up showed her strength had improved somewhat since the flare, though she continued to need a walking frame to get around safely. Her mobility aid was reviewed and adjusted for better fit. Her granddaughter continued to manage her daily care needs at home.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -15721,11 +15721,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Routine follow-up showed her condition remained stable with her current management plan. She was calm and cooperative throughout, as is typical for her. Her granddaughter and other family members continued to share in decisions about her care.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -15747,11 +15747,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Comfort experienced another mild flare with increased weakness and fatigue. Her granddaughter recognized the pattern from previous episodes and brought her in promptly. She was managed successfully on an outpatient basis with medication adjustment.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -15773,11 +15773,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Follow-up confirmed her recovery from the recent flare was complete. Her mobility with her walking frame remained functional for getting around her home. She appeared her usual calm self throughout the visit.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -15799,11 +15799,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Routine quarterly follow-up with her condition holding steady. Her granddaughter reported the household had settled into a comfortable rhythm around Comfort's care needs. No changes were needed to her management plan.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -15850,11 +15850,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Routine follow-up showed her multiple sclerosis remained stable and her urinary infection from the previous visit had fully resolved. Her granddaughter continued her devoted care, making the long journey to the clinic whenever needed. Comfort remained calm and cooperative as always.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Routine follow-up showed her Epilepsy remained stable and her urinary infection from the previous visit had fully resolved. Her granddaughter continued her devoted care, making the long journey to the clinic whenever needed. Comfort remained calm and cooperative as always.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -15876,11 +15876,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Most recent routine follow-up. Her multiple sclerosis remained stable with continued use of her walking frame for mobility. Her granddaughter continues as her primary caregiver, and the family makes joint decisions about her ongoing care as always.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Most recent routine follow-up. Her Epilepsy remained stable with continued use of her walking frame for mobility. Her granddaughter continues as her primary caregiver, and the family makes joint decisions about her ongoing care as always.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -23994,7 +23994,7 @@
     "proxy_details": null,
     "mrn_no": "PT000119",
     "medical_conditions": [
-      "Rheumatic Heart Disease",
+      "Cardiomyopathy",
       "Atrial Fibrillation",
       "Chronic Heart Failure"
     ],
@@ -24289,7 +24289,7 @@
     "proxy_details": null,
     "mrn_no": "PT000122",
     "medical_conditions": [
-      "Multiple Sclerosis"
+      "Epilepsy"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -24382,7 +24382,7 @@
     "proxy_details": null,
     "mrn_no": "PT000124",
     "medical_conditions": [
-      "Rheumatic Heart Disease",
+      "Cardiomyopathy",
       "Atrial Fibrillation",
       "Chronic Heart Failure"
     ],
@@ -24417,11 +24417,11 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
-        "encounter_summary": "Christopher was diagnosed with rheumatic heart disease after a cardiac workup revealed valve damage, likely dating back to a bout of rheumatic fever in his childhood. He was visibly anxious about the diagnosis and its long-term implications for his heart. He was started on appropriate medication and monitoring.",
+        "linked_condition": "Cardiomyopathy",
+        "encounter_summary": "Christopher was diagnosed with Cardiomyopathy after a cardiac workup revealed valve damage, likely dating back to a bout of rheumatic fever in his childhood. He was visibly anxious about the diagnosis and its long-term implications for his heart. He was started on appropriate medication and monitoring.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -24443,11 +24443,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
+        "linked_condition": "Cardiomyopathy",
         "encounter_summary": "Routine follow-up showed his heart function stable on his current regimen. He remained anxious about his condition but was reassured by the consistent results. His wife accompanied him as she does for every visit.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -24522,7 +24522,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Chronic Heart Failure",
-        "encounter_summary": "Christopher reported worsening breathlessness and leg swelling, and assessment confirmed chronic heart failure had developed as a further complication of his rheumatic heart disease. He was started on additional medication. He was visibly distressed at the growing complexity of his cardiac conditions.",
+        "encounter_summary": "Christopher reported worsening breathlessness and leg swelling, and assessment confirmed chronic heart failure had developed as a further complication of his Cardiomyopathy. He was started on additional medication. He was visibly distressed at the growing complexity of his cardiac conditions.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic Heart Failure"
@@ -24579,11 +24579,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
+        "linked_condition": "Cardiomyopathy",
         "encounter_summary": "Quarterly follow-up with all three conditions holding steady. He continued to use a herbal remedy alongside his prescribed treatment, which raised no concerns. His anxiety about his heart remained a constant undercurrent in his visits.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -24663,11 +24663,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
+        "linked_condition": "Cardiomyopathy",
         "encounter_summary": "Routine quarterly follow-up with all conditions stable. His wife continued to closely support his adapted daily routine. He remained anxious but engaged consistently with his care.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -24792,11 +24792,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
+        "linked_condition": "Cardiomyopathy",
         "encounter_summary": "Routine follow-up showed continued stability across all three conditions since the hospitalization. His wife's closer daily monitoring appeared to be helping catch early warning signs. He remained anxious but reassured by the sustained stability.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -24933,11 +24933,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
+        "linked_condition": "Cardiomyopathy",
         "encounter_summary": "Routine follow-up showed all three of his cardiac conditions holding steady since the second hospitalization. His wife's vigilant home monitoring continued to provide reassurance for both of them. His children abroad continued supporting the cost of his comprehensive care.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -24988,11 +24988,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
+        "linked_condition": "Cardiomyopathy",
         "encounter_summary": "Follow-up confirmed his fluid status had responded well to the prompt medication adjustment. All three of his cardiac conditions remained stable. He expressed relief at how the earlier intervention had avoided another hospitalization.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -25014,11 +25014,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
+        "linked_condition": "Cardiomyopathy",
         "encounter_summary": "Most recent routine follow-up. All three of his cardiac conditions remained stable, and his wife's close home monitoring continues to catch early warning signs before they escalate. He remains anxious about his heart at every visit, though increasingly confident in the household's ability to manage fluctuations early, supported financially by his children abroad.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -27501,7 +27501,7 @@
       "Alcohol Use Disorder",
       "Chronic Liver Disease / Cirrhosis",
       "Chronic Peptic Ulcer Disease",
-      "Rheumatic Heart Disease"
+      "Cardiomyopathy"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -27582,11 +27582,11 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
-        "encounter_summary": "Akosua presented with breathlessness and fatigue, and a cardiac workup revealed rheumatic heart disease likely dating back to a childhood illness. She was skeptical of the diagnosis, having lived without symptoms for decades. Her granddaughter helped her understand the need for ongoing monitoring despite her doubts.",
+        "linked_condition": "Cardiomyopathy",
+        "encounter_summary": "Akosua presented with breathlessness and fatigue, and a cardiac workup revealed Cardiomyopathy likely dating back to a childhood illness. She was skeptical of the diagnosis, having lived without symptoms for decades. Her granddaughter helped her understand the need for ongoing monitoring despite her doubts.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -27608,11 +27608,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
+        "linked_condition": "Cardiomyopathy",
         "encounter_summary": "Combined follow-up for her ulcer disease and heart condition. Both remained reasonably controlled on her current regimen. She remained guarded and questioning throughout, though her granddaughter's steady presence seemed to ease her distrust somewhat.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -27738,11 +27738,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
+        "linked_condition": "Cardiomyopathy",
         "encounter_summary": "Routine quarterly follow-up with all conditions holding steady. Her granddaughter continued her devoted care despite the long 14km journey required for each visit. Akosua remained skeptical but cooperative throughout.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -27932,11 +27932,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
+        "linked_condition": "Cardiomyopathy",
         "encounter_summary": "Akosua experienced a flare of palpitations related to her heart valve disease. Her medication was adjusted and she was managed successfully without needing admission. She was less distrustful than in earlier years, asking practical questions about what to watch for going forward.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -27958,11 +27958,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
+        "linked_condition": "Cardiomyopathy",
         "encounter_summary": "Follow-up confirmed her heart rhythm had stabilized on the adjusted regimen. Her other three conditions remained controlled. Her granddaughter continued to support her closely at every visit.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -30656,7 +30656,7 @@
     "proxy_details": null,
     "mrn_no": "PT000159",
     "medical_conditions": [
-      "Multiple Sclerosis"
+      "Epilepsy"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -30689,11 +30689,11 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Chantal presented with several weeks of intermittent vision changes and mild limb weakness. Assessment and specialist referral led to a diagnosis of multiple sclerosis. She was extremely anxious about the diagnosis at just twenty-five years old, and had to reduce her working hours as she adjusted to managing the condition.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Chantal presented with several weeks of intermittent vision changes and mild limb weakness. Assessment and specialist referral led to a diagnosis of Epilepsy. She was extremely anxious about the diagnosis at just twenty-five years old, and had to reduce her working hours as she adjusted to managing the condition.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -30715,11 +30715,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Follow-up showed her symptoms had responded well to her disease-modifying treatment. She reported adapting her work schedule around her energy levels, continuing on reduced hours at her administrative role. Her parents, who she lives with, remained closely involved in supporting her adjustment.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -30741,11 +30741,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Chantal experienced a mild flare with increased fatigue and some difficulty concentrating, which was managed successfully on an outpatient basis without needing hospitalization. She remained anxious about what continued flares might mean for her long-term ability to work. Her medication was adjusted and close follow-up was arranged.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -34050,7 +34050,7 @@
     "proxy_details": null,
     "mrn_no": "PT000175",
     "medical_conditions": [
-      "Multiple Sclerosis"
+      "Epilepsy"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -34083,11 +34083,11 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Alphonse presented with intermittent vision changes and limb weakness that had developed over several weeks. Specialist evaluation led to a diagnosis of multiple sclerosis. He remained calm throughout the diagnosis process, asking measured questions about what to expect.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Alphonse presented with intermittent vision changes and limb weakness that had developed over several weeks. Specialist evaluation led to a diagnosis of Epilepsy. He remained calm throughout the diagnosis process, asking measured questions about what to expect.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -34109,11 +34109,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Follow-up to review his response to disease-modifying treatment showed his symptoms had stabilized. His wife accompanied him and helped track his medication schedule. He remained calm and cooperative, as is typical for him.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -34135,11 +34135,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Routine follow-up showed his condition remained well controlled. He continued to use a traditional remedy alongside his prescribed treatment, which raised no concerns. His calm disposition remained consistent across visits.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -34161,11 +34161,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Alphonse experienced a flare with worsening mobility that made walking increasingly difficult. This visit marked the beginning of formally managing his mobility limitation as an ongoing disability, and a walking stick was recommended. He accepted the aid calmly, viewing it as a practical adaptation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -34187,11 +34187,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Follow-up showed he had adapted well to using his walking stick with his wife's support. His mobility around the home had improved as a result. His overall MS symptoms remained stable.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -34213,11 +34213,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Routine quarterly follow-up with his condition holding steady. His wife continued to support his daily routine closely. He remained calm and cooperative throughout, as always.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -34239,11 +34239,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Alphonse experienced another flare with fatigue and mild vision changes. It was managed successfully on an outpatient basis with a medication adjustment. He remained calm throughout, having grown accustomed to the pattern of his condition.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -34265,11 +34265,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Follow-up confirmed his recovery from the flare was complete. His mobility remained functional with his walking stick. He continued to be calm and cooperative at every visit.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -34292,7 +34292,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Urinary Tract Infection",
-        "encounter_summary": "Alphonse presented with discomfort on urination, unrelated to his multiple sclerosis. A urinary tract infection was diagnosed and treated with a short antibiotic course. He recovered without complication within a few days.",
+        "encounter_summary": "Alphonse presented with discomfort on urination, unrelated to his Epilepsy. A urinary tract infection was diagnosed and treated with a short antibiotic course. He recovered without complication within a few days.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Urinary Tract Infection"
@@ -34316,11 +34316,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Routine follow-up showed his multiple sclerosis and recent urinary infection both stable and resolved respectively. His mobility with his walking stick continued to serve him well. His wife continued her steady, consistent support.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Routine follow-up showed his Epilepsy and recent urinary infection both stable and resolved respectively. His mobility with his walking stick continued to serve him well. His wife continued her steady, consistent support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -34342,11 +34342,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Most recent routine follow-up. His multiple sclerosis remained stable with continued use of his walking stick for mobility. He remains calm and accepting of his condition, with his wife's steady support making a meaningful difference in his day-to-day management.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Most recent routine follow-up. His Epilepsy remained stable with continued use of his walking stick for mobility. He remains calm and accepting of his condition, with his wife's steady support making a meaningful difference in his day-to-day management.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -57553,7 +57553,7 @@
     "proxy_details": "Granddaughter presenting on behalf of her 80-year-old grandmother, who has multiple longstanding cardiac and digestive conditions",
     "mrn_no": "PT000288",
     "medical_conditions": [
-      "Rheumatic Heart Disease",
+      "Cardiomyopathy",
       "Atrial Fibrillation",
       "Chronic Heart Failure",
       "Inflammatory Bowel Disease"
@@ -57589,11 +57589,11 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Rheumatic Heart Disease",
-        "encounter_summary": "Akua presented with fatigue and mild breathlessness, and evaluation traced her symptoms to rheumatic heart disease stemming from a childhood illness decades earlier. She remained calm throughout, as is her nature, while her granddaughter handled most of the clinical conversation. She was started on appropriate cardiac management.",
+        "linked_condition": "Cardiomyopathy",
+        "encounter_summary": "Akua presented with fatigue and mild breathlessness, and evaluation traced her symptoms to Cardiomyopathy stemming from a childhood illness decades earlier. She remained calm throughout, as is her nature, while her granddaughter handled most of the clinical conversation. She was started on appropriate cardiac management.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Rheumatic Heart Disease"
+            "Cardiomyopathy"
           ],
           "vitals_highlights": [
             "Cardiac murmur consistent with known valvular lesion"
@@ -58371,7 +58371,7 @@
     "proxy_details": null,
     "mrn_no": "PT000293",
     "medical_conditions": [
-      "Rheumatic Heart Disease"
+      "Cardiomyopathy"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -75493,7 +75493,7 @@
     "proxy_details": null,
     "mrn_no": "PT000379",
     "medical_conditions": [
-      "Multiple Sclerosis"
+      "Epilepsy"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -75526,11 +75526,11 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Fabrice presented with episodes of blurred vision and weakness in one leg over several weeks. Evaluation confirmed multiple sclerosis, a diagnosis that left him deeply anxious about his future at such a young age. He was started on disease-modifying therapy and referred for closer neurological follow-up.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Fabrice presented with episodes of blurred vision and weakness in one leg over several weeks. Evaluation confirmed Epilepsy, a diagnosis that left him deeply anxious about his future at such a young age. He was started on disease-modifying therapy and referred for closer neurological follow-up.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -75552,11 +75552,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Follow-up showed his symptoms had stabilized on his current treatment. He remained anxious about the unpredictable nature of the condition despite the reassuring results. His parents, with whom he lives, provided steady support through the early stages of managing the diagnosis.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -75578,11 +75578,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Routine follow-up confirmed no new symptoms since starting treatment. He continued to use a herbal remedy alongside his prescribed therapy, which raised no concerns. His anxiety about future relapses remained a persistent undercurrent.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -75604,11 +75604,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Fabrice experienced a relapse with new numbness in his hand during an unusually stressful period at the bank. He was visibly anxious about the flare, fearing it signaled worsening disease. His treatment was adjusted and he was closely monitored through the episode.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -75630,11 +75630,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Follow-up showed his symptoms from the relapse had resolved on the adjusted treatment. He remained anxious in general but reassured by his recovery. His overall condition was stable.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -75681,11 +75681,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Routine follow-up showed his MS remained stable following his recent urinary infection. He continued to worry about potential future relapses despite the encouraging trajectory. His parents remained closely involved in supporting him.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -75707,11 +75707,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Most recent routine follow-up. His multiple sclerosis remained stable on his current disease-modifying therapy, with no new symptoms since his last relapse. He continues to feel anxious about the condition's unpredictable nature, though his consistent stability has offered him some reassurance.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Most recent routine follow-up. His Epilepsy remained stable on his current disease-modifying therapy, with no new symptoms since his last relapse. He continues to feel anxious about the condition's unpredictable nature, though his consistent stability has offered him some reassurance.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -91035,10 +91035,10 @@
     "health_literacy": "Medium Health Literacy",
     "disposition": "Cooperative",
     "consultation_type": "Friend, colleague or neighbor acting as a proxy",
-    "proxy_details": "She is experiencing a temporary flare of hand weakness from her multiple sclerosis today, making typing difficult, so a close friend is helping relay her symptoms",
+    "proxy_details": "She is experiencing a temporary flare of hand weakness from her Epilepsy today, making typing difficult, so a close friend is helping relay her symptoms",
     "mrn_no": "PT000465",
     "medical_conditions": [
-      "Multiple Sclerosis"
+      "Epilepsy"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -91071,11 +91071,11 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Grace presented with episodes of blurred vision and weakness in one leg over several weeks. Evaluation confirmed multiple sclerosis, and she was started on disease-modifying therapy. She remained cooperative throughout the evaluation, asking thoughtful questions about her diagnosis given her academic background.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Grace presented with episodes of blurred vision and weakness in one leg over several weeks. Evaluation confirmed Epilepsy, and she was started on disease-modifying therapy. She remained cooperative throughout the evaluation, asking thoughtful questions about her diagnosis given her academic background.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -91097,11 +91097,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Follow-up showed her symptoms had stabilized on her current treatment. Her husband provided steady support through the early stages of managing the diagnosis. She continued to teach her university courses without major disruption.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -91123,11 +91123,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Routine follow-up confirmed no new symptoms since starting treatment. She remained cooperative and engaged with her ongoing management. Her overall condition was reassuring.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -91149,11 +91149,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Grace experienced a relapse with new numbness in her hand during a demanding stretch of grading and lecturing. Her treatment was adjusted and she was closely monitored through the episode. She remained cooperative throughout despite the disruption to her teaching schedule.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -91175,11 +91175,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Follow-up showed her symptoms from the relapse had resolved on the adjusted treatment. She had returned to her full teaching load without further complication. Her overall condition was stable.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -91226,11 +91226,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "A close friend helped relay Grace's symptoms today, since a temporary flare of hand weakness from her MS was making typing difficult for her. Her friend described the weakness as similar to a previous relapse but milder in intensity. Guidance was provided on immediate monitoring steps, with a plan to see her in person promptly to assess whether a treatment adjustment would be needed.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -95749,7 +95749,7 @@
     "proxy_details": null,
     "mrn_no": "PT000495",
     "medical_conditions": [
-      "Multiple Sclerosis"
+      "Epilepsy"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -95782,11 +95782,11 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Ijeoma presented with episodes of blurred vision and weakness in one leg over several weeks. Evaluation confirmed multiple sclerosis, and she was started on disease-modifying therapy. She remained cooperative throughout the evaluation, asking thoughtful, informed questions given her legal background.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Ijeoma presented with episodes of blurred vision and weakness in one leg over several weeks. Evaluation confirmed Epilepsy, and she was started on disease-modifying therapy. She remained cooperative throughout the evaluation, asking thoughtful, informed questions given her legal background.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -95808,11 +95808,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Follow-up showed her symptoms had stabilized on her current treatment. Her husband provided steady support through the early stages of managing the diagnosis. She continued to work as a lawyer without major disruption.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -95834,11 +95834,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Routine follow-up confirmed no new symptoms since starting treatment. She remained cooperative and engaged with her ongoing management. Her overall condition was reassuring.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -95860,11 +95860,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Ijeoma experienced a relapse with new numbness in her hand during a demanding case that required long hours at the office. Her treatment was adjusted and she was closely monitored through the episode. She remained cooperative throughout despite the disruption to her caseload.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -95886,11 +95886,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Follow-up showed her symptoms from the relapse had resolved on the adjusted treatment. She had returned to her full caseload without further complication. Her overall condition was stable.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -95937,11 +95937,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
+        "linked_condition": "Epilepsy",
         "encounter_summary": "Routine follow-up showed her MS remained stable following her recent urinary infection. She continued to engage well with her care plan. No new concerns were raised.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
@@ -95963,11 +95963,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Multiple Sclerosis",
-        "encounter_summary": "Most recent routine follow-up. Her multiple sclerosis remained stable on her current disease-modifying therapy, with no new symptoms since her last relapse. She continues to manage her demanding legal career successfully alongside her ongoing care.",
+        "linked_condition": "Epilepsy",
+        "encounter_summary": "Most recent routine follow-up. Her Epilepsy remained stable on her current disease-modifying therapy, with no new symptoms since her last relapse. She continues to manage her demanding legal career successfully alongside her ongoing care.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Multiple Sclerosis"
+            "Epilepsy"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],

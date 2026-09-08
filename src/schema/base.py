@@ -194,7 +194,7 @@ def derive_triage_category(outcome: "TriageOutcome") -> "TriageCategory":
 # whole cluster (or a subset of one) over independent uniform sampling from
 # CHRONIC_CONDITIONS, so generated comorbidity combinations stay clinically
 # plausible (e.g. "Hypertension + T2DM + Dyslipidemia" is common;
-# "Glaucoma + Vitiligo + Multiple Sclerosis" in one patient is not).
+# "Glaucoma + Vitiligo + Parkinson's Disease" in one patient is not).
 # ==========================================================================
 
 COMORBIDITY_CLUSTERS: List[Dict[str, Any]] = [
@@ -214,14 +214,14 @@ COMORBIDITY_CLUSTERS: List[Dict[str, Any]] = [
         "weight": 0.08,
     },
     {
-        "name": "Rheumatic-Cardiac Cluster",
-        "conditions": ["Rheumatic Heart Disease", "Atrial Fibrillation", "Chronic Heart Failure"],
+        "name": "Cardiomyopathy-Cardiac Cluster",
+        "conditions": ["Cardiomyopathy", "Atrial Fibrillation", "Chronic Heart Failure"],
         "weight": 0.04,
     },
     {
         "name": "Hepatic-Metabolic Cluster",
         "conditions": ["Chronic Hepatitis B", "Chronic Liver Disease / Cirrhosis", "Type 2 Diabetes Mellitus"],
-        "weight": 0.05,
+        "weight": 0.025,
     },
     {
         "name": "Endocrine-Autoimmune Cluster",
@@ -231,7 +231,7 @@ COMORBIDITY_CLUSTERS: List[Dict[str, Any]] = [
     {
         "name": "Psychiatric-Chronic Disease Cluster",
         "conditions": ["Recurrent Depressive Disorder", "Type 2 Diabetes Mellitus", "Obesity"],
-        "weight": 0.10,
+        "weight": 0.05,
     },
     {
         "name": "Epilepsy-Neurodevelopmental Cluster",
@@ -266,7 +266,7 @@ COMORBIDITY_CLUSTERS: List[Dict[str, Any]] = [
     {
         "name": "Substance-Use-Hepatic Cluster",
         "conditions": ["Alcohol Use Disorder", "Chronic Liver Disease / Cirrhosis", "Chronic Peptic Ulcer Disease"],
-        "weight": 0.03,
+        "weight": 0.015,
     },
 ]
 # Weights above are relative sampling priors among *multimorbid* patients only
@@ -370,6 +370,10 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Herbal 'stomach-cleansing' concoction given to a newborn (gripe-water-type risk)",
         "Query about interaction between an herbal remedy and a prescribed medication",
         "Belief that a visibly healthy-looking person cannot have hypertension or diabetes",
+        "Myth: 'dirty blood' or 'bad blood' is the root cause of skin rashes and ailments",
+        "Myth: antibiotics act as universal painkillers or 'cleaners' for any infection",
+        "Stigma surrounding infertility, predominantly blaming the female partner",
+        "Preference for herbal concoctions (e.g. 'agbo') as first-line treatment for malaria or typhoid instead of formal care",
     ],
 
     ClinicalCategory.PREVENTIVE_CARE_SCREENING: [
@@ -393,6 +397,10 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Family planning / contraceptive method counseling",
         "Pre-travel health advice and prophylaxis",
         "Routine eye and dental check-up reminder",
+        "Oral rehydration therapy (ORT) and zinc supplementation technique for diarrhea",
+        "Water sanitation, hygiene (WASH), and typhoid prevention education",
+        "Proper use of insecticide-treated bed nets (ITNs) for malaria prevention",
+        "Blood sugar and blood pressure home monitoring technique",
     ],
 
     ClinicalCategory.NUTRITION_WELLNESS: [
@@ -454,24 +462,19 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Traditional/unregulated injection practice safety concern",
         "Expired medication safety query",
         "Counterfeit or substandard medicine concern",
+        "Safe over-the-counter (OTC) medication and NSAID use awareness",
     ],
 
     ClinicalCategory.ADMIN_NAVIGATION: [
-        "National/community health insurance enrollment query",
         "Appointment scheduling or rescheduling",
         "Referral letter request",
         "Prescription refill request for a stable chronic patient",
-        "Lost medical records retrieval",
         "Cost or fee inquiry for services",
         "Facility location and directions query",
-        "Requesting a medical certificate or sick-leave note",
         "Lab result retrieval query",
-        "Complaint about facility service quality",
-        "Telemedicine platform technical support",
         "Health record data-privacy query",
         "Transfer of care between facilities",
         "Community health worker follow-up scheduling",
-        "Waiting-time or queue-status inquiry",
     ],
 
     ClinicalCategory.SYMPTOM_TRIAGE: [
@@ -490,6 +493,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Severe generalized weakness triage",
         "Fall in an elderly patient, triage",
         "New lump or mass, triage",
+        "Dizziness or lightheadedness, non-specific",
     ],
 
     ClinicalCategory.EMERGENCY_ESCALATION: [
@@ -518,6 +522,13 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Neonatal Birth Asphyxia",
         "Cardiac Arrest / Unresponsive Patient",
         "Severe Allergic Drug Reaction (Stevens-Johnson Syndrome)",
+        "Severe Malaria with Complications (severe anemia, hypoglycemia)",
+        "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)",
+        "Hypertensive Crisis (urgency/emergency)",
+        "Severe Pneumonia with Respiratory Distress",
+        "Obstructed / Prolonged Labour",
+        "Severe Sickle Cell Crisis (vaso-occlusive, with complications)",
+        "Post-measles complication",
     ],
 
     ClinicalCategory.INJURY_TRAUMA_FIRST_AID: [
@@ -593,6 +604,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Cholera",
         "Typhoid fever",
         "Acute gastroenteritis",
+        "Gastritis",
         "Peptic ulcer disease",
         "Gastroesophageal reflux disease (GERD)",
         "Intestinal worm infestation (helminthiasis)",
@@ -618,6 +630,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
     ClinicalCategory.DERMATOLOGY_WOUND_CARE: [
         "Fungal skin infection (tinea corporis, capitis, or pedis)",
         "Bacterial skin infection (cellulitis, impetigo)",
+        "Cutaneous abscess / boil (furunculosis)",
         "Scabies",
         "Eczema / atopic dermatitis",
         "Psoriasis",
@@ -717,7 +730,6 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Encephalitis",
         "Cerebral palsy, neurological aspect",
         "Parkinson's disease",
-        "Multiple sclerosis",
         "Trigeminal neuralgia",
         "Guillain-Barre syndrome",
         "Pediatric febrile seizure",
@@ -729,6 +741,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
 
     ClinicalCategory.MATERNAL_REPRODUCTIVE_SEXUAL: [
         "Antenatal care follow-up",
+        "Iron and folic acid supplementation during pregnancy",
         "Gestational diabetes",
         "Pre-eclampsia / eclampsia",
         "Antepartum hemorrhage (placenta previa / abruption)",
@@ -741,7 +754,10 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Unintended pregnancy counseling",
         "Safe abortion care query (where legal)",
         "Infertility evaluation",
+        "Primary infertility",
+        "Secondary infertility",
         "Menstrual irregularities",
+        "Menorrhagia (heavy menstrual bleeding)",
         "Dysmenorrhea",
         "Polycystic ovary syndrome (PCOS)",
         "Uterine fibroids",
@@ -859,7 +875,6 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Chronic Heart Failure",
         "Ischemic Heart Disease (stable angina)",
         "Atrial Fibrillation",
-        "Rheumatic Heart Disease",
         "Cardiomyopathy",
         "Chronic Kidney Disease",
         "Hypothyroidism",
@@ -1066,7 +1081,7 @@ EMR_DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
     ],
     ClinicalCategory.GASTROINTESTINAL_HEALTH: [
         "Acute Watery Diarrhea", "Dysentery (Bloody Diarrhea)", "Cholera", "Typhoid Fever", "Acute Gastroenteritis",
-        "Peptic Ulcer Disease", "Gastroesophageal Reflux Disease (GERD)", "Intestinal Helminthiasis", "Amoebiasis",
+        "Gastritis", "Peptic Ulcer Disease", "Gastroesophageal Reflux Disease (GERD)", "Intestinal Helminthiasis", "Amoebiasis",
         "Giardiasis", "Constipation", "Hemorrhoids", "Irritable Bowel Syndrome",
         "Inflammatory Bowel Disease (Crohn's / Ulcerative Colitis)", "Hepatitis A", "Hepatitis E",
         "Acute Appendicitis", "Intestinal Obstruction", "Liver Cirrhosis / Chronic Liver Disease",
@@ -1082,7 +1097,7 @@ EMR_DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
     ClinicalCategory.NEUROLOGICAL_HEALTH: [
         "Tension Headache", "Migraine", "Seizure Disorder, New Onset", "Cerebrovascular Accident (Stroke), Sequelae",
         "Diabetic Peripheral Neuropathy", "Bell's Palsy", "Meningitis", "Encephalitis", "Cerebral Palsy",
-        "Parkinson's Disease", "Multiple Sclerosis", "Trigeminal Neuralgia", "Guillain-Barre Syndrome",
+        "Parkinson's Disease", "Trigeminal Neuralgia", "Guillain-Barre Syndrome",
         "Febrile Seizure", "Head Injury with Neurological Deficit", "Vertigo, Central", "Vertigo, Peripheral",
         "Tremor, Unspecified Etiology", "Neurocysticercosis",
     ],
@@ -1090,7 +1105,7 @@ EMR_DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Normal Pregnancy, Antenatal Follow-up", "Gestational Diabetes", "Pre-eclampsia", "Eclampsia",
         "Placenta Previa", "Placental Abruption", "Ectopic Pregnancy", "Spontaneous Abortion / Miscarriage",
         "Postpartum Hemorrhage", "Puerperal Sepsis", "Mastitis", "Infertility, Female",
-        "Menstrual Irregularity", "Dysmenorrhea", "Polycystic Ovary Syndrome (PCOS)", "Uterine Fibroids",
+        "Menstrual Irregularity", "Menorrhagia", "Dysmenorrhea", "Polycystic Ovary Syndrome (PCOS)", "Uterine Fibroids",
         "Pelvic Inflammatory Disease", "Gonorrhea", "Chlamydia Infection", "Syphilis", "Congenital Syphilis",
         "HIV Infection, Antenatal", "Menopause", "Complications of Female Genital Mutilation/Cutting",
         "Obstetric Fistula", "Cervical Cancer", "Breast Cancer", "Twin Pregnancy", "Rh Isoimmunization",
@@ -1158,7 +1173,6 @@ CHRONIC_CONDITIONS: List[str] = [
     "Sickle Cell Disease",
     "Epilepsy",
     "Chronic Heart Failure",
-    "Rheumatic Heart Disease",
     "Chronic Hepatitis B",
     "Chronic Hepatitis C",
     "Hypothyroidism",
@@ -1194,7 +1208,6 @@ CHRONIC_CONDITIONS: List[str] = [
     "Atrial Fibrillation",
     "Post-Stroke Chronic Disability",
     "Chronic Kidney Disease on Dialysis",
-    "Multiple Sclerosis",
     "Parkinson's Disease",
 ]
 
@@ -1217,7 +1230,7 @@ COMPLEX_CONDITIONS: List[str] = [
     "Diabetic Ketoacidosis at New-Onset Type 1 Diabetes Diagnosis",
     "HIV-Associated Cryptococcal Meningitis",
     "Postpartum Hemorrhage with Severe Anemia",
-    "Rheumatic Heart Disease with Atrial Fibrillation and Stroke",
+    "Cardiomyopathy with Atrial Fibrillation and Acute Decompensated Heart Failure",
     "Decompensated Liver Cirrhosis with Variceal Bleeding and Ascites",
     "Metabolic Syndrome: Obesity with T2DM, Hypertension, and Dyslipidemia",
     "CKD Stage 5 with Uncontrolled Hypertension and Renal Anemia",

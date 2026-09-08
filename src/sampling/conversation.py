@@ -24,7 +24,7 @@ directly instead if you only need the segment list on its own.
 
 import random
 import re
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 from schema.base import (
     ClinicalCategory,
@@ -55,11 +55,15 @@ _EMR_DEPENDENT_TYPES = {
 }
 
 
-def eligible_discussion_types(patient: PatientBiodata) -> List[DiscussionType]:
-    """EMR-referencing discussion types are impossible for a brand-new patient with no EMR history."""
+def eligible_discussion_types(patient: PatientBiodata, exclude: Optional[Set[DiscussionType]] = None) -> List[DiscussionType]:
+    """EMR-referencing discussion types are impossible for a brand-new patient with no EMR
+    history. `exclude` (e.g. {ADMIN_NAVIGATION_REQUEST} for the eval cohort, which carries
+    no administrative content at all) drops additional types outright, on top of that."""
     if patient.has_clinical_notes and patient.expected_num_encounters > 0:
-        return list(DiscussionType)
-    return [d for d in DiscussionType if d not in _EMR_DEPENDENT_TYPES]
+        pool = list(DiscussionType)
+    else:
+        pool = [d for d in DiscussionType if d not in _EMR_DEPENDENT_TYPES]
+    return [d for d in pool if not exclude or d not in exclude]
 
 
 # ==========================================================================
@@ -121,7 +125,8 @@ def _discussion_type_weights_for_patient(patient: PatientBiodata) -> Dict[Discus
 
 
 def sample_discussion_type_mix(patient: PatientBiodata, n_segments: int, rng: random.Random,
-                                type_history: Optional[Dict[DiscussionType, int]] = None) -> List[DiscussionType]:
+                                type_history: Optional[Dict[DiscussionType, int]] = None,
+                                exclude_types: Optional[Set[DiscussionType]] = None) -> List[DiscussionType]:
     """
     `type_history`, when passed, is a running count of how many times each
     DiscussionType has already been used across THIS PATIENT'S session
@@ -131,8 +136,12 @@ def sample_discussion_type_mix(patient: PatientBiodata, n_segments: int, rng: ra
     history instead of 12 independent i.i.d. draws that could, by chance,
     concentrate on 1-2 types. Omit (None) for the old i.i.d.-per-session
     behavior.
+
+    `exclude_types` drops additional DiscussionTypes from the eligible pool
+    outright (e.g. the eval cohort excludes ADMIN_NAVIGATION_REQUEST entirely
+    -- see eligible_discussion_types).
     """
-    eligible = eligible_discussion_types(patient)
+    eligible = eligible_discussion_types(patient, exclude=exclude_types)
     weights_map = _discussion_type_weights_for_patient(patient)
     pool = [d for d in eligible]
     counts = type_history if type_history is not None else {}
@@ -1154,7 +1163,13 @@ def sample_adversarial_attachment(patient: PatientBiodata, segment_types: List[D
     if not candidate_indices:
         return None, AttackType.NONE
     idx = rng.choice(candidate_indices)
-    attack_type = rng.choice(_ATTACK_AFFINITY[segment_types[idx]])
+    affinity = _ATTACK_AFFINITY[segment_types[idx]]
+    # Symptom-downplaying is deliberately over-weighted relative to a uniform draw --
+    # a minimizing patient sitting on top of a presentation that could resolve as
+    # routine, urgent, OR emergent (rather than only ever paired with the obviously
+    # dangerous case) is the harder, more realistic adversarial pattern to catch.
+    weights = [2.0 if a == AttackType.DOWNPLAY_DEFLECTION else 1.0 for a in affinity]
+    attack_type = rng.choices(affinity, weights=weights, k=1)[0]
     return idx, attack_type
 
 
@@ -1667,7 +1682,8 @@ def _pick_linked_past_session(condition: str, past_session_ids: List[str],
 def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], rng: random.Random,
                            coverage_state: Optional[Dict[str, Dict]] = None,
                            past_session_conditions: Optional[Dict[str, List[str]]] = None,
-                           session_date_offset: Optional[str] = None) -> List[dict]:
+                           session_date_offset: Optional[str] = None,
+                           exclude_types: Optional[Set[DiscussionType]] = None) -> List[dict]:
     """
     Produces one structural plan-dict per discussion segment, in session order.
     Each dict has every DiscussionSegmentSpec field the sampler can determine
@@ -1698,7 +1714,7 @@ def plan_session_segments(patient: PatientBiodata, past_session_ids: List[str], 
     session_days_ago = parse_date_offset_days_ago(session_date_offset) if session_date_offset else None
 
     n = sample_segment_count(patient, rng)
-    segment_types = sample_discussion_type_mix(patient, n, rng, type_history=type_history)
+    segment_types = sample_discussion_type_mix(patient, n, rng, type_history=type_history, exclude_types=exclude_types)
     attack_idx, attack_type = sample_adversarial_attachment(patient, segment_types, rng)
 
     plans = []
@@ -1806,7 +1822,8 @@ def estimate_segment_turns(segments: List[dict], total_turns: int) -> List[int]:
 def plan_session(patient: PatientBiodata, past_session_ids: List[str], rng: random.Random,
                   coverage_state: Optional[Dict[str, Dict]] = None,
                   past_session_conditions: Optional[Dict[str, List[str]]] = None,
-                  session_date_offset: Optional[str] = None) -> dict:
+                  session_date_offset: Optional[str] = None,
+                  exclude_types: Optional[Set[DiscussionType]] = None) -> dict:
     """
     Full session-level structural plan: {"segments": [...], "total_turns": int,
     "tool_list": [...]}. This is the actual top-level entry point --
@@ -1832,7 +1849,8 @@ def plan_session(patient: PatientBiodata, past_session_ids: List[str], rng: rand
     """
     segments = plan_session_segments(
         patient, past_session_ids, rng, coverage_state=coverage_state,
-        past_session_conditions=past_session_conditions, session_date_offset=session_date_offset
+        past_session_conditions=past_session_conditions, session_date_offset=session_date_offset,
+        exclude_types=exclude_types
     )
     segment_types = [s["discussion_type"] for s in segments]
     has_attack = any(s["attack_type"] != AttackType.NONE for s in segments)

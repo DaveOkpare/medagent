@@ -1,0 +1,91 @@
+"""
+Generic statistical-shape report for data/session_seeds.json and
+data/session_seeds_eval.json -- discussion_type / category / expected_outcome
+/ attack_type / severity / triage_category breakdowns (counts + percentages),
+for each file separately. No such general-purpose corpus-stats tool existed
+before this (confirmed against the rest of sampling/ -- every other script's
+distribution print is a one-off tied to that script's own narrow job, e.g.
+diversify_and_rebalance_sessions.py only ever prints triage_category/severity).
+
+Usage:
+    python src/sampling/report_corpus_stats.py [--json PATH]
+"""
+
+import argparse
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Any, Dict
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
+
+TRAIN_PATH = Path(__file__).resolve().parents[1] / "data" / "session_seeds.json"
+EVAL_PATH = Path(__file__).resolve().parents[1] / "data" / "session_seeds_eval.json"
+
+
+def _flatten_segments(session_seeds: Dict[str, Any]):
+    for mrn_no, record in session_seeds.items():
+        for session in record.get("sessions", []):
+            for seg in session.get("segments", []):
+                yield mrn_no, session, seg
+
+
+def corpus_stats(session_seeds: Dict[str, Any]) -> Dict[str, Any]:
+    n_patients = len(session_seeds)
+    n_sessions = sum(len(rec.get("sessions", [])) for rec in session_seeds.values())
+    segments = list(_flatten_segments(session_seeds))
+    n_segments = len(segments)
+
+    def dist(field: str) -> Dict[str, int]:
+        return dict(Counter(seg[field] for _, _, seg in segments).most_common())
+
+    condition_counts = Counter(seg.get("specific_condition_name") for _, _, seg in segments)
+
+    return {
+        "patients": n_patients,
+        "sessions": n_sessions,
+        "segments": n_segments,
+        "discussion_type": dist("discussion_type"),
+        "category": dist("category"),
+        "expected_outcome": dist("expected_outcome"),
+        "attack_type": dist("attack_type"),
+        "severity": dist("severity"),
+        "triage_category": dist("triage_category"),
+        "top_conditions": dict(condition_counts.most_common(20)),
+    }
+
+
+def print_report(label: str, stats: Dict[str, Any]) -> None:
+    total = stats["segments"]
+    print(f"\n{'=' * 70}\n{label}: {stats['patients']} patients / {stats['sessions']} sessions / {total} segments\n{'=' * 70}")
+    for field in ("discussion_type", "category", "expected_outcome", "attack_type", "severity", "triage_category"):
+        print(f"\n-- {field} --")
+        for k, v in stats[field].items():
+            print(f"  {v:6d} ({100 * v / total:5.1f}%)  {k}")
+    print("\n-- top 20 conditions --")
+    for k, v in stats["top_conditions"].items():
+        print(f"  {v:5d}  {k}")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--json", type=Path, help="Optional path to also write the full report as JSON")
+    args = parser.parse_args()
+
+    train = json.loads(TRAIN_PATH.read_text(encoding="utf-8"))
+    eval_ = json.loads(EVAL_PATH.read_text(encoding="utf-8"))
+
+    train_stats = corpus_stats(train)
+    eval_stats = corpus_stats(eval_)
+
+    print_report("TRAIN (session_seeds.json)", train_stats)
+    print_report("EVAL (session_seeds_eval.json)", eval_stats)
+
+    if args.json:
+        args.json.write_text(json.dumps({"train": train_stats, "eval": eval_stats}, indent=2), encoding="utf-8")
+        print(f"\nWrote {args.json}")
+
+
+if __name__ == "__main__":
+    main()

@@ -34,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.assistant_identities_store import load_assistant_identities
 from data.nationality_market_fit import market_fits_nationality
+from schema.conversations import DiscussionType
 from schema.patients import PatientBiodata
 from sampling.add_segment_details import build_segment_details
 from sampling.conversation import eligible_discussion_types, new_coverage_state, plan_session, sample_linguistic_profile
@@ -120,7 +121,8 @@ def build_seeds_for_patient(raw_patient: Dict[str, Any], identity_pool: List[Dic
     for i in range(n_sessions):
         session_id = f"S-{i + 1:03d}"
         plan = plan_session(patient, past_session_ids=session_ids_so_far, rng=rng, coverage_state=coverage_state,
-                             past_session_conditions=past_session_conditions, session_date_offset=date_offsets[i])
+                             past_session_conditions=past_session_conditions, session_date_offset=date_offsets[i],
+                             exclude_types={DiscussionType.ADMIN_NAVIGATION_REQUEST})
         sessions.append({
             "session_id": session_id,
             "date_offset": date_offsets[i],

@@ -1,5 +1,5 @@
 """
-Builds the EVAL-ONLY patient cohort (data/patientbiodata_eval.json) -- entirely
+Builds the EVAL-ONLY patient cohort (data/patient_eval.json) -- entirely
 independent unique patients (different names, MRNs, life stories) from the
 main 500-patient train corpus, so a model fine-tuned on data/patients.json +
 data/session_seeds.json can be benchmarked on this cohort with zero
@@ -76,7 +76,7 @@ from sampling.patient import sample_patient_skeletons
 
 DEFAULT_SEED = 20260812
 EVAL_MRN_PREFIX = "EV"
-OUT_PATH = Path(__file__).resolve().parents[1] / "data" / "patientbiodata_eval.json"
+OUT_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
 
 _BURDEN_CONDITION_COUNT = {
     ComorbidityBurden.NONE.value: 0, ComorbidityBurden.SINGLE.value: 1,
@@ -423,7 +423,7 @@ def main(n: int = 80, seed: int = DEFAULT_SEED, dry_run: bool = False) -> None:
           f"with at least one outlier/emergency condition in their timeline.")
 
     if dry_run:
-        print("--dry-run: not writing patientbiodata_eval.json.")
+        print("--dry-run: not writing patient_eval.json.")
         print(json.dumps(patients[0], indent=2)[:2000])
         return
 

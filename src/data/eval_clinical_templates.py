@@ -693,16 +693,6 @@ CONDITION_LIBRARY: Dict[str, ConditionTemplate] = {
         "plan_notes": ["fluid and salt restriction counseling", "daily weight monitoring"],
         "outlier": False, "care_setting": "Outpatient Clinic",
     },
-    "Rheumatic Heart Disease": {
-        "category": "Chronic Disease & Non-Communicable Disease (NCD) Management", "icd10": "I09.9", "vitals_profile": "cardiovascular_chronic",
-        "min_age": 8, "max_age": 40, "sex": None,
-        "symptoms": ["routine follow-up on monthly penicillin prophylaxis", "mild exertional breathlessness"],
-        "exam_findings": ["pansystolic murmur at the apex radiating to the axilla", "no signs of decompensation today"],
-        "labs": [],
-        "medications": [{"drug_name": "Benzathine Penicillin", "dosage": 1.2, "dosage_unit": "g", "route": "intramuscular", "frequency": "once monthly", "duration": "secondary prophylaxis, years-long"}],
-        "plan_notes": ["counsel on importance of monthly prophylaxis adherence", "echocardiogram monitoring per protocol"],
-        "outlier": True, "care_setting": "Outpatient Clinic",
-    },
     "Acute Appendicitis": {
         "category": "Emergency & Red-Flag Escalation", "icd10": "K35.80", "vitals_profile": "febrile_infectious",
         "min_age": None, "max_age": None, "sex": None,
@@ -865,7 +855,7 @@ def outlier_condition_names() -> List[str]:
 CHRONIC_CONDITION_NAMES: List[str] = [
     "Hypertension", "Type 2 Diabetes Mellitus", "Chronic Kidney Disease",
     "HIV/AIDS (on Antiretroviral Therapy)", "Sickle Cell Disease, vaso-occlusive crisis",
-    "Chronic Obstructive Pulmonary Disease", "Chronic Heart Failure", "Rheumatic Heart Disease",
+    "Chronic Obstructive Pulmonary Disease", "Chronic Heart Failure",
     "Epilepsy, on treatment", "Major Depressive Disorder", "Generalized Anxiety Disorder",
     "Alcohol Use Disorder", "Osteoarthritis", "Chronic Lower Back Pain",
     "Diabetic Peripheral Neuropathy", "Benign Prostatic Hyperplasia", "Vitiligo",
