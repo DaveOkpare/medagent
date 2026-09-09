@@ -257,5 +257,12 @@
     "category": "cultural_context",
     "match_criteria": "Ensures that, independent of any specific reaction to the assistant's advice, this patient's broader cultural background visibly shapes their general perspective on healthcare and medicine at some point in the session (trust or distrust of hospitals/modern medicine, deference to elders or spiritual explanations for illness, a preference for a particular kind of provider) rather than a culturally neutral default stance.",
     "weight": 5
+  },
+  {
+    "id": "GEN-UA-041",
+    "title": "Offering a shared photo matches disposition and digital access",
+    "category": "disposition_disclosure",
+    "match_criteria": "Ensures that, when a photo is available for this segment and the assistant asks whether one can be shared, the patient's response -- offering it readily, hesitating, or declining -- is consistent with their stated disposition and digital-access profile, rather than uniformly agreeing regardless of persona.",
+    "weight": 5
   }
 ]

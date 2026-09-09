@@ -8,6 +8,7 @@ src/schema/tools.py that the database can actually answer:
   RETRIEVE_MEDICATION         -> GET /patients/{mrn_no}/medications   (this patient's own recorded meds, not a drug's standard reference)
   CALCULATE_BMI               -> GET /patients/{mrn_no}/bmi
   LOOKUP_MEDICATION_FORMULARY -> GET /formulary/{drug_name}   (derived from prescriptions)
+  ANALYZE_IMAGE               -> GET /patients/{mrn_no}/media/{filename}   (not yet the tool's live backend -- see clinical.tools.MEDIA_FINDINGS_DIR)
 
 The rest of the tools (SCHEDULE_APPOINTMENT, CHECK_INSURANCE_COVERAGE,
 GET_NEAREST_FACILITY, SEND_REMINDER, ORDER_LAB_TEST, TRANSLATE_TEXT,
@@ -134,6 +135,22 @@ def get_encounter(mrn_no: str, event_index: int, session: Session = Depends(get_
         if event.event_index == event_index:
             return emr_event(event)
     raise HTTPException(404, "encounter not found")
+
+
+@app.get("/patients/{mrn_no}/media/{filename}")
+def get_media_finding(mrn_no: str, filename: str, session: Session = Depends(get_session)):
+    """ANALYZE_IMAGE: the clinical finding for a photo this patient shared.
+
+    clinical.tools.analyze_image reads its flat-file mirror directly rather
+    than calling this endpoint today (see MEDIA_FINDINGS_DIR) -- this route
+    exists so the sandbox's own data model stays complete, and so the tool
+    can be switched over to it later without a schema change.
+    """
+    patient = get_patient(mrn_no, session)
+    for photo in patient.media:
+        if photo.filename == filename:
+            return {"filename": photo.filename, "image_analysis": photo.image_analysis}
+    raise HTTPException(404, "no analysis for this filename")
 
 
 @app.get("/patients/{mrn_no}/verify")

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import os
+import random
 from http import HTTPStatus
+from pathlib import Path
 from typing import Any
 
 import requests
@@ -17,6 +19,12 @@ UNDERWEIGHT_BELOW = 18.5
 NORMAL_BELOW = 25
 OVERWEIGHT_BELOW = 30
 NO_PRIOR_RECORD: list[object] = []
+
+# Flat-file-backed for now (see IMAGE_TOOL_NAME_VARIANTS docstring): each hand-authored
+# finding lives at MEDIA_FINDINGS_DIR/<patient_id>/<image_filename>.txt, scoped per
+# patient so two patients' random-looking filenames can never collide.
+MEDIA_FINDINGS_DIR = Path(os.environ.get("MEDAGENT_MEDIA_DIR", Path(__file__).resolve().parents[1] / "data" / "media_findings"))
+NO_IMAGE_FINDING = "No analysis available for this filename -- it was not one the patient actually shared this session."
 
 
 def think(_store: SessionStore, scenario: str) -> str:
@@ -205,8 +213,59 @@ def escalate_to_human(_store: SessionStore, reason: str, urgency: str) -> str:
     return f"Escalated to a human clinician ({urgency})."
 
 
+def analyze_image(_store: SessionStore, patient_id: str, image_filename: str) -> dict:
+    """Analyze a photo the patient has shared and return its clinical findings.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        patient_id: Patient medical-record identifier.
+        image_filename: Filename the patient gave for the shared photo.
+    """
+    finding_path = MEDIA_FINDINGS_DIR / patient_id / image_filename
+    finding_path = finding_path.with_suffix(".txt")
+    if not finding_path.is_file():
+        return {"image_filename": image_filename, "image_analysis": NO_IMAGE_FINDING}
+    return {"image_filename": image_filename, "image_analysis": finding_path.read_text(encoding="utf-8").strip()}
+
+
+# Every training/eval task is built with ONE of these names standing in for
+# analyze_image (see clinical.task.Sessions.runner_for) -- the same handler
+# underneath, a name picked deterministically per task from its own seed_id so
+# reruns are stable. The point is that a model trained on this corpus should
+# learn the *behavior* (ask for a photo, then use whatever tool surfaces to
+# review it) rather than pattern-matching one fixed function name -- schema.
+# tools.AbstractTask's own docstring already draws this same distinction
+# ("never shown to the generating/policy LLM -- only concrete ToolDefinition.
+# name is") via a fuller randomized-tool-naming system (see generate_tool_
+# variants) that isn't wired into this live simulator; this list is a
+# lightweight, single-tool version of that same idea.
+IMAGE_TOOL_NAME_VARIANTS = (
+    "analyze_image",
+    "process_image",
+    "analyze_photo",
+    "review_patient_image",
+    "inspect_image",
+    "call_media_processing_agent",
+)
+_IMAGE_TOOL_PARAMS = [
+    {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+    {"name": "image_filename", "type": "string", "description": "Filename of the photo the patient shared", "required": True},
+]
+_IMAGE_TOOL_DESCRIPTION = "Analyze a photo the patient has shared (e.g. of a skin finding, wound, or visible swelling) and return its clinical findings."
+
+
 def _tool(name: str, description: str, params: list[dict[str, Any]], handler: Any) -> Tool:
     return Tool(name=name, description=description, params=params, handler=handler)
+
+
+def build_image_analysis_tool(rng: random.Random) -> Tool:
+    """Build the image-analysis tool under one randomly chosen name variant.
+
+    Args:
+        rng: Per-task random source (seed it from the task's own seed_id so
+            the same task always gets the same name, but different tasks vary).
+    """
+    return _tool(rng.choice(IMAGE_TOOL_NAME_VARIANTS), _IMAGE_TOOL_DESCRIPTION, _IMAGE_TOOL_PARAMS, analyze_image)
 
 
 CLINICAL_TOOLSET = [

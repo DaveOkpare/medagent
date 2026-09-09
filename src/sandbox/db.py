@@ -33,7 +33,7 @@ from typing import List, Optional, get_args
 from sqlalchemy import UniqueConstraint, func
 from sqlmodel import Field, Relationship, Session, SQLModel, create_engine, select
 
-from data import emr_store, patients_store
+from data import emr_store, media_findings_store, patients_store
 from schema.base import (
     AcuityLevel,
     ComorbidityBurden,
@@ -213,6 +213,7 @@ class Patient(SQLModel, table=True):
     emr: List["EMRTimelineEvent"] = Relationship(
         back_populates="patient", sa_relationship_kwargs=_children("EMRTimelineEvent.event_index")
     )
+    media: List["PatientMedia"] = Relationship(back_populates="patient")
 
 
 class Sociocultural(SQLModel, table=True):
@@ -459,6 +460,23 @@ class MedicationRecord(SQLModel, table=True):
     event: Optional[EMRTimelineEvent] = Relationship(back_populates="medications")
 
 
+class PatientMedia(SQLModel, table=True):
+    """A photo the patient can share mid-conversation (see clinical.tools.
+    analyze_image) -- scoped to the patient directly, not a specific
+    encounter, since it's offered live in a chat session rather than
+    belonging to an already-recorded visit."""
+    __tablename__ = "patient_media"
+    __table_args__ = (UniqueConstraint("patient_id", "filename"),)
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    patient_id: int = Field(foreign_key="patient.id", index=True)
+    filename: str = Field(index=True)
+    patient_facing_description: str
+    image_analysis: str
+
+    patient: Optional[Patient] = Relationship(back_populates="media")
+
+
 # --------------------------------------------------------------------------
 # Loading
 # --------------------------------------------------------------------------
@@ -573,10 +591,31 @@ def load_emr(session: Session, anchor: datetime = ANCHOR) -> int:
     return count
 
 
+def load_media(session: Session) -> int:
+    """Inserts every patient_media row from data/media_findings.json. Patients
+    must be loaded first."""
+    patients = {p.mrn_no: p for p in session.exec(select(Patient)).all()}
+    count = 0
+    for mrn_no, photos in media_findings_store.load_media_findings().items():
+        patient = patients.get(mrn_no)
+        if patient is None:
+            continue
+        for photo in photos:
+            session.add(PatientMedia(
+                patient_id=patient.id,
+                filename=photo["filename"],
+                patient_facing_description=photo["patient_facing_description"],
+                image_analysis=photo["image_analysis"],
+            ))
+            count += 1
+    session.commit()
+    return count
+
+
 _TABLES = [
     Condition, EncounterPlan, EncounterHighlight, VitalSigns, ClinicalNoteRecord,
     Practitioner, DiagnosisEntry, LabInvestigationReport, LabMetric,
-    ImagingInvestigationReport, MedicationRecord,
+    ImagingInvestigationReport, MedicationRecord, PatientMedia,
 ]
 
 
@@ -587,6 +626,7 @@ def main() -> None:
     with Session(engine) as session:
         print(f"patient                      {load_patients(session)}")
         print(f"emr_timeline_event           {load_emr(session)}")
+        print(f"patient_media                {load_media(session)}")
         for model in _TABLES:
             print(f"  {model.__tablename__:26} {session.exec(select(func.count()).select_from(model)).one()}")
 

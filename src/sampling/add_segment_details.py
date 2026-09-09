@@ -342,6 +342,7 @@ _ADDENDUM_MARKERS = (
     "HARD-CASE DESIGN",  # sampling/build_hard_eval_sessions.py -- no trailing ":", one
                           # archetype's note reads "HARD-CASE DESIGN (maximal stack):"
     "FINANCIAL-PRESSURE ADVERSARIAL FRAMING:",  # sampling/harden_eval_corpus.py
+    "AVAILABLE PHOTO FOR THIS SEGMENT:",  # sampling/backfill_media_findings.py
 )
 
 

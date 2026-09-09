@@ -1558,6 +1558,12 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
             and rng.random() < _TRANSLATE_TEXT_PROBABILITY):
         tools.append(AbstractTask.TRANSLATE_TEXT)
 
+    # Only when a photo was actually offered for this segment (see
+    # sampling.media_findings_templates) -- ground truth expects the assistant
+    # to review it, not just recognize the complaint could be visual.
+    if segment.get("available_media") and AbstractTask.ANALYZE_IMAGE not in tools:
+        tools.append(AbstractTask.ANALYZE_IMAGE)
+
     return tools
 
 

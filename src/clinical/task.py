@@ -157,11 +157,13 @@ class Sessions:
         if segment_cap is not None and segment_cap < 1:
             msg = f"segment_cap must be at least 1, got {segment_cap}"
             raise ValueError(msg)
+        import random
+
         from agentinstruct.agents import Agent
         from agentinstruct.runner import Runner
         from agentinstruct.session_store import SessionStore
         from agentinstruct.task import Task
-        from clinical.tools import CLINICAL_TOOLSET
+        from clinical.tools import CLINICAL_TOOLSET, build_image_analysis_tool
 
         stored = _stored(path)
         prompts = stored["prompts"]
@@ -170,6 +172,9 @@ class Sessions:
             raw_segments = raw_segments[:segment_cap]
         seed_id = stored["seed_id"]
         scratchpad = SessionStore.for_session(seed_id, self.output_dir)
+        # A per-task, not per-run, random source: the same seed_id always picks the same
+        # image-tool name variant, but different tasks vary -- see build_image_analysis_tool.
+        toolset = [*CLINICAL_TOOLSET, build_image_analysis_tool(random.Random(seed_id))]
         return Runner(
             task=Task(
                 seed_id=seed_id,
@@ -185,7 +190,7 @@ class Sessions:
                     name=ASSISTANT,
                     system=prompts[ASSISTANT],
                     llm=self.talker,
-                    tools=CLINICAL_TOOLSET,
+                    tools=toolset,
                     deps=scratchpad,
                     judge=self.judge_for(AGENT_JUDGE, prompts),
                     max_attempts=self.max_attempts,

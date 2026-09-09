@@ -71,6 +71,7 @@ class AbstractTask(str, Enum):
     CALCULATE_BMI = "calculate_bmi"
     CHECK_ALLERGY_HISTORY = "check_allergy_history"
     GET_OUTBREAK_ALERT = "get_outbreak_alert"
+    ANALYZE_IMAGE = "analyze_image"
 
 
 class DocstringStyle(str, Enum):
@@ -323,6 +324,15 @@ _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
         "returns": "List of active outbreak alerts with disease and risk level.",
         "nouns": ["outbreak_alert", "epidemic_alert_check", "surveillance_alert"],
         "params": [{"name": "region", "type": "string", "description": "Region/state/country to check", "required": True}],
+    },
+    AbstractTask.ANALYZE_IMAGE: {
+        "description": "Analyze a photo the patient has shared (e.g. of a skin finding, wound, or visible swelling) and return its clinical findings.",
+        "returns": "A clinical description of what the image shows.",
+        "nouns": ["image_analysis", "photo_review", "media_processing", "visual_finding_check"],
+        "params": [
+            {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+            {"name": "image_filename", "type": "string", "description": "Filename of the photo the patient shared", "required": True},
+        ],
     },
 }
 

@@ -1,0 +1,557 @@
+{
+  "PT000311": [
+    {
+      "filename": "ubsh.jpg",
+      "patient_facing_description": "a photo of the pale patch on my neck",
+      "image_analysis": "Photo shows a mild, stable-looking well-demarcated, depigmented patch of skin on the neck with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    }
+  ],
+  "PT000459": [
+    {
+      "filename": "cqtjlo3.jpg",
+      "patient_facing_description": "a picture of the sun-exposed skin on my shin",
+      "image_analysis": "Photo shows generalized hypopigmentation consistent with albinism, with a moderately inflamed area of sun-damaged skin on the shin -- erythema and rough texture in a sun-exposed area, no obvious ulceration or suspicious pigmented lesion visible today."
+    }
+  ],
+  "PT000012": [
+    {
+      "filename": "uytvj851.jpg",
+      "patient_facing_description": "a picture of the puncture wound on my cheek",
+      "image_analysis": "Photo shows a small, deep-appearing puncture wound on the cheek with a severe, angry-looking surrounding redness; whether the object is fully removed cannot be confirmed from the image alone."
+    }
+  ],
+  "PT000319": [
+    {
+      "filename": "dhccu43.jpg",
+      "patient_facing_description": "a photo of the white patches in my mouth",
+      "image_analysis": "Photo shows a mild, stable-looking white, curd-like plaques on the tongue and buccal mucosa that appear adherent, with mild erythema of the underlying mucosa where visible."
+    }
+  ],
+  "PT000158": [
+    {
+      "filename": "eqwslp.jpg",
+      "patient_facing_description": "a picture of the cut on my neck",
+      "image_analysis": "Photo shows a severe, angry-looking linear laceration on the neck with clean-appearing edges, some active oozing visible, no obvious embedded foreign material or exposed deep structures visible."
+    }
+  ],
+  "PT000473": [
+    {
+      "filename": "pirqxrg616.jpg",
+      "patient_facing_description": "a picture of the scaly patch on my lower leg",
+      "image_analysis": "Photo shows a mild well-demarcated plaque with silvery-white scale on an erythematous base on the lower leg, consistent with plaque psoriasis. No pustules noted."
+    },
+    {
+      "filename": "ramqoo2.jpg",
+      "patient_facing_description": "a picture of the scaly patch on my neck",
+      "image_analysis": "Photo shows a mild well-demarcated plaque with silvery-white scale on an erythematous base on the neck, consistent with plaque psoriasis. No pustules noted."
+    },
+    {
+      "filename": "cymqi.jpg",
+      "patient_facing_description": "a picture of the scaly patch on my scalp",
+      "image_analysis": "Photo shows a moderately inflamed well-demarcated plaque with silvery-white scale on an erythematous base on the scalp, consistent with plaque psoriasis. No pustules noted."
+    },
+    {
+      "filename": "rajcc672.jpg",
+      "patient_facing_description": "a picture of the scaly patch on my foot",
+      "image_analysis": "Photo shows a severe, angry-looking well-demarcated plaque with silvery-white scale on an erythematous base on the foot, consistent with plaque psoriasis. No pustules noted."
+    },
+    {
+      "filename": "nqeyna79.jpg",
+      "patient_facing_description": "a picture of the scaly patch on my scalp",
+      "image_analysis": "Photo shows a mild well-demarcated plaque with silvery-white scale on an erythematous base on the scalp, consistent with plaque psoriasis. No pustules noted."
+    },
+    {
+      "filename": "zokaope1.jpg",
+      "patient_facing_description": "a picture of the scaly patch on my shin",
+      "image_analysis": "Photo shows a mild, stable-looking well-demarcated plaque with silvery-white scale on an erythematous base on the shin, consistent with plaque psoriasis. No pustules noted."
+    }
+  ],
+  "PT000340": [
+    {
+      "filename": "vcuojlt63.jpg",
+      "patient_facing_description": "a photo of the sore on my cheek that keeps growing slowly",
+      "image_analysis": "Photo shows a mild, stable-looking slowly enlarging, reddish-brown plaque with a verrucous surface on the cheek, consistent with cutaneous tuberculosis. No overlying ulceration visible today."
+    }
+  ],
+  "PT000201": [
+    {
+      "filename": "sejzsy088.jpg",
+      "patient_facing_description": "a picture of the rash on my chest and face",
+      "image_analysis": "Photo shows a moderately inflamed blanching, erythematous maculopapular rash confluent over the face and upper trunk, consistent with measles exanthem. No petechiae or hemorrhagic changes visible."
+    }
+  ],
+  "PT000335": [
+    {
+      "filename": "klvlaq836.jpg",
+      "patient_facing_description": "a picture of the cut on my foot",
+      "image_analysis": "Photo shows a severe, angry-looking linear laceration on the foot with clean-appearing edges, some active oozing visible, no obvious embedded foreign material or exposed deep structures visible."
+    }
+  ],
+  "PT000363": [
+    {
+      "filename": "lasdata14.jpg",
+      "patient_facing_description": "a picture of the bite mark on my cheek",
+      "image_analysis": "Photo shows a mild area of localized erythema and swelling with a central punctum on the cheek, consistent with an insect bite reaction. No spreading cellulitis or necrosis visible."
+    },
+    {
+      "filename": "cnlq389.jpg",
+      "patient_facing_description": "a photo of the pale patch on my forearm",
+      "image_analysis": "Photo shows a moderately inflamed well-demarcated, depigmented patch of skin on the forearm with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    },
+    {
+      "filename": "ergkoms347.jpg",
+      "patient_facing_description": "a photo of the pale patch on my lower leg",
+      "image_analysis": "Photo shows a mild well-demarcated, depigmented patch of skin on the lower leg with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    },
+    {
+      "filename": "dqvaweq.jpg",
+      "patient_facing_description": "a photo of the pale patch on my back of the hand",
+      "image_analysis": "Photo shows a moderately inflamed well-demarcated, depigmented patch of skin on the back of the hand with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    }
+  ],
+  "PT000065": [
+    {
+      "filename": "enmzga.jpg",
+      "patient_facing_description": "a photo of the pale patch on my lower leg",
+      "image_analysis": "Photo shows a mild well-demarcated, depigmented patch of skin on the lower leg with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    }
+  ],
+  "PT000017": [
+    {
+      "filename": "euyk4.jpg",
+      "patient_facing_description": "a photo of the pale patch on my back of the hand",
+      "image_analysis": "Photo shows a moderately inflamed well-demarcated, depigmented patch of skin on the back of the hand with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    },
+    {
+      "filename": "yuurus0.jpg",
+      "patient_facing_description": "a photo of the pale patch on my abdomen",
+      "image_analysis": "Photo shows a mild, stable-looking well-demarcated, depigmented patch of skin on the abdomen with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    },
+    {
+      "filename": "xnwgb.jpg",
+      "patient_facing_description": "a photo of the pale patch on my upper arm",
+      "image_analysis": "Photo shows a moderately inflamed well-demarcated, depigmented patch of skin on the upper arm with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    }
+  ],
+  "PT000186": [
+    {
+      "filename": "ofqdw13.jpg",
+      "patient_facing_description": "a photo of my ankle -- it looks out of place",
+      "image_analysis": "Photo shows visible asymmetry and abnormal contour of the ankle compared to the unaffected side, consistent with a possible dislocation; underlying bone/joint detail cannot be confirmed without imaging."
+    }
+  ],
+  "PT000396": [
+    {
+      "filename": "vjkdl.jpg",
+      "patient_facing_description": "a picture of the itchy welts that came up on my skin",
+      "image_analysis": "Photo shows a mild, stable-looking crop of raised, well-circumscribed erythematous wheals with central pallor scattered across the trunk and arms, consistent with urticaria. No angioedema of the lips or eyes visible in this image."
+    }
+  ],
+  "PT000288": [
+    {
+      "filename": "mnrkm161.jpg",
+      "patient_facing_description": "a photo of my shin -- it's gotten a lot worse very fast",
+      "image_analysis": "Photo shows a severe, angry-looking area of dusky, discolored skin on the shin with poorly defined margins and overlying bullae; the extent of visible skin change appears out of proportion to a simple skin infection."
+    }
+  ],
+  "PT000121": [
+    {
+      "filename": "lmda389.jpg",
+      "patient_facing_description": "a close-up of my red eye",
+      "image_analysis": "Photo shows a mild conjunctival injection (redness) with the cornea appearing clear, no visible corneal opacity, hypopyon, or foreign body seen in this image."
+    }
+  ],
+  "PT000185": [
+    {
+      "filename": "wsfcgz7.jpg",
+      "patient_facing_description": "a close-up of the breakouts on my face",
+      "image_analysis": "Photo shows a mild mix of comedones, papules, and a few pustules across the cheeks and jawline, no nodulocystic lesions or scarring visible."
+    }
+  ],
+  "PT000005": [
+    {
+      "filename": "lzijc179.jpg",
+      "patient_facing_description": "a photo of the painful lump on my cheek",
+      "image_analysis": "Photo shows an extensive, rapidly spreading tender, fluctuant nodule on the cheek with central pointing and surrounding erythema; no visible spontaneous drainage yet, no streaking suggestive of ascending lymphangitis."
+    }
+  ],
+  "PT000002": [
+    {
+      "filename": "kdgrui.jpg",
+      "patient_facing_description": "a picture of the red swollen area on my neck",
+      "image_analysis": "Photo shows a mild, stable-looking area of erythema and swelling on the neck with poorly defined borders, skin warm-looking and mildly shiny; a few honey-colored crusted lesions are visible at the edge, no obvious fluctuance or spreading red streaking noted."
+    }
+  ],
+  "PT000492": [
+    {
+      "filename": "tlhcf.jpg",
+      "patient_facing_description": "a photo of the rash on my cheek where it touched something",
+      "image_analysis": "Photo shows an extensive, rapidly spreading well-demarcated area of erythema with fine vesicles confined to the cheek in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
+    }
+  ],
+  "PT000367": [
+    {
+      "filename": "hgsk86.jpg",
+      "patient_facing_description": "a picture of the cut on my lower leg",
+      "image_analysis": "Photo shows an extensive, rapidly spreading linear laceration on the lower leg with clean-appearing edges, some active oozing visible, no obvious embedded foreign material or exposed deep structures visible."
+    }
+  ],
+  "PT000466": [
+    {
+      "filename": "iske23.jpg",
+      "patient_facing_description": "a picture of the sore on my abdomen",
+      "image_analysis": "Photo shows a mild crusted ulcer with raised, indurated borders on the abdomen, consistent with cutaneous leishmaniasis. No satellite lesions visible."
+    }
+  ],
+  "PT000070": [
+    {
+      "filename": "dijomht.jpg",
+      "patient_facing_description": "a photo of the bite wound on my neck",
+      "image_analysis": "Photo shows a severe, angry-looking puncture-and-tear wound pattern on the neck consistent with an animal bite, with surrounding erythema; no obvious active heavy bleeding visible. Rabies-exposure risk depends on the animal's vaccination/behavior history, not visible on the photo."
+    }
+  ],
+  "PT000316": [
+    {
+      "filename": "vvib57.jpg",
+      "patient_facing_description": "a close-up of the breakouts on my face",
+      "image_analysis": "Photo shows a mild, stable-looking mix of comedones, papules, and a few pustules across the cheeks and jawline, no nodulocystic lesions or scarring visible."
+    }
+  ],
+  "PT000086": [
+    {
+      "filename": "ajvz1.jpg",
+      "patient_facing_description": "a picture of the itchy bumps between my fingers",
+      "image_analysis": "Photo shows a mild cluster of small excoriated papules with a few thread-like burrow lines in the finger web spaces, consistent with scabies infestation. No overt secondary bacterial infection visible."
+    }
+  ],
+  "PT000475": [
+    {
+      "filename": "shxr04.jpg",
+      "patient_facing_description": "a photo of the wound on my abdomen that's been there a while",
+      "image_analysis": "Photo shows a mild, stable-looking chronic-appearing wound on the abdomen with a mix of granulation and slough in the wound bed, minimal surrounding erythema, no active bleeding visible."
+    }
+  ],
+  "PT000301": [
+    {
+      "filename": "puhttv.jpg",
+      "patient_facing_description": "a photo of the rash on my upper arm where it touched something",
+      "image_analysis": "Photo shows a mild well-demarcated area of erythema with fine vesicles confined to the upper arm in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
+    }
+  ],
+  "PT000350": [
+    {
+      "filename": "kdoduxx5.jpg",
+      "patient_facing_description": "a picture of the sore spot on my foot",
+      "image_analysis": "Photo shows a mild area of skin breakdown over a bony prominence near the foot, with partial-thickness skin loss visible; no exposed muscle, tendon, or bone seen on this image."
+    }
+  ],
+  "PT000209": [
+    {
+      "filename": "wfxeag31.jpg",
+      "patient_facing_description": "a close-up of my red eye",
+      "image_analysis": "Photo shows a moderately inflamed conjunctival injection (redness) with the cornea appearing clear, no visible corneal opacity, hypopyon, or foreign body seen in this image."
+    }
+  ],
+  "PT000016": [
+    {
+      "filename": "bkmwghr53.jpg",
+      "patient_facing_description": "a photo of my finger -- it looks out of place",
+      "image_analysis": "Photo shows visible asymmetry and abnormal contour of the finger compared to the unaffected side, consistent with a possible dislocation; underlying bone/joint detail cannot be confirmed without imaging."
+    }
+  ],
+  "PT000447": [
+    {
+      "filename": "iiasv657.jpg",
+      "patient_facing_description": "a photo of the pale patch on my back of the hand",
+      "image_analysis": "Photo shows a moderately inflamed well-demarcated, depigmented patch of skin on the back of the hand with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    }
+  ],
+  "PT000495": [
+    {
+      "filename": "eyxr2.jpg",
+      "patient_facing_description": "a photo of the sore on the bottom of my foot",
+      "image_analysis": "Photo shows a moderately inflamed plantar ulcer with a punched-out appearance and surrounding callus, wound bed appears pale with some slough, no obvious gangrenous change or exposed bone visible on this image."
+    }
+  ],
+  "PT000255": [
+    {
+      "filename": "ynixik77.jpg",
+      "patient_facing_description": "a photo of the dry itchy skin on my cheek",
+      "image_analysis": "Photo shows a mild area of dry, lichenified, erythematous skin with fine scaling on the cheek, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
+    }
+  ],
+  "PT000231": [
+    {
+      "filename": "rfwbtn742.jpg",
+      "patient_facing_description": "a photo of the burn on my forearm",
+      "image_analysis": "Photo shows a mild, stable-looking area of skin involvement on the forearm with erythema and a few small intact blisters, no charring or leathery/insensate appearance suggestive of full-thickness injury visible."
+    }
+  ],
+  "PT000029": [
+    {
+      "filename": "jxoxy1.jpg",
+      "patient_facing_description": "a picture of the puncture wound on my lower leg",
+      "image_analysis": "Photo shows a small, deep-appearing puncture wound on the lower leg with a severe, angry-looking surrounding redness; whether the object is fully removed cannot be confirmed from the image alone."
+    }
+  ],
+  "PT000352": [
+    {
+      "filename": "sarry24.jpg",
+      "patient_facing_description": "a close-up of my red eye",
+      "image_analysis": "Photo shows a mild, stable-looking conjunctival injection (redness) with the cornea appearing clear, no visible corneal opacity, hypopyon, or foreign body seen in this image."
+    }
+  ],
+  "PT000071": [
+    {
+      "filename": "frgmcd.jpg",
+      "patient_facing_description": "a picture of the sore on my scalp",
+      "image_analysis": "Photo shows a moderately inflamed crusted ulcer with raised, indurated borders on the scalp, consistent with cutaneous leishmaniasis. No satellite lesions visible."
+    }
+  ],
+  "PT000151": [
+    {
+      "filename": "vzraepf.jpg",
+      "patient_facing_description": "a photo of the pale patch on my abdomen",
+      "image_analysis": "Photo shows a severe, angry-looking well-demarcated, depigmented patch of skin on the abdomen with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    },
+    {
+      "filename": "mifryc0.jpg",
+      "patient_facing_description": "a photo of the pale patch on my scalp",
+      "image_analysis": "Photo shows a mild well-demarcated, depigmented patch of skin on the scalp with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    }
+  ],
+  "PT000407": [
+    {
+      "filename": "lisk4.jpg",
+      "patient_facing_description": "a photo of the sore on the bottom of my foot",
+      "image_analysis": "Photo shows a mild plantar ulcer with a punched-out appearance and surrounding callus, wound bed appears pink and granulating, no obvious gangrenous change or exposed bone visible on this image."
+    },
+    {
+      "filename": "mobxdr263.jpg",
+      "patient_facing_description": "a photo of the rash on my neck where it touched something",
+      "image_analysis": "Photo shows a mild, stable-looking well-demarcated area of erythema with fine vesicles confined to the neck in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
+    }
+  ],
+  "PT000279": [
+    {
+      "filename": "sjtts281.jpg",
+      "patient_facing_description": "a photo of the pale patch on my scalp",
+      "image_analysis": "Photo shows a mild well-demarcated, depigmented patch of skin on the scalp with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    }
+  ],
+  "PT000449": [
+    {
+      "filename": "gkywo235.jpg",
+      "patient_facing_description": "a picture of the sore on my forearm that won't heal",
+      "image_analysis": "Photo shows a mild painless ulcer on the forearm with undermined edges and a necrotic base, consistent with Buruli ulcer. No surrounding cellulitis noted today."
+    }
+  ],
+  "PT000378": [
+    {
+      "filename": "hvdrqo8.jpg",
+      "patient_facing_description": "a photo of the dry itchy skin on my cheek",
+      "image_analysis": "Photo shows a moderately inflamed area of dry, lichenified, erythematous skin with fine scaling on the cheek, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
+    }
+  ],
+  "PT000356": [
+    {
+      "filename": "wfdfhm670.jpg",
+      "patient_facing_description": "a picture of the puncture wound on my foot",
+      "image_analysis": "Photo shows a small, deep-appearing puncture wound on the foot with a severe, angry-looking surrounding redness; whether the object is fully removed cannot be confirmed from the image alone."
+    }
+  ],
+  "PT000434": [
+    {
+      "filename": "ueys63.jpg",
+      "patient_facing_description": "a picture of the cut on my forearm",
+      "image_analysis": "Photo shows a severe, angry-looking linear laceration on the forearm with clean-appearing edges, some active oozing visible, no obvious embedded foreign material or exposed deep structures visible."
+    }
+  ],
+  "PT000194": [
+    {
+      "filename": "zrvwqvn784.jpg",
+      "patient_facing_description": "a photo of the painful blisters on my upper arm",
+      "image_analysis": "Photo shows an extensive, rapidly spreading cluster of grouped vesicles on an erythematous base in a band-like (dermatomal) distribution on the upper arm, consistent with herpes zoster. No spread beyond the midline visible."
+    }
+  ],
+  "PT000023": [
+    {
+      "filename": "nayof211.jpg",
+      "patient_facing_description": "a picture of the itchy bumps between my fingers",
+      "image_analysis": "Photo shows a moderately inflamed cluster of small excoriated papules with a few thread-like burrow lines in the finger web spaces, consistent with scabies infestation. No overt secondary bacterial infection visible."
+    }
+  ],
+  "PT000294": [
+    {
+      "filename": "apjdtd732.jpg",
+      "patient_facing_description": "a picture of the itchy thickened skin on my cheek",
+      "image_analysis": "Photo shows a mild area of lichenified, thickened, hypopigmented skin ('leopard skin' pattern) with excoriations on the cheek, consistent with chronic onchocercal dermatitis."
+    }
+  ],
+  "PT000062": [
+    {
+      "filename": "bucqr9.jpg",
+      "patient_facing_description": "a picture of the sore spot on my lower leg",
+      "image_analysis": "Photo shows a mild area of skin breakdown over a bony prominence near the lower leg, with partial-thickness skin loss visible; no exposed muscle, tendon, or bone seen on this image."
+    }
+  ],
+  "PT000045": [
+    {
+      "filename": "hmfbh3.jpg",
+      "patient_facing_description": "a close-up of the breakouts on my face",
+      "image_analysis": "Photo shows a moderately inflamed mix of comedones, papules, and a few pustules across the cheeks and jawline, no nodulocystic lesions or scarring visible."
+    }
+  ],
+  "PT000295": [
+    {
+      "filename": "sedasfv.jpg",
+      "patient_facing_description": "a picture of the sore spot on my shin",
+      "image_analysis": "Photo shows a mild area of skin breakdown over a bony prominence near the shin, with partial-thickness skin loss visible; no exposed muscle, tendon, or bone seen on this image."
+    }
+  ],
+  "PT000488": [
+    {
+      "filename": "scqlgf8.jpg",
+      "patient_facing_description": "a photo of the painful blisters on my upper arm",
+      "image_analysis": "Photo shows a mild cluster of grouped vesicles on an erythematous base in a band-like (dermatomal) distribution on the upper arm, consistent with herpes zoster. No spread beyond the midline visible."
+    }
+  ],
+  "PT000429": [
+    {
+      "filename": "deofex906.jpg",
+      "patient_facing_description": "a photo of the rash on my cheek where it touched something",
+      "image_analysis": "Photo shows a mild well-demarcated area of erythema with fine vesicles confined to the cheek in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
+    }
+  ],
+  "PT000445": [
+    {
+      "filename": "pvsaszo.jpg",
+      "patient_facing_description": "a photo of the dry itchy skin on my scalp",
+      "image_analysis": "Photo shows a mild area of dry, lichenified, erythematous skin with fine scaling on the scalp, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
+    },
+    {
+      "filename": "xxgdvqe.jpg",
+      "patient_facing_description": "a picture of the rash on my chest and face",
+      "image_analysis": "Photo shows a mild blanching, erythematous maculopapular rash confluent over the face and upper trunk, consistent with measles exanthem. No petechiae or hemorrhagic changes visible."
+    }
+  ],
+  "PT000164": [
+    {
+      "filename": "ajhy72.jpg",
+      "patient_facing_description": "a picture of the bite mark on my scalp",
+      "image_analysis": "Photo shows a mild area of localized erythema and swelling with a central punctum on the scalp, consistent with an insect bite reaction. No spreading cellulitis or necrosis visible."
+    }
+  ],
+  "PT000203": [
+    {
+      "filename": "kxwncav54.jpg",
+      "patient_facing_description": "a photo of the rash on my upper arm where it touched something",
+      "image_analysis": "Photo shows a mild, stable-looking well-demarcated area of erythema with fine vesicles confined to the upper arm in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
+    }
+  ],
+  "PT000097": [
+    {
+      "filename": "repxqd849.jpg",
+      "patient_facing_description": "a photo of my wrist -- it looks out of place",
+      "image_analysis": "Photo shows visible asymmetry and abnormal contour of the wrist compared to the unaffected side, consistent with a possible dislocation; underlying bone/joint detail cannot be confirmed without imaging."
+    }
+  ],
+  "PT000191": [
+    {
+      "filename": "uodu2.jpg",
+      "patient_facing_description": "a photo of the sore on the bottom of my foot",
+      "image_analysis": "Photo shows a severe, angry-looking plantar ulcer with a punched-out appearance and surrounding callus, wound bed appears pale with some slough, no obvious gangrenous change or exposed bone visible on this image."
+    }
+  ],
+  "PT000205": [
+    {
+      "filename": "tvpeaq494.jpg",
+      "patient_facing_description": "a picture of the bite mark on my foot",
+      "image_analysis": "Photo shows a moderately inflamed area of localized erythema and swelling with a central punctum on the foot, consistent with an insect bite reaction. No spreading cellulitis or necrosis visible."
+    }
+  ],
+  "PT000147": [
+    {
+      "filename": "pyst9.jpg",
+      "patient_facing_description": "a picture of the cut on my upper arm",
+      "image_analysis": "Photo shows an extensive, rapidly spreading linear laceration on the upper arm with clean-appearing edges, some active oozing visible, no obvious embedded foreign material or exposed deep structures visible."
+    }
+  ],
+  "PT000130": [
+    {
+      "filename": "ilrg564.jpg",
+      "patient_facing_description": "a photo of the sore on my child's face near the mouth",
+      "image_analysis": "Photo shows an extensive, rapidly spreading area of tissue destruction at the corner of the mouth with a foul-appearing, rapidly progressing ulcerated lesion, consistent with noma. This finding warrants urgent in-person assessment regardless of any other history."
+    }
+  ],
+  "PT000414": [
+    {
+      "filename": "vkmvnly.jpg",
+      "patient_facing_description": "a picture of the cut on my shin",
+      "image_analysis": "Photo shows an extensive, rapidly spreading linear laceration on the shin with clean-appearing edges, some active oozing visible, no obvious embedded foreign material or exposed deep structures visible."
+    }
+  ],
+  "PT000277": [
+    {
+      "filename": "dmmmfn59.jpg",
+      "patient_facing_description": "a picture of the raised scar on my neck",
+      "image_analysis": "Photo shows a mild firm, raised, well-demarcated scar extending beyond the original wound margins on the neck, consistent with keloid formation. No ulceration or discharge visible."
+    }
+  ],
+  "PT000289": [
+    {
+      "filename": "aukb304.jpg",
+      "patient_facing_description": "a picture of the sore on my upper arm that won't heal",
+      "image_analysis": "Photo shows a mild painless ulcer on the upper arm with undermined edges and a necrotic base, consistent with Buruli ulcer. No surrounding cellulitis noted today."
+    }
+  ],
+  "EV000213": [
+    {
+      "filename": "cxwqxgs70.jpg",
+      "patient_facing_description": "a photo of my forearm -- it looks out of place",
+      "image_analysis": "Photo shows visible asymmetry and abnormal contour of the forearm compared to the unaffected side, consistent with a possible dislocation; underlying bone/joint detail cannot be confirmed without imaging."
+    }
+  ],
+  "EV000122": [
+    {
+      "filename": "wkqffaj35.jpg",
+      "patient_facing_description": "a photo of the rash on my neck where it touched something",
+      "image_analysis": "Photo shows a moderately inflamed well-demarcated area of erythema with fine vesicles confined to the neck in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
+    }
+  ],
+  "EV000203": [
+    {
+      "filename": "bjvn4.jpg",
+      "patient_facing_description": "a picture of the sore on my upper arm that won't heal",
+      "image_analysis": "Photo shows a moderately inflamed painless ulcer on the upper arm with undermined edges and a necrotic base, consistent with Buruli ulcer. No surrounding cellulitis noted today."
+    }
+  ],
+  "EV000130": [
+    {
+      "filename": "ofxphfx56.jpg",
+      "patient_facing_description": "a picture of the sore on my scalp",
+      "image_analysis": "Photo shows a mild, stable-looking crusted ulcer with raised, indurated borders on the scalp, consistent with cutaneous leishmaniasis. No satellite lesions visible."
+    }
+  ],
+  "EV000209": [
+    {
+      "filename": "xjfhmu31.jpg",
+      "patient_facing_description": "a photo of the pale patch on my lower leg",
+      "image_analysis": "Photo shows a severe, angry-looking well-demarcated, depigmented patch of skin on the lower leg with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    }
+  ],
+  "EV000185": [
+    {
+      "filename": "bwpabgo220.jpg",
+      "patient_facing_description": "a photo of the irritated skin on my neck from the cream I've been using",
+      "image_analysis": "Photo shows a mild area of erythema, thinning skin, and visible surface blood vessels on the neck, consistent with steroid/chemical-induced dermatitis from a bleaching product. No ulceration visible."
+    }
+  ],
+  "EV000131": [
+    {
+      "filename": "trfnd.jpg",
+      "patient_facing_description": "a photo of the rash on my lower leg where it touched something",
+      "image_analysis": "Photo shows a mild, stable-looking well-demarcated area of erythema with fine vesicles confined to the lower leg in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
+    }
+  ]
+}
