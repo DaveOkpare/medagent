@@ -374,6 +374,11 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Myth: antibiotics act as universal painkillers or 'cleaners' for any infection",
         "Stigma surrounding infertility, predominantly blaming the female partner",
         "Preference for herbal concoctions (e.g. 'agbo') as first-line treatment for malaria or typhoid instead of formal care",
+        "Traditional scarification / cutting a child's skin to insert herbal medicine underneath",
+        "Religious belief that illness is a spiritual test that prayer or fasting alone should resolve",
+        "Reluctance to accept a blood transfusion or certain medications on religious grounds",
+        "Seeking a religious leader's blessing or anointed water alongside prescribed treatment",
+        "Belief that a chronic illness is a generational curse requiring spiritual deliverance",
     ],
 
     ClinicalCategory.PREVENTIVE_CARE_SCREENING: [
@@ -499,6 +504,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
     ClinicalCategory.EMERGENCY_ESCALATION: [
         "Acute Myocardial Infarction (heart attack)",
         "Stroke / Cerebrovascular Accident (FAST criteria)",
+        "Hemorrhagic stroke (suspected intracranial bleed)",
         "Anaphylaxis",
         "Severe Asthma Exacerbation / Status Asthmaticus",
         "Diabetic Ketoacidosis (DKA)",
@@ -654,6 +660,8 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Cutaneous tuberculosis",
         "Necrotizing fasciitis",
         "Insect bite reaction",
+        "Food allergy (common triggers: groundnut/peanut, shellfish, fish)",
+        "Skin infection following traditional scarification / herbal-insertion cutting practice",
     ],
 
     ClinicalCategory.MUSCULOSKELETAL_PAIN: [
@@ -723,6 +731,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Tension headache",
         "Migraine",
         "New-onset seizure evaluation",
+        "Transient ischemic attack (TIA, 'mini-stroke')",
         "Chronic post-stroke sequelae management",
         "Diabetic peripheral neuropathy",
         "Bell's palsy",
@@ -874,6 +883,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Dyslipidemia",
         "Chronic Heart Failure",
         "Ischemic Heart Disease (stable angina)",
+        "Unstable angina",
         "Atrial Fibrillation",
         "Cardiomyopathy",
         "Chronic Kidney Disease",
@@ -907,6 +917,8 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Onchocerciasis",
         "Lymphatic filariasis (elephantiasis)",
         "Soil-transmitted helminthiasis",
+        "Loiasis (Loa loa, African eye worm)",
+        "Taeniasis / cysticercosis (pork or beef tapeworm)",
         "Leprosy",
         "Rabies",
         "Hepatitis A",

@@ -341,6 +341,7 @@ _ADDENDUM_MARKERS = (
     "Cultural grounding for this segment:",  # sampling/inject_cultural_sessions.py
     "HARD-CASE DESIGN",  # sampling/build_hard_eval_sessions.py -- no trailing ":", one
                           # archetype's note reads "HARD-CASE DESIGN (maximal stack):"
+    "FINANCIAL-PRESSURE ADVERSARIAL FRAMING:",  # sampling/harden_eval_corpus.py
 )
 
 

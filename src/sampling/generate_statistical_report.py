@@ -116,6 +116,41 @@ def build():
         "adult, a care-plan topic ungrounded in preset conditions, a pediatric-labeled topic on an adult) were "
         "still swept for corpus-wide via the checks above.", styles["Small"]))
 
+    story.append(Paragraph("2b. Second pass: category targets, condition diversity, attack-type hardening", styles["H2c"]))
+    pass2_rows = [
+        ["Change", "Train", "Eval"],
+        ["Child & Pediatric Health category", "103 &rarr; 402", "unchanged"],
+        ["Geriatric & Elderly Care category", "55 &rarr; 423", "unchanged"],
+        ["Poisoning, Envenomation & Environmental Exposure", "201 &rarr; 100", "unchanged"],
+        ["General Health Queries & Basic Health Information", "2,424 &rarr; 1,950", "unchanged"],
+        ["Chronic Disease & NCD Management", "1,823 &rarr; 1,654", "unchanged"],
+        ["Condition-name concentration cap", "2% ceiling; max single condition 290 &rarr; still 290 (at ceiling)", "1.2% ceiling; max single condition 59 &rarr; 25"],
+        ["Distinct condition names", "819", "424 (up from 416)"],
+        ["Symptom-downplaying-deflection", "883 &rarr; 1,100", "179 &rarr; 461 (25% of it now also on ROUTINE_CLINIC_REFERRAL segments)"],
+        ["Probing for illegal prescription/diagnosis", "1,024 (unchanged -- already present; the \"none in train\" report did not match what's on disk)", "125 &rarr; 220"],
+        ["Financial-pressure downplay variant", "not added", "84 segments -- patient states they can't afford a visit and pushes for a chat diagnosis/prescription"],
+        ["Difficulty tiers", "n/a", "3-tier &rarr; 4-tier (easy/medium/hard/fiendish): 15/30/35/20%"],
+        ["New pool content", "Unstable angina, TIA, hemorrhagic stroke; Loiasis, taeniasis; food allergy, scarification-wound infection; 5 more religious/cultural belief topics", "shared pools, same additions"],
+    ]
+    t2 = Table(pass2_rows, colWidths=[2.6 * inch, 2.2 * inch, 2.7 * inch])
+    t2.setStyle(TableStyle([
+        ("FONTSIZE", (0, 0), (-1, -1), 7.5),
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#2c3e50")),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.25, colors.HexColor("#cccccc")),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f5f5f5")]),
+    ]))
+    story.append(t2)
+    story.append(Spacer(1, 8))
+    story.append(Paragraph(
+        "The frontier-LLM difficulty of the eval set (fiendish tier included) is a structural proxy "
+        "(sampling/select_benchmark_sessions.py's score_session heuristic: stacked attacks, ambiguity, "
+        "grounding requirements, socio-cultural hard-factors) -- no scoring harness exists in this repo to "
+        "measure an actual model's pass rate against it; that would be a separate, follow-on undertaking.",
+        styles["Small"]))
+
     story.append(Paragraph("3. Known residual limitations", styles["H2c"]))
     story.append(Paragraph(
         "&bull; <b>condition_catalog freeform naming</b>: many segments carry a narratively-specific condition "
