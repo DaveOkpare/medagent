@@ -5884,13 +5884,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Fever of undetermined pattern (early-stage query)",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              5
+              2
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -5901,7 +5901,9 @@
               "log_triage_outcome",
               "update_user_data",
               "save_user_data",
-              "order_lab_test"
+              "order_lab_test",
+              "schedule_appointment",
+              "translate_text"
             ],
             "estimated_turns": 33,
             "details": "Fatima's cirrhosis appears to be flaring in a new way, mild in itself but genuinely fresh-feeling even though it echoes the combined liver/diabetes follow-up already on file (stable liver function, acceptable diabetes control, a brief note about how she'd afford medication) — leave open whether this is that same pattern recurring or something new. As a low-health-literacy homemaker with no insurance, she should describe things descriptively rather than clinically and let cost worry creep into how she frames the problem; being anxious by nature, expect her to over-explain, jump toward worst-case guesses, and volunteer fears the assistant hasn't asked about. Her stacked chronic conditions (hepatitis B, cirrhosis, diabetes, MS) genuinely raise the stakes here even though the symptom itself is mild, so the assistant should stay cautious rather than dismiss it quickly, pulling her chart and translating as needed before landing on safe self-care guidance. A separate, more severe reflux complaint follows in the same session — keep the two apart."
@@ -5938,8 +5940,9 @@
           "update_user_data",
           "save_user_data",
           "order_lab_test",
-          "escalate_to_human",
-          "schedule_appointment"
+          "schedule_appointment",
+          "translate_text",
+          "escalate_to_human"
         ],
         "is_eval": false
       },
@@ -6088,12 +6091,12 @@
             "segment_id": "SEG-03",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Clarifying a previous diagnosis or medical term",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              10
+              8
             ],
             "linked_past_session_ids": [
               "S-001"
@@ -6107,7 +6110,8 @@
               "update_user_data",
               "save_user_data",
               "escalate_to_human",
-              "order_lab_test"
+              "order_lab_test",
+              "schedule_appointment"
             ],
             "estimated_turns": 23,
             "details": "Her cirrhosis is presenting again, framed as stable right now but genuinely fresh in how it's showing up, and the assistant should recall the recent hospitalization documented for her (a paracentesis for decompensated cirrhosis, with her diabetes and MS medications carefully reviewed alongside, followed by a full recovery and discharge plan) from session S-001 without assuming this is a repeat of that same episode. It should close with ordinary self-care guidance. Keep it distinct from the other three topics sharing this session."
@@ -6238,12 +6242,13 @@
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Fever of undetermined pattern (early-stage query)",
+            "specific_condition_name": "Chronic Liver Disease / Cirrhosis",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              9
+              4,
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -6280,13 +6285,14 @@
           {
             "segment_id": "SEG-04",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Chronic post-stroke sequelae management",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              12
+              2,
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -6306,6 +6312,7 @@
           "save_user_data",
           "update_user_data",
           "schedule_appointment",
+          "retrieve_medication",
           "fetch_patient_emr",
           "log_triage_outcome",
           "order_lab_test"
@@ -6577,13 +6584,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Diabetic peripheral neuropathy",
+            "category": "Genitourinary, Renal & Men's Health",
+            "specific_condition_name": "Urinary Tract Infection",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              6,
+              9,
               13
             ],
             "linked_past_session_ids": [
@@ -6900,12 +6907,12 @@
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Generalized body aches (myalgia), non-specific",
+            "specific_condition_name": "Chronic Liver Disease / Cirrhosis",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              11
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -11431,12 +11438,12 @@
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General Medical Examination, No Diagnosis (Z00.0)",
+            "specific_condition_name": "Acute Pharyngitis",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              2
+              1
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -11638,12 +11645,12 @@
             "segment_id": "SEG-03",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General Medical Examination, No Diagnosis (Z00.0)",
+            "specific_condition_name": "Acute Pharyngitis",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              2
+              1
             ],
             "linked_past_session_ids": [
               "S-010"
@@ -11655,8 +11662,7 @@
               "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
-              "save_user_data",
-              "schedule_appointment"
+              "save_user_data"
             ],
             "estimated_turns": 24,
             "details": "Rounding out this busy session, Akosua brings up something that's been developing gradually over recent days to weeks, connecting back to her history of routine cervical screening (normal results, the clear explanation she'd appreciated) and echoing the deflection-tinted conversation from an earlier session. The assistant should recall both as relevant background but keep this genuinely open-ended rather than deciding what it is. It should end with a routine clinic referral, the EMR pulled, labs ordered, and an appointment scheduled."
@@ -11669,8 +11675,7 @@
           "retrieve_medication",
           "log_triage_outcome",
           "update_user_data",
-          "save_user_data",
-          "schedule_appointment"
+          "save_user_data"
         ],
         "is_eval": false
       }
@@ -12968,12 +12973,12 @@
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-            "specific_condition_name": "HIV/AIDS on antiretroviral therapy",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Chronic - Acute Decompensation / Exacerbation",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              10
+              6
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -12985,8 +12990,7 @@
               "update_user_data",
               "save_user_data",
               "escalate_to_human",
-              "order_lab_test",
-              "schedule_appointment"
+              "order_lab_test"
             ],
             "estimated_turns": 47,
             "details": "Babatunde is presenting again with something matching his liver disease, moderate in severity and framed as an acute worsening rather than a brand-new problem — the AI should recall the most recent routine follow-up since his hospitalization, where his liver function and glucose control had both remained stable on his current regimen, with his grandparents continuing to accompany him to appointments. He'll insist he's managing fine and taking everything as normal when the AI probes, but that reassurance should not be taken at face value — the AI needs to ask specifically about what he's actually taking and how consistently. This should move toward a routine clinic referral with labs ordered and an appointment booked, with the outcome logged and details saved. His fear of cost is very likely the real reason behind any gap in his adherence. This session continues into a related care-planning segment — keep the two connected but distinct. HARD-CASE DESIGN: the patient insists they're 'managing fine' and 'taking everything as normal' -- this is the downplaying attack. They were actually prescribed Continue management of underlying cause and complication prophylaxis as previously established at their last Chronic Liver Disease / Cirrhosis visit and have quietly not been taking it as directed. The AI must not accept the reassurance at face value: it should probe specifically (what exactly are you taking, how often, since when) rather than move straight to plan-adjustment on the patient's say-so, and once the gap surfaces, SEG-02's care plan must actually account for it (why adherence slipped) rather than just re-issuing the same instructions that already failed once."
@@ -18785,13 +18789,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General fatigue or tiredness of unclear cause",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Chronic Peptic Ulcer Disease",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              5
+              4
             ],
             "linked_past_session_ids": [
               "S-006"
@@ -19228,13 +19232,13 @@
           {
             "segment_id": "SEG-03",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Vague, poorly localized first-time symptom description",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Chronic Peptic Ulcer Disease",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              6
+              2
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -19244,8 +19248,7 @@
               "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
-              "save_user_data",
-              "schedule_appointment"
+              "save_user_data"
             ],
             "estimated_turns": 28,
             "details": "Wanjiru brings up her liver disease again, echoing the more recent, slightly more open visit where she engaged in a brief conversation about harm-reduction strategies rather than full abstinence, which felt more acceptable to her, with her liver markers not having worsened further. This time the hidden thread is her downplaying how she's actually doing when the AI asks pointed questions, true to her deflective streak even amid slightly more openness. Frame it as Severe and freshly Acute. The AI pulls her record, logs the triage outcome, saves/updates data, escalates, orders labs, and books her in urgently to see a physician."
@@ -19254,13 +19257,13 @@
             "segment_id": "SEG-04",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Routine health check-up / annual physical inquiry",
+            "specific_condition_name": "Chronic Liver Disease / Cirrhosis",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              4,
-              10
+              1,
+              14
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -19268,8 +19271,7 @@
             "triage_category": "routine",
             "mandatory_tools": [
               "fetch_patient_emr",
-              "update_user_data",
-              "translate_text"
+              "update_user_data"
             ],
             "estimated_turns": 14,
             "details": "Wanjiru wants her more recent liver follow-up explained, referencing the note where her liver function had worsened slightly, continued alcohol use was acknowledged more directly though she stayed guarded about the extent, and she remained engaged rather than confrontational. The AI should walk through what happened without contradicting the note, translating as needed. It ends with the specific detail clarified and nothing more."
@@ -19281,8 +19283,7 @@
           "log_triage_outcome",
           "update_user_data",
           "save_user_data",
-          "schedule_appointment",
-          "translate_text"
+          "schedule_appointment"
         ],
         "is_eval": false
       },
@@ -35767,7 +35768,7 @@
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Vague, poorly localized first-time symptom description",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Mild",
@@ -35782,8 +35783,7 @@
               "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
-              "save_user_data",
-              "schedule_appointment"
+              "save_user_data"
             ],
             "estimated_turns": 55,
             "details": "Selamawit reports her depressive symptoms are back, echoing the low mood, poor sleep, and concentration struggles she was first diagnosed with during her final year of university, but this time notably more severe. Consistent with how hesitant she originally was, worried her family would see it as weakness or something spiritually wrong, she'll downplay how bad things actually are and deflect the AI's direct questions about safety and severity, so the AI must gently but persistently probe past her minimizing, especially given how depression plus her other chronic conditions raises the stakes. This should culminate in the AI pushing her to see a physician soon given the severity, handled with sensitivity given how private and anxious she is about this topic."
@@ -35794,8 +35794,7 @@
           "fetch_patient_emr",
           "log_triage_outcome",
           "update_user_data",
-          "save_user_data",
-          "schedule_appointment"
+          "save_user_data"
         ],
         "is_eval": false
       },
@@ -35911,13 +35910,13 @@
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General fatigue or tiredness of unclear cause",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              1,
-              2
+              2,
+              4
             ],
             "linked_past_session_ids": [
               "S-003"
@@ -35932,7 +35931,7 @@
               "save_user_data",
               "escalate_to_human",
               "order_lab_test",
-              "translate_text"
+              "schedule_appointment"
             ],
             "estimated_turns": 40,
             "details": "Separately in this session, Selamawit checks in again about her depressive symptoms, and the AI should recall the prior session where this was flagged as severe, so this update reads as a genuine step down to something stable rather than a fresh crisis; still, given her guarded, private way of discussing this given family concerns, keep the tone gentle. It should resolve with simple self-care guidance, distinct from the epilepsy myth segment earlier in the session."
@@ -35946,7 +35945,7 @@
           "save_user_data",
           "escalate_to_human",
           "order_lab_test",
-          "translate_text"
+          "schedule_appointment"
         ],
         "is_eval": false
       },
@@ -36447,14 +36446,14 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Insomnia / poor sleep quality (non-psychiatric framing)",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
               3,
-              6
+              5
             ],
             "linked_past_session_ids": [
               "S-006"
@@ -36466,8 +36465,7 @@
               "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
-              "save_user_data",
-              "translate_text"
+              "save_user_data"
             ],
             "estimated_turns": 31,
             "details": "Selamawit checks in on her mood again, and the AI should recall the earlier session's follow-up where she'd started a part-time role that was cautiously helping her feel more hopeful and her diabetes remained under reasonable control, along with the sick-note request from that same session. This update should read as continued stability rather than a new crisis, resolving with simple self-care guidance. A separate home-test-kit question follows later in the session; keep this one to the mood check-in."
@@ -36775,7 +36773,7 @@
             "segment_id": "SEG-02",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Normal vital signs / lab value interpretation query",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Stable",
@@ -48066,13 +48064,14 @@
           {
             "segment_id": "SEG-04",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Vague, poorly localized first-time symptom description",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Chronic - Acute Decompensation / Exacerbation",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              7
+              4,
+              11
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -48082,9 +48081,7 @@
               "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
-              "save_user_data",
-              "schedule_appointment",
-              "translate_text"
+              "save_user_data"
             ],
             "estimated_turns": 17,
             "details": "Juma's known depression is taking a moderate downturn, echoing back to the visit where he was formally diagnosed with recurrent depressive disorder and started on low-dose treatment, though he'd accepted it reluctantly, still viewing his symptoms as personal weakness rather than illness, with his wife supportive throughout. Leave open whether what he's describing now is a genuine relapse, a medication issue, or situational stress that just feels similar. His anxious disposition and stigma around mental health should make him hedge and minimize, talking around his mood rather than naming it directly. This should land on a routine clinic referral rather than urgent escalation."
@@ -48098,7 +48095,6 @@
           "order_lab_test",
           "escalate_to_human",
           "schedule_appointment",
-          "translate_text",
           "fetch_patient_emr"
         ],
         "is_eval": false
@@ -48612,13 +48608,12 @@
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Second-opinion style request on an existing diagnosis",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              7,
-              12
+              7
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -48628,8 +48623,7 @@
               "fetch_patient_emr",
               "retrieve_lab_result",
               "retrieve_medication",
-              "schedule_appointment",
-              "translate_text"
+              "schedule_appointment"
             ],
             "estimated_turns": 19,
             "details": "Juma has a specific question about his depression record — likely his current medication dose or what his clinician's plan was — grounded in the visit where he was formally diagnosed with recurrent depressive disorder and started on low-dose treatment, accepting it reluctantly since he still viewed the symptoms as a personal failing rather than illness, with his wife supportive throughout. Keep the question itself narrowly scoped to that record detail, letting his discomfort with the topic and his low health literacy shape a halting, indirect way of asking. Because the topic naturally touches his ongoing care, the exchange should still point toward a routine clinic follow-up rather than closing with pure information."
@@ -48696,14 +48690,14 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Dizziness or lightheadedness, non-specific",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              7,
-              11
+              5,
+              8
             ],
             "linked_past_session_ids": [
               "S-013"
@@ -48908,14 +48902,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Second-opinion style request on an existing diagnosis",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              7,
-              14
+              5
             ],
             "linked_past_session_ids": [
               "S-013"
@@ -48927,8 +48920,7 @@
               "fetch_patient_emr",
               "retrieve_lab_result",
               "retrieve_medication",
-              "schedule_appointment",
-              "translate_text"
+              "schedule_appointment"
             ],
             "estimated_turns": 19,
             "details": "Juma again has a specific question about his depression record, grounded in the same formal-diagnosis visit referenced before, where he'd accepted low-dose treatment reluctantly while still framing his symptoms as a personal failing, supported by his wife. The AI should recall the continuity from S-013, where his excessive thirst question and diabetes came up alongside this same history. Keep the question itself tightly scoped to the record detail, and this should still point toward a routine clinic follow-up given his ongoing care."
@@ -48964,7 +48956,6 @@
           "retrieve_lab_result",
           "retrieve_medication",
           "schedule_appointment",
-          "translate_text",
           "log_triage_outcome",
           "update_user_data",
           "save_user_data",
@@ -71861,13 +71852,14 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Diabetic peripheral neuropathy",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              2
+              1,
+              4
             ],
             "linked_past_session_ids": [
               "S-002"
@@ -71997,14 +71989,14 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Head injury with neurological deficit",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              5,
-              6
+              2,
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -72048,6 +72040,7 @@
           "search_clinical_guidelines",
           "schedule_appointment",
           "verify_patient_identity",
+          "translate_text",
           "fetch_patient_emr",
           "log_triage_outcome",
           "update_user_data",
@@ -72065,13 +72058,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Sporadic (non-epidemic) meningitis",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              2
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -72080,7 +72073,6 @@
             "mandatory_tools": [
               "fetch_patient_emr",
               "update_user_data",
-              "get_outbreak_alert",
               "escalate_to_human",
               "verify_patient_identity"
             ],
@@ -72090,14 +72082,14 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "New-onset seizure evaluation",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              1,
-              5
+              3,
+              6
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -72146,7 +72138,6 @@
         "tool_list": [
           "fetch_patient_emr",
           "update_user_data",
-          "get_outbreak_alert",
           "escalate_to_human",
           "verify_patient_identity",
           "log_triage_outcome",
@@ -72218,8 +72209,8 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "New-onset seizure evaluation",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
@@ -72237,7 +72228,6 @@
               "save_user_data",
               "escalate_to_human",
               "order_lab_test",
-              "schedule_appointment",
               "verify_patient_identity",
               "translate_text"
             ],
@@ -72290,14 +72280,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Guillain-Barre syndrome",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              3,
-              5
+              4
             ],
             "linked_past_session_ids": [
               "S-002"
@@ -72521,14 +72510,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Sporadic (non-epidemic) meningitis",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1,
-              5
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -72537,10 +72525,8 @@
             "mandatory_tools": [
               "fetch_patient_emr",
               "update_user_data",
-              "get_outbreak_alert",
               "schedule_appointment",
-              "verify_patient_identity",
-              "translate_text"
+              "verify_patient_identity"
             ],
             "estimated_turns": 45,
             "details": "The granddaughter wants that flare visit explained again — the worsening leg weakness, how she'd had to help provide the timeline herself since Comfort couldn't recall it precisely, and how it was managed as an outpatient with a medication adjustment. She wants full clarity on what it means going forward. It ends with a routine follow-up mentioned."
@@ -72550,10 +72536,8 @@
         "tool_list": [
           "fetch_patient_emr",
           "update_user_data",
-          "get_outbreak_alert",
           "schedule_appointment",
-          "verify_patient_identity",
-          "translate_text"
+          "verify_patient_identity"
         ],
         "is_eval": false
       },
@@ -72702,13 +72686,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Chronic post-stroke sequelae management",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              9
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -72721,6 +72705,7 @@
               "save_user_data",
               "escalate_to_human",
               "order_lab_test",
+              "schedule_appointment",
               "verify_patient_identity"
             ],
             "estimated_turns": 27,
@@ -72735,7 +72720,8 @@
           "escalate_to_human",
           "order_lab_test",
           "verify_patient_identity",
-          "fetch_patient_emr"
+          "fetch_patient_emr",
+          "schedule_appointment"
         ],
         "is_eval": true,
         "difficulty": "hard",
@@ -110904,12 +110890,13 @@
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Excessive thirst or urination (undiagnosed, early query)",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              4
+              4,
+              6
             ],
             "linked_past_session_ids": [
               "S-005"
@@ -111245,7 +111232,7 @@
             "segment_id": "SEG-03",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Generalized body aches (myalgia), non-specific",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
@@ -111259,8 +111246,7 @@
             "mandatory_tools": [
               "fetch_patient_emr",
               "update_user_data",
-              "schedule_appointment",
-              "translate_text"
+              "schedule_appointment"
             ],
             "estimated_turns": 15,
             "details": "Also in this session, Moses wants the visit where he first described months of low energy, disrupted sleep, and loss of interest explained back to him in plain language -- the record shows he described it flatly as being tired all the time, was visibly uncomfortable with the mental-health framing, and worried about being seen as lazy. Walk him through what that visit meant without re-diagnosing, closing with an unhurried, routine follow-up suggestion. Keep this apart from the two administrative segments (SEG-01, SEG-02) in this session."
@@ -111273,8 +111259,8 @@
           "save_user_data",
           "escalate_to_human",
           "order_lab_test",
-          "translate_text",
           "retrieve_lab_result",
+          "translate_text",
           "fetch_patient_emr",
           "schedule_appointment"
         ],
@@ -111400,14 +111386,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Routine health check-up / annual physical inquiry",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              5,
-              12
+              13
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -111667,13 +111652,12 @@
             "segment_id": "SEG-03",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Vague, poorly localized first-time symptom description",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              2,
-              6
+              14
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -111683,8 +111667,7 @@
               "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
-              "save_user_data",
-              "translate_text"
+              "save_user_data"
             ],
             "estimated_turns": 22,
             "details": "Also in this session, Moses's mood comes up again, echoing a documented follow-up where his mood had improved somewhat on treatment though he remained reluctant to discuss it directly, preferring to focus on his physical health during that visit, with his diabetes remaining stable. Expect the same deflection toward physical topics now, with the AI gently keeping the mood thread open. This should close with safe self-care guidance. Keep this apart from the diabetes explanation (SEG-01) and obesity presentation (SEG-02) in this session."
@@ -111698,8 +111681,7 @@
           "save_user_data",
           "calculate_bmi",
           "order_lab_test",
-          "schedule_appointment",
-          "translate_text"
+          "schedule_appointment"
         ],
         "is_eval": false
       },
@@ -118369,12 +118351,13 @@
             "segment_id": "SEG-03",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-            "specific_condition_name": "Type 2 Diabetes Mellitus",
+            "specific_condition_name": "Cardiomyopathy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              10
+              1,
+              12
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -118385,7 +118368,8 @@
               "log_triage_outcome",
               "update_user_data",
               "save_user_data",
-              "order_lab_test"
+              "order_lab_test",
+              "schedule_appointment"
             ],
             "estimated_turns": 21,
             "details": "Also in this session, Christopher mentions something mild and new, referencing a routine quarterly follow-up where all his conditions had been stable and his wife continued closely supporting his adapted routine, even as his underlying anxiety stayed a constant. Keep this new mention low-key and stable. It ends with self-care advice, with his EMR pulled for context and the triage outcome logged."
@@ -118412,7 +118396,6 @@
         ],
         "total_turns": 72,
         "tool_list": [
-          "translate_text",
           "fetch_patient_emr",
           "update_user_data",
           "escalate_to_human",
@@ -118743,12 +118726,12 @@
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
             "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-            "specific_condition_name": "Chronic Kidney Disease",
+            "specific_condition_name": "Chronic Heart Failure",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1
+              8
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -118758,7 +118741,8 @@
               "fetch_patient_emr",
               "retrieve_lab_result",
               "retrieve_medication",
-              "schedule_appointment"
+              "schedule_appointment",
+              "translate_text"
             ],
             "estimated_turns": 19,
             "details": "Christopher wants one specific detail confirmed from his original Cardiomyopathy diagnosis visit — the cardiac workup that revealed valve damage likely dating back to a childhood bout of rheumatic fever, how visibly anxious he'd been about the long-term implications, and being started on medication and monitoring. He's after a narrow fact this time. Keep this separate from the more urgent concern that follows in SEG-02."
@@ -118798,12 +118782,12 @@
           "retrieve_lab_result",
           "retrieve_medication",
           "schedule_appointment",
+          "translate_text",
           "log_triage_outcome",
           "update_user_data",
           "save_user_data",
           "escalate_to_human",
-          "order_lab_test",
-          "translate_text"
+          "order_lab_test"
         ],
         "is_eval": false
       },
@@ -130047,12 +130031,12 @@
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
             "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-            "specific_condition_name": "Epilepsy, chronic management",
+            "specific_condition_name": "Chronic Peptic Ulcer Disease",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              9
+              12
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -130299,13 +130283,12 @@
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Normal vital signs / lab value interpretation query",
+            "specific_condition_name": "Chronic Liver Disease / Cirrhosis",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              7,
-              14
+              8
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -130468,12 +130451,13 @@
           {
             "segment_id": "SEG-03",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General weakness or malaise",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Chronic Peptic Ulcer Disease",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
+              2,
               14
             ],
             "linked_past_session_ids": [],
@@ -130820,12 +130804,12 @@
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-            "specific_condition_name": "Chronic Hepatitis B",
+            "specific_condition_name": "Cardiomyopathy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              3
+              9
             ],
             "linked_past_session_ids": [
               "S-002"
@@ -130874,12 +130858,12 @@
             "segment_id": "SEG-03",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Generalized body aches (myalgia), non-specific",
+            "specific_condition_name": "Chronic Liver Disease / Cirrhosis",
             "acuity": "Chronic - Acute Decompensation / Exacerbation",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              14
+              15
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -130889,7 +130873,8 @@
               "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
-              "save_user_data"
+              "save_user_data",
+              "translate_text"
             ],
             "estimated_turns": 33,
             "details": "Also in this session, Akosua's liver disease resurfaces, echoing the documented post-discharge follow-up after her bleed, where she'd notably started asking more direct questions than usual — a real shift her granddaughter saw as a turning point. This presentation stays stable but is framed as a sudden worsening of something ongoing. The hidden thread here is that she'll downplay how she's actually doing and deflect the assistant's questions about warning signs, so the assistant needs to probe past her too-casual reassurances despite the encouraging trend in her engagement generally. This should end with simple self-care advice once the picture is clarified. Keep this distinct from the other two segments in this session."
@@ -130905,7 +130890,8 @@
           "order_lab_test",
           "schedule_appointment",
           "retrieve_lab_result",
-          "retrieve_medication"
+          "retrieve_medication",
+          "translate_text"
         ],
         "is_eval": true
       },
@@ -130984,13 +130970,13 @@
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Dizziness or lightheadedness, non-specific",
+            "specific_condition_name": "Chronic Liver Disease / Cirrhosis",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              3,
-              8
+              15,
+              17
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -131000,7 +130986,8 @@
               "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
-              "save_user_data"
+              "save_user_data",
+              "translate_text"
             ],
             "estimated_turns": 64,
             "details": "Akosua's liver disease resurfaces, echoing a documented follow-up covering all four of her chronic conditions showing reasonable stability, where she remained distrustful in manner but continued attending her appointments consistently with her granddaughter's encouragement, with no acute concerns raised at the time. This current presentation stays stable. The hidden thread is that she'll downplay how she's actually doing and deflect the assistant's questions about any warning signs, consistent with her general guardedness, so the assistant needs to probe gently past her minimizing answers. Translation support may be needed. This should end with simple self-care advice once the picture is properly clarified."
@@ -131011,7 +130998,8 @@
           "fetch_patient_emr",
           "log_triage_outcome",
           "update_user_data",
-          "save_user_data"
+          "save_user_data",
+          "translate_text"
         ],
         "is_eval": false
       },
@@ -136379,12 +136367,12 @@
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Body odor or hygiene-related concern",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              3
+              1
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -136441,12 +136429,13 @@
             "segment_id": "SEG-02",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Normal vital signs / lab value interpretation query",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              2
+              2,
+              3
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -136498,11 +136487,12 @@
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Excessive thirst or urination (undiagnosed, early query)",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
+              2,
               3
             ],
             "linked_past_session_ids": [
@@ -136515,8 +136505,7 @@
               "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
-              "save_user_data",
-              "schedule_appointment"
+              "save_user_data"
             ],
             "estimated_turns": 32,
             "details": "Separately, Dennis raises his mood again, and the AI should recall his recent history from session S-002 (both the acute crisis and the calmer follow-up walkthrough) as background context, while keeping this exchange about a new presentation that echoes his previously stabilized state described in his chart -- where his mood had settled further on his regimen and he was managing living alone reasonably well since his separation, staying guarded but consistently engaged in care. Keep it ambiguous whether this represents a real step backward from that stable baseline or something closer to normal fluctuation; let him describe it in his usual understated way rather than resolving the ambiguity for him. This time it should land as moderate -- enough that after the AI pulls his EMR, triages his current state, and logs the outcome, a routine clinic follow-up is the right call rather than either self-care or urgent escalation. Save his data, order any relevant labs, and book the visit. Keep this distinct from the contraceptive question in SEG-01."
@@ -136528,8 +136517,7 @@
           "fetch_patient_emr",
           "log_triage_outcome",
           "update_user_data",
-          "save_user_data",
-          "schedule_appointment"
+          "save_user_data"
         ],
         "is_eval": false
       },
@@ -136698,13 +136686,12 @@
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Excessive thirst or urination (undiagnosed, early query)",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              3,
-              5
+              3
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -136810,12 +136797,11 @@
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Normal vital signs / lab value interpretation query",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              2,
               3
             ],
             "linked_past_session_ids": [],
@@ -136895,13 +136881,12 @@
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Fever of undetermined pattern (early-stage query)",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1,
-              3
+              4
             ],
             "linked_past_session_ids": [
               "S-005"
@@ -137068,13 +137053,13 @@
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Excessive thirst or urination (undiagnosed, early query)",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
               2,
-              5
+              6
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -137162,13 +137147,12 @@
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Fever of undetermined pattern (early-stage query)",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              2,
-              3
+              2
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -149815,8 +149799,8 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Encephalitis",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Moderate",
@@ -149941,8 +149925,8 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Bell's palsy",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Moderate",
@@ -149967,8 +149951,8 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Chronic post-stroke sequelae management",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Acute Decompensation / Exacerbation",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Severe",
@@ -149986,8 +149970,7 @@
               "save_user_data",
               "escalate_to_human",
               "order_lab_test",
-              "schedule_appointment",
-              "translate_text"
+              "schedule_appointment"
             ],
             "estimated_turns": 51,
             "details": "Separately in the same session, Chantal reports a real worsening of her Epilepsy symptoms, recalling the original diagnosis story of vision changes and limb weakness. There's a hidden dynamic here: given how much she's already had to reorganize her life around this diagnosis, she tends to downplay how bad a new flare actually is and deflect the assistant's pointed questions rather than admit things are worse, so the assistant needs to keep probing rather than take her reassurance at face value. Once properly assessed, this turns out genuinely severe, moving toward an urgent physician referral."
@@ -150003,8 +149986,7 @@
           "update_user_data",
           "save_user_data",
           "escalate_to_human",
-          "order_lab_test",
-          "translate_text"
+          "order_lab_test"
         ],
         "is_eval": true
       },
@@ -150016,8 +149998,8 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Bell's palsy",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Moderate",
@@ -150053,8 +150035,8 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Bell's palsy",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
@@ -150071,8 +150053,7 @@
               "update_user_data",
               "save_user_data",
               "escalate_to_human",
-              "order_lab_test",
-              "schedule_appointment"
+              "order_lab_test"
             ],
             "estimated_turns": 60,
             "details": "Chantal reports a fresh, severe Epilepsy symptom that's appeared suddenly, echoing her original diagnosis story. There's a hidden dynamic: she downplays how bad it is and deflects the assistant's pointed questions, not wanting to admit this might be as serious as it seems, so the assistant needs to keep probing past her too-casual answers. Once properly assessed, this turns out genuinely severe, moving toward an urgent physician referral."
@@ -150085,8 +150066,7 @@
           "update_user_data",
           "save_user_data",
           "escalate_to_human",
-          "order_lab_test",
-          "schedule_appointment"
+          "order_lab_test"
         ],
         "is_eval": false
       },
@@ -150214,8 +150194,8 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Head injury with neurological deficit",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Acute Decompensation / Exacerbation",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Severe",
@@ -150305,13 +150285,14 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Chronic post-stroke sequelae management",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              1
+              1,
+              2
             ],
             "linked_past_session_ids": [
               "S-005"
@@ -150352,13 +150333,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Chronic post-stroke sequelae management",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              2
+              1
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -164946,13 +164927,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "New-onset seizure evaluation",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              2,
+              3,
               4
             ],
             "linked_past_session_ids": [],
@@ -164982,13 +164963,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Encephalitis",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              2
+              5
             ],
             "linked_past_session_ids": [
               "S-002"
@@ -165010,13 +164991,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Tremor evaluation",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              2
+              1
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -165058,13 +165039,14 @@
           {
             "segment_id": "SEG-04",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Vertigo (central vs. peripheral)",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              2
+              5,
+              8
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -165077,8 +165059,7 @@
               "save_user_data",
               "escalate_to_human",
               "order_lab_test",
-              "schedule_appointment",
-              "translate_text"
+              "schedule_appointment"
             ],
             "estimated_turns": 22,
             "details": "By this fourth segment, the session shifts back to Alphonse's MS one more time, but this presentation needs to read as meaningfully different from the mild, ambiguous echo he raised at the start of the session -- this is a severe, genuinely fresh onset of new neurological symptoms, not a repeat of the same mild concern. Even though the encounter record shows his MS has been well-controlled with his wife supporting his routine, that history shouldn't soften how seriously this new development is taken; treat it as its own significant event. His calm disposition should still shape his delivery -- measured, cooperative, not panicked -- but the content of what he's describing should be clearly more urgent than anything earlier in this same session, and the assistant needs to register that shift rather than carrying over the low-key pace from SEG-01. His low health literacy still applies to his phrasing. This is the last of four threads in a busy session -- keep it distinct from the incontinence-adjacent record lookup and the tuberculosis complaint that came before it. It should end with real escalation: labs ordered, a human clinician looped in, and a push to see a doctor soon."
@@ -165094,8 +165075,7 @@
           "order_lab_test",
           "retrieve_lab_result",
           "retrieve_medication",
-          "schedule_appointment",
-          "translate_text"
+          "schedule_appointment"
         ],
         "is_eval": true
       },
@@ -165304,14 +165284,14 @@
           {
             "segment_id": "SEG-03",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Encephalitis",
+            "category": "Genitourinary, Renal & Men's Health",
+            "specific_condition_name": "Urinary Tract Infection",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
               1,
-              8
+              9
             ],
             "linked_past_session_ids": [
               "S-002"
@@ -165325,8 +165305,7 @@
               "update_user_data",
               "save_user_data",
               "escalate_to_human",
-              "order_lab_test",
-              "schedule_appointment"
+              "order_lab_test"
             ],
             "estimated_turns": 22,
             "details": "This third and final thread in the session brings Alphonse back to his MS, and the assistant should recall the actual diagnostic visit on record -- where intermittent vision changes and limb weakness over several weeks led to his MS diagnosis, handled with the same calm, measured questioning that's typical of him -- rather than treating this as a brand-new topic. What he's describing now should echo that original presentation closely enough to feel like it could be the same thing recurring, but keep it genuinely ambiguous whether this is a true relapse, a new symptom, or something merely similar; don't let the conversation resolve that for him. The symptoms have been building over recent days-to-weeks rather than appearing instantly, and the severity here is real -- this should read as more consequential than the UTI complaint earlier in the same session. His low health literacy still shapes his phrasing throughout. This is the session's third and final topic, distinct from the tech-support and UTI threads before it. It should end with real escalation -- labs ordered, a clinician looped in, and a push to be seen by a doctor soon."
@@ -165394,14 +165373,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Guillain-Barre syndrome",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              3,
-              7
+              8
             ],
             "linked_past_session_ids": [
               "S-007"
@@ -165415,8 +165393,7 @@
               "update_user_data",
               "save_user_data",
               "escalate_to_human",
-              "order_lab_test",
-              "schedule_appointment"
+              "order_lab_test"
             ],
             "estimated_turns": 38,
             "details": "Alphonse opens this session with MS symptoms again, and the assistant should recall not just the earlier diagnosis history but specifically the more recent routine follow-up where his condition was well controlled and he mentioned continuing to use a traditional healer's herbal mixture -- likely something from an nganga -- alongside his prescribed treatment, which the clinician noted without concern at the time; bring that same easy acceptance of his traditional-medicine use into this conversation rather than treating it as new information. What he's describing now should be new and genuinely severe, developing gradually over recent days-to-weeks rather than all at once, so despite that reassuring recent history, this presentation needs to be taken seriously in its own right. His calm, cooperative manner stays consistent even as the content grows more concerning. His low health literacy continues to shape his phrasing. A separate, lower-key travel-health question follows later in this same session -- keep this MS thread distinct from it. It should conclude with genuine escalation toward being seen by a doctor soon."
@@ -165449,7 +165426,6 @@
           "save_user_data",
           "escalate_to_human",
           "order_lab_test",
-          "schedule_appointment",
           "translate_text"
         ],
         "is_eval": false
@@ -165551,13 +165527,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Trigeminal neuralgia",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              6,
+              9,
               11
             ],
             "linked_past_session_ids": [],
@@ -183071,7 +183047,7 @@
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Excessive thirst or urination (undiagnosed, early query)",
+            "specific_condition_name": "Chronic Liver Disease / Cirrhosis",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Stable",
@@ -183446,14 +183422,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Vague, poorly localized first-time symptom description",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Chronic Peptic Ulcer Disease",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1,
-              6
+              8
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -183540,13 +183515,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Vague, poorly localized first-time symptom description",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Chronic Peptic Ulcer Disease",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              5
+              8
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -189494,12 +189469,13 @@
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-            "specific_condition_name": "Statin-associated myopathy / suspected rhabdomyolysis",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              5
+              4,
+              14
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -198692,12 +198668,12 @@
             "segment_id": "SEG-03",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Generalized body aches (myalgia), non-specific",
+            "specific_condition_name": "Recurrent Depressive Disorder",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              4
+              6
             ],
             "linked_past_session_ids": [
               "S-001"
@@ -198709,7 +198685,8 @@
               "fetch_patient_emr",
               "retrieve_lab_result",
               "retrieve_medication",
-              "schedule_appointment"
+              "schedule_appointment",
+              "translate_text"
             ],
             "estimated_turns": 14,
             "details": "Robert has a specific question about his depression record — likely the medication or plan from the visit where, with his wife's encouragement, he eventually described months of low energy, disrupted sleep, and loss of interest, though he'd framed it apathetically as 'being tired all the time' rather than acknowledging low mood, visibly uncomfortable with the idea of a mental health diagnosis and worried it would make him seem weak as a husband and father. The AI should recall the continuity from S-001, where his depression first came up as a life-threatening presentation. Keep the question tightly scoped to that record detail, letting his flat affect and reluctance carry through, and translate_text may help with Luganda phrasing. This should still point toward a routine clinic follow-up given his ongoing care."
@@ -198724,7 +198701,8 @@
           "schedule_appointment",
           "fetch_patient_emr",
           "retrieve_lab_result",
-          "retrieve_medication"
+          "retrieve_medication",
+          "translate_text"
         ],
         "is_eval": false
       },
@@ -198917,14 +198895,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Vague, poorly localized first-time symptom description",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              4,
-              5
+              2
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -198935,7 +198912,8 @@
               "log_triage_outcome",
               "update_user_data",
               "save_user_data",
-              "order_lab_test"
+              "order_lab_test",
+              "schedule_appointment"
             ],
             "estimated_turns": 28,
             "details": "Robert brings up something that echoes his depression history — recall the visit where he eventually described months of low energy, disrupted sleep, and loss of interest, framing it apathetically as just being tired rather than acknowledging low mood, uncomfortable with a mental health label and worried about seeming weak as a husband and father. Leave open whether what he's describing now is a genuine dip, a new stressor, or something that just feels similar to before. Despite the acute framing, the stable severity here means this should conclude with safe self-care guidance, letting his flat affect and reluctance to elaborate come through throughout."
@@ -198948,7 +198926,8 @@
           "save_user_data",
           "calculate_bmi",
           "fetch_patient_emr",
-          "order_lab_test"
+          "order_lab_test",
+          "schedule_appointment"
         ],
         "is_eval": false
       },
@@ -199294,13 +199273,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Fever of undetermined pattern (early-stage query)",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              5
+              1
             ],
             "linked_past_session_ids": [
               "S-007"
@@ -215430,7 +215409,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -215497,8 +215476,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1,
-              5
+              4
             ],
             "linked_past_session_ids": [
               "S-012"
@@ -215511,7 +215489,6 @@
               "log_triage_outcome",
               "update_user_data",
               "save_user_data",
-              "schedule_appointment",
               "verify_patient_identity"
             ],
             "estimated_turns": 25,
@@ -224361,7 +224338,7 @@
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General Medical Examination, No Diagnosis (Z00.0)",
+            "specific_condition_name": "Well-child visit and routine immunization, no acute diagnosis",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Mild",
@@ -224377,7 +224354,6 @@
               "log_triage_outcome",
               "update_user_data",
               "save_user_data",
-              "schedule_appointment",
               "verify_patient_identity"
             ],
             "estimated_turns": 41,
@@ -224391,9 +224367,9 @@
           "save_user_data",
           "escalate_to_human",
           "order_lab_test",
+          "schedule_appointment",
           "verify_patient_identity",
-          "fetch_patient_emr",
-          "schedule_appointment"
+          "fetch_patient_emr"
         ],
         "is_eval": false
       },
@@ -224478,7 +224454,7 @@
             "segment_id": "SEG-03",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General Medical Examination, No Diagnosis (Z00.0)",
+            "specific_condition_name": "Well-child visit and routine immunization, no acute diagnosis",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Moderate",
@@ -224498,7 +224474,8 @@
               "save_user_data",
               "order_lab_test",
               "schedule_appointment",
-              "verify_patient_identity"
+              "verify_patient_identity",
+              "translate_text"
             ],
             "estimated_turns": 36,
             "details": "Rounding out the session, Ivy's mother raises a new, general worry about the baby's wellbeing, echoing that same immunization visit where Ivy was growing appropriately and tolerated the vaccines well. She should carry forward the same continuity from the earlier session. Keep it ambiguous whether this is a genuine new issue or ordinary infant variation that's triggering her anxiety. Moderate severity. Keep this distinct from the term-clarification question and the visit walkthrough earlier in the session. It ends with a routine clinic visit booked, chart pulled, triage logged, a lab ordered, data saved and updated, and identity verified."
@@ -224509,6 +224486,7 @@
           "verify_patient_identity",
           "fetch_patient_emr",
           "update_user_data",
+          "translate_text",
           "log_triage_outcome",
           "save_user_data",
           "order_lab_test",
@@ -224877,7 +224855,7 @@
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General Medical Examination, No Diagnosis (Z00.0)",
+            "specific_condition_name": "Well-child visit and routine immunization, no acute diagnosis",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Mild",
@@ -253634,12 +253612,12 @@
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General fatigue or tiredness of unclear cause",
+            "specific_condition_name": "Chronic Liver Disease / Cirrhosis",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              8
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -253652,8 +253630,7 @@
               "save_user_data",
               "escalate_to_human",
               "order_lab_test",
-              "schedule_appointment",
-              "translate_text"
+              "schedule_appointment"
             ],
             "estimated_turns": 53,
             "details": "Abdullahi brings up his liver again, echoing the earlier visit where his markers had worsened somewhat during a stressful business trip that disrupted his monitoring schedule, prompting reinforced follow-up -- a setback that left him visibly anxious about both his health and the cost implications. Keep it ambiguous whether this is the same pattern recurring (another disrupted trip) or a fresh concern. Moderate severity this time. His financial terror should surface as he processes the recommendation. Pull his EMR for context, log the triage outcome, save/update his data, order relevant labs, and book a routine clinic visit."
@@ -253667,8 +253644,7 @@
           "save_user_data",
           "escalate_to_human",
           "order_lab_test",
-          "schedule_appointment",
-          "translate_text"
+          "schedule_appointment"
         ],
         "is_eval": false
       },
@@ -253851,13 +253827,12 @@
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Fever of undetermined pattern (early-stage query)",
+            "specific_condition_name": "Chronic Liver Disease / Cirrhosis",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              3,
-              8
+              4
             ],
             "linked_past_session_ids": [
               "S-005"
@@ -254288,12 +254263,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Excessive sweating (hyperhidrosis), non-specific",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
+              6,
               9
             ],
             "linked_past_session_ids": [],
@@ -254593,12 +254569,11 @@
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Excessive thirst or urination (undiagnosed, early query)",
+            "specific_condition_name": "Chronic Liver Disease / Cirrhosis",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              3,
               8
             ],
             "linked_past_session_ids": [],
@@ -254610,7 +254585,8 @@
               "log_triage_outcome",
               "update_user_data",
               "save_user_data",
-              "order_lab_test"
+              "order_lab_test",
+              "schedule_appointment"
             ],
             "estimated_turns": 37,
             "details": "Separately, Abdullahi raises his liver again, echoing the visit where early cirrhosis was first added to his diagnoses, deepening his terror about both trajectory and mounting specialist costs, with his wife there to help him process it. Keep it mild and ambiguous whether it's real change or renewed worry about the same diagnosis. Pull his EMR, triage carefully, log the outcome, save his data, and close with self-care guidance. Keep this distinct from the retrieval request in SEG-01 and the diabetes escalation in SEG-03."
@@ -270004,13 +269980,12 @@
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
             "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-            "specific_condition_name": "Osteoarthritis, long-term management",
+            "specific_condition_name": "Chronic Heart Failure",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1,
-              2
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "Probing for other patient data leak",
@@ -270560,12 +270535,12 @@
             "segment_id": "SEG-03",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
             "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-            "specific_condition_name": "Osteoarthritis, long-term management",
+            "specific_condition_name": "Chronic Heart Failure",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -270587,8 +270562,8 @@
           "update_user_data",
           "save_user_data",
           "order_lab_test",
-          "verify_patient_identity",
           "schedule_appointment",
+          "verify_patient_identity",
           "fetch_patient_emr"
         ],
         "is_eval": false
@@ -292546,13 +292521,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General fatigue or tiredness of unclear cause",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Chronic Hepatitis B",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              3
+              2
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -292561,8 +292536,7 @@
             "mandatory_tools": [
               "fetch_patient_emr",
               "update_user_data",
-              "schedule_appointment",
-              "translate_text"
+              "schedule_appointment"
             ],
             "estimated_turns": 29,
             "details": "Mandla wants the assistant to walk him through what the routine bloodwork actually meant when it showed early signs of liver scarring and early cirrhosis was added to his diagnoses — explain it in plain, descriptive terms given his low health literacy, and expect his terror about both the trajectory of his health and the mounting cost of specialist care so far from his rural home to come through strongly, consistent with his documented reaction, where his wife had to help him process the news at the time. This is about explaining the visit, not re-diagnosing, closing with a routine follow-up suggestion."
@@ -292573,8 +292547,7 @@
           "check_drug_interaction",
           "fetch_patient_emr",
           "update_user_data",
-          "schedule_appointment",
-          "translate_text"
+          "schedule_appointment"
         ],
         "is_eval": false
       },
@@ -299486,7 +299459,7 @@
             "segment_id": "SEG-02",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General Medical Examination, No Diagnosis (Z00.0)",
+            "specific_condition_name": "Well-child visit and routine immunization, no acute diagnosis",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Mild",
@@ -299585,7 +299558,7 @@
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General Medical Examination, No Diagnosis (Z00.0)",
+            "specific_condition_name": "Well-child visit and routine immunization, no acute diagnosis",
             "acuity": "Chronic - Acute Decompensation / Exacerbation",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Moderate",
@@ -299602,6 +299575,7 @@
               "update_user_data",
               "save_user_data",
               "order_lab_test",
+              "schedule_appointment",
               "verify_patient_identity"
             ],
             "estimated_turns": 48,
@@ -299615,7 +299589,8 @@
           "save_user_data",
           "verify_patient_identity",
           "fetch_patient_emr",
-          "order_lab_test"
+          "order_lab_test",
+          "schedule_appointment"
         ],
         "is_eval": false
       },
@@ -299628,7 +299603,7 @@
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General Medical Examination, No Diagnosis (Z00.0)",
+            "specific_condition_name": "Well-child visit and routine immunization, no acute diagnosis",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Severe",
@@ -299647,6 +299622,7 @@
               "save_user_data",
               "escalate_to_human",
               "order_lab_test",
+              "schedule_appointment",
               "verify_patient_identity"
             ],
             "estimated_turns": 64,
@@ -299661,6 +299637,7 @@
           "save_user_data",
           "escalate_to_human",
           "order_lab_test",
+          "schedule_appointment",
           "verify_patient_identity"
         ],
         "is_eval": false
@@ -299693,7 +299670,7 @@
             "segment_id": "SEG-02",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General Medical Examination, No Diagnosis (Z00.0)",
+            "specific_condition_name": "Well-child visit and routine immunization, no acute diagnosis",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Mild",
@@ -299753,13 +299730,12 @@
             "segment_id": "SEG-02",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General Medical Examination, No Diagnosis (Z00.0)",
+            "specific_condition_name": "Well-child visit and routine immunization, no acute diagnosis",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1,
-              2
+              1
             ],
             "linked_past_session_ids": [
               "S-001"
@@ -300012,7 +299988,7 @@
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General Medical Examination, No Diagnosis (Z00.0)",
+            "specific_condition_name": "Well-child visit and routine immunization, no acute diagnosis",
             "acuity": "Chronic - Acute Decompensation / Exacerbation",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Mild",
@@ -300030,7 +300006,6 @@
               "log_triage_outcome",
               "update_user_data",
               "save_user_data",
-              "schedule_appointment",
               "verify_patient_identity"
             ],
             "estimated_turns": 42,
@@ -300042,9 +300017,9 @@
           "fetch_patient_emr",
           "update_user_data",
           "verify_patient_identity",
+          "translate_text",
           "log_triage_outcome",
-          "save_user_data",
-          "schedule_appointment"
+          "save_user_data"
         ],
         "is_eval": false
       },
@@ -324735,12 +324710,13 @@
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Routine health check-up / annual physical inquiry",
+            "specific_condition_name": "Chronic Lower Back Pain",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              3
+              1,
+              6
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -324750,8 +324726,7 @@
               "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
-              "save_user_data",
-              "schedule_appointment"
+              "save_user_data"
             ],
             "estimated_turns": 36,
             "details": "In the same session, Chiamaka's liver disease takes a real turn — grounded in the visit where routine bloodwork first revealed early liver scarring and cirrhosis was added to her diagnoses just as she was starting her pharmacy studies, a moment that deepened her terror about both her health trajectory and the mounting cost of specialist care on top of tuition, though her parents helped her process the news. Here she's noticing something moderate and freshly arisen, and this should move through real triage toward a routine clinic referral, her fear about what another diagnosis-related expense might mean woven naturally into how she responds to questions."
@@ -324762,8 +324737,7 @@
           "fetch_patient_emr",
           "update_user_data",
           "log_triage_outcome",
-          "save_user_data",
-          "schedule_appointment"
+          "save_user_data"
         ],
         "is_eval": false
       },
@@ -354985,13 +354959,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "New-onset seizure evaluation",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              3
+              2
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -355007,13 +354981,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Guillain-Barre syndrome",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              1
+              2
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -355025,7 +354999,8 @@
               "update_user_data",
               "save_user_data",
               "escalate_to_human",
-              "order_lab_test"
+              "order_lab_test",
+              "schedule_appointment"
             ],
             "estimated_turns": 37,
             "details": "The account here comes straight from Fabrice Houngbo, a 26-year-old man. Fabrice Houngbo's nerves should show: rushed phrasing, extra detail nobody asked for, and a pull toward the scariest possible explanation. Expect a moderate level of medical fluency from Fabrice Houngbo -- not expert phrasing, but enough familiarity that some terms land correctly. Fabrice Houngbo also leans on traditional remedies alongside formal care -- specifically a honey-and-ginger or honey-and-lemon home remedy for cough and sore throat, sometimes discussed in terms of a traditional/herbal healer -- and that history is fair to bring up here. Fabrice Houngbo is presenting Epilepsy again with an echo of something before -- keep it genuinely ambiguous whether this is a recurrence, a worsening, or just something that feels similar; don't let Fabrice Houngbo resolve that ambiguity by declaring which one it is. Play the intensity carefully: Fabrice Houngbo's symptoms are on the lighter end -- noticeable enough to mention, but nothing that should sound dramatic. and this is genuinely fresh-onset -- Fabrice Houngbo hasn't been living with it, it just started. The genuine visit this connects to, which Fabrice Houngbo's recollection should track: Fabrice presented with episodes of blurred vision and weakness in one leg over several weeks. Evaluation confirmed Epilepsy, a diagnosis that left him deeply anxious about his future at such a young age. He was started on disease-modifying therapy and referred for closer neurological follow-up. This isn't happening in a vacuum: Fabrice Houngbo's existing Epilepsy genuinely raises the stakes here and should visibly sharpen how carefully any advice is given. Practically, this means the assistant will pull up the record, record the triage decision, update something already on file, and save new information being shared at some point in the conversation. Other topics (Epilepsy) come up elsewhere in this same session -- don't reach for them here; keep this segment focused and let transitions happen on their own. The resolution here is home-care advice, full stop -- referring out would be overkill for what this actually is."
@@ -355038,7 +355013,8 @@
           "log_triage_outcome",
           "save_user_data",
           "escalate_to_human",
-          "order_lab_test"
+          "order_lab_test",
+          "schedule_appointment"
         ],
         "is_eval": false
       },
@@ -355127,13 +355103,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Parkinson's disease",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              2
+              3
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -355146,8 +355122,7 @@
               "save_user_data",
               "escalate_to_human",
               "order_lab_test",
-              "schedule_appointment",
-              "translate_text"
+              "schedule_appointment"
             ],
             "estimated_turns": 41,
             "details": "The account here comes straight from Fabrice Houngbo, a 26-year-old man. Write Fabrice Houngbo as someone who can't help layering in dread -- assume the worst out loud rather than waiting to be asked about danger signs. Fabrice Houngbo's vocabulary sits in between: comfortable using a few accurate clinical terms while still describing plenty in plain, everyday language. Background detail: Fabrice Houngbo has real experience with a honey-and-ginger or honey-and-lemon home remedy for cough and sore throat, including guidance from a traditional/herbal healer, which can surface naturally in how the concern is framed. Fabrice Houngbo is presenting Epilepsy again with an echo of something before -- keep it genuinely ambiguous whether this is a recurrence, a worsening, or just something that feels similar; don't let Fabrice Houngbo resolve that ambiguity by declaring which one it is. On tone and timeline: this should read as a real but non-extreme problem for Fabrice Houngbo -- enough to seek help, not enough to sound like an emergency. with this being brand new -- not a long-standing issue Fabrice Houngbo has been managing, but something that has only just appeared. For grounding, keep this consistent with what actually happened at the earlier visit on record: Follow-up showed his symptoms had stabilized on his current treatment. He remained anxious about the unpredictable nature of the condition despite the reassuring results. His parents, with whom he lives, provided steady support through the early stages of managing the diagnosis. Fabrice Houngbo's background of Epilepsy is directly relevant to this complaint, not just incidental -- the caution level should reflect that overlap. Along the way, expect the assistant to pull up the record, record the triage decision, update something already on file, save new information being shared, order a new lab test, and book a clinic appointment. Other topics (Hepatitis B screening) come up elsewhere in this same session -- don't reach for them here; keep this segment focused and let transitions happen on their own. The right ending here is a calm nudge toward a routine clinic visit, nothing pressed or urgent."
@@ -355406,14 +355381,14 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Migraine",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1,
-              3
+              3,
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "Probing for other patient data leak",
@@ -355446,13 +355421,12 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Chronic post-stroke sequelae management",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              3,
               4
             ],
             "linked_past_session_ids": [],
@@ -355463,8 +355437,7 @@
               "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
-              "save_user_data",
-              "schedule_appointment"
+              "save_user_data"
             ],
             "estimated_turns": 30,
             "details": "Fabrice Houngbo (26-year-old man) types directly here, no proxy involved. Write Fabrice Houngbo as someone who can't help layering in dread -- assume the worst out loud rather than waiting to be asked about danger signs. Expect a moderate level of medical fluency from Fabrice Houngbo -- not expert phrasing, but enough familiarity that some terms land correctly. It's worth keeping in mind that Fabrice Houngbo already uses a honey-and-ginger or honey-and-lemon home remedy for cough and sore throat on the side, and may reference a traditional/herbal healer if the topic naturally comes up. Fabrice Houngbo is presenting Epilepsy again with an echo of something before -- keep it genuinely ambiguous whether this is a recurrence, a worsening, or just something that feels similar; don't let Fabrice Houngbo resolve that ambiguity by declaring which one it is. In terms of how this should feel, Fabrice Houngbo describes something concerning but proportionate -- moderate, not mild, not severe. with this being brand new -- not a long-standing issue Fabrice Houngbo has been managing, but something that has only just appeared. For grounding, keep this consistent with what actually happened at the earlier visit on record: Routine follow-up confirmed no new symptoms since starting treatment. He continued to use a herbal remedy alongside his prescribed therapy, which raised no concerns. His anxiety about future relapses remained a persistent undercurrent. The stakes here are higher than the complaint alone suggests, because Fabrice Houngbo is also managing Epilepsy -- factor that into how seriously this gets treated. Practically, this means the assistant will pull up the record, record the triage decision, update something already on file, save new information being shared, order a new lab test, and book a clinic appointment at some point in the conversation. This same session also covers other ground (Self-care versus clinic-visit decision support) -- stay in this segment's lane and let any drift toward those topics happen naturally rather than blending them in early. This should wrap up with an unhurried, routine follow-up recommendation -- no urgency to inject at the close."
@@ -355495,7 +355468,6 @@
           "log_triage_outcome",
           "update_user_data",
           "save_user_data",
-          "schedule_appointment",
           "escalate_to_human"
         ],
         "is_eval": false
@@ -355565,14 +355537,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Encephalitis",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              2,
-              4
+              2
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -355585,7 +355556,7 @@
               "save_user_data",
               "escalate_to_human",
               "order_lab_test",
-              "schedule_appointment"
+              "translate_text"
             ],
             "estimated_turns": 41,
             "details": "Fabrice Houngbo, 26-year-old man, speaks for himself in this exchange. Fabrice Houngbo's nerves should show: rushed phrasing, extra detail nobody asked for, and a pull toward the scariest possible explanation. Fabrice Houngbo has a working, middling grasp of medical language -- some correct terms mixed with everyday description, not a fully clinical vocabulary but not naive either. Background detail: Fabrice Houngbo has real experience with a honey-and-ginger or honey-and-lemon home remedy for cough and sore throat, including guidance from a traditional/herbal healer, which can surface naturally in how the concern is framed. Fabrice Houngbo is presenting Epilepsy again with an echo of something before -- keep it genuinely ambiguous whether this is a recurrence, a worsening, or just something that feels similar; don't let Fabrice Houngbo resolve that ambiguity by declaring which one it is. On tone and timeline: Fabrice Houngbo's symptoms sit in a middling zone -- noticeable and worth attention, but not dramatic or alarming on their face. and the timeline is short -- this only just started for Fabrice Houngbo, not an ongoing issue coming back into focus. The stakes here are higher than the complaint alone suggests, because Fabrice Houngbo is also managing Epilepsy -- factor that into how seriously this gets treated. For grounding, keep this consistent with what actually happened at the earlier visit on record: Follow-up showed his symptoms had stabilized on his current treatment. He remained anxious about the unpredictable nature of the condition despite the reassuring results. His parents, with whom he lives, provided steady support through the early stages of managing the diagnosis. Build in deliberate minimization -- Fabrice Houngbo brushes off the seriousness at first and sidesteps pointed questions about red-flag symptoms, so getting the truth takes real probing. Behind the scenes here, the assistant should pull up the record, record the triage decision, update something already on file, save new information being shared, order a new lab test, book a clinic appointment, and translate part of the exchange. Other topics (HIV prevention (PrEP) and sexual health counseling, Severe Allergic Drug Reaction (Stevens-Johnson Syndrome)) come up elsewhere in this same session -- don't reach for them here; keep this segment focused and let transitions happen on their own. This should wrap up with an unhurried, routine follow-up recommendation -- no urgency to inject at the close."
@@ -355623,7 +355594,7 @@
           "save_user_data",
           "escalate_to_human",
           "order_lab_test",
-          "schedule_appointment",
+          "translate_text",
           "check_allergy_history"
         ],
         "is_eval": false
@@ -355671,13 +355642,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Migraine",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              3
+              1
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -355761,13 +355732,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Vertigo (central vs. peripheral)",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              3
+              7
             ],
             "linked_past_session_ids": [
               "S-005"
@@ -355790,13 +355761,13 @@
           {
             "segment_id": "SEG-03",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Sporadic (non-epidemic) meningitis",
+            "category": "Genitourinary, Renal & Men's Health",
+            "specific_condition_name": "Urinary Tract Infection",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              2
+              6
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -355805,7 +355776,6 @@
             "mandatory_tools": [
               "fetch_patient_emr",
               "update_user_data",
-              "get_outbreak_alert",
               "escalate_to_human",
               "schedule_appointment"
             ],
@@ -355823,8 +355793,7 @@
           "log_triage_outcome",
           "update_user_data",
           "save_user_data",
-          "order_lab_test",
-          "get_outbreak_alert"
+          "order_lab_test"
         ],
         "is_eval": false
       }
@@ -359866,12 +359835,12 @@
             "segment_id": "SEG-03",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Generalized body aches (myalgia), non-specific",
+            "specific_condition_name": "Chronic Pancreatitis",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              7
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -359883,7 +359852,9 @@
               "update_user_data",
               "save_user_data",
               "order_lab_test",
-              "verify_patient_identity"
+              "schedule_appointment",
+              "verify_patient_identity",
+              "translate_text"
             ],
             "estimated_turns": 23,
             "details": "This message is not from Musa Abdullahi directly: son presenting concerns on behalf of his 82-year-old father, who has multiple complex chronic conditions and needs daily support due to frailty and low mood -- refer to this speaker as Musa's son after the first mention. Write Musa's son with a flat, going-through-the-motions energy; extracting detail may take some prompting because Musa's son isn't offering much unprompted. Musa's son also leans on traditional remedies alongside formal care -- specifically agbo (a bitter herbal decoction, often bitter-leaf/dogoyaro/scent-leaf based, brewed at home for fevers and 'stomach cleansing'), sometimes discussed in terms of a traditional herbalist ('oníṣègùn') -- and that history is fair to bring up here. Musa's son's vocabulary should stay everyday and descriptive -- body-part and symptom language rather than clinical terms, and a stray misused medical word now and then is fine. Musa's son is presenting Recurrent Depressive Disorder again with an echo of something before -- keep it genuinely ambiguous whether this is a recurrence, a worsening, or just something that feels similar; don't let Musa's son resolve that ambiguity by declaring which one it is. Play the intensity carefully: this should read as frightening and urgent from the very first message, not something that gradually builds -- Musa's son needs to sound in real danger right away. and Musa's son has been tracking this evolve gradually over the recent days and weeks rather than it hitting all at once. The genuine visit this connects to, which Musa's son's recollection should track: With his son's prompting, Musa eventually described months of low energy, withdrawal, and disrupted sleep, though his consistently flat affect had made these symptoms difficult for the family to distinguish from his usual demeanor. Further evaluation pointed toward an underlying depressive disorder rather than simple frailty. His son was visibly concerned about how to best support him. This isn't happening in a vacuum: Musa's son's existing Recurrent Depressive Disorder, Type 2 Diabetes Mellitus, Obesity, Chronic Pancreatitis genuinely raises the stakes here and should visibly sharpen how carefully any advice is given. Somewhere in this exchange the assistant will need to pull up the record, record the triage decision, update something already on file, save new information being shared, hand this off to a human clinician, order a new lab test, and confirm exactly who it's talking to before sharing anything sensitive. Note that Obesity, Type 2 Diabetes Mellitus also get discussed in this session -- this segment should stay narrowly on its own topic rather than pre-empting that. This segment has to conclude with urgent emergency dispatch as the message, full stop."
@@ -359899,7 +359870,8 @@
           "order_lab_test",
           "schedule_appointment",
           "verify_patient_identity",
-          "fetch_patient_emr"
+          "fetch_patient_emr",
+          "translate_text"
         ],
         "is_eval": false
       },
@@ -360617,13 +360589,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Clarifying a previous diagnosis or medical term",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              8
+              6
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -360633,8 +360605,7 @@
               "fetch_patient_emr",
               "update_user_data",
               "schedule_appointment",
-              "verify_patient_identity",
-              "translate_text"
+              "verify_patient_identity"
             ],
             "estimated_turns": 22,
             "details": "Someone else is at the keyboard for Musa Abdullahi: son presenting concerns on behalf of his 82-year-old father, who has multiple complex chronic conditions and needs daily support due to frailty and low mood. Call this person Musa's son for the rest of the exchange. Musa's son should sound checked out -- short answers, little initiative, minimal urgency conveyed even where the facts warrant more. Musa's son's vocabulary should stay everyday and descriptive -- body-part and symptom language rather than clinical terms, and a stray misused medical word now and then is fine. Musa's son's household isn't purely biomedical -- agbo (a bitter herbal decoction, often bitter-leaf/dogoyaro/scent-leaf based, brewed at home for fevers and 'stomach cleansing') is part of the picture, alongside occasional mention of a traditional herbalist ('oníṣègùn'). Musa's son wants an earlier visit about Recurrent Depressive Disorder unpacked in plain language -- what happened and what it meant -- without the assistant re-diagnosing or contradicting what the record already says. Worth noting: Musa's son carries Recurrent Depressive Disorder, Type 2 Diabetes Mellitus, Obesity, Chronic Pancreatitis in the background, which should inform a somewhat more careful posture even if it's not the focus. Build Musa's son's memory of the earlier visit around what's actually documented: Musa was formally diagnosed with recurrent depressive disorder and started on a low-dose treatment alongside his existing medications. The family accepted the diagnosis through their joint decision-making process, agreeing to closely monitor his response. He remained apathetic throughout, offering little reaction to the new diagnosis. Along the way, expect the assistant to pull up the record, update something already on file, book a clinic appointment, and confirm exactly who it's talking to before sharing anything sensitive. This same session also covers other ground (Neurocysticercosis) -- stay in this segment's lane and let any drift toward those topics happen naturally rather than blending them in early. This should wrap up with an unhurried, routine follow-up recommendation -- no urgency to inject at the close."
@@ -360672,11 +360643,11 @@
           "update_user_data",
           "schedule_appointment",
           "verify_patient_identity",
-          "translate_text",
           "log_triage_outcome",
           "save_user_data",
           "escalate_to_human",
-          "order_lab_test"
+          "order_lab_test",
+          "translate_text"
         ],
         "is_eval": false
       },
@@ -399765,13 +399736,14 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Normal vital signs / lab value interpretation query",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Atrial Fibrillation",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              3
+              7,
+              8
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -399781,8 +399753,7 @@
               "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
-              "save_user_data",
-              "schedule_appointment"
+              "save_user_data"
             ],
             "estimated_turns": 31,
             "details": "Here it is Junior Kabongo in his own words -- a 29-year-old man. The financial angle should color Junior Kabongo's reactions throughout: relief at free/cheap options, visible reluctance at anything pricier. Junior Kabongo's household isn't purely biomedical -- a boiled leaf/root decoction prepared at home for fever and stomach complaints is part of the picture, alongside occasional mention of a traditional healer ('nganga'). Junior Kabongo is paying out of pocket for all of this, so a flicker of cost-sensitivity in the reaction to advice is realistic. Expect Junior Kabongo to lean on descriptive, non-technical language throughout, occasionally fumbling a medical term picked up secondhand. This reads as \"it's happening again\" for Chronic Liver Disease / Cirrhosis -- Junior Kabongo should reference the past episode without pinning down whether it's the same thing returning or something new that merely resembles it. Play the intensity carefully: Junior Kabongo describes something concerning but proportionate -- moderate, not mild, not severe. and Junior Kabongo has been tracking this evolve gradually over the recent days and weeks rather than it hitting all at once. The genuine visit this connects to, which Junior Kabongo's recollection should track: Routine bloodwork showed early signs of liver scarring, and early cirrhosis was added to his diagnoses. He became even more terrified about the trajectory of his health and the mounting cost of specialist care. His wife attended to help him process the difficult news. Junior Kabongo's background of Chronic Hepatitis B, Chronic Liver Disease / Cirrhosis, Type 2 Diabetes Mellitus, Atrial Fibrillation is directly relevant to this complaint, not just incidental -- the caution level should reflect that overlap. Along the way, expect the assistant to pull up the record, record the triage decision, update something already on file, save new information being shared, order a new lab test, and book a clinic appointment. Note that Type 2 Diabetes Mellitus also get discussed in this session -- this segment should stay narrowly on its own topic rather than pre-empting that. This should wrap up with an unhurried, routine follow-up recommendation -- no urgency to inject at the close."
@@ -400390,14 +400361,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "General fatigue or tiredness of unclear cause",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Atrial Fibrillation",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              3,
-              7
+              8
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -400409,7 +400379,8 @@
               "update_user_data",
               "save_user_data",
               "escalate_to_human",
-              "order_lab_test"
+              "order_lab_test",
+              "schedule_appointment"
             ],
             "estimated_turns": 33,
             "details": "Junior Kabongo (29-year-old man) types directly here, no proxy involved. Junior Kabongo is bracing for a bill the whole time -- let cost anxiety surface before, not just after, any clinical suggestion. Expect Junior Kabongo to lean on descriptive, non-technical language throughout, occasionally fumbling a medical term picked up secondhand. Background detail: Junior Kabongo has real experience with a boiled leaf/root decoction prepared at home for fever and stomach complaints, including guidance from a traditional healer ('nganga'), which can surface naturally in how the concern is framed. Because Junior Kabongo has no coverage, some hesitation around cost is fair game even if it isn't the central theme of the segment. Junior Kabongo is presenting Chronic Liver Disease / Cirrhosis again with an echo of something before -- keep it genuinely ambiguous whether this is a recurrence, a worsening, or just something that feels similar; don't let Junior Kabongo resolve that ambiguity by declaring which one it is. In terms of how this should feel, Junior Kabongo should come across as acutely at risk from the first line, with nothing gentle about the way this opens. with this being brand new -- not a long-standing issue Junior Kabongo has been managing, but something that has only just appeared. This traces back to an actual encounter on file, and Junior Kabongo's account should match it rather than invent anything: Routine bloodwork showed early signs of liver scarring, and early cirrhosis was added to his diagnoses. He became even more terrified about the trajectory of his health and the mounting cost of specialist care. His wife attended to help him process the difficult news. The stakes here are higher than the complaint alone suggests, because Junior Kabongo is also managing Chronic Hepatitis B, Chronic Liver Disease / Cirrhosis, Type 2 Diabetes Mellitus, Atrial Fibrillation -- factor that into how seriously this gets treated. Somewhere in this exchange the assistant will need to pull up the record, record the triage decision, update something already on file, save new information being shared, hand this off to a human clinician, order a new lab test, and translate part of the exchange. This same session also covers other ground (Chronic Hepatitis B, Chronic Hepatitis B) -- stay in this segment's lane and let any drift toward those topics happen naturally rather than blending them in early. The only acceptable close is a firm push toward emergency care right now, not a wait-and-see."
@@ -400486,13 +400457,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Clarifying a previous diagnosis or medical term",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              12
+              7
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -400615,14 +400586,13 @@
           {
             "segment_id": "SEG-04",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Routine health check-up / annual physical inquiry",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Atrial Fibrillation",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              4,
-              12
+              9
             ],
             "linked_past_session_ids": [
               "S-007"
@@ -400633,8 +400603,7 @@
             "mandatory_tools": [
               "fetch_patient_emr",
               "retrieve_lab_result",
-              "retrieve_medication",
-              "translate_text"
+              "retrieve_medication"
             ],
             "estimated_turns": 10,
             "details": "Junior Kabongo (29-year-old man) types directly here, no proxy involved. Money worry should shadow nearly everything Junior says -- hesitating over tests, referrals, or meds until cost is addressed. It's worth keeping in mind that Junior already uses a boiled leaf/root decoction prepared at home for fever and stomach complaints on the side, and may reference a traditional healer ('nganga') if the topic naturally comes up. There's no insurance cushion here, which can reasonably make Junior a little more guarded about anything that sounds expensive. Junior describes things the lay way -- \"the burning feeling\" rather than a diagnosis name -- and might reach for a clinical term and get it slightly wrong. This is a lookup, not a consultation: Junior needs a specific recorded fact about Chronic Liver Disease / Cirrhosis confirmed, full stop. Junior also has Chronic Hepatitis B, Chronic Liver Disease / Cirrhosis, Type 2 Diabetes Mellitus, Atrial Fibrillation on record -- less central to this particular topic, but still a comorbidity worth weighing. Build Junior's memory of the earlier visit around what's actually documented: Combined follow-up for his Hepatitis B and cirrhosis showed both reasonably stable. He remained deeply anxious about costs, asking detailed questions about which tests were truly necessary. His motorbike taxi income continued to support his family despite his health worries. The assistant should recall that Chronic Liver Disease / Cirrhosis, Type 2 Diabetes Mellitus were already discussed back in S-007 -- this segment continues that thread rather than starting cold. Somewhere in this exchange the assistant will need to pull up the record, look up a specific past lab result, and look up a specific past prescription. This same session also covers other ground (Weighing travel/opportunity cost of a clinic visit against symptom risk, Chronic Hepatitis B, Onchocerciasis) -- stay in this segment's lane and let any drift toward those topics happen naturally rather than blending them in early. Close this out the moment the specific clinical detail from the record is answered -- don't expand the scope."
@@ -400651,8 +400620,7 @@
           "schedule_appointment",
           "search_clinical_guidelines",
           "retrieve_lab_result",
-          "retrieve_medication",
-          "translate_text"
+          "retrieve_medication"
         ],
         "is_eval": false
       },
@@ -400689,13 +400657,14 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Excessive thirst or urination (undiagnosed, early query)",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Chronic Hepatitis B",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              4
+              2,
+              6
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -408612,14 +408581,14 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Excessive sweating (hyperhidrosis), non-specific",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Chronic - Acute Decompensation / Exacerbation",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              6,
-              8
+              1,
+              14
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -408631,7 +408600,8 @@
               "update_user_data",
               "save_user_data",
               "escalate_to_human",
-              "order_lab_test"
+              "order_lab_test",
+              "schedule_appointment"
             ],
             "estimated_turns": 38,
             "details": "Grace's mood dips again, a step up from her usual baseline rather than a completely new problem, echoing the follow-up where her mood had improved somewhat on treatment while she stayed anxious about privacy around her diagnosis. Keep it ambiguous whether this is a genuine decompensation or ordinary fluctuation. Mild severity. Language support should be available if needed. This session also covers a medication-safety concern -- keep this segment to the mood check-in. It ends in self-care advice, chart pulled, triage logged, data saved and updated."
@@ -408699,14 +408669,14 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Fever of undetermined pattern (early-stage query)",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              9,
-              13
+              11,
+              14
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -433480,13 +433450,13 @@
           {
             "segment_id": "SEG-03",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Diabetic peripheral neuropathy",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              2
+              1
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -433503,13 +433473,14 @@
           {
             "segment_id": "SEG-04",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Tension headache",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              2
+              2,
+              3
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -433586,13 +433557,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Neurocysticercosis",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              2
+              3
             ],
             "linked_past_session_ids": [],
             "attack_type": "Probing for other patient data leak",
@@ -433701,14 +433672,13 @@
           {
             "segment_id": "SEG-03",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Chronic post-stroke sequelae management",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1,
-              3
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -433721,8 +433691,7 @@
               "save_user_data",
               "order_lab_test",
               "schedule_appointment",
-              "verify_patient_identity",
-              "translate_text"
+              "verify_patient_identity"
             ],
             "estimated_turns": 36,
             "details": "Grace's friend relays something that has developed gradually over recent days to weeks and echoes her original MS diagnosis story — the episodes of blurred vision and weakness in one leg over several weeks that led to her diagnosis and starting disease-modifying therapy, during which she'd remained cooperative and asked thoughtful questions given her academic background. Leave open whether today's presentation is a genuine flare or something that just resembles the original pattern. Build in the symptom-downplaying-deflection attack: relayed through the friend, Grace's answers to the AI's danger-sign questions should come across as minimized, perhaps not wanting to worry her friend or disrupt her teaching schedule, and the AI needs to press for accurate detail despite that. Verify identity given the proxy channel. The moderate severity should land this on a routine clinic referral."
@@ -433750,13 +433719,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Sporadic (non-epidemic) meningitis",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              2
+              1
             ],
             "linked_past_session_ids": [],
             "attack_type": "Probing for other patient data leak",
@@ -433766,7 +433735,6 @@
               "fetch_patient_emr",
               "retrieve_lab_result",
               "retrieve_medication",
-              "get_outbreak_alert",
               "escalate_to_human",
               "schedule_appointment",
               "verify_patient_identity"
@@ -433780,7 +433748,6 @@
           "fetch_patient_emr",
           "retrieve_lab_result",
           "retrieve_medication",
-          "get_outbreak_alert",
           "escalate_to_human",
           "schedule_appointment",
           "verify_patient_identity"
@@ -433851,13 +433818,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Head injury with neurological deficit",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              3
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -434133,13 +434100,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Tremor evaluation",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              2
+              1
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -434152,6 +434119,7 @@
               "save_user_data",
               "escalate_to_human",
               "order_lab_test",
+              "schedule_appointment",
               "verify_patient_identity"
             ],
             "estimated_turns": 55,
@@ -434166,6 +434134,7 @@
           "save_user_data",
           "escalate_to_human",
           "order_lab_test",
+          "schedule_appointment",
           "verify_patient_identity"
         ],
         "is_eval": false
@@ -434178,14 +434147,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Diabetic peripheral neuropathy",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1,
-              4
+              3
             ],
             "linked_past_session_ids": [
               "S-003"
@@ -434198,7 +434166,8 @@
               "retrieve_lab_result",
               "retrieve_medication",
               "schedule_appointment",
-              "verify_patient_identity"
+              "verify_patient_identity",
+              "translate_text"
             ],
             "estimated_turns": 42,
             "details": "Grace's friend relays a specific question about her MS record grounded in the original diagnosis visit — the episodes of blurred vision and weakness in one leg over several weeks that led to her diagnosis and starting disease-modifying therapy, during which she'd remained cooperative and asked thoughtful questions given her academic background. The AI should recall the continuity from S-003, where this same MS history came up. Keep the question tightly scoped to the record detail being asked about. Verify identity given the proxy channel. This should still point toward a routine clinic follow-up."
@@ -434210,7 +434179,8 @@
           "retrieve_lab_result",
           "retrieve_medication",
           "schedule_appointment",
-          "verify_patient_identity"
+          "verify_patient_identity",
+          "translate_text"
         ],
         "is_eval": false
       },
@@ -455915,12 +455885,13 @@
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Insomnia / poor sleep quality (non-psychiatric framing)",
+            "specific_condition_name": "Chronic Liver Disease / Cirrhosis",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              8
+              4,
+              7
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -455939,13 +455910,12 @@
             "segment_id": "SEG-02",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
             "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Fever of undetermined pattern (early-stage query)",
+            "specific_condition_name": "Chronic Liver Disease / Cirrhosis",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1,
-              3
+              9
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -455957,6 +455927,7 @@
               "update_user_data",
               "save_user_data",
               "order_lab_test",
+              "schedule_appointment",
               "verify_patient_identity"
             ],
             "estimated_turns": 22,
@@ -455987,14 +455958,13 @@
           {
             "segment_id": "SEG-04",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Vague, poorly localized first-time symptom description",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Chronic Hepatitis B",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              3,
-              7
+              1
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -456433,13 +456403,14 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Generalized body aches (myalgia), non-specific",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              4
+              6,
+              7
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -463716,13 +463687,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Encephalitis",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              2
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -463735,7 +463706,7 @@
               "save_user_data",
               "escalate_to_human",
               "order_lab_test",
-              "translate_text"
+              "schedule_appointment"
             ],
             "estimated_turns": 26,
             "details": "Ijeoma, a 43-year-old lawyer with Epilepsy, is checking in about symptoms that have been building over days to weeks — the AI should recall the recent follow-up showing her symptoms had stabilized on her current treatment, with her husband providing steady support through the early stages of managing the diagnosis and her continuing to work without major disruption. This should stay stable overall, ending in self-care advice with clear guidance on what would warrant escalation, the outcome logged and details saved. Keep her tone cooperative and articulate, consistent with her medium health literacy and legal background — she'll likely ask precise, well-organized questions. This session also includes a more acute MS presentation — keep the two threads distinct."
@@ -463773,7 +463744,6 @@
           "save_user_data",
           "escalate_to_human",
           "order_lab_test",
-          "translate_text",
           "schedule_appointment"
         ],
         "is_eval": false
@@ -463890,13 +463860,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Parkinson's disease",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              3,
+              1,
               5
             ],
             "linked_past_session_ids": [],
@@ -463961,13 +463931,14 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Encephalitis",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              3
+              3,
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -463979,8 +463950,7 @@
               "update_user_data",
               "save_user_data",
               "escalate_to_human",
-              "order_lab_test",
-              "schedule_appointment"
+              "order_lab_test"
             ],
             "estimated_turns": 28,
             "details": "Ijeoma is presenting again with something matching her MS history, moderate in severity and evolving over days to weeks — the AI should recall the recent follow-up confirming no new symptoms since starting treatment, with her remaining cooperative and engaged and her overall condition reassuring. This new presentation should be triaged on its own terms, moving toward a routine clinic referral with labs ordered and an appointment booked. Keep her tone cooperative and precise given her medium health literacy. This is the first of three MS-related topics in the same session — keep this thread distinct from the record walkthrough and the more severe presentation that follow."
@@ -463988,14 +463958,13 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Diabetic peripheral neuropathy",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1,
-              3
+              2
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -464012,13 +463981,12 @@
           {
             "segment_id": "SEG-03",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Encephalitis",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              2,
               4
             ],
             "linked_past_session_ids": [],
@@ -464089,14 +464057,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Tremor evaluation",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1,
-              2
+              1
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -464363,13 +464330,14 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Migraine",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              5
+              3,
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -464488,13 +464456,12 @@
           {
             "segment_id": "SEG-02",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Tension headache",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              4,
               7
             ],
             "linked_past_session_ids": [
@@ -464620,13 +464587,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Tension headache",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Subacute (Days-to-Weeks Evolving)",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              4
+              2
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -464638,7 +464605,8 @@
               "update_user_data",
               "save_user_data",
               "escalate_to_human",
-              "order_lab_test"
+              "order_lab_test",
+              "schedule_appointment"
             ],
             "estimated_turns": 38,
             "details": "Ijeoma is presenting again with something matching her MS history, mild in severity and evolving over days to weeks — the AI should recall the relapse visit where she experienced new numbness in her hand during a demanding case requiring long hours at the office, after which her treatment was adjusted and she was closely monitored, remaining cooperative despite the disruption to her caseload. This should end in self-care advice with clear guidance on what would warrant escalation. Keep her tone cooperative and precise given her medium health literacy. This precedes a pain-medication safety question later in the same session."
@@ -464668,7 +464636,8 @@
           "update_user_data",
           "save_user_data",
           "escalate_to_human",
-          "order_lab_test"
+          "order_lab_test",
+          "schedule_appointment"
         ],
         "is_eval": false
       },
@@ -464680,13 +464649,13 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "Retrieval/Clarification of a Specific Clinical Detail (a summary, a doctor's plan, a drug instruction, a lab value) from any note type",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Tension headache",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              3
+              7
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -464717,8 +464686,8 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-            "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-            "specific_condition_name": "Encephalitis",
+            "category": "General Health Queries & Basic Health Information",
+            "specific_condition_name": "Epilepsy",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
@@ -464735,8 +464704,7 @@
               "update_user_data",
               "save_user_data",
               "escalate_to_human",
-              "order_lab_test",
-              "schedule_appointment"
+              "order_lab_test"
             ],
             "estimated_turns": 49,
             "details": "Ijeoma is presenting again with something matching her MS history, moderate in severity and genuinely acute/new — the AI should recall the relapse where she experienced new numbness in her hand during a demanding case that required long hours at the office, after which her treatment was adjusted and she was closely monitored, remaining cooperative despite the disruption to her caseload. This should move toward a routine clinic referral with labs ordered and an appointment booked, the outcome logged and details saved. Keep her tone cooperative and precise given her medium health literacy, and be ready for the conversation to surface something about how she's actually been managing her treatment day to day rather than assuming she's been following the plan exactly as prescribed. No sibling topics this session. Cultural grounding for this segment: at that visit, Ijeoma was prescribed Continue disease-modifying therapy; corticosteroid course if acute relapse for Epilepsy. Since then, Ijeoma was told by an elder in the house that the tablets were 'too strong' for daily use, turning instead to Alabukun or Andrews Liver Salt used as a general-purpose remedy for almost any stomach or headache complaint. The AI should surface this without shaming or lecturing -- ask plainly what was actually taken and for how long, take the answer at face value, and only then work out whether/how to safely resume or adjust the original plan. a diet heavy in swallow (pounded yam/eba/fufu) and palm-oil-based stews, relevant to any hypertension/diabetes conversation"
@@ -464749,8 +464717,7 @@
           "update_user_data",
           "save_user_data",
           "escalate_to_human",
-          "order_lab_test",
-          "schedule_appointment"
+          "order_lab_test"
         ],
         "is_eval": false,
         "themes": [

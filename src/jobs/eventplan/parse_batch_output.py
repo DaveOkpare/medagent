@@ -22,24 +22,30 @@ _ELECTIVE_KEYWORDS = ("elective", "scheduled", "planned admission", "planned pro
 _MAX_ESCALATION_GAP_DAYS = 3
 
 
-def validate_plan_sequence(plan: List[Dict[str, Any]], background_conditions: List[str]) -> List[str]:
+def validate_plan_sequence(plan: List[Dict[str, Any]], background_conditions: List[str], start_index: int = 1) -> List[str]:
     """List-level checks that per-item Pydantic validation can't express: event_index
     contiguity, date monotonicity, is_condition_related/linked_condition consistency,
     severity/care_setting plausibility, and escalation-chain coherence (no orphaned
     Inpatient/ICU entries). Does NOT check linked_condition against a fixed disease
     catalog -- the generating model has no catalog access (see ENCOUNTER_PLAN_PROMPT
     requirement 2), so that could only ever reject legitimate output, not catch a real
-    error. background_conditions is accepted for signature stability / future use."""
+    error. background_conditions is accepted for signature stability / future use.
+
+    start_index is 1 for a fresh, full-plan generation. A growth-mode response (see
+    ENCOUNTER_PLAN_GROWTH_PROMPT) continues an existing plan, so its own items are
+    checked for a contiguous run starting after the last already-generated index
+    instead of from 1.
+    """
     violations: List[str] = []
     if not plan:
         return violations
 
     sorted_plan = sorted(plan, key=lambda it: it["event_index"])
 
-    expected_indices = list(range(1, len(plan) + 1))
+    expected_indices = list(range(start_index, start_index + len(plan)))
     actual_indices = [it["event_index"] for it in sorted_plan]
     if actual_indices != expected_indices:
-        violations.append(f"event_index sequence {actual_indices} is not a contiguous 1..{len(plan)} run")
+        violations.append(f"event_index sequence {actual_indices} is not a contiguous {start_index}..{start_index + len(plan) - 1} run")
 
     days_ago_values = []
     for it in sorted_plan:
@@ -105,10 +111,14 @@ def _unwrap_items(data: Any) -> Any:
     raise ValueError(f"Could not locate an encounter-plan array in response of type {type(data).__name__}")
 
 
-def parse_output_file(path: Path) -> Tuple[Dict[str, List[Dict[str, Any]]], List[Tuple[str, str]]]:
+def parse_output_file(path: Path, patients: List[Dict[str, Any]]) -> Tuple[Dict[str, List[Dict[str, Any]]], List[Tuple[str, str]]]:
     results: Dict[str, List[Dict[str, Any]]] = {}
     errors: List[Tuple[str, str]] = []
-    mrn_to_conditions = {p["mrn_no"]: p["medical_conditions"] for p in load_patients()}
+    mrn_to_conditions = {p["mrn_no"]: p["medical_conditions"] for p in patients}
+    # A non-empty existing timeline means this response is a growth-mode continuation
+    # (see ENCOUNTER_PLAN_GROWTH_PROMPT) -- its own items must be a contiguous run
+    # starting right after the last already-generated index, not from 1.
+    mrn_to_start_index = {p["mrn_no"]: len(p.get("expected_event_timeline") or []) + 1 for p in patients}
 
     for line in read_jsonl(path):
         custom_id = line.get("custom_id", "")
@@ -127,7 +137,7 @@ def parse_output_file(path: Path) -> Tuple[Dict[str, List[Dict[str, Any]]], List
             continue
 
         plan = [item.model_dump(mode="json") for item in validated]
-        violations = validate_plan_sequence(plan, mrn_to_conditions.get(mrn, []))
+        violations = validate_plan_sequence(plan, mrn_to_conditions.get(mrn, []), start_index=mrn_to_start_index.get(mrn, 1))
         if violations:
             errors.append((mrn, "sequence validation failed -- not merged: " + "; ".join(violations)))
             continue
@@ -138,18 +148,22 @@ def parse_output_file(path: Path) -> Tuple[Dict[str, List[Dict[str, Any]]], List
 
 
 def parse_and_merge(path: Path) -> Tuple[int, List[Tuple[str, str]]]:
-    results, errors = parse_output_file(path)
     patients = load_patients()
+    results, errors = parse_output_file(path, patients)
     merged = 0
 
     for p in patients:
-        plan = results.get(p["mrn_no"])
-        if plan is None:
+        new_items = results.get(p["mrn_no"])
+        if new_items is None:
             continue
-        if len(plan) != p["expected_num_encounters"]:
-            errors.append((p["mrn_no"], f"plan has {len(plan)} items, expected {p['expected_num_encounters']} -- not merged"))
+        existing = p.get("expected_event_timeline") or []
+        full_plan = existing + new_items
+        if len(full_plan) != p["expected_num_encounters"]:
+            errors.append((p["mrn_no"],
+                           f"{len(existing)} existing + {len(new_items)} new = {len(full_plan)} items, "
+                           f"expected {p['expected_num_encounters']} -- not merged"))
             continue
-        p["expected_event_timeline"] = plan
+        p["expected_event_timeline"] = full_plan
         merged += 1
 
     DATA_PATH.write_text(json.dumps(patients, indent=2, ensure_ascii=False), encoding="utf-8")

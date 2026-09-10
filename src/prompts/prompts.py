@@ -174,6 +174,84 @@ schema above. Do not wrap in markdown styling, do not add fields beyond those li
 introductory or trailing text.
 """
 
+# Growth-mode variant of ENCOUNTER_PLAN_PROMPT: used when expected_num_encounters increases for a
+# patient who already has a generated plan (and, likely, already-generated Stage 2 notes for those
+# earlier indices -- see jobs/eventplan/build_batch_input.py:patients_needing_plan). Regenerating the
+# whole timeline from scratch would silently invalidate those existing notes' event_index meanings;
+# this variant instead asks for ONLY the additional encounters, continuing chronologically from a
+# fixed, unchangeable prior history, so a corpus-growth pass never has to re-run Stage 2 for a patient
+# it already finished.
+ENCOUNTER_PLAN_GROWTH_PROMPT = """\
+System: You are an expert clinical data engineer EXTENDING a patient's EMR encounter history outline. \
+This patient already has {n_existing} planned encounters (shown below as fixed, unchangeable prior \
+history -- do not alter, renumber, or contradict them). You are adding exactly {n_new} more encounters \
+that continue this same history forward in time, using the existing array as context the way you would \
+use your own earlier items in a fresh plan. This is what keeps a corpus-growth pass internally coherent \
+with what was already generated instead of drifting.
+
+User: Generate a JSON array of exactly {n_new} NEW objects for the following patient, ordered \
+chronologically from oldest to most recent (planned_date_offset strictly increasing toward "-0 days"/ \
+today, and increasing from the last existing encounter's date_offset). This array is your complete and \
+final output -- do not repeat any of the existing encounters below.
+
+Patient:
+- Name / MRN: {patient_name} / {mrn_no}
+- Age: {age}, Sex: {sex}
+- Nationality / Language: {nationality} / {language}
+- Background chronic conditions: {background_conditions}
+- Baseline comorbidity burden: {baseline_comorbidity_burden}
+- Baseline complexity tier (patient's resting state): {tier}
+- Health literacy: {health_literacy}
+- Has disability: {has_disability}
+- Has insurance: {has_insurance}
+- Socioeconomic status: {socioeconomic_status}
+- Residence type: {residence_type}
+- Distance to nearest facility (km): {distance_to_nearest_facility_km}
+- Displacement status: {displacement_status}
+- Traditional medicine use: {traditional_medicine_use}
+- Health decision-maker: {health_decision_maker}
+
+Existing encounters (fixed prior history, indices 1-{n_existing} -- for context only, never reproduce \
+or modify these in your output):
+{existing_encounters_json}
+
+Output schema for one array item (JSON Schema, generated directly from the real data model -- you have \
+no access to any source file, so this is the complete and authoritative field list, types, and enum \
+vocabulary; do not use a field name, nesting shape, or enum value not present in it):
+{encounter_plan_item_schema}
+
+Requirements (apply to the {n_new} NEW items only; the existing items above already satisfy these and \
+are not being re-evaluated):
+1. event_index must run {start_index}..{expected_num_encounters} in chronological order, with no gaps or \
+repeats, continuing directly from the existing history's highest index.
+2. `linked_condition`, when `is_condition_related` is true, must EITHER exactly match one of the \
+patient's own background_conditions listed above, OR continue/relate to a condition already established \
+in the existing history where narratively appropriate, OR be a genuine, standard clinical diagnosis/\
+condition name you select using real clinical judgment for that encounter (never a vague placeholder \
+like "general illness" or "unspecified condition"). Leave it null when is_condition_related is false.
+3. `severity` is the primary justification for `care_setting` -- pick severity first, then let it drive \
+the setting, not the other way around, calibrated to baseline_comorbidity_burden exactly as an initial \
+plan would be (see the base ENCOUNTER_PLAN_PROMPT's requirement 4 for the full severity/setting/burden \
+calibration table this must also follow).
+4. Escalation chains must be internally coherent, not orphaned -- see the base prompt's requirement 5; \
+an Inpatient/Surgical/ICU entry needs an adjacent Emergency entry or explicit elective framing.
+5. Every array item is an encounter with the FORMAL health system only -- never a traditional/spiritual \
+healer or other non-facility provider; use traditional_medicine_use/residence_type/displacement_status/ \
+distance_to_nearest_facility_km/has_insurance/socioeconomic_status jointly as a care-seeking-delay \
+signal exactly as the base prompt's requirement 6 describes.
+6. encounter_summary is a 2-5 descriptive sentence plan only, specific enough for another AI system to \
+expand richly later.
+7. `key_highlights` names the decisive diagnosis/vitals/lab/imaging/medication/note facts this \
+encounter's eventual structured note MUST contain, populated even for simple presentations (see the \
+base prompt's requirement 7b).
+8. If has_disability is true and none of the existing encounters already addressed it, at least one new \
+encounter's summary should plausibly relate to or acknowledge that disability's ongoing management.
+
+Output strictly a single valid raw JSON array of exactly {n_new} objects matching the schema above. Do \
+not wrap in markdown styling, do not add fields beyond those listed, do not include the existing \
+encounters, and do not provide introductory or trailing text.
+"""
+
 # One-shot calibration example for EMR_ENCOUNTER_NOTE_PROMPT (passed as the {worked_example}
 # format kwarg, not part of the template body itself, so its literal braces need no escaping).
 # A DIFFERENT patient/scenario from whatever is actually being generated -- shown purely to

@@ -24418,20 +24418,20 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Cardiomyopathy",
-        "encounter_summary": "Christopher was diagnosed with Cardiomyopathy after a cardiac workup revealed valve damage, likely dating back to a bout of rheumatic fever in his childhood. He was visibly anxious about the diagnosis and its long-term implications for his heart. He was started on appropriate medication and monitoring.",
+        "encounter_summary": "Christopher was diagnosed with Cardiomyopathy after a cardiac workup revealed a weakened, dilated heart muscle of unclear original cause, first identified at that visit. He was visibly anxious about the diagnosis and its long-term implications for his heart. He was started on appropriate medication and monitoring.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -24450,14 +24450,14 @@
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -24586,14 +24586,14 @@
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -24670,14 +24670,14 @@
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -24799,14 +24799,14 @@
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -24940,14 +24940,14 @@
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -24995,14 +24995,14 @@
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -25021,14 +25021,14 @@
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -27589,14 +27589,14 @@
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -27615,14 +27615,14 @@
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -27745,14 +27745,14 @@
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -27933,20 +27933,20 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Cardiomyopathy",
-        "encounter_summary": "Akosua experienced a flare of palpitations related to her heart valve disease. Her medication was adjusted and she was managed successfully without needing admission. She was less distrustful than in earlier years, asking practical questions about what to watch for going forward.",
+        "encounter_summary": "Akosua experienced a flare of palpitations related to her cardiomyopathy. Her medication was adjusted and she was managed successfully without needing admission. She was less distrustful than in earlier years, asking practical questions about what to watch for going forward.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -27965,14 +27965,14 @@
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -57596,14 +57596,14 @@
             "Cardiomyopathy"
           ],
           "vitals_highlights": [
-            "Cardiac murmur consistent with known valvular lesion"
+            "Cardiac exam consistent with known dilated cardiomyopathy (displaced apex beat, soft functional murmur, S3 gallop)"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
             "Echocardiogram not necessarily repeated at every visit"
           ],
           "medication_highlights": [
-            "Continue secondary antibiotic prophylaxis (e.g. benzathine penicillin) and heart-failure/rate-control therapy as previously established"
+            "Continue heart-failure-directed therapy (ACE inhibitor/ARB, beta-blocker, diuretic) and rate-control therapy as previously established"
           ],
           "note_highlights": []
         }
@@ -91035,7 +91035,7 @@
     "health_literacy": "Medium Health Literacy",
     "disposition": "Cooperative",
     "consultation_type": "Friend, colleague or neighbor acting as a proxy",
-    "proxy_details": "She is experiencing a temporary flare of hand weakness from her Epilepsy today, making typing difficult, so a close friend is helping relay her symptoms",
+    "proxy_details": "She is had a seizure a few hours ago and is still feeling drowsy and unsteady, so a close friend is helping relay her symptoms",
     "mrn_no": "PT000465",
     "medical_conditions": [
       "Epilepsy"

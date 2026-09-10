@@ -11,8 +11,14 @@ data/eval_clinical_templates.py's curated condition library rather than an
 LLM call (no batch-job API key available in this environment -- same
 constraint noted throughout this session).
 
+Incremental by default: a patient already present in emr_eval.json with a
+timeline at least as long as their current expected_event_timeline is left
+untouched, so growing the eval cohort (new patients, or more encounters added
+to an existing patient) only generates what's actually new. Pass --force to
+discard the existing file and rebuild every patient from scratch.
+
 Usage:
-    python src/sampling/build_eval_emr.py [--dry-run]
+    python src/sampling/build_eval_emr.py [--dry-run] [--force]
 """
 
 import argparse
@@ -272,27 +278,50 @@ def build_emr_for_patient(patient: Dict[str, Any], rng: random.Random) -> List[D
     return events
 
 
-def main(seed: int = DEFAULT_SEED, dry_run: bool = False) -> None:
-    rng = random.Random(seed)
-    patients = json.loads(IN_PATH.read_text(encoding="utf-8"))
+def patients_needing_emr(patients: List[Dict[str, Any]], existing_emr: Dict[str, List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
+    """Patients with no EMR yet, or whose plan grew past what's already built --
+    e.g. a persona-editing pass added encounters to a patient already in
+    emr_eval.json. Comparing lengths (not just membership) is what lets a
+    corpus-growth rerun pick up that patient again without redoing the rest."""
+    return [p for p in patients
+            if len(existing_emr.get(p["mrn_no"], [])) < len(p["expected_event_timeline"])]
 
-    emr: Dict[str, List[Dict[str, Any]]] = {}
-    total_events = 0
-    for patient in patients:
+
+def main(seed: int = DEFAULT_SEED, dry_run: bool = False, force: bool = False) -> None:
+    patients = json.loads(IN_PATH.read_text(encoding="utf-8"))
+    existing_emr: Dict[str, List[Dict[str, Any]]] = {} if force else (
+        json.loads(OUT_PATH.read_text(encoding="utf-8")) if OUT_PATH.exists() else {})
+
+    targets = patients if force else patients_needing_emr(patients, existing_emr)
+    if not targets:
+        print(f"Nothing to generate -- all {len(patients)} eval patients already have a matching EMR "
+              f"in {OUT_PATH.name}. Pass --force to rebuild everything from scratch.")
+        return
+
+    emr = dict(existing_emr)
+    new_events = 0
+    for patient in targets:
+        # Seeded per-patient (not one rng consumed sequentially across the whole list) so a
+        # patient's generated content is independent of how many other patients ran before
+        # it in this pass -- required for an incremental rerun to leave already-built
+        # patients' content untouched and reproducible regardless of what else changed.
+        rng = random.Random(f"{seed}:{patient['mrn_no']}")
         events = build_emr_for_patient(patient, rng)
         emr[patient["mrn_no"]] = events
-        total_events += len(events)
+        new_events += len(events)
 
     for mrn, events in emr.items():
         for e in events:
             EMRTimelineEvent.model_validate(e)
 
-    print(f"Built EMR for {len(patients)} eval patients -> {total_events} EMRTimelineEvent records "
-          f"(target 250-500). All validated against EMRTimelineEvent.")
+    total_events = sum(len(v) for v in emr.values())
+    print(f"Built EMR for {len(targets)} eval patient(s) ({new_events} new records); "
+          f"{len(emr)} patients / {total_events} EMRTimelineEvent records total (target 250-500). "
+          "All validated against EMRTimelineEvent.")
 
     if dry_run:
         print("--dry-run: not writing emr_eval.json.")
-        sample_mrn = next(iter(emr))
+        sample_mrn = targets[0]["mrn_no"]
         print(json.dumps(emr[sample_mrn][0], indent=2)[:2500])
         return
 
@@ -304,5 +333,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--force", action="store_true", help="rebuild every patient from scratch instead of only new/grown ones")
     args = parser.parse_args()
-    main(seed=args.seed, dry_run=args.dry_run)
+    main(seed=args.seed, dry_run=args.dry_run, force=args.force)
