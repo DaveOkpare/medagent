@@ -42,6 +42,18 @@ def corpus_stats(session_seeds: Dict[str, Any]) -> Dict[str, Any]:
 
     condition_counts = Counter(seg.get("specific_condition_name") for _, _, seg in segments)
 
+    condition_by_category: Dict[str, Dict[str, int]] = {}
+    for _, _, seg in segments:
+        cat_conditions = condition_by_category.setdefault(seg["category"], {})
+        name = seg.get("specific_condition_name")
+        cat_conditions[name] = cat_conditions.get(name, 0) + 1
+    # Sort each category's conditions by count desc, and the categories themselves
+    # by their own total segment count desc, so the nested report reads richest-first.
+    condition_by_category = {
+        cat: dict(sorted(conds.items(), key=lambda kv: -kv[1]))
+        for cat, conds in sorted(condition_by_category.items(), key=lambda kv: -sum(kv[1].values()))
+    }
+
     return {
         "patients": n_patients,
         "sessions": n_sessions,
@@ -53,6 +65,8 @@ def corpus_stats(session_seeds: Dict[str, Any]) -> Dict[str, Any]:
         "severity": dist("severity"),
         "triage_category": dist("triage_category"),
         "top_conditions": dict(condition_counts.most_common(20)),
+        "all_conditions": dict(condition_counts.most_common()),
+        "condition_by_category": condition_by_category,
     }
 
 

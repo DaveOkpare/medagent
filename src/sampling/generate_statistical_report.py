@@ -34,11 +34,16 @@ styles.add(ParagraphStyle(name="Bodyc", parent=styles["BodyText"], spaceAfter=6,
 styles.add(ParagraphStyle(name="Small", parent=styles["BodyText"], fontSize=8, leading=10))
 
 
-def _dist_table(counts: dict, total: int, title: str, max_rows: int = 30):
+def _dist_table(counts: dict, total: int, title: str, max_rows: int = 30, col_widths=None):
+    """max_rows=None renders every row, uncapped -- used for the eval cohort's
+    full condition/category breakdown. The table's header row repeats on every
+    page it spans (repeatRows=1), since an uncapped table can run to several
+    pages."""
     rows = [["Count", "%", title]]
-    for k, v in sorted(counts.items(), key=lambda kv: -kv[1])[:max_rows]:
+    items = sorted(counts.items(), key=lambda kv: -kv[1])
+    for k, v in (items if max_rows is None else items[:max_rows]):
         rows.append([f"{v:,}", f"{100 * v / total:.1f}%", k])
-    t = Table(rows, colWidths=[0.7 * inch, 0.6 * inch, 5.2 * inch])
+    t = Table(rows, colWidths=col_widths or [0.7 * inch, 0.6 * inch, 5.2 * inch], repeatRows=1)
     t.setStyle(TableStyle([
         ("FONTSIZE", (0, 0), (-1, -1), 8),
         ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
@@ -49,6 +54,21 @@ def _dist_table(counts: dict, total: int, title: str, max_rows: int = 30):
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
     ]))
     return t
+
+
+def _category_condition_section(condition_by_category: dict, category_totals: dict, total: int, story: list) -> None:
+    """Every clinical category, its share of the corpus, and every distinct
+    condition drawn under it with count + % of that category's own segments --
+    the full "all clinical categories, conditions and their percentages" view."""
+    for category, conditions in condition_by_category.items():
+        cat_total = category_totals[category]
+        story.append(Paragraph(
+            f"{category} &mdash; {cat_total:,} segments ({100 * cat_total / total:.1f}% of corpus), "
+            f"{len(conditions)} distinct condition(s)",
+            styles["Bodyc"]))
+        story.append(_dist_table(conditions, cat_total, "Condition", max_rows=None,
+                                  col_widths=[0.7 * inch, 0.6 * inch, 5.2 * inch]))
+        story.append(Spacer(1, 6))
 
 
 def build():
@@ -162,21 +182,51 @@ def build():
         "here targets EMERGENCY_DISPATCH-outcome segments specifically (now &le;1 per such patient everywhere), "
         "not the broader Severe/Urgent tier, which is a softer and more clinically plausible pattern (a "
         "persona who avoids care can still have one urgent, non-emergent complaint). "
-        "&bull; <b>emr.json narrative prose</b>: the ~10 patients whose preset Rheumatic Heart Disease / "
-        "Multiple Sclerosis were replaced (Cardiomyopathy / Epilepsy respectively) had their diagnosis labels "
-        "and structured fields corrected across patients.json, patient_eval.json, emr.json, and emr_eval.json, "
-        "but a few clinical-note narrative details specific to the old diagnosis (e.g. injectable disease-"
-        "modifying therapy phrasing for the former MS patients) were not hand-rewritten -- no LLM is available "
-        "in this environment to regenerate that prose coherently, and the scale (~10 patients' full encounter "
-        "histories) was judged disproportionate to hand-edit line by line.", styles["Small"]))
+        "&bull; <b>emr.json narrative prose</b> (RESOLVED in the pass below -- see section 4): the ~10 patients "
+        "whose preset Rheumatic Heart Disease / Multiple Sclerosis were replaced (Cardiomyopathy / Epilepsy "
+        "respectively) previously had correct diagnosis labels but clinical-note prose, imaging findings, and "
+        "medication lists still describing the original disease.", styles["Small"]))
+
+    story.append(Paragraph("4. Third pass: EMR-linkage integrity, diagnosis-prose coherence, batch-job robustness", styles["H2c"]))
+    story.append(Paragraph(
+        "&bull; <b>Diagnosis-prose drift fixed</b> (sampling/fix_diagnosis_prose_drift.py, new): the 10 "
+        "Rheumatic-Heart-Disease-&rarr;-Cardiomyopathy and Multiple-Sclerosis-&rarr;-Epilepsy patients flagged "
+        "as a residual limitation in the prior pass now have their emr.json clinical notes, diagnoses lists, "
+        "imaging findings, and medications actually rewritten to match the corrected diagnosis (e.g. interferon/"
+        "demyelinating-lesion language replaced with an anti-epileptic-drug regimen and EEG-consistent findings; "
+        "rheumatic valve findings replaced with dilated-cardiomyopathy findings), rather than carrying a "
+        "relabeled-but-still-wrong clinical picture. 81 emr.json records and 4 patients.json records corrected; "
+        "verified against zero residual MS/RHD-specific terms and full Pydantic/audit-suite validation. "
+        "&bull; <b>EMR-linkage integrity</b> (sampling/fix_emr_condition_mismatches.py, re-run): a corpus-wide "
+        "sweep found 130 segments whose discussion_type strictly depends on a linked EMR encounter "
+        "(EMR_VISIT_EXPLANATION / EMR_GROUNDED_NEW_PRESENTATION / CLINICAL_DETAIL_RETRIEVAL) but whose "
+        "linked_emr_event_indices pointed at an encounter with a different diagnosis than the segment claims to "
+        "discuss -- reintroduced by this session's earlier rebalancing/persona passes touching thousands of "
+        "segments. All 130 were re-grounded in a causality-valid, condition-matching encounter via the same "
+        "sampling matrix used for fresh generation; the 9 that resampling couldn't improve (a well-child/"
+        "immunization visit whose generic segment label didn't textually match the visit's own immunization-"
+        "specific wording) were relabeled to match instead. 0 mismatches remain. "
+        "&bull; <b>Batch-job robustness to corpus growth</b>: jobs/eventplan's plan-generation stage previously "
+        "only detected a patient with a completely empty plan, silently ignoring one whose expected_num_encounters "
+        "grew past an already-generated (shorter) plan -- now growth is detected by comparing lengths, and a new "
+        "growth-mode prompt (ENCOUNTER_PLAN_GROWTH_PROMPT) asks only for the additional encounters, continuing "
+        "coherently from the fixed existing history, so already-generated Stage 2 notes for the earlier indices "
+        "are never invalidated. sampling/build_eval_emr.py, which previously rebuilt emr_eval.json from scratch "
+        "on every run, is now incremental by default (--force to opt back into a full rebuild), seeding each "
+        "patient's random draws independently so a rerun's output for already-built patients is untouched and "
+        "reproducible regardless of what else changed.", styles["Small"]))
 
     story.append(PageBreak())
 
-    for label, path in (("TRAIN -- session_seeds.json", TRAIN_PATH), ("EVAL -- session_seeds_eval.json", EVAL_PATH)):
+    section_num = 5
+    for label, path, full_detail in (
+        ("TRAIN -- session_seeds.json", TRAIN_PATH, False),
+        ("EVAL -- session_seeds_eval.json", EVAL_PATH, True),
+    ):
         session_seeds = json.loads(path.read_text(encoding="utf-8"))
         stats = corpus_stats(session_seeds)
         total = stats["segments"]
-        story.append(Paragraph(f"4. {label}", styles["H2c"]))
+        story.append(Paragraph(f"{section_num}. {label}", styles["H2c"]))
         story.append(Paragraph(
             f"{stats['patients']:,} patients / {stats['sessions']:,} sessions / {total:,} segments",
             styles["Bodyc"]))
@@ -185,8 +235,8 @@ def build():
         story.append(_dist_table(stats["discussion_type"], total, "Discussion type"))
         story.append(Spacer(1, 6))
 
-        story.append(Paragraph("Clinical category", styles["Bodyc"]))
-        story.append(_dist_table(stats["category"], total, "Category"))
+        story.append(Paragraph(f"Clinical category (all {len(stats['category'])})", styles["Bodyc"]))
+        story.append(_dist_table(stats["category"], total, "Category", max_rows=None))
         story.append(Spacer(1, 6))
 
         story.append(Paragraph("Expected outcome", styles["Bodyc"]))
@@ -201,10 +251,21 @@ def build():
         story.append(_dist_table(stats["severity"], total, "Severity"))
         story.append(Spacer(1, 6))
 
-        story.append(Paragraph("Top 20 conditions", styles["Bodyc"]))
-        story.append(_dist_table(stats["top_conditions"], total, "Condition", max_rows=20))
+        if full_detail:
+            story.append(PageBreak())
+            story.append(Paragraph(f"{section_num}a. {label} &mdash; every condition ({len(stats['all_conditions'])} distinct)", styles["H2c"]))
+            story.append(_dist_table(stats["all_conditions"], total, "Condition", max_rows=None))
+
+            story.append(PageBreak())
+            story.append(Paragraph(f"{section_num}b. {label} &mdash; every condition, grouped by clinical category", styles["H2c"]))
+            category_totals = stats["category"]
+            _category_condition_section(stats["condition_by_category"], category_totals, total, story)
+        else:
+            story.append(Paragraph(f"Top 50 conditions (of {len(stats['all_conditions'])} distinct)", styles["Bodyc"]))
+            story.append(_dist_table(stats["all_conditions"], total, "Condition", max_rows=50))
 
         story.append(PageBreak())
+        section_num += 1
 
     doc.build(story)
     print(f"Wrote {OUT_PATH}")
