@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Iterator
 
 from clinical.task import AGENT_JUDGE, ASSISTANT, TRACE_JUDGE, USER, USER_JUDGE
+from data.cultural_health_context import render_cultural_health_beliefs_hint
 from data.patients_store import load_patients
 from data.session_seeds_store import load_session_seeds
 from data.theme_rubrics_store import load_theme_rubrics, theme_rubrics_for_session
@@ -140,6 +141,7 @@ def user_prompt(patient: dict) -> str:
         patient_biodata_json=json.dumps(biodata),
         linguistic_profile_json=json.dumps(patient.get("linguistic_profile", {})),
         disposition=biodata.get("disposition", UNRENDERED),
+        cultural_health_beliefs_hint=render_cultural_health_beliefs_hint(biodata.get("nationality", "")),
         **stubbed("emr_patient_memory_summary", "chat_objective"),
     )
 

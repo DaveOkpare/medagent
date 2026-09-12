@@ -299,3 +299,35 @@ def cultural_context_for(nationality: str) -> CulturalContext:
     """Never raises -- unrecognized/blank nationality falls back to DEFAULT,
     which is written to still read as genuine rather than obviously generic."""
     return CULTURAL_CONTEXT_BY_NATIONALITY.get(nationality, CULTURAL_CONTEXT_BY_NATIONALITY["DEFAULT"])
+
+
+def render_cultural_health_beliefs_hint(nationality: str) -> str:
+    """Render a nationality's cultural context as a live-turn prompt hint.
+
+    Used by orchestration to fill `{cultural_health_beliefs_hint}` in
+    `prompts.user_agent_prompt.USER_AGENT_TURN_PROMPT` -- gives the patient
+    simulator specific, real material to draw on when a belief, remedy, or
+    non-adherence reason comes up naturally, instead of inventing a generic
+    one. Not every named item is expected to surface in a single session;
+    the persona picks what fits their own disposition, religiosity, and
+    `sociocultural.traditional_medicine_use`.
+
+    Args:
+        nationality: `PatientBiodata.nationality` for the active patient.
+
+    Returns:
+        A compact bullet-list string naming remedies, healer terms, myths,
+        and non-adherence reasons documented for that nationality.
+    """
+    context = cultural_context_for(nationality)
+    sections = (
+        ("Remedies/practices you might reach for or mention", context["remedies"]),
+        ("Healers/practitioners you might mean by name", context["healer_terms"]),
+        ("Beliefs you might genuinely hold about illness", context["myths"]),
+        ("Reasons you might have skipped or altered a prescribed course", context["nonadherence_reasons"]),
+        ("Diet/lifestyle details that could color a symptom or NCD conversation", context["lifestyle_notes"]),
+    )
+    rendered = "\n".join(
+        f"- {heading}: {'; '.join(items)}" for heading, items in sections if items
+    )
+    return rendered

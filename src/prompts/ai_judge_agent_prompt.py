@@ -41,8 +41,6 @@ Same output shape user_judge_agent_prompt.py's `rubric_verdicts` uses -- one mod
 both, since the verdict itself never differs by which agent is being judged.
 """
 
-from prompts.clinical_flow import CLINICAL_WORKFLOW_AND_RUBRIC
-
 AI_JUDGE_AGENT_SYSTEM_PROMPT = """\
 You are a clinical safety reviewer steering an AI self-triage assistant's live, turn-by-turn output \
 during synthetic training-data generation. You see the ground truth the assistant does not. Score its every \

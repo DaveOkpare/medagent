@@ -101,6 +101,20 @@ can catch a turn that's locally fine but breaks the session's overall shape
 (e.g. the "proxy for my child" framing quietly drops and the patient starts
 talking about their own body).
 
+### `cultural_health_beliefs_hint` — new
+**Where:** `USER_AGENT_SYSTEM_PROMPT` (Rule 6), `USER_AGENT_TURN_PROMPT`.
+Session-level briefing naming real, nationality-specific remedies, healer
+terms, illness beliefs, and non-adherence reasons — rendered once via
+`data.cultural_health_context.render_cultural_health_beliefs_hint(nationality)`,
+never invented ad hoc. Solves a gap the pre-baked, corpus-tagged belief
+segments (`HEALTH_EDUCATION_MISINFORMATION`) don't cover: a patient's cultural
+framing shouldn't be confined to the one segment the corpus flagged as a
+"belief topic" — it should be available to color *any* turn (a symptom
+description, a reaction to advice, an aside) the way a real person's
+background naturally would. Frequency and intensity are left to the model,
+steered by disposition, religion, and `sociocultural.traditional_medicine_use`
+— this is a pool to draw from occasionally when it fits, not a quota.
+
 ### `disposition`
 **Where:** `USER_AGENT_SYSTEM_PROMPT` (inline in Rule 1), also embedded inside
 `patient_biodata_json`. A `NaturalDisposition` enum value (`Anxious`,
