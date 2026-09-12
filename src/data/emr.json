@@ -36369,10 +36369,10 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle cell disease with vaso-occlusive pain crisis",
+            "name": "chronic kidney disease flare with acute kidney injury flare",
             "icd10_code": "D57.1"
           }
         ]
@@ -36399,8 +36399,8 @@
         "note": {
           "subjective": "Patient reports a 2‑day history of moderate, throbbing pain involving the lower back and multiple large joints (bilateral knees and hips). Pain is rated 6/10, worsens with movement, improves with rest and repositioning. No fever, cough, shortness of breath, dysuria, or recent infection. No new medications. Family members present and confirm the history. Patient states she has been drinking fluids but feels she could increase intake.",
           "objective": "Vitals: BP 130/80 mmHg, PR 94 bpm, Temp 37.0°C, RR 16 breaths/min, SpO2 98% on room air. Weight 65 kg, height 160 cm. General: alert, oriented, in mild distress due to pain. Musculoskeletal: tenderness over lumbar spine, bilateral knees and hips with limited range of motion due to pain; no swelling, erythema, or crepitus. No signs of infection, no chest pain, lung auscultation clear, cardiovascular exam normal. No abdominal tenderness.",
-          "assessment": "Acute vaso-occlusive pain crisis secondary to sickle cell disease. No fever, no respiratory compromise, and baseline labs are unchanged. Patient remains hemodynamically stable and does not meet criteria for admission.",
-          "plan": "1. Oral hydration: encourage at least 2.5 L of fluids daily; give oral rehydration solution if needed. 2. Analgesia: acetaminophen 650 mg PO q6h PRN for pain, max 4 g/day. 3. Continue disease‑modifying therapy: folic acid 1 mg PO daily and hydroxyurea 500 mg PO daily as already prescribed. 4. Educate patient and family on early signs of crisis escalation (worsening pain, fever, chest pain, difficulty breathing) and advise immediate return to clinic or emergency department if any develop. 5. Follow‑up appointment in 7 days to reassess pain control and review labs. 6. Document pain score at each visit; current reported pain 6/10."
+          "assessment": "Acute acute kidney injury flare secondary to chronic kidney disease flare. No fever, no respiratory compromise, and baseline labs are unchanged. Patient remains hemodynamically stable and does not meet criteria for admission.",
+          "plan": "1. Oral hydration: encourage at least 2.5 L of fluids daily; give oral rehydration solution if needed. 2. Analgesia: acetaminophen 650 mg PO q6h PRN for pain, max 4 g/day. 3. Continue disease‑modifying therapy: erythropoietin-stimulating agent 1 mg PO daily and an ACE inhibitor 500 mg PO daily as already prescribed. 4. Educate patient and family on early signs of crisis escalation (worsening pain, fever, chest pain, difficulty breathing) and advise immediate return to clinic or emergency department if any develop. 5. Follow‑up appointment in 7 days to reassess pain control and review labs. 6. Document pain score at each visit; current reported pain 6/10."
         }
       },
       "lab_results": [
@@ -36444,7 +36444,7 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "folic acid",
+          "drug_name": "erythropoietin-stimulating agent",
           "dosage": 1.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -36453,7 +36453,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "hydroxyurea",
+          "drug_name": "an ACE inhibitor",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -36481,10 +36481,10 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle cell disease, steady-state",
+            "name": "Chronic Kidney Disease, stable",
             "icd10_code": "D57.9"
           }
         ]
@@ -36510,8 +36510,8 @@
         "note": {
           "subjective": "Patient reports feeling well with no pain episodes, fevers, or new urinary problems since her last visit six months ago. She says she has been sleeping well, eating normally, and drinking fluids regularly. The family attends the appointment together and confirms adherence to medications and use of the walking frame.",
           "objective": "Vitals: BP 138/80 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.8°C, SpO2 97% on room air. Weight 58 kg, Height 155 cm, MUAC 24 cm. General: alert, oriented, mild conjunctival pallor, no scleral icterus. Cardiopulmonary exam normal. Abdomen soft, non‑tender, no hepatosplenomegaly. Musculoskeletal: gait stable with walking frame, no joint swelling. No leg ulcers or skin breakdown.\n\nLaboratory: Full blood count shows hemoglobin 9.4 g/dL (chronic anemia) with normal white cell and platelet counts. Renal panel stable (creatinine 1.6 mg/dL, eGFR 45 mL/min/1.73m2, urine protein/creatinine ratio 0.3 mg/mg).",
-          "assessment": "The patient is a 77‑year‑old female with known sickle cell disease (SCD) who presents for routine steady‑state follow‑up. No pain crises, infections, or new organ symptoms are reported. Laboratory studies show chronic mild anemia consistent with her baseline and stable renal function (CKD stage 3) without evidence of acute deterioration. Current disease‑modifying therapy with hydroxyurea and folic acid appears effective and well‑tolerated.",
-          "plan": "1. Continue hydroxyurea 500 mg PO daily and folic acid 1 mg PO daily; reinforce adherence.\n2. Maintain adequate hydration (≥2 L fluid/day) and avoid extreme temperatures.\n3. Repeat CBC and renal panel in 3 months; earlier if symptoms develop.\n4. Encourage continued use of walking frame; arrange physiotherapy review in 6 months for fall‑prevention.\n5. Schedule next routine outpatient follow‑up in 3 months; family instructed to bring patient promptly if any pain crisis, fever, or new urinary symptoms occur.\n6. Provide education to patient and family on signs of acute chest syndrome and importance of early presentation."
+          "assessment": "The patient is a 77‑year‑old female with known chronic kidney disease flare (SCD) who presents for routine steady‑state follow‑up. No pain crises, infections, or new organ symptoms are reported. Laboratory studies show chronic mild anemia consistent with her baseline and stable renal function (CKD stage 3) without evidence of acute deterioration. Current disease‑modifying therapy with an ACE inhibitor and erythropoietin-stimulating agent appears effective and well‑tolerated.",
+          "plan": "1. Continue an ACE inhibitor 500 mg PO daily and erythropoietin-stimulating agent 1 mg PO daily; reinforce adherence.\n2. Maintain adequate hydration (≥2 L fluid/day) and avoid extreme temperatures.\n3. Repeat CBC and renal panel in 3 months; earlier if symptoms develop.\n4. Encourage continued use of walking frame; arrange physiotherapy review in 6 months for fall‑prevention.\n5. Schedule next routine outpatient follow‑up in 3 months; family instructed to bring patient promptly if any pain crisis, fever, or new urinary symptoms occur.\n6. Provide education to patient and family on signs of acute chest syndrome and importance of early presentation."
         }
       },
       "lab_results": [
@@ -36579,7 +36579,7 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "Folic acid",
+          "drug_name": "erythropoietin-stimulating agent",
           "dosage": 1.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -36588,7 +36588,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "Hydroxyurea",
+          "drug_name": "an ACE inhibitor",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -36765,7 +36765,7 @@
             "icd10_code": "N18.9"
           },
           {
-            "name": "Sickle cell disease, unspecified",
+            "name": "chronic kidney disease flare, unspecified",
             "icd10_code": "D57.1"
           }
         ]
@@ -36792,8 +36792,8 @@
         "note": {
           "subjective": "Patient reports feeling well, no new pain crises, and no swelling of legs or feet. She adheres to the prescribed low‑salt diet and fluid limits. Daughter reports that transport to appointments remains reliable and that medication bottles are refilled on schedule. No new urinary symptoms, shortness of breath, or chest pain.",
           "objective": "Vital signs: BP 148/86 mmHg, Pulse 78/min, RR 16/min, Temp 36.7°C, O2 sat 98% RA, Weight 65 kg, Height 160 cm. General: alert, oriented, no acute distress. Cardiovascular: regular rate and rhythm, no murmurs. Respiratory: clear bilaterally. Abdomen: soft, non‑tender, no hepatosplenomegaly. Extremities: no edema, pulses palpable. No jaundice or scleral icterus.\nLaboratory review (see above) confirms stable CKD parameters and mild proteinuria. CBC stable, no acute anemia.\nPhysical exam aligns with chronic disease stability.",
-          "assessment": "1. Chronic kidney disease, stage 3b (eGFR 30) – stable compared with prior values; no new signs of progression.\n2. Sickle cell disease – stable, no pain crisis or acute complications.\n3. Mild, controlled hypertension (BP 148/86) – likely secondary to CKD; no peripheral edema noted.\n4. Adherence to dietary sodium restriction and fluid limits is good as reported by patient and daughter.\n5. No evidence of infection or new anemia.",
-          "plan": "1. Continue lisinopril 10 mg PO daily; re‑check BP in 4 weeks.\n2. Maintain current hydroxyurea 500 mg PO daily for sickle cell disease; monitor CBC every 3 months.\n3. Continue folic acid 1 mg PO daily.\n4. Counsel patient and daughter on low‑sodium diet (<2 g/day) and fluid restriction ~1.5 L/day consistent with CKD stage.\n5. Advise monthly home blood pressure monitoring; log values and bring to next visit.\n6. Repeat renal panel (creatinine, eGFR, electrolytes) and urinalysis in 3 months.\n7. Encourage continued use of walking frame for safety; arrange physiotherapy review if needed.\n8. Follow‑up in 3 months (routine CKD and sickle cell review) or sooner if symptoms change (edema, worsening fatigue, hematuria, or pain crisis)."
+          "assessment": "1. Chronic kidney disease, stage 3b (eGFR 30) – stable compared with prior values; no new signs of progression.\n2. chronic kidney disease flare – stable, no pain crisis or acute complications.\n3. Mild, controlled hypertension (BP 148/86) – likely secondary to CKD; no peripheral edema noted.\n4. Adherence to dietary sodium restriction and fluid limits is good as reported by patient and daughter.\n5. No evidence of infection or new anemia.",
+          "plan": "1. Continue lisinopril 10 mg PO daily; re‑check BP in 4 weeks.\n2. Maintain current an ACE inhibitor 500 mg PO daily for chronic kidney disease flare; monitor CBC every 3 months.\n3. Continue erythropoietin-stimulating agent 1 mg PO daily.\n4. Counsel patient and daughter on low‑sodium diet (<2 g/day) and fluid restriction ~1.5 L/day consistent with CKD stage.\n5. Advise monthly home blood pressure monitoring; log values and bring to next visit.\n6. Repeat renal panel (creatinine, eGFR, electrolytes) and urinalysis in 3 months.\n7. Encourage continued use of walking frame for safety; arrange physiotherapy review if needed.\n8. Follow‑up in 3 months (routine CKD and chronic kidney disease review) or sooner if symptoms change (edema, worsening fatigue, hematuria, or pain crisis)."
         }
       },
       "lab_results": [
@@ -36894,7 +36894,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "hydroxyurea",
+          "drug_name": "an ACE inhibitor",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -36903,7 +36903,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "folic acid",
+          "drug_name": "erythropoietin-stimulating agent",
           "dosage": 1.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -36931,10 +36931,10 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle cell disease with vaso-occlusive pain crisis (hip)",
+            "name": "chronic kidney disease flare with acute kidney injury flare (hip)",
             "icd10_code": "D57.0"
           },
           {
@@ -36963,10 +36963,10 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Patient reports a one‑day history of dull, throbbing pain in both hips, limiting her ability to walk and sit comfortably. No fever, chills, urinary symptoms, or swelling noted. She has been drinking fluids and took over‑the‑counter paracetamol at home with minimal relief. She states her sickle cell disease is generally well‑controlled and she is adhering to hydroxyurea and folic acid. No recent trauma.",
+          "subjective": "Patient reports a one‑day history of dull, throbbing pain in both hips, limiting her ability to walk and sit comfortably. No fever, chills, urinary symptoms, or swelling noted. She has been drinking fluids and took over‑the‑counter paracetamol at home with minimal relief. She states her chronic kidney disease flare is generally well‑controlled and she is adhering to an ACE inhibitor and erythropoietin-stimulating agent. No recent trauma.",
           "objective": "Vitals: BP 130/80 mmHg, PR 88 bpm, Temp 37.2°C, RR 16 breaths/min, SpO2 98% on room air. Weight 65 kg, Height 160 cm. Physical exam shows mild tenderness over bilateral hips with limited range of motion due to pain; no erythema, swelling, or warmth. Cardiovascular exam regular rate and rhythm, lungs clear bilaterally. Abdomen soft, non-tender. No peripheral edema. Neurologic exam grossly intact.",
-          "assessment": "Mild vaso-occlusive pain crisis of sickle cell disease involving the hips, managed conservatively. Chronic kidney disease remains stable with no acute change in renal function.",
-          "plan": "1. Continue oral hydration; encourage intake of water and oral rehydration solution. 2. Acetaminophen 500 mg PO q6h PRN for pain, max 4 g/day, for up to 5 days. 3. Maintain current hydroxyurea 500 mg PO daily and folic acid 1 mg PO daily. 4. Review full blood count and renal panel results (performed today) – stable with baseline anemia. 5. Educate patient and caregiver on early warning signs (fever >38°C, worsening pain, urinary changes) and advise immediate return if they occur. 6. Follow‑up in the outpatient clinic in 3 days or sooner if pain worsens."
+          "assessment": "Mild acute kidney injury flare of chronic kidney disease flare involving the hips, managed conservatively. Chronic kidney disease remains stable with no acute change in renal function.",
+          "plan": "1. Continue oral hydration; encourage intake of water and oral rehydration solution. 2. Acetaminophen 500 mg PO q6h PRN for pain, max 4 g/day, for up to 5 days. 3. Maintain current an ACE inhibitor 500 mg PO daily and erythropoietin-stimulating agent 1 mg PO daily. 4. Review full blood count and renal panel results (performed today) – stable with baseline anemia. 5. Educate patient and caregiver on early warning signs (fever >38°C, worsening pain, urinary changes) and advise immediate return if they occur. 6. Follow‑up in the outpatient clinic in 3 days or sooner if pain worsens."
         }
       },
       "lab_results": [
@@ -37034,7 +37034,7 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "hydroxyurea",
+          "drug_name": "an ACE inhibitor",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -37043,7 +37043,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "folic acid",
+          "drug_name": "erythropoietin-stimulating agent",
           "dosage": 1.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -37071,10 +37071,10 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, steady state",
+            "name": "chronic kidney disease flare, steady state",
             "icd10_code": "D57.0"
           },
           {
@@ -37105,8 +37105,8 @@
         "note": {
           "subjective": "Patient reports feeling well, no pain episodes or new symptoms since last visit. No urinary complaints, no fatigue beyond usual. Daughter confirms medication adherence and that patient remains calm and composed. No recent hospitalizations or infections.",
           "objective": "Vitals: BP 132/80 mmHg, PR 78 bpm, Temp 36.8°C, RR 16 breaths/min, O2 saturation 97% on room air, weight 62 kg, height 158 cm. General: well‑appearing, mildly pale conjunctiva, no scleral icterus. Cardiovascular: regular rate and rhythm, no murmurs. Respiratory: clear breath sounds bilaterally. Abdomen: soft, non‑tender, no hepatosplenomegaly. Extremities: no edema, full range of motion, gait stable with walking frame.\n\nPhysical exam otherwise normal.",
-          "assessment": "The patient is at her steady‑state baseline for sickle cell disease with no pain crisis, and her chronic kidney disease remains stable (eGFR ~45). Laboratory studies show hemoglobin consistent with her known baseline and renal function unchanged.\n\nPlan includes continuation of disease‑modifying therapy and routine monitoring.",
-          "plan": "1. Continue folic acid 1 mg PO daily and hydroxyurea 500 mg PO daily.\n2. CBC in 3 months to monitor hemoglobin and reticulocyte response.\n3. Renal panel annually; repeat now shows stable kidney function.\n4. Encourage adequate oral hydration (≥2 L/day) and avoid extreme temperatures.\n5. Review pain‑crisis trigger education with patient and daughter.\n6. Schedule next routine follow‑up in 3 months.\n7. Vaccinations up‑to‑date; reinforce influenza and pneumococcal vaccination annually."
+          "assessment": "The patient is at her steady‑state baseline for chronic kidney disease flare with no pain crisis, and her chronic kidney disease remains stable (eGFR ~45). Laboratory studies show hemoglobin consistent with her known baseline and renal function unchanged.\n\nPlan includes continuation of disease‑modifying therapy and routine monitoring.",
+          "plan": "1. Continue erythropoietin-stimulating agent 1 mg PO daily and an ACE inhibitor 500 mg PO daily.\n2. CBC in 3 months to monitor hemoglobin and reticulocyte response.\n3. Renal panel annually; repeat now shows stable kidney function.\n4. Encourage adequate oral hydration (≥2 L/day) and avoid extreme temperatures.\n5. Review pain‑crisis trigger education with patient and daughter.\n6. Schedule next routine follow‑up in 3 months.\n7. Vaccinations up‑to‑date; reinforce influenza and pneumococcal vaccination annually."
         }
       },
       "lab_results": [
@@ -37168,7 +37168,7 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "folic acid",
+          "drug_name": "erythropoietin-stimulating agent",
           "dosage": 1.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -37177,7 +37177,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "hydroxyurea",
+          "drug_name": "an ACE inhibitor",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -37196,14 +37196,14 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
             "name": "Avascular necrosis of right femoral head",
             "icd10_code": "M87.051"
           },
           {
-            "name": "Sickle cell disease, steady state",
+            "name": "chronic kidney disease flare, steady state",
             "icd10_code": "D57.1"
           }
         ]
@@ -37227,10 +37227,10 @@
           "specialty": "General/Staff Nurse"
         },
         "note": {
-          "subjective": "Patient reports persistent right hip pain for the past 4–5 weeks. Pain is described as a deep, dull ache worsening with weight‑bearing and walking, and it does not follow the typical pattern of a sickle cell pain crisis. No fever, no recent trauma, no swelling. The pain limits her ability to walk unaided and has begun to affect daily activities. She denies new urinary or respiratory symptoms. Family notes that she has been using a cane intermittently.",
-          "objective": "Vitals: BP 132/80 mmHg, PR 78 bpm, Temp 36.8°C, RR 16 breaths/min, SpO2 97% on room air. Weight 62 kg, Height 158 cm. Physical exam reveals antalgic gait, limited active and passive range of motion of the right hip with pain on internal rotation. No swelling, erythema, or warmth. No fever or signs of infection.\nLaboratory: Full blood count within expected chronic sickle cell baseline (Hb 9.5 g/dL, WBC 7.0, Platelets 250). Imaging: MRI confirms AVN of right femoral head.",
-          "assessment": "1. Avascular necrosis of the right femoral head, a known complication of sickle cell disease, causing chronic hip pain and limited mobility.\n2. Sickle cell disease, steady state – no acute crisis noted.\n3. Chronic kidney disease remains stable (baseline labs unchanged).",
-          "plan": "1. Continue folic acid 1 mg PO daily and hydroxyurea 500 mg PO daily as per chronic SCD regimen.\n2. Add acetaminophen 500 mg PO q6h PRN for hip pain, maximum 3 g per day.\n3. Refer to orthopedics for evaluation of surgical options (core decompression vs. arthroplasty) if pain progresses.\n4. Initiate physiotherapy focusing on hip range‑of‑motion exercises, gait training, and safe use of a walking frame.\n5. Educate patient and family on activity modification, fall‑prevention, and importance of maintaining hydration.\n6. Follow‑up in 4 weeks in the outpatient clinic; sooner if pain worsens or new symptoms develop. Repeat CBC in 3 months to monitor chronic SCD status."
+          "subjective": "Patient reports persistent right hip pain for the past 4–5 weeks. Pain is described as a deep, dull ache worsening with weight‑bearing and walking, and it does not follow the typical pattern of a chronic kidney disease flare. No fever, no recent trauma, no swelling. The pain limits her ability to walk unaided and has begun to affect daily activities. She denies new urinary or respiratory symptoms. Family notes that she has been using a cane intermittently.",
+          "objective": "Vitals: BP 132/80 mmHg, PR 78 bpm, Temp 36.8°C, RR 16 breaths/min, SpO2 97% on room air. Weight 62 kg, Height 158 cm. Physical exam reveals antalgic gait, limited active and passive range of motion of the right hip with pain on internal rotation. No swelling, erythema, or warmth. No fever or signs of infection.\nLaboratory: Full blood count within expected chronic chronic kidney disease baseline (Hb 9.5 g/dL, WBC 7.0, Platelets 250). Imaging: MRI confirms AVN of right femoral head.",
+          "assessment": "1. Avascular necrosis of the right femoral head, a known complication of chronic kidney disease flare, causing chronic hip pain and limited mobility.\n2. chronic kidney disease flare, steady state – no acute crisis noted.\n3. Chronic kidney disease remains stable (baseline labs unchanged).",
+          "plan": "1. Continue erythropoietin-stimulating agent 1 mg PO daily and an ACE inhibitor 500 mg PO daily as per chronic SCD regimen.\n2. Add acetaminophen 500 mg PO q6h PRN for hip pain, maximum 3 g per day.\n3. Refer to orthopedics for evaluation of surgical options (core decompression vs. arthroplasty) if pain progresses.\n4. Initiate physiotherapy focusing on hip range‑of‑motion exercises, gait training, and safe use of a walking frame.\n5. Educate patient and family on activity modification, fall‑prevention, and importance of maintaining hydration.\n6. Follow‑up in 4 weeks in the outpatient clinic; sooner if pain worsens or new symptoms develop. Repeat CBC in 3 months to monitor chronic SCD status."
         }
       },
       "lab_results": [
@@ -37282,7 +37282,7 @@
       ],
       "medications": [
         {
-          "drug_name": "folic acid",
+          "drug_name": "erythropoietin-stimulating agent",
           "dosage": 1.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -37291,7 +37291,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "hydroxyurea",
+          "drug_name": "an ACE inhibitor",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -37319,10 +37319,10 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle cell disease, steady state",
+            "name": "chronic kidney disease flare, steady state",
             "icd10_code": "D57.0"
           },
           {
@@ -37357,8 +37357,8 @@
         "note": {
           "subjective": "The patient presents for routine follow‑up of her sickle‑cell disease and hip condition. She reports that the walking frame provided at the last visit has greatly improved her stability and reduced hip discomfort. No recent pain crises, fevers, urinary symptoms, or new swelling. Family members have adapted to assisting her with the frame and report no concerns with daily activities.",
           "objective": "Vital signs: BP 132/78 mmHg, PR 78 bpm, Temp 36.8 °C, RR 16 breaths/min, O2 sat 97% on room air, weight 64 kg, height 155 cm. General: mildly pale conjunctivae, no icterus, no edema. Cardiovascular: regular rate and rhythm, no murmurs. Respiratory: clear to auscultation bilaterally. Abdomen: soft, non‑tender, no organomegaly. Musculoskeletal: left hip shows limited active range of motion due to avascular necrosis, no erythema or effusion; patient ambulating with a four‑point walking frame, gait stable. Neurologic: intact, oriented, no focal deficits.",
-          "assessment": "1. Sickle cell disease remains in steady‑state with chronic anemia but no acute vaso‑occlusive crisis. 2. Avascular necrosis of the left hip is stable; the patient is using a walking frame which has reduced pain and improved balance. 3. Chronic kidney disease remains unchanged from prior assessments.\nThe patient’s overall functional status is good with the assistive device.",
-          "plan": "1. Continue folic acid 1 mg PO daily and hydroxyurea 500 mg PO daily as chronic sickle‑cell therapy.\n2. Continue current CKD regimen (lisinopril 10 mg PO daily) and monitor serum creatinine/eGFR every 3 months.\n3. Maintain use of the walking frame; refer to physiotherapy for gait training and strengthening exercises.\n4. Provide acetaminophen 500 mg PO PRN for breakthrough hip pain, not to exceed 3 g per day.\n5. Order repeat full blood count and renal panel at next routine visit (in 3 months).\n6. Educate patient and family on signs of sickle‑cell crisis and when to seek urgent care.\n7. Schedule routine follow‑up in 3 months."
+          "assessment": "1. chronic kidney disease flare remains in steady‑state with chronic anemia but no acute acute kidney injury flare. 2. Avascular necrosis of the left hip is stable; the patient is using a walking frame which has reduced pain and improved balance. 3. Chronic kidney disease remains unchanged from prior assessments.\nThe patient’s overall functional status is good with the assistive device.",
+          "plan": "1. Continue erythropoietin-stimulating agent 1 mg PO daily and an ACE inhibitor 500 mg PO daily as chronic sickle‑cell therapy.\n2. Continue current CKD regimen (lisinopril 10 mg PO daily) and monitor serum creatinine/eGFR every 3 months.\n3. Maintain use of the walking frame; refer to physiotherapy for gait training and strengthening exercises.\n4. Provide acetaminophen 500 mg PO PRN for breakthrough hip pain, not to exceed 3 g per day.\n5. Order repeat full blood count and renal panel at next routine visit (in 3 months).\n6. Educate patient and family on signs of sickle‑cell crisis and when to seek urgent care.\n7. Schedule routine follow‑up in 3 months."
         }
       },
       "lab_results": [
@@ -37396,7 +37396,7 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "Folic acid",
+          "drug_name": "erythropoietin-stimulating agent",
           "dosage": 1.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -37405,7 +37405,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "Hydroxyurea",
+          "drug_name": "an ACE inhibitor",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -37440,7 +37440,7 @@
             "icd10_code": "N18.3"
           },
           {
-            "name": "Sickle cell disease without crisis",
+            "name": "chronic kidney disease flare without crisis",
             "icd10_code": "D57.1"
           }
         ]
@@ -37465,10 +37465,10 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Patient reports she has adapted well to the walking frame and feels stable. She denies new pain, shortness of breath, swelling beyond mild ankles, or changes in urine output. She states she follows the recommended low-sodium diet and fluid restriction. Family notes that furniture has been rearranged to reduce fall risk. No recent sickle cell pain crises.",
+          "subjective": "Patient reports she has adapted well to the walking frame and feels stable. She denies new pain, shortness of breath, swelling beyond mild ankles, or changes in urine output. She states she follows the recommended low-sodium diet and fluid restriction. Family notes that furniture has been rearranged to reduce fall risk. No recent chronic kidney disease pain crises.",
           "objective": "Vital signs: BP 145/85 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.8°C, SpO2 97% on room air. Weight 55.0 kg, Height 160 cm. Physical exam notable for 1+ pitting edema at bilateral ankles, no ascites, clear lungs, regular heart rhythm, no abdominal tenderness, gait stable with walking frame. Labs as documented above show stable CKD parameters and mild anemia of chronic disease.",
-          "assessment": "Adjuvant chronic kidney disease stage 3b remains stable with eGFR 28 mL/min/1.73m2, mild proteinuria 1+, and controlled hypertension on lisinopril. No new edema beyond mild bilateral ankle pitting. Sickle cell disease remains quiescent without pain crisis. Dietary and fluid restriction adherence is good per patient and family report.",
-          "plan": "1. Continue lisinopril 10 mg oral once daily for renoprotection and BP control. 2. Maintain hydroxyurea 500 mg daily and folic acid 1 mg daily for sickle cell disease. 3. Encourage low-sodium diet, limit daily protein to 0.8 g/kg, and maintain fluid intake of ~1.5 L/day as tolerated. 4. Monitor blood pressure at home; target <130/80 mmHg. 5. Repeat renal panel, urinalysis, and CBC in 3 months. 6. Reinforce use of walking frame; family has rearranged home furniture to improve safety. 7. Provide education on signs of worsening edema or uremic symptoms and instruct to seek care if they develop. Follow up in clinic in 3 months or sooner if symptoms change."
+          "assessment": "Adjuvant chronic kidney disease stage 3b remains stable with eGFR 28 mL/min/1.73m2, mild proteinuria 1+, and controlled hypertension on lisinopril. No new edema beyond mild bilateral ankle pitting. chronic kidney disease flare remains quiescent without pain crisis. Dietary and fluid restriction adherence is good per patient and family report.",
+          "plan": "1. Continue lisinopril 10 mg oral once daily for renoprotection and BP control. 2. Maintain an ACE inhibitor 500 mg daily and erythropoietin-stimulating agent 1 mg daily for chronic kidney disease flare. 3. Encourage low-sodium diet, limit daily protein to 0.8 g/kg, and maintain fluid intake of ~1.5 L/day as tolerated. 4. Monitor blood pressure at home; target <130/80 mmHg. 5. Repeat renal panel, urinalysis, and CBC in 3 months. 6. Reinforce use of walking frame; family has rearranged home furniture to improve safety. 7. Provide education on signs of worsening edema or uremic symptoms and instruct to seek care if they develop. Follow up in clinic in 3 months or sooner if symptoms change."
         }
       },
       "lab_results": [
@@ -37575,7 +37575,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "hydroxyurea",
+          "drug_name": "an ACE inhibitor",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -37584,7 +37584,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "folic acid",
+          "drug_name": "erythropoietin-stimulating agent",
           "dosage": 1.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -37603,10 +37603,10 @@
         "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle cell vaso-occlusive crisis",
+            "name": "chronic kidney disease acute kidney injury flare",
             "icd10_code": "D57.0"
           },
           {
@@ -37636,7 +37636,7 @@
         "note": {
           "subjective": "Patient brought by daughter with 12‑hour history of severe, generalized bone pain described as 8/10, worsening despite over‑the‑counter acetaminophen. Pain began after a hot afternoon with limited fluid intake. Daughter notes patient appears unusually tired, has dry lips, and a low‑grade fever of 38.2°C measured at home. No cough, dyspnea, chest pain, dysuria, or recent travel. No known sick contacts.",
           "objective": "Vitals: Temp 38.2°C, HR 110 bpm, RR 22 breaths/min, BP 130/80 mmHg, SpO2 96% on room air. Weight 58 kg, Height 155 cm. Patient appears distressed, clutching to lumbar region and hips, diaphoretic, dry oral mucosa, scleral icterus present. No crepitations on lung auscultation, heart regular, abdomen soft, no hepatosplenomegaly. No evident infection focus.\n\nLaboratory: Hb 6.7 g/dL, retic 12%, WBC 13.2, platelets 250, creatinine 2.2 (baseline 2.0), BUN 28. Chest X‑ray: no infiltrates.",
-          "assessment": "Severe sickle cell vaso‑occlusive crisis precipitated by dehydration in a hot environment. Hemoglobin markedly reduced with a compensatory reticulocytosis. No radiographic evidence of acute chest syndrome. Dehydration evident clinically and by rising creatinine. Pain controlled with IV morphine; monitoring for possible need of simple transfusion if Hb falls <7 g/dL or symptomatic. \n\nDifferential includes infection‑triggered crisis, but no fever >38.5°C, WBC only modestly elevated, and urinalysis (not shown) was unremarkable.",
+          "assessment": "Severe chronic kidney disease acute kidney injury flare precipitated by dehydration in a hot environment. Hemoglobin markedly reduced with a compensatory reticulocytosis. No radiographic evidence of acute chest syndrome. Dehydration evident clinically and by rising creatinine. Pain controlled with IV morphine; monitoring for possible need of simple transfusion if Hb falls <7 g/dL or symptomatic. \n\nDifferential includes infection‑triggered crisis, but no fever >38.5°C, WBC only modestly elevated, and urinalysis (not shown) was unremarkable.",
           "plan": "1. Intravenous hydration: 1 L Normal saline bolus over 1 hour, then maintenance 125 mL/hr.\n2. Analgesia: Morphine 2 mg IV q15 min PRN until pain score ≤4, then transition to oral ibuprofen 400 mg q6h PRN.\n3. Monitor urine output, vitals q30 min for first 2 hrs then q1 hr.\n4. Repeat CBC and BMP in 12 hrs.\n5. Hold transfusion unless Hb <7 g/dL or symptomatic hypoxia.\n6. Educate patient and daughter on aggressive oral fluid intake (≥2 L/day) and avoidance of heat exposure; provide written hydration plan.\n7. Discharge home once pain controlled (≤3/10), vitals stable, and adequate oral intake achieved.\n8. Follow‑up sickle‑cell clinic in 1 week and nephrology in 2 weeks."
         }
       },
@@ -37750,10 +37750,10 @@
         "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Vaso-Occlusive Crisis",
+            "name": "chronic kidney disease acute kidney injury flare",
             "icd10_code": "D57.0"
           },
           {
@@ -37782,9 +37782,9 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Admission for sickle cell vaso‑occlusive crisis with dehydration and acute pain requiring inpatient monitoring and fluid resuscitation.",
-          "daily_notes": "Day 1 (Admission): Patient presented with severe lower back and bilateral hip pain, temp 38.3°C, PR 110, RR 22, BP 130/80. Labs revealed Hb 7.2 g/dL, reticulocytosis 12%, creatinine 1.9 mg/dL. Started on IV normal saline 1 L over 8 h, morphine 2 mg q4h PRN, acetaminophen q6h, continued hydroxyurea and folic acid. Fluid balance +700 mL; urine output 0.8 mL/kg/h.\nDay 2: Pain reduced to mild, able to sit up with frame support. Repeat CBC stable, creatinine down to 1.6 mg/dL. Chest X-ray performed – no infiltrates. Continued IV fluids, transitioned to oral hydration. Morphine tapered to 1 mg q6h.\nDay 3: Pain controlled with oral acetaminophen and low‑dose morphine PRN. Creatinine 1.4 mg/dL, eGFR improving. Began planning discharge with reinforced hydration plan, walking frame use, and sickle cell education. Discharge meds reviewed.\n",
-          "assessment": "The patient is experiencing a sickle cell vaso-occlusive crisis precipitated primarily by dehydration in a hot weather environment. Pain is now controlled with IV opioids, and hemoglobin remains low but stable. Acute kidney injury secondary to hypovolemia is present but improving with aggressive fluid resuscitation. No evidence of infection or acute chest syndrome was identified.",
+          "reason": "Admission for chronic kidney disease acute kidney injury flare with dehydration and acute pain requiring inpatient monitoring and fluid resuscitation.",
+          "daily_notes": "Day 1 (Admission): Patient presented with severe lower back and bilateral hip pain, temp 38.3°C, PR 110, RR 22, BP 130/80. Labs revealed Hb 7.2 g/dL, reticulocytosis 12%, creatinine 1.9 mg/dL. Started on IV normal saline 1 L over 8 h, morphine 2 mg q4h PRN, acetaminophen q6h, continued an ACE inhibitor and erythropoietin-stimulating agent. Fluid balance +700 mL; urine output 0.8 mL/kg/h.\nDay 2: Pain reduced to mild, able to sit up with frame support. Repeat CBC stable, creatinine down to 1.6 mg/dL. Chest X-ray performed – no infiltrates. Continued IV fluids, transitioned to oral hydration. Morphine tapered to 1 mg q6h.\nDay 3: Pain controlled with oral acetaminophen and low‑dose morphine PRN. Creatinine 1.4 mg/dL, eGFR improving. Began planning discharge with reinforced hydration plan, walking frame use, and chronic kidney disease education. Discharge meds reviewed.\n",
+          "assessment": "The patient is experiencing a chronic kidney disease acute kidney injury flare precipitated primarily by dehydration in a hot weather environment. Pain is now controlled with IV opioids, and hemoglobin remains low but stable. Acute kidney injury secondary to hypovolemia is present but improving with aggressive fluid resuscitation. No evidence of infection or acute chest syndrome was identified.",
           "operative_log": null,
           "observations": "Total fluid intake 2500 mL, urine output 1800 mL, net positive balance +700 mL. No diuresis beyond expected. No fever after day 1. No new respiratory symptoms."
         }
@@ -37919,7 +37919,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "Hydroxyurea",
+          "drug_name": "an ACE inhibitor",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -37928,7 +37928,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "Folic Acid",
+          "drug_name": "erythropoietin-stimulating agent",
           "dosage": 1.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -37947,10 +37947,10 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle cell disease, steady state",
+            "name": "chronic kidney disease flare, steady state",
             "icd10_code": "D57.1"
           },
           {
@@ -37981,8 +37981,8 @@
         "note": {
           "subjective": "Patient reports feeling well since her discharge after the severe pain crisis 2 months ago. She denies any new pain, swelling, fever, or urinary symptoms. She notes she has been drinking water regularly and her daughter assists with fluid reminders. She feels her energy is similar to usual baseline and is satisfied with her current medication regimen. Family members confirm adherence and have reviewed strategies to avoid dehydration‑triggered crises.",
           "objective": "Vital signs: BP 132/78 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.8°C, SpO2 97% on room air, weight 55 kg, height 158 cm. \nPhysical exam: well‑appearing, no scleral icterus, no peripheral edema, cardiac rhythm regular, lungs clear to auscultation, abdomen soft, no hepatosplenomegaly. No joint tenderness or swelling.\nLaboratory review: Full blood count shows hemoglobin 9.8 g/dL (baseline chronic anemia), WBC 7.2 x10^9/L, platelets 250 x10^9/L. Renal panel stable with creatinine 1.4 mg/dL, eGFR 45 mL/min/1.73m2.",
-          "assessment": "The patient is in steady‑state sickle cell disease with chronic anemia that remains at her usual baseline. Chronic kidney disease remains stage 3 with stable creatinine and eGFR. No new pain, fever, or signs of dehydration are noted.\n\nPlan focuses on maintaining hydroxyurea therapy, folic acid supplementation, and reinforcing hydration and crisis‑prevention education.\n\nOverall functional status is unchanged; the patient is calm, cooperative, and well supported by her family.",
-          "plan": "1. Continue hydroxyurea 500 mg orally once daily.\n2. Continue folic acid 1 mg orally once daily.\n3. Encourage at least 2 L of oral fluids daily, especially in warm weather; avoid prolonged dehydration.\n4. Reinforce sickle‑cell crisis prevention: gradual temperature changes, prompt hydration at first sign of pain, early analgesia.\n5. Schedule repeat full blood count and renal function panel in 3 months.\n6. Return to clinic sooner if new pain crisis, fever, increased fatigue, urine changes, or swelling develops.\n7. Provide educational handout on hydration and crisis signs; family to assist with fluid reminders.\n8. No medication changes needed at this visit."
+          "assessment": "The patient is in steady‑state chronic kidney disease flare with chronic anemia that remains at her usual baseline. Chronic kidney disease remains stage 3 with stable creatinine and eGFR. No new pain, fever, or signs of dehydration are noted.\n\nPlan focuses on maintaining an ACE inhibitor therapy, erythropoietin-stimulating agent supplementation, and reinforcing hydration and crisis‑prevention education.\n\nOverall functional status is unchanged; the patient is calm, cooperative, and well supported by her family.",
+          "plan": "1. Continue an ACE inhibitor 500 mg orally once daily.\n2. Continue erythropoietin-stimulating agent 1 mg orally once daily.\n3. Encourage at least 2 L of oral fluids daily, especially in warm weather; avoid prolonged dehydration.\n4. Reinforce sickle‑cell crisis prevention: gradual temperature changes, prompt hydration at first sign of pain, early analgesia.\n5. Schedule repeat full blood count and renal function panel in 3 months.\n6. Return to clinic sooner if new pain crisis, fever, increased fatigue, urine changes, or swelling develops.\n7. Provide educational handout on hydration and crisis signs; family to assist with fluid reminders.\n8. No medication changes needed at this visit."
         }
       },
       "lab_results": [
@@ -38032,7 +38032,7 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "Folic acid",
+          "drug_name": "erythropoietin-stimulating agent",
           "dosage": 1.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -38041,7 +38041,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "Hydroxyurea",
+          "drug_name": "an ACE inhibitor",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -38372,10 +38372,10 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle cell disease without crisis",
+            "name": "chronic kidney disease flare without crisis",
             "icd10_code": "D57.0"
           },
           {
@@ -38403,10 +38403,10 @@
           "specialty": "General/Staff Nurse"
         },
         "note": {
-          "subjective": "Patient presents for routine follow-up of sickle cell disease and chronic kidney disease. She reports feeling well, no pain crises, no fever, no urinary symptoms. Uses walking frame comfortably around the house with no falls. Family present and participates in care discussion.",
+          "subjective": "Patient presents for routine follow-up of chronic kidney disease flare and chronic kidney disease. She reports feeling well, no pain crises, no fever, no urinary symptoms. Uses walking frame comfortably around the house with no falls. Family present and participates in care discussion.",
           "objective": "Vitals: BP 138/84 mmHg, PR 78 bpm, Temp 36.8°C, RR 16 breaths/min, O2 sat 97% on room air, weight 62 kg, height 160 cm. General exam: alert, oriented, mild scleral pallor consistent with chronic anemia, no jaundice. Cardiovascular: regular rate/rhythm, no murmurs. Respiratory: clear to auscultation. Abdomen: soft, non-tender, no organomegaly. Extremities: no edema, gait stable with walking frame, no swelling or tenderness of hips or knees.\n\nLaboratory: CBC shows hemoglobin 10.2 g/dL (baseline low), WBC 6.5 x10^9/L, platelets 250 x10^9/L. Renal panel: creatinine 1.8 mg/dL, eGFR 45 mL/min/1.73m2. Urinalysis: trace proteinuria.\n\nNo new abnormalities noted.",
-          "assessment": "1. Sickle cell disease, steady-state (no pain crisis, hemoglobin stable at baseline). 2. Chronic kidney disease stage 3, stable renal parameters. 3. Mobility using walking frame is adequate; no falls or new joint pain.\n\nOverall health status is stable.",
-          "plan": "Continue hydroxyurea 500 mg PO once daily and folic acid 1 mg PO once daily. Repeat CBC, renal panel and urinalysis in 3 months. Counsel patient and family on maintaining adequate hydration, balanced diet, and adherence to medications. Encourage continued use of walking frame; consider physiotherapy referral for strength training if mobility declines. Monitor blood pressure at each visit. Schedule routine follow-up in 6 months. No changes to current medication regimen."
+          "assessment": "1. Chronic Kidney Disease, stable (no pain crisis, hemoglobin stable at baseline). 2. Chronic kidney disease stage 3, stable renal parameters. 3. Mobility using walking frame is adequate; no falls or new joint pain.\n\nOverall health status is stable.",
+          "plan": "Continue an ACE inhibitor 500 mg PO once daily and erythropoietin-stimulating agent 1 mg PO once daily. Repeat CBC, renal panel and urinalysis in 3 months. Counsel patient and family on maintaining adequate hydration, balanced diet, and adherence to medications. Encourage continued use of walking frame; consider physiotherapy referral for strength training if mobility declines. Monitor blood pressure at each visit. Schedule routine follow-up in 6 months. No changes to current medication regimen."
         }
       },
       "lab_results": [
@@ -38468,7 +38468,7 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "Hydroxyurea",
+          "drug_name": "an ACE inhibitor",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -38477,7 +38477,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "Folic acid",
+          "drug_name": "erythropoietin-stimulating agent",
           "dosage": 1.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -38496,10 +38496,10 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle cell disease with mild vaso-occlusive crisis (lower back)",
+            "name": "chronic kidney disease flare with mild acute kidney injury flare (lower back)",
             "icd10_code": "D57.0"
           },
           {
@@ -38528,10 +38528,10 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Patient reports the onset of mild lower back pain yesterday evening, described as a dull ache, 3/10 intensity, non‑radiating, without fever, vomiting, or urinary symptoms. She notes reduced fluid intake over the past day. Family recognized the pattern as an early sickle cell pain crisis and brought her in promptly. No prior similar episode this month.",
+          "subjective": "Patient reports the onset of mild lower back pain yesterday evening, described as a dull ache, 3/10 intensity, non‑radiating, without fever, vomiting, or urinary symptoms. She notes reduced fluid intake over the past day. Family recognized the pattern as an early chronic kidney disease flare and brought her in promptly. No prior similar episode this month.",
           "objective": "Vital signs: BP 130/80 mmHg, HR 88 bpm, Temp 36.8 °C, RR 16 breaths/min, SpO2 97% on room air. Weight 65 kg, height 160 cm, MUAC 27 cm. General: alert, no acute distress. Musculoskeletal: mild tenderness over lumbar paraspinal muscles, no swelling, full range of motion, no neurological deficits. No signs of infection, no fever. ",
-          "assessment": "1. Sickle cell disease with mild vaso-occlusive crisis affecting the lower back (D57.0). The patient is stable, presenting early and appropriate for outpatient management. 2. Chronic kidney disease, stage 3 (N18.3) remains stable with no acute change in renal function.",
-          "plan": "1. Continue hydroxyurea 500 mg PO once daily and folic acid 1 mg PO once daily as chronic disease management. 2. Initiate acetaminophen 500 mg PO every 6 hours PRN for pain, maximum 4 g per day. 3. Encourage oral hydration of at least 2-3 L of fluids daily and rest. 4. Labs: CBC and basic metabolic panel drawn today; results reviewed, no acute renal deterioration. 5. Follow‑up in the sickle cell clinic in 3 days or sooner if pain worsens, develops fever, or new symptoms arise. 6. Reinforce education on early recognition of pain crises and importance of hydration."
+          "assessment": "1. chronic kidney disease flare with mild acute kidney injury flare affecting the lower back (D57.0). The patient is stable, presenting early and appropriate for outpatient management. 2. Chronic kidney disease, stage 3 (N18.3) remains stable with no acute change in renal function.",
+          "plan": "1. Continue an ACE inhibitor 500 mg PO once daily and erythropoietin-stimulating agent 1 mg PO once daily as chronic disease management. 2. Initiate acetaminophen 500 mg PO every 6 hours PRN for pain, maximum 4 g per day. 3. Encourage oral hydration of at least 2-3 L of fluids daily and rest. 4. Labs: CBC and basic metabolic panel drawn today; results reviewed, no acute renal deterioration. 5. Follow‑up in the chronic kidney disease clinic in 3 days or sooner if pain worsens, develops fever, or new symptoms arise. 6. Reinforce education on early recognition of pain crises and importance of hydration."
         }
       },
       "lab_results": [
@@ -38593,7 +38593,7 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "hydroxyurea",
+          "drug_name": "an ACE inhibitor",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -38602,7 +38602,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "folic acid",
+          "drug_name": "erythropoietin-stimulating agent",
           "dosage": 1.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -38630,10 +38630,10 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle cell disease, steady-state",
+            "name": "Chronic Kidney Disease, stable",
             "icd10_code": "D57.0"
           },
           {
@@ -38667,8 +38667,8 @@
         "note": {
           "subjective": "Patient reports feeling well, no pain episodes, no fatigue beyond usual. No new urinary symptoms, no swelling in legs, and no recent falls. Hip pain remains unchanged, and she is using her walking frame comfortably. Family present and confirms adherence to medications and hydration recommendations.",
           "objective": "Vital signs: BP 132/82 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.8°C, SpO2 97% on room air. Weight 65 kg, Height 160 cm, MUAC 25 cm. General appearance well-nourished, no scleral icterus, no peripheral edema. Hip examination: no swelling, full range of motion with assistive frame, no new tenderness. Review of lab results: Full blood count shows chronic anemia (Hb 9.2 g/dL) consistent with baseline; reticulocyte count elevated but stable. Renal panel: creatinine 1.8 mg/dL, eGFR 38 mL/min/1.73m2, unchanged from prior visit.",
-          "assessment": "1. Sickle cell disease, steady-state - no pain crisis, no new hemolytic symptoms.\n2. Chronic kidney disease stage 3 - labs stable, no change in management.\n3. Avascular necrosis of right hip remains stable; patient ambulating with walking frame without new pain.\nOverall clinical status is stable.",
-          "plan": "Continue folic acid 1 mg PO daily and hydroxyurea 500 mg PO daily as currently prescribed. Reinforce adequate oral hydration (at least 2 L/day) and balanced diet. No new vaccinations needed at this visit. Schedule routine laboratory monitoring (CBC, renal panel) in 3 months. Encourage use of walking frame; referral to physiotherapy for strengthening exercises in 1 month if mobility concerns arise. Family education reiterated regarding early signs of sickle cell pain crisis and when to seek care. Return to clinic in 3 months or sooner if new symptoms develop."
+          "assessment": "1. Chronic Kidney Disease, stable - no pain crisis, no new hemolytic symptoms.\n2. Chronic kidney disease stage 3 - labs stable, no change in management.\n3. Avascular necrosis of right hip remains stable; patient ambulating with walking frame without new pain.\nOverall clinical status is stable.",
+          "plan": "Continue erythropoietin-stimulating agent 1 mg PO daily and an ACE inhibitor 500 mg PO daily as currently prescribed. Reinforce adequate oral hydration (at least 2 L/day) and balanced diet. No new vaccinations needed at this visit. Schedule routine laboratory monitoring (CBC, renal panel) in 3 months. Encourage use of walking frame; referral to physiotherapy for strengthening exercises in 1 month if mobility concerns arise. Family education reiterated regarding early signs of chronic kidney disease flare and when to seek care. Return to clinic in 3 months or sooner if new symptoms develop."
         }
       },
       "lab_results": [
@@ -38742,7 +38742,7 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "Folic acid",
+          "drug_name": "erythropoietin-stimulating agent",
           "dosage": 1.0,
           "dosage_unit": "mg",
           "route": "oral",
@@ -38751,7 +38751,7 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "Hydroxyurea",
+          "drug_name": "an ACE inhibitor",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",

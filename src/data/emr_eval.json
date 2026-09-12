@@ -2341,10 +2341,10 @@
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -2369,9 +2369,9 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Presenting for admission with Sickle Cell Disease, vaso-occlusive crisis, mild presentation, given the severity of this presentation.",
+          "reason": "Presenting for admission with Chronic Kidney Disease flare, mild presentation, given the severity of this presentation.",
           "daily_notes": "Presenting complaint: mild fever, severe bone/joint pain, onset over 2 days. Exam on admission: no focal neurological deficit; tenderness over long bones. Vitals: BP 113/85, PR 99/min, Temp 38.2 C, RR 16/min, SpO2 98%. Responding to management so far; continues under close observation.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, mild. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, mild. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -2488,10 +2488,10 @@
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -2515,9 +2515,9 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "reason": "Brought in and admitted for Sickle Cell Disease, vaso-occlusive crisis, moderate presentation, requiring closer monitoring than outpatient care allows.",
+          "reason": "Brought in and admitted for Chronic Kidney Disease flare, moderate presentation, requiring closer monitoring than outpatient care allows.",
           "daily_notes": "Presenting complaint: fatigue, mild fever. Exam on admission: pallor and mild scleral icterus; no focal neurological deficit. Vitals: BP 123/85, PR 86/min, Temp 38.4 C, RR 19/min, SpO2 95%. Responding to management so far; continues under close observation.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, moderate. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, moderate. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -2742,10 +2742,10 @@
         "severity": "Stable",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -2770,9 +2770,9 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Presenting for admission with Sickle Cell Disease, vaso-occlusive crisis, stable presentation, for inpatient stabilization and monitoring.",
+          "reason": "Presenting for admission with Chronic Kidney Disease flare, stable presentation, for inpatient stabilization and monitoring.",
           "daily_notes": "Presenting complaint: mild fever, fatigue. Exam on admission: pallor and mild scleral icterus; tenderness over long bones. Vitals: BP 112/79, PR 62/min, Temp 36.3 C, RR 12/min, SpO2 97%. Responding to management so far; continues under close observation.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -2813,10 +2813,10 @@
         "severity": "Stable",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -2840,9 +2840,9 @@
           "specialty": "Physician Associate"
         },
         "note": {
-          "reason": "Brought in and admitted for Sickle Cell Disease, vaso-occlusive crisis, stable presentation, given the severity of this presentation.",
+          "reason": "Brought in and admitted for Chronic Kidney Disease flare, stable presentation, given the severity of this presentation.",
           "daily_notes": "Presenting complaint: severe bone/joint pain, onset over 4-5 days, mild fever. Exam on admission: no focal neurological deficit; tenderness over long bones. Vitals: BP 112/83, PR 91/min, Temp 36.6 C, RR 15/min, SpO2 97%. Responding to management so far; continues under close observation.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -2883,10 +2883,10 @@
         "severity": "Stable",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -2911,9 +2911,9 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Brought in and admitted for Sickle Cell Disease, vaso-occlusive crisis, stable presentation, given the severity of this presentation.",
+          "reason": "Brought in and admitted for Chronic Kidney Disease flare, stable presentation, given the severity of this presentation.",
           "daily_notes": "Presenting complaint: mild fever, severe bone/joint pain, onset over 2 days. Exam on admission: pallor and mild scleral icterus; tenderness over long bones. Vitals: BP 119/70, PR 85/min, Temp 37.4 C, RR 16/min, SpO2 98%. Responding to management so far; continues under close observation.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -4757,10 +4757,10 @@
         "severity": "Stable",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -4785,9 +4785,9 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "reason": "Brought in and admitted for Sickle Cell Disease, vaso-occlusive crisis, stable presentation, given the severity of this presentation.",
+          "reason": "Brought in and admitted for Chronic Kidney Disease flare, stable presentation, given the severity of this presentation.",
           "daily_notes": "Presenting complaint: fatigue, severe bone/joint pain, onset over 2 days. Exam on admission: tenderness over long bones; pallor and mild scleral icterus. Vitals: BP 125/71, PR 66/min, Temp 37.3 C, RR 17/min, SpO2 98%. Reassessed on ward rounds; plan continued per admitting team.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -4828,10 +4828,10 @@
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -4856,9 +4856,9 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "reason": "Brought in and admitted for Sickle Cell Disease, vaso-occlusive crisis, moderate presentation, for inpatient stabilization and monitoring.",
+          "reason": "Brought in and admitted for Chronic Kidney Disease flare, moderate presentation, for inpatient stabilization and monitoring.",
           "daily_notes": "Presenting complaint: severe bone/joint pain, onset over about a week, fatigue. Exam on admission: tenderness over long bones; no focal neurological deficit. Vitals: BP 121/70, PR 113/min, Temp 38.0 C, RR 22/min, SpO2 98%. Reassessed on ward rounds; plan continued per admitting team.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, moderate. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, moderate. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -4956,10 +4956,10 @@
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -4983,9 +4983,9 @@
           "specialty": "Physician Associate"
         },
         "note": {
-          "reason": "Presenting for admission with Sickle Cell Disease, vaso-occlusive crisis, mild presentation, for inpatient stabilization and monitoring.",
+          "reason": "Presenting for admission with Chronic Kidney Disease flare, mild presentation, for inpatient stabilization and monitoring.",
           "daily_notes": "Presenting complaint: fatigue, severe bone/joint pain, onset over 3 days. Exam on admission: no focal neurological deficit; tenderness over long bones. Vitals: BP 114/80, PR 86/min, Temp 37.7 C, RR 15/min, SpO2 99%. Responding to management so far; continues under close observation.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, mild. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, mild. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -5259,10 +5259,10 @@
         "severity": "Stable",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -5286,9 +5286,9 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "reason": "Brought in and admitted for Sickle Cell Disease, vaso-occlusive crisis, stable presentation, requiring closer monitoring than outpatient care allows.",
+          "reason": "Brought in and admitted for Chronic Kidney Disease flare, stable presentation, requiring closer monitoring than outpatient care allows.",
           "daily_notes": "Presenting complaint: fatigue, mild fever. Exam on admission: pallor and mild scleral icterus; tenderness over long bones. Vitals: BP 118/75, PR 62/min, Temp 37.4 C, RR 15/min, SpO2 98%. Responding to management so far; continues under close observation.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -44321,10 +44321,10 @@
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -44349,9 +44349,9 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Brought in and admitted for Sickle Cell Disease, vaso-occlusive crisis, moderate presentation, for inpatient stabilization and monitoring.",
+          "reason": "Brought in and admitted for Chronic Kidney Disease flare, moderate presentation, for inpatient stabilization and monitoring.",
           "daily_notes": "Presenting complaint: severe bone/joint pain, onset over 2-3 months, fatigue. Exam on admission: pallor and mild scleral icterus; no focal neurological deficit. Vitals: BP 128/81, PR 101/min, Temp 37.5 C, RR 19/min, SpO2 98%. Reassessed on ward rounds; plan continued per admitting team.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, moderate. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, moderate. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -44468,10 +44468,10 @@
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -44495,9 +44495,9 @@
           "specialty": "Physician Associate"
         },
         "note": {
-          "reason": "Presenting for admission with Sickle Cell Disease, vaso-occlusive crisis, mild presentation, for inpatient stabilization and monitoring.",
+          "reason": "Presenting for admission with Chronic Kidney Disease flare, mild presentation, for inpatient stabilization and monitoring.",
           "daily_notes": "Presenting complaint: severe bone/joint pain, onset over over a week, mild fever. Exam on admission: pallor and mild scleral icterus; no focal neurological deficit. Vitals: BP 113/76, PR 71/min, Temp 37.5 C, RR 13/min, SpO2 97%. Course monitored closely with serial reassessment.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, mild. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, mild. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -44717,10 +44717,10 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -44745,9 +44745,9 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Brought in and admitted for Sickle Cell Disease, vaso-occlusive crisis, moderate presentation, for inpatient stabilization and monitoring.",
+          "reason": "Brought in and admitted for Chronic Kidney Disease flare, moderate presentation, for inpatient stabilization and monitoring.",
           "daily_notes": "Presenting complaint: severe bone/joint pain, onset over about a week, fatigue. Exam on admission: no focal neurological deficit; tenderness over long bones. Vitals: BP 122/81, PR 119/min, Temp 39.0 C, RR 23/min, SpO2 97%. Course monitored closely with serial reassessment.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, moderate. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, moderate. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -59361,10 +59361,10 @@
         "severity": "Mild",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -59389,9 +59389,9 @@
           "facility_tier": "Private Clinic"
         },
         "note": {
-          "reason": "Brought in and admitted for Sickle Cell Disease, vaso-occlusive crisis, mild presentation, for inpatient stabilization and monitoring.",
+          "reason": "Brought in and admitted for Chronic Kidney Disease flare, mild presentation, for inpatient stabilization and monitoring.",
           "daily_notes": "Presenting complaint: fatigue, mild fever. Exam on admission: no focal neurological deficit; tenderness over long bones. Vitals: BP 128/74, PR 67/min, Temp 36.8 C, RR 13/min, SpO2 97%. Responding to management so far; continues under close observation.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, mild. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, mild. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -59708,10 +59708,10 @@
         "severity": "Mild",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -59736,9 +59736,9 @@
           "facility_tier": "Private Clinic"
         },
         "note": {
-          "reason": "Brought in and admitted for Sickle Cell Disease, vaso-occlusive crisis, mild presentation, given the severity of this presentation.",
+          "reason": "Brought in and admitted for Chronic Kidney Disease flare, mild presentation, given the severity of this presentation.",
           "daily_notes": "Presenting complaint: mild fever, severe bone/joint pain, onset over about a week. Exam on admission: no focal neurological deficit; pallor and mild scleral icterus. Vitals: BP 123/77, PR 94/min, Temp 38.1 C, RR 15/min, SpO2 98%. Responding to management so far; continues under close observation.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, mild. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, mild. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -59779,10 +59779,10 @@
         "severity": "Stable",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -59807,9 +59807,9 @@
           "facility_tier": "Private Clinic"
         },
         "note": {
-          "reason": "Brought in and admitted for Sickle Cell Disease, vaso-occlusive crisis, stable presentation, given the severity of this presentation.",
+          "reason": "Brought in and admitted for Chronic Kidney Disease flare, stable presentation, given the severity of this presentation.",
           "daily_notes": "Presenting complaint: severe bone/joint pain, onset over 3 days, mild fever. Exam on admission: no focal neurological deficit; tenderness over long bones. Vitals: BP 126/82, PR 73/min, Temp 37.1 C, RR 13/min, SpO2 99%. Reassessed on ward rounds; plan continued per admitting team.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -59926,10 +59926,10 @@
         "severity": "Stable",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -59954,9 +59954,9 @@
           "facility_tier": "Private Clinic"
         },
         "note": {
-          "reason": "Admitted for Sickle Cell Disease, vaso-occlusive crisis, stable presentation, for inpatient stabilization and monitoring.",
+          "reason": "Admitted for Chronic Kidney Disease flare, stable presentation, for inpatient stabilization and monitoring.",
           "daily_notes": "Presenting complaint: fatigue, severe bone/joint pain, onset over over a week. Exam on admission: tenderness over long bones; pallor and mild scleral icterus. Vitals: BP 121/70, PR 77/min, Temp 36.7 C, RR 16/min, SpO2 99%. Course monitored closely with serial reassessment.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -60064,10 +60064,10 @@
         "severity": "Stable",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -60091,9 +60091,9 @@
           "specialty": "Physician Associate"
         },
         "note": {
-          "reason": "Brought in and admitted for Sickle Cell Disease, vaso-occlusive crisis, stable presentation, given the severity of this presentation.",
+          "reason": "Brought in and admitted for Chronic Kidney Disease flare, stable presentation, given the severity of this presentation.",
           "daily_notes": "Presenting complaint: severe bone/joint pain, onset over about a week, mild fever. Exam on admission: no focal neurological deficit; pallor and mild scleral icterus. Vitals: BP 121/84, PR 62/min, Temp 36.6 C, RR 17/min, SpO2 98%. Responding to management so far; continues under close observation.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -72478,10 +72478,10 @@
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -72506,9 +72506,9 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "reason": "Presenting for admission with Sickle Cell Disease, vaso-occlusive crisis, moderate presentation, for inpatient stabilization and monitoring.",
+          "reason": "Presenting for admission with Chronic Kidney Disease flare, moderate presentation, for inpatient stabilization and monitoring.",
           "daily_notes": "Presenting complaint: severe bone/joint pain, onset over 1 day, mild fever. Exam on admission: no focal neurological deficit; pallor and mild scleral icterus. Vitals: BP 123/82, PR 110/min, Temp 38.7 C, RR 17/min, SpO2 95%. Reassessed on ward rounds; plan continued per admitting team.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, moderate. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, moderate. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }
@@ -72941,10 +72941,10 @@
         "severity": "Stable",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
+        "linked_condition": "Chronic Kidney Disease",
         "diagnoses": [
           {
-            "name": "Sickle Cell Disease, vaso-occlusive crisis",
+            "name": "Chronic Kidney Disease flare",
             "icd10_code": "D57.00"
           }
         ]
@@ -72969,9 +72969,9 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "reason": "Presenting for admission with Sickle Cell Disease, vaso-occlusive crisis, stable presentation, given the severity of this presentation.",
+          "reason": "Presenting for admission with Chronic Kidney Disease flare, stable presentation, given the severity of this presentation.",
           "daily_notes": "Presenting complaint: severe bone/joint pain, onset over 4-5 days, mild fever. Exam on admission: pallor and mild scleral icterus; no focal neurological deficit. Vitals: BP 113/74, PR 93/min, Temp 37.1 C, RR 12/min, SpO2 97%. Reassessed on ward rounds; plan continued per admitting team.",
-          "assessment": "Sickle Cell Disease, vaso-occlusive crisis, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
+          "assessment": "Chronic Kidney Disease flare, stable. aggressive analgesia and hydration; monitor for acute chest syndrome.",
           "operative_log": null,
           "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Morphine 5.0mg oral every 6 hours for as needed during crisis."
         }

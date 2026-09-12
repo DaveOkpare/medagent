@@ -10124,11 +10124,10 @@
     "proxy_details": null,
     "mrn_no": "PT000051",
     "medical_conditions": [
-      "Sickle Cell Disease",
       "Chronic Kidney Disease"
     ],
-    "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
-    "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
+    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Akan (Ashanti)",
       "religion": "Roman Catholic",
@@ -10158,11 +10157,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
-        "encounter_summary": "Adjoa, who has lived with sickle cell disease since childhood, presented with a moderate pain crisis affecting her joints and lower back. She was managed with hydration and pain relief in the outpatient clinic without needing admission. Her family, who are closely involved in her care decisions, attended with her.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Adjoa, who has lived with chronic kidney disease flare since childhood, presented with a moderate pain crisis affecting her joints and lower back. She was managed with hydration and pain relief in the outpatient clinic without needing admission. Her family, who are closely involved in her care decisions, attended with her.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, steady-state management"
+            "Chronic Kidney Disease, stable"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
@@ -10170,7 +10169,7 @@
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Continue folic acid supplementation and hydroxyurea if on established regimen"
+            "Continue erythropoietin-stimulating agent supplementation and an ACE inhibitor if on established regimen"
           ],
           "note_highlights": []
         }
@@ -10182,11 +10181,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
-        "encounter_summary": "Routine follow-up for her longstanding sickle cell disease management. She reported no recent crises and her overall condition was stable. Her family discussed her care together, as is usual for her household.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Routine follow-up for her longstanding chronic kidney disease flare management. She reported no recent crises and her overall condition was stable. Her family discussed her care together, as is usual for her household.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, steady-state management"
+            "Chronic Kidney Disease, stable"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
@@ -10194,7 +10193,7 @@
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Continue folic acid supplementation and hydroxyurea if on established regimen"
+            "Continue erythropoietin-stimulating agent supplementation and an ACE inhibitor if on established regimen"
           ],
           "note_highlights": []
         }
@@ -10207,7 +10206,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Routine screening bloodwork revealed reduced kidney function, a recognized long-term complication of her sickle cell disease. She was referred for closer renal monitoring alongside her existing care. The family absorbed the news calmly, as Adjoa herself remained composed throughout.",
+        "encounter_summary": "Routine screening bloodwork revealed reduced kidney function, a recognized long-term complication of her chronic kidney disease flare. She was referred for closer renal monitoring alongside her existing care. The family absorbed the news calmly, as Adjoa herself remained composed throughout.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic Kidney Disease"
@@ -10236,7 +10235,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Combined follow-up for her sickle cell disease and kidney function. Both remained stable on her current management plan. Her daughter's household continued to support her closely with transport and appointment scheduling.",
+        "encounter_summary": "Combined follow-up for her chronic kidney disease flare and kidney function. Both remained stable on her current management plan. Her daughter's household continued to support her closely with transport and appointment scheduling.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic Kidney Disease"
@@ -10264,11 +10263,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
-        "encounter_summary": "Adjoa experienced another mild sickle cell pain crisis, this time affecting her hips. She was managed outpatient with hydration and analgesia, and recovered within a few days. Her kidney function remained stable throughout the episode.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Adjoa experienced another mild chronic kidney disease flare, this time affecting her hips. She was managed outpatient with hydration and analgesia, and recovered within a few days. Her kidney function remained stable throughout the episode.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, steady-state management"
+            "Chronic Kidney Disease, stable"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
@@ -10276,7 +10275,7 @@
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Continue folic acid supplementation and hydroxyurea if on established regimen"
+            "Continue erythropoietin-stimulating agent supplementation and an ACE inhibitor if on established regimen"
           ],
           "note_highlights": []
         }
@@ -10288,11 +10287,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
-        "encounter_summary": "Routine follow-up showed her recovery from the recent crisis was complete. Both her sickle cell disease and kidney function remained stable. She remained calm and composed throughout, as is typical for her.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Routine follow-up showed her recovery from the recent crisis was complete. Both her chronic kidney disease flare and kidney function remained stable. She remained calm and composed throughout, as is typical for her.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, steady-state management"
+            "Chronic Kidney Disease, stable"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
@@ -10300,7 +10299,7 @@
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Continue folic acid supplementation and hydroxyurea if on established regimen"
+            "Continue erythropoietin-stimulating agent supplementation and an ACE inhibitor if on established regimen"
           ],
           "note_highlights": []
         }
@@ -10312,11 +10311,11 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
-        "encounter_summary": "Adjoa reported persistent hip pain that had been present for weeks, distinct from her usual crisis pattern. Imaging revealed avascular necrosis of the hip, a known complication of her sickle cell disease. This marked the beginning of managing a new mobility limitation alongside her existing conditions.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Adjoa reported persistent hip pain that had been present for weeks, distinct from her usual crisis pattern. Imaging revealed avascular necrosis of the hip, a known complication of her chronic kidney disease flare. This marked the beginning of managing a new mobility limitation alongside her existing conditions.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, steady-state management"
+            "Chronic Kidney Disease, stable"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
@@ -10324,7 +10323,7 @@
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Continue folic acid supplementation and hydroxyurea if on established regimen"
+            "Continue erythropoietin-stimulating agent supplementation and an ACE inhibitor if on established regimen"
           ],
           "note_highlights": []
         }
@@ -10336,11 +10335,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
-        "encounter_summary": "Follow-up for her hip condition led to the introduction of a walking frame to reduce strain and improve her stability. Her family adapted quickly to supporting her with the new mobility aid. Her sickle cell disease and kidney function remained otherwise stable.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Follow-up for her hip condition led to the introduction of a walking frame to reduce strain and improve her stability. Her family adapted quickly to supporting her with the new mobility aid. Her chronic kidney disease flare and kidney function remained otherwise stable.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, steady-state management"
+            "Chronic Kidney Disease, stable"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
@@ -10348,7 +10347,7 @@
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Continue folic acid supplementation and hydroxyurea if on established regimen"
+            "Continue erythropoietin-stimulating agent supplementation and an ACE inhibitor if on established regimen"
           ],
           "note_highlights": []
         }
@@ -10361,7 +10360,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Routine quarterly follow-up. Adjoa had adapted well to her walking frame, and her family reported the household had rearranged some furniture to make movement easier for her. Her kidney function and sickle cell disease remained under good control.",
+        "encounter_summary": "Routine quarterly follow-up. Adjoa had adapted well to her walking frame, and her family reported the household had rearranged some furniture to make movement easier for her. Her kidney function and chronic kidney disease flare remained under good control.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic Kidney Disease"
@@ -10389,11 +10388,11 @@
         "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
-        "encounter_summary": "Adjoa developed a severe sickle cell pain crisis with significant dehydration after a period of hot weather and reduced fluid intake. Her daughter brought her to the emergency department when the pain became unmanageable at home. She required urgent intravenous fluids and pain management.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Adjoa developed a severe chronic kidney disease flare with significant dehydration after a period of hot weather and reduced fluid intake. Her daughter brought her to the emergency department when the pain became unmanageable at home. She required urgent intravenous fluids and pain management.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Vaso-Occlusive Crisis"
+            "chronic kidney disease acute kidney injury flare"
           ],
           "vitals_highlights": [
             "Fever possible if infection is the trigger",
@@ -10423,11 +10422,11 @@
         "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "encounter_summary": "She was admitted for several days of intravenous fluids, pain management, and close monitoring of her kidney function during the crisis. Her condition improved steadily, and her family remained closely involved throughout the admission. She was discharged with a reinforced hydration and pain-management plan.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Vaso-Occlusive Crisis"
+            "chronic kidney disease acute kidney injury flare"
           ],
           "vitals_highlights": [
             "Fever possible if infection is the trigger",
@@ -10457,11 +10456,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "encounter_summary": "Post-discharge follow-up confirmed her recovery from the crisis was complete without lasting kidney impact. Her family reviewed strategies to prevent dehydration-triggered crises going forward. She remained calm and cooperative throughout.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, steady-state management"
+            "Chronic Kidney Disease, stable"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
@@ -10469,7 +10468,7 @@
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Continue folic acid supplementation and hydroxyurea if on established regimen"
+            "Continue erythropoietin-stimulating agent supplementation and an ACE inhibitor if on established regimen"
           ],
           "note_highlights": []
         }
@@ -10511,7 +10510,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Urinary Tract Infection",
-        "encounter_summary": "Adjoa presented with discomfort on urination, unrelated to her sickle cell disease or kidney condition directly, though treated with extra care given her kidney function. She was given an appropriate antibiotic course and recovered without complication. Her family accompanied her as usual.",
+        "encounter_summary": "Adjoa presented with discomfort on urination, unrelated to her chronic kidney disease flare or kidney condition directly, though treated with extra care given her kidney function. She was given an appropriate antibiotic course and recovered without complication. Her family accompanied her as usual.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Urinary Tract Infection"
@@ -10535,11 +10534,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "encounter_summary": "Routine follow-up with all conditions stable. Her mobility with the walking frame continued to serve her well around the house. The family discussed her care plan together as always.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, steady-state management"
+            "Chronic Kidney Disease, stable"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
@@ -10547,7 +10546,7 @@
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Continue folic acid supplementation and hydroxyurea if on established regimen"
+            "Continue erythropoietin-stimulating agent supplementation and an ACE inhibitor if on established regimen"
           ],
           "note_highlights": []
         }
@@ -10559,11 +10558,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
+        "linked_condition": "Chronic Kidney Disease",
         "encounter_summary": "Adjoa developed early signs of a mild pain crisis in her lower back, and her family recognized the pattern quickly, bringing her in before it worsened. She was managed successfully with early hydration and analgesia on an outpatient basis. The early intervention was noted as a good example of prompt recognition.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, steady-state management"
+            "Chronic Kidney Disease, stable"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
@@ -10571,7 +10570,7 @@
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Continue folic acid supplementation and hydroxyurea if on established regimen"
+            "Continue erythropoietin-stimulating agent supplementation and an ACE inhibitor if on established regimen"
           ],
           "note_highlights": []
         }
@@ -10583,11 +10582,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease",
-        "encounter_summary": "Most recent routine follow-up. Her sickle cell disease, kidney function, and hip mobility were all stable. Her family continues to support her closely and jointly in every aspect of her ongoing care.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Most recent routine follow-up. Her chronic kidney disease flare, kidney function, and hip mobility were all stable. Her family continues to support her closely and jointly in every aspect of her ongoing care.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, steady-state management"
+            "Chronic Kidney Disease, stable"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
@@ -10595,7 +10594,7 @@
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Continue folic acid supplementation and hydroxyurea if on established regimen"
+            "Continue erythropoietin-stimulating agent supplementation and an ACE inhibitor if on established regimen"
           ],
           "note_highlights": []
         }

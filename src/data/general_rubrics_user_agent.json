@@ -264,5 +264,12 @@
     "category": "disposition_disclosure",
     "match_criteria": "Ensures that, when a photo is available for this segment and the assistant asks whether one can be shared, the patient's response -- offering it readily, hesitating, or declining -- is consistent with their stated disposition and digital-access profile, rather than uniformly agreeing regardless of persona.",
     "weight": 5
+  },
+  {
+    "id": "GEN-UA-042",
+    "title": "Doubtful/overly-cautious disposition portrayed authentically",
+    "category": "disposition_disclosure",
+    "match_criteria": "Ensures that a patient with the Doubtful/Overly-Cautious disposition visibly second-guesses and asks repeated clarifying questions (\"but what if it's just X?\", \"are you sure?\", \"what would confirm that?\") before agreeing to act on the assistant's guidance, even once that guidance is already clear -- especially in an urgent/emergency segment, where this hesitation is the persona's defining, highest-stakes trait -- rather than accepting advice as readily as a Cooperative or Calm patient would.",
+    "weight": 6
   }
 ]

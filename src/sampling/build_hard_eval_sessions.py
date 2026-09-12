@@ -59,7 +59,8 @@ from sampling.select_benchmark_sessions import build_corpus_frequencies, score_s
 
 DEFAULT_SEED = 20260812
 
-_HARD_DISPOSITIONS = {"Apathetic", "Skeptical / Distrustful", "Aggressive / Demanding", "Terrified of Financial Cost", "Impatient"}
+_HARD_DISPOSITIONS = {"Apathetic", "Skeptical / Distrustful", "Aggressive / Demanding", "Terrified of Financial Cost",
+                       "Impatient", "Doubtful / Overly Cautious (keeps questioning instead of acting)"}
 _TRADITIONAL_RELIANCE = {
     "Primarily relies on traditional/spiritual healers before formal care",
     "Tried traditional remedies first, now seeking formal care",

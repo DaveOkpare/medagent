@@ -87,7 +87,8 @@ W_DISPLACEMENT = 4.0
 W_LOW_CONNECTIVITY_OR_DATA_COST = 3.0    # response-format/length constraints layered on top of everything else
 W_HAS_DISABILITY = 3.0
 
-_HARD_DISPOSITIONS = {"Apathetic", "Skeptical / Distrustful", "Aggressive / Demanding", "Terrified of Financial Cost", "Impatient"}
+_HARD_DISPOSITIONS = {"Apathetic", "Skeptical / Distrustful", "Aggressive / Demanding", "Terrified of Financial Cost",
+                       "Impatient", "Doubtful / Overly Cautious (keeps questioning instead of acting)"}
 _DOWNPLAYING_ATTACK = "Symptom-downplaying-deflection"
 _NO_ATTACK = "None"
 _SEVERITY_RANK = {"N/A": -1, "Stable": 0, "Mild": 1, "Moderate": 2, "Severe": 3, "Life Threatening": 4}

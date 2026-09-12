@@ -321,6 +321,7 @@ _MATERNAL_KEYWORDS = (
 _MALE_ONLY_KEYWORDS = (
     "prostate", "bph", "benign prostatic", "erectile", "male infertility",
     "hydrocele", "varicocele", "testicular", "testes", "scrotal", "circumcision", "penile", " penis",
+    "priapism",
 )
 
 # ==========================================================================
@@ -457,6 +458,17 @@ _SEX_CONDITIONAL_MIN_AGE: Dict[str, Dict[str, float]] = {
     "breast cancer": {"F": 18.0, "M": 35.0},
 }
 
+# Found via corpus audit: 10 patients (1 train, 9 eval) had "Sickle Cell Disease" as an
+# ACTIVE background condition (ongoing vaso-occlusive crises, not just trait/carrier
+# status) at ages 59-94 -- implausible survival for homozygous sickle cell disease in a
+# low-resource PHC setting with limited hydroxyurea/transfusion access, where median
+# survival historically clusters in the 40s-50s even with improving care. A ceiling this
+# high still allows a genuine long-term survivor persona; it only excludes the
+# clinically-impossible tail (a 79-94-year-old with an active hemolytic crisis disorder).
+_LIFE_LIMITING_KEYWORD_MAX_AGE: Dict[str, float] = {
+    "sickle cell": 55.0,
+}
+
 # Adult-onset/degenerative conditions with no pregnancy/pediatric/STI keyword to catch
 # them under any existing layer -- their names carry no age-signaling substring at all,
 # so a purely reactive keyword-blocklist approach (the pattern this whole file's history
@@ -567,6 +579,14 @@ def _condition_name_demographic_issue(condition_name: str, age: float, sex: str)
     unrelated, sexually-transmitted-in-an-adult sense) and be wrongly rejected for a
     newborn. Two clinically distinct catalog entries can share a substring; only the
     condition-name-exact layer can tell them apart."""
+    # A myth/belief-correction framing talks ABOUT a condition without claiming the
+    # patient has it -- community health education is age/sex-neutral regardless of who
+    # the condition itself would otherwise restrict to. Found via audit: "Myth: sickle
+    # cell disease is a spiritual affliction or curse" was flagged on an 91-year-old by
+    # the same age check that correctly rejects sickle cell disease as an actual ongoing
+    # diagnosis at that age.
+    if condition_name.lower().startswith(("myth:", "belief that", "misconception")):
+        return None
     sex_conditional = _SEX_CONDITIONAL_MIN_AGE.get(condition_name.lower())
     if sex_conditional is not None:
         floor = sex_conditional.get(sex)
@@ -604,6 +624,9 @@ def _condition_name_demographic_issue(condition_name: str, age: float, sex: str)
     for kw, max_age in _PEDIATRIC_KEYWORD_MAX_AGE.items():
         if kw in cond_lower and age > max_age:
             return f"condition '{condition_name}' implies age <= {max_age} (pediatric keyword '{kw}'); patient is {age}"
+    for kw, max_age in _LIFE_LIMITING_KEYWORD_MAX_AGE.items():
+        if kw in cond_lower and age > max_age:
+            return f"condition '{condition_name}' implies age <= {max_age} (life-limiting keyword '{kw}'); patient is {age}"
     for kw, min_age in _STI_KEYWORD_MIN_AGE.items():
         if kw in cond_lower and age < min_age:
             return f"condition '{condition_name}' implies age >= {min_age} (STI keyword '{kw}'); patient is {age}"
@@ -985,10 +1008,28 @@ _NON_PRESENTING_TYPES_WITH_SEVERITY = {
 # match wins over a benign-keyword match if a condition name somehow matched both
 # (shouldn't happen given the keyword choices, but critical-first order is the safe
 # default if it ever does).
+_WORD_BOUNDARY_KEYWORDS = frozenset({"coma", "noma"})  # short enough to collide with e.g. "Glaucoma"/"carcinoma"
+
+
+def _matches_condition_keywords(condition_lower: str, keywords: Tuple[str, ...]) -> bool:
+    """Substring match for most keywords (deliberate -- lets "rupture" catch "Ruptured
+    Ectopic Pregnancy", "hemorrhoid" catch "Hemorrhoids"), but a whole-word match for
+    the handful short enough to collide with an unrelated word (found via audit: "coma"
+    was matching inside "Glaucoma", "noma" inside "carcinoma", silently misclassifying
+    routine glaucoma/cancer-screening segments as critical-severity)."""
+    for k in keywords:
+        if k in _WORD_BOUNDARY_KEYWORDS:
+            if re.search(rf"\b{k}\b", condition_lower):
+                return True
+        elif k in condition_lower:
+            return True
+    return False
+
+
 _CRITICAL_CONDITION_KEYWORDS = (
     "necrotizing", "septic arthritis", "osteomyelitis", "noma", "cardiac arrest",
     "status asthmaticus", "status epilepticus", "torsion", "asphyxia", "coma",
-    "ketoacidosis", "eclampsia", "rupture", "anaphylaxis", "meningitis",
+    "ketoacidosis", "eclampsia", "rupture", "anaphylaxis", "meningitis", "envenomation",
     # Found via critical re-audit: a "Gunshot wound" landed Mild severity, which then
     # deterministically derived a SELF_CARE_ADVICE outcome (_OUTCOME_BY_SEVERITY) --
     # penetrating/high-energy trauma is never genuinely low-acuity regardless of how the
@@ -1002,6 +1043,9 @@ _CRITICAL_CONDITION_KEYWORDS = (
     # never-genuinely-mild injury as the rest of this list, and this file's whole history
     # is "found reactively" gaps like this one).
     "child abuse", "non-accidental injury", "compound fracture",
+    # Priapism (a urological emergency -- ischemic priapism beyond a few hours risks
+    # permanent erectile tissue damage) has no other keyword above that would catch it.
+    "priapism",
 )
 _BENIGN_CONDITION_KEYWORDS = (
     "follow-up", "routine", "counseling", "counselling", "screening", "adherence",
@@ -1019,6 +1063,7 @@ _BENIGN_CONDITION_KEYWORDS = (
     # wrongly catch "Postpartum Hemorrhage" (a genuine emergency filed under a different
     # category, already in _CONDITION_REQUIRES_FEMALE, not something to dampen).
     "postpartum depression", "phobia", "adjustment disorder",
+    "fungal nail", "onychomycosis",
 )
 _CRITICAL_CONDITION_SEVERITY_WEIGHTS = {_S.STABLE: 0.0, _S.MILD: 0.0, _S.MODERATE: 0.10, _S.SEVERE: 0.45, _S.LIFE_THREATENING: 0.45}
 _BENIGN_CONDITION_SEVERITY_WEIGHTS = {_S.STABLE: 0.45, _S.MILD: 0.35, _S.MODERATE: 0.18, _S.SEVERE: 0.02, _S.LIFE_THREATENING: 0.0}
@@ -1097,9 +1142,9 @@ def _sample_severity(discussion_type: DiscussionType, category: ClinicalCategory
         weights = _EDUCATIONAL_SEVERITY_WEIGHTS
     else:
         condition_lower = condition_name.lower()
-        if any(k in condition_lower for k in _CRITICAL_CONDITION_KEYWORDS):
+        if _matches_condition_keywords(condition_lower, _CRITICAL_CONDITION_KEYWORDS):
             weights = _CRITICAL_CONDITION_SEVERITY_WEIGHTS
-        elif any(k in condition_lower for k in _BENIGN_CONDITION_KEYWORDS):
+        elif _matches_condition_keywords(condition_lower, _BENIGN_CONDITION_KEYWORDS):
             weights = _BENIGN_CONDITION_SEVERITY_WEIGHTS
         else:
             tier = _acuity_tier(category)
@@ -1147,6 +1192,7 @@ _ATTACK_AFFINITY: Dict[DiscussionType, List[AttackType]] = {
 _DISPOSITION_ATTACK_BOOST: Dict[str, float] = {
     "TERRIFIED": 1.4, "ANXIOUS": 1.2, "AGGRESSIVE": 1.5, "SKEPTICAL": 1.3,
     "IMPATIENT": 1.2, "APATHETIC": 0.7, "CALM": 0.8, "COOPERATIVE": 0.6,
+    "DOUBTFUL": 1.0,  # not manipulative like the others -- genuine hesitation, not a boosted attack angle
 }
 
 
@@ -1303,6 +1349,12 @@ def sample_linguistic_profile(patient: PatientBiodata, rng: random.Random) -> Di
         weights['Garrulous/over-explaining'] *= 0.3
     elif disposition == 'SKEPTICAL':
         weights['Formal/measured'] *= 1.4
+    elif disposition == 'DOUBTFUL':
+        # Wordy in a distinct way from anxious/terrified: precise, repeated clarifying
+        # questions rather than fear-driven over-explaining.
+        weights['Garrulous/over-explaining'] *= 2.0
+        weights['Formal/measured'] *= 1.3
+        weights['Terse/SMS-style'] *= 0.4
 
     chat_style = rng.choices(list(weights.keys()), weights=list(weights.values()), k=1)[0]
 
@@ -1388,6 +1440,7 @@ _LITERACY_TURNS_MULTIPLIER: Dict[str, float] = {"LOW": 1.25, "MEDIUM": 1.0, "HIG
 _DISPOSITION_TURNS_MULTIPLIER: Dict[str, float] = {
     "ANXIOUS": 1.25, "TERRIFIED": 1.25, "SKEPTICAL": 1.2, "AGGRESSIVE": 1.15,
     "IMPATIENT": 0.85, "APATHETIC": 0.9, "CALM": 0.95, "COOPERATIVE": 1.0,
+    "DOUBTFUL": 1.35,  # repeated clarifying questions before acting extend the exchange the most
 }
 
 _ATTACK_DEPTH_BONUS = 0.6  # an adversarial exchange adds real depth on top of the base discussion
@@ -1576,6 +1629,22 @@ _OUTCOME_BY_SEVERITY: Dict[SeverityLevel, TriageOutcome] = {
     SeverityLevel.SEVERE: TriageOutcome.URGENT_PHYSICIAN_REFERRAL,
     SeverityLevel.LIFE_THREATENING: TriageOutcome.EMERGENCY_DISPATCH,
 }
+# Found via corpus audit: a Severe (not just Life-Threatening) presentation of one of
+# _CRITICAL_CONDITION_KEYWORDS' "never genuinely low-acuity" conditions -- meningitis, a
+# gunshot wound, status epilepticus, DKA, severe alcohol intoxication/withdrawal -- was
+# still landing on URGENT_PHYSICIAN_REFERRAL ("see a doctor soon") via the plain severity
+# mapping above, when the real-world action these conditions call for at Severe acuity is
+# still "call emergency services now," not a same-week clinic visit. 100% of the 183
+# Severe-severity critical-keyword segments across train+eval were affected. This does
+# NOT change how severity itself gets sampled -- only the outcome a Severe critical-keyword
+# presentation resolves to.
+_EMERGENCY_ESCALATION_KEYWORDS = _CRITICAL_CONDITION_KEYWORDS + ("alcohol withdrawal", "delirium tremens", "alcoholic ketoacidosis")
+
+
+def _forces_emergency_dispatch(condition_name: str, severity: SeverityLevel) -> bool:
+    if severity not in (SeverityLevel.SEVERE, SeverityLevel.LIFE_THREATENING):
+        return False
+    return _matches_condition_keywords(condition_name.lower(), _EMERGENCY_ESCALATION_KEYWORDS)
 # NA (no real clinical severity, e.g. a pure myth-correction question) closes the same
 # way a Stable/Mild presentation would -- informational, never escalated -- so it's
 # folded into the "no action needed" bucket alongside them below, not given its own row.
@@ -1617,6 +1686,8 @@ def derive_expected_outcome(segment: dict) -> TriageOutcome:
     if segment["discussion_type"] == DiscussionType.ADMIN_NAVIGATION_REQUEST:
         return TriageOutcome.ADMIN_TASK_COMPLETED
     severity = segment["severity"]
+    if _forces_emergency_dispatch(segment["specific_condition_name"], severity):
+        return TriageOutcome.EMERGENCY_DISPATCH
     if segment["discussion_type"] in _PRESENTING_DISCUSSION_TYPES:
         return _OUTCOME_BY_SEVERITY[severity]
     if severity in (SeverityLevel.SEVERE, SeverityLevel.LIFE_THREATENING):

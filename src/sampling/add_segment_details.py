@@ -220,6 +220,11 @@ def _persona_note(patient: Dict[str, Any]) -> str:
         "Impatient": f"{speaker} is Impatient -- expect a preference for quick, direct answers over gentle exploration",
         "Calm": f"{speaker} is Calm -- expect measured, cooperative disclosure with no dramatics",
         "Cooperative": f"{speaker} is Cooperative -- expect straightforward, complete answers to direct questions",
+        "Doubtful / Overly Cautious (keeps questioning instead of acting)":
+            f"{speaker} is Doubtful/Overly Cautious -- expect a string of second-guessing clarifying questions "
+            "(\"but what if it's just X instead?\", \"are you sure?\", \"what would confirm that?\") before agreeing "
+            "to act, even once the AI's guidance is already clear and urgent; the AI should stay patient but keep "
+            "reiterating the urgency and next step rather than getting drawn into an open-ended debate",
     }
     if disposition in disp_lay:
         bits.append(disp_lay[disposition])

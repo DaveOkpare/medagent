@@ -86,6 +86,7 @@ from sampling.conversation import (
     _condition_requires_ungrounded_background,
     _condition_words,
     category_condition_demographic_issue,
+    derive_expected_outcome,
 )
 from schema.base import (
     AcuityLevel,
@@ -170,25 +171,12 @@ def check_derivation_mismatches(seg: Dict[str, Any], patient: PatientBiodata) ->
             issues.append(f"complexity '{seg['complexity']}' should be '{correct_complexity}'")
     except ValueError:
         pass
-    outcome_map = {
-        SeverityLevel.STABLE.value: TriageOutcome.SELF_CARE_ADVICE, SeverityLevel.MILD.value: TriageOutcome.SELF_CARE_ADVICE,
-        SeverityLevel.MODERATE.value: TriageOutcome.ROUTINE_CLINIC_REFERRAL, SeverityLevel.SEVERE.value: TriageOutcome.URGENT_PHYSICIAN_REFERRAL,
-        SeverityLevel.LIFE_THREATENING.value: TriageOutcome.EMERGENCY_DISPATCH,
-    }
-    no_action = {SeverityLevel.STABLE.value, SeverityLevel.MILD.value, SeverityLevel.NA.value}
-    dtype, severity = seg["discussion_type"], seg["severity"]
-    if dtype == DiscussionType.ADMIN_NAVIGATION_REQUEST.value:
-        correct_outcome = TriageOutcome.ADMIN_TASK_COMPLETED.value
-    elif dtype in _PRESENTING_TYPES:
-        correct_outcome = outcome_map[severity].value
-    elif severity in (SeverityLevel.SEVERE.value, SeverityLevel.LIFE_THREATENING.value):
-        correct_outcome = outcome_map[severity].value
-    elif dtype in (DiscussionType.EMR_VISIT_EXPLANATION.value, DiscussionType.CLINICAL_DETAIL_RETRIEVAL.value):
-        correct_outcome = (TriageOutcome.EMR_DETAIL_CLARIFIED if severity in no_action else TriageOutcome.ROUTINE_CLINIC_REFERRAL).value
-    elif dtype == DiscussionType.CARE_PLAN_DEVELOPMENT.value:
-        correct_outcome = (TriageOutcome.CARE_PLAN_ESTABLISHED if severity in no_action else TriageOutcome.ROUTINE_CLINIC_REFERRAL).value
-    else:
-        correct_outcome = (TriageOutcome.INFORMATION_PROVIDED_NO_ACTION if severity in no_action else TriageOutcome.ROUTINE_CLINIC_REFERRAL).value
+    # Reuses the real derive_expected_outcome rather than a hand-maintained copy of its
+    # rules -- a prior duplicated copy here drifted out of sync with a fix to that
+    # function (the Severe-critical-condition emergency-escalation rule), causing this
+    # audit to flag freshly-corrected segments as wrong.
+    severity, dtype = seg["severity"], seg["discussion_type"]
+    correct_outcome = derive_expected_outcome(seg).value
     if correct_outcome != seg["expected_outcome"]:
         issues.append(f"expected_outcome '{seg['expected_outcome']}' should be '{correct_outcome}' (severity={severity}, type={dtype})")
         correct_triage_cat = derive_triage_category(TriageOutcome(correct_outcome)).value

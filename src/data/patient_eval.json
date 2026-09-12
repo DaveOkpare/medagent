@@ -1330,7 +1330,7 @@
     "proxy_details": null,
     "mrn_no": "EV000008",
     "medical_conditions": [
-      "Sickle Cell Disease, vaso-occlusive crisis"
+      "Chronic Kidney Disease"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -1363,11 +1363,11 @@
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Caregiver on the patient's behalf reports a history of fatigue and mild fever. Clinical findings include tenderness over long bones with no focal neurological deficit. Consistent with Sickle Cell Disease, vaso-occlusive crisis; monitor for acute chest syndrome discussed and arranged. Patient admission arranged given the acuity of this presentation.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Caregiver on the patient's behalf reports a history of fatigue and mild fever. Clinical findings include tenderness over long bones with no focal neurological deficit. Consistent with Chronic Kidney Disease flare; monitor for acute chest syndrome discussed and arranged. Patient admission arranged given the acuity of this presentation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, mild range"
@@ -1419,11 +1419,11 @@
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Patient comes in reporting fatigue and mild fever. On exam, tenderness over long bones with no focal neurological deficit is found. Working diagnosis of Sickle Cell Disease, vaso-occlusive crisis; aggressive analgesia and hydration. Patient kept for observation and inpatient management.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Patient comes in reporting fatigue and mild fever. On exam, tenderness over long bones with no focal neurological deficit is found. Working diagnosis of Chronic Kidney Disease flare; aggressive analgesia and hydration. Patient kept for observation and inpatient management.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, moderate range"
@@ -1527,11 +1527,11 @@
         "severity": "Stable",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Chief complaint: mild fever and severe bone/joint pain, onset over over a week. Clinical findings include pallor and mild scleral icterus with no focal neurological deficit. Working diagnosis of Sickle Cell Disease, vaso-occlusive crisis; monitor for acute chest syndrome. Patient kept for observation and inpatient management.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Chief complaint: mild fever and severe bone/joint pain, onset over over a week. Clinical findings include pallor and mild scleral icterus with no focal neurological deficit. Working diagnosis of Chronic Kidney Disease flare; monitor for acute chest syndrome. Patient kept for observation and inpatient management.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, stable range"
@@ -1555,11 +1555,11 @@
         "severity": "Stable",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Patient comes in reporting mild fever and severe bone/joint pain, onset over 1 day. On exam, pallor and mild scleral icterus with tenderness over long bones is found. Sickle Cell Disease, vaso-occlusive crisis is diagnosed; plan includes monitor for acute chest syndrome. Patient kept for observation and inpatient management.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Patient comes in reporting mild fever and severe bone/joint pain, onset over 1 day. On exam, pallor and mild scleral icterus with tenderness over long bones is found. Chronic Kidney Disease flare is diagnosed; plan includes monitor for acute chest syndrome. Patient kept for observation and inpatient management.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, stable range"
@@ -1583,11 +1583,11 @@
         "severity": "Stable",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Patient comes in reporting severe bone/joint pain, onset over over a week and mild fever. On exam, pallor and mild scleral icterus with tenderness over long bones is found. Clinical picture fits Sickle Cell Disease, vaso-occlusive crisis; management plan: monitor for acute chest syndrome. Patient kept for observation and inpatient management.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Patient comes in reporting severe bone/joint pain, onset over over a week and mild fever. On exam, pallor and mild scleral icterus with tenderness over long bones is found. Clinical picture fits Chronic Kidney Disease flare; management plan: monitor for acute chest syndrome. Patient kept for observation and inpatient management.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, stable range"
@@ -2464,7 +2464,7 @@
     "proxy_details": null,
     "mrn_no": "EV000011",
     "medical_conditions": [
-      "Sickle Cell Disease, vaso-occlusive crisis"
+      "Chronic Kidney Disease"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -2497,11 +2497,11 @@
         "severity": "Stable",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Patient reports a history of mild fever and fatigue. Examination is notable for tenderness over long bones with pallor and mild scleral icterus. Consistent with Sickle Cell Disease, vaso-occlusive crisis; aggressive analgesia and hydration discussed and arranged. Patient admission arranged given the acuity of this presentation.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Patient reports a history of mild fever and fatigue. Examination is notable for tenderness over long bones with pallor and mild scleral icterus. Consistent with Chronic Kidney Disease flare; aggressive analgesia and hydration discussed and arranged. Patient admission arranged given the acuity of this presentation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, stable range"
@@ -2525,11 +2525,11 @@
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Patient is seen today for mild fever and severe bone/joint pain, onset over over a week. Examination is notable for pallor and mild scleral icterus with no focal neurological deficit. Consistent with Sickle Cell Disease, vaso-occlusive crisis; aggressive analgesia and hydration discussed and arranged. Patient admitted for closer monitoring given the severity of presentation.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Patient is seen today for mild fever and severe bone/joint pain, onset over over a week. Examination is notable for pallor and mild scleral icterus with no focal neurological deficit. Consistent with Chronic Kidney Disease flare; aggressive analgesia and hydration discussed and arranged. Patient admitted for closer monitoring given the severity of presentation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, moderate range"
@@ -2579,11 +2579,11 @@
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Patient reports a history of severe bone/joint pain, onset over 4-5 days and fatigue. Clinical findings include no focal neurological deficit with tenderness over long bones. Clinical picture fits Sickle Cell Disease, vaso-occlusive crisis; management plan: monitor for acute chest syndrome. Patient admitted for closer monitoring given the severity of presentation.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Patient reports a history of severe bone/joint pain, onset over 4-5 days and fatigue. Clinical findings include no focal neurological deficit with tenderness over long bones. Clinical picture fits Chronic Kidney Disease flare; management plan: monitor for acute chest syndrome. Patient admitted for closer monitoring given the severity of presentation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, mild range"
@@ -2711,11 +2711,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Patient presents with mild fever and fatigue. On exam, tenderness over long bones with pallor and mild scleral icterus is found. Working diagnosis of Sickle Cell Disease, vaso-occlusive crisis; aggressive analgesia and hydration. Patient admitted for closer monitoring given the severity of presentation.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Patient presents with mild fever and fatigue. On exam, tenderness over long bones with pallor and mild scleral icterus is found. Working diagnosis of Chronic Kidney Disease flare; aggressive analgesia and hydration. Patient admitted for closer monitoring given the severity of presentation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, stable range"
@@ -10006,7 +10006,7 @@
     "proxy_details": null,
     "mrn_no": "EV000054",
     "medical_conditions": [
-      "Sickle Cell Disease, vaso-occlusive crisis"
+      "Chronic Kidney Disease"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -24086,11 +24086,10 @@
     "proxy_details": "Friend/neighbor presenting history on the patient's behalf",
     "mrn_no": "EV000127",
     "medical_conditions": [
-      "Chronic Kidney Disease",
-      "Sickle Cell Disease, vaso-occlusive crisis"
+      "Chronic Kidney Disease"
     ],
-    "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
-    "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
+    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Somali",
       "religion": "Sunni Islam",
@@ -24120,11 +24119,11 @@
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Patient reports a history of fatigue and mild fever. Assessment reveals tenderness over long bones with no focal neurological deficit. Sickle Cell Disease, vaso-occlusive crisis is diagnosed; plan includes monitor for acute chest syndrome. Patient admitted for closer monitoring given the severity of presentation.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Patient reports a history of fatigue and mild fever. Assessment reveals tenderness over long bones with no focal neurological deficit. Chronic Kidney Disease flare is diagnosed; plan includes monitor for acute chest syndrome. Patient admitted for closer monitoring given the severity of presentation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, moderate range"
@@ -24176,11 +24175,11 @@
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Caregiver on the patient's behalf presents with mild fever and severe bone/joint pain, onset over 1 day. Assessment reveals tenderness over long bones with pallor and mild scleral icterus. Consistent with Sickle Cell Disease, vaso-occlusive crisis; monitor for acute chest syndrome discussed and arranged. Patient kept for observation and inpatient management.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Caregiver on the patient's behalf presents with mild fever and severe bone/joint pain, onset over 1 day. Assessment reveals tenderness over long bones with pallor and mild scleral icterus. Consistent with Chronic Kidney Disease flare; monitor for acute chest syndrome discussed and arranged. Patient kept for observation and inpatient management.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, mild range"
@@ -24282,11 +24281,11 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Patient comes in reporting fatigue and mild fever. Assessment reveals pallor and mild scleral icterus with tenderness over long bones. Consistent with Sickle Cell Disease, vaso-occlusive crisis; monitor for acute chest syndrome discussed and arranged. Patient admitted for closer monitoring given the severity of presentation.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Patient comes in reporting fatigue and mild fever. Assessment reveals pallor and mild scleral icterus with tenderness over long bones. Consistent with Chronic Kidney Disease flare; monitor for acute chest syndrome discussed and arranged. Patient admitted for closer monitoring given the severity of presentation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, moderate range"
@@ -27758,8 +27757,7 @@
     "mrn_no": "EV000146",
     "medical_conditions": [
       "Chronic Lower Back Pain",
-      "Hypertension",
-      "Sickle Cell Disease, vaso-occlusive crisis"
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -30257,11 +30255,10 @@
     "proxy_details": "Adult child presenting history for their 69-year-old parent",
     "mrn_no": "EV000159",
     "medical_conditions": [
-      "Epilepsy, on treatment",
-      "Sickle Cell Disease, vaso-occlusive crisis"
+      "Epilepsy, on treatment"
     ],
-    "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
-    "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
+    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Hausa",
       "religion": "Pentecostal Christianity",
@@ -31793,7 +31790,6 @@
     "mrn_no": "EV000166",
     "medical_conditions": [
       "Chronic Kidney Disease",
-      "Sickle Cell Disease, vaso-occlusive crisis",
       "Alcohol Use Disorder"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
@@ -32316,7 +32312,7 @@
     "proxy_details": null,
     "mrn_no": "EV000171",
     "medical_conditions": [
-      "Sickle Cell Disease, vaso-occlusive crisis"
+      "Chronic Kidney Disease"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -32349,11 +32345,11 @@
         "severity": "Mild",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Patient comes in reporting mild fever and severe bone/joint pain, onset over over a week. On exam, pallor and mild scleral icterus with no focal neurological deficit is found. Sickle Cell Disease, vaso-occlusive crisis is diagnosed; plan includes aggressive analgesia and hydration. Patient admission arranged given the acuity of this presentation.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Patient comes in reporting mild fever and severe bone/joint pain, onset over over a week. On exam, pallor and mild scleral icterus with no focal neurological deficit is found. Chronic Kidney Disease flare is diagnosed; plan includes aggressive analgesia and hydration. Patient admission arranged given the acuity of this presentation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, mild range"
@@ -32487,11 +32483,11 @@
         "severity": "Mild",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Chief complaint: severe bone/joint pain, onset over about a week and mild fever. Assessment reveals no focal neurological deficit with tenderness over long bones. Clinical picture fits Sickle Cell Disease, vaso-occlusive crisis; management plan: aggressive analgesia and hydration. Patient admitted for closer monitoring given the severity of presentation.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Chief complaint: severe bone/joint pain, onset over about a week and mild fever. Assessment reveals no focal neurological deficit with tenderness over long bones. Clinical picture fits Chronic Kidney Disease flare; management plan: aggressive analgesia and hydration. Patient admitted for closer monitoring given the severity of presentation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, mild range"
@@ -32515,11 +32511,11 @@
         "severity": "Stable",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Patient comes in reporting mild fever and fatigue. Examination is notable for pallor and mild scleral icterus with no focal neurological deficit. Clinical picture fits Sickle Cell Disease, vaso-occlusive crisis; management plan: aggressive analgesia and hydration. Patient kept for observation and inpatient management.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Patient comes in reporting mild fever and fatigue. Examination is notable for pallor and mild scleral icterus with no focal neurological deficit. Clinical picture fits Chronic Kidney Disease flare; management plan: aggressive analgesia and hydration. Patient kept for observation and inpatient management.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, stable range"
@@ -32571,11 +32567,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Patient presents with mild fever and severe bone/joint pain, onset over 4-5 days. Assessment reveals pallor and mild scleral icterus with no focal neurological deficit. Working diagnosis of Sickle Cell Disease, vaso-occlusive crisis; aggressive analgesia and hydration. Patient admission arranged given the acuity of this presentation.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Patient presents with mild fever and severe bone/joint pain, onset over 4-5 days. Assessment reveals pallor and mild scleral icterus with no focal neurological deficit. Working diagnosis of Chronic Kidney Disease flare; aggressive analgesia and hydration. Patient admission arranged given the acuity of this presentation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, stable range"
@@ -32625,11 +32621,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Caregiver on the patient's behalf is seen today for fatigue and severe bone/joint pain, onset over over a week. Examination is notable for no focal neurological deficit with pallor and mild scleral icterus. Sickle Cell Disease, vaso-occlusive crisis is diagnosed; plan includes monitor for acute chest syndrome. Patient admitted for closer monitoring given the severity of presentation.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Caregiver on the patient's behalf is seen today for fatigue and severe bone/joint pain, onset over over a week. Examination is notable for no focal neurological deficit with pallor and mild scleral icterus. Chronic Kidney Disease flare is diagnosed; plan includes monitor for acute chest syndrome. Patient admitted for closer monitoring given the severity of presentation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, stable range"
@@ -39527,8 +39523,7 @@
     "mrn_no": "EV000212",
     "medical_conditions": [
       "Hypertension",
-      "Chronic Lower Back Pain",
-      "Sickle Cell Disease, vaso-occlusive crisis"
+      "Chronic Lower Back Pain"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -39585,11 +39580,11 @@
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Patient reports a history of mild fever and fatigue. Assessment reveals tenderness over long bones with pallor and mild scleral icterus. Clinical picture fits Sickle Cell Disease, vaso-occlusive crisis; management plan: aggressive analgesia and hydration. Patient kept for observation and inpatient management.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Patient reports a history of mild fever and fatigue. Assessment reveals tenderness over long bones with pallor and mild scleral icterus. Clinical picture fits Chronic Kidney Disease flare; management plan: aggressive analgesia and hydration. Patient kept for observation and inpatient management.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, moderate range"
@@ -39793,11 +39788,11 @@
         "severity": "Stable",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Chief complaint: severe bone/joint pain, onset over several weeks and fatigue. Examination is notable for no focal neurological deficit with tenderness over long bones. Clinical picture fits Sickle Cell Disease, vaso-occlusive crisis; management plan: aggressive analgesia and hydration. Patient admission arranged given the acuity of this presentation.",
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Chief complaint: severe bone/joint pain, onset over several weeks and fatigue. Examination is notable for no focal neurological deficit with tenderness over long bones. Clinical picture fits Chronic Kidney Disease flare; management plan: aggressive analgesia and hydration. Patient admission arranged given the acuity of this presentation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sickle Cell Disease, vaso-occlusive crisis"
+            "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
             "febrile infectious pattern, stable range"

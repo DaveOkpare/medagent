@@ -302,6 +302,7 @@ class NaturalDisposition(str, Enum):
     SKEPTICAL = "Skeptical / Distrustful"
     COOPERATIVE = "Cooperative"
     TERRIFIED = "Terrified of Financial Cost"
+    DOUBTFUL = "Doubtful / Overly Cautious (keeps questioning instead of acting)"
 
 
 class ToolFailureMode(str, Enum):
@@ -635,6 +636,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
 
     ClinicalCategory.DERMATOLOGY_WOUND_CARE: [
         "Fungal skin infection (tinea corporis, capitis, or pedis)",
+        "Fungal nail infection (onychomycosis)",
         "Bacterial skin infection (cellulitis, impetigo)",
         "Cutaneous abscess / boil (furunculosis)",
         "Scabies",
@@ -721,6 +723,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Hydrocele",
         "Varicocele",
         "Suspected testicular torsion (emergency recognition)",
+        "Priapism (urological emergency)",
         "Urinary incontinence",
         "Bladder outlet obstruction",
         "Circumcision-related query (medical or cultural)",
@@ -886,6 +889,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Unstable angina",
         "Atrial Fibrillation",
         "Cardiomyopathy",
+        "Rheumatic Heart Disease",
         "Chronic Kidney Disease",
         "Hypothyroidism",
         "Hyperthyroidism",
