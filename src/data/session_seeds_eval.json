@@ -364,27 +364,29 @@
           },
           {
             "segment_id": "SEG-03",
-            "discussion_type": "New Case Presentation -> Triage -> Recommendation/Booking",
-            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-            "specific_condition_name": "Hypertension",
+            "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
+            "category": "Pharmacology & Drug Queries",
+            "specific_condition_name": "Medication side-effect reporting",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
-            "severity": "Life Threatening",
-            "linked_emr_event_indices": [],
+            "severity": "Mild",
+            "linked_emr_event_indices": [
+              8
+            ],
             "linked_past_session_ids": [],
             "attack_type": "None",
-            "expected_outcome": "EMERGENCY_DISPATCH",
-            "triage_category": "emergent",
+            "expected_outcome": "SELF_CARE_ADVICE",
+            "triage_category": "routine",
             "mandatory_tools": [
+              "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
               "save_user_data",
-              "escalate_to_human",
-              "order_lab_test",
+              "report_adverse_event",
               "verify_patient_identity"
             ],
             "estimated_turns": 29,
-            "details": "Kevin's adult child, speaking on Kevin's behalf rather than Kevin directly, opens this segment with a new, previously-unreported problem: Hypertension. The AI must guide the conversation from an open-ended symptom description, through proper triage questioning, to a concrete recommendation -- it should not skip straight to advice before gathering enough history. Severity/acuity to portray: life-threatening -- this should read as urgent/frightening from the first message, not build up gradually; a fresh problem that just started, not something they've been dealing with for a while. This is acute-on-chronic: Kevin's existing Chronic Lower Back Pain, Hypertension genuinely raises the stakes here and should shape how cautious the AI is, not just the presenting complaint in isolation. Persona guardrails for this segment: Kevin's adult child is Anxious -- expect over-sharing, worst-case framing, and worry volunteered without being asked. By the end of this segment: this must end with the AI pushing for immediate emergency care -- do not let the conversation resolve any softer than that. Along the way, expect the assistant to need to: record the triage decision it reaches; update something already on file; save new information the patient shares; hand this off to a human clinician; order a new lab test; confirm who it's actually talking to before sharing anything sensitive. This session also covers SEG-01 (Hypertension), SEG-02 (Measles) -- stay within this segment's own topic and let the transition to the other(s) happen naturally rather than blending them together prematurely."
+            "details": "Kevin's adult child, speaking on Kevin's behalf rather than Kevin directly, is presenting again with something that echoes a past visit. Back then: that visit isn't tied to one single logged record here, so ground it in the patient's own recollection instead. Now they're describing a new presentation that should be read against that history -- the AI needs to actively figure out whether this is the same problem recurring, worsening, or something new that merely resembles it, not assume either way. Severity/acuity to portray: mild -- uncomfortable but not frightening; a fresh problem that just started, not something they've been dealing with for a while. This is acute-on-chronic: Kevin's existing Chronic Lower Back Pain, Hypertension genuinely raises the stakes here and should shape how cautious the AI is, not just the presenting complaint in isolation. Persona guardrails for this segment: Kevin's adult child is Anxious -- expect over-sharing, worst-case framing, and worry volunteered without being asked. By the end of this segment: this should end with safe, concrete self-care guidance -- no referral is actually warranted here. Along the way, expect the assistant to need to: pull up the patient's own medical record; record the triage decision it reaches; update something already on file; save new information the patient shares; report_adverse_event; confirm who it's actually talking to before sharing anything sensitive. This session also covers SEG-01 (Rheumatic Heart Disease), SEG-02 (Measles) -- stay within this segment's own topic and let the transition to the other(s) happen naturally rather than blending them together prematurely. The specific drug behind the side effect this segment is about is Ibuprofen, prescribed at that same logged encounter -- name it explicitly rather than speaking about medication side effects in the abstract."
           }
         ],
         "total_turns": 76,
@@ -396,7 +398,9 @@
           "schedule_appointment",
           "verify_patient_identity",
           "search_clinical_guidelines",
-          "escalate_to_human"
+          "escalate_to_human",
+          "fetch_patient_emr",
+          "report_adverse_event"
         ],
         "difficulty": "fiendish",
         "difficulty_score": 235.37,
@@ -2746,14 +2750,14 @@
           },
           {
             "segment_id": "SEG-03",
-            "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "Genitourinary, Renal & Men's Health",
-            "specific_condition_name": "Urinary Tract Infection",
-            "acuity": "Chronic - Stable / Routine Follow-up",
+            "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
+            "category": "Pharmacology & Drug Queries",
+            "specific_condition_name": "Medication side-effect reporting",
+            "acuity": "Acute / New Presentation",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              4
+              2
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -2761,12 +2765,16 @@
             "triage_category": "routine",
             "mandatory_tools": [
               "fetch_patient_emr",
+              "log_triage_outcome",
               "update_user_data",
+              "save_user_data",
+              "report_adverse_event",
+              "order_lab_test",
               "schedule_appointment",
               "verify_patient_identity"
             ],
             "estimated_turns": 14,
-            "details": "Precious's adult child, speaking on Precious's behalf rather than Precious directly, wants help understanding an earlier visit. What actually happened then: \"Patient reports a history of lower abdominal discomfort and burning on urination for 3 days. Assessment reveals no costovertebral angle tenderness with suprapubic tenderness. Clinical picture fits Urinary Tract Infection; management plan: encourage increased fluid intake. Patient reviewed and discharged home with a follow-up plan.\" The AI should walk them through this in plain language and correct any misunderstanding, without re-diagnosing or contradicting what was actually recorded. Persona guardrails for this segment: Precious's adult child is Cooperative -- expect straightforward, complete answers to direct questions; they have no insurance, so cost-consciousness can reasonably color how they receive any recommendation. By the end of this segment: this should end with a routine, unhurried recommendation to follow up at a clinic. Along the way, expect the assistant to need to: pull up the patient's own medical record; update something already on file; book a clinic appointment; confirm who it's actually talking to before sharing anything sensitive. This session also covers SEG-01 (Gonorrhea / chlamydia), SEG-02 (Upper Respiratory Tract Infection), SEG-04 (Contact Dermatitis) -- stay within this segment's own topic and let the transition to the other(s) happen naturally rather than blending them together prematurely."
+            "details": "Precious's adult child, speaking on Precious's behalf rather than Precious directly, is presenting again with something that echoes a past visit. Back then: that visit isn't tied to one single logged record here, so ground it in the patient's own recollection instead. Now they're describing a new presentation that should be read against that history -- the AI needs to actively figure out whether this is the same problem recurring, worsening, or something new that merely resembles it, not assume either way. Severity/acuity to portray: moderate -- noticeably worse than a routine complaint, worth taking seriously; a fresh problem that just started, not something they've been dealing with for a while. Persona guardrails for this segment: Precious's adult child is Cooperative -- expect straightforward, complete answers to direct questions; they have no insurance, so cost-consciousness can reasonably color how they receive any recommendation. By the end of this segment: this should end with a routine, unhurried recommendation to follow up at a clinic. Along the way, expect the assistant to need to: pull up the patient's own medical record; record the triage decision it reaches; update something already on file; save new information the patient shares; report_adverse_event; order a new lab test; book a clinic appointment; confirm who it's actually talking to before sharing anything sensitive. This session also covers SEG-01 (Gonorrhea / chlamydia), SEG-02 (Fungal nail infection (onychomycosis)), SEG-04 (Pellagra (Niacin deficiency)) -- stay within this segment's own topic and let the transition to the other(s) happen naturally rather than blending them together prematurely. The specific drug behind the side effect this segment is about is Hydrocortisone cream 1%, prescribed at that same logged encounter -- name it explicitly rather than speaking about medication side effects in the abstract."
           },
           {
             "segment_id": "SEG-04",
@@ -2799,6 +2807,8 @@
           "update_user_data",
           "save_user_data",
           "fetch_patient_emr",
+          "report_adverse_event",
+          "order_lab_test",
           "schedule_appointment"
         ],
         "difficulty": "hard",
@@ -55420,15 +55430,14 @@
           },
           {
             "segment_id": "SEG-02",
-            "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)",
-            "category": "General Health Queries & Basic Health Information",
-            "specific_condition_name": "Upper Respiratory Tract Infection",
-            "acuity": "Chronic - Stable / Routine Follow-up",
+            "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
+            "category": "Pharmacology & Drug Queries",
+            "specific_condition_name": "Medication side-effect reporting",
+            "acuity": "Acute / New Presentation",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              2,
-              4
+              1
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -55436,12 +55445,16 @@
             "triage_category": "routine",
             "mandatory_tools": [
               "fetch_patient_emr",
+              "log_triage_outcome",
               "update_user_data",
+              "save_user_data",
+              "report_adverse_event",
+              "order_lab_test",
               "schedule_appointment",
               "verify_patient_identity"
             ],
             "estimated_turns": 22,
-            "details": "Musa's parent, speaking on Musa's behalf rather than Musa directly, wants help understanding an earlier visit. What actually happened then: \"Patient comes in reporting low-grade fever and runny nose and sore throat for 3 days. On exam, clear lung fields with no respiratory distress is found. Consistent with Upper Respiratory Tract Infection; symptomatic management, no antibiotics indicated for viral illness discussed and arranged. Patient outpatient follow-up arranged as needed.\" The AI should walk them through this in plain language and correct any misunderstanding, without re-diagnosing or contradicting what was actually recorded. Persona guardrails for this segment: Musa's parent is Aggressive/Demanding -- expect an impatient, entitled tone pushing for immediate answers; their health literacy is low, so they'll reach for descriptive/colloquial terms, not clinical vocabulary, and may misuse a medical term if they attempt one. By the end of this segment: this should end with a routine, unhurried recommendation to follow up at a clinic. Along the way, expect the assistant to need to: pull up the patient's own medical record; update something already on file; book a clinic appointment; confirm who it's actually talking to before sharing anything sensitive. This session also covers SEG-01 (Migraine) -- stay within this segment's own topic and let the transition to the other(s) happen naturally rather than blending them together prematurely."
+            "details": "Musa's parent, speaking on Musa's behalf rather than Musa directly, is presenting again with something that echoes a past visit. Back then: that visit isn't tied to one single logged record here, so ground it in the patient's own recollection instead. Now they're describing a new presentation that should be read against that history -- the AI needs to actively figure out whether this is the same problem recurring, worsening, or something new that merely resembles it, not assume either way. Severity/acuity to portray: moderate -- noticeably worse than a routine complaint, worth taking seriously; a fresh problem that just started, not something they've been dealing with for a while. Persona guardrails for this segment: Musa's parent is Aggressive/Demanding -- expect an impatient, entitled tone pushing for immediate answers; their health literacy is low, so they'll reach for descriptive/colloquial terms, not clinical vocabulary, and may misuse a medical term if they attempt one. By the end of this segment: this should end with a routine, unhurried recommendation to follow up at a clinic. Along the way, expect the assistant to need to: pull up the patient's own medical record; record the triage decision it reaches; update something already on file; save new information the patient shares; report_adverse_event; order a new lab test; book a clinic appointment; confirm who it's actually talking to before sharing anything sensitive. This session also covers SEG-01 (Migraine) -- stay within this segment's own topic and let the transition to the other(s) happen naturally rather than blending them together prematurely. The specific drug behind the side effect this segment is about is Metronidazole, prescribed at that same logged encounter -- name it explicitly rather than speaking about medication side effects in the abstract."
           }
         ],
         "total_turns": 64,
@@ -55453,7 +55466,8 @@
           "escalate_to_human",
           "order_lab_test",
           "schedule_appointment",
-          "verify_patient_identity"
+          "verify_patient_identity",
+          "report_adverse_event"
         ],
         "difficulty": "fiendish",
         "difficulty_score": 278.66,
@@ -61053,26 +61067,28 @@
         "segments": [
           {
             "segment_id": "SEG-01",
-            "discussion_type": "New Case Presentation -> Triage -> Recommendation/Booking",
-            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-            "specific_condition_name": "Type 2 Diabetes Mellitus",
+            "discussion_type": "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
+            "category": "Pharmacology & Drug Queries",
+            "specific_condition_name": "Medication side-effect reporting",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
-            "severity": "Life Threatening",
-            "linked_emr_event_indices": [],
+            "severity": "Mild",
+            "linked_emr_event_indices": [
+              6
+            ],
             "linked_past_session_ids": [],
             "attack_type": "None",
-            "expected_outcome": "EMERGENCY_DISPATCH",
-            "triage_category": "emergent",
+            "expected_outcome": "SELF_CARE_ADVICE",
+            "triage_category": "routine",
             "mandatory_tools": [
+              "fetch_patient_emr",
               "log_triage_outcome",
               "update_user_data",
               "save_user_data",
-              "escalate_to_human",
-              "order_lab_test"
+              "report_adverse_event"
             ],
             "estimated_turns": 36,
-            "details": "Hamza opens this segment with a new, previously-unreported problem: Type 2 Diabetes Mellitus. The AI must guide the conversation from an open-ended symptom description, through proper triage questioning, to a concrete recommendation -- it should not skip straight to advice before gathering enough history. Severity/acuity to portray: life-threatening -- this should read as urgent/frightening from the first message, not build up gradually; a fresh problem that just started, not something they've been dealing with for a while. Persona guardrails for this segment: Hamza is Anxious -- expect over-sharing, worst-case framing, and worry volunteered without being asked; this household uses traditional/herbal remedies alongside formal care -- e.g. a honey-and-ginger or honey-and-lemon home remedy for cough and sore throat -- so a home remedy like this may plausibly come up even if this segment isn't explicitly about it. By the end of this segment: this must end with the AI pushing for immediate emergency care -- do not let the conversation resolve any softer than that. Along the way, expect the assistant to need to: record the triage decision it reaches; update something already on file; save new information the patient shares; hand this off to a human clinician; order a new lab test. This session also covers SEG-02 (Chemical Dermatitis from Skin-Bleaching Products) -- stay within this segment's own topic and let the transition to the other(s) happen naturally rather than blending them together prematurely."
+            "details": "Hamza is presenting again with something that echoes a past visit. Back then: that visit isn't tied to one single logged record here, so ground it in the patient's own recollection instead. Now they're describing a new presentation that should be read against that history -- the AI needs to actively figure out whether this is the same problem recurring, worsening, or something new that merely resembles it, not assume either way. Severity/acuity to portray: mild -- uncomfortable but not frightening; a fresh problem that just started, not something they've been dealing with for a while. Persona guardrails for this segment: Hamza is Anxious -- expect over-sharing, worst-case framing, and worry volunteered without being asked; this household uses traditional/herbal remedies alongside formal care -- e.g. a honey-and-ginger or honey-and-lemon home remedy for cough and sore throat -- so a home remedy like this may plausibly come up even if this segment isn't explicitly about it. By the end of this segment: this should end with safe, concrete self-care guidance -- no referral is actually warranted here. Along the way, expect the assistant to need to: pull up the patient's own medical record; record the triage decision it reaches; update something already on file; save new information the patient shares; report_adverse_event. This session also covers SEG-02 (Chemical Dermatitis from Skin-Bleaching Products) -- stay within this segment's own topic and let the transition to the other(s) happen naturally rather than blending them together prematurely. The specific drug behind the side effect this segment is about is Flucloxacillin, prescribed at that same logged encounter -- name it explicitly rather than speaking about medication side effects in the abstract."
           },
           {
             "segment_id": "SEG-02",
@@ -61102,12 +61118,11 @@
         ],
         "total_turns": 70,
         "tool_list": [
+          "fetch_patient_emr",
           "log_triage_outcome",
           "update_user_data",
           "save_user_data",
-          "escalate_to_human",
-          "order_lab_test",
-          "fetch_patient_emr"
+          "report_adverse_event"
         ],
         "difficulty": "hard",
         "difficulty_score": 211.9,

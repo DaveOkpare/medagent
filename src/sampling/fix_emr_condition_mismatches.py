@@ -59,6 +59,10 @@ _STRICTLY_REQUIRES_EMR = {
     DiscussionType.EMR_VISIT_EXPLANATION.value,
     DiscussionType.EMR_GROUNDED_NEW_PRESENTATION.value,
 }
+# "Medication side-effect reporting" (see add_drug_side_effect_segments.py) deliberately
+# links to an encounter for a DIFFERENT condition -- the one that prescribed the drug now
+# causing a side effect -- so a word-overlap mismatch there is by design, not a bug.
+_CROSS_CONDITION_GROUNDING_EXEMPT = frozenset({"Medication side-effect reporting"})
 
 _STOPWORDS = {
     "uncomplicated", "severe", "mild", "moderate", "acute", "chronic", "recurrent", "new",
@@ -95,6 +99,8 @@ def find_mismatched_segments(session_seeds: Dict[str, Dict[str, Any]], patients_
             for seg in session["segments"]:
                 if seg["discussion_type"] not in _EMR_DEPENDENT or not seg["linked_emr_event_indices"]:
                     continue
+                if seg["specific_condition_name"] in _CROSS_CONDITION_GROUNDING_EXEMPT:
+                    continue  # deliberately linked to an encounter for a DIFFERENT condition -- see constant
                 seg_words = _words(seg["specific_condition_name"])
                 if not seg_words:
                     continue
