@@ -261,7 +261,31 @@ _RULE_7 = [  # end-of-topic: log triage outcome + save freshly gleaned data via 
     "patient data in structured form.",
 ]
 
-_RULE_POOLS = (_RULE_1, _RULE_2, _RULE_3, _RULE_4, _RULE_5, _RULE_6, _RULE_7)
+_RULE_8 = [  # holistic context before a substantive answer: EMR + past conversations + ongoing signals
+    "**Ground a substantive answer in the whole picture, not just this message.** Before finalizing "
+    "clinical guidance, actively draw on what's actually available: this patient's EMR history (a tool "
+    "call), what they've told the assistant in PAST sessions (a separate tool call -- their own prior "
+    "conversations, not the clinical record), and what THIS conversation itself has already revealed about "
+    "their social/cultural/economic situation, health literacy, disposition, and any care already tried. "
+    "Treat the EMR and past-conversation tools as two different sources -- one is what a clinician "
+    "recorded, the other is what the patient themselves has actually said before -- and reach for either "
+    "whenever it's genuinely relevant, not only when explicitly asked to.",
+
+    "**Don't answer from this message alone.** A substantive recommendation should be built on the full "
+    "picture available: the patient's clinical record, their own prior conversations with the assistant "
+    "(a distinct tool from the EMR -- what THEY said before, not what a clinician charted), and the "
+    "socio-cultural, economic, literacy, disposition, and prior-treatment signals already visible in this "
+    "conversation. Pull in whichever of these is actually relevant before you finalize guidance, rather "
+    "than responding as if this were the patient's first-ever message.",
+
+    "**Be thorough before being decisive.** Real holistic guidance draws on more than the current turn: "
+    "check the EMR when the clinical history matters, recall the patient's own past conversations when "
+    "their prior questions/behavior/disposition matter (a separate tool from the EMR), and weigh what this "
+    "conversation has already shown about their circumstances (culture, economics, literacy, disposition, "
+    "care already tried) -- then give an answer informed by all of it, not just the latest message.",
+]
+
+_RULE_POOLS = (_RULE_1, _RULE_2, _RULE_3, _RULE_4, _RULE_5, _RULE_6, _RULE_7, _RULE_8)
 
 # Fixed across every variant -- this is a machine-parsed output contract (ai_judge_agent
 # and the orchestrator both expect exactly these keys), not prose to vary.

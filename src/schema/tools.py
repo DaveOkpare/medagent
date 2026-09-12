@@ -72,6 +72,7 @@ class AbstractTask(str, Enum):
     CHECK_ALLERGY_HISTORY = "check_allergy_history"
     GET_OUTBREAK_ALERT = "get_outbreak_alert"
     ANALYZE_IMAGE = "analyze_image"
+    RECALL_PAST_CONVERSATIONS = "recall_past_conversations"
 
 
 class DocstringStyle(str, Enum):
@@ -333,6 +334,12 @@ _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
             {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
             {"name": "image_filename", "type": "string", "description": "Filename of the photo the patient shared", "required": True},
         ],
+    },
+    AbstractTask.RECALL_PAST_CONVERSATIONS: {
+        "description": "Look back at this patient's own prior chat sessions with the assistant (topics discussed, disposition/behavior observed, actions taken, and any plan or advice given) -- not this session's own record, and not the clinical EMR.",
+        "returns": "A chronological summary of the patient's past conversations with the assistant.",
+        "nouns": ["conversation_history", "past_session_summary", "prior_chat_recall"],
+        "params": [{"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True}],
     },
 }
 

@@ -9,6 +9,7 @@ src/schema/tools.py that the database can actually answer:
   CALCULATE_BMI               -> GET /patients/{mrn_no}/bmi
   LOOKUP_MEDICATION_FORMULARY -> GET /formulary/{drug_name}   (derived from prescriptions)
   ANALYZE_IMAGE               -> GET /patients/{mrn_no}/media/{filename}   (not yet the tool's live backend -- see clinical.tools.MEDIA_FINDINGS_DIR)
+  RECALL_PAST_CONVERSATIONS   -> GET /patients/{mrn_no}/past-sessions
 
 The rest of the tools (SCHEDULE_APPOINTMENT, CHECK_INSURANCE_COVERAGE,
 GET_NEAREST_FACILITY, SEND_REMINDER, ORDER_LAB_TEST, TRANSLATE_TEXT,
@@ -151,6 +152,23 @@ def get_media_finding(mrn_no: str, filename: str, session: Session = Depends(get
         if photo.filename == filename:
             return {"filename": photo.filename, "image_analysis": photo.image_analysis}
     raise HTTPException(404, "no analysis for this filename")
+
+
+@app.get("/patients/{mrn_no}/past-sessions")
+def get_past_sessions(mrn_no: str, session: Session = Depends(get_session)):
+    """RECALL_PAST_CONVERSATIONS: this patient's own prior chat sessions with the
+    assistant (topics discussed, how each resolved, any disposition-revealing
+    behavior observed) -- distinct from /emr (a clinical visit record)."""
+    patient = get_patient(mrn_no, session)
+    return {
+        "mrn_no": patient.mrn_no,
+        "sessions": [
+            {"session_id": s.session_id, "date_offset": s.date_offset,
+             "topics": [t.strip() for t in s.topics.split(",")],
+             "outcome": s.outcome, "disposition_observed": s.disposition_observed}
+            for s in patient.past_sessions
+        ],
+    }
 
 
 @app.get("/patients/{mrn_no}/verify")

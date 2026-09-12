@@ -1637,6 +1637,12 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
     if segment.get("available_media") and AbstractTask.ANALYZE_IMAGE not in tools:
         tools.append(AbstractTask.ANALYZE_IMAGE)
 
+    # This segment is explicitly grounded in a specific PAST conversation (not just the
+    # clinical record) -- ground truth expects the assistant to actually recall it, the
+    # same way an EMR-grounded segment expects FETCH_PATIENT_EMR above.
+    if segment.get("linked_past_session_ids") and AbstractTask.RECALL_PAST_CONVERSATIONS not in tools:
+        tools.append(AbstractTask.RECALL_PAST_CONVERSATIONS)
+
     return tools
 
 

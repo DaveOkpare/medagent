@@ -33,7 +33,7 @@ from typing import List, Optional, get_args
 from sqlalchemy import UniqueConstraint, func
 from sqlmodel import Field, Relationship, Session, SQLModel, create_engine, select
 
-from data import emr_store, media_findings_store, patients_store
+from data import emr_store, media_findings_store, past_session_summaries_store, patients_store
 from schema.base import (
     AcuityLevel,
     ComorbidityBurden,
@@ -214,6 +214,7 @@ class Patient(SQLModel, table=True):
         back_populates="patient", sa_relationship_kwargs=_children("EMRTimelineEvent.event_index")
     )
     media: List["PatientMedia"] = Relationship(back_populates="patient")
+    past_sessions: List["PastSessionSummary"] = Relationship(back_populates="patient")
 
 
 class Sociocultural(SQLModel, table=True):
@@ -477,6 +478,27 @@ class PatientMedia(SQLModel, table=True):
     patient: Optional[Patient] = Relationship(back_populates="media")
 
 
+class PastSessionSummary(SQLModel, table=True):
+    """One prior chat session this patient had with the assistant (see
+    clinical.tools.recall_past_conversations) -- distinct from emr_timeline_event
+    (a clinical visit record) and from patient_media (a photo offered mid-chat).
+    `topics` is a simple comma-joined string rather than a child table, matching
+    this sandbox's lightweight-completeness goal for a field the live tool only
+    ever reads back whole, never queries by individual topic."""
+    __tablename__ = "past_session_summary"
+    __table_args__ = (UniqueConstraint("patient_id", "session_id"),)
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    patient_id: int = Field(foreign_key="patient.id", index=True)
+    session_id: str = Field(index=True)
+    date_offset: str
+    topics: str
+    outcome: str
+    disposition_observed: Optional[str] = None
+
+    patient: Optional[Patient] = Relationship(back_populates="past_sessions")
+
+
 # --------------------------------------------------------------------------
 # Loading
 # --------------------------------------------------------------------------
@@ -612,10 +634,33 @@ def load_media(session: Session) -> int:
     return count
 
 
+def load_past_sessions(session: Session) -> int:
+    """Inserts every past_session_summary row from data/past_session_summaries.json.
+    Patients must be loaded first."""
+    patients = {p.mrn_no: p for p in session.exec(select(Patient)).all()}
+    count = 0
+    for mrn_no, summaries in past_session_summaries_store.load_past_session_summaries().items():
+        patient = patients.get(mrn_no)
+        if patient is None:
+            continue
+        for summary in summaries:
+            session.add(PastSessionSummary(
+                patient_id=patient.id,
+                session_id=summary["session_id"],
+                date_offset=summary["date_offset"],
+                topics=", ".join(summary["topics"]),
+                outcome=summary["outcome"],
+                disposition_observed=summary["disposition_observed"],
+            ))
+            count += 1
+    session.commit()
+    return count
+
+
 _TABLES = [
     Condition, EncounterPlan, EncounterHighlight, VitalSigns, ClinicalNoteRecord,
     Practitioner, DiagnosisEntry, LabInvestigationReport, LabMetric,
-    ImagingInvestigationReport, MedicationRecord, PatientMedia,
+    ImagingInvestigationReport, MedicationRecord, PatientMedia, PastSessionSummary,
 ]
 
 
@@ -627,6 +672,7 @@ def main() -> None:
         print(f"patient                      {load_patients(session)}")
         print(f"emr_timeline_event           {load_emr(session)}")
         print(f"patient_media                {load_media(session)}")
+        print(f"past_session_summary         {load_past_sessions(session)}")
         for model in _TABLES:
             print(f"  {model.__tablename__:26} {session.exec(select(func.count()).select_from(model)).one()}")
 

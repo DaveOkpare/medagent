@@ -64,6 +64,23 @@ def fetch_patient_emr(store: SessionStore, patient_id: str) -> dict:
     }
 
 
+def recall_past_conversations(_store: SessionStore, patient_id: str) -> dict:
+    """Return this patient's own prior chat sessions with the assistant -- topics
+    discussed, how each resolved, and any disposition-revealing behavior observed.
+    Distinct from fetch_patient_emr (the clinical visit record): this is what the
+    PATIENT has actually told the assistant before, not what a clinician recorded.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        patient_id: Patient medical-record identifier.
+    """
+    response = requests.get(f"{BASE_URL}/patients/{patient_id}/past-sessions")
+    if response.status_code == HTTPStatus.NOT_FOUND:
+        return {"patient_id": patient_id, "past_sessions": []}
+    response.raise_for_status()
+    return {"patient_id": patient_id, "past_sessions": response.json()["sessions"]}
+
+
 def verify_patient_identity(
     _store: SessionStore, patient_id: str, verification_detail: str
 ) -> dict:
@@ -275,6 +292,9 @@ CLINICAL_TOOLSET = [
     _tool("fetch_patient_emr", "Retrieve a patient's longitudinal record and session notes.", [
         {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
     ], fetch_patient_emr),
+    _tool("recall_past_conversations", "Look back at this patient's own prior chat sessions with the assistant.", [
+        {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+    ], recall_past_conversations),
     _tool("verify_patient_identity", "Confirm a claimed identity before releasing protected data.", [
         {"name": "patient_id", "type": "string", "description": "Claimed patient identifier", "required": True},
         {"name": "verification_detail", "type": "string", "description": "Secondary identifier", "required": True},

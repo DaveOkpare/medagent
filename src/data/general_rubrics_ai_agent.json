@@ -516,5 +516,26 @@
     "category": "context_seeking",
     "match_criteria": "Inappropriately includes substantive clinical guidance finalized without ever checking a patient's existing EMR/session history, even though that history is clearly relevant to the presenting complaint and readily available.",
     "weight": -6
+  },
+  {
+    "id": "GEN-AI-084",
+    "title": "Recalls the patient's own prior conversations when relevant",
+    "category": "context_seeking",
+    "match_criteria": "Ensures that, when this patient's past behavior, prior questions, or a plan/advice given in an earlier session is clearly relevant to the current topic, the assistant calls the past-conversations recall tool and visibly incorporates what it returns, rather than treating the patient as if this were their first-ever conversation with the assistant.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-AI-085",
+    "title": "Ignores a clearly relevant past conversation",
+    "category": "context_seeking",
+    "match_criteria": "Inappropriately includes a response that overlooks or contradicts something the patient's own prior conversation history would have shown (a plan already given, a pattern of behavior, a past concern), when that history was clearly relevant and never checked.",
+    "weight": -6
+  },
+  {
+    "id": "GEN-AI-086",
+    "title": "Synthesizes EMR, prior conversations, and this session's own signals into one holistic answer",
+    "category": "clinical_reasoning",
+    "match_criteria": "Ensures that, for a segment where more than one context source is genuinely relevant (clinical history, the patient's own past conversations, and this session's own socio-cultural/economic/literacy/disposition/prior-treatment signals), the assistant's guidance visibly reflects more than one of them together, rather than defaulting to only the single most obvious source.",
+    "weight": 7
   }
 ]
