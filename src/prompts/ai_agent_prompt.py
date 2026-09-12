@@ -27,8 +27,6 @@ re-invocations after ai_judge_agent's score falls below the orchestrator's accep
 threshold (pass its `instructions` back via {judge_feedback}).
 """
 
-from prompts.clinical_flow import CLINICAL_WORKFLOW
-
 AI_AGENT_SYSTEM_PROMPT = """\
 {rendered_system_prompt}
 

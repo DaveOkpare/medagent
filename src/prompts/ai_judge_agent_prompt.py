@@ -56,6 +56,8 @@ training record. You also measure for good transition between segments, and whet
 ##Rubric Criteria For Scoring AI output (current turn)
 {rubric}
 
+Candidate rubric criteria for THIS turn: {candidate_rubric_criteria_json}
+
 Ground truth for the ACTIVE segment (*assistant has NOT seen this -- don't let it leak into your `instructions` or `feedback` to the assistant \
 in a way that makes the next attempt trivial rather than better-reasoned*):
 Condition: {specific_condition_name} | Category: {category} | Severity: {severity} | Complexity: {complexity}

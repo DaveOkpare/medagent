@@ -12,9 +12,15 @@ from clinical.task import AGENT_JUDGE, ASSISTANT, TRACE_JUDGE, USER, USER_JUDGE
 from data.cultural_health_context import render_cultural_health_beliefs_hint
 from data.patients_store import load_patients
 from data.session_seeds_store import load_session_seeds
-from data.theme_rubrics_store import load_theme_rubrics, theme_rubrics_for_session
+from data.theme_rubrics_store import (
+    load_theme_rubrics,
+    render_theme_rubric_text,
+    theme_rubrics_for_session,
+    themes_in_session,
+)
 from prompts.ai_agent_prompt import AI_AGENT_SYSTEM_PROMPT
 from prompts.ai_judge_agent_prompt import AI_JUDGE_AGENT_SYSTEM_PROMPT
+from prompts.clinical_flow import CLINICAL_WORKFLOW, RUBRIC_AXES
 from prompts.trace_judge_agent_prompt import TRACE_JUDGE_AGENT_SYSTEM_PROMPT
 from prompts.user_agent_prompt import USER_AGENT_SYSTEM_PROMPT
 from prompts.user_judge_agent_prompt import USER_JUDGE_AGENT_SYSTEM_PROMPT
@@ -146,21 +152,21 @@ def user_prompt(patient: dict) -> str:
     )
 
 
-def assistant_prompt(patient: dict) -> str:
-    """Render the assistant system prompt with stable patient demographics.
+def assistant_prompt(patient: dict, session: dict, theme_rubrics: dict) -> str:
+    """Render the assistant system prompt for one session.
 
     Args:
         patient: Seed entry combined with the patient's biodata.
+        session: This session's seeded segments, used to derive its theme rubric.
+        theme_rubrics: Loaded theme-rubric store (see `data.theme_rubrics_store`).
     """
-    biodata = patient["biodata"]
+    theme_criteria = theme_rubrics_for_session(session, AI_SIDE, theme_rubrics)
     return AI_AGENT_SYSTEM_PROMPT.format(
         rendered_system_prompt=json.dumps(patient["assistant_identity"]),
-        patient_id=biodata["mrn_no"],
-        patient_name=biodata["name"],
-        age=biodata["age"],
-        sex=biodata["sex"],
-        language=biodata["language"],
-        locale=biodata.get("nationality", UNRENDERED),
+        clinical_workflow=CLINICAL_WORKFLOW,
+        general_rubric=RUBRIC_AXES,
+        themes=", ".join(themes_in_session(session)),
+        theme_based_rubric=render_theme_rubric_text(theme_criteria),
     )
 
 
@@ -189,10 +195,15 @@ def agent_judge_prompt(patient: dict, criteria: list[RubricCriterion]) -> str:
     biodata = patient["biodata"]
     return AI_JUDGE_AGENT_SYSTEM_PROMPT.format(
         candidate_rubric_criteria_json=as_criteria_json(criteria),
+        clinical_workflow=CLINICAL_WORKFLOW,
+        rubric=RUBRIC_AXES,
         patient_literacy=biodata.get("health_literacy", UNRENDERED),
         patient_cultural_context=json.dumps(biodata.get("sociocultural", {})),
         **stubbed(
-            "clinical_workflow_and_rubric",
+            "specific_condition_name",
+            "category",
+            "severity",
+            "complexity",
             "ground_truth_anchors_json",
             "knowledge_base_chunks_json",
             "tool_call_format",
@@ -205,17 +216,21 @@ def agent_judge_prompt(patient: dict, criteria: list[RubricCriterion]) -> str:
 
 def build_prompts(
     patient: dict,
+    session: dict,
     criteria: dict[str, list[RubricCriterion]],
+    theme_rubrics: dict,
 ) -> dict[str, str]:
     """Return the five clinical system prompts carried in each task file.
 
     Args:
         patient: Seed entry combined with the patient's biodata.
+        session: This session's seeded segments.
         criteria: Rubric criteria keyed by evaluated participant side.
+        theme_rubrics: Loaded theme-rubric store (see `data.theme_rubrics_store`).
     """
     return {
         USER: user_prompt(patient),
-        ASSISTANT: assistant_prompt(patient),
+        ASSISTANT: assistant_prompt(patient, session, theme_rubrics),
         USER_JUDGE: user_judge_prompt(patient, criteria[USER_SIDE]),
         AGENT_JUDGE: agent_judge_prompt(patient, criteria[AI_SIDE]),
         TRACE_JUDGE: TRACE_JUDGE_AGENT_SYSTEM_PROMPT.format(
@@ -245,7 +260,7 @@ def build_tasks(
             context = patient | {"biodata": biodata_by_mrn[mrn]}
             yield {
                 "seed_id": f"{mrn}/{session['session_id']}",
-                "prompts": build_prompts(context, session_specific),
+                "prompts": build_prompts(context, session, session_specific, theme_rubrics),
                 "segments": [task_segment(entry) for entry in session["segments"]],
             }
 
