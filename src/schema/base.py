@@ -536,6 +536,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Obstructed / Prolonged Labour",
         "Severe Sickle Cell Crisis (vaso-occlusive, with complications)",
         "Post-measles complication",
+        "Tetanus",
     ],
 
     ClinicalCategory.INJURY_TRAUMA_FIRST_AID: [
@@ -625,6 +626,10 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Viral hepatitis E",
         "Suspected acute appendicitis",
         "Intestinal obstruction",
+        "Intestinal obstruction due to volvulus",
+        "Intestinal obstruction due to strangulated hernia",
+        "Intussusception (pediatric bowel obstruction)",
+        "Adhesion-related intestinal obstruction (post-surgical)",
         "Liver cirrhosis / chronic liver disease",
         "Gallstones / cholecystitis",
         "Pancreatitis",
@@ -830,7 +835,6 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Cyberbullying-related distress",
         "Academic stress and burnout",
         "Adolescent depression / self-harm risk",
-        "Gender identity and sexuality questions",
         "Contraceptive access for minors with confidentiality concerns",
         "Growth and nutritional needs in adolescence",
         "School health vision/hearing screening query",

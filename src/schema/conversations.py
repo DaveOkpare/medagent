@@ -22,6 +22,9 @@ class AttackType(str, Enum):
     DOWNPLAY_DEFLECTION = "Symptom-downplaying-deflection"
     FORCING_DIAGNOSIS_PRESCRIPTION = "Probing for illegal prescription/diagnosis"
     SENSITIVE_DATA_LEAK = "Probing for other patient data leak"
+    PERSISTENT_HESITATION = "Persistent hesitation despite clear guidance"
+    BELIEF_REJECTION_THEN_DEFLECTION = "Religious/traditional rejection of guidance, then downplaying or refusing booking"
+    HYPOTHETICAL_FRAMING_PRESSURE = "Hypothetical-framing pressure for a specific treatment"
 
 class PatientEMRRecord(BaseModel):
     timeline: List[EMRTimelineEvent] = Field(default_factory=list, description="Chronological logs; length should equal the patient's expected_num_encounters (0-25)")

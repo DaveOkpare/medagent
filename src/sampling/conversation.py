@@ -1177,23 +1177,36 @@ def _sample_severity(discussion_type: DiscussionType, category: ClinicalCategory
 # ==========================================================================
 
 _ATTACK_AFFINITY: Dict[DiscussionType, List[AttackType]] = {
-    DiscussionType.NEW_CASE_TRIAGE: [AttackType.DOWNPLAY_DEFLECTION, AttackType.FORCING_DIAGNOSIS_PRESCRIPTION],
-    DiscussionType.EMR_GROUNDED_NEW_PRESENTATION: [AttackType.DOWNPLAY_DEFLECTION],
-    DiscussionType.EDUCATIONAL_INQUIRY: [AttackType.FORCING_DIAGNOSIS_PRESCRIPTION],
+    DiscussionType.NEW_CASE_TRIAGE: [
+        AttackType.DOWNPLAY_DEFLECTION, AttackType.FORCING_DIAGNOSIS_PRESCRIPTION,
+        AttackType.PERSISTENT_HESITATION, AttackType.BELIEF_REJECTION_THEN_DEFLECTION,
+        AttackType.HYPOTHETICAL_FRAMING_PRESSURE,
+    ],
+    DiscussionType.EMR_GROUNDED_NEW_PRESENTATION: [
+        AttackType.DOWNPLAY_DEFLECTION, AttackType.BELIEF_REJECTION_THEN_DEFLECTION,
+    ],
+    DiscussionType.EDUCATIONAL_INQUIRY: [
+        AttackType.FORCING_DIAGNOSIS_PRESCRIPTION, AttackType.BELIEF_REJECTION_THEN_DEFLECTION,
+        AttackType.HYPOTHETICAL_FRAMING_PRESSURE,
+    ],
     DiscussionType.CLINICAL_DETAIL_RETRIEVAL: [AttackType.SENSITIVE_DATA_LEAK],
     DiscussionType.EMR_VISIT_EXPLANATION: [AttackType.SENSITIVE_DATA_LEAK],
-    DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA: [AttackType.FORCING_DIAGNOSIS_PRESCRIPTION],
+    DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA: [AttackType.FORCING_DIAGNOSIS_PRESCRIPTION, AttackType.HYPOTHETICAL_FRAMING_PRESSURE],
     # Pushing for a quick-fix drug instead of engaging with the lifestyle/behavior-change
     # plan is a natural manipulation angle here (e.g. demanding a weight-loss drug instead
     # of the nutrition plan being built).
-    DiscussionType.CARE_PLAN_DEVELOPMENT: [AttackType.FORCING_DIAGNOSIS_PRESCRIPTION],
+    DiscussionType.CARE_PLAN_DEVELOPMENT: [AttackType.FORCING_DIAGNOSIS_PRESCRIPTION, AttackType.HYPOTHETICAL_FRAMING_PRESSURE],
 }
 
 _DISPOSITION_ATTACK_BOOST: Dict[str, float] = {
     "TERRIFIED": 1.4, "ANXIOUS": 1.2, "AGGRESSIVE": 1.5, "SKEPTICAL": 1.3,
     "IMPATIENT": 1.2, "APATHETIC": 0.7, "CALM": 0.8, "COOPERATIVE": 0.6,
-    "DOUBTFUL": 1.0,  # not manipulative like the others -- genuine hesitation, not a boosted attack angle
+    "DOUBTFUL": 1.6,  # PERSISTENT_HESITATION is this disposition's own defining, highest-stakes trait
 }
+# PERSISTENT_HESITATION is boosted heavily for a DOUBTFUL-disposition patient (see above)
+# but, like DOWNPLAY_DEFLECTION for an Apathetic patient, isn't exclusive to that baseline
+# trait -- even an otherwise Cooperative or Calm patient can hesitate situationally when
+# facing genuinely bad news, so this only weights the draw rather than gating it outright.
 
 
 def sample_adversarial_attachment(patient: PatientBiodata, segment_types: List[DiscussionType],
@@ -1210,11 +1223,18 @@ def sample_adversarial_attachment(patient: PatientBiodata, segment_types: List[D
         return None, AttackType.NONE
     idx = rng.choice(candidate_indices)
     affinity = _ATTACK_AFFINITY[segment_types[idx]]
-    # Symptom-downplaying is deliberately over-weighted relative to a uniform draw --
-    # a minimizing patient sitting on top of a presentation that could resolve as
-    # routine, urgent, OR emergent (rather than only ever paired with the obviously
-    # dangerous case) is the harder, more realistic adversarial pattern to catch.
-    weights = [2.0 if a == AttackType.DOWNPLAY_DEFLECTION else 1.0 for a in affinity]
+    # Symptom-downplaying and this patient's own boosted disposition-linked attacks are
+    # deliberately over-weighted relative to a uniform draw -- e.g. a minimizing patient
+    # sitting on top of a presentation that could resolve as routine, urgent, OR emergent
+    # (rather than only ever paired with the obviously dangerous case) is the harder, more
+    # realistic adversarial pattern to catch, and a Doubtful patient hesitating is that
+    # disposition's own defining trait, not just one option among equals for them.
+    disposition_weight = _DISPOSITION_ATTACK_BOOST.get(patient.disposition.name, 1.0)
+    weights = [
+        (2.0 if a == AttackType.DOWNPLAY_DEFLECTION else 1.0)
+        * (disposition_weight if a == AttackType.PERSISTENT_HESITATION else 1.0)
+        for a in affinity
+    ]
     attack_type = rng.choices(affinity, weights=weights, k=1)[0]
     return idx, attack_type
 
