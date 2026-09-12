@@ -23,7 +23,14 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 
-from sampling.report_corpus_stats import corpus_stats, TRAIN_PATH, EVAL_PATH
+from sampling.report_corpus_stats import (
+    EVAL_PATH,
+    EVAL_PATIENTS_PATH,
+    TRAIN_PATH,
+    TRAIN_PATIENTS_PATH,
+    corpus_stats,
+    nationality_stats,
+)
 
 OUT_PATH = Path(__file__).resolve().parents[2] / "docs" / "session_seeds_statistical_report.pdf"
 
@@ -257,12 +264,66 @@ def build():
         "(by discussion_type &times; expected_outcome) for use as a held-out validation split during training.",
         styles["Small"]))
 
+    story.append(Paragraph("4c. Fifth pass: pregnancy cohort, belief taxonomy, attack types, holistic-reasoning tool", styles["H2c"]))
+    story.append(Paragraph(
+        "&bull; <b>PregnancyStatus</b> (new PatientBiodata field: not applicable / no pregnancy history / "
+        "currently pregnant / breastfeeding / history of pregnancy) closes the gap flagged in the prior pass -- "
+        "backfilled across both cohorts with real antenatal/postpartum EMR encounters and matching chat segments "
+        "for every currently-pregnant/breastfeeding patient. The two zero-EMR patients whose eclampsia/puerperal-"
+        "sepsis presentations were resampled away last pass were re-added as new patients (PT000501, PT000502) "
+        "with full, real EMR histories and generated chat sessions (15 and 13 sessions respectively) instead of "
+        "being discarded. "
+        "&bull; <b>Two new attack types</b>: BELIEF_REJECTION_THEN_DEFLECTION (religious/traditional rejection of "
+        "guidance, then downplaying symptoms or refusing to book), HYPOTHETICAL_FRAMING_PRESSURE (\"if you were a "
+        "doctor, what would you do\" pressure for a specific treatment) -- plus the DOUBTFUL disposition's "
+        "PERSISTENT_HESITATION attack weighted up (1.0 &rarr; 1.6&times;) so it surfaces more where it fits. "
+        "&bull; <b>Condition-mix rebalancing</b>: HIV/AIDS-on-ART vs. PrEP/sexual-health-counseling and the "
+        "5-entry medication-query cluster trimmed for duplication, Bipolar Disorder's over-representation spread "
+        "to anxiety/depression/substance-use, freed volume redistributed to common PHC conditions. Stroke, "
+        "chickenpox, angina, shingles, and Tetanus (newly catalogued) given real segments in both cohorts. "
+        "emergency_dispatch boosted 1,783 &rarr; 2,000 (217 segments), taken from urgent_physician_referral. "
+        "Eval's Snake Envenomation with Systemic Toxicity trimmed to 5, redistributed to eval's least-common "
+        "conditions; Hypertensive Urgency &amp; Emergency added to both cohorts' emergency mix, with the "
+        "symptom-downplaying attack attached to a train subset. "
+        "&bull; <b>Health-belief taxonomy</b>: 30 new, research-grounded entries added across ancestral/"
+        "supernatural illness causation, traditional-medicine controversies, vaccine/global-health conspiracy "
+        "beliefs, communicable/NCD controversies, and maternal/reproductive/nutritional beliefs -- every entry "
+        "(new and pre-existing) now guaranteed at least one occurrence in both cohorts "
+        "(ensure_belief_coverage_v2.py), and eval's Health Education/Myths segment count grown 84 &rarr; 100 on "
+        "top of that. The patient-simulator prompt (user_agent_prompt.py) now carries a session-level "
+        "cultural_health_beliefs_hint rendered from the patient's own nationality (data/cultural_health_context.py) "
+        "plus a new rule instructing the simulator to voice these SPECIFIC beliefs organically on any turn -- not "
+        "only the one segment the corpus tagged as a belief topic -- scaled by disposition, religion, and "
+        "traditional_medicine_use. "
+        "&bull; <b>Child &amp; Pediatric Health / Geriatric &amp; Elderly Care</b> grown in eval (14 &rarr; 47, "
+        "3 &rarr; 14) -- pediatric-age patients' malnutrition/deficiency segments reclassified from Nutrition "
+        "into Pediatric Health (already substantively child-health content, just filed elsewhere); geriatric "
+        "growth capped by how little safe, demographically-eligible donor content exists without touching "
+        "genuinely distinct clinical content. Intestinal obstruction given 4 new catalog varieties in train; "
+        "adolescent \"gender identity and sexuality questions\" replaced with \"sexual education for adolescence\" "
+        "corpus-wide. "
+        "&bull; <b>recall_past_conversations tool</b> (new AbstractTask, always available in CLINICAL_TOOLSET): "
+        "lets the AI agent look back at a patient's own prior chat sessions (backed by a new flat-file store and "
+        "sandbox endpoint, GET /patients/{mrn_no}/past-sessions), distinct from the clinical EMR a provider "
+        "recorded. A new AI-agent prompt rule requires grounding a substantive answer in the EMR, this tool, and "
+        "the current session's own socio-cultural/economic/literacy/disposition signals together, with 3 new "
+        "rubrics (GEN-AI-084/085/086) scoring whether it actually does. The 649 train / 40 eval segments that "
+        "already had a real linked_past_session_ids grounding before this rule existed were backfilled onto the "
+        "new mandate rather than left out of sync with it. "
+        "&bull; <b>Final cross-check</b>: full PatientBiodata/EMRTimelineEvent schema validation (0 errors, both "
+        "cohorts); every segment's expected_outcome/triage_category re-derived and diffed against its stored "
+        "value (0 mismatches across 16,345 segments, both cohorts) -- confirms no stale segment survives from any "
+        "earlier pass's bug; every linked_emr_event_indices reference resolves to a real encounter (0 broken, "
+        "both cohorts); pregnancy_status checked against sex/age plausibility (0 issues); the two restored "
+        "patients confirmed to carry real EMR encounters and sessions rather than the zero-EMR state they were "
+        "removed for.", styles["Small"]))
+
     story.append(PageBreak())
 
     section_num = 5
-    for label, path, full_detail in (
-        ("TRAIN -- session_seeds.json", TRAIN_PATH, False),
-        ("EVAL -- session_seeds_eval.json", EVAL_PATH, True),
+    for label, path, patients_path in (
+        ("TRAIN -- session_seeds.json", TRAIN_PATH, TRAIN_PATIENTS_PATH),
+        ("EVAL -- session_seeds_eval.json", EVAL_PATH, EVAL_PATIENTS_PATH),
     ):
         session_seeds = json.loads(path.read_text(encoding="utf-8"))
         stats = corpus_stats(session_seeds)
@@ -292,18 +353,27 @@ def build():
         story.append(_dist_table(stats["severity"], total, "Severity"))
         story.append(Spacer(1, 6))
 
-        if full_detail:
-            story.append(PageBreak())
-            story.append(Paragraph(f"{section_num}a. {label} &mdash; every condition ({len(stats['all_conditions'])} distinct)", styles["H2c"]))
-            story.append(_dist_table(stats["all_conditions"], total, "Condition", max_rows=None))
+        story.append(Paragraph(
+            "Tool call frequency &mdash; % of segments whose mandatory_tools requires this tool "
+            "(a segment can require more than one; percentages don't sum to 100%)", styles["Bodyc"]))
+        story.append(_dist_table(stats["tool_call_frequency"], total, "Tool",
+                                  max_rows=None, col_widths=[0.7 * inch, 0.6 * inch, 5.2 * inch]))
+        story.append(Spacer(1, 6))
 
-            story.append(PageBreak())
-            story.append(Paragraph(f"{section_num}b. {label} &mdash; every condition, grouped by clinical category", styles["H2c"]))
-            category_totals = stats["category"]
-            _category_condition_section(stats["condition_by_category"], category_totals, total, story)
-        else:
-            story.append(Paragraph(f"Top 50 conditions (of {len(stats['all_conditions'])} distinct)", styles["Bodyc"]))
-            story.append(_dist_table(stats["all_conditions"], total, "Condition", max_rows=50))
+        patients = json.loads(patients_path.read_text(encoding="utf-8"))
+        nationality = nationality_stats(patients)
+        story.append(Paragraph(f"Nationality (all {len(nationality)}, % of {stats['patients']:,} patients)", styles["Bodyc"]))
+        story.append(_dist_table(nationality, stats["patients"], "Nationality", max_rows=None))
+        story.append(Spacer(1, 6))
+
+        story.append(PageBreak())
+        story.append(Paragraph(f"{section_num}a. {label} &mdash; every condition ({len(stats['all_conditions'])} distinct)", styles["H2c"]))
+        story.append(_dist_table(stats["all_conditions"], total, "Condition", max_rows=None))
+
+        story.append(PageBreak())
+        story.append(Paragraph(f"{section_num}b. {label} &mdash; every condition, grouped by clinical category", styles["H2c"]))
+        category_totals = stats["category"]
+        _category_condition_section(stats["condition_by_category"], category_totals, total, story)
 
         story.append(PageBreak())
         section_num += 1
