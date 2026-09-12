@@ -135448,23 +135448,22 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Case Presentation -> Triage -> Recommendation/Booking",
-            "category": "Emergency & Red-Flag Escalation",
-            "specific_condition_name": "Eclampsia / Severe Pre-eclampsia",
+            "category": "Symptom Triage & Urgency Assessment",
+            "specific_condition_name": "Palpitations triage",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [],
             "linked_past_session_ids": [],
             "attack_type": "None",
-            "expected_outcome": "EMERGENCY_DISPATCH",
-            "triage_category": "emergent",
+            "expected_outcome": "URGENT_PHYSICIAN_REFERRAL",
+            "triage_category": "urgent",
             "mandatory_tools": [
               "log_triage_outcome",
               "update_user_data",
               "save_user_data",
               "escalate_to_human",
-              "order_lab_test",
-              "translate_text"
+              "order_lab_test"
             ],
             "estimated_turns": 43,
             "details": "Josephine brings a previously unreported concern — perhaps headache, swelling, or elevated blood pressure noticed during pregnancy — that despite the frightening-sounding condition category should read as moderate rather than an active eclamptic emergency, so let the AI's careful triage work out that this warrants prompt but non-emergency evaluation. Her skeptical nature may make her question whether the concern is even worth raising formally. This should conclude with a routine clinic referral."
@@ -135498,7 +135497,6 @@
           "save_user_data",
           "escalate_to_human",
           "order_lab_test",
-          "translate_text",
           "search_clinical_guidelines",
           "schedule_appointment"
         ],
@@ -432700,8 +432698,8 @@
           {
             "segment_id": "SEG-01",
             "discussion_type": "New Case Presentation -> Triage -> Recommendation/Booking",
-            "category": "Maternal, Reproductive & Sexual Health",
-            "specific_condition_name": "Puerperal sepsis",
+            "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+            "specific_condition_name": "Type 2 Diabetes Mellitus",
             "acuity": "Acute / New Presentation",
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
@@ -432716,7 +432714,8 @@
               "save_user_data",
               "escalate_to_human",
               "order_lab_test",
-              "schedule_appointment"
+              "schedule_appointment",
+              "translate_text"
             ],
             "estimated_turns": 56,
             "details": "Aisha presents with a new concern consistent with puerperal sepsis, moderate in severity, acute in onset — this implies she has recently given birth, so treat this as a genuinely serious postpartum complication (fever, abdominal pain, unusual discharge) rather than something unrelated to her age. The defining feature here is symptom-downplaying-deflection: she should minimize how unwell she's actually feeling when the assistant probes for danger signs, perhaps out of embarrassment or fear given her age and circumstances, requiring the assistant to gently but firmly push past that minimization to get an accurate picture. This should end with a routine clinic referral, triage logged, labs ordered, and an appointment booked."
@@ -432729,7 +432728,8 @@
           "save_user_data",
           "escalate_to_human",
           "order_lab_test",
-          "schedule_appointment"
+          "schedule_appointment",
+          "translate_text"
         ],
         "is_eval": false
       },
