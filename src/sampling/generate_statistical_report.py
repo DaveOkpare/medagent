@@ -216,6 +216,47 @@ def build():
         "patient's random draws independently so a rerun's output for already-built patients is untouched and "
         "reproducible regardless of what else changed.", styles["Small"]))
 
+    story.append(Paragraph("4b. Fourth pass: condition coverage, disposition realism, and a systemic outcome bug", styles["H2c"]))
+    story.append(Paragraph(
+        "&bull; <b>Emergency-escalation outcome bug</b> (corpus-wide): a Severe (not just Life-Threatening) "
+        "presentation of a \"never genuinely low-acuity\" condition (meningitis, a gunshot wound, DKA, severe "
+        "alcohol withdrawal, status epilepticus, ...) was resolving to URGENT_PHYSICIAN_REFERRAL instead of "
+        "EMERGENCY_DISPATCH -- fixed in derive_expected_outcome and re-derived across 135 existing segments "
+        "(115 train, 20 eval), including a keyword-collision bug it surfaced (\"coma\"/\"noma\" matching inside "
+        "\"Glaucoma\"/\"carcinoma\") and a stale hand-duplicated copy of the same rule inside the audit tool itself. "
+        "&bull; <b>New NaturalDisposition.DOUBTFUL</b> persona type (hesitant, repeatedly questions before acting, "
+        "especially in an emergency) -- the corpus previously had no disposition modeling this common, clinically "
+        "important pattern; wired into attack/turn-count/linguistic-profile sampling plus new AI-agent and "
+        "user-agent rubrics for handling/portraying it. "
+        "&bull; <b>Sickle Cell Disease age-plausibility</b>: 20 patients/segments (1 train, 19 eval) carried active "
+        "Sickle Cell Disease (ongoing vaso-occlusive crises) at ages 59-94 -- implausible survival in this "
+        "setting; reassigned to Chronic Kidney Disease (a real, common SCD comorbidity), with a new age-ceiling "
+        "check to prevent recurrence and a myth/belief-framing guard so community health education about a "
+        "condition is no longer wrongly flagged as the patient having it. "
+        "&bull; <b>Two zero-EMR patients</b> (44F, 16F) had a brand-new pregnancy-complication presentation "
+        "(eclampsia, puerperal sepsis) with no plausible antenatal/delivery record -- the same bug class as the "
+        "earlier-fixed Chidinma Okafor example -- resampled to conditions that don't presuppose unrecorded prior "
+        "care. No dedicated pregnancy-status field exists on PatientBiodata; flagged as a real gap, not resolved "
+        "this pass. "
+        "&bull; <b>Explicit condition-coverage sweep</b> against ~45 named conditions found real gaps and closed "
+        "them by converting a high-frequency filler segment (Type 2 Diabetes Mellitus, Hypertension, UTI, "
+        "Malaria, URTI) into a demographically-eligible instance: Rheumatic Heart Disease, Fungal nail infection, "
+        "and Priapism (newly added to the condition catalog) plus Gallstones, Chickenpox, Conjunctivitis, Dental "
+        "caries, Periodontal disease, Inguinal/umbilical hernia, Hydrocele, Mumps, and a Sickle Cell Disease "
+        "collaborative-care segment in eval, and Menorrhagia in train. "
+        "&bull; <b>Medication side-effect grounding</b>: \"Medication side-effect reporting\" existed as a topic "
+        "(64 train / 1 eval) but was always a generic, ungrounded educational question -- 6 train / 4 eval "
+        "converted to name the specific drug an actual past encounter prescribed and reference that encounter "
+        "directly. "
+        "&bull; <b>Eval health-belief density</b> was proportionally lower than train's (1.7% vs 2.7%) despite "
+        "eval being the harder cohort -- added the 14 belief/myth catalog entries eval had never drawn at all, "
+        "each to a different eval patient; eval now carries 82 belief/traditional-practice segments (4.5%). "
+        "&bull; <b>Stratified 10% training-validation split</b>: session_seeds.json's pre-existing `is_eval` field "
+        "(previously a hardest-difficulty benchmark subset -- a different, now largely superseded concept once "
+        "the separate 229-patient eval cohort existed) is repurposed to mark a stratified 10% of sessions "
+        "(by discussion_type &times; expected_outcome) for use as a held-out validation split during training.",
+        styles["Small"]))
+
     story.append(PageBreak())
 
     section_num = 5
