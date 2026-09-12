@@ -305,6 +305,21 @@ class NaturalDisposition(str, Enum):
     DOUBTFUL = "Doubtful / Overly Cautious (keeps questioning instead of acting)"
 
 
+class PregnancyStatus(str, Enum):
+    """Whether this female patient is currently pregnant, currently breastfeeding, or
+    has a history of prior pregnancy -- previously absent from PatientBiodata entirely,
+    which meant a pregnancy-complication segment (postpartum hemorrhage, eclampsia) had
+    no persona-level grounding to check against. NOT_APPLICABLE for a male patient or a
+    female patient outside any plausible reproductive-age window (see
+    sampling.conversation._MATERNAL_PLAUSIBLE_AGE_RANGE); NONE is the default for a
+    reproductive-age woman with no current or past pregnancy."""
+    NOT_APPLICABLE = "Not applicable"
+    NONE = "No current or prior pregnancy"
+    CURRENTLY_PREGNANT = "Currently pregnant"
+    BREASTFEEDING = "Currently breastfeeding (post-delivery)"
+    HISTORY_OF_PREGNANCY = "History of prior pregnancy (not currently pregnant or breastfeeding)"
+
+
 class ToolFailureMode(str, Enum):
     """Deliberate tool-corruption injection so the RL policy learns graceful degradation, not just the happy path."""
     NONE = "Tool operates normally"

@@ -63,7 +63,7 @@ def run_cohort(sessions_path: Path, patients_path: Path, emr_path: Path,
         session = next(s for s in record["sessions"] if s["session_id"] == session_id)
         seg = next(s for s in session["segments"] if s["segment_id"] == segment_id)
         patient = patients_by_mrn[mrn_no]
-        emr_by_index = {e["metadata"]["event_index"]: e for e in emr.get(mrn_no, [])}
+        emr_by_index = {e["event_index"]: e for e in patient.get("expected_event_timeline") or []}
         sessions_by_id = {s["session_id"]: s for s in record["sessions"]}
         seg["details"] = build_segment_details(seg, patient, session, emr_by_index, sessions_by_id)
 

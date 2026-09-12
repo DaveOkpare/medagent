@@ -62,7 +62,15 @@ _STRICTLY_REQUIRES_EMR = {
 # "Medication side-effect reporting" (see add_drug_side_effect_segments.py) deliberately
 # links to an encounter for a DIFFERENT condition -- the one that prescribed the drug now
 # causing a side effect -- so a word-overlap mismatch there is by design, not a bug.
-_CROSS_CONDITION_GROUNDING_EXEMPT = frozenset({"Medication side-effect reporting"})
+# "General Medical Examination, No Diagnosis (Z00.0)" is sampling.conversation.
+# _sample_category_and_condition's own correct, honest label for ANY EMR event with
+# is_condition_related=False (a routine antenatal/well-visit/screening encounter) --
+# its real encounter_summary/linked_condition text (e.g. "Normal Pregnancy, Antenatal
+# Follow-up") legitimately shares no word with the generic Z00.0 label.
+_CROSS_CONDITION_GROUNDING_EXEMPT = frozenset({
+    "Medication side-effect reporting",
+    "General Medical Examination, No Diagnosis (Z00.0)",
+})
 
 _STOPWORDS = {
     "uncomplicated", "severe", "mild", "moderate", "acute", "chronic", "recurrent", "new",

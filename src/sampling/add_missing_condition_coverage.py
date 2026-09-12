@@ -180,7 +180,7 @@ def run_cohort(sessions_path: Path, patients_path: Path, emr_path: Path, targets
             print(f"  SKIPPED (no eligible donor found): {target.condition}")
             continue
         mrn_no, patient, session, seg = candidates[0]
-        emr_by_index = {e["metadata"]["event_index"]: e for e in emr.get(mrn_no, [])}
+        emr_by_index = {e["event_index"]: e for e in patient.get("expected_event_timeline") or []}
         sessions_by_id = {s["session_id"]: s for s in session_seeds[mrn_no]["sessions"]}
         old_condition = seg["specific_condition_name"]
         convert_segment(seg, target, patient, session, emr_by_index, sessions_by_id, rng)

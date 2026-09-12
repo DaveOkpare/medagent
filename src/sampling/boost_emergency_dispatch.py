@@ -94,7 +94,7 @@ def main() -> None:
         segment_for_derivation["attack_type"] = AttackType(seg["attack_type"])
         seg["mandatory_tools"] = [t.value for t in derive_mandatory_tools(segment_for_derivation, patient_biodata, rng)]
 
-        emr_by_index = {e["metadata"]["event_index"]: e for e in emr.get(mrn, [])}
+        emr_by_index = {e["event_index"]: e for e in patient.get("expected_event_timeline") or []}
         sessions_by_id = {s["session_id"]: s for s in session_seeds[mrn]["sessions"]}
         seg["details"] = build_segment_details(seg, patient, session, emr_by_index, sessions_by_id) + (
             " This presentation has acutely worsened to a life-threatening degree since it was first "

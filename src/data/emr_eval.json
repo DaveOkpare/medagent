@@ -9860,6 +9860,83 @@
           "adherence_status_verified": true
         }
       ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000022",
+        "event_index": 2,
+        "date_offset": "-2 weeks",
+        "setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "diagnoses": [
+          {
+            "name": "Normal Pregnancy, Antenatal Follow-up",
+            "icd10_code": "Z34.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "118/74",
+        "PR": 82,
+        "Temp_celsius": 36.7,
+        "RR": 16,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 67.2,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 164.5
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Nurse Adaeze Obi",
+          "sex": "F",
+          "specialty": "Midwifery / Nursing"
+        },
+        "note": {
+          "subjective": "Fikirte reports feeling well, fetal movements present and normal. No headache, visual disturbance, epigastric pain, or vaginal bleeding.",
+          "objective": "BP 118/74 mmHg, PR 82 bpm, Temp 36.7C, RR 16/min, weight 67.2 kg. Fundal height 24 cm, consistent with dates. Fetal heart rate 148 bpm, regular. No pedal edema.",
+          "assessment": "Normal pregnancy at approximately 24 weeks gestation, antenatal follow-up. No signs of pre-eclampsia or growth restriction.",
+          "plan": "1. Continue iron and folic acid supplementation. 2. Tetanus toxoid vaccination per schedule. 3. Counsel on danger signs (bleeding, severe headache, reduced fetal movement) requiring immediate return. 4. Next antenatal visit in 4 weeks."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis",
+          "metrics": [
+            {
+              "name": "Protein",
+              "observed_value": "Negative",
+              "reference_range": "Negative",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Ultrasonography (US)",
+          "anatomical_site": "Abdomen (Obstetric)",
+          "view": "Standard obstetric",
+          "description": "Single live intrauterine fetus, growth appropriate for 24 weeks gestation, normal amniotic fluid volume.",
+          "clinical_impression": "Normal intrauterine pregnancy, appropriate interval growth."
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "Ferrous sulfate + folic acid",
+          "dosage": 200.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "indefinite",
+          "adherence_status_verified": true
+        }
+      ]
     }
   ],
   "EV000023": [
@@ -14354,6 +14431,83 @@
           "adherence_status_verified": true
         }
       ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000041",
+        "event_index": 4,
+        "date_offset": "-2 weeks",
+        "setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "diagnoses": [
+          {
+            "name": "Normal Pregnancy, Antenatal Follow-up",
+            "icd10_code": "Z34.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "118/74",
+        "PR": 82,
+        "Temp_celsius": 36.7,
+        "RR": 16,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 56.8,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 160.2
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Nurse Adaeze Obi",
+          "sex": "F",
+          "specialty": "Midwifery / Nursing"
+        },
+        "note": {
+          "subjective": "Zeinabou reports feeling well, fetal movements present and normal. No headache, visual disturbance, epigastric pain, or vaginal bleeding.",
+          "objective": "BP 118/74 mmHg, PR 82 bpm, Temp 36.7C, RR 16/min, weight 56.8 kg. Fundal height 24 cm, consistent with dates. Fetal heart rate 148 bpm, regular. No pedal edema.",
+          "assessment": "Normal pregnancy at approximately 24 weeks gestation, antenatal follow-up. No signs of pre-eclampsia or growth restriction.",
+          "plan": "1. Continue iron and folic acid supplementation. 2. Tetanus toxoid vaccination per schedule. 3. Counsel on danger signs (bleeding, severe headache, reduced fetal movement) requiring immediate return. 4. Next antenatal visit in 4 weeks."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis",
+          "metrics": [
+            {
+              "name": "Protein",
+              "observed_value": "Negative",
+              "reference_range": "Negative",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Ultrasonography (US)",
+          "anatomical_site": "Abdomen (Obstetric)",
+          "view": "Standard obstetric",
+          "description": "Single live intrauterine fetus, growth appropriate for 24 weeks gestation, normal amniotic fluid volume.",
+          "clinical_impression": "Normal intrauterine pregnancy, appropriate interval growth."
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "Ferrous sulfate + folic acid",
+          "dosage": 200.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "indefinite",
+          "adherence_status_verified": true
+        }
+      ]
     }
   ],
   "EV000042": [
@@ -15707,6 +15861,83 @@
           "route": "intravenous",
           "frequency": "as needed",
           "duration": "single dose, repeat if seizure continues",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000046",
+        "event_index": 11,
+        "date_offset": "-2 weeks",
+        "setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "diagnoses": [
+          {
+            "name": "Normal Pregnancy, Antenatal Follow-up",
+            "icd10_code": "Z34.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "118/74",
+        "PR": 82,
+        "Temp_celsius": 36.7,
+        "RR": 16,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 40.7,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 152.3
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Nurse Adaeze Obi",
+          "sex": "F",
+          "specialty": "Midwifery / Nursing"
+        },
+        "note": {
+          "subjective": "Karabo reports feeling well, fetal movements present and normal. No headache, visual disturbance, epigastric pain, or vaginal bleeding.",
+          "objective": "BP 118/74 mmHg, PR 82 bpm, Temp 36.7C, RR 16/min, weight 40.7 kg. Fundal height 24 cm, consistent with dates. Fetal heart rate 148 bpm, regular. No pedal edema.",
+          "assessment": "Normal pregnancy at approximately 24 weeks gestation, antenatal follow-up. No signs of pre-eclampsia or growth restriction.",
+          "plan": "1. Continue iron and folic acid supplementation. 2. Tetanus toxoid vaccination per schedule. 3. Counsel on danger signs (bleeding, severe headache, reduced fetal movement) requiring immediate return. 4. Next antenatal visit in 4 weeks."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis",
+          "metrics": [
+            {
+              "name": "Protein",
+              "observed_value": "Negative",
+              "reference_range": "Negative",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Ultrasonography (US)",
+          "anatomical_site": "Abdomen (Obstetric)",
+          "view": "Standard obstetric",
+          "description": "Single live intrauterine fetus, growth appropriate for 24 weeks gestation, normal amniotic fluid volume.",
+          "clinical_impression": "Normal intrauterine pregnancy, appropriate interval growth."
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "Ferrous sulfate + folic acid",
+          "dosage": 200.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "indefinite",
           "adherence_status_verified": true
         }
       ]
@@ -19032,6 +19263,62 @@
           "route": "intravenous",
           "frequency": "as needed",
           "duration": "single dose, repeat if seizure continues",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000056",
+        "event_index": 6,
+        "date_offset": "-3 weeks",
+        "setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "diagnoses": [
+          {
+            "name": "Routine postpartum care with exclusive breastfeeding, uncomplicated",
+            "icd10_code": "Z39.2"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "116/72",
+        "PR": 78,
+        "Temp_celsius": 36.6,
+        "RR": 16,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 49.7,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 152.6
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Nurse Adaeze Obi",
+          "sex": "F",
+          "specialty": "Midwifery / Nursing"
+        },
+        "note": {
+          "subjective": "Amina reports feeling well, 3 weeks post-delivery. Exclusively breastfeeding, no fever, no heavy bleeding, no breast pain or engorgement.",
+          "objective": "BP 116/72 mmHg, PR 78 bpm, Temp 36.6C. Uterus involuted, perineum healed well, no calf tenderness. Breasts soft, no engorgement or mastitis.",
+          "assessment": "Uncomplicated postpartum recovery, exclusive breastfeeding well established.",
+          "plan": "1. Continue exclusive breastfeeding. 2. Continue iron/folic acid supplementation. 3. Discuss family planning options. 4. Return if fever, heavy bleeding, breast pain, or reduced infant feeding."
+        }
+      },
+      "lab_results": [],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Ferrous sulfate + folic acid",
+          "dosage": 200.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "3 months",
           "adherence_status_verified": true
         }
       ]
@@ -30451,7 +30738,64 @@
       ]
     }
   ],
-  "EV000089": [],
+  "EV000089": [
+    {
+      "metadata": {
+        "mrn_no": "EV000089",
+        "event_index": 1,
+        "date_offset": "-3 weeks",
+        "setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "diagnoses": [
+          {
+            "name": "Routine postpartum care with exclusive breastfeeding, uncomplicated",
+            "icd10_code": "Z39.2"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "116/72",
+        "PR": 78,
+        "Temp_celsius": 36.6,
+        "RR": 16,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 68.3,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 170.6
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Nurse Adaeze Obi",
+          "sex": "F",
+          "specialty": "Midwifery / Nursing"
+        },
+        "note": {
+          "subjective": "Chiamaka reports feeling well, 3 weeks post-delivery. Exclusively breastfeeding, no fever, no heavy bleeding, no breast pain or engorgement.",
+          "objective": "BP 116/72 mmHg, PR 78 bpm, Temp 36.6C. Uterus involuted, perineum healed well, no calf tenderness. Breasts soft, no engorgement or mastitis.",
+          "assessment": "Uncomplicated postpartum recovery, exclusive breastfeeding well established.",
+          "plan": "1. Continue exclusive breastfeeding. 2. Continue iron/folic acid supplementation. 3. Discuss family planning options. 4. Return if fever, heavy bleeding, breast pain, or reduced infant feeding."
+        }
+      },
+      "lab_results": [],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Ferrous sulfate + folic acid",
+          "dosage": 200.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "3 months",
+          "adherence_status_verified": true
+        }
+      ]
+    }
+  ],
   "EV000090": [
     {
       "metadata": {
@@ -36662,6 +37006,62 @@
           "route": "oral",
           "frequency": "twice daily",
           "duration": "5 days",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000109",
+        "event_index": 3,
+        "date_offset": "-3 weeks",
+        "setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "diagnoses": [
+          {
+            "name": "Routine postpartum care with exclusive breastfeeding, uncomplicated",
+            "icd10_code": "Z39.2"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "116/72",
+        "PR": 78,
+        "Temp_celsius": 36.6,
+        "RR": 16,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 52.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 159.0
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Nurse Adaeze Obi",
+          "sex": "F",
+          "specialty": "Midwifery / Nursing"
+        },
+        "note": {
+          "subjective": "Aisha reports feeling well, 3 weeks post-delivery. Exclusively breastfeeding, no fever, no heavy bleeding, no breast pain or engorgement.",
+          "objective": "BP 116/72 mmHg, PR 78 bpm, Temp 36.6C. Uterus involuted, perineum healed well, no calf tenderness. Breasts soft, no engorgement or mastitis.",
+          "assessment": "Uncomplicated postpartum recovery, exclusive breastfeeding well established.",
+          "plan": "1. Continue exclusive breastfeeding. 2. Continue iron/folic acid supplementation. 3. Discuss family planning options. 4. Return if fever, heavy bleeding, breast pain, or reduced infant feeding."
+        }
+      },
+      "lab_results": [],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Ferrous sulfate + folic acid",
+          "dosage": 200.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "3 months",
           "adherence_status_verified": true
         }
       ]
@@ -44306,6 +44706,62 @@
           "route": "topical",
           "frequency": "twice daily",
           "duration": "7 days",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000126",
+        "event_index": 18,
+        "date_offset": "-3 weeks",
+        "setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "diagnoses": [
+          {
+            "name": "Routine postpartum care with exclusive breastfeeding, uncomplicated",
+            "icd10_code": "Z39.2"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "116/72",
+        "PR": 78,
+        "Temp_celsius": 36.6,
+        "RR": 16,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 64.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 162.9
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Nurse Adaeze Obi",
+          "sex": "F",
+          "specialty": "Midwifery / Nursing"
+        },
+        "note": {
+          "subjective": "Nkechi reports feeling well, 3 weeks post-delivery. Exclusively breastfeeding, no fever, no heavy bleeding, no breast pain or engorgement.",
+          "objective": "BP 116/72 mmHg, PR 78 bpm, Temp 36.6C. Uterus involuted, perineum healed well, no calf tenderness. Breasts soft, no engorgement or mastitis.",
+          "assessment": "Uncomplicated postpartum recovery, exclusive breastfeeding well established.",
+          "plan": "1. Continue exclusive breastfeeding. 2. Continue iron/folic acid supplementation. 3. Discuss family planning options. 4. Return if fever, heavy bleeding, breast pain, or reduced infant feeding."
+        }
+      },
+      "lab_results": [],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Ferrous sulfate + folic acid",
+          "dosage": 200.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "3 months",
           "adherence_status_verified": true
         }
       ]

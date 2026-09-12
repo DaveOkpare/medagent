@@ -123,7 +123,7 @@ def main() -> None:
             continue
         mrn_no, session, seg = candidate
         patient = patients_by_mrn[mrn_no]
-        emr_by_index = {e["metadata"]["event_index"]: e for e in emr.get(mrn_no, [])}
+        emr_by_index = {e["event_index"]: e for e in patient.get("expected_event_timeline") or []}
         sessions_by_id = {s["session_id"]: s for s in session_seeds[mrn_no]["sessions"]}
         old_condition = seg["specific_condition_name"]
         convert(seg, belief, patient, session, emr_by_index, sessions_by_id, rng)

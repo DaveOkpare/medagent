@@ -139,10 +139,11 @@ def run_cohort(sessions_path: Path, patients_path: Path, emr_path: Path, n_targe
             continue  # no medicated encounter predates this patient's only usable session
         event_index, _ = rng.choice(eligible_events)
         drug_name = next(e for e in emr[mrn_no] if e["metadata"]["event_index"] == event_index)["medications"][0]["drug_name"]
-        emr_by_index = {e["metadata"]["event_index"]: e for e in emr[mrn_no]}
+        patient = patients_by_mrn[mrn_no]
+        emr_by_index = {e["event_index"]: e for e in patient.get("expected_event_timeline") or []}
         sessions_by_id = {s["session_id"]: s for s in record["sessions"]}
         old_condition = seg["specific_condition_name"]
-        convert(seg, event_index, drug_name, patients_by_mrn[mrn_no], session, emr_by_index, sessions_by_id, rng)
+        convert(seg, event_index, drug_name, patient, session, emr_by_index, sessions_by_id, rng)
         touched_sessions.add((mrn_no, session["session_id"]))
         fixed += 1
         print(f"  {mrn_no}::{session['session_id']}/{seg['segment_id']}: "

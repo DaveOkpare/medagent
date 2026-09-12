@@ -153,7 +153,8 @@
       }
     ],
     "weight_kg": 47.4,
-    "height_cm": 158.1
+    "height_cm": 158.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -196,7 +197,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 54.3,
-    "height_cm": 158.6
+    "height_cm": 158.6,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Sudanese",
@@ -241,7 +243,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 72.9,
-    "height_cm": 171.8
+    "height_cm": 171.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Guinean",
@@ -363,7 +366,8 @@
       }
     ],
     "weight_kg": 85.0,
-    "height_cm": 183.3
+    "height_cm": 183.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Beninese",
@@ -957,7 +961,8 @@
       }
     ],
     "weight_kg": 51.4,
-    "height_cm": 150.0
+    "height_cm": 150.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Sudanese",
@@ -1419,7 +1424,8 @@
       }
     ],
     "weight_kg": 73.6,
-    "height_cm": 157.2
+    "height_cm": 157.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Sierra Leonean",
@@ -1512,7 +1518,8 @@
       }
     ],
     "weight_kg": 67.5,
-    "height_cm": 157.7
+    "height_cm": 157.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -1758,7 +1765,8 @@
       }
     ],
     "weight_kg": 90.0,
-    "height_cm": 156.5
+    "height_cm": 156.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -1933,7 +1941,8 @@
       }
     ],
     "weight_kg": 59.2,
-    "height_cm": 157.9
+    "height_cm": 157.9,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerian",
@@ -1976,7 +1985,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 21.2,
-    "height_cm": 113.4
+    "height_cm": 113.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -2090,7 +2100,8 @@
       }
     ],
     "weight_kg": 64.4,
-    "height_cm": 166.4
+    "height_cm": 166.4,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Beninese",
@@ -2423,7 +2434,8 @@
       }
     ],
     "weight_kg": 59.4,
-    "height_cm": 175.4
+    "height_cm": 175.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -2911,7 +2923,8 @@
       }
     ],
     "weight_kg": 73.5,
-    "height_cm": 172.6
+    "height_cm": 172.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -2954,7 +2967,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 60.6,
-    "height_cm": 171.0
+    "height_cm": 171.0,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerien",
@@ -2999,7 +3013,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 17.7,
-    "height_cm": 104.7
+    "height_cm": 104.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -3042,7 +3057,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 45.4,
-    "height_cm": 150.1
+    "height_cm": 150.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -3280,7 +3296,8 @@
       }
     ],
     "weight_kg": 50.2,
-    "height_cm": 157.3
+    "height_cm": 157.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -3829,7 +3846,8 @@
       }
     ],
     "weight_kg": 58.6,
-    "height_cm": 156.7
+    "height_cm": 156.7,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -4039,7 +4057,8 @@
       }
     ],
     "weight_kg": 3.6,
-    "height_cm": 57.1
+    "height_cm": 57.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Cameroonian",
@@ -4394,7 +4413,8 @@
       }
     ],
     "weight_kg": 76.2,
-    "height_cm": 172.7
+    "height_cm": 172.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Burkinabe",
@@ -4536,7 +4556,8 @@
       }
     ],
     "weight_kg": 10.9,
-    "height_cm": 88.5
+    "height_cm": 88.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zambian",
@@ -4711,7 +4732,8 @@
       }
     ],
     "weight_kg": 50.5,
-    "height_cm": 163.6
+    "height_cm": 163.6,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ugandan",
@@ -4835,7 +4857,8 @@
       }
     ],
     "weight_kg": 25.5,
-    "height_cm": 126.9
+    "height_cm": 126.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -5019,7 +5042,8 @@
       }
     ],
     "weight_kg": 53.9,
-    "height_cm": 181.8
+    "height_cm": 181.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -5115,7 +5139,8 @@
       }
     ],
     "weight_kg": 43.9,
-    "height_cm": 154.6
+    "height_cm": 154.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Togolese",
@@ -5158,7 +5183,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 22.4,
-    "height_cm": 131.5
+    "height_cm": 131.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -5203,7 +5229,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 65.7,
-    "height_cm": 168.5
+    "height_cm": 168.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Basotho (Lesotho)",
@@ -5277,7 +5304,8 @@
       }
     ],
     "weight_kg": 66.3,
-    "height_cm": 169.0
+    "height_cm": 169.0,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Kenyan",
@@ -5320,7 +5348,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 65.1,
-    "height_cm": 159.0
+    "height_cm": 159.0,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -5420,7 +5449,8 @@
       }
     ],
     "weight_kg": 53.0,
-    "height_cm": 156.5
+    "height_cm": 156.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Somali",
@@ -6038,7 +6068,8 @@
       }
     ],
     "weight_kg": 45.3,
-    "height_cm": 167.4
+    "height_cm": 167.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Egyptian",
@@ -6318,7 +6349,8 @@
       }
     ],
     "weight_kg": 57.0,
-    "height_cm": 153.7
+    "height_cm": 153.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -6414,7 +6446,8 @@
       }
     ],
     "weight_kg": 57.6,
-    "height_cm": 169.9
+    "height_cm": 169.9,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "South African",
@@ -6985,7 +7018,8 @@
       }
     ],
     "weight_kg": 67.3,
-    "height_cm": 173.7
+    "height_cm": 173.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -7259,7 +7293,8 @@
       }
     ],
     "weight_kg": 60.8,
-    "height_cm": 158.3
+    "height_cm": 158.3,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "South African",
@@ -7481,7 +7516,8 @@
       }
     ],
     "weight_kg": 72.0,
-    "height_cm": 178.7
+    "height_cm": 178.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Guinean",
@@ -7528,7 +7564,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 83.6,
-    "height_cm": 168.6
+    "height_cm": 168.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -7573,7 +7610,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 42.0,
-    "height_cm": 155.2
+    "height_cm": 155.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zambian",
@@ -7616,7 +7654,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 65.4,
-    "height_cm": 168.1
+    "height_cm": 168.1,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -7792,7 +7831,8 @@
       }
     ],
     "weight_kg": 67.8,
-    "height_cm": 159.0
+    "height_cm": 159.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -8116,7 +8156,8 @@
       }
     ],
     "weight_kg": 61.6,
-    "height_cm": 150.7
+    "height_cm": 150.7,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "South African",
@@ -8206,7 +8247,8 @@
       }
     ],
     "weight_kg": 66.9,
-    "height_cm": 172.5
+    "height_cm": 172.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -8386,7 +8428,8 @@
       }
     ],
     "weight_kg": 87.3,
-    "height_cm": 181.6
+    "height_cm": 181.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -8510,7 +8553,8 @@
       }
     ],
     "weight_kg": 70.6,
-    "height_cm": 168.2
+    "height_cm": 168.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -9018,7 +9062,8 @@
       }
     ],
     "weight_kg": 62.4,
-    "height_cm": 158.0
+    "height_cm": 158.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -9088,7 +9133,8 @@
       }
     ],
     "weight_kg": 59.5,
-    "height_cm": 160.4
+    "height_cm": 160.4,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -9131,7 +9177,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 83.7,
-    "height_cm": 168.2
+    "height_cm": 168.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -9173,7 +9220,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 9,
+    "expected_num_encounters": 10,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -9392,10 +9439,41 @@
           ],
           "note_highlights": []
         }
+      },
+      {
+        "event_index": 10,
+        "planned_date_offset": "-2 weeks",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Efua attended a routine antenatal visit at approximately 24 weeks gestation. Fundal height and fetal heart rate were normal; blood pressure and urinalysis were unremarkable. Iron/folic acid supplementation and the next scheduled visit were reviewed.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Normal Pregnancy, Antenatal Follow-up"
+          ],
+          "vitals_highlights": [
+            "Blood pressure within normal limits",
+            "Fundal height consistent with dates"
+          ],
+          "lab_highlights": [
+            "Urinalysis: no proteinuria",
+            "Hemoglobin within normal limits"
+          ],
+          "imaging_highlights": [
+            "Obstetric ultrasound: fetal growth appropriate for gestational age"
+          ],
+          "medication_highlights": [
+            "Iron and folic acid supplementation"
+          ],
+          "note_highlights": []
+        }
       }
     ],
     "weight_kg": 68.9,
-    "height_cm": 164.7
+    "height_cm": 164.7,
+    "pregnancy_status": "Currently pregnant"
   },
   {
     "nationality": "Tanzanian",
@@ -9961,7 +10039,8 @@
       }
     ],
     "weight_kg": 70.0,
-    "height_cm": 173.7
+    "height_cm": 173.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Beninese",
@@ -10106,7 +10185,8 @@
       }
     ],
     "weight_kg": 50.3,
-    "height_cm": 147.6
+    "height_cm": 147.6,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ghanaian",
@@ -10601,7 +10681,8 @@
       }
     ],
     "weight_kg": 56.1,
-    "height_cm": 168.0
+    "height_cm": 168.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -10854,7 +10935,8 @@
       }
     ],
     "weight_kg": 107.6,
-    "height_cm": 161.1
+    "height_cm": 161.1,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ethiopian",
@@ -11116,7 +11198,8 @@
       }
     ],
     "weight_kg": 82.7,
-    "height_cm": 166.0
+    "height_cm": 166.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -11663,7 +11746,8 @@
       }
     ],
     "weight_kg": 59.1,
-    "height_cm": 154.4
+    "height_cm": 154.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Somali",
@@ -11877,7 +11961,8 @@
       }
     ],
     "weight_kg": 56.7,
-    "height_cm": 173.2
+    "height_cm": 173.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -12474,7 +12559,8 @@
       }
     ],
     "weight_kg": 57.0,
-    "height_cm": 158.0
+    "height_cm": 158.0,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Senegalese",
@@ -13055,7 +13141,8 @@
       }
     ],
     "weight_kg": 48.8,
-    "height_cm": 156.3
+    "height_cm": 156.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -13125,7 +13212,8 @@
       }
     ],
     "weight_kg": 56.1,
-    "height_cm": 161.7
+    "height_cm": 161.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Eritrean",
@@ -13170,7 +13258,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 54.7,
-    "height_cm": 159.5
+    "height_cm": 159.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -13321,7 +13410,8 @@
       }
     ],
     "weight_kg": 61.5,
-    "height_cm": 159.3
+    "height_cm": 159.3,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -13743,7 +13833,8 @@
       }
     ],
     "weight_kg": 48.8,
-    "height_cm": 157.4
+    "height_cm": 157.4,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Tanzanian",
@@ -13890,7 +13981,8 @@
       }
     ],
     "weight_kg": 57.9,
-    "height_cm": 153.9
+    "height_cm": 153.9,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerian",
@@ -13933,7 +14025,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 52.1,
-    "height_cm": 167.7
+    "height_cm": 167.7,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ugandan",
@@ -14137,7 +14230,8 @@
       }
     ],
     "weight_kg": 6.8,
-    "height_cm": 59.0
+    "height_cm": 59.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -14255,7 +14349,8 @@
       }
     ],
     "weight_kg": 70.6,
-    "height_cm": 173.8
+    "height_cm": 173.8,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "South African",
@@ -14372,7 +14467,8 @@
       }
     ],
     "weight_kg": 56.6,
-    "height_cm": 165.7
+    "height_cm": 165.7,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Kenyan",
@@ -14521,7 +14617,8 @@
       }
     ],
     "weight_kg": 59.0,
-    "height_cm": 163.8
+    "height_cm": 163.8,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Egyptian",
@@ -14803,7 +14900,8 @@
       }
     ],
     "weight_kg": 58.1,
-    "height_cm": 169.0
+    "height_cm": 169.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -15363,7 +15461,8 @@
       }
     ],
     "weight_kg": 81.1,
-    "height_cm": 160.2
+    "height_cm": 160.2,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ghanaian",
@@ -15504,7 +15603,8 @@
       }
     ],
     "weight_kg": 51.8,
-    "height_cm": 164.5
+    "height_cm": 164.5,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ethiopian",
@@ -15547,7 +15647,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 61.7,
-    "height_cm": 164.1
+    "height_cm": 164.1,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -15617,7 +15718,8 @@
       }
     ],
     "weight_kg": 51.8,
-    "height_cm": 165.8
+    "height_cm": 165.8,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -15896,7 +15998,8 @@
       }
     ],
     "weight_kg": 46.4,
-    "height_cm": 155.0
+    "height_cm": 155.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Moroccan",
@@ -16072,7 +16175,8 @@
       }
     ],
     "weight_kg": 48.7,
-    "height_cm": 158.0
+    "height_cm": 158.0,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -16295,7 +16399,8 @@
       }
     ],
     "weight_kg": 77.0,
-    "height_cm": 169.7
+    "height_cm": 169.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -16338,7 +16443,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 49.5,
-    "height_cm": 155.2
+    "height_cm": 155.2,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Sierra Leonean",
@@ -16436,7 +16542,8 @@
       }
     ],
     "weight_kg": 60.6,
-    "height_cm": 166.6
+    "height_cm": 166.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zambian",
@@ -16747,7 +16854,8 @@
       }
     ],
     "weight_kg": 57.2,
-    "height_cm": 152.0
+    "height_cm": 152.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -16792,7 +16900,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 57.7,
-    "height_cm": 165.6
+    "height_cm": 165.6,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ghanaian",
@@ -16998,7 +17107,8 @@
       }
     ],
     "weight_kg": 5.1,
-    "height_cm": 53.9
+    "height_cm": 53.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -17148,7 +17258,8 @@
       }
     ],
     "weight_kg": 71.2,
-    "height_cm": 156.5
+    "height_cm": 156.5,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -17188,7 +17299,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 5,
+    "expected_num_encounters": 6,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -17318,10 +17429,41 @@
             "Neurological exam unremarkable; no red-flag features"
           ]
         }
+      },
+      {
+        "event_index": 6,
+        "planned_date_offset": "-2 weeks",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Chantal attended a routine antenatal visit at approximately 24 weeks gestation. Fundal height and fetal heart rate were normal; blood pressure and urinalysis were unremarkable. Iron/folic acid supplementation and the next scheduled visit were reviewed.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Normal Pregnancy, Antenatal Follow-up"
+          ],
+          "vitals_highlights": [
+            "Blood pressure within normal limits",
+            "Fundal height consistent with dates"
+          ],
+          "lab_highlights": [
+            "Urinalysis: no proteinuria",
+            "Hemoglobin within normal limits"
+          ],
+          "imaging_highlights": [
+            "Obstetric ultrasound: fetal growth appropriate for gestational age"
+          ],
+          "medication_highlights": [
+            "Iron and folic acid supplementation"
+          ],
+          "note_highlights": []
+        }
       }
     ],
     "weight_kg": 45.2,
-    "height_cm": 154.5
+    "height_cm": 154.5,
+    "pregnancy_status": "Currently pregnant"
   },
   {
     "nationality": "Nigerian",
@@ -17500,7 +17642,8 @@
       }
     ],
     "weight_kg": 59.1,
-    "height_cm": 175.8
+    "height_cm": 175.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -17671,7 +17814,8 @@
       }
     ],
     "weight_kg": 75.6,
-    "height_cm": 174.0
+    "height_cm": 174.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -17932,7 +18076,8 @@
       }
     ],
     "weight_kg": 48.0,
-    "height_cm": 155.2
+    "height_cm": 155.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Sierra Leonean",
@@ -18155,7 +18300,8 @@
       }
     ],
     "weight_kg": 51.1,
-    "height_cm": 164.5
+    "height_cm": 164.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Somali",
@@ -18225,7 +18371,8 @@
       }
     ],
     "weight_kg": 56.3,
-    "height_cm": 162.4
+    "height_cm": 162.4,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ugandan",
@@ -18459,7 +18606,8 @@
       }
     ],
     "weight_kg": 53.0,
-    "height_cm": 160.7
+    "height_cm": 160.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -18529,7 +18677,8 @@
       }
     ],
     "weight_kg": 63.2,
-    "height_cm": 169.2
+    "height_cm": 169.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -18574,7 +18723,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 44.1,
-    "height_cm": 146.9
+    "height_cm": 146.9,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Kenyan",
@@ -18617,7 +18767,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 55.0,
-    "height_cm": 163.9
+    "height_cm": 163.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -18790,7 +18941,8 @@
       }
     ],
     "weight_kg": 65.4,
-    "height_cm": 165.9
+    "height_cm": 165.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -19261,7 +19413,8 @@
       }
     ],
     "weight_kg": 51.7,
-    "height_cm": 156.4
+    "height_cm": 156.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -19414,7 +19567,8 @@
       }
     ],
     "weight_kg": 67.8,
-    "height_cm": 166.0
+    "height_cm": 166.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -19745,7 +19899,8 @@
       }
     ],
     "weight_kg": 60.9,
-    "height_cm": 166.8
+    "height_cm": 166.8,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ivorian",
@@ -20166,7 +20321,8 @@
       }
     ],
     "weight_kg": 61.6,
-    "height_cm": 167.4
+    "height_cm": 167.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Tanzanian",
@@ -20329,7 +20485,8 @@
       }
     ],
     "weight_kg": 45.3,
-    "height_cm": 183.2
+    "height_cm": 183.2,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ugandan",
@@ -20660,7 +20817,8 @@
       }
     ],
     "weight_kg": 45.8,
-    "height_cm": 156.8
+    "height_cm": 156.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -20708,7 +20866,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 39.6,
-    "height_cm": 157.1
+    "height_cm": 157.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -20996,7 +21155,8 @@
       }
     ],
     "weight_kg": 8.3,
-    "height_cm": 82.5
+    "height_cm": 82.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -21041,7 +21201,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 52.3,
-    "height_cm": 162.4
+    "height_cm": 162.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -21089,7 +21250,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 83.4,
-    "height_cm": 174.9
+    "height_cm": 174.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -21395,7 +21557,8 @@
       }
     ],
     "weight_kg": 85.6,
-    "height_cm": 157.2
+    "height_cm": 157.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -21440,7 +21603,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 70.0,
-    "height_cm": 166.5
+    "height_cm": 166.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Tanzanian",
@@ -21538,7 +21702,8 @@
       }
     ],
     "weight_kg": 24.6,
-    "height_cm": 129.2
+    "height_cm": 129.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -21691,7 +21856,8 @@
       }
     ],
     "weight_kg": 70.1,
-    "height_cm": 171.0
+    "height_cm": 171.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -21736,7 +21902,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 76.3,
-    "height_cm": 164.1
+    "height_cm": 164.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -21877,7 +22044,8 @@
       }
     ],
     "weight_kg": 74.8,
-    "height_cm": 166.2
+    "height_cm": 166.2,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerian",
@@ -22026,7 +22194,8 @@
       }
     ],
     "weight_kg": 22.0,
-    "height_cm": 133.2
+    "height_cm": 133.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -22072,7 +22241,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 73.8,
-    "height_cm": 178.8
+    "height_cm": 178.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -22404,7 +22574,8 @@
       }
     ],
     "weight_kg": 51.9,
-    "height_cm": 162.7
+    "height_cm": 162.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -22449,7 +22620,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 71.4,
-    "height_cm": 175.0
+    "height_cm": 175.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -22598,7 +22770,8 @@
       }
     ],
     "weight_kg": 66.0,
-    "height_cm": 170.3
+    "height_cm": 170.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -22641,7 +22814,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 51.3,
-    "height_cm": 159.9
+    "height_cm": 159.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -22921,7 +23095,8 @@
       }
     ],
     "weight_kg": 61.4,
-    "height_cm": 165.6
+    "height_cm": 165.6,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Kenyan",
@@ -23074,7 +23249,8 @@
       }
     ],
     "weight_kg": 52.0,
-    "height_cm": 161.1
+    "height_cm": 161.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -23535,7 +23711,8 @@
       }
     ],
     "weight_kg": 65.3,
-    "height_cm": 174.9
+    "height_cm": 174.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -23975,7 +24152,8 @@
       }
     ],
     "weight_kg": 58.1,
-    "height_cm": 171.4
+    "height_cm": 171.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -24022,7 +24200,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 51.7,
-    "height_cm": 162.9
+    "height_cm": 162.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -24175,7 +24354,8 @@
       }
     ],
     "weight_kg": 72.7,
-    "height_cm": 160.9
+    "height_cm": 160.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zambian",
@@ -24270,7 +24450,8 @@
       }
     ],
     "weight_kg": 47.9,
-    "height_cm": 161.0
+    "height_cm": 161.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -24315,7 +24496,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 42.4,
-    "height_cm": 161.3
+    "height_cm": 161.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Sudanese",
@@ -24363,7 +24545,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 54.7,
-    "height_cm": 151.1
+    "height_cm": 151.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -25034,7 +25217,8 @@
       }
     ],
     "weight_kg": 56.0,
-    "height_cm": 158.1
+    "height_cm": 158.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -25408,7 +25592,8 @@
       }
     ],
     "weight_kg": 57.3,
-    "height_cm": 154.6
+    "height_cm": 154.6,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerian",
@@ -25914,7 +26099,8 @@
       }
     ],
     "weight_kg": 48.3,
-    "height_cm": 162.4
+    "height_cm": 162.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -26039,7 +26225,8 @@
       }
     ],
     "weight_kg": 50.6,
-    "height_cm": 156.6
+    "height_cm": 156.6,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerien",
@@ -26079,7 +26266,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 4,
+    "expected_num_encounters": 5,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -26183,10 +26370,41 @@
             "Hydration status assessment"
           ]
         }
+      },
+      {
+        "event_index": 5,
+        "planned_date_offset": "-2 weeks",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Rahila attended a routine antenatal visit at approximately 24 weeks gestation. Fundal height and fetal heart rate were normal; blood pressure and urinalysis were unremarkable. Iron/folic acid supplementation and the next scheduled visit were reviewed.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Normal Pregnancy, Antenatal Follow-up"
+          ],
+          "vitals_highlights": [
+            "Blood pressure within normal limits",
+            "Fundal height consistent with dates"
+          ],
+          "lab_highlights": [
+            "Urinalysis: no proteinuria",
+            "Hemoglobin within normal limits"
+          ],
+          "imaging_highlights": [
+            "Obstetric ultrasound: fetal growth appropriate for gestational age"
+          ],
+          "medication_highlights": [
+            "Iron and folic acid supplementation"
+          ],
+          "note_highlights": []
+        }
       }
     ],
     "weight_kg": 110.4,
-    "height_cm": 164.2
+    "height_cm": 164.2,
+    "pregnancy_status": "Currently pregnant"
   },
   {
     "nationality": "Ivorian",
@@ -26284,7 +26502,8 @@
       }
     ],
     "weight_kg": 60.3,
-    "height_cm": 159.6
+    "height_cm": 159.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Guinean",
@@ -26435,7 +26654,8 @@
       }
     ],
     "weight_kg": 49.4,
-    "height_cm": 151.0
+    "height_cm": 151.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -26527,7 +26747,8 @@
       }
     ],
     "weight_kg": 51.0,
-    "height_cm": 162.3
+    "height_cm": 162.3,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Malian",
@@ -27060,7 +27281,8 @@
       }
     ],
     "weight_kg": 63.6,
-    "height_cm": 177.9
+    "height_cm": 177.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -27209,7 +27431,8 @@
       }
     ],
     "weight_kg": 64.7,
-    "height_cm": 159.5
+    "height_cm": 159.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -27330,7 +27553,8 @@
       }
     ],
     "weight_kg": 64.8,
-    "height_cm": 166.2
+    "height_cm": 166.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -27479,7 +27703,8 @@
       }
     ],
     "weight_kg": 43.6,
-    "height_cm": 167.0
+    "height_cm": 167.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -28084,7 +28309,8 @@
       }
     ],
     "weight_kg": 47.2,
-    "height_cm": 157.2
+    "height_cm": 157.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -28184,7 +28410,8 @@
       }
     ],
     "weight_kg": 21.2,
-    "height_cm": 131.9
+    "height_cm": 131.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Tanzanian",
@@ -28254,7 +28481,8 @@
       }
     ],
     "weight_kg": 60.6,
-    "height_cm": 166.9
+    "height_cm": 166.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -28297,7 +28525,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 71.2,
-    "height_cm": 171.3
+    "height_cm": 171.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -28367,7 +28596,8 @@
       }
     ],
     "weight_kg": 77.2,
-    "height_cm": 162.3
+    "height_cm": 162.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -28437,7 +28667,8 @@
       }
     ],
     "weight_kg": 63.7,
-    "height_cm": 161.8
+    "height_cm": 161.8,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ghanaian",
@@ -28480,7 +28711,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 60.6,
-    "height_cm": 147.6
+    "height_cm": 147.6,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -28627,7 +28859,8 @@
       }
     ],
     "weight_kg": 62.6,
-    "height_cm": 160.3
+    "height_cm": 160.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -28871,7 +29104,8 @@
       }
     ],
     "weight_kg": 45.9,
-    "height_cm": 170.6
+    "height_cm": 170.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -28912,11 +29146,43 @@
       }
     },
     "has_disability": false,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 1,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-2 weeks",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Precious attended a routine antenatal visit at approximately 24 weeks gestation. Fundal height and fetal heart rate were normal; blood pressure and urinalysis were unremarkable. Iron/folic acid supplementation and the next scheduled visit were reviewed.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Normal Pregnancy, Antenatal Follow-up"
+          ],
+          "vitals_highlights": [
+            "Blood pressure within normal limits",
+            "Fundal height consistent with dates"
+          ],
+          "lab_highlights": [
+            "Urinalysis: no proteinuria",
+            "Hemoglobin within normal limits"
+          ],
+          "imaging_highlights": [
+            "Obstetric ultrasound: fetal growth appropriate for gestational age"
+          ],
+          "medication_highlights": [
+            "Iron and folic acid supplementation"
+          ],
+          "note_highlights": []
+        }
+      }
+    ],
     "weight_kg": 80.7,
-    "height_cm": 161.8
+    "height_cm": 161.8,
+    "pregnancy_status": "Currently pregnant"
   },
   {
     "nationality": "Nigerian",
@@ -29422,7 +29688,8 @@
       }
     ],
     "weight_kg": 69.6,
-    "height_cm": 166.3
+    "height_cm": 166.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -29547,7 +29814,8 @@
       }
     ],
     "weight_kg": 78.5,
-    "height_cm": 161.9
+    "height_cm": 161.9,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Tanzanian",
@@ -29724,7 +29992,8 @@
       }
     ],
     "weight_kg": 50.5,
-    "height_cm": 168.0
+    "height_cm": 168.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -29875,7 +30144,8 @@
       }
     ],
     "weight_kg": 53.3,
-    "height_cm": 162.1
+    "height_cm": 162.1,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ghanaian",
@@ -30101,7 +30371,8 @@
       }
     ],
     "weight_kg": 70.3,
-    "height_cm": 178.9
+    "height_cm": 178.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -30146,7 +30417,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 97.4,
-    "height_cm": 182.8
+    "height_cm": 182.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Tanzanian",
@@ -30271,7 +30543,8 @@
       }
     ],
     "weight_kg": 66.8,
-    "height_cm": 166.7
+    "height_cm": 166.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Beninese",
@@ -30316,7 +30589,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 73.0,
-    "height_cm": 168.8
+    "height_cm": 168.8,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerian",
@@ -30465,7 +30739,8 @@
       }
     ],
     "weight_kg": 60.6,
-    "height_cm": 161.7
+    "height_cm": 161.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Sudanese",
@@ -30508,7 +30783,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 75.7,
-    "height_cm": 159.9
+    "height_cm": 159.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -30551,7 +30827,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 46.3,
-    "height_cm": 155.3
+    "height_cm": 155.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -30594,7 +30871,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 62.4,
-    "height_cm": 170.0
+    "height_cm": 170.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -30637,7 +30915,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 33.3,
-    "height_cm": 138.6
+    "height_cm": 138.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Beninese",
@@ -30761,7 +31040,8 @@
       }
     ],
     "weight_kg": 55.6,
-    "height_cm": 154.1
+    "height_cm": 154.1,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "South African",
@@ -30911,7 +31191,8 @@
       }
     ],
     "weight_kg": 11.1,
-    "height_cm": 82.3
+    "height_cm": 82.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -31060,7 +31341,8 @@
       }
     ],
     "weight_kg": 55.9,
-    "height_cm": 165.3
+    "height_cm": 165.3,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -31395,7 +31677,8 @@
       }
     ],
     "weight_kg": 58.3,
-    "height_cm": 167.1
+    "height_cm": 167.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -31776,7 +32059,8 @@
       }
     ],
     "weight_kg": 72.3,
-    "height_cm": 175.0
+    "height_cm": 175.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -31819,7 +32103,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 64.0,
-    "height_cm": 168.2
+    "height_cm": 168.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -31935,7 +32220,8 @@
       }
     ],
     "weight_kg": 49.4,
-    "height_cm": 159.5
+    "height_cm": 159.5,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Kenyan",
@@ -31983,7 +32269,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 77.2,
-    "height_cm": 182.0
+    "height_cm": 182.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -32580,7 +32867,8 @@
       }
     ],
     "weight_kg": 51.9,
-    "height_cm": 145.6
+    "height_cm": 145.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -32680,7 +32968,8 @@
       }
     ],
     "weight_kg": 57.7,
-    "height_cm": 172.7
+    "height_cm": 172.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Chadian",
@@ -33157,7 +33446,8 @@
       }
     ],
     "weight_kg": 75.2,
-    "height_cm": 170.1
+    "height_cm": 170.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -33200,7 +33490,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 13.7,
-    "height_cm": 104.2
+    "height_cm": 104.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -33371,7 +33662,8 @@
       }
     ],
     "weight_kg": 71.3,
-    "height_cm": 172.9
+    "height_cm": 172.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -33416,7 +33708,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 78.1,
-    "height_cm": 163.9
+    "height_cm": 163.9,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ghanaian",
@@ -33983,7 +34276,8 @@
       }
     ],
     "weight_kg": 55.0,
-    "height_cm": 157.2
+    "height_cm": 157.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -34031,7 +34325,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 138.7,
-    "height_cm": 184.1
+    "height_cm": 184.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -34362,7 +34657,8 @@
       }
     ],
     "weight_kg": 73.4,
-    "height_cm": 166.6
+    "height_cm": 166.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -34514,7 +34810,8 @@
       }
     ],
     "weight_kg": 40.3,
-    "height_cm": 153.2
+    "height_cm": 153.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -34664,7 +34961,8 @@
       }
     ],
     "weight_kg": 23.9,
-    "height_cm": 119.5
+    "height_cm": 119.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -34903,7 +35201,8 @@
       }
     ],
     "weight_kg": 44.9,
-    "height_cm": 164.2
+    "height_cm": 164.2,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerian",
@@ -34998,7 +35297,8 @@
       }
     ],
     "weight_kg": 31.4,
-    "height_cm": 135.1
+    "height_cm": 135.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -35151,7 +35451,8 @@
       }
     ],
     "weight_kg": 84.4,
-    "height_cm": 178.5
+    "height_cm": 178.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -35274,7 +35575,8 @@
       }
     ],
     "weight_kg": 30.8,
-    "height_cm": 145.5
+    "height_cm": 145.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -35749,7 +36051,8 @@
       }
     ],
     "weight_kg": 55.8,
-    "height_cm": 168.2
+    "height_cm": 168.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -36126,7 +36429,8 @@
       }
     ],
     "weight_kg": 51.9,
-    "height_cm": 157.0
+    "height_cm": 157.0,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ghanaian",
@@ -36379,7 +36683,8 @@
       }
     ],
     "weight_kg": 52.6,
-    "height_cm": 162.4
+    "height_cm": 162.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -36517,7 +36822,8 @@
       }
     ],
     "weight_kg": 56.6,
-    "height_cm": 177.2
+    "height_cm": 177.2,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerian",
@@ -36642,7 +36948,8 @@
       }
     ],
     "weight_kg": 108.0,
-    "height_cm": 173.2
+    "height_cm": 173.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -36953,7 +37260,8 @@
       }
     ],
     "weight_kg": 61.6,
-    "height_cm": 175.0
+    "height_cm": 175.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -36996,7 +37304,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 65.6,
-    "height_cm": 163.4
+    "height_cm": 163.4,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -37308,7 +37617,8 @@
       }
     ],
     "weight_kg": 11.4,
-    "height_cm": 99.9
+    "height_cm": 99.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -37851,7 +38161,8 @@
       }
     ],
     "weight_kg": 86.6,
-    "height_cm": 162.3
+    "height_cm": 162.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Tanzanian",
@@ -37897,7 +38208,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 61.1,
-    "height_cm": 173.4
+    "height_cm": 173.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -38341,7 +38653,8 @@
       }
     ],
     "weight_kg": 51.8,
-    "height_cm": 166.9
+    "height_cm": 166.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -38580,7 +38893,8 @@
       }
     ],
     "weight_kg": 52.8,
-    "height_cm": 163.6
+    "height_cm": 163.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -39027,7 +39341,8 @@
       }
     ],
     "weight_kg": 44.5,
-    "height_cm": 153.8
+    "height_cm": 153.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Somali",
@@ -39556,7 +39871,8 @@
       }
     ],
     "weight_kg": 90.3,
-    "height_cm": 174.3
+    "height_cm": 174.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -39706,7 +40022,8 @@
       }
     ],
     "weight_kg": 15.2,
-    "height_cm": 103.5
+    "height_cm": 103.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -39776,7 +40093,8 @@
       }
     ],
     "weight_kg": 63.2,
-    "height_cm": 151.3
+    "height_cm": 151.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -39899,7 +40217,8 @@
       }
     ],
     "weight_kg": 73.0,
-    "height_cm": 157.2
+    "height_cm": 157.2,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Zimbabwean",
@@ -40449,7 +40768,8 @@
       }
     ],
     "weight_kg": 75.3,
-    "height_cm": 159.4
+    "height_cm": 159.4,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ethiopian",
@@ -41053,7 +41373,8 @@
       }
     ],
     "weight_kg": 71.9,
-    "height_cm": 176.2
+    "height_cm": 176.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -41170,7 +41491,8 @@
       }
     ],
     "weight_kg": 29.4,
-    "height_cm": 157.0
+    "height_cm": 157.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -41213,7 +41535,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 11.3,
-    "height_cm": 96.8
+    "height_cm": 96.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Sierra Leonean",
@@ -41384,7 +41707,8 @@
       }
     ],
     "weight_kg": 62.3,
-    "height_cm": 167.8
+    "height_cm": 167.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -41531,7 +41855,8 @@
       }
     ],
     "weight_kg": 58.4,
-    "height_cm": 165.1
+    "height_cm": 165.1,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Tanzanian",
@@ -41746,7 +42071,8 @@
       }
     ],
     "weight_kg": 113.4,
-    "height_cm": 173.7
+    "height_cm": 173.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -41789,7 +42115,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 61.4,
-    "height_cm": 169.8
+    "height_cm": 169.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -41832,7 +42159,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 12.9,
-    "height_cm": 97.1
+    "height_cm": 97.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -41932,7 +42260,8 @@
       }
     ],
     "weight_kg": 18.8,
-    "height_cm": 107.6
+    "height_cm": 107.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -42325,7 +42654,8 @@
       }
     ],
     "weight_kg": 63.7,
-    "height_cm": 162.2
+    "height_cm": 162.2,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ugandan",
@@ -42732,7 +43062,8 @@
       }
     ],
     "weight_kg": 106.1,
-    "height_cm": 174.6
+    "height_cm": 174.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -43207,7 +43538,8 @@
       }
     ],
     "weight_kg": 71.3,
-    "height_cm": 174.6
+    "height_cm": 174.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -43326,7 +43658,8 @@
       }
     ],
     "weight_kg": 32.7,
-    "height_cm": 143.9
+    "height_cm": 143.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -43532,7 +43865,8 @@
       }
     ],
     "weight_kg": 6.7,
-    "height_cm": 56.9
+    "height_cm": 56.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -43575,7 +43909,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 20.2,
-    "height_cm": 121.5
+    "height_cm": 121.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -43750,7 +44085,8 @@
       }
     ],
     "weight_kg": 62.6,
-    "height_cm": 168.4
+    "height_cm": 168.4,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerian",
@@ -43965,7 +44301,8 @@
       }
     ],
     "weight_kg": 56.9,
-    "height_cm": 158.8
+    "height_cm": 158.8,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "South African",
@@ -44013,7 +44350,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 119.1,
-    "height_cm": 171.1
+    "height_cm": 171.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (Republic)",
@@ -44251,7 +44589,8 @@
       }
     ],
     "weight_kg": 52.6,
-    "height_cm": 153.1
+    "height_cm": 153.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -44400,7 +44739,8 @@
       }
     ],
     "weight_kg": 22.4,
-    "height_cm": 132.6
+    "height_cm": 132.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ivorian",
@@ -44627,7 +44967,8 @@
       }
     ],
     "weight_kg": 57.8,
-    "height_cm": 151.0
+    "height_cm": 151.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -44697,7 +45038,8 @@
       }
     ],
     "weight_kg": 23.1,
-    "height_cm": 127.6
+    "height_cm": 127.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -45129,7 +45471,8 @@
       }
     ],
     "weight_kg": 65.3,
-    "height_cm": 182.9
+    "height_cm": 182.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -45554,7 +45897,8 @@
       }
     ],
     "weight_kg": 124.2,
-    "height_cm": 172.0
+    "height_cm": 172.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -45671,7 +46015,8 @@
       }
     ],
     "weight_kg": 41.6,
-    "height_cm": 162.2
+    "height_cm": 162.2,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerian",
@@ -45873,7 +46218,8 @@
       }
     ],
     "weight_kg": 5.8,
-    "height_cm": 54.3
+    "height_cm": 54.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -45961,7 +46307,8 @@
       }
     ],
     "weight_kg": 63.6,
-    "height_cm": 161.0
+    "height_cm": 161.0,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -46467,7 +46814,8 @@
       }
     ],
     "weight_kg": 65.1,
-    "height_cm": 181.5
+    "height_cm": 181.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -46612,7 +46960,8 @@
       }
     ],
     "weight_kg": 56.2,
-    "height_cm": 155.4
+    "height_cm": 155.4,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ugandan",
@@ -46767,7 +47116,8 @@
       }
     ],
     "weight_kg": 91.9,
-    "height_cm": 186.0
+    "height_cm": 186.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -46813,7 +47163,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 52.4,
-    "height_cm": 167.9
+    "height_cm": 167.9,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Tanzanian",
@@ -46958,7 +47309,8 @@
       }
     ],
     "weight_kg": 53.3,
-    "height_cm": 176.6
+    "height_cm": 176.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Somali",
@@ -47083,7 +47435,8 @@
       }
     ],
     "weight_kg": 114.1,
-    "height_cm": 178.5
+    "height_cm": 178.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Sudanese",
@@ -47129,7 +47482,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 40.2,
-    "height_cm": 153.4
+    "height_cm": 153.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -47416,7 +47770,8 @@
       }
     ],
     "weight_kg": 49.2,
-    "height_cm": 176.7
+    "height_cm": 176.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -47565,7 +47920,8 @@
       }
     ],
     "weight_kg": 94.5,
-    "height_cm": 157.4
+    "height_cm": 157.4,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ugandan",
@@ -47763,7 +48119,8 @@
       }
     ],
     "weight_kg": 9.6,
-    "height_cm": 66.5
+    "height_cm": 66.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -47914,7 +48271,8 @@
       }
     ],
     "weight_kg": 60.5,
-    "height_cm": 165.3
+    "height_cm": 165.3,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "South African",
@@ -48069,7 +48427,8 @@
       }
     ],
     "weight_kg": 67.2,
-    "height_cm": 173.3
+    "height_cm": 173.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -48109,7 +48468,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 5,
+    "expected_num_encounters": 6,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -48237,10 +48596,39 @@
             "Neurological exam unremarkable; no red-flag features"
           ]
         }
+      },
+      {
+        "event_index": 6,
+        "planned_date_offset": "-3 weeks",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Nthabiseng attended a routine postpartum check 3 weeks after an uncomplicated vaginal delivery. She is exclusively breastfeeding; the wound/perineum has healed well, and mother and infant are both doing well.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Routine postpartum care, uncomplicated"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits"
+          ],
+          "lab_highlights": [
+            "Hemoglobin within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Continue iron/folic acid supplementation"
+          ],
+          "note_highlights": [
+            "Breastfeeding well established"
+          ]
+        }
       }
     ],
     "weight_kg": 45.4,
-    "height_cm": 150.2
+    "height_cm": 150.2,
+    "pregnancy_status": "Currently breastfeeding (post-delivery)"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -48715,7 +49103,8 @@
       }
     ],
     "weight_kg": 62.7,
-    "height_cm": 169.4
+    "height_cm": 169.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -48838,7 +49227,8 @@
       }
     ],
     "weight_kg": 27.1,
-    "height_cm": 131.8
+    "height_cm": 131.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -49091,7 +49481,8 @@
       }
     ],
     "weight_kg": 54.5,
-    "height_cm": 166.1
+    "height_cm": 166.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -49238,7 +49629,8 @@
       }
     ],
     "weight_kg": 50.1,
-    "height_cm": 158.6
+    "height_cm": 158.6,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerian",
@@ -49379,7 +49771,8 @@
       }
     ],
     "weight_kg": 53.3,
-    "height_cm": 164.7
+    "height_cm": 164.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -49524,7 +49917,8 @@
       }
     ],
     "weight_kg": 57.5,
-    "height_cm": 169.7
+    "height_cm": 169.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -49594,7 +49988,8 @@
       }
     ],
     "weight_kg": 74.3,
-    "height_cm": 165.2
+    "height_cm": 165.2,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Basotho (Lesotho)",
@@ -49767,7 +50162,8 @@
       }
     ],
     "weight_kg": 17.2,
-    "height_cm": 110.3
+    "height_cm": 110.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -50020,7 +50416,8 @@
       }
     ],
     "weight_kg": 66.2,
-    "height_cm": 163.5
+    "height_cm": 163.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Beninese",
@@ -50137,7 +50534,8 @@
       }
     ],
     "weight_kg": 63.0,
-    "height_cm": 173.3
+    "height_cm": 173.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -50564,7 +50962,8 @@
       }
     ],
     "weight_kg": 58.8,
-    "height_cm": 168.1
+    "height_cm": 168.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -50711,7 +51110,8 @@
       }
     ],
     "weight_kg": 77.4,
-    "height_cm": 164.8
+    "height_cm": 164.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Tanzanian",
@@ -50854,7 +51254,8 @@
       }
     ],
     "weight_kg": 19.9,
-    "height_cm": 109.1
+    "height_cm": 109.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -51001,7 +51402,8 @@
       }
     ],
     "weight_kg": 55.4,
-    "height_cm": 161.3
+    "height_cm": 161.3,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -51152,7 +51554,8 @@
       }
     ],
     "weight_kg": 75.9,
-    "height_cm": 168.5
+    "height_cm": 168.5,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ghanaian",
@@ -51444,7 +51847,8 @@
       }
     ],
     "weight_kg": 69.3,
-    "height_cm": 172.6
+    "height_cm": 172.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Sierra Leonean",
@@ -51489,7 +51893,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 64.7,
-    "height_cm": 178.9
+    "height_cm": 178.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -51584,7 +51989,8 @@
       }
     ],
     "weight_kg": 42.4,
-    "height_cm": 146.4
+    "height_cm": 146.4,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -51731,7 +52137,8 @@
       }
     ],
     "weight_kg": 89.9,
-    "height_cm": 182.0
+    "height_cm": 182.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -51910,7 +52317,8 @@
       }
     ],
     "weight_kg": 61.9,
-    "height_cm": 159.1
+    "height_cm": 159.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -52422,7 +52830,8 @@
       }
     ],
     "weight_kg": 61.9,
-    "height_cm": 155.5
+    "height_cm": 155.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -52807,7 +53216,8 @@
       }
     ],
     "weight_kg": 53.0,
-    "height_cm": 160.9
+    "height_cm": 160.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -52850,7 +53260,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 20.9,
-    "height_cm": 111.8
+    "height_cm": 111.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -53005,7 +53416,8 @@
       }
     ],
     "weight_kg": 105.1,
-    "height_cm": 164.1
+    "height_cm": 164.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Chadian",
@@ -53078,7 +53490,8 @@
       }
     ],
     "weight_kg": 46.6,
-    "height_cm": 157.8
+    "height_cm": 157.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -53331,7 +53744,8 @@
       }
     ],
     "weight_kg": 85.1,
-    "height_cm": 181.4
+    "height_cm": 181.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -53426,7 +53840,8 @@
       }
     ],
     "weight_kg": 79.9,
-    "height_cm": 172.2
+    "height_cm": 172.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -53469,7 +53884,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 84.9,
-    "height_cm": 175.4
+    "height_cm": 175.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -53616,7 +54032,8 @@
       }
     ],
     "weight_kg": 59.7,
-    "height_cm": 155.5
+    "height_cm": 155.5,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -54001,7 +54418,8 @@
       }
     ],
     "weight_kg": 77.6,
-    "height_cm": 177.1
+    "height_cm": 177.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zimbabwean",
@@ -54070,7 +54488,8 @@
       }
     ],
     "weight_kg": 51.6,
-    "height_cm": 165.7
+    "height_cm": 165.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Senegalese",
@@ -54187,7 +54606,8 @@
       }
     ],
     "weight_kg": 28.6,
-    "height_cm": 133.9
+    "height_cm": 133.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -54304,7 +54724,8 @@
       }
     ],
     "weight_kg": 80.6,
-    "height_cm": 168.0
+    "height_cm": 168.0,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerien",
@@ -54454,7 +54875,8 @@
       }
     ],
     "weight_kg": 63.2,
-    "height_cm": 168.3
+    "height_cm": 168.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -54497,7 +54919,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 57.4,
-    "height_cm": 162.9
+    "height_cm": 162.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -54616,7 +55039,8 @@
       }
     ],
     "weight_kg": 21.1,
-    "height_cm": 111.7
+    "height_cm": 111.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -54996,7 +55420,8 @@
       }
     ],
     "weight_kg": 67.6,
-    "height_cm": 172.8
+    "height_cm": 172.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Somali",
@@ -55167,7 +55592,8 @@
       }
     ],
     "weight_kg": 27.6,
-    "height_cm": 159.3
+    "height_cm": 159.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -55670,7 +56096,8 @@
       }
     ],
     "weight_kg": 64.1,
-    "height_cm": 159.7
+    "height_cm": 159.7,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "South African",
@@ -55713,7 +56140,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 58.2,
-    "height_cm": 169.7
+    "height_cm": 169.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zambian",
@@ -56000,7 +56428,8 @@
       }
     ],
     "weight_kg": 67.8,
-    "height_cm": 153.6
+    "height_cm": 153.6,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Kenyan",
@@ -56311,7 +56740,8 @@
       }
     ],
     "weight_kg": 48.1,
-    "height_cm": 159.6
+    "height_cm": 159.6,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "South African",
@@ -56458,7 +56888,8 @@
       }
     ],
     "weight_kg": 50.3,
-    "height_cm": 165.5
+    "height_cm": 165.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -56933,7 +57364,8 @@
       }
     ],
     "weight_kg": 50.3,
-    "height_cm": 160.8
+    "height_cm": 160.8,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerien",
@@ -56981,7 +57413,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 39.1,
-    "height_cm": 151.8
+    "height_cm": 151.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -57342,7 +57775,8 @@
       }
     ],
     "weight_kg": 57.2,
-    "height_cm": 179.1
+    "height_cm": 179.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -57491,7 +57925,8 @@
       }
     ],
     "weight_kg": 59.9,
-    "height_cm": 157.9
+    "height_cm": 157.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -57534,7 +57969,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 66.3,
-    "height_cm": 156.7
+    "height_cm": 156.7,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ghanaian",
@@ -58070,7 +58506,8 @@
       }
     ],
     "weight_kg": 48.4,
-    "height_cm": 158.6
+    "height_cm": 158.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -58144,7 +58581,8 @@
       }
     ],
     "weight_kg": 59.7,
-    "height_cm": 169.8
+    "height_cm": 169.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -58192,7 +58630,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 71.6,
-    "height_cm": 169.4
+    "height_cm": 169.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -58309,7 +58748,8 @@
       }
     ],
     "weight_kg": 54.3,
-    "height_cm": 154.6
+    "height_cm": 154.6,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "South African",
@@ -58352,7 +58792,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 15.9,
-    "height_cm": 120.7
+    "height_cm": 120.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -58397,7 +58838,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 91.0,
-    "height_cm": 173.8
+    "height_cm": 173.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -58547,7 +58989,8 @@
       }
     ],
     "weight_kg": 111.2,
-    "height_cm": 171.2
+    "height_cm": 171.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Egyptian",
@@ -58666,7 +59109,8 @@
       }
     ],
     "weight_kg": 43.7,
-    "height_cm": 163.5
+    "height_cm": 163.5,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Egyptian",
@@ -59149,7 +59593,8 @@
       }
     ],
     "weight_kg": 52.8,
-    "height_cm": 158.6
+    "height_cm": 158.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zimbabwean",
@@ -59685,7 +60130,8 @@
       }
     ],
     "weight_kg": 56.8,
-    "height_cm": 171.4
+    "height_cm": 171.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -59851,7 +60297,8 @@
       }
     ],
     "weight_kg": 55.6,
-    "height_cm": 154.4
+    "height_cm": 154.4,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -59899,7 +60346,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 79.6,
-    "height_cm": 179.5
+    "height_cm": 179.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -59942,7 +60390,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 19.8,
-    "height_cm": 98.0
+    "height_cm": 98.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -60504,7 +60953,8 @@
       }
     ],
     "weight_kg": 63.5,
-    "height_cm": 166.5
+    "height_cm": 166.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Beninese",
@@ -60638,7 +61088,8 @@
       }
     ],
     "weight_kg": 83.2,
-    "height_cm": 180.2
+    "height_cm": 180.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -60683,7 +61134,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 65.9,
-    "height_cm": 160.2
+    "height_cm": 160.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -60728,7 +61180,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 61.0,
-    "height_cm": 167.4
+    "height_cm": 167.4,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ghanaian",
@@ -60828,7 +61281,8 @@
       }
     ],
     "weight_kg": 15.6,
-    "height_cm": 122.6
+    "height_cm": 122.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Beninese",
@@ -60871,7 +61325,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 65.8,
-    "height_cm": 173.6
+    "height_cm": 173.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -61048,7 +61503,8 @@
       }
     ],
     "weight_kg": 32.8,
-    "height_cm": 131.9
+    "height_cm": 131.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Moroccan",
@@ -61117,7 +61573,8 @@
       }
     ],
     "weight_kg": 28.4,
-    "height_cm": 152.4
+    "height_cm": 152.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -61186,7 +61643,8 @@
       }
     ],
     "weight_kg": 64.5,
-    "height_cm": 169.3
+    "height_cm": 169.3,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Kenyan",
@@ -61259,7 +61717,8 @@
       }
     ],
     "weight_kg": 98.5,
-    "height_cm": 163.7
+    "height_cm": 163.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -61354,7 +61813,8 @@
       }
     ],
     "weight_kg": 48.3,
-    "height_cm": 160.6
+    "height_cm": 160.6,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ethiopian",
@@ -61402,7 +61862,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 63.0,
-    "height_cm": 151.2
+    "height_cm": 151.2,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "South African",
@@ -61891,7 +62352,8 @@
       }
     ],
     "weight_kg": 86.3,
-    "height_cm": 172.8
+    "height_cm": 172.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zambian",
@@ -62421,7 +62883,8 @@
       }
     ],
     "weight_kg": 61.8,
-    "height_cm": 164.8
+    "height_cm": 164.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -62464,7 +62927,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 60.4,
-    "height_cm": 160.8
+    "height_cm": 160.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -63094,7 +63558,8 @@
       }
     ],
     "weight_kg": 45.8,
-    "height_cm": 169.3
+    "height_cm": 169.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -63241,7 +63706,8 @@
       }
     ],
     "weight_kg": 55.9,
-    "height_cm": 160.3
+    "height_cm": 160.3,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Kenyan",
@@ -63396,7 +63862,8 @@
       }
     ],
     "weight_kg": 74.1,
-    "height_cm": 183.6
+    "height_cm": 183.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -63441,7 +63908,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 71.8,
-    "height_cm": 161.3
+    "height_cm": 161.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -63617,7 +64085,8 @@
       }
     ],
     "weight_kg": 11.7,
-    "height_cm": 79.4
+    "height_cm": 79.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -64092,7 +64561,8 @@
       }
     ],
     "weight_kg": 62.9,
-    "height_cm": 170.3
+    "height_cm": 170.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -64294,7 +64764,8 @@
       }
     ],
     "weight_kg": 39.1,
-    "height_cm": 171.5
+    "height_cm": 171.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -64605,7 +65076,8 @@
       }
     ],
     "weight_kg": 93.6,
-    "height_cm": 166.0
+    "height_cm": 166.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Tanzanian",
@@ -64722,7 +65194,8 @@
       }
     ],
     "weight_kg": 66.7,
-    "height_cm": 169.8
+    "height_cm": 169.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -64839,7 +65312,8 @@
       }
     ],
     "weight_kg": 55.8,
-    "height_cm": 163.7
+    "height_cm": 163.7,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Tanzanian",
@@ -65011,7 +65485,8 @@
       }
     ],
     "weight_kg": 6.1,
-    "height_cm": 59.7
+    "height_cm": 59.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -65054,7 +65529,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 17.0,
-    "height_cm": 108.0
+    "height_cm": 108.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -65097,7 +65573,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 47.9,
-    "height_cm": 163.3
+    "height_cm": 163.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -65342,7 +65819,8 @@
       }
     ],
     "weight_kg": 52.4,
-    "height_cm": 167.2
+    "height_cm": 167.2,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -65703,7 +66181,8 @@
       }
     ],
     "weight_kg": 72.6,
-    "height_cm": 180.5
+    "height_cm": 180.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Beninese",
@@ -65744,11 +66223,41 @@
       }
     },
     "has_disability": false,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 1,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-3 weeks",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Rafiatou attended a routine postpartum check 3 weeks after an uncomplicated vaginal delivery. She is exclusively breastfeeding; the wound/perineum has healed well, and mother and infant are both doing well.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Routine postpartum care, uncomplicated"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits"
+          ],
+          "lab_highlights": [
+            "Hemoglobin within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Continue iron/folic acid supplementation"
+          ],
+          "note_highlights": [
+            "Breastfeeding well established"
+          ]
+        }
+      }
+    ],
     "weight_kg": 69.9,
-    "height_cm": 172.3
+    "height_cm": 172.3,
+    "pregnancy_status": "Currently breastfeeding (post-delivery)"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -65865,7 +66374,8 @@
       }
     ],
     "weight_kg": 17.6,
-    "height_cm": 105.1
+    "height_cm": 105.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Togolese",
@@ -65908,7 +66418,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 65.4,
-    "height_cm": 172.9
+    "height_cm": 172.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -66111,7 +66622,8 @@
       }
     ],
     "weight_kg": 55.0,
-    "height_cm": 154.2
+    "height_cm": 154.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -66150,11 +66662,41 @@
       }
     },
     "has_disability": false,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 1,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-3 weeks",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Onyinye attended a routine postpartum check 3 weeks after an uncomplicated vaginal delivery. She is exclusively breastfeeding; the wound/perineum has healed well, and mother and infant are both doing well.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Routine postpartum care, uncomplicated"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits"
+          ],
+          "lab_highlights": [
+            "Hemoglobin within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Continue iron/folic acid supplementation"
+          ],
+          "note_highlights": [
+            "Breastfeeding well established"
+          ]
+        }
+      }
+    ],
     "weight_kg": 95.5,
-    "height_cm": 165.5
+    "height_cm": 165.5,
+    "pregnancy_status": "Currently breastfeeding (post-delivery)"
   },
   {
     "nationality": "Senegalese",
@@ -66303,7 +66845,8 @@
       }
     ],
     "weight_kg": 54.4,
-    "height_cm": 172.7
+    "height_cm": 172.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -66501,7 +67044,8 @@
       }
     ],
     "weight_kg": 12.7,
-    "height_cm": 84.9
+    "height_cm": 84.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Cameroonian",
@@ -66544,7 +67088,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 23.6,
-    "height_cm": 123.8
+    "height_cm": 123.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -66614,7 +67159,8 @@
       }
     ],
     "weight_kg": 32.3,
-    "height_cm": 135.0
+    "height_cm": 135.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -66816,7 +67362,8 @@
       }
     ],
     "weight_kg": 10.5,
-    "height_cm": 72.0
+    "height_cm": 72.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -66942,7 +67489,8 @@
       }
     ],
     "weight_kg": 12.9,
-    "height_cm": 84.7
+    "height_cm": 84.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -67495,7 +68043,8 @@
       }
     ],
     "weight_kg": 51.3,
-    "height_cm": 158.4
+    "height_cm": 158.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Beninese",
@@ -67540,7 +68089,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 87.4,
-    "height_cm": 176.7
+    "height_cm": 176.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -67871,7 +68421,8 @@
       }
     ],
     "weight_kg": 65.9,
-    "height_cm": 162.0
+    "height_cm": 162.0,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -68020,7 +68571,8 @@
       }
     ],
     "weight_kg": 54.3,
-    "height_cm": 156.4
+    "height_cm": 156.4,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ethiopian",
@@ -68171,7 +68723,8 @@
       }
     ],
     "weight_kg": 73.1,
-    "height_cm": 169.6
+    "height_cm": 169.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -68214,7 +68767,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 70.8,
-    "height_cm": 159.3
+    "height_cm": 159.3,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -68782,7 +69336,8 @@
       }
     ],
     "weight_kg": 72.7,
-    "height_cm": 167.8
+    "height_cm": 167.8,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Tanzanian",
@@ -68827,7 +69382,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 60.7,
-    "height_cm": 161.4
+    "height_cm": 161.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -69308,7 +69864,8 @@
       }
     ],
     "weight_kg": 54.7,
-    "height_cm": 160.4
+    "height_cm": 160.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -69480,7 +70037,8 @@
       }
     ],
     "weight_kg": 3.3,
-    "height_cm": 56.4
+    "height_cm": 56.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -69629,7 +70187,8 @@
       }
     ],
     "weight_kg": 61.9,
-    "height_cm": 180.1
+    "height_cm": 180.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -69776,7 +70335,8 @@
       }
     ],
     "weight_kg": 69.6,
-    "height_cm": 172.8
+    "height_cm": 172.8,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -70251,7 +70811,8 @@
       }
     ],
     "weight_kg": 57.3,
-    "height_cm": 164.2
+    "height_cm": 164.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -70442,7 +71003,8 @@
       }
     ],
     "weight_kg": 63.9,
-    "height_cm": 163.2
+    "height_cm": 163.2,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Kenyan",
@@ -70485,7 +71047,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 81.7,
-    "height_cm": 165.4
+    "height_cm": 165.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zimbabwean",
@@ -70687,7 +71250,8 @@
       }
     ],
     "weight_kg": 45.7,
-    "height_cm": 153.8
+    "height_cm": 153.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zambian",
@@ -70727,7 +71291,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 3,
+    "expected_num_encounters": 4,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -70801,10 +71365,39 @@
           ],
           "note_highlights": []
         }
+      },
+      {
+        "event_index": 4,
+        "planned_date_offset": "-3 weeks",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Mwaka attended a routine postpartum check 3 weeks after an uncomplicated vaginal delivery. She is exclusively breastfeeding; the wound/perineum has healed well, and mother and infant are both doing well.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Routine postpartum care, uncomplicated"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits"
+          ],
+          "lab_highlights": [
+            "Hemoglobin within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Continue iron/folic acid supplementation"
+          ],
+          "note_highlights": [
+            "Breastfeeding well established"
+          ]
+        }
       }
     ],
     "weight_kg": 46.9,
-    "height_cm": 156.9
+    "height_cm": 156.9,
+    "pregnancy_status": "Currently breastfeeding (post-delivery)"
   },
   {
     "nationality": "Senegalese",
@@ -70979,7 +71572,8 @@
       }
     ],
     "weight_kg": 15.9,
-    "height_cm": 102.2
+    "height_cm": 102.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -71150,7 +71744,8 @@
       }
     ],
     "weight_kg": 56.7,
-    "height_cm": 156.7
+    "height_cm": 156.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -71323,7 +71918,8 @@
       }
     ],
     "weight_kg": 15.8,
-    "height_cm": 101.0
+    "height_cm": 101.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -71468,7 +72064,8 @@
       }
     ],
     "weight_kg": 16.0,
-    "height_cm": 91.8
+    "height_cm": 91.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -71755,7 +72352,8 @@
       }
     ],
     "weight_kg": 94.8,
-    "height_cm": 179.3
+    "height_cm": 179.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -72257,7 +72855,8 @@
       }
     ],
     "weight_kg": 70.6,
-    "height_cm": 169.8
+    "height_cm": 169.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Egyptian",
@@ -72423,7 +73022,8 @@
       }
     ],
     "weight_kg": 54.9,
-    "height_cm": 157.8
+    "height_cm": 157.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Sudanese",
@@ -72570,7 +73170,8 @@
       }
     ],
     "weight_kg": 50.9,
-    "height_cm": 144.9
+    "height_cm": 144.9,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ethiopian",
@@ -73028,7 +73629,8 @@
       }
     ],
     "weight_kg": 72.7,
-    "height_cm": 172.4
+    "height_cm": 172.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Cameroonian",
@@ -73181,7 +73783,8 @@
       }
     ],
     "weight_kg": 38.0,
-    "height_cm": 156.4
+    "height_cm": 156.4,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ethiopian",
@@ -73734,7 +74337,8 @@
       }
     ],
     "weight_kg": 52.3,
-    "height_cm": 162.1
+    "height_cm": 162.1,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ugandan",
@@ -73906,7 +74510,8 @@
       }
     ],
     "weight_kg": 11.3,
-    "height_cm": 94.2
+    "height_cm": 94.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -74097,7 +74702,8 @@
       }
     ],
     "weight_kg": 53.5,
-    "height_cm": 156.5
+    "height_cm": 156.5,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ghanaian",
@@ -74137,7 +74743,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 4,
+    "expected_num_encounters": 5,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -74247,10 +74853,41 @@
             "Hydration status assessment"
           ]
         }
+      },
+      {
+        "event_index": 5,
+        "planned_date_offset": "-2 weeks",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Comfort attended a routine antenatal visit at approximately 24 weeks gestation. Fundal height and fetal heart rate were normal; blood pressure and urinalysis were unremarkable. Iron/folic acid supplementation and the next scheduled visit were reviewed.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Normal Pregnancy, Antenatal Follow-up"
+          ],
+          "vitals_highlights": [
+            "Blood pressure within normal limits",
+            "Fundal height consistent with dates"
+          ],
+          "lab_highlights": [
+            "Urinalysis: no proteinuria",
+            "Hemoglobin within normal limits"
+          ],
+          "imaging_highlights": [
+            "Obstetric ultrasound: fetal growth appropriate for gestational age"
+          ],
+          "medication_highlights": [
+            "Iron and folic acid supplementation"
+          ],
+          "note_highlights": []
+        }
       }
     ],
     "weight_kg": 40.5,
-    "height_cm": 150.1
+    "height_cm": 150.1,
+    "pregnancy_status": "Currently pregnant"
   },
   {
     "nationality": "South African",
@@ -74369,7 +75006,8 @@
       }
     ],
     "weight_kg": 51.9,
-    "height_cm": 177.5
+    "height_cm": 177.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -74412,7 +75050,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 36.9,
-    "height_cm": 148.8
+    "height_cm": 148.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -74567,7 +75206,8 @@
       }
     ],
     "weight_kg": 56.6,
-    "height_cm": 161.5
+    "height_cm": 161.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -74944,7 +75584,8 @@
       }
     ],
     "weight_kg": 58.8,
-    "height_cm": 160.3
+    "height_cm": 160.3,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ghanaian",
@@ -75249,7 +75890,8 @@
       }
     ],
     "weight_kg": 69.0,
-    "height_cm": 172.9
+    "height_cm": 172.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -75474,7 +76116,8 @@
       }
     ],
     "weight_kg": 90.2,
-    "height_cm": 155.9
+    "height_cm": 155.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Beninese",
@@ -75727,7 +76370,8 @@
       }
     ],
     "weight_kg": 87.8,
-    "height_cm": 177.9
+    "height_cm": 177.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Egyptian",
@@ -75889,7 +76533,8 @@
       }
     ],
     "weight_kg": 43.5,
-    "height_cm": 158.4
+    "height_cm": 158.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -75984,7 +76629,8 @@
       }
     ],
     "weight_kg": 55.2,
-    "height_cm": 157.6
+    "height_cm": 157.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Tanzanian",
@@ -76027,7 +76673,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 73.0,
-    "height_cm": 169.7
+    "height_cm": 169.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -76478,7 +77125,8 @@
       }
     ],
     "weight_kg": 47.9,
-    "height_cm": 165.3
+    "height_cm": 165.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -76965,7 +77613,8 @@
       }
     ],
     "weight_kg": 56.9,
-    "height_cm": 166.5
+    "height_cm": 166.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Beninese",
@@ -77013,7 +77662,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 79.0,
-    "height_cm": 162.5
+    "height_cm": 162.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Somali",
@@ -77130,7 +77780,8 @@
       }
     ],
     "weight_kg": 60.3,
-    "height_cm": 170.3
+    "height_cm": 170.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -77435,7 +78086,8 @@
       }
     ],
     "weight_kg": 62.8,
-    "height_cm": 166.0
+    "height_cm": 166.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Tanzanian",
@@ -77607,7 +78259,8 @@
       }
     ],
     "weight_kg": 5.6,
-    "height_cm": 53.6
+    "height_cm": 53.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -78088,7 +78741,8 @@
       }
     ],
     "weight_kg": 59.1,
-    "height_cm": 161.8
+    "height_cm": 161.8,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -78133,7 +78787,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 53.0,
-    "height_cm": 162.7
+    "height_cm": 162.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -78330,7 +78985,8 @@
       }
     ],
     "weight_kg": 59.7,
-    "height_cm": 162.2
+    "height_cm": 162.2,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Zimbabwean",
@@ -78373,7 +79029,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 52.1,
-    "height_cm": 181.9
+    "height_cm": 181.9,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -78416,7 +79073,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 91.4,
-    "height_cm": 175.8
+    "height_cm": 175.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -78793,7 +79451,8 @@
       }
     ],
     "weight_kg": 114.5,
-    "height_cm": 172.3
+    "height_cm": 172.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Beninese",
@@ -78940,7 +79599,8 @@
       }
     ],
     "weight_kg": 58.2,
-    "height_cm": 164.5
+    "height_cm": 164.5,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerian",
@@ -79271,7 +79931,8 @@
       }
     ],
     "weight_kg": 45.5,
-    "height_cm": 189.7
+    "height_cm": 189.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -79318,7 +79979,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 48.2,
-    "height_cm": 158.0
+    "height_cm": 158.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -79361,7 +80023,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 70.2,
-    "height_cm": 167.6
+    "height_cm": 167.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -79843,7 +80506,8 @@
       }
     ],
     "weight_kg": 52.9,
-    "height_cm": 160.2
+    "height_cm": 160.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -79886,7 +80550,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 10.6,
-    "height_cm": 72.7
+    "height_cm": 72.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -79929,7 +80594,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 26.4,
-    "height_cm": 135.9
+    "height_cm": 135.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -79972,7 +80638,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 50.5,
-    "height_cm": 153.3
+    "height_cm": 153.3,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -80067,7 +80734,8 @@
       }
     ],
     "weight_kg": 17.8,
-    "height_cm": 100.9
+    "height_cm": 100.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Sierra Leonean",
@@ -80320,7 +80988,8 @@
       }
     ],
     "weight_kg": 64.9,
-    "height_cm": 169.5
+    "height_cm": 169.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Sudanese",
@@ -80467,7 +81136,8 @@
       }
     ],
     "weight_kg": 60.9,
-    "height_cm": 150.3
+    "height_cm": 150.3,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Zimbabwean",
@@ -80993,7 +81663,8 @@
       }
     ],
     "weight_kg": 76.9,
-    "height_cm": 166.8
+    "height_cm": 166.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -81140,7 +81811,8 @@
       }
     ],
     "weight_kg": 65.1,
-    "height_cm": 167.6
+    "height_cm": 167.6,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ugandan",
@@ -81261,7 +81933,8 @@
       }
     ],
     "weight_kg": 16.1,
-    "height_cm": 93.3
+    "height_cm": 93.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zambian",
@@ -81378,7 +82051,8 @@
       }
     ],
     "weight_kg": 104.1,
-    "height_cm": 175.0
+    "height_cm": 175.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -81531,7 +82205,8 @@
       }
     ],
     "weight_kg": 55.0,
-    "height_cm": 173.8
+    "height_cm": 173.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -81680,7 +82355,8 @@
       }
     ],
     "weight_kg": 66.1,
-    "height_cm": 162.5
+    "height_cm": 162.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -81870,7 +82546,8 @@
       }
     ],
     "weight_kg": 53.5,
-    "height_cm": 161.5
+    "height_cm": 161.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Senegalese",
@@ -81987,7 +82664,8 @@
       }
     ],
     "weight_kg": 72.5,
-    "height_cm": 174.1
+    "height_cm": 174.1,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Egyptian",
@@ -82419,7 +83097,8 @@
       }
     ],
     "weight_kg": 53.5,
-    "height_cm": 162.5
+    "height_cm": 162.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -82517,7 +83196,8 @@
       }
     ],
     "weight_kg": 47.8,
-    "height_cm": 162.4
+    "height_cm": 162.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -82770,7 +83450,8 @@
       }
     ],
     "weight_kg": 42.8,
-    "height_cm": 148.0
+    "height_cm": 148.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -83016,7 +83697,8 @@
       }
     ],
     "weight_kg": 64.6,
-    "height_cm": 167.4
+    "height_cm": 167.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerien",
@@ -83169,7 +83851,8 @@
       }
     ],
     "weight_kg": 62.2,
-    "height_cm": 165.6
+    "height_cm": 165.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -83287,7 +83970,8 @@
       }
     ],
     "weight_kg": 58.9,
-    "height_cm": 155.6
+    "height_cm": 155.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -83453,7 +84137,8 @@
       }
     ],
     "weight_kg": 46.8,
-    "height_cm": 146.2
+    "height_cm": 146.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -83619,7 +84304,8 @@
       }
     ],
     "weight_kg": 54.8,
-    "height_cm": 164.5
+    "height_cm": 164.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -83744,7 +84430,8 @@
       }
     ],
     "weight_kg": 63.8,
-    "height_cm": 160.5
+    "height_cm": 160.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zimbabwean",
@@ -83787,7 +84474,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 73.0,
-    "height_cm": 172.5
+    "height_cm": 172.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -83934,7 +84622,8 @@
       }
     ],
     "weight_kg": 54.6,
-    "height_cm": 156.6
+    "height_cm": 156.6,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -84034,7 +84723,8 @@
       }
     ],
     "weight_kg": 30.0,
-    "height_cm": 145.2
+    "height_cm": 145.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zambian",
@@ -84152,7 +84842,8 @@
       }
     ],
     "weight_kg": 3.9,
-    "height_cm": 52.5
+    "height_cm": 52.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Egyptian",
@@ -84353,7 +85044,8 @@
       }
     ],
     "weight_kg": 73.2,
-    "height_cm": 165.0
+    "height_cm": 165.0,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -84891,7 +85583,8 @@
       }
     ],
     "weight_kg": 68.6,
-    "height_cm": 161.7
+    "height_cm": 161.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -85143,7 +85836,8 @@
       }
     ],
     "weight_kg": 50.5,
-    "height_cm": 162.0
+    "height_cm": 162.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zimbabwean",
@@ -85186,7 +85880,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 13.3,
-    "height_cm": 86.1
+    "height_cm": 86.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -85260,7 +85955,8 @@
       }
     ],
     "weight_kg": 63.1,
-    "height_cm": 151.9
+    "height_cm": 151.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -85565,7 +86261,8 @@
       }
     ],
     "weight_kg": 122.1,
-    "height_cm": 177.4
+    "height_cm": 177.4,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "South African",
@@ -85611,7 +86308,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 60.5,
-    "height_cm": 176.4
+    "height_cm": 176.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -85654,7 +86352,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 57.2,
-    "height_cm": 171.5
+    "height_cm": 171.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -85825,7 +86524,8 @@
       }
     ],
     "weight_kg": 65.3,
-    "height_cm": 170.9
+    "height_cm": 170.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -85868,7 +86568,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 67.0,
-    "height_cm": 170.0
+    "height_cm": 170.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -86426,7 +87127,8 @@
       }
     ],
     "weight_kg": 50.8,
-    "height_cm": 151.4
+    "height_cm": 151.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -86543,7 +87245,8 @@
       }
     ],
     "weight_kg": 50.1,
-    "height_cm": 152.8
+    "height_cm": 152.8,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ethiopian",
@@ -86586,7 +87289,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 55.0,
-    "height_cm": 159.2
+    "height_cm": 159.2,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerien",
@@ -86739,7 +87443,8 @@
       }
     ],
     "weight_kg": 75.3,
-    "height_cm": 158.7
+    "height_cm": 158.7,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "South African",
@@ -87241,7 +87946,8 @@
       }
     ],
     "weight_kg": 60.2,
-    "height_cm": 176.5
+    "height_cm": 176.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -87286,7 +87992,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 59.5,
-    "height_cm": 171.2
+    "height_cm": 171.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -87329,7 +88036,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 63.3,
-    "height_cm": 163.7
+    "height_cm": 163.7,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ugandan",
@@ -87424,7 +88132,8 @@
       }
     ],
     "weight_kg": 50.3,
-    "height_cm": 160.6
+    "height_cm": 160.6,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -87467,7 +88176,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 54.8,
-    "height_cm": 154.5
+    "height_cm": 154.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Sierra Leonean",
@@ -87808,7 +88518,8 @@
       }
     ],
     "weight_kg": 60.9,
-    "height_cm": 167.3
+    "height_cm": 167.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -87974,7 +88685,8 @@
       }
     ],
     "weight_kg": 42.5,
-    "height_cm": 170.3
+    "height_cm": 170.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -88145,7 +88857,8 @@
       }
     ],
     "weight_kg": 70.9,
-    "height_cm": 174.5
+    "height_cm": 174.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -88185,7 +88898,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 4,
+    "expected_num_encounters": 5,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -88289,10 +89002,41 @@
             "Hydration status assessment"
           ]
         }
+      },
+      {
+        "event_index": 5,
+        "planned_date_offset": "-2 weeks",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Bethlehem attended a routine antenatal visit at approximately 24 weeks gestation. Fundal height and fetal heart rate were normal; blood pressure and urinalysis were unremarkable. Iron/folic acid supplementation and the next scheduled visit were reviewed.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Normal Pregnancy, Antenatal Follow-up"
+          ],
+          "vitals_highlights": [
+            "Blood pressure within normal limits",
+            "Fundal height consistent with dates"
+          ],
+          "lab_highlights": [
+            "Urinalysis: no proteinuria",
+            "Hemoglobin within normal limits"
+          ],
+          "imaging_highlights": [
+            "Obstetric ultrasound: fetal growth appropriate for gestational age"
+          ],
+          "medication_highlights": [
+            "Iron and folic acid supplementation"
+          ],
+          "note_highlights": []
+        }
       }
     ],
     "weight_kg": 56.1,
-    "height_cm": 169.7
+    "height_cm": 169.7,
+    "pregnancy_status": "Currently pregnant"
   },
   {
     "nationality": "Kenyan",
@@ -88361,7 +89105,8 @@
       }
     ],
     "weight_kg": 62.7,
-    "height_cm": 159.0
+    "height_cm": 159.0,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Zambian",
@@ -88552,7 +89297,8 @@
       }
     ],
     "weight_kg": 74.6,
-    "height_cm": 165.2
+    "height_cm": 165.2,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -88697,7 +89443,8 @@
       }
     ],
     "weight_kg": 44.3,
-    "height_cm": 154.7
+    "height_cm": 154.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Cameroonian",
@@ -88962,7 +89709,8 @@
       }
     ],
     "weight_kg": 71.4,
-    "height_cm": 168.3
+    "height_cm": 168.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -89134,7 +89882,8 @@
       }
     ],
     "weight_kg": 4.4,
-    "height_cm": 48.1
+    "height_cm": 48.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "South African",
@@ -89283,7 +90032,8 @@
       }
     ],
     "weight_kg": 28.6,
-    "height_cm": 112.8
+    "height_cm": 112.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -89473,7 +90223,8 @@
       }
     ],
     "weight_kg": 49.5,
-    "height_cm": 161.9
+    "height_cm": 161.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -89951,7 +90702,8 @@
       }
     ],
     "weight_kg": 67.9,
-    "height_cm": 156.8
+    "height_cm": 156.8,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Kenyan",
@@ -90239,7 +90991,8 @@
       }
     ],
     "weight_kg": 59.3,
-    "height_cm": 164.4
+    "height_cm": 164.4,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerian",
@@ -90284,7 +91037,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 50.7,
-    "height_cm": 147.1
+    "height_cm": 147.1,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Nigerian",
@@ -90461,7 +91215,8 @@
       }
     ],
     "weight_kg": 50.0,
-    "height_cm": 157.1
+    "height_cm": 157.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Somali",
@@ -90779,7 +91534,8 @@
       }
     ],
     "weight_kg": 64.3,
-    "height_cm": 172.3
+    "height_cm": 172.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -90824,7 +91580,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 57.4,
-    "height_cm": 160.6
+    "height_cm": 160.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -90974,7 +91731,8 @@
       }
     ],
     "weight_kg": 57.3,
-    "height_cm": 158.0
+    "height_cm": 158.0,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Ugandan",
@@ -91019,7 +91777,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 55.6,
-    "height_cm": 168.5
+    "height_cm": 168.5,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ugandan",
@@ -91246,7 +92005,8 @@
       }
     ],
     "weight_kg": 59.9,
-    "height_cm": 165.8
+    "height_cm": 165.8,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -91499,7 +92259,8 @@
       }
     ],
     "weight_kg": 35.9,
-    "height_cm": 149.4
+    "height_cm": 149.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Zimbabwean",
@@ -91986,7 +92747,8 @@
       }
     ],
     "weight_kg": 54.4,
-    "height_cm": 156.3
+    "height_cm": 156.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -92029,7 +92791,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 45.4,
-    "height_cm": 167.3
+    "height_cm": 167.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -92074,7 +92837,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 49.3,
-    "height_cm": 151.1
+    "height_cm": 151.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -92117,7 +92881,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 72.2,
-    "height_cm": 169.7
+    "height_cm": 169.7,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -92271,7 +93036,8 @@
       }
     ],
     "weight_kg": 58.6,
-    "height_cm": 167.5
+    "height_cm": 167.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -92446,7 +93212,8 @@
       }
     ],
     "weight_kg": 70.0,
-    "height_cm": 153.4
+    "height_cm": 153.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -92558,7 +93325,8 @@
       }
     ],
     "weight_kg": 81.3,
-    "height_cm": 166.3
+    "height_cm": 166.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerien",
@@ -92601,7 +93369,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 65.3,
-    "height_cm": 170.9
+    "height_cm": 170.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Sudanese",
@@ -93231,7 +94000,8 @@
       }
     ],
     "weight_kg": 86.3,
-    "height_cm": 173.1
+    "height_cm": 173.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Tanzanian",
@@ -93278,7 +94048,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 108.3,
-    "height_cm": 167.3
+    "height_cm": 167.3,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -93321,7 +94092,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 3.9,
-    "height_cm": 53.3
+    "height_cm": 53.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -93474,7 +94246,8 @@
       }
     ],
     "weight_kg": 53.9,
-    "height_cm": 170.5
+    "height_cm": 170.5,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -93514,7 +94287,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 3,
+    "expected_num_encounters": 4,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -93588,10 +94361,39 @@
           ],
           "note_highlights": []
         }
+      },
+      {
+        "event_index": 4,
+        "planned_date_offset": "-3 weeks",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Morenike attended a routine postpartum check 3 weeks after an uncomplicated vaginal delivery. She is exclusively breastfeeding; the wound/perineum has healed well, and mother and infant are both doing well.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Routine postpartum care, uncomplicated"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits"
+          ],
+          "lab_highlights": [
+            "Hemoglobin within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Continue iron/folic acid supplementation"
+          ],
+          "note_highlights": [
+            "Breastfeeding well established"
+          ]
+        }
       }
     ],
     "weight_kg": 72.7,
-    "height_cm": 171.5
+    "height_cm": 171.5,
+    "pregnancy_status": "Currently breastfeeding (post-delivery)"
   },
   {
     "nationality": "Nigerian",
@@ -93634,7 +94436,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 64.2,
-    "height_cm": 177.6
+    "height_cm": 177.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -93776,7 +94579,8 @@
       }
     ],
     "weight_kg": 3.4,
-    "height_cm": 48.1
+    "height_cm": 48.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Congolese (Republic)",
@@ -93923,7 +94727,8 @@
       }
     ],
     "weight_kg": 57.1,
-    "height_cm": 172.0
+    "height_cm": 172.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Somali",
@@ -94098,7 +94903,8 @@
       }
     ],
     "weight_kg": 59.2,
-    "height_cm": 162.3
+    "height_cm": 162.3,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -94141,7 +94947,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 26.0,
-    "height_cm": 123.5
+    "height_cm": 123.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -94236,7 +95043,8 @@
       }
     ],
     "weight_kg": 56.0,
-    "height_cm": 161.6
+    "height_cm": 161.6,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -94483,7 +95291,8 @@
       }
     ],
     "weight_kg": 80.3,
-    "height_cm": 166.1
+    "height_cm": 166.1,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Congolese (DRC)",
@@ -94608,7 +95417,8 @@
       }
     ],
     "weight_kg": 56.4,
-    "height_cm": 163.8
+    "height_cm": 163.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Kenyan",
@@ -94651,7 +95461,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 59.0,
-    "height_cm": 165.5
+    "height_cm": 165.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -94776,7 +95587,8 @@
       }
     ],
     "weight_kg": 71.2,
-    "height_cm": 154.3
+    "height_cm": 154.3,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Nigerian",
@@ -95214,7 +96026,8 @@
       }
     ],
     "weight_kg": 54.2,
-    "height_cm": 168.9
+    "height_cm": 168.9,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ethiopian",
@@ -95259,7 +96072,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 19.7,
-    "height_cm": 106.5
+    "height_cm": 106.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -95406,7 +96220,8 @@
       }
     ],
     "weight_kg": 78.7,
-    "height_cm": 162.1
+    "height_cm": 162.1,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
   },
   {
     "nationality": "Ivorian",
@@ -95451,7 +96266,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 49.5,
-    "height_cm": 162.5
+    "height_cm": 162.5,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -95730,7 +96546,8 @@
       }
     ],
     "weight_kg": 59.9,
-    "height_cm": 164.4
+    "height_cm": 164.4,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -95983,7 +96800,8 @@
       }
     ],
     "weight_kg": 58.7,
-    "height_cm": 156.3
+    "height_cm": 156.3,
+    "pregnancy_status": "No current or prior pregnancy"
   },
   {
     "nationality": "Tanzanian",
@@ -96270,7 +97088,8 @@
       }
     ],
     "weight_kg": 62.3,
-    "height_cm": 160.0
+    "height_cm": 160.0,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ugandan",
@@ -96423,7 +97242,8 @@
       }
     ],
     "weight_kg": 75.6,
-    "height_cm": 187.1
+    "height_cm": 187.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Somali",
@@ -96468,7 +97288,8 @@
     "expected_num_encounters": 0,
     "expected_event_timeline": [],
     "weight_kg": 62.6,
-    "height_cm": 173.8
+    "height_cm": 173.8,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Ghanaian",
@@ -96624,7 +97445,8 @@
       }
     ],
     "weight_kg": 55.4,
-    "height_cm": 153.1
+    "height_cm": 153.1,
+    "pregnancy_status": "Not applicable"
   },
   {
     "nationality": "Nigerian",
@@ -96745,6 +97567,260 @@
       }
     ],
     "weight_kg": 47.9,
-    "height_cm": 157.2
+    "height_cm": 157.2,
+    "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)"
+  },
+  {
+    "nationality": "Ghanaian",
+    "language": "Akan",
+    "name": "Abena Owusu",
+    "age": 32,
+    "sex": "F",
+    "occupation": "Market trader",
+    "address": "Kumasi, Ghana",
+    "marital_status": "Married",
+    "has_insurance": true,
+    "health_literacy": "Medium Health Literacy",
+    "disposition": "Anxious",
+    "consultation_type": "Patient querying for self",
+    "proxy_details": null,
+    "mrn_no": "PT000501",
+    "medical_conditions": [],
+    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "tier": "Tier 1: Acute / Simple Cases/Illnesses",
+    "sociocultural": {
+      "ethnicity": "Akan",
+      "religion": "Pentecostal Christianity",
+      "education_level": "Secondary Education",
+      "socioeconomic_status": "Lower-Middle Income",
+      "residence_type": "Urban",
+      "distance_to_nearest_facility_km": 6.0,
+      "household_structure": "Lives with husband and two young children",
+      "health_decision_maker": "Self",
+      "traditional_medicine_use": "Does not use traditional or complementary medicine",
+      "stigma_sensitivity": null,
+      "displacement_status": "Not displaced",
+      "digital_access": {
+        "device_type": "Smartphone",
+        "connectivity_quality": "Intermittent",
+        "data_cost_sensitivity": true
+      }
+    },
+    "has_disability": false,
+    "has_clinical_notes": true,
+    "expected_num_encounters": 3,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-4 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Abena attended her first antenatal visit at approximately 16 weeks gestation. Blood pressure, urinalysis, and fetal assessment were all normal.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Normal Pregnancy, Antenatal Follow-up"
+          ],
+          "vitals_highlights": [
+            "Blood pressure within normal limits"
+          ],
+          "lab_highlights": [
+            "Urinalysis: no proteinuria"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Iron and folic acid supplementation"
+          ],
+          "note_highlights": []
+        }
+      },
+      {
+        "event_index": 2,
+        "planned_date_offset": "-6 weeks",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Gestational hypertension",
+        "encounter_summary": "At approximately 28 weeks, Abena's blood pressure was mildly elevated with trace proteinuria; she was counseled on warning signs and referred for closer monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Gestational hypertension, mild"
+          ],
+          "vitals_highlights": [
+            "Blood pressure mildly elevated (140-149/90-95)"
+          ],
+          "lab_highlights": [
+            "Urinalysis: trace proteinuria"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Monitoring, no antihypertensive started yet"
+          ],
+          "note_highlights": [
+            "Counseled on pre-eclampsia warning signs"
+          ]
+        }
+      },
+      {
+        "event_index": 3,
+        "planned_date_offset": "-1 day",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Eclampsia / Severe Pre-eclampsia",
+        "encounter_summary": "At approximately 34 weeks, Abena developed a severe headache, visual disturbance, and epigastric pain, with a markedly elevated blood pressure and heavy proteinuria, consistent with severe pre-eclampsia.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe Pre-eclampsia"
+          ],
+          "vitals_highlights": [
+            "Severely elevated blood pressure (>=160/110)"
+          ],
+          "lab_highlights": [
+            "Urinalysis: heavy proteinuria",
+            "Elevated liver enzymes"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Magnesium sulfate",
+            "IV antihypertensive"
+          ],
+          "note_highlights": [
+            "Hyperreflexia present"
+          ]
+        }
+      }
+    ],
+    "weight_kg": 68.0,
+    "height_cm": 160.0,
+    "pregnancy_status": "Currently pregnant"
+  },
+  {
+    "nationality": "Ugandan",
+    "language": "Luganda",
+    "name": "Sarah Nakato",
+    "age": 18,
+    "sex": "F",
+    "occupation": "Tailoring apprentice",
+    "address": "Jinja, Uganda",
+    "marital_status": "Married",
+    "has_insurance": false,
+    "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
+    "disposition": "Terrified of Financial Cost",
+    "consultation_type": "Patient querying for self",
+    "proxy_details": null,
+    "mrn_no": "PT000502",
+    "medical_conditions": [],
+    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "tier": "Tier 1: Acute / Simple Cases/Illnesses",
+    "sociocultural": {
+      "ethnicity": "Muganda",
+      "religion": "Roman Catholic",
+      "education_level": "Primary Education",
+      "socioeconomic_status": "Low Income / Subsistence",
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 12.0,
+      "household_structure": "Lives with husband and mother-in-law",
+      "health_decision_maker": "Spouse / Partner",
+      "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
+      "stigma_sensitivity": null,
+      "displacement_status": "Not displaced",
+      "digital_access": {
+        "device_type": "Shared Household Phone",
+        "connectivity_quality": "Very Limited / Data-Constrained",
+        "data_cost_sensitivity": true
+      }
+    },
+    "has_disability": false,
+    "has_clinical_notes": true,
+    "expected_num_encounters": 3,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-8 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Sarah attended a routine antenatal visit at approximately 20 weeks gestation. Blood pressure and fetal assessment were normal.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Normal Pregnancy, Antenatal Follow-up"
+          ],
+          "vitals_highlights": [],
+          "lab_highlights": [
+            "Hemoglobin within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Iron and folic acid supplementation"
+          ],
+          "note_highlights": []
+        }
+      },
+      {
+        "event_index": 2,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Inpatient Ward",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Sarah was admitted for a prolonged labour and delivered vaginally with an episiotomy after a difficult second stage; mother and baby were discharged after 2 days.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Prolonged second stage of labour",
+            "Live birth, vaginal delivery"
+          ],
+          "vitals_highlights": [],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Oxytocin augmentation"
+          ],
+          "note_highlights": [
+            "Episiotomy performed"
+          ]
+        }
+      },
+      {
+        "event_index": 3,
+        "planned_date_offset": "-2 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Puerperal sepsis",
+        "encounter_summary": "Eight days after delivery, Sarah developed fever, foul-smelling vaginal discharge, and lower abdominal pain, with a rapid heart rate, consistent with puerperal sepsis.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Puerperal sepsis"
+          ],
+          "vitals_highlights": [
+            "Fever",
+            "Tachycardia"
+          ],
+          "lab_highlights": [
+            "Elevated white blood cell count"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "IV broad-spectrum antibiotics",
+            "IV fluids"
+          ],
+          "note_highlights": [
+            "Foul-smelling lochia, uterine tenderness"
+          ]
+        }
+      }
+    ],
+    "weight_kg": 52.0,
+    "height_cm": 155.0,
+    "pregnancy_status": "Currently breastfeeding (post-delivery)"
   }
 ]
