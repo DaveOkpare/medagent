@@ -22,6 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 TRAIN_PATH = Path(__file__).resolve().parents[1] / "data" / "session_seeds.json"
 EVAL_PATH = Path(__file__).resolve().parents[1] / "data" / "session_seeds_eval.json"
+TRAIN_PATIENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "patients.json"
+EVAL_PATIENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
 
 
 def _flatten_segments(session_seeds: Dict[str, Any]):
@@ -54,6 +56,10 @@ def corpus_stats(session_seeds: Dict[str, Any]) -> Dict[str, Any]:
         for cat, conds in sorted(condition_by_category.items(), key=lambda kv: -sum(kv[1].values()))
     }
 
+    tool_call_counts: Counter = Counter()
+    for _, _, seg in segments:
+        tool_call_counts.update(seg.get("mandatory_tools") or [])
+
     return {
         "patients": n_patients,
         "sessions": n_sessions,
@@ -67,7 +73,18 @@ def corpus_stats(session_seeds: Dict[str, Any]) -> Dict[str, Any]:
         "top_conditions": dict(condition_counts.most_common(20)),
         "all_conditions": dict(condition_counts.most_common()),
         "condition_by_category": condition_by_category,
+        "tool_call_frequency": dict(tool_call_counts.most_common()),
     }
+
+
+def nationality_stats(patients: list) -> Dict[str, int]:
+    """Patient counts by `PatientBiodata.nationality`, richest-first.
+
+    Args:
+        patients: Loaded patient-biodata records (`data/patients.json` or
+            `data/patient_eval.json` shape).
+    """
+    return dict(Counter(p.get("nationality", "Unknown") for p in patients).most_common())
 
 
 def print_report(label: str, stats: Dict[str, Any]) -> None:
@@ -80,6 +97,14 @@ def print_report(label: str, stats: Dict[str, Any]) -> None:
     print("\n-- top 20 conditions --")
     for k, v in stats["top_conditions"].items():
         print(f"  {v:5d}  {k}")
+    print("\n-- tool call frequency (% of segments requiring this tool) --")
+    for k, v in stats["tool_call_frequency"].items():
+        print(f"  {v:6d} ({100 * v / total:5.1f}%)  {k}")
+    if "nationality" in stats:
+        n_patients = stats["patients"]
+        print("\n-- nationality (% of patients) --")
+        for k, v in stats["nationality"].items():
+            print(f"  {v:6d} ({100 * v / n_patients:5.1f}%)  {k}")
 
 
 def main():
@@ -92,6 +117,8 @@ def main():
 
     train_stats = corpus_stats(train)
     eval_stats = corpus_stats(eval_)
+    train_stats["nationality"] = nationality_stats(json.loads(TRAIN_PATIENTS_PATH.read_text(encoding="utf-8")))
+    eval_stats["nationality"] = nationality_stats(json.loads(EVAL_PATIENTS_PATH.read_text(encoding="utf-8")))
 
     print_report("TRAIN (session_seeds.json)", train_stats)
     print_report("EVAL (session_seeds_eval.json)", eval_stats)
