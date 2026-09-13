@@ -20,7 +20,7 @@ from data.theme_rubrics_store import (
 )
 from prompts.ai_agent_prompt import AI_AGENT_SYSTEM_PROMPT
 from prompts.ai_judge_agent_prompt import AI_JUDGE_AGENT_SYSTEM_PROMPT
-from prompts.clinical_flow import CLINICAL_WORKFLOW, RUBRIC_AXES
+from prompts.clinical_flow import CLINICAL_WORKFLOW
 from prompts.trace_judge_agent_prompt import TRACE_JUDGE_AGENT_SYSTEM_PROMPT
 from prompts.user_agent_prompt import USER_AGENT_SYSTEM_PROMPT
 from prompts.user_judge_agent_prompt import USER_JUDGE_AGENT_SYSTEM_PROMPT
@@ -152,19 +152,22 @@ def user_prompt(patient: dict) -> str:
     )
 
 
-def assistant_prompt(patient: dict, session: dict, theme_rubrics: dict) -> str:
+def assistant_prompt(patient: dict, session: dict, criteria: list[RubricCriterion], theme_rubrics: dict) -> str:
     """Render the assistant system prompt for one session.
 
     Args:
         patient: Seed entry combined with the patient's biodata.
         session: This session's seeded segments, used to derive its theme rubric.
+        criteria: Generic + theme rubric criteria for the ai_agent side (see
+            `session_criteria`) -- the actual scoring standard, from
+            `data/general_rubrics_ai_agent.json`, not a separate prose summary.
         theme_rubrics: Loaded theme-rubric store (see `data.theme_rubrics_store`).
     """
     theme_criteria = theme_rubrics_for_session(session, AI_SIDE, theme_rubrics)
     return AI_AGENT_SYSTEM_PROMPT.format(
         rendered_system_prompt=json.dumps(patient["assistant_identity"]),
         clinical_workflow=CLINICAL_WORKFLOW,
-        general_rubric=RUBRIC_AXES,
+        general_rubric=as_criteria_json(criteria),
         themes=", ".join(themes_in_session(session)),
         theme_based_rubric=render_theme_rubric_text(theme_criteria),
     )
@@ -196,7 +199,7 @@ def agent_judge_prompt(patient: dict, criteria: list[RubricCriterion]) -> str:
     return AI_JUDGE_AGENT_SYSTEM_PROMPT.format(
         candidate_rubric_criteria_json=as_criteria_json(criteria),
         clinical_workflow=CLINICAL_WORKFLOW,
-        rubric=RUBRIC_AXES,
+        rubric=as_criteria_json(criteria),
         patient_literacy=biodata.get("health_literacy", UNRENDERED),
         patient_cultural_context=json.dumps(biodata.get("sociocultural", {})),
         **stubbed(
@@ -230,7 +233,7 @@ def build_prompts(
     """
     return {
         USER: user_prompt(patient),
-        ASSISTANT: assistant_prompt(patient, session, theme_rubrics),
+        ASSISTANT: assistant_prompt(patient, session, criteria[AI_SIDE], theme_rubrics),
         USER_JUDGE: user_judge_prompt(patient, criteria[USER_SIDE]),
         AGENT_JUDGE: agent_judge_prompt(patient, criteria[AI_SIDE]),
         TRACE_JUDGE: TRACE_JUDGE_AGENT_SYSTEM_PROMPT.format(

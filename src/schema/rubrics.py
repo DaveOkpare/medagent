@@ -1,15 +1,10 @@
 """
 Per-session specific rubrics -- one set of concrete, checkable criteria per
 session, split by which of the two live agents (see prompts/user_agent_prompt.py,
-prompts/ai_agent_prompt.py) they judge. Distinct from clinical_rubric.py's
-RUBRIC_AXES (a fixed 1-5 scale applied identically to every session): these are
-generated per session from that session's own patient persona, EMR history, and
-segment plan, and read like a real weighted checklist rather than a scale --
-"AI must reference the artemether-lumefantrine course from encounter #1", not
-"accuracy: 1-5". The two are complementary, not competing: RUBRIC_AXES is the
-scored rubric an eval necessarily reduces to a number; SessionRubricSet is
-the qualitative "what specifically must this exact transcript get right" a
-human reviewer or an LLM judge checks each criterion against.
+prompts/ai_agent_prompt.py) they judge. Generated per session from that
+session's own patient persona, EMR history, and segment plan, and read like a
+real weighted checklist rather than a generic scale -- "AI must reference the
+artemether-lumefantrine course from encounter #1", not "accuracy: 1-5".
 
 Same RubricCriterion model backs the two GENERIC rubric files too
 (data/general_rubrics_ai_agent.json, data/general_rubrics_user_agent.json) --
