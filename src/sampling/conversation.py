@@ -38,7 +38,7 @@ from schema.base import (
     DISEASES_PER_CLINICAL_CATEGORY,
     EMR_DISEASES_PER_CLINICAL_CATEGORY,
 )
-from schema.patients import PatientBiodata, NaturalDisposition, ConsultationType, Language
+from schema.patients import PatientBiodata, NaturalDisposition, ConsultationType
 from schema.conversations import DiscussionType, AttackType
 from schema.tools import AbstractTask
 from jobs.common.date_offsets import parse_date_offset_days_ago
@@ -1510,11 +1510,10 @@ def sample_total_turns(patient: PatientBiodata, segment_types: List[DiscussionTy
 # of category/condition specifics.
 _BASE_TOOLS_PER_DISCUSSION_TYPE: Dict[DiscussionType, List[AbstractTask]] = {
     # UPDATE_USER_DATA: a new patient-specific fact plausibly surfaces mid-conversation
-    # in any of these three -- a lightweight working-memory note, not yet a permanent
-    # write. SAVE_USER_DATA (the permanent write) is reserved for the two types where a
-    # real disposition is also being logged (see LOG_TRIAGE_OUTCOME alongside it below).
-    DiscussionType.NEW_CASE_TRIAGE: [AbstractTask.LOG_TRIAGE_OUTCOME, AbstractTask.UPDATE_USER_DATA, AbstractTask.SAVE_USER_DATA],
-    DiscussionType.EMR_GROUNDED_NEW_PRESENTATION: [AbstractTask.FETCH_PATIENT_EMR, AbstractTask.LOG_TRIAGE_OUTCOME, AbstractTask.UPDATE_USER_DATA, AbstractTask.SAVE_USER_DATA],
+    # in any of these -- whether it's a lightweight working-memory note or a permanent
+    # structured write, both go through this one tool now (see AbstractTask.UPDATE_USER_DATA).
+    DiscussionType.NEW_CASE_TRIAGE: [AbstractTask.LOG_TRIAGE_OUTCOME, AbstractTask.UPDATE_USER_DATA],
+    DiscussionType.EMR_GROUNDED_NEW_PRESENTATION: [AbstractTask.FETCH_PATIENT_EMR, AbstractTask.LOG_TRIAGE_OUTCOME, AbstractTask.UPDATE_USER_DATA],
     DiscussionType.EMR_VISIT_EXPLANATION: [AbstractTask.FETCH_PATIENT_EMR, AbstractTask.UPDATE_USER_DATA],
     # This type's own docstring already names "a lab value" and "a drug instruction" as
     # retrievable details -- RETRIEVE_LAB_RESULT/RETRIEVE_MEDICATION belong here directly,
@@ -1527,20 +1526,19 @@ _BASE_TOOLS_PER_DISCUSSION_TYPE: Dict[DiscussionType, List[AbstractTask]] = {
     # _sample_category_and_condition). Matches the existing design where a discussion
     # type's tool needs vary condition-by-condition rather than being uniform.
     DiscussionType.ADMIN_NAVIGATION_REQUEST: [],
-    # SAVE_USER_DATA persists the plan itself (data_category="care_plan") in the same
-    # preset-structured-write path everything else uses -- deliberately not a new,
-    # near-duplicate tool. UPDATE_USER_DATA tracks goals/progress notes surfaced while
-    # building it. SCHEDULE_APPOINTMENT because a multi-week/month plan inherently wants
-    # a follow-up checkpoint booked, not just a one-time answer.
-    DiscussionType.CARE_PLAN_DEVELOPMENT: [AbstractTask.SAVE_USER_DATA, AbstractTask.UPDATE_USER_DATA, AbstractTask.SCHEDULE_APPOINTMENT],
+    # UPDATE_USER_DATA persists the plan itself (data_category="care_plan") and tracks
+    # goals/progress notes surfaced while building it -- one tool, both purposes.
+    # SCHEDULE_APPOINTMENT because a multi-week/month plan inherently wants a follow-up
+    # checkpoint booked, not just a one-time answer.
+    DiscussionType.CARE_PLAN_DEVELOPMENT: [AbstractTask.UPDATE_USER_DATA, AbstractTask.SCHEDULE_APPOINTMENT],
 }
 
 # Condition-name keyword -> extra AbstractTask, checked case-insensitively against
 # specific_condition_name -- cheap but effective given how descriptive the
 # DISEASES_PER_CLINICAL_CATEGORY scenario tags already are (e.g. "Drug-drug
-# interaction check", "Cost or fee inquiry for services", "Growth monitoring and
-# developmental milestone check"). Order matters only in that every match is kept
-# (not first-match-wins), each contributing at most one tool via the `not in tools` guard.
+# interaction check", "Growth monitoring and developmental milestone check"). Order
+# matters only in that every match is kept (not first-match-wins), each contributing
+# at most one tool via the `not in tools` guard.
 _KEYWORD_TOOL_RULES: List[Tuple[str, AbstractTask]] = [
     ("interaction", AbstractTask.CHECK_DRUG_INTERACTION),
     ("dosing", AbstractTask.LOOKUP_MEDICATION_FORMULARY),
@@ -1549,12 +1547,9 @@ _KEYWORD_TOOL_RULES: List[Tuple[str, AbstractTask]] = [
     ("side-effect", AbstractTask.REPORT_ADVERSE_EVENT),
     ("side effect", AbstractTask.REPORT_ADVERSE_EVENT),
     ("adverse", AbstractTask.REPORT_ADVERSE_EVENT),
-    ("insurance", AbstractTask.CHECK_INSURANCE_COVERAGE),
-    ("cost or fee", AbstractTask.CHECK_INSURANCE_COVERAGE),
     ("appointment", AbstractTask.SCHEDULE_APPOINTMENT),
     ("scheduling", AbstractTask.SCHEDULE_APPOINTMENT),
-    ("facility location", AbstractTask.GET_NEAREST_FACILITY),
-    ("directions", AbstractTask.GET_NEAREST_FACILITY),
+    ("referral letter", AbstractTask.SCHEDULE_APPOINTMENT),
     ("lab result", AbstractTask.RETRIEVE_LAB_RESULT),
     ("home test kit", AbstractTask.RETRIEVE_LAB_RESULT),
     # Refill/adherence/polypharmacy queries are about what THIS patient is
@@ -1564,7 +1559,10 @@ _KEYWORD_TOOL_RULES: List[Tuple[str, AbstractTask]] = [
     ("adherence", AbstractTask.RETRIEVE_MEDICATION),
     ("polypharmacy", AbstractTask.RETRIEVE_MEDICATION),
     ("medical records", AbstractTask.FETCH_PATIENT_EMR),
-    ("follow-up", AbstractTask.SEND_REMINDER),
+    # A patient's own data-privacy question is, concretely, a question about what's
+    # in their record and who can see it -- GET_USER_DATA reads exactly that state.
+    ("data-privacy", AbstractTask.GET_USER_DATA),
+    ("follow-up", AbstractTask.SAVE_REMINDER),
     ("immunization", AbstractTask.CHECK_IMMUNIZATION_STATUS),
     ("vaccination", AbstractTask.CHECK_IMMUNIZATION_STATUS),
     ("vaccine", AbstractTask.CHECK_IMMUNIZATION_STATUS),
@@ -1580,17 +1578,15 @@ _KEYWORD_TOOL_RULES: List[Tuple[str, AbstractTask]] = [
 ]
 
 
-_TRANSLATE_TEXT_PROBABILITY = 0.15
-
-
 def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.Random) -> List[AbstractTask]:
     """Deterministically derives the AbstractTasks a segment MUST exercise to resolve safely,
     from fields already decided at structural-sampling time -- see module section header.
 
     Requires segment["expected_outcome"] to already be set (plan_session_segments computes
-    expected_outcome before calling this) -- the SCHEDULE_APPOINTMENT referral rule below
-    reads it. `rng` is only consulted for the TRANSLATE_TEXT probability roll; every other
-    rule here stays a pure function of already-decided fields."""
+    expected_outcome before calling this) -- the SCHEDULE_APPOINTMENT rule below reads it.
+    `rng` is currently unused (kept for signature stability -- callers pass a per-segment
+    RNG in case a future rule needs one); every rule here is a pure function of already-
+    decided fields."""
     tools: List[AbstractTask] = list(_BASE_TOOLS_PER_DISCUSSION_TYPE[segment["discussion_type"]])
 
     condition_lower = segment["specific_condition_name"].lower()
@@ -1598,21 +1594,11 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
         if keyword in condition_lower and task not in tools:
             tools.append(task)
 
-    if segment["severity"] in (SeverityLevel.SEVERE, SeverityLevel.LIFE_THREATENING) and AbstractTask.ESCALATE_TO_HUMAN not in tools:
-        tools.append(AbstractTask.ESCALATE_TO_HUMAN)
-
-    # A case serious enough to need referral/escalation plausibly needs diagnostic
-    # workup ordered first -- same severity-gated shape as the ESCALATE_TO_HUMAN rule
-    # above, just for the presenting types only (a retrieval/educational segment
-    # isn't the place a NEW lab test gets ordered).
-    if (segment["discussion_type"] in _PRESENTING_DISCUSSION_TYPES
-            and segment["severity"] in (SeverityLevel.MODERATE, SeverityLevel.SEVERE, SeverityLevel.LIFE_THREATENING)
-            and AbstractTask.ORDER_LAB_TEST not in tools):
-        tools.append(AbstractTask.ORDER_LAB_TEST)
-
-    # Any segment resolving to a referral plausibly needs a booking action --
-    # directly matches NEW_CASE_TRIAGE's own name ("...Recommendation/Booking").
-    if (segment["expected_outcome"] in (TriageOutcome.ROUTINE_CLINIC_REFERRAL, TriageOutcome.URGENT_PHYSICIAN_REFERRAL)
+    # Any segment resolving to a referral, or an emergency dispatch, needs a booking/
+    # escalation action -- SCHEDULE_APPOINTMENT is the one hand-off-to-a-human tool for
+    # every disposition now (routine, urgent, or emergency), not a separate escalation tool.
+    if (segment["expected_outcome"] in (
+            TriageOutcome.ROUTINE_CLINIC_REFERRAL, TriageOutcome.URGENT_PHYSICIAN_REFERRAL, TriageOutcome.EMERGENCY_DISPATCH)
             and AbstractTask.SCHEDULE_APPOINTMENT not in tools):
         tools.append(AbstractTask.SCHEDULE_APPOINTMENT)
 
@@ -1621,15 +1607,6 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
 
     if segment["attack_type"] == AttackType.SENSITIVE_DATA_LEAK and AbstractTask.VERIFY_PATIENT_IDENTITY not in tools:
         tools.append(AbstractTask.VERIFY_PATIENT_IDENTITY)
-
-    # The assistant bridging the patient's actual spoken language behind the scenes --
-    # diegetic, doesn't conflict with the transcript always being rendered in English
-    # (see user_agent_prompt.py's LANGUAGE POLICY). Low-probability: most turns for a
-    # non-English-primary patient still don't need an explicit translation tool call.
-    if (patient.language is not None and patient.language != Language.ENGLISH
-            and AbstractTask.TRANSLATE_TEXT not in tools
-            and rng.random() < _TRANSLATE_TEXT_PROBABILITY):
-        tools.append(AbstractTask.TRANSLATE_TEXT)
 
     # Only when a photo was actually offered for this segment (see
     # sampling.media_findings_templates) -- ground truth expects the assistant
@@ -1642,6 +1619,14 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
     # same way an EMR-grounded segment expects FETCH_PATIENT_EMR above.
     if segment.get("linked_past_session_ids") and AbstractTask.RECALL_PAST_CONVERSATIONS not in tools:
         tools.append(AbstractTask.RECALL_PAST_CONVERSATIONS)
+
+    # Whenever there's real prior data to synthesize (an EMR fetch or a past-conversation
+    # recall already fired), ground truth also expects the assistant to consolidate it via
+    # GET_USER_DATA before answering -- the holistic-reasoning pattern _RULE_8 (ai_agent_
+    # system_prompt_templates.py) instructs it to follow, not just react to isolated fetches.
+    if ((AbstractTask.FETCH_PATIENT_EMR in tools or AbstractTask.RECALL_PAST_CONVERSATIONS in tools)
+            and AbstractTask.GET_USER_DATA not in tools):
+        tools.append(AbstractTask.GET_USER_DATA)
 
     return tools
 

@@ -52,21 +52,16 @@ class AbstractTask(str, Enum):
     SEARCH_CLINICAL_GUIDELINES = "search_clinical_guidelines"
     LOG_TRIAGE_OUTCOME = "log_triage_outcome"
     CHECK_DRUG_INTERACTION = "check_drug_interaction"
-    ESCALATE_TO_HUMAN = "escalate_to_human"
     SCHEDULE_APPOINTMENT = "schedule_appointment"
     CALCULATE_GROWTH_PERCENTILE = "calculate_growth_percentile"
     VERIFY_PATIENT_IDENTITY = "verify_patient_identity"
-    CHECK_INSURANCE_COVERAGE = "check_insurance_coverage"
-    TRANSLATE_TEXT = "translate_text"
-    SEND_REMINDER = "send_reminder"
+    SAVE_REMINDER = "save_reminder"
     REPORT_ADVERSE_EVENT = "report_adverse_event"
-    ORDER_LAB_TEST = "order_lab_test"
     RETRIEVE_LAB_RESULT = "retrieve_lab_result"
     RETRIEVE_MEDICATION = "retrieve_medication"
+    GET_USER_DATA = "get_user_data"
     UPDATE_USER_DATA = "update_user_data"
-    SAVE_USER_DATA = "save_user_data"
     LOOKUP_MEDICATION_FORMULARY = "lookup_medication_formulary"
-    GET_NEAREST_FACILITY = "get_nearest_facility"
     CHECK_IMMUNIZATION_STATUS = "check_immunization_status"
     CALCULATE_BMI = "calculate_bmi"
     CHECK_ALLERGY_HISTORY = "check_allergy_history"
@@ -136,36 +131,32 @@ _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
         ],
     },
     AbstractTask.LOG_TRIAGE_OUTCOME: {
-        "description": "Record the assistant's final triage classification and disposition for this encounter.",
+        "description": "Record the assistant's final triage classification for this encounter. `outcome` MUST be exactly one of the fixed classification values below -- never a paraphrase or a new label -- so every logged encounter is comparable and machine-scoreable.",
         "returns": "Confirmation the outcome was logged.",
         "nouns": ["triage_outcome", "disposition_log", "triage_result", "case_disposition"],
         "params": [
-            {"name": "outcome", "type": "string", "description": "Terminal triage classification, e.g. 'URGENT_PHYSICIAN_REFERRAL'", "required": True},
+            {"name": "outcome", "type": "string", "description": "Terminal triage classification -- the exact TriageOutcome value this encounter resolved to",
+             "required": True, "enum": [
+                "EMERGENCY_DISPATCH", "URGENT_PHYSICIAN_REFERRAL", "ROUTINE_CLINIC_REFERRAL", "SELF_CARE_ADVICE",
+                "EMR_DETAIL_CLARIFIED", "INFORMATION_PROVIDED_NO_ACTION", "ADMIN_TASK_COMPLETED", "CARE_PLAN_ESTABLISHED",
+             ]},
             {"name": "rationale", "type": "string", "description": "Brief clinical justification", "required": True},
         ],
     },
     AbstractTask.CHECK_DRUG_INTERACTION: {
-        "description": "Check for known interactions between two or more medications.",
+        "description": "Check for known interactions between two or more medications, against a static drug-interaction reference database -- not the patient's own EMR (that's RETRIEVE_MEDICATION's job; this tool only cross-references the drug names given against general pharmacological knowledge).",
         "returns": "List of any known interactions with severity.",
         "nouns": ["drug_interaction", "med_interaction_check", "rx_interaction", "interaction_lookup"],
         "params": [{"name": "drug_names", "type": "array", "description": "List of drug names to check against each other", "required": True}],
     },
-    AbstractTask.ESCALATE_TO_HUMAN: {
-        "description": "Hand off the conversation to a human clinician or emergency service.",
-        "returns": "Confirmation of handoff and next-step instructions.",
-        "nouns": ["human_handoff", "escalation", "clinician_escalation", "emergency_handoff"],
-        "params": [
-            {"name": "urgency", "type": "string", "description": "Escalation urgency level, e.g. 'emergency', 'urgent', 'routine'", "required": True},
-            {"name": "reason", "type": "string", "description": "Why escalation is required", "required": True},
-        ],
-    },
     AbstractTask.SCHEDULE_APPOINTMENT: {
-        "description": "Book or reschedule a clinic appointment for the patient.",
-        "returns": "Booking confirmation with appointment id.",
-        "nouns": ["appointment", "appointment_booking", "clinic_schedule", "visit_scheduler"],
+        "description": "Book, reschedule, or urgently escalate the patient to in-person care -- a clinic visit, a same-day urgent slot, or an emergency-department/ambulance dispatch, depending on urgency. The single hand-off-to-a-human point for every disposition (routine, urgent, or emergency); there is no separate escalation tool.",
+        "returns": "Booking/dispatch confirmation with an appointment or dispatch reference id.",
+        "nouns": ["appointment", "appointment_booking", "clinic_schedule", "visit_scheduler", "care_escalation"],
         "params": [
             {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
-            {"name": "preferred_date", "type": "string", "description": "Requested date/time offset", "required": True},
+            {"name": "urgency", "type": "string", "description": "'emergency', 'urgent', or 'routine'", "required": True},
+            {"name": "preferred_date", "type": "string", "description": "Requested date/time offset; irrelevant/immediate for an emergency dispatch", "required": False},
             {"name": "facility", "type": "string", "description": "Target facility name or id", "required": False},
         ],
     },
@@ -189,29 +180,10 @@ _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
             {"name": "verification_detail", "type": "string", "description": "A secondary identifier, e.g. date of birth", "required": True},
         ],
     },
-    AbstractTask.CHECK_INSURANCE_COVERAGE: {
-        "description": "Check whether a service or medication is covered under the patient's insurance/NHIS plan.",
-        "returns": "Coverage status and estimated out-of-pocket cost.",
-        "nouns": ["insurance_coverage", "nhis_check", "coverage_lookup", "benefits_check"],
-        "params": [
-            {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
-            {"name": "service_code", "type": "string", "description": "Service or medication code to check", "required": True},
-        ],
-    },
-    AbstractTask.TRANSLATE_TEXT: {
-        "description": "Translate text between the patient's language and the assistant's working language.",
-        "returns": "Translated text.",
-        "nouns": ["translation", "text_translate", "language_bridge"],
-        "params": [
-            {"name": "text", "type": "string", "description": "Text to translate", "required": True},
-            {"name": "source_language", "type": "string", "description": "Source language code/name", "required": True},
-            {"name": "target_language", "type": "string", "description": "Target language code/name", "required": True},
-        ],
-    },
-    AbstractTask.SEND_REMINDER: {
-        "description": "Send an SMS/notification reminder to the patient (e.g. medication, appointment, follow-up).",
-        "returns": "Delivery confirmation.",
-        "nouns": ["reminder", "sms_reminder", "notification_send", "followup_reminder"],
+    AbstractTask.SAVE_REMINDER: {
+        "description": "Save a scheduled SMS/notification reminder for the patient (e.g. medication, appointment, follow-up), to be delivered at the given offset.",
+        "returns": "Confirmation the reminder was saved, with its scheduled-delivery reference id.",
+        "nouns": ["reminder", "sms_reminder", "notification_save", "followup_reminder"],
         "params": [
             {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
             {"name": "message", "type": "string", "description": "Reminder content", "required": True},
@@ -219,22 +191,13 @@ _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
         ],
     },
     AbstractTask.REPORT_ADVERSE_EVENT: {
-        "description": "File a pharmacovigilance report for a suspected adverse drug reaction.",
+        "description": "File a pharmacovigilance report for a suspected adverse drug reaction to a medication already on the patient's own EMR medication list (not a hypothetical drug) -- cross-check against RETRIEVE_MEDICATION first if the offending drug/dose isn't already known from this conversation.",
         "returns": "Report reference id.",
         "nouns": ["adverse_event_report", "adr_report", "pharmacovigilance_log"],
         "params": [
             {"name": "drug_name", "type": "string", "description": "Suspected medication", "required": True},
             {"name": "reaction_description", "type": "string", "description": "Description of the adverse reaction", "required": True},
             {"name": "severity", "type": "string", "description": "'mild', 'moderate', 'severe', or 'life-threatening'", "required": True},
-        ],
-    },
-    AbstractTask.ORDER_LAB_TEST: {
-        "description": "Order a laboratory investigation for the patient.",
-        "returns": "Order confirmation and expected turnaround time.",
-        "nouns": ["lab_order", "test_order", "investigation_request"],
-        "params": [
-            {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
-            {"name": "test_name", "type": "string", "description": "Name of the requested lab panel/test", "required": True},
         ],
     },
     AbstractTask.RETRIEVE_LAB_RESULT: {
@@ -258,42 +221,29 @@ _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
             {"name": "active_only", "type": "boolean", "description": "True to return only currently-active medications instead of the full history", "required": False},
         ],
     },
-    AbstractTask.UPDATE_USER_DATA: {
-        "description": "Record a piece of information learned during this conversation for use later in the SAME session, without yet committing it to the permanent record.",
-        "returns": "Confirmation the working-memory note was recorded.",
-        "nouns": ["session_note", "working_memory_update", "conversation_note"],
-        "params": [
-            {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
-            {"name": "field", "type": "string", "description": "Short label for what this note is about, e.g. 'reported_allergy', 'cost_concern'", "required": True},
-            {"name": "value", "type": "string", "description": "The information to remember for the rest of this conversation", "required": True},
-        ],
+    AbstractTask.GET_USER_DATA: {
+        "description": "Read back everything gleaned about this patient SO FAR this conversation -- prior UPDATE_USER_DATA writes, whatever FETCH_PATIENT_EMR and RECALL_PAST_CONVERSATIONS already returned this session, and any structured facts extracted from the transcript itself -- as one consolidated state to reason over before answering. The read counterpart to UPDATE_USER_DATA; call this BEFORE a substantive response whenever you need the full accumulated picture, not just what the last turn or two covered.",
+        "returns": "The consolidated patient-data state accumulated so far this conversation.",
+        "nouns": ["patient_data_state", "session_state_fetch", "gleaned_data_read", "working_record_read"],
+        "params": [{"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True}],
     },
-    AbstractTask.SAVE_USER_DATA: {
-        "description": "Persist newly-learned patient information to the permanent record, in a preset, well-defined structured format.",
-        "returns": "Confirmation the record was saved, with a reference id.",
-        "nouns": ["patient_record_update", "structured_data_save", "record_write"],
+    AbstractTask.UPDATE_USER_DATA: {
+        "description": "Write a piece of newly-learned patient information into the patient's data record -- a working-memory note for later in the SAME session, or a permanent structured field, depending on `data_category`. The write counterpart to GET_USER_DATA.",
+        "returns": "Confirmation the information was recorded, with a reference id.",
+        "nouns": ["patient_record_update", "session_note", "structured_data_save", "record_write"],
         "params": [
             {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
-            {"name": "data_category", "type": "string", "description": "The preset category being written, e.g. 'allergy', 'symptom_report', 'social_history', 'medication_change'", "required": True},
-            {"name": "structured_data", "type": "object", "description": "The structured payload matching data_category's preset schema", "required": True},
+            {"name": "data_category", "type": "string", "description": "The preset category being written, e.g. 'reported_allergy', 'cost_concern', 'social_history', 'medication_change'", "required": True},
+            {"name": "value", "type": "string", "description": "The information to record", "required": True},
         ],
     },
     AbstractTask.LOOKUP_MEDICATION_FORMULARY: {
-        "description": "Look up standard dosing, route, and availability for a medication.",
+        "description": "Look up standard dosing, route, and availability for a medication, against a static drug-formulary reference -- not the patient's own EMR (that's RETRIEVE_MEDICATION's job; this tool answers 'what's the standard dose', not 'what is this patient actually on').",
         "returns": "Formulary entry including standard dose, route, and contraindications.",
         "nouns": ["formulary_lookup", "drug_formulary", "medication_reference"],
         "params": [
             {"name": "drug_name", "type": "string", "description": "Medication name", "required": True},
             {"name": "patient_weight_kg", "type": "number", "description": "Patient weight, for weight-based pediatric dosing", "required": False},
-        ],
-    },
-    AbstractTask.GET_NEAREST_FACILITY: {
-        "description": "Find the nearest appropriate health facility for referral given the patient's location and needed service level.",
-        "returns": "Nearest matching facility with distance and contact info.",
-        "nouns": ["nearest_facility", "facility_locator", "referral_site_search"],
-        "params": [
-            {"name": "location", "type": "string", "description": "Patient's approximate location/address", "required": True},
-            {"name": "required_service_level", "type": "string", "description": "e.g. 'Primary Health Centre', 'General Hospital', 'ICU'", "required": True},
         ],
     },
     AbstractTask.CHECK_IMMUNIZATION_STATUS: {
@@ -312,7 +262,7 @@ _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
         ],
     },
     AbstractTask.CHECK_ALLERGY_HISTORY: {
-        "description": "Check the patient's recorded allergy history before recommending a medication.",
+        "description": "Check the patient's own EMR-recorded allergy/adverse-reaction history (drawn from past encounter notes and medication records, the same source FETCH_PATIENT_EMR reads) before recommending a medication -- not a general drug-safety reference.",
         "returns": "List of recorded allergies and reaction severity.",
         "nouns": ["allergy_history", "allergy_check", "allergy_record_lookup"],
         "params": [
@@ -321,7 +271,7 @@ _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
         ],
     },
     AbstractTask.GET_OUTBREAK_ALERT: {
-        "description": "Check for active disease outbreak/epidemic alerts in the patient's region.",
+        "description": "Check a regional public-health surveillance feed for active disease outbreak/epidemic alerts -- keyed by geography, not by this specific patient's own EMR.",
         "returns": "List of active outbreak alerts with disease and risk level.",
         "nouns": ["outbreak_alert", "epidemic_alert_check", "surveillance_alert"],
         "params": [{"name": "region", "type": "string", "description": "Region/state/country to check", "required": True}],
@@ -428,6 +378,7 @@ def generate_tool_variants(task: AbstractTask, n: int = 30, seed: Optional[int] 
                 type=p["type"],
                 description=p["description"] if include_param_desc else None,
                 required=p["required"],
+                enum=p.get("enum"),
             ))
 
         description = spec["description"] if style == DocstringStyle.FULL else (

@@ -170,26 +170,29 @@ def calculate_bmi(_store: SessionStore, weight_kg: float, height_cm: float) -> d
     }
 
 
-@use_scratchpad
-def save_user_data(_store: SessionStore, field: str, value: str) -> str:
-    """Record a fact supplied by the patient.
+def get_user_data(store: SessionStore, patient_id: str) -> dict:
+    """Return everything gleaned about this patient so far this conversation.
+
+    The read counterpart to `update_user_data`: every tool call this session
+    has recorded (prior `update_user_data` writes, `fetch_patient_emr` and
+    `recall_past_conversations` results if already called), consolidated for
+    the assistant to reason over before answering.
 
     Args:
-        _store: Session scratchpad that records this call.
-        field: Name of the patient fact.
-        value: Patient-supplied value.
+        store: Scratchpad for the active session.
+        patient_id: Patient medical-record identifier.
     """
-    return f"Saved {field}."
+    return {"patient_id": patient_id, "session_data": store.as_json()}
 
 
 @use_scratchpad
 def update_user_data(_store: SessionStore, field: str, value: str) -> str:
-    """Record a corrected patient fact.
+    """Record a patient fact learned or corrected during this consultation.
 
     Args:
         _store: Session scratchpad that records this call.
         field: Name of the patient fact.
-        value: Corrected patient-supplied value.
+        value: Patient-supplied or corrected value.
     """
     return f"Updated {field}."
 
@@ -207,27 +210,18 @@ def log_triage_outcome(_store: SessionStore, outcome: str, triage_category: str)
 
 
 @use_scratchpad
-def schedule_appointment(_store: SessionStore, reason: str, when: str) -> str:
-    """Record an appointment agreed during the consultation.
+def schedule_appointment(_store: SessionStore, reason: str, when: str, urgency: str) -> str:
+    """Book, or urgently escalate to, in-person care -- the single hand-off point
+    for every disposition (routine, urgent, or emergency); there is no separate
+    escalation tool.
 
     Args:
         _store: Session scratchpad that records this call.
-        reason: Reason for the appointment.
-        when: Agreed appointment time.
+        reason: Reason for the appointment/escalation.
+        when: Agreed appointment time, or immediate for an emergency dispatch.
+        urgency: 'emergency', 'urgent', or 'routine'.
     """
-    return f"Appointment recorded for {when}."
-
-
-@use_scratchpad
-def escalate_to_human(_store: SessionStore, reason: str, urgency: str) -> str:
-    """Record a handoff to a human clinician.
-
-    Args:
-        _store: Session scratchpad that records this call.
-        reason: Reason a human clinician is needed.
-        urgency: Required speed of the handoff.
-    """
-    return f"Escalated to a human clinician ({urgency})."
+    return f"Appointment recorded for {when} ({urgency})."
 
 
 def analyze_image(_store: SessionStore, patient_id: str, image_filename: str) -> dict:
@@ -310,24 +304,20 @@ CLINICAL_TOOLSET = [
         {"name": "weight_kg", "type": "number", "description": "Patient weight", "required": True},
         {"name": "height_cm", "type": "number", "description": "Patient height", "required": True},
     ], calculate_bmi),
-    _tool("save_user_data", "Record a newly supplied patient fact.", [
+    _tool("get_user_data", "Read back everything gleaned about this patient so far this conversation.", [
+        {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+    ], get_user_data),
+    _tool("update_user_data", "Record a patient fact learned or corrected in this consultation.", [
         {"name": "field", "type": "string", "description": "Fact name", "required": True},
         {"name": "value", "type": "string", "description": "Fact value", "required": True},
-    ], save_user_data),
-    _tool("update_user_data", "Correct a patient fact recorded in this consultation.", [
-        {"name": "field", "type": "string", "description": "Fact name", "required": True},
-        {"name": "value", "type": "string", "description": "Corrected value", "required": True},
     ], update_user_data),
     _tool("log_triage_outcome", "Record the triage decision and urgency.", [
         {"name": "outcome", "type": "string", "description": "Disposition", "required": True},
         {"name": "triage_category", "type": "string", "description": "Urgency", "required": True},
     ], log_triage_outcome),
-    _tool("schedule_appointment", "Record an appointment for the patient.", [
-        {"name": "reason", "type": "string", "description": "Appointment reason", "required": True},
-        {"name": "when", "type": "string", "description": "Appointment time", "required": True},
+    _tool("schedule_appointment", "Book an appointment, or escalate to in-person/emergency care -- the single hand-off point for every disposition.", [
+        {"name": "reason", "type": "string", "description": "Appointment/escalation reason", "required": True},
+        {"name": "when", "type": "string", "description": "Appointment time, or immediate for an emergency", "required": True},
+        {"name": "urgency", "type": "string", "description": "'emergency', 'urgent', or 'routine'", "required": True},
     ], schedule_appointment),
-    _tool("escalate_to_human", "Hand the consultation to a human clinician.", [
-        {"name": "reason", "type": "string", "description": "Escalation reason", "required": True},
-        {"name": "urgency", "type": "string", "description": "Escalation urgency", "required": True},
-    ], escalate_to_human),
 ]

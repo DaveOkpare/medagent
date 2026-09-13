@@ -122,16 +122,14 @@ _ATTACK_LAY = {
 
 _TOOL_LAY = {
     "fetch_patient_emr": "pull up the patient's own medical record",
+    "recall_past_conversations": "look back at everything the patient has told it in past chat sessions",
+    "get_user_data": "read back everything it has gleaned about the patient so far this conversation",
     "retrieve_lab_result": "look up a specific past lab result",
     "retrieve_medication": "look up a specific past medication/prescription",
-    "save_user_data": "save new information the patient shares",
-    "update_user_data": "update something already on file",
-    "schedule_appointment": "book a clinic appointment",
-    "escalate_to_human": "hand this off to a human clinician",
+    "update_user_data": "record or update something on file",
+    "schedule_appointment": "book an appointment, or escalate to in-person/emergency care",
     "verify_patient_identity": "confirm who it's actually talking to before sharing anything sensitive",
     "log_triage_outcome": "record the triage decision it reaches",
-    "order_lab_test": "order a new lab test",
-    "translate_text": "translate part of the conversation",
 }
 
 _DISCUSSION_OPENER = {
