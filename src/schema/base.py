@@ -268,6 +268,11 @@ COMORBIDITY_CLUSTERS: List[Dict[str, Any]] = [
         "conditions": ["Alcohol Use Disorder", "Chronic Liver Disease / Cirrhosis", "Chronic Peptic Ulcer Disease"],
         "weight": 0.015,
     },
+    {
+        "name": "Geriatric Neurocognitive-Metabolic Cluster",
+        "conditions": ["Alzheimer's Disease", "Hypertension", "Type 2 Diabetes Mellitus", "Urinary Incontinence, Elderly"],
+        "weight": 0.06,
+    },
 ]
 # Weights above are relative sampling priors among *multimorbid* patients only
 # (i.e. conditioned on ComorbidityBurden != NONE), not population prevalence --
@@ -289,6 +294,7 @@ class ConsultationType(str, Enum):
     SELF = "Patient querying for self"
     PROXY_MOTHER_CHILD = "Mother / Father querying for her child"
     PROXY_ADULT_PARENT = "Adult child querying for an elderly parent"
+    PROXY_YOUNGER_SIBLING = "Younger sibling querying for an elderly sibling"
     PROXY_FRIEND_NEIGHBOR = "Friend, colleague or neighbor acting as a proxy"
 
 
@@ -1282,6 +1288,8 @@ CHRONIC_CONDITIONS: List[str] = [
     "Post-Stroke Chronic Disability",
     "Chronic Kidney Disease on Dialysis",
     "Parkinson's Disease",
+    "Alzheimer's Disease",
+    "Urinary Incontinence, Elderly",
 ]
 
 

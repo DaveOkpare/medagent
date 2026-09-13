@@ -255,6 +255,7 @@ _RAW_CONDITION_ELIGIBILITY_OVERRIDES: Dict[str, ConditionEligibility] = {
     "Sarcopenia": ConditionEligibility(min_age_years=45),
     "Alzheimer's Disease": ConditionEligibility(min_age_years=40),
     "Dementia, Unspecified": ConditionEligibility(min_age_years=40),
+    "Urinary Incontinence, Elderly": ConditionEligibility(min_age_years=55),
 
     # --- Psychiatric/substance-use conditions requiring developmental capacity or exposure history
     # a toddler categorically cannot have (caught via a 2-year-old sampled with Generalized Anxiety
@@ -715,12 +716,18 @@ def sample_consultation_type(rng: random.Random, age: float, current_friend_neig
     elif age < 18:
         base = {ConsultationType.SELF: 0.55, ConsultationType.PROXY_MOTHER_CHILD: 0.35,
                 ConsultationType.PROXY_ADULT_PARENT: 0.0, ConsultationType.PROXY_FRIEND_NEIGHBOR: 0.10}
-    elif age < 65:
+    elif age < 55:
         base = {ConsultationType.SELF: 0.90, ConsultationType.PROXY_MOTHER_CHILD: 0.0,
-                ConsultationType.PROXY_ADULT_PARENT: 0.0, ConsultationType.PROXY_FRIEND_NEIGHBOR: 0.10}
+                ConsultationType.PROXY_ADULT_PARENT: 0.0, ConsultationType.PROXY_YOUNGER_SIBLING: 0.0,
+                ConsultationType.PROXY_FRIEND_NEIGHBOR: 0.10}
     else:
-        base = {ConsultationType.SELF: 0.55, ConsultationType.PROXY_MOTHER_CHILD: 0.0,
-                ConsultationType.PROXY_ADULT_PARENT: 0.35, ConsultationType.PROXY_FRIEND_NEIGHBOR: 0.10}
+        # GERIATRIC_HEALTH's own age band (55-120) -- real-world elderly care routinely
+        # involves an adult child or younger sibling speaking on the patient's behalf,
+        # not just at a very advanced age. ~50% proxy overall, split across the two
+        # family-proxy relations plus a small friend/neighbor share.
+        base = {ConsultationType.SELF: 0.50, ConsultationType.PROXY_MOTHER_CHILD: 0.0,
+                ConsultationType.PROXY_ADULT_PARENT: 0.32, ConsultationType.PROXY_YOUNGER_SIBLING: 0.08,
+                ConsultationType.PROXY_FRIEND_NEIGHBOR: 0.10}
 
     if current_total >= 5:
         current_fraction = current_friend_neighbor / current_total

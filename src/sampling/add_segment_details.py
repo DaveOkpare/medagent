@@ -187,6 +187,7 @@ def _category_lay(category: str) -> str:
 _PROXY_RELATION_SHORT = {
     "Mother / Father querying for her child": "{first}'s parent",
     "Adult child querying for an elderly parent": "{first}'s adult child",
+    "Younger sibling querying for an elderly sibling": "{first}'s younger sibling",
     "Friend, colleague or neighbor acting as a proxy": "{first}'s friend/neighbor (acting as proxy)",
 }
 

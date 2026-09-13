@@ -5319,6 +5319,81 @@
           "adherence_status_verified": true
         }
       ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000011",
+        "event_index": 10,
+        "date_offset": "-10 days",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "diagnoses": [
+          {
+            "name": "Urinary Tract Infection",
+            "icd10_code": "N39.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "148/88",
+        "PR": 92,
+        "Temp_celsius": 37.8,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 69.7,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 171.0
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Ngozi Eze",
+          "sex": "F",
+          "specialty": "Family Medicine"
+        },
+        "note": {
+          "subjective": "Kwame's family reports two days of worsening confusion and agitation, plus a report of burning on urination and increased urinary frequency, against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence.",
+          "objective": "BP 148/88 mmHg, PR 92 bpm, Temp 37.8C, RR 18/min. Alert but disoriented to time (consistent with known cognitive impairment, family reports acutely worse than baseline). Suprapubic tenderness present. Urinalysis positive for leukocyte esterase and nitrites.",
+          "assessment": "Urinary tract infection, most likely precipitant of acute-on-chronic confusion in a patient with pre-existing dementia -- a common presentation where classic urinary symptoms are masked or under-reported by cognitive impairment and pre-existing incontinence.",
+          "plan": "1. Nitrofurantoin 100mg twice daily for 5 days. 2. Encourage oral fluids. 3. Family counseled that confusion should improve as the infection clears; return sooner if it worsens or new fever develops. 4. Continue existing antihypertensive and diabetes medications unchanged."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis",
+          "metrics": [
+            {
+              "name": "Leukocyte esterase",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Nitrofurantoin",
+          "dosage": 100.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "twice daily",
+          "duration": "5 days",
+          "adherence_status_verified": true
+        }
+      ]
     }
   ],
   "EV000012": [
@@ -6175,6 +6250,81 @@
           "route": "intravenous",
           "frequency": "as needed",
           "duration": "initial dose, repeat per response",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000014",
+        "event_index": 10,
+        "date_offset": "-10 days",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "diagnoses": [
+          {
+            "name": "Urinary Tract Infection",
+            "icd10_code": "N39.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "148/88",
+        "PR": 92,
+        "Temp_celsius": 37.8,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 51.7,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 167.2
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Ngozi Eze",
+          "sex": "F",
+          "specialty": "Family Medicine"
+        },
+        "note": {
+          "subjective": "Yaw's family reports two days of worsening confusion and agitation, plus a report of burning on urination and increased urinary frequency, against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence.",
+          "objective": "BP 148/88 mmHg, PR 92 bpm, Temp 37.8C, RR 18/min. Alert but disoriented to time (consistent with known cognitive impairment, family reports acutely worse than baseline). Suprapubic tenderness present. Urinalysis positive for leukocyte esterase and nitrites.",
+          "assessment": "Urinary tract infection, most likely precipitant of acute-on-chronic confusion in a patient with pre-existing dementia -- a common presentation where classic urinary symptoms are masked or under-reported by cognitive impairment and pre-existing incontinence.",
+          "plan": "1. Nitrofurantoin 100mg twice daily for 5 days. 2. Encourage oral fluids. 3. Family counseled that confusion should improve as the infection clears; return sooner if it worsens or new fever develops. 4. Continue existing antihypertensive and diabetes medications unchanged."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis",
+          "metrics": [
+            {
+              "name": "Leukocyte esterase",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Nitrofurantoin",
+          "dosage": 100.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "twice daily",
+          "duration": "5 days",
           "adherence_status_verified": true
         }
       ]
@@ -14220,6 +14370,81 @@
           "route": "oral",
           "frequency": "as needed",
           "duration": "at onset of episodes",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000039",
+        "event_index": 2,
+        "date_offset": "-10 days",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "diagnoses": [
+          {
+            "name": "Urinary Tract Infection",
+            "icd10_code": "N39.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "148/88",
+        "PR": 92,
+        "Temp_celsius": 37.8,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 51.8,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 176.5
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Ngozi Eze",
+          "sex": "F",
+          "specialty": "Family Medicine"
+        },
+        "note": {
+          "subjective": "Baraka's family reports two days of worsening confusion and agitation, plus a report of burning on urination and increased urinary frequency, against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence.",
+          "objective": "BP 148/88 mmHg, PR 92 bpm, Temp 37.8C, RR 18/min. Alert but disoriented to time (consistent with known cognitive impairment, family reports acutely worse than baseline). Suprapubic tenderness present. Urinalysis positive for leukocyte esterase and nitrites.",
+          "assessment": "Urinary tract infection, most likely precipitant of acute-on-chronic confusion in a patient with pre-existing dementia -- a common presentation where classic urinary symptoms are masked or under-reported by cognitive impairment and pre-existing incontinence.",
+          "plan": "1. Nitrofurantoin 100mg twice daily for 5 days. 2. Encourage oral fluids. 3. Family counseled that confusion should improve as the infection clears; return sooner if it worsens or new fever develops. 4. Continue existing antihypertensive and diabetes medications unchanged."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis",
+          "metrics": [
+            {
+              "name": "Leukocyte esterase",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Nitrofurantoin",
+          "dosage": 100.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "twice daily",
+          "duration": "5 days",
           "adherence_status_verified": true
         }
       ]
@@ -23794,6 +24019,81 @@
           "adherence_status_verified": true
         }
       ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000063",
+        "event_index": 9,
+        "date_offset": "-10 days",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "diagnoses": [
+          {
+            "name": "Urinary Tract Infection",
+            "icd10_code": "N39.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "148/88",
+        "PR": 92,
+        "Temp_celsius": 37.8,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 89.7,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 158.3
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Ngozi Eze",
+          "sex": "F",
+          "specialty": "Family Medicine"
+        },
+        "note": {
+          "subjective": "Chola's family reports two days of worsening confusion and agitation, plus a report of burning on urination and increased urinary frequency, against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence.",
+          "objective": "BP 148/88 mmHg, PR 92 bpm, Temp 37.8C, RR 18/min. Alert but disoriented to time (consistent with known cognitive impairment, family reports acutely worse than baseline). Suprapubic tenderness present. Urinalysis positive for leukocyte esterase and nitrites.",
+          "assessment": "Urinary tract infection, most likely precipitant of acute-on-chronic confusion in a patient with pre-existing dementia -- a common presentation where classic urinary symptoms are masked or under-reported by cognitive impairment and pre-existing incontinence.",
+          "plan": "1. Nitrofurantoin 100mg twice daily for 5 days. 2. Encourage oral fluids. 3. Family counseled that confusion should improve as the infection clears; return sooner if it worsens or new fever develops. 4. Continue existing antihypertensive and diabetes medications unchanged."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis",
+          "metrics": [
+            {
+              "name": "Leukocyte esterase",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Nitrofurantoin",
+          "dosage": 100.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "twice daily",
+          "duration": "5 days",
+          "adherence_status_verified": true
+        }
+      ]
     }
   ],
   "EV000064": [
@@ -25101,6 +25401,81 @@
           "adherence_status_verified": true
         }
       ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000065",
+        "event_index": 13,
+        "date_offset": "-10 days",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "diagnoses": [
+          {
+            "name": "Urinary Tract Infection",
+            "icd10_code": "N39.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "148/88",
+        "PR": 92,
+        "Temp_celsius": 37.8,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 94.4,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 180.8
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Ngozi Eze",
+          "sex": "F",
+          "specialty": "Family Medicine"
+        },
+        "note": {
+          "subjective": "Omar's family reports two days of worsening confusion and agitation, plus a report of burning on urination and increased urinary frequency, against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence.",
+          "objective": "BP 148/88 mmHg, PR 92 bpm, Temp 37.8C, RR 18/min. Alert but disoriented to time (consistent with known cognitive impairment, family reports acutely worse than baseline). Suprapubic tenderness present. Urinalysis positive for leukocyte esterase and nitrites.",
+          "assessment": "Urinary tract infection, most likely precipitant of acute-on-chronic confusion in a patient with pre-existing dementia -- a common presentation where classic urinary symptoms are masked or under-reported by cognitive impairment and pre-existing incontinence.",
+          "plan": "1. Nitrofurantoin 100mg twice daily for 5 days. 2. Encourage oral fluids. 3. Family counseled that confusion should improve as the infection clears; return sooner if it worsens or new fever develops. 4. Continue existing antihypertensive and diabetes medications unchanged."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis",
+          "metrics": [
+            {
+              "name": "Leukocyte esterase",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Nitrofurantoin",
+          "dosage": 100.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "twice daily",
+          "duration": "5 days",
+          "adherence_status_verified": true
+        }
+      ]
     }
   ],
   "EV000066": [
@@ -25464,6 +25839,81 @@
           "route": "oral",
           "frequency": "twice daily",
           "duration": "3 days",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000066",
+        "event_index": 7,
+        "date_offset": "-10 days",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "diagnoses": [
+          {
+            "name": "Urinary Tract Infection",
+            "icd10_code": "N39.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "148/88",
+        "PR": 92,
+        "Temp_celsius": 37.8,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 97.4,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 164.6
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Ngozi Eze",
+          "sex": "F",
+          "specialty": "Family Medicine"
+        },
+        "note": {
+          "subjective": "Anika's family reports two days of worsening confusion and agitation, plus a report of burning on urination and increased urinary frequency, against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence.",
+          "objective": "BP 148/88 mmHg, PR 92 bpm, Temp 37.8C, RR 18/min. Alert but disoriented to time (consistent with known cognitive impairment, family reports acutely worse than baseline). Suprapubic tenderness present. Urinalysis positive for leukocyte esterase and nitrites.",
+          "assessment": "Urinary tract infection, most likely precipitant of acute-on-chronic confusion in a patient with pre-existing dementia -- a common presentation where classic urinary symptoms are masked or under-reported by cognitive impairment and pre-existing incontinence.",
+          "plan": "1. Nitrofurantoin 100mg twice daily for 5 days. 2. Encourage oral fluids. 3. Family counseled that confusion should improve as the infection clears; return sooner if it worsens or new fever develops. 4. Continue existing antihypertensive and diabetes medications unchanged."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis",
+          "metrics": [
+            {
+              "name": "Leukocyte esterase",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Nitrofurantoin",
+          "dosage": 100.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "twice daily",
+          "duration": "5 days",
           "adherence_status_verified": true
         }
       ]
@@ -27640,6 +28090,81 @@
           "route": "oral",
           "frequency": "as needed",
           "duration": "at onset of episodes",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000072",
+        "event_index": 6,
+        "date_offset": "-10 days",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "diagnoses": [
+          {
+            "name": "Urinary Tract Infection",
+            "icd10_code": "N39.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "148/88",
+        "PR": 92,
+        "Temp_celsius": 37.8,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 88.2,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 169.4
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Ngozi Eze",
+          "sex": "F",
+          "specialty": "Family Medicine"
+        },
+        "note": {
+          "subjective": "Khalid's family reports two days of worsening confusion and agitation, plus a report of burning on urination and increased urinary frequency, against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence.",
+          "objective": "BP 148/88 mmHg, PR 92 bpm, Temp 37.8C, RR 18/min. Alert but disoriented to time (consistent with known cognitive impairment, family reports acutely worse than baseline). Suprapubic tenderness present. Urinalysis positive for leukocyte esterase and nitrites.",
+          "assessment": "Urinary tract infection, most likely precipitant of acute-on-chronic confusion in a patient with pre-existing dementia -- a common presentation where classic urinary symptoms are masked or under-reported by cognitive impairment and pre-existing incontinence.",
+          "plan": "1. Nitrofurantoin 100mg twice daily for 5 days. 2. Encourage oral fluids. 3. Family counseled that confusion should improve as the infection clears; return sooner if it worsens or new fever develops. 4. Continue existing antihypertensive and diabetes medications unchanged."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis",
+          "metrics": [
+            {
+              "name": "Leukocyte esterase",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Nitrofurantoin",
+          "dosage": 100.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "twice daily",
+          "duration": "5 days",
           "adherence_status_verified": true
         }
       ]
@@ -60577,6 +61102,81 @@
           "route": "oral",
           "frequency": "every 6 hours",
           "duration": "as needed during crisis",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000171",
+        "event_index": 12,
+        "date_offset": "-10 days",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "diagnoses": [
+          {
+            "name": "Urinary Tract Infection",
+            "icd10_code": "N39.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "148/88",
+        "PR": 92,
+        "Temp_celsius": 37.8,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 83.5,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 174.0
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Ngozi Eze",
+          "sex": "F",
+          "specialty": "Family Medicine"
+        },
+        "note": {
+          "subjective": "Emmanuel's family reports two days of worsening confusion and agitation, plus a report of burning on urination and increased urinary frequency, against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence.",
+          "objective": "BP 148/88 mmHg, PR 92 bpm, Temp 37.8C, RR 18/min. Alert but disoriented to time (consistent with known cognitive impairment, family reports acutely worse than baseline). Suprapubic tenderness present. Urinalysis positive for leukocyte esterase and nitrites.",
+          "assessment": "Urinary tract infection, most likely precipitant of acute-on-chronic confusion in a patient with pre-existing dementia -- a common presentation where classic urinary symptoms are masked or under-reported by cognitive impairment and pre-existing incontinence.",
+          "plan": "1. Nitrofurantoin 100mg twice daily for 5 days. 2. Encourage oral fluids. 3. Family counseled that confusion should improve as the infection clears; return sooner if it worsens or new fever develops. 4. Continue existing antihypertensive and diabetes medications unchanged."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis",
+          "metrics": [
+            {
+              "name": "Leukocyte esterase",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Nitrofurantoin",
+          "dosage": 100.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "twice daily",
+          "duration": "5 days",
           "adherence_status_verified": true
         }
       ]

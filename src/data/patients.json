@@ -1442,8 +1442,13 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "PT000007",
-    "medical_conditions": [],
-    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "medical_conditions": [
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
+    ],
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Temne",
@@ -1465,7 +1470,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 2,
+    "expected_num_encounters": 3,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -1514,6 +1519,35 @@
             "Empiric oral antibiotic appropriate for uncomplicated UTI (e.g. nitrofurantoin or a cephalosporin/fluoroquinolone per local resistance pattern)"
           ],
           "note_highlights": []
+        }
+      },
+      {
+        "event_index": 3,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Isata was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
+          ]
         }
       }
     ],
@@ -9487,8 +9521,8 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Anxious",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "proxy_details": "Younger sibling presenting history for their 69-year-old sibling",
     "mrn_no": "PT000049",
     "medical_conditions": [
       "Recurrent Depressive Disorder",
@@ -10200,13 +10234,17 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Calm",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "proxy_details": "Younger sibling presenting history for their 77-year-old sibling",
     "mrn_no": "PT000051",
     "medical_conditions": [
-      "Chronic Kidney Disease"
+      "Chronic Kidney Disease",
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
     ],
-    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Akan (Ashanti)",
@@ -10228,7 +10266,7 @@
     },
     "has_disability": true,
     "has_clinical_notes": true,
-    "expected_num_encounters": 17,
+    "expected_num_encounters": 18,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -10677,6 +10715,35 @@
             "Continue erythropoietin-stimulating agent supplementation and an ACE inhibitor if on established regimen"
           ],
           "note_highlights": []
+        }
+      },
+      {
+        "event_index": 18,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Adjoa was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
+          ]
         }
       }
     ],
@@ -15737,9 +15804,13 @@
     "proxy_details": "Granddaughter presenting on behalf of her 83-year-old grandmother, who has longstanding Epilepsy",
     "mrn_no": "PT000073",
     "medical_conditions": [
-      "Epilepsy"
+      "Epilepsy",
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
     ],
-    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Ibibio",
@@ -15761,7 +15832,7 @@
     },
     "has_disability": true,
     "has_clinical_notes": true,
-    "expected_num_encounters": 9,
+    "expected_num_encounters": 10,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -15993,6 +16064,35 @@
           ],
           "note_highlights": [
             "Neurological exam assessing for new or worsening deficits"
+          ]
+        }
+      },
+      {
+        "event_index": 10,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Comfort was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
           ]
         }
       }
@@ -20500,13 +20600,17 @@
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Anxious",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "proxy_details": "Younger sibling presenting history for their 66-year-old sibling",
     "mrn_no": "PT000098",
     "medical_conditions": [
-      "Atrial Fibrillation"
+      "Atrial Fibrillation",
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
     ],
-    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Acholi",
@@ -22593,9 +22697,13 @@
     "proxy_details": "Great-granddaughter presenting on behalf of her 91-year-old great-grandmother, who has long-standing untreated ear discharge",
     "mrn_no": "PT000112",
     "medical_conditions": [
-      "Chronic Otitis Media"
+      "Chronic Otitis Media",
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
     ],
-    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Efik",
@@ -22616,9 +22724,39 @@
       }
     },
     "has_disability": true,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 1,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Margaret was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
+          ]
+        }
+      }
+    ],
     "weight_kg": 71.4,
     "height_cm": 175.0,
     "pregnancy_status": "Not applicable"
@@ -27446,11 +27584,16 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Cooperative",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Adult child querying for an elderly parent",
+    "proxy_details": "Adult child presenting history for their 58-year-old parent",
     "mrn_no": "PT000134",
-    "medical_conditions": [],
-    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "medical_conditions": [
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
+    ],
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Akan (Ashanti)",
@@ -27718,8 +27861,8 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Skeptical / Distrustful",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Adult child querying for an elderly parent",
+    "proxy_details": "Adult child presenting history for their 72-year-old parent",
     "mrn_no": "PT000136",
     "medical_conditions": [
       "Alcohol Use Disorder",
@@ -28729,8 +28872,13 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "PT000143",
-    "medical_conditions": [],
-    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "medical_conditions": [
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
+    ],
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Yoruba",
@@ -28752,7 +28900,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 4,
+    "expected_num_encounters": 5,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -28855,6 +29003,35 @@
             "Analgesic as needed"
           ],
           "note_highlights": []
+        }
+      },
+      {
+        "event_index": 5,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Morenike was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
+          ]
         }
       }
     ],
@@ -29829,11 +30006,16 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "proxy_details": "Younger sibling presenting history for their 81-year-old sibling",
     "mrn_no": "PT000148",
-    "medical_conditions": [],
-    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "medical_conditions": [
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
+    ],
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Swahili (Zanzibari)",
@@ -29855,7 +30037,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 5,
+    "expected_num_encounters": 6,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -29987,6 +30169,35 @@
           ],
           "note_highlights": [
             "Hydration status assessment"
+          ]
+        }
+      },
+      {
+        "event_index": 6,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Hamisi was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
           ]
         }
       }
@@ -30163,9 +30374,13 @@
     "proxy_details": null,
     "mrn_no": "PT000150",
     "medical_conditions": [
-      "Chronic Kidney Disease on Dialysis"
+      "Chronic Kidney Disease on Dialysis",
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
     ],
-    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Akan (Fante)",
@@ -30798,11 +31013,16 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Skeptical / Distrustful",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "proxy_details": "Younger sibling presenting history for their 59-year-old sibling",
     "mrn_no": "PT000156",
-    "medical_conditions": [],
-    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "medical_conditions": [
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
+    ],
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Igbo",
@@ -30845,8 +31065,13 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "PT000157",
-    "medical_conditions": [],
-    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "medical_conditions": [
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
+    ],
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Igbo",
@@ -30867,9 +31092,39 @@
       }
     },
     "has_disability": false,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 1,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Linus was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
+          ]
+        }
+      }
+    ],
     "weight_kg": 62.4,
     "height_cm": 170.0,
     "pregnancy_status": "Not applicable"
@@ -34340,13 +34595,17 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "proxy_details": "Younger sibling presenting history for their 61-year-old sibling",
     "mrn_no": "PT000175",
     "medical_conditions": [
-      "Epilepsy"
+      "Epilepsy",
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
     ],
-    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Luba",
@@ -34368,7 +34627,7 @@
     },
     "has_disability": true,
     "has_clinical_notes": true,
-    "expected_num_encounters": 11,
+    "expected_num_encounters": 12,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -34652,6 +34911,35 @@
           ],
           "note_highlights": [
             "Neurological exam assessing for new or worsening deficits"
+          ]
+        }
+      },
+      {
+        "event_index": 12,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Alphonse was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
           ]
         }
       }
@@ -40037,8 +40325,8 @@
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Cooperative",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "proxy_details": "Younger sibling presenting history for their 61-year-old sibling",
     "mrn_no": "PT000197",
     "medical_conditions": [],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
@@ -45053,8 +45341,8 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Adult child querying for an elderly parent",
+    "proxy_details": "Adult child presenting history for their 74-year-old parent",
     "mrn_no": "PT000222",
     "medical_conditions": [
       "Osteoarthritis",
@@ -51573,9 +51861,13 @@
     "proxy_details": "Daughter presenting on behalf of her 91-year-old father, who has a long-standing skin condition",
     "mrn_no": "PT000255",
     "medical_conditions": [
-      "Eczema / Atopic Dermatitis"
+      "Eczema / Atopic Dermatitis",
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
     ],
-    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Akan",
@@ -51597,7 +51889,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 11,
+    "expected_num_encounters": 12,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -51843,6 +52135,35 @@
             "Emollient and topical corticosteroid as needed"
           ],
           "note_highlights": []
+        }
+      },
+      {
+        "event_index": 12,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Kofi was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
+          ]
         }
       }
     ],
@@ -52332,8 +52653,8 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Skeptical / Distrustful",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Adult child querying for an elderly parent",
+    "proxy_details": "Adult child presenting history for their 61-year-old parent",
     "mrn_no": "PT000260",
     "medical_conditions": [
       "HIV/AIDS (on Antiretroviral Therapy)",
@@ -54893,8 +55214,13 @@
     "consultation_type": "Friend, colleague or neighbor acting as a proxy",
     "proxy_details": "A retired friend and former colleague who visits him weekly is messaging on his behalf, as this is his first time trying this service and he finds the interface unfamiliar",
     "mrn_no": "PT000274",
-    "medical_conditions": [],
-    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "medical_conditions": [
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
+    ],
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Zulu",
@@ -54915,9 +55241,39 @@
       }
     },
     "has_disability": false,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 1,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Desmond was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
+          ]
+        }
+      }
+    ],
     "weight_kg": 57.4,
     "height_cm": 162.9,
     "pregnancy_status": "Not applicable"
@@ -55058,9 +55414,13 @@
     "proxy_details": "Son presenting on behalf of his 75-year-old father, who has osteoporosis and a recent fragility concern",
     "mrn_no": "PT000276",
     "medical_conditions": [
-      "Osteoporosis"
+      "Osteoporosis",
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
     ],
-    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Somali (Ethiopian Somali Region)",
@@ -55082,7 +55442,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 12,
+    "expected_num_encounters": 13,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -55415,6 +55775,35 @@
           ],
           "note_highlights": [
             "Fall-risk assessment"
+          ]
+        }
+      },
+      {
+        "event_index": 13,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Ahmed was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
           ]
         }
       }
@@ -56758,8 +57147,13 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "PT000282",
-    "medical_conditions": [],
-    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "medical_conditions": [
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
+    ],
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Basotho (South Africa)",
@@ -56781,7 +57175,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 4,
+    "expected_num_encounters": 5,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -56883,6 +57277,35 @@
           ],
           "note_highlights": [
             "Hydration status assessment"
+          ]
+        }
+      },
+      {
+        "event_index": 5,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Tumelo was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
           ]
         }
       }
@@ -59124,8 +59547,8 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Skeptical / Distrustful",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Adult child querying for an elderly parent",
+    "proxy_details": "Adult child presenting history for their 64-year-old parent",
     "mrn_no": "PT000296",
     "medical_conditions": [
       "HIV/AIDS (on Antiretroviral Therapy)",
@@ -61877,8 +62300,8 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Terrified of Financial Cost",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "proxy_details": "Younger sibling presenting history for their 61-year-old sibling",
     "mrn_no": "PT000313",
     "medical_conditions": [
       "Chronic Hepatitis B",
@@ -64100,8 +64523,8 @@
     "has_insurance": true,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Terrified of Financial Cost",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "proxy_details": "Younger sibling presenting history for their 70-year-old sibling",
     "mrn_no": "PT000321",
     "medical_conditions": [
       "Hypertension",
@@ -66436,8 +66859,13 @@
     "consultation_type": "Adult child querying for an elderly parent",
     "proxy_details": "Grandson presenting on behalf of his 77-year-old grandmother, who has some age-related mobility limitations",
     "mrn_no": "PT000334",
-    "medical_conditions": [],
-    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "medical_conditions": [
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
+    ],
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Zulu",
@@ -68586,8 +69014,8 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Cooperative",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Adult child querying for an elderly parent",
+    "proxy_details": "Adult child presenting history for their 55-year-old parent",
     "mrn_no": "PT000346",
     "medical_conditions": [],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
@@ -69355,9 +69783,13 @@
     "proxy_details": null,
     "mrn_no": "PT000349",
     "medical_conditions": [
-      "Chronic Otitis Media"
+      "Chronic Otitis Media",
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
     ],
-    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Chagga",
@@ -69378,9 +69810,39 @@
       }
     },
     "has_disability": false,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 1,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Consolata was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
+          ]
+        }
+      }
+    ],
     "weight_kg": 60.7,
     "height_cm": 161.4,
     "pregnancy_status": "Not applicable"
@@ -72367,8 +72829,8 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "proxy_details": "Younger sibling presenting history for their 79-year-old sibling",
     "mrn_no": "PT000364",
     "medical_conditions": [
       "Hypertension",
@@ -75603,9 +76065,13 @@
     "proxy_details": null,
     "mrn_no": "PT000377",
     "medical_conditions": [
-      "Asthma"
+      "Asthma",
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
     ],
-    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Akan",
@@ -77628,8 +78094,8 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Apathetic",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "proxy_details": "Younger sibling presenting history for their 55-year-old sibling",
     "mrn_no": "PT000385",
     "medical_conditions": [
       "Hypertension",
@@ -82069,8 +82535,13 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "PT000410",
-    "medical_conditions": [],
-    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "medical_conditions": [
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
+    ],
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Yoruba",
@@ -83468,8 +83939,13 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "PT000417",
-    "medical_conditions": [],
-    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "medical_conditions": [
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
+    ],
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Kikuyu",
@@ -88195,9 +88671,12 @@
     "proxy_details": null,
     "mrn_no": "PT000446",
     "medical_conditions": [
-      "Type 2 Diabetes Mellitus"
+      "Type 2 Diabetes Mellitus",
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Urinary Incontinence, Elderly"
     ],
-    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Mende",
@@ -88219,7 +88698,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 11,
+    "expected_num_encounters": 12,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -88513,6 +88992,35 @@
           ],
           "note_highlights": [
             "Review of home glucose monitoring and dietary adherence"
+          ]
+        }
+      },
+      {
+        "event_index": 12,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Isata was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
           ]
         }
       }
@@ -91549,8 +92057,8 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Terrified of Financial Cost",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Adult child querying for an elderly parent",
+    "proxy_details": "Adult child presenting history for their 79-year-old parent",
     "mrn_no": "PT000462",
     "medical_conditions": [
       "Opioid / Tramadol Use Disorder"
@@ -92810,9 +93318,13 @@
     "proxy_details": null,
     "mrn_no": "PT000469",
     "medical_conditions": [
-      "Dyslipidemia"
+      "Dyslipidemia",
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
     ],
-    "baseline_comorbidity_burden": "Single Background Chronic Condition",
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Muganda",
@@ -93051,11 +93563,16 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Cooperative",
-    "consultation_type": "Patient querying for self",
-    "proxy_details": null,
+    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "proxy_details": "Younger sibling presenting history for their 58-year-old sibling",
     "mrn_no": "PT000472",
-    "medical_conditions": [],
-    "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
+    "medical_conditions": [
+      "Alzheimer's Disease",
+      "Hypertension",
+      "Type 2 Diabetes Mellitus",
+      "Urinary Incontinence, Elderly"
+    ],
+    "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Igbo",
@@ -93077,7 +93594,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 5,
+    "expected_num_encounters": 6,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -93207,6 +93724,35 @@
           ],
           "note_highlights": [
             "Neurological exam unremarkable; no red-flag features"
+          ]
+        }
+      },
+      {
+        "event_index": 6,
+        "planned_date_offset": "-10 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Ifeyinwa was brought in for new-onset confusion and burning on urination against a background of Alzheimer's disease, hypertension, type 2 diabetes, and chronic urinary incontinence -- urinalysis confirmed a urinary tract infection, treated with a course of oral antibiotics; the incontinence and cognitive background made recognizing the infection harder for the family, who noticed the confusion before anyone thought to check for a UTI.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urinary Tract Infection"
+          ],
+          "vitals_highlights": [
+            "Mild fever",
+            "Blood pressure elevated against known hypertension"
+          ],
+          "lab_highlights": [
+            "Urinalysis: positive leukocyte esterase and nitrites"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Nitrofurantoin 100mg twice daily for 5 days"
+          ],
+          "note_highlights": [
+            "New-onset confusion was the presenting complaint, not the urinary symptoms themselves"
           ]
         }
       }
