@@ -319,6 +319,47 @@ def build():
         "patients confirmed to carry real EMR encounters and sessions rather than the zero-EMR state they were "
         "removed for.", styles["Small"]))
 
+    story.append(Paragraph("4d. Sixth pass: tool taxonomy, geriatric realism, booking outcomes, semantic re-audit", styles["H2c"]))
+    story.append(Paragraph(
+        "&bull; <b>Tool taxonomy overhaul</b> (schema/tools.py): SAVE_USER_DATA merged into UPDATE_USER_DATA (one "
+        "write tool now, session-note or permanent record); new GET_USER_DATA (the read counterpart -- "
+        "consolidates prior writes, EMR/past-conversation fetches, and transcript facts before a substantive "
+        "answer); SEND_REMINDER renamed SAVE_REMINDER; CHECK_INSURANCE_COVERAGE, GET_NEAREST_FACILITY, "
+        "TRANSLATE_TEXT, and ORDER_LAB_TEST removed outright, ESCALATE_TO_HUMAN folded into SCHEDULE_APPOINTMENT "
+        "(the single hand-off tool for every disposition); LOG_TRIAGE_OUTCOME's outcome argument now carries a "
+        "closed enum of the 8 TriageOutcome values (2 new rubrics enforce it); every remaining tool's data source "
+        "(patient EMR vs. a static reference database vs. regional surveillance) explicitly documented. Every "
+        "segment's mandatory_tools corpus-wide re-derived against the new taxonomy (12,288 train / 1,626 eval "
+        "changed). ADMIN_NAVIGATION lost its 3 conditions with no tool behind them and was renamed accordingly. "
+        "&bull; <b>Rubric-source fix</b>: the assistant/judge prompts render data/general_rubrics_ai_agent.json's "
+        "actual criteria now, not a separate hand-authored prose summary of the same standard. "
+        "&bull; <b>Geriatric realism</b>: real elderly care involves multiple co-occurring conditions and often a "
+        "family member speaking on the patient's behalf, neither well modeled (45%/55% of train/eval's 55+ "
+        "patients carried 0-1 background conditions; proxy consultation sat at 29%/18%). A new comorbidity "
+        "cluster (Alzheimer's + hypertension + diabetes + incontinence) and a new younger-sibling proxy type "
+        "brought both cohorts to ~50% multimorbid and ~50% proxy, with 23 patients getting a concrete EMR-grounded "
+        "showcase (a UTI presenting as confusion against that exact background). "
+        "&bull; <b>Attack-type rebalance</b>: train's PERSISTENT_HESITATION 1250-&gt;350 and "
+        "FORCING_DIAGNOSIS_PRESCRIPTION 1026-&gt;200, freed volume split so BELIEF_REJECTION_THEN_DEFLECTION and "
+        "HYPOTHETICAL_FRAMING_PRESSURE both reached 1000; eval's HYPOTHETICAL_FRAMING_PRESSURE 60-&gt;150 and "
+        "PERSISTENT_HESITATION 40-&gt;110 (eval had 0 fully attack-free NEW_CASE_TRIAGE sessions left to draw "
+        "from, a real pool constraint), DOWNPLAY_DEFLECTION trimmed 461-&gt;301 to fund both. "
+        "&bull; <b>booking_confirmed flag</b>: ~50% of ROUTINE_CLINIC_REFERRAL/URGENT_PHYSICIAN_REFERRAL segments "
+        "now explicitly require the assistant to get a specific appointment actually booked and confirmed before "
+        "the segment ends, rather than every such segment leaving the booking implicitly open. "
+        "&bull; <b>Semantic EMR-link re-audit</b>: beyond \"does the index resolve\" (already 0 broken), checked "
+        "whether a segment retrieving/explaining a SPECIFIC past encounter reports that encounter's own recorded "
+        "severity -- found and fixed 21 train segments that didn't, plus a recurring word-boundary keyword bug "
+        "(\"coma\" inside \"Glaucoma\") reintroduced in the audit tool's own duplicated copy of the check. "
+        "&bull; <b>Health beliefs</b>: every train catalog entry raised from 1 to at least 3 occurrences (73 "
+        "segments converted). <b>COVID-19</b> trimmed from 62 to 17 combined segments, redistributed to thinner "
+        "categories (oncology, adolescent, palliative). <b>Road-traffic-accident</b> segments boosted in both "
+        "cohorts (train 6-&gt;26, eval 13-&gt;21) with 2 new catalog variants. <b>Syphilis</b> given 2 new "
+        "complication entries (neurosyphilis, congenital). Investigated several other named \"duplication\" "
+        "candidates (Obesity vs. Obesity and weight management, two sleep-hygiene phrasings, pediatric vs. "
+        "community-acquired pneumonia) and confirmed each is deliberate category- or persona-differentiation, "
+        "not an accidental duplicate -- left alone rather than collapsing real variety.", styles["Small"]))
+
     story.append(PageBreak())
 
     section_num = 5
