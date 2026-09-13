@@ -52,6 +52,8 @@ from schema.patients import PatientBiodata
 from sampling.add_segment_details import build_segment_details
 from sampling.conversation import (
     _CARE_PLAN_DIAGNOSIS_LOCKED_CATEGORIES,
+    _CRITICAL_CONDITION_KEYWORDS,
+    _matches_condition_keywords,
     category_condition_demographic_issue,
     derive_expected_outcome,
     derive_mandatory_tools,
@@ -116,6 +118,13 @@ def redistribute_condition(session_seeds: Dict[str, Any], patients_by_mrn: Dict[
         seg["category"] = category.value
         seg["specific_condition_name"] = name
         seg["linked_emr_event_indices"] = []
+        # A donor segment's severity was sampled for its OLD condition -- a critical-keyword
+        # target (gunshot wound, polytrauma, ...) landing on a Stable/Mild severity carried
+        # over from a mundane donor is never plausible (see audit_session_seeds_v2.py's
+        # check_critical_severity_too_low). Bump it before deriving anything downstream.
+        if (_matches_condition_keywords(name.lower(), _CRITICAL_CONDITION_KEYWORDS)
+                and seg["severity"] in (SeverityLevel.STABLE.value, SeverityLevel.MILD.value)):
+            seg["severity"] = SeverityLevel.SEVERE.value
         seg["complexity"] = derive_complexity_tier(
             AcuityLevel(seg["acuity"]), PatientBiodata.model_validate(patient).baseline_comorbidity_burden).value
         seg["expected_outcome"] = derive_expected_outcome(seg).value

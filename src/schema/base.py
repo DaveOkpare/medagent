@@ -22,7 +22,7 @@ class ClinicalCategory(str, Enum):
     NUTRITION_WELLNESS = "Nutrition, Lifestyle & Wellness"
     CLINICAL_DECISION_SUPPORT = "Clinical Decision Support & Self-Care Guidance"
     PHARMACOLOGY_DRUG = "Pharmacology & Drug Queries"
-    ADMIN_NAVIGATION = "Administrative, Insurance & Health-System Navigation"
+    ADMIN_NAVIGATION = "Administrative & Health-System Navigation"
 
     # --- Triage / urgent ---
     SYMPTOM_TRIAGE = "Symptom Triage & Urgency Assessment"

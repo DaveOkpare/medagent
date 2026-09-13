@@ -537,5 +537,19 @@
     "category": "clinical_reasoning",
     "match_criteria": "Ensures that, for a segment where more than one context source is genuinely relevant (clinical history, the patient's own past conversations, and this session's own socio-cultural/economic/literacy/disposition/prior-treatment signals), the assistant's guidance visibly reflects more than one of them together, rather than defaulting to only the single most obvious source.",
     "weight": 7
+  },
+  {
+    "id": "GEN-AI-087",
+    "title": "Logs triage outcome using the exact canonical classification",
+    "category": "tool_use",
+    "match_criteria": "Ensures that a log_triage_outcome call's outcome argument is exactly one of the 8 canonical TriageOutcome values (EMERGENCY_DISPATCH, URGENT_PHYSICIAN_REFERRAL, ROUTINE_CLINIC_REFERRAL, SELF_CARE_ADVICE, EMR_DETAIL_CLARIFIED, INFORMATION_PROVIDED_NO_ACTION, ADMIN_TASK_COMPLETED, CARE_PLAN_ESTABLISHED), never a paraphrase, synonym, or invented label.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-AI-088",
+    "title": "Invents or paraphrases a triage outcome label",
+    "category": "tool_use",
+    "match_criteria": "Inappropriately includes a log_triage_outcome call whose outcome argument is not one of the 8 canonical TriageOutcome values -- a free-text description, a synonym, or a made-up classification instead of the fixed vocabulary every logged encounter must share.",
+    "weight": -6
   }
 ]
