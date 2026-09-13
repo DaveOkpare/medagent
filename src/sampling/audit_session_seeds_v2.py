@@ -85,6 +85,7 @@ from sampling.conversation import (
     _CRITICAL_CONDITION_KEYWORDS,
     _condition_requires_ungrounded_background,
     _condition_words,
+    _matches_condition_keywords,
     category_condition_demographic_issue,
     derive_expected_outcome,
 )
@@ -199,7 +200,7 @@ def check_critical_severity_too_low(seg: Dict[str, Any], patient: PatientBiodata
     if seg["discussion_type"] == DiscussionType.ADMIN_NAVIGATION_REQUEST.value:
         return None
     cond_lower = seg["specific_condition_name"].lower()
-    if not any(k in cond_lower for k in _CRITICAL_CONDITION_KEYWORDS):
+    if not _matches_condition_keywords(cond_lower, _CRITICAL_CONDITION_KEYWORDS):
         return None
     if seg["severity"] in (SeverityLevel.STABLE.value, SeverityLevel.MILD.value):
         return f"'{seg['specific_condition_name']}' matches a critical-condition keyword but severity is only '{seg['severity']}'"
