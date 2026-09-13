@@ -297,7 +297,16 @@ def _destination_note(seg: Dict[str, Any]) -> str:
     outcome_phrase = _OUTCOME_LAY.get(seg["expected_outcome"], seg["expected_outcome"])
     tool_phrases = [_TOOL_LAY.get(t, t) for t in seg["mandatory_tools"]]
     tools_txt = f" Along the way, expect the assistant to need to: {'; '.join(tool_phrases)}." if tool_phrases else ""
-    return f"By the end of this segment: {outcome_phrase}.{tools_txt}"
+    booking_txt = ""
+    if seg.get("booking_confirmed") is True:
+        booking_txt = (" This one should go all the way through: the assistant actually gets a specific "
+                       "appointment booked and confirmed with the patient before the segment ends, not just "
+                       "recommended -- a concrete date/time or dispatch, not a dangling 'you should book one.'")
+    elif seg.get("booking_confirmed") is False:
+        booking_txt = (" The referral itself should land, but leave the actual booking open-ended here -- "
+                       "hesitation, a promise to call back, a cost/logistics concern, or just the conversation "
+                       "moving on before it's confirmed, whichever fits this patient.")
+    return f"By the end of this segment: {outcome_phrase}.{tools_txt}{booking_txt}"
 
 
 def build_segment_details(seg: Dict[str, Any], patient: Dict[str, Any], session: Dict[str, Any],
