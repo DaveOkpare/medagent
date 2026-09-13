@@ -28,6 +28,7 @@ from sampling.report_corpus_stats import (
     EVAL_PATIENTS_PATH,
     TRAIN_PATH,
     TRAIN_PATIENTS_PATH,
+    conversation_type_stats,
     corpus_stats,
     nationality_stats,
 )
@@ -360,18 +361,27 @@ def build():
                                   max_rows=None, col_widths=[0.7 * inch, 0.6 * inch, 5.2 * inch]))
         story.append(Spacer(1, 6))
 
+        n_img = stats["image_analysis_segments"]
+        story.append(Paragraph(
+            f"Image analysis &mdash; {n_img:,} segments ({100 * n_img / total:.1f}%) require reviewing a photo "
+            "the patient shared (rubrics GEN-AI-075 through 079 score whether the assistant asks for one when "
+            "warranted, incorporates the actual finding, and never asserts a visual detail it hasn't reviewed).",
+            styles["Bodyc"]))
+        story.append(Spacer(1, 6))
+
         patients = json.loads(patients_path.read_text(encoding="utf-8"))
         nationality = nationality_stats(patients)
         story.append(Paragraph(f"Nationality (all {len(nationality)}, % of {stats['patients']:,} patients)", styles["Bodyc"]))
         story.append(_dist_table(nationality, stats["patients"], "Nationality", max_rows=None))
         story.append(Spacer(1, 6))
 
-        story.append(PageBreak())
-        story.append(Paragraph(f"{section_num}a. {label} &mdash; every condition ({len(stats['all_conditions'])} distinct)", styles["H2c"]))
-        story.append(_dist_table(stats["all_conditions"], total, "Condition", max_rows=None))
+        conversation_type = conversation_type_stats(patients)
+        story.append(Paragraph("Conversation type (self vs. proxy, % of patients)", styles["Bodyc"]))
+        story.append(_dist_table(conversation_type, stats["patients"], "Conversation type", max_rows=None))
+        story.append(Spacer(1, 6))
 
         story.append(PageBreak())
-        story.append(Paragraph(f"{section_num}b. {label} &mdash; every condition, grouped by clinical category", styles["H2c"]))
+        story.append(Paragraph(f"{section_num}a. {label} &mdash; every condition, grouped by clinical category", styles["H2c"]))
         category_totals = stats["category"]
         _category_condition_section(stats["condition_by_category"], category_totals, total, story)
 

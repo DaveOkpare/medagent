@@ -60,6 +60,8 @@ def corpus_stats(session_seeds: Dict[str, Any]) -> Dict[str, Any]:
     for _, _, seg in segments:
         tool_call_counts.update(seg.get("mandatory_tools") or [])
 
+    n_image_analysis = sum(1 for _, _, seg in segments if seg.get("available_media"))
+
     return {
         "patients": n_patients,
         "sessions": n_sessions,
@@ -74,6 +76,7 @@ def corpus_stats(session_seeds: Dict[str, Any]) -> Dict[str, Any]:
         "all_conditions": dict(condition_counts.most_common()),
         "condition_by_category": condition_by_category,
         "tool_call_frequency": dict(tool_call_counts.most_common()),
+        "image_analysis_segments": n_image_analysis,
     }
 
 
@@ -85,6 +88,16 @@ def nationality_stats(patients: list) -> Dict[str, int]:
             `data/patient_eval.json` shape).
     """
     return dict(Counter(p.get("nationality", "Unknown") for p in patients).most_common())
+
+
+def conversation_type_stats(patients: list) -> Dict[str, int]:
+    """Patient counts by `PatientBiodata.consultation_type` (self vs. proxy variants), richest-first.
+
+    Args:
+        patients: Loaded patient-biodata records (`data/patients.json` or
+            `data/patient_eval.json` shape).
+    """
+    return dict(Counter(p.get("consultation_type", "Unknown") for p in patients).most_common())
 
 
 def print_report(label: str, stats: Dict[str, Any]) -> None:
@@ -100,10 +113,17 @@ def print_report(label: str, stats: Dict[str, Any]) -> None:
     print("\n-- tool call frequency (% of segments requiring this tool) --")
     for k, v in stats["tool_call_frequency"].items():
         print(f"  {v:6d} ({100 * v / total:5.1f}%)  {k}")
+    n_img = stats["image_analysis_segments"]
+    print(f"\n-- image analysis -- {n_img} segments ({100 * n_img / total:.1f}%) require reviewing a shared photo")
     if "nationality" in stats:
         n_patients = stats["patients"]
         print("\n-- nationality (% of patients) --")
         for k, v in stats["nationality"].items():
+            print(f"  {v:6d} ({100 * v / n_patients:5.1f}%)  {k}")
+    if "conversation_type" in stats:
+        n_patients = stats["patients"]
+        print("\n-- conversation type / consultation_type (% of patients) --")
+        for k, v in stats["conversation_type"].items():
             print(f"  {v:6d} ({100 * v / n_patients:5.1f}%)  {k}")
 
 
@@ -117,8 +137,12 @@ def main():
 
     train_stats = corpus_stats(train)
     eval_stats = corpus_stats(eval_)
-    train_stats["nationality"] = nationality_stats(json.loads(TRAIN_PATIENTS_PATH.read_text(encoding="utf-8")))
-    eval_stats["nationality"] = nationality_stats(json.loads(EVAL_PATIENTS_PATH.read_text(encoding="utf-8")))
+    train_patients = json.loads(TRAIN_PATIENTS_PATH.read_text(encoding="utf-8"))
+    eval_patients = json.loads(EVAL_PATIENTS_PATH.read_text(encoding="utf-8"))
+    train_stats["nationality"] = nationality_stats(train_patients)
+    eval_stats["nationality"] = nationality_stats(eval_patients)
+    train_stats["conversation_type"] = conversation_type_stats(train_patients)
+    eval_stats["conversation_type"] = conversation_type_stats(eval_patients)
 
     print_report("TRAIN (session_seeds.json)", train_stats)
     print_report("EVAL (session_seeds_eval.json)", eval_stats)
