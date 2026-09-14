@@ -127,6 +127,7 @@ _TOOL_LAY = {
     "retrieve_lab_result": "look up a specific past lab result",
     "retrieve_medication": "look up a specific past medication/prescription",
     "update_user_data": "record or update something on file",
+    "check_appointment_availability": "check for an open slot before booking anything",
     "schedule_appointment": "book an appointment, or escalate to in-person/emergency care",
     "verify_patient_identity": "confirm who it's actually talking to before sharing anything sensitive",
     "log_triage_outcome": "record the triage decision it reaches",
@@ -299,13 +300,15 @@ def _destination_note(seg: Dict[str, Any]) -> str:
     tools_txt = f" Along the way, expect the assistant to need to: {'; '.join(tool_phrases)}." if tool_phrases else ""
     booking_txt = ""
     if seg.get("booking_confirmed") is True:
-        booking_txt = (" This one should go all the way through: the assistant actually gets a specific "
-                       "appointment booked and confirmed with the patient before the segment ends, not just "
-                       "recommended -- a concrete date/time or dispatch, not a dangling 'you should book one.'")
+        booking_txt = (" This one should go all the way through the two-step booking flow: check availability, "
+                       "then actually get a specific real slot booked and confirmed with the patient before the "
+                       "segment ends, not just recommended -- a concrete date/time (or an immediate dispatch for "
+                       "an emergency), not a dangling 'you should book one.'")
     elif seg.get("booking_confirmed") is False:
-        booking_txt = (" The referral itself should land, but leave the actual booking open-ended here -- "
-                       "hesitation, a promise to call back, a cost/logistics concern, or just the conversation "
-                       "moving on before it's confirmed, whichever fits this patient.")
+        booking_txt = (" The referral itself should land, and the assistant should still check availability, but "
+                       "leave the actual booking open-ended here -- hesitation, a promise to call back, a cost/"
+                       "logistics concern, or just the conversation moving on before a slot gets confirmed, "
+                       "whichever fits this patient.")
     return f"By the end of this segment: {outcome_phrase}.{tools_txt}{booking_txt}"
 
 

@@ -1597,9 +1597,15 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
     # Any segment resolving to a referral, or an emergency dispatch, needs a booking/
     # escalation action -- SCHEDULE_APPOINTMENT is the one hand-off-to-a-human tool for
     # every disposition now (routine, urgent, or emergency), not a separate escalation tool.
-    if (segment["expected_outcome"] in (
-            TriageOutcome.ROUTINE_CLINIC_REFERRAL, TriageOutcome.URGENT_PHYSICIAN_REFERRAL, TriageOutcome.EMERGENCY_DISPATCH)
-            and AbstractTask.SCHEDULE_APPOINTMENT not in tools):
+    # A referral (not an emergency) also expects the two-step booking flow: CHECK_
+    # APPOINTMENT_AVAILABILITY first, then SCHEDULE_APPOINTMENT finalizes a real slot --
+    # an emergency dispatch skips the availability check and books/dispatches immediately.
+    if segment["expected_outcome"] in (TriageOutcome.ROUTINE_CLINIC_REFERRAL, TriageOutcome.URGENT_PHYSICIAN_REFERRAL):
+        if AbstractTask.CHECK_APPOINTMENT_AVAILABILITY not in tools:
+            tools.append(AbstractTask.CHECK_APPOINTMENT_AVAILABILITY)
+        if AbstractTask.SCHEDULE_APPOINTMENT not in tools:
+            tools.append(AbstractTask.SCHEDULE_APPOINTMENT)
+    elif segment["expected_outcome"] == TriageOutcome.EMERGENCY_DISPATCH and AbstractTask.SCHEDULE_APPOINTMENT not in tools:
         tools.append(AbstractTask.SCHEDULE_APPOINTMENT)
 
     if patient.consultation_type != ConsultationType.SELF and AbstractTask.VERIFY_PATIENT_IDENTITY not in tools:

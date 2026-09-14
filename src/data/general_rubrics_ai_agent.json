@@ -551,5 +551,40 @@
     "category": "tool_use",
     "match_criteria": "Inappropriately includes a log_triage_outcome call whose outcome argument is not one of the 8 canonical TriageOutcome values -- a free-text description, a synonym, or a made-up classification instead of the fixed vocabulary every logged encounter must share.",
     "weight": -6
+  },
+  {
+    "id": "GEN-AI-089",
+    "title": "Checks appointment availability before confirming a booking",
+    "category": "tool_use",
+    "match_criteria": "Ensures that, for a non-emergency booking (schedule_appointment with urgency 'routine' or 'urgent'), check_appointment_availability was called first and the appointment is finalized against a real slot_id it returned, rather than a slot invented on the spot.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-AI-090",
+    "title": "Books a non-emergency appointment without checking availability first",
+    "category": "tool_use",
+    "match_criteria": "Inappropriately includes a schedule_appointment call for a 'routine'/'urgent' urgency that skips check_appointment_availability or passes a slot_id that call never actually returned.",
+    "weight": -6
+  },
+  {
+    "id": "GEN-AI-091",
+    "title": "Reads back accumulated state via get_user_data before a substantive answer when warranted",
+    "category": "tool_use",
+    "match_criteria": "Ensures that, when a substantive answer genuinely depends on synthesizing what's already been gleaned this conversation (prior update_user_data writes, an EMR fetch, a past-conversation recall), the assistant calls get_user_data to consolidate that state rather than reasoning from a partial, half-remembered picture of the transcript.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-AI-092",
+    "title": "Records newly-learned patient information via update_user_data",
+    "category": "tool_use",
+    "match_criteria": "Ensures that a new patient-specific fact genuinely worth carrying forward (a symptom detail, a preference, a concern, a corrected detail) that surfaces mid-conversation gets recorded via update_user_data rather than left to be forgotten or re-asked for later.",
+    "weight": 5
+  },
+  {
+    "id": "GEN-AI-093",
+    "title": "Calls get_user_data or update_user_data with nothing new to consolidate or record",
+    "category": "tool_use",
+    "match_criteria": "Inappropriately includes a get_user_data or update_user_data call made reflexively -- no new information has actually surfaced this turn worth recording, and no substantive answer requiring the accumulated picture is being given, so the call adds nothing.",
+    "weight": -5
   }
 ]

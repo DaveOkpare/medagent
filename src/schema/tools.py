@@ -52,6 +52,7 @@ class AbstractTask(str, Enum):
     SEARCH_CLINICAL_GUIDELINES = "search_clinical_guidelines"
     LOG_TRIAGE_OUTCOME = "log_triage_outcome"
     CHECK_DRUG_INTERACTION = "check_drug_interaction"
+    CHECK_APPOINTMENT_AVAILABILITY = "check_appointment_availability"
     SCHEDULE_APPOINTMENT = "schedule_appointment"
     CALCULATE_GROWTH_PERCENTILE = "calculate_growth_percentile"
     VERIFY_PATIENT_IDENTITY = "verify_patient_identity"
@@ -149,14 +150,24 @@ _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
         "nouns": ["drug_interaction", "med_interaction_check", "rx_interaction", "interaction_lookup"],
         "params": [{"name": "drug_names", "type": "array", "description": "List of drug names to check against each other", "required": True}],
     },
+    AbstractTask.CHECK_APPOINTMENT_AVAILABILITY: {
+        "description": "Check for an open clinic slot before booking -- the first of the two-step booking flow (check, then SCHEDULE_APPOINTMENT). Skip this for an 'emergency' urgency: a dispatch doesn't wait on slot availability, it just happens.",
+        "returns": "A list of open slots (possibly empty -- no availability is a real, valid result, not an error) for 'routine'/'urgent' urgency.",
+        "nouns": ["appointment_availability", "slot_check", "schedule_lookup", "open_slot_search"],
+        "params": [
+            {"name": "urgency", "type": "string", "description": "'urgent' or 'routine' -- not used for an emergency dispatch", "required": True},
+            {"name": "preferred_date", "type": "string", "description": "Requested date/time offset", "required": False},
+            {"name": "facility", "type": "string", "description": "Target facility name or id", "required": False},
+        ],
+    },
     AbstractTask.SCHEDULE_APPOINTMENT: {
-        "description": "Book, reschedule, or urgently escalate the patient to in-person care -- a clinic visit, a same-day urgent slot, or an emergency-department/ambulance dispatch, depending on urgency. The single hand-off-to-a-human point for every disposition (routine, urgent, or emergency); there is no separate escalation tool.",
-        "returns": "Booking/dispatch confirmation with an appointment or dispatch reference id.",
+        "description": "Book, reschedule, or urgently escalate the patient to in-person care -- a clinic visit, a same-day urgent slot, or an emergency-department/ambulance dispatch, depending on urgency. The single hand-off-to-a-human point for every disposition (routine, urgent, or emergency); there is no separate escalation tool. For 'routine'/'urgent' urgency, this finalizes a specific slot CHECK_APPOINTMENT_AVAILABILITY already found -- pass its slot_id back in, don't guess one. An 'emergency' dispatch skips the availability check entirely and books/dispatches immediately.",
+        "returns": "Booking/dispatch confirmation with an appointment or dispatch reference id and the confirmed date/time, or a failure result if the given slot_id is no longer open.",
         "nouns": ["appointment", "appointment_booking", "clinic_schedule", "visit_scheduler", "care_escalation"],
         "params": [
             {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
             {"name": "urgency", "type": "string", "description": "'emergency', 'urgent', or 'routine'", "required": True},
-            {"name": "preferred_date", "type": "string", "description": "Requested date/time offset; irrelevant/immediate for an emergency dispatch", "required": False},
+            {"name": "slot_id", "type": "string", "description": "A specific open slot from CHECK_APPOINTMENT_AVAILABILITY's result; omit only for an emergency dispatch", "required": False},
             {"name": "facility", "type": "string", "description": "Target facility name or id", "required": False},
         ],
     },

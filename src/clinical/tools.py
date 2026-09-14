@@ -210,18 +210,39 @@ def log_triage_outcome(_store: SessionStore, outcome: str, triage_category: str)
 
 
 @use_scratchpad
-def schedule_appointment(_store: SessionStore, reason: str, when: str, urgency: str) -> str:
+def check_appointment_availability(_store: SessionStore, urgency: str) -> dict:
+    """Check for an open clinic slot -- the first step of booking. Skip for an
+    'emergency' urgency: a dispatch doesn't wait on slot availability.
+
+    Args:
+        _store: Session scratchpad that records this call.
+        urgency: 'urgent' or 'routine' -- not used for an emergency dispatch.
+    """
+    if urgency == "emergency":
+        return {"slots": [], "note": "Not applicable -- emergency dispatch skips availability checking."}
+    offsets = ["tomorrow", "in 2 days"] if urgency == "urgent" else ["in 3 days", "in 5 days", "next week"]
+    return {"slots": [{"slot_id": f"slot-{i + 1}", "when": offset} for i, offset in enumerate(offsets)]}
+
+
+@use_scratchpad
+def schedule_appointment(_store: SessionStore, reason: str, urgency: str, slot_id: str | None = None) -> str:
     """Book, or urgently escalate to, in-person care -- the single hand-off point
     for every disposition (routine, urgent, or emergency); there is no separate
-    escalation tool.
+    escalation tool. For 'routine'/'urgent' urgency, finalizes a specific slot
+    check_appointment_availability already found; an 'emergency' dispatch skips
+    the availability check and books/dispatches immediately.
 
     Args:
         _store: Session scratchpad that records this call.
         reason: Reason for the appointment/escalation.
-        when: Agreed appointment time, or immediate for an emergency dispatch.
         urgency: 'emergency', 'urgent', or 'routine'.
+        slot_id: A specific open slot from check_appointment_availability's result; omit only for an emergency dispatch.
     """
-    return f"Appointment recorded for {when} ({urgency})."
+    if urgency == "emergency":
+        return "Emergency dispatch confirmed -- immediate."
+    if not slot_id:
+        return "Booking failed: no slot_id given -- check availability first."
+    return f"Appointment confirmed for slot {slot_id} ({urgency})."
 
 
 def analyze_image(_store: SessionStore, patient_id: str, image_filename: str) -> dict:
@@ -315,9 +336,12 @@ CLINICAL_TOOLSET = [
         {"name": "outcome", "type": "string", "description": "Disposition", "required": True},
         {"name": "triage_category", "type": "string", "description": "Urgency", "required": True},
     ], log_triage_outcome),
-    _tool("schedule_appointment", "Book an appointment, or escalate to in-person/emergency care -- the single hand-off point for every disposition.", [
+    _tool("check_appointment_availability", "Check for an open clinic slot -- the first step of booking, skipped for an emergency dispatch.", [
+        {"name": "urgency", "type": "string", "description": "'urgent' or 'routine'", "required": True},
+    ], check_appointment_availability),
+    _tool("schedule_appointment", "Book a specific slot, or escalate to in-person/emergency care -- the single hand-off point for every disposition.", [
         {"name": "reason", "type": "string", "description": "Appointment/escalation reason", "required": True},
-        {"name": "when", "type": "string", "description": "Appointment time, or immediate for an emergency", "required": True},
         {"name": "urgency", "type": "string", "description": "'emergency', 'urgent', or 'routine'", "required": True},
+        {"name": "slot_id", "type": "string", "description": "A slot from check_appointment_availability; omit only for an emergency", "required": False},
     ], schedule_appointment),
 ]
