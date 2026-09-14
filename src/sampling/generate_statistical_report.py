@@ -360,6 +360,41 @@ def build():
         "community-acquired pneumonia) and confirmed each is deliberate category- or persona-differentiation, "
         "not an accidental duplicate -- left alone rather than collapsing real variety.", styles["Small"]))
 
+    story.append(Paragraph("4e. Seventh pass: two-step booking, session-level tool guarantees, EMR backfill, final re-audit", styles["H2c"]))
+    story.append(Paragraph(
+        "&bull; <b>Two-step booking tool</b>: booking_confirmed needed a mechanically checkable signal for RL, "
+        "not just a judge's holistic read. New AbstractTask.CHECK_APPOINTMENT_AVAILABILITY is now mandated "
+        "alongside SCHEDULE_APPOINTMENT for every non-emergency referral (an emergency dispatch still skips it); "
+        "schedule_appointment now finalizes a real slot_id the availability check returned rather than a free-text "
+        "time. Two new rubrics (GEN-AI-089/090) score whether the flow was actually followed in order. "
+        "&bull; <b>Session-level tool guarantees</b>: get_user_data and update_user_data are now guaranteed at "
+        "least once per SESSION (not every segment -- a session's first segment, before anything's been gleaned, "
+        "doesn't need a state read) -- 4,658 train / 534 eval sessions were missing get_user_data entirely, 1,832 "
+        "/ 160 missing update_user_data. Three new rubrics (GEN-AI-091/092/093) score good-moment usage beyond "
+        "the deterministic floor, with met=None where neither applies -- the existing RubricVerdict contract, not "
+        "a new mechanism. "
+        "&bull; <b>Geriatric comorbidity diversified</b>: the prior pass's 24 train / 16 eval newly-multimorbid "
+        "patients had all landed on the exact same cluster -- realistic for any one of them, not for all. 3 new "
+        "geriatric-flavored comorbidity clusters added and all 40 patients re-drawn from the full weighted pool "
+        "(cardiorenal, cardiomyopathy-cardiac, post-stroke, hepatic-metabolic, and others alongside the original "
+        "neurocognitive pattern), preserving whatever pre-existing condition their segments are still grounded in. "
+        "&bull; <b>1,619 new EMR encounters built</b>: every segment whose discussion_type presupposes a specific "
+        "past encounter (explaining a past visit, retrieving a record detail, \"it's back like last time\") but "
+        "carried no EMR link at all -- 1,457 train / 162 eval, all patients who already had SOME EMR history, just "
+        "never an encounter matching this particular topic. Built from a 29-category template (exam/assessment/"
+        "plan language genuinely differs by category) parametrized by the segment's own condition and severity; "
+        "53 train patients already at the 25-encounter cap were left unlinked rather than violating the schema. "
+        "&bull; <b>Religion-belief plausibility</b>: one belief catalog entry (\"reluctance to accept a blood "
+        "transfusion... on religious grounds\") was assigned to 4 patients whose stated religion doesn't carry "
+        "that doctrine -- it's real-world-specific to Jehovah's Witnesses, not present anywhere in this corpus's "
+        "~40-religion pool. Reworded to a specific medication/procedure/blood product refused on religious "
+        "grounds generally, which fits the corpus's actual religious diversity. "
+        "&bull; <b>Full details refresh</b>: regenerated and diffed every segment's `details` field against what "
+        "the current generator produces -- 5,686 train / 736 eval were out of sync with wording changes made "
+        "elsewhere this session (tool names, proxy relations, cultural hints) that apply retroactively to "
+        "segments the scripts introducing them never directly touched. All refreshed; 0 unsubstituted template "
+        "placeholders remain anywhere in the corpus.", styles["Small"]))
+
     story.append(PageBreak())
 
     section_num = 5
