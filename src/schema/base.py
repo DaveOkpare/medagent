@@ -413,7 +413,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Preference for herbal concoctions (e.g. 'agbo') as first-line treatment for malaria or typhoid instead of formal care",
         "Traditional scarification / cutting a child's skin to insert herbal medicine underneath",
         "Religious belief that illness is a spiritual test that prayer or fasting alone should resolve",
-        "Reluctance to accept a blood transfusion or certain medications on religious grounds",
+        "Reluctance to accept a specific medication, procedure, or blood product on religious grounds",
         "Seeking a religious leader's blessing or anointed water alongside prescribed treatment",
         "Belief that a chronic illness is a generational curse requiring spiritual deliverance",
         # Researched additions covering common health-belief/myth controversy areas across
