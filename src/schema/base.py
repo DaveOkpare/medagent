@@ -273,6 +273,21 @@ COMORBIDITY_CLUSTERS: List[Dict[str, Any]] = [
         "conditions": ["Alzheimer's Disease", "Hypertension", "Type 2 Diabetes Mellitus", "Urinary Incontinence, Elderly"],
         "weight": 0.06,
     },
+    {
+        "name": "Geriatric Parkinsonian-Musculoskeletal Cluster",
+        "conditions": ["Parkinson's Disease", "Hypertension", "Chronic Lower Back Pain"],
+        "weight": 0.04,
+    },
+    {
+        "name": "Geriatric Sensory-Metabolic Cluster",
+        "conditions": ["Glaucoma", "Type 2 Diabetes Mellitus", "Hypertension"],
+        "weight": 0.05,
+    },
+    {
+        "name": "Geriatric Renal-Prostate Cluster",
+        "conditions": ["Benign Prostatic Hyperplasia", "Chronic Kidney Disease", "Hypertension"],
+        "weight": 0.03,
+    },
 ]
 # Weights above are relative sampling priors among *multimorbid* patients only
 # (i.e. conditioned on ComorbidityBurden != NONE), not population prevalence --

@@ -1339,10 +1339,10 @@
     "mrn_no": "EV000008",
     "medical_conditions": [
       "Chronic Kidney Disease",
-      "Alzheimer's Disease",
+      "Osteoarthritis",
+      "Obesity",
       "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Chronic Lower Back Pain"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -2480,10 +2480,10 @@
     "mrn_no": "EV000011",
     "medical_conditions": [
       "Chronic Kidney Disease",
-      "Alzheimer's Disease",
+      "Osteoarthritis",
+      "Obesity",
       "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Chronic Lower Back Pain"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -3016,8 +3016,8 @@
     "proxy_details": null,
     "mrn_no": "EV000014",
     "medical_conditions": [
-      "Hypertension",
       "Alzheimer's Disease",
+      "Hypertension",
       "Type 2 Diabetes Mellitus",
       "Urinary Incontinence, Elderly"
     ],
@@ -3789,10 +3789,9 @@
     "proxy_details": null,
     "mrn_no": "EV000016",
     "medical_conditions": [
-      "Alzheimer's Disease",
-      "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Epilepsy",
+      "Cerebral Palsy",
+      "Chronic Otitis Media"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -3964,10 +3963,10 @@
     "mrn_no": "EV000018",
     "medical_conditions": [
       "Chronic Lower Back Pain",
-      "Alzheimer's Disease",
       "Hypertension",
       "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Dyslipidemia",
+      "Obesity"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -7723,10 +7722,10 @@
     "proxy_details": null,
     "mrn_no": "EV000039",
     "medical_conditions": [
-      "Alzheimer's Disease",
+      "Osteoarthritis",
+      "Obesity",
       "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Chronic Lower Back Pain"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -12627,10 +12626,10 @@
     "proxy_details": "Adult child presenting history for their 70-year-old parent",
     "mrn_no": "EV000063",
     "medical_conditions": [
-      "Alzheimer's Disease",
       "Hypertension",
       "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Dyslipidemia",
+      "Obesity"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -13173,11 +13172,11 @@
     "proxy_details": "Friend/neighbor presenting history on the patient's behalf",
     "mrn_no": "EV000065",
     "medical_conditions": [
+      "Ischemic Heart Disease (stable angina)",
       "Hypertension",
-      "Alzheimer's Disease",
       "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly",
-      "Ischemic Heart Disease (stable angina)"
+      "Dyslipidemia",
+      "Obesity"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -13583,10 +13582,10 @@
     "proxy_details": "Adult child presenting history for their 79-year-old parent",
     "mrn_no": "EV000066",
     "medical_conditions": [
-      "Alzheimer's Disease",
+      "Osteoarthritis",
+      "Obesity",
       "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Chronic Lower Back Pain"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -13821,10 +13820,10 @@
     "mrn_no": "EV000067",
     "medical_conditions": [
       "Chronic Kidney Disease",
-      "Alzheimer's Disease",
       "Hypertension",
       "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Dyslipidemia",
+      "Obesity"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -14813,10 +14812,10 @@
     "proxy_details": "Adult child presenting history for their 86-year-old parent",
     "mrn_no": "EV000072",
     "medical_conditions": [
-      "Alzheimer's Disease",
       "Hypertension",
       "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Dyslipidemia",
+      "Obesity"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -16823,10 +16822,10 @@
     "mrn_no": "EV000088",
     "medical_conditions": [
       "Chronic Kidney Disease",
-      "Alzheimer's Disease",
       "Hypertension",
       "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Dyslipidemia",
+      "Obesity"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -27571,10 +27570,10 @@
     "proxy_details": null,
     "mrn_no": "EV000140",
     "medical_conditions": [
-      "Alzheimer's Disease",
-      "Hypertension",
+      "Recurrent Depressive Disorder",
       "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Obesity",
+      "Inflammatory Bowel Disease"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -28203,10 +28202,10 @@
     "proxy_details": null,
     "mrn_no": "EV000144",
     "medical_conditions": [
-      "Alzheimer's Disease",
-      "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Cardiomyopathy",
+      "Atrial Fibrillation",
+      "Chronic Heart Failure",
+      "Bipolar Disorder"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -33348,10 +33347,10 @@
     "mrn_no": "EV000172",
     "medical_conditions": [
       "Diabetic Peripheral Neuropathy",
-      "Alzheimer's Disease",
-      "Hypertension",
+      "Recurrent Depressive Disorder",
       "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Obesity",
+      "Chronic Pancreatitis"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",

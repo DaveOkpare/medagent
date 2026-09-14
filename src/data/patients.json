@@ -1443,10 +1443,10 @@
     "proxy_details": null,
     "mrn_no": "PT000007",
     "medical_conditions": [
-      "Alzheimer's Disease",
       "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Chronic Kidney Disease",
+      "Chronic Heart Failure",
+      "Bipolar Disorder"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -10239,10 +10239,8 @@
     "mrn_no": "PT000051",
     "medical_conditions": [
       "Chronic Kidney Disease",
-      "Alzheimer's Disease",
-      "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "HIV/AIDS (on Antiretroviral Therapy)",
+      "Systemic Lupus Erythematosus"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -15805,10 +15803,9 @@
     "mrn_no": "PT000073",
     "medical_conditions": [
       "Epilepsy",
-      "Alzheimer's Disease",
-      "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "HIV/AIDS (on Antiretroviral Therapy)",
+      "Chronic Kidney Disease",
+      "Osteoarthritis"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -20605,10 +20602,10 @@
     "mrn_no": "PT000098",
     "medical_conditions": [
       "Atrial Fibrillation",
-      "Alzheimer's Disease",
       "Hypertension",
       "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Dyslipidemia",
+      "Obesity"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -22698,10 +22695,10 @@
     "mrn_no": "PT000112",
     "medical_conditions": [
       "Chronic Otitis Media",
-      "Alzheimer's Disease",
+      "Osteoarthritis",
+      "Obesity",
       "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Chronic Lower Back Pain"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -27588,10 +27585,10 @@
     "proxy_details": "Adult child presenting history for their 58-year-old parent",
     "mrn_no": "PT000134",
     "medical_conditions": [
-      "Alzheimer's Disease",
-      "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Hypothyroidism",
+      "Type 1 Diabetes Mellitus",
+      "Systemic Lupus Erythematosus",
+      "Osteoarthritis"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -28873,10 +28870,10 @@
     "proxy_details": null,
     "mrn_no": "PT000143",
     "medical_conditions": [
-      "Alzheimer's Disease",
-      "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Hypothyroidism",
+      "Type 1 Diabetes Mellitus",
+      "Systemic Lupus Erythematosus",
+      "Chronic Obstructive Pulmonary Disease (COPD)"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -30010,10 +30007,10 @@
     "proxy_details": "Younger sibling presenting history for their 81-year-old sibling",
     "mrn_no": "PT000148",
     "medical_conditions": [
-      "Alzheimer's Disease",
-      "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Hypothyroidism",
+      "Type 1 Diabetes Mellitus",
+      "Systemic Lupus Erythematosus",
+      "Alzheimer's Disease"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -30375,10 +30372,10 @@
     "mrn_no": "PT000150",
     "medical_conditions": [
       "Chronic Kidney Disease on Dialysis",
-      "Alzheimer's Disease",
       "Hypertension",
       "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Dyslipidemia",
+      "Obesity"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -31066,10 +31063,10 @@
     "proxy_details": null,
     "mrn_no": "PT000157",
     "medical_conditions": [
-      "Alzheimer's Disease",
+      "Parkinson's Disease",
       "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Chronic Lower Back Pain",
+      "Type 1 Diabetes Mellitus"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -34600,10 +34597,10 @@
     "mrn_no": "PT000175",
     "medical_conditions": [
       "Epilepsy",
-      "Alzheimer's Disease",
+      "Post-Stroke Chronic Disability",
       "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Atrial Fibrillation",
+      "Dyslipidemia"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -51862,10 +51859,10 @@
     "mrn_no": "PT000255",
     "medical_conditions": [
       "Eczema / Atopic Dermatitis",
-      "Alzheimer's Disease",
       "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Chronic Kidney Disease",
+      "Chronic Heart Failure",
+      "Osteoarthritis"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -55215,10 +55212,9 @@
     "proxy_details": "A retired friend and former colleague who visits him weekly is messaging on his behalf, as this is his first time trying this service and he finds the interface unfamiliar",
     "mrn_no": "PT000274",
     "medical_conditions": [
-      "Alzheimer's Disease",
-      "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Epilepsy",
+      "Cerebral Palsy",
+      "Atrial Fibrillation"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -57148,10 +57144,10 @@
     "proxy_details": null,
     "mrn_no": "PT000282",
     "medical_conditions": [
-      "Alzheimer's Disease",
-      "Hypertension",
+      "Recurrent Depressive Disorder",
       "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Obesity",
+      "Alcohol Use Disorder"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -69784,10 +69780,9 @@
     "mrn_no": "PT000349",
     "medical_conditions": [
       "Chronic Otitis Media",
-      "Alzheimer's Disease",
-      "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Epilepsy",
+      "Cerebral Palsy",
+      "Systemic Lupus Erythematosus"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -76066,10 +76061,10 @@
     "mrn_no": "PT000377",
     "medical_conditions": [
       "Asthma",
-      "Alzheimer's Disease",
+      "Parkinson's Disease",
       "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Chronic Lower Back Pain",
+      "Generalized Anxiety Disorder"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -82536,10 +82531,10 @@
     "proxy_details": null,
     "mrn_no": "PT000410",
     "medical_conditions": [
-      "Alzheimer's Disease",
-      "Hypertension",
+      "Glaucoma",
       "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Hypertension",
+      "Down Syndrome"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -83940,10 +83935,10 @@
     "proxy_details": null,
     "mrn_no": "PT000417",
     "medical_conditions": [
-      "Alzheimer's Disease",
       "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Chronic Kidney Disease",
+      "Chronic Heart Failure",
+      "Chronic Obstructive Pulmonary Disease (COPD)"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -88671,9 +88666,9 @@
     "proxy_details": null,
     "mrn_no": "PT000446",
     "medical_conditions": [
-      "Type 2 Diabetes Mellitus",
       "Alzheimer's Disease",
       "Hypertension",
+      "Type 2 Diabetes Mellitus",
       "Urinary Incontinence, Elderly"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
@@ -93319,10 +93314,9 @@
     "mrn_no": "PT000469",
     "medical_conditions": [
       "Dyslipidemia",
-      "Alzheimer's Disease",
       "Hypertension",
       "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Obesity"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -93567,10 +93561,10 @@
     "proxy_details": "Younger sibling presenting history for their 58-year-old sibling",
     "mrn_no": "PT000472",
     "medical_conditions": [
-      "Alzheimer's Disease",
+      "Osteoarthritis",
+      "Obesity",
       "Hypertension",
-      "Type 2 Diabetes Mellitus",
-      "Urinary Incontinence, Elderly"
+      "Chronic Lower Back Pain"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
