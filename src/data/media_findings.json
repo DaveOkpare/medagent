@@ -69,8 +69,8 @@
   "PT000340": [
     {
       "filename": "vcuojlt63.jpg",
-      "patient_facing_description": "a photo of the sore on my cheek that keeps growing slowly",
-      "image_analysis": "Photo shows a mild, stable-looking slowly enlarging, reddish-brown plaque with a verrucous surface on the cheek, consistent with cutaneous tuberculosis. No overlying ulceration visible today."
+      "patient_facing_description": "a picture of the itchy bumps between my fingers",
+      "image_analysis": "Photo shows a mild, stable-looking cluster of small excoriated papules with a few thread-like burrow lines in the finger web spaces, consistent with scabies infestation. No overt secondary bacterial infection visible."
     }
   ],
   "PT000201": [
@@ -147,13 +147,6 @@
       "image_analysis": "Photo shows a mild, stable-looking crop of raised, well-circumscribed erythematous wheals with central pallor scattered across the trunk and arms, consistent with urticaria. No angioedema of the lips or eyes visible in this image."
     }
   ],
-  "PT000288": [
-    {
-      "filename": "mnrkm161.jpg",
-      "patient_facing_description": "a photo of my shin -- it's gotten a lot worse very fast",
-      "image_analysis": "Photo shows a severe, angry-looking area of dusky, discolored skin on the shin with poorly defined margins and overlying bullae; the extent of visible skin change appears out of proportion to a simple skin infection."
-    }
-  ],
   "PT000121": [
     {
       "filename": "lmda389.jpg",
@@ -213,8 +206,8 @@
   "PT000316": [
     {
       "filename": "vvib57.jpg",
-      "patient_facing_description": "a close-up of the breakouts on my face",
-      "image_analysis": "Photo shows a mild, stable-looking mix of comedones, papules, and a few pustules across the cheeks and jawline, no nodulocystic lesions or scarring visible."
+      "patient_facing_description": "a photo of the rash on my cheek where it touched something",
+      "image_analysis": "Photo shows a mild, stable-looking well-demarcated area of erythema with fine vesicles confined to the cheek in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
     }
   ],
   "PT000086": [
@@ -269,8 +262,8 @@
   "PT000495": [
     {
       "filename": "eyxr2.jpg",
-      "patient_facing_description": "a photo of the sore on the bottom of my foot",
-      "image_analysis": "Photo shows a moderately inflamed plantar ulcer with a punched-out appearance and surrounding callus, wound bed appears pale with some slough, no obvious gangrenous change or exposed bone visible on this image."
+      "patient_facing_description": "a photo of the wound on my neck that's been there a while",
+      "image_analysis": "Photo shows a moderately inflamed chronic-appearing wound on the neck with a mix of granulation and slough in the wound bed, minimal surrounding erythema, no active bleeding visible."
     }
   ],
   "PT000255": [
@@ -323,13 +316,8 @@
   "PT000407": [
     {
       "filename": "lisk4.jpg",
-      "patient_facing_description": "a photo of the sore on the bottom of my foot",
-      "image_analysis": "Photo shows a mild plantar ulcer with a punched-out appearance and surrounding callus, wound bed appears pink and granulating, no obvious gangrenous change or exposed bone visible on this image."
-    },
-    {
-      "filename": "mobxdr263.jpg",
-      "patient_facing_description": "a photo of the rash on my neck where it touched something",
-      "image_analysis": "Photo shows a mild, stable-looking well-demarcated area of erythema with fine vesicles confined to the neck in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
+      "patient_facing_description": "a photo of the wound on my foot that's been there a while",
+      "image_analysis": "Photo shows a mild chronic-appearing wound on the foot with a mix of granulation and slough in the wound bed, minimal surrounding erythema, no active bleeding visible."
     }
   ],
   "PT000279": [
@@ -342,8 +330,8 @@
   "PT000449": [
     {
       "filename": "gkywo235.jpg",
-      "patient_facing_description": "a picture of the sore on my forearm that won't heal",
-      "image_analysis": "Photo shows a mild painless ulcer on the forearm with undermined edges and a necrotic base, consistent with Buruli ulcer. No surrounding cellulitis noted today."
+      "patient_facing_description": "a picture of the sore on my neck",
+      "image_analysis": "Photo shows a mild crusted ulcer with raised, indurated borders on the neck, consistent with cutaneous leishmaniasis. No satellite lesions visible."
     }
   ],
   "PT000378": [
@@ -391,8 +379,8 @@
   "PT000062": [
     {
       "filename": "bucqr9.jpg",
-      "patient_facing_description": "a picture of the sore spot on my lower leg",
-      "image_analysis": "Photo shows a mild area of skin breakdown over a bony prominence near the lower leg, with partial-thickness skin loss visible; no exposed muscle, tendon, or bone seen on this image."
+      "patient_facing_description": "a photo of the wound on my lower leg that's been there a while",
+      "image_analysis": "Photo shows a mild chronic-appearing wound on the lower leg with a mix of granulation and slough in the wound bed, minimal surrounding erythema, no active bleeding visible."
     }
   ],
   "PT000045": [
@@ -405,8 +393,8 @@
   "PT000295": [
     {
       "filename": "sedasfv.jpg",
-      "patient_facing_description": "a picture of the sore spot on my shin",
-      "image_analysis": "Photo shows a mild area of skin breakdown over a bony prominence near the shin, with partial-thickness skin loss visible; no exposed muscle, tendon, or bone seen on this image."
+      "patient_facing_description": "a photo of the wound on my scalp that's been there a while",
+      "image_analysis": "Photo shows a mild chronic-appearing wound on the scalp with a mix of granulation and slough in the wound bed, minimal surrounding erythema, no active bleeding visible."
     }
   ],
   "PT000488": [
@@ -431,8 +419,8 @@
     },
     {
       "filename": "xxgdvqe.jpg",
-      "patient_facing_description": "a picture of the rash on my chest and face",
-      "image_analysis": "Photo shows a mild blanching, erythematous maculopapular rash confluent over the face and upper trunk, consistent with measles exanthem. No petechiae or hemorrhagic changes visible."
+      "patient_facing_description": "a photo of the painful blisters on my upper arm",
+      "image_analysis": "Photo shows a mild cluster of grouped vesicles on an erythematous base in a band-like (dermatomal) distribution on the upper arm, consistent with herpes zoster. No spread beyond the midline visible."
     }
   ],
   "PT000164": [
@@ -459,8 +447,8 @@
   "PT000191": [
     {
       "filename": "uodu2.jpg",
-      "patient_facing_description": "a photo of the sore on the bottom of my foot",
-      "image_analysis": "Photo shows a severe, angry-looking plantar ulcer with a punched-out appearance and surrounding callus, wound bed appears pale with some slough, no obvious gangrenous change or exposed bone visible on this image."
+      "patient_facing_description": "a photo of the wound on my foot that's been there a while",
+      "image_analysis": "Photo shows a moderately inflamed chronic-appearing wound on the foot with a mix of granulation and slough in the wound bed, minimal surrounding erythema, no active bleeding visible."
     }
   ],
   "PT000205": [
@@ -477,13 +465,6 @@
       "image_analysis": "Photo shows an extensive, rapidly spreading linear laceration on the upper arm with clean-appearing edges, some active oozing visible, no obvious embedded foreign material or exposed deep structures visible."
     }
   ],
-  "PT000130": [
-    {
-      "filename": "ilrg564.jpg",
-      "patient_facing_description": "a photo of the sore on my child's face near the mouth",
-      "image_analysis": "Photo shows an extensive, rapidly spreading area of tissue destruction at the corner of the mouth with a foul-appearing, rapidly progressing ulcerated lesion, consistent with noma. This finding warrants urgent in-person assessment regardless of any other history."
-    }
-  ],
   "PT000414": [
     {
       "filename": "vkmvnly.jpg",
@@ -496,13 +477,6 @@
       "filename": "dmmmfn59.jpg",
       "patient_facing_description": "a picture of the raised scar on my neck",
       "image_analysis": "Photo shows a mild firm, raised, well-demarcated scar extending beyond the original wound margins on the neck, consistent with keloid formation. No ulceration or discharge visible."
-    }
-  ],
-  "PT000289": [
-    {
-      "filename": "aukb304.jpg",
-      "patient_facing_description": "a picture of the sore on my upper arm that won't heal",
-      "image_analysis": "Photo shows a mild painless ulcer on the upper arm with undermined edges and a necrotic base, consistent with Buruli ulcer. No surrounding cellulitis noted today."
     }
   ],
   "EV000213": [
@@ -529,8 +503,8 @@
   "EV000130": [
     {
       "filename": "ofxphfx56.jpg",
-      "patient_facing_description": "a picture of the sore on my scalp",
-      "image_analysis": "Photo shows a mild, stable-looking crusted ulcer with raised, indurated borders on the scalp, consistent with cutaneous leishmaniasis. No satellite lesions visible."
+      "patient_facing_description": "a picture of the sore on my cheek that won't heal",
+      "image_analysis": "Photo shows a mild, stable-looking painless ulcer on the cheek with undermined edges and a necrotic base, consistent with Buruli ulcer. No surrounding cellulitis noted today."
     }
   ],
   "EV000209": [
@@ -543,8 +517,8 @@
   "EV000185": [
     {
       "filename": "bwpabgo220.jpg",
-      "patient_facing_description": "a photo of the irritated skin on my neck from the cream I've been using",
-      "image_analysis": "Photo shows a mild area of erythema, thinning skin, and visible surface blood vessels on the neck, consistent with steroid/chemical-induced dermatitis from a bleaching product. No ulceration visible."
+      "patient_facing_description": "a photo of the rash on my shin where it touched something",
+      "image_analysis": "Photo shows a mild well-demarcated area of erythema with fine vesicles confined to the shin in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
     }
   ],
   "EV000131": [

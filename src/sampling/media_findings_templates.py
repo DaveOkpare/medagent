@@ -156,6 +156,28 @@ VISUALLY_ASSESSABLE_CONDITIONS: Dict[str, Tuple[bool, str, str]] = {
 }
 
 
+ADDENDUM_MARKER = "AVAILABLE PHOTO FOR THIS SEGMENT:"
+
+
+def photo_addendum(filename: str, patient_facing_description: str) -> str:
+    """The patient-simulator note appended to a segment's details when the patient has a photo to share.
+
+    Args:
+        filename: The photo's filename.
+        patient_facing_description: How the patient would describe the photo.
+
+    Returns:
+        The addendum text, starting with a blank line.
+    """
+    return (
+        f"\n\n{ADDENDUM_MARKER} you have a photo on your phone you could share -- filename "
+        f"'{filename}', which you'd describe as \"{patient_facing_description}\" if asked what it "
+        "shows. Only bring it up or offer it if the assistant asks whether you can share a photo, "
+        "or if your disposition would make you volunteer it unprompted -- don't force it into the "
+        "conversation artificially, and don't mention the filename unless actually sharing it."
+    )
+
+
 def is_visually_assessable(condition_name: str) -> bool:
     return condition_name.lower() in VISUALLY_ASSESSABLE_CONDITIONS
 

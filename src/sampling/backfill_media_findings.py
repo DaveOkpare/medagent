@@ -42,7 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from schema.base import SeverityLevel
 from schema.tools import AbstractTask
-from sampling.media_findings_templates import generate_finding, is_visually_assessable
+from sampling.media_findings_templates import generate_finding, is_visually_assessable, photo_addendum
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 MEDIA_FINDINGS_JSON = DATA_DIR / "media_findings.json"
@@ -53,7 +53,6 @@ PRESENTING_DISCUSSION_TYPES = frozenset({
     "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
 })
 MEDIA_SHARE_BY_COHORT = {"train": 0.20, "eval": 0.10}
-ADDENDUM_MARKER = "AVAILABLE PHOTO FOR THIS SEGMENT:"
 
 
 def _flatten_segments(session_seeds: Dict[str, Any]):
@@ -111,14 +110,7 @@ def backfill(session_seeds: Dict[str, Any], media_share: float, rng: random.Rand
         if AbstractTask.ANALYZE_IMAGE.value not in seg["mandatory_tools"]:
             seg["mandatory_tools"].append(AbstractTask.ANALYZE_IMAGE.value)
 
-        addendum = (
-            f"\n\n{ADDENDUM_MARKER} you have a photo on your phone you could share -- filename "
-            f"'{filename}', which you'd describe as \"{patient_facing_description}\" if asked what it "
-            "shows. Only bring it up or offer it if the assistant asks whether you can share a photo, "
-            "or if your disposition would make you volunteer it unprompted -- don't force it into the "
-            "conversation artificially, and don't mention the filename unless actually sharing it."
-        )
-        seg["details"] = seg.get("details", "") + addendum
+        seg["details"] = seg.get("details", "") + photo_addendum(filename, patient_facing_description)
 
         media_by_mrn.setdefault(mrn_no, []).append({
             "filename": filename,

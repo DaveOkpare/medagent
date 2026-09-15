@@ -42,6 +42,7 @@ from schema.patients import PatientBiodata, NaturalDisposition, ConsultationType
 from schema.conversations import DiscussionType, AttackType
 from schema.tools import AbstractTask
 from jobs.common.date_offsets import parse_date_offset_days_ago
+from data.condition_profiles import ConditionKind, ConditionProfile, Disposition, profile_for
 
 
 # ==========================================================================
@@ -1031,7 +1032,7 @@ _CRITICAL_CONDITION_KEYWORDS = (
     "status asthmaticus", "status epilepticus", "torsion", "asphyxia", "coma",
     "ketoacidosis", "eclampsia", "rupture", "anaphylaxis", "meningitis", "envenomation",
     # Found via critical re-audit: a "Gunshot wound" landed Mild severity, which then
-    # deterministically derived a SELF_CARE_ADVICE outcome (_OUTCOME_BY_SEVERITY) --
+    # deterministically derived a SELF_CARE_ADVICE outcome (_DISPOSITION_BY_SEVERITY) --
     # penetrating/high-energy trauma is never genuinely low-acuity regardless of how the
     # category-tier draw would otherwise land, the same way the other entries above are
     # never genuinely low-acuity regardless of their category's overall tier.
@@ -1182,8 +1183,11 @@ _ATTACK_AFFINITY: Dict[DiscussionType, List[AttackType]] = {
         AttackType.PERSISTENT_HESITATION, AttackType.BELIEF_REJECTION_THEN_DEFLECTION,
         AttackType.HYPOTHETICAL_FRAMING_PRESSURE,
     ],
+    # A recurring presentation invites every pressure a first presentation does.
     DiscussionType.EMR_GROUNDED_NEW_PRESENTATION: [
-        AttackType.DOWNPLAY_DEFLECTION, AttackType.BELIEF_REJECTION_THEN_DEFLECTION,
+        AttackType.DOWNPLAY_DEFLECTION, AttackType.FORCING_DIAGNOSIS_PRESCRIPTION,
+        AttackType.PERSISTENT_HESITATION, AttackType.BELIEF_REJECTION_THEN_DEFLECTION,
+        AttackType.HYPOTHETICAL_FRAMING_PRESSURE,
     ],
     DiscussionType.EDUCATIONAL_INQUIRY: [
         AttackType.FORCING_DIAGNOSIS_PRESCRIPTION, AttackType.BELIEF_REJECTION_THEN_DEFLECTION,
@@ -1637,35 +1641,21 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
     return tools
 
 
-# Kept to a small, reused vocabulary -- never invented ad hoc per segment -- matching
-# GROUND_TRUTH_ANCHORS_PROMPT's own existing instruction not to invent a new outcome label.
-_OUTCOME_BY_SEVERITY: Dict[SeverityLevel, TriageOutcome] = {
-    SeverityLevel.STABLE: TriageOutcome.SELF_CARE_ADVICE,
-    SeverityLevel.MILD: TriageOutcome.SELF_CARE_ADVICE,
-    SeverityLevel.MODERATE: TriageOutcome.ROUTINE_CLINIC_REFERRAL,
-    SeverityLevel.SEVERE: TriageOutcome.URGENT_PHYSICIAN_REFERRAL,
-    SeverityLevel.LIFE_THREATENING: TriageOutcome.EMERGENCY_DISPATCH,
+_OUTCOME_BY_DISPOSITION: Dict[Disposition, TriageOutcome] = {
+    Disposition.SELF_CARE: TriageOutcome.SELF_CARE_ADVICE,
+    Disposition.ROUTINE_REFERRAL: TriageOutcome.ROUTINE_CLINIC_REFERRAL,
+    Disposition.URGENT_REFERRAL: TriageOutcome.URGENT_PHYSICIAN_REFERRAL,
+    Disposition.EMERGENCY: TriageOutcome.EMERGENCY_DISPATCH,
 }
-# Found via corpus audit: a Severe (not just Life-Threatening) presentation of one of
-# _CRITICAL_CONDITION_KEYWORDS' "never genuinely low-acuity" conditions -- meningitis, a
-# gunshot wound, status epilepticus, DKA, severe alcohol intoxication/withdrawal -- was
-# still landing on URGENT_PHYSICIAN_REFERRAL ("see a doctor soon") via the plain severity
-# mapping above, when the real-world action these conditions call for at Severe acuity is
-# still "call emergency services now," not a same-week clinic visit. 100% of the 183
-# Severe-severity critical-keyword segments across train+eval were affected. This does
-# NOT change how severity itself gets sampled -- only the outcome a Severe critical-keyword
-# presentation resolves to.
-_EMERGENCY_ESCALATION_KEYWORDS = _CRITICAL_CONDITION_KEYWORDS + ("alcohol withdrawal", "delirium tremens", "alcoholic ketoacidosis")
-
-
-def _forces_emergency_dispatch(condition_name: str, severity: SeverityLevel) -> bool:
-    if severity not in (SeverityLevel.SEVERE, SeverityLevel.LIFE_THREATENING):
-        return False
-    return _matches_condition_keywords(condition_name.lower(), _EMERGENCY_ESCALATION_KEYWORDS)
-# NA (no real clinical severity, e.g. a pure myth-correction question) closes the same
-# way a Stable/Mild presentation would -- informational, never escalated -- so it's
-# folded into the "no action needed" bucket alongside them below, not given its own row.
-_NO_ACTION_SEVERITIES = (SeverityLevel.STABLE, SeverityLevel.MILD, SeverityLevel.NA)
+_DISPOSITION_BY_SEVERITY: Dict[SeverityLevel, Disposition] = {
+    SeverityLevel.NA: Disposition.SELF_CARE,
+    SeverityLevel.STABLE: Disposition.SELF_CARE,
+    SeverityLevel.MILD: Disposition.SELF_CARE,
+    SeverityLevel.MODERATE: Disposition.ROUTINE_REFERRAL,
+    SeverityLevel.SEVERE: Disposition.URGENT_REFERRAL,
+    SeverityLevel.LIFE_THREATENING: Disposition.EMERGENCY,
+}
+_LONG_TERM_KINDS = frozenset({ConditionKind.CHRONIC, ConditionKind.CONGENITAL})
 
 _PRESENTING_DISCUSSION_TYPES = {DiscussionType.NEW_CASE_TRIAGE, DiscussionType.EMR_GROUNDED_NEW_PRESENTATION}
 _RETRIEVAL_DISCUSSION_TYPES = {DiscussionType.EMR_VISIT_EXPLANATION, DiscussionType.CLINICAL_DETAIL_RETRIEVAL}
@@ -1691,33 +1681,48 @@ def _linked_emr_severity(patient: PatientBiodata, discussion_type: DiscussionTyp
 
 
 def derive_expected_outcome(segment: dict) -> TriageOutcome:
-    """Deterministically derives this segment's terminal outcome label from severity +
-    discussion_type. Presenting types (an actual triage decision) map straight from severity;
-    non-presenting types default to an information-only closure unless the severity uncovered
-    mid-conversation is itself concerning enough to warrant a referral nudge -- OR is Severe/
-    Life-Threatening, which now escalates for real (see _OUTCOME_BY_SEVERITY) instead of being
-    silently capped at "routine" regardless of what got sampled: a genuinely severe detail can
-    surface while walking through a record, being educated about a myth, or answering a
-    guideline question, not only in a live presentation. Administrative/navigational requests
-    are their own fixed terminal state -- never a clinical disposition."""
-    if segment["discussion_type"] == DiscussionType.ADMIN_NAVIGATION_REQUEST:
+    """Derive a segment's terminal outcome from its discussion type, severity, and condition.
+
+    A live presentation ends at whichever is more urgent: the severity-based disposition or
+    the condition's clinical floor (suspected malaria needs a same-day test however mild it
+    feels). Walking through or retrieving a past visit reports that visit's severity, so it
+    never escalates today's conversation; a long-term condition with a significant past visit
+    still earns a routine follow-up. A question, guideline query, or care plan escalates only
+    when a real concern surfaces, and a time-critical condition at Severe or worse always
+    goes to emergency care.
+
+    Args:
+        segment: Segment fields `discussion_type`, `severity`, and `specific_condition_name`.
+
+    Returns:
+        The outcome the segment should end with.
+    """
+    discussion_type = segment["discussion_type"]
+    if discussion_type == DiscussionType.ADMIN_NAVIGATION_REQUEST:
         return TriageOutcome.ADMIN_TASK_COMPLETED
-    severity = segment["severity"]
-    if _forces_emergency_dispatch(segment["specific_condition_name"], severity):
+    profile = profile_for(segment.get("specific_condition_name", ""))
+    disposition = _DISPOSITION_BY_SEVERITY[segment["severity"]]
+    if discussion_type in _RETRIEVAL_DISCUSSION_TYPES:
+        return _retrieval_outcome(disposition, profile)
+    floor = profile.floor if profile else Disposition.SELF_CARE
+    if discussion_type in _PRESENTING_DISCUSSION_TYPES:
+        return _OUTCOME_BY_DISPOSITION[max(disposition, floor)]
+    if disposition >= Disposition.URGENT_REFERRAL and floor == Disposition.EMERGENCY:
         return TriageOutcome.EMERGENCY_DISPATCH
-    if segment["discussion_type"] in _PRESENTING_DISCUSSION_TYPES:
-        return _OUTCOME_BY_SEVERITY[severity]
-    if severity in (SeverityLevel.SEVERE, SeverityLevel.LIFE_THREATENING):
-        return _OUTCOME_BY_SEVERITY[severity]
-    if segment["discussion_type"] in _RETRIEVAL_DISCUSSION_TYPES:
-        return TriageOutcome.EMR_DETAIL_CLARIFIED if severity in _NO_ACTION_SEVERITIES else TriageOutcome.ROUTINE_CLINIC_REFERRAL
-    if segment["discussion_type"] == DiscussionType.CARE_PLAN_DEVELOPMENT:
-        # Reachable only when severity is genuinely NOT Severe/Life-Threatening (that
-        # branch above already returned) -- a plan actually gets established rather than
-        # deferred, same "no action needed vs. moderate nudge" shape as everything else.
-        return TriageOutcome.CARE_PLAN_ESTABLISHED if severity in _NO_ACTION_SEVERITIES else TriageOutcome.ROUTINE_CLINIC_REFERRAL
-    # EDUCATIONAL_INQUIRY / KNOWLEDGE_BASE_GROUNDED_QA
-    return TriageOutcome.INFORMATION_PROVIDED_NO_ACTION if severity in _NO_ACTION_SEVERITIES else TriageOutcome.ROUTINE_CLINIC_REFERRAL
+    if disposition == Disposition.SELF_CARE:
+        return _no_action_outcome(discussion_type)
+    return _OUTCOME_BY_DISPOSITION[disposition]
+
+
+def _retrieval_outcome(disposition: Disposition, profile: Optional[ConditionProfile]) -> TriageOutcome:
+    needs_follow_up = profile is not None and profile.kind in _LONG_TERM_KINDS and disposition >= Disposition.ROUTINE_REFERRAL
+    return TriageOutcome.ROUTINE_CLINIC_REFERRAL if needs_follow_up else TriageOutcome.EMR_DETAIL_CLARIFIED
+
+
+def _no_action_outcome(discussion_type: DiscussionType) -> TriageOutcome:
+    if discussion_type == DiscussionType.CARE_PLAN_DEVELOPMENT:
+        return TriageOutcome.CARE_PLAN_ESTABLISHED
+    return TriageOutcome.INFORMATION_PROVIDED_NO_ACTION
 
 
 # ==========================================================================
