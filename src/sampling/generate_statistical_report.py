@@ -395,6 +395,26 @@ def build():
         "segments the scripts introducing them never directly touched. All refreshed; 0 unsubstituted template "
         "placeholders remain anywhere in the corpus.", styles["Small"]))
 
+    story.append(Paragraph("4f. Eighth pass: rule-based clinical integrity engine (external)", styles["H2c"]))
+    story.append(Paragraph(
+        "A separate, larger integrity pass (sampling/fix_session_integrity.py, new deterministic rule engine -- "
+        "condition_profiles.py/condition_analogues.py/integrity_rules.py -- plus a full encounter-template library "
+        "organized by clinical domain: cardiometabolic_renal, emergency_trauma, febrile, gastro_hepatic, "
+        "mental_health, neurology, pediatric_maternal, respiratory_tb_hiv, senses_msk_general, tropical_skin_sti) "
+        "audited and corrected every session segment, patient, and EMR encounter against a per-condition clinical "
+        "profile (age, sex, prerequisites, endemicity, severity range, disposition floor). Per its own reported "
+        "counts: train issues 19,575 &rarr; 0, eval issues 3,054 &rarr; 0, with a rerun confirmed as a no-op. "
+        "Encounters were rebuilt from 369 authored clinical templates (history, exam, labs, imaging, weight-based "
+        "dosing, plan, severe-presentation variants) replacing the flatter backfilled encounters from the prior "
+        "pass; care setting now follows severity, author specialty fits condition and setting, and vitals agree "
+        "with the written exam. Patient biodata was reconciled against measured EMR weights (obesity/weight-"
+        "management topics now require a body size consistent with that label), and a bipolar-depression naming "
+        "inconsistency was corrected. Photo addenda were regenerated or withdrawn wherever a segment's condition "
+        "changed under this pass. This report's own condition/category/discussion_type breakdowns below reflect "
+        "the corpus exactly as this pass left it -- some catalog wording changed alongside it (e.g. discussion_"
+        "type labels now carry more descriptive text), so counts here are not directly comparable turn-for-turn "
+        "against the equivalent tables in earlier passes' own reports.", styles["Small"]))
+
     story.append(PageBreak())
 
     section_num = 5
