@@ -3,7 +3,7 @@
 from data.encounter_clinical_library import TEMPLATE_ALIASES, ClinicalTemplate, DrugOrder, ImagingStudy, VitalsPattern, lab, register
 from data.encounter_templates.common import (
     ANEMIA_FBC, COAGULATION, FERROUS_SULFATE, FOLIC_ACID, GLUCOSE_NORMAL, GROUP_AND_CROSSMATCH, HIV_MONITORING,
-    HIV_NEGATIVE, HOURS, IBUPROFEN, INFECTION_FBC, MALARIA_RDT_NEGATIVE, MONTHS, MORPHINE_IV, NORMAL_SALINE_BOLUS, PARACETAMOL,
+    HIV_NEGATIVE, HOURS, IBUPROFEN, INFECTION_FBC, LONG, MALARIA_RDT_NEGATIVE, MONTHS, MORPHINE_IV, NORMAL_SALINE_BOLUS, PARACETAMOL,
     PREGNANCY_NEGATIVE, RENAL, RINGERS_LACTATE, SHORT, THYROID_NORMAL, URINE_NORMAL, WEEKS, YEARS, chest_xray, fbc, ultrasound,
 )
 
@@ -584,4 +584,83 @@ TEMPLATE_ALIASES.update({
     "Moderate Acute Malnutrition (MAM)": "Malnutrition, moderate acute",
     "Family planning / contraceptive method counseling": "Family planning / contraceptive counseling",
     "Menopausal symptoms (hot flashes, irregular periods)": "Menopause symptom management",
+})
+
+_ROTAVIRUS_ANTIGEN = lab("Stool Rotavirus Antigen", "stool", ("Rotavirus antigen", "Positive*", "Positive*", "Negative"))
+_PROLACTIN = lab("Reproductive Hormone Profile", "blood",
+                 ("Prolactin", "412 mIU/L", "486 mIU/L", "102-496 mIU/L"),
+                 ("LH/FSH ratio", "2.6*", "3.1*", "<2.0"))
+
+register({
+    "Fibroadenoma (benign breast lump)": ClinicalTemplate(
+        icd10="D24.9", diagnosis="Fibroadenoma of the breast",
+        history="a painless lump in the upper outer left breast noticed {duration} ago that moves under the fingers and does not change much with periods",
+        pertinent_negatives="No nipple discharge, no skin dimpling or retraction, no weight loss, no family history of breast cancer",
+        exam="Smooth, firm, well-defined mobile 2 cm lump in the left upper outer quadrant, no skin or nipple change, no axillary nodes",
+        reasoning="Triple assessment of a mobile, well-circumscribed lump in a young woman: ultrasound and fine-needle cytology together confirm a fibroadenoma and exclude malignancy",
+        plan="Reassurance with the ultrasound and cytology result explained, breast awareness taught, no excision needed for a lump under 3 cm, review in 6 months or sooner if it grows",
+        safety_net="Return promptly if the lump grows, becomes hard or fixed, or if the skin dimples or the nipple discharges or turns in",
+        durations=MONTHS,
+        labs=(fbc(),),
+        imaging=(ultrasound("Left breast", "Well-defined oval hypoechoic lesion 21 x 14 mm, wider than tall, with no posterior shadowing and no abnormal axillary node",
+                            "Benign-appearing solid lesion, BI-RADS 3, consistent with fibroadenoma"),)),
+    "Breast engorgement in a breastfeeding mother": ClinicalTemplate(
+        icd10="O92.79", diagnosis="Breast engorgement in lactation",
+        history="both breasts hard, swollen and painful for {duration}, with the baby struggling to latch since the milk came in",
+        pertinent_negatives="No fever, no red wedge-shaped area, no flu-like aching, no cracked bleeding nipple, baby feeding and passing urine",
+        exam="Both breasts uniformly firm, warm and tender with taut shiny skin and flattened areolae, no localised redness or fluctuance, afebrile",
+        reasoning="Symmetrical fullness without fever or a localised red area is engorgement, not mastitis or an abscess; the risk is early weaning, so effective milk removal is the treatment",
+        plan="Feed on demand at least 8-12 times a day, reverse-pressure softening and hand expression before latching to soften the areola, cool compresses between feeds, paracetamol or ibuprofen, lactation counsellor review in 48 hours",
+        safety_net="Return with fever, a red painful area of one breast, flu-like aching, or if the baby cannot latch or passes little urine",
+        severe_history="both breasts painfully engorged for {duration} with the right breast now red and tender and a feverish, aching feeling",
+        severe_negatives="No fluctuant swelling, no discharging pus",
+        severe_exam="Fever with a tender erythematous wedge in the upper outer right breast, no fluctuance, axillary nodes tender",
+        severe_diagnosis="Lactational mastitis complicating engorgement",
+        severe_icd10="O91.22",
+        severe_reasoning="Fever with a localised tender wedge means milk stasis has progressed to mastitis; breastfeeding continues and antibiotics are added before an abscess forms",
+        severe_plan="Flucloxacillin for 10 days with continued feeding from the affected side, analgesia, and review in 48 hours for abscess formation",
+        vitals=VitalsPattern.PAIN,
+        durations=SHORT,
+        drugs=(PARACETAMOL, IBUPROFEN),
+        severe_drugs=(DrugOrder("flucloxacillin", 500, "mg", "oral", "four times daily", "10 days"), PARACETAMOL)),
+    "Oligomenorrhea (infrequent menstrual periods)": ClinicalTemplate(
+        icd10="N91.4", diagnosis="Oligomenorrhoea",
+        history="periods coming only every two to three months for {duration}, unpredictable and lighter than before",
+        pertinent_negatives="Not pregnant, no galactorrhoea, no hot flashes, no excessive exercise or sudden weight loss, no visual disturbance",
+        exam="Normal secondary sexual characteristics, mild acne and coarse hair on the chin, no goitre, no abdominal or pelvic mass",
+        reasoning="Cycles longer than 35 days with hyperandrogenic features and a raised LH/FSH ratio suggest an ovulatory disorder; pregnancy, thyroid disease and hyperprolactinaemia are excluded first",
+        plan="Pregnancy test explained and repeated if periods stop altogether, weight and activity counselling, pelvic ultrasound for ovarian morphology, gynaecology review to discuss cycle regulation and fertility plans",
+        safety_net="Return if periods stop for more than three months, if milk leaks from the breasts, or with headaches or visual changes",
+        durations=LONG,
+        labs=(PREGNANCY_NEGATIVE, THYROID_NORMAL, _PROLACTIN),
+        imaging=(ultrasound("Pelvis", "Both ovaries enlarged with multiple small peripheral follicles and increased stroma, endometrium 6 mm",
+                            "Polycystic ovarian morphology"),)),
+    "Rotavirus gastroenteritis": ClinicalTemplate(
+        icd10="A08.0", diagnosis="Rotavirus gastroenteritis",
+        history="frequent watery stools and vomiting for {duration} with fever, in a child who is drinking less than usual",
+        pertinent_negatives="No blood or mucus in the stool, no bile-stained vomit, no abdominal distension, no convulsion",
+        exam="Mildly febrile and irritable but alert, eyes slightly sunken, mucous membranes dry, skin pinch returns immediately, abdomen soft with active bowel sounds",
+        reasoning="Profuse watery diarrhoea with vomiting in an under-five during the dry-season peak is viral; the stool antigen confirms rotavirus and the assessment is of hydration, not of the organism",
+        plan="Low-osmolarity ORS after every loose stool under supervision, zinc for 10 days, continue breastfeeding and feeding, no antibiotic, rotavirus vaccination status checked and caregiver taught the danger signs",
+        safety_net="Return immediately if the child cannot drink, vomits everything, becomes drowsy or floppy, passes no urine for 6 hours, or passes blood in the stool",
+        severe_history="watery stools too many to count with repeated vomiting for {duration}, now drowsy and not passing urine",
+        severe_negatives="No blood in the stool, no abdominal distension",
+        severe_exam="Lethargic and difficult to rouse, deeply sunken eyes, very dry mouth, skin pinch goes back very slowly, cool peripheries with weak pulses",
+        severe_diagnosis="Rotavirus gastroenteritis with severe dehydration",
+        severe_icd10="A08.0",
+        severe_reasoning="Lethargy with a very slow skin pinch is WHO severe dehydration, which needs IMCI Plan C intravenous rehydration before anything else",
+        severe_plan="Admitted for Ringer's lactate by the IMCI Plan C schedule with ORS once alert, zinc, and electrolyte monitoring",
+        vitals=VitalsPattern.FEBRILE_DEHYDRATED,
+        durations=SHORT,
+        labs=(_ROTAVIRUS_ANTIGEN, RENAL),
+        drugs=(DrugOrder("oral rehydration salts", 200, "mL", "oral", "as needed", "after every loose stool", child_dose=75),
+               DrugOrder("zinc sulfate", 20, "mg", "oral", "once daily", "10 days", pediatric_only=True)),
+        severe_drugs=(RINGERS_LACTATE, DrugOrder("zinc sulfate", 20, "mg", "oral", "once daily", "10 days", pediatric_only=True)),
+        hospital_course="rehydrated on the Plan C schedule, tolerated ORS by the second day and fed normally before discharge",
+        discharge_condition="Hydrated, feeding and passing urine normally, caregiver counselled on ORS and danger signs",
+        emergency_presentation=True),
+})
+
+TEMPLATE_ALIASES.update({
+    "Menorrhagia (heavy menstrual bleeding)": "Anemia from heavy menstrual bleeding",
 })

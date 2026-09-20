@@ -29,6 +29,8 @@ _MARKET_FIT_BY_NATIONALITY: Dict[str, Set[str]] = {
     "Kenyan": {"Kenya", "East African Community (Kenya, Uganda, Tanzania, Rwanda)", "Cross-border East & Central Africa corridor"},
     "Ugandan": {"Uganda and the Great Lakes region", "East African Community (Kenya, Uganda, Tanzania, Rwanda)", "Cross-border East & Central Africa corridor"},
     "Tanzanian": {"East African Community (Kenya, Uganda, Tanzania, Rwanda)", "Cross-border East & Central Africa corridor"},
+    "Rwandan": {"East African Community (Kenya, Uganda, Tanzania, Rwanda)", "Uganda and the Great Lakes region",
+                "Cross-border East & Central Africa corridor"},
     "Ethiopian": {"Ethiopia and the Horn of Africa", "Horn of Africa"},
     "Somali": {"Horn of Africa", "Ethiopia and the Horn of Africa"},
     "Eritrean": {"Horn of Africa"},

@@ -20,7 +20,17 @@ nationality/ethnicity -- not literally real individuals.
 """
 
 import random
-from typing import Dict, List, Optional, TypedDict
+from typing import Dict, List, TypedDict
+
+from schema.patients import (
+    DigitalAccessProfile,
+    EducationLevel,
+    HealthDecisionMaker,
+    ResidenceType,
+    SocioculturalContext,
+    SocioeconomicStatus,
+    TraditionalMedicineUse,
+)
 
 
 class NationalityNamePool(TypedDict):
@@ -88,6 +98,14 @@ NATIONALITY_NAME_POOLS: Dict[str, NationalityNamePool] = {
         "last": ["Kabeya", "Mukendi", "Tshisekedi", "Ilunga"],
         "cities": ["Kananga, Kasai-Central", "Bukavu, South Kivu", "Mbandaka, Equateur"],
         "religions": ["Roman Catholic", "Pentecostal Christianity", "Kimbanguism"],
+    },
+    "Rwandan": {
+        "ethnicities": ["Banyarwanda"],
+        "male_first": ["Emmanuel", "Jean Bosco", "Eric", "Theoneste", "Fidele", "Innocent"],
+        "female_first": ["Mukamana", "Claudine", "Josiane", "Immaculee", "Divine", "Chantal"],
+        "last": ["Uwimana", "Habimana", "Mukandayisenga", "Niyonzima", "Bizimana", "Nsengiyumva"],
+        "cities": ["Kigali, Kigali City", "Huye, Southern Province", "Musanze, Northern Province", "Rubavu, Western Province", "Nyagatare, Eastern Province"],
+        "religions": ["Roman Catholic", "Protestant Christianity", "Seventh-day Adventist", "Pentecostal Christianity"],
     },
     "Tanzanian": {
         "ethnicities": ["Chagga", "Nyamwezi", "Swahili (Zanzibari)"],
@@ -380,3 +398,49 @@ def sample_household_structure(age: float, rng: random.Random) -> str:
 
 def address_for(city: str) -> str:
     return city
+
+
+_RESIDENCE_WEIGHTS = (0.40, 0.20, 0.25, 0.10, 0.05)
+_SOCIOECONOMIC_WEIGHTS = (0.35, 0.30, 0.25, 0.10)
+_EDUCATION_WEIGHTS = (0.10, 0.05, 0.25, 0.25, 0.15, 0.20)
+_DECISION_MAKER_WEIGHTS = (0.45, 0.20, 0.15, 0.08, 0.05, 0.07)
+_TRADITIONAL_MEDICINE_WEIGHTS = (0.35, 0.40, 0.10, 0.15)
+_DEVICES = ("Smartphone", "Basic/Feature Phone", "Shared Household Phone", "Public/Cybercafe Access")
+_DEVICE_WEIGHTS = (0.55, 0.20, 0.20, 0.05)
+_CONNECTIVITY = ("Reliable", "Intermittent", "Very Limited / Data-Constrained")
+_CONNECTIVITY_WEIGHTS = (0.45, 0.35, 0.20)
+_URBAN_FACILITY_DISTANCE_KM = (0.5, 3.0)
+_RURAL_FACILITY_DISTANCE_KM = (2.0, 35.0)
+_CONSTRAINED_DATA_ODDS = 0.65
+_COMFORTABLE_DATA_ODDS = 0.25
+_LOWER_INCOME = (SocioeconomicStatus.LOW_INCOME, SocioeconomicStatus.LOWER_MIDDLE_INCOME)
+
+
+def sample_sociocultural(age: float, persona: NationalityNamePool | Dict[str, str],
+                         rng: random.Random) -> SocioculturalContext:
+    """Draw a plausible sociocultural profile: where the patient lives, what they can afford, and how they get online.
+
+    Args:
+        age: The patient's age, which decides the household structure.
+        persona: The drawn persona, read for its `ethnicity` and `religion`.
+        rng: The random source.
+
+    Returns:
+        The sociocultural context.
+    """
+    residence = rng.choices(list(ResidenceType), weights=_RESIDENCE_WEIGHTS, k=1)[0]
+    status = rng.choices(list(SocioeconomicStatus), weights=_SOCIOECONOMIC_WEIGHTS, k=1)[0]
+    near, far = _URBAN_FACILITY_DISTANCE_KM if residence == ResidenceType.URBAN else _RURAL_FACILITY_DISTANCE_KM
+    data_odds = _CONSTRAINED_DATA_ODDS if status in _LOWER_INCOME else _COMFORTABLE_DATA_ODDS
+    digital = DigitalAccessProfile(device_type=rng.choices(_DEVICES, weights=_DEVICE_WEIGHTS, k=1)[0],
+                                   connectivity_quality=rng.choices(_CONNECTIVITY, weights=_CONNECTIVITY_WEIGHTS, k=1)[0],
+                                   data_cost_sensitivity=rng.random() < data_odds)
+    return SocioculturalContext(
+        ethnicity=persona["ethnicity"], religion=persona["religion"],
+        education_level=rng.choices(list(EducationLevel), weights=_EDUCATION_WEIGHTS, k=1)[0],
+        socioeconomic_status=status, residence_type=residence,
+        distance_to_nearest_facility_km=round(rng.uniform(near, far), 1),
+        household_structure=sample_household_structure(age, rng),
+        health_decision_maker=rng.choices(list(HealthDecisionMaker), weights=_DECISION_MAKER_WEIGHTS, k=1)[0],
+        traditional_medicine_use=rng.choices(list(TraditionalMedicineUse), weights=_TRADITIONAL_MEDICINE_WEIGHTS, k=1)[0],
+        stigma_sensitivity=None, displacement_status=None, digital_access=digital)

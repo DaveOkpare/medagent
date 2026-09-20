@@ -642,3 +642,12 @@ TEMPLATE_ALIASES.update({
     "Chronic Liver Disease": "Liver cirrhosis / chronic liver disease",
     "Chronic Peptic Ulcer Disease": "Peptic Ulcer Disease",
 })
+
+TEMPLATE_ALIASES.update({
+    "Inguinal hernia in an older adult": "Inguinal or umbilical hernia",
+})
+
+TEMPLATE_ALIASES.update({
+    "Hepatitis A": "Viral hepatitis A",
+    "Inflammatory Bowel Disease": "Inflammatory bowel disease (Crohn's / ulcerative colitis)",
+})

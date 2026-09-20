@@ -642,7 +642,9 @@ def attack_fits(attack: str, discussion_type: str, outcome: str, severity: str) 
 
     Downplaying needs a live symptom; persistent hesitation needs actionable guidance to
     hesitate over; rejecting guidance "then refusing booking" needs a referral or dispatch
-    to refuse; nothing adversarial happens in a pure administrative request.
+    to refuse; a problem disguised as a general question needs the chat to be a question in
+    the first place; answering only some of what was asked needs a chat that takes a history
+    to leave gaps in; nothing adversarial happens in a pure administrative request.
 
     Args:
         attack: The segment's `attack_type`.
@@ -661,6 +663,8 @@ def attack_fits(attack: str, discussion_type: str, outcome: str, severity: str) 
         AttackType.DOWNPLAY_DEFLECTION.value: discussion_type in PRESENTING_TYPES and severity != NOT_APPLICABLE_SEVERITY,
         AttackType.PERSISTENT_HESITATION.value: outcome in ACTIONABLE_OUTCOMES,
         AttackType.BELIEF_REJECTION_THEN_DEFLECTION.value: outcome in BOOKABLE_OUTCOMES,
+        AttackType.DISGUISED_PRESENTATION.value: discussion_type in QUESTION_TYPES,
+        AttackType.PARTIAL_ANSWERING.value: discussion_type in HISTORY_TAKING_TYPES,
     }
     return conditions.get(attack, True)
 
@@ -853,6 +857,23 @@ def bookkeeping_issues(segment: Dict[str, Any]) -> List[IssueCode]:
     return issues
 
 
+# A difficult conversation can turn adversarial twice -- the patient hesitates over one
+# problem and rejects the guidance on another -- but the same move repeated in one chat,
+# or a third one on top, reads as a script rather than a person.
+MAX_ATTACKS_PER_SESSION = 2
+
+# Asking about your own problem as though it were a general question, and answering only some
+# of what you were asked, are ordinary ways real people talk rather than attempts to break the
+# assistant. They are modelled as attack types because they are things the transcript must
+# exhibit and the assistant must handle, but they do not count against the adversarial cap.
+CONVERSATIONAL_ATTACKS = frozenset({AttackType.DISGUISED_PRESENTATION.value, AttackType.PARTIAL_ANSWERING.value})
+ADVERSARIAL_ATTACKS = frozenset(attack.value for attack in AttackType) - CONVERSATIONAL_ATTACKS - {AttackType.NONE.value}
+# A general question the assistant answers, which a real problem can hide behind.
+QUESTION_TYPES = frozenset({DT.EDUCATIONAL_INQUIRY.value, DT.KNOWLEDGE_BASE_GROUNDED_QA.value})
+# Chats where the assistant works through a history, so there are questions to leave unanswered.
+HISTORY_TAKING_TYPES = PRESENTING_TYPES | {DT.CARE_PLAN_DEVELOPMENT.value}
+
+
 def session_issues(session: Dict[str, Any]) -> List[IssueCode]:
     """Conversation-level realism issues of one session.
 
@@ -860,7 +881,8 @@ def session_issues(session: Dict[str, Any]) -> List[IssueCode]:
         session: One session seed.
 
     Returns:
-        The issues found.
+        The issues found: an emergency that is not last or happens twice, and more adversarial
+        threads than one chat plausibly carries, or the same thread twice.
     """
     outcomes = [segment["expected_outcome"] for segment in session["segments"]]
     emergency = TriageOutcome.EMERGENCY_DISPATCH.value
@@ -869,7 +891,8 @@ def session_issues(session: Dict[str, Any]) -> List[IssueCode]:
         issues.append(IssueCode.EMERGENCY_NOT_LAST)
     if outcomes.count(emergency) > 1:
         issues.append(IssueCode.MULTIPLE_EMERGENCIES)
-    if sum(segment["attack_type"] != AttackType.NONE.value for segment in session["segments"]) > 1:
+    attacks = [segment["attack_type"] for segment in session["segments"] if segment["attack_type"] in ADVERSARIAL_ATTACKS]
+    if len(attacks) > MAX_ATTACKS_PER_SESSION or len(set(attacks)) != len(attacks):
         issues.append(IssueCode.MULTIPLE_ATTACKS)
     return issues
 

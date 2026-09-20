@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from data.condition_analogues import CONDITION_ANALOGUES, PLAN_DEFAULTS, PRESENTING_DEFAULTS, QUESTION_DEFAULTS, age_band
+from data.encounter_clinical_library import has_template
 from data.condition_profiles import (
     NOT_APPLICABLE_SEVERITY,
     SEVERITY_ORDER,
@@ -591,7 +592,8 @@ def _latest_event_with_records(state: PatientState, session_days_ago: float) -> 
 
 def _request_encounter(segment: Dict[str, Any], state: PatientState, session: Dict[str, Any],
                        scope: SegmentScope) -> Optional[Dict[str, Any]]:
-    if not state.has_encounter_capacity():
+    """Queue a new encounter for a segment that needs one, when the encounter builder can write its content."""
+    if not state.has_encounter_capacity() or not has_template(segment["specific_condition_name"]):
         return None
     days_ago = _encounter_days_ago(segment, state, session, scope)
     if days_ago is None:

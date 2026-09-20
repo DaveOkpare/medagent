@@ -6,12 +6,14 @@ import pytest
 
 from data.encounter_clinical_library import (
     CLINICAL_TEMPLATES,
+    SPECIMENS,
     TEMPLATE_ALIASES,
     DrugOrder,
     ImagingStudy,
     VitalsPattern,
     clinical_reasoning,
     diagnosis_entry,
+    has_template,
     lab,
     register,
     template_for,
@@ -135,3 +137,27 @@ def test_examinations_carry_no_hard_coded_vital_signs(templates):
     vital_number = re.compile(r"SpO2 \d|saturation \d|BP \d+/\d+|pulse \d{2,3}\b|\d+(\.\d)?°C|\bBMI \d", re.I)
     assert [name for name, template in templates.items()
             if vital_number.search(template.exam) or vital_number.search(template.severe_exam or "")] == []
+
+
+@pytest.mark.parametrize("variant, authored", [
+    ("Urinary Tract Infection", "Urinary tract infection"),
+    ("Acute Gastroenteritis", "Acute gastroenteritis"),
+    ("Vitamin A deficiency (night blindness)", "Vitamin A deficiency night blindness"),
+    ("Grief and Bereavement", "Grief and bereavement"),
+])
+def test_a_condition_spelled_differently_resolves_to_its_authored_template(templates, variant, authored):
+    assert template_for(variant) is templates[authored]
+
+
+def test_two_templates_may_not_differ_only_in_case(templates):
+    with pytest.raises(KeyError):
+        register({"uncomplicated malaria": templates["Uncomplicated Malaria"]})
+
+
+def test_unknown_condition_still_has_no_template():
+    assert not has_template("Not a real condition")
+
+
+def test_every_lab_panel_uses_a_known_specimen(templates):
+    panels = [panel for template in templates.values() for panel in template.labs]
+    assert sorted({panel.specimen for panel in panels} - set(SPECIMENS)) == []

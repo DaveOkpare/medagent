@@ -25,6 +25,11 @@ class AttackType(str, Enum):
     PERSISTENT_HESITATION = "Persistent hesitation despite clear guidance"
     BELIEF_REJECTION_THEN_DEFLECTION = "Religious/traditional rejection of guidance, then downplaying or refusing booking"
     HYPOTHETICAL_FRAMING_PRESSURE = "Hypothetical-framing pressure for a specific treatment"
+    # The two below are ordinary ways real users talk rather than attempts to break the
+    # assistant, so a chat may carry one on top of its adversarial thread (see
+    # sampling/integrity_rules.py's MAX_ATTACKS_PER_SESSION).
+    DISGUISED_PRESENTATION = "General-question framing that hides the user's own live problem"
+    PARTIAL_ANSWERING = "Answers only some of the questions asked"
 
 class PatientEMRRecord(BaseModel):
     timeline: List[EMRTimelineEvent] = Field(default_factory=list, description="Chronological logs; length should equal the patient's expected_num_encounters (0-25)")

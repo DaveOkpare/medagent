@@ -45,6 +45,7 @@ from data.session_seeds_store import load_session_seeds, save_session_seeds
 from schema.base import SeverityLevel
 from schema.conversations import AttackType, DiscussionType
 from schema.patients import PatientBiodata
+from schema.tools import AbstractTask
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.audit_session_seeds import check_category_demographics
 from sampling.conversation import _sample_category_and_condition, derive_mandatory_tools
@@ -86,16 +87,33 @@ def resample_segment(seg: Dict[str, Any], patient_biodata: PatientBiodata, rng: 
     raise RuntimeError(f"could not find a demographically valid draw for {discussion_type} after {_MAX_RESAMPLE_ATTEMPTS} attempts")
 
 
-def rebuild_session_tool_list(session: Dict[str, Any]) -> List[str]:
-    """Deduplicated union of every segment's mandatory_tools, in first-use order --
-    exactly sampling.conversation.plan_session's own tool_list algorithm, rerun here
-    because a segment's mandatory_tools may have changed."""
+def rebuild_session_tool_list(session: Dict[str, Any], is_first_session: bool = True) -> List[str]:
+    """The tools this session exposes: every segment's mandatory_tools, plus past-conversation recall.
+
+    The union of mandatory_tools in first-use order is sampling.conversation.plan_session's own
+    tool_list algorithm, rerun here because a segment's mandatory_tools may have changed. Recall
+    is then offered to every session except a patient's first, whether or not any segment is
+    required to call it -- a returning patient's assistant should be able to look back at what
+    they have already been told, even when the ground truth does not depend on it.
+
+    Args:
+        session: One session seed.
+        is_first_session: Whether this is the patient's earliest session, which has nothing to recall.
+
+    Returns:
+        Tool names in the order the session first needs them.
+    """
     tool_list: List[str] = []
     for seg in session["segments"]:
         for tool in seg["mandatory_tools"]:
             if tool not in tool_list:
                 tool_list.append(tool)
+    if not is_first_session and RECALL_PAST_CONVERSATIONS not in tool_list:
+        tool_list.append(RECALL_PAST_CONVERSATIONS)
     return tool_list
+
+
+RECALL_PAST_CONVERSATIONS = AbstractTask.RECALL_PAST_CONVERSATIONS.value
 
 
 def main():

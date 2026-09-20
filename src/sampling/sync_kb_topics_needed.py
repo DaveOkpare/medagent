@@ -26,11 +26,12 @@ import argparse
 import json
 import sys
 from collections import Counter
+from typing import Any, Dict, List
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
-from data.session_seeds_store import load_session_seeds
+from data.session_seeds_store import load_session_seeds, load_session_seeds_eval
 from schema.conversations import DiscussionType
 
 KB_TOPICS_PATH = Path(__file__).resolve().parents[1] / "data" / "kb_topics_needed.json"
@@ -38,23 +39,39 @@ KB_TOPICS_PATH = Path(__file__).resolve().parents[1] / "data" / "kb_topics_neede
 _KB_QA_VALUE = DiscussionType.KNOWLEDGE_BASE_GROUNDED_QA.value
 
 
+def _guideline_topic_counts(cohorts: List[Dict[str, Any]]) -> Counter:
+    """How many segments across every cohort need each (category, topic) guideline.
+
+    Both cohorts are counted: an eval segment needs its guideline fetched at run time exactly
+    as a train segment does, and counting only one left the other's topics off the worklist.
+
+    Args:
+        cohorts: Session-seed records by MRN, one dict per cohort.
+
+    Returns:
+        Segment counts by (category, topic).
+    """
+    counts: Counter = Counter()
+    for session_seeds in cohorts:
+        for record in session_seeds.values():
+            for session in record["sessions"]:
+                for seg in session["segments"]:
+                    if _value_of(seg["discussion_type"]) == _KB_QA_VALUE:
+                        counts[(_value_of(seg["category"]), seg["specific_condition_name"])] += 1
+    return counts
+
+
+def _value_of(field: Any) -> str:
+    """The stored string of a field that may still be an enum."""
+    return field.value if hasattr(field, "value") else field
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    session_seeds = load_session_seeds()
-
-    counts: Counter = Counter()
-    for record in session_seeds.values():
-        for session in record["sessions"]:
-            for seg in session["segments"]:
-                dtype = seg["discussion_type"]
-                dtype_value = dtype.value if hasattr(dtype, "value") else dtype
-                if dtype_value == _KB_QA_VALUE:
-                    category = seg["category"]
-                    category_value = category.value if hasattr(category, "value") else category
-                    counts[(category_value, seg["specific_condition_name"])] += 1
+    counts = _guideline_topic_counts([load_session_seeds(), load_session_seeds_eval()])
 
     existing_urls = {}
     if KB_TOPICS_PATH.exists():

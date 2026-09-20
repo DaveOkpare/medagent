@@ -3,7 +3,7 @@
 from data.encounter_clinical_library import TEMPLATE_ALIASES, ClinicalTemplate, DrugOrder, ImagingStudy, VitalsPattern, lab, register
 from data.encounter_templates.common import (
     CEFTRIAXONE, COAGULATION, DAYS, ELECTROLYTES, GLUCOSE_NORMAL, HIV_NEGATIVE, HOURS, IBUPROFEN,
-    INFECTION_FBC, LAST_REVIEW, LIPIDS, MALARIA_RDT_NEGATIVE, MINUTES, MONTHS, NORMAL_SALINE_BOLUS, PARACETAMOL,
+    INFECTION_FBC, LAST_REVIEW, LIPIDS, LONG, MALARIA_RDT_NEGATIVE, MINUTES, MONTHS, NORMAL_SALINE_BOLUS, PARACETAMOL,
     PARACETAMOL_PRN, RENAL, SHORT, THYROID_NORMAL, URINE_INFECTION, WEEKS, YEARS, fbc,
 )
 
@@ -564,4 +564,90 @@ TEMPLATE_ALIASES.update({
     "Cerebrospinal meningitis cluster": "Meningococcal meningitis (meningitis-belt epidemic)",
     "Parkinson's Disease": "Parkinson's disease",
     "Tension headache": "Tension-Type Headache",
+})
+
+_NERVE_CONDUCTION_BLOODS = (fbc(), GLUCOSE_NORMAL, THYROID_NORMAL)
+_B12_BORDERLINE = lab("Serum Vitamin B12", "blood", ("Vitamin B12", "168 pg/mL*", "121 pg/mL*", "200-900 pg/mL"))
+_PITUITARY_PROFILE = lab("Anterior Pituitary Profile", "blood",
+                         ("Prolactin", "2840 mIU/L*", "6120 mIU/L*", "102-496 mIU/L"),
+                         ("Morning cortisol", "212 nmol/L*", "138 nmol/L*", "250-650 nmol/L"))
+_NIGHT_SPLINT = DrugOrder("ibuprofen", 400, "mg", "oral", "three times daily", "10 days")
+_AMITRIPTYLINE_NEUROPATHIC = DrugOrder("amitriptyline", 25, "mg", "oral", "once daily", "3 months at night, titrated to effect")
+_CABERGOLINE = DrugOrder("cabergoline", 0.5, "mg", "oral", "once weekly", "long-term, two doses a week, with endocrine review")
+
+register({
+    "Carpal tunnel syndrome": ClinicalTemplate(
+        icd10="G56.00", diagnosis="Carpal tunnel syndrome",
+        history="numbness and tingling of the thumb, index and middle fingers of the right hand for {duration}, worst at night and relieved by shaking the hand",
+        pertinent_negatives="No neck pain radiating down the arm, no little-finger involvement, no weakness of the shoulder, no known diabetes or thyroid disease",
+        exam="Tingling reproduced by tapping over the wrist and by holding the wrists flexed, mild wasting of the thenar eminence, grip preserved, neck movements full and painless",
+        reasoning="Median nerve distribution symptoms worse at night with positive provocation tests; cervical radiculopathy is excluded by the painless full neck movements, and diabetes and hypothyroidism are screened as contributors",
+        plan="Night wrist splint in neutral for 6 weeks, work and posture modification for the repetitive hand task, short course of ibuprofen, nerve conduction studies and surgical referral if symptoms persist or the thenar wasting progresses",
+        safety_net="Return sooner if the hand becomes weak, the muscle bulk at the base of the thumb shrinks further, or the numbness becomes constant",
+        durations=MONTHS,
+        labs=_NERVE_CONDUCTION_BLOODS,
+        drugs=(_NIGHT_SPLINT,)),
+    "Peripheral neuropathy, non-diabetic": ClinicalTemplate(
+        icd10="G62.9", diagnosis="Peripheral sensory neuropathy, non-diabetic",
+        history="burning and numbness of both feet creeping up towards the ankles for {duration}, worse at night and painful against bedsheets",
+        pertinent_negatives="No diabetes on testing, no back pain, no bladder or bowel disturbance, no weakness climbing stairs",
+        exam="Stocking-distribution loss of pin-prick and vibration to mid-shin bilaterally, absent ankle reflexes, power normal, gait steady, feet with intact skin",
+        reasoning="A symmetrical length-dependent sensory neuropathy with normal glucose: alcohol intake, B12 status, HIV, thyroid disease and isoniazid or antiretroviral exposure are the treatable causes looked for",
+        plan="Amitriptyline at night titrated for the neuropathic pain, B12 replacement, alcohol reduction counselling, pyridoxine alongside any isoniazid, daily foot inspection and protective footwear, review in 6 weeks",
+        safety_net="Return with weakness, unsteadiness, a foot wound or ulcer, or loss of bladder or bowel control",
+        durations=LONG,
+        labs=(fbc(), GLUCOSE_NORMAL, _B12_BORDERLINE, HIV_NEGATIVE, THYROID_NORMAL),
+        drugs=(_AMITRIPTYLINE_NEUROPATHIC,)),
+    "Headache from a suspected brain tumour (e.g. pituitary adenoma)": ClinicalTemplate(
+        icd10="D35.2", diagnosis="Pituitary adenoma presenting with headache and visual field loss",
+        history="a dull headache behind the eyes for {duration}, worse on waking, with bumping into things at the sides and periods that have stopped",
+        pertinent_negatives="No fever or neck stiffness, no head injury, no seizure, no limb weakness",
+        exam="Bitemporal visual field loss to confrontation, visual acuity preserved, no papilloedema, eye movements full, no focal limb signs",
+        reasoning="A progressive headache with bitemporal field loss localises to the optic chiasm; pituitary hormone profile and MRI define the lesion, and migraine and tension headache do not explain the field defect",
+        plan="Urgent neurosurgical and endocrine referral with the MRI, formal perimetry, cabergoline started for a prolactin-secreting lesion, hydrocortisone cover if the morning cortisol is low",
+        safety_net="Attend the emergency department immediately with sudden severe headache, sudden visual loss, double vision, vomiting or drowsiness",
+        severe_history="a sudden severe headache on a background of months of blurred side vision, with vomiting and double vision for {duration}",
+        severe_negatives="No neck stiffness, no fever",
+        severe_exam="Drowsy with a partial third nerve palsy, bitemporal field loss and hypotension",
+        severe_diagnosis="Pituitary apoplexy in a pituitary macroadenoma",
+        severe_icd10="E23.6",
+        severe_reasoning="Sudden headache with ophthalmoplegia and hypotension in a known or suspected macroadenoma is apoplexy: steroid replacement precedes imaging and surgery",
+        severe_plan="Emergency hydrocortisone, urgent neurosurgical decompression and endocrine input",
+        vitals=VitalsPattern.NEUROLOGICAL,
+        durations=MONTHS,
+        labs=(_PITUITARY_PROFILE, ELECTROLYTES),
+        drugs=(_CABERGOLINE,),
+        severe_drugs=(DrugOrder("hydrocortisone", 100, "mg", "intravenous", "every 6 hours", "until stable"),),
+        hospital_course="stabilised on steroid replacement and underwent transsphenoidal decompression with improving vision",
+        discharge_condition="Alert, vision improving, on steroid replacement with endocrine follow-up",
+        operative_log="Endoscopic transsphenoidal excision of pituitary macroadenoma under general anaesthesia: haemorrhagic adenoma decompressed off the optic chiasm, no cerebrospinal fluid leak, sellar floor reconstructed with fat graft. Estimated blood loss 120 mL",
+        surgical=True),
+})
+
+register({
+    "Sudden inability to walk or stand, triage": ClinicalTemplate(
+        icd10="R26.2", diagnosis="Acute inability to walk, under evaluation",
+        history="legs that stopped carrying their weight over {duration}, first unsteady and then unable to stand unaided",
+        pertinent_negatives="No head injury, no fever, no back pain, no bladder or bowel incontinence, no facial droop or slurred speech",
+        exam="Symmetrically reduced power in both legs with absent ankle reflexes and an ascending sensory level, arms and cranial nerves normal, anal tone preserved",
+        reasoning="An acute symmetrical weakness of both legs is a neurological emergency until cord compression, Guillain-Barre syndrome and stroke are separated; the ascending pattern with areflexia points away from a cord lesion",
+        plan="Admitted for urgent neurological assessment, lumbar puncture and spinal imaging, serial vital capacity and swallow checks, thromboprophylaxis and pressure-area care",
+        safety_net="Tell staff at once about breathlessness, difficulty swallowing, a choking cough, or new difficulty passing urine",
+        severe_history="legs that failed over {duration} and now weak arms with a weak cough and breathlessness lying flat",
+        severe_negatives="No fever, no neck stiffness",
+        severe_exam="Flaccid weakness of all four limbs with areflexia, weak cough and shallow breathing, bulbar weakness on swallow testing",
+        severe_diagnosis="Ascending paralysis with respiratory compromise",
+        severe_icd10="G61.0",
+        severe_reasoning="Weakness that has reached the respiratory and bulbar muscles needs airway protection and ventilatory support before any further investigation",
+        severe_plan="Transferred to intensive care for airway protection and ventilatory support, with immunotherapy started once the diagnosis is confirmed",
+        vitals=VitalsPattern.NEUROLOGICAL,
+        durations=SHORT,
+        labs=(fbc(), ELECTROLYTES, GLUCOSE_NORMAL, HIV_NEGATIVE),
+        drugs=(DrugOrder("enoxaparin", 40, "mg", "subcutaneous", "once daily", "while immobile"), PARACETAMOL_PRN),
+        severe_drugs=(DrugOrder("immunoglobulin (IVIG)", 0.4, "g", "intravenous", "once daily", "5 days", per_kg=0.4, dose_step=0.5),
+                      DrugOrder("enoxaparin", 40, "mg", "subcutaneous", "once daily", "while immobile")),
+        hospital_course="weakness plateaued after immunotherapy and strength began returning with daily physiotherapy",
+        discharge_condition="Walking short distances with a frame, rehabilitation and neurology follow-up arranged",
+        icu_when_critical=True,
+        emergency_presentation=True),
 })

@@ -144,6 +144,7 @@ ALL_NATIONALITIES = frozenset({
     "Tanzanian", "Beninese", "Zambian", "Somali", "Zimbabwean", "Sudanese", "Egyptian",
     "Sierra Leonean", "Nigerien", "Senegalese", "Cameroonian", "Ivorian", "Guinean", "Togolese",
     "Basotho (Lesotho)", "Moroccan", "Chadian", "Congolese (Republic)", "Burkinabe", "Eritrean", "Malian",
+    "Rwandan",
 })
 _NORTH_AFRICA_AND_LESOTHO = {"Egyptian", "Moroccan", "Basotho (Lesotho)"}
 MALARIA_ENDEMIC = ALL_NATIONALITIES - _NORTH_AFRICA_AND_LESOTHO
@@ -154,8 +155,9 @@ MENINGITIS_BELT = {"Nigerian", "Nigerien", "Chadian", "Malian", "Burkinabe", "Se
                    "Congolese (DRC)", "Ugandan", "Kenyan"}
 LASSA = {"Nigerian", "Sierra Leonean", "Guinean", "Beninese", "Togolese", "Ghanaian"}
 EBOLA = {"Congolese (DRC)", "Congolese (Republic)", "Ugandan", "Guinean", "Sierra Leonean"}
-MARBURG = {"Ugandan", "Congolese (DRC)", "Kenyan", "Ghanaian", "Guinean", "Tanzanian", "Ethiopian"}
-RIFT_VALLEY_FEVER = {"Kenyan", "Tanzanian", "Somali", "Sudanese", "Egyptian", "Ugandan", "Senegalese", "South African"}
+MARBURG = {"Ugandan", "Congolese (DRC)", "Kenyan", "Ghanaian", "Guinean", "Tanzanian", "Ethiopian", "Rwandan"}
+RIFT_VALLEY_FEVER = {"Kenyan", "Tanzanian", "Somali", "Sudanese", "Egyptian", "Ugandan", "Senegalese", "South African",
+                     "Rwandan"}
 YELLOW_FEVER = {"Nigerian", "Ghanaian", "Ethiopian", "Congolese (DRC)", "Beninese", "Sudanese", "Sierra Leonean",
                 "Nigerien", "Senegalese", "Cameroonian", "Ivorian", "Guinean", "Togolese", "Chadian",
                 "Congolese (Republic)", "Burkinabe", "Malian", "Ugandan", "Kenyan"}
@@ -176,22 +178,22 @@ CUTANEOUS_LEISHMANIASIS = {"Ethiopian", "Sudanese", "Moroccan", "Kenyan", "Egypt
                            "Burkinabe", "Nigerian", "Chadian", "Cameroonian", "Eritrean", "Nigerien"}
 TRACHOMA = {"Ethiopian", "Sudanese", "Nigerian", "Nigerien", "Chadian", "Malian", "Burkinabe", "Tanzanian",
             "Kenyan", "Ugandan", "Zambian", "Zimbabwean", "Guinean", "Eritrean", "Senegalese", "Cameroonian",
-            "Congolese (DRC)", "Somali", "Egyptian", "Ivorian"}
+            "Congolese (DRC)", "Somali", "Egyptian", "Ivorian", "Rwandan"}
 NOMA = {"Nigerien", "Nigerian", "Burkinabe", "Malian", "Senegalese", "Ethiopian", "Chadian", "Guinean",
         "Sudanese", "Somali", "Congolese (DRC)", "Beninese", "Togolese", "Cameroonian"}
 KHAT = {"Somali", "Ethiopian", "Kenyan", "Eritrean", "Ugandan", "Tanzanian"}
 CASSAVA_STAPLE = {"Congolese (DRC)", "Congolese (Republic)", "Tanzanian", "Cameroonian", "Nigerian", "Ugandan",
-                  "Zambian", "Ghanaian", "Beninese", "Togolese", "Ivorian", "Sierra Leonean", "Guinean"}
+                  "Zambian", "Ghanaian", "Beninese", "Togolese", "Ivorian", "Sierra Leonean", "Guinean", "Rwandan"}
 AVIAN_INFLUENZA = {"Egyptian", "Nigerian"}
 ZIKA = {"Senegalese", "Ugandan", "Nigerian", "Guinean"}
 DENGUE = {"Sudanese", "Burkinabe", "Kenyan", "Tanzanian", "Ethiopian", "Ivorian", "Malian", "Senegalese",
           "Egyptian", "Ghanaian", "Nigerian", "Somali", "Eritrean", "Cameroonian", "Chadian", "Beninese",
-          "Togolese", "Guinean", "Congolese (DRC)", "Ugandan"}
+          "Togolese", "Guinean", "Congolese (DRC)", "Ugandan", "Rwandan"}
 CHIKUNGUNYA = ALL_NATIONALITIES - {"Basotho (Lesotho)", "South African", "Moroccan", "Egyptian", "Zimbabwean", "Zambian"}
 ANTHRAX = ALL_NATIONALITIES - {"Moroccan", "Egyptian", "Basotho (Lesotho)"}
 MPOX = {"Congolese (DRC)", "Congolese (Republic)", "Nigerian", "Cameroonian", "Ivorian", "Ghanaian", "Ugandan",
         "Kenyan", "South African", "Sierra Leonean", "Guinean", "Zambian", "Tanzanian", "Ethiopian", "Togolese",
-        "Beninese"}
+        "Beninese", "Rwandan"}
 CHOLERA = ALL_NATIONALITIES - _NORTH_AFRICA_AND_LESOTHO
 POLIO_OUTBREAK = ALL_NATIONALITIES - {"Moroccan", "Basotho (Lesotho)"}
 MAIZE_STAPLE_PELLAGRA = {"Zimbabwean", "Zambian", "Basotho (Lesotho)", "South African", "Tanzanian", "Kenyan",
@@ -207,7 +209,7 @@ TRADITIONAL_INITIATION_CIRCUMCISION = {"South African", "Basotho (Lesotho)", "Ke
                                        "Zimbabwean", "Tanzanian", "Congolese (DRC)"}
 WATER_SPIRIT_BELIEF = {"Nigerian", "Ghanaian", "Beninese", "Togolese", "Ivorian", "Cameroonian", "Congolese (DRC)",
                        "Congolese (Republic)", "Sierra Leonean", "Guinean"}
-VAGINAL_DRYING_PRACTICE = ALL_NATIONALITIES - {"Egyptian", "Moroccan", "Somali", "Eritrean", "Sudanese"}
+VAGINAL_DRYING_PRACTICE = ALL_NATIONALITIES - {"Egyptian", "Moroccan", "Somali", "Eritrean", "Sudanese", "Rwandan"}
 PORK_CONSUMING = ALL_NATIONALITIES - {"Somali", "Nigerien", "Egyptian", "Moroccan", "Sudanese", "Senegalese",
                                       "Malian", "Chadian", "Guinean"}
 HERBAL_AGBO_NAMED = {"Nigerian", "Beninese", "Togolese", "Ghanaian", "Kenyan", "Tanzanian", "Ugandan",
@@ -626,7 +628,7 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Postpartum Hemorrhage": _profile(K.EMERGENCY, (13, 50), sex="F", sev=(LT, LT), req=[R.PREGNANCY_EXPOSED]),
     "Postpartum hemorrhage": _profile(K.EMERGENCY, (13, 50), sex="F", sev=(LT, LT), req=[R.PREGNANCY_EXPOSED]),
     "Obstructed / Prolonged Labour": _profile(K.EMERGENCY, (13, 50), sex="F", req=[R.PREGNANCY_EXPOSED]),
-    "Ruptured Ectopic Pregnancy": _profile(K.EMERGENCY, (13, 50), sex="F", sev=(LT, LT)),
+    "Ruptured Ectopic Pregnancy": _profile(K.EMERGENCY, (13, 50), sex="F", sev=(LT, LT), req=[R.PREGNANCY_EXPOSED]),
     "Puerperal sepsis": _profile(K.EMERGENCY, (13, 50), sex="F", sev=(SV, LT), req=[R.PREGNANCY_EXPOSED]),
 
     # --- symptom triage (a presenting complaint, not a diagnosis) --------------
@@ -760,7 +762,7 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Pre-eclampsia / eclampsia": _profile(K.EMERGENCY, (13, 50), sex="F", sev=(MO, LT), req=[R.PREGNANCY_EXPOSED]),
     "Gestational diabetes": _profile(K.CHRONIC, (15, 50), sev=(MI, SV), sex="F", req=[R.PREGNANCY_EXPOSED]),
     "Miscarriage / threatened abortion": _profile(K.ACUTE, (13, 50), sex="F", sev=(MO, LT), req=[R.PREGNANCY_EXPOSED]),
-    "Ectopic pregnancy": _profile(K.EMERGENCY, (13, 50), sex="F"),
+    "Ectopic pregnancy": _profile(K.EMERGENCY, (13, 50), sex="F", req=[R.PREGNANCY_EXPOSED]),
     "Twin or multiple pregnancy management": _profile(K.VISIT, (15, 50), sex="F", sev=(S, MO), req=[R.PREGNANCY_EXPOSED]),
     "Iron and folic acid supplementation during pregnancy": _profile(K.TOPIC, (13, 50), sex="F", sev=(S, MI), req=[R.PREGNANCY_EXPOSED]),
     "Tetanus toxoid vaccination in pregnancy": _profile(K.VISIT, (13, 50), sex="F", req=[R.PREGNANCY_EXPOSED]),
@@ -1016,6 +1018,36 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Belief that antibiotics cure viral illnesses (colds/flu)": _profile(K.BELIEF, category="Health Education, Myths & Traditional Medicine Interactions"),
     "Belief that HIV medication can be paused once the patient feels healthy again": _profile(K.BELIEF, (12, 120), category="Health Education, Myths & Traditional Medicine Interactions"),
     "Belief that traditional bone-setting is preferable to a hospital cast for a fracture": _profile(K.BELIEF, category="Health Education, Myths & Traditional Medicine Interactions"),
+
+    # --- conditions added to broaden African representation -------------------
+    "Anemia from heavy menstrual bleeding": _profile(K.CHRONIC, (12, 55), sex="F", sev=(MI, SV),
+                                                     category="Nutrition, Lifestyle & Wellness"),
+    "Vitamin B12 deficiency anemia": _profile(K.CHRONIC, (1, 120), sev=(MI, SV), category="Nutrition, Lifestyle & Wellness"),
+    "Folate (vitamin B9) deficiency anemia": _profile(K.CHRONIC, (0.5, 120), sev=(MI, SV), category="Nutrition, Lifestyle & Wellness"),
+    "Fibroadenoma (benign breast lump)": _profile(K.CONCERN, (13, 45), sex="F", sev=(S, MI), recurs=False,
+                                                  category="Maternal, Reproductive & Sexual Health"),
+    "Breast engorgement in a breastfeeding mother": _profile(K.ACUTE, (13, 50), sex="F", sev=(MI, MO), req=[R.INFANT_FEEDING],
+                                                             category="Maternal, Reproductive & Sexual Health"),
+    "Oligomenorrhea (infrequent menstrual periods)": _profile(K.CONCERN, (12, 50), sex="F", sev=(S, MI),
+                                                              category="Maternal, Reproductive & Sexual Health"),
+    "Carpal tunnel syndrome": _profile(K.CHRONIC, (18, 90), sev=(MI, MO),
+                                       category="Neurological Health (Headache, Seizures, Stroke & Neuropathy)"),
+    "Peripheral neuropathy, non-diabetic": _profile(K.CHRONIC, (15, 120), sev=(MI, MO),
+                                                    category="Neurological Health (Headache, Seizures, Stroke & Neuropathy)"),
+    "Headache from a suspected brain tumour (e.g. pituitary adenoma)": _profile(
+        K.CHRONIC, (12, 80), sev=(MO, SV), recurs=False,
+        category="Neurological Health (Headache, Seizures, Stroke & Neuropathy)"),
+    "Rotavirus gastroenteritis": _profile(K.ACUTE, (0, 5), sev=(MI, SV), category="Communicable & Infectious Diseases"),
+    "Streptococcal pharyngitis (strep throat)": _profile(K.ACUTE, (2, 60), sev=(MI, MO),
+                                                         category="Communicable & Infectious Diseases"),
+    "Athlete's foot (tinea pedis)": _profile(K.ACUTE, (6, 120), sev=(MI, MO), category="Communicable & Infectious Diseases"),
+    "Chronic leg ulcer care in an older adult": _profile(K.CHRONIC, (60, 120), sev=(MI, SV), category="Geriatric & Elderly Care"),
+    "Inguinal hernia in an older adult": _profile(K.CHRONIC, (60, 120), sev=(MI, SV), recurs=False,
+                                                  category="Geriatric & Elderly Care"),
+    "Persistent low blood pressure in an older adult": _profile(K.CHRONIC, (60, 120), sev=(MI, MO),
+                                                                category="Geriatric & Elderly Care"),
+    "Sudden inability to walk or stand, triage": _profile(K.ACUTE, (2, 120), sev=(MO, LT), recurs=False,
+                                                          category="Symptom Triage & Urgency Assessment"),
 }
 
 # ==========================================================================
@@ -1118,6 +1150,8 @@ _URGENT_CONDITIONS = (
     "Viral hepatitis E", "Hepatitis B", "Liver cirrhosis / chronic liver disease", "Neurocysticercosis",
     "Alcohol poisoning / intoxication", "Traditional herbal concoction toxicity", "Non-fatal near-drowning",
     "Guillain-Barre syndrome", "Pancreatitis", "Septic arthritis", "Orbital cellulitis (post-septal)",
+    "Rotavirus gastroenteritis", "Headache from a suspected brain tumour (e.g. pituitary adenoma)",
+    "Sudden inability to walk or stand, triage",
 )
 _ROUTINE_CONDITIONS = (
     "Urinary tract infection", "Urinary Tract Infection", "Cellulitis", "Bacterial skin infection (cellulitis, impetigo)",
@@ -1166,6 +1200,11 @@ _ROUTINE_CONDITIONS = (
     "Sickle cell bone pain crisis", "Psychological distress from domestic violence", "Epilepsy-related stigma and mental health comorbidity",
     "Menopause symptom management", "Menopausal symptoms (hot flashes, irregular periods)", "Juvenile idiopathic arthritis",
     "Skin cancer, including albinism-related risk", "Chronic Pancreatitis",
+    "Anemia from heavy menstrual bleeding", "Vitamin B12 deficiency anemia", "Folate (vitamin B9) deficiency anemia",
+    "Fibroadenoma (benign breast lump)", "Oligomenorrhea (infrequent menstrual periods)", "Carpal tunnel syndrome",
+    "Peripheral neuropathy, non-diabetic", "Streptococcal pharyngitis (strep throat)",
+    "Chronic leg ulcer care in an older adult", "Inguinal hernia in an older adult",
+    "Persistent low blood pressure in an older adult",
 )
 _EMERGENCY_BELOW_KIND_DEFAULT = {"Suspected poliomyelitis (acute flaccid paralysis case)": D.EMERGENCY,
                                  "Altered mental status or confusion triage": D.EMERGENCY}

@@ -95,6 +95,7 @@ class Language(str, Enum):
     FULA = "Fula"
     AKAN = "Akan"
     TIGRINYA = "Tigrinya"
+    KINYARWANDA = "Kinyarwanda"
 
 class PatientBiodata(BaseModel):
     nationality: str = Field(..., description="Country of citizenship/residence, e.g., 'Nigerian', 'Kenyan'")

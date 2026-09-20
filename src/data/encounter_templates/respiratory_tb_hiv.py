@@ -468,3 +468,35 @@ TEMPLATE_ALIASES.update({
     "Chronic Obstructive Pulmonary Disease": "Chronic Obstructive Pulmonary Disease (COPD)",
     "HIV/AIDS on antiretroviral therapy": "HIV/AIDS (on Antiretroviral Therapy)",
 })
+
+_ANTISTREPTOLYSIN_O = lab("Antistreptolysin O Titre", "blood",
+                          ("ASO titre", "420 IU/mL*", "680 IU/mL*", "<200 IU/mL"))
+_PENICILLIN_V = DrugOrder("phenoxymethylpenicillin", 500, "mg", "oral", "four times daily", "10 days", per_kg=12.5, dose_step=62.5)
+
+register({
+    "Streptococcal pharyngitis (strep throat)": ClinicalTemplate(
+        icd10="J02.0", diagnosis="Group A streptococcal pharyngitis",
+        history="sudden sore throat with fever and painful swallowing for {duration}, without cough or runny nose",
+        pertinent_negatives="No cough, no hoarseness, no drooling, no difficulty opening the mouth, no rash",
+        exam="Febrile with swollen red tonsils bearing white exudate, tender enlarged anterior cervical nodes, no trismus and no uvular deviation",
+        reasoning="Four Centor criteria with a positive throat-swab rapid antigen test and a raised ASO titre: treating confirmed group A streptococcus prevents rheumatic fever, which remains common in this setting, while viral sore throat is left untreated",
+        plan="Phenoxymethylpenicillin for the full 10 days explained as rheumatic fever prevention, paracetamol, warm salt-water gargles and fluids, household contacts with sore throat to be checked",
+        safety_net="Return urgently with drooling, difficulty breathing or opening the mouth, a muffled voice, or a swollen painful neck; return in 3 weeks with joint pains or breathlessness",
+        severe_history="a severe one-sided sore throat for {duration} with a muffled voice and difficulty opening the mouth",
+        severe_negatives="No stridor, no drooling at rest",
+        severe_exam="High fever with unilateral tonsillar swelling pushing the uvula across, trismus and tender cervical nodes",
+        severe_diagnosis="Peritonsillar abscess (quinsy) complicating streptococcal pharyngitis",
+        severe_icd10="J36",
+        severe_reasoning="Unilateral swelling with uvular deviation and trismus is a peritonsillar abscess needing drainage, not oral antibiotics alone",
+        severe_plan="Admitted for intravenous benzylpenicillin and metronidazole with ENT aspiration or incision of the abscess",
+        vitals=VitalsPattern.FEBRILE,
+        durations=SHORT,
+        labs=(_ANTISTREPTOLYSIN_O, INFECTION_FBC),
+        drugs=(_PENICILLIN_V, PARACETAMOL),
+        severe_drugs=(DrugOrder("benzylpenicillin", 1.2, "g", "intravenous", "every 6 hours", "48 hours then oral"),
+                      DrugOrder("metronidazole", 500, "mg", "intravenous", "every 8 hours", "48 hours then oral",
+                                per_kg=7.5, dose_step=25),
+                      PARACETAMOL),
+        hospital_course="abscess drained with rapid relief of pain and trismus, switched to oral antibiotics after 48 hours",
+        discharge_condition="Swallowing comfortably, afebrile, completing the oral course"),
+})

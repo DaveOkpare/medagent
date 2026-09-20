@@ -344,3 +344,8 @@ lab("Cerebrospinal Fluid Analysis", "csf", ("White cells", "2 cells/uL", "3 cell
 TEMPLATE_ALIASES.update({
     "Typhoid fever": "Typhoid Fever",
 })
+
+TEMPLATE_ALIASES.update({
+    # Recorded generically in the EMR catalog; an encounter for it is the uncomplicated illness.
+    "Malaria": "Uncomplicated Malaria",
+})

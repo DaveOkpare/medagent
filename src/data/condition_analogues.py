@@ -496,6 +496,32 @@ CONDITION_ANALOGUES: Dict[str, Tuple[str, ...]] = {
     "Cerebral Palsy": ("Developmental delay", "Epilepsy"),
     "Cerebral palsy": ("Developmental delay",),
     "Cerebral palsy, neurological aspect": ("Developmental delay",),
+
+    # --- conditions added to broaden African representation -------------------
+    "Anemia from heavy menstrual bleeding": ("Menorrhagia (heavy menstrual bleeding)", "Iron-deficiency anemia (dietary)",
+                                             "Uterine fibroids"),
+    "Vitamin B12 deficiency anemia": ("Folate (vitamin B9) deficiency anemia", "Iron-deficiency anemia (dietary)",
+                                      "Peripheral neuropathy, non-diabetic"),
+    "Folate (vitamin B9) deficiency anemia": ("Vitamin B12 deficiency anemia", "Iron-deficiency anemia (dietary)"),
+    "Fibroadenoma (benign breast lump)": ("Breast cancer / breast lump evaluation", "New lump or mass, triage"),
+    "Breast engorgement in a breastfeeding mother": ("Mastitis / breastfeeding complications", "Exclusive breastfeeding guidance"),
+    "Oligomenorrhea (infrequent menstrual periods)": ("Menstrual irregularities", "Polycystic ovary syndrome (PCOS)"),
+    "Carpal tunnel syndrome": ("Tendinitis / repetitive strain injury", "Neck pain / cervical spondylosis",
+                               "Occupational muscle strain"),
+    "Peripheral neuropathy, non-diabetic": ("Diabetic peripheral neuropathy", "Vitamin B12 deficiency anemia",
+                                            "Chronic pain rehabilitation"),
+    "Headache from a suspected brain tumour (e.g. pituitary adenoma)": ("Severe headache triage (red-flag screening)",
+                                                                       "Migraine", "Tension-Type Headache"),
+    "Rotavirus gastroenteritis": ("Pediatric diarrhea with dehydration", "Acute gastroenteritis", "Acute watery diarrhea"),
+    "Streptococcal pharyngitis (strep throat)": ("Tonsillitis / pharyngitis", "Common cold / upper respiratory tract infection"),
+    "Athlete's foot (tinea pedis)": ("Tinea (ringworm) infection", "Fungal nail infection (onychomycosis)",
+                                     "Contact dermatitis"),
+    "Chronic leg ulcer care in an older adult": ("Chronic non-healing wound", "Diabetic foot ulcer", "Pressure ulcer / bed sore"),
+    "Inguinal hernia in an older adult": ("Inguinal or umbilical hernia", "Acute abdominal pain triage"),
+    "Persistent low blood pressure in an older adult": ("Falls risk assessment in the elderly", "Polypharmacy review",
+                                                        "Age-related frailty"),
+    "Sudden inability to walk or stand, triage": ("Severe generalized weakness triage", "Sciatica",
+                                                  "Stroke / Cerebrovascular Accident (FAST criteria)"),
 }
 
 

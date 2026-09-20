@@ -33,12 +33,20 @@ import pathlib
 from typing import Any, Dict, List
 
 DATA_PATH = pathlib.Path(__file__).parent / "session_seeds.json"
+EVAL_DATA_PATH = pathlib.Path(__file__).parent / "session_seeds_eval.json"
 
 
 def load_session_seeds() -> Dict[str, List[Dict[str, Any]]]:
     if not DATA_PATH.exists():
         return {}
     return json.loads(DATA_PATH.read_text(encoding="utf-8"))
+
+
+def load_session_seeds_eval() -> Dict[str, List[Dict[str, Any]]]:
+    """The eval cohort's session seeds, empty when the file has not been built yet."""
+    if not EVAL_DATA_PATH.exists():
+        return {}
+    return json.loads(EVAL_DATA_PATH.read_text(encoding="utf-8"))
 
 
 def save_session_seeds(data: Dict[str, List[Dict[str, Any]]]) -> None:

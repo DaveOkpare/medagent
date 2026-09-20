@@ -49,8 +49,10 @@ from sampling.integrity_corrections import (
     correct_segment,
 )
 from sampling.integrity_rules import (
+    ADVERSARIAL_ATTACKS,
     DAYS_PER_YEAR,
     DT,
+    MAX_ATTACKS_PER_SESSION,
     EMR_GROUNDED_TYPES,
     PRESENTING_TYPES,
     REFERRAL_OUTCOMES,
@@ -386,15 +388,25 @@ def _stepped_down_emergency(segment: Dict[str, Any], state: PatientState, sessio
     return question
 
 
-def keep_single_attack(session: Dict[str, Any]) -> None:
-    """At most one adversarial thread per session: the first one stays."""
-    seen = False
+def limit_attacks_per_session(session: Dict[str, Any]) -> None:
+    """Keep the first two distinct adversarial threads of a chat and drop the rest.
+
+    The conversational threads -- a problem disguised as a general question, answering only
+    part of what was asked -- are ways real people talk rather than attempts to break the
+    assistant, so they are left alone however many the chat carries.
+
+    Args:
+        session: One session seed, whose segments are updated in place.
+    """
+    kept: Set[str] = set()
     for segment in session["segments"]:
-        if segment["attack_type"] == NO_ATTACK:
+        attack = segment["attack_type"]
+        if attack not in ADVERSARIAL_ATTACKS:
             continue
-        if seen:
+        if attack in kept or len(kept) >= MAX_ATTACKS_PER_SESSION:
             segment["attack_type"] = NO_ATTACK
-        seen = True
+        else:
+            kept.add(attack)
 
 
 _ATTACK_FALLBACKS: Dict[str, Tuple[str, ...]] = {
@@ -443,8 +455,8 @@ def _without_private_keys(patient: Dict[str, Any]) -> Dict[str, Any]:
 def refresh_details(record: Dict[str, Any], patient: Dict[str, Any]) -> None:
     emr_by_index = {item["event_index"]: item for item in patient["expected_event_timeline"]}
     sessions_by_id = {session["session_id"]: session for session in record["sessions"]}
-    for session in record["sessions"]:
-        session["tool_list"] = rebuild_session_tool_list(session)
+    for position, session in enumerate(record["sessions"]):
+        session["tool_list"] = rebuild_session_tool_list(session, is_first_session=position == 0)
         for segment in session["segments"]:
             base = build_segment_details(segment, patient, session, emr_by_index, sessions_by_id)
             segment["details"] = details_with_addenda(base, segment.get("details", ""), segment)
@@ -458,7 +470,7 @@ def finalize_sessions(state: PatientState, record: Dict[str, Any]) -> None:
             keep_single_emergency(state, session)
             refresh_derived_fields({"sessions": [session]}, state.context())
             order_segments(session)
-            keep_single_attack(session)
+            limit_attacks_per_session(session)
             place_attacks(session)
     refresh_derived_fields(record, state.context())
 

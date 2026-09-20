@@ -12,6 +12,7 @@ Clinical templates live in the data/encounter_templates package; this module hol
 structures and the lookup.
 """
 
+import re
 from dataclasses import dataclass
 from enum import Enum
 from typing import Any, Dict, Optional, Tuple
@@ -55,7 +56,7 @@ class VitalsPattern(Enum):
                 "diastolic": diastolic * step, "temperature": onset + temperature * step, "desaturation": desaturation * step}
 
 
-_SPECIMENS = {"blood": "Whole Blood / Serum", "urine": "Random Urine / 24hr Urine", "sputum": "Sputum Culture",
+SPECIMENS = {"blood": "Whole Blood / Serum", "urine": "Random Urine / 24hr Urine", "sputum": "Sputum Culture",
               "stool": "Stool Specimen", "csf": "Cerebrospinal Fluid"}
 _MODALITIES = {"xray": "Digital Radiography (X-Ray)", "us": "Ultrasonography (US)", "ct": "Computed Tomography (CT)",
                "mri": "Magnetic Resonance Imaging (MRI)"}
@@ -78,7 +79,7 @@ class LabPanel:
         Returns:
             The report.
         """
-        return {"specimen": _SPECIMENS[self.specimen], "panel_name": self.panel_name,
+        return {"specimen": SPECIMENS[self.specimen], "panel_name": self.panel_name,
                 "metrics": [_metric(name, severe_value if severe else usual_value, reference)
                             for name, usual_value, severe_value, reference in self.metrics]}
 
@@ -267,6 +268,26 @@ def lab(panel_name: str, specimen: str, *metrics: Tuple[str, str, str, str]) -> 
 CLINICAL_TEMPLATES: Dict[str, ClinicalTemplate] = {}
 
 
+_SPELLING_NOISE = re.compile(r"[^a-z0-9]+")
+_TEMPLATES_BY_SPELLING: Dict[str, str] = {}
+
+
+def spelling_key(condition: str) -> str:
+    """What is left of a condition name once case and punctuation stop distinguishing it.
+
+    The corpus records the same condition under more than one spelling (`Acute Gastroenteritis`
+    and `Acute gastroenteritis`, `Urinary Tract Infection` and `Urinary tract infection`), and
+    an encounter must be buildable under either.
+
+    Args:
+        condition: A condition name.
+
+    Returns:
+        The name reduced to lower-case words separated by single spaces.
+    """
+    return _SPELLING_NOISE.sub(" ", condition.lower()).strip()
+
+
 def register(templates: Dict[str, ClinicalTemplate]) -> None:
     """Add authored templates to the lookup, refusing silent overwrites.
 
@@ -274,17 +295,45 @@ def register(templates: Dict[str, ClinicalTemplate]) -> None:
         templates: Condition name to template.
 
     Raises:
-        KeyError: If a condition is registered twice.
+        KeyError: If a condition is registered twice, or two conditions differ only in case
+            or punctuation, which would make the spelling fallback ambiguous.
     """
     duplicates = set(templates) & set(CLINICAL_TEMPLATES)
     if duplicates:
         msg = f"Clinical templates registered twice: {sorted(duplicates)}"
         raise KeyError(msg)
+    collisions = sorted(name for name in templates if spelling_key(name) in _TEMPLATES_BY_SPELLING)
+    if collisions:
+        msg = f"Clinical templates differ only in case or punctuation: {collisions}"
+        raise KeyError(msg)
     CLINICAL_TEMPLATES.update(templates)
+    _TEMPLATES_BY_SPELLING.update({spelling_key(name): name for name in templates})
+
+
+def _canonical_condition(condition: str) -> Optional[str]:
+    """The registered template name for a condition: its own, its alias target, or its spelling twin."""
+    import data.encounter_templates  # noqa: F401  (registers templates on first use)
+
+    named = TEMPLATE_ALIASES.get(condition, condition)
+    if named in CLINICAL_TEMPLATES:
+        return named
+    return _TEMPLATES_BY_SPELLING.get(spelling_key(named))
+
+
+def has_template(condition: str) -> bool:
+    """Whether an encounter can be built for a condition.
+
+    Args:
+        condition: A condition name.
+
+    Returns:
+        `True` when the condition, its alias target, or its spelling twin has an authored template.
+    """
+    return _canonical_condition(condition) is not None
 
 
 def template_for(condition: str) -> ClinicalTemplate:
-    """The authored clinical template for a condition (or the condition it is an alias of).
+    """The authored clinical template for a condition, its alias target, or its spelling twin.
 
     Args:
         condition: A condition name.
@@ -295,10 +344,8 @@ def template_for(condition: str) -> ClinicalTemplate:
     Raises:
         KeyError: If no template is authored for the condition.
     """
-    import data.encounter_templates  # noqa: F401  (registers templates on first use)
-
-    canonical = TEMPLATE_ALIASES.get(condition, condition)
-    if canonical not in CLINICAL_TEMPLATES:
+    canonical = _canonical_condition(condition)
+    if canonical is None:
         msg = f"No clinical template authored for condition: {condition}"
         raise KeyError(msg)
     return CLINICAL_TEMPLATES[canonical]

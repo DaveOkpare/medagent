@@ -686,3 +686,61 @@ TEMPLATE_ALIASES.update({
     "Eczema / Atopic Dermatitis": "Eczema / atopic dermatitis",
     "Recurrent diaper rash (irritant dermatitis)": "Diaper rash / napkin dermatitis",
 })
+
+_TERBINAFINE_CREAM = DrugOrder("terbinafine", 1, "%", "topical", "twice daily", "4 weeks")
+_TERBINAFINE_ORAL = DrugOrder("terbinafine", 250, "mg", "oral", "once daily", "6 weeks", per_kg=5, dose_step=62.5)
+_ANKLE_BRACHIAL_BLOODS = (fbc(), GLUCOSE_NORMAL, RENAL)
+_WOUND_ANALGESIA = DrugOrder("paracetamol", 1000, "mg", "oral", "four times daily", "while dressings are painful",
+                             per_kg=15, dose_step=60)
+_PENTOXIFYLLINE = DrugOrder("pentoxifylline", 400, "mg", "oral", "three times daily", "6 months")
+
+register({
+    "Athlete's foot (tinea pedis)": ClinicalTemplate(
+        icd10="B35.3", diagnosis="Tinea pedis",
+        history="itching, peeling and cracking between the toes of both feet for {duration}, worse in closed shoes and after football",
+        pertinent_negatives="No fever, no spreading redness up the foot, no ulcer, no known diabetes",
+        exam="Macerated fissured skin in the fourth toe webs with scaling along the soles, no cellulitis, pedal pulses present and sensation intact",
+        reasoning="Itchy interdigital maceration with a moccasin scaling pattern is tinea pedis; the fissures are a route for streptococcal cellulitis, which makes treatment worthwhile rather than cosmetic",
+        plan="Topical terbinafine twice daily for 4 weeks, dry the toe webs carefully after washing, alternate footwear and wear open sandals where possible, treat any nail involvement with a 6-week oral course, do not share slippers or towels",
+        safety_net="Return with spreading redness, swelling or pain of the foot or leg, fever, or an ulcer that will not heal",
+        severe_negatives="No fluctuance, no necrotic skin",
+        severe_exam="Febrile with a hot, tender, spreading erythema of the left foot and ankle arising from fissured toe webs, tender inguinal nodes",
+        severe_diagnosis="Cellulitis complicating tinea pedis",
+        severe_icd10="L03.115",
+        severe_reasoning="Fissured toe webs are the entry point for streptococcal cellulitis; the cellulitis is treated systemically and the fungus treated in parallel to stop it recurring",
+        severe_plan="Admitted for intravenous flucloxacillin with the foot elevated, continuing topical antifungal treatment once the cellulitis settles",
+        durations=MONTHS,
+        drugs=(_TERBINAFINE_CREAM,),
+        severe_drugs=(DrugOrder("flucloxacillin", 1, "g", "intravenous", "every 6 hours", "5 days then oral"), PARACETAMOL),
+        hospital_course="cellulitis settled on intravenous antibiotics with elevation, and the toe-web fungus was treated before discharge",
+        discharge_condition="Afebrile with settling erythema, on oral antibiotics and topical antifungal"),
+    "Chronic leg ulcer care in an older adult": ClinicalTemplate(
+        icd10="I83.009", diagnosis="Venous leg ulcer in an older adult",
+        history="a shallow ulcer above the left inner ankle that has not healed for {duration}, with aching legs that swell by evening and ease when raised",
+        pertinent_negatives="No rest pain, no night pain relieved by hanging the leg down, no fever, no rapidly enlarging edge, no known diabetes",
+        exam="Shallow ulcer with sloping edges and granulating base above the medial malleolus, surrounding brown pigmentation and varicose eczema, pitting oedema, pedal pulses palpable and sensation intact",
+        reasoning="A shallow gaiter-area ulcer with pigmentation and palpable pulses is venous, so graduated compression is the treatment; the ankle-brachial pressure index is documented first because compression is unsafe in arterial disease",
+        plan="Four-layer graduated compression after confirming the ankle-brachial index, simple non-adherent dressing changed twice weekly, leg elevation and calf exercises, pentoxifylline, skin emollient, nutrition review, and wound measurement at every dressing",
+        safety_net="Return promptly with fever, spreading redness, increasing pain, a foul-smelling discharge, or an edge that becomes raised and rolled",
+        severe_history="a leg ulcer present for {duration} that is now enlarging, offensive and increasingly painful, with fever and shivering",
+        severe_negatives="No crepitus, no dusky necrotic skin",
+        severe_exam="Febrile with an enlarged sloughy ulcer, surrounding hot spreading erythema, tender calf and exposed tendon at the base",
+        severe_diagnosis="Infected venous leg ulcer with surrounding cellulitis",
+        severe_icd10="L03.115",
+        severe_reasoning="Fever with spreading erythema around a chronic ulcer means infection has moved beyond colonisation; systemic antibiotics and debridement are needed, and osteomyelitis is considered when tendon or bone is exposed",
+        severe_plan="Admitted for intravenous antibiotics after a deep wound culture, surgical debridement, and compression resumed once the infection settles",
+        durations=LONG,
+        labs=_ANKLE_BRACHIAL_BLOODS,
+        drugs=(_PENTOXIFYLLINE, _WOUND_ANALGESIA),
+        severe_drugs=(DrugOrder("flucloxacillin", 1, "g", "intravenous", "every 6 hours", "7 days"), _WOUND_ANALGESIA),
+        hospital_course="ulcer debrided and infection settled on intravenous antibiotics, with compression restarted before discharge",
+        discharge_condition="Afebrile with a clean granulating ulcer, in compression with district nursing arranged"),
+})
+
+TEMPLATE_ALIASES.update({
+    "Fungal skin infection (tinea corporis, capitis, or pedis)": "Tinea (ringworm) infection",
+})
+
+TEMPLATE_ALIASES.update({
+    "Leprosy": "Leprosy (Hansen's disease)",
+})

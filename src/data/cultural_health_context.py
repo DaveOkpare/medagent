@@ -180,6 +180,31 @@ CULTURAL_CONTEXT_BY_NATIONALITY: Dict[str, CulturalContext] = {
             "displacement or irregular access to a fixed facility in some households",
         ],
     },
+    "Rwandan": {
+        "remedies": [
+            "imiti gakondo (traditional Rwandan herbal preparations, brewed at home or obtained from a herbalist for fever and stomach complaints)",
+            "umuravumba (a bitter local herb) boiled and taken as a tea for coughs and colds",
+            "steam inhalation over boiled eucalyptus leaves for a blocked nose or cough",
+            "hot ginger and lemon infusions taken for almost any cold or 'cold in the body'",
+        ],
+        "healer_terms": ["an umuvuzi gakondo (traditional healer)", "a church prayer group or pastor"],
+        "myths": [
+            "that a persistent illness with no clear cause may come from an ancestral spirit (umuzimu) needing to be settled",
+            "that a child's convulsion is caused by a spiritual attack and needs prayers before a health centre visit",
+            "that once mutuelle de sante cover is used for one visit, going back again soon is wasteful",
+            "that injections given at a clinic always work better than tablets taken at home",
+        ],
+        "nonadherence_reasons": [
+            "stopped the tablets once the fever settled and kept the rest for the next illness",
+            "could not reach the health centre because the community health worker was away and the walk is long and hilly",
+            "was advised by a relative to finish the herbal course first before starting the clinic medicine",
+            "waited for the next mutuelle de sante renewal before collecting the refill",
+        ],
+        "lifestyle_notes": [
+            "a diet built on beans, cassava, sweet potato, matoke and maize porridge, relevant to any diabetes or anaemia conversation",
+            "long uphill walking between the hillside home and the nearest health centre, and work on a family farm or in a cooperative",
+        ],
+    },
     "Tanzanian": {
         "remedies": [
             "dawa za asili (natural/traditional medicines) prepared from local plants for fever and stomach complaints",

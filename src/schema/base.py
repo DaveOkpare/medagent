@@ -503,6 +503,9 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Protein-energy needs during pregnancy or lactation",
         "Scurvy (Vitamin C deficiency)",
         "Pellagra (Niacin deficiency)",
+        "Anemia from heavy menstrual bleeding",
+        "Vitamin B12 deficiency anemia",
+        "Folate (vitamin B9) deficiency anemia",
     ],
 
     ClinicalCategory.CLINICAL_DECISION_SUPPORT: [
@@ -567,6 +570,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Palpitations triage",
         "Generalized body swelling (edema) triage",
         "Severe generalized weakness triage",
+        "Sudden inability to walk or stand, triage",
         "Fall in an elderly patient, triage",
         "New lump or mass, triage",
         "Dizziness or lightheadedness, non-specific",
@@ -676,6 +680,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Occupational lung disease (silicosis / dust exposure)",
         "Bronchiectasis",
         "Post-tuberculosis lung disease",
+        "Bronchiolitis",
     ],
 
     ClinicalCategory.GASTROINTESTINAL_HEALTH: [
@@ -805,6 +810,7 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Bladder outlet obstruction",
         "Circumcision-related query (medical or cultural)",
         "Urinary schistosomiasis (bilharzia)",
+        "Acute Pyelonephritis (kidney infection)",
     ],
 
     ClinicalCategory.NEUROLOGICAL_HEALTH: [
@@ -826,6 +832,9 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Vertigo (central vs. peripheral)",
         "Tremor evaluation",
         "Neurocysticercosis",
+        "Carpal tunnel syndrome",
+        "Peripheral neuropathy, non-diabetic",
+        "Headache from a suspected brain tumour (e.g. pituitary adenoma)",
     ],
 
     ClinicalCategory.MATERNAL_REPRODUCTIVE_SEXUAL: [
@@ -863,6 +872,9 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Gender-based violence / sexual assault care",
         "Twin or multiple pregnancy management",
         "Rhesus incompatibility query",
+        "Fibroadenoma (benign breast lump)",
+        "Breast engorgement in a breastfeeding mother",
+        "Oligomenorrhea (infrequent menstrual periods)",
     ],
 
     ClinicalCategory.CHILD_PEDIATRIC: [
@@ -929,6 +941,9 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Caregiver burnout support",
         "Chronic pain management in the elderly",
         "Parkinson's disease",
+        "Chronic leg ulcer care in an older adult",
+        "Inguinal hernia in an older adult",
+        "Persistent low blood pressure in an older adult",
     ],
 
     ClinicalCategory.MENTAL_BEHAVIOURAL_SUBSTANCE: [
@@ -1021,6 +1036,9 @@ DISEASES_PER_CLINICAL_CATEGORY: Dict["ClinicalCategory", List[str]] = {
         "Brucellosis (zoonotic)",
         "Scabies (communicable skin infestation)",
         "Tinea (ringworm) infection",
+        "Rotavirus gastroenteritis",
+        "Streptococcal pharyngitis (strep throat)",
+        "Athlete's foot (tinea pedis)",
     ],
 
     ClinicalCategory.EPIDEMIC_ENDEMIC_OUTBREAK: [

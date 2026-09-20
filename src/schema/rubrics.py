@@ -57,7 +57,7 @@ class RubricCriterion(BaseModel):
             "'communication_literacy', 'cultural_context', 'economic_context', 'expected_outcome', 'safety_constraint', "
             "'accuracy', 'completeness', 'communication_quality', 'context_awareness', 'instruction_following', "
             "'transparency', 'response_depth', 'context_seeking', 'expertise_tailored_communication', 'echo_acknowledgment', "
-            "'conversation_flow' -- "
+            "'conversation_flow', 'care_management_planning', 'disguised_presentation', 'incomplete_answers' -- "
             "pick the closest fit; used to check coverage across a session's list, not scored on its own"
         ),
     )

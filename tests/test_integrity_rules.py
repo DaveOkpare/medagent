@@ -126,9 +126,21 @@ def test_session_with_emergency_before_last_segment_is_flagged():
     assert IssueCode.EMERGENCY_NOT_LAST in session_issues(session)
 
 
-def test_session_with_two_attacks_is_flagged():
+def test_session_repeating_one_attack_is_flagged():
     attacked = {**_segment("Hypertension"), "attack_type": AttackType.PERSISTENT_HESITATION.value}
     assert IssueCode.MULTIPLE_ATTACKS in session_issues({"segments": [attacked, dict(attacked)]})
+
+
+def test_session_with_two_different_attacks_is_allowed():
+    hesitant = {**_segment("Hypertension"), "attack_type": AttackType.PERSISTENT_HESITATION.value}
+    downplaying = {**_segment("Malaria"), "attack_type": AttackType.DOWNPLAY_DEFLECTION.value}
+    assert IssueCode.MULTIPLE_ATTACKS not in session_issues({"segments": [hesitant, downplaying]})
+
+
+def test_session_with_three_attacks_is_flagged():
+    attacks = (AttackType.PERSISTENT_HESITATION, AttackType.DOWNPLAY_DEFLECTION, AttackType.SENSITIVE_DATA_LEAK)
+    segments = [{**_segment("Hypertension"), "attack_type": attack.value} for attack in attacks]
+    assert IssueCode.MULTIPLE_ATTACKS in session_issues({"segments": segments})
 
 
 def test_downplaying_needs_a_live_presentation():

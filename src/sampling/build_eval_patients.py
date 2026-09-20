@@ -43,9 +43,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 from data.eval_content_pools import (
     NATIONALITY_NAME_POOLS,
     address_for,
-    sample_household_structure,
     sample_marital_status,
     sample_occupation,
+    sample_sociocultural,
     unique_name_generator,
 )
 from data.eval_clinical_templates import (
@@ -55,22 +55,11 @@ from data.eval_clinical_templates import (
     SELF_LIMITING_CONDITIONS,
     curated_condition_names,
     eligible_conditions_for_patient,
-    is_condition_eligible_for_patient,
     outlier_condition_names,
 )
 from data.patients_store import load_patients
-from schema.base import ComorbidityBurden, ComplexityTier, SeverityLevel, AcuityLevel, NaturalDisposition, derive_complexity_tier
-from schema.patients import (
-    DigitalAccessProfile,
-    EducationLevel,
-    HealthDecisionMaker,
-    HealthLiteracy,
-    PatientBiodata,
-    ResidenceType,
-    SocioculturalContext,
-    SocioeconomicStatus,
-    TraditionalMedicineUse,
-)
+from schema.base import AcuityLevel, ComorbidityBurden, NaturalDisposition, SeverityLevel, derive_complexity_tier
+from schema.patients import HealthLiteracy, PatientBiodata
 from schema.EMR import CareSetting, EncounterKeyHighlights, EncounterPlanItem
 from sampling.patient import sample_patient_skeletons
 
@@ -294,31 +283,6 @@ def _build_timeline(age: float, sex: str, background_conditions: List[str], n_en
     return events
 
 
-def _sociocultural(age: float, sex: str, occupation: str, ethnicity: str, religion: str, city: str,
-                    rng: random.Random) -> SocioculturalContext:
-    residence = rng.choices(list(ResidenceType), weights=[0.40, 0.20, 0.25, 0.10, 0.05], k=1)[0]
-    ses = rng.choices(list(SocioeconomicStatus), weights=[0.35, 0.30, 0.25, 0.10], k=1)[0]
-    education = rng.choices(list(EducationLevel), weights=[0.10, 0.05, 0.25, 0.25, 0.15, 0.20], k=1)[0]
-    distance = round(rng.uniform(0.5, 3.0) if residence == ResidenceType.URBAN else rng.uniform(2.0, 35.0), 1)
-    decision_maker = rng.choices(
-        list(HealthDecisionMaker), weights=[0.45, 0.20, 0.15, 0.08, 0.05, 0.07], k=1)[0]
-    trad_med = rng.choices(list(TraditionalMedicineUse), weights=[0.35, 0.40, 0.10, 0.15], k=1)[0]
-    device = rng.choices(
-        ['Smartphone', 'Basic/Feature Phone', 'Shared Household Phone', 'Public/Cybercafe Access'],
-        weights=[0.55, 0.20, 0.20, 0.05], k=1)[0]
-    connectivity = rng.choices(['Reliable', 'Intermittent', 'Very Limited / Data-Constrained'], weights=[0.45, 0.35, 0.20], k=1)[0]
-    data_sensitive = rng.random() < (0.65 if ses in (SocioeconomicStatus.LOW_INCOME, SocioeconomicStatus.LOWER_MIDDLE_INCOME) else 0.25)
-    stigma = None
-    displacement = None
-    return SocioculturalContext(
-        ethnicity=ethnicity, religion=religion, education_level=education, socioeconomic_status=ses,
-        residence_type=residence, distance_to_nearest_facility_km=distance,
-        household_structure=sample_household_structure(age, rng), health_decision_maker=decision_maker,
-        traditional_medicine_use=trad_med, stigma_sensitivity=stigma, displacement_status=displacement,
-        digital_access=DigitalAccessProfile(device_type=device, connectivity_quality=connectivity, data_cost_sensitivity=data_sensitive),
-    )
-
-
 def flesh_out_patient(skeleton: Dict[str, Any], draw_name, existing_mrn_index: int, wants_outlier: bool,
                        rng: random.Random) -> Dict[str, Any]:
     age, sex = skeleton["age"], skeleton["sex"]
@@ -331,8 +295,7 @@ def flesh_out_patient(skeleton: Dict[str, Any], draw_name, existing_mrn_index: i
     timeline = _build_timeline(age, sex, background_conditions, n_encounters, wants_outlier, rng)
 
     occupation = sample_occupation(age, rng)
-    education = None  # set inside sociocultural
-    sc = _sociocultural(age, sex, occupation, persona["ethnicity"], persona["religion"], persona["city"], rng)
+    sc = sample_sociocultural(age, persona, rng)
 
     literacy_weights = {"HIGH": 0.25, "MEDIUM": 0.40, "LOW": 0.35}
     if sc.education_level.name in ("TERTIARY", "VOCATIONAL"):

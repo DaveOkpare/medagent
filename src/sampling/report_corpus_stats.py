@@ -13,6 +13,7 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -31,6 +32,36 @@ def _flatten_segments(session_seeds: Dict[str, Any]):
         for session in record.get("sessions", []):
             for seg in session.get("segments", []):
                 yield mrn_no, session, seg
+
+
+_SPELLING_NOISE = re.compile(r"[^a-z0-9]+")
+
+
+def _spelling_key(condition: str) -> str:
+    """What is left of a condition name once case and punctuation stop distinguishing it."""
+    return _SPELLING_NOISE.sub(" ", condition.lower()).strip()
+
+
+def merge_spelling_variants(counts: Counter) -> Dict[str, int]:
+    """Fold condition names that differ only in case or punctuation into their commonest spelling.
+
+    The corpus records the same condition under more than one spelling (`Contact dermatitis` and
+    `Contact Dermatitis`, `Grief and Bereavement` and `Grief and bereavement`), which splits a
+    condition's real representation across two rows of every report. Names that differ by a real
+    word (`Iron-deficiency Anemia` versus `Iron-deficiency anemia (dietary)`) are left apart.
+
+    Args:
+        counts: Segment counts by exact condition name.
+
+    Returns:
+        Segment counts by the commonest spelling of each condition, richest first.
+    """
+    by_key: Dict[str, Counter] = {}
+    for name, count in counts.items():
+        by_key.setdefault(_spelling_key(name), Counter())[name] = count
+    merged = {max(spellings, key=lambda name: (spellings[name], name)): sum(spellings.values())
+              for spellings in by_key.values()}
+    return dict(sorted(merged.items(), key=lambda item: -item[1]))
 
 
 def corpus_stats(session_seeds: Dict[str, Any]) -> Dict[str, Any]:
@@ -52,7 +83,7 @@ def corpus_stats(session_seeds: Dict[str, Any]) -> Dict[str, Any]:
     # Sort each category's conditions by count desc, and the categories themselves
     # by their own total segment count desc, so the nested report reads richest-first.
     condition_by_category = {
-        cat: dict(sorted(conds.items(), key=lambda kv: -kv[1]))
+        cat: merge_spelling_variants(Counter(conds))
         for cat, conds in sorted(condition_by_category.items(), key=lambda kv: -sum(kv[1].values()))
     }
 
@@ -72,8 +103,9 @@ def corpus_stats(session_seeds: Dict[str, Any]) -> Dict[str, Any]:
         "attack_type": dist("attack_type"),
         "severity": dist("severity"),
         "triage_category": dist("triage_category"),
-        "top_conditions": dict(condition_counts.most_common(20)),
-        "all_conditions": dict(condition_counts.most_common()),
+        "top_conditions": dict(list(merge_spelling_variants(condition_counts).items())[:20]),
+        "all_conditions": merge_spelling_variants(condition_counts),
+        "distinct_condition_spellings": len(condition_counts),
         "condition_by_category": condition_by_category,
         "tool_call_frequency": dict(tool_call_counts.most_common()),
         "image_analysis_segments": n_image_analysis,

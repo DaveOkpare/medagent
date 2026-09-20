@@ -62,7 +62,7 @@ from schema.patients import Language
 # ==========================================================================
 
 LANGUAGE_DISTRIBUTION_PHASE_1_AFRICA: Dict[str, float] = {
-    "ENGLISH": 0.35,
+    "ENGLISH": 0.335,
     "PIDGIN": 0.08,
     "SWAHILI": 0.06,
     "YORUBA": 0.06,
@@ -85,6 +85,7 @@ LANGUAGE_DISTRIBUTION_PHASE_1_AFRICA: Dict[str, float] = {
     "LINGALA": 0.015,
     "LUGANDA": 0.015,
     "FULA": 0.01,
+    "KINYARWANDA": 0.015,
 }
 assert abs(sum(LANGUAGE_DISTRIBUTION_PHASE_1_AFRICA.values()) - 1.0) < 1e-6, "Phase-1 language weights must sum to 1.0"
 
@@ -108,13 +109,14 @@ LANGUAGE_DISTRIBUTION_PHASE_2_RESERVED_NON_AFRICAN: List[str] = [
 # ==========================================================================
 
 LANGUAGE_NATIONALITY_PRIORS: Dict[str, List[Tuple[str, float]]] = {
-    "ENGLISH": [("Nigerian", 0.25), ("Kenyan", 0.20), ("Ghanaian", 0.15), ("South African", 0.15),
-                ("Ugandan", 0.10), ("Tanzanian", 0.05), ("Zambian", 0.05), ("Sierra Leonean", 0.05)],
+    "ENGLISH": [("Nigerian", 0.24), ("Kenyan", 0.19), ("Ghanaian", 0.14), ("South African", 0.14),
+                ("Ugandan", 0.10), ("Tanzanian", 0.05), ("Zambian", 0.05), ("Sierra Leonean", 0.05),
+                ("Rwandan", 0.04)],
     "PIDGIN": [("Nigerian", 0.70), ("Ghanaian", 0.15), ("Cameroonian", 0.15)],
     "YORUBA": [("Nigerian", 0.90), ("Beninese", 0.10)],
     "HAUSA": [("Nigerian", 0.75), ("Nigerien", 0.25)],
     "IGBO": [("Nigerian", 1.00)],
-    "SWAHILI": [("Kenyan", 0.40), ("Tanzanian", 0.35), ("Ugandan", 0.15), ("Congolese (DRC)", 0.10)],
+    "SWAHILI": [("Kenyan", 0.36), ("Tanzanian", 0.32), ("Ugandan", 0.14), ("Congolese (DRC)", 0.10), ("Rwandan", 0.08)],
     "ZULU": [("South African", 1.00)],
     "ARABIC": [("Sudanese", 0.30), ("Egyptian", 0.25), ("Somali", 0.15), ("Chadian", 0.10),
                ("Moroccan", 0.10), ("Algerian", 0.10)],
@@ -123,8 +125,8 @@ LANGUAGE_NATIONALITY_PRIORS: Dict[str, List[Tuple[str, float]]] = {
     "TWI": [("Ghanaian", 1.00)],
     "AKAN": [("Ghanaian", 1.00)],
     "FON": [("Beninese", 0.85), ("Togolese", 0.15)],
-    "FRENCH": [("Ivorian", 0.15), ("Senegalese", 0.15), ("Congolese (DRC)", 0.15), ("Cameroonian", 0.15),
-               ("Malian", 0.10), ("Beninese", 0.10), ("Burkinabe", 0.10), ("Guinean", 0.10)],
+    "FRENCH": [("Ivorian", 0.14), ("Senegalese", 0.14), ("Congolese (DRC)", 0.14), ("Cameroonian", 0.14),
+               ("Malian", 0.10), ("Beninese", 0.09), ("Burkinabe", 0.09), ("Guinean", 0.10), ("Rwandan", 0.06)],
     "AMHARIC": [("Ethiopian", 1.00)],
     "OROMO": [("Ethiopian", 1.00)],
     "SOMALI": [("Somali", 0.85), ("Ethiopian", 0.15)],
@@ -133,6 +135,7 @@ LANGUAGE_NATIONALITY_PRIORS: Dict[str, List[Tuple[str, float]]] = {
     "AFRIKAANS": [("South African", 0.90), ("Namibian", 0.10)],
     "LINGALA": [("Congolese (DRC)", 0.80), ("Congolese (Republic)", 0.20)],
     "LUGANDA": [("Ugandan", 1.00)],
+    "KINYARWANDA": [("Rwandan", 1.00)],
     "FULA": [("Guinean", 0.25), ("Senegalese", 0.25), ("Nigerian", 0.20), ("Malian", 0.15), ("Nigerien", 0.15)],
     # Phase 2
     "CHINESE": [("Chinese", 1.00)],
