@@ -560,6 +560,8 @@ register({
 })
 
 TEMPLATE_ALIASES.update({
+    "Chronic Migraine": "Migraine",
+    "Chronic post-stroke sequelae management": "Chronic post-stroke care",
     "Post-Stroke Chronic Disability": "Chronic post-stroke care",
     "Cerebrospinal meningitis cluster": "Meningococcal meningitis (meningitis-belt epidemic)",
     "Parkinson's Disease": "Parkinson's disease",

@@ -1,20 +1,19 @@
 """The clinical review pack: which criteria a doctor is shown, and how the cohort is summarised."""
 
+import re
 from collections import Counter
+from pathlib import Path
 
 import pytest
 
 from sampling.corpus_rebalance.cohort import Cohort, CohortFiles
 from sampling.eval_review.eval_profile import EvalProfile, build_profile, burden_rank, top_rows
 from sampling.eval_review.rubric_selection import (
-    PATIENT_SIDE_SUFFIX,
     SOFTWARE_CATEGORIES,
     assistant_rubrics,
     clinical_criteria,
-    patient_rubrics,
     rubrics_by_conversation_type,
 )
-from pathlib import Path
 
 CLINICAL = {"id": "GEN-AI-001", "title": "Clerks before diagnosing", "category": "history_taking",
             "match_criteria": "Ensures that a history is taken before any possibility is raised.", "weight": 7}
@@ -45,8 +44,19 @@ def test_credit_and_penalty_are_distinguished():
 
 
 def test_no_software_category_survives_into_the_pack():
-    shown = [c for group in assistant_rubrics() + patient_rubrics() for c in group.criteria]
+    shown = [c for group in _every_group() for c in group.criteria]
     assert {c.category for c in shown} & SOFTWARE_CATEGORIES == set()
+
+
+def test_the_pack_carries_nothing_that_judges_the_simulated_patient():
+    printed = {c.identifier for group in _every_group() for c in group.criteria}
+    assert [ref for ref in printed if "-UA-" in ref] == []
+
+
+def test_every_worked_example_cites_a_criterion_that_still_exists():
+    live = {c.identifier for group in _every_group() for c in group.criteria}
+    quoted = set(re.findall(r"GEN-AI-\d+[AB]?", Path("src/sampling/eval_review/report.py").read_text(encoding="utf-8")))
+    assert sorted(quoted - live) == []
 
 
 def test_every_conversation_type_group_has_criteria():
@@ -158,8 +168,8 @@ def test_an_empty_cohort_summarises_without_error():
 # --- nothing in the pack is shown twice ----------------------------------------
 
 def _every_group():
-    return (assistant_rubrics() + rubrics_by_conversation_type("ai_agent")
-            + patient_rubrics() + rubrics_by_conversation_type("user_agent"))
+    """Exactly what the review pack prints: the assistant's criteria, nothing about the patient."""
+    return assistant_rubrics() + rubrics_by_conversation_type("ai_agent")
 
 
 def test_no_criterion_is_printed_more_than_once():
@@ -171,9 +181,3 @@ def test_no_group_heading_is_used_more_than_once():
     headings = Counter(group.name for group in _every_group())
     assert [name for name, times in headings.items() if times > 1] == []
 
-
-def test_a_conversation_type_judged_from_both_sides_says_which_side():
-    assistant = {group.name for group in rubrics_by_conversation_type("ai_agent")}
-    patient = {group.name for group in rubrics_by_conversation_type("user_agent")}
-    assert assistant & patient == set()
-    assert all(name.endswith(PATIENT_SIDE_SUFFIX) for name in patient)

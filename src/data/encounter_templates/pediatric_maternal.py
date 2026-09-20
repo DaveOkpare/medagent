@@ -581,6 +581,9 @@ register({
 })
 
 TEMPLATE_ALIASES.update({
+    "Caregiver query about possible ADHD": "Child or adolescent behavioral disorder",
+    "Secondary infertility": "Infertility evaluation",
+    "Male infertility concern": "Infertility evaluation",
     "Moderate Acute Malnutrition (MAM)": "Malnutrition, moderate acute",
     "Family planning / contraceptive method counseling": "Family planning / contraceptive counseling",
     "Menopausal symptoms (hot flashes, irregular periods)": "Menopause symptom management",

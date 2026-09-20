@@ -330,14 +330,27 @@ def _general_question_waivers(segment: Dict[str, Any], profile: ConditionProfile
     health question on a child's account may raise an adult topic (a vaccine myth), so age
     and sex are waived, but a premise about the patient themselves (a chronic illness, a
     pregnancy) must still hold for the child.
+
+    That waiver stops at topics that are themselves about a young person. A parent on a
+    child's account asking about contraception for minors, or about adolescent growth, is
+    asking about this child, so the child has to be near that age: the mother of a
+    seven-year-old is not asking either question.
     """
     if segment["discussion_type"] != DT.EDUCATIONAL_INQUIRY.value:
         return frozenset()
     if age >= ADULT_ASKER_MIN_AGE:
         return frozenset({"age", "sex", "requirements", "region"})
-    if profile.kind in _QUESTION_KINDS and context.is_proxy:
+    if profile.kind in _QUESTION_KINDS and context.is_proxy and not _is_youth_topic(profile):
         return frozenset({"age", "sex", "region"})
     return frozenset({"region"})
+
+
+YOUTH_TOPIC_MAX_AGE = 24
+
+
+def _is_youth_topic(profile: ConditionProfile) -> bool:
+    """Whether a question topic is about a young person rather than about anyone."""
+    return profile.max_age <= YOUTH_TOPIC_MAX_AGE
 
 
 AGE_BOUNDARY_TOLERANCE = 0.05

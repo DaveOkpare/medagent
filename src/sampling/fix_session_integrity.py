@@ -39,6 +39,7 @@ from sampling.body_weight_coherence import reconcile_body_weight
 from sampling.emr_encounter_builder import ClinicianRoster, EncounterBuilder
 from sampling.emr_provenance import is_template_encounter
 from sampling.media_coherence import MediaByMrn, photo_fits_segment, reconcile_segment_photos
+from jobs.segment_details.parse_batch_output import GENERATED_DETAILS
 from sampling.segment_addenda import details_with_addenda
 from sampling.integrity_corrections import (
     ADULT_AGE,
@@ -452,14 +453,33 @@ def _without_private_keys(patient: Dict[str, Any]) -> Dict[str, Any]:
     return {key: value for key, value in patient.items() if not key.startswith("_")}
 
 
-def refresh_details(record: Dict[str, Any], patient: Dict[str, Any]) -> None:
+def refresh_details(record: Dict[str, Any], patient: Dict[str, Any]) -> int:
+    """Rebuild each segment's brief from the corrected data, leaving authored briefs alone.
+
+    A brief written by the segment_details batch stage is prose no template can reproduce, so
+    it is never overwritten here. If this pass changed the segment underneath it, that brief is
+    stale and the stage has to be re-run for it; it is counted and reported rather than
+    silently replaced with a template one.
+
+    Args:
+        record: The patient's session-seed record.
+        patient: The patient's biodata.
+
+    Returns:
+        How many authored briefs were left in place.
+    """
     emr_by_index = {item["event_index"]: item for item in patient["expected_event_timeline"]}
     sessions_by_id = {session["session_id"]: session for session in record["sessions"]}
+    kept = 0
     for position, session in enumerate(record["sessions"]):
         session["tool_list"] = rebuild_session_tool_list(session, is_first_session=position == 0)
         for segment in session["segments"]:
+            if segment.get("details_source") == GENERATED_DETAILS:
+                kept += 1
+                continue
             base = build_segment_details(segment, patient, session, emr_by_index, sessions_by_id)
             segment["details"] = details_with_addenda(base, segment.get("details", ""), segment)
+    return kept
 
 
 def finalize_sessions(state: PatientState, record: Dict[str, Any]) -> None:
@@ -515,7 +535,7 @@ def fix_patient(mrn: str, data: CohortData, run: CohortRun) -> None:
     _sync_patient_timeline(state)
     state.changes.extend(reconcile_segment_photos(mrn, record, data.media))
     refresh_derived_fields(record, state.context())
-    refresh_details(record, state.patient)
+    run.report.field_changes["segment.details_authored_kept"] += refresh_details(record, state.patient)
     _record_patient_changes(original_patient, state, run.report)
     data.patients[mrn], data.emr[mrn] = state.patient, state.events
     run.report.after.update(_audit(state.patient, state.events, record, data.media))

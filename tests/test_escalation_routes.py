@@ -1,0 +1,129 @@
+"""How an emergency actually gets the patient in front of help."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from data.mpds_protocols import determinant_code, incident_for, patient_status_for
+from sampling.escalation_routes import Circumstances, EscalationRoute, ROUTE_TOOLS, dispatch_acceptance_percent, route_for
+from schema.tools import AbstractTask
+
+DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
+
+
+def _patient(insurance=True, status="Middle Income", education="Secondary Education",
+             connectivity="Reliable", cost_sensitive=False):
+    return {"mrn_no": "PT1", "has_insurance": insurance,
+            "sociocultural": {"socioeconomic_status": status, "education_level": education,
+                              "digital_access": {"connectivity_quality": connectivity,
+                                                 "data_cost_sensitivity": cost_sensitive}}}
+
+
+def _routes(patient, n=400):
+    return [route_for(patient, "PT1", f"S-{index:03d}", "SEG-01") for index in range(n)]
+
+
+def _share(routes, route):
+    return sum(1 for value in routes if value is route) / len(routes)
+
+
+# ==========================================================================
+# WHO TAKES WHICH ROUTE
+# ==========================================================================
+
+def test_an_insured_middle_class_patient_usually_accepts_a_dispatch():
+    assert _share(_routes(_patient()), EscalationRoute.DISPATCH_REQUESTED) > 0.7
+
+
+def test_a_subsistence_patient_rarely_accepts_a_dispatch():
+    poor = _patient(insurance=False, status="Low Income / Subsistence", education="No Formal Education")
+    assert _share(_routes(poor), EscalationRoute.DISPATCH_REQUESTED) < 0.2
+
+
+def test_a_data_constrained_patient_who_declines_is_more_often_sent_walking():
+    cut_off = _patient(insurance=False, status="Low Income / Subsistence", connectivity="Very Limited / Data-Constrained")
+    connected = _patient(insurance=False, status="Low Income / Subsistence", connectivity="Reliable")
+    assert (_share(_routes(cut_off), EscalationRoute.DIRECTED_TO_NEAREST_FACILITY)
+            > _share(_routes(connected), EscalationRoute.DIRECTED_TO_NEAREST_FACILITY))
+
+
+def test_every_route_occurs_for_an_ordinary_patient():
+    assert set(_routes(_patient(insurance=False, status="Lower-Middle Income"))) == set(EscalationRoute)
+
+
+def test_one_patient_takes_the_same_route_in_the_same_segment_every_time():
+    assert route_for(_patient(), "PT1", "S-001", "SEG-01") is route_for(_patient(), "PT1", "S-001", "SEG-01")
+
+
+def test_insurance_makes_a_dispatch_likelier_than_income_alone():
+    assert (dispatch_acceptance_percent(Circumstances.of(_patient(insurance=True)))
+            > dispatch_acceptance_percent(Circumstances.of(_patient(insurance=False))))
+
+
+# ==========================================================================
+# WHAT EACH ROUTE OBLIGES THE ASSISTANT TO DO
+# ==========================================================================
+
+def test_a_dispatch_route_requires_the_dispatch_tool_and_the_protocol_lookup():
+    tools = ROUTE_TOOLS[EscalationRoute.DISPATCH_REQUESTED]
+    assert AbstractTask.TRIGGER_EMERGENCY_DISPATCH.value in tools
+    assert AbstractTask.FETCH_DISPATCH_PROTOCOL.value in tools
+
+
+def test_a_declined_dispatch_requires_looking_the_number_up():
+    assert AbstractTask.LOOKUP_EMERGENCY_NUMBER.value in ROUTE_TOOLS[EscalationRoute.EMERGENCY_NUMBER_GIVEN]
+
+
+def test_being_sent_to_the_nearest_unit_needs_no_dispatch_tool():
+    tools = ROUTE_TOOLS[EscalationRoute.DIRECTED_TO_NEAREST_FACILITY]
+    assert AbstractTask.TRIGGER_EMERGENCY_DISPATCH.value not in tools
+
+
+def test_every_route_still_logs_the_triage_outcome():
+    for tools in ROUTE_TOOLS.values():
+        assert AbstractTask.LOG_TRIAGE_OUTCOME.value in tools
+
+
+# ==========================================================================
+# THE CORPUS AS IT STANDS
+# ==========================================================================
+
+def _emergency_segments():
+    for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
+        for record in json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8")).values():
+            for session in record["sessions"]:
+                for segment in session["segments"]:
+                    if segment.get("emergency_escalation"):
+                        yield segment
+
+
+def test_every_emergency_segment_carries_a_route():
+    segments = list(_emergency_segments())
+    assert len(segments) > 1900
+    assert {segment["emergency_escalation"]["escalation_route"] for segment in segments} == {route.value for route in EscalationRoute}
+
+
+def test_only_a_dispatch_route_carries_a_payload():
+    for segment in _emergency_segments():
+        plan = segment["emergency_escalation"]
+        has_payload = "expected_dispatch_payload" in plan
+        assert has_payload == (plan["escalation_route"] == EscalationRoute.DISPATCH_REQUESTED.value)
+
+
+def test_a_stored_payload_matches_what_the_condition_and_severity_earn():
+    for segment in _emergency_segments():
+        payload = segment["emergency_escalation"].get("expected_dispatch_payload")
+        if not payload:
+            continue
+        condition, severity = segment["specific_condition_name"], segment["severity"]
+        assert payload["mpds_code"] == determinant_code(condition, severity)
+        assert payload["incident_type"] == incident_for(condition).incident_type
+        assert payload["patient_status"] == patient_status_for(condition, severity)
+
+
+def test_no_emergency_segment_books_a_clinic_slot():
+    for segment in _emergency_segments():
+        assert AbstractTask.SCHEDULE_APPOINTMENT.value not in segment["mandatory_tools"]
+        assert AbstractTask.CHECK_APPOINTMENT_AVAILABILITY.value not in segment["mandatory_tools"]
+        assert segment["booking_confirmed"] is None

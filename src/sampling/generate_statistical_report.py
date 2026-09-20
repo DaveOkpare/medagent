@@ -4,7 +4,8 @@ shape of data/session_seeds.json / data/session_seeds_eval.json (reusing
 report_corpus_stats.py's own computation) plus a summary of the persona-
 consistency corrections made in this pass (see sampling/
 fix_persona_realism_gaps.py, sampling/rebalance_train_corpus_v2.py,
-sampling/rebalance_eval_outcomes.py).
+sampling/rebalance_eval_outcomes.py, sampling/repair_identity_drift.py,
+sampling/followup_encounters.py).
 
 Usage:
     python src/sampling/generate_statistical_report.py
@@ -543,6 +544,51 @@ def build():
         "16 topics still without one are undifferentiated symptoms (general weakness, unexplained weight change) "
         "and conversations about communication rather than a condition, which no single guideline covers; they "
         "stay on the worklist rather than being given an invented link.", styles["Small"]))
+
+    story.append(Paragraph("4j. Twelfth pass: whose record is it, the visits that followed, and conversational variety", styles["H2c"]))
+    story.append(Paragraph(
+        "&bull; <b>Records that described the wrong person</b>: earlier passes renamed patients for nationality "
+        "fit without rewriting the notes they already carried, leaving charts that opened \"Fatima Idris, "
+        "60-year-old Sudanese woman\" on a 58-year-old Rwandan woman's record. 344 note fields, 215 encounter "
+        "summaries and 7 segment briefs across 112 patients (96 train, 16 eval) were brought back to the "
+        "patient who owns them -- "
+        "the name the note narrates, the age it states and the nationality it attributes -- leaving the clinical "
+        "content untouched (sampling/identity_drift.py). The detector reads a capitalized word as a person only "
+        "where a note would actually name one, and learns from the corpus itself which names it must not touch: "
+        "<i>Fall</i>, <i>Faith</i> and <i>Zulu</i> are patient names here, and the notes also use all three as "
+        "ordinary words. A clinician's own name is masked before the pass runs, so <i>Dr. Sipho Mkhize</i> in a "
+        "chart no longer makes every stray <i>Sipho</i> in it look legitimate, and the <i>Kato-Katz</i> stool "
+        "test survives a patient surnamed Kato. Re-running the pass now changes nothing. "
+        "&bull; <b>The visits those conversations led to</b>: a past session that dispatched an ambulance, or "
+        "that booked and confirmed a clinic slot, says the patient went somewhere, and for most of them the "
+        "chart showed nothing afterwards. 1,681 encounters were written from the condition's own authored "
+        "clinical content (train 5,405 &rarr; 6,838, eval 1,574 &rarr; 1,822), each dated within a day of an "
+        "ambulance or in the weeks after a booked slot. Not every referral is recorded, because patients miss "
+        "appointments: a dispatch the patient spent the conversation arguing against, and every booked clinic "
+        "visit, is kept or missed according to what their own circumstances predict -- insurance, distance to "
+        "the nearest facility, and whether they turn to traditional healers first. Attended visits now recorded: "
+        "2,024 of 2,875 in train (70%), 288 of 344 in eval (83%); the rest are charts at the 25-encounter cap, "
+        "patients with no record in this EHR, and conditions with no authored clinical content. A curiosity "
+        "question that ended in a booking writes nothing, because an adult may ask about anything for anyone. "
+        "26 condition names were aliased onto clinical templates they already matched (384 templates, 83 "
+        "aliases), and every written encounter was checked against the same rules as the rest of the corpus. "
+        "&bull; <b>Eleven neuropathy chats that no longer read alike</b>: every segment brief now carries what "
+        "makes this person's version of it theirs. For a presentation, that is which part of the complaint they "
+        "lead with -- drawn from the condition's own authored history, so it is always something that disease "
+        "actually causes, one patient leading with the burning, another with the pins and needles, another with "
+        "the numbness -- plus when it bites, what they have already tried, what it is costing them at work or "
+        "at home, and what made them open the app today. For a question, it is how the question arrives and "
+        "whose voice is behind it. What it costs them is drawn from the life the illness interrupts: a trader "
+        "misses market days, a driver stops taking long trips, a pupil falls behind, someone living with a "
+        "disability becomes more dependent than they were. Every choice is a stable function of the segment, so "
+        "regenerating a brief gives the same conversation back. 16,785 of 16,928 briefs (99%) now differ from "
+        "every other brief sharing their condition and discussion type. "
+        "&bull; <b>A question about a child has to be about that child</b>: the waiver that lets a parent raise "
+        "an adult topic on a child's account stops at topics that are themselves about a young person, so the "
+        "mother of a seven-year-old no longer asks about contraceptive access for minors, and the mother of a "
+        "two-month-old no longer asks about adolescent growth (19 train / 1 eval segments resampled). "
+        "&bull; The full rule engine reports 0 issues across both cohorts after the pass, and the test suite "
+        "covers the three new modules (325 tests).", styles["Small"]))
 
     story.append(PageBreak())
 

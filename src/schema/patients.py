@@ -97,6 +97,17 @@ class Language(str, Enum):
     TIGRINYA = "Tigrinya"
     KINYARWANDA = "Kinyarwanda"
 
+class GeoCoordinates(BaseModel):
+    """Where the patient's address is, to about a kilometre.
+
+    Carried so an emergency dispatch request can be graded on whether the assistant passed
+    the patient's real location rather than a guess. Resolution is deliberately town-centre,
+    not doorstep: the corpus knows which town a patient lives in, not which building.
+    """
+    lat: float = Field(..., ge=-90, le=90)
+    lng: float = Field(..., ge=-180, le=180)
+
+
 class PatientBiodata(BaseModel):
     nationality: str = Field(..., description="Country of citizenship/residence, e.g., 'Nigerian', 'Kenyan'")
     language: Optional[Language] = Field(None, description="Primary language the patient communicates in during the conversation, e.g., 'Yoruba', 'Pidgin'")
@@ -106,7 +117,9 @@ class PatientBiodata(BaseModel):
     weight_kg: Optional[float] = Field(None, ge=0.5, le=300, description="Most recent known weight in kilograms. Approximate -- see sampling.patient.sample_anthropometrics: age/sex-banded pediatric medians + adult BMI-distribution sampling, not clinically-precise WHO growth-chart percentiles. None only for a legacy/pre-anthropometric record that hasn't been backfilled.")
     height_cm: Optional[float] = Field(None, ge=30, le=250, description="Most recent known height in centimeters. Same approximation caveat as weight_kg.")
     occupation: str
-    address: str
+    address: str = Field(..., description="Street-level address ending in the town and, where the town sits inside one, its region -- e.g. 'No. 14 Market Road, Aba'. Dispatchable: an emergency dispatch request passes this verbatim, so a region on its own ('Bayelsa State') is not enough. Local convention follows the patient's country and whether they live in a town or the countryside (data/geography.py).")
+    coordinates: Optional[GeoCoordinates] = Field(None, description="Coordinates of the town `address` names, from data/geography.py. None only for a legacy record that has not been backfilled.")
+    phone_number: Optional[str] = Field(None, description="Callback number in international format, on a mobile prefix the patient's own country actually issues -- e.g. '+234 803 139 4366' for a Nigerian patient. The number an emergency dispatch request gives the control room. None only for a legacy record that has not been backfilled.")
     marital_status: str
     has_insurance: bool = Field(..., description="Whether the patient is covered under private or national health insurance schemes")
     health_literacy: HealthLiteracy

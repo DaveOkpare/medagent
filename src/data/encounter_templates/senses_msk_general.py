@@ -705,6 +705,10 @@ register({
 })
 
 TEMPLATE_ALIASES.update({
+    "Rheumatoid Arthritis, long-term management": "Rheumatoid arthritis",
+    "Osteoarthritis, long-term management": "Osteoarthritis",
+    "Lower Back Strain": "Musculoskeletal Strain",
+    "Acute Gout Flare": "Gout",
     "Otitis media (ear infection)": "Acute Otitis Media",
     "Otitis externa": "Otitis Externa",
     "Osteoporosis": "Osteoporosis and fracture prevention",

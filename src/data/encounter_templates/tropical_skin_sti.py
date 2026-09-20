@@ -676,6 +676,8 @@ register({
 })
 
 TEMPLATE_ALIASES.update({
+    "Onchocerciasis (skin manifestations)": "Onchocerciasis",
+    "Cutaneous abscess / boil (furunculosis)": "Bacterial skin infection (cellulitis, impetigo)",
     "Intestinal worm infestation (helminthiasis)": "Soil-transmitted helminthiasis",
     "Buruli Ulcer": "Buruli ulcer",
     "Scabies (communicable skin infestation)": "Scabies",

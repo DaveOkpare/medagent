@@ -636,6 +636,9 @@ register({
 })
 
 TEMPLATE_ALIASES.update({
+    "Chronic Pancreatitis": "Pancreatitis",
+    "Chronic Liver Disease / Cirrhosis": "Liver cirrhosis / chronic liver disease",
+    "Adhesion-related intestinal obstruction (post-surgical)": "Intestinal obstruction",
     "Cholera outbreak": "Cholera",
     "Hepatitis B": "Chronic Hepatitis B",
     "Hepatitis C": "Chronic Hepatitis C",

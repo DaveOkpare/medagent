@@ -867,6 +867,9 @@ register({
 })
 
 TEMPLATE_ALIASES.update({
+    "Diabetic Ketoacidosis": "Diabetic Ketoacidosis (DKA)",
+    "Hypertensive Emergency": "Hypertensive Crisis (urgency/emergency)",
+    "Urinary Tract Infection with suspected ascending kidney infection (pyelonephritis)": "Acute Pyelonephritis (kidney infection)",
     "Obesity and weight management": "Obesity",
     "Diabetic peripheral neuropathy": "Diabetic Peripheral Neuropathy",
     "Chronic kidney disease": "Chronic Kidney Disease",

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from data.condition_profiles import profile_for
+from data.condition_profiles import CONDITION_PROFILES, profile_for
 from data.encounter_clinical_library import has_template
 from sampling.corpus_rebalance.adjustments import (
     GERIATRIC_BACKGROUND,
@@ -67,6 +67,18 @@ def _cohort(segments, patient=None, events=()):
     files = CohortFiles(Path("patients.json"), Path("emr.json"), Path("seeds.json"))
     return Cohort(name="train", files=files, patients={MRN: patient}, emr={MRN: list(events)},
                   seeds={MRN: {"assistant_identity": {}, "linguistic_profile": {}, "sessions": [session]}})
+
+
+def _unauthored_condition():
+    """A condition a clinic could record but the template library has no content for.
+
+    Found at run time rather than named, so authoring a template for any particular condition
+    does not quietly turn these tests green for the wrong reason.
+    """
+    for name, profile in sorted(CONDITION_PROFILES.items()):
+        if profile.is_encounter and not has_template(name) and 18 <= profile.min_age and profile.sex is None:
+            return name
+    raise AssertionError("every encounter condition now has a template; these tests need rewriting")
 
 
 def _ref(segment_id="SEG-01"):
@@ -149,8 +161,7 @@ def test_grounded_retarget_leaves_a_placeholder_for_the_encounter_builder():
 def test_grounded_retarget_refuses_a_condition_with_no_authored_template():
     cohort = _cohort([_segment("Malaria", discussion_type=DT.EMR_VISIT_EXPLANATION.value, links=[1])],
                      events=[_encounter("Malaria")])
-    assert not has_template("Chronic Pancreatitis"), "pick another unauthored condition for this test"
-    assert GroundedRetargeter(Retargeter(cohort)).retarget(_ref(), "Chronic Pancreatitis") == []
+    assert GroundedRetargeter(Retargeter(cohort)).retarget(_ref(), _unauthored_condition()) == []
 
 
 def test_grounded_retarget_keeps_the_segment_linked_to_its_visit():
@@ -360,8 +371,7 @@ def test_a_recurring_condition_can_be_recorded_again_years_later():
 
 
 def test_a_condition_with_no_authored_template_is_left_unrecorded():
-    assert not has_template("Chronic Pancreatitis"), "pick another unauthored condition for this test"
-    cohort = _cohort_booked([_booked("Chronic Pancreatitis")])
+    cohort = _cohort_booked([_booked(_unauthored_condition())])
     assert record_booked_visits(cohort) == 0
 
 

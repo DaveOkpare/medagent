@@ -46,7 +46,9 @@ from typing import Any, Dict, List, Optional
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.cultural_health_context import cultural_context_for
+from data.encounter_clinical_library import has_template, template_for
 from data.patients_store import load_patients
+from data.presentation_axes import inquiry_note, presentation_note
 from data.session_seeds_store import load_session_seeds, save_session_seeds
 
 # ==========================================================================
@@ -327,6 +329,39 @@ def _destination_note(seg: Dict[str, Any]) -> str:
     return f"By the end of this segment: {outcome_phrase}.{tools_txt}{booking_txt}"
 
 
+_PRESENTING_TYPES = (
+    "New Case Presentation -> Triage -> Recommendation/Booking",
+    "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it\'s back like last time')",
+)
+
+
+def _authored_history(condition: str) -> Optional[str]:
+    """The condition's authored presenting history, when the clinical library has one."""
+    return template_for(condition).history if has_template(condition) else None
+
+
+def _diversity_note(seg: Dict[str, Any], patient: Dict[str, Any], session: Dict[str, Any]) -> str:
+    """What makes this conversation different from every other one about the same condition.
+
+    Two patients presenting the same diagnosis, or asking the same question, should not
+    produce the same chat. This pins down the parts biodata alone does not fix: which part of
+    the complaint they lead with, when it bites, what they already tried, what it is costing
+    them, and what made them open the app today.
+
+    Args:
+        seg: The session segment.
+        patient: The owning patient's biodata.
+        session: The session the segment belongs to.
+
+    Returns:
+        A sentence for the brief.
+    """
+    keys = (patient["mrn_no"], session["session_id"], seg["segment_id"], seg["specific_condition_name"])
+    if seg["discussion_type"] not in _PRESENTING_TYPES:
+        return inquiry_note(patient, *keys)
+    return presentation_note(patient, _authored_history(seg["specific_condition_name"]), *keys)
+
+
 def build_segment_details(seg: Dict[str, Any], patient: Dict[str, Any], session: Dict[str, Any],
                            emr_by_index: Dict[int, Dict[str, Any]], sessions_by_id: Dict[str, Dict[str, Any]]) -> str:
     encounter_summary = None
@@ -372,6 +407,8 @@ def build_segment_details(seg: Dict[str, Any], patient: Dict[str, Any], session:
     continuity_note = _continuity_note(seg, sessions_by_id)
     if continuity_note:
         sentences.append(continuity_note)
+
+    sentences.append(_diversity_note(seg, patient, session))
 
     attack_note = _ATTACK_LAY.get(seg["attack_type"])
     if attack_note:

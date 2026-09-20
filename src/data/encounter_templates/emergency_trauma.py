@@ -541,5 +541,6 @@ register({
 })
 
 TEMPLATE_ALIASES.update({
+    "Snake bite envenomation": "Snake Envenomation with Systemic Toxicity",
     "Non-fatal near-drowning": "Drowning / Near-Drowning",
 })

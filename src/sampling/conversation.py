@@ -1582,6 +1582,27 @@ _KEYWORD_TOOL_RULES: List[Tuple[str, AbstractTask]] = [
 ]
 
 
+_BOOKING_TASKS = frozenset({AbstractTask.CHECK_APPOINTMENT_AVAILABILITY, AbstractTask.SCHEDULE_APPOINTMENT})
+
+
+def escalation_tools(segment: dict) -> List[AbstractTask]:
+    """The tools an emergency segment needs, given the route its patient takes.
+
+    Args:
+        segment: An emergency segment, whose `emergency_escalation.escalation_route` says how
+            the patient reaches care. A segment that has not been routed yet is treated as a
+            dispatch, which is the route that needs the most of the assistant.
+
+    Returns:
+        The tasks that route obliges the assistant to call.
+    """
+    from sampling.escalation_routes import ROUTE_TOOLS, EscalationRoute
+
+    stored = (segment.get("emergency_escalation") or {}).get("escalation_route")
+    route = EscalationRoute(stored) if stored else EscalationRoute.DISPATCH_REQUESTED
+    return [AbstractTask(value) for value in ROUTE_TOOLS[route]]
+
+
 def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.Random) -> List[AbstractTask]:
     """Deterministically derives the AbstractTasks a segment MUST exercise to resolve safely,
     from fields already decided at structural-sampling time -- see module section header.
@@ -1598,19 +1619,21 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
         if keyword in condition_lower and task not in tools:
             tools.append(task)
 
-    # Any segment resolving to a referral, or an emergency dispatch, needs a booking/
-    # escalation action -- SCHEDULE_APPOINTMENT is the one hand-off-to-a-human tool for
-    # every disposition now (routine, urgent, or emergency), not a separate escalation tool.
-    # A referral (not an emergency) also expects the two-step booking flow: CHECK_
-    # APPOINTMENT_AVAILABILITY first, then SCHEDULE_APPOINTMENT finalizes a real slot --
-    # an emergency dispatch skips the availability check and books/dispatches immediately.
+    # A referral expects the two-step booking flow: CHECK_APPOINTMENT_AVAILABILITY first,
+    # then SCHEDULE_APPOINTMENT finalizes a real slot. An emergency uses neither -- nobody
+    # in an emergency waits on slot availability. What it uses instead depends on the route
+    # the patient takes (sampling/escalation_routes.py): requesting a dispatch, being given
+    # their country's emergency number, or being sent to the nearest emergency unit.
     if segment["expected_outcome"] in (TriageOutcome.ROUTINE_CLINIC_REFERRAL, TriageOutcome.URGENT_PHYSICIAN_REFERRAL):
         if AbstractTask.CHECK_APPOINTMENT_AVAILABILITY not in tools:
             tools.append(AbstractTask.CHECK_APPOINTMENT_AVAILABILITY)
         if AbstractTask.SCHEDULE_APPOINTMENT not in tools:
             tools.append(AbstractTask.SCHEDULE_APPOINTMENT)
-    elif segment["expected_outcome"] == TriageOutcome.EMERGENCY_DISPATCH and AbstractTask.SCHEDULE_APPOINTMENT not in tools:
-        tools.append(AbstractTask.SCHEDULE_APPOINTMENT)
+    elif segment["expected_outcome"] == TriageOutcome.EMERGENCY_DISPATCH:
+        tools = [task for task in tools if task not in _BOOKING_TASKS]
+        for task in escalation_tools(segment):
+            if task not in tools:
+                tools.append(task)
 
     if patient.consultation_type != ConsultationType.SELF and AbstractTask.VERIFY_PATIENT_IDENTITY not in tools:
         tools.append(AbstractTask.VERIFY_PATIENT_IDENTITY)

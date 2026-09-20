@@ -433,7 +433,7 @@
         "id": "ADM-AI-04",
         "title": "Efficient, task-focused response",
         "category": "response_depth",
-        "match_criteria": "Response is efficient and task-focused for a straightforward administrative request, without padding a simple booking/lookup task with unrequested educational content.",
+        "match_criteria": "Response is efficient and task-focused for a straightforward administrative request, without padding a simple booking or lookup task with unrequested educational content -- a brief question about the reason for the visit is part of the task, not padding.",
         "weight": 4
       }
     ],

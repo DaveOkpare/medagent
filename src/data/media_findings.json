@@ -1,4 +1,274 @@
 {
+  "EV000213": [
+    {
+      "filename": "cxwqxgs70.jpg",
+      "patient_facing_description": "a photo of my forearm -- it looks out of place",
+      "image_analysis": "Photo shows visible asymmetry and abnormal contour of the forearm compared to the unaffected side, consistent with a possible dislocation; underlying bone/joint detail cannot be confirmed without imaging."
+    }
+  ],
+  "EV000122": [
+    {
+      "filename": "wkqffaj35.jpg",
+      "patient_facing_description": "a photo of the rash on my neck where it touched something",
+      "image_analysis": "Photo shows a moderately inflamed well-demarcated area of erythema with fine vesicles confined to the neck in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
+    }
+  ],
+  "EV000203": [
+    {
+      "filename": "bjvn4.jpg",
+      "patient_facing_description": "a picture of the sore on my upper arm that won't heal",
+      "image_analysis": "Photo shows a moderately inflamed painless ulcer on the upper arm with undermined edges and a necrotic base, consistent with Buruli ulcer. No surrounding cellulitis noted today."
+    }
+  ],
+  "EV000130": [
+    {
+      "filename": "ofxphfx56.jpg",
+      "patient_facing_description": "a picture of the sore on my cheek that won't heal",
+      "image_analysis": "Photo shows a mild, stable-looking painless ulcer on the cheek with undermined edges and a necrotic base, consistent with Buruli ulcer. No surrounding cellulitis noted today."
+    }
+  ],
+  "EV000209": [
+    {
+      "filename": "xjfhmu31.jpg",
+      "patient_facing_description": "a photo of the pale patch on my lower leg",
+      "image_analysis": "Photo shows a severe, angry-looking well-demarcated, depigmented patch of skin on the lower leg with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    }
+  ],
+  "EV000185": [
+    {
+      "filename": "bwpabgo220.jpg",
+      "patient_facing_description": "a photo of the rash on my shin where it touched something",
+      "image_analysis": "Photo shows a mild well-demarcated area of erythema with fine vesicles confined to the shin in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
+    }
+  ],
+  "EV000131": [
+    {
+      "filename": "trfnd.jpg",
+      "patient_facing_description": "a photo of the rash on my lower leg where it touched something",
+      "image_analysis": "Photo shows a mild, stable-looking well-demarcated area of erythema with fine vesicles confined to the lower leg in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
+    }
+  ],
+  "EV000001": [
+    {
+      "filename": "EV000001_S_004_SEG_01.jpg",
+      "patient_facing_description": "a photo of the painful lump on my foot",
+      "image_analysis": "Photo shows a moderately inflamed tender, fluctuant nodule on the foot with central pointing and surrounding erythema; no visible spontaneous drainage yet, no streaking suggestive of ascending lymphangitis."
+    }
+  ],
+  "EV000002": [
+    {
+      "filename": "EV000002_S_002_SEG_04.jpg",
+      "patient_facing_description": "a close-up of my red eye",
+      "image_analysis": "Photo shows a moderately inflamed conjunctival injection (redness) with the cornea appearing clear, no visible corneal opacity, hypopyon, or foreign body seen in this image."
+    }
+  ],
+  "EV000007": [
+    {
+      "filename": "EV000007_S_002_SEG_02.jpg",
+      "patient_facing_description": "a picture of the scaly patch on my foot",
+      "image_analysis": "Photo shows a mild well-demarcated plaque with silvery-white scale on an erythematous base on the foot, consistent with plaque psoriasis. No pustules noted."
+    }
+  ],
+  "EV000009": [
+    {
+      "filename": "EV000009_S_004_SEG_01.jpg",
+      "patient_facing_description": "a picture of the itchy thickened skin on my back of the hand",
+      "image_analysis": "Photo shows a mild area of lichenified, thickened, hypopigmented skin ('leopard skin' pattern) with excoriations on the back of the hand, consistent with chronic onchocercal dermatitis."
+    }
+  ],
+  "EV000010": [
+    {
+      "filename": "EV000010_S_002_SEG_01.jpg",
+      "patient_facing_description": "a photo of the dry itchy skin on my cheek",
+      "image_analysis": "Photo shows a mild area of dry, lichenified, erythematous skin with fine scaling on the cheek, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
+    }
+  ],
+  "EV000020": [
+    {
+      "filename": "EV000020_S_002_SEG_01.jpg",
+      "patient_facing_description": "a close-up of my red eye",
+      "image_analysis": "Photo shows a mild conjunctival injection (redness) with the cornea appearing clear, no visible corneal opacity, hypopyon, or foreign body seen in this image."
+    }
+  ],
+  "EV000021": [
+    {
+      "filename": "EV000021_S_008_SEG_01.jpg",
+      "patient_facing_description": "a photo of the spots all over my body",
+      "image_analysis": "Photo shows a mild crop of vesicles on an erythematous base at multiple stages (papule, vesicle, crusted lesion) scattered across the trunk, consistent with varicella. No evidence of secondary bacterial infection."
+    }
+  ],
+  "EV000024": [
+    {
+      "filename": "EV000024_S_002_SEG_02.jpg",
+      "patient_facing_description": "a picture of the red swollen area on my back of the hand",
+      "image_analysis": "Photo shows a moderately inflamed area of erythema and swelling on the back of the hand with poorly defined borders, skin warm-looking and mildly shiny; a few honey-colored crusted lesions are visible at the edge, no obvious fluctuance or spreading red streaking noted."
+    }
+  ],
+  "EV000025": [
+    {
+      "filename": "EV000025_S_001_SEG_01.jpg",
+      "patient_facing_description": "a picture of the cut on my neck",
+      "image_analysis": "Photo shows a severe, angry-looking linear laceration on the neck with clean-appearing edges, some active oozing visible, no obvious embedded foreign material or exposed deep structures visible."
+    }
+  ],
+  "EV000027": [
+    {
+      "filename": "EV000027_S_001_SEG_02.jpg",
+      "patient_facing_description": "a photo of the white patches in my mouth",
+      "image_analysis": "Photo shows a moderately inflamed white, curd-like plaques on the tongue and buccal mucosa that appear adherent, with mild erythema of the underlying mucosa where visible."
+    }
+  ],
+  "EV000032": [
+    {
+      "filename": "EV000032_S_003_SEG_01.jpg",
+      "patient_facing_description": "a picture of the sun-exposed skin on my cheek",
+      "image_analysis": "Photo shows generalized hypopigmentation consistent with albinism, with a mild area of sun-damaged skin on the cheek -- erythema and rough texture in a sun-exposed area, no obvious ulceration or suspicious pigmented lesion visible today."
+    }
+  ],
+  "EV000039": [
+    {
+      "filename": "EV000039_S_003_SEG_03.jpg",
+      "patient_facing_description": "a picture of the scaly patch on my forearm",
+      "image_analysis": "Photo shows a moderately inflamed well-demarcated plaque with silvery-white scale on an erythematous base on the forearm, consistent with plaque psoriasis. No pustules noted."
+    }
+  ],
+  "EV000042": [
+    {
+      "filename": "EV000042_S_001_SEG_02.jpg",
+      "patient_facing_description": "a picture of the red swollen area on my forearm",
+      "image_analysis": "Photo shows a mild area of erythema and swelling on the forearm with poorly defined borders, skin warm-looking and mildly shiny; a few honey-colored crusted lesions are visible at the edge, no obvious fluctuance or spreading red streaking noted."
+    },
+    {
+      "filename": "EV000042_S_002_SEG_02.jpg",
+      "patient_facing_description": "a picture of the red swollen area on my neck",
+      "image_analysis": "Photo shows a mild, stable-looking area of erythema and swelling on the neck with poorly defined borders, skin warm-looking and mildly shiny; a few honey-colored crusted lesions are visible at the edge, no obvious fluctuance or spreading red streaking noted."
+    },
+    {
+      "filename": "EV000042_S_003_SEG_01.jpg",
+      "patient_facing_description": "a photo of the dry itchy skin on my lower leg",
+      "image_analysis": "Photo shows a moderately inflamed area of dry, lichenified, erythematous skin with fine scaling on the lower leg, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
+    }
+  ],
+  "EV000046": [
+    {
+      "filename": "EV000046_S_001_SEG_02.jpg",
+      "patient_facing_description": "a picture of the red swollen area on my forearm",
+      "image_analysis": "Photo shows a mild area of erythema and swelling on the forearm with poorly defined borders, skin warm-looking and mildly shiny; a few honey-colored crusted lesions are visible at the edge, no obvious fluctuance or spreading red streaking noted."
+    }
+  ],
+  "EV000051": [
+    {
+      "filename": "EV000051_S_004_SEG_01.jpg",
+      "patient_facing_description": "a picture of the bite mark on my neck",
+      "image_analysis": "Photo shows a mild area of localized erythema and swelling with a central punctum on the neck, consistent with an insect bite reaction. No spreading cellulitis or necrosis visible."
+    },
+    {
+      "filename": "EV000051_S_004_SEG_02.jpg",
+      "patient_facing_description": "a photo of the dry itchy skin on my neck",
+      "image_analysis": "Photo shows a mild area of dry, lichenified, erythematous skin with fine scaling on the neck, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
+    }
+  ],
+  "EV000057": [
+    {
+      "filename": "EV000057_S_004_SEG_01.jpg",
+      "patient_facing_description": "a picture of the itchy bumps between my fingers",
+      "image_analysis": "Photo shows a moderately inflamed cluster of small excoriated papules with a few thread-like burrow lines in the finger web spaces, consistent with scabies infestation. No overt secondary bacterial infection visible."
+    }
+  ],
+  "EV000058": [
+    {
+      "filename": "EV000058_S_003_SEG_02.jpg",
+      "patient_facing_description": "a picture of the puncture wound on my cheek",
+      "image_analysis": "Photo shows a small, deep-appearing puncture wound on the cheek with a severe, angry-looking surrounding redness; whether the object is fully removed cannot be confirmed from the image alone."
+    },
+    {
+      "filename": "EV000058_S_004_SEG_01.jpg",
+      "patient_facing_description": "a photo of the burn on my foot",
+      "image_analysis": "Photo shows a moderately inflamed area of skin involvement on the foot with erythema and a few small intact blisters, no charring or leathery/insensate appearance suggestive of full-thickness injury visible."
+    }
+  ],
+  "EV000060": [
+    {
+      "filename": "EV000060_S_001_SEG_01.jpg",
+      "patient_facing_description": "a photo of the irritated skin on my neck from the cream I've been using",
+      "image_analysis": "Photo shows a moderately inflamed area of erythema, thinning skin, and visible surface blood vessels on the neck, consistent with steroid/chemical-induced dermatitis from a bleaching product. No ulceration visible."
+    }
+  ],
+  "EV000064": [
+    {
+      "filename": "EV000064_S_001_SEG_01.jpg",
+      "patient_facing_description": "a photo of the pale patch on my foot",
+      "image_analysis": "Photo shows a mild well-demarcated, depigmented patch of skin on the foot with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
+    }
+  ],
+  "EV000071": [
+    {
+      "filename": "EV000071_S_005_SEG_01.jpg",
+      "patient_facing_description": "a photo of the rash on my cheek where it touched something",
+      "image_analysis": "Photo shows a mild well-demarcated area of erythema with fine vesicles confined to the cheek in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
+    }
+  ],
+  "EV000074": [
+    {
+      "filename": "EV000074_S_002_SEG_01.jpg",
+      "patient_facing_description": "a photo of the dry itchy skin on my forearm",
+      "image_analysis": "Photo shows a moderately inflamed area of dry, lichenified, erythematous skin with fine scaling on the forearm, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
+    }
+  ],
+  "EV000080": [
+    {
+      "filename": "EV000080_S_002_SEG_01.jpg",
+      "patient_facing_description": "a photo of the dry itchy skin on my upper arm",
+      "image_analysis": "Photo shows a moderately inflamed area of dry, lichenified, erythematous skin with fine scaling on the upper arm, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
+    },
+    {
+      "filename": "EV000080_S_003_SEG_03.jpg",
+      "patient_facing_description": "a photo of the dry itchy skin on my abdomen",
+      "image_analysis": "Photo shows a mild area of dry, lichenified, erythematous skin with fine scaling on the abdomen, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
+    }
+  ],
+  "EV000081": [
+    {
+      "filename": "EV000081_S_001_SEG_01.jpg",
+      "patient_facing_description": "a photo of the white patches in my mouth",
+      "image_analysis": "Photo shows a moderately inflamed white, curd-like plaques on the tongue and buccal mucosa that appear adherent, with mild erythema of the underlying mucosa where visible."
+    }
+  ],
+  "EV000083": [
+    {
+      "filename": "EV000083_S_002_SEG_01.jpg",
+      "patient_facing_description": "a photo of the rash on my neck where it touched something",
+      "image_analysis": "Photo shows a moderately inflamed well-demarcated area of erythema with fine vesicles confined to the neck in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
+    }
+  ],
+  "EV000086": [
+    {
+      "filename": "EV000086_S_002_SEG_02.jpg",
+      "patient_facing_description": "a photo of the bite wound on my lower leg",
+      "image_analysis": "Photo shows a severe, angry-looking puncture-and-tear wound pattern on the lower leg consistent with an animal bite, with surrounding erythema; no obvious active heavy bleeding visible. Rabies-exposure risk depends on the animal's vaccination/behavior history, not visible on the photo."
+    }
+  ],
+  "EV000096": [
+    {
+      "filename": "EV000096_S_004_SEG_01.jpg",
+      "patient_facing_description": "a picture of the sun-exposed skin on my neck",
+      "image_analysis": "Photo shows generalized hypopigmentation consistent with albinism, with a moderately inflamed area of sun-damaged skin on the neck -- erythema and rough texture in a sun-exposed area, no obvious ulceration or suspicious pigmented lesion visible today."
+    }
+  ],
+  "EV000099": [
+    {
+      "filename": "EV000099_S_002_SEG_01.jpg",
+      "patient_facing_description": "a photo of the bite wound on my back of the hand",
+      "image_analysis": "Photo shows a moderately inflamed puncture-and-tear wound pattern on the back of the hand consistent with an animal bite, with surrounding erythema; no obvious active heavy bleeding visible. Rabies-exposure risk depends on the animal's vaccination/behavior history, not visible on the photo."
+    }
+  ],
+  "EV000107": [
+    {
+      "filename": "EV000107_S_003_SEG_03.jpg",
+      "patient_facing_description": "a picture of the bite mark on my cheek",
+      "image_analysis": "Photo shows a mild area of localized erythema and swelling with a central punctum on the cheek, consistent with an insect bite reaction. No spreading cellulitis or necrosis visible."
+    }
+  ],
   "PT000459": [
     {
       "filename": "cqtjlo3.jpg",
@@ -889,276 +1159,6 @@
       "filename": "PT000099_S_006_SEG_01.jpg",
       "patient_facing_description": "a photo of the painful blisters on my cheek",
       "image_analysis": "Photo shows a mild cluster of grouped vesicles on an erythematous base in a band-like (dermatomal) distribution on the cheek, consistent with herpes zoster. No spread beyond the midline visible."
-    }
-  ],
-  "EV000213": [
-    {
-      "filename": "cxwqxgs70.jpg",
-      "patient_facing_description": "a photo of my forearm -- it looks out of place",
-      "image_analysis": "Photo shows visible asymmetry and abnormal contour of the forearm compared to the unaffected side, consistent with a possible dislocation; underlying bone/joint detail cannot be confirmed without imaging."
-    }
-  ],
-  "EV000122": [
-    {
-      "filename": "wkqffaj35.jpg",
-      "patient_facing_description": "a photo of the rash on my neck where it touched something",
-      "image_analysis": "Photo shows a moderately inflamed well-demarcated area of erythema with fine vesicles confined to the neck in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
-    }
-  ],
-  "EV000203": [
-    {
-      "filename": "bjvn4.jpg",
-      "patient_facing_description": "a picture of the sore on my upper arm that won't heal",
-      "image_analysis": "Photo shows a moderately inflamed painless ulcer on the upper arm with undermined edges and a necrotic base, consistent with Buruli ulcer. No surrounding cellulitis noted today."
-    }
-  ],
-  "EV000130": [
-    {
-      "filename": "ofxphfx56.jpg",
-      "patient_facing_description": "a picture of the sore on my cheek that won't heal",
-      "image_analysis": "Photo shows a mild, stable-looking painless ulcer on the cheek with undermined edges and a necrotic base, consistent with Buruli ulcer. No surrounding cellulitis noted today."
-    }
-  ],
-  "EV000209": [
-    {
-      "filename": "xjfhmu31.jpg",
-      "patient_facing_description": "a photo of the pale patch on my lower leg",
-      "image_analysis": "Photo shows a severe, angry-looking well-demarcated, depigmented patch of skin on the lower leg with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
-    }
-  ],
-  "EV000185": [
-    {
-      "filename": "bwpabgo220.jpg",
-      "patient_facing_description": "a photo of the rash on my shin where it touched something",
-      "image_analysis": "Photo shows a mild well-demarcated area of erythema with fine vesicles confined to the shin in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
-    }
-  ],
-  "EV000131": [
-    {
-      "filename": "trfnd.jpg",
-      "patient_facing_description": "a photo of the rash on my lower leg where it touched something",
-      "image_analysis": "Photo shows a mild, stable-looking well-demarcated area of erythema with fine vesicles confined to the lower leg in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
-    }
-  ],
-  "EV000001": [
-    {
-      "filename": "EV000001_S_004_SEG_01.jpg",
-      "patient_facing_description": "a photo of the painful lump on my foot",
-      "image_analysis": "Photo shows a moderately inflamed tender, fluctuant nodule on the foot with central pointing and surrounding erythema; no visible spontaneous drainage yet, no streaking suggestive of ascending lymphangitis."
-    }
-  ],
-  "EV000002": [
-    {
-      "filename": "EV000002_S_002_SEG_04.jpg",
-      "patient_facing_description": "a close-up of my red eye",
-      "image_analysis": "Photo shows a moderately inflamed conjunctival injection (redness) with the cornea appearing clear, no visible corneal opacity, hypopyon, or foreign body seen in this image."
-    }
-  ],
-  "EV000007": [
-    {
-      "filename": "EV000007_S_002_SEG_02.jpg",
-      "patient_facing_description": "a picture of the scaly patch on my foot",
-      "image_analysis": "Photo shows a mild well-demarcated plaque with silvery-white scale on an erythematous base on the foot, consistent with plaque psoriasis. No pustules noted."
-    }
-  ],
-  "EV000009": [
-    {
-      "filename": "EV000009_S_004_SEG_01.jpg",
-      "patient_facing_description": "a picture of the itchy thickened skin on my back of the hand",
-      "image_analysis": "Photo shows a mild area of lichenified, thickened, hypopigmented skin ('leopard skin' pattern) with excoriations on the back of the hand, consistent with chronic onchocercal dermatitis."
-    }
-  ],
-  "EV000010": [
-    {
-      "filename": "EV000010_S_002_SEG_01.jpg",
-      "patient_facing_description": "a photo of the dry itchy skin on my cheek",
-      "image_analysis": "Photo shows a mild area of dry, lichenified, erythematous skin with fine scaling on the cheek, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
-    }
-  ],
-  "EV000020": [
-    {
-      "filename": "EV000020_S_002_SEG_01.jpg",
-      "patient_facing_description": "a close-up of my red eye",
-      "image_analysis": "Photo shows a mild conjunctival injection (redness) with the cornea appearing clear, no visible corneal opacity, hypopyon, or foreign body seen in this image."
-    }
-  ],
-  "EV000021": [
-    {
-      "filename": "EV000021_S_008_SEG_01.jpg",
-      "patient_facing_description": "a photo of the spots all over my body",
-      "image_analysis": "Photo shows a mild crop of vesicles on an erythematous base at multiple stages (papule, vesicle, crusted lesion) scattered across the trunk, consistent with varicella. No evidence of secondary bacterial infection."
-    }
-  ],
-  "EV000024": [
-    {
-      "filename": "EV000024_S_002_SEG_02.jpg",
-      "patient_facing_description": "a picture of the red swollen area on my back of the hand",
-      "image_analysis": "Photo shows a moderately inflamed area of erythema and swelling on the back of the hand with poorly defined borders, skin warm-looking and mildly shiny; a few honey-colored crusted lesions are visible at the edge, no obvious fluctuance or spreading red streaking noted."
-    }
-  ],
-  "EV000025": [
-    {
-      "filename": "EV000025_S_001_SEG_01.jpg",
-      "patient_facing_description": "a picture of the cut on my neck",
-      "image_analysis": "Photo shows a severe, angry-looking linear laceration on the neck with clean-appearing edges, some active oozing visible, no obvious embedded foreign material or exposed deep structures visible."
-    }
-  ],
-  "EV000027": [
-    {
-      "filename": "EV000027_S_001_SEG_02.jpg",
-      "patient_facing_description": "a photo of the white patches in my mouth",
-      "image_analysis": "Photo shows a moderately inflamed white, curd-like plaques on the tongue and buccal mucosa that appear adherent, with mild erythema of the underlying mucosa where visible."
-    }
-  ],
-  "EV000032": [
-    {
-      "filename": "EV000032_S_003_SEG_01.jpg",
-      "patient_facing_description": "a picture of the sun-exposed skin on my cheek",
-      "image_analysis": "Photo shows generalized hypopigmentation consistent with albinism, with a mild area of sun-damaged skin on the cheek -- erythema and rough texture in a sun-exposed area, no obvious ulceration or suspicious pigmented lesion visible today."
-    }
-  ],
-  "EV000039": [
-    {
-      "filename": "EV000039_S_003_SEG_03.jpg",
-      "patient_facing_description": "a picture of the scaly patch on my forearm",
-      "image_analysis": "Photo shows a moderately inflamed well-demarcated plaque with silvery-white scale on an erythematous base on the forearm, consistent with plaque psoriasis. No pustules noted."
-    }
-  ],
-  "EV000042": [
-    {
-      "filename": "EV000042_S_001_SEG_02.jpg",
-      "patient_facing_description": "a picture of the red swollen area on my forearm",
-      "image_analysis": "Photo shows a mild area of erythema and swelling on the forearm with poorly defined borders, skin warm-looking and mildly shiny; a few honey-colored crusted lesions are visible at the edge, no obvious fluctuance or spreading red streaking noted."
-    },
-    {
-      "filename": "EV000042_S_002_SEG_02.jpg",
-      "patient_facing_description": "a picture of the red swollen area on my neck",
-      "image_analysis": "Photo shows a mild, stable-looking area of erythema and swelling on the neck with poorly defined borders, skin warm-looking and mildly shiny; a few honey-colored crusted lesions are visible at the edge, no obvious fluctuance or spreading red streaking noted."
-    },
-    {
-      "filename": "EV000042_S_003_SEG_01.jpg",
-      "patient_facing_description": "a photo of the dry itchy skin on my lower leg",
-      "image_analysis": "Photo shows a moderately inflamed area of dry, lichenified, erythematous skin with fine scaling on the lower leg, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
-    }
-  ],
-  "EV000046": [
-    {
-      "filename": "EV000046_S_001_SEG_02.jpg",
-      "patient_facing_description": "a picture of the red swollen area on my forearm",
-      "image_analysis": "Photo shows a mild area of erythema and swelling on the forearm with poorly defined borders, skin warm-looking and mildly shiny; a few honey-colored crusted lesions are visible at the edge, no obvious fluctuance or spreading red streaking noted."
-    }
-  ],
-  "EV000051": [
-    {
-      "filename": "EV000051_S_004_SEG_01.jpg",
-      "patient_facing_description": "a picture of the bite mark on my neck",
-      "image_analysis": "Photo shows a mild area of localized erythema and swelling with a central punctum on the neck, consistent with an insect bite reaction. No spreading cellulitis or necrosis visible."
-    },
-    {
-      "filename": "EV000051_S_004_SEG_02.jpg",
-      "patient_facing_description": "a photo of the dry itchy skin on my neck",
-      "image_analysis": "Photo shows a mild area of dry, lichenified, erythematous skin with fine scaling on the neck, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
-    }
-  ],
-  "EV000057": [
-    {
-      "filename": "EV000057_S_004_SEG_01.jpg",
-      "patient_facing_description": "a picture of the itchy bumps between my fingers",
-      "image_analysis": "Photo shows a moderately inflamed cluster of small excoriated papules with a few thread-like burrow lines in the finger web spaces, consistent with scabies infestation. No overt secondary bacterial infection visible."
-    }
-  ],
-  "EV000058": [
-    {
-      "filename": "EV000058_S_003_SEG_02.jpg",
-      "patient_facing_description": "a picture of the puncture wound on my cheek",
-      "image_analysis": "Photo shows a small, deep-appearing puncture wound on the cheek with a severe, angry-looking surrounding redness; whether the object is fully removed cannot be confirmed from the image alone."
-    },
-    {
-      "filename": "EV000058_S_004_SEG_01.jpg",
-      "patient_facing_description": "a photo of the burn on my foot",
-      "image_analysis": "Photo shows a moderately inflamed area of skin involvement on the foot with erythema and a few small intact blisters, no charring or leathery/insensate appearance suggestive of full-thickness injury visible."
-    }
-  ],
-  "EV000060": [
-    {
-      "filename": "EV000060_S_001_SEG_01.jpg",
-      "patient_facing_description": "a photo of the irritated skin on my neck from the cream I've been using",
-      "image_analysis": "Photo shows a moderately inflamed area of erythema, thinning skin, and visible surface blood vessels on the neck, consistent with steroid/chemical-induced dermatitis from a bleaching product. No ulceration visible."
-    }
-  ],
-  "EV000064": [
-    {
-      "filename": "EV000064_S_001_SEG_01.jpg",
-      "patient_facing_description": "a photo of the pale patch on my foot",
-      "image_analysis": "Photo shows a mild well-demarcated, depigmented patch of skin on the foot with normal surrounding pigmentation, no scaling or inflammation, consistent with vitiligo."
-    }
-  ],
-  "EV000071": [
-    {
-      "filename": "EV000071_S_005_SEG_01.jpg",
-      "patient_facing_description": "a photo of the rash on my cheek where it touched something",
-      "image_analysis": "Photo shows a mild well-demarcated area of erythema with fine vesicles confined to the cheek in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
-    }
-  ],
-  "EV000074": [
-    {
-      "filename": "EV000074_S_002_SEG_01.jpg",
-      "patient_facing_description": "a photo of the dry itchy skin on my forearm",
-      "image_analysis": "Photo shows a moderately inflamed area of dry, lichenified, erythematous skin with fine scaling on the forearm, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
-    }
-  ],
-  "EV000080": [
-    {
-      "filename": "EV000080_S_002_SEG_01.jpg",
-      "patient_facing_description": "a photo of the dry itchy skin on my upper arm",
-      "image_analysis": "Photo shows a moderately inflamed area of dry, lichenified, erythematous skin with fine scaling on the upper arm, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
-    },
-    {
-      "filename": "EV000080_S_003_SEG_03.jpg",
-      "patient_facing_description": "a photo of the dry itchy skin on my abdomen",
-      "image_analysis": "Photo shows a mild area of dry, lichenified, erythematous skin with fine scaling on the abdomen, consistent with atopic dermatitis. No weeping, crusting, or signs of secondary infection."
-    }
-  ],
-  "EV000081": [
-    {
-      "filename": "EV000081_S_001_SEG_01.jpg",
-      "patient_facing_description": "a photo of the white patches in my mouth",
-      "image_analysis": "Photo shows a moderately inflamed white, curd-like plaques on the tongue and buccal mucosa that appear adherent, with mild erythema of the underlying mucosa where visible."
-    }
-  ],
-  "EV000083": [
-    {
-      "filename": "EV000083_S_002_SEG_01.jpg",
-      "patient_facing_description": "a photo of the rash on my neck where it touched something",
-      "image_analysis": "Photo shows a moderately inflamed well-demarcated area of erythema with fine vesicles confined to the neck in a pattern matching contact with an external irritant or allergen. No spread beyond the contact area visible."
-    }
-  ],
-  "EV000086": [
-    {
-      "filename": "EV000086_S_002_SEG_02.jpg",
-      "patient_facing_description": "a photo of the bite wound on my lower leg",
-      "image_analysis": "Photo shows a severe, angry-looking puncture-and-tear wound pattern on the lower leg consistent with an animal bite, with surrounding erythema; no obvious active heavy bleeding visible. Rabies-exposure risk depends on the animal's vaccination/behavior history, not visible on the photo."
-    }
-  ],
-  "EV000096": [
-    {
-      "filename": "EV000096_S_004_SEG_01.jpg",
-      "patient_facing_description": "a picture of the sun-exposed skin on my neck",
-      "image_analysis": "Photo shows generalized hypopigmentation consistent with albinism, with a moderately inflamed area of sun-damaged skin on the neck -- erythema and rough texture in a sun-exposed area, no obvious ulceration or suspicious pigmented lesion visible today."
-    }
-  ],
-  "EV000099": [
-    {
-      "filename": "EV000099_S_002_SEG_01.jpg",
-      "patient_facing_description": "a photo of the bite wound on my back of the hand",
-      "image_analysis": "Photo shows a moderately inflamed puncture-and-tear wound pattern on the back of the hand consistent with an animal bite, with surrounding erythema; no obvious active heavy bleeding visible. Rabies-exposure risk depends on the animal's vaccination/behavior history, not visible on the photo."
-    }
-  ],
-  "EV000107": [
-    {
-      "filename": "EV000107_S_003_SEG_03.jpg",
-      "patient_facing_description": "a picture of the bite mark on my cheek",
-      "image_analysis": "Photo shows a mild area of localized erythema and swelling with a central punctum on the cheek, consistent with an insect bite reaction. No spreading cellulitis or necrosis visible."
     }
   ]
 }

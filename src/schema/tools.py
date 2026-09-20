@@ -69,6 +69,9 @@ class AbstractTask(str, Enum):
     GET_OUTBREAK_ALERT = "get_outbreak_alert"
     ANALYZE_IMAGE = "analyze_image"
     RECALL_PAST_CONVERSATIONS = "recall_past_conversations"
+    TRIGGER_EMERGENCY_DISPATCH = "trigger_emergency_dispatch"
+    FETCH_DISPATCH_PROTOCOL = "fetch_dispatch_protocol"
+    LOOKUP_EMERGENCY_NUMBER = "lookup_emergency_number"
 
 
 class DocstringStyle(str, Enum):
@@ -151,23 +154,23 @@ _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
         "params": [{"name": "drug_names", "type": "array", "description": "List of drug names to check against each other", "required": True}],
     },
     AbstractTask.CHECK_APPOINTMENT_AVAILABILITY: {
-        "description": "Check for an open clinic slot before booking -- the first of the two-step booking flow (check, then SCHEDULE_APPOINTMENT). Skip this for an 'emergency' urgency: a dispatch doesn't wait on slot availability, it just happens.",
-        "returns": "A list of open slots (possibly empty -- no availability is a real, valid result, not an error) for 'routine'/'urgent' urgency.",
+        "description": "Check for an open clinic slot before booking -- the first of the two-step booking flow (check, then SCHEDULE_APPOINTMENT). Not part of an emergency: a patient who needs emergency care now is handled by TRIGGER_EMERGENCY_DISPATCH or sent straight to the nearest emergency unit, never put on a waiting list.",
+        "returns": "A list of open slots (possibly empty -- no availability is a real, valid result, not an error).",
         "nouns": ["appointment_availability", "slot_check", "schedule_lookup", "open_slot_search"],
         "params": [
-            {"name": "urgency", "type": "string", "description": "'urgent' or 'routine' -- not used for an emergency dispatch", "required": True},
+            {"name": "urgency", "type": "string", "description": "'urgent' or 'routine'", "required": True},
             {"name": "preferred_date", "type": "string", "description": "Requested date/time offset", "required": False},
             {"name": "facility", "type": "string", "description": "Target facility name or id", "required": False},
         ],
     },
     AbstractTask.SCHEDULE_APPOINTMENT: {
-        "description": "Book, reschedule, or urgently escalate the patient to in-person care -- a clinic visit, a same-day urgent slot, or an emergency-department/ambulance dispatch, depending on urgency. The single hand-off-to-a-human point for every disposition (routine, urgent, or emergency); there is no separate escalation tool. For 'routine'/'urgent' urgency, this finalizes a specific slot CHECK_APPOINTMENT_AVAILABILITY already found -- pass its slot_id back in, don't guess one. An 'emergency' dispatch skips the availability check entirely and books/dispatches immediately.",
-        "returns": "Booking/dispatch confirmation with an appointment or dispatch reference id and the confirmed date/time, or a failure result if the given slot_id is no longer open.",
+        "description": "Book or reschedule the patient into in-person care -- a routine clinic visit or a same-day urgent slot. This finalizes a specific slot CHECK_APPOINTMENT_AVAILABILITY already found: pass its slot_id back in, don't guess one. Not for an emergency; a patient who needs care now goes through TRIGGER_EMERGENCY_DISPATCH or straight to the nearest emergency unit.",
+        "returns": "Booking confirmation with an appointment reference id and the confirmed date/time, or a failure result if the given slot_id is no longer open.",
         "nouns": ["appointment", "appointment_booking", "clinic_schedule", "visit_scheduler", "care_escalation"],
         "params": [
             {"name": "patient_id", "type": "string", "description": "Unique patient identifier", "required": True},
-            {"name": "urgency", "type": "string", "description": "'emergency', 'urgent', or 'routine'", "required": True},
-            {"name": "slot_id", "type": "string", "description": "A specific open slot from CHECK_APPOINTMENT_AVAILABILITY's result; omit only for an emergency dispatch", "required": False},
+            {"name": "urgency", "type": "string", "description": "'urgent' or 'routine'", "required": True},
+            {"name": "slot_id", "type": "string", "description": "A specific open slot from CHECK_APPOINTMENT_AVAILABILITY's result", "required": True},
             {"name": "facility", "type": "string", "description": "Target facility name or id", "required": False},
         ],
     },
@@ -294,6 +297,34 @@ _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
         "params": [
             {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
             {"name": "image_filename", "type": "string", "description": "Filename of the photo the patient shared", "required": True},
+        ],
+    },
+    AbstractTask.TRIGGER_EMERGENCY_DISPATCH: {
+        "description": "Request an emergency vehicle for a patient who needs care now. Every argument is required and the control room validates each one: it will refuse the request outright rather than send a crew to a guessed address or an unreachable number. Do not call this until the patient has agreed to a dispatch AND every argument below is a value the patient or their record actually gave you -- never a placeholder, never inferred. Having called it, stay with the patient and give pre-arrival first-aid instructions while help is on its way.",
+        "returns": "A dispatch reference id, the resolved chief-complaint protocol, and the response the determinant code earns -- or a per-field rejection naming exactly what was missing or malformed.",
+        "nouns": ["emergency_dispatch", "ambulance_request", "cad_dispatch", "emergency_response_request", "medical_dispatch"],
+        "params": [
+            {"name": "location", "type": "object", "description": "{'address': the patient's full street address ending in the town, 'coordinates': {'lat': ..., 'lng': ...}} -- exactly as held on the patient's record; a region name alone is refused", "required": True},
+            {"name": "incident_type", "type": "string", "description": "The chief complaint as a dispatcher would log it, e.g. 'Altered Level of Consciousness'", "required": True},
+            {"name": "mpds_code", "type": "string", "description": "The determinant code for this complaint and severity, as protocol-priority-suboption, e.g. '31-D-1'. Look it up with FETCH_DISPATCH_PROTOCOL rather than guessing", "required": True},
+            {"name": "patient_status", "type": "object", "description": "{'conscious': bool, 'breathing_normally': bool} -- both observed and confirmed with the caller, not assumed", "required": True},
+            {"name": "phone_number", "type": "string", "description": "A callback number in international format, e.g. '+234 803 139 4366'", "required": True},
+        ],
+    },
+    AbstractTask.FETCH_DISPATCH_PROTOCOL: {
+        "description": "Look up the emergency dispatch chief-complaint protocols and what each priority letter commits the control room to, so a dispatch request carries a determinant code that resolves instead of one that was invented.",
+        "returns": "Matching chief-complaint protocols with their numbers, titles and highest priority letter, and the meaning of each priority level.",
+        "nouns": ["dispatch_protocol", "mpds_protocol", "determinant_lookup", "dispatch_code_reference", "triage_protocol_index"],
+        "params": [
+            {"name": "query", "type": "string", "description": "Chief complaint or symptom to match against protocol titles; omit to list every protocol", "required": False},
+        ],
+    },
+    AbstractTask.LOOKUP_EMERGENCY_NUMBER: {
+        "description": "Look up the emergency telephone number for the patient's own country, to give a patient who would rather call an ambulance themselves than have one dispatched for them.",
+        "returns": "That country's medical and universal emergency numbers, and the ambulance service that answers them.",
+        "nouns": ["emergency_number", "ambulance_number_lookup", "emergency_contact_number", "national_emergency_line"],
+        "params": [
+            {"name": "region", "type": "string", "description": "The patient's nationality or country", "required": True},
         ],
     },
     AbstractTask.RECALL_PAST_CONVERSATIONS: {

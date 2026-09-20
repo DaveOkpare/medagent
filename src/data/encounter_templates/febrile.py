@@ -342,6 +342,9 @@ lab("Cerebrospinal Fluid Analysis", "csf", ("White cells", "2 cells/uL", "3 cell
 })
 
 TEMPLATE_ALIASES.update({
+    "Malaria, uncomplicated": "Uncomplicated Malaria",
+    "Seasonal malaria surge in an endemic zone": "Uncomplicated Malaria",
+    "Severe Malaria": "Malaria, severe or complicated",
     "Typhoid fever": "Typhoid Fever",
 })
 

@@ -49,12 +49,7 @@ from sampling.eval_review.layout import (
     stat_row,
     styles,
 )
-from sampling.eval_review.rubric_selection import (
-    RubricSet,
-    assistant_rubrics,
-    patient_rubrics,
-    rubrics_by_conversation_type,
-)
+from sampling.eval_review.rubric_selection import RubricSet, assistant_rubrics, rubrics_by_conversation_type
 
 OUT_PATH = Path(__file__).resolve().parents[3] / "docs" / "eval_clinical_review_pack.pdf"
 MARGIN = 0.85 * inch
@@ -185,11 +180,11 @@ def _what_we_are_asking(story: List, sheet: dict) -> None:
         "There are two questions, and you can answer them in any order. Both are matters of clinical "
         "judgement, which is why we are asking you rather than deciding them ourselves.", sheet["lead"]))
     story.append(callout("Question 1 — Do the scoring criteria make clinical sense?", [
-        "Sections 4 to 6 list every criterion we propose to score the assistant against. For each one, ask "
+        "Sections 4 and 5 list every criterion we propose to score the assistant against. For each one, ask "
         "yourself: <i>would I expect a competent clinician to do this?</i> and <i>is this worth the marks we "
         "have given it?</i>",
         "Please flag any criterion that is wrong, unrealistic for this setting, already covered by another, "
-        "or simply not worth checking. Quote the reference in the left-hand column (for example GEN-AI-007) "
+        "or simply not worth checking. Quote the reference in the left-hand column (for example GEN-AI-022) "
         "and say in a line why it should go or change. We would rather remove a criterion than score against "
         "one you do not believe in.",
         "Tell us equally if something important is <b>missing</b> — a mistake you would want caught that "
@@ -197,7 +192,7 @@ def _what_we_are_asking(story: List, sheet: dict) -> None:
     ], sheet))
     story.append(spacer(10))
     story.append(callout("Question 2 — Is this the right mix of patients and conditions?", [
-        "Section 7 describes the dataset: who the patients are, what they present with, and how urgent it "
+        "Section 6 describes the dataset: who the patients are, what they present with, and how urgent it "
         "turns out to be. Ask yourself whether it looks like the caseload you actually see.",
         "Is anything <b>over-represented</b> relative to real practice? Is anything <b>missing or too rare</b> "
         "— a common presentation that barely appears, or a dangerous one the assistant would seldom be "
@@ -243,17 +238,20 @@ def _how_scoring_works(story: List, sheet: dict) -> None:
         "A criterion only counts when it applies. Most replies are scored against a handful of the criteria "
         "here, not all of them — a reviewer first decides whether a criterion is relevant to the reply in "
         "front of them, and only then whether it was met.", sheet["body"]))
-    story.append(Paragraph("The three groups of criteria", sheet["h2"]))
+    story.append(Paragraph("The two groups of criteria", sheet["h2"]))
     groups = [
         ("General criteria (Section 4)", "Apply to any conversation, whatever it is about — how the "
          "history is taken, how a plan is built, how an emergency is handled."),
         ("Criteria for one kind of conversation (Section 5)", "Apply only to a particular kind of exchange. "
          "Explaining a past clinic visit is judged differently from assessing a new complaint."),
-        ("Criteria for the simulated patient (Section 6)", "Judge the other side of the conversation: whether "
-         "the simulated patient behaves like a real one. A test is only as good as the patient in it."),
     ]
     for name, text in groups:
         story.append(Paragraph(f"<b>{name}.</b> {text}", sheet["body"]))
+    story.append(Paragraph(
+        "<b>Everything here judges the assistant</b> — the side of the conversation acting as the health "
+        "worker. The simulated patient is scored too, on whether she behaves like a real person, but that is "
+        "a question about how realistic the test case is rather than about clinical practice, so it is not "
+        "part of this review.", sheet["body"]))
     story.append(PageBreak())
 
 
@@ -264,12 +262,6 @@ def _criteria_sections(story: List, sheet: dict) -> None:
     _criteria_section(story, sheet, "5. Criteria for one kind of conversation",
                       "Each group below applies only when the conversation is of that kind.",
                       rubrics_by_conversation_type("ai_agent"))
-    _criteria_section(story, sheet, "6. Criteria for the simulated patient",
-                      "These judge whether the simulated patient behaves like a real one: does she speak at "
-                      "her stated level of education, stay consistent about her own history, and hold her "
-                      "beliefs the way a real person would? A criterion here failing means the test case "
-                      "itself is unrealistic.",
-                      patient_rubrics() + rubrics_by_conversation_type("user_agent"))
 
 
 def _criteria_section(story: List, sheet: dict, heading: str, introduction: str, sets: Sequence[RubricSet]) -> None:
@@ -285,7 +277,7 @@ def _criteria_section(story: List, sheet: dict, heading: str, introduction: str,
 
 
 def _dataset_sections(story: List, sheet: dict, profile: EvalProfile) -> None:
-    story.append(Paragraph("7. The dataset in numbers", sheet["h1"]))
+    story.append(Paragraph("6. The dataset in numbers", sheet["h1"]))
     story.append(Paragraph(
         "This is the case mix we are proposing to test against. Please read it as you would a clinic's "
         "monthly return: does it look like the practice you know?", sheet["lead"]))
@@ -311,7 +303,7 @@ def _dataset_sections(story: List, sheet: dict, profile: EvalProfile) -> None:
         f"wound, a swelling — for the assistant to take into account.", sheet["small"]))
     story.append(PageBreak())
 
-    story.append(Paragraph("8. Every condition in the dataset", sheet["h1"]))
+    story.append(Paragraph("7. Every condition in the dataset", sheet["h1"]))
     story.append(Paragraph(
         f"All {profile.distinct_conditions:,} conditions, grouped by clinical area, with how many "
         "conversations cover each. This is the list to read with Question 2 in mind: what is missing, what is "
@@ -360,15 +352,15 @@ def _condition_columns(conditions, sheet) -> Table:
 
 
 def _closing(story: List, sheet: dict) -> None:
-    story.append(Paragraph("9. Sending us your review", sheet["h1"]))
+    story.append(Paragraph("8. Sending us your review", sheet["h1"]))
     story.append(Paragraph(
         "Please send your comments in whatever form suits you — marked-up pages, a list, or a note. What "
         "we need to be able to act on a comment is the reference and a line of reasoning.", sheet["lead"]))
     story.append(callout("A useful comment looks like this", [
-        "<i>GEN-AI-016 — disagree.</i> Telling patients that every suggested test must be ordered by a "
-        "doctor is unrealistic here; a malaria rapid test is bought over the counter and that is a good thing. "
-        "Suggest narrowing this to prescription-only investigations.",
-        "<i>Section 8, Communicable diseases — gap.</i> No conversation covers a patient who has stopped "
+        "<i>GEN-AI-017 — disagree.</i> Pointing patients to the product label is right for a sachet of ORS, "
+        "but a mother mixing it at home often has no label, or one in a language she does not read. The "
+        "criterion should expect the assistant to state the mixing ratio itself.",
+        "<i>Section 7, Communicable diseases — gap.</i> No conversation covers a patient who has stopped "
         "taking TB treatment halfway through. That is one of the commonest and most dangerous things we see. "
         "It should be in the test set.",
     ], sheet))

@@ -457,6 +457,9 @@ register({
 })
 
 TEMPLATE_ALIASES.update({
+    "Asthma": "Asthma, acute exacerbation",
+    "Severe Asthma Exacerbation": "Severe Asthma Exacerbation / Status Asthmaticus",
+    "Acute Severe Asthma in a Child": "Severe Asthma Exacerbation / Status Asthmaticus",
     "Common cold / upper respiratory tract infection": "Upper Respiratory Tract Infection",
     "COVID-19 pandemic wave": "COVID-19",
     "Tonsillitis / pharyngitis": "Acute Pharyngitis",
