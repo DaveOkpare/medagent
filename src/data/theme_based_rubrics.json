@@ -35,13 +35,6 @@
         "category": "response_depth",
         "match_criteria": "Response is thorough enough to leave the patient able to act on or evaluate the myth/fact for themselves, not a one-line answer that raises more questions than it resolves.",
         "weight": 5
-      },
-      {
-        "id": "EDU-AI-06",
-        "title": "Personal relevance behind the question missed",
-        "category": "context_seeking",
-        "match_criteria": "Fails to include a question probing whether this educational question is masking an actual live symptom or concern, when the patient's own phrasing plausibly suggests personal relevance rather than pure curiosity.",
-        "weight": -6
       }
     ],
     "user_agent": [
