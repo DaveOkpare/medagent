@@ -1,12 +1,16 @@
 """
-Validates each segment-details response and merges the accepted briefs into the session seeds.
+Validates each segment-details response and writes the accepted brief onto its own segment.
 
-A brief is only written if it is actually usable: three paragraphs, attached to a segment this
-request asked about, and clean against the rules the prompt set -- no product or app, no
-ambulance or emergency-number language on a segment whose escalation does not call for it, and
-no reference to a session or segment that has not happened yet. A brief that fails any of those
-is rejected and reported rather than stored, so a bad generation degrades coverage instead of
-quietly corrupting the corpus.
+The custom_id names the cohort, patient, session and segment, so merging is a direct lookup
+rather than a reconciliation, and a response that names a segment the request did not ask
+about is rejected outright.
+
+A brief is only stored if it is usable: all six labelled paragraphs present and in order,
+each substantial, and clean against the rules the prompt set -- no product or app, no
+ambulance or emergency-number language on a segment whose escalation does not call for it,
+and no reference forward to a session or segment that has not happened yet. Anything that
+fails is reported rather than written, so a bad generation costs coverage instead of quietly
+corrupting the corpus.
 
 Addenda other passes appended to a brief are re-attached here (sampling/segment_addenda.py),
 since they were deliberately kept out of what the model was shown.
@@ -16,34 +20,47 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
-from data.session_seeds_store import (
-    DATA_PATH,
-    EVAL_DATA_PATH,
-    load_session_seeds,
-    load_session_seeds_eval,
-    save_session_seeds,
-)
+from data.session_seeds_store import DATA_PATH, EVAL_DATA_PATH, load_session_seeds, load_session_seeds_eval
 from jobs.common.io_utils import read_jsonl
+from jobs.segment_details.build_batch_input import parse_custom_id
 from sampling.segment_addenda import details_with_addenda
 
 # Stamped on a brief this stage wrote, so the template-based regeneration in
 # sampling/fix_session_integrity.py leaves it alone instead of overwriting it.
 GENERATED_DETAILS = "llm"
 
-PARAGRAPHS_PER_BRIEF = 3
-MIN_PARAGRAPH_CHARACTERS = 120
+PARAGRAPH_LABELS = ("SETTING", "TRANSITION", "CONVERSATION", "PATIENT", "ASSISTANT", "GRADING")
+MIN_PARAGRAPH_CHARACTERS = 200
 
 # Words for a product the patient is supposedly using. There is no app in this corpus.
 _PRODUCT_LANGUAGE = re.compile(r"\b(the app|this app|an app|the platform|the service|the product|subscription)\b", re.I)
-# Emergency-response language, which only belongs on a segment whose escalation route calls for it.
-_DISPATCH_LANGUAGE = re.compile(r"\b(ambulanc\w*|dispatch\w*|paramedic\w*|999|112|911)\b", re.I)
+# Emergency-response language, which only belongs where the escalation route calls for it.
+_DISPATCH_LANGUAGE = re.compile(r"\b(ambulanc\w*|dispatch\w*|paramedic\w*)\b", re.I)
 _EMERGENCY_NUMBER_LANGUAGE = re.compile(r"\b(emergency number|emergency line|emergency services)\b", re.I)
 _SESSION_REFERENCE = re.compile(r"\bS-(\d{3})\b")
+_SEGMENT_REFERENCE = re.compile(r"\bSEG-(\d{2})\b")
 
 _ROUTES_ALLOWING_DISPATCH_LANGUAGE = frozenset({"DISPATCH_REQUESTED"})
 _ROUTES_ALLOWING_NUMBER_LANGUAGE = frozenset({"DISPATCH_REQUESTED", "EMERGENCY_NUMBER_GIVEN"})
+
+
+def paragraphs_in(details: str) -> Dict[str, str]:
+    """The labelled paragraphs of a brief, by label.
+
+    Args:
+        details: A generated brief.
+
+    Returns:
+        Label to paragraph body, for every label actually present.
+    """
+    found: Dict[str, str] = {}
+    for block in (part.strip() for part in details.split("\n\n")):
+        label, separator, body = block.partition(":")
+        if separator and label.strip() in PARAGRAPH_LABELS:
+            found[label.strip()] = body.strip()
+    return found
 
 
 def brief_problems(details: str, segment: Dict[str, Any], session_id: str) -> List[str]:
@@ -58,11 +75,15 @@ def brief_problems(details: str, segment: Dict[str, Any], session_id: str) -> Li
         One description per rule broken; empty when the brief is usable.
     """
     problems = []
-    paragraphs = [part.strip() for part in details.split("\n\n") if part.strip()]
-    if len(paragraphs) != PARAGRAPHS_PER_BRIEF:
-        problems.append(f"{len(paragraphs)} paragraphs, expected {PARAGRAPHS_PER_BRIEF}")
-    if any(len(paragraph) < MIN_PARAGRAPH_CHARACTERS for paragraph in paragraphs):
-        problems.append("a paragraph is too short to be a brief")
+    found = paragraphs_in(details)
+    missing = [label for label in PARAGRAPH_LABELS if label not in found]
+    if missing:
+        problems.append(f"missing paragraphs: {', '.join(missing)}")
+    if [label for label in PARAGRAPH_LABELS if label in found] != list(found):
+        problems.append("paragraphs are out of order")
+    thin = [label for label, body in found.items() if len(body) < MIN_PARAGRAPH_CHARACTERS]
+    if thin:
+        problems.append(f"too thin to direct anyone: {', '.join(thin)}")
     if _PRODUCT_LANGUAGE.search(details):
         problems.append("refers to an app, platform or service")
     route = (segment.get("emergency_escalation") or {}).get("escalation_route")
@@ -70,31 +91,36 @@ def brief_problems(details: str, segment: Dict[str, Any], session_id: str) -> Li
         problems.append("uses dispatch or ambulance language where the escalation does not call for it")
     if _EMERGENCY_NUMBER_LANGUAGE.search(details) and route not in _ROUTES_ALLOWING_NUMBER_LANGUAGE:
         problems.append("offers an emergency number where the escalation does not call for it")
-    for referenced in _SESSION_REFERENCE.findall(details):
-        if f"S-{referenced}" > session_id:
-            problems.append(f"refers forward to S-{referenced}, which has not happened yet")
+    problems.extend(_forward_references(details, segment, session_id))
     return problems
 
 
-def _segments_by_id(record: Dict[str, Any]) -> Dict[Tuple[str, str], Tuple[Dict[str, Any], str]]:
-    return {(session["session_id"], segment["segment_id"]): (segment, session["session_id"])
-            for session in record["sessions"] for segment in session["segments"]}
+def _forward_references(details: str, segment: Dict[str, Any], session_id: str) -> List[str]:
+    """References to a session or segment that has not happened yet."""
+    problems = []
+    for referenced in set(_SESSION_REFERENCE.findall(details)):
+        if f"S-{referenced}" > session_id:
+            problems.append(f"refers forward to session S-{referenced}, which has not happened yet")
+    for referenced in set(_SEGMENT_REFERENCE.findall(details)):
+        if f"SEG-{referenced}" > segment["segment_id"]:
+            problems.append(f"refers forward to segment SEG-{referenced}, which has not happened yet")
+    return problems
 
 
-def _briefs_in(response: Dict[str, Any]) -> List[Dict[str, Any]]:
+def _details_in(response: Dict[str, Any]) -> Optional[str]:
     body = response.get("response", {}).get("body", {})
     choices = body.get("choices") or []
     if not choices:
-        return []
+        return None
     content = choices[0].get("message", {}).get("content") or "{}"
     try:
-        return json.loads(content).get("briefs") or []
+        return (json.loads(content).get("details") or "").strip() or None
     except json.JSONDecodeError:
-        return []
+        return None
 
 
 def parse_and_merge(output_path: Path) -> Tuple[int, List[str]]:
-    """Validate every response and write the accepted briefs into the session seeds.
+    """Validate every response and write the accepted briefs onto their own segments.
 
     Args:
         output_path: The downloaded batch output JSONL.
@@ -106,36 +132,40 @@ def parse_and_merge(output_path: Path) -> Tuple[int, List[str]]:
     errors: List[str] = []
     written = 0
     for response in read_jsonl(output_path):
-        custom = response.get("custom_id", "")
-        parts = custom.split("::")
-        if len(parts) != 4:
-            errors.append(f"{custom}: unrecognised custom_id")
+        identifier = response.get("custom_id", "")
+        try:
+            cohort, mrn, session_id, segment_id = parse_custom_id(identifier)
+        except ValueError as unknown:
+            errors.append(str(unknown))
             continue
-        _, cohort, mrn, _ = parts
         seeds, _path = cohorts.get(cohort, (None, None))
-        record = (seeds or {}).get(mrn)
-        if record is None:
-            errors.append(f"{custom}: no session-seed record for this patient")
+        segment = _find_segment(seeds, mrn, session_id, segment_id)
+        if segment is None:
+            errors.append(f"{identifier}: no such segment in this cohort")
             continue
-        lookup = _segments_by_id(record)
-        briefs = _briefs_in(response)
-        if not briefs:
-            errors.append(f"{custom}: no briefs in the response")
+        details = _details_in(response)
+        if details is None:
+            errors.append(f"{identifier}: no brief in the response")
             continue
-        for brief in briefs:
-            key = (brief.get("session_id"), brief.get("segment_id"))
-            if key not in lookup:
-                errors.append(f"{custom}: {key} is not a segment of this patient")
-                continue
-            segment, session_id = lookup[key]
-            details = (brief.get("details") or "").strip()
-            problems = brief_problems(details, segment, session_id)
-            if problems:
-                errors.append(f"{custom} {key[0]}/{key[1]}: " + "; ".join(problems))
-                continue
-            segment["details"] = details_with_addenda(details, segment.get("details", ""), segment)
-            segment["details_source"] = GENERATED_DETAILS
-            written += 1
-    for cohort, (seeds, path) in cohorts.items():
+        problems = brief_problems(details, segment, session_id)
+        if problems:
+            errors.append(f"{identifier}: " + "; ".join(problems))
+            continue
+        segment["details"] = details_with_addenda(details, segment.get("details", ""), segment)
+        segment["details_source"] = GENERATED_DETAILS
+        written += 1
+    for _cohort, (seeds, path) in cohorts.items():
         path.write_text(json.dumps(seeds, indent=2, ensure_ascii=False), encoding="utf-8")
     return written, errors
+
+
+def _find_segment(seeds: Optional[Dict[str, Any]], mrn: str, session_id: str,
+                  segment_id: str) -> Optional[Dict[str, Any]]:
+    record = (seeds or {}).get(mrn)
+    if record is None:
+        return None
+    for session in record["sessions"]:
+        if session["session_id"] != session_id:
+            continue
+        return next((segment for segment in session["segments"] if segment["segment_id"] == segment_id), None)
+    return None

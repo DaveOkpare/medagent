@@ -27,9 +27,21 @@ _NOT_APPLICABLE = "N/A"
 
 
 @lru_cache(maxsize=None)
-def _template_pattern(template: str) -> re.Pattern:
+def _template_pattern(template: str, anchored: bool = True) -> re.Pattern:
+    """A pattern matching text this template could have produced, whatever filled its slots.
+
+    Args:
+        template: A template with `{slot}` placeholders.
+        anchored: Whether the template must account for the whole string. The image analysis
+            wraps its authored finding in shared framing and closing prose, so the finding is
+            matched unanchored, in the middle of a longer reading.
+
+    Returns:
+        The compiled pattern.
+    """
     literal_parts = _TEMPLATE_SLOT.split(template)
-    return re.compile("^" + ".*?".join(re.escape(part) for part in literal_parts) + "$", re.S)
+    body = ".*?".join(re.escape(part) for part in literal_parts)
+    return re.compile(f"^{body}$" if anchored else body, re.S)
 
 
 def photo_fits_segment(segment: Dict[str, Any], photo: Dict[str, str]) -> bool:
@@ -45,9 +57,11 @@ def photo_fits_segment(segment: Dict[str, Any], photo: Dict[str, str]) -> bool:
     entry = VISUALLY_ASSESSABLE_CONDITIONS.get(segment["specific_condition_name"].lower())
     if segment["discussion_type"] not in _PRESENTING_TYPES or entry is None:
         return False
-    _, description_template, analysis_template = entry
-    return bool(_template_pattern(description_template).match(photo["patient_facing_description"])
-                and _template_pattern(analysis_template).match(photo["image_analysis"]))
+    # The analysis is matched on its authored finding alone: the rest of the reading -- the
+    # framing, the differential, the limits -- is the same prose for every photo of this
+    # condition, so it tells us nothing about whether this photo belongs to this segment.
+    return bool(_template_pattern(entry.patient_facing).match(photo["patient_facing_description"])
+                and _template_pattern(entry.finding, anchored=False).search(photo["image_analysis"]))
 
 
 def reconcile_segment_photos(mrn: str, record: Dict[str, Any], media: MediaByMrn) -> List[str]:

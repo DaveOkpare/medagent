@@ -550,9 +550,12 @@ def correct_emr_grounding(segment: Dict[str, Any], issues: List[IssueCode], stat
                           session: Dict[str, Any], scope: SegmentScope) -> Optional[Dict[str, Any]]:
     """Ground an EMR-dependent segment in a real encounter for the same condition, before the chat."""
     grounding_problems = {IssueCode.EMR_LINK_MISSING, IssueCode.EMR_LINK_DANGLING, IssueCode.EMR_LINK_CONDITION,
-                          IssueCode.EMR_LINK_AFTER_SESSION, IssueCode.EMR_LINK_ENCOUNTER_MISFIT}
+                          IssueCode.EMR_LINK_AFTER_SESSION, IssueCode.EMR_LINK_ENCOUNTER_MISFIT,
+                          IssueCode.NEW_CASE_CITES_RECORD}
     if not grounding_problems & set(issues):
         return None
+    if IssueCode.NEW_CASE_CITES_RECORD in issues:
+        return dict(segment, linked_emr_event_indices=[])
     if segment["discussion_type"] not in EMR_GROUNDED_TYPES:
         return _drop_future_links(segment, state, scope)
     if segment["specific_condition_name"] in RETRIEVABLE_ADMIN_TOPICS:
@@ -773,6 +776,7 @@ def _first_improving_step(segment: Dict[str, Any], issues: List[IssueCode], stat
 # acuity or severity) weigh little; issues that need a clinical decision weigh a lot, so a
 # replacement that fixes a patient misfit is kept even though it briefly needs re-grounding.
 _MECHANICAL_ISSUES = frozenset({IssueCode.EMR_LINK_MISSING, IssueCode.EMR_LINK_CONDITION, IssueCode.EMR_LINK_DANGLING,
+                                IssueCode.NEW_CASE_CITES_RECORD,
                                 IssueCode.EMR_LINK_AFTER_SESSION, IssueCode.EMR_SEVERITY_MISMATCH, IssueCode.CATEGORY_MISMATCH,
                                 IssueCode.ACUITY_MISMATCH, IssueCode.SEVERITY_ABOVE_RANGE, IssueCode.SEVERITY_BELOW_RANGE,
                                 IssueCode.SEVERITY_NOT_APPLICABLE_MISUSED, IssueCode.LEFTOVER_AUDIT_KEYS})

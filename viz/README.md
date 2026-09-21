@@ -23,8 +23,26 @@ shared time axis (date offsets, `now` on the right) in four lanes:
 | --- | --- |
 | planned timeline | `patients.json → expected_event_timeline` |
 | EMR encounters | `emr.json` |
+| diagnoses, labs, imaging, drugs | each encounter's own `diagnoses`, `lab_results`, `imaging_results`, `medications` |
 | chat sessions | `session_seeds.json → sessions` |
 | segments | `sessions[].segments` |
+| segment rubrics | `segment_rubrics.json`, when it exists |
+
+The last two lanes are detail lanes, off by default and toggled from the header. Turn on
+**EMR detail** to see each encounter's findings as nodes of their own -- a lab panel carries
+its values and reference ranges and rings warn-coloured when anything is abnormal, so you can
+check whether a chat could really have retrieved what it claims to. Turn on **rubrics** to see
+what each segment is graded against.
+
+`segment_rubrics.json` is written by the rubric-generation stage and is optional: the graph
+builds without it and simply carries no rubric nodes. Its shape is
+
+```json
+{ "PT000001": { "S-001": { "SEG-01": [ {"id": "...", "title": "...", "weight": 8} ] } } }
+```
+
+Each entry becomes one node under its segment; a bare string is accepted in place of an
+object and is used as the node's id.
 
 Edges are the cross-file references: `event → encounter` (the planned event was
 realised), `segment → encounter` (`linked_emr_event_indices`), `segment → session`

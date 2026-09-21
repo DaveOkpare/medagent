@@ -20,6 +20,8 @@
     --encounter: #2ec4a6;
     --session: #f0883e;
     --segment: #8b97a6;
+    --finding: #7f8fa4;
+    --rubric: #d06fa0;
     --error: #f2545b;
     --warn: #e3b341;
     --info: #6e7c8c;
@@ -125,6 +127,8 @@
   <span class="spacer"></span>
   <span class="legend" id="legend"></span>
   <label class="chk"><input type="checkbox" id="showCond" checked> condition links</label>
+  <label class="chk"><input type="checkbox" id="showFindings"> EMR detail</label>
+  <label class="chk"><input type="checkbox" id="showRubrics"> rubrics</label>
   <button id="fit" title="fit graph (f)">fit</button>
 </header>
 <main>
@@ -145,14 +149,24 @@
   </section>
 </main>
 <script>
-const TYPES = ['patient','condition','event','encounter','session','segment'];
-const LANES = ['event','encounter','session','segment'];
-const LANE_LABEL = {event:'planned timeline', encounter:'EMR encounters', session:'chat sessions', segment:'segments'};
+const TYPES = ['patient','condition','event','encounter','finding','session','segment','rubric'];
+// Findings and rubrics are detail lanes: many small nodes hanging off an encounter or a
+// segment. They are off by default so the timeline stays readable, and toggled on when
+// someone is actually checking what a chat could have retrieved or what it is graded against.
+const DETAIL_LANES = ['finding','rubric'];
+const ALL_LANES = ['event','encounter','finding','session','segment','rubric'];
+const LANE_LABEL = {event:'planned timeline', encounter:'EMR encounters', finding:'diagnoses, labs, imaging, drugs',
+                    session:'chat sessions', segment:'segments', rubric:'segment rubrics'};
 const COL_W = 68, GUTTER = 210, LANE_PAD = 24, NODE_W = 54, NODE_H = 22, SUB_H = 27;
 const COND_H = 19, COND_STEP = 22;
 
+function visibleLanes() {
+  return ALL_LANES.filter(lane => !DETAIL_LANES.includes(lane) || state.show[lane]);
+}
+
 const state = {
   cohort: null, index: null, graph: null, selectedNode: null,
+  show: {finding: false, rubric: false},
   view: {x: 0, y: 0, k: 1}, pos: new Map(), showCond: true,
 };
 
@@ -238,7 +252,7 @@ async function selectPatient(id) {
 function layout() {
   const g = state.graph;
   const pos = new Map();
-  const dated = g.nodes.filter(n => LANES.includes(n.type) && n.t !== null && n.t !== undefined);
+  const dated = g.nodes.filter(n => visibleLanes().includes(n.type) && n.t !== null && n.t !== undefined);
   const times = [...new Set([...dated.map(n => n.t), 0])].sort((a, b) => a - b);
   // dates that sit close together share a column, so an 8-year history does not
   // stretch into hundreds of near-empty columns
@@ -267,16 +281,19 @@ function layout() {
 
   // lanes stack downward; each lane is as tall as its busiest column
   const laneRows = {}, laneTop = {};
+  const shownLanes = visibleLanes();
   let top = 24;
-  for (const lane of LANES) {
+  for (const lane of visibleLanes()) {
     const nodes = g.nodes.filter(n => n.type === lane && colOf.has(n.t));
     const perCol = new Map();
     let maxRow = 0;
     // segments sit under their own session's column, in session order
-    const sorted = lane === 'segment'
+    const sorted = (lane === 'segment' || lane === 'rubric')
       ? nodes.slice().sort((a, b) => (a.meta.session_id || '').localeCompare(b.meta.session_id || '')
-          || (a.meta.segment_id || '').localeCompare(b.meta.segment_id || ''))
-      : nodes.slice().sort((a, b) => (a.meta.event_index || 0) - (b.meta.event_index || 0));
+          || (a.meta.segment_id || '').localeCompare(b.meta.segment_id || '')
+          || (a.id).localeCompare(b.id))
+      : nodes.slice().sort((a, b) => (a.meta.event_index || 0) - (b.meta.event_index || 0)
+          || (a.id).localeCompare(b.id));
     for (const n of sorted) {
       const c = colOf.get(n.t);
       const row = perCol.get(c) || 0;
@@ -301,7 +318,7 @@ function draw() {
   const parts = [];
 
   // lane bands + axis
-  for (const lane of LANES) {
+  for (const lane of visibleLanes()) {
     const h = LANE_PAD + laneH(lane);
     parts.push(`<rect class="lane-band" x="${ax.left}" y="${ax.laneTop[lane]}" width="${ax.right - ax.left}" height="${h}" rx="6"/>`);
     parts.push(`<text class="lane-label" x="${ax.left + 8}" y="${ax.laneTop[lane] + 14}">${LANE_LABEL[lane]}</text>`);
@@ -340,6 +357,8 @@ function draw() {
       encounter: 'X' + n.meta.event_index,
       session: n.meta.session_id,
       segment: (n.meta.segment_id || '').replace('SEG-', 'g'),
+      finding: {diagnosis:'dx', lab:'lab', imaging:'img', medication:'rx'}[n.meta.kind] + ' ' + (n.meta.name || ''),
+      rubric: n.meta.id || n.label,
     }[n.type] || n.label;
     parts.push(
       `<g class="node ${dim ? 'dim' : ''} ${alt ? 'alt' : ''}" data-id="${n.id}">
@@ -547,6 +566,8 @@ $('#q').oninput = renderList;
 $('#codeFilter').onchange = renderList;
 $('#onlyIssues').onchange = renderList;
 $('#showCond').onchange = e => { state.showCond = e.target.checked; draw(); };
+$('#showFindings').onchange = e => { state.show.finding = e.target.checked; layout(); draw(); };
+$('#showRubrics').onchange = e => { state.show.rubric = e.target.checked; layout(); draw(); };
 $('#fit').onclick = fit;
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;

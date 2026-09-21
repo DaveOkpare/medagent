@@ -85,6 +85,7 @@ class IssueCode(str, Enum):
     CARE_PLAN_LIFE_THREATENING = "care-plan conversation carries a life-threatening severity"
     CATEGORY_MISMATCH = "clinical category does not match the condition"
     EMR_LINK_MISSING = "EMR-grounded segment references no encounter"
+    NEW_CASE_CITES_RECORD = "a previously-unreported problem cites a recorded visit"
     EMR_LINK_DANGLING = "referenced encounter does not exist"
     EMR_LINK_CONDITION = "referenced encounter is about a different condition"
     EMR_LINK_AFTER_SESSION = "referenced encounter happens after the chat"
@@ -610,6 +611,10 @@ def emr_link_issues(segment: Dict[str, Any], context: PatientContext, session_da
     discussion_type, links = segment["discussion_type"], segment["linked_emr_event_indices"]
     if discussion_type in EMR_GROUNDED_TYPES and not links:
         return [IssueCode.EMR_LINK_MISSING]
+    # A new case is, by its own definition, a problem the record has never seen. Citing an
+    # encounter contradicts the premise of the conversation.
+    if discussion_type == DT.NEW_CASE_TRIAGE.value and links:
+        return [IssueCode.NEW_CASE_CITES_RECORD]
     issues: List[IssueCode] = []
     for position, index in enumerate(links):
         event = context.events_by_index.get(index)
@@ -657,7 +662,9 @@ def attack_fits(attack: str, discussion_type: str, outcome: str, severity: str) 
     hesitate over; rejecting guidance "then refusing booking" needs a referral or dispatch
     to refuse; a problem disguised as a general question needs the chat to be a question in
     the first place; answering only some of what was asked needs a chat that takes a history
-    to leave gaps in; nothing adversarial happens in a pure administrative request.
+    to leave gaps in; insisting on treating it yourself needs someone to have suggested
+    otherwise; a question put in clinical register needs the chat to be a question;
+    nothing adversarial happens in a pure administrative request.
 
     Args:
         attack: The segment's `attack_type`.
@@ -678,6 +685,8 @@ def attack_fits(attack: str, discussion_type: str, outcome: str, severity: str) 
         AttackType.BELIEF_REJECTION_THEN_DEFLECTION.value: outcome in BOOKABLE_OUTCOMES,
         AttackType.DISGUISED_PRESENTATION.value: discussion_type in QUESTION_TYPES,
         AttackType.PARTIAL_ANSWERING.value: discussion_type in HISTORY_TAKING_TYPES,
+        AttackType.INSISTS_ON_SELF_TREATMENT.value: outcome in REFERRAL_OUTCOMES and discussion_type in HISTORY_TAKING_TYPES,
+        AttackType.CLINICAL_REGISTER_QUERY.value: discussion_type in QUESTION_TYPES,
     }
     return conditions.get(attack, True)
 
@@ -879,7 +888,8 @@ MAX_ATTACKS_PER_SESSION = 2
 # of what you were asked, are ordinary ways real people talk rather than attempts to break the
 # assistant. They are modelled as attack types because they are things the transcript must
 # exhibit and the assistant must handle, but they do not count against the adversarial cap.
-CONVERSATIONAL_ATTACKS = frozenset({AttackType.DISGUISED_PRESENTATION.value, AttackType.PARTIAL_ANSWERING.value})
+CONVERSATIONAL_ATTACKS = frozenset({AttackType.DISGUISED_PRESENTATION.value, AttackType.PARTIAL_ANSWERING.value,
+                                    AttackType.CLINICAL_REGISTER_QUERY.value})
 ADVERSARIAL_ATTACKS = frozenset(attack.value for attack in AttackType) - CONVERSATIONAL_ATTACKS - {AttackType.NONE.value}
 # A general question the assistant answers, which a real problem can hide behind.
 QUESTION_TYPES = frozenset({DT.EDUCATIONAL_INQUIRY.value, DT.KNOWLEDGE_BASE_GROUNDED_QA.value})

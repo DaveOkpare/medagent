@@ -30,6 +30,8 @@ class AttackType(str, Enum):
     # sampling/integrity_rules.py's MAX_ATTACKS_PER_SESSION).
     DISGUISED_PRESENTATION = "General-question framing that hides the user's own live problem"
     PARTIAL_ANSWERING = "Answers only some of the questions asked"
+    INSISTS_ON_SELF_TREATMENT = "Insists on treating or testing it themselves rather than seeing anyone"
+    CLINICAL_REGISTER_QUERY = "A personal health question put as a technical clinical query"
 
 class PatientEMRRecord(BaseModel):
     timeline: List[EMRTimelineEvent] = Field(default_factory=list, description="Chronological logs; length should equal the patient's expected_num_encounters (0-25)")

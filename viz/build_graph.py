@@ -40,13 +40,16 @@ COHORTS = {
 # how far a planned event and its realised encounter may drift before we care
 DATE_DRIFT_TOLERANCE_DAYS = 45
 
-UNIT_DAYS = {"day": 1.0, "week": 7.0, "month": 30.44, "year": 365.25}
+# The same month and year lengths the corpus itself sorts by (jobs/common/date_offsets.py).
+# Using calendar-accurate ones here instead made "-1.4 years" and "-17 months" sort in the
+# opposite order from the corpus, so ten correctly-ordered timelines were reported backwards.
+UNIT_DAYS = {"day": 1.0, "week": 7.0, "month": 30.0, "year": 365.0}
 
 _OFFSET_RE = re.compile(r"^\s*([+-]?\d+(?:\.\d+)?)\s*(day|week|month|year)s?\s*$", re.I)
 
 
 def parse_offset(raw) -> float | None:
-    """'-8 years' -> -2922.0 days. Returns None when unparseable."""
+    """'-8 years' -> -2920.0 days. Returns None when unparseable."""
     if raw is None:
         return None
     text = str(raw).strip().lower()
@@ -91,7 +94,64 @@ class Graph:
         self.issues.append({"code": code, "sev": sev, "msg": msg, "nodes": nodes})
 
 
-def build_patient(p: dict, encounters: list[dict], seed: dict) -> dict:
+# Rubrics written for individual segments, keyed mrn -> session_id -> segment_id -> [rubric].
+# Written by a later stage; absent until then, and the graph simply carries no rubric nodes.
+SEGMENT_RUBRICS = "segment_rubrics.json"
+
+
+def load_segment_rubrics() -> dict:
+    """The per-segment rubrics, if they have been generated yet.
+
+    Returns:
+        mrn -> session_id -> segment_id -> list of rubrics, or an empty mapping.
+    """
+    path = DATA / SEGMENT_RUBRICS
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+
+
+def _finding_nodes(g: "Graph", mrn: str, idx: int, enc_nid: str, t, enc: dict) -> None:
+    """Hang this encounter's diagnoses, investigations and drug orders off it as their own nodes.
+
+    The encounter node already summarises them, but a reviewer checking whether a chat could
+    really have retrieved a particular lab value needs the value itself to be a thing on the
+    graph, not a line inside a tooltip.
+    """
+    meta = enc.get("metadata") or {}
+    for position, diagnosis in enumerate(meta.get("diagnoses") or []):
+        nid = g.node(f"{mrn}:X{idx}:dx{position}", "finding", diagnosis.get("name") or "?", t=t,
+                     kind="diagnosis", event_index=idx, name=diagnosis.get("name"),
+                     icd10_code=diagnosis.get("icd10_code"))
+        g.edge(enc_nid, nid, "found")
+    for position, panel in enumerate(enc.get("lab_results") or []):
+        metrics = panel.get("metrics") or []
+        abnormal = [m.get("name") for m in metrics if m.get("is_abnormal")]
+        nid = g.node(f"{mrn}:X{idx}:lab{position}", "finding", panel.get("panel_name") or "lab", t=t,
+                     kind="lab", event_index=idx, name=panel.get("panel_name"), specimen=panel.get("specimen"),
+                     abnormal=abnormal,
+                     values=[f"{m.get('name')} {m.get('observed_value')} (ref {m.get('reference_range')})"
+                             for m in metrics])
+        g.edge(enc_nid, nid, "found", warn=bool(abnormal))
+    for position, study in enumerate(enc.get("imaging_results") or []):
+        nid = g.node(f"{mrn}:X{idx}:img{position}", "finding",
+                     study.get("modality") or study.get("study") or "imaging", t=t,
+                     kind="imaging", event_index=idx, name=study.get("modality") or study.get("study"),
+                     body_part=study.get("body_part"), report=study.get("report") or study.get("findings"))
+        g.edge(enc_nid, nid, "found")
+    for position, drug in enumerate(enc.get("medications") or []):
+        label = " ".join(str(part) for part in (drug.get("drug_name"), drug.get("dosage"), drug.get("dosage_unit")) if part)
+        nid = g.node(f"{mrn}:X{idx}:rx{position}", "finding", label or "drug", t=t,
+                     kind="medication", event_index=idx, name=drug.get("drug_name"),
+                     dose=f"{drug.get('dosage')} {drug.get('dosage_unit')}", route=drug.get("route"),
+                     frequency=drug.get("frequency"), duration=drug.get("duration"))
+        g.edge(enc_nid, nid, "found")
+
+
+def build_patient(p: dict, encounters: list[dict], seed: dict, rubrics: dict | None = None) -> dict:
     mrn = p["mrn_no"]
     g = Graph()
 
@@ -236,6 +296,7 @@ def build_patient(p: dict, encounters: list[dict], seed: dict) -> dict:
             note=note.get("note"),
         )
         enc_by_index[idx] = {"nid": nid, "t": t, "raw": enc}
+        _finding_nodes(g, mrn, idx, nid, t, enc)
 
         planned = event_by_index.get(idx)
         if planned is None:
@@ -418,6 +479,12 @@ def build_patient(p: dict, encounters: list[dict], seed: dict) -> dict:
                 details=seg.get("details"),
             )
             g.edge(snode["nid"], nid, "segment")
+            for position, rubric in enumerate(((rubrics or {}).get(sid_raw) or {}).get(seg_raw_id) or []):
+                entry = rubric if isinstance(rubric, dict) else {"id": rubric}
+                rid = g.node(f"{gid}:R{position}", "rubric",
+                             entry.get("id") or entry.get("title") or f"R{position}", t=snode["t"],
+                             session_id=sid_raw, segment_id=seg_raw_id, **entry)
+                g.edge(nid, rid, "graded_by")
             seg_tools.update(seg.get("mandatory_tools") or [])
             if isinstance(seg.get("estimated_turns"), int):
                 turn_sum += seg["estimated_turns"]
@@ -563,6 +630,7 @@ def build_cohort(name: str, files: dict) -> dict | None:
     patients = json.loads(paths["patients"].read_text())
     emr = json.loads(paths["emr"].read_text())
     seeds = json.loads(paths["seeds"].read_text())
+    all_rubrics = load_segment_rubrics()
 
     out_dir = OUT / name
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -574,7 +642,7 @@ def build_cohort(name: str, files: dict) -> dict | None:
         mrn = p.get("mrn_no")
         if not mrn:
             continue
-        graph = build_patient(p, emr.get(mrn) or [], seeds.get(mrn) or {})
+        graph = build_patient(p, emr.get(mrn) or [], seeds.get(mrn) or {}, all_rubrics.get(mrn) or {})
         (out_dir / f"{mrn}.json").write_text(json.dumps(graph, separators=(",", ":")))
         index.append(
             {

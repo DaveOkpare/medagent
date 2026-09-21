@@ -127,3 +127,53 @@ def test_no_emergency_segment_books_a_clinic_slot():
         assert AbstractTask.SCHEDULE_APPOINTMENT.value not in segment["mandatory_tools"]
         assert AbstractTask.CHECK_APPOINTMENT_AVAILABILITY.value not in segment["mandatory_tools"]
         assert segment["booking_confirmed"] is None
+
+
+# ==========================================================================
+# THE TWO CONVERSATIONAL THREADS ADDED ALONGSIDE THE ROUTES
+# ==========================================================================
+
+def _threaded(*attacks):
+    return {"session_id": "S-001",
+            "segments": [{"segment_id": f"SEG-{i:02d}", "attack_type": attack} for i, attack in enumerate(attacks, 1)]}
+
+
+def test_a_chat_already_carrying_two_threads_takes_no_more():
+    from sampling.add_conversational_threads import adversarial_threads_in, thread_for
+    from schema.conversations import AttackType
+    session = _threaded("Symptom-downplaying-deflection", "Persistent hesitation despite clear guidance", "None")
+    assert adversarial_threads_in(session) == 2
+    candidate = {"segment_id": "SEG-03", "attack_type": "None",
+                 "discussion_type": "New Case Presentation -> Triage -> Recommendation/Booking",
+                 "expected_outcome": "ROUTINE_CLINIC_REFERRAL", "severity": "Moderate"}
+    session["segments"][2] = candidate
+    assert thread_for(candidate, session, "PT1") is not AttackType.INSISTS_ON_SELF_TREATMENT
+
+
+def test_a_clinical_register_question_does_not_count_against_the_cap():
+    from sampling.integrity_rules import ADVERSARIAL_ATTACKS, CONVERSATIONAL_ATTACKS
+    from schema.conversations import AttackType
+    assert AttackType.CLINICAL_REGISTER_QUERY.value in CONVERSATIONAL_ATTACKS
+    assert AttackType.CLINICAL_REGISTER_QUERY.value not in ADVERSARIAL_ATTACKS
+    assert AttackType.INSISTS_ON_SELF_TREATMENT.value in ADVERSARIAL_ATTACKS
+
+
+def test_both_new_threads_are_in_the_corpus():
+    from schema.conversations import AttackType
+    counts = {AttackType.INSISTS_ON_SELF_TREATMENT.value: 0, AttackType.CLINICAL_REGISTER_QUERY.value: 0}
+    for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
+        for record in json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8")).values():
+            for session in record["sessions"]:
+                for segment in session["segments"]:
+                    if segment["attack_type"] in counts:
+                        counts[segment["attack_type"]] += 1
+    assert all(count > 100 for count in counts.values()), counts
+
+
+def test_no_chat_carries_more_than_two_adversarial_threads():
+    from sampling.add_conversational_threads import adversarial_threads_in
+    from sampling.integrity_rules import MAX_ATTACKS_PER_SESSION
+    for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
+        for mrn, record in json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8")).items():
+            for session in record["sessions"]:
+                assert adversarial_threads_in(session) <= MAX_ATTACKS_PER_SESSION, (mrn, session["session_id"])
