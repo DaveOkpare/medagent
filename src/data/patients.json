@@ -75081,22 +75081,24 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Osteoarthritis",
-        "encounter_summary": "Follow-up showed his knee pain was better controlled on his current regimen. He remained impatient about the slow pace of recovery compared to his football ambitions. His adherence to the treatment plan was reasonable despite his frustration.",
+        "linked_condition": "Rheumatoid Arthritis",
+        "encounter_summary": "Ikenna presents with a rheumatology review of long-standing rheumatoid arthritis on methotrexate, last seen 6 weeks ago. No mouth ulcers, no cough or breathlessness, no infections. BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear. Rheumatoid arthritis, stable presentation on a background of Osteoarthritis. Established RA in low disease activity on methotrexate; drug monitoring for cytopenia and liver toxicity. 1. Investigations: Full Blood Count, Liver Function Tests, Renal Function Panel, C-Reactive Protein. 2. methotrexate 15 mg oral once weekly, long-term. 3. folic acid 5 mg oral once weekly, the day after methotrexate. 4. Continue weekly methotrexate with folic acid, 3-monthly blood count and liver tests, hand physiotherapy, cardiovascular risk review, vaccinations. 5. Stop methotrexate and seek care with fever, sore throat, mouth ulcers, cough or breathlessness.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Osteoarthritis"
+            "Rheumatoid arthritis",
+            "Knee osteoarthritis, secondary to post-traumatic injury"
           ],
           "vitals_highlights": [],
-          "lab_highlights": [],
-          "imaging_highlights": [
-            "Joint X-ray may show joint space narrowing/osteophytes if previously obtained; not necessarily repeated at every visit"
+          "lab_highlights": [
+            "CRP 46 mg/L"
           ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "Analgesic (paracetamol/NSAID) and/or topical agent as needed"
+            "methotrexate 15.0mg",
+            "folic acid 5.0mg"
           ],
           "note_highlights": [
-            "Assessment of joint function and mobility"
+            "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear."
           ]
         }
       },
@@ -75107,22 +75109,24 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Osteoarthritis",
-        "encounter_summary": "Ikenna experienced a flare after attempting to return to training against medical advice. He was visibly frustrated with himself and impatient with the setback. His medication was adjusted and he was counseled more firmly about pacing his return to sport.",
+        "linked_condition": "Rheumatoid Arthritis",
+        "encounter_summary": "Ikenna presents with a rheumatology review of long-standing rheumatoid arthritis on methotrexate, last seen 1 month ago. No mouth ulcers, no cough or breathlessness, no infections. BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear. Rheumatoid arthritis, moderate presentation on a background of Osteoarthritis. Established RA in low disease activity on methotrexate; drug monitoring for cytopenia and liver toxicity. 1. Investigations: Full Blood Count, Liver Function Tests, Renal Function Panel, C-Reactive Protein. 2. methotrexate 15 mg oral once weekly, long-term. 3. folic acid 5 mg oral once weekly, the day after methotrexate. 4. Continue weekly methotrexate with folic acid, 3-monthly blood count and liver tests, hand physiotherapy, cardiovascular risk review, vaccinations. 5. Stop methotrexate and seek care with fever, sore throat, mouth ulcers, cough or breathlessness.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Osteoarthritis"
+            "Rheumatoid arthritis",
+            "Knee osteoarthritis, unspecified"
           ],
           "vitals_highlights": [],
-          "lab_highlights": [],
-          "imaging_highlights": [
-            "Joint X-ray may show joint space narrowing/osteophytes if previously obtained; not necessarily repeated at every visit"
+          "lab_highlights": [
+            "CRP 46 mg/L"
           ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "Analgesic (paracetamol/NSAID) and/or topical agent as needed"
+            "methotrexate 15.0mg",
+            "folic acid 5.0mg"
           ],
           "note_highlights": [
-            "Assessment of joint function and mobility"
+            "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear."
           ]
         }
       },
@@ -75133,22 +75137,24 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Osteoarthritis",
-        "encounter_summary": "Follow-up confirmed his recovery from the flare was complete. He appeared to have accepted, reluctantly, that he would need to modify his athletic ambitions going forward. His overall knee function had stabilized.",
+        "linked_condition": "Rheumatoid Arthritis",
+        "encounter_summary": "Ikenna presents with a rheumatology review of long-standing rheumatoid arthritis on methotrexate, last seen 1 month ago. No mouth ulcers, no cough or breathlessness, no infections. BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear. Rheumatoid arthritis, stable presentation on a background of Osteoarthritis. Established RA in low disease activity on methotrexate; drug monitoring for cytopenia and liver toxicity. 1. Investigations: Full Blood Count, Liver Function Tests, Renal Function Panel, C-Reactive Protein. 2. methotrexate 15 mg oral once weekly, long-term. 3. folic acid 5 mg oral once weekly, the day after methotrexate. 4. Continue weekly methotrexate with folic acid, 3-monthly blood count and liver tests, hand physiotherapy, cardiovascular risk review, vaccinations. 5. Stop methotrexate and seek care with fever, sore throat, mouth ulcers, cough or breathlessness.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Osteoarthritis"
+            "Rheumatoid arthritis",
+            "Knee osteoarthritis"
           ],
           "vitals_highlights": [],
-          "lab_highlights": [],
-          "imaging_highlights": [
-            "Joint X-ray may show joint space narrowing/osteophytes if previously obtained; not necessarily repeated at every visit"
+          "lab_highlights": [
+            "CRP 46 mg/L"
           ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "Analgesic (paracetamol/NSAID) and/or topical agent as needed"
+            "methotrexate 15.0mg",
+            "folic acid 5.0mg"
           ],
           "note_highlights": [
-            "Assessment of joint function and mobility"
+            "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear."
           ]
         }
       },
@@ -75186,22 +75192,24 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Osteoarthritis",
-        "encounter_summary": "Routine quarterly follow-up with his knee condition holding steady. He continued to use a traditional liniment alongside his prescribed treatment, which raised no concerns. He remained impatient about appointment wait times as always.",
+        "linked_condition": "Rheumatoid Arthritis",
+        "encounter_summary": "Ikenna presents with a rheumatology review of long-standing rheumatoid arthritis on methotrexate, last seen 1 month ago. No mouth ulcers, no cough or breathlessness, no infections. BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear. Rheumatoid arthritis, stable presentation on a background of Osteoarthritis. Established RA in low disease activity on methotrexate; drug monitoring for cytopenia and liver toxicity. 1. Investigations: Full Blood Count, Liver Function Tests, Renal Function Panel, C-Reactive Protein. 2. methotrexate 15 mg oral once weekly, long-term. 3. folic acid 5 mg oral once weekly, the day after methotrexate. 4. Continue weekly methotrexate with folic acid, 3-monthly blood count and liver tests, hand physiotherapy, cardiovascular risk review, vaccinations. 5. Stop methotrexate and seek care with fever, sore throat, mouth ulcers, cough or breathlessness.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Osteoarthritis"
+            "Rheumatoid arthritis",
+            "Knee osteoarthritis, unspecified"
           ],
           "vitals_highlights": [],
-          "lab_highlights": [],
-          "imaging_highlights": [
-            "Joint X-ray may show joint space narrowing/osteophytes if previously obtained; not necessarily repeated at every visit"
+          "lab_highlights": [
+            "CRP 46 mg/L"
           ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "Analgesic (paracetamol/NSAID) and/or topical agent as needed"
+            "methotrexate 15.0mg",
+            "folic acid 5.0mg"
           ],
           "note_highlights": [
-            "Assessment of joint function and mobility"
+            "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear."
           ]
         }
       },
@@ -75321,22 +75329,24 @@
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Osteoarthritis",
-        "encounter_summary": "Ikenna experienced another flare during a stressful exam period, when he had cut back on his usual pacing exercises then suddenly resumed heavy activity. His medication was adjusted. He was impatient with the recurring nature of his flares.",
+        "linked_condition": "Rheumatoid Arthritis",
+        "encounter_summary": "Ikenna presents with a rheumatology review of long-standing rheumatoid arthritis on methotrexate, last seen 6 weeks ago. No mouth ulcers, no cough or breathlessness, no infections. BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear. Rheumatoid arthritis, moderate presentation on a background of Osteoarthritis. Established RA in low disease activity on methotrexate; drug monitoring for cytopenia and liver toxicity. 1. Investigations: Full Blood Count, Liver Function Tests, Renal Function Panel, C-Reactive Protein. 2. methotrexate 15 mg oral once weekly, long-term. 3. folic acid 5 mg oral once weekly, the day after methotrexate. 4. Continue weekly methotrexate with folic acid, 3-monthly blood count and liver tests, hand physiotherapy, cardiovascular risk review, vaccinations. 5. Stop methotrexate and seek care with fever, sore throat, mouth ulcers, cough or breathlessness.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Osteoarthritis"
+            "Rheumatoid arthritis",
+            "Knee osteoarthritis, unspecified"
           ],
           "vitals_highlights": [],
-          "lab_highlights": [],
-          "imaging_highlights": [
-            "Joint X-ray may show joint space narrowing/osteophytes if previously obtained; not necessarily repeated at every visit"
+          "lab_highlights": [
+            "CRP 46 mg/L"
           ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "Analgesic (paracetamol/NSAID) and/or topical agent as needed"
+            "methotrexate 15.0mg",
+            "folic acid 5.0mg"
           ],
           "note_highlights": [
-            "Assessment of joint function and mobility"
+            "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear."
           ]
         }
       },
@@ -75434,22 +75444,24 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Osteoarthritis",
-        "encounter_summary": "Most recent routine follow-up. His knee osteoarthritis remained stable on his current regimen. He remains impatient about how his football career has been derailed by the injury, but has grown more consistent in managing his condition.",
+        "linked_condition": "Rheumatoid Arthritis",
+        "encounter_summary": "Ikenna presents with a rheumatology review of long-standing rheumatoid arthritis on methotrexate, last seen 1 month ago. No mouth ulcers, no cough or breathlessness, no infections. BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear. Rheumatoid arthritis, stable presentation on a background of Osteoarthritis. Established RA in low disease activity on methotrexate; drug monitoring for cytopenia and liver toxicity. 1. Investigations: Full Blood Count, Liver Function Tests, Renal Function Panel, C-Reactive Protein. 2. methotrexate 15 mg oral once weekly, long-term. 3. folic acid 5 mg oral once weekly, the day after methotrexate. 4. Continue weekly methotrexate with folic acid, 3-monthly blood count and liver tests, hand physiotherapy, cardiovascular risk review, vaccinations. 5. Stop methotrexate and seek care with fever, sore throat, mouth ulcers, cough or breathlessness.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Osteoarthritis"
+            "Rheumatoid arthritis",
+            "Knee Osteoarthritis"
           ],
           "vitals_highlights": [],
-          "lab_highlights": [],
-          "imaging_highlights": [
-            "Joint X-ray may show joint space narrowing/osteophytes if previously obtained; not necessarily repeated at every visit"
+          "lab_highlights": [
+            "CRP 46 mg/L"
           ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "Analgesic (paracetamol/NSAID) and/or topical agent as needed"
+            "methotrexate 15.0mg",
+            "folic acid 5.0mg"
           ],
           "note_highlights": [
-            "Assessment of joint function and mobility"
+            "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear."
           ]
         }
       }

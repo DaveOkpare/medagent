@@ -20097,7 +20097,7 @@
         "Temp_celsius": 36.6,
         "RR": 19,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 38.1,
+        "weight_kg": 37.4,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 147.4
@@ -20112,7 +20112,7 @@
         },
         "note": {
           "subjective": "Chantal reports sudden severe colicky right loin pain radiating to the groin with nausea and blood-tinged urine for since this morning. No fever or rigors, passing urine, no previous stones.",
-          "objective": "BP 121/76 mmHg, PR 89 bpm, Temp 36.6°C, RR 19/min, SpO2 98% on room air, weight 38.1 kg. Restless with pain, right renal angle tenderness, abdomen soft, afebrile.",
+          "objective": "BP 121/76 mmHg, PR 89 bpm, Temp 36.6°C, RR 19/min, SpO2 98% on room air, weight 37.4 kg. Restless with pain, right renal angle tenderness, abdomen soft, afebrile.",
           "assessment": "Ureteric calculus with renal colic, moderate presentation on a background of Epilepsy, on treatment. Renal colic with haematuria and a 6 mm distal ureteric stone on CT; a stone under 10 mm without infection can be managed with medical expulsive therapy.",
           "plan": "1. Investigations: Urinalysis (Dipstick), Renal Function Panel, Full Blood Count, Kidneys, ureters and bladder CT. 2. diclofenac 37.5 mg intramuscular every 24 hours, single dose then oral 50 mg three times daily for 5 days. 3. tamsulosin 0.4 mg oral once daily, long-term. 4. Diclofenac for pain, tamsulosin to aid passage, oral fluids 2.5-3 L daily, strain urine, urology review if not passed in 4 weeks. 5. Return urgently with fever, shivering, uncontrolled pain, vomiting or no urine."
         }
@@ -22586,7 +22586,7 @@
         "Temp_celsius": 36.6,
         "RR": 20,
         "oxygen_saturation_pct": 99,
-        "weight_kg": 20.5,
+        "weight_kg": 19.4,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 124.2
@@ -28157,7 +28157,7 @@
         "Temp_celsius": 36.8,
         "RR": 21,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 23.4,
+        "weight_kg": 22.2,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 127.3
@@ -28172,9 +28172,9 @@
         },
         "note": {
           "subjective": "Beatrice was brought in by a parent, who recounts an inversion injury of the ankle while playing or walking a few hours ago, with swelling and pain on walking. No bony tenderness at the malleoli or base of fifth metatarsal, able to bear weight for four steps.",
-          "objective": "BP 112/70 mmHg, PR 94 bpm, Temp 36.8°C, RR 21/min, SpO2 98% on room air, weight 23.4 kg. Swelling and tenderness over the anterior talofibular ligament, stable anterior drawer, Ottawa ankle rules negative.",
+          "objective": "BP 112/70 mmHg, PR 94 bpm, Temp 36.8°C, RR 21/min, SpO2 98% on room air, weight 22.2 kg. Swelling and tenderness over the anterior talofibular ligament, stable anterior drawer, Ottawa ankle rules negative.",
           "assessment": "Grade I-II lateral ankle sprain; X-ray not required by Ottawa rules. Impression: Lateral ankle ligament sprain, mild.",
-          "plan": "1. ibuprofen 180 mg oral three times daily for 5 days. 2. Rest, ice, compression and elevation for 48 hours, ibuprofen, early weight-bearing as tolerated, balance exercises, return to sport gradually. 3. Return if unable to bear weight, increasing swelling or pain not improving after 1 week."
+          "plan": "1. ibuprofen 170 mg oral three times daily for 5 days. 2. Rest, ice, compression and elevation for 48 hours, ibuprofen, early weight-bearing as tolerated, balance exercises, return to sport gradually. 3. Return if unable to bear weight, increasing swelling or pain not improving after 1 week."
         }
       },
       "lab_results": [],
@@ -28182,7 +28182,7 @@
       "medications": [
         {
           "drug_name": "ibuprofen",
-          "dosage": 180.0,
+          "dosage": 170.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "three times daily",
@@ -28214,7 +28214,7 @@
         "Temp_celsius": 36.8,
         "RR": 21,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 23.4,
+        "weight_kg": 22.5,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 127.7
@@ -28229,9 +28229,9 @@
         },
         "note": {
           "subjective": "Beatrice was brought in by a parent, who gives a history of an inversion injury of the ankle while playing or walking 2 days ago, with swelling and pain on walking. No bony tenderness at the malleoli or base of fifth metatarsal, able to bear weight for four steps.",
-          "objective": "BP 112/70 mmHg, PR 94 bpm, Temp 36.8°C, RR 21/min, SpO2 98% on room air, weight 23.4 kg. Swelling and tenderness over the anterior talofibular ligament, stable anterior drawer, Ottawa ankle rules negative.",
+          "objective": "BP 112/70 mmHg, PR 94 bpm, Temp 36.8°C, RR 21/min, SpO2 98% on room air, weight 22.5 kg. Swelling and tenderness over the anterior talofibular ligament, stable anterior drawer, Ottawa ankle rules negative.",
           "assessment": "Grade I-II lateral ankle sprain; X-ray not required by Ottawa rules. Impression: Lateral ankle ligament sprain, mild.",
-          "plan": "1. ibuprofen 180 mg oral three times daily for 5 days. 2. Rest, ice, compression and elevation for 48 hours, ibuprofen, early weight-bearing as tolerated, balance exercises, return to sport gradually. 3. Return if unable to bear weight, increasing swelling or pain not improving after 1 week."
+          "plan": "1. ibuprofen 170 mg oral three times daily for 5 days. 2. Rest, ice, compression and elevation for 48 hours, ibuprofen, early weight-bearing as tolerated, balance exercises, return to sport gradually. 3. Return if unable to bear weight, increasing swelling or pain not improving after 1 week."
         }
       },
       "lab_results": [],
@@ -28239,7 +28239,7 @@
       "medications": [
         {
           "drug_name": "ibuprofen",
-          "dosage": 180.0,
+          "dosage": 170.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "three times daily",
@@ -28271,7 +28271,7 @@
         "Temp_celsius": 36.8,
         "RR": 20,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 23.4,
+        "weight_kg": 22.9,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 128.6
@@ -28286,7 +28286,7 @@
         "note": {
           "admission_diagnosis": "Hepatosplenic schistosomiasis (severe)",
           "discharge_diagnosis": "Hepatosplenic schistosomiasis",
-          "hospital_course_narrative": "Beatrice was brought in by a parent, who reports intermittent abdominal pain, loose stools with streaks of blood and tiredness for 6 weeks, with regular swimming and washing in a local lake. No jaundice. On admission: BP 108/68 mmHg, PR 88 bpm, Temp 36.8°C, RR 20/min, SpO2 98% on room air, weight 23.4 kg. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease. Treated with praziquantel 900 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "hospital_course_narrative": "Beatrice was brought in by a parent, who reports intermittent abdominal pain, loose stools with streaks of blood and tiredness for 6 weeks, with regular swimming and washing in a local lake. No jaundice. On admission: BP 108/68 mmHg, PR 88 bpm, Temp 36.8°C, RR 20/min, SpO2 98% on room air, weight 22.9 kg. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease. Treated with praziquantel 900 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "Praziquantel 40 mg/kg single dose taken with food, avoid contact with lake water, community mass drug administration information. Return with vomiting blood, black stools, abdominal swelling or yellow eyes."
         }
@@ -28735,7 +28735,7 @@
         "Temp_celsius": 37.9,
         "RR": 24,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 22.0,
+        "weight_kg": 21.6,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 115.4
@@ -28750,9 +28750,9 @@
         },
         "note": {
           "subjective": "Fidele was brought in by a parent, who reports ear pain, fever and disturbed sleep for 2 days now, following a cold. No ear discharge, no neck stiffness, no swelling behind the ear.",
-          "objective": "BP 99/62 mmHg, PR 104 bpm, Temp 37.9°C, RR 24/min, SpO2 98% on room air, weight 22.0 kg. Low-grade fever, red bulging tympanic membrane with loss of light reflex on the right, mastoid not tender.",
+          "objective": "BP 99/62 mmHg, PR 104 bpm, Temp 37.9°C, RR 24/min, SpO2 98% on room air, weight 21.6 kg. Low-grade fever, red bulging tympanic membrane with loss of light reflex on the right, mastoid not tender.",
           "assessment": "Acute onset with a bulging inflamed drum confirms acute otitis media; mastoiditis excluded. Impression: Acute otitis media, mild.",
-          "plan": "1. amoxicillin 550 mg oral three times daily for 5 days. 2. paracetamol 330 mg oral four times daily for 3 days. 3. paracetamol for pain, amoxicillin for 5 days (immediate in children under 2 or with bilateral disease or discharge), keep the ear dry, review in 3 days. 4. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
+          "plan": "1. amoxicillin 540 mg oral three times daily for 5 days. 2. paracetamol 320 mg oral four times daily for 3 days. 3. paracetamol for pain, amoxicillin for 5 days (immediate in children under 2 or with bilateral disease or discharge), keep the ear dry, review in 3 days. 4. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
         }
       },
       "lab_results": [],
@@ -28760,7 +28760,7 @@
       "medications": [
         {
           "drug_name": "amoxicillin",
-          "dosage": 550.0,
+          "dosage": 540.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "three times daily",
@@ -28769,7 +28769,7 @@
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 330.0,
+          "dosage": 320.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -28801,7 +28801,7 @@
         "Temp_celsius": 38.6,
         "RR": 34,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 22.0,
+        "weight_kg": 21.8,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 115.9
@@ -28816,9 +28816,9 @@
         },
         "note": {
           "subjective": "Fidele was brought in by a parent, who reports cough, fever and fast breathing for 1 day. Able to drink, no convulsions, not lethargic, no stridor.",
-          "objective": "BP 98/62 mmHg, PR 110 bpm, Temp 38.6°C, RR 34/min, SpO2 96% on room air, weight 22.0 kg. Febrile, fast breathing above the IMCI age cut-off, no lower chest indrawing, crackles over the left base.",
+          "objective": "BP 98/62 mmHg, PR 110 bpm, Temp 38.6°C, RR 34/min, SpO2 96% on room air, weight 21.8 kg. Febrile, fast breathing above the IMCI age cut-off, no lower chest indrawing, crackles over the left base.",
           "assessment": "Cough with fast breathing meets the IMCI definition of pneumonia; chest indrawing with hypoxaemia makes it severe. Impression: Pneumonia in a child, moderate.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test. 2. amoxicillin 550 mg oral twice daily for 5 days. 3. paracetamol 330 mg oral four times daily for 3 days. 4. Oral amoxicillin dispersible tablets twice daily for 5 days, continue feeding, soothe cough with warm fluids. 5. Bring back at once if breathing becomes difficult, the child cannot drink, or becomes sleepy; routine review in 3 days."
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test. 2. amoxicillin 540 mg oral twice daily for 5 days. 3. paracetamol 330 mg oral four times daily for 3 days. 4. Oral amoxicillin dispersible tablets twice daily for 5 days, continue feeding, soothe cough with warm fluids. 5. Bring back at once if breathing becomes difficult, the child cannot drink, or becomes sleepy; routine review in 3 days."
         }
       },
       "lab_results": [
@@ -28839,7 +28839,7 @@
       "medications": [
         {
           "drug_name": "amoxicillin",
-          "dosage": 550.0,
+          "dosage": 540.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "twice daily",
@@ -33341,7 +33341,7 @@
         "Temp_celsius": 36.8,
         "RR": 32,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 11.0,
+        "weight_kg": 9.4,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 79.3
@@ -33355,9 +33355,9 @@
         },
         "note": {
           "subjective": "Folake was brought in by a parent, who describes a fall at home since this morning ago with pain and bruising where the patient landed. No chest pain before the fall.",
-          "objective": "BP 105/61 mmHg, PR 125 bpm, Temp 36.8°C, RR 32/min, SpO2 98% on room air, weight 11 kg. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma.",
+          "objective": "BP 105/61 mmHg, PR 125 bpm, Temp 36.8°C, RR 32/min, SpO2 98% on room air, weight 9.4 kg. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma.",
           "assessment": "Mechanical fall with soft tissue injuries; fracture excluded on X-ray; falls risk assessed; severe features indicate hip fracture or intracranial injury. Impression: Fall with hip fracture and head injury, severe.",
-          "plan": "1. Investigations: Pelvis and hip XRAY, Head CT. 2. morphine 2.5 mg intravenous every 6 hours for 48 hours. 3. paracetamol 160 mg oral four times daily for 3 days. 4. CT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention. 5. Return with increasing pain, inability to walk, vomiting, drowsiness or confusion."
+          "plan": "1. Investigations: Pelvis and hip XRAY, Head CT. 2. morphine 2.5 mg intravenous every 6 hours for 48 hours. 3. paracetamol 140 mg oral four times daily for 3 days. 4. CT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention. 5. Return with increasing pain, inability to walk, vomiting, drowsiness or confusion."
         }
       },
       "lab_results": [],
@@ -33389,7 +33389,7 @@
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 160.0,
+          "dosage": 140.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -33421,7 +33421,7 @@
         "Temp_celsius": 37.7,
         "RR": 29,
         "oxygen_saturation_pct": 90,
-        "weight_kg": 11.0,
+        "weight_kg": 9.4,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 79.3
@@ -33437,7 +33437,7 @@
           "subjective": "Patient describes mild cough, low-grade fever. No red-flag symptoms reported on systematic review. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
           "objective": "Vitals: BP 91/65, PR 121/min, Temp 37.7 C, RR 29/min, SpO2 90%. Examination: pharyngeal erythema, no exudate; no respiratory distress. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
           "assessment": "Clinical picture consistent with Upper Respiratory Tract Infection, moderate presentation. No features today suggesting an alternative diagnosis. Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated.",
-          "plan": "symptomatic management, no antibiotics indicated for viral illness; return if symptoms worsen beyond 7 days. Medications: Paracetamol 160 mg oral as needed for 5 days. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
+          "plan": "symptomatic management, no antibiotics indicated for viral illness; return if symptoms worsen beyond 7 days. Medications: Paracetamol 140 mg oral as needed for 5 days. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
         }
       },
       "lab_results": [],
@@ -33445,7 +33445,7 @@
       "medications": [
         {
           "drug_name": "Paracetamol",
-          "dosage": 160.0,
+          "dosage": 140.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "as needed",
@@ -33477,7 +33477,7 @@
         "Temp_celsius": 37.9,
         "RR": 24,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 18.7,
+        "weight_kg": 16.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 108.8
@@ -33491,9 +33491,9 @@
         },
         "note": {
           "subjective": "Folake was brought in by a parent, who reports ear pain, fever and disturbed sleep for 3 days, following a cold. No ear discharge, no swelling behind the ear, no neck stiffness.",
-          "objective": "BP 99/62 mmHg, PR 104 bpm, Temp 37.9°C, RR 24/min, SpO2 98% on room air, weight 18.7 kg. Low-grade fever, red bulging tympanic membrane with loss of light reflex on the right, mastoid not tender.",
+          "objective": "BP 99/62 mmHg, PR 104 bpm, Temp 37.9°C, RR 24/min, SpO2 98% on room air, weight 16 kg. Low-grade fever, red bulging tympanic membrane with loss of light reflex on the right, mastoid not tender.",
           "assessment": "Acute onset with a bulging inflamed drum confirms acute otitis media; mastoiditis excluded. Impression: Acute otitis media, mild.",
-          "plan": "1. amoxicillin 470 mg oral three times daily for 5 days. 2. paracetamol 280 mg oral four times daily for 3 days. 3. paracetamol for pain, amoxicillin for 5 days (immediate in children under 2 or with bilateral disease or discharge), keep the ear dry, review in 3 days. 4. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
+          "plan": "1. amoxicillin 400 mg oral three times daily for 5 days. 2. paracetamol 240 mg oral four times daily for 3 days. 3. paracetamol for pain, amoxicillin for 5 days (immediate in children under 2 or with bilateral disease or discharge), keep the ear dry, review in 3 days. 4. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
         }
       },
       "lab_results": [],
@@ -33501,7 +33501,7 @@
       "medications": [
         {
           "drug_name": "amoxicillin",
-          "dosage": 470.0,
+          "dosage": 400.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "three times daily",
@@ -33510,7 +33510,7 @@
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 280.0,
+          "dosage": 240.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -33542,7 +33542,7 @@
         "Temp_celsius": 38.8,
         "RR": 34,
         "oxygen_saturation_pct": 94,
-        "weight_kg": 18.7,
+        "weight_kg": 16.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 108.8
@@ -33559,7 +33559,7 @@
           "daily_notes": "Presenting complaint: increased urinary frequency, lower abdominal discomfort. Exam on admission: suprapubic tenderness; no fever. Vitals: BP 80/50, PR 151/min, Temp 38.8 C, RR 34/min, SpO2 94%. Course monitored closely with serial reassessment.",
           "assessment": "Urinary Tract Infection, severe. complete full antibiotic course; encourage increased fluid intake. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection.",
           "operative_log": null,
-          "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Nitrofurantoin 30 mg oral twice daily for 5 days."
+          "observations": "Fluid balance and vitals charted per ward protocol; medications administered: Nitrofurantoin 25 mg oral twice daily for 5 days."
         }
       },
       "lab_results": [
@@ -33586,7 +33586,7 @@
       "medications": [
         {
           "drug_name": "Nitrofurantoin",
-          "dosage": 30.0,
+          "dosage": 25.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "twice daily",
@@ -35708,7 +35708,7 @@
         "Temp_celsius": 36.7,
         "RR": 28,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 15.5,
+        "weight_kg": 13.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 79.0
@@ -35723,7 +35723,7 @@
         },
         "note": {
           "subjective": "Yetunde was brought in by a parent, who reports tiredness, breathlessness on exertion, dizziness and craving to eat soil or ice for 6 weeks. No black stools, no vomiting blood, no fever, no weight loss.",
-          "objective": "BP 93/56 mmHg, PR 111 bpm, Temp 36.7°C, RR 28/min, SpO2 98% on room air, weight 15.5 kg. Conjunctival and palmar pallor, koilonychia, flow murmur, no jaundice or organomegaly.",
+          "objective": "BP 93/56 mmHg, PR 111 bpm, Temp 36.7°C, RR 28/min, SpO2 98% on room air, weight 13.3 kg. Conjunctival and palmar pallor, koilonychia, flow murmur, no jaundice or organomegaly.",
           "assessment": "Iron-deficiency anaemia, mild presentation on a background of Iron-deficiency Anemia. Microcytic anaemia with low ferritin; cause sought (heavy menses, hookworm, diet, GI loss) with stool microscopy.",
           "plan": "1. Investigations: Full Blood Count, Iron Studies, Malaria Rapid Diagnostic Test. 2. ferrous sulfate 50 mg oral twice daily for 3 months. 3. albendazole 400 mg oral every 24 hours, single dose. 4. Ferrous sulfate with vitamin C-rich food, deworming with albendazole, iron-rich diet, repeat haemoglobin in 4 weeks expecting a 2 g/dL rise. 5. Iron darkens stools; return with breathlessness at rest, chest pain, black tarry stools or fainting."
         }
@@ -35829,7 +35829,7 @@
         "Temp_celsius": 36.8,
         "RR": 31,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 15.6,
+        "weight_kg": 14.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 82.7
@@ -35844,7 +35844,7 @@
         },
         "note": {
           "subjective": "Yetunde was brought in by a parent, who reports tiredness, breathlessness on exertion and mouth ulcers for 2 months, on a diet of mostly refined staples with little green vegetable. No numbness or tingling, no blood loss, no jaundice, no alcohol excess.",
-          "objective": "BP 90/54 mmHg, PR 123 bpm, Temp 36.8°C, RR 31/min, SpO2 96% on room air, weight 15.6 kg. Pale conjunctivae with angular stomatitis and shallow mouth ulcers, neurological examination normal.",
+          "objective": "BP 90/54 mmHg, PR 123 bpm, Temp 36.8°C, RR 31/min, SpO2 96% on room air, weight 14.3 kg. Pale conjunctivae with angular stomatitis and shallow mouth ulcers, neurological examination normal.",
           "assessment": "Folate deficiency anaemia, mild presentation on a background of Iron-deficiency Anemia. Macrocytic anaemia with a low serum folate and normal B12 and no neurological signs distinguishes folate from B12 deficiency; pregnancy, haemolysis and malabsorption are the causes looked for.",
           "plan": "1. Investigations: Full Blood Count, Serum Vitamin B12 and Folate. 2. folic acid 2.5 mg oral once daily, indefinite. 3. Folic acid 5 mg daily for 4 months, green leafy vegetables and beans at each meal, treat any co-existing iron deficiency, repeat full blood count at 8 weeks. 4. Return with numbness or tingling, palpitations or breathlessness at rest."
         }
@@ -35929,7 +35929,7 @@
         "Temp_celsius": 36.9,
         "RR": 28,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 15.6,
+        "weight_kg": 14.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 84.1
@@ -35943,7 +35943,7 @@
         },
         "note": {
           "subjective": "Yetunde was brought in by a parent, who reports weight loss and poor appetite for 4 weeks after a bout of diarrhoea. No bilateral pitting oedema, able to eat, no danger signs.",
-          "objective": "BP 95/56 mmHg, PR 113 bpm, Temp 36.9°C, RR 28/min, SpO2 98% on room air, weight 15.6 kg. MUAC 12.1 cm (or weight-for-height/BMI-for-age z-score between -3 and -2), alert, no oedema, appetite test passed.",
+          "objective": "BP 95/56 mmHg, PR 113 bpm, Temp 36.9°C, RR 28/min, SpO2 98% on room air, weight 14.7 kg. MUAC 12.1 cm (or weight-for-height/BMI-for-age z-score between -3 and -2), alert, no oedema, appetite test passed.",
           "assessment": "Moderate acute malnutrition, moderate presentation on a background of Iron-deficiency Anemia. Moderate acute malnutrition without medical complications, suitable for outpatient supplementary feeding.",
           "plan": "1. Investigations: Malaria Rapid Diagnostic Test, HIV Rapid Test. 2. ready-to-use supplementary food (RUSF) 92 g oral once daily, until recovery, maximum 3 months. 3. albendazole 200 mg oral every 24 hours, single dose. 4. Ready-to-use supplementary food daily, deworming, vitamin A if due, caregiver counselling on feeding, fortnightly MUAC and weight follow-up. 5. Return with swelling of the feet, refusal to eat, diarrhoea, fever or drowsiness."
         }
@@ -36019,7 +36019,7 @@
         "Temp_celsius": 37.2,
         "RR": 25,
         "oxygen_saturation_pct": 99,
-        "weight_kg": 15.6,
+        "weight_kg": 14.9,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 84.8
@@ -36035,7 +36035,7 @@
           "subjective": "Patient reports abdominal cramping, bloody diarrhea with mucus for 4-5 days. No other acute complaints volunteered on direct questioning. No right upper quadrant pain, no jaundice.",
           "objective": "Vitals: BP 86/65, PR 116/min, Temp 37.2 C, RR 25/min, SpO2 99%. Examination: mild diffuse abdominal tenderness; no signs of peritonism. Mild fever, tender right iliac fossa and caecal area, no hepatomegaly.",
           "assessment": "Clinical picture consistent with Amoebiasis, mild presentation. No features today suggesting an alternative diagnosis. Subacute bloody diarrhoea with trophozoites of Entamoeba histolytica containing ingested red cells on stool microscopy.",
-          "plan": "complete full course; hygiene and safe water counseling. Medications: Metronidazole 120 mg oral three times daily for 5-10 days."
+          "plan": "complete full course; hygiene and safe water counseling. Medications: Metronidazole 110 mg oral three times daily for 5-10 days."
         }
       },
       "lab_results": [
@@ -36056,7 +36056,7 @@
       "medications": [
         {
           "drug_name": "Metronidazole",
-          "dosage": 120.0,
+          "dosage": 110.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "three times daily",
@@ -43542,7 +43542,7 @@
         "Temp_celsius": 37.2,
         "RR": 20,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 41.4,
+        "weight_kg": 40.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 172.1
@@ -43557,7 +43557,7 @@
         },
         "note": {
           "subjective": "Temitope presents with watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 3 days now. No abdominal distension, no blood in stool.",
-          "objective": "BP 98/60 mmHg, PR 114 bpm, Temp 37.2°C, RR 20/min, SpO2 97% on room air, weight 41.4 kg. Lethargic, sunken eyes, dry mucosa, skin pinch returns slowly, tachycardic with cool peripheries.",
+          "objective": "BP 98/60 mmHg, PR 114 bpm, Temp 37.2°C, RR 20/min, SpO2 97% on room air, weight 40.3 kg. Lethargic, sunken eyes, dry mucosa, skin pinch returns slowly, tachycardic with cool peripheries.",
           "assessment": "Acute diarrhoea and vomiting with no dysentery or surgical signs, most likely viral; hydration status dictates management. Impression: Acute gastroenteritis with severe dehydration, life-threatening.",
           "plan": "1. Investigations: Electrolytes and Renal Function. 2. Ringer's lactate 1000 mL intravenous every 8 hours, until rehydrated. 3. ondansetron 4 mg intravenous every 8 hours, as required. 4. oral rehydration salts 100 mL oral as needed, until diarrhoea stops. 5. Admitted for IV Ringer's lactate rehydration, electrolyte correction and antiemetic, then ORS and early refeeding. 6. Return with blood in stool, persistent vomiting, reduced urine, drowsiness or fever beyond 3 days."
         }
@@ -43648,7 +43648,7 @@
         "Temp_celsius": 36.9,
         "RR": 13,
         "oxygen_saturation_pct": 99,
-        "weight_kg": 41.4,
+        "weight_kg": 41.1,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 173.2
@@ -55923,7 +55923,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Anika attended with an adult child, who describes intermittent fever with chills, headache, body aches and poor appetite over the last 2 days. No convulsions, confusion, dark urine, breathing difficulty or inability to drink.",
+          "subjective": "Anika attended with an adult child, who describes intermittent fever with chills, headache, body aches and poor appetite over the last 2 days. No convulsions, confusion, dark urine, breathing difficulty or inability to drink. The family had returned two weeks earlier from a trip to the Mpumalanga lowveld, which is where the exposure is presumed to have happened.",
           "objective": "BP 116/76 mmHg, PR 79 bpm, Temp 38.4°C, RR 17/min, SpO2 98% on room air, weight 97.4 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable.",
           "assessment": "Uncomplicated falciparum malaria, mild presentation on a background of Osteoarthritis, Obesity, Hypertension, Chronic Lower Back Pain. Positive malaria RDT with fever in an endemic setting and no danger signs meets criteria for uncomplicated malaria.",
           "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count. 2. artemether/lumefantrine 80 mg oral twice daily for 3 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Take artemether/lumefantrine with fatty food and complete all 6 doses; oral fluids and antipyretics; sleep under an insecticide-treated net. 5. Return immediately with convulsions, drowsiness, persistent vomiting, dark urine or fever beyond 3 days of treatment."
@@ -57225,7 +57225,7 @@
         "Temp_celsius": 37.2,
         "RR": 31,
         "oxygen_saturation_pct": 88,
-        "weight_kg": 46.1,
+        "weight_kg": 44.4,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 156.2
@@ -57240,7 +57240,7 @@
         },
         "note": {
           "subjective": "Themba presents with increasing breathlessness for the past day. No choking episode.",
-          "objective": "BP 113/72 mmHg, PR 90 bpm, Temp 37.2°C, RR 31/min, SpO2 88% on room air, weight 46.1 kg. Speaking in single words, tachypnoeic, hypoxic on air, accessory muscle use.",
+          "objective": "BP 113/72 mmHg, PR 90 bpm, Temp 37.2°C, RR 31/min, SpO2 88% on room air, weight 44.4 kg. Speaking in single words, tachypnoeic, hypoxic on air, accessory muscle use.",
           "assessment": "Breathlessness triaged for asthma, pneumonia, heart failure, pulmonary embolism, anaemia and anxiety; wheeze with good response to bronchodilator favours bronchospasm. Impression: Acute breathlessness under evaluation, life-threatening.",
           "plan": "1. Investigations: Full Blood Count, Chest XRAY. 2. salbutamol nebulised 2.5 mg inhalation as needed, every 20 minutes for 3 doses then 4-hourly. 3. ipratropium nebulised 250 mcg inhalation every 6 hours, first 24 hours. 4. prednisolone 40 mg oral once daily for 5 days. 5. High-flow oxygen, nebulised bronchodilators, IV access, chest X-ray, blood gas, and treatment directed by the cause. 6. Return immediately with worsening breathlessness, chest pain, blue lips or confusion."
         }
@@ -57333,7 +57333,7 @@
         "Temp_celsius": 36.7,
         "RR": 18,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 46.1,
+        "weight_kg": 45.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 157.2
@@ -57347,7 +57347,7 @@
         },
         "note": {
           "subjective": "Themba presents with recurrent one-sided throbbing headaches with nausea and sensitivity to light and noise, each lasting several hours, for 2 months. No thunderclap onset, no fever, no neck stiffness, no focal weakness, pattern unchanged.",
-          "objective": "BP 118/74 mmHg, PR 85 bpm, Temp 36.7°C, RR 18/min, SpO2 98% on room air, weight 46.1 kg. Normal neurological examination and fundi, BP normal.",
+          "objective": "BP 118/74 mmHg, PR 85 bpm, Temp 36.7°C, RR 18/min, SpO2 98% on room air, weight 45.3 kg. Normal neurological examination and fundi, BP normal.",
           "assessment": "Migraine without aura, mild presentation. Recurrent stereotyped headaches meeting migraine criteria with no red flags; medication overuse screened.",
           "plan": "1. ibuprofen 400 mg oral three times daily for 5 days. 2. metoclopramide 7.5 mg oral as needed, at migraine onset. 3. Ibuprofen with metoclopramide at onset, headache diary, regular sleep and meals, limit analgesics to under 10 days a month, propranolol prophylaxis if frequent. 4. Return urgently with a sudden worst-ever headache, fever with stiff neck, weakness, confusion or a changed pattern."
         }
@@ -57412,9 +57412,9 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Severe falciparum malaria with severe anaemia and hypoglycaemia, life-threatening: 10% dextrose bolus then maintenance, IV artesunate, transfuse packed red cells, hourly glucose until stable, then oral ACT",
-          "daily_notes": "Day 1: Themba presents with fever, vomiting, extreme weakness, breathlessness and increasing drowsiness for 3 days. No head injury, no known diabetes, no bleeding. Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L. Started artesunate 108 mg intravenous every 12 hours; dextrose 10% 230 mL intravenous every 8 hours. Day 2-3: was transfused 2 units, hypoglycaemia corrected, completed IV artesunate and was discharged on oral ACT with haemoglobin 8.9 g/dL.",
-          "assessment": "Severe malaria with haemoglobin under 5 g/dL and hypoglycaemia requires IV artesunate, dextrose and transfusion. Impression: Severe falciparum malaria with severe anaemia and hypoglycaemia, life-threatening.",
+          "reason": "Severe falciparum malaria with severe anaemia and hypoglycaemia, life-threatening: 10% dextrose bolus then maintenance, IV artesunate, transfuse packed red cells, hourly glucose until stable, then oral ACT The family had returned two weeks earlier from a trip to the Mpumalanga lowveld, which is where the exposure is presumed to have happened.",
+          "daily_notes": "Day 1: Themba presents with fever, vomiting, extreme weakness, breathlessness and increasing drowsiness for 3 days. No head injury, no known diabetes, no bleeding. Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L. Started artesunate 108 mg intravenous every 12 hours; dextrose 10% 230 mL intravenous every 8 hours. Day 2-3: was transfused 2 units, hypoglycaemia corrected, completed IV artesunate and was discharged on oral ACT with haemoglobin 8.9 g/dL. The family had returned two weeks earlier from a trip to the Mpumalanga lowveld, which is where the exposure is presumed to have happened.",
+          "assessment": "Severe malaria with haemoglobin under 5 g/dL and hypoglycaemia requires IV artesunate, dextrose and transfusion. Impression: Severe falciparum malaria with severe anaemia and hypoglycaemia, life-threatening. Imported case: the family had returned two weeks earlier from a trip to the Mpumalanga lowveld, which is where the exposure is presumed to have happened.",
           "operative_log": null,
           "observations": "Admission vitals BP 98/60 mmHg, PR 90 bpm, RR 28/min, SpO2 96%, Temp 39.3°C; hourly observations and fluid balance charted, trending toward normal by day 3."
         }
@@ -62346,7 +62346,7 @@
         "Temp_celsius": 37.9,
         "RR": 24,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 23.1,
+        "weight_kg": 19.8,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 95.6
@@ -62360,9 +62360,9 @@
         },
         "note": {
           "subjective": "Kimani was brought in by a parent, who recounts ear pain, fever and disturbed sleep over the last day, following a cold. No swelling behind the ear, no ear discharge, no neck stiffness.",
-          "objective": "BP 102/62 mmHg, PR 107 bpm, Temp 37.9°C, RR 24/min, SpO2 98% on room air, weight 23.1 kg. Low-grade fever, red bulging tympanic membrane with loss of light reflex on the right, mastoid not tender.",
+          "objective": "BP 102/62 mmHg, PR 107 bpm, Temp 37.9°C, RR 24/min, SpO2 98% on room air, weight 19.8 kg. Low-grade fever, red bulging tympanic membrane with loss of light reflex on the right, mastoid not tender.",
           "assessment": "Acute otitis media, mild presentation on a background of Sickle Cell Disease, vaso-occlusive crisis. Acute onset with a bulging inflamed drum confirms acute otitis media; mastoiditis excluded.",
-          "plan": "1. amoxicillin 580 mg oral three times daily for 5 days. 2. paracetamol 350 mg oral four times daily for 3 days. 3. paracetamol for pain, amoxicillin for 5 days (immediate in children under 2 or with bilateral disease or discharge), keep the ear dry, review in 3 days. 4. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
+          "plan": "1. amoxicillin 500 mg oral three times daily for 5 days. 2. paracetamol 300 mg oral four times daily for 3 days. 3. paracetamol for pain, amoxicillin for 5 days (immediate in children under 2 or with bilateral disease or discharge), keep the ear dry, review in 3 days. 4. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
         }
       },
       "lab_results": [],
@@ -62370,7 +62370,7 @@
       "medications": [
         {
           "drug_name": "amoxicillin",
-          "dosage": 580.0,
+          "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "three times daily",
@@ -62379,7 +62379,7 @@
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 350.0,
+          "dosage": 300.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -62411,7 +62411,7 @@
         "Temp_celsius": 37.5,
         "RR": 27,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 26.2,
+        "weight_kg": 23.2,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 102.7
@@ -62428,7 +62428,7 @@
           "subjective": "Patient gives a history of burning on urination over the last day, increased urinary frequency. Rest of systems review unremarkable per patient report. No loin pain, no rigors, no urethral discharge.",
           "objective": "Vitals: BP 109/65, PR 103/min, Temp 37.5 C, RR 27/min, SpO2 98%. Examination: no costovertebral angle tenderness; no fever. Afebrile, suprapubic tenderness.",
           "assessment": "Clinical picture consistent with Urinary Tract Infection, moderate presentation. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection.",
-          "plan": "complete full antibiotic course; encourage increased fluid intake. Medications: Nitrofurantoin 40 mg oral twice daily for 5 days. Return with fever, loin pain, vomiting or blood in urine."
+          "plan": "complete full antibiotic course; encourage increased fluid intake. Medications: Nitrofurantoin 35 mg oral twice daily for 5 days. Return with fever, loin pain, vomiting or blood in urine."
         }
       },
       "lab_results": [
@@ -62455,7 +62455,7 @@
       "medications": [
         {
           "drug_name": "Nitrofurantoin",
-          "dosage": 40.0,
+          "dosage": 35.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "twice daily",
@@ -62487,7 +62487,7 @@
         "Temp_celsius": 37.0,
         "RR": 22,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 26.2,
+        "weight_kg": 24.8,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 106.1
@@ -62501,7 +62501,7 @@
         },
         "note": {
           "subjective": "Kimani was brought in by a parent, who reports severe pain in the back, chest wall and limbs for the past 2 days, similar to previous crises, after a cold rainy day. No fever above 38, no priapism, no weakness or speech disturbance, no breathlessness.5°C.",
-          "objective": "BP 119/72 mmHg, PR 99 bpm, Temp 37.0°C, RR 22/min, SpO2 98% on room air, weight 26.2 kg. Distressed with pain, mild jaundice, pallor, tender long bones without swelling, chest clear.",
+          "objective": "BP 119/72 mmHg, PR 99 bpm, Temp 37.0°C, RR 22/min, SpO2 98% on room air, weight 24.8 kg. Distressed with pain, mild jaundice, pallor, tender long bones without swelling, chest clear.",
           "assessment": "Typical vaso-occlusive crisis in HbSS; acute chest syndrome, infection, stroke and aplastic crisis excluded clinically and by bloods. Impression: Sickle cell disease (HbSS) with vaso-occlusive crisis, moderate.",
           "plan": "1. Investigations: Full Blood Count, Reticulocyte Count, Malaria Rapid Diagnostic Test, Renal Function Panel. 2. morphine 2.5 mg intravenous every 6 hours for 48 hours. 3. sodium chloride 0.9% 520 mL intravenous every 24 hours, bolus then reassess. 4. folic acid 2.5 mg oral once daily, indefinite. 5. hydroxyurea 500 mg oral once daily, long-term. 6. Rapid analgesia within 30 minutes (IV morphine then oral), IV fluids, incentive spirometry, folic acid, malaria test, continue hydroxyurea. 7. Return urgently with chest pain, breathing difficulty, fever, weakness, priapism or sudden pallor."
         }
@@ -65495,7 +65495,7 @@
         "Temp_celsius": 37.2,
         "RR": 23,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 26.3,
+        "weight_kg": 25.4,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 112.9
@@ -65510,7 +65510,7 @@
         },
         "note": {
           "subjective": "Mohamed was brought in by a parent, who describes frequent watery stools and vomiting for 2 days now, drinking eagerly but passing less urine. No blood in stool, no convulsions, not lethargic.",
-          "objective": "BP 99/63 mmHg, PR 99 bpm, Temp 37.2°C, RR 23/min, SpO2 97% on room air, weight 26.3 kg. Restless and irritable, sunken eyes, drinks eagerly, skin pinch goes back slowly, weight 5% below last recorded.",
+          "objective": "BP 99/63 mmHg, PR 99 bpm, Temp 37.2°C, RR 23/min, SpO2 97% on room air, weight 25.4 kg. Restless and irritable, sunken eyes, drinks eagerly, skin pinch goes back slowly, weight 5% below last recorded.",
           "assessment": "Two or more IMCI signs of some dehydration; managed with supervised ORS (Plan B) and zinc. Impression: Acute diarrhoea with some dehydration in a child, moderate.",
           "plan": "1. Investigations: Electrolytes and Renal Function. 2. oral rehydration salts 100 mL oral as needed, until diarrhoea stops. 3. zinc sulfate 20 mg oral once daily for 10 days. 4. Plan B: ORS 75 mL/kg over 4 hours at the clinic with reassessment, then home ORS, zinc for 10 days, continue breastfeeding. 5. Bring back at once if unable to drink, blood in stool, drinking poorly or becoming sleepy."
         }
@@ -65592,7 +65592,7 @@
         "Temp_celsius": 36.4,
         "RR": 23,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 26.3,
+        "weight_kg": 26.1,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 114.3
@@ -66993,7 +66993,7 @@
         "Temp_celsius": 36.9,
         "RR": 38,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 9.1,
+        "weight_kg": 7.8,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 75.0
@@ -67008,7 +67008,7 @@
         },
         "note": {
           "subjective": "Mutinta was brought in by a parent, who reports a routine growth and development check, last weighed 1 month ago. No recent illness, feeding well, no parental concerns about development.",
-          "objective": "BP 86/50 mmHg, PR 129 bpm, Temp 36.9°C, RR 38/min, SpO2 98% on room air, weight 9.1 kg. Weight and length on the 40th centile tracking normally, head circumference normal, age-appropriate milestones, MUAC above 12.5 cm.",
+          "objective": "BP 86/50 mmHg, PR 129 bpm, Temp 36.9°C, RR 38/min, SpO2 98% on room air, weight 7.8 kg. Weight and length on the 40th centile tracking normally, head circumference normal, age-appropriate milestones, MUAC above 12.5 cm.",
           "assessment": "Normal growth trajectory and developmental milestones for age. Impression: Routine child growth and development check, mild.",
           "plan": "1. vitamin A (retinol) 100000 IU oral every 24 hours, single 6-monthly dose. 2. Growth chart plotted and explained, continued breastfeeding with diverse complementary foods, vitamin A and deworming per schedule, immunisations checked. 3. Return with poor feeding, weight loss, diarrhoea or delayed milestones."
         }
@@ -67050,7 +67050,7 @@
         "Temp_celsius": 36.9,
         "RR": 38,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 10.0,
+        "weight_kg": 8.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 79.4
@@ -67064,7 +67064,7 @@
         },
         "note": {
           "subjective": "Mutinta was brought in by a parent, who gives a history of a routine growth and development check, last weighed 3 months ago. No recent illness, feeding well, no parental concerns about development.",
-          "objective": "BP 86/50 mmHg, PR 129 bpm, Temp 36.9°C, RR 38/min, SpO2 98% on room air, weight 10.0 kg. Weight and length on the 40th centile tracking normally, head circumference normal, age-appropriate milestones, MUAC above 12.5 cm.",
+          "objective": "BP 86/50 mmHg, PR 129 bpm, Temp 36.9°C, RR 38/min, SpO2 98% on room air, weight 8.7 kg. Weight and length on the 40th centile tracking normally, head circumference normal, age-appropriate milestones, MUAC above 12.5 cm.",
           "assessment": "Normal growth trajectory and developmental milestones for age. Impression: Routine child growth and development check, mild.",
           "plan": "1. vitamin A (retinol) 100000 IU oral every 24 hours, single 6-monthly dose. 2. Growth chart plotted and explained, continued breastfeeding with diverse complementary foods, vitamin A and deworming per schedule, immunisations checked. 3. Return with poor feeding, weight loss, diarrhoea or delayed milestones."
         }
@@ -67106,7 +67106,7 @@
         "Temp_celsius": 39.1,
         "RR": 43,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 10.0,
+        "weight_kg": 8.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 79.4
@@ -67230,7 +67230,7 @@
         "Temp_celsius": 37.0,
         "RR": 38,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 10.0,
+        "weight_kg": 9.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 80.8
@@ -67245,7 +67245,7 @@
         },
         "note": {
           "subjective": "Mutinta was brought in by a parent, who reports weight loss and poor appetite for 3 weeks after a bout of diarrhoea. No bilateral pitting oedema, able to eat, no danger signs.",
-          "objective": "BP 87/50 mmHg, PR 130 bpm, Temp 37.0°C, RR 38/min, SpO2 98% on room air, weight 10.0 kg. MUAC 12.1 cm (or weight-for-height/BMI-for-age z-score between -3 and -2), alert, no oedema, appetite test passed.",
+          "objective": "BP 87/50 mmHg, PR 130 bpm, Temp 37.0°C, RR 38/min, SpO2 98% on room air, weight 9 kg. MUAC 12.1 cm (or weight-for-height/BMI-for-age z-score between -3 and -2), alert, no oedema, appetite test passed.",
           "assessment": "Moderate acute malnutrition without medical complications, suitable for outpatient supplementary feeding. Impression: Moderate acute malnutrition, moderate.",
           "plan": "1. Investigations: Malaria Rapid Diagnostic Test, HIV Rapid Test. 2. ready-to-use supplementary food (RUSF) 92 g oral once daily, until recovery, maximum 3 months. 3. albendazole 200 mg oral every 24 hours, single dose. 4. Ready-to-use supplementary food daily, deworming, vitamin A if due, caregiver counselling on feeding, fortnightly MUAC and weight follow-up. 5. Return with swelling of the feet, refusal to eat, diarrhoea, fever or drowsiness."
         }
@@ -67321,7 +67321,7 @@
         "Temp_celsius": 36.6,
         "RR": 42,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 10.0,
+        "weight_kg": 9.2,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 82.2
@@ -67335,9 +67335,9 @@
         },
         "note": {
           "subjective": "Mutinta was brought in by a parent, who reports a fall at home since this morning ago with pain and bruising where the patient landed. No loss of consciousness, no chest pain or palpitations before the fall, not on anticoagulants.",
-          "objective": "BP 90/53 mmHg, PR 143 bpm, Temp 36.6°C, RR 42/min, SpO2 98% on room air, weight 10.0 kg. Bruising and tenderness over the hip and forearm, full range of hip movement with pain, able to bear weight, no bony deformity.",
+          "objective": "BP 90/53 mmHg, PR 143 bpm, Temp 36.6°C, RR 42/min, SpO2 98% on room air, weight 9.2 kg. Bruising and tenderness over the hip and forearm, full range of hip movement with pain, able to bear weight, no bony deformity.",
           "assessment": "Mechanical fall with soft tissue injuries; fracture excluded on X-ray; falls risk assessed; severe features indicate hip fracture or intracranial injury. Impression: Injuries from a fall, moderate.",
-          "plan": "1. Investigations: Pelvis and hip XRAY, Head CT. 2. paracetamol 150 mg oral four times daily for 3 days. 3. Analgesia, ice and gentle mobilisation, falls risk review (vision, medicines, home hazards), review in 1 week. 4. Return with increasing pain, inability to walk, vomiting, drowsiness or confusion."
+          "plan": "1. Investigations: Pelvis and hip XRAY, Head CT. 2. paracetamol 140 mg oral four times daily for 3 days. 3. Analgesia, ice and gentle mobilisation, falls risk review (vision, medicines, home hazards), review in 1 week. 4. Return with increasing pain, inability to walk, vomiting, drowsiness or confusion."
         }
       },
       "lab_results": [],
@@ -67353,7 +67353,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 150.0,
+          "dosage": 140.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -67385,7 +67385,7 @@
         "Temp_celsius": 36.8,
         "RR": 32,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 10.0,
+        "weight_kg": 9.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 84.5
@@ -67644,7 +67644,7 @@
         "Temp_celsius": 37.9,
         "RR": 50,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 3.3,
+        "weight_kg": 3.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 52.3
@@ -67659,9 +67659,9 @@
         },
         "note": {
           "subjective": "Tunde was brought in by a parent, who describes runny nose, sore throat, sneezing, mild cough and low-grade fever for 3 days now. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
-          "objective": "BP 68/42 mmHg, PR 157 bpm, Temp 37.9°C, RR 50/min, SpO2 97% on room air, weight 3.3 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
+          "objective": "BP 68/42 mmHg, PR 157 bpm, Temp 37.9°C, RR 50/min, SpO2 97% on room air, weight 3 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
           "assessment": "Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated. Impression: Acute viral upper respiratory tract infection, moderate.",
-          "plan": "1. paracetamol 50 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
+          "plan": "1. paracetamol 45 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
         }
       },
       "lab_results": [],
@@ -67669,7 +67669,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 50.0,
+          "dosage": 45.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -78430,7 +78430,7 @@
         "Temp_celsius": 37.9,
         "RR": 40,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 10.5,
+        "weight_kg": 9.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 60.7
@@ -78444,9 +78444,9 @@
         },
         "note": {
           "subjective": "Nour was brought in by a parent, who gives a history of ear pain, fever and disturbed sleep for 1 day, following a cold. No neck stiffness, no swelling behind the ear, no ear discharge.",
-          "objective": "BP 86/50 mmHg, PR 138 bpm, Temp 37.9°C, RR 40/min, SpO2 98% on room air, weight 10.5 kg. Low-grade fever, red bulging tympanic membrane with loss of light reflex on the right, mastoid not tender.",
+          "objective": "BP 86/50 mmHg, PR 138 bpm, Temp 37.9°C, RR 40/min, SpO2 98% on room air, weight 9 kg. Low-grade fever, red bulging tympanic membrane with loss of light reflex on the right, mastoid not tender.",
           "assessment": "Acute onset with a bulging inflamed drum confirms acute otitis media; mastoiditis excluded. Impression: Acute otitis media, mild.",
-          "plan": "1. amoxicillin 260 mg oral three times daily for 5 days. 2. paracetamol 160 mg oral four times daily for 3 days. 3. paracetamol for pain, amoxicillin for 5 days (immediate in children under 2 or with bilateral disease or discharge), keep the ear dry, review in 3 days. 4. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
+          "plan": "1. amoxicillin 220 mg oral three times daily for 5 days. 2. paracetamol 140 mg oral four times daily for 3 days. 3. paracetamol for pain, amoxicillin for 5 days (immediate in children under 2 or with bilateral disease or discharge), keep the ear dry, review in 3 days. 4. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
         }
       },
       "lab_results": [],
@@ -78454,7 +78454,7 @@
       "medications": [
         {
           "drug_name": "amoxicillin",
-          "dosage": 260.0,
+          "dosage": 220.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "three times daily",
@@ -78463,7 +78463,7 @@
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 160.0,
+          "dosage": 140.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -78495,7 +78495,7 @@
         "Temp_celsius": 37.9,
         "RR": 43,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 10.8,
+        "weight_kg": 9.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 62.0
@@ -78510,9 +78510,9 @@
         },
         "note": {
           "subjective": "Nour was brought in by a parent, who reports ear pain, fever and disturbed sleep over the last day, following a cold. No neck stiffness, no swelling behind the ear, no ear discharge.",
-          "objective": "BP 87/50 mmHg, PR 143 bpm, Temp 37.9°C, RR 43/min, SpO2 97% on room air, weight 10.8 kg. Low-grade fever, red bulging tympanic membrane with loss of light reflex on the right, mastoid not tender.",
+          "objective": "BP 87/50 mmHg, PR 143 bpm, Temp 37.9°C, RR 43/min, SpO2 97% on room air, weight 9.3 kg. Low-grade fever, red bulging tympanic membrane with loss of light reflex on the right, mastoid not tender.",
           "assessment": "Acute otitis media, moderate presentation. Acute onset with a bulging inflamed drum confirms acute otitis media; mastoiditis excluded.",
-          "plan": "1. amoxicillin 270 mg oral three times daily for 5 days. 2. paracetamol 160 mg oral four times daily for 3 days. 3. paracetamol for pain, amoxicillin for 5 days (immediate in children under 2 or with bilateral disease or discharge), keep the ear dry, review in 3 days. 4. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
+          "plan": "1. amoxicillin 230 mg oral three times daily for 5 days. 2. paracetamol 140 mg oral four times daily for 3 days. 3. paracetamol for pain, amoxicillin for 5 days (immediate in children under 2 or with bilateral disease or discharge), keep the ear dry, review in 3 days. 4. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
         }
       },
       "lab_results": [],
@@ -78520,7 +78520,7 @@
       "medications": [
         {
           "drug_name": "amoxicillin",
-          "dosage": 270.0,
+          "dosage": 230.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "three times daily",
@@ -78529,7 +78529,7 @@
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 160.0,
+          "dosage": 140.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -85291,7 +85291,7 @@
         "Temp_celsius": 39.4,
         "RR": 37,
         "oxygen_saturation_pct": 91,
-        "weight_kg": 11.5,
+        "weight_kg": 9.8,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 85.3
@@ -90684,7 +90684,7 @@
         "Temp_celsius": 36.3,
         "RR": 14,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 36.6,
+        "weight_kg": 31.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 145.6
@@ -90754,7 +90754,7 @@
         "Temp_celsius": 37.0,
         "RR": 15,
         "oxygen_saturation_pct": 99,
-        "weight_kg": 36.6,
+        "weight_kg": 31.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 145.6
@@ -90823,7 +90823,7 @@
         "Temp_celsius": 36.8,
         "RR": 14,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 40.4,
+        "weight_kg": 34.6,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 151.4
@@ -90880,7 +90880,7 @@
         "Temp_celsius": 36.8,
         "RR": 21,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 40.4,
+        "weight_kg": 36.5,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 154.3
@@ -90894,9 +90894,9 @@
         },
         "note": {
           "subjective": "Akosua was brought in by a parent, who reports crampy lower abdominal pain starting with each period and lasting 2 days, causing missed school or work, for 3 months. No pain between periods, no pain during intercourse, no heavy bleeding or abnormal discharge.",
-          "objective": "BP 112/70 mmHg, PR 94 bpm, Temp 36.8°C, RR 21/min, SpO2 98% on room air, weight 40.4 kg. Afebrile, soft non-tender abdomen between periods.",
+          "objective": "BP 112/70 mmHg, PR 94 bpm, Temp 36.8°C, RR 21/min, SpO2 98% on room air, weight 36.5 kg. Afebrile, soft non-tender abdomen between periods.",
           "assessment": "Primary dysmenorrhoea, mild presentation on a background of Epilepsy, on treatment. Cyclical pain from menarche without pelvic pathology features is primary dysmenorrhoea; endometriosis considered if refractory.",
-          "plan": "1. ibuprofen 400 mg oral three times daily for 5 days. 2. Ibuprofen starting a day before and during the period, heat, exercise; combined hormonal contraception if not controlled. 3. Return with pain between periods, fever, heavy bleeding or pain with intercourse."
+          "plan": "1. ibuprofen 270 mg oral three times daily for 5 days. 2. ibuprofen starting a day before and during the period, heat, exercise; combined hormonal contraception if not controlled. 3. Return with pain between periods, fever, heavy bleeding or pain with intercourse."
         }
       },
       "lab_results": [],
@@ -90904,7 +90904,7 @@
       "medications": [
         {
           "drug_name": "ibuprofen",
-          "dosage": 400.0,
+          "dosage": 270.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "three times daily",
@@ -90936,7 +90936,7 @@
         "Temp_celsius": 36.4,
         "RR": 15,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 40.4,
+        "weight_kg": 36.8,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 154.9
@@ -91006,7 +91006,7 @@
         "Temp_celsius": 39.4,
         "RR": 23,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 40.4,
+        "weight_kg": 37.2,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 155.4
@@ -91161,7 +91161,7 @@
         "Temp_celsius": 36.7,
         "RR": 20,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 40.4,
+        "weight_kg": 37.5,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 155.9
@@ -91175,7 +91175,7 @@
         },
         "note": {
           "subjective": "Akosua was brought in by a parent, who reports an epilepsy clinic review, last seizure 1 month ago, with drowsiness since the last dose increase. No missed doses reported, no rash, no new neurological symptoms.",
-          "objective": "BP 107/68 mmHg, PR 87 bpm, Temp 36.7°C, RR 20/min, SpO2 98% on room air, weight 40.4 kg. Alert, mild nystagmus on lateral gaze, no ataxia, no rash.",
+          "objective": "BP 107/68 mmHg, PR 87 bpm, Temp 36.7°C, RR 20/min, SpO2 98% on room air, weight 37.5 kg. Alert, mild nystagmus on lateral gaze, no ataxia, no rash.",
           "assessment": "Epilepsy on antiseizure medication, stable presentation. Breakthrough seizures balanced against dose-related side effects; adherence, drug interactions and sodium checked.",
           "plan": "1. Investigations: Serum Sodium, Full Blood Count. 2. levetiracetam 500 mg oral twice daily, long-term. 3. levetiracetam dose adjusted to reduce side effects, split dosing, seizure diary, review in 6 weeks. 4. Return with rash, fever, sore throat, bruising or seizures lasting more than 5 minutes."
         }
@@ -91254,7 +91254,7 @@
         "Temp_celsius": 37.0,
         "RR": 20,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 40.4,
+        "weight_kg": 37.9,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 156.5
@@ -91269,7 +91269,7 @@
         "note": {
           "admission_diagnosis": "levetiracetam toxicity in treated epilepsy (severe)",
           "discharge_diagnosis": "levetiracetam toxicity in treated epilepsy",
-          "hospital_course_narrative": "Akosua was brought in by a parent, who reports unsteadiness, double vision and vomiting for 3 days since the dose was increased. No rash. On admission: BP 110/68 mmHg, PR 90 bpm, Temp 37.0°C, RR 20/min, SpO2 98% on room air, weight 40.4 kg. Unsteady gait, marked nystagmus and double vision. Ataxia, nystagmus and diplopia after a dose increase indicate levetiracetam toxicity rather than breakthrough seizures. Treated with levetiracetam 500 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "hospital_course_narrative": "Akosua was brought in by a parent, who reports unsteadiness, double vision and vomiting for 3 days since the dose was increased. No rash. On admission: BP 110/68 mmHg, PR 90 bpm, Temp 37.0°C, RR 20/min, SpO2 98% on room air, weight 37.9 kg. Unsteady gait, marked nystagmus and double vision. Ataxia, nystagmus and diplopia after a dose increase indicate levetiracetam toxicity rather than breakthrough seizures. Treated with levetiracetam 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "levetiracetam dose adjusted to reduce side effects, split dosing, seizure diary, review in 6 weeks. Return with rash, fever, sore throat, bruising or seizures lasting more than 5 minutes."
         }
@@ -102913,7 +102913,7 @@
         "Temp_celsius": 38.5,
         "RR": 15,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 32.4,
+        "weight_kg": 27.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 124.8
@@ -102930,7 +102930,7 @@
           "subjective": "Patient reports increased urinary frequency, burning on urination for 2-3 months. No red-flag symptoms reported on systematic review. No loin pain, no rigors, no urethral discharge.",
           "objective": "Vitals: BP 129/72, PR 88/min, Temp 38.5 C, RR 15/min, SpO2 97%. Examination: no fever; suprapubic tenderness. Afebrile, no renal angle tenderness.",
           "assessment": "Clinical picture consistent with Urinary Tract Infection, moderate presentation. Differential considered and felt less likely given the above findings. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection.",
-          "plan": "complete full antibiotic course; encourage increased fluid intake. Medications: Nitrofurantoin 50 mg oral twice daily for 5 days. Return with fever, loin pain, vomiting or blood in urine."
+          "plan": "complete full antibiotic course; encourage increased fluid intake. Medications: Nitrofurantoin 40 mg oral twice daily for 5 days. Return with fever, loin pain, vomiting or blood in urine."
         }
       },
       "lab_results": [
@@ -102957,7 +102957,7 @@
       "medications": [
         {
           "drug_name": "Nitrofurantoin",
-          "dosage": 50.0,
+          "dosage": 40.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "twice daily",
@@ -103068,7 +103068,7 @@
         "Temp_celsius": 37.9,
         "RR": 18,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 53.4,
+        "weight_kg": 53.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 158.4
@@ -103082,7 +103082,7 @@
         },
         "note": {
           "subjective": "Kabiru was brought in by a parent, who recounts runny nose, sore throat, sneezing, mild cough and low-grade fever for the past day. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
-          "objective": "BP 113/72 mmHg, PR 85 bpm, Temp 37.9°C, RR 18/min, SpO2 98% on room air, weight 53.4 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
+          "objective": "BP 113/72 mmHg, PR 85 bpm, Temp 37.9°C, RR 18/min, SpO2 98% on room air, weight 53 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
           "assessment": "Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated. Impression: Acute viral upper respiratory tract infection, mild.",
           "plan": "1. paracetamol 780 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
         }
@@ -108770,7 +108770,7 @@
         "Temp_celsius": 36.4,
         "RR": 12,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 35.3,
+        "weight_kg": 30.2,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 126.8
@@ -108816,7 +108816,7 @@
         "Temp_celsius": 38.7,
         "RR": 23,
         "oxygen_saturation_pct": 95,
-        "weight_kg": 43.8,
+        "weight_kg": 37.5,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 137.6
@@ -108887,7 +108887,7 @@
         "Temp_celsius": 36.8,
         "RR": 18,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 43.8,
+        "weight_kg": 37.5,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 137.6
@@ -108904,7 +108904,7 @@
           "subjective": "Patient reports band-like headache for 1 day, no nausea or visual symptoms. No other acute complaints volunteered on direct questioning. No nausea or vomiting, no light sensitivity, no visual change, no fever or neck stiffness.",
           "objective": "Vitals: BP 115/80, PR 71/min, Temp 36.8 C, RR 18/min, SpO2 96%. Examination: mild pericranial muscle tenderness; no focal neurological deficit.",
           "assessment": "Clinical picture consistent with Tension-Type Headache, mild presentation. Bilateral pressing non-pulsatile headache without migrainous features or red flags.",
-          "plan": "stress management counseling; return if headache character changes. Medications: Paracetamol 1.0g oral as needed for as needed. Return with a sudden severe headache, fever, vomiting, weakness, visual loss or headaches waking from sleep."
+          "plan": "stress management counseling; return if headache character changes. Medications: Paracetamol 560 mg oral as needed for as needed. Return with a sudden severe headache, fever, vomiting, weakness, visual loss or headaches waking from sleep."
         }
       },
       "lab_results": [],
@@ -108912,8 +108912,8 @@
       "medications": [
         {
           "drug_name": "Paracetamol",
-          "dosage": 1.0,
-          "dosage_unit": "g",
+          "dosage": 560.0,
+          "dosage_unit": "mg",
           "route": "oral",
           "frequency": "as needed",
           "duration": "as needed",
@@ -108944,7 +108944,7 @@
         "Temp_celsius": 36.7,
         "RR": 18,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 48.7,
+        "weight_kg": 47.8,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 150.1
@@ -108958,7 +108958,7 @@
         },
         "note": {
           "subjective": "Folake presents with crampy lower abdominal pain starting with each period and lasting 2 days, causing missed school or work, for 6 weeks. No pain between periods, no pain during intercourse, no heavy bleeding or abnormal discharge.",
-          "objective": "BP 118/74 mmHg, PR 85 bpm, Temp 36.7°C, RR 18/min, SpO2 98% on room air, weight 48.7 kg. Afebrile, soft non-tender abdomen between periods.",
+          "objective": "BP 118/74 mmHg, PR 85 bpm, Temp 36.7°C, RR 18/min, SpO2 98% on room air, weight 47.8 kg. Afebrile, soft non-tender abdomen between periods.",
           "assessment": "Primary dysmenorrhoea, mild presentation. Cyclical pain from menarche without pelvic pathology features is primary dysmenorrhoea; endometriosis considered if refractory.",
           "plan": "1. ibuprofen 400 mg oral three times daily for 5 days. 2. Ibuprofen starting a day before and during the period, heat, exercise; combined hormonal contraception if not controlled. 3. Return with pain between periods, fever, heavy bleeding or pain with intercourse."
         }
@@ -112198,7 +112198,7 @@
         "Temp_celsius": 39.3,
         "RR": 24,
         "oxygen_saturation_pct": 91,
-        "weight_kg": 30.5,
+        "weight_kg": 29.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 132.8
@@ -112275,7 +112275,7 @@
         "Temp_celsius": 37.0,
         "RR": 20,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 30.5,
+        "weight_kg": 29.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 132.8
@@ -112291,7 +112291,7 @@
         "note": {
           "admission_diagnosis": "Nephrotic syndrome (severe)",
           "discharge_diagnosis": "Nephrotic syndrome",
-          "hospital_course_narrative": "Kwame was brought in by a parent, who reports puffiness of the eyes in the morning spreading to legs and abdomen with frothy urine over 4 weeks. No haematuria. On admission: BP 110/68 mmHg, PR 90 bpm, Temp 37.0°C, RR 20/min, SpO2 98% on room air, weight 30.5 kg. Anasarca with tense ascites, genital oedema, pleural effusions and breathlessness. Heavy proteinuria, hypoalbuminaemia and oedema define nephrotic syndrome; in children minimal change disease is most likely, in adults biopsy and secondary causes (HIV, hepatitis B, malaria) are assessed. Treated with albumin 20% 100 mL, furosemide 30 mg, prednisolone 60 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "hospital_course_narrative": "Kwame was brought in by a parent, who reports puffiness of the eyes in the morning spreading to legs and abdomen with frothy urine over 4 weeks. No haematuria. On admission: BP 110/68 mmHg, PR 90 bpm, Temp 37.0°C, RR 20/min, SpO2 98% on room air, weight 29.7 kg. Anasarca with tense ascites, genital oedema, pleural effusions and breathlessness. Heavy proteinuria, hypoalbuminaemia and oedema define nephrotic syndrome; in children minimal change disease is most likely, in adults biopsy and secondary causes (HIV, hepatitis B, malaria) are assessed. Treated with albumin 20% 100 mL, furosemide 30 mg, prednisolone 60 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "Prednisolone 60 mg/m2 daily (children) or 1 mg/kg (adults), salt restriction, pneumococcal vaccination, daily urine dipstick diary. Return with fever, abdominal pain, reduced urine, leg pain or breathlessness."
         }
@@ -116466,7 +116466,7 @@
         "Temp_celsius": 37.1,
         "RR": 16,
         "oxygen_saturation_pct": 99,
-        "weight_kg": 48.2,
+        "weight_kg": 41.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 156.3
@@ -116523,7 +116523,7 @@
         "Temp_celsius": 36.8,
         "RR": 18,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 51.6,
+        "weight_kg": 50.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 166.8
@@ -116579,7 +116579,7 @@
         "Temp_celsius": 36.7,
         "RR": 16,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 51.6,
+        "weight_kg": 50.4,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 167.3
@@ -137979,7 +137979,7 @@
         "Temp_celsius": 36.5,
         "RR": 27,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 21.6,
+        "weight_kg": 20.8,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 99.8
@@ -138026,7 +138026,7 @@
         "Temp_celsius": 38.1,
         "RR": 23,
         "oxygen_saturation_pct": 99,
-        "weight_kg": 21.6,
+        "weight_kg": 21.4,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 101.1
@@ -144599,7 +144599,7 @@
         "Temp_celsius": 39.2,
         "RR": 22,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 48.6,
+        "weight_kg": 46.5,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 159.2
@@ -147812,7 +147812,7 @@
         "Temp_celsius": 37.9,
         "RR": 43,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 8.4,
+        "weight_kg": 7.2,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 64.6
@@ -147827,9 +147827,9 @@
         },
         "note": {
           "subjective": "Chidubem was brought in by a parent, who recounts runny nose, sore throat, sneezing, mild cough and low-grade fever for 3 days. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
-          "objective": "BP 83/50 mmHg, PR 143 bpm, Temp 37.9°C, RR 43/min, SpO2 97% on room air, weight 8.4 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
+          "objective": "BP 83/50 mmHg, PR 143 bpm, Temp 37.9°C, RR 43/min, SpO2 97% on room air, weight 7.2 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
           "assessment": "Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated. Impression: Acute viral upper respiratory tract infection, moderate.",
-          "plan": "1. paracetamol 130 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
+          "plan": "1. paracetamol 110 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
         }
       },
       "lab_results": [],
@@ -147837,7 +147837,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 130.0,
+          "dosage": 110.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -147869,7 +147869,7 @@
         "Temp_celsius": 38.4,
         "RR": 40,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 9.1,
+        "weight_kg": 8.1,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 67.8
@@ -147883,9 +147883,9 @@
         },
         "note": {
           "subjective": "Chidubem was brought in by a parent, who reports fever without a clear focus, tiredness and body aches for a day now. No rash, no urinary symptoms, no cough, no neck stiffness.",
-          "objective": "BP 85/50 mmHg, PR 137 bpm, Temp 38.4°C, RR 40/min, SpO2 98% on room air, weight 9.1 kg. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination.",
+          "objective": "BP 85/50 mmHg, PR 137 bpm, Temp 38.4°C, RR 40/min, SpO2 98% on room air, weight 8.1 kg. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination.",
           "assessment": "Fever without source; malaria RDT negative and urinalysis normal, most consistent with a self-limiting viral illness. Impression: Acute undifferentiated febrile illness, mild.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Urinalysis (Dipstick), Blood Culture. 2. paracetamol 140 mg oral four times daily for 3 days. 3. Antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours. 4. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Urinalysis (Dipstick), Blood Culture. 2. paracetamol 120 mg oral four times daily for 3 days. 3. Antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours. 4. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
         }
       },
       "lab_results": [
@@ -147966,7 +147966,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 140.0,
+          "dosage": 120.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -147998,7 +147998,7 @@
         "Temp_celsius": 38.6,
         "RR": 43,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 9.1,
+        "weight_kg": 8.1,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 67.8
@@ -148012,9 +148012,9 @@
         },
         "note": {
           "subjective": "Chidubem was brought in by a parent, who describes a generalised shaking episode lasting under 5 minutes with fever and a runny nose, a few hours before arrival. Single seizure in 24 hours, no focal features, full recovery within an hour, no previous seizures.",
-          "objective": "BP 86/50 mmHg, PR 143 bpm, Temp 38.6°C, RR 43/min, SpO2 97% on room air, weight 9.1 kg. Febrile, alert and interactive now, no neck stiffness, fontanelle normal, no rash, ear shows red bulging drum.",
+          "objective": "BP 86/50 mmHg, PR 143 bpm, Temp 38.6°C, RR 43/min, SpO2 97% on room air, weight 8.1 kg. Febrile, alert and interactive now, no neck stiffness, fontanelle normal, no rash, ear shows red bulging drum.",
           "assessment": "Simple febrile seizure, moderate presentation. Simple febrile seizure with otitis media as the fever source in a child aged 6 months to 5 years; meningitis and malaria excluded clinically and by RDT.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Random Blood Glucose, Full Blood Count. 2. amoxicillin 230 mg oral twice daily for 5 days. 3. paracetamol 140 mg oral four times daily for 3 days. 4. Treat the fever source with amoxicillin, antipyretics for comfort (they do not prevent seizures), reassurance and first-aid teaching. 5. Place the child on the side and seek care immediately if a seizure lasts more than 5 minutes, repeats, or the child stays drowsy."
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Random Blood Glucose, Full Blood Count. 2. amoxicillin 200 mg oral twice daily for 5 days. 3. paracetamol 120 mg oral four times daily for 3 days. 4. Treat the fever source with amoxicillin, antipyretics for comfort (they do not prevent seizures), reassurance and first-aid teaching. 5. Place the child on the side and seek care immediately if a seizure lasts more than 5 minutes, repeats, or the child stays drowsy."
         }
       },
       "lab_results": [
@@ -148071,7 +148071,7 @@
       "medications": [
         {
           "drug_name": "amoxicillin",
-          "dosage": 230.0,
+          "dosage": 200.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "twice daily",
@@ -148080,7 +148080,7 @@
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 140.0,
+          "dosage": 120.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -148112,7 +148112,7 @@
         "Temp_celsius": 38.4,
         "RR": 40,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 9.1,
+        "weight_kg": 8.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 69.1
@@ -148126,9 +148126,9 @@
         },
         "note": {
           "subjective": "Chidubem was brought in by a parent, who recounts fever without a clear focus, tiredness and body aches for the past day. No neck stiffness, no rash, no urinary symptoms, no cough.",
-          "objective": "BP 85/50 mmHg, PR 137 bpm, Temp 38.4°C, RR 40/min, SpO2 98% on room air, weight 9.1 kg. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination.",
+          "objective": "BP 85/50 mmHg, PR 137 bpm, Temp 38.4°C, RR 40/min, SpO2 98% on room air, weight 8.3 kg. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination.",
           "assessment": "Fever without source; malaria RDT negative and urinalysis normal, most consistent with a self-limiting viral illness. Impression: Acute undifferentiated febrile illness, mild.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Urinalysis (Dipstick), Blood Culture. 2. paracetamol 140 mg oral four times daily for 3 days. 3. Antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours. 4. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Urinalysis (Dipstick), Blood Culture. 2. paracetamol 120 mg oral four times daily for 3 days. 3. Antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours. 4. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
         }
       },
       "lab_results": [
@@ -148209,7 +148209,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 140.0,
+          "dosage": 120.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -153209,7 +153209,7 @@
         "Temp_celsius": 38.4,
         "RR": 30,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 10.7,
+        "weight_kg": 9.2,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 73.8
@@ -153223,9 +153223,9 @@
         },
         "note": {
           "subjective": "Musa was brought in by a parent, who reports fever without a clear focus, tiredness and body aches over the last day. No rash, no urinary symptoms, no cough, no neck stiffness.",
-          "objective": "BP 93/56 mmHg, PR 119 bpm, Temp 38.4°C, RR 30/min, SpO2 98% on room air, weight 10.7 kg. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination.",
+          "objective": "BP 93/56 mmHg, PR 119 bpm, Temp 38.4°C, RR 30/min, SpO2 98% on room air, weight 9.2 kg. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination.",
           "assessment": "Fever without source; malaria RDT negative and urinalysis normal, most consistent with a self-limiting viral illness. Impression: Acute undifferentiated febrile illness, mild.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Urinalysis (Dipstick), Blood Culture. 2. paracetamol 160 mg oral four times daily for 3 days. 3. Antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours. 4. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Urinalysis (Dipstick), Blood Culture. 2. paracetamol 140 mg oral four times daily for 3 days. 3. Antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours. 4. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
         }
       },
       "lab_results": [
@@ -153306,7 +153306,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 160.0,
+          "dosage": 140.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -153338,7 +153338,7 @@
         "Temp_celsius": 37.0,
         "RR": 28,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 11.3,
+        "weight_kg": 9.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 76.0
@@ -153352,7 +153352,7 @@
         },
         "note": {
           "subjective": "Musa was brought in by a parent, who reports an itchy rash and nausea starting 1 day after beginning a newly prescribed medicine. No lip or tongue swelling, no breathing difficulty, no blistering or mouth sores, no fever.",
-          "objective": "BP 96/56 mmHg, PR 114 bpm, Temp 37.0°C, RR 28/min, SpO2 98% on room air, weight 11.3 kg. Scattered urticarial wheals on the trunk and arms, no mucosal involvement, no blistering, vital signs normal.",
+          "objective": "BP 96/56 mmHg, PR 114 bpm, Temp 37.0°C, RR 28/min, SpO2 98% on room air, weight 9.7 kg. Scattered urticarial wheals on the trunk and arms, no mucosal involvement, no blistering, vital signs normal.",
           "assessment": "Adverse drug reaction, moderate presentation. Mild cutaneous adverse drug reaction with temporal association to the new medicine; no features of anaphylaxis or Stevens-Johnson syndrome.",
           "plan": "1. cetirizine 2.5 mg oral once daily for 2 weeks. 2. Stop the suspected medicine and switch to an alternative, antihistamine, document the allergy in the record, pharmacovigilance report. 3. Seek emergency care with swelling of face or lips, breathing difficulty, blistering or mouth sores."
         }
@@ -153543,7 +153543,7 @@
         "Temp_celsius": 37.2,
         "RR": 21,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 12.8,
+        "weight_kg": 12.5,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 89.3
@@ -153560,7 +153560,7 @@
           "subjective": "Patient reports bloody diarrhea with mucus for 1 day, abdominal cramping. Denies other associated symptoms today. No right upper quadrant pain, no jaundice.",
           "objective": "Vitals: BP 83/68, PR 107/min, Temp 37.2 C, RR 21/min, SpO2 98%. Examination: mild diffuse abdominal tenderness; no signs of peritonism. Mild fever, tender right iliac fossa and caecal area, no hepatomegaly.",
           "assessment": "Clinical picture consistent with Amoebiasis, moderate presentation. Clinical picture and findings support this diagnosis over alternatives. Subacute bloody diarrhoea with trophozoites of Entamoeba histolytica containing ingested red cells on stool microscopy.",
-          "plan": "complete full course; hygiene and safe water counseling. Medications: Metronidazole 100 mg oral three times daily for 5-10 days."
+          "plan": "complete full course; hygiene and safe water counseling. Medications: Metronidazole 90 mg oral three times daily for 5-10 days."
         }
       },
       "lab_results": [
@@ -153581,7 +153581,7 @@
       "medications": [
         {
           "drug_name": "Metronidazole",
-          "dosage": 100.0,
+          "dosage": 90.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "three times daily",
@@ -154095,7 +154095,7 @@
         "Temp_celsius": 36.3,
         "RR": 22,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 16.7,
+        "weight_kg": 14.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 115.6
@@ -154152,7 +154152,7 @@
         "Temp_celsius": 39.0,
         "RR": 29,
         "oxygen_saturation_pct": 94,
-        "weight_kg": 20.9,
+        "weight_kg": 17.9,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 128.2
@@ -158434,7 +158434,7 @@
         "Temp_celsius": 38.6,
         "RR": 30,
         "oxygen_saturation_pct": 91,
-        "weight_kg": 17.9,
+        "weight_kg": 15.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 106.2
@@ -158505,7 +158505,7 @@
         "Temp_celsius": 37.9,
         "RR": 24,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 18.0,
+        "weight_kg": 16.4,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 110.4
@@ -158519,9 +158519,9 @@
         },
         "note": {
           "subjective": "Karabo was brought in by a parent, who describes ear pain, fever and disturbed sleep for 2 days now, following a cold. No swelling behind the ear, no ear discharge, no neck stiffness.",
-          "objective": "BP 101/62 mmHg, PR 106 bpm, Temp 37.9°C, RR 24/min, SpO2 98% on room air, weight 18.0 kg. Low-grade fever, red bulging tympanic membrane with loss of light reflex on the right, mastoid not tender.",
+          "objective": "BP 101/62 mmHg, PR 106 bpm, Temp 37.9°C, RR 24/min, SpO2 98% on room air, weight 16.4 kg. Low-grade fever, red bulging tympanic membrane with loss of light reflex on the right, mastoid not tender.",
           "assessment": "Acute onset with a bulging inflamed drum confirms acute otitis media; mastoiditis excluded. Impression: Acute otitis media, mild.",
-          "plan": "1. amoxicillin 450 mg oral three times daily for 5 days. 2. paracetamol 270 mg oral four times daily for 3 days. 3. paracetamol for pain, amoxicillin for 5 days (immediate in children under 2 or with bilateral disease or discharge), keep the ear dry, review in 3 days. 4. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
+          "plan": "1. amoxicillin 410 mg oral three times daily for 5 days. 2. paracetamol 250 mg oral four times daily for 3 days. 3. paracetamol for pain, amoxicillin for 5 days (immediate in children under 2 or with bilateral disease or discharge), keep the ear dry, review in 3 days. 4. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
         }
       },
       "lab_results": [],
@@ -158529,7 +158529,7 @@
       "medications": [
         {
           "drug_name": "amoxicillin",
-          "dosage": 450.0,
+          "dosage": 410.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "three times daily",
@@ -158538,7 +158538,7 @@
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 270.0,
+          "dosage": 250.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -158722,7 +158722,7 @@
         "Temp_celsius": 38.3,
         "RR": 20,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 26.0,
+        "weight_kg": 22.2,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 108.1
@@ -158739,7 +158739,7 @@
           "subjective": "Patient reports increased urinary frequency, burning on urination for 2 days. Rest of systems review unremarkable per patient report. No loin pain, no rigors, no urethral discharge.",
           "objective": "Vitals: BP 97/70, PR 134/min, Temp 38.3 C, RR 20/min, SpO2 96%. Examination: no fever; suprapubic tenderness. Afebrile, no renal angle tenderness.",
           "assessment": "Clinical picture consistent with Urinary Tract Infection, mild presentation. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection.",
-          "plan": "complete full antibiotic course; encourage increased fluid intake. Medications: Nitrofurantoin 40 mg oral twice daily for 5 days. Return with fever, loin pain, vomiting or blood in urine."
+          "plan": "complete full antibiotic course; encourage increased fluid intake. Medications: Nitrofurantoin 35 mg oral twice daily for 5 days. Return with fever, loin pain, vomiting or blood in urine."
         }
       },
       "lab_results": [
@@ -158766,7 +158766,7 @@
       "medications": [
         {
           "drug_name": "Nitrofurantoin",
-          "dosage": 40.0,
+          "dosage": 35.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "twice daily",
@@ -158798,7 +158798,7 @@
         "Temp_celsius": 36.8,
         "RR": 22,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 28.9,
+        "weight_kg": 24.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 113.7
@@ -158813,7 +158813,7 @@
         },
         "note": {
           "subjective": "Kwabena was brought in by a parent, who gives a history of severe pain in the back, chest wall and limbs for 2 days, similar to previous crises, after a cold rainy day. No breathlessness, no fever above 38, no priapism, no weakness or speech disturbance.5°C.",
-          "objective": "BP 117/72 mmHg, PR 99 bpm, Temp 36.8°C, RR 22/min, SpO2 98% on room air, weight 28.9 kg. Distressed with pain, mild jaundice, pallor, tender long bones without swelling, chest clear.",
+          "objective": "BP 117/72 mmHg, PR 99 bpm, Temp 36.8°C, RR 22/min, SpO2 98% on room air, weight 24.7 kg. Distressed with pain, mild jaundice, pallor, tender long bones without swelling, chest clear.",
           "assessment": "Typical vaso-occlusive crisis in HbSS; acute chest syndrome, infection, stroke and aplastic crisis excluded clinically and by bloods. Impression: Sickle cell disease (HbSS) with vaso-occlusive crisis, moderate.",
           "plan": "1. Investigations: Full Blood Count, Reticulocyte Count, Malaria Rapid Diagnostic Test, Renal Function Panel. 2. morphine 3 mg intravenous every 6 hours for 48 hours. 3. sodium chloride 0.9% 580 mL intravenous every 24 hours, bolus then reassess. 4. folic acid 2.5 mg oral once daily, indefinite. 5. hydroxyurea 600 mg oral once daily, long-term. 6. Rapid analgesia within 30 minutes (IV morphine then oral), IV fluids, incentive spirometry, folic acid, malaria test, continue hydroxyurea. 7. Return urgently with chest pain, breathing difficulty, fever, weakness, priapism or sudden pallor."
         }
@@ -158961,7 +158961,7 @@
         "Temp_celsius": 36.9,
         "RR": 22,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 28.9,
+        "weight_kg": 24.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 113.7
@@ -158975,7 +158975,7 @@
         },
         "note": {
           "subjective": "Kwabena was brought in by a parent, who reports severe pain in the back, chest wall and limbs over the last 2 days, similar to previous crises, after a cold rainy day. No priapism, no weakness or speech disturbance, no breathlessness, no fever above 38.5°C.",
-          "objective": "BP 118/72 mmHg, PR 99 bpm, Temp 36.9°C, RR 22/min, SpO2 98% on room air, weight 28.9 kg. Distressed with pain, mild jaundice, pallor, tender long bones without swelling, chest clear.",
+          "objective": "BP 118/72 mmHg, PR 99 bpm, Temp 36.9°C, RR 22/min, SpO2 98% on room air, weight 24.7 kg. Distressed with pain, mild jaundice, pallor, tender long bones without swelling, chest clear.",
           "assessment": "Typical vaso-occlusive crisis in HbSS; acute chest syndrome, infection, stroke and aplastic crisis excluded clinically and by bloods. Impression: Sickle cell disease (HbSS) with vaso-occlusive crisis, moderate.",
           "plan": "1. Investigations: Full Blood Count, Reticulocyte Count, Malaria Rapid Diagnostic Test, Renal Function Panel. 2. morphine 3 mg intravenous every 6 hours for 48 hours. 3. sodium chloride 0.9% 580 mL intravenous every 24 hours, bolus then reassess. 4. folic acid 2.5 mg oral once daily, indefinite. 5. hydroxyurea 600 mg oral once daily, long-term. 6. Rapid analgesia within 30 minutes (IV morphine then oral), IV fluids, incentive spirometry, folic acid, malaria test, continue hydroxyurea. 7. Return urgently with chest pain, breathing difficulty, fever, weakness, priapism or sudden pallor."
         }
@@ -159123,7 +159123,7 @@
         "Temp_celsius": 36.7,
         "RR": 20,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 28.9,
+        "weight_kg": 24.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 113.7
@@ -159138,9 +159138,9 @@
         },
         "note": {
           "subjective": "Kwabena was brought in by a parent, who gives a history of a band-like pressing headache on both sides of the head, worse with stress and long screen use, for 2 weeks now. No fever or neck stiffness, no light sensitivity, no nausea or vomiting, no visual change.",
-          "objective": "BP 107/68 mmHg, PR 87 bpm, Temp 36.7°C, RR 20/min, SpO2 98% on room air, weight 28.9 kg. Pericranial and neck muscle tenderness, normal neurological examination and fundi, BP normal.",
+          "objective": "BP 107/68 mmHg, PR 87 bpm, Temp 36.7°C, RR 20/min, SpO2 98% on room air, weight 24.7 kg. Pericranial and neck muscle tenderness, normal neurological examination and fundi, BP normal.",
           "assessment": "Tension-type headache, mild presentation on a background of Sickle Cell Disease, vaso-occlusive crisis. Bilateral pressing non-pulsatile headache without migrainous features or red flags.",
-          "plan": "1. paracetamol 430 mg oral as needed for 2 weeks. 2. paracetamol or ibuprofen as needed (under 10 days a month), stress management, posture and screen breaks, regular sleep and hydration, eye test. 3. Return with a sudden severe headache, fever, vomiting, weakness, visual loss or headaches waking from sleep."
+          "plan": "1. paracetamol 370 mg oral as needed for 2 weeks. 2. paracetamol or ibuprofen as needed (under 10 days a month), stress management, posture and screen breaks, regular sleep and hydration, eye test. 3. Return with a sudden severe headache, fever, vomiting, weakness, visual loss or headaches waking from sleep."
         }
       },
       "lab_results": [],
@@ -159148,7 +159148,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 430.0,
+          "dosage": 370.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "as needed",
@@ -159180,7 +159180,7 @@
         "Temp_celsius": 37.9,
         "RR": 21,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 29.2,
+        "weight_kg": 25.1,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 114.2
@@ -159194,9 +159194,9 @@
         },
         "note": {
           "subjective": "Kwabena was brought in by a parent, who recounts runny nose, sore throat, sneezing, mild cough and low-grade fever for 3 days now. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
-          "objective": "BP 108/68 mmHg, PR 94 bpm, Temp 37.9°C, RR 21/min, SpO2 98% on room air, weight 29.2 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
+          "objective": "BP 108/68 mmHg, PR 94 bpm, Temp 37.9°C, RR 21/min, SpO2 98% on room air, weight 25.1 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
           "assessment": "Acute viral upper respiratory tract infection, mild presentation on a background of Sickle Cell Disease, vaso-occlusive crisis. Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated.",
-          "plan": "1. paracetamol 440 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
+          "plan": "1. paracetamol 380 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
         }
       },
       "lab_results": [],
@@ -159204,7 +159204,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 440.0,
+          "dosage": 380.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -159236,7 +159236,7 @@
         "Temp_celsius": 36.6,
         "RR": 22,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 29.2,
+        "weight_kg": 25.6,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 115.0
@@ -159250,7 +159250,7 @@
         },
         "note": {
           "subjective": "Kwabena was brought in by a parent, who describes severe pain in the back, chest wall and limbs over the last 2 days, similar to previous crises, after a cold rainy day. No priapism, no weakness or speech disturbance, no breathlessness, no fever above 38.5°C.",
-          "objective": "BP 115/72 mmHg, PR 98 bpm, Temp 36.6°C, RR 22/min, SpO2 98% on room air, weight 29.2 kg. Distressed with pain, mild jaundice, pallor, tender long bones without swelling, chest clear.",
+          "objective": "BP 115/72 mmHg, PR 98 bpm, Temp 36.6°C, RR 22/min, SpO2 98% on room air, weight 25.6 kg. Distressed with pain, mild jaundice, pallor, tender long bones without swelling, chest clear.",
           "assessment": "Typical vaso-occlusive crisis in HbSS; acute chest syndrome, infection, stroke and aplastic crisis excluded clinically and by bloods. Impression: Sickle cell disease (HbSS) with vaso-occlusive crisis, moderate.",
           "plan": "1. Investigations: Full Blood Count, Reticulocyte Count, Malaria Rapid Diagnostic Test, Renal Function Panel. 2. morphine 3 mg intravenous every 6 hours for 48 hours. 3. sodium chloride 0.9% 580 mL intravenous every 24 hours, bolus then reassess. 4. folic acid 2.5 mg oral once daily, indefinite. 5. hydroxyurea 600 mg oral once daily, long-term. 6. Rapid analgesia within 30 minutes (IV morphine then oral), IV fluids, incentive spirometry, folic acid, malaria test, continue hydroxyurea. 7. Return urgently with chest pain, breathing difficulty, fever, weakness, priapism or sudden pallor."
         }
@@ -159398,7 +159398,7 @@
         "Temp_celsius": 37.9,
         "RR": 22,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 29.2,
+        "weight_kg": 26.1,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 115.8
@@ -159413,9 +159413,9 @@
         },
         "note": {
           "subjective": "Kwabena was brought in by a parent, who reports runny nose, sore throat, sneezing, mild cough and low-grade fever for 2 days. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
-          "objective": "BP 109/68 mmHg, PR 99 bpm, Temp 37.9°C, RR 22/min, SpO2 97% on room air, weight 29.2 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
+          "objective": "BP 109/68 mmHg, PR 99 bpm, Temp 37.9°C, RR 22/min, SpO2 97% on room air, weight 26.1 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
           "assessment": "Acute viral upper respiratory tract infection, moderate presentation on a background of Sickle Cell Disease. Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated.",
-          "plan": "1. paracetamol 440 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
+          "plan": "1. paracetamol 390 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
         }
       },
       "lab_results": [],
@@ -159423,7 +159423,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 440.0,
+          "dosage": 390.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -159455,7 +159455,7 @@
         "Temp_celsius": 36.3,
         "RR": 18,
         "oxygen_saturation_pct": 99,
-        "weight_kg": 29.2,
+        "weight_kg": 29.1,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 120.3
@@ -159511,7 +159511,7 @@
         "Temp_celsius": 37.9,
         "RR": 22,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 29.2,
+        "weight_kg": 29.1,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 120.3
@@ -159526,7 +159526,7 @@
         },
         "note": {
           "subjective": "Kwabena was brought in by a parent, who reports runny nose, sore throat, sneezing, mild cough and low-grade fever for 1 day. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
-          "objective": "BP 109/68 mmHg, PR 99 bpm, Temp 37.9°C, RR 22/min, SpO2 97% on room air, weight 29.2 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
+          "objective": "BP 109/68 mmHg, PR 99 bpm, Temp 37.9°C, RR 22/min, SpO2 97% on room air, weight 29.1 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
           "assessment": "Acute viral upper respiratory tract infection, moderate presentation on a background of Sickle Cell Disease. Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated.",
           "plan": "1. paracetamol 440 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
         }
@@ -160063,7 +160063,7 @@
         "Temp_celsius": 36.4,
         "RR": 17,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 37.1,
+        "weight_kg": 32.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 139.5
@@ -160120,7 +160120,7 @@
         "Temp_celsius": 36.6,
         "RR": 22,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 37.1,
+        "weight_kg": 32.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 139.5
@@ -160134,9 +160134,9 @@
         },
         "note": {
           "subjective": "Wanjiru reports a severe headache for about 6 hours. No head injury, not pregnant.",
-          "objective": "BP 115/72 mmHg, PR 98 bpm, Temp 36.6°C, RR 22/min, SpO2 98% on room air, weight 37.1 kg. Afebrile, no neck stiffness, normal neurological examination and fundi.",
+          "objective": "BP 115/72 mmHg, PR 98 bpm, Temp 36.6°C, RR 22/min, SpO2 98% on room air, weight 32.7 kg. Afebrile, no neck stiffness, normal neurological examination and fundi.",
           "assessment": "Headache screened for red flags (thunderclap onset, fever with meningism, focal deficit, papilloedema, pregnancy, immunosuppression); absent red flags support a primary headache. Impression: Acute severe headache under evaluation, moderate.",
-          "plan": "1. Investigations: Head CT. 2. paracetamol 560 mg oral four times daily for 3 days. 3. metoclopramide 5 mg oral as needed, for nausea. 4. Analgesia and antiemetic, observation until pain improves, headache diary and outpatient review. 5. Return immediately with a sudden worst-ever headache, fever, neck stiffness, confusion, weakness or seizure."
+          "plan": "1. Investigations: Head CT. 2. paracetamol 490 mg oral four times daily for 3 days. 3. metoclopramide 5 mg oral as needed, for nausea. 4. Analgesia and antiemetic, observation until pain improves, headache diary and outpatient review. 5. Return immediately with a sudden worst-ever headache, fever, neck stiffness, confusion, weakness or seizure."
         }
       },
       "lab_results": [],
@@ -160144,7 +160144,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 560.0,
+          "dosage": 490.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -160185,7 +160185,7 @@
         "Temp_celsius": 37.1,
         "RR": 16,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 37.1,
+        "weight_kg": 34.2,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 141.8
@@ -160242,7 +160242,7 @@
         "Temp_celsius": 36.5,
         "RR": 18,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 37.1,
+        "weight_kg": 35.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 144.2
@@ -160289,7 +160289,7 @@
         "Temp_celsius": 36.8,
         "RR": 17,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 37.1,
+        "weight_kg": 36.1,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 144.7
@@ -160304,9 +160304,9 @@
         },
         "note": {
           "subjective": "Wanjiru describes a band-like pressing headache on both sides of the head, worse with stress and long screen use, for 4 weeks now. No fever or neck stiffness, no light sensitivity, no nausea or vomiting, no visual change.",
-          "objective": "BP 114/72 mmHg, PR 80 bpm, Temp 36.8°C, RR 17/min, SpO2 98% on room air, weight 37.1 kg. Pericranial and neck muscle tenderness, normal neurological examination and fundi, BP normal.",
+          "objective": "BP 114/72 mmHg, PR 80 bpm, Temp 36.8°C, RR 17/min, SpO2 98% on room air, weight 36.1 kg. Pericranial and neck muscle tenderness, normal neurological examination and fundi, BP normal.",
           "assessment": "Bilateral pressing non-pulsatile headache without migrainous features or red flags. Impression: Tension-type headache, mild.",
-          "plan": "1. paracetamol 560 mg oral as needed for 2 weeks. 2. paracetamol or ibuprofen as needed (under 10 days a month), stress management, posture and screen breaks, regular sleep and hydration, eye test. 3. Return with a sudden severe headache, fever, vomiting, weakness, visual loss or headaches waking from sleep."
+          "plan": "1. paracetamol 540 mg oral as needed for 2 weeks. 2. paracetamol or ibuprofen as needed (under 10 days a month), stress management, posture and screen breaks, regular sleep and hydration, eye test. 3. Return with a sudden severe headache, fever, vomiting, weakness, visual loss or headaches waking from sleep."
         }
       },
       "lab_results": [],
@@ -160314,7 +160314,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 560.0,
+          "dosage": 540.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "as needed",
@@ -160346,7 +160346,7 @@
         "Temp_celsius": 36.6,
         "RR": 19,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 37.1,
+        "weight_kg": 36.4,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 145.2
@@ -160361,9 +160361,9 @@
         },
         "note": {
           "subjective": "Wanjiru gives a history of a severe headache for a few hours. No head injury, not pregnant.",
-          "objective": "BP 121/76 mmHg, PR 89 bpm, Temp 36.6°C, RR 19/min, SpO2 98% on room air, weight 37.1 kg. Afebrile, no neck stiffness, normal neurological examination and fundi.",
+          "objective": "BP 121/76 mmHg, PR 89 bpm, Temp 36.6°C, RR 19/min, SpO2 98% on room air, weight 36.4 kg. Afebrile, no neck stiffness, normal neurological examination and fundi.",
           "assessment": "Headache screened for red flags (thunderclap onset, fever with meningism, focal deficit, papilloedema, pregnancy, immunosuppression); absent red flags support a primary headache. Impression: Acute severe headache under evaluation, moderate.",
-          "plan": "1. Investigations: Head CT. 2. paracetamol 560 mg oral four times daily for 3 days. 3. metoclopramide 5 mg oral as needed, for nausea. 4. Analgesia and antiemetic, observation until pain improves, headache diary and outpatient review. 5. Return immediately with a sudden worst-ever headache, fever, neck stiffness, confusion, weakness or seizure."
+          "plan": "1. Investigations: Head CT. 2. paracetamol 550 mg oral four times daily for 3 days. 3. metoclopramide 5 mg oral as needed, for nausea. 4. Analgesia and antiemetic, observation until pain improves, headache diary and outpatient review. 5. Return immediately with a sudden worst-ever headache, fever, neck stiffness, confusion, weakness or seizure."
         }
       },
       "lab_results": [],
@@ -160371,7 +160371,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 560.0,
+          "dosage": 550.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -160412,7 +160412,7 @@
         "Temp_celsius": 36.6,
         "RR": 17,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 37.1,
+        "weight_kg": 36.8,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 145.6
@@ -160654,7 +160654,7 @@
         "Temp_celsius": 38.6,
         "RR": 30,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 20.7,
+        "weight_kg": 17.7,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 120.9
@@ -160668,9 +160668,9 @@
         },
         "note": {
           "subjective": "Awino was brought in by a parent, who reports cough, fever and fast breathing for 2 days. Able to drink, no convulsions, not lethargic, no stridor.",
-          "objective": "BP 110/68 mmHg, PR 99 bpm, Temp 38.6°C, RR 30/min, SpO2 96% on room air, weight 20.7 kg. Febrile, fast breathing above the IMCI age cut-off, no lower chest indrawing, crackles over the left base.",
+          "objective": "BP 110/68 mmHg, PR 99 bpm, Temp 38.6°C, RR 30/min, SpO2 96% on room air, weight 17.7 kg. Febrile, fast breathing above the IMCI age cut-off, no lower chest indrawing, crackles over the left base.",
           "assessment": "Pneumonia in a child, moderate presentation on a background of Vitiligo. Cough with fast breathing meets the IMCI definition of pneumonia; chest indrawing with hypoxaemia makes it severe.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test. 2. amoxicillin 520 mg oral twice daily for 5 days. 3. paracetamol 310 mg oral four times daily for 3 days. 4. Oral amoxicillin dispersible tablets twice daily for 5 days, continue feeding, soothe cough with warm fluids. 5. Bring back at once if breathing becomes difficult, the child cannot drink, or becomes sleepy; routine review in 3 days."
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test. 2. amoxicillin 440 mg oral twice daily for 5 days. 3. paracetamol 270 mg oral four times daily for 3 days. 4. Oral amoxicillin dispersible tablets twice daily for 5 days, continue feeding, soothe cough with warm fluids. 5. Bring back at once if breathing becomes difficult, the child cannot drink, or becomes sleepy; routine review in 3 days."
         }
       },
       "lab_results": [
@@ -160691,7 +160691,7 @@
       "medications": [
         {
           "drug_name": "amoxicillin",
-          "dosage": 520.0,
+          "dosage": 440.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "twice daily",
@@ -160700,7 +160700,7 @@
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 310.0,
+          "dosage": 270.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -160732,7 +160732,7 @@
         "Temp_celsius": 37.1,
         "RR": 24,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 20.9,
+        "weight_kg": 17.9,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 121.5
@@ -160749,7 +160749,7 @@
           "subjective": "Patient reports no nausea or visual symptoms, band-like headache for over a week. No other acute complaints volunteered on direct questioning. No nausea or vomiting, no light sensitivity, no visual change, no fever or neck stiffness.",
           "objective": "Vitals: BP 95/58, PR 119/min, Temp 37.1 C, RR 24/min, SpO2 98%. Examination: mild pericranial muscle tenderness; no focal neurological deficit.",
           "assessment": "Clinical picture consistent with Tension-Type Headache, mild presentation. Clinical picture and findings support this diagnosis over alternatives. Bilateral pressing non-pulsatile headache without migrainous features or red flags.",
-          "plan": "stress management counseling; return if headache character changes. Medications: Paracetamol 310 mg oral as needed for as needed. Return with a sudden severe headache, fever, vomiting, weakness, visual loss or headaches waking from sleep."
+          "plan": "stress management counseling; return if headache character changes. Medications: Paracetamol 270 mg oral as needed for as needed. Return with a sudden severe headache, fever, vomiting, weakness, visual loss or headaches waking from sleep."
         }
       },
       "lab_results": [],
@@ -160757,7 +160757,7 @@
       "medications": [
         {
           "drug_name": "Paracetamol",
-          "dosage": 310.0,
+          "dosage": 270.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "as needed",
@@ -160789,7 +160789,7 @@
         "Temp_celsius": 38.6,
         "RR": 30,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 20.9,
+        "weight_kg": 17.9,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 121.5
@@ -160804,9 +160804,9 @@
         },
         "note": {
           "subjective": "Awino was brought in by a parent, who reports cough, fever and fast breathing for 2 days. Able to drink, no convulsions, not lethargic, no stridor.",
-          "objective": "BP 108/68 mmHg, PR 99 bpm, Temp 38.6°C, RR 30/min, SpO2 96% on room air, weight 20.9 kg. Febrile, fast breathing above the IMCI age cut-off, no lower chest indrawing, crackles over the left base.",
+          "objective": "BP 108/68 mmHg, PR 99 bpm, Temp 38.6°C, RR 30/min, SpO2 96% on room air, weight 17.9 kg. Febrile, fast breathing above the IMCI age cut-off, no lower chest indrawing, crackles over the left base.",
           "assessment": "Pneumonia in a child, moderate presentation on a background of Vitiligo. Cough with fast breathing meets the IMCI definition of pneumonia; chest indrawing with hypoxaemia makes it severe.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test. 2. amoxicillin 520 mg oral twice daily for 5 days. 3. paracetamol 310 mg oral four times daily for 3 days. 4. Oral amoxicillin dispersible tablets twice daily for 5 days, continue feeding, soothe cough with warm fluids. 5. Bring back at once if breathing becomes difficult, the child cannot drink, or becomes sleepy; routine review in 3 days."
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test. 2. amoxicillin 450 mg oral twice daily for 5 days. 3. paracetamol 270 mg oral four times daily for 3 days. 4. Oral amoxicillin dispersible tablets twice daily for 5 days, continue feeding, soothe cough with warm fluids. 5. Bring back at once if breathing becomes difficult, the child cannot drink, or becomes sleepy; routine review in 3 days."
         }
       },
       "lab_results": [
@@ -160827,7 +160827,7 @@
       "medications": [
         {
           "drug_name": "amoxicillin",
-          "dosage": 520.0,
+          "dosage": 450.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "twice daily",
@@ -160836,7 +160836,7 @@
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 310.0,
+          "dosage": 270.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -160868,7 +160868,7 @@
         "Temp_celsius": 37.1,
         "RR": 23,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 20.9,
+        "weight_kg": 18.1,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 121.9
@@ -160944,7 +160944,7 @@
         "Temp_celsius": 36.9,
         "RR": 19,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 20.9,
+        "weight_kg": 18.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 122.4
@@ -161020,7 +161020,7 @@
         "Temp_celsius": 36.9,
         "RR": 23,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 20.9,
+        "weight_kg": 19.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 124.6
@@ -161162,7 +161162,7 @@
         "Temp_celsius": 36.7,
         "RR": 28,
         "oxygen_saturation_pct": 99,
-        "weight_kg": 20.9,
+        "weight_kg": 19.5,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 125.0
@@ -161238,7 +161238,7 @@
         "Temp_celsius": 35.3,
         "RR": 23,
         "oxygen_saturation_pct": 88,
-        "weight_kg": 20.9,
+        "weight_kg": 19.5,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 125.0
@@ -161253,7 +161253,7 @@
         },
         "note": {
           "subjective": "Awino was brought in by a parent, who reports submersion in a river pulled out by bystanders 2 hours before arrival, coughing and vomiting water. No diving injury.",
-          "objective": "BP 108/68 mmHg, PR 99 bpm, Temp 35.3°C, RR 23/min, SpO2 88% on room air, weight 20.9 kg. GCS 8, frothy sputum, hypoxic on air, hypothermic.",
+          "objective": "BP 108/68 mmHg, PR 99 bpm, Temp 35.3°C, RR 23/min, SpO2 88% on room air, weight 19.5 kg. GCS 8, frothy sputum, hypoxic on air, hypothermic.",
           "assessment": "Non-fatal drowning with hypoxaemia, severe presentation on a background of Vitiligo. Aspiration of water causing hypoxaemic lung injury; risk of delayed pulmonary oedema requires observation even if initially improving.",
           "plan": "1. Investigations: Arterial Blood Gas, Serum Electrolytes, Random Blood Glucose, Chest XRAY. 2. Intubation and lung-protective ventilation, active rewarming, avoid prophylactic antibiotics unless contaminated water, neurological monitoring. 3. Return with breathlessness, fever or confusion within 24-72 hours; water safety and swimming supervision advice."
         }
@@ -161348,7 +161348,7 @@
         "Temp_celsius": 37.0,
         "RR": 20,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 20.9,
+        "weight_kg": 19.9,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 125.9
@@ -161363,7 +161363,7 @@
         },
         "note": {
           "subjective": "Awino was brought in by a parent, who reports slowly enlarging milk-white patches on the hands and around the mouth for 3 years. No numbness in the patches, no scaling, no thyroid symptoms.",
-          "objective": "BP 110/68 mmHg, PR 90 bpm, Temp 37.0°C, RR 20/min, SpO2 98% on room air, weight 20.9 kg. Symmetrical depigmented macules with sharp borders on the dorsal hands and perioral skin, sensation intact, accentuated under Wood's lamp.",
+          "objective": "BP 110/68 mmHg, PR 90 bpm, Temp 37.0°C, RR 20/min, SpO2 98% on room air, weight 19.9 kg. Symmetrical depigmented macules with sharp borders on the dorsal hands and perioral skin, sensation intact, accentuated under Wood's lamp.",
           "assessment": "Depigmented macules with preserved sensation distinguish vitiligo from leprosy; thyroid autoimmunity screened. Impression: Non-segmental vitiligo, moderate.",
           "plan": "1. Investigations: Thyroid Function Tests. 2. mometasone furoate cream 0.1 % topical once daily for 3 months with breaks. 3. tacrolimus ointment 0.1 % topical twice daily for 3 months. 4. Topical mometasone to body patches and tacrolimus to face, sunscreen, camouflage cosmetics and psychosocial support against stigma. 5. Return if patches spread rapidly or for phototherapy discussion if no response in 3 months."
         }
@@ -161433,7 +161433,7 @@
         "Temp_celsius": 37.0,
         "RR": 23,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 20.9,
+        "weight_kg": 20.1,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 126.3
@@ -161618,7 +161618,7 @@
         "Temp_celsius": 36.7,
         "RR": 20,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 20.9,
+        "weight_kg": 20.2,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 126.7
@@ -161633,7 +161633,7 @@
         },
         "note": {
           "subjective": "Awino was brought in by a parent, who reports slowly enlarging milk-white patches on the hands and around the mouth for about 2 years. No numbness in the patches, no scaling, no thyroid symptoms.",
-          "objective": "BP 107/68 mmHg, PR 87 bpm, Temp 36.7°C, RR 20/min, SpO2 98% on room air, weight 20.9 kg. Symmetrical depigmented macules with sharp borders on the dorsal hands and perioral skin, sensation intact, accentuated under Wood's lamp.",
+          "objective": "BP 107/68 mmHg, PR 87 bpm, Temp 36.7°C, RR 20/min, SpO2 98% on room air, weight 20.2 kg. Symmetrical depigmented macules with sharp borders on the dorsal hands and perioral skin, sensation intact, accentuated under Wood's lamp.",
           "assessment": "Depigmented macules with preserved sensation distinguish vitiligo from leprosy; thyroid autoimmunity screened. Impression: Non-segmental vitiligo, moderate.",
           "plan": "1. Investigations: Thyroid Function Tests. 2. mometasone furoate cream 0.1 % topical once daily for 3 months with breaks. 3. tacrolimus ointment 0.1 % topical twice daily for 3 months. 4. Topical mometasone to body patches and tacrolimus to face, sunscreen, camouflage cosmetics and psychosocial support against stigma. 5. Return if patches spread rapidly or for phototherapy discussion if no response in 3 months."
         }
@@ -161703,7 +161703,7 @@
         "Temp_celsius": 36.9,
         "RR": 20,
         "oxygen_saturation_pct": 97,
-        "weight_kg": 20.9,
+        "weight_kg": 20.6,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 127.6
@@ -162200,7 +162200,7 @@
         "Temp_celsius": 36.8,
         "RR": 21,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 43.0,
+        "weight_kg": 40.3,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 136.5
@@ -162215,7 +162215,7 @@
         },
         "note": {
           "subjective": "Ama was brought in by a parent, who reports recurrent one-sided throbbing headaches with nausea and sensitivity to light and noise, each lasting several hours, for 3 months. No thunderclap onset, no fever, no neck stiffness, no focal weakness, pattern unchanged.",
-          "objective": "BP 112/70 mmHg, PR 94 bpm, Temp 36.8°C, RR 21/min, SpO2 98% on room air, weight 43.0 kg. Normal neurological examination and fundi, BP normal.",
+          "objective": "BP 112/70 mmHg, PR 94 bpm, Temp 36.8°C, RR 21/min, SpO2 98% on room air, weight 40.3 kg. Normal neurological examination and fundi, BP normal.",
           "assessment": "Migraine without aura, mild presentation. Recurrent stereotyped headaches meeting migraine criteria with no red flags; medication overuse screened.",
           "plan": "1. ibuprofen 400 mg oral three times daily for 5 days. 2. metoclopramide 7.5 mg oral as needed, at migraine onset. 3. Ibuprofen with metoclopramide at onset, headache diary, regular sleep and meals, limit analgesics to under 10 days a month, propranolol prophylaxis if frequent. 4. Return urgently with a sudden worst-ever headache, fever with stiff neck, weakness, confusion or a changed pattern."
         }
@@ -164034,7 +164034,7 @@
         "Temp_celsius": 38.2,
         "RR": 24,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 20.7,
+        "weight_kg": 20.5,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 118.7
@@ -164051,7 +164051,7 @@
           "subjective": "Patient reports irritability, fever. Rest of systems review unremarkable per patient report. No ear discharge, no swelling behind the ear, no neck stiffness.",
           "objective": "Vitals: BP 92/60, PR 133/min, Temp 38.2 C, RR 24/min, SpO2 98%. Examination: bulging, erythematous tympanic membrane; no perforation or discharge. Low-grade fever, red bulging tympanic membrane with loss of light reflex on the right, mastoid not tender.",
           "assessment": "Clinical picture consistent with Acute Otitis Media, mild presentation. Differential considered and felt less likely given the above findings. Acute onset with a bulging inflamed drum confirms acute otitis media; mastoiditis excluded.",
-          "plan": "pain control with paracetamol; review if not improving in 48-72 hours. Medications: Amoxicillin 520 mg oral twice daily for 5 days. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
+          "plan": "pain control with paracetamol; review if not improving in 48-72 hours. Medications: Amoxicillin 510 mg oral twice daily for 5 days. Return with swelling or redness behind the ear, severe headache, stiff neck or drowsiness."
         }
       },
       "lab_results": [],
@@ -164059,7 +164059,7 @@
       "medications": [
         {
           "drug_name": "Amoxicillin",
-          "dosage": 520.0,
+          "dosage": 510.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "twice daily",
@@ -164385,7 +164385,7 @@
         "Temp_celsius": 38.4,
         "RR": 40,
         "oxygen_saturation_pct": 98,
-        "weight_kg": 7.9,
+        "weight_kg": 7.4,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 75.6
@@ -164400,9 +164400,9 @@
         },
         "note": {
           "subjective": "Nakato was brought in by a parent, who reports intermittent fever with chills, headache, body aches and poor appetite for 2 days now. No convulsions, confusion, dark urine, breathing difficulty or inability to drink.",
-          "objective": "BP 84/50 mmHg, PR 136 bpm, Temp 38.4°C, RR 40/min, SpO2 98% on room air, weight 7.9 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable.",
+          "objective": "BP 84/50 mmHg, PR 136 bpm, Temp 38.4°C, RR 40/min, SpO2 98% on room air, weight 7.4 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable.",
           "assessment": "Positive malaria RDT with fever in an endemic setting and no danger signs meets criteria for uncomplicated malaria. Impression: Uncomplicated falciparum malaria, mild.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count. 2. artemether/lumefantrine 20 mg oral twice daily for 3 days. 3. paracetamol 120 mg oral four times daily for 3 days. 4. Take artemether/lumefantrine with fatty food and complete all 6 doses; oral fluids and antipyretics; sleep under an insecticide-treated net. 5. Return immediately with convulsions, drowsiness, persistent vomiting, dark urine or fever beyond 3 days of treatment."
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count. 2. artemether/lumefantrine 20 mg oral twice daily for 3 days. 3. paracetamol 110 mg oral four times daily for 3 days. 4. Take artemether/lumefantrine with fatty food and complete all 6 doses; oral fluids and antipyretics; sleep under an insecticide-treated net. 5. Return immediately with convulsions, drowsiness, persistent vomiting, dark urine or fever beyond 3 days of treatment."
         }
       },
       "lab_results": [
@@ -164456,7 +164456,7 @@
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 120.0,
+          "dosage": 110.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",

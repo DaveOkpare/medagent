@@ -51,7 +51,12 @@ DAYS_PER_YEAR = 365.25
 # patient: it comes from a second generation run writing its own constant into the same chart.
 OUTLIER_KG = 20.0
 # How far a child may sit off their own growth centile before the reading is the thing at fault.
-CHILD_TOLERANCE = 0.25
+# Kept tight, because the bound that matters is between consecutive weighings: at a quarter either
+# way, one visit could sit at -25% and the next at +25%, and the child would appear to have gained
+# half their body weight between two clinic appointments while each reading looked defensible.
+# Seven per cent either way keeps consecutive weighings inside the fifteen per cent a real child
+# can move between two visits four months apart.
+CHILD_TOLERANCE = 0.07
 # The most weight a body gains or loses between two visits this close together.
 JUMP_WINDOW_DAYS = 91.0
 MAX_JUMP_KG = 9.0

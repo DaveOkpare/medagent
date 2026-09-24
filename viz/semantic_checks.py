@@ -231,7 +231,10 @@ def _encounter(mrn: str, age: float, position: int, raw: dict) -> Encounter:
     note = raw.get("note") or {}
     author = note.get("author_role") or {}
     body = note.get("note") or {}
-    note_text = " ".join(str(body.get(part) or "") for part in ("subjective", "objective", "assessment", "plan"))
+    # Every written part of the note, whatever shape it takes. Reading only the SOAP fields left
+    # intensive-care notes and discharge summaries almost invisible to the checks: a discharge
+    # summary keeps its story in a hospital course narrative and has no subjective at all.
+    note_text = " ".join(str(value) for value in body.values() if isinstance(value, str))
     return Encounter(
         node=f"{mrn}:X{index}", index=index, days=days, age=age + days / rules.DAYS_PER_YEAR,
         setting=str(meta.get("setting") or ""), acuity=str(meta.get("acuity") or ""),
