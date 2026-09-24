@@ -377,7 +377,9 @@ register({
         safety_net="Return immediately with a sudden worst-ever headache, fever, neck stiffness, confusion, weakness or seizure",
         severe_negatives="No head injury",
         severe_exam="Sudden thunderclap onset reaching maximum within a minute, vomiting, neck stiffness, GCS 14",
-        severe_plan="Urgent non-contrast CT head, lumbar puncture if CT negative, neurosurgical referral and nimodipine if subarachnoid haemorrhage confirmed",
+        # Naming the drug in the plan read as an order for it, on every red-flag headache, before
+        # any scan. The plan says what happens; the drug follows a confirmed diagnosis.
+        severe_plan="Urgent non-contrast CT head, lumbar puncture if CT negative, neurosurgical referral, and vasospasm prophylaxis started only once a subarachnoid haemorrhage is confirmed",
         vitals=VitalsPattern.PAIN,
         durations=HOURS,
         imaging=(ImagingStudy("ct", "Head", "Axial non-contrast", "No haemorrhage or mass", "Normal CT head",

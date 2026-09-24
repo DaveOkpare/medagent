@@ -2973,8 +2973,8 @@
         "mrn_no": "EV000005",
         "event_index": 9,
         "date_offset": "-5 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Status Epilepticus",
@@ -2986,10 +2986,10 @@
         ]
       },
       "vitals": {
-        "BP": "136/86",
-        "PR": 83,
-        "Temp_celsius": 37.0,
-        "RR": 18,
+        "BP": "136/85",
+        "PR": 84,
+        "Temp_celsius": 37.2,
+        "RR": 17,
         "oxygen_saturation_pct": 88,
         "weight_kg": 52.0,
         "muac_cm": null,
@@ -2997,19 +2997,18 @@
         "height_cm": 155.3
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Alphonsine Niyonzima",
-          "sex": "F",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "District/General Hospital"
+          "name": "Dr. Vedaste Tuyishime",
+          "sex": "M",
+          "specialty": "Neurology",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "reason": "Convulsive status epilepticus, life-threatening: Airway and oxygen, IV diazepam repeated once, phenytoin loading, then intubation for refractory status; CT head, lumbar puncture if febrile, and treat the cause",
-          "daily_notes": "Day 1: Mukamana presents with continuous generalised convulsions without regaining consciousness, starting about 20 minutes before arrival. No known head trauma; relatives unsure of medication adherence. Ongoing generalised tonic-clonic seizure, GCS 3 during convulsion, hypoxic on air, glucose 5.1 mmol/L. Started diazepam 10 mg intravenous as needed; phenytoin 1200 mg intravenous every 24 hours. Day 2-3: seizures terminated after phenytoin loading, extubated on day 2 and restarted on maintenance antiseizure medicine.",
-          "assessment": "Seizure activity beyond 5 minutes is status epilepticus; hypoglycaemia excluded, infection, withdrawal and structural causes to be sought. Impression: Convulsive status epilepticus, life-threatening.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 136/86 mmHg, PR 83 bpm, RR 18/min, SpO2 88%, Temp 37.0°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Beatrice presents with continuous generalised convulsions without regaining consciousness, starting under an hour before arrival. No known head trauma; relatives unsure of medication adherence.",
+          "objective": "BP 136/85 mmHg, PR 84 bpm, Temp 37.2°C, RR 17/min, SpO2 88% on room air, weight 52.0 kg. Ongoing generalised tonic-clonic seizure, GCS 3 during convulsion, hypoxic on air, glucose 5.1 mmol/L.",
+          "assessment": "Convulsive status epilepticus, severe presentation on a background of Epilepsy. Seizure activity beyond 5 minutes is status epilepticus; hypoglycaemia excluded, infection, withdrawal and structural causes to be sought.",
+          "plan": "1. Investigations: Serum Electrolytes, Random Blood Glucose, Full Blood Count, Malaria Rapid Diagnostic Test, Head CT. 2. diazepam 10 mg intravenous as needed, for seizures over 5 minutes, repeat once. 3. phenytoin 1200 mg intravenous every 24 hours, loading dose 20 mg/kg over 20 minutes. 4. Airway and oxygen, IV diazepam repeated once, phenytoin loading, then intubation for refractory status; CT head, lumbar puncture if febrile, and treat the cause. 5. Adherence counselling and rescue medication plan for the family after recovery."
         }
       },
       "lab_results": [
@@ -3101,7 +3100,7 @@
         },
         {
           "drug_name": "phenytoin",
-          "dosage": 1050.0,
+          "dosage": 1200.0,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 24 hours",
@@ -14263,8 +14262,8 @@
         "mrn_no": "EV000015",
         "event_index": 17,
         "date_offset": "-2 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypertensive Crisis (urgency/emergency)",
@@ -14276,9 +14275,9 @@
         ]
       },
       "vitals": {
-        "BP": "186/122",
-        "PR": 85,
-        "Temp_celsius": 36.9,
+        "BP": "186/118",
+        "PR": 81,
+        "Temp_celsius": 36.6,
         "RR": 17,
         "oxygen_saturation_pct": 97,
         "weight_kg": 53.6,
@@ -14287,19 +14286,17 @@
         "height_cm": 158.0
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Emmanuel Mugisha",
+          "name": "Dr. Eric Tuyishime",
           "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "Physician Associate"
         },
         "note": {
-          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring",
-          "daily_notes": "Day 1: Josiane presents with severe headache, blurred vision, nausea and dizziness for a few hours, having run out of antihypertensives. No head trauma, no seizures. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Started labetalol 20 mg intravenous as needed; amlodipine 10 mg oral once daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Hypertensive emergency, life-threatening presentation on a background of Chronic Lower Back Pain, Pulmonary Tuberculosis. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 186/122 mmHg, PR 85 bpm, RR 17/min, SpO2 97%, Temp 36.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Beatrice presents with severe headache, blurred vision, nausea and dizziness for about 6 hours, having run out of antihypertensives. No head trauma, no seizures.",
+          "objective": "BP 186/118 mmHg, PR 81 bpm, Temp 36.6°C, RR 17/min, SpO2 97% on room air, weight 53.6 kg. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine.",
+          "assessment": "Hypertensive emergency, severe presentation on a background of Chronic Lower Back Pain, Hypertension. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
+          "plan": "1. Investigations: Renal Function Panel, Urinalysis (Dipstick), Cardiac Troponin I, Head CT. 2. labetalol 20 mg intravenous as needed, bolus then infusion titrated to BP. 3. amlodipine 10 mg oral once daily, long-term. 4. Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring. 5. Return immediately with chest pain, weakness, slurred speech, seizures or severe headache."
         }
       },
       "lab_results": [
@@ -15809,8 +15806,8 @@
         "mrn_no": "EV000018",
         "event_index": 10,
         "date_offset": "-20 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypertensive Crisis (urgency/emergency)",
@@ -15822,9 +15819,9 @@
         ]
       },
       "vitals": {
-        "BP": "186/122",
-        "PR": 85,
-        "Temp_celsius": 36.9,
+        "BP": "186/118",
+        "PR": 82,
+        "Temp_celsius": 36.7,
         "RR": 17,
         "oxygen_saturation_pct": 97,
         "weight_kg": 81.9,
@@ -15833,19 +15830,18 @@
         "height_cm": 159.8
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Nyiraneza Tuyishime",
+          "name": "Dr. Jeanne Byiringiro",
           "sex": "F",
-          "specialty": "Emergency Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "Cardiology",
+          "facility_tier": "Private Clinic"
         },
         "note": {
-          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring",
-          "daily_notes": "Day 1: Fidele attended with an adult child, who reports severe headache, blurred vision, nausea and dizziness for about 6 hours, having run out of antihypertensives. No head trauma, no seizures. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Started labetalol 20 mg intravenous as needed; amlodipine 10 mg oral once daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Hypertensive emergency, life-threatening presentation on a background of Chronic Lower Back Pain, Hypertension, Type 2 Diabetes Mellitus, Dyslipidemia, Obesity. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 186/122 mmHg, PR 85 bpm, RR 17/min, SpO2 97%, Temp 36.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Fidele attended with an adult child, who reports severe headache, blurred vision, nausea and dizziness for since this morning, having run out of antihypertensives. No head trauma, no seizures.",
+          "objective": "BP 186/118 mmHg, PR 82 bpm, Temp 36.7°C, RR 17/min, SpO2 97% on room air, weight 81.9 kg. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine.",
+          "assessment": "Hypertensive emergency, severe presentation on a background of Chronic Lower Back Pain, Hypertension, Type 2 Diabetes Mellitus, Dyslipidemia, Obesity. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
+          "plan": "1. Investigations: Renal Function Panel, Urinalysis (Dipstick), Cardiac Troponin I, Head CT. 2. labetalol 20 mg intravenous as needed, bolus then infusion titrated to BP. 3. amlodipine 10 mg oral once daily, long-term. 4. Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring. 5. Return immediately with chest pain, weakness, slurred speech, seizures or severe headache."
         }
       },
       "lab_results": [
@@ -16709,8 +16705,8 @@
         "mrn_no": "EV000018",
         "event_index": 18,
         "date_offset": "-12 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Snake Envenomation with Systemic Toxicity",
@@ -16722,7 +16718,7 @@
         ]
       },
       "vitals": {
-        "BP": "76/49",
+        "BP": "86/53",
         "PR": 85,
         "Temp_celsius": 36.8,
         "RR": 18,
@@ -16733,19 +16729,18 @@
         "height_cm": 159.8
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Nyiraneza Tuyishime",
-          "sex": "F",
-          "specialty": "Emergency Medicine",
-          "facility_tier": "District/General Hospital"
+          "name": "Dr. Jean Bosco Mugisha",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "reason": "Carpet viper (Echis) envenomation with coagulopathy, life-threatening: Immobilise the limb, IV polyvalent antivenom (children receive the same dose), repeat 20WBCT every 6 hours with further antivenom if still unclotted, tetanus toxoid, analgesia, no fasciotomy unless measured compartment pressure is high",
-          "daily_notes": "Day 1: Innocent attended with an adult child, who reports a snakebite on the foot while walking on a farm path a few hours before arrival, followed by painful swelling and bleeding gums. No ptosis. Swelling to the thigh with compartment tension, haematuria, persistent bleeding and hypotension. Started polyvalent snake antivenom (EchiTAb) 30 mL intravenous as needed; adrenaline (epinephrine) 1:1000 0.5 mg intramuscular as needed; tetanus-diphtheria toxoid 0.5 mL intramuscular every 24 hours; paracetamol 1000 mg oral four times daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Carpet viper (Echis) envenomation with coagulopathy, life-threatening presentation on a background of Chronic Lower Back Pain, Hypertension, Type 2 Diabetes Mellitus, Dyslipidemia, Obesity. Local swelling with incoagulable blood on the 20-minute whole blood clotting test indicates systemic viper envenomation needing antivenom.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 76/49 mmHg, PR 85 bpm, RR 18/min, SpO2 97%, Temp 36.8°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Fidele attended with an adult child, who reports a snakebite on the foot while walking on a farm path since this morning before arrival, followed by painful swelling and bleeding gums. No ptosis.",
+          "objective": "BP 86/53 mmHg, PR 85 bpm, Temp 36.8°C, RR 18/min, SpO2 97% on room air, weight 81.9 kg. Swelling to the thigh with compartment tension, haematuria, persistent bleeding and hypotension.",
+          "assessment": "Carpet viper (Echis) envenomation with coagulopathy, severe presentation on a background of Chronic Lower Back Pain, Hypertension, Type 2 Diabetes Mellitus, Dyslipidemia, Obesity. Local swelling with incoagulable blood on the 20-minute whole blood clotting test indicates systemic viper envenomation needing antivenom.",
+          "plan": "1. Investigations: 20-Minute Whole Blood Clotting Test, Coagulation Screen, Full Blood Count, Renal Function Panel. 2. polyvalent snake antivenom (EchiTAb) 30 mL intravenous as needed, over 30 minutes, repeat if blood still unclotted at 6 hours. 3. adrenaline (epinephrine) 1:1000 0.5 mg intramuscular as needed, repeat every 5 minutes if no improvement. 4. tetanus-diphtheria toxoid 0.5 mL intramuscular every 24 hours, single dose. 5. paracetamol 1000 mg oral four times daily for 3 days. 6. Immobilise the limb, IV polyvalent antivenom (children receive the same dose), repeat 20WBCT every 6 hours with further antivenom if still unclotted, tetanus toxoid, analgesia, no fasciotomy unless measured compartment pressure is high. 7. Watch for delayed serum sickness (fever, rash, joint pains) in 1-2 weeks; return with any bleeding."
         }
       },
       "lab_results": [
@@ -32451,8 +32446,8 @@
         ]
       },
       "vitals": {
-        "BP": "117/76",
-        "PR": 80,
+        "BP": "116/76",
+        "PR": 79,
         "Temp_celsius": 37.2,
         "RR": 17,
         "oxygen_saturation_pct": 98,
@@ -32464,14 +32459,14 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Akissi Tanoh",
+          "name": "Abena Agyapong",
           "sex": "F",
-          "specialty": "Physician Associate"
+          "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Nii presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 3 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth.",
-          "objective": "BP 117/76 mmHg, PR 80 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 116.5 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling.",
-          "assessment": "Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone. Impression: Impetigo with localised cellulitis, mild.",
+          "subjective": "Nii presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 5 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth.",
+          "objective": "BP 116/76 mmHg, PR 79 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 116.5 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling.",
+          "assessment": "Impetigo with localised cellulitis, mild presentation. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone.",
           "plan": "1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks."
         }
       },
@@ -41976,67 +41971,155 @@
         "mrn_no": "EV000057",
         "event_index": 4,
         "date_offset": "-9 months",
-        "setting": "ICU / Intensive Care",
+        "setting": "Emergency Department",
         "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Diabetic Ketoacidosis",
         "diagnoses": [
           {
-            "name": "Diabetic Ketoacidosis",
-            "icd10_code": "E11.10"
+            "name": "Diabetic ketoacidosis",
+            "icd10_code": "E10.10"
           }
         ]
       },
       "vitals": {
-        "BP": "106/75",
-        "PR": 114,
-        "Temp_celsius": 38.4,
-        "RR": 17,
-        "oxygen_saturation_pct": 98,
+        "BP": "101/64",
+        "PR": 85,
+        "Temp_celsius": 36.8,
+        "RR": 25,
+        "oxygen_saturation_pct": 96,
         "weight_kg": 50.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 168.4
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Tunde Nnamdi",
+          "name": "Dr. Chidubem Abubakar",
           "sex": "M",
-          "specialty": "Endocrinology",
-          "facility_tier": "District/General Hospital"
+          "specialty": "Physician Associate"
         },
         "note": {
-          "reason": "Brought in and admitted for Diabetic Ketoacidosis, severe presentation, requiring closer monitoring than outpatient care allows.",
-          "daily_notes": "Presenting complaint: abdominal pain, repeated vomiting. Exam on admission: signs of severe dehydration; fruity breath odor. Vitals: BP 106/75, PR 114/min, Temp 38.4 C, RR 17/min, SpO2 98%. Course monitored closely with serial reassessment. No head injury, no alcohol, insulin doses missed during illness. Sick-day rules education: never stop insulin, check ketones when unwell, seek care early with vomiting.",
-          "assessment": "Diabetic Ketoacidosis, severe. admit ICU for insulin infusion and electrolyte correction; hourly monitoring of glucose and potassium. Hyperglycaemia with ketonaemia and metabolic acidosis confirms DKA; precipitant sought, infection or missed insulin most likely.",
-          "operative_log": null,
-          "observations": "Fluid balance and vitals charted per ICU protocol; medications administered: Regular Insulin 0.1units intravenous every 6 hours for continuous infusion until resolved. Dehydrated with dry mucosa, Kussmaul breathing, fruity breath, diffuse abdominal tenderness, drowsy but rousable."
+          "subjective": "Tunde presents with excessive thirst, frequent urination, vomiting, abdominal pain and fast deep breathing for 2 days. No head injury, no alcohol, insulin doses missed during illness.",
+          "objective": "BP 101/64 mmHg, PR 85 bpm, Temp 36.8°C, RR 25/min, SpO2 96% on room air, weight 50.0 kg. Dehydrated with dry mucosa, Kussmaul breathing, fruity breath, diffuse abdominal tenderness, drowsy but rousable.",
+          "assessment": "Diabetic ketoacidosis, severe presentation on a background of Diabetic Peripheral Neuropathy. Hyperglycaemia with ketonaemia and metabolic acidosis confirms DKA; precipitant sought, infection or missed insulin most likely.",
+          "plan": "1. Investigations: Blood Ketones and Glucose, Arterial Blood Gas, Serum Electrolytes, Renal Function Panel, Full Blood Count. 2. sodium chloride 0.9% 1000 mL intravenous every 24 hours, bolus then reassess. 3. insulin (soluble) infusion 6 units intravenous every 24 hours for 0.1 units/kg/hour until ketones clear. 4. potassium chloride 1.5 g intravenous every 8 hours for 20 mmol added to each litre of fluid once potassium below 5.5. 5. DKA protocol: 0.9% saline resuscitation, fixed-rate insulin 0.1 units/kg/hour, potassium replacement, hourly glucose and ketones, add dextrose when glucose below 14 mmol/L; paediatric fluids given slowly to reduce cerebral oedema risk. 6. Sick-day rules education: never stop insulin, check ketones when unwell, seek care early with vomiting."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Glycemic/Metabolic Panel",
+          "panel_name": "Blood Ketones and Glucose",
           "metrics": [
             {
-              "name": "Blood Glucose",
-              "observed_value": "485 mg/dL",
-              "reference_range": "70-100 mg/dL",
+              "name": "Beta-hydroxybutyrate",
+              "observed_value": "7.8 mmol/L",
+              "reference_range": "<0.6 mmol/L",
               "is_abnormal": true
             },
             {
-              "name": "Serum Ketones",
-              "observed_value": "Strongly positive",
-              "reference_range": "Negative",
+              "name": "Glucose",
+              "observed_value": "38.2 mmol/L",
+              "reference_range": "3.9-7.8 mmol/L",
               "is_abnormal": true
-            },
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Arterial Blood Gas",
+          "metrics": [
             {
-              "name": "Venous pH",
+              "name": "pH",
               "observed_value": "7.08",
               "reference_range": "7.35-7.45",
               "is_abnormal": true
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "6 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "6.4 mmol/L",
+              "reference_range": "<2.0 mmol/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Serum Electrolytes",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "137 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Renal Function Panel",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "96 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.1 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.4 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "136 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "12.4 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "18.6 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
             }
           ]
         }
@@ -42044,12 +42127,30 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "Regular Insulin",
-          "dosage": 0.1,
+          "drug_name": "sodium chloride 0.9%",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "every 24 hours",
+          "duration": "bolus then reassess",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "insulin (soluble) infusion",
+          "dosage": 6.0,
           "dosage_unit": "units",
           "route": "intravenous",
-          "frequency": "every 6 hours",
-          "duration": "continuous infusion until resolved",
+          "frequency": "every 24 hours",
+          "duration": "0.1 units/kg/hour until ketones clear",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "potassium chloride",
+          "dosage": 1.5,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "every 8 hours",
+          "duration": "20 mmol added to each litre of fluid once potassium below 5.5",
           "adherence_status_verified": true
         }
       ]
@@ -45164,9 +45265,9 @@
         ]
       },
       "vitals": {
-        "BP": "104/69",
+        "BP": "102/69",
         "PR": 85,
-        "Temp_celsius": 36.8,
+        "Temp_celsius": 36.6,
         "RR": 18,
         "oxygen_saturation_pct": 96,
         "weight_kg": 39.3,
@@ -45177,16 +45278,15 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Koffi Tanoh",
-          "sex": "M",
-          "specialty": "Emergency Medicine",
-          "facility_tier": "District/General Hospital"
+          "name": "Dr. Mariam Ouattara",
+          "sex": "F",
+          "specialty": "Physician Associate"
         },
         "note": {
-          "subjective": "Konan attended with a younger sibling, who reports new chest tightness occurring at rest and with minimal exertion, each episode lasting 10 to 15 minutes, over 3 days. No tearing pain to the back, no leg swelling, no haemoptysis.",
-          "objective": "BP 104/69 mmHg, PR 85 bpm, Temp 36.8°C, RR 18/min, SpO2 96% on room air, weight 39.3 kg. Anxious, BP equal in both arms, heart sounds normal, chest clear, ECG with dynamic T-wave inversion in V4-V6.",
-          "assessment": "Unstable angina, severe presentation on a background of Hypertension, HIV/AIDS on antiretroviral therapy, Systemic Lupus Erythematosus. Crescendo angina with dynamic ECG changes and negative serial troponins indicates unstable angina; high GRACE risk.",
-          "plan": "1. Investigations: Cardiac Troponin I, Fasting Lipid Profile, Renal Function Panel, Full Blood Count. 2. aspirin 300 mg oral every 24 hours, loading dose then 75 mg daily. 3. clopidogrel 300 mg oral every 24 hours, loading dose then 75 mg daily for 12 months. 4. enoxaparin 40 mg subcutaneous every 12 hours for 5 days (1 mg/kg). 5. atorvastatin 40 mg oral once daily, long-term. 6. bisoprolol 5 mg oral once daily, long-term. 7. Admitted to coronary care: aspirin and clopidogrel, enoxaparin, high-intensity statin, beta-blocker, GTN infusion and referral for coronary angiography. 8. Cardiac rehabilitation on discharge; call emergency services for chest pain lasting more than 10 minutes."
+          "subjective": "Konan attended with a younger sibling, who reports new chest tightness occurring at rest and with minimal exertion, each episode lasting 10 to 15 minutes, over 2 days. No tearing pain to the back, no leg swelling, no haemoptysis.",
+          "objective": "BP 102/69 mmHg, PR 85 bpm, Temp 36.6°C, RR 18/min, SpO2 96% on room air, weight 39.3 kg. Anxious, BP equal in both arms, heart sounds normal, chest clear, ECG with dynamic T-wave inversion in V4-V6.",
+          "assessment": "Unstable angina, severe presentation on a background of Hypertension, HIV/AIDS on antiretroviral therapy. Crescendo angina with dynamic ECG changes and negative serial troponins indicates unstable angina; high GRACE risk.",
+          "plan": "1. Investigations: Cardiac Troponin I, Fasting Lipid Profile, Renal Function Panel, Full Blood Count. 2. aspirin 300 mg oral every 24 hours, loading dose then 75 mg daily. 3. clopidogrel 300 mg oral every 24 hours, loading dose then 75 mg daily for 12 months. 4. enoxaparin 80 mg subcutaneous every 12 hours for 5 days (1 mg/kg). 5. atorvastatin 40 mg oral once daily, long-term. 6. bisoprolol 5 mg oral once daily, long-term. 7. Admitted to coronary care: aspirin and clopidogrel, enoxaparin, high-intensity statin, beta-blocker, GTN infusion and referral for coronary angiography. 8. Cardiac rehabilitation on discharge; call emergency services for chest pain lasting more than 10 minutes."
         }
       },
       "lab_results": [
@@ -45309,7 +45409,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 40.0,
+          "dosage": 80.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -48118,6 +48218,10 @@
           {
             "name": "Guillain-Barre syndrome",
             "icd10_code": "G61.0"
+          },
+          {
+            "name": "Acute poliomyelitis (historical)",
+            "icd10_code": "A80.9"
           }
         ]
       },
@@ -51473,12 +51577,12 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Chileshe Banda",
-          "sex": "M",
+          "name": "Lushomo Zulu",
+          "sex": "F",
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Chola attended with an adult child, who reports high fever, rigors, repeated vomiting, profound weakness and passing dark urine for 3 days. No recent travel outside the endemic area, no antimalarial taken before presentation.",
+          "subjective": "Chola attended with an adult child, who reports high fever, rigors, repeated vomiting, profound weakness and passing dark urine for 2 days. No recent travel outside the endemic area, no antimalarial taken before presentation.",
           "objective": "BP 101/64 mmHg, PR 85 bpm, Temp 38.9°C, RR 25/min, SpO2 96% on room air, weight 89.7 kg. Febrile, GCS 11/15, deep jaundice, severe pallor, acidotic breathing, reduced urine output on catheter.",
           "assessment": "Severe falciparum malaria, severe presentation on a background of Hypertension, Type 2 Diabetes Mellitus, Dyslipidemia, Obesity. Hyperparasitaemia with jaundice, anaemia and renal impairment meets WHO criteria for severe malaria.",
           "plan": "1. Investigations: Blood Film for Malaria Parasites, Full Blood Count, Blood Glucose, Renal Function Panel. 2. artesunate 144 mg intravenous every 12 hours, at 0, 12 and 24 hours then daily until oral ACT. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. IV artesunate for at least 24 hours then a full oral ACT course, 4-hourly glucose checks, fluid balance charting and renal function monitoring. 5. Complete the oral ACT course at home and return with fever recurrence, dark urine, yellow eyes or reduced urine."
@@ -52941,7 +53045,7 @@
           "subjective": "Omar attended with a friend, who reports increased thirst, frequent urination, tiredness and blurred vision for 3 months. No vomiting, no abdominal pain, no weight loss beyond 2 kg, no foot ulcers.",
           "objective": "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 114.3 kg. BMI 35.0, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present.",
           "assessment": "Type 2 diabetes mellitus, stable presentation on a background of Ischemic Heart Disease (stable angina), Hypertension, Dyslipidemia, Obesity, Chronic Liver Disease. Symptomatic hyperglycaemia with HbA1c above 6.5% confirms type 2 diabetes; screening for complications started.",
-          "plan": "1. Investigations: Blood Glucose and HbA1c, Renal Function Panel, Fasting Lipid Profile, Urine Albumin-Creatinine Ratio. 2. metformin 1000 mg oral twice daily, long-term. 3. atorvastatin 40 mg oral once daily, long-term. 4. Metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk. 5. Return with vomiting, abdominal pain, confusion, foot wounds or glucose persistently above 15 mmol/L."
+          "plan": "1. Investigations: Blood Glucose and HbA1c, Renal Function Panel, Fasting Lipid Profile, Urine Albumin-Creatinine Ratio. 2. insulin glargine 10 units oral twice daily, long-term. 3. atorvastatin 40 mg oral once daily, long-term. 4. insulin glargine titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk. 5. Return with vomiting, abdominal pain, confusion, foot wounds or glucose persistently above 15 mmol/L."
         }
       },
       "lab_results": [
@@ -53039,11 +53143,11 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "metformin",
-          "dosage": 1000.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "twice daily",
+          "drug_name": "insulin glargine",
+          "dosage": 10.0,
+          "dosage_unit": "units",
+          "route": "subcutaneous",
+          "frequency": "once daily",
           "duration": "long-term",
           "adherence_status_verified": true
         },
@@ -57466,15 +57570,15 @@
       "note": {
         "note_type": "ICU Daily Progress Note",
         "author_role": {
-          "name": "Dr. Sipho Botha",
-          "sex": "M",
+          "name": "Dr. Precious Mahlangu",
+          "sex": "F",
           "specialty": "Emergency Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
           "reason": "Severe traumatic brain injury (diffuse axonal injury with contusions), life-threatening: Intubation with cervical spine protection, ventilation to normocapnia, maintain systolic BP above 110 mmHg and SpO2 above 94%, head up 30 degrees, hypertonic saline for raised ICP signs, seizure prophylaxis, neurosurgical input",
           "daily_notes": "Day 1: Themba presents with unconsciousness after a high-impact road crash, found 3 hours before arrival. No known anticoagulant use. GCS 6 (E1V1M4), pupils equal and sluggish, scalp laceration, no spinal step, borderline oxygen saturation before intubation. Started sodium chloride 3% 230 mL intravenous as needed; levetiracetam 500 mg intravenous twice daily; morphine 4.5 mg intravenous every 6 hours. Day 2-3: required ventilation for 9 days with ICP-directed care, was tracheostomised and transferred to rehabilitation with gradual improvement.",
-          "assessment": "Severe TBI with GCS 8 or below requires intubation and neuroprotective care to prevent secondary brain injury. Impression: Severe traumatic brain injury (diffuse axonal injury with contusions), life-threatening.",
+          "assessment": "Severe traumatic brain injury (diffuse axonal injury with contusions), life-threatening presentation. Severe TBI with GCS 8 or below requires intubation and neuroprotective care to prevent secondary brain injury.",
           "operative_log": null,
           "observations": "Admission vitals BP 128/81 mmHg, PR 88 bpm, RR 19/min, SpO2 94%, Temp 37.0°C; hourly observations and fluid balance charted, trending toward normal by day 3."
         }
@@ -70993,8 +71097,8 @@
         "mrn_no": "EV000091",
         "event_index": 6,
         "date_offset": "-2 years",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypertensive Crisis (urgency/emergency)",
@@ -71006,9 +71110,9 @@
         ]
       },
       "vitals": {
-        "BP": "186/122",
-        "PR": 85,
-        "Temp_celsius": 36.9,
+        "BP": "186/118",
+        "PR": 81,
+        "Temp_celsius": 36.6,
         "RR": 17,
         "oxygen_saturation_pct": 97,
         "weight_kg": 51.0,
@@ -71017,19 +71121,18 @@
         "height_cm": 167.1
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Johan Naidoo",
+          "name": "Dr. Mandla Naidoo",
           "sex": "M",
           "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "District/General Hospital"
+          "facility_tier": "Private Clinic"
         },
         "note": {
-          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring",
-          "daily_notes": "Day 1: Thabo presents with severe headache, blurred vision, nausea and dizziness for a few hours, having run out of antihypertensives. No head trauma, no seizures. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Started labetalol 20 mg intravenous as needed; amlodipine 10 mg oral once daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Hypertensive emergency, life-threatening presentation on a background of Hypertension. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 186/122 mmHg, PR 85 bpm, RR 17/min, SpO2 97%, Temp 36.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Thabo presents with severe headache, blurred vision, nausea and dizziness for about 6 hours, having run out of antihypertensives. No head trauma, no seizures.",
+          "objective": "BP 186/118 mmHg, PR 81 bpm, Temp 36.6°C, RR 17/min, SpO2 97% on room air, weight 51.0 kg. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine.",
+          "assessment": "Hypertensive emergency, severe presentation on a background of Hypertension. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
+          "plan": "1. Investigations: Renal Function Panel, Urinalysis (Dipstick), Cardiac Troponin I, Head CT. 2. labetalol 20 mg intravenous as needed, bolus then infusion titrated to BP. 3. amlodipine 10 mg oral once daily, long-term. 4. Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring. 5. Return immediately with chest pain, weakness, slurred speech, seizures or severe headache."
         }
       },
       "lab_results": [
@@ -73606,8 +73709,8 @@
         "mrn_no": "EV000099",
         "event_index": 3,
         "date_offset": "-1.9 years",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypertensive Crisis (urgency/emergency)",
@@ -73619,7 +73722,7 @@
         ]
       },
       "vitals": {
-        "BP": "186/122",
+        "BP": "186/118",
         "PR": 85,
         "Temp_celsius": 37.0,
         "RR": 17,
@@ -73630,19 +73733,17 @@
         "height_cm": 172.3
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Farai Shumba",
+          "name": "Farai Mutasa",
           "sex": "M",
-          "specialty": "Emergency Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "General Clinical Officer"
         },
         "note": {
-          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring",
-          "daily_notes": "Day 1: Tinashe presents with severe headache, blurred vision, nausea and dizziness for since this morning, having run out of antihypertensives. No head trauma, no seizures. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Started labetalol 20 mg intravenous as needed; amlodipine 10 mg oral once daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Hypertensive emergency, life-threatening presentation on a background of Diabetic Peripheral Neuropathy, Benign Prostatic Hyperplasia, Chronic Lower Back Pain. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 186/122 mmHg, PR 85 bpm, RR 17/min, SpO2 97%, Temp 37.0°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Tinashe presents with severe headache, blurred vision, nausea and dizziness for since this morning, having run out of antihypertensives. No head trauma, no seizures.",
+          "objective": "BP 186/118 mmHg, PR 85 bpm, Temp 37.0°C, RR 17/min, SpO2 97% on room air, weight 63.2 kg. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine.",
+          "assessment": "Hypertensive emergency, severe presentation on a background of Diabetic Peripheral Neuropathy, Benign Prostatic Hyperplasia, Chronic Lower Back Pain, Hypertension, Chronic Liver Disease / Cirrhosis. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
+          "plan": "1. Investigations: Renal Function Panel, Urinalysis (Dipstick), Cardiac Troponin I, Head CT. 2. labetalol 20 mg intravenous as needed, bolus then infusion titrated to BP. 3. amlodipine 10 mg oral once daily, long-term. 4. Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring. 5. Return immediately with chest pain, weakness, slurred speech, seizures or severe headache."
         }
       },
       "lab_results": [
@@ -80693,6 +80794,10 @@
           {
             "name": "Guillain-Barre syndrome",
             "icd10_code": "G61.0"
+          },
+          {
+            "name": "Acute poliomyelitis (historical)",
+            "icd10_code": "A80.9"
           }
         ]
       },
@@ -84170,7 +84275,7 @@
       },
       "vitals": {
         "BP": "136/86",
-        "PR": 84,
+        "PR": 85,
         "Temp_celsius": 39.1,
         "RR": 18,
         "oxygen_saturation_pct": 96,
@@ -84182,9 +84287,9 @@
       "note": {
         "note_type": "ICU Daily Progress Note",
         "author_role": {
-          "name": "Dr. Selamawit Bekele",
-          "sex": "F",
-          "specialty": "General Practitioner / Family Medicine",
+          "name": "Dr. Girma Alemu",
+          "sex": "M",
+          "specialty": "Emergency Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
@@ -84192,7 +84297,7 @@
           "daily_notes": "Day 1: Abebe presents with high fever followed by confusion, generalised convulsions and unresponsiveness over 1 day. No head trauma, no alcohol or drug ingestion, no known epilepsy. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Started artesunate 144 mg intravenous every 12 hours; diazepam 10 mg intravenous as needed. Day 2-3: regained full consciousness on day 3 of IV artesunate with no further seizures and completed oral ACT.",
           "assessment": "Cerebral malaria, life-threatening presentation on a background of Peptic Ulcer Disease, Vitiligo. Impaired consciousness not explained by hypoglycaemia or postictal state in a patient with falciparum parasitaemia is cerebral malaria; meningitis excluded clinically and by CSF.",
           "operative_log": null,
-          "observations": "Admission vitals BP 136/86 mmHg, PR 84 bpm, RR 18/min, SpO2 96%, Temp 39.1°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "observations": "Admission vitals BP 136/86 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 39.1°C; hourly observations and fluid balance charted, trending toward normal by day 3."
         }
       },
       "lab_results": [
@@ -85547,8 +85652,8 @@
         "mrn_no": "EV000111",
         "event_index": 4,
         "date_offset": "-4 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute Severe Asthma in a Child",
@@ -85556,14 +85661,18 @@
           {
             "name": "Acute severe (life-threatening) asthma",
             "icd10_code": "J45.902"
+          },
+          {
+            "name": "Acute severe (life-threatening) asthma",
+            "icd10_code": "J45.902"
           }
         ]
       },
       "vitals": {
-        "BP": "95/56",
-        "PR": 153,
+        "BP": "93/56",
+        "PR": 149,
         "Temp_celsius": 37.2,
-        "RR": 50,
+        "RR": 45,
         "oxygen_saturation_pct": 88,
         "weight_kg": 11.4,
         "muac_cm": null,
@@ -85571,19 +85680,18 @@
         "height_cm": 100.1
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Ibrahim Oyelaran",
+          "name": "Dr. Emeka Balogun",
           "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "Pediatrics",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "reason": "Acute severe (life-threatening) asthma, life-threatening: High-flow oxygen, continuous nebulised salbutamol with ipratropium, IV hydrocortisone, IV magnesium sulfate, IV aminophylline or salbutamol infusion if refractory, ICU for possible ventilation",
-          "daily_notes": "Day 1: Nkechi was brought in by a parent, who reports rapidly worsening breathlessness and wheeze unresponsive to repeated reliever puffs over since this morning. No foreign body inhalation, no chest trauma. Exhausted, unable to speak, hypoxic on air, silent chest on the right, tachycardic, drowsy. Started salbutamol nebulised 2.5 mg inhalation as needed; ipratropium nebulised 250 mcg inhalation every 6 hours; hydrocortisone 45 mg intravenous every 6 hours; magnesium sulfate 0.45 g intravenous every 24 hours. Day 2-3: responded to magnesium and continuous nebulisation without intubation and was stepped down on day 2.",
-          "assessment": "Life-threatening asthma with silent chest, hypoxaemia and altered consciousness; pneumothorax excluded on X-ray. Impression: Acute severe (life-threatening) asthma, life-threatening.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 95/56 mmHg, PR 153 bpm, RR 50/min, SpO2 88%, Temp 37.2°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Nkechi was brought in by a parent, who reports rapidly worsening breathlessness and wheeze unresponsive to repeated reliever puffs over since this morning. No foreign body inhalation, no chest trauma.",
+          "objective": "BP 93/56 mmHg, PR 149 bpm, Temp 37.2°C, RR 45/min, SpO2 88% on room air, weight 11.4 kg. Exhausted, unable to speak, hypoxic on air, silent chest on the right, tachycardic, drowsy.",
+          "assessment": "Acute severe (life-threatening) asthma, severe presentation. Life-threatening asthma with silent chest, hypoxaemia and altered consciousness; pneumothorax excluded on X-ray.",
+          "plan": "1. Investigations: Arterial Blood Gas, Chest XRAY. 2. salbutamol nebulised 2.5 mg inhalation as needed, every 20 minutes for 3 doses then 4-hourly. 3. ipratropium nebulised 250 mcg inhalation every 6 hours, first 24 hours. 4. hydrocortisone 45 mg intravenous every 6 hours for 24 hours. 5. magnesium sulfate 0.45 g intravenous every 24 hours, single dose over 20 minutes. 6. High-flow oxygen, continuous nebulised salbutamol with ipratropium, IV hydrocortisone, IV magnesium sulfate, IV aminophylline or salbutamol infusion if refractory, ICU for possible ventilation. 7. Asthma action plan and controller inhaler review before discharge; follow-up within 48 hours."
         }
       },
       "lab_results": [
@@ -98450,7 +98558,7 @@
           "subjective": "Abdullahi attended with a friend, who reports a cardiometabolic review with weight gain and tiredness over about a year. No chest pain, no polyuria, no breathlessness.",
           "objective": "BP 148/94 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 70.4 kg. Waist circumference 104 cm, BMI 26.2, hypertensive, acanthosis nigricans on the neck.",
           "assessment": "Metabolic syndrome, stable presentation on a background of Chronic Kidney Disease, Epilepsy. Central obesity with raised BP, triglycerides and fasting glucose, and low HDL meets metabolic syndrome criteria.",
-          "plan": "1. Investigations: Fasting Lipid Profile, Fasting Blood Glucose and HbA1c. 2. metformin 500 mg oral twice daily, long-term. 3. atorvastatin 20 mg oral once daily, long-term. 4. Structured lifestyle programme with dietary change and 150 minutes of weekly activity, metformin for impaired fasting glucose, statin and BP control. 5. Return for review in 3 months, or sooner with chest pain, excessive thirst or breathlessness."
+          "plan": "1. Investigations: Fasting Lipid Profile, Fasting Blood Glucose and HbA1c. 2. insulin glargine 10 units oral twice daily, long-term. 3. atorvastatin 20 mg oral once daily, long-term. 4. Structured lifestyle programme with dietary change and 150 minutes of weekly activity, insulin glargine for impaired fasting glucose, statin and BP control. 5. Return for review in 3 months, or sooner with chest pain, excessive thirst or breathlessness."
         }
       },
       "lab_results": [
@@ -98506,11 +98614,11 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "metformin",
-          "dosage": 500.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "twice daily",
+          "drug_name": "insulin glargine",
+          "dosage": 10.0,
+          "dosage_unit": "units",
+          "route": "subcutaneous",
+          "frequency": "once daily",
           "duration": "long-term",
           "adherence_status_verified": true
         },
@@ -98624,7 +98732,7 @@
       "vitals": {
         "BP": "101/67",
         "PR": 85,
-        "Temp_celsius": 36.7,
+        "Temp_celsius": 36.9,
         "RR": 18,
         "oxygen_saturation_pct": 96,
         "weight_kg": 70.4,
@@ -98635,17 +98743,17 @@
       "note": {
         "note_type": "ICU Daily Progress Note",
         "author_role": {
-          "name": "Dr. Guled Hirsi",
+          "name": "Dr. Farah Hirsi",
           "sex": "M",
           "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
           "reason": "Acute anterior ST-elevation myocardial infarction, life-threatening: Aspirin and clopidogrel loading, anticoagulation, morphine and oxygen if hypoxic, thrombolysis with tenecteplase where PCI is not available within 120 minutes, then coronary care",
-          "daily_notes": "Day 1: Abdullahi attended with a friend, who reports crushing central chest pain radiating to the left arm and jaw with sweating and vomiting, starting 2 hours before arrival. No tearing back pain, no recent surgery, no known bleeding disorder. Pale, sweaty and distressed, heart sounds normal, few basal crackles, ECG with ST elevation in V1-V4. Started aspirin 300 mg oral every 24 hours; clopidogrel 300 mg oral every 24 hours; tenecteplase 40 mg intravenous every 24 hours; enoxaparin 80 mg subcutaneous every 12 hours; morphine 5 mg intravenous every 6 hours. Day 2-3: received thrombolysis with ST resolution, remained pain-free and was discharged on dual antiplatelets, statin, beta-blocker and ACE inhibitor.",
-          "assessment": "Acute anterior ST-elevation myocardial infarction, life-threatening presentation on a background of Chronic Kidney Disease, Metabolic Syndrome. Ischaemic chest pain with anterior ST elevation and raised troponin; time-critical reperfusion needed, and cocaine or stimulant use and early familial disease considered given young age.",
+          "daily_notes": "Day 1: Abdullahi attended with a friend, who reports crushing central chest pain radiating to the left arm and jaw with sweating and vomiting, starting 1 hour before arrival. No tearing back pain, no recent surgery, no known bleeding disorder. Pale, sweaty and distressed, heart sounds normal, few basal crackles, ECG with ST elevation in V1-V4. Started aspirin 300 mg oral every 24 hours; clopidogrel 300 mg oral every 24 hours; tenecteplase 40 mg intravenous every 24 hours; enoxaparin 80 mg subcutaneous every 12 hours; morphine 5 mg intravenous every 6 hours. Day 2-3: received thrombolysis with ST resolution, remained pain-free and was discharged on dual antiplatelets, statin, beta-blocker and ACE inhibitor.",
+          "assessment": "Acute anterior ST-elevation myocardial infarction, life-threatening presentation on a background of Chronic Kidney Disease, Metabolic Syndrome, Epilepsy. Ischaemic chest pain with anterior ST elevation and raised troponin; time-critical reperfusion needed, and cocaine or stimulant use and early familial disease considered given young age.",
           "operative_log": null,
-          "observations": "Admission vitals BP 101/67 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 36.7°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "observations": "Admission vitals BP 101/67 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 36.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
         }
       },
       "lab_results": [
@@ -98789,7 +98897,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 70.0,
+          "dosage": 80.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -99046,7 +99154,7 @@
       "vitals": {
         "BP": "101/64",
         "PR": 85,
-        "Temp_celsius": 39.6,
+        "Temp_celsius": 39.4,
         "RR": 26,
         "oxygen_saturation_pct": 96,
         "weight_kg": 70.4,
@@ -99057,17 +99165,17 @@
       "note": {
         "note_type": "ICU Daily Progress Note",
         "author_role": {
-          "name": "Dr. Guled Hirsi",
-          "sex": "M",
+          "name": "Dr. Asha Mohamud",
+          "sex": "F",
           "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
           "reason": "Severe falciparum malaria with severe anaemia and hypoglycaemia, life-threatening: 10% dextrose bolus then maintenance, IV artesunate, transfuse packed red cells, hourly glucose until stable, then oral ACT",
           "daily_notes": "Day 1: Abdullahi attended with a friend, who reports fever, vomiting, extreme weakness, breathlessness and increasing drowsiness for 2 days. No head injury, no known diabetes, no bleeding. Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L. Started artesunate 144 mg intravenous every 12 hours; dextrose 10% 250 mL intravenous every 8 hours. Day 2-3: was transfused 2 units, hypoglycaemia corrected, completed IV artesunate and was discharged on oral ACT with haemoglobin 8.9 g/dL.",
-          "assessment": "Severe falciparum malaria with severe anaemia and hypoglycaemia, life-threatening presentation on a background of Chronic Kidney Disease, Metabolic Syndrome. Severe malaria with haemoglobin under 5 g/dL and hypoglycaemia requires IV artesunate, dextrose and transfusion.",
+          "assessment": "Severe falciparum malaria with severe anaemia and hypoglycaemia, life-threatening presentation on a background of Chronic Kidney Disease, Metabolic Syndrome, Epilepsy. Severe malaria with haemoglobin under 5 g/dL and hypoglycaemia requires IV artesunate, dextrose and transfusion.",
           "operative_log": null,
-          "observations": "Admission vitals BP 101/64 mmHg, PR 85 bpm, RR 26/min, SpO2 96%, Temp 39.6°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "observations": "Admission vitals BP 101/64 mmHg, PR 85 bpm, RR 26/min, SpO2 96%, Temp 39.4°C; hourly observations and fluid balance charted, trending toward normal by day 3."
         }
       },
       "lab_results": [
@@ -100166,7 +100274,7 @@
       "vitals": {
         "BP": "101/64",
         "PR": 85,
-        "Temp_celsius": 39.3,
+        "Temp_celsius": 39.6,
         "RR": 26,
         "oxygen_saturation_pct": 96,
         "weight_kg": 70.4,
@@ -100177,17 +100285,17 @@
       "note": {
         "note_type": "ICU Daily Progress Note",
         "author_role": {
-          "name": "Dr. Ifrah Warsame",
-          "sex": "F",
-          "specialty": "Emergency Medicine",
+          "name": "Dr. Farah Hirsi",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
           "reason": "Severe falciparum malaria with severe anaemia and hypoglycaemia, life-threatening: 10% dextrose bolus then maintenance, IV artesunate, transfuse packed red cells, hourly glucose until stable, then oral ACT",
-          "daily_notes": "Day 1: Abdullahi attended with a friend, who reports fever, vomiting, extreme weakness, breathlessness and increasing drowsiness for 3 days. No head injury, no known diabetes, no bleeding. Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L. Started artesunate 144 mg intravenous every 12 hours; dextrose 10% 250 mL intravenous every 8 hours. Day 2-3: was transfused 2 units, hypoglycaemia corrected, completed IV artesunate and was discharged on oral ACT with haemoglobin 8.9 g/dL.",
-          "assessment": "Severe falciparum malaria with severe anaemia and hypoglycaemia, life-threatening presentation on a background of Chronic Kidney Disease, Metabolic Syndrome. Severe malaria with haemoglobin under 5 g/dL and hypoglycaemia requires IV artesunate, dextrose and transfusion.",
+          "daily_notes": "Day 1: Abdullahi attended with a friend, who reports fever, vomiting, extreme weakness, breathlessness and increasing drowsiness for 1 day. No head injury, no known diabetes, no bleeding. Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L. Started artesunate 144 mg intravenous every 12 hours; dextrose 10% 250 mL intravenous every 8 hours. Day 2-3: was transfused 2 units, hypoglycaemia corrected, completed IV artesunate and was discharged on oral ACT with haemoglobin 8.9 g/dL.",
+          "assessment": "Severe falciparum malaria with severe anaemia and hypoglycaemia, life-threatening presentation on a background of Chronic Kidney Disease, Metabolic Syndrome, Epilepsy. Severe malaria with haemoglobin under 5 g/dL and hypoglycaemia requires IV artesunate, dextrose and transfusion.",
           "operative_log": null,
-          "observations": "Admission vitals BP 101/64 mmHg, PR 85 bpm, RR 26/min, SpO2 96%, Temp 39.3°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "observations": "Admission vitals BP 101/64 mmHg, PR 85 bpm, RR 26/min, SpO2 96%, Temp 39.6°C; hourly observations and fluid balance charted, trending toward normal by day 3."
         }
       },
       "lab_results": [
@@ -100467,8 +100575,8 @@
         "mrn_no": "EV000128",
         "event_index": 1,
         "date_offset": "-1.8 years",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Alcohol use disorder",
@@ -100481,7 +100589,7 @@
       },
       "vitals": {
         "BP": "118/76",
-        "PR": 109,
+        "PR": 105,
         "Temp_celsius": 36.8,
         "RR": 16,
         "oxygen_saturation_pct": 98,
@@ -100491,19 +100599,18 @@
         "height_cm": 154.9
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Aichatou Ousmane",
+          "name": "Dr. Aichatou Moussa",
           "sex": "F",
-          "specialty": "Emergency Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "Physician Associate"
         },
         "note": {
-          "reason": "Alcohol withdrawal delirium (delirium tremens), life-threatening: Admitted for alcohol withdrawal delirium: IV diazepam titrated to symptoms, IV thiamine before glucose, fluids and electrolyte correction",
-          "daily_notes": "Day 1: Issoufou attended with a friend, who reports shaking, sweating, seeing things that are not there and confusion starting 3 days after the last drink. No head injury. Agitated, confused, visual hallucinations, tremulous, sweating and tachycardic. Started diazepam 10 mg intravenous as needed; thiamine 500 mg intravenous three times daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Alcohol withdrawal delirium (delirium tremens), life-threatening presentation on a background of Iron-deficiency Anemia, Alcohol Use Disorder, Benign Prostatic Hyperplasia. Confusion, hallucinations and autonomic hyperactivity 2-3 days after stopping heavy drinking indicate withdrawal delirium; Wernicke's encephalopathy treated empirically.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 118/76 mmHg, PR 109 bpm, RR 16/min, SpO2 98%, Temp 36.8°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "admission_diagnosis": "Alcohol withdrawal delirium (delirium tremens) (severe)",
+          "discharge_diagnosis": "Alcohol withdrawal delirium (delirium tremens)",
+          "hospital_course_narrative": "Issoufou attended with a friend, who reports shaking, sweating, seeing things that are not there and confusion starting 3 days after the last drink. No head injury. On admission: BP 118/76 mmHg, PR 105 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 55.8 kg. Agitated, confused, visual hallucinations, tremulous, sweating and tachycardic. Confusion, hallucinations and autonomic hyperactivity 2-3 days after stopping heavy drinking indicate withdrawal delirium; Wernicke's encephalopathy treated empirically. Treated with diazepam 10 mg, thiamine 500 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Brief motivational intervention, planned community detoxification with a reducing course of chlordiazepoxide, thiamine, family support and mutual-help group linkage. Do not stop drinking abruptly without medical support; return with seizures, confusion or vomiting blood."
         }
       },
       "lab_results": [
@@ -100967,8 +101074,8 @@
         "mrn_no": "EV000128",
         "event_index": 5,
         "date_offset": "-1.1 years",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Alcohol Use Disorder",
@@ -100980,9 +101087,9 @@
         ]
       },
       "vitals": {
-        "BP": "116/76",
-        "PR": 109,
-        "Temp_celsius": 36.6,
+        "BP": "120/76",
+        "PR": 105,
+        "Temp_celsius": 37.0,
         "RR": 16,
         "oxygen_saturation_pct": 98,
         "weight_kg": 55.8,
@@ -100991,19 +101098,18 @@
         "height_cm": 154.9
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Aichatou Ousmane",
+          "name": "Dr. Ramatou Moussa",
           "sex": "F",
-          "specialty": "Emergency Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "Physician Associate"
         },
         "note": {
-          "reason": "Alcohol withdrawal delirium (delirium tremens), life-threatening: Admitted for alcohol withdrawal delirium: IV diazepam titrated to symptoms, IV thiamine before glucose, fluids and electrolyte correction",
-          "daily_notes": "Day 1: Issoufou attended with a friend, who reports shaking, sweating, seeing things that are not there and confusion starting 3 days after the last drink. No head injury. Agitated, confused, visual hallucinations, tremulous, sweating and tachycardic. Started diazepam 10 mg intravenous as needed; thiamine 500 mg intravenous three times daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Alcohol withdrawal delirium (delirium tremens), life-threatening presentation on a background of Iron-deficiency Anemia, Alcohol Use Disorder, Benign Prostatic Hyperplasia. Confusion, hallucinations and autonomic hyperactivity 2-3 days after stopping heavy drinking indicate withdrawal delirium; Wernicke's encephalopathy treated empirically.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 116/76 mmHg, PR 109 bpm, RR 16/min, SpO2 98%, Temp 36.6°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "admission_diagnosis": "Alcohol withdrawal delirium (delirium tremens) (severe)",
+          "discharge_diagnosis": "Alcohol withdrawal delirium (delirium tremens)",
+          "hospital_course_narrative": "Issoufou attended with a friend, who reports shaking, sweating, seeing things that are not there and confusion starting 2 days after the last drink. No head injury. On admission: BP 120/76 mmHg, PR 105 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 55.8 kg. Agitated, confused, visual hallucinations, tremulous, sweating and tachycardic. Confusion, hallucinations and autonomic hyperactivity 2-3 days after stopping heavy drinking indicate withdrawal delirium; Wernicke's encephalopathy treated empirically. Treated with diazepam 10 mg, thiamine 500 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Brief motivational intervention, planned community detoxification with a reducing course of chlordiazepoxide, thiamine, family support and mutual-help group linkage. Do not stop drinking abruptly without medical support; return with seizures, confusion or vomiting blood."
         }
       },
       "lab_results": [
@@ -104124,8 +104230,8 @@
         "note": {
           "subjective": "Kwabena reports burning pain, pins and needles and numbness in both feet, worse at night, for the past 3 months. No weakness, no bladder or bowel symptoms, no foot ulcers.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 64.2 kg. Stocking distribution loss of vibration and monofilament sensation, absent ankle reflexes, feet intact with dry skin, pedal pulses present.",
-          "assessment": "Diabetic peripheral neuropathy, mild presentation on a background of Chronic Kidney Disease. Symmetrical length-dependent sensory neuropathy in long-standing diabetes; B12 deficiency on metformin and alcohol excluded.",
-          "plan": "1. Investigations: Blood Glucose and HbA1c, Vitamin B12, Renal Function Panel. 2. amitriptyline 10 mg oral once daily, titrate to 25 mg over 4 weeks. 3. metformin 500 mg oral twice daily, long-term. 4. Amitriptyline at night titrated for neuropathic pain, tighter glycaemic control, daily foot inspection, proper footwear, podiatry review. 5. Inspect feet daily; return with any wound, colour change or swelling of the foot."
+          "assessment": "Diabetic peripheral neuropathy, mild presentation on a background of Chronic Kidney Disease. Symmetrical length-dependent sensory neuropathy in long-standing diabetes; B12 deficiency on insulin glargine and alcohol excluded.",
+          "plan": "1. Investigations: Blood Glucose and HbA1c, Vitamin B12, Renal Function Panel. 2. amitriptyline 10 mg oral once daily, titrate to 25 mg over 4 weeks. 3. insulin glargine 10 units oral twice daily, long-term. 4. Amitriptyline at night titrated for neuropathic pain, tighter glycaemic control, daily foot inspection, proper footwear, podiatry review. 5. Inspect feet daily; return with any wound, colour change or swelling of the foot."
         }
       },
       "lab_results": [
@@ -104202,11 +104308,11 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "metformin",
-          "dosage": 500.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "twice daily",
+          "drug_name": "insulin glargine",
+          "dosage": 10.0,
+          "dosage_unit": "units",
+          "route": "subcutaneous",
+          "frequency": "once daily",
           "duration": "long-term",
           "adherence_status_verified": true
         }
@@ -104636,8 +104742,8 @@
         "note": {
           "subjective": "Kwabena describes burning pain, pins and needles and numbness in both feet, worse at night, for 3 months. No weakness, no bladder or bowel symptoms, no foot ulcers.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 64.2 kg. Stocking distribution loss of vibration and monofilament sensation, absent ankle reflexes, feet intact with dry skin, pedal pulses present.",
-          "assessment": "Diabetic peripheral neuropathy, mild presentation on a background of Chronic Kidney Disease. Symmetrical length-dependent sensory neuropathy in long-standing diabetes; B12 deficiency on metformin and alcohol excluded.",
-          "plan": "1. Investigations: Blood Glucose and HbA1c, Vitamin B12, Renal Function Panel. 2. amitriptyline 10 mg oral once daily, titrate to 25 mg over 4 weeks. 3. metformin 500 mg oral twice daily, long-term. 4. Amitriptyline at night titrated for neuropathic pain, tighter glycaemic control, daily foot inspection, proper footwear, podiatry review. 5. Inspect feet daily; return with any wound, colour change or swelling of the foot."
+          "assessment": "Diabetic peripheral neuropathy, mild presentation on a background of Chronic Kidney Disease. Symmetrical length-dependent sensory neuropathy in long-standing diabetes; B12 deficiency on insulin glargine and alcohol excluded.",
+          "plan": "1. Investigations: Blood Glucose and HbA1c, Vitamin B12, Renal Function Panel. 2. amitriptyline 10 mg oral once daily, titrate to 25 mg over 4 weeks. 3. insulin glargine 10 units oral twice daily, long-term. 4. Amitriptyline at night titrated for neuropathic pain, tighter glycaemic control, daily foot inspection, proper footwear, podiatry review. 5. Inspect feet daily; return with any wound, colour change or swelling of the foot."
         }
       },
       "lab_results": [
@@ -104714,11 +104820,11 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "metformin",
-          "dosage": 500.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "twice daily",
+          "drug_name": "insulin glargine",
+          "dosage": 10.0,
+          "dosage_unit": "units",
+          "route": "subcutaneous",
+          "frequency": "once daily",
           "duration": "long-term",
           "adherence_status_verified": true
         }
@@ -105067,8 +105173,8 @@
         "note": {
           "subjective": "Kwabena gives a history of burning pain, pins and needles and numbness in both feet, worse at night, over the last 6 weeks. No foot ulcers, no weakness, no bladder or bowel symptoms.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 64.2 kg. Stocking distribution loss of vibration and monofilament sensation, absent ankle reflexes, feet intact with dry skin, pedal pulses present.",
-          "assessment": "Diabetic peripheral neuropathy, mild presentation on a background of Chronic Kidney Disease. Symmetrical length-dependent sensory neuropathy in long-standing diabetes; B12 deficiency on metformin and alcohol excluded.",
-          "plan": "1. Investigations: Blood Glucose and HbA1c, Vitamin B12, Renal Function Panel. 2. amitriptyline 10 mg oral once daily, titrate to 25 mg over 4 weeks. 3. metformin 500 mg oral twice daily, long-term. 4. Amitriptyline at night titrated for neuropathic pain, tighter glycaemic control, daily foot inspection, proper footwear, podiatry review. 5. Inspect feet daily; return with any wound, colour change or swelling of the foot."
+          "assessment": "Diabetic peripheral neuropathy, mild presentation on a background of Chronic Kidney Disease. Symmetrical length-dependent sensory neuropathy in long-standing diabetes; B12 deficiency on insulin glargine and alcohol excluded.",
+          "plan": "1. Investigations: Blood Glucose and HbA1c, Vitamin B12, Renal Function Panel. 2. amitriptyline 10 mg oral once daily, titrate to 25 mg over 4 weeks. 3. insulin glargine 10 units oral twice daily, long-term. 4. Amitriptyline at night titrated for neuropathic pain, tighter glycaemic control, daily foot inspection, proper footwear, podiatry review. 5. Inspect feet daily; return with any wound, colour change or swelling of the foot."
         }
       },
       "lab_results": [
@@ -105145,11 +105251,11 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "metformin",
-          "dosage": 500.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "twice daily",
+          "drug_name": "insulin glargine",
+          "dosage": 10.0,
+          "dosage_unit": "units",
+          "route": "subcutaneous",
+          "frequency": "once daily",
           "duration": "long-term",
           "adherence_status_verified": true
         }
@@ -105193,8 +105299,8 @@
         "note": {
           "subjective": "Kwabena presents with burning pain, pins and needles and numbness in both feet, worse at night, for 6 weeks now. No foot ulcers, no weakness, no bladder or bowel symptoms.",
           "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 64.2 kg. Stocking distribution loss of vibration and monofilament sensation, absent ankle reflexes, feet intact with dry skin, pedal pulses present.",
-          "assessment": "Diabetic peripheral neuropathy, moderate presentation on a background of Chronic Kidney Disease. Symmetrical length-dependent sensory neuropathy in long-standing diabetes; B12 deficiency on metformin and alcohol excluded.",
-          "plan": "1. Investigations: Blood Glucose and HbA1c, Vitamin B12, Renal Function Panel. 2. amitriptyline 10 mg oral once daily, titrate to 25 mg over 4 weeks. 3. metformin 500 mg oral twice daily, long-term. 4. Amitriptyline at night titrated for neuropathic pain, tighter glycaemic control, daily foot inspection, proper footwear, podiatry review. 5. Inspect feet daily; return with any wound, colour change or swelling of the foot."
+          "assessment": "Diabetic peripheral neuropathy, moderate presentation on a background of Chronic Kidney Disease. Symmetrical length-dependent sensory neuropathy in long-standing diabetes; B12 deficiency on insulin glargine and alcohol excluded.",
+          "plan": "1. Investigations: Blood Glucose and HbA1c, Vitamin B12, Renal Function Panel. 2. amitriptyline 10 mg oral once daily, titrate to 25 mg over 4 weeks. 3. insulin glargine 10 units oral twice daily, long-term. 4. Amitriptyline at night titrated for neuropathic pain, tighter glycaemic control, daily foot inspection, proper footwear, podiatry review. 5. Inspect feet daily; return with any wound, colour change or swelling of the foot."
         }
       },
       "lab_results": [
@@ -105271,11 +105377,11 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "metformin",
-          "dosage": 500.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "twice daily",
+          "drug_name": "insulin glargine",
+          "dosage": 10.0,
+          "dosage_unit": "units",
+          "route": "subcutaneous",
+          "frequency": "once daily",
           "duration": "long-term",
           "adherence_status_verified": true
         }
@@ -115526,6 +115632,10 @@
           {
             "name": "Guillain-Barre syndrome",
             "icd10_code": "G61.0"
+          },
+          {
+            "name": "Acute poliomyelitis (historical)",
+            "icd10_code": "A80.9"
           }
         ]
       },
@@ -117535,7 +117645,7 @@
         ]
       },
       "vitals": {
-        "BP": "118/76",
+        "BP": "120/76",
         "PR": 85,
         "Temp_celsius": 37.2,
         "RR": 18,
@@ -117548,14 +117658,14 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Balkissa Sani",
+          "name": "Zeinabou Sani",
           "sex": "F",
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Aichatou has come in with productive cough, evening fevers, drenching night sweats and weight loss over the last 6 weeks. No previous TB treatment, rifampicin resistance not detected.",
-          "objective": "BP 118/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 96% on room air, weight 57.1 kg. Afebrile at review, BMI 24.2 after recent weight loss, coarse crackles in the right upper zone, no clubbing.",
-          "assessment": "Chronic cough with constitutional symptoms and GeneXpert MTB detected without rifampicin resistance confirms drug-susceptible pulmonary TB. Impression: Bacteriologically confirmed drug-susceptible pulmonary tuberculosis, moderate.",
+          "subjective": "Aichatou presents with productive cough, evening fevers, drenching night sweats and weight loss for 3 weeks. No previous TB treatment, rifampicin resistance not detected.",
+          "objective": "BP 120/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 96% on room air, weight 57.1 kg. Afebrile at review, BMI 24.2 after recent weight loss, coarse crackles in the right upper zone, no clubbing.",
+          "assessment": "Bacteriologically confirmed drug-susceptible pulmonary tuberculosis, moderate presentation. Chronic cough with constitutional symptoms and GeneXpert MTB detected without rifampicin resistance confirms drug-susceptible pulmonary TB.",
           "plan": "1. Investigations: Sputum GeneXpert MTB/RIF, HIV Rapid Test, Full Blood Count, Liver Function Tests, Chest XRAY. 2. rifampicin/isoniazid/pyrazinamide/ethambutol 600 mg oral once daily for 2 months intensive phase. 3. pyridoxine 25 mg oral once daily, throughout TB treatment. 4. Start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support. 5. Never stop tablets early; return with yellow eyes, rash, visual changes or vomiting."
         }
       },
@@ -122275,8 +122385,8 @@
         "mrn_no": "EV000160",
         "event_index": 5,
         "date_offset": "-1.8 years",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Obstructive Pulmonary Disease",
@@ -122288,10 +122398,10 @@
         ]
       },
       "vitals": {
-        "BP": "119/76",
+        "BP": "118/76",
         "PR": 85,
         "Temp_celsius": 37.2,
-        "RR": 29,
+        "RR": 26,
         "oxygen_saturation_pct": 88,
         "weight_kg": 70.7,
         "muac_cm": null,
@@ -122299,19 +122409,18 @@
         "height_cm": 180.3
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Aisha Musa",
+          "name": "Rukayat Afolabi",
           "sex": "F",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "General Clinical Officer"
         },
         "note": {
-          "reason": "Acute exacerbation of COPD, life-threatening: Admitted for controlled oxygen to 88-92%, nebulised bronchodilators, prednisolone and antibiotics for an infective exacerbation",
-          "daily_notes": "Day 1: Segun attended with an adult child, who reports worsening breathlessness, more purulent sputum and drowsiness for 3 days. No haemoptysis. Using accessory muscles, hypoxic on air, widespread wheeze, drowsy with bounding pulse. Started salbutamol nebulised 5 mg inhalation every 6 hours; prednisolone 40 mg oral once daily; amoxicillin/clavulanate 625 mg oral three times daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Acute exacerbation of COPD, life-threatening presentation on a background of Major Depressive Disorder, Vitiligo. Post-bronchodilator FEV1/FVC of 0.62 in a patient with smoke exposure confirms COPD.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 119/76 mmHg, PR 85 bpm, RR 29/min, SpO2 88%, Temp 37.2°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "admission_diagnosis": "Acute exacerbation of COPD (severe)",
+          "discharge_diagnosis": "Acute exacerbation of COPD",
+          "hospital_course_narrative": "Segun attended with an adult child, who reports worsening breathlessness, more purulent sputum and drowsiness for 2 days. No haemoptysis. On admission: BP 118/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 26/min, SpO2 88% on room air, weight 70.7 kg. Using accessory muscles, hypoxic on air, widespread wheeze, drowsy with bounding pulse. Post-bronchodilator FEV1/FVC of 0.62 in a patient with smoke exposure confirms COPD. Treated with salbutamol nebulised 5 mg, prednisolone 40 mg, amoxicillin/clavulanate 625 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Stop smoking and avoid indoor smoke, long-acting inhaler with salbutamol as needed, inhaler technique taught, pulmonary rehabilitation and vaccinations. Written action plan given; seek care early with increasing breathlessness, sputum colour change or drowsiness."
         }
       },
       "lab_results": [
@@ -122384,8 +122493,8 @@
         "mrn_no": "EV000160",
         "event_index": 6,
         "date_offset": "-20 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Obstructive Pulmonary Disease",
@@ -122397,10 +122506,10 @@
         ]
       },
       "vitals": {
-        "BP": "116/76",
+        "BP": "118/76",
         "PR": 85,
         "Temp_celsius": 37.2,
-        "RR": 29,
+        "RR": 26,
         "oxygen_saturation_pct": 88,
         "weight_kg": 70.7,
         "muac_cm": null,
@@ -122408,19 +122517,18 @@
         "height_cm": 180.3
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Emeka Oyelaran",
-          "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "District/General Hospital"
+          "name": "Dr. Ijeoma Musa",
+          "sex": "F",
+          "specialty": "Physician Associate"
         },
         "note": {
-          "reason": "Acute exacerbation of COPD, life-threatening: Admitted for controlled oxygen to 88-92%, nebulised bronchodilators, prednisolone and antibiotics for an infective exacerbation",
-          "daily_notes": "Day 1: Segun attended with an adult child, who reports worsening breathlessness, more purulent sputum and drowsiness for 3 days. No haemoptysis. Using accessory muscles, hypoxic on air, widespread wheeze, drowsy with bounding pulse. Started salbutamol nebulised 5 mg inhalation every 6 hours; prednisolone 40 mg oral once daily; amoxicillin/clavulanate 625 mg oral three times daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Acute exacerbation of COPD, life-threatening presentation on a background of Major Depressive Disorder, Vitiligo. Post-bronchodilator FEV1/FVC of 0.62 in a patient with smoke exposure confirms COPD.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 116/76 mmHg, PR 85 bpm, RR 29/min, SpO2 88%, Temp 37.2°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "admission_diagnosis": "Acute exacerbation of COPD (severe)",
+          "discharge_diagnosis": "Acute exacerbation of COPD",
+          "hospital_course_narrative": "Segun attended with an adult child, who reports worsening breathlessness, more purulent sputum and drowsiness for 4 days. No haemoptysis. On admission: BP 118/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 26/min, SpO2 88% on room air, weight 70.7 kg. Using accessory muscles, hypoxic on air, widespread wheeze, drowsy with bounding pulse. Post-bronchodilator FEV1/FVC of 0.62 in a patient with smoke exposure confirms COPD. Treated with salbutamol nebulised 5 mg, prednisolone 40 mg, amoxicillin/clavulanate 625 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Stop smoking and avoid indoor smoke, long-acting inhaler with salbutamol as needed, inhaler technique taught, pulmonary rehabilitation and vaccinations. Written action plan given; seek care early with increasing breathlessness, sputum colour change or drowsiness."
         }
       },
       "lab_results": [
@@ -126372,8 +126480,8 @@
         ]
       },
       "vitals": {
-        "BP": "116/76",
-        "PR": 79,
+        "BP": "120/76",
+        "PR": 83,
         "Temp_celsius": 37.9,
         "RR": 17,
         "oxygen_saturation_pct": 98,
@@ -126391,8 +126499,8 @@
         },
         "note": {
           "subjective": "Yaw attended with an adult child, who reports runny nose, sore throat, sneezing, mild cough and low-grade fever for 2 days. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
-          "objective": "BP 116/76 mmHg, PR 79 bpm, Temp 37.9°C, RR 17/min, SpO2 98% on room air, weight 43.9 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
-          "assessment": "Acute viral upper respiratory tract infection, mild presentation on a background of Pulmonary Tuberculosis, Type 2 Diabetes Mellitus, Hypertension, Epilepsy, chronic management. Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated.",
+          "objective": "BP 120/76 mmHg, PR 83 bpm, Temp 37.9°C, RR 17/min, SpO2 98% on room air, weight 43.9 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
+          "assessment": "Acute viral upper respiratory tract infection, mild presentation on a background of Type 2 Diabetes Mellitus, Hypertension, Epilepsy. Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated.",
           "plan": "1. paracetamol 1000 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
         }
       },
@@ -126567,8 +126675,8 @@
         "mrn_no": "EV000164",
         "event_index": 19,
         "date_offset": "-11 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Anaphylaxis",
@@ -126580,9 +126688,9 @@
         ]
       },
       "vitals": {
-        "BP": "74/49",
-        "PR": 110,
-        "Temp_celsius": 36.8,
+        "BP": "84/53",
+        "PR": 105,
+        "Temp_celsius": 36.7,
         "RR": 18,
         "oxygen_saturation_pct": 88,
         "weight_kg": 43.9,
@@ -126591,19 +126699,18 @@
         "height_cm": 174.4
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Osei Boateng",
+          "name": "Dr. Yaw Danquah",
           "sex": "M",
-          "specialty": "Emergency Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "reason": "Anaphylaxis, life-threatening: IM adrenaline into the anterolateral thigh repeated at 5 minutes, lie flat with legs raised, high-flow oxygen, IV fluid bolus, nebulised salbutamol, antihistamine and hydrocortisone as adjuncts, observe at least 12 hours",
-          "daily_notes": "Day 1: Yaw attended with an adult child, who reports sudden widespread hives, lip and tongue swelling, wheezing and lightheadedness within minutes of exposure to a trigger, under an hour before arrival. No previous anaphylaxis known. Generalised urticaria, angioedema of lips and tongue, audible wheeze, hypoxic on air, hypotensive, tachycardic. Started adrenaline (epinephrine) 1:1000 0.5 mg intramuscular as needed; sodium chloride 0.9% 1000 mL intravenous every 24 hours; chlorphenamine 10 mg intravenous every 8 hours; hydrocortisone 200 mg intravenous every 6 hours. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Anaphylaxis, life-threatening presentation on a background of Pulmonary Tuberculosis, Type 2 Diabetes Mellitus, Hypertension, Epilepsy, chronic management. Acute multisystem allergic reaction with respiratory and cardiovascular compromise after a likely allergen exposure.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 74/49 mmHg, PR 110 bpm, RR 18/min, SpO2 88%, Temp 36.8°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Yaw attended with an adult child, who reports sudden widespread hives, lip and tongue swelling, wheezing and lightheadedness within minutes of exposure to a trigger, under an hour before arrival. No previous anaphylaxis known.",
+          "objective": "BP 84/53 mmHg, PR 105 bpm, Temp 36.7°C, RR 18/min, SpO2 88% on room air, weight 43.9 kg. Generalised urticaria, angioedema of lips and tongue, audible wheeze, hypoxic on air, hypotensive, tachycardic.",
+          "assessment": "Anaphylaxis, severe presentation on a background of Type 2 Diabetes Mellitus, Hypertension, Epilepsy. Acute multisystem allergic reaction with respiratory and cardiovascular compromise after a likely allergen exposure.",
+          "plan": "1. Investigations: Serum Mast Cell Tryptase. 2. adrenaline (epinephrine) 1:1000 0.5 mg intramuscular as needed, repeat every 5 minutes if no improvement. 3. sodium chloride 0.9% 1000 mL intravenous every 24 hours, bolus. 4. chlorphenamine 10 mg intravenous every 8 hours for 24 hours. 5. hydrocortisone 200 mg intravenous every 6 hours for 24 hours. 6. IM adrenaline into the anterolateral thigh repeated at 5 minutes, lie flat with legs raised, high-flow oxygen, IV fluid bolus, nebulised salbutamol, antihistamine and hydrocortisone as adjuncts, observe at least 12 hours. 7. Adrenaline auto-injector and allergy card issued, trigger avoidance taught, allergy clinic referral; use adrenaline and call for help at the first sign of recurrence."
         }
       },
       "lab_results": [
@@ -130107,9 +130214,9 @@
         ]
       },
       "vitals": {
-        "BP": "77/49",
+        "BP": "74/49",
         "PR": 85,
-        "Temp_celsius": 39.5,
+        "Temp_celsius": 39.2,
         "RR": 18,
         "oxygen_saturation_pct": 96,
         "weight_kg": 76.4,
@@ -130120,17 +130227,17 @@
       "note": {
         "note_type": "ICU Daily Progress Note",
         "author_role": {
-          "name": "Dr. Rachidatou Kponou",
-          "sex": "F",
-          "specialty": "Emergency Medicine",
+          "name": "Dr. Ibrahim Oyelaran",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
           "reason": "Septic shock, life-threatening: Sepsis bundle within the first hour: cultures, IV broad-spectrum antibiotics, 30 mL/kg crystalloid, vasopressors for persistent hypotension, catheter for urine output",
-          "daily_notes": "Day 1: Ayodele presents with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 1 day. No recent surgery, no bleeding, no chest pain. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Started ceftriaxone 2 g intravenous once daily; Ringer's lactate 1000 mL intravenous every 8 hours; norepinephrine 8 mcg intravenous as needed. Day 2-3: required vasopressors for 36 hours, grew E. coli from blood and urine, and was stepped down after haemodynamic stability.",
-          "assessment": "Suspected infection with hypotension and raised lactate meets septic shock criteria; urinary and chest sources considered. Impression: Septic shock, life-threatening.",
+          "daily_notes": "Day 1: Ayodele presents with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 3 days. No recent surgery, no bleeding, no chest pain. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Started ceftriaxone 2 g intravenous once daily; Ringer's lactate 1000 mL intravenous every 8 hours; norepinephrine 8 mcg intravenous as needed. Day 2-3: required vasopressors for 36 hours, grew E. coli from blood and urine, and was stepped down after haemodynamic stability.",
+          "assessment": "Septic shock, life-threatening presentation on a background of Type 2 Diabetes Mellitus. Suspected infection with hypotension and raised lactate meets septic shock criteria; urinary and chest sources considered.",
           "operative_log": null,
-          "observations": "Admission vitals BP 77/49 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 39.5°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "observations": "Admission vitals BP 74/49 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 39.2°C; hourly observations and fluid balance charted, trending toward normal by day 3."
         }
       },
       "lab_results": [
@@ -133835,9 +133942,9 @@
         ]
       },
       "vitals": {
-        "BP": "117/76",
-        "PR": 75,
-        "Temp_celsius": 36.7,
+        "BP": "116/76",
+        "PR": 74,
+        "Temp_celsius": 36.6,
         "RR": 16,
         "oxygen_saturation_pct": 98,
         "weight_kg": 82.4,
@@ -133848,14 +133955,13 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Awino Onyango",
-          "sex": "F",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "name": "Dr. Wafula Onyango",
+          "sex": "M",
+          "specialty": "Physician Associate"
         },
         "note": {
-          "subjective": "Njeri attended with an adult child, who reports burning pain, pins and needles and numbness in both feet, worse at night, for 3 months. No foot ulcers, no weakness, no bladder or bowel symptoms.",
-          "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 82.4 kg. Stocking distribution loss of vibration and monofilament sensation, absent ankle reflexes, feet intact with dry skin, pedal pulses present.",
+          "subjective": "Njeri attended with an adult child, who reports burning pain, pins and needles and numbness in both feet, worse at night, for 6 weeks. No foot ulcers, no weakness, no bladder or bowel symptoms.",
+          "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 82.4 kg. Stocking distribution loss of vibration and monofilament sensation, absent ankle reflexes, feet intact with dry skin, pedal pulses present.",
           "assessment": "Diabetic peripheral neuropathy, mild presentation on a background of Recurrent Depressive Disorder, Type 2 Diabetes Mellitus, Obesity, Chronic Pancreatitis. Symmetrical length-dependent sensory neuropathy in long-standing diabetes; B12 deficiency on metformin and alcohol excluded.",
           "plan": "1. Investigations: Blood Glucose and HbA1c, Vitamin B12, Renal Function Panel. 2. amitriptyline 10 mg oral once daily, titrate to 25 mg over 4 weeks. 3. metformin 1000 mg oral twice daily, long-term. 4. Amitriptyline at night titrated for neuropathic pain, tighter glycaemic control, daily foot inspection, proper footwear, podiatry review. 5. Inspect feet daily; return with any wound, colour change or swelling of the foot."
         }
@@ -137590,8 +137696,8 @@
         "mrn_no": "EV000175",
         "event_index": 9,
         "date_offset": "-3 weeks",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Snake Envenomation with Systemic Toxicity",
@@ -137603,7 +137709,7 @@
         ]
       },
       "vitals": {
-        "BP": "75/49",
+        "BP": "85/53",
         "PR": 85,
         "Temp_celsius": 36.7,
         "RR": 18,
@@ -137614,19 +137720,18 @@
         "height_cm": 176.3
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Heba Zaki",
-          "sex": "F",
-          "specialty": "Emergency Medicine",
-          "facility_tier": "District/General Hospital"
+          "name": "Dr. Ashraf Soliman",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "reason": "Carpet viper (Echis) envenomation with coagulopathy, life-threatening: Immobilise the limb, IV polyvalent antivenom (children receive the same dose), repeat 20WBCT every 6 hours with further antivenom if still unclotted, tetanus toxoid, analgesia, no fasciotomy unless measured compartment pressure is high",
-          "daily_notes": "Day 1: Youssef presents with a snakebite on the foot while walking on a farm path about 6 hours before arrival, followed by painful swelling and bleeding gums. No ptosis. Swelling to the thigh with compartment tension, haematuria, persistent bleeding and hypotension. Started polyvalent snake antivenom (EchiTAb) 30 mL intravenous as needed; adrenaline (epinephrine) 1:1000 0.5 mg intramuscular as needed; tetanus-diphtheria toxoid 0.5 mL intramuscular every 24 hours; paracetamol 1000 mg oral four times daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Local swelling with incoagulable blood on the 20-minute whole blood clotting test indicates systemic viper envenomation needing antivenom. Impression: Carpet viper (Echis) envenomation with coagulopathy, life-threatening.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 75/49 mmHg, PR 85 bpm, RR 18/min, SpO2 97%, Temp 36.7°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Youssef presents with a snakebite on the foot while walking on a farm path about 6 hours before arrival, followed by painful swelling and bleeding gums. No ptosis.",
+          "objective": "BP 85/53 mmHg, PR 85 bpm, Temp 36.7°C, RR 18/min, SpO2 97% on room air, weight 73.9 kg. Swelling to the thigh with compartment tension, haematuria, persistent bleeding and hypotension.",
+          "assessment": "Carpet viper (Echis) envenomation with coagulopathy, severe presentation. Local swelling with incoagulable blood on the 20-minute whole blood clotting test indicates systemic viper envenomation needing antivenom.",
+          "plan": "1. Investigations: 20-Minute Whole Blood Clotting Test, Coagulation Screen, Full Blood Count, Renal Function Panel. 2. polyvalent snake antivenom (EchiTAb) 30 mL intravenous as needed, over 30 minutes, repeat if blood still unclotted at 6 hours. 3. adrenaline (epinephrine) 1:1000 0.5 mg intramuscular as needed, repeat every 5 minutes if no improvement. 4. tetanus-diphtheria toxoid 0.5 mL intramuscular every 24 hours, single dose. 5. paracetamol 1000 mg oral four times daily for 3 days. 6. Immobilise the limb, IV polyvalent antivenom (children receive the same dose), repeat 20WBCT every 6 hours with further antivenom if still unclotted, tetanus toxoid, analgesia, no fasciotomy unless measured compartment pressure is high. 7. Watch for delayed serum sickness (fever, rash, joint pains) in 1-2 weeks; return with any bleeding."
         }
       },
       "lab_results": [
@@ -139763,7 +139868,7 @@
           "subjective": "Nyasha presents with recurrent generalised tonic-clonic seizures, most recently 3 months ago, with tongue biting and post-ictal confusion. No fever, no head injury, no alcohol or drug use.",
           "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 62.1 kg. Alert and oriented, no focal neurological deficit, healed lateral tongue bite.",
           "assessment": "Epilepsy, stable presentation on a background of Type 2 Diabetes Mellitus. Two or more unprovoked seizures confirm epilepsy; EEG and imaging guide classification; adherence and triggers reviewed.",
-          "plan": "1. Investigations: Serum Electrolytes, Random Blood Glucose, Full Blood Count, Head CT. 2. carbamazepine 200 mg oral twice daily, long-term. 3. Carbamazepine titrated, seizure diary, sleep hygiene, avoid alcohol, water and heights safety advice, no driving until seizure-free per local rules. 4. Family taught first aid: place on side, time the seizure and call for help if it lasts over 5 minutes or repeats."
+          "plan": "1. Investigations: Serum Electrolytes, Random Blood Glucose, Full Blood Count, Head CT. 2. levetiracetam 500 mg oral twice daily, long-term. 3. levetiracetam titrated, seizure diary, sleep hygiene, avoid alcohol, water and heights safety advice, no driving until seizure-free per local rules. 4. Family taught first aid: place on side, time the seizure and call for help if it lasts over 5 minutes or repeats."
         }
       },
       "lab_results": [
@@ -139825,8 +139930,8 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "carbamazepine",
-          "dosage": 200.0,
+          "drug_name": "levetiracetam",
+          "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "twice daily",
@@ -139996,8 +140101,8 @@
         "mrn_no": "EV000178",
         "event_index": 3,
         "date_offset": "-22 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Status Epilepticus",
@@ -140009,10 +140114,10 @@
         ]
       },
       "vitals": {
-        "BP": "136/86",
-        "PR": 84,
-        "Temp_celsius": 37.1,
-        "RR": 18,
+        "BP": "136/85",
+        "PR": 81,
+        "Temp_celsius": 36.9,
+        "RR": 17,
         "oxygen_saturation_pct": 88,
         "weight_kg": 62.1,
         "muac_cm": null,
@@ -140020,19 +140125,17 @@
         "height_cm": 170.3
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Simba Ncube",
+          "name": "Blessing Mutasa",
           "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "General Clinical Officer"
         },
         "note": {
-          "reason": "Convulsive status epilepticus, life-threatening: Airway and oxygen, IV diazepam repeated once, phenytoin loading, then intubation for refractory status; CT head, lumbar puncture if febrile, and treat the cause",
-          "daily_notes": "Day 1: Nyasha presents with continuous generalised convulsions without regaining consciousness, starting under an hour before arrival. No known head trauma; relatives unsure of medication adherence. Ongoing generalised tonic-clonic seizure, GCS 3 during convulsion, hypoxic on air, glucose 5.1 mmol/L. Started diazepam 10 mg intravenous as needed; phenytoin 1200 mg intravenous every 24 hours. Day 2-3: seizures terminated after phenytoin loading, extubated on day 2 and restarted on maintenance antiseizure medicine.",
-          "assessment": "Convulsive status epilepticus, life-threatening presentation on a background of Type 2 Diabetes Mellitus, Epilepsy. Seizure activity beyond 5 minutes is status epilepticus; hypoglycaemia excluded, infection, withdrawal and structural causes to be sought.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 136/86 mmHg, PR 84 bpm, RR 18/min, SpO2 88%, Temp 37.1°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Nyasha presents with continuous generalised convulsions without regaining consciousness, starting under an hour before arrival. No known head trauma; relatives unsure of medication adherence.",
+          "objective": "BP 136/85 mmHg, PR 81 bpm, Temp 36.9°C, RR 17/min, SpO2 88% on room air, weight 62.1 kg. Ongoing generalised tonic-clonic seizure, GCS 3 during convulsion, hypoxic on air, glucose 5.1 mmol/L.",
+          "assessment": "Convulsive status epilepticus, severe presentation on a background of Type 2 Diabetes Mellitus, Epilepsy. Seizure activity beyond 5 minutes is status epilepticus; hypoglycaemia excluded, infection, withdrawal and structural causes to be sought.",
+          "plan": "1. Investigations: Serum Electrolytes, Random Blood Glucose, Full Blood Count, Malaria Rapid Diagnostic Test, Head CT. 2. diazepam 10 mg intravenous as needed, for seizures over 5 minutes, repeat once. 3. levetiracetam 500 mg intravenous every 24 hours, loading dose 20 mg/kg over 20 minutes. 4. Airway and oxygen, IV diazepam repeated once, levetiracetam loading, then intubation for refractory status; CT head, lumbar puncture if febrile, and treat the cause. 5. Adherence counselling and rescue medication plan for the family after recovery."
         }
       },
       "lab_results": [
@@ -140123,12 +140226,12 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "phenytoin",
-          "dosage": 1200.0,
+          "drug_name": "levetiracetam",
+          "dosage": 500.0,
           "dosage_unit": "mg",
-          "route": "intravenous",
-          "frequency": "every 24 hours",
-          "duration": "loading dose 20 mg/kg over 20 minutes",
+          "route": "oral",
+          "frequency": "twice daily",
+          "duration": "long-term",
           "adherence_status_verified": true
         }
       ]
@@ -140508,7 +140611,7 @@
       "note": {
         "note_type": "ICU Daily Progress Note",
         "author_role": {
-          "name": "Dr. Munyaradzi Ncube",
+          "name": "Dr. Simba Ncube",
           "sex": "M",
           "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "District/General Hospital"
@@ -140516,7 +140619,7 @@
         "note": {
           "reason": "Major burns (30% total body surface area, mixed partial and full thickness), life-threatening: Two large-bore lines, Ringer's lactate by Parkland formula (4 mL/kg/%TBSA over 24 hours, half in the first 8 hours) titrated to urine output, catheter, IV morphine, cling film then silver sulfadiazine dressings, tetanus, early nutrition, burns unit",
           "daily_notes": "Day 1: Nyasha presents with scald and flame burns to the trunk and limbs from a kerosene stove explosion since this morning before arrival. Burn occurred outdoors, no hoarseness or soot in the mouth. Partial and full-thickness burns to anterior trunk and both arms estimated at 30% TBSA by Lund-Browder chart, no circumferential burns, airway patent. Started Ringer's lactate 1000 mL intravenous every 8 hours; morphine 5 mg intravenous every 6 hours; tetanus-diphtheria toxoid 0.5 mL intramuscular every 24 hours; silver sulfadiazine cream 1 % topical once daily. Day 2-3: was resuscitated to target urine output, underwent staged excision and skin grafting, and started physiotherapy.",
-          "assessment": "Major burn requiring Parkland-guided resuscitation, analgesia and specialist burn care; inhalation injury not evident. Impression: Major burns (30% total body surface area, mixed partial and full thickness), life-threatening.",
+          "assessment": "Major burns (30% total body surface area, mixed partial and full thickness), life-threatening presentation on a background of Type 2 Diabetes Mellitus, Epilepsy. Major burn requiring Parkland-guided resuscitation, analgesia and specialist burn care; inhalation injury not evident.",
           "operative_log": null,
           "observations": "Admission vitals BP 101/64 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 37.2°C; hourly observations and fluid balance charted, trending toward normal by day 3."
         }
@@ -140876,8 +140979,8 @@
         "mrn_no": "EV000178",
         "event_index": 11,
         "date_offset": "-4 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Status Epilepticus",
@@ -140889,10 +140992,10 @@
         ]
       },
       "vitals": {
-        "BP": "136/86",
-        "PR": 84,
-        "Temp_celsius": 37.1,
-        "RR": 18,
+        "BP": "136/85",
+        "PR": 82,
+        "Temp_celsius": 37.0,
+        "RR": 17,
         "oxygen_saturation_pct": 88,
         "weight_kg": 62.1,
         "muac_cm": null,
@@ -140900,19 +141003,18 @@
         "height_cm": 170.3
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Munyaradzi Ncube",
-          "sex": "M",
+          "name": "Dr. Nyasha Ncube",
+          "sex": "F",
           "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "District/General Hospital"
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "reason": "Convulsive status epilepticus, life-threatening: Airway and oxygen, IV diazepam repeated once, levetiracetam loading, then intubation for refractory status; CT head, lumbar puncture if febrile, and treat the cause",
-          "daily_notes": "Day 1: Nyasha presents with continuous generalised convulsions without regaining consciousness, starting about 20 minutes before arrival. No known head trauma; relatives unsure of medication adherence. Ongoing generalised tonic-clonic seizure, GCS 3 during convulsion, hypoxic on air, glucose 5.1 mmol/L. Started diazepam 10 mg intravenous as needed; levetiracetam 500 mg intravenous every 24 hours. Day 2-3: seizures terminated after levetiracetam loading, extubated on day 2 and restarted on maintenance antiseizure medicine.",
-          "assessment": "Seizure activity beyond 5 minutes is status epilepticus; hypoglycaemia excluded, infection, withdrawal and structural causes to be sought. Impression: Convulsive status epilepticus, life-threatening.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 136/86 mmHg, PR 84 bpm, RR 18/min, SpO2 88%, Temp 37.1°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Nyasha presents with continuous generalised convulsions without regaining consciousness, starting under an hour before arrival. No known head trauma; relatives unsure of medication adherence.",
+          "objective": "BP 136/85 mmHg, PR 82 bpm, Temp 37.0°C, RR 17/min, SpO2 88% on room air, weight 62.1 kg. Ongoing generalised tonic-clonic seizure, GCS 3 during convulsion, hypoxic on air, glucose 5.1 mmol/L.",
+          "assessment": "Convulsive status epilepticus, severe presentation on a background of Type 2 Diabetes Mellitus, Epilepsy. Seizure activity beyond 5 minutes is status epilepticus; hypoglycaemia excluded, infection, withdrawal and structural causes to be sought.",
+          "plan": "1. Investigations: Serum Electrolytes, Random Blood Glucose, Full Blood Count, Malaria Rapid Diagnostic Test, Head CT. 2. diazepam 10 mg intravenous as needed, for seizures over 5 minutes, repeat once. 3. levetiracetam 500 mg intravenous every 24 hours, loading dose 20 mg/kg over 20 minutes. 4. Airway and oxygen, IV diazepam repeated once, levetiracetam loading, then intubation for refractory status; CT head, lumbar puncture if febrile, and treat the cause. 5. Adherence counselling and rescue medication plan for the family after recovery."
         }
       },
       "lab_results": [
@@ -141018,8 +141120,8 @@
         "mrn_no": "EV000178",
         "event_index": 12,
         "date_offset": "-3 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Allergic Drug Reaction (Stevens-Johnson Syndrome)",
@@ -141033,7 +141135,7 @@
       "vitals": {
         "BP": "101/64",
         "PR": 85,
-        "Temp_celsius": 39.6,
+        "Temp_celsius": 39.1,
         "RR": 18,
         "oxygen_saturation_pct": 96,
         "weight_kg": 62.1,
@@ -141042,19 +141144,18 @@
         "height_cm": 170.3
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Munyaradzi Ncube",
+          "name": "Dr. Takudzwa Ncube",
           "sex": "M",
           "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "District/General Hospital"
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "reason": "Stevens-Johnson syndrome/toxic epidermal necrolysis overlap, life-threatening: Stop the culprit drug permanently, burns-unit style care with warmed room, fluid resuscitation, non-adherent dressings, daily ophthalmology, mouth care, analgesia, nutrition and infection surveillance",
-          "daily_notes": "Day 1: Nyasha presents with fever, sore eyes and mouth followed by a painful spreading rash with blisters and skin peeling for 3 days, starting 2 weeks after a new medicine. No previous similar reaction, no known burn or scald. Febrile, haemorrhagic crusting of lips, bilateral purulent conjunctivitis, dusky target lesions with blisters and epidermal detachment over 15% body surface area, positive Nikolsky sign. Started Ringer's lactate 1000 mL intravenous every 8 hours; morphine 5 mg intravenous every 6 hours; chloramphenicol eye drops 0.5 % ophthalmic four times daily. Day 2-3: skin re-epithelialised over 3 weeks with intensive supportive care and no ocular scarring on discharge review.",
-          "assessment": "Mucocutaneous blistering with epidermal detachment after starting a high-risk drug (nevirapine, co-trimoxazole, carbamazepine or allopurinol); SCORTEN guides prognosis. Impression: Stevens-Johnson syndrome/toxic epidermal necrolysis overlap, life-threatening.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 101/64 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 39.6°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Nyasha presents with fever, sore eyes and mouth followed by a painful spreading rash with blisters and skin peeling for 4 days, starting 2 weeks after a new medicine. No previous similar reaction, no known burn or scald.",
+          "objective": "BP 101/64 mmHg, PR 85 bpm, Temp 39.1°C, RR 18/min, SpO2 96% on room air, weight 62.1 kg. Febrile, haemorrhagic crusting of lips, bilateral purulent conjunctivitis, dusky target lesions with blisters and epidermal detachment over 15% body surface area, positive Nikolsky sign.",
+          "assessment": "Stevens-Johnson syndrome/toxic epidermal necrolysis overlap, severe presentation on a background of Type 2 Diabetes Mellitus, Epilepsy. Mucocutaneous blistering with epidermal detachment after starting a high-risk drug (nevirapine, co-trimoxazole, carbamazepine or allopurinol); SCORTEN guides prognosis.",
+          "plan": "1. Investigations: Full Blood Count, Renal Function Panel, Liver Function Tests, Blood Culture. 2. Ringer's lactate 1000 mL intravenous every 8 hours, until rehydrated. 3. morphine 5 mg intravenous every 6 hours for 48 hours. 4. chloramphenicol eye drops 0.5 % ophthalmic four times daily, until eyes heal. 5. Stop the culprit drug permanently, burns-unit style care with warmed room, fluid resuscitation, non-adherent dressings, daily ophthalmology, mouth care, analgesia, nutrition and infection surveillance. 6. The drug is recorded as a lifelong allergy and a card issued; follow-up for eye and skin scarring."
         }
       },
       "lab_results": [
@@ -141446,6 +141547,10 @@
           {
             "name": "Guillain-Barre syndrome",
             "icd10_code": "G61.0"
+          },
+          {
+            "name": "Acute poliomyelitis (historical)",
+            "icd10_code": "A80.9"
           }
         ]
       },
@@ -155557,7 +155662,7 @@
           "subjective": "Ama attended with an adult child, who reports high fever, rigors, repeated vomiting, profound weakness and passing dark urine for 2 days. No recent travel outside the endemic area, no antimalarial taken before presentation.",
           "objective": "BP 101/64 mmHg, PR 85 bpm, Temp 38.9°C, RR 25/min, SpO2 96% on room air, weight 38.5 kg. Febrile, GCS 11/15, deep jaundice, severe pallor, acidotic breathing, reduced urine output on catheter.",
           "assessment": "Severe falciparum malaria, severe presentation on a background of Hypertension, Type 2 Diabetes Mellitus. Hyperparasitaemia with jaundice, anaemia and renal impairment meets WHO criteria for severe malaria.",
-          "plan": "1. Investigations: Blood Film for Malaria Parasites, Full Blood Count, Blood Glucose, Renal Function Panel. 2. artesunate 144 mg intravenous every 12 hours, at 0, 12 and 24 hours then daily until oral ACT. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. IV artesunate for at least 24 hours then a full oral ACT course, 4-hourly glucose checks, fluid balance charting and renal function monitoring. 5. Complete the oral ACT course at home and return with fever recurrence, dark urine, yellow eyes or reduced urine."
+          "plan": "1. Investigations: Blood Film for Malaria Parasites, Full Blood Count, Blood Glucose, Renal Function Panel. 2. artesunate 144 mg intravenous every 12 hours, at 0, 12 and 24 hours then daily until oral ACT. 3. paracetamol 580 mg oral four times daily for 3 days. 4. IV artesunate for at least 24 hours then a full oral ACT course, 4-hourly glucose checks, fluid balance charting and renal function monitoring. 5. Complete the oral ACT course at home and return with fever recurrence, dark urine, yellow eyes or reduced urine."
         }
       },
       "lab_results": [
@@ -155659,7 +155764,7 @@
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 1000.0,
+          "dosage": 580.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -157851,8 +157956,8 @@
         "mrn_no": "EV000202",
         "event_index": 14,
         "date_offset": "-4 weeks",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypertensive Crisis (urgency/emergency)",
@@ -157864,9 +157969,9 @@
         ]
       },
       "vitals": {
-        "BP": "186/122",
-        "PR": 84,
-        "Temp_celsius": 36.7,
+        "BP": "186/118",
+        "PR": 85,
+        "Temp_celsius": 37.0,
         "RR": 17,
         "oxygen_saturation_pct": 97,
         "weight_kg": 65.9,
@@ -157875,19 +157980,17 @@
         "height_cm": 154.6
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Kondwani Banda",
+          "name": "Lushomo Zulu",
           "sex": "F",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "General Clinical Officer"
         },
         "note": {
-          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring",
-          "daily_notes": "Day 1: Chola presents with severe headache, blurred vision, nausea and dizziness for a few hours, having run out of antihypertensives. No head trauma, no seizures. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Started labetalol 20 mg intravenous as needed; amlodipine 10 mg oral once daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Hypertensive emergency, life-threatening presentation on a background of Type 2 Diabetes Mellitus. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 186/122 mmHg, PR 84 bpm, RR 17/min, SpO2 97%, Temp 36.7°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Chola presents with severe headache, blurred vision, nausea and dizziness for since this morning, having run out of antihypertensives. No head trauma, no seizures.",
+          "objective": "BP 186/118 mmHg, PR 85 bpm, Temp 37.0°C, RR 17/min, SpO2 97% on room air, weight 65.9 kg. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine.",
+          "assessment": "Hypertensive emergency, severe presentation on a background of Type 2 Diabetes Mellitus, Hypertension, Chronic Hepatitis B. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
+          "plan": "1. Investigations: Renal Function Panel, Urinalysis (Dipstick), Cardiac Troponin I, Head CT. 2. labetalol 20 mg intravenous as needed, bolus then infusion titrated to BP. 3. amlodipine 10 mg oral once daily, long-term. 4. Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring. 5. Return immediately with chest pain, weakness, slurred speech, seizures or severe headache."
         }
       },
       "lab_results": [
@@ -159312,7 +159415,7 @@
           "subjective": "Kwabena was brought in by a parent, who reports runny nose, sore throat, sneezing, mild cough and low-grade fever for 2 days. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
           "objective": "BP 109/68 mmHg, PR 99 bpm, Temp 37.9°C, RR 22/min, SpO2 97% on room air, weight 29.2 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
           "assessment": "Acute viral upper respiratory tract infection, moderate presentation on a background of Sickle Cell Disease. Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated.",
-          "plan": "1. paracetamol 420 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
+          "plan": "1. paracetamol 440 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
         }
       },
       "lab_results": [],
@@ -159320,7 +159423,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 420.0,
+          "dosage": 440.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -159425,7 +159528,7 @@
           "subjective": "Kwabena was brought in by a parent, who reports runny nose, sore throat, sneezing, mild cough and low-grade fever for 1 day. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
           "objective": "BP 109/68 mmHg, PR 99 bpm, Temp 37.9°C, RR 22/min, SpO2 97% on room air, weight 29.2 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
           "assessment": "Acute viral upper respiratory tract infection, moderate presentation on a background of Sickle Cell Disease. Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated.",
-          "plan": "1. paracetamol 420 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
+          "plan": "1. paracetamol 440 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
         }
       },
       "lab_results": [],
@@ -159433,7 +159536,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 420.0,
+          "dosage": 440.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -161117,8 +161220,8 @@
         "mrn_no": "EV000209",
         "event_index": 8,
         "date_offset": "-15 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Drowning / Near-Drowning",
@@ -161130,7 +161233,7 @@
         ]
       },
       "vitals": {
-        "BP": "110/68",
+        "BP": "108/68",
         "PR": 99,
         "Temp_celsius": 35.3,
         "RR": 23,
@@ -161141,19 +161244,18 @@
         "height_cm": 125.0
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Otieno Kamau",
-          "sex": "M",
+          "name": "Dr. Wambui Kamau",
+          "sex": "F",
           "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Non-fatal drowning with hypoxaemia, life-threatening: Intubation and lung-protective ventilation, active rewarming, avoid prophylactic antibiotics unless contaminated water, neurological monitoring",
-          "daily_notes": "Day 1: Awino was brought in by a parent, who reports submersion in a river pulled out by bystanders 1 hour before arrival, coughing and vomiting water. No diving injury. GCS 8, frothy sputum, hypoxic on air, hypothermic. Started supportive management. Day 2-3: oxygen requirement resolved by 36 hours with clearing chest X-ray and normal neurological state.",
-          "assessment": "Non-fatal drowning with hypoxaemia, life-threatening presentation on a background of Vitiligo. Aspiration of water causing hypoxaemic lung injury; risk of delayed pulmonary oedema requires observation even if initially improving.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 110/68 mmHg, PR 99 bpm, RR 23/min, SpO2 88%, Temp 35.3°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Awino was brought in by a parent, who reports submersion in a river pulled out by bystanders 2 hours before arrival, coughing and vomiting water. No diving injury.",
+          "objective": "BP 108/68 mmHg, PR 99 bpm, Temp 35.3°C, RR 23/min, SpO2 88% on room air, weight 20.9 kg. GCS 8, frothy sputum, hypoxic on air, hypothermic.",
+          "assessment": "Non-fatal drowning with hypoxaemia, severe presentation on a background of Vitiligo. Aspiration of water causing hypoxaemic lung injury; risk of delayed pulmonary oedema requires observation even if initially improving.",
+          "plan": "1. Investigations: Arterial Blood Gas, Serum Electrolytes, Random Blood Glucose, Chest XRAY. 2. Intubation and lung-protective ventilation, active rewarming, avoid prophylactic antibiotics unless contaminated water, neurological monitoring. 3. Return with breathlessness, fever or confusion within 24-72 hours; water safety and swimming supervision advice."
         }
       },
       "lab_results": [
@@ -185438,15 +185540,15 @@
       "note": {
         "note_type": "ICU Daily Progress Note",
         "author_role": {
-          "name": "Dr. Senait Woldu",
+          "name": "Dr. Freweini Woldu",
           "sex": "F",
           "specialty": "Emergency Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
           "reason": "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea, life-threatening: Two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert, single-dose antibiotic",
-          "daily_notes": "Day 1: Habte presents with torrential watery diarrhoea and vomiting for a few hours with collapse and no urine since morning. No blood in stool, no known cardiac or renal disease. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Started Ringer's lactate 1000 mL intravenous every 8 hours; azithromycin 1000 mg oral every 24 hours; potassium chloride 600 mg oral three times daily. Day 2-3: received 7 litres of Ringer's lactate over 24 hours with restoration of pulse, blood pressure and urine output.",
-          "assessment": "Severe dehydration with shock from ongoing watery losses; cholera suspected in an outbreak area, with acidosis and pre-renal kidney injury. Impression: Hypovolaemic shock from severe dehydration due to acute watery diarrhoea, life-threatening.",
+          "daily_notes": "Day 1: Habte presents with torrential watery diarrhoea and vomiting for since this morning with collapse and no urine since morning. No blood in stool, no known cardiac or renal disease. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Started Ringer's lactate 1000 mL intravenous every 8 hours; azithromycin 1000 mg oral every 24 hours; potassium chloride 600 mg oral three times daily. Day 2-3: received 7 litres of Ringer's lactate over 24 hours with restoration of pulse, blood pressure and urine output.",
+          "assessment": "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea, life-threatening presentation. Severe dehydration with shock from ongoing watery losses; cholera suspected in an outbreak area, with acidosis and pre-renal kidney injury.",
           "operative_log": null,
           "observations": "Admission vitals BP 74/49 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 36.8°C; hourly observations and fluid balance charted, trending toward normal by day 3."
         }
@@ -185725,9 +185827,9 @@
         ]
       },
       "vitals": {
-        "BP": "74/49",
+        "BP": "75/49",
         "PR": 85,
-        "Temp_celsius": 36.8,
+        "Temp_celsius": 36.9,
         "RR": 18,
         "oxygen_saturation_pct": 96,
         "weight_kg": 60.5,
@@ -185746,9 +185848,9 @@
         "note": {
           "reason": "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea, life-threatening: Two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert, single-dose antibiotic",
           "daily_notes": "Day 1: Komi presents with torrential watery diarrhoea and vomiting for about 6 hours with collapse and no urine since morning. No blood in stool, no known cardiac or renal disease. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Started Ringer's lactate 1000 mL intravenous every 8 hours; azithromycin 1000 mg oral every 24 hours; potassium chloride 600 mg oral three times daily. Day 2-3: received 7 litres of Ringer's lactate over 24 hours with restoration of pulse, blood pressure and urine output.",
-          "assessment": "Severe dehydration with shock from ongoing watery losses; cholera suspected in an outbreak area, with acidosis and pre-renal kidney injury. Impression: Hypovolaemic shock from severe dehydration due to acute watery diarrhoea, life-threatening.",
+          "assessment": "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea, life-threatening presentation. Severe dehydration with shock from ongoing watery losses; cholera suspected in an outbreak area, with acidosis and pre-renal kidney injury.",
           "operative_log": null,
-          "observations": "Admission vitals BP 74/49 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 36.8°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "observations": "Admission vitals BP 75/49 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 36.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
         }
       },
       "lab_results": [
@@ -187084,7 +187186,7 @@
       "vitals": {
         "BP": "101/64",
         "PR": 85,
-        "Temp_celsius": 36.9,
+        "Temp_celsius": 37.0,
         "RR": 18,
         "oxygen_saturation_pct": 94,
         "weight_kg": 62.2,
@@ -187095,14 +187197,14 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Odhiambo Wekesa",
+          "name": "Dr. Wafula Kamau",
           "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
+          "specialty": "Emergency Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Kiplangat presents with a knife stab to the left chest 1 hour before arrival. No abdominal wounds on log roll, no head injury.",
-          "objective": "BP 101/64 mmHg, PR 85 bpm, Temp 36.9°C, RR 18/min, SpO2 94% on room air, weight 62.2 kg. 2 cm stab wound in the left 5th intercostal space mid-axillary line, reduced air entry and dullness on the left, trachea central, borderline oxygen saturation.",
+          "subjective": "Kiplangat presents with a knife stab to the left chest 30 minutes before arrival. No abdominal wounds on log roll, no head injury.",
+          "objective": "BP 101/64 mmHg, PR 85 bpm, Temp 37.0°C, RR 18/min, SpO2 94% on room air, weight 62.2 kg. 2 cm stab wound in the left 5th intercostal space mid-axillary line, reduced air entry and dullness on the left, trachea central, borderline oxygen saturation.",
           "assessment": "Penetrating stab wound to the chest with haemopneumothorax, moderate presentation on a background of Hypertension, Type 2 Diabetes Mellitus. Penetrating chest trauma with haemopneumothorax; drain output and haemodynamics guide need for thoracotomy.",
           "plan": "1. Investigations: Full Blood Count, Blood Group and Crossmatch, Coagulation Screen, Renal Function Panel, Chest XRAY. 2. ceftriaxone 2 g intravenous once daily for 7 days. 3. tetanus-diphtheria toxoid 0.5 mL intramuscular every 24 hours, single dose. 4. morphine 5 mg intravenous every 6 hours for 48 hours. 5. tranexamic acid 1 g intravenous every 8 hours, loading over 10 minutes then 1 g over 8 hours. 6. ATLS primary survey, oxygen, left intercostal chest drain, analgesia, tetanus, IV antibiotics and serial chest X-rays. 7. Return with breathlessness, fever or wound discharge after drain removal."
         }
@@ -187394,9 +187496,9 @@
         ]
       },
       "vitals": {
-        "BP": "131/82",
-        "PR": 80,
-        "Temp_celsius": 36.9,
+        "BP": "134/82",
+        "PR": 83,
+        "Temp_celsius": 37.2,
         "RR": 17,
         "oxygen_saturation_pct": 96,
         "weight_kg": 66.1,
@@ -187407,13 +187509,14 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Sipho Khumalo",
-          "sex": "M",
-          "specialty": "General Clinical Officer"
+          "name": "Dr. Anika Mahlangu",
+          "sex": "F",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Zanele presents with legs that stopped carrying their weight over 1 day, first unsteady and then unable to stand unaided. No head injury, no fever, no back pain, no bladder or bowel incontinence, no facial droop or slurred speech.",
-          "objective": "BP 131/82 mmHg, PR 80 bpm, Temp 36.9°C, RR 17/min, SpO2 96% on room air, weight 66.1 kg. Symmetrically reduced power in both legs with absent ankle reflexes and an ascending sensory level, arms and cranial nerves normal, anal tone preserved.",
+          "subjective": "Zanele presents with legs that stopped carrying their weight over 2 days, first unsteady and then unable to stand unaided. No head injury, no fever, no back pain, no bladder or bowel incontinence, no facial droop or slurred speech.",
+          "objective": "BP 134/82 mmHg, PR 83 bpm, Temp 37.2°C, RR 17/min, SpO2 96% on room air, weight 66.1 kg. Symmetrically reduced power in both legs with absent ankle reflexes and an ascending sensory level, arms and cranial nerves normal, anal tone preserved.",
           "assessment": "Acute inability to walk, under evaluation, moderate presentation. An acute symmetrical weakness of both legs is a neurological emergency until cord compression, Guillain-Barre syndrome and stroke are separated; the ascending pattern with areflexia points away from a cord lesion.",
           "plan": "1. Investigations: Full Blood Count, Serum Electrolytes, Random Blood Glucose, HIV Rapid Test. 2. enoxaparin 40 mg subcutaneous once daily, while immobile. 3. paracetamol 1000 mg oral as needed for 2 weeks. 4. Admitted for urgent neurological assessment, lumbar puncture and spinal imaging, serial vital capacity and swallow checks, thromboprophylaxis and pressure-area care. 5. Tell staff at once about breathlessness, difficulty swallowing, a choking cough, or new difficulty passing urine."
         }

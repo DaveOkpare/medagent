@@ -654,3 +654,9 @@ TEMPLATE_ALIASES.update({
     "Hepatitis A": "Viral hepatitis A",
     "Inflammatory Bowel Disease": "Inflammatory bowel disease (Crohn's / ulcerative colitis)",
 })
+
+TEMPLATE_ALIASES.update({
+    # The same admission is written both ways in the corpus; one spelling had no template.
+    "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis)":
+        "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)",
+})

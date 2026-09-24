@@ -529,6 +529,9 @@ def fix_patient(mrn: str, data: CohortData, run: CohortRun) -> None:
     state = PatientState(patient=patient, events=copy.deepcopy(data.emr.get(mrn, [])), record=record)
     _prepare_emr(state, record, renames, run.builder)
     for _ in range(CORRECTION_PASSES):
+        # Inside the loop, so that normalising a citation and reconciling what it grounds settle
+        # together rather than one undoing the other.
+        state.changes.extend(prefer_the_closest_encounter(state, record))
         _repair_unlinked_misfit_encounters(state, record, run.builder)
         for session in record["sessions"]:
             _correct_session_segments(state, session)
@@ -543,6 +546,77 @@ def fix_patient(mrn: str, data: CohortData, run: CohortRun) -> None:
     _record_patient_changes(original_patient, state, run.report)
     data.patients[mrn], data.emr[mrn] = state.patient, state.events
     run.report.after.update(_audit(state.patient, state.events, record, data.media))
+
+
+# An emergency is grounded in the admission it belongs to, and a stable visit within this window
+# is the wrong thing for it to cite when a flare is sitting right there.
+FLARE_CONTEXT_DAYS = 90.0
+STABLE_ACUITY = "Chronic - Stable"
+
+
+def prefer_the_closest_encounter(state: PatientState, record: Dict[str, Any]) -> List[str]:
+    """Repoint every citation at the most recent visit for that problem before the chat.
+
+    A conversation reaches for the last time this happened, not the first. Where the segment is a
+    severe or life-threatening presentation, a flare within `FLARE_CONTEXT_DAYS` outranks a routine
+    follow-up even if the follow-up is fractionally more recent: the admission is what the
+    conversation is actually about.
+
+    Args:
+        state: The patient being corrected.
+        record: The patient's session-seed record.
+
+    Returns:
+        One line per citation moved.
+    """
+    by_index = {event["metadata"]["event_index"]: event for event in state.events}
+    moved = []
+    for session in record["sessions"]:
+        session_days = parse_date_offset_days_ago(session.get("date_offset") or "") or 0.0
+        for segment in session["segments"]:
+            links = segment.get("linked_emr_event_indices") or []
+            if not links:
+                continue
+            urgent = segment.get("severity") in (SeverityLevel.SEVERE.value, SeverityLevel.LIFE_THREATENING.value)
+            replaced = []
+            for index in links:
+                cited = by_index.get(index)
+                if cited is None:
+                    replaced.append(index)
+                    continue
+                best = _closest_for_condition(state, cited, session_days, urgent)
+                if best is not None and best != index:
+                    moved.append(f"segment {segment['segment_id']} cites event {best} rather than {index}")
+                    replaced.append(best)
+                else:
+                    replaced.append(index)
+            deduped = list(dict.fromkeys(replaced))
+            if deduped != links:
+                segment["linked_emr_event_indices"] = deduped
+    return moved
+
+
+def _closest_for_condition(state: PatientState, cited: Dict[str, Any], session_days: float,
+                           urgent: bool) -> Optional[int]:
+    condition = cited["metadata"].get("linked_condition") or ""
+    if not condition:
+        return None
+    candidates = [event for event in state.events
+                  if same_condition(condition, event["metadata"].get("linked_condition") or "")
+                  and (parse_date_offset_days_ago(event["metadata"]["date_offset"]) or 0.0) >= session_days]
+    if not candidates:
+        return None
+
+    def days_ago(event):
+        return parse_date_offset_days_ago(event["metadata"]["date_offset"]) or 0.0
+
+    if urgent:
+        flares = [event for event in candidates
+                  if not (event["metadata"].get("acuity") or "").startswith(STABLE_ACUITY)
+                  and days_ago(event) - session_days <= FLARE_CONTEXT_DAYS]
+        if flares:
+            return min(flares, key=days_ago)["metadata"]["event_index"]
+    return min(candidates, key=days_ago)["metadata"]["event_index"]
 
 
 def _audit(patient: Dict[str, Any], events: Sequence[Dict[str, Any]], record: Dict[str, Any], media: MediaByMrn) -> Counter:

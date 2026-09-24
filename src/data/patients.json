@@ -1068,8 +1068,8 @@
       {
         "event_index": 13,
         "planned_date_offset": "-6 months",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Trypanosomiasis (African sleeping sickness)",
@@ -2441,7 +2441,7 @@
         "planned_date_offset": "-40 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Epilepsy",
         "encounter_summary": "Following specialist assessment and imaging, Chantal was diagnosed with Epilepsy and started on an appropriate disease-modifying treatment. She and her husband were counseled together on what to expect, given her limited formal schooling made some of the medical terminology difficult to follow at first. A simplified written plan was arranged for the household to reference.",
@@ -3894,8 +3894,8 @@
       {
         "event_index": 16,
         "planned_date_offset": "-3 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
@@ -4326,8 +4326,8 @@
       {
         "event_index": 11,
         "planned_date_offset": "-10 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Encephalitis",
@@ -7372,8 +7372,8 @@
       {
         "event_index": 11,
         "planned_date_offset": "-13 days",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Pediatric malaria",
@@ -10398,8 +10398,8 @@
       {
         "event_index": 3,
         "planned_date_offset": "-1.4 years",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute kidney injury",
@@ -10586,8 +10586,8 @@
       {
         "event_index": 9,
         "planned_date_offset": "-9 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute kidney injury",
@@ -11064,8 +11064,8 @@
       {
         "event_index": 25,
         "planned_date_offset": "-3 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Bee or wasp sting with systemic reaction",
@@ -12666,8 +12666,8 @@
       {
         "event_index": 10,
         "planned_date_offset": "-3 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Bee or wasp sting with systemic reaction",
@@ -12699,7 +12699,7 @@
         "event_index": 11,
         "planned_date_offset": "-3 days",
         "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Unexplained bleeding triage",
@@ -13087,8 +13087,8 @@
       {
         "event_index": 6,
         "planned_date_offset": "-7 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Puerperal sepsis",
@@ -13640,8 +13640,8 @@
       {
         "event_index": 11,
         "planned_date_offset": "-2 months",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "COVID-19 pandemic wave",
@@ -19431,8 +19431,8 @@
       {
         "event_index": 3,
         "planned_date_offset": "-8 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hyperthyroidism",
@@ -21213,7 +21213,7 @@
         "event_index": 4,
         "planned_date_offset": "-12 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Obstructed / Prolonged Labour",
@@ -21334,7 +21334,7 @@
         "event_index": 8,
         "planned_date_offset": "-9 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Gunshot wound",
@@ -21633,8 +21633,8 @@
       {
         "event_index": 1,
         "planned_date_offset": "-20 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic kidney disease",
@@ -25427,8 +25427,8 @@
       {
         "event_index": 11,
         "planned_date_offset": "-12 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Bee or wasp sting with systemic reaction",
@@ -26939,8 +26939,8 @@
       {
         "event_index": 10,
         "planned_date_offset": "-7 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Pneumonia with Respiratory Distress",
@@ -31058,8 +31058,8 @@
       {
         "event_index": 10,
         "planned_date_offset": "-8 weeks",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Tuberculosis, pulmonary",
@@ -32031,8 +32031,8 @@
       {
         "event_index": 4,
         "planned_date_offset": "-10 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Asthma Exacerbation / Status Asthmaticus",
@@ -32170,8 +32170,8 @@
       {
         "event_index": 8,
         "planned_date_offset": "-3 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Status Epilepticus",
@@ -32554,8 +32554,8 @@
       {
         "event_index": 7,
         "planned_date_offset": "-9 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypertensive Crisis (urgency/emergency)",
@@ -39117,7 +39117,7 @@
         "event_index": 20,
         "planned_date_offset": "-4 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Road traffic accident injury (polytrauma)",
@@ -40666,8 +40666,8 @@
       {
         "event_index": 9,
         "planned_date_offset": "-14 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hyperthyroidism",
@@ -40761,8 +40761,8 @@
       {
         "event_index": 12,
         "planned_date_offset": "-13 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hyperthyroidism",
@@ -40850,8 +40850,8 @@
       {
         "event_index": 15,
         "planned_date_offset": "-11 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hyperthyroidism",
@@ -40947,8 +40947,8 @@
       {
         "event_index": 18,
         "planned_date_offset": "-9 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hyperthyroidism",
@@ -41006,8 +41006,8 @@
       {
         "event_index": 20,
         "planned_date_offset": "-6 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hyperthyroidism",
@@ -41130,8 +41130,8 @@
       {
         "event_index": 24,
         "planned_date_offset": "-8 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hyperthyroidism",
@@ -42261,8 +42261,8 @@
       {
         "event_index": 10,
         "planned_date_offset": "-13 days",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Anthrax (zoonotic cluster)",
@@ -47374,8 +47374,8 @@
       {
         "event_index": 13,
         "planned_date_offset": "-10 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Atrial Fibrillation",
@@ -48231,8 +48231,8 @@
       {
         "event_index": 2,
         "planned_date_offset": "-12 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Atrial Fibrillation",
@@ -49271,8 +49271,8 @@
       {
         "event_index": 2,
         "planned_date_offset": "-6 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic kidney disease",
@@ -49368,8 +49368,8 @@
       {
         "event_index": 5,
         "planned_date_offset": "-8 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Alcohol Use Disorder",
@@ -49485,8 +49485,8 @@
       {
         "event_index": 9,
         "planned_date_offset": "-3 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Alcohol Use Disorder",
@@ -49888,8 +49888,8 @@
       {
         "event_index": 12,
         "planned_date_offset": "-6 months",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Dengue fever outbreak",
@@ -50375,8 +50375,8 @@
       {
         "event_index": 11,
         "planned_date_offset": "-8 weeks",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Typhoid fever",
@@ -51463,8 +51463,8 @@
       {
         "event_index": 4,
         "planned_date_offset": "-5 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Sickle Cell Disease",
@@ -52484,8 +52484,8 @@
       {
         "event_index": 4,
         "planned_date_offset": "-19 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic kidney disease",
@@ -53809,8 +53809,8 @@
       {
         "event_index": 3,
         "planned_date_offset": "-13 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic kidney disease",
@@ -55897,8 +55897,8 @@
       {
         "event_index": 3,
         "planned_date_offset": "-6 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Heart Failure",
@@ -56842,7 +56842,7 @@
         "event_index": 12,
         "planned_date_offset": "-4 months",
         "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Unexplained bleeding triage",
@@ -56901,8 +56901,8 @@
       {
         "event_index": 14,
         "planned_date_offset": "-3 months",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Leptospirosis",
@@ -61073,8 +61073,8 @@
       {
         "event_index": 11,
         "planned_date_offset": "-5 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Asthma Exacerbation / Status Asthmaticus",
@@ -63243,8 +63243,8 @@
       {
         "event_index": 8,
         "planned_date_offset": "-10 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypertensive Crisis (urgency/emergency)",
@@ -65688,8 +65688,8 @@
       {
         "event_index": 6,
         "planned_date_offset": "-10 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Guillain-Barre syndrome",
@@ -65719,8 +65719,8 @@
       {
         "event_index": 7,
         "planned_date_offset": "-9 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Pancreatitis",
@@ -66825,8 +66825,8 @@
       {
         "event_index": 10,
         "planned_date_offset": "-10 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hyperthyroidism",
@@ -67440,7 +67440,7 @@
         "event_index": 6,
         "planned_date_offset": "-8 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute Abdomen (suspected appendicitis, perforation, or obstruction)",
@@ -67716,8 +67716,8 @@
       {
         "event_index": 15,
         "planned_date_offset": "-2 days",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute kidney injury",
@@ -67852,8 +67852,8 @@
       {
         "event_index": 3,
         "planned_date_offset": "-2 years",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Asthma",
@@ -70116,8 +70116,8 @@
       {
         "event_index": 7,
         "planned_date_offset": "-18 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Asthma",
@@ -70818,8 +70818,8 @@
       {
         "event_index": 8,
         "planned_date_offset": "-8 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute kidney injury",
@@ -72070,8 +72070,8 @@
       {
         "event_index": 6,
         "planned_date_offset": "-8 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Alcohol use disorder",
@@ -72359,8 +72359,8 @@
       {
         "event_index": 5,
         "planned_date_offset": "-6 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Alcohol Use Disorder",
@@ -73097,8 +73097,8 @@
       {
         "event_index": 6,
         "planned_date_offset": "-8 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Status Epilepticus",
@@ -82377,7 +82377,7 @@
         "event_index": 18,
         "planned_date_offset": "-6 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Head injury with neurological deficit",
@@ -83592,8 +83592,8 @@
       {
         "event_index": 6,
         "planned_date_offset": "-8 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Anaphylaxis",
@@ -83821,7 +83821,7 @@
         "event_index": 14,
         "planned_date_offset": "-4 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Suspected acute appendicitis",
@@ -83854,7 +83854,7 @@
         "event_index": 15,
         "planned_date_offset": "-2 months",
         "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe headache triage (red-flag screening)",
@@ -83909,8 +83909,8 @@
       {
         "event_index": 17,
         "planned_date_offset": "-8 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Pediatric malaria",
@@ -83994,7 +83994,7 @@
         "event_index": 20,
         "planned_date_offset": "-3 weeks",
         "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe headache triage (red-flag screening)",
@@ -86426,8 +86426,8 @@
       {
         "event_index": 9,
         "planned_date_offset": "-6 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute kidney injury",
@@ -89585,8 +89585,8 @@
       {
         "event_index": 18,
         "planned_date_offset": "-9 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Obstructive Pulmonary Disease (COPD)",
@@ -89645,8 +89645,8 @@
       {
         "event_index": 20,
         "planned_date_offset": "-6 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Obstructive Pulmonary Disease (COPD)",
@@ -92199,8 +92199,8 @@
       {
         "event_index": 12,
         "planned_date_offset": "-7 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Pediatric sickle cell crisis",
@@ -92509,8 +92509,8 @@
       {
         "event_index": 5,
         "planned_date_offset": "-12 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Malaria, severe or complicated",
@@ -92774,8 +92774,8 @@
       {
         "event_index": 14,
         "planned_date_offset": "-8 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Atrial Fibrillation",
@@ -92925,8 +92925,8 @@
       {
         "event_index": 19,
         "planned_date_offset": "-2 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Atrial Fibrillation",
@@ -97875,8 +97875,8 @@
       {
         "event_index": 14,
         "planned_date_offset": "-15 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Heart Failure",
@@ -100134,7 +100134,7 @@
         "event_index": 12,
         "planned_date_offset": "-6 weeks",
         "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe headache triage (red-flag screening)",
@@ -101232,7 +101232,7 @@
         "event_index": 8,
         "planned_date_offset": "-14 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Road traffic accident injury (polytrauma)",
@@ -103077,8 +103077,8 @@
       {
         "event_index": 15,
         "planned_date_offset": "-7 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Atrial Fibrillation",
@@ -103185,8 +103185,8 @@
       {
         "event_index": 19,
         "planned_date_offset": "-6 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Atrial Fibrillation",
@@ -103268,8 +103268,8 @@
       {
         "event_index": 22,
         "planned_date_offset": "-2 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Atrial Fibrillation",
@@ -104132,8 +104132,8 @@
       {
         "event_index": 25,
         "planned_date_offset": "-2 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Meningococcal meningitis (meningitis-belt epidemic)",
@@ -106419,8 +106419,8 @@
       {
         "event_index": 1,
         "planned_date_offset": "-21 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic kidney disease",
@@ -107989,8 +107989,8 @@
       {
         "event_index": 14,
         "planned_date_offset": "-3 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Diphtheria outbreak",
@@ -109797,8 +109797,8 @@
       {
         "event_index": 4,
         "planned_date_offset": "-8 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Pancreatitis",
@@ -113734,8 +113734,8 @@
       {
         "event_index": 10,
         "planned_date_offset": "-13 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Malaria, severe or complicated",
@@ -114754,8 +114754,8 @@
       {
         "event_index": 3,
         "planned_date_offset": "-12 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Pneumonia with Respiratory Distress",
@@ -118451,8 +118451,8 @@
       {
         "event_index": 12,
         "planned_date_offset": "-5 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypertensive Crisis (urgency/emergency)",
@@ -118621,8 +118621,8 @@
       {
         "event_index": 18,
         "planned_date_offset": "-4 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypertensive Crisis (urgency/emergency)",
@@ -121441,8 +121441,8 @@
       {
         "event_index": 5,
         "planned_date_offset": "-13 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Asthma",
@@ -121646,8 +121646,8 @@
       {
         "event_index": 12,
         "planned_date_offset": "-5 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Asthma",
@@ -121792,8 +121792,8 @@
       {
         "event_index": 17,
         "planned_date_offset": "-3 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Asthma, acute exacerbation",
@@ -126552,8 +126552,8 @@
       {
         "event_index": 11,
         "planned_date_offset": "-6 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Sickle Cell Crisis (vaso-occlusive, with complications)",
@@ -126646,8 +126646,8 @@
       {
         "event_index": 14,
         "planned_date_offset": "-5 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Malaria, severe or complicated",
@@ -127602,7 +127602,7 @@
         "event_index": 7,
         "planned_date_offset": "-9 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Necrotizing fasciitis",
@@ -128301,8 +128301,8 @@
       {
         "event_index": 10,
         "planned_date_offset": "-7 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Diabetic Ketoacidosis (DKA)",
@@ -128405,8 +128405,8 @@
       {
         "event_index": 13,
         "planned_date_offset": "-3 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Diabetic Ketoacidosis (DKA)",
@@ -128576,8 +128576,8 @@
       {
         "event_index": 2,
         "planned_date_offset": "-19 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic kidney disease",
@@ -145182,8 +145182,8 @@
       {
         "event_index": 14,
         "planned_date_offset": "-8 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Electrical injury",
@@ -154192,8 +154192,8 @@
       {
         "event_index": 16,
         "planned_date_offset": "-5 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Heart Failure",
@@ -155160,8 +155160,8 @@
       {
         "event_index": 3,
         "planned_date_offset": "-10 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Status Epilepticus",
@@ -164291,8 +164291,8 @@
       {
         "event_index": 7,
         "planned_date_offset": "-15 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Sickle Cell Disease",
@@ -164468,8 +164468,8 @@
       {
         "event_index": 13,
         "planned_date_offset": "-10 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Sickle Cell Disease",
@@ -164645,8 +164645,8 @@
       {
         "event_index": 19,
         "planned_date_offset": "-7 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Sickle Cell Disease",
@@ -165143,8 +165143,8 @@
       {
         "event_index": 12,
         "planned_date_offset": "-2 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Atrial Fibrillation",
@@ -167061,8 +167061,8 @@
       {
         "event_index": 10,
         "planned_date_offset": "-8 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Status Epilepticus",
@@ -169259,7 +169259,7 @@
         "event_index": 10,
         "planned_date_offset": "-3 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Road traffic accident injury (polytrauma)",
@@ -171887,8 +171887,8 @@
       {
         "event_index": 21,
         "planned_date_offset": "-4 days",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Asthma, acute exacerbation",
@@ -172918,8 +172918,8 @@
       {
         "event_index": 7,
         "planned_date_offset": "-4 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute kidney injury",
@@ -176776,8 +176776,8 @@
       {
         "event_index": 5,
         "planned_date_offset": "-13 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Heart Failure",
@@ -177349,8 +177349,8 @@
       {
         "event_index": 4,
         "planned_date_offset": "-11 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Bee or wasp sting with systemic reaction",
@@ -178062,7 +178062,7 @@
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
         "linked_condition": "Medication side-effect reporting",
-        "encounter_summary": "Emmanuel was seen in clinic with an itchy rash and nausea starting 1 week after beginning a newly prescribed medicine. Scattered urticarial wheals on the trunk and arms, no mucosal involvement, no blistering, vital signs normal. Diagnosed with Adverse drug reaction; stop the suspected medicine and switch to an alternative, antihistamine, document the allergy in the record, pharmacovigilance report.",
+        "encounter_summary": "Emmanuel was seen in clinic with an itchy rash and nausea starting 1 day after beginning a newly prescribed medicine. Scattered urticarial wheals on the trunk and arms, no mucosal involvement, no blistering, vital signs normal. Diagnosed with Adverse drug reaction; stop the suspected medicine and switch to an alternative, antihistamine, document the allergy in the record, pharmacovigilance report.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Adverse drug reaction"
@@ -185861,8 +185861,8 @@
       {
         "event_index": 2,
         "planned_date_offset": "-1.1 years",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Asthma Exacerbation / Status Asthmaticus",
@@ -190284,8 +190284,8 @@
       {
         "event_index": 6,
         "planned_date_offset": "-10 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypertensive Crisis (urgency/emergency)",
@@ -191558,8 +191558,8 @@
       {
         "event_index": 12,
         "planned_date_offset": "-8 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic kidney disease",
@@ -195995,8 +195995,8 @@
       {
         "event_index": 6,
         "planned_date_offset": "-11 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Diabetic Ketoacidosis (DKA)",
@@ -196029,8 +196029,8 @@
       {
         "event_index": 7,
         "planned_date_offset": "-10 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Snake bite envenomation",
@@ -198641,8 +198641,8 @@
       {
         "event_index": 4,
         "planned_date_offset": "-10 days",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Asthma, acute exacerbation",
@@ -200147,8 +200147,8 @@
       {
         "event_index": 4,
         "planned_date_offset": "-11 days",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Atrial Fibrillation",
@@ -206694,8 +206694,8 @@
       {
         "event_index": 7,
         "planned_date_offset": "-4 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Eclampsia / Severe Pre-eclampsia",
@@ -207656,8 +207656,8 @@
       {
         "event_index": 7,
         "planned_date_offset": "-19 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Heart Failure",
@@ -207815,8 +207815,8 @@
       {
         "event_index": 12,
         "planned_date_offset": "-17 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Obstructive Pulmonary Disease (COPD)",
@@ -207848,8 +207848,8 @@
       {
         "event_index": 13,
         "planned_date_offset": "-15 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Heart Failure",
@@ -207918,8 +207918,8 @@
       {
         "event_index": 15,
         "planned_date_offset": "-14 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Atrial Fibrillation",
@@ -208039,8 +208039,8 @@
       {
         "event_index": 19,
         "planned_date_offset": "-6 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Atrial Fibrillation",
@@ -208557,8 +208557,8 @@
       {
         "event_index": 5,
         "planned_date_offset": "-12 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Pediatric malaria",
@@ -208615,8 +208615,8 @@
       {
         "event_index": 7,
         "planned_date_offset": "-12 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Diphtheria outbreak",
@@ -211238,8 +211238,8 @@
       {
         "event_index": 12,
         "planned_date_offset": "-51 days",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Meningococcal Meningitis",
@@ -211319,7 +211319,7 @@
         "event_index": 15,
         "planned_date_offset": "-4 weeks",
         "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe headache triage (red-flag screening)",
@@ -215065,36 +215065,6 @@
       },
       {
         "event_index": 19,
-        "planned_date_offset": "-15 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Influenza",
-        "encounter_summary": "Tafara was seen in clinic with sudden high fever, dry cough, sore throat, headache and marked muscle aches for 3 days. Febrile, looks unwell, mild pharyngeal erythema, chest clear with normal work of breathing. Diagnosed with Influenza-like illness; rest, oral fluids, paracetamol; oseltamivir as within 48 hours of onset with risk factors; stay home until 24 hours fever-free.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Influenza-like illness"
-          ],
-          "vitals_highlights": [
-            "Fever"
-          ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Malaria Rapid Diagnostic Test: within normal limits"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "oseltamivir 75 mg twice daily",
-            "paracetamol 1000 mg four times daily"
-          ],
-          "note_highlights": [
-            "Febrile, looks unwell, mild pharyngeal erythema, chest clear with normal work of breathing"
-          ]
-        }
-      },
-      {
-        "event_index": 20,
         "planned_date_offset": "-1.2 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -215120,6 +215090,35 @@
           ],
           "note_highlights": [
             "Febrile, looks unwell, mild pharyngeal erythema, chest clear with normal work of breathing"
+          ]
+        }
+      },
+      {
+        "event_index": 20,
+        "planned_date_offset": "-13 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Excessive sweating (hyperhidrosis), non-specific",
+        "encounter_summary": "Tafara was seen in clinic with excessive sweating of the palms and armpits affecting school or work and handshakes for about 2 years. Visibly moist palms and axillae, no goitre, no tremor, pulse regular. Diagnosed with Primary focal hyperhidrosis; aluminium chloride 20% applied at night to dry skin, absorbent clothing, stress management; iontophoresis referral if no response.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Primary focal hyperhidrosis"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Thyroid Function Tests: within normal limits",
+            "Random Blood Glucose: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "aluminium chloride hexahydrate 20 % once daily"
+          ],
+          "note_highlights": [
+            "Visibly moist palms and axillae, no goitre, no tremor, pulse regular"
           ]
         }
       },
@@ -215701,8 +215700,8 @@
       {
         "event_index": 1,
         "planned_date_offset": "-6 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Asthma",
@@ -215825,8 +215824,8 @@
       {
         "event_index": 5,
         "planned_date_offset": "-3 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Cassava (cyanogenic glycoside) poisoning",
@@ -217704,39 +217703,6 @@
       },
       {
         "event_index": 13,
-        "planned_date_offset": "-1.7 years",
-        "care_setting": "Inpatient Ward",
-        "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
-        "is_condition_related": true,
-        "linked_condition": "Alzheimer's disease",
-        "encounter_summary": "Osman was admitted to the ward with progressive forgetfulness, repeating questions, getting lost in familiar places and difficulty managing money over 3 years. MMSE 9/30, needs help with dressing and toileting, wandering at night, agitation. Diagnosed with Alzheimer's disease dementia; behavioural strategies for agitation, sleep routine, caregiver respite and community support; antipsychotics avoided.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Alzheimer's disease dementia"
-          ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
-          "lab_highlights": [
-            "Thyroid Function Tests: within normal limits",
-            "Vitamin B12: within normal limits",
-            "HIV Rapid Test: within normal limits",
-            "Random Blood Glucose: within normal limits"
-          ],
-          "imaging_highlights": [
-            "Head CT: Features consistent with Alzheimer's disease"
-          ],
-          "medication_highlights": [
-            "donepezil 5 mg once daily"
-          ],
-          "note_highlights": [
-            "MMSE 9/30, needs help with dressing and toileting, wandering at night, agitation"
-          ]
-        }
-      },
-      {
-        "event_index": 14,
         "planned_date_offset": "-20 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -217765,7 +217731,7 @@
         }
       },
       {
-        "event_index": 15,
+        "event_index": 14,
         "planned_date_offset": "-1.6 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -217798,7 +217764,7 @@
         }
       },
       {
-        "event_index": 16,
+        "event_index": 15,
         "planned_date_offset": "-16 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -217827,7 +217793,7 @@
         }
       },
       {
-        "event_index": 17,
+        "event_index": 16,
         "planned_date_offset": "-12 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -217856,7 +217822,7 @@
         }
       },
       {
-        "event_index": 18,
+        "event_index": 17,
         "planned_date_offset": "-10 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -217881,6 +217847,34 @@
           ],
           "note_highlights": [
             "Assessment of functional class (NYHA) and fluid status"
+          ]
+        }
+      },
+      {
+        "event_index": 18,
+        "planned_date_offset": "-10 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Polypharmacy review",
+        "encounter_summary": "Osman was admitted to the ward with a fall with drowsiness and confusion 3 days ago. Recent fall, drowsy, bradycardic with hyponatraemia. Diagnosed with Adverse drug effects from polypharmacy (fall and hyponatraemia); admitted to withhold offending medicines, correct sodium and monitor heart rate while rationalising treatment.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Adverse drug effects from polypharmacy (fall and hyponatraemia)"
+          ],
+          "vitals_highlights": [
+            "Bradycardia"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: within normal limits",
+            "Serum Sodium: Sodium 126 mmol/L",
+            "Full Blood Count: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [],
+          "note_highlights": [
+            "Recent fall, drowsy, bradycardic with hyponatraemia"
           ]
         }
       },
@@ -221867,8 +221861,8 @@
       {
         "event_index": 13,
         "planned_date_offset": "-8 days",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Malaria, severe or complicated",
@@ -222517,8 +222511,8 @@
       {
         "event_index": 15,
         "planned_date_offset": "-8 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic kidney disease",
@@ -224119,7 +224113,7 @@
         "event_index": 15,
         "planned_date_offset": "-7 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Stab wound",
@@ -224217,7 +224211,7 @@
         "event_index": 18,
         "planned_date_offset": "-5 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Intestinal obstruction",
@@ -228097,8 +228091,8 @@
       {
         "event_index": 9,
         "planned_date_offset": "-45 days",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypertensive Crisis (urgency/emergency)",
