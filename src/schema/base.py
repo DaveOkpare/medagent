@@ -311,6 +311,12 @@ class ConsultationType(str, Enum):
     PROXY_ADULT_PARENT = "Adult child querying for an elderly parent"
     PROXY_YOUNGER_SIBLING = "Younger sibling querying for an elderly sibling"
     PROXY_FRIEND_NEIGHBOR = "Friend, colleague or neighbor acting as a proxy"
+    # A partner is the commonest proxy of all and had no value of its own, which is why colleagues
+    # and neighbours were standing in for them.
+    PROXY_SPOUSE = "Spouse or partner querying for the patient"
+    # Whoever happens to be there when someone collapses: this one is chosen for a single segment
+    # rather than for the patient as a whole.
+    PROXY_BYSTANDER = "Bystander at the scene acting as a proxy"
 
 
 class NaturalDisposition(str, Enum):

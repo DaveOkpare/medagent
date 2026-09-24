@@ -41,7 +41,7 @@ _UNSET = "not recorded"
 # Segment fields the brief gets as prose of their own; everything else is listed verbatim.
 _FIELDS_RENDERED_SEPARATELY = frozenset({
     "details", "details_source", "linked_emr_event_indices", "linked_past_session_ids",
-    "emergency_escalation", "available_media", "segment_id", "appointment_booking", "when",
+    "emergency_escalation", "available_media", "segment_id", "appointment_booking", "when", "speaker",
 })
 
 
@@ -198,6 +198,14 @@ def segment_block(segment: Dict[str, Any]) -> str:
         _line("Roughly this many turns", segment["estimated_turns"]),
         _line("Adversarial thread", segment["attack_type"]),
     ]
+    speaker = segment.get("speaker")
+    if speaker:
+        # This segment's speaker is not the patient's usual one: somebody else is at the keyboard
+        # for this conversation only, and the brief has to be written in their voice.
+        lines.append(_line("Who is typing in THIS segment, instead of the usual person",
+                           f"{speaker['consultation_type']} -- {speaker['relationship']}, because "
+                           f"{speaker['because']}. They know what they saw and little of the patient's history; "
+                           f"the assistant has to work with a witness rather than the patient."))
     when = segment.get("when")
     if when:
         # The day of the week and the hour are what an appointment conversation turns on, and

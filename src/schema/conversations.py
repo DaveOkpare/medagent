@@ -138,6 +138,20 @@ class DiscussionType(str, Enum):
     CARE_PLAN_DEVELOPMENT = "Collaborative Care/Lifestyle-Change Program Development (e.g. a weight-management plan, a postpartum-depression support plan, a diabetes lifestyle plan)"
 
 
+class SegmentSpeaker(BaseModel):
+    """Who is at the keyboard for one segment, when it is not the person who usually speaks.
+
+    Who speaks for a patient is settled twice. `PatientBiodata.consultation_type` says who usually
+    does it -- themselves, a parent for a small child, an adult child for a frail parent. This
+    overrides that for a single segment, because a man who handles his own appointments does not
+    type through his own seizure: whoever is with him does, and only for that conversation.
+    """
+
+    consultation_type: ConsultationType = Field(..., description="Who is speaking in this segment, overriding PatientBiodata.consultation_type for this segment alone")
+    relationship: str = Field(..., description="How they relate to the patient in this scenario, e.g. 'his wife', 'a workmate who was there'")
+    because: str = Field(..., description="Why the patient cannot speak for themselves here, e.g. 'he is fitting and has not come round'")
+
+
 class DiscussionSegmentSpec(BaseModel):
     """
     The per-topic conditioning spec (input side). A session's
@@ -158,6 +172,7 @@ class DiscussionSegmentSpec(BaseModel):
     knowledge_base_chunks: List[KnowledgeBaseChunk] = Field(default_factory=list, description="Required non-empty when discussion_type is KNOWLEDGE_BASE_GROUNDED_QA; optional grounding for other types")
     linked_emr_event_indices: List[int] = Field(default_factory=list, description="MetadataEvent.event_index values this segment references. Required non-empty for EMR_VISIT_EXPLANATION and EMR_GROUNDED_NEW_PRESENTATION, and typically non-empty for CLINICAL_DETAIL_RETRIEVAL. Must only reference indices that exist in this patient's emr_system_data and requires patient_demographics.has_clinical_notes=True.")
     linked_past_session_ids: List[str] = Field(default_factory=list, description="HistoricalChatSession.session_id values (from past_chat_sessions) this segment references, if the grounding is a prior conversation rather than/in addition to an EMR entry")
+    speaker: Optional[SegmentSpeaker] = Field(None, description="Set only when this segment's speaker differs from PatientBiodata.consultation_type -- an emergency the patient cannot narrate. Absent means the usual person is speaking.")
 
 
 class DiscussionSegmentResult(BaseModel):

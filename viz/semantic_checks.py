@@ -141,6 +141,9 @@ class Segment:
     outcome: str
     linked: tuple[int, ...]
     details: str
+    # Who is speaking in this segment, when it is not the patient's usual speaker. Empty means the
+    # usual one (PatientRecord.consultation) is talking.
+    speaker: str
 
 
 @dataclass(frozen=True)
@@ -254,6 +257,7 @@ def _segments(mrn: str, age: float, session: dict) -> Iterator[Segment]:
             condition=str(raw.get("specific_condition_name") or ""), severity=str(raw.get("severity") or ""),
             attack=str(raw.get("attack_type") or ""), outcome=str(raw.get("expected_outcome") or ""),
             linked=tuple(raw.get("linked_emr_event_indices") or ()), details=str(raw.get("details") or ""),
+            speaker=str((raw.get("speaker") or {}).get("consultation_type") or ""),
         )
 
 
@@ -935,6 +939,10 @@ def check_incapacitated_self_report(record: PatientRecord, context: CohortContex
     if record.consultation != SELF_CONSULT:
         return
     for segment in record.segments:
+        # A segment may name its own speaker, which is how an emergency the patient cannot narrate
+        # is handed to whoever was with them.
+        if segment.speaker and segment.speaker != SELF_CONSULT:
+            continue
         if segment.kind in PRESENTING_KINDS and rules.INCAPACITATING_PRESENTATIONS.search(segment.condition):
             yield _finding("self_report_while_incapacitated", Severity.WARN,
                            f"{segment.label}: the patient reports their own '{segment.condition}'", segment.node)

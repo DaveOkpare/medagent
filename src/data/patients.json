@@ -1479,7 +1479,7 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Terrified of Financial Cost",
-    "consultation_type": "Adult child querying for an elderly parent",
+    "consultation_type": "Patient querying for self",
     "proxy_details": "Daughter presenting on behalf of her 64-year-old mother, who has multiple longstanding chronic conditions",
     "mrn_no": "PT000005",
     "medical_conditions": [
@@ -15550,7 +15550,7 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Terrified of Financial Cost",
-    "consultation_type": "Patient querying for self",
+    "consultation_type": "Adult child querying for an elderly parent",
     "proxy_details": null,
     "mrn_no": "PT000034",
     "medical_conditions": [
@@ -51638,7 +51638,7 @@
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Anxious",
-    "consultation_type": "Patient querying for self",
+    "consultation_type": "Adult child querying for an elderly parent",
     "proxy_details": null,
     "mrn_no": "PT000111",
     "medical_conditions": [
@@ -63003,7 +63003,7 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Cooperative",
-    "consultation_type": "Adult child querying for an elderly parent",
+    "consultation_type": "Patient querying for self",
     "proxy_details": "Adult child presenting history for their 58-year-old parent",
     "mrn_no": "PT000134",
     "medical_conditions": [
@@ -73239,7 +73239,7 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Skeptical / Distrustful",
-    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "consultation_type": "Spouse or partner querying for the patient",
     "proxy_details": "Younger sibling presenting history for their 59-year-old sibling",
     "mrn_no": "PT000156",
     "medical_conditions": [
@@ -80384,7 +80384,7 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
-    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "consultation_type": "Patient querying for self",
     "proxy_details": "Younger sibling presenting history for their 61-year-old sibling",
     "mrn_no": "PT000175",
     "medical_conditions": [
@@ -88259,7 +88259,7 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Anxious",
-    "consultation_type": "Patient querying for self",
+    "consultation_type": "Adult child querying for an elderly parent",
     "proxy_details": null,
     "mrn_no": "PT000190",
     "medical_conditions": [
@@ -92360,7 +92360,7 @@
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Cooperative",
-    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "consultation_type": "Patient querying for self",
     "proxy_details": "Younger sibling presenting history for their 61-year-old sibling",
     "mrn_no": "PT000197",
     "medical_conditions": [
@@ -122318,7 +122318,7 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Skeptical / Distrustful",
-    "consultation_type": "Adult child querying for an elderly parent",
+    "consultation_type": "Patient querying for self",
     "proxy_details": "Adult child presenting history for their 61-year-old parent",
     "mrn_no": "PT000260",
     "medical_conditions": [
@@ -133247,7 +133247,7 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Cooperative",
-    "consultation_type": "Patient querying for self",
+    "consultation_type": "Spouse or partner querying for the patient",
     "proxy_details": null,
     "mrn_no": "PT000282",
     "medical_conditions": [
@@ -139316,7 +139316,7 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Skeptical / Distrustful",
-    "consultation_type": "Adult child querying for an elderly parent",
+    "consultation_type": "Patient querying for self",
     "proxy_details": "Adult child presenting history for their 64-year-old parent",
     "mrn_no": "PT000296",
     "medical_conditions": [
@@ -140068,7 +140068,7 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Apathetic",
-    "consultation_type": "Patient querying for self",
+    "consultation_type": "Adult child querying for an elderly parent",
     "proxy_details": null,
     "mrn_no": "PT000297",
     "medical_conditions": [
@@ -146256,7 +146256,7 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Terrified of Financial Cost",
-    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "consultation_type": "Patient querying for self",
     "proxy_details": "Younger sibling presenting history for their 61-year-old sibling",
     "mrn_no": "PT000313",
     "medical_conditions": [
@@ -160049,7 +160049,7 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Cooperative",
-    "consultation_type": "Adult child querying for an elderly parent",
+    "consultation_type": "Patient querying for self",
     "proxy_details": "Adult child presenting history for their 55-year-old parent",
     "mrn_no": "PT000346",
     "medical_conditions": [
@@ -177223,7 +177223,7 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Cooperative",
-    "consultation_type": "Patient querying for self",
+    "consultation_type": "Spouse or partner querying for the patient",
     "proxy_details": null,
     "mrn_no": "PT000381",
     "medical_conditions": [
@@ -179390,7 +179390,7 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Apathetic",
-    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "consultation_type": "Patient querying for self",
     "proxy_details": "Younger sibling presenting history for their 55-year-old sibling",
     "mrn_no": "PT000385",
     "medical_conditions": [
@@ -187198,7 +187198,7 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Calm",
-    "consultation_type": "Patient querying for self",
+    "consultation_type": "Adult child querying for an elderly parent",
     "proxy_details": null,
     "mrn_no": "PT000406",
     "medical_conditions": [
@@ -189222,7 +189222,7 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Cooperative",
-    "consultation_type": "Patient querying for self",
+    "consultation_type": "Spouse or partner querying for the patient",
     "proxy_details": null,
     "mrn_no": "PT000409",
     "medical_conditions": [
@@ -192888,7 +192888,7 @@
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Cooperative",
-    "consultation_type": "Patient querying for self",
+    "consultation_type": "Adult child querying for an elderly parent",
     "proxy_details": null,
     "mrn_no": "PT000417",
     "medical_conditions": [
@@ -198516,7 +198516,7 @@
     "has_insurance": true,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Anxious",
-    "consultation_type": "Friend, colleague or neighbor acting as a proxy",
+    "consultation_type": "Mother / Father querying for her child",
     "proxy_details": "A neighbor who is looking after him while his mother is away at the market today noticed a symptom and is messaging on the family's behalf",
     "mrn_no": "PT000430",
     "medical_conditions": [
@@ -204203,7 +204203,7 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
-    "consultation_type": "Patient querying for self",
+    "consultation_type": "Adult child querying for an elderly parent",
     "proxy_details": null,
     "mrn_no": "PT000446",
     "medical_conditions": [
@@ -216166,7 +216166,7 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Cooperative",
-    "consultation_type": "Younger sibling querying for an elderly sibling",
+    "consultation_type": "Patient querying for self",
     "proxy_details": "Younger sibling presenting history for their 58-year-old sibling",
     "mrn_no": "PT000472",
     "medical_conditions": [
@@ -217352,7 +217352,7 @@
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Terrified of Financial Cost",
-    "consultation_type": "Patient querying for self",
+    "consultation_type": "Adult child querying for an elderly parent",
     "proxy_details": null,
     "mrn_no": "PT000475",
     "medical_conditions": [
