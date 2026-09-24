@@ -225,6 +225,33 @@ register({
         durations=("3 days", "1 week", "2 weeks"),
         labs=(lab("Karyotype", "blood", ("Result", "47,XX/XY,+21*", "47,XX/XY,+21*", "46,XX or 46,XY")), THYROID_NORMAL),
         imaging=(ImagingStudy("us", "Heart (echocardiogram)", "Transthoracic", "Complete atrioventricular septal defect with left-to-right shunt", "Atrioventricular septal defect"),)),
+    # The template above is a newborn review. Adults with Down syndrome are a large group with a
+    # health surveillance schedule of their own, and without this entry their visits were being
+    # written up as though they had just been born.
+    "Down syndrome, adult health review": ClinicalTemplate(
+        icd10="Q90.9", diagnosis="Down syndrome (trisomy 21), adult health surveillance",
+        history="a routine review of Down syndrome over {duration}, brought by a relative, with "
+                "the family noticing more tiredness and a quieter manner at home",
+        pertinent_negatives="No chest pain, no fainting, no new swallowing difficulty, no seizures, no new incontinence",
+        exam="Short stature with the facial features of trisomy 21, neck movement full, soft ejection systolic "
+             "murmur unchanged, chest clear, no goitre, gait steady, engaged and following two-step instructions",
+        reasoning="Adults with Down syndrome need a surveillance schedule rather than symptom-led care: "
+                  "hypothyroidism, hearing and vision loss, obstructive sleep apnoea, coeliac disease and "
+                  "early-onset dementia are all common and all treatable, and tiring easily has a long "
+                  "differential here that starts with the thyroid and the heart",
+        plan="Annual thyroid function, hearing and vision assessment, screening questions for sleep apnoea, "
+             "weight and dental review, baseline cognitive and functional assessment with the family as historian, "
+             "and echocardiography where a murmur or reduced exercise tolerance is new",
+        safety_net="Return with chest pain, fainting, a change in walking or continence, new confusion, or "
+                   "choking on food or fluids",
+        severe_negatives="No chest pain",
+        severe_exam="Drowsy with a slow pulse, coarse dry skin, delayed reflex relaxation and a hoarse voice",
+        severe_diagnosis="Down syndrome with untreated hypothyroidism",
+        severe_plan="Levothyroxine started at a low dose and titrated, with thyroid function repeated in six weeks",
+        vitals=VitalsPattern.NORMAL,
+        durations=MONTHS,
+        labs=(THYROID_NORMAL,),
+        drugs=(DrugOrder("levothyroxine", 50, "mcg", "oral", "once daily", "long-term", dose_step=12.5),)),
     "Congenital heart disease": ClinicalTemplate(
         icd10="Q21.0", diagnosis="Large ventricular septal defect",
         history="fast breathing and sweating during feeds with poor weight gain for {duration}",
@@ -241,6 +268,10 @@ register({
         imaging=(ImagingStudy("us", "Heart (echocardiogram)", "Transthoracic", "6 mm perimembranous VSD with left-to-right shunt and dilated left heart", "Large perimembranous VSD"),
                  chest_xray("Cardiomegaly with plethoric lung fields", "Cardiomegaly with increased pulmonary blood flow")),
         drugs=(DrugOrder("furosemide", 5, "mg", "oral", "twice daily", "until surgical review", per_kg=1, dose_step=0.5),)),
+    # CAREFUL: this and "Cerebral Palsy" below differ only in the case of one letter, and they are
+    # different consultations for different ages -- a newborn's hypoxic-ischaemic encephalopathy
+    # follow-up here, an adult living with spastic diplegia there. Assigning the wrong one puts
+    # "now 3 weeks old, with poor suck" into a 46-year-old's record, which is how it once read.
     "Cerebral palsy": ClinicalTemplate(
         icd10="P91.63", diagnosis="Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy",
         history="a follow-up after birth asphyxia with neonatal encephalopathy, now {duration} old, with stiffness and poor suck",

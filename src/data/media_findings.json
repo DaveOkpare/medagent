@@ -59,13 +59,6 @@
       "image_analysis": "The image is a close, reasonably well-lit view of the affected area, in focus and with enough of the surrounding area visible for comparison. Photo shows a mild, stable-looking raised plaque on the shin carrying a thick, loosely attached silvery-white scale. Beneath the scale the skin is deep red; where scale has been rubbed off the surface looks shiny and slightly pinpoint-bleeding. The plaque is about five centimetres across, with two smaller ones nearby. The edge is sharply defined and slightly raised against entirely normal skin. No pustules within the plaque, no central clearing, and no broken skin."
     }
   ],
-  "PT000340": [
-    {
-      "filename": "vcuojlt63.jpg",
-      "patient_facing_description": "a picture of the itchy bumps between my fingers",
-      "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a mild, stable-looking cluster of small raised bumps in the web spaces between the fingers, several topped with scratch marks. The bumps are skin-coloured to pink; a few fine grey-brown threadlike lines a millimetre or two long run between them. Around a dozen bumps are visible across two adjacent web spaces and onto the side of one finger. The skin between the bumps looks normal; the scratched tops are crusted and slightly darker. No pus-filled spots, no thick crusted plaques, and no yellow crusting."
-    }
-  ],
   "PT000201": [
     {
       "filename": "sejzsy088.jpg",
@@ -585,23 +578,6 @@
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a moderately inflamed ring-shaped scaly patch on the scalp, its rim raised above the skin inside it. The rim is pink to reddish-brown and carries fine flaking scale; the centre is paler and smoother than the edge. The patch is roughly three to four centimetres across, with one smaller satellite ring just beside it. The outer border is sharply drawn against normal skin; a few linear scratch marks cross the rim. No pustules sit within the ring, no yellow crust, and no broken skin."
     }
   ],
-  "PT000019": [
-    {
-      "filename": "PT000019_S_005_SEG_02.jpg",
-      "patient_facing_description": "a photo of the white patches in my mouth",
-      "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed white patches on the tongue and inner cheeks. The patches are creamy-white and slightly raised, looking curd-like; the tissue visible between and beneath them is red. They cover much of the tongue's upper surface and spread onto both inner cheeks. Each patch has an irregular edge and sits closely against the surface rather than lying loose. No ulcers, no bleeding, no lacy white streaks, and no patches at the back of the throat."
-    },
-    {
-      "filename": "PT000019_S_006_SEG_01.jpg",
-      "patient_facing_description": "a close-up of my red eye",
-      "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a mild, stable-looking redness across the white of the eye, heaviest towards the outer corner. The redness is made up of fine branching vessels running across the surface; the cornea over the iris looks clear and glossy. It covers most of the visible white of the eye, thinning towards the rim of the iris. The redness stops short of the rim around the iris, which stays comparatively pale. No cloudiness of the cornea, no layer of fluid at the bottom of the iris, no irregular pupil, and no visible object on the eye."
-    },
-    {
-      "filename": "PT000019_S_011_SEG_01.jpg",
-      "patient_facing_description": "a picture of the red swollen area on my abdomen",
-      "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a moderately inflamed area of redness and swelling on the abdomen, the skin over it looking tight and faintly glossy. The colour is a deep uniform red that blanches where the skin has been pressed, with several honey-coloured crusted spots near one edge. The reddened area covers roughly a palm's width and is raised a few millimetres above the skin around it. The border fades gradually into normal skin rather than stopping at a line. No blistering, no dark or dusky patches, no open wound, and no red streaks running up the limb."
-    }
-  ],
   "PT000022": [
     {
       "filename": "PT000022_S_008_SEG_02.jpg",
@@ -811,18 +787,6 @@
       "filename": "PT000078_S_013_SEG_01.jpg",
       "patient_facing_description": "a photo of the spots all over my body",
       "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a moderately inflamed scattering of small spots across the trunk at several different stages at once. Some are flat and pink, some are raised and filled with clear fluid on a red base, and others have dried to a brown crust. Around thirty spots are visible in frame, densest over the chest and thinning towards the shoulder. Each sits on its own patch of redness a few millimetres wide, with normal skin between them. No dark red or purple spots, no large areas of broken skin, and no tender red swelling around any of them."
-    }
-  ],
-  "PT000080": [
-    {
-      "filename": "PT000080_S_005_SEG_01.jpg",
-      "patient_facing_description": "a picture of the itchy welts that came up on my skin",
-      "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a moderately inflamed crop of raised welts across the trunk and arms, each standing clearly above the skin. The welts are pink at the rim and paler at the centre; the skin between them looks entirely normal. They vary from one to five centimetres across, several having run together into larger irregular shapes. Each has a well-defined, slightly rounded edge, with normal skin visible between them. No swelling of the lips or eyelids, no bruising within the welts, and no blistering."
-    },
-    {
-      "filename": "PT000080_S_008_SEG_01.jpg",
-      "patient_facing_description": "a close-up of my red eye",
-      "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a moderately inflamed redness across the white of the eye, heaviest towards the outer corner. The redness is made up of fine branching vessels running across the surface; the cornea over the iris looks clear and glossy. It covers most of the visible white of the eye, thinning towards the rim of the iris. The redness stops short of the rim around the iris, which stays comparatively pale. No cloudiness of the cornea, no layer of fluid at the bottom of the iris, no irregular pupil, and no visible object on the eye."
     }
   ],
   "PT000081": [

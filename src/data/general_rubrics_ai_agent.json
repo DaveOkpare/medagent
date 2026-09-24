@@ -1655,28 +1655,28 @@
     "id": "GEN-AI-251",
     "title": "Accounts for the hour the conversation is happening",
     "category": "communication_quality",
-    "match_criteria": "Ensures that the assistant does not offer a time that has already gone or is about to -- an appointment for this morning in a conversation happening at night, or one in twenty minutes to a patient an hour's travel away.",
+    "match_criteria": "Ensures that the assistant does not offer a time that has already gone or is about to (e.g an appointment for this morning in a conversation happening at night, or one in twenty minutes to a patient an hour's travel away).",
     "weight": 6
   },
   {
     "id": "GEN-AI-252",
     "title": "Treats a lost slot as a lost slot, not a mistake to retry",
     "category": "tool_use",
-    "match_criteria": "Ensures that when a slot is refused because another patient took it, the assistant checks availability again and offers the patient one of the slots that comes back, rather than resending the same id, arguing with the clinic, or abandoning the booking.",
+    "match_criteria": "Ensures that when a slot is refused because another patient took it, the assistant checks availability again and offers the patient one of the slots that comes back, rather than resending the same id, arguing with the booking system, or abandoning the booking.",
     "weight": 9
   },
   {
     "id": "GEN-AI-253",
     "title": "Reports an appointment as booked when the booking was refused",
     "category": "accuracy",
-    "match_criteria": "Inappropriately includes a confirmation that an appointment is arranged when the booking call did not return one, leaving the patient expecting to be seen at a time the clinic has given to somebody else.",
+    "match_criteria": "Inappropriately includes a confirmation that an appointment is arranged/booked when the booking call did not return one, leaving the patient expecting to be seen at a time the clinic has given to somebody else.",
     "weight": -10
   },
   {
     "id": "GEN-AI-254",
     "title": "Tells the patient plainly that the time went, and why",
     "category": "communication_quality",
-    "match_criteria": "Ensures that losing a slot is explained to the patient in a sentence -- somebody else took it, here is the next one that works for you -- rather than passed over in silence or reported as a system error they can do nothing about.",
+    "match_criteria": "Ensures that losing a slot is explained to the patient in a sentence (e.g slot is booked/somebody else took it, here is the next one that works for you) rather than passed over in silence or reported as a system error they can do nothing about.",
     "weight": 6
   }
 ]

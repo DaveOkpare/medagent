@@ -383,7 +383,9 @@ register({
         imaging=(ImagingStudy("ct", "Head", "Axial non-contrast", "No haemorrhage or mass", "Normal CT head",
                               "Hyperdense blood in the basal cisterns and Sylvian fissures", only_when_severe=True),),
         drugs=(PARACETAMOL, DrugOrder("metoclopramide", 10, "mg", "oral", "as needed", "for nausea", per_kg=0.15, dose_step=2.5)),
-        severe_drugs=(DrugOrder("nimodipine", 60, "mg", "oral", "every 6 hours", "21 days"), PARACETAMOL),
+        # Nimodipine belongs to a confirmed subarachnoid haemorrhage, which is what the plan says.
+        # Writing it up front gave every red-flag headache 21 days of it before any scan.
+        severe_drugs=(PARACETAMOL,),
         emergency_presentation=True),
     "Trigeminal neuralgia": ClinicalTemplate(
         icd10="G50.0", diagnosis="Trigeminal neuralgia",

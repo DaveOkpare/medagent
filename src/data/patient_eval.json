@@ -53,7 +53,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Caregiver on the patient's behalf comes in reporting routine follow-up, no acute complaints and occasional mild headache. Assessment reveals heart sounds normal, no murmurs with no pedal edema. Working diagnosis of Hypertension; recheck blood pressure in 4 weeks. Patient routine follow-up scheduled.",
+        "encounter_summary": "Patient presents with occasional mild headache and routine follow-up, no acute complaints. Assessment reveals no pedal edema with fundoscopy deferred, no visual symptoms. Clinical picture fits Hypertension; management plan: counsel on salt restriction and adherence. Patient reviewed and discharged home with a follow-up plan.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertension"
@@ -241,10 +241,10 @@
         "event_index": 8,
         "planned_date_offset": "-2.0 years",
         "care_setting": "Emergency Department",
-        "severity": "Severe",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Rabies",
+        "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
         "encounter_summary": "Fidele was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 1 day. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
         "key_highlights": {
           "diagnosis_highlights": [
@@ -2770,7 +2770,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Migraine",
-        "encounter_summary": "Patient reports a history of nausea and throbbing one-sided headache for 3 days. Examination is notable for normal fundoscopy with no focal neurological deficit. Consistent with Migraine; consider prophylaxis if frequent episodes discussed and arranged. Patient safety-netted with clear return precautions.",
+        "encounter_summary": "Patient comes in reporting nausea and throbbing one-sided headache for 3 days. Examination is notable for normal fundoscopy with no focal neurological deficit. Working diagnosis of Migraine; consider prophylaxis if frequent episodes. Patient outpatient follow-up arranged as needed.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Migraine"
@@ -2926,7 +2926,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Diabetic Peripheral Neuropathy",
-        "encounter_summary": "Fatmata was seen in clinic with burning pain, pins and needles and numbness in both feet, worse at night, for 2 months. Stocking distribution loss of vibration and monofilament sensation, absent ankle reflexes, feet intact with dry skin, pedal pulses present. Diagnosed with Diabetic peripheral neuropathy; amitriptyline at night titrated for neuropathic pain, tighter glycaemic control, daily foot inspection, proper footwear, podiatry review.",
+        "encounter_summary": "Fatmata was seen in clinic with burning pain, pins and needles and numbness in both feet, worse at night, for 3 months. Stocking distribution loss of vibration and monofilament sensation, absent ankle reflexes, feet intact with dry skin, pedal pulses present. Diagnosed with Diabetic peripheral neuropathy; amitriptyline at night titrated for neuropathic pain, tighter glycaemic control, daily foot inspection, proper footwear, podiatry review.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Diabetic peripheral neuropathy"
@@ -4456,8 +4456,7 @@
     "proxy_details": null,
     "mrn_no": "EV000015",
     "medical_conditions": [
-      "Chronic Lower Back Pain",
-      "Pulmonary Tuberculosis"
+      "Chronic Lower Back Pain"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -4612,7 +4611,7 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Rabies",
+        "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
         "encounter_summary": "Beatrice was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 2 days. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
         "key_highlights": {
           "diagnosis_highlights": [
@@ -5776,9 +5775,7 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "EV000019",
-    "medical_conditions": [
-      "Iron-deficiency Anemia"
-    ],
+    "medical_conditions": [],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
@@ -6617,7 +6614,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Epilepsy, on treatment",
-        "encounter_summary": "Chantal was seen in clinic with an epilepsy clinic review, last seizure 1 month ago, with drowsiness since the last dose increase. Alert, mild nystagmus on lateral gaze, no ataxia, no rash. Diagnosed with Epilepsy on antiseizure medication; carbamazepine dose adjusted to reduce side effects, split dosing, seizure diary, review in 6 weeks.",
+        "encounter_summary": "Chantal was seen in clinic with an epilepsy clinic review, last seizure 3 months ago, with drowsiness since the last dose increase. Alert, mild nystagmus on lateral gaze, no ataxia, no rash. Diagnosed with Epilepsy on antiseizure medication; carbamazepine dose adjusted to reduce side effects, split dosing, seizure diary, review in 6 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Epilepsy on antiseizure medication"
@@ -7286,7 +7283,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
-        "encounter_summary": "Patient is seen today for routine ART follow-up, feeling well and no opportunistic infection symptoms. Clinical findings include no lymphadenopathy with weight stable. Working diagnosis of HIV/AIDS (on Antiretroviral Therapy); counsel on adherence. Patient outpatient follow-up arranged as needed.",
+        "encounter_summary": "Patient is seen today for no opportunistic infection symptoms and routine ART follow-up, feeling well. Assessment reveals no oral thrush with no lymphadenopathy. Consistent with HIV/AIDS (on Antiretroviral Therapy); counsel on adherence discussed and arranged. Patient safety-netted with clear return precautions.",
         "key_highlights": {
           "diagnosis_highlights": [
             "HIV/AIDS (on Antiretroviral Therapy)"
@@ -9209,7 +9206,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Caregiver on the patient's behalf presents with mild ankle swelling and fatigue. Examination is notable for mild bilateral pedal edema with pallor consistent with anemia of chronic disease. Chronic Kidney Disease is diagnosed; plan includes monitor for progression, nephrology referral if worsening. Patient reviewed and discharged home with a follow-up plan.",
+        "encounter_summary": "Patient is seen today for fatigue and routine follow-up. Clinical findings include pallor consistent with anemia of chronic disease with mild bilateral pedal edema. Chronic Kidney Disease is diagnosed; plan includes dietary protein/potassium counseling. Patient routine follow-up scheduled.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic Kidney Disease"
@@ -12043,9 +12040,7 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "EV000046",
-    "medical_conditions": [
-      "Sickle Cell Disease, vaso-occlusive crisis"
-    ],
+    "medical_conditions": [],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
@@ -12145,7 +12140,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Sickle Cell Disease, vaso-occlusive crisis",
-        "encounter_summary": "Karabo was brought to the emergency department with severe pain in the back, chest wall and limbs for 1 day, similar to previous crises, after a cold rainy day. Distressed with pain, mild jaundice, pallor, tender long bones without swelling, chest clear. Diagnosed with Sickle cell disease (HbSS) with vaso-occlusive crisis; rapid analgesia within 30 minutes (IV morphine then oral), IV fluids, incentive spirometry, folic acid, malaria test, continue hydroxyurea.",
+        "encounter_summary": "Karabo was brought to the emergency department with severe pain in the back, chest wall and limbs for 2 days, similar to previous crises, after a cold rainy day. Distressed with pain, mild jaundice, pallor, tender long bones without swelling, chest clear. Diagnosed with Sickle cell disease (HbSS) with vaso-occlusive crisis; rapid analgesia within 30 minutes (IV morphine then oral), IV fluids, incentive spirometry, folic acid, malaria test, continue hydroxyurea.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Sickle cell disease (HbSS) with vaso-occlusive crisis"
@@ -12761,9 +12756,7 @@
     "consultation_type": "Mother / Father querying for her child",
     "proxy_details": "Parent presenting concerns for their 3-year-old daughter",
     "mrn_no": "EV000049",
-    "medical_conditions": [
-      "Iron-deficiency Anemia"
-    ],
+    "medical_conditions": [],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
@@ -13586,9 +13579,7 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "EV000051",
-    "medical_conditions": [
-      "Iron-deficiency Anemia"
-    ],
+    "medical_conditions": [],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
@@ -13621,7 +13612,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Iron-deficiency Anemia",
-        "encounter_summary": "Semere was seen in clinic with tiredness, breathlessness on exertion, dizziness and craving to eat soil or ice for 6 weeks. Conjunctival and palmar pallor, koilonychia, flow murmur, no jaundice or organomegaly. Diagnosed with Iron-deficiency anaemia; ferrous sulfate with vitamin C-rich food, deworming with albendazole, iron-rich diet, repeat haemoglobin in 4 weeks expecting a 2 g/dL rise.",
+        "encounter_summary": "Semere was seen in clinic with tiredness, breathlessness on exertion, dizziness and craving to eat soil or ice for 3 months. Conjunctival and palmar pallor, koilonychia, flow murmur, no jaundice or organomegaly. Diagnosed with Iron-deficiency anaemia; ferrous sulfate with vitamin C-rich food, deworming with albendazole, iron-rich diet, repeat haemoglobin in 4 weeks expecting a 2 g/dL rise.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Iron-deficiency anaemia"
@@ -13767,21 +13758,24 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Road Traffic Injury, closed limb fracture",
-        "encounter_summary": "Patient presents with motorcycle accident 1 day ago and severe leg pain, unable to bear weight. Clinical findings include distal pulses intact with visible deformity of the lower leg. Consistent with Road Traffic Injury, closed limb fracture; tetanus prophylaxis review discussed and arranged. Patient kept for observation and inpatient management.",
+        "encounter_summary": "Semere was brought to the emergency department with forearm pain and deformity after a road traffic collision about 6 hours before arrival. Swollen angulated forearm with intact skin, radial pulse present, sensation and finger movement normal. Diagnosed with Closed forearm shaft fracture; analgesia, closed reduction under ketamine procedural sedation with neurovascular status checked before and after, above-elbow cast, elevation, fracture clinic in 1 week with X-ray.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Road Traffic Injury, closed limb fracture"
+            "Closed forearm shaft fracture"
           ],
           "vitals_highlights": [
-            "trauma shock pattern, severe range"
+            "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
-          "imaging_highlights": [],
+          "imaging_highlights": [
+            "Right forearm XRAY: Displaced midshaft fractures of the radius and ulna"
+          ],
           "medication_highlights": [
-            "Diclofenac per protocol"
+            "morphine 5 mg every 6 hours",
+            "ibuprofen 400 mg three times daily"
           ],
           "note_highlights": [
-            "visible deformity of the lower leg"
+            "Swollen angulated forearm with intact skin, radial pulse present, sensation and finger movement normal"
           ]
         }
       },
@@ -13899,9 +13893,7 @@
     "consultation_type": "Friend, colleague or neighbor acting as a proxy",
     "proxy_details": "Friend or neighbor presenting history on the patient's behalf",
     "mrn_no": "EV000052",
-    "medical_conditions": [
-      "Iron-deficiency Anemia"
-    ],
+    "medical_conditions": [],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
@@ -14131,10 +14123,10 @@
         "event_index": 8,
         "planned_date_offset": "-11 months",
         "care_setting": "Emergency Department",
-        "severity": "Severe",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Rabies",
+        "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
         "encounter_summary": "Kyomuhendo was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 2 days. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
         "key_highlights": {
           "diagnosis_highlights": [
@@ -14379,7 +14371,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Caregiver on the patient's behalf is seen today for occasional mild headache and routine follow-up, no acute complaints. Examination is notable for heart sounds normal, no murmurs with no pedal edema. Working diagnosis of Hypertension; counsel on salt restriction and adherence. Patient routine follow-up scheduled.",
+        "encounter_summary": "Patient is seen today for routine follow-up, no acute complaints and occasional mild headache. On exam, no pedal edema with fundoscopy deferred, no visual symptoms is found. Consistent with Hypertension; counsel on salt restriction and adherence discussed and arranged. Patient reviewed and discharged home with a follow-up plan.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertension"
@@ -14952,7 +14944,6 @@
     "proxy_details": null,
     "mrn_no": "EV000057",
     "medical_conditions": [
-      "Iron-deficiency Anemia",
       "Diabetic Peripheral Neuropathy"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
@@ -15363,26 +15354,23 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Iron-deficiency Anemia",
-        "encounter_summary": "Tunde was seen in clinic with tiredness, breathlessness on exertion, dizziness and craving to eat soil or ice for 6 weeks. Conjunctival and palmar pallor, koilonychia, flow murmur, no jaundice or organomegaly. Diagnosed with Iron-deficiency anaemia; ferrous sulfate with vitamin C-rich food, deworming with albendazole, iron-rich diet, repeat haemoglobin in 4 weeks expecting a 2 g/dL rise.",
+        "encounter_summary": "Caregiver on the patient's behalf comes in reporting shortness of breath on exertion and fatigue and lightheadedness for several weeks. Assessment reveals no jaundice with conjunctival pallor. Working diagnosis of Iron-deficiency Anemia; recheck Hb in 6 weeks. Patient reviewed and discharged home with a follow-up plan.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Iron-deficiency anaemia"
+            "Iron-deficiency Anemia"
           ],
           "vitals_highlights": [
-            "Vital signs within normal limits for age"
+            "normal stable pattern, mild range"
           ],
           "lab_highlights": [
-            "Full Blood Count: Hemoglobin 9.2 g/dL",
-            "Iron Studies: Ferritin 8 ug/L, MCV 68 fL",
-            "Malaria Rapid Diagnostic Test: within normal limits"
+            "Full Blood Count: Hemoglobin (Hb)"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "ferrous sulfate 200 mg twice daily",
-            "albendazole 400 mg every 24 hours"
+            "Ferrous Sulfate per protocol"
           ],
           "note_highlights": [
-            "Conjunctival and palmar pallor, koilonychia, flow murmur, no jaundice or organomegaly"
+            "conjunctival pallor"
           ]
         }
       },
@@ -16044,13 +16032,13 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Patient comes in reporting routine follow-up, no acute complaints and occasional mild headache. On exam, no pedal edema with heart sounds normal, no murmurs is found. Hypertension is diagnosed; plan includes recheck blood pressure in 4 weeks. Patient safety-netted with clear return precautions.",
+        "encounter_summary": "Patient is seen today for occasional mild headache and routine follow-up, no acute complaints. Clinical findings include fundoscopy deferred, no visual symptoms with heart sounds normal, no murmurs. Consistent with Hypertension; recheck blood pressure in 4 weeks discussed and arranged. Patient outpatient follow-up arranged as needed.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertension"
           ],
           "vitals_highlights": [
-            "cardiovascular chronic pattern, mild range"
+            "cardiovascular chronic pattern, stable range"
           ],
           "lab_highlights": [
             "Renal Panel: Serum Creatinine"
@@ -16562,7 +16550,6 @@
     "proxy_details": null,
     "mrn_no": "EV000061",
     "medical_conditions": [
-      "Sickle Cell Disease, vaso-occlusive crisis",
       "Epilepsy, on treatment"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
@@ -17060,7 +17047,8 @@
     "mrn_no": "EV000062",
     "medical_conditions": [
       "Epilepsy, on treatment",
-      "Peptic Ulcer Disease"
+      "Peptic Ulcer Disease",
+      "Post-polio syndrome / residual paralysis"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -17084,10 +17072,41 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 21,
+    "expected_num_encounters": 23,
     "expected_event_timeline": [
       {
         "event_index": 1,
+        "planned_date_offset": "-97 months",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Guillain-Barre syndrome",
+        "encounter_summary": "Mohau was brought to the emergency department with tingling in the feet followed by ascending weakness of both legs making walking difficult over 4 days, after a diarrhoeal illness. Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg. Diagnosed with Guillain-Barre syndrome; iCU for elective intubation and ventilation, IVIG, autonomic monitoring and pressure care.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Guillain-Barre syndrome"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Cerebrospinal Fluid Analysis: Protein 2.2 g/L",
+            "Serum Electrolytes: within normal limits",
+            "HIV Rapid Test: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "immunoglobulin (IVIG) 25 g once daily",
+            "enoxaparin 40 mg once daily"
+          ],
+          "note_highlights": [
+            "Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg"
+          ]
+        }
+      },
+      {
+        "event_index": 2,
         "planned_date_offset": "-7 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17119,7 +17138,7 @@
         }
       },
       {
-        "event_index": 2,
+        "event_index": 3,
         "planned_date_offset": "-7 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17150,7 +17169,7 @@
         }
       },
       {
-        "event_index": 3,
+        "event_index": 4,
         "planned_date_offset": "-6 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17176,7 +17195,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 5,
         "planned_date_offset": "-6 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17202,7 +17221,7 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 6,
         "planned_date_offset": "-6 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17233,7 +17252,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 7,
         "planned_date_offset": "-5 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -17266,7 +17285,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 8,
         "planned_date_offset": "-5 years",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -17294,7 +17313,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 9,
         "planned_date_offset": "-5 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17320,7 +17339,7 @@
         }
       },
       {
-        "event_index": 9,
+        "event_index": 10,
         "planned_date_offset": "-4 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17346,7 +17365,7 @@
         }
       },
       {
-        "event_index": 10,
+        "event_index": 11,
         "planned_date_offset": "-4 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -17374,7 +17393,7 @@
         }
       },
       {
-        "event_index": 11,
+        "event_index": 12,
         "planned_date_offset": "-3 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17400,63 +17419,7 @@
         }
       },
       {
-        "event_index": 12,
-        "planned_date_offset": "-2 years",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Mild",
-        "acuity": "Chronic - Stable / Routine Follow-up",
-        "is_condition_related": true,
-        "linked_condition": "Peptic Ulcer Disease",
-        "encounter_summary": "Patient comes in reporting relieved somewhat by food and burning epigastric pain for 2 days, worse at night. Clinical findings include no rebound or guarding with no melena reported. Peptic Ulcer Disease is diagnosed; plan includes H. pylori eradication therapy if positive. Patient routine follow-up scheduled.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Peptic Ulcer Disease"
-          ],
-          "vitals_highlights": [
-            "normal stable pattern, mild range"
-          ],
-          "lab_highlights": [
-            "H. pylori Testing: H. pylori stool antigen"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "Omeprazole per protocol"
-          ],
-          "note_highlights": [
-            "mild epigastric tenderness"
-          ]
-        }
-      },
-      {
         "event_index": 13,
-        "planned_date_offset": "-2 years",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Mild",
-        "acuity": "Chronic - Stable / Routine Follow-up",
-        "is_condition_related": true,
-        "linked_condition": "Epilepsy, on treatment",
-        "encounter_summary": "Patient comes in reporting mild daytime drowsiness and routine follow-up, seizure-free since last visit. Examination is notable for gait normal with no focal neurological deficit. Epilepsy, on treatment is diagnosed; plan includes continue current regimen. Patient reviewed and discharged home with a follow-up plan.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Epilepsy, on treatment"
-          ],
-          "vitals_highlights": [
-            "normal stable pattern, mild range"
-          ],
-          "lab_highlights": [
-            "Drug Level Monitoring: Carbamazepine level"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "Carbamazepine per protocol"
-          ],
-          "note_highlights": [
-            "no focal neurological deficit"
-          ]
-        }
-      },
-      {
-        "event_index": 14,
         "planned_date_offset": "-2 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17484,7 +17447,63 @@
         }
       },
       {
+        "event_index": 14,
+        "planned_date_offset": "-2 years",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Epilepsy, on treatment",
+        "encounter_summary": "Patient comes in reporting mild daytime drowsiness and routine follow-up, seizure-free since last visit. Examination is notable for gait normal with no focal neurological deficit. Epilepsy, on treatment is diagnosed; plan includes continue current regimen. Patient reviewed and discharged home with a follow-up plan.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Epilepsy, on treatment"
+          ],
+          "vitals_highlights": [
+            "normal stable pattern, mild range"
+          ],
+          "lab_highlights": [
+            "Drug Level Monitoring: Carbamazepine level"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Carbamazepine per protocol"
+          ],
+          "note_highlights": [
+            "no focal neurological deficit"
+          ]
+        }
+      },
+      {
         "event_index": 15,
+        "planned_date_offset": "-2 years",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Peptic Ulcer Disease",
+        "encounter_summary": "Patient reports a history of relieved somewhat by food and burning epigastric pain for several weeks, worse at night. Clinical findings include no rebound or guarding with no melena reported. Working diagnosis of Peptic Ulcer Disease; H. pylori eradication therapy if positive. Patient outpatient follow-up arranged as needed.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Peptic Ulcer Disease"
+          ],
+          "vitals_highlights": [
+            "normal stable pattern, mild range"
+          ],
+          "lab_highlights": [
+            "H. pylori Testing: H. pylori stool antigen"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Omeprazole per protocol"
+          ],
+          "note_highlights": [
+            "mild epigastric tenderness"
+          ]
+        }
+      },
+      {
+        "event_index": 16,
         "planned_date_offset": "-20 months",
         "care_setting": "Emergency Department",
         "severity": "Life Threatening",
@@ -17510,7 +17529,7 @@
         }
       },
       {
-        "event_index": 16,
+        "event_index": 17,
         "planned_date_offset": "-18 months",
         "care_setting": "Emergency Department",
         "severity": "Moderate",
@@ -17539,7 +17558,7 @@
         }
       },
       {
-        "event_index": 17,
+        "event_index": 18,
         "planned_date_offset": "-11 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -17567,7 +17586,36 @@
         }
       },
       {
-        "event_index": 18,
+        "event_index": 19,
+        "planned_date_offset": "-11 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Post-polio syndrome / residual paralysis",
+        "encounter_summary": "Mohau was seen in clinic with new fatigue, muscle aches and increasing weakness in the previously affected leg for 6 weeks, with childhood poliomyelitis. Wasted flaccid left leg with shortening, power 3/5 at the hip, absent knee reflex, normal sensation, walks with a caliper. Diagnosed with Post-polio syndrome; pacing and energy conservation, non-fatiguing strengthening exercises with physiotherapy, orthotic and mobility aid review, weight management.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Post-polio syndrome"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Thyroid Function Tests: within normal limits",
+            "Full Blood Count: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "paracetamol 1000 mg as needed"
+          ],
+          "note_highlights": [
+            "Wasted flaccid left leg with shortening, power 3/5 at the hip, absent knee reflex, normal sensation, walks with a caliper"
+          ]
+        }
+      },
+      {
+        "event_index": 20,
         "planned_date_offset": "-6 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -17595,7 +17643,7 @@
         }
       },
       {
-        "event_index": 19,
+        "event_index": 21,
         "planned_date_offset": "-5 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -17628,7 +17676,7 @@
         }
       },
       {
-        "event_index": 20,
+        "event_index": 22,
         "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17658,7 +17706,7 @@
         }
       },
       {
-        "event_index": 21,
+        "event_index": 23,
         "planned_date_offset": "-3 weeks",
         "care_setting": "Emergency Department",
         "severity": "Moderate",
@@ -18486,7 +18534,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Caregiver on the patient's behalf is seen today for occasional mild headache and routine follow-up, no acute complaints. Clinical findings include no pedal edema with heart sounds normal, no murmurs. Working diagnosis of Hypertension; recheck blood pressure in 4 weeks. Patient safety-netted with clear return precautions.",
+        "encounter_summary": "Patient presents with occasional mild headache and routine follow-up, no acute complaints. Clinical findings include heart sounds normal, no murmurs with no pedal edema. Working diagnosis of Hypertension; counsel on salt restriction and adherence. Patient outpatient follow-up arranged as needed.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertension"
@@ -18592,13 +18640,13 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Patient presents with routine follow-up, no acute complaints and occasional mild headache. Assessment reveals heart sounds normal, no murmurs with fundoscopy deferred, no visual symptoms. Clinical picture fits Hypertension; management plan: counsel on salt restriction and adherence. Patient outpatient follow-up arranged as needed.",
+        "encounter_summary": "Patient reports a history of routine follow-up, no acute complaints and occasional mild headache. Clinical findings include fundoscopy deferred, no visual symptoms with no pedal edema. Clinical picture fits Hypertension; management plan: counsel on salt restriction and adherence. Patient reviewed and discharged home with a follow-up plan.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertension"
           ],
           "vitals_highlights": [
-            "cardiovascular chronic pattern, mild range"
+            "cardiovascular chronic pattern, stable range"
           ],
           "lab_highlights": [
             "Renal Panel: Serum Creatinine"
@@ -18648,7 +18696,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Patient comes in reporting occasional mild headache and routine follow-up, no acute complaints. Assessment reveals no pedal edema with heart sounds normal, no murmurs. Consistent with Hypertension; recheck blood pressure in 4 weeks discussed and arranged. Patient reviewed and discharged home with a follow-up plan.",
+        "encounter_summary": "Patient reports a history of routine follow-up, no acute complaints and occasional mild headache. Clinical findings include fundoscopy deferred, no visual symptoms with no pedal edema. Clinical picture fits Hypertension; management plan: counsel on salt restriction and adherence. Patient reviewed and discharged home with a follow-up plan.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertension"
@@ -20079,10 +20127,7 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "EV000071",
-    "medical_conditions": [
-      "Iron-deficiency Anemia",
-      "Pulmonary Tuberculosis"
-    ],
+    "medical_conditions": [],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
     "sociocultural": {
@@ -20143,7 +20188,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Iron-deficiency Anemia",
-        "encounter_summary": "Serge was seen in clinic with tiredness, breathlessness on exertion, dizziness and craving to eat soil or ice for 3 months. Conjunctival and palmar pallor, koilonychia, flow murmur, no jaundice or organomegaly. Diagnosed with Iron-deficiency anaemia; ferrous sulfate with vitamin C-rich food, deworming with albendazole, iron-rich diet, repeat haemoglobin in 4 weeks expecting a 2 g/dL rise.",
+        "encounter_summary": "Serge was seen in clinic with tiredness, breathlessness on exertion, dizziness and craving to eat soil or ice for 6 weeks. Conjunctival and palmar pallor, koilonychia, flow murmur, no jaundice or organomegaly. Diagnosed with Iron-deficiency anaemia; ferrous sulfate with vitamin C-rich food, deworming with albendazole, iron-rich diet, repeat haemoglobin in 4 weeks expecting a 2 g/dL rise.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Iron-deficiency anaemia"
@@ -20333,7 +20378,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Pulmonary Tuberculosis",
-        "encounter_summary": "Serge was seen in clinic with productive cough, evening fevers, drenching night sweats and weight loss for 6 weeks. Afebrile at review, BMI 22.2 after recent weight loss, coarse crackles in the right upper zone, no clubbing. Diagnosed with Bacteriologically confirmed drug-susceptible pulmonary tuberculosis; start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support.",
+        "encounter_summary": "Serge was seen in clinic with productive cough, evening fevers, drenching night sweats and weight loss for 3 weeks. Afebrile at review, BMI 22.2 after recent weight loss, coarse crackles in the right upper zone, no clubbing. Diagnosed with Bacteriologically confirmed drug-susceptible pulmonary tuberculosis; start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Bacteriologically confirmed drug-susceptible pulmonary tuberculosis"
@@ -21119,9 +21164,7 @@
     "consultation_type": "Mother / Father querying for her child",
     "proxy_details": "Parent presenting concerns for their 8-year-old son",
     "mrn_no": "EV000073",
-    "medical_conditions": [
-      "Sickle Cell Disease, vaso-occlusive crisis"
-    ],
+    "medical_conditions": [],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
@@ -23074,7 +23117,6 @@
     "proxy_details": null,
     "mrn_no": "EV000084",
     "medical_conditions": [
-      "Pulmonary Tuberculosis",
       "Generalized Anxiety Disorder",
       "Epilepsy, on treatment"
     ],
@@ -23968,9 +24010,7 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "EV000090",
-    "medical_conditions": [
-      "Pulmonary Tuberculosis"
-    ],
+    "medical_conditions": [],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
@@ -23993,10 +24033,39 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 11,
+    "expected_num_encounters": 12,
     "expected_event_timeline": [
       {
         "event_index": 1,
+        "planned_date_offset": "-25 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Pulmonary Tuberculosis",
+        "encounter_summary": "Njoroge presents with productive cough, evening fevers, drenching night sweats and weight loss for 6 weeks. No previous TB treatment, rifampicin resistance not detected. BP 120/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 96% on room air, weight 60.2 kg. Afebrile at review, BMI 19.3 after recent weight loss, coarse crackles in the right upper zone, no clubbing. Bacteriologically confirmed drug-susceptible pulmonary tuberculosis, moderate presentation. Chronic cough with constitutional symptoms and GeneXpert MTB detected without rifampicin resistance confirms drug-susceptible pulmonary TB. 1. Investigations: Sputum GeneXpert MTB/RIF, HIV Rapid Test, Full Blood Count, Liver Function Tests, Chest XRAY. 2. rifampicin/isoniazid/pyrazinamide/ethambutol 600 mg oral once daily for 2 months intensive phase. 3. pyridoxine 25 mg oral once daily, throughout TB treatment. 4. Start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support. 5. Never stop tablets early; return with yellow eyes, rash, visual changes or vomiting.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Bacteriologically confirmed drug-susceptible pulmonary tuberculosis"
+          ],
+          "vitals_highlights": [],
+          "lab_highlights": [
+            "M. tuberculosis Detected"
+          ],
+          "imaging_highlights": [
+            "Findings consistent with pulmonary TB"
+          ],
+          "medication_highlights": [
+            "rifampicin/isoniazid/pyrazinamide/ethambutol 600.0mg",
+            "pyridoxine 25.0mg"
+          ],
+          "note_highlights": [
+            "BP 120/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 96% on room air, weight 60.2 kg. Afebrile at review, BMI 19.3 after recent weight loss, coarse crackles in the right upper zone, no clubbing."
+          ]
+        }
+      },
+      {
+        "event_index": 2,
         "planned_date_offset": "-1.1 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -24026,7 +24095,7 @@
         }
       },
       {
-        "event_index": 2,
+        "event_index": 3,
         "planned_date_offset": "-10 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -24057,7 +24126,7 @@
         }
       },
       {
-        "event_index": 3,
+        "event_index": 4,
         "planned_date_offset": "-10 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -24083,7 +24152,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 5,
         "planned_date_offset": "-9 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -24109,7 +24178,7 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 6,
         "planned_date_offset": "-9 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -24139,7 +24208,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 7,
         "planned_date_offset": "-9 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -24175,7 +24244,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 8,
         "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -24209,7 +24278,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 9,
         "planned_date_offset": "-6 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -24233,40 +24302,6 @@
           ],
           "note_highlights": [
             "relative bradycardia for degree of fever"
-          ]
-        }
-      },
-      {
-        "event_index": 9,
-        "planned_date_offset": "-6 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Pulmonary Tuberculosis",
-        "encounter_summary": "Njoroge was seen in clinic with productive cough, evening fevers, drenching night sweats and weight loss for 6 weeks. Afebrile at review, BMI 19.3 after recent weight loss, coarse crackles in the right upper zone, no clubbing. Diagnosed with Bacteriologically confirmed drug-susceptible pulmonary tuberculosis; start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Bacteriologically confirmed drug-susceptible pulmonary tuberculosis"
-          ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
-          "lab_highlights": [
-            "Sputum GeneXpert MTB/RIF: M. tuberculosis Detected",
-            "HIV Rapid Test: within normal limits",
-            "Full Blood Count: within normal limits",
-            "Liver Function Tests: within normal limits"
-          ],
-          "imaging_highlights": [
-            "Chest XRAY: Findings consistent with pulmonary TB"
-          ],
-          "medication_highlights": [
-            "rifampicin/isoniazid/pyrazinamide/ethambutol 600 mg once daily",
-            "pyridoxine 25 mg once daily"
-          ],
-          "note_highlights": [
-            "Afebrile at review, BMI 19.3 after recent weight loss, coarse crackles in the right upper zone, no clubbing"
           ]
         }
       },
@@ -24306,6 +24341,40 @@
       },
       {
         "event_index": 11,
+        "planned_date_offset": "-6 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Pulmonary Tuberculosis",
+        "encounter_summary": "Njoroge was seen in clinic with productive cough, evening fevers, drenching night sweats and weight loss for 2 months. Afebrile at review, BMI 19.3 after recent weight loss, coarse crackles in the right upper zone, no clubbing. Diagnosed with Bacteriologically confirmed drug-susceptible pulmonary tuberculosis; start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Bacteriologically confirmed drug-susceptible pulmonary tuberculosis"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Sputum GeneXpert MTB/RIF: M. tuberculosis Detected",
+            "HIV Rapid Test: within normal limits",
+            "Full Blood Count: within normal limits",
+            "Liver Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Chest XRAY: Findings consistent with pulmonary TB"
+          ],
+          "medication_highlights": [
+            "rifampicin/isoniazid/pyrazinamide/ethambutol 600 mg once daily",
+            "pyridoxine 25 mg once daily"
+          ],
+          "note_highlights": [
+            "Afebrile at review, BMI 19.3 after recent weight loss, coarse crackles in the right upper zone, no clubbing"
+          ]
+        }
+      },
+      {
+        "event_index": 12,
         "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -24355,9 +24424,7 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "EV000091",
-    "medical_conditions": [
-      "Pulmonary Tuberculosis"
-    ],
+    "medical_conditions": [],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
@@ -25388,7 +25455,7 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Acute gastroenteritis",
+        "linked_condition": "Neonatal Fever",
         "encounter_summary": "Mugisha was admitted to the ward with watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 2 days. Lethargic, sunken eyes, dry mucosa, skin pinch returns slowly, tachycardic with cool peripheries. Diagnosed with Acute gastroenteritis with severe dehydration; admitted for IV Ringer's lactate rehydration, electrolyte correction and antiemetic, then ORS and early refeeding.",
         "key_highlights": {
           "diagnosis_highlights": [
@@ -25887,23 +25954,27 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Benign Prostatic Hyperplasia",
-        "encounter_summary": "Chief complaint: sensation of incomplete emptying and weak urinary stream and frequent night-time urination over about a week. Examination is notable for smoothly enlarged prostate on digital rectal exam with bladder not palpable. Benign Prostatic Hyperplasia is diagnosed; plan includes urology referral if not improving. Patient routine follow-up scheduled.",
+        "encounter_summary": "Tinashe was seen in clinic with weak urinary stream, hesitancy, dribbling and waking three times at night to urinate for 2 months. Smooth, firm, symmetrically enlarged non-tender prostate on rectal examination, bladder not palpable. Diagnosed with Benign prostatic hyperplasia with lower urinary tract symptoms; tamsulosin, reduce evening fluids and caffeine, bladder diary, add finasteride if prostate large, review in 6 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Benign Prostatic Hyperplasia"
+            "Benign prostatic hyperplasia with lower urinary tract symptoms"
           ],
           "vitals_highlights": [
-            "normal stable pattern, mild range"
+            "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Prostate Panel: PSA"
+            "Prostate-Specific Antigen: within normal limits",
+            "Renal Function Panel: within normal limits",
+            "Urinalysis (Dipstick): within normal limits"
           ],
-          "imaging_highlights": [],
+          "imaging_highlights": [
+            "Bladder and prostate ultrasound: Prostatic enlargement with incomplete emptying"
+          ],
           "medication_highlights": [
-            "Tamsulosin per protocol"
+            "tamsulosin 0.4 mg once daily"
           ],
           "note_highlights": [
-            "smoothly enlarged prostate on digital rectal exam"
+            "Smooth, firm, symmetrically enlarged non-tender prostate on rectal examination, bladder not palpable"
           ]
         }
       },
@@ -27410,8 +27481,7 @@
     "mrn_no": "EV000106",
     "medical_conditions": [
       "Epilepsy, on treatment",
-      "Major Depressive Disorder",
-      "Pulmonary Tuberculosis"
+      "Major Depressive Disorder"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -27565,13 +27635,13 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Grief and Bereavement",
-        "encounter_summary": "Patient is seen today for persistent sadness following the death of a family member 1 day ago and difficulty returning to usual routine. Examination is notable for no evidence of complicated grief red flags today with tearful but coherent. Working diagnosis of Grief and Bereavement; supportive counseling referral. Patient safety-netted with clear return precautions.",
+        "encounter_summary": "Caregiver on the patient's behalf reports a history of difficulty returning to usual routine and persistent sadness following the death of a family member 2 days ago. Examination is notable for no evidence of complicated grief red flags today with tearful but coherent. Consistent with Grief and Bereavement; involve community/family support structures respectfully discussed and arranged. Patient safety-netted with clear return precautions.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Grief and Bereavement"
           ],
           "vitals_highlights": [
-            "normal stable pattern, stable range"
+            "normal stable pattern, mild range"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
@@ -28122,7 +28192,8 @@
     "proxy_details": null,
     "mrn_no": "EV000107",
     "medical_conditions": [
-      "HIV/AIDS (on Antiretroviral Therapy)"
+      "HIV/AIDS (on Antiretroviral Therapy)",
+      "Post-polio syndrome / residual paralysis"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -28146,10 +28217,41 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 11,
+    "expected_num_encounters": 12,
     "expected_event_timeline": [
       {
         "event_index": 1,
+        "planned_date_offset": "-36 months",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Guillain-Barre syndrome",
+        "encounter_summary": "Mutuku was brought to the emergency department with tingling in the feet followed by ascending weakness of both legs making walking difficult over 3 days, after a diarrhoeal illness. Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg. Diagnosed with Guillain-Barre syndrome; iCU for elective intubation and ventilation, IVIG, autonomic monitoring and pressure care.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Guillain-Barre syndrome"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Cerebrospinal Fluid Analysis: Protein 2.2 g/L",
+            "Serum Electrolytes: within normal limits",
+            "HIV Rapid Test: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "immunoglobulin (IVIG) 25 g once daily",
+            "enoxaparin 40 mg once daily"
+          ],
+          "note_highlights": [
+            "Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg"
+          ]
+        }
+      },
+      {
+        "event_index": 2,
         "planned_date_offset": "-2 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -28169,34 +28271,6 @@
           "medication_highlights": [],
           "note_highlights": [
             "no physical abnormality"
-          ]
-        }
-      },
-      {
-        "event_index": 2,
-        "planned_date_offset": "-2 years",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Stable",
-        "acuity": "Chronic - Stable / Routine Follow-up",
-        "is_condition_related": true,
-        "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
-        "encounter_summary": "Chief complaint: no opportunistic infection symptoms and routine ART follow-up, feeling well. On exam, no oral thrush with no lymphadenopathy is found. HIV/AIDS (on Antiretroviral Therapy) is diagnosed; plan includes counsel on adherence. Patient routine follow-up scheduled.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "HIV/AIDS (on Antiretroviral Therapy)"
-          ],
-          "vitals_highlights": [
-            "normal stable pattern, stable range"
-          ],
-          "lab_highlights": [
-            "HIV Monitoring: CD4 Count"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "Tenofovir-Lamivudine-Dolutegravir per protocol"
-          ],
-          "note_highlights": [
-            "no oral thrush"
           ]
         }
       },
@@ -28232,6 +28306,34 @@
         "event_index": 4,
         "planned_date_offset": "-2 years",
         "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
+        "encounter_summary": "Chief complaint: routine ART follow-up, feeling well and no opportunistic infection symptoms. On exam, no oral thrush with no lymphadenopathy is found. Consistent with HIV/AIDS (on Antiretroviral Therapy); routine viral load monitoring per protocol discussed and arranged. Patient safety-netted with clear return precautions.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "HIV/AIDS (on Antiretroviral Therapy)"
+          ],
+          "vitals_highlights": [
+            "normal stable pattern, stable range"
+          ],
+          "lab_highlights": [
+            "HIV Monitoring: CD4 Count"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Tenofovir-Lamivudine-Dolutegravir per protocol"
+          ],
+          "note_highlights": [
+            "no oral thrush"
+          ]
+        }
+      },
+      {
+        "event_index": 5,
+        "planned_date_offset": "-2 years",
+        "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
@@ -28258,7 +28360,7 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 6,
         "planned_date_offset": "-23 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -28285,7 +28387,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 7,
         "planned_date_offset": "-1.8 years",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -28317,7 +28419,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 8,
         "planned_date_offset": "-1.2 years",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -28350,7 +28452,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 9,
         "planned_date_offset": "-14 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -28380,7 +28482,7 @@
         }
       },
       {
-        "event_index": 9,
+        "event_index": 10,
         "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -28410,7 +28512,7 @@
         }
       },
       {
-        "event_index": 10,
+        "event_index": 11,
         "planned_date_offset": "-13 days",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -28446,7 +28548,7 @@
         }
       },
       {
-        "event_index": 11,
+        "event_index": 12,
         "planned_date_offset": "-8 days",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -29058,7 +29160,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Vitiligo",
-        "encounter_summary": "Patient presents with progressive patches of skin depigmentation over 1 day and concern about appearance and social stigma. Clinical findings include no scaling or inflammation with well-demarcated depigmented patches. Working diagnosis of Vitiligo; dermatology referral for phototherapy option. Patient outpatient follow-up arranged as needed.",
+        "encounter_summary": "Caregiver on the patient's behalf is seen today for progressive patches of skin depigmentation over about a week and concern about appearance and social stigma. Assessment reveals no scaling or inflammation with well-demarcated depigmented patches. Consistent with Vitiligo; address psychosocial impact and stigma discussed and arranged. Patient safety-netted with clear return precautions.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Vitiligo"
@@ -29110,26 +29212,23 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Peptic Ulcer Disease",
-        "encounter_summary": "Abebe was seen in clinic with burning epigastric pain that wakes the patient at night and eases with food, with bloating, for 2 weeks. Mild epigastric tenderness, no guarding, no masses, conjunctivae pink. Diagnosed with Peptic ulcer disease; h. pylori eradication triple therapy for 14 days then omeprazole for 4 more weeks, stop NSAIDs, avoid smoking and alcohol, test of cure after 4 weeks off PPI.",
+        "encounter_summary": "Patient reports a history of relieved somewhat by food and burning epigastric pain for several weeks, worse at night. Assessment reveals no rebound or guarding with mild epigastric tenderness. Consistent with Peptic Ulcer Disease; avoid NSAIDs discussed and arranged. Patient safety-netted with clear return precautions.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Peptic ulcer disease"
+            "Peptic Ulcer Disease"
           ],
           "vitals_highlights": [
-            "Vital signs within normal limits for age"
+            "normal stable pattern, mild range"
           ],
           "lab_highlights": [
-            "Helicobacter pylori Stool Antigen: H. pylori antigen Positive",
-            "Full Blood Count: within normal limits"
+            "H. pylori Testing: H. pylori stool antigen"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "omeprazole 20 mg twice daily",
-            "amoxicillin 1000 mg twice daily",
-            "clarithromycin 500 mg twice daily"
+            "Omeprazole per protocol"
           ],
           "note_highlights": [
-            "Mild epigastric tenderness, no guarding, no masses, conjunctivae pink"
+            "mild epigastric tenderness"
           ]
         }
       },
@@ -30145,7 +30244,8 @@
     "mrn_no": "EV000114",
     "medical_conditions": [
       "Chronic Heart Failure",
-      "Chronic Lower Back Pain"
+      "Chronic Lower Back Pain",
+      "Type 2 Diabetes Mellitus"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -30906,13 +31006,13 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Major Depressive Disorder",
-        "encounter_summary": "Caregiver on the patient's behalf comes in reporting reduced appetite and difficulty concentrating. Clinical findings include psychomotor slowing with no active suicidal ideation on screening. Working diagnosis of Major Depressive Disorder; safety-net advice on when to seek urgent help. Patient reviewed and discharged home with a follow-up plan.",
+        "encounter_summary": "Patient presents with poor sleep and reduced appetite. Examination is notable for flat affect with no active suicidal ideation on screening. Major Depressive Disorder is diagnosed; plan includes referral for counseling alongside medication. Patient safety-netted with clear return precautions.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Major Depressive Disorder"
           ],
           "vitals_highlights": [
-            "normal stable pattern, mild range"
+            "normal stable pattern, stable range"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
@@ -30932,13 +31032,13 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Cellulitis",
-        "encounter_summary": "Chief complaint: mild fever and painful, spreading redness of the leg for 3 days. On exam, no fluctuance with warm, erythematous, tender area with poorly defined borders is found. Cellulitis is diagnosed; plan includes elevate the limb. Patient admitted for closer monitoring given the severity of presentation.",
+        "encounter_summary": "Patient is seen today for painful, spreading redness of the leg for 4-5 days and mild fever. Clinical findings include warm, erythematous, tender area with poorly defined borders with no fluctuance. Clinical picture fits Cellulitis; management plan: elevate the limb. Patient routine follow-up scheduled.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Cellulitis"
           ],
           "vitals_highlights": [
-            "febrile infectious pattern, severe range"
+            "febrile infectious pattern, moderate range"
           ],
           "lab_highlights": [
             "Full Blood Count: White Blood Cell Count"
@@ -31016,13 +31116,13 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Major Depressive Disorder",
-        "encounter_summary": "Patient presents with low mood and loss of interest for about a week and poor sleep. Clinical findings include psychomotor slowing with no active suicidal ideation on screening. Major Depressive Disorder is diagnosed; plan includes safety-net advice on when to seek urgent help. Patient routine follow-up scheduled.",
+        "encounter_summary": "Patient presents with poor sleep and reduced appetite. Examination is notable for flat affect with no active suicidal ideation on screening. Major Depressive Disorder is diagnosed; plan includes referral for counseling alongside medication. Patient safety-netted with clear return precautions.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Major Depressive Disorder"
           ],
           "vitals_highlights": [
-            "normal stable pattern, mild range"
+            "normal stable pattern, stable range"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
@@ -31042,21 +31142,21 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Upper Respiratory Tract Infection",
-        "encounter_summary": "Nii was seen in clinic with runny nose, sore throat, sneezing, mild cough and low-grade fever for 3 days. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing. Diagnosed with Acute viral upper respiratory tract infection; rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year.",
+        "encounter_summary": "Chief complaint: mild cough and low-grade fever. Assessment reveals no respiratory distress with pharyngeal erythema, no exudate. Working diagnosis of Upper Respiratory Tract Infection; return if symptoms worsen beyond 7 days. Patient routine follow-up scheduled.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Acute viral upper respiratory tract infection"
+            "Upper Respiratory Tract Infection"
           ],
           "vitals_highlights": [
-            "Low-grade fever"
+            "respiratory pattern, mild range"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "paracetamol 1000 mg four times daily"
+            "Paracetamol per protocol"
           ],
           "note_highlights": [
-            "Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing"
+            "pharyngeal erythema, no exudate"
           ]
         }
       },
@@ -31678,13 +31778,13 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Epilepsy, on treatment",
-        "encounter_summary": "Chief complaint: routine follow-up, seizure-free since last visit and mild daytime drowsiness. On exam, no focal neurological deficit with gait normal is found. Epilepsy, on treatment is diagnosed; plan includes continue current regimen. Patient reviewed and discharged home with a follow-up plan.",
+        "encounter_summary": "Caregiver on the patient's behalf comes in reporting mild daytime drowsiness and routine follow-up, seizure-free since last visit. Assessment reveals no focal neurological deficit with gait normal. Working diagnosis of Epilepsy, on treatment; counsel on adherence and seizure safety precautions. Patient routine follow-up scheduled.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Epilepsy, on treatment"
           ],
           "vitals_highlights": [
-            "normal stable pattern, mild range"
+            "normal stable pattern, stable range"
           ],
           "lab_highlights": [
             "Drug Level Monitoring: Carbamazepine level"
@@ -33906,7 +34006,6 @@
     "mrn_no": "EV000126",
     "medical_conditions": [
       "Chronic Heart Failure",
-      "Sickle Cell Disease, vaso-occlusive crisis",
       "Peptic Ulcer Disease"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
@@ -35238,7 +35337,6 @@
     "proxy_details": "Friend or neighbor presenting history on the patient's behalf",
     "mrn_no": "EV000128",
     "medical_conditions": [
-      "Iron-deficiency Anemia",
       "Alcohol Use Disorder",
       "Benign Prostatic Hyperplasia"
     ],
@@ -36379,13 +36477,13 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Patient presents with routine follow-up and mild ankle swelling. Examination is notable for mild bilateral pedal edema with pallor consistent with anemia of chronic disease. Chronic Kidney Disease is diagnosed; plan includes dietary protein/potassium counseling. Patient reviewed and discharged home with a follow-up plan.",
+        "encounter_summary": "Chief complaint: fatigue and routine follow-up. On exam, mild bilateral pedal edema with pallor consistent with anemia of chronic disease is found. Working diagnosis of Chronic Kidney Disease; dietary protein/potassium counseling. Patient reviewed and discharged home with a follow-up plan.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic Kidney Disease"
           ],
           "vitals_highlights": [
-            "cardiovascular chronic pattern, stable range"
+            "cardiovascular chronic pattern, mild range"
           ],
           "lab_highlights": [
             "Renal Panel: Serum Creatinine"
@@ -36459,13 +36557,13 @@
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
         "linked_condition": "Community-Acquired Pneumonia",
-        "encounter_summary": "Patient presents with fever and productive cough with yellow-green sputum for 4-5 days. Examination is notable for reduced air entry over the affected zone with mild respiratory distress. Working diagnosis of Community-Acquired Pneumonia; review in 48-72 hours if not improving. Patient admitted for closer monitoring given the severity of presentation.",
+        "encounter_summary": "Patient presents with productive cough with yellow-green sputum for 4-5 days and shortness of breath on exertion. Assessment reveals mild respiratory distress with crackles at the right/left lung base. Consistent with Community-Acquired Pneumonia; review in 48-72 hours if not improving discussed and arranged. Patient routine follow-up scheduled.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Community-Acquired Pneumonia"
           ],
           "vitals_highlights": [
-            "respiratory pattern, severe range"
+            "respiratory pattern, moderate range"
           ],
           "lab_highlights": [
             "Full Blood Count: White Blood Cell Count"
@@ -39102,7 +39200,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Major Depressive Disorder",
-        "encounter_summary": "Patient is seen today for low mood and loss of interest for about a week and reduced appetite. Examination is notable for psychomotor slowing with flat affect. Clinical picture fits Major Depressive Disorder; management plan: referral for counseling alongside medication. Patient reviewed and discharged home with a follow-up plan.",
+        "encounter_summary": "Patient presents with reduced appetite and difficulty concentrating. Assessment reveals psychomotor slowing with no active suicidal ideation on screening. Major Depressive Disorder is diagnosed; plan includes safety-net advice on when to seek urgent help. Patient safety-netted with clear return precautions.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Major Depressive Disorder"
@@ -39676,7 +39774,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 7,
+    "expected_num_encounters": 6,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -39826,37 +39924,6 @@
       },
       {
         "event_index": 6,
-        "planned_date_offset": "-3 weeks",
-        "care_setting": "Inpatient Ward",
-        "severity": "Severe",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Chickenpox",
-        "encounter_summary": "Kwame was admitted to the ward with fever and an itchy rash starting on the trunk that spread to the face and limbs, with new crops of blisters, for 1 day. Febrile, dense vesicular rash, tachypnoeic with bilateral crackles and hypoxia on air. Diagnosed with Varicella pneumonia; admitted for IV aciclovir, oxygen and monitoring for varicella pneumonia.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Varicella pneumonia"
-          ],
-          "vitals_highlights": [
-            "Fever",
-            "Tachypnoea",
-            "Hypoxaemia on room air"
-          ],
-          "lab_highlights": [],
-          "imaging_highlights": [
-            "Chest XRAY: No pneumonia"
-          ],
-          "medication_highlights": [
-            "aciclovir 300 mg every 8 hours",
-            "paracetamol 480 mg four times daily"
-          ],
-          "note_highlights": [
-            "Febrile, dense vesicular rash, tachypnoeic with bilateral crackles and hypoxia on air"
-          ]
-        }
-      },
-      {
-        "event_index": 7,
         "planned_date_offset": "-3 weeks",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -40967,7 +41034,8 @@
     "proxy_details": null,
     "mrn_no": "EV000150",
     "medical_conditions": [
-      "Epilepsy, on treatment"
+      "Epilepsy, on treatment",
+      "Post-polio syndrome / residual paralysis"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -40991,10 +41059,41 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 8,
+    "expected_num_encounters": 9,
     "expected_event_timeline": [
       {
         "event_index": 1,
+        "planned_date_offset": "-49 months",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Guillain-Barre syndrome",
+        "encounter_summary": "Uche was brought to the emergency department with tingling in the feet followed by ascending weakness of both legs making walking difficult over 2 days, after a diarrhoeal illness. Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg. Diagnosed with Guillain-Barre syndrome; iCU for elective intubation and ventilation, IVIG, autonomic monitoring and pressure care.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Guillain-Barre syndrome"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Cerebrospinal Fluid Analysis: Protein 2.2 g/L",
+            "Serum Electrolytes: within normal limits",
+            "HIV Rapid Test: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "immunoglobulin (IVIG) 25 g once daily",
+            "enoxaparin 40 mg once daily"
+          ],
+          "note_highlights": [
+            "Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg"
+          ]
+        }
+      },
+      {
+        "event_index": 2,
         "planned_date_offset": "-3 years",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -41022,7 +41121,7 @@
         }
       },
       {
-        "event_index": 2,
+        "event_index": 3,
         "planned_date_offset": "-2 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -41046,7 +41145,7 @@
         }
       },
       {
-        "event_index": 3,
+        "event_index": 4,
         "planned_date_offset": "-2 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -41070,20 +41169,20 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 5,
         "planned_date_offset": "-15 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Epilepsy, on treatment",
-        "encounter_summary": "Patient is seen today for mild daytime drowsiness and routine follow-up, seizure-free since last visit. Examination is notable for no focal neurological deficit with gait normal. Clinical picture fits Epilepsy, on treatment; management plan: continue current regimen. Patient safety-netted with clear return precautions.",
+        "encounter_summary": "Patient reports a history of mild daytime drowsiness and routine follow-up, seizure-free since last visit. Assessment reveals no focal neurological deficit with gait normal. Clinical picture fits Epilepsy, on treatment; management plan: continue current regimen. Patient reviewed and discharged home with a follow-up plan.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Epilepsy, on treatment"
           ],
           "vitals_highlights": [
-            "normal stable pattern, mild range"
+            "normal stable pattern, stable range"
           ],
           "lab_highlights": [
             "Drug Level Monitoring: Carbamazepine level"
@@ -41098,7 +41197,7 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 6,
         "planned_date_offset": "-15 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -41126,7 +41225,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 7,
         "planned_date_offset": "-15 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -41161,7 +41260,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 8,
         "planned_date_offset": "-14 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -41196,7 +41295,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 9,
         "planned_date_offset": "-7 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -41485,9 +41584,7 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "EV000153",
-    "medical_conditions": [
-      "Pulmonary Tuberculosis"
-    ],
+    "medical_conditions": [],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
@@ -41554,7 +41651,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Pulmonary Tuberculosis",
-        "encounter_summary": "Aichatou was seen in clinic with productive cough, evening fevers, drenching night sweats and weight loss for 2 months. Afebrile at review, BMI 24.2 after recent weight loss, coarse crackles in the right upper zone, no clubbing. Diagnosed with Bacteriologically confirmed drug-susceptible pulmonary tuberculosis; start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support.",
+        "encounter_summary": "Aichatou was seen in clinic with productive cough, evening fevers, drenching night sweats and weight loss for 3 weeks. Afebrile at review, BMI 24.2 after recent weight loss, coarse crackles in the right upper zone, no clubbing. Diagnosed with Bacteriologically confirmed drug-susceptible pulmonary tuberculosis; start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Bacteriologically confirmed drug-susceptible pulmonary tuberculosis"
@@ -42489,23 +42586,26 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Peptic Ulcer Disease",
-        "encounter_summary": "Patient comes in reporting relieved somewhat by food and burning epigastric pain for 3 days, worse at night. Assessment reveals mild epigastric tenderness with no melena reported. Consistent with Peptic Ulcer Disease; avoid NSAIDs discussed and arranged. Patient safety-netted with clear return precautions.",
+        "encounter_summary": "Kagiso was seen in clinic with burning epigastric pain that wakes the patient at night and eases with food, with bloating, for 4 weeks. Mild epigastric tenderness, no guarding, no masses, conjunctivae pink. Diagnosed with Peptic ulcer disease; h. pylori eradication triple therapy for 14 days then omeprazole for 4 more weeks, stop NSAIDs, avoid smoking and alcohol, test of cure after 4 weeks off PPI.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Peptic Ulcer Disease"
+            "Peptic ulcer disease"
           ],
           "vitals_highlights": [
-            "normal stable pattern, mild range"
+            "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "H. pylori Testing: H. pylori stool antigen"
+            "Helicobacter pylori Stool Antigen: H. pylori antigen Positive",
+            "Full Blood Count: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Omeprazole per protocol"
+            "omeprazole 20 mg twice daily",
+            "amoxicillin 1000 mg twice daily",
+            "clarithromycin 500 mg twice daily"
           ],
           "note_highlights": [
-            "mild epigastric tenderness"
+            "Mild epigastric tenderness, no guarding, no masses, conjunctivae pink"
           ]
         }
       },
@@ -43938,13 +44038,13 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Obstructive Pulmonary Disease",
-        "encounter_summary": "Patient presents with breathlessness on moderate exertion and routine follow-up. On exam, prolonged expiratory phase with reduced breath sounds bilaterally is found. Consistent with Chronic Obstructive Pulmonary Disease; smoking cessation counseling if applicable discussed and arranged. Patient reviewed and discharged home with a follow-up plan.",
+        "encounter_summary": "Chief complaint: routine follow-up and breathlessness on moderate exertion. Assessment reveals prolonged expiratory phase with barrel chest. Clinical picture fits Chronic Obstructive Pulmonary Disease; management plan: pulmonary rehabilitation referral. Patient safety-netted with clear return precautions.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic Obstructive Pulmonary Disease"
           ],
           "vitals_highlights": [
-            "respiratory pattern, mild range"
+            "respiratory pattern, stable range"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
@@ -44484,7 +44584,6 @@
     "proxy_details": "Adult child presenting on behalf of their 80-year-old father",
     "mrn_no": "EV000164",
     "medical_conditions": [
-      "Pulmonary Tuberculosis",
       "Type 2 Diabetes Mellitus",
       "Hypertension",
       "Epilepsy, chronic management"
@@ -46572,13 +46671,13 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Chief complaint: severe bone/joint pain, onset over about a week and mild fever. Assessment reveals no focal neurological deficit with tenderness over long bones. Clinical picture fits Chronic Kidney Disease flare; management plan: aggressive analgesia and hydration. Patient admitted for closer monitoring given the severity of presentation.",
+        "encounter_summary": "Patient comes in reporting mild fever and fatigue. Examination is notable for pallor and mild scleral icterus with no focal neurological deficit. Clinical picture fits Chronic Kidney Disease flare; management plan: aggressive analgesia and hydration. Patient kept for observation and inpatient management.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic Kidney Disease flare"
           ],
           "vitals_highlights": [
-            "febrile infectious pattern, mild range"
+            "febrile infectious pattern, stable range"
           ],
           "lab_highlights": [
             "Full Blood Count: Hemoglobin (Hb)"
@@ -47037,7 +47136,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Diabetic Peripheral Neuropathy",
-        "encounter_summary": "Njeri was seen in clinic with burning pain, pins and needles and numbness in both feet, worse at night, for 2 months. Stocking distribution loss of vibration and monofilament sensation, absent ankle reflexes, feet intact with dry skin, pedal pulses present. Diagnosed with Diabetic peripheral neuropathy; amitriptyline at night titrated for neuropathic pain, tighter glycaemic control, daily foot inspection, proper footwear, podiatry review.",
+        "encounter_summary": "Njeri was seen in clinic with burning pain, pins and needles and numbness in both feet, worse at night, for 6 weeks. Stocking distribution loss of vibration and monofilament sensation, absent ankle reflexes, feet intact with dry skin, pedal pulses present. Diagnosed with Diabetic peripheral neuropathy; amitriptyline at night titrated for neuropathic pain, tighter glycaemic control, daily foot inspection, proper footwear, podiatry review.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Diabetic peripheral neuropathy"
@@ -47416,7 +47515,6 @@
     "proxy_details": "Friend or neighbor presenting history on the patient's behalf",
     "mrn_no": "EV000173",
     "medical_conditions": [
-      "Sickle Cell Disease, vaso-occlusive crisis",
       "HIV/AIDS (on Antiretroviral Therapy)"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
@@ -48649,9 +48747,7 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "EV000177",
-    "medical_conditions": [
-      "Pulmonary Tuberculosis"
-    ],
+    "medical_conditions": [],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
@@ -48711,7 +48807,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Pulmonary Tuberculosis",
-        "encounter_summary": "Sefou was seen in clinic with productive cough, evening fevers, drenching night sweats and weight loss for 2 months. Afebrile at review, BMI 20.4 after recent weight loss, coarse crackles in the right upper zone, no clubbing. Diagnosed with Bacteriologically confirmed drug-susceptible pulmonary tuberculosis; start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support.",
+        "encounter_summary": "Sefou was seen in clinic with productive cough, evening fevers, drenching night sweats and weight loss for 6 weeks. Afebrile at review, BMI 20.4 after recent weight loss, coarse crackles in the right upper zone, no clubbing. Diagnosed with Bacteriologically confirmed drug-susceptible pulmonary tuberculosis; start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Bacteriologically confirmed drug-susceptible pulmonary tuberculosis"
@@ -49045,7 +49141,9 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "EV000178",
-    "medical_conditions": [],
+    "medical_conditions": [
+      "Type 2 Diabetes Mellitus"
+    ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
@@ -49450,7 +49548,9 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "EV000179",
-    "medical_conditions": [],
+    "medical_conditions": [
+      "Post-polio syndrome / residual paralysis"
+    ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
@@ -49472,9 +49572,70 @@
       }
     },
     "has_disability": false,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 2,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-12 months",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Guillain-Barre syndrome",
+        "encounter_summary": "Ama was brought to the emergency department with tingling in the feet followed by ascending weakness of both legs making walking difficult over 2 days, after a diarrhoeal illness. Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg. Diagnosed with Guillain-Barre syndrome; iCU for elective intubation and ventilation, IVIG, autonomic monitoring and pressure care.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Guillain-Barre syndrome"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Cerebrospinal Fluid Analysis: Protein 2.2 g/L",
+            "Serum Electrolytes: within normal limits",
+            "HIV Rapid Test: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "immunoglobulin (IVIG) 25 g once daily",
+            "enoxaparin 40 mg once daily"
+          ],
+          "note_highlights": [
+            "Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg"
+          ]
+        }
+      },
+      {
+        "event_index": 2,
+        "planned_date_offset": "-10 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Post-polio syndrome / residual paralysis",
+        "encounter_summary": "Ama was seen in clinic with new fatigue, muscle aches and increasing weakness in the previously affected leg for 3 months, with childhood poliomyelitis. Wasted flaccid left leg with shortening, power 3/5 at the hip, absent knee reflex, normal sensation, walks with a caliper. Diagnosed with Post-polio syndrome; pacing and energy conservation, non-fatiguing strengthening exercises with physiotherapy, orthotic and mobility aid review, weight management.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Post-polio syndrome"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Thyroid Function Tests: within normal limits",
+            "Full Blood Count: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "paracetamol 1000 mg as needed"
+          ],
+          "note_highlights": [
+            "Wasted flaccid left leg with shortening, power 3/5 at the hip, absent knee reflex, normal sensation, walks with a caliper"
+          ]
+        }
+      }
+    ],
     "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)",
     "coordinates": {
       "lat": 6.6885,
@@ -50244,23 +50405,25 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Uncomplicated Malaria",
-        "encounter_summary": "Chief complaint: generalized body aches and reduced appetite. Examination is notable for no neck stiffness with mildly ill-looking but alert. Clinical picture fits Uncomplicated Malaria; management plan: advise oral fluids and return if fever persists beyond 48 hours. Patient safety-netted with clear return precautions.",
+        "encounter_summary": "Halima was seen in clinic with intermittent fever with chills, headache, body aches and poor appetite for 4 days. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable. Diagnosed with Uncomplicated falciparum malaria; take artemether/lumefantrine with fatty food and complete all 6 doses; oral fluids and antipyretics; sleep under an insecticide-treated net.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Uncomplicated Malaria"
+            "Uncomplicated falciparum malaria"
           ],
           "vitals_highlights": [
-            "febrile infectious pattern, mild range"
+            "Fever"
           ],
           "lab_highlights": [
-            "Malaria Diagnostics: Malaria Rapid Diagnostic Test (RDT)"
+            "Malaria Rapid Diagnostic Test: P. falciparum HRP2 antigen Positive",
+            "Full Blood Count: Hemoglobin 11.2 g/dL"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Artemether-lumefantrine per protocol"
+            "artemether/lumefantrine 80 mg twice daily",
+            "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "mildly ill-looking but alert"
+            "Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable"
           ]
         }
       },
@@ -50735,7 +50898,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Vitiligo",
-        "encounter_summary": "Caregiver on the patient's behalf comes in reporting progressive patches of skin depigmentation over 4-5 days and concern about appearance and social stigma. Assessment reveals well-demarcated depigmented patches with no scaling or inflammation. Working diagnosis of Vitiligo; counsel on sun protection. Patient safety-netted with clear return precautions.",
+        "encounter_summary": "Patient reports a history of progressive patches of skin depigmentation over 2 days and concern about appearance and social stigma. Clinical findings include well-demarcated depigmented patches with no scaling or inflammation. Clinical picture fits Vitiligo; management plan: dermatology referral for phototherapy option. Patient reviewed and discharged home with a follow-up plan.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Vitiligo"
@@ -51796,9 +51959,7 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "EV000188",
-    "medical_conditions": [
-      "Sickle Cell Disease, vaso-occlusive crisis"
-    ],
+    "medical_conditions": [],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
@@ -52766,26 +52927,23 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Peptic Ulcer Disease",
-        "encounter_summary": "Jean-Pierre was seen in clinic with burning epigastric pain that wakes the patient at night and eases with food, with bloating, for 3 weeks. Mild epigastric tenderness, no guarding, no masses, conjunctivae pink. Diagnosed with Peptic ulcer disease; h. pylori eradication triple therapy for 14 days then omeprazole for 4 more weeks, stop NSAIDs, avoid smoking and alcohol, test of cure after 4 weeks off PPI.",
+        "encounter_summary": "Patient is seen today for relieved somewhat by food and burning epigastric pain for over a week, worse at night. On exam, mild epigastric tenderness with no rebound or guarding is found. Peptic Ulcer Disease is diagnosed; plan includes avoid NSAIDs. Patient safety-netted with clear return precautions.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Peptic ulcer disease"
+            "Peptic Ulcer Disease"
           ],
           "vitals_highlights": [
-            "Vital signs within normal limits for age"
+            "normal stable pattern, mild range"
           ],
           "lab_highlights": [
-            "Helicobacter pylori Stool Antigen: H. pylori antigen Positive",
-            "Full Blood Count: within normal limits"
+            "H. pylori Testing: H. pylori stool antigen"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "omeprazole 20 mg twice daily",
-            "amoxicillin 1000 mg twice daily",
-            "clarithromycin 500 mg twice daily"
+            "Omeprazole per protocol"
           ],
           "note_highlights": [
-            "Mild epigastric tenderness, no guarding, no masses, conjunctivae pink"
+            "mild epigastric tenderness"
           ]
         }
       },
@@ -54387,7 +54545,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Type 2 Diabetes Mellitus",
-        "encounter_summary": "Chief complaint: routine follow-up and occasional increased thirst and urination. Examination is notable for bmi in overweight range with sensation intact on monofilament testing. Consistent with Type 2 Diabetes Mellitus; counsel on diet and exercise discussed and arranged. Patient routine follow-up scheduled.",
+        "encounter_summary": "Chief complaint: occasional increased thirst and urination and routine follow-up. Examination is notable for bmi in overweight range with sensation intact on monofilament testing. Consistent with Type 2 Diabetes Mellitus; recheck HbA1c in 3 months discussed and arranged. Patient routine follow-up scheduled.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Type 2 Diabetes Mellitus"
@@ -54935,7 +55093,6 @@
     "proxy_details": null,
     "mrn_no": "EV000201",
     "medical_conditions": [
-      "Pulmonary Tuberculosis",
       "HIV/AIDS (on Antiretroviral Therapy)"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
@@ -55768,9 +55925,7 @@
     "consultation_type": "Mother / Father querying for her child",
     "proxy_details": "Parent presenting concerns for their 9-year-old son",
     "mrn_no": "EV000205",
-    "medical_conditions": [
-      "Sickle Cell Disease, vaso-occlusive crisis"
-    ],
+    "medical_conditions": [],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
@@ -58121,47 +58276,10 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 4,
+    "expected_num_encounters": 3,
     "expected_event_timeline": [
       {
         "event_index": 1,
-        "planned_date_offset": "-5 months",
-        "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Road traffic accident injury (polytrauma)",
-        "encounter_summary": "Nakato underwent surgery with injuries from a high-speed road traffic collision 2 hours before arrival, with abdominal pain and a deformed thigh. GCS 13, hypotensive, distended tender abdomen, FAST positive, open wound over the right thigh. Diagnosed with Polytrauma from a road traffic collision (splenic injury and femoral shaft fracture); damage-control resuscitation and laparotomy with external fixation of the femur.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Polytrauma from a road traffic collision (splenic injury and femoral shaft fracture)"
-          ],
-          "vitals_highlights": [
-            "Hypotension"
-          ],
-          "lab_highlights": [
-            "Full Blood Count: Hemoglobin 7.9 g/dL",
-            "Blood Group and Crossmatch: within normal limits",
-            "Coagulation Screen: INR 1.6, Activated partial thromboplastin time 48 s",
-            "Renal Function Panel: within normal limits"
-          ],
-          "imaging_highlights": [
-            "Right femur XRAY: Displaced midshaft femoral fracture",
-            "Abdomen CT: Splenic injury with haemoperitoneum"
-          ],
-          "medication_highlights": [
-            "tranexamic acid 0.1 g every 8 hours",
-            "morphine 1 mg every 6 hours",
-            "tetanus-diphtheria toxoid 0.5 mL every 24 hours",
-            "ceftriaxone 0.65 g once daily"
-          ],
-          "note_highlights": [
-            "GCS 13, hypotensive, distended tender abdomen, FAST positive, open wound over the right thigh"
-          ]
-        }
-      },
-      {
-        "event_index": 2,
         "planned_date_offset": "-4 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -58191,7 +58309,7 @@
         }
       },
       {
-        "event_index": 3,
+        "event_index": 2,
         "planned_date_offset": "-2 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -58219,7 +58337,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 3,
         "planned_date_offset": "-8 weeks",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -58280,7 +58398,6 @@
     "proxy_details": null,
     "mrn_no": "EV000215",
     "medical_conditions": [
-      "Pulmonary Tuberculosis",
       "Type 2 Diabetes Mellitus",
       "Osteoarthritis, long-term management",
       "Rheumatoid Arthritis, long-term management"
@@ -58496,7 +58613,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Road Traffic Injury, closed limb fracture",
-        "encounter_summary": "Zanele was brought to the emergency department with forearm pain and deformity after a road traffic collision about 6 hours before arrival. Swollen angulated forearm with intact skin, radial pulse present, sensation and finger movement normal. Diagnosed with Closed forearm shaft fracture; analgesia, closed reduction under ketamine procedural sedation with neurovascular status checked before and after, above-elbow cast, elevation, fracture clinic in 1 week with X-ray.",
+        "encounter_summary": "Zanele was brought to the emergency department with forearm pain and deformity after a road traffic collision a few hours before arrival. Swollen angulated forearm with intact skin, radial pulse present, sensation and finger movement normal. Diagnosed with Closed forearm shaft fracture; analgesia, closed reduction under ketamine procedural sedation with neurovascular status checked before and after, above-elbow cast, elevation, fracture clinic in 1 week with X-ray.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Closed forearm shaft fracture"
@@ -58919,13 +59036,13 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Patient comes in reporting routine follow-up, no acute complaints and occasional mild headache. On exam, no pedal edema with fundoscopy deferred, no visual symptoms is found. Hypertension is diagnosed; plan includes recheck blood pressure in 4 weeks. Patient reviewed and discharged home with a follow-up plan.",
+        "encounter_summary": "Patient presents with occasional mild headache and routine follow-up, no acute complaints. Examination is notable for heart sounds normal, no murmurs with fundoscopy deferred, no visual symptoms. Consistent with Hypertension; counsel on salt restriction and adherence discussed and arranged. Patient reviewed and discharged home with a follow-up plan.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertension"
           ],
           "vitals_highlights": [
-            "cardiovascular chronic pattern, mild range"
+            "cardiovascular chronic pattern, stable range"
           ],
           "lab_highlights": [
             "Renal Panel: Serum Creatinine"
@@ -58947,7 +59064,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Caregiver on the patient's behalf is seen today for occasional mild headache and routine follow-up, no acute complaints. Examination is notable for no pedal edema with fundoscopy deferred, no visual symptoms. Clinical picture fits Hypertension; management plan: recheck blood pressure in 4 weeks. Patient outpatient follow-up arranged as needed.",
+        "encounter_summary": "Patient presents with occasional mild headache and routine follow-up, no acute complaints. Examination is notable for heart sounds normal, no murmurs with fundoscopy deferred, no visual symptoms. Consistent with Hypertension; counsel on salt restriction and adherence discussed and arranged. Patient reviewed and discharged home with a follow-up plan.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertension"
@@ -60772,13 +60889,13 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Alcohol Use Disorder",
-        "encounter_summary": "Chief complaint: family concern about alcohol use over recent months and difficulty cutting down drinking. Assessment reveals no stigmata of chronic liver disease with no signs of acute intoxication today. Working diagnosis of Alcohol Use Disorder; screen for withdrawal risk. Patient reviewed and discharged home with a follow-up plan.",
+        "encounter_summary": "Chief complaint: difficulty cutting down drinking and family concern about alcohol use over recent months. On exam, no signs of acute intoxication today with mild hand tremor is found. Clinical picture fits Alcohol Use Disorder; management plan: screen for withdrawal risk. Patient safety-netted with clear return precautions.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Alcohol Use Disorder"
           ],
           "vitals_highlights": [
-            "normal stable pattern, mild range"
+            "normal stable pattern, stable range"
           ],
           "lab_highlights": [
             "Liver Function Panel: Gamma-glutamyl transferase (GGT)"
@@ -60798,7 +60915,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Alcohol Use Disorder",
-        "encounter_summary": "Chief complaint: family concern about alcohol use over recent months and difficulty cutting down drinking. Examination is notable for no stigmata of chronic liver disease with no signs of acute intoxication today. Consistent with Alcohol Use Disorder; screen for withdrawal risk discussed and arranged. Patient routine follow-up scheduled.",
+        "encounter_summary": "Chief complaint: difficulty cutting down drinking and family concern about alcohol use over recent months. On exam, no signs of acute intoxication today with mild hand tremor is found. Clinical picture fits Alcohol Use Disorder; management plan: screen for withdrawal risk. Patient safety-netted with clear return precautions.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Alcohol Use Disorder"
@@ -61253,10 +61370,42 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 8,
+    "expected_num_encounters": 9,
     "expected_event_timeline": [
       {
         "event_index": 1,
+        "planned_date_offset": "-34 months",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Stroke / Cerebrovascular Accident (FAST criteria)",
+        "encounter_summary": "Wambui presents with sudden right-sided weakness, facial droop and slurred speech that began 6 hours before arrival. No head trauma, not on anticoagulants. BP 136/85 mmHg, PR 84 bpm, Temp 37.2°C, RR 17/min, SpO2 96% on room air, weight 81.5 kg. GCS 9, dense right hemiplegia with global aphasia and gaze deviation to the left, NIHSS 22. Large-territory ischaemic stroke with cerebral oedema, severe presentation on a background of Type 2 Diabetes Mellitus, Ischemic Heart Disease (stable angina). Sudden focal deficit in a vascular territory with CT excluding haemorrhage confirms ischaemic stroke; hypertension and atrial fibrillation are the main risk factors assessed. 1. Investigations: Random Blood Glucose, Fasting Lipid Profile, Full Blood Count, Renal Function Panel, Coagulation Screen, Head CT. 2. aspirin 300 mg oral once daily for 14 days then clopidogrel 75 mg long-term. 3. atorvastatin 40 mg oral once daily, long-term. 4. Airway protection, head elevation 30 degrees, nasogastric feeding, aspirin, DVT prevention, and neurosurgical review for malignant oedema. 5. Family taught stroke warning signs; control BP, stop smoking, take antiplatelet and statin daily.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Large-territory ischaemic stroke with cerebral oedema"
+          ],
+          "vitals_highlights": [],
+          "lab_highlights": [
+            "Total cholesterol 7.6 mmol/L",
+            "LDL cholesterol 5.4 mmol/L",
+            "HDL cholesterol 0.8 mmol/L",
+            "Triglycerides 3.8 mmol/L"
+          ],
+          "imaging_highlights": [
+            "Acute left middle cerebral artery territory infarct"
+          ],
+          "medication_highlights": [
+            "aspirin 300.0mg",
+            "atorvastatin 40.0mg"
+          ],
+          "note_highlights": [
+            "BP 136/85 mmHg, PR 84 bpm, Temp 37.2°C, RR 17/min, SpO2 96% on room air, weight 81.5 kg. GCS 9, dense right hemiplegia with global aphasia and gaze deviation to the left, NIHSS 22."
+          ]
+        }
+      },
+      {
+        "event_index": 2,
         "planned_date_offset": "-22 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -61284,7 +61433,7 @@
         }
       },
       {
-        "event_index": 2,
+        "event_index": 3,
         "planned_date_offset": "-17 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -61316,7 +61465,7 @@
         }
       },
       {
-        "event_index": 3,
+        "event_index": 4,
         "planned_date_offset": "-16 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -61352,7 +61501,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 5,
         "planned_date_offset": "-15 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -61378,7 +61527,7 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 6,
         "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -61406,7 +61555,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 7,
         "planned_date_offset": "-5 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -61434,7 +61583,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 8,
         "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -61458,7 +61607,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 9,
         "planned_date_offset": "-3 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -66226,44 +66375,11 @@
     "has_disability": false,
     "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)",
     "has_clinical_notes": true,
-    "expected_num_encounters": 2,
+    "expected_num_encounters": 1,
     "expected_event_timeline": [
       {
         "event_index": 1,
         "planned_date_offset": "-6 months",
-        "care_setting": "Emergency Department",
-        "severity": "Severe",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Marburg virus disease",
-        "encounter_summary": "Kadiatou was brought to the emergency department with sudden fever, severe headache and muscle pain followed by profuse watery diarrhoea and vomiting for 1 day, after caring for a sick relative. Profound shock, bleeding from venepuncture sites and gums, haematemesis, reduced consciousness. Diagnosed with Marburg virus disease (confirmed); strict isolation in the treatment centre with full PPE, aggressive oral and IV rehydration, electrolyte correction, symptomatic care and contact tracing notified to public health.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Marburg virus disease (confirmed)"
-          ],
-          "vitals_highlights": [
-            "Hypotension"
-          ],
-          "lab_highlights": [
-            "Marburg Virus RT-PCR: Marburg virus RNA Detected",
-            "Full Blood Count: White Blood Cell Count 2.1 x10^9/L, Platelet Count 21 x10^9/L",
-            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L",
-            "Liver Function Tests: ALT 2,150 U/L, Total bilirubin 164 umol/L, INR 1.9"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "Ringer's lactate 1000 mL every 8 hours",
-            "paracetamol 1000 mg four times daily",
-            "ondansetron 4 mg every 8 hours"
-          ],
-          "note_highlights": [
-            "Profound shock, bleeding from venepuncture sites and gums, haematemesis, reduced consciousness"
-          ]
-        }
-      },
-      {
-        "event_index": 2,
-        "planned_date_offset": "-5 weeks",
         "care_setting": "Emergency Department",
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
@@ -68886,7 +69002,7 @@
     "expected_event_timeline": [
       {
         "event_index": 1,
-        "planned_date_offset": "-6 months",
+        "planned_date_offset": "-15 months",
         "care_setting": "Emergency Department",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",

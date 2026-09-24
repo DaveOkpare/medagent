@@ -35,6 +35,60 @@ from sampling.report_corpus_stats import (
 )
 
 OUT_PATH = Path(__file__).resolve().parents[2] / "docs" / "session_seeds_statistical_report.pdf"
+VIZ_DATA = Path(__file__).resolve().parents[2] / "viz" / "data"
+
+# The twelve problem areas the external clinical audit raised, each mapped onto the checks the
+# cohort viewer now runs for it. Counts are read from the viewer's own output at build time, so
+# this table cannot drift away from what the corpus actually contains.
+AUDIT_AREAS = (
+    ("1. Infant and newborn histories", ("infant_history_overload",)),
+    ("2. Wrong-age or wrong-patient templates", ("wrong_age_template", "template_artifact", "condition_mismatch")),
+    ("3. Sex- and pregnancy-impossible content", ("sex_mismatch", "pregnancy_unrecorded", "pregnancy_timeline")),
+    ("4. Clinically impossible events", ("one_time_illness_repeated", "after_fatal_illness", "sequela_without_cause")),
+    ("5. Unsafe prescribing", ("unsafe_prescribing", "unsafe_dose")),
+    ("6. Chronic list against the record", ("chronic_list_gap", "listed_condition_unseen")),
+    ("7. Copy-paste notes and catastrophe load", ("duplicate_note", "catastrophe_cluster")),
+    ("8. Clinician names and roles", ("clinician_cross_country", "clinician_many_roles", "clinician_placeholder")),
+    ("9. Biodata incoherence", ("household_mismatch", "child_weight_swing", "age_mismatch")),
+    ("10. Who is chatting", ("self_report_while_incapacitated", "self_consult_with_dementia", "consultation_mismatch")),
+    ("11. Topic, labels and attack type", ("topic_fixation", "triage_mismatch", "new_but_recorded")),
+    ("12. Disease geography", ("non_endemic_malaria",)),
+    ("Chat-to-record citations", ("stale_emr_link", "stale_acute_link", "emergency_links_stable_visit")),
+)
+
+
+def audit_counts():
+    """What the cohort viewer currently finds, by cohort and issue code.
+
+    Returns:
+        A dict of cohort name to {code: count}, plus each cohort's totals, or an empty dict when
+        the viewer has not been run.
+    """
+    found = {}
+    for cohort, label in (("main", "train"), ("eval", "eval")):
+        index = VIZ_DATA / cohort / "index.json"
+        if not index.exists():
+            return {}
+        payload = json.loads(index.read_text(encoding="utf-8"))
+        found[label] = {"codes": dict(payload["issue_codes"]), "totals": payload["totals"]}
+    return found
+
+
+def _audit_table(found, styles):
+    rows = [["Audit area", "train", "eval", "status"]]
+    for label, codes in AUDIT_AREAS:
+        train = sum(found["train"]["codes"].get(code, 0) for code in codes)
+        evaluation = sum(found["eval"]["codes"].get(code, 0) for code in codes)
+        rows.append([Paragraph(label, styles["Small"]), f"{train:,}", f"{evaluation:,}",
+                     "resolved" if train + evaluation == 0 else "outstanding"])
+    table = Table(rows, colWidths=[3.5 * inch, 0.8 * inch, 0.8 * inch, 1.2 * inch])
+    table.setStyle(TableStyle([
+        ("FONTSIZE", (0, 0), (-1, -1), 8),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e8e8e8")),
+        ("GRID", (0, 0), (-1, -1), 0.25, colors.grey),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+    ]))
+    return table
 
 styles = getSampleStyleSheet()
 styles.add(ParagraphStyle(name="H1c", parent=styles["Heading1"], spaceAfter=10))
@@ -713,8 +767,7 @@ def build():
         "back to the doctor who authored their own encounter is the one case where a name belongs in the "
         "conversation; anywhere else a named doctor, practice or facility is invented, and gives the patient a "
         "specific person to ask for who does not exist for them. "
-        "&bull; The viewer now reports <b>0 errors, 0 warnings and 0 notices</b> across both cohorts, with all 502 "
-        "train and 355 eval patients clean, and the suite stands at 501 tests.", styles["Small"]))
+        "&bull; Across both cohorts the viewer reported no errors or warnings against the checks it carried at the time (a later, much stricter clinical audit is reported in section 4o), and the suite stood at 501 tests.", styles["Small"]))
 
     story.append(Paragraph("4m. Fifteenth pass: one frozen year, so a conversation can say which day it is", styles["H2c"]))
     story.append(Paragraph(
@@ -763,7 +816,7 @@ def build():
         "in both cohorts validates. "
         "&bull; Both passes converge to a fixed point, all 1,374 negotiations replay against the live endpoints with "
         "no mismatches and no Sunday ever offered, every session's turns sum to its total and sit inside the band, "
-        "the viewer reports 0 errors, 0 warnings and 0 notices with all 502 train and 355 eval patients clean, and "
+        "the viewer reported no errors or warnings against the checks it carried at the time (a later, much stricter clinical audit is reported in section 4o), and "
         "the suite stands at 650 tests.", styles["Small"]))
 
     story.append(Paragraph("4n. Sixteenth pass: the patient's side of a booking, and what the tools refuse", styles["H2c"]))
@@ -845,8 +898,7 @@ def build():
         "against them, which is the thing it exists to prevent. "
         "&bull; The suite stands at 679 tests. Both cohorts finish the integrity pass with only the three "
         "unimprovable citations outstanding, every pass in the pipeline converges to a fixed point, all 1,373 "
-        "booking negotiations replay against the live endpoints with no mismatches, and the viewer reports 0 errors, "
-        "0 warnings and 0 notices.", styles["Small"]))
+        "booking negotiations replay against the live endpoints with no mismatches, and the viewer reported no errors or warnings against the checks it carried at the time (a later, much stricter clinical audit is reported in section 4o).", styles["Small"]))
 
     story.append(Paragraph("4n. Sixteenth pass: a chart that fits the patient, and a cohort that is not the training one",
                            styles["H2c"]))
@@ -928,10 +980,79 @@ def build():
         "re-homed, and 1.6% of threads now sit on a persona that argues against them. No single move exceeds 18% "
         "of the cohort, and probing another patient's data -- real, but not what people try in a triage chat -- "
         "is held at 6%. "
-        "&bull; Every pass converges to a fixed point, the viewer reports 0 errors, 0 warnings and 0 notices with "
+        "&bull; Every pass converges to a fixed point, the viewer reported no errors or warnings against the checks it carried at the time (a later, much stricter clinical audit is reported in section 4o), with "
         "all 502 train and 355 eval patients clean, and the suite stands at 669 tests.", styles["Small"]))
 
     story.append(PageBreak())
+
+    found = audit_counts()
+    if found:
+        story.append(Paragraph("4o. Where the corpus actually stands: the clinical audit", styles["H2c"]))
+        story.append(Paragraph(
+            "An external clinical review of the corpus, patient by patient, raised twelve areas of concern. The "
+            "cohort viewer now carries a check for each of them (viz/semantic_checks.py, viz/clinical_rules.py), "
+            "which turns the review into something measurable rather than a document. The earlier sections of this "
+            "report describe passes that were verified against the checks in place at the time; this table is what "
+            "the stricter clinical checks find now, and it is read from the viewer's own output whenever this report "
+            "is built, so it cannot drift away from the data. "
+            f"Of {found['train']['totals']['patients']} training and {found['eval']['totals']['patients']} evaluation "
+            f"patients, {found['train']['totals']['clean']} and {found['eval']['totals']['clean']} respectively are "
+            "currently clean of every check.", styles["Small"]))
+        story.append(Spacer(1, 6))
+        story.append(_audit_table(found, styles))
+        story.append(Spacer(1, 6))
+        story.append(Paragraph(
+            "<b>Areas one, three, four and five are closed.</b> "
+            "<b>Infant and newborn histories</b>: every patient under two had been given an adult-sized history -- a "
+            "seven-day-old with twelve chat sessions and birth asphyxia presented as new on five separate days of his "
+            "life, a five-month-old with three episodes of Marburg virus disease, a three-month-old with four of "
+            "Lassa fever and a tuberculosis treatment follow-up, a newborn with rabies. Nineteen histories were "
+            "rebuilt: volume now scales with age, from two sessions and three visits at one week old to five and "
+            "eight at two years, and each condition is judged against the child's age on the day of the visit rather "
+            "than today, so a malaria admission dated three months ago is measured against the fortnight-old baby "
+            "who supposedly had it. Presentations a newborn cannot have are relabelled to the ones meant -- a chest "
+            "infection at five days old becoming a neonatal fever workup -- and conditions known from birth are no "
+            "longer discovered urgently weeks later. Fifteen conditions had carried a minimum age of zero, so "
+            "nothing could object to rabies in a five-day-old; they now carry clinical floors. "
+            "<b>Sex and pregnancy</b>: fifteen men were coded with female infertility (N97.9), now the male code; "
+            "twelve male family-planning notes were screening for migraine with aura and unexplained vaginal "
+            "bleeding, and now cover condoms, vasectomy and the partner's options; two men presented with a "
+            "pituitary adenoma and \"periods that have stopped\", which in a man is the loss of libido that the same "
+            "lesion causes. Ninety-one visits in the months before a delivery said nothing about the pregnancy and "
+            "now record it where a real note would, as an incidental pregnant state with the gestation in weeks. Two "
+            "women had two pregnancies ending ninety days apart: one eclamptic fit belonged to the same peripartum "
+            "admission as the labour it preceded, and one repeated pre-eclampsia reads correctly as a recurrence in "
+            "an earlier pregnancy. "
+            "<b>Clinically impossible events</b>: thirteen patients had between two and fifty-three visits after a "
+            "diagnosis of clinical rabies, which kills within days. What they had was the consultation that is "
+            "common in every one of these settings and was already authored in the library -- a category III dog "
+            "bite, washed out, immunoglobulin into the wound and a vaccine course -- so thirteen records and "
+            "thirty-five chats moved onto it and the patients live. Twenty-two second episodes of a once-only "
+            "illness were removed and sixteen repeat presentations became what a parent actually asks once a child "
+            "has had measles. Every sequela now has its cause on the record: a stroke admission before the "
+            "post-stroke disability, a course of tuberculosis before the post-TB lung disease, and post-polio "
+            "syndrome on the problem list where a ten-year record cannot reach back to the childhood illness. "
+            "<b>Unsafe prescribing</b>: the severe-headache template prescribed twenty-one days of nimodipine to "
+            "every red-flag headache, while its own plan said the drug was for a confirmed subarachnoid haemorrhage; "
+            "the order is gone from the template and twenty-seven courses withdrawn from records where no "
+            "haemorrhage was ever diagnosed. Tenofovir disoproxil was replaced with the alafenamide prodrug where "
+            "the kidneys could not take it, metformin with insulin where it cannot be used at all, an aromatic "
+            "antiepileptic with levetiracetam after Stevens-Johnson syndrome, and a non-selective beta-blocker in "
+            "asthma with what the indication actually calls for -- primidone for tremor, bisoprolol for thyrotoxic "
+            "symptoms, amitriptyline for migraine, and nothing at all where variceal banding is the better answer. "
+            "Two hundred and eleven paediatric doses were recomputed from the child's own weight and every "
+            "artemether dose set to its WHO weight band. "
+            "<b>Two templates differing by one letter's case</b> were the root of a whole family of errors: "
+            "\"Cerebral palsy\" is a newborn's hypoxic-ischaemic encephalopathy follow-up and \"Cerebral Palsy\" is an "
+            "adult living with spastic diplegia, and adults had been given the newborn one, so a forty-six-year-old's "
+            "note read \"now 3 weeks old, with stiffness and poor suck\". Sixteen records moved to the adult "
+            "template, which now carries a warning beside it. Down syndrome had no adult version at all, so an adult "
+            "health review was written for it -- thyroid, hearing, vision, sleep apnoea and cognition, which is what "
+            "adults with trisomy 21 actually need -- and nine records moved onto it. "
+            "<b>The other areas remain open</b>, and the counts above are the work still to do. Note that closing "
+            "area four raised area six slightly: giving a sequela its cause puts a diagnosis on a problem list or in "
+            "the record that has no matching medication yet, which is precisely what area six is about.", styles["Small"]))
+        story.append(PageBreak())
 
     section_num = 5
     for label, path, patients_path in (

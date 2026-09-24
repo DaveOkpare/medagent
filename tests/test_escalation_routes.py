@@ -98,9 +98,15 @@ def _emergency_segments():
                         yield segment
 
 
+# A floor, not a target. Removing an emergency that could never have happened -- a newborn with
+# severe burns, an infant with a filovirus -- correctly lowers this count, so the bound is set
+# where a real collapse of the emergency tier would still fail but honest cleanup does not.
+MIN_EMERGENCY_SEGMENTS = 1800
+
+
 def test_every_emergency_segment_carries_a_route():
     segments = list(_emergency_segments())
-    assert len(segments) > 1900
+    assert len(segments) > MIN_EMERGENCY_SEGMENTS
     assert {segment["emergency_escalation"]["escalation_route"] for segment in segments} == {route.value for route in EscalationRoute}
 
 
