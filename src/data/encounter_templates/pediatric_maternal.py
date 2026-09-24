@@ -348,6 +348,7 @@ register({
     "Speech and language therapy query": ClinicalTemplate(
         icd10="F80.81", diagnosis="Childhood-onset fluency disorder (stammering)",
         history="repetitions and blocks when speaking with avoidance of speaking in class or at work for {duration}",
+        child_history="repetitions and blocks when speaking, with the child going quiet when asked to read aloud or talk to people outside the family, for {duration}",
         pertinent_negatives="No hearing problems, no neurological symptoms, no recent head injury or stroke",
         exam="Part-word repetitions and blocks with secondary facial tension, normal oral-motor examination, language comprehension normal",
         reasoning="Developmental stammering persisting beyond early childhood with social impact; neurological causes excluded",

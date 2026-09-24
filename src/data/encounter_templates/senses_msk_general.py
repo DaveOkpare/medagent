@@ -111,6 +111,7 @@ register({
     "Foreign body in eye, ear, or nose": ClinicalTemplate(
         icd10="T15.00XA", diagnosis="Corneal foreign body",
         history="a gritty painful red watery eye after metal grinding without eye protection {duration} ago",
+        child_history="a gritty painful red watery eye after dust or sand blew into it while playing outside {duration} ago",
         pertinent_negatives="No high-velocity hammering on metal, no loss of vision, no eyelid laceration",
         exam="Visual acuity 6/9, small rust-ringed metallic foreign body on the cornea off the visual axis, fluorescein uptake around it, anterior chamber quiet, eyelid eversion normal",
         reasoning="Superficial corneal foreign body without signs of penetration; high-velocity mechanisms need X-ray to exclude intraocular metal",
@@ -137,6 +138,7 @@ register({
     "Hearing impairment / assistive device query": ClinicalTemplate(
         icd10="H83.3X3", diagnosis="Noise-induced sensorineural hearing loss",
         history="reduced hearing with ringing in both ears over {duration} after years of working near loud machinery, asking about hearing aids",
+        child_history="reduced hearing noticed by the family over {duration}, with speech slower to come than the other children's, asking about hearing aids",
         pertinent_negatives="No ear discharge, no sudden loss, no vertigo",
         exam="Normal ear canals and drums, Rinne positive both ears, Weber central, reduced whisper test bilaterally",
         reasoning="Bilateral sensorineural loss with a notch at 4 kHz on audiometry consistent with occupational noise exposure",

@@ -194,13 +194,38 @@ _SEVERITY_ADJECTIVE = {"Stable": "stable", "Mild": "mild", "Moderate": "moderate
                        "Life Threatening": "life-threatening"}
 
 
+# Below this age the adult story does not apply: no job, no machinery, no workplace.
+CHILD_HISTORY_MAX_AGE = 13.0
+
+
 def _presenting_history(template: ClinicalTemplate, facts: "EncounterFacts") -> str:
     """The presenting history: an acute decompensation of a long-term condition is told as its own recent story."""
     if facts.severe and template.severe_history:
         history, durations = template.severe_history, template.severe_durations
+    elif template.child_history and facts.visit.age < CHILD_HISTORY_MAX_AGE:
+        history, durations = template.child_history, template.durations
     else:
         history, durations = template.history, template.durations
-    return history.format(duration=durations[_stable_index(len(durations), facts.key)])
+    return history.format(duration=_duration_within_a_lifetime(durations, facts))
+
+
+_DURATION_YEARS = re.compile(r"(\d+)\s*year|several years")
+
+
+def _duration_within_a_lifetime(durations: Sequence[str], facts: "EncounterFacts") -> str:
+    """A duration the patient has actually lived long enough to have had.
+
+    "Reduced hearing for 3 years" in a two-year-old is the template outrunning the patient.
+    """
+    def years(duration: str) -> float:
+        match = _DURATION_YEARS.search(duration)
+        if not match:
+            return 0.0
+        return 5.0 if match.group(1) is None else float(match.group(1))
+
+    livable = [duration for duration in durations if years(duration) <= max(0.5, facts.visit.age * 0.6)]
+    usable = livable or [min(durations, key=years)]
+    return usable[_stable_index(len(usable), facts.key)]
 
 
 def _pertinent_negatives(template: ClinicalTemplate, severe: bool) -> str:
@@ -584,7 +609,7 @@ def plan_item_for(event: Dict[str, Any], template: ClinicalTemplate, facts: Enco
     metadata = event["metadata"]
     setting_phrase = {CareSetting.OUTPATIENT.value: "was seen in clinic", CareSetting.EMERGENCY.value: "was brought to the emergency department",
                       CareSetting.INPATIENT.value: "was admitted to the ward", CareSetting.ICU.value: "was admitted to intensive care",
-                      CareSetting.SURGICAL.value: "underwent surgery"}[facts.setting]
+                      CareSetting.SURGICAL.value: "was admitted for surgery"}[facts.setting]
     plan = template.severe_plan if facts.severe and template.severe_plan else template.plan
     summary = (f"{facts.visit.first_name} {setting_phrase} with {_presenting_history(template, facts)}. "
                f"{facts.exam}. "

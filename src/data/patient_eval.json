@@ -45,7 +45,7 @@
     },
     "has_disability": true,
     "has_clinical_notes": true,
-    "expected_num_encounters": 22,
+    "expected_num_encounters": 23,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -359,7 +359,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Osteomyelitis",
-        "encounter_summary": "Fidele underwent surgery with high fever and a painful swelling over the shin for 2 days. Febrile, acute swelling with abscess over the tibia and exposed dead bone. Diagnosed with Acute exacerbation of chronic osteomyelitis with abscess; admitted for IV cloxacillin and surgical debridement with sequestrectomy.",
+        "encounter_summary": "Fidele was admitted for surgery with high fever and a painful swelling over the shin for 2 days. Febrile, acute swelling with abscess over the tibia and exposed dead bone. Diagnosed with Acute exacerbation of chronic osteomyelitis with abscess; admitted for IV cloxacillin and surgical debridement with sequestrectomy.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute exacerbation of chronic osteomyelitis with abscess"
@@ -548,6 +548,39 @@
       },
       {
         "event_index": 19,
+        "planned_date_offset": "-8 months",
+        "care_setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
+        "encounter_summary": "Fidele was admitted to intensive care with severe headache, blurred vision, nausea and dizziness for since this morning, having run out of antihypertensives. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Diagnosed with Hypertensive emergency; admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hypertensive emergency"
+          ],
+          "vitals_highlights": [
+            "Severely raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
+            "Urinalysis (Dipstick): Protein 3+",
+            "Cardiac Troponin I: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Head CT: No acute intracranial abnormality"
+          ],
+          "medication_highlights": [
+            "labetalol 20 mg as needed",
+            "amlodipine 10 mg once daily"
+          ],
+          "note_highlights": [
+            "Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine"
+          ]
+        }
+      },
+      {
+        "event_index": 20,
         "planned_date_offset": "-4 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -575,7 +608,7 @@
         }
       },
       {
-        "event_index": 20,
+        "event_index": 21,
         "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -603,7 +636,7 @@
         }
       },
       {
-        "event_index": 21,
+        "event_index": 22,
         "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -630,7 +663,7 @@
         }
       },
       {
-        "event_index": 22,
+        "event_index": 23,
         "planned_date_offset": "-8 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -1147,7 +1180,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Postpartum Hemorrhage",
-        "encounter_summary": "Beatrice underwent surgery with heavy vaginal bleeding soaking pads with clots and dizziness starting 30 minutes after a vaginal delivery. Pale, sweaty, hypotensive, tachycardic, soft boggy uterus above the umbilicus, estimated blood loss 1,200 mL, no vaginal or cervical tears seen. Diagnosed with Primary postpartum haemorrhage from uterine atony; call for help, uterine massage, IV oxytocin infusion, tranexamic acid, misoprostol, two large-bore lines with warmed fluids, crossmatch and transfuse, catheterise, bimanual compression and theatre if bleeding persists.",
+        "encounter_summary": "Beatrice was admitted for surgery with heavy vaginal bleeding soaking pads with clots and dizziness starting 30 minutes after a vaginal delivery. Pale, sweaty, hypotensive, tachycardic, soft boggy uterus above the umbilicus, estimated blood loss 1,200 mL, no vaginal or cervical tears seen. Diagnosed with Primary postpartum haemorrhage from uterine atony; call for help, uterine massage, IV oxytocin infusion, tranexamic acid, misoprostol, two large-bore lines with warmed fluids, crossmatch and transfuse, catheterise, bimanual compression and theatre if bleeding persists.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Primary postpartum haemorrhage from uterine atony"
@@ -5640,7 +5673,7 @@
     },
     "has_disability": true,
     "has_clinical_notes": true,
-    "expected_num_encounters": 21,
+    "expected_num_encounters": 22,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -5904,6 +5937,39 @@
       },
       {
         "event_index": 10,
+        "planned_date_offset": "-20 months",
+        "care_setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
+        "encounter_summary": "Fidele was admitted to intensive care with severe headache, blurred vision, nausea and dizziness for about 6 hours, having run out of antihypertensives. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Diagnosed with Hypertensive emergency; admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hypertensive emergency"
+          ],
+          "vitals_highlights": [
+            "Severely raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
+            "Urinalysis (Dipstick): Protein 3+",
+            "Cardiac Troponin I: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Head CT: No acute intracranial abnormality"
+          ],
+          "medication_highlights": [
+            "labetalol 20 mg as needed",
+            "amlodipine 10 mg once daily"
+          ],
+          "note_highlights": [
+            "Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine"
+          ]
+        }
+      },
+      {
+        "event_index": 11,
         "planned_date_offset": "-18 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -5931,7 +5997,7 @@
         }
       },
       {
-        "event_index": 11,
+        "event_index": 12,
         "planned_date_offset": "-1.4 years",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -5965,7 +6031,7 @@
         }
       },
       {
-        "event_index": 12,
+        "event_index": 13,
         "planned_date_offset": "-16 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -5999,7 +6065,7 @@
         }
       },
       {
-        "event_index": 13,
+        "event_index": 14,
         "planned_date_offset": "-16 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -6032,7 +6098,7 @@
         }
       },
       {
-        "event_index": 14,
+        "event_index": 15,
         "planned_date_offset": "-14 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -6066,7 +6132,7 @@
         }
       },
       {
-        "event_index": 15,
+        "event_index": 16,
         "planned_date_offset": "-14 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -6092,7 +6158,7 @@
         }
       },
       {
-        "event_index": 16,
+        "event_index": 17,
         "planned_date_offset": "-12 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -6118,7 +6184,7 @@
         }
       },
       {
-        "event_index": 17,
+        "event_index": 18,
         "planned_date_offset": "-12 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -6152,7 +6218,7 @@
         }
       },
       {
-        "event_index": 18,
+        "event_index": 19,
         "planned_date_offset": "-11 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -6178,7 +6244,7 @@
         }
       },
       {
-        "event_index": 19,
+        "event_index": 20,
         "planned_date_offset": "-6 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -6202,7 +6268,7 @@
         }
       },
       {
-        "event_index": 20,
+        "event_index": 21,
         "planned_date_offset": "-6 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -6228,7 +6294,7 @@
         }
       },
       {
-        "event_index": 21,
+        "event_index": 22,
         "planned_date_offset": "-10 days",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -7733,7 +7799,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Head injury with neurological deficit",
-        "encounter_summary": "Beatrice underwent surgery with a blow to the side of the head with brief unconsciousness, a lucid interval, then worsening headache, vomiting and drowsiness over about 6 hours. GCS 12, right-sided weakness, left pupil sluggish, left temporal boggy scalp swelling. Diagnosed with Traumatic extradural haematoma; airway protection, head elevation, avoid hypoxia and hypotension, urgent CT, neurosurgical referral, hypertonic saline or mannitol for signs of herniation.",
+        "encounter_summary": "Beatrice was admitted for surgery with a blow to the side of the head with brief unconsciousness, a lucid interval, then worsening headache, vomiting and drowsiness over about 6 hours. GCS 12, right-sided weakness, left pupil sluggish, left temporal boggy scalp swelling. Diagnosed with Traumatic extradural haematoma; airway protection, head elevation, avoid hypoxia and hypotension, urgent CT, neurosurgical referral, hypertonic saline or mannitol for signs of herniation.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Traumatic extradural haematoma"
@@ -9161,7 +9227,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute Abdomen (suspected appendicitis, perforation, or obstruction)",
-        "encounter_summary": "Baraka underwent surgery with periumbilical pain moving to the right lower abdomen, then becoming generalised, with vomiting and fever over 2 days. Toxic, board-like rigidity of the whole abdomen, absent bowel sounds, hypotensive. Diagnosed with Generalised peritonitis from perforated appendix; resuscitation followed by emergency laparotomy, appendicectomy and peritoneal washout.",
+        "encounter_summary": "Baraka was admitted for surgery with periumbilical pain moving to the right lower abdomen, then becoming generalised, with vomiting and fever over 2 days. Toxic, board-like rigidity of the whole abdomen, absent bowel sounds, hypotensive. Diagnosed with Generalised peritonitis from perforated appendix; resuscitation followed by emergency laparotomy, appendicectomy and peritoneal washout.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Generalised peritonitis from perforated appendix"
@@ -10858,10 +10924,43 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 6,
+    "expected_num_encounters": 7,
     "expected_event_timeline": [
       {
         "event_index": 1,
+        "planned_date_offset": "-23 months",
+        "care_setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
+        "encounter_summary": "Mukamana was admitted to intensive care with severe headache, blurred vision, nausea and dizziness for a few hours, having run out of antihypertensives. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Diagnosed with Hypertensive emergency; admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hypertensive emergency"
+          ],
+          "vitals_highlights": [
+            "Severely raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
+            "Urinalysis (Dipstick): Protein 3+",
+            "Cardiac Troponin I: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Head CT: No acute intracranial abnormality"
+          ],
+          "medication_highlights": [
+            "labetalol 20 mg as needed",
+            "amlodipine 10 mg once daily"
+          ],
+          "note_highlights": [
+            "Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine"
+          ]
+        }
+      },
+      {
+        "event_index": 2,
         "planned_date_offset": "-17 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -10891,7 +10990,7 @@
         }
       },
       {
-        "event_index": 2,
+        "event_index": 3,
         "planned_date_offset": "-11 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -10917,7 +11016,7 @@
         }
       },
       {
-        "event_index": 3,
+        "event_index": 4,
         "planned_date_offset": "-11 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -10941,7 +11040,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 5,
         "planned_date_offset": "-10 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -10967,14 +11066,14 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 6,
         "planned_date_offset": "-8 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Stab wound",
-        "encounter_summary": "Mukamana underwent surgery with a knife stab to the left chest 30 minutes before arrival. Tachycardic and hypotensive, absent breath sounds on the left, tracheal deviation, hypoxic on air. Diagnosed with Tension haemopneumothorax from a chest stab wound; needle decompression then chest drain, massive transfusion protocol and thoracotomy if drain output exceeds 1.5 L.",
+        "encounter_summary": "Mukamana was admitted for surgery with a knife stab to the left chest 30 minutes before arrival. Tachycardic and hypotensive, absent breath sounds on the left, tracheal deviation, hypoxic on air. Diagnosed with Tension haemopneumothorax from a chest stab wound; needle decompression then chest drain, massive transfusion protocol and thoracotomy if drain output exceeds 1.5 L.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Tension haemopneumothorax from a chest stab wound"
@@ -11005,7 +11104,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 7,
         "planned_date_offset": "-6 months",
         "care_setting": "Emergency Department",
         "severity": "Life Threatening",
@@ -11255,7 +11354,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Ruptured Ectopic Pregnancy",
-        "encounter_summary": "Nkechi underwent surgery with sudden severe lower abdominal pain, shoulder tip pain and fainting about 6 hours before arrival, with 7 weeks of missed periods. Pale, hypotensive, tachycardic, distended tender abdomen with guarding, cervical excitation tenderness. Diagnosed with Ruptured tubal ectopic pregnancy; two large-bore lines, crossmatch 4 units, resuscitate and immediate laparotomy.",
+        "encounter_summary": "Nkechi was admitted for surgery with sudden severe lower abdominal pain, shoulder tip pain and fainting about 6 hours before arrival, with 7 weeks of missed periods. Pale, hypotensive, tachycardic, distended tender abdomen with guarding, cervical excitation tenderness. Diagnosed with Ruptured tubal ectopic pregnancy; two large-bore lines, crossmatch 4 units, resuscitate and immediate laparotomy.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Ruptured tubal ectopic pregnancy"
@@ -11953,7 +12052,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Ruptured Ectopic Pregnancy",
-        "encounter_summary": "Zeinabou underwent surgery with sudden severe lower abdominal pain, shoulder tip pain and fainting a few hours before arrival, with 7 weeks of missed periods. Pale, hypotensive, tachycardic, distended tender abdomen with guarding, cervical excitation tenderness. Diagnosed with Ruptured tubal ectopic pregnancy; two large-bore lines, crossmatch 4 units, resuscitate and immediate laparotomy.",
+        "encounter_summary": "Zeinabou was admitted for surgery with sudden severe lower abdominal pain, shoulder tip pain and fainting a few hours before arrival, with 7 weeks of missed periods. Pale, hypotensive, tachycardic, distended tender abdomen with guarding, cervical excitation tenderness. Diagnosed with Ruptured tubal ectopic pregnancy; two large-bore lines, crossmatch 4 units, resuscitate and immediate laparotomy.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Ruptured tubal ectopic pregnancy"
@@ -12352,7 +12451,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 5,
+    "expected_num_encounters": 6,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -12412,6 +12511,36 @@
       },
       {
         "event_index": 3,
+        "planned_date_offset": "-8 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary tract infection",
+        "encounter_summary": "Naa was admitted to the ward with burning on urination, frequency, urgency and lower abdominal discomfort for 1 day. Febrile with rigors, vomiting, renal angle tenderness. Diagnosed with Acute pyelonephritis; admitted for IV ceftriaxone for pyelonephritis/urosepsis with renal ultrasound, switch to oral based on culture.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Acute pyelonephritis"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Urinalysis (Dipstick and Microscopy): Leukocyte esterase 3+, Nitrites Positive, White cells >100/hpf",
+            "Urine Culture and Sensitivity: Growth E. coli >10^5 CFU/mL"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "ceftriaxone 2 g once daily",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile with rigors, vomiting, renal angle tenderness"
+          ]
+        }
+      },
+      {
+        "event_index": 4,
         "planned_date_offset": "-5 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -12440,7 +12569,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 5,
         "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -12466,7 +12595,7 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 6,
         "planned_date_offset": "-45 days",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -15390,7 +15519,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Intestinal obstruction",
-        "encounter_summary": "Musa underwent surgery with colicky central abdominal pain, abdominal distension, bilious vomiting and no passage of stool or flatus for 2 days. Tachycardic and febrile, distended abdomen with localised peritonism, absent bowel sounds. Diagnosed with Strangulated adhesive small bowel obstruction; resuscitation and emergency laparotomy for suspected strangulation.",
+        "encounter_summary": "Musa was admitted for surgery with colicky central abdominal pain, abdominal distension, bilious vomiting and no passage of stool or flatus for 2 days. Tachycardic and febrile, distended abdomen with localised peritonism, absent bowel sounds. Diagnosed with Strangulated adhesive small bowel obstruction; resuscitation and emergency laparotomy for suspected strangulation.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Strangulated adhesive small bowel obstruction"
@@ -16801,7 +16930,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 20,
+    "expected_num_encounters": 21,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -16859,6 +16988,39 @@
       },
       {
         "event_index": 3,
+        "planned_date_offset": "-2 years",
+        "care_setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
+        "encounter_summary": "Konan was admitted to intensive care with severe headache, blurred vision, nausea and dizziness for a few hours, having run out of antihypertensives. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Diagnosed with Hypertensive emergency; admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hypertensive emergency"
+          ],
+          "vitals_highlights": [
+            "Severely raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
+            "Urinalysis (Dipstick): Protein 3+",
+            "Cardiac Troponin I: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Head CT: No acute intracranial abnormality"
+          ],
+          "medication_highlights": [
+            "labetalol 20 mg as needed",
+            "amlodipine 10 mg once daily"
+          ],
+          "note_highlights": [
+            "Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine"
+          ]
+        }
+      },
+      {
+        "event_index": 4,
         "planned_date_offset": "-23 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -16887,7 +17049,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 5,
         "planned_date_offset": "-22 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -16915,7 +17077,7 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 6,
         "planned_date_offset": "-22 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -16943,7 +17105,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 7,
         "planned_date_offset": "-1.6 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -16969,7 +17131,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 8,
         "planned_date_offset": "-1.3 years",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -17004,7 +17166,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 9,
         "planned_date_offset": "-1.2 years",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -17039,7 +17201,7 @@
         }
       },
       {
-        "event_index": 9,
+        "event_index": 10,
         "planned_date_offset": "-14 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -17067,7 +17229,7 @@
         }
       },
       {
-        "event_index": 10,
+        "event_index": 11,
         "planned_date_offset": "-10 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17093,7 +17255,7 @@
         }
       },
       {
-        "event_index": 11,
+        "event_index": 12,
         "planned_date_offset": "-10 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -17122,7 +17284,7 @@
         }
       },
       {
-        "event_index": 12,
+        "event_index": 13,
         "planned_date_offset": "-9 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -17151,7 +17313,7 @@
         }
       },
       {
-        "event_index": 13,
+        "event_index": 14,
         "planned_date_offset": "-9 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -17184,7 +17346,7 @@
         }
       },
       {
-        "event_index": 14,
+        "event_index": 15,
         "planned_date_offset": "-7 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17212,7 +17374,7 @@
         }
       },
       {
-        "event_index": 15,
+        "event_index": 16,
         "planned_date_offset": "-7 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17240,7 +17402,7 @@
         }
       },
       {
-        "event_index": 16,
+        "event_index": 17,
         "planned_date_offset": "-6 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -17269,7 +17431,7 @@
         }
       },
       {
-        "event_index": 17,
+        "event_index": 18,
         "planned_date_offset": "-5 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -17301,7 +17463,7 @@
         }
       },
       {
-        "event_index": 18,
+        "event_index": 19,
         "planned_date_offset": "-5 months",
         "care_setting": "Emergency Department",
         "severity": "Life Threatening",
@@ -17331,7 +17493,7 @@
         }
       },
       {
-        "event_index": 19,
+        "event_index": 20,
         "planned_date_offset": "-4 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -17359,7 +17521,7 @@
         }
       },
       {
-        "event_index": 20,
+        "event_index": 21,
         "planned_date_offset": "-7 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -24908,7 +25070,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Intussusception",
-        "encounter_summary": "Mutinta underwent surgery with episodes of inconsolable screaming with drawing up of the legs, vomiting and redcurrant jelly stool for a few hours. Shocked with distended tender abdomen and peritonism. Diagnosed with Ileocolic intussusception; resuscitation and emergency laparotomy given peritonitis.",
+        "encounter_summary": "Mutinta was admitted for surgery with episodes of inconsolable screaming with drawing up of the legs, vomiting and redcurrant jelly stool for a few hours. Shocked with distended tender abdomen and peritonism. Diagnosed with Ileocolic intussusception; resuscitation and emergency laparotomy given peritonitis.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Ileocolic intussusception"
@@ -26077,7 +26239,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 9,
+    "expected_num_encounters": 10,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -26225,6 +26387,39 @@
       },
       {
         "event_index": 6,
+        "planned_date_offset": "-2 years",
+        "care_setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
+        "encounter_summary": "Thabo was admitted to intensive care with severe headache, blurred vision, nausea and dizziness for a few hours, having run out of antihypertensives. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Diagnosed with Hypertensive emergency; admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hypertensive emergency"
+          ],
+          "vitals_highlights": [
+            "Severely raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
+            "Urinalysis (Dipstick): Protein 3+",
+            "Cardiac Troponin I: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Head CT: No acute intracranial abnormality"
+          ],
+          "medication_highlights": [
+            "labetalol 20 mg as needed",
+            "amlodipine 10 mg once daily"
+          ],
+          "note_highlights": [
+            "Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine"
+          ]
+        }
+      },
+      {
+        "event_index": 7,
         "planned_date_offset": "-21 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -26257,7 +26452,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 8,
         "planned_date_offset": "-13 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -26290,7 +26485,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 9,
         "planned_date_offset": "-12 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -26324,7 +26519,7 @@
         }
       },
       {
-        "event_index": 9,
+        "event_index": 10,
         "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -29962,7 +30157,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 12,
+    "expected_num_encounters": 13,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -30228,6 +30423,37 @@
       },
       {
         "event_index": 10,
+        "planned_date_offset": "-4 months",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Guillain-Barre syndrome",
+        "encounter_summary": "Mutuku was brought to the emergency department with tingling in the feet followed by ascending weakness of both legs making walking difficult over 4 days, after a diarrhoeal illness. Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg. Diagnosed with Guillain-Barre syndrome; iCU for elective intubation and ventilation, IVIG, autonomic monitoring and pressure care.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Guillain-Barre syndrome"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Cerebrospinal Fluid Analysis: Protein 2.2 g/L",
+            "Serum Electrolytes: within normal limits",
+            "HIV Rapid Test: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "immunoglobulin (IVIG) 25 g once daily",
+            "enoxaparin 40 mg once daily"
+          ],
+          "note_highlights": [
+            "Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg"
+          ]
+        }
+      },
+      {
+        "event_index": 11,
         "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -30257,7 +30483,7 @@
         }
       },
       {
-        "event_index": 11,
+        "event_index": 12,
         "planned_date_offset": "-13 days",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -30293,7 +30519,7 @@
         }
       },
       {
-        "event_index": 12,
+        "event_index": 13,
         "planned_date_offset": "-8 days",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -35656,7 +35882,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Ruptured Ectopic Pregnancy",
-        "encounter_summary": "Mutinta underwent surgery with sudden severe lower abdominal pain, shoulder tip pain and fainting about 6 hours before arrival, with 7 weeks of missed periods. Pale, hypotensive, tachycardic, distended tender abdomen with guarding, cervical excitation tenderness. Diagnosed with Ruptured tubal ectopic pregnancy; two large-bore lines, crossmatch 4 units, resuscitate and immediate laparotomy.",
+        "encounter_summary": "Mutinta was admitted for surgery with sudden severe lower abdominal pain, shoulder tip pain and fainting about 6 hours before arrival, with 7 weeks of missed periods. Pale, hypotensive, tachycardic, distended tender abdomen with guarding, cervical excitation tenderness. Diagnosed with Ruptured tubal ectopic pregnancy; two large-bore lines, crossmatch 4 units, resuscitate and immediate laparotomy.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Ruptured tubal ectopic pregnancy"
@@ -41315,7 +41541,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute Abdomen (suspected appendicitis, perforation, or obstruction)",
-        "encounter_summary": "Joseph underwent surgery with periumbilical pain moving to the right lower abdomen, then becoming generalised, with vomiting and fever over 3 days. Toxic, board-like rigidity of the whole abdomen, absent bowel sounds, hypotensive. Diagnosed with Generalised peritonitis from perforated appendix; resuscitation followed by emergency laparotomy, appendicectomy and peritoneal washout.",
+        "encounter_summary": "Joseph was admitted for surgery with periumbilical pain moving to the right lower abdomen, then becoming generalised, with vomiting and fever over 3 days. Toxic, board-like rigidity of the whole abdomen, absent bowel sounds, hypotensive. Diagnosed with Generalised peritonitis from perforated appendix; resuscitation followed by emergency laparotomy, appendicectomy and peritoneal washout.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Generalised peritonitis from perforated appendix"
@@ -42357,40 +42583,6 @@
         "event_index": 1,
         "planned_date_offset": "-5 years",
         "care_setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Community-Acquired Pneumonia",
-        "encounter_summary": "Kyomuhendo was seen in clinic with fever, productive cough with rusty sputum, right-sided pleuritic chest pain and breathlessness for 2 days. Febrile, tachypnoeic, dull percussion note with bronchial breathing and crackles over the right lower zone. Diagnosed with Community-acquired pneumonia; oral amoxicillin for 5 days, fluids and analgesia, review in 48 hours.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Community-acquired pneumonia"
-          ],
-          "vitals_highlights": [
-            "Fever",
-            "Tachypnoea"
-          ],
-          "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count 12.8 x10^9/L",
-            "C-Reactive Protein: CRP 46 mg/L",
-            "Renal Function Panel: within normal limits"
-          ],
-          "imaging_highlights": [
-            "Chest XRAY: Right lower lobe pneumonia"
-          ],
-          "medication_highlights": [
-            "amoxicillin 1000 mg three times daily",
-            "paracetamol 1000 mg four times daily"
-          ],
-          "note_highlights": [
-            "Febrile, tachypnoeic, dull percussion note with bronchial breathing and crackles over the right lower zone"
-          ]
-        }
-      },
-      {
-        "event_index": 2,
-        "planned_date_offset": "-5 years",
-        "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
@@ -42414,7 +42606,7 @@
         }
       },
       {
-        "event_index": 3,
+        "event_index": 2,
         "planned_date_offset": "-5 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -42440,7 +42632,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 3,
         "planned_date_offset": "-4 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -42470,7 +42662,7 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 4,
         "planned_date_offset": "-4 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -42498,7 +42690,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 5,
         "planned_date_offset": "-4 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -42524,7 +42716,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 6,
         "planned_date_offset": "-4 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -42548,7 +42740,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 7,
         "planned_date_offset": "-4 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -42579,7 +42771,7 @@
         }
       },
       {
-        "event_index": 9,
+        "event_index": 8,
         "planned_date_offset": "-4 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -42603,7 +42795,7 @@
         }
       },
       {
-        "event_index": 10,
+        "event_index": 9,
         "planned_date_offset": "-4 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -42634,7 +42826,7 @@
         }
       },
       {
-        "event_index": 11,
+        "event_index": 10,
         "planned_date_offset": "-3 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -42664,7 +42856,7 @@
         }
       },
       {
-        "event_index": 12,
+        "event_index": 11,
         "planned_date_offset": "-3 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -42690,7 +42882,7 @@
         }
       },
       {
-        "event_index": 13,
+        "event_index": 12,
         "planned_date_offset": "-3 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -42718,7 +42910,7 @@
         }
       },
       {
-        "event_index": 14,
+        "event_index": 13,
         "planned_date_offset": "-3 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -42746,7 +42938,7 @@
         }
       },
       {
-        "event_index": 15,
+        "event_index": 14,
         "planned_date_offset": "-2 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -42774,7 +42966,7 @@
         }
       },
       {
-        "event_index": 16,
+        "event_index": 15,
         "planned_date_offset": "-2 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -42798,7 +42990,7 @@
         }
       },
       {
-        "event_index": 17,
+        "event_index": 16,
         "planned_date_offset": "-2 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -42820,6 +43012,39 @@
           ],
           "note_highlights": [
             "abdomen soft, mild suprapubic tenderness during exam"
+          ]
+        }
+      },
+      {
+        "event_index": 17,
+        "planned_date_offset": "-23 months",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Malaria, severe or complicated",
+        "encounter_summary": "Kyomuhendo was brought to the emergency department with high fever, rigors, repeated vomiting, profound weakness and passing dark urine for 3 days. Febrile, GCS 11/15, deep jaundice, severe pallor, acidotic breathing, reduced urine output on catheter. Diagnosed with Severe falciparum malaria; iV artesunate for at least 24 hours then a full oral ACT course, 4-hourly glucose checks, fluid balance charting and renal function monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe falciparum malaria"
+          ],
+          "vitals_highlights": [
+            "Fever",
+            "Tachypnoea"
+          ],
+          "lab_highlights": [
+            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
+            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
+            "Blood Glucose: Glucose 2.1 mmol/L",
+            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "artesunate 144 mg every 12 hours",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile, GCS 11/15, deep jaundice, severe pallor, acidotic breathing, reduced urine output on catheter"
           ]
         }
       },
@@ -47781,7 +48006,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Necrotizing fasciitis",
-        "encounter_summary": "Temitope underwent surgery with severe leg pain out of proportion to a small wound, rapidly spreading dusky swelling and fever for 2 days. Febrile, tense swelling with dusky purple skin, haemorrhagic bullae and crepitus, anaesthesia over the affected skin, tachycardic. Diagnosed with Necrotising fasciitis of the lower limb; resuscitation, IV ceftriaxone, metronidazole and clindamycin, and emergency surgical debridement with planned second look.",
+        "encounter_summary": "Temitope was admitted for surgery with severe leg pain out of proportion to a small wound, rapidly spreading dusky swelling and fever for 2 days. Febrile, tense swelling with dusky purple skin, haemorrhagic bullae and crepitus, anaesthesia over the affected skin, tachycardic. Diagnosed with Necrotising fasciitis of the lower limb; resuscitation, IV ceftriaxone, metronidazole and clindamycin, and emergency surgical debridement with planned second look.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Necrotising fasciitis of the lower limb"
@@ -48229,7 +48454,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 12,
+    "expected_num_encounters": 13,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -48345,6 +48570,40 @@
       },
       {
         "event_index": 5,
+        "planned_date_offset": "-24 months",
+        "care_setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Diabetic Ketoacidosis (DKA)",
+        "encounter_summary": "Ayodele was admitted to intensive care with excessive thirst, frequent urination, vomiting, abdominal pain and fast deep breathing for 1 day. Dehydrated with dry mucosa, Kussmaul breathing, fruity breath, diffuse abdominal tenderness, drowsy but rousable. Diagnosed with Diabetic ketoacidosis; dKA protocol: 0.9% saline resuscitation, fixed-rate insulin 0.1 units/kg/hour, potassium replacement, hourly glucose and ketones, add dextrose when glucose below 14 mmol/L; paediatric fluids given slowly to reduce cerebral oedema risk.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Diabetic ketoacidosis"
+          ],
+          "vitals_highlights": [
+            "Tachypnoea"
+          ],
+          "lab_highlights": [
+            "Blood Ketones and Glucose: Beta-hydroxybutyrate 7.8 mmol/L, Glucose 38.2 mmol/L",
+            "Arterial Blood Gas: pH 7.08, Bicarbonate 6 mmol/L, Lactate 6.4 mmol/L",
+            "Serum Electrolytes: within normal limits",
+            "Renal Function Panel: within normal limits",
+            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "sodium chloride 0.9% 1000 mL every 24 hours",
+            "insulin (soluble) infusion 6 units every 24 hours",
+            "potassium chloride 1.5 g every 8 hours"
+          ],
+          "note_highlights": [
+            "Dehydrated with dry mucosa, Kussmaul breathing, fruity breath, diffuse abdominal tenderness, drowsy but rousable"
+          ]
+        }
+      },
+      {
+        "event_index": 6,
         "planned_date_offset": "-12 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -48374,7 +48633,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 7,
         "planned_date_offset": "-10 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -48402,7 +48661,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 8,
         "planned_date_offset": "-9 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -48432,7 +48691,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 9,
         "planned_date_offset": "-9 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -48460,7 +48719,7 @@
         }
       },
       {
-        "event_index": 9,
+        "event_index": 10,
         "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -48490,7 +48749,7 @@
         }
       },
       {
-        "event_index": 10,
+        "event_index": 11,
         "planned_date_offset": "-6 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -48524,7 +48783,7 @@
         }
       },
       {
-        "event_index": 11,
+        "event_index": 12,
         "planned_date_offset": "-5 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -48560,7 +48819,7 @@
         }
       },
       {
-        "event_index": 12,
+        "event_index": 13,
         "planned_date_offset": "-8 weeks",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -49967,7 +50226,7 @@
     },
     "has_disability": true,
     "has_clinical_notes": true,
-    "expected_num_encounters": 19,
+    "expected_num_encounters": 20,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -50299,13 +50558,50 @@
       },
       {
         "event_index": 12,
+        "planned_date_offset": "-19 months",
+        "care_setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Sickle Cell Crisis (vaso-occlusive, with complications)",
+        "encounter_summary": "Okello was admitted to intensive care with severe chest and back pain followed by fever, cough and increasing breathlessness over 2 days. Febrile, tachypnoeic, hypoxic on air, bronchial breathing at the right base, jaundiced and very pale. Diagnosed with Sickle cell disease with acute chest syndrome; oxygen, IV ceftriaxone and oral azithromycin, cautious fluids, opioid analgesia, incentive spirometry, top-up or exchange transfusion, high dependency care.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Sickle cell disease with acute chest syndrome"
+          ],
+          "vitals_highlights": [
+            "Fever",
+            "Tachypnoea",
+            "Hypoxaemia on room air"
+          ],
+          "lab_highlights": [
+            "Full Blood Count: Hemoglobin 5.2 g/dL, White Blood Cell Count 21.2 x10^9/L",
+            "Reticulocyte Count: Reticulocytes 1.1 %",
+            "Blood Group and Crossmatch: within normal limits",
+            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L"
+          ],
+          "imaging_highlights": [
+            "Chest XRAY: Acute chest syndrome"
+          ],
+          "medication_highlights": [
+            "ceftriaxone 2 g once daily",
+            "azithromycin 500 mg once daily",
+            "morphine 5 mg every 6 hours"
+          ],
+          "note_highlights": [
+            "Febrile, tachypnoeic, hypoxic on air, bronchial breathing at the right base, jaundiced and very pale"
+          ]
+        }
+      },
+      {
+        "event_index": 13,
         "planned_date_offset": "-15 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Necrotizing fasciitis",
-        "encounter_summary": "Okello underwent surgery with severe leg pain out of proportion to a small wound, rapidly spreading dusky swelling and fever for 3 days. Febrile, tense swelling with dusky purple skin, haemorrhagic bullae and crepitus, anaesthesia over the affected skin, tachycardic. Diagnosed with Necrotising fasciitis of the lower limb; resuscitation, IV ceftriaxone, metronidazole and clindamycin, and emergency surgical debridement with planned second look.",
+        "encounter_summary": "Okello was admitted for surgery with severe leg pain out of proportion to a small wound, rapidly spreading dusky swelling and fever for 3 days. Febrile, tense swelling with dusky purple skin, haemorrhagic bullae and crepitus, anaesthesia over the affected skin, tachycardic. Diagnosed with Necrotising fasciitis of the lower limb; resuscitation, IV ceftriaxone, metronidazole and clindamycin, and emergency surgical debridement with planned second look.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Necrotising fasciitis of the lower limb"
@@ -50337,14 +50633,14 @@
         }
       },
       {
-        "event_index": 13,
+        "event_index": 14,
         "planned_date_offset": "-14 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Osteomyelitis",
-        "encounter_summary": "Okello underwent surgery with high fever and a painful swelling over the shin for 2 days. Febrile, acute swelling with abscess over the tibia and exposed dead bone. Diagnosed with Acute exacerbation of chronic osteomyelitis with abscess; admitted for IV cloxacillin and surgical debridement with sequestrectomy.",
+        "encounter_summary": "Okello was admitted for surgery with high fever and a painful swelling over the shin for 2 days. Febrile, acute swelling with abscess over the tibia and exposed dead bone. Diagnosed with Acute exacerbation of chronic osteomyelitis with abscess; admitted for IV cloxacillin and surgical debridement with sequestrectomy.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute exacerbation of chronic osteomyelitis with abscess"
@@ -50370,7 +50666,7 @@
         }
       },
       {
-        "event_index": 14,
+        "event_index": 15,
         "planned_date_offset": "-11 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -50398,7 +50694,7 @@
         }
       },
       {
-        "event_index": 15,
+        "event_index": 16,
         "planned_date_offset": "-11 months",
         "care_setting": "Emergency Department",
         "severity": "Life Threatening",
@@ -50431,7 +50727,7 @@
         }
       },
       {
-        "event_index": 16,
+        "event_index": 17,
         "planned_date_offset": "-9 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -50455,7 +50751,7 @@
         }
       },
       {
-        "event_index": 17,
+        "event_index": 18,
         "planned_date_offset": "-4 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -50483,7 +50779,7 @@
         }
       },
       {
-        "event_index": 18,
+        "event_index": 19,
         "planned_date_offset": "-4 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -50520,7 +50816,7 @@
         }
       },
       {
-        "event_index": 19,
+        "event_index": 20,
         "planned_date_offset": "-2 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -51067,7 +51363,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Road traffic accident injury (polytrauma)",
-        "encounter_summary": "Aisha underwent surgery with injuries from a high-speed road traffic collision 1 hour before arrival, with abdominal pain and a deformed thigh. GCS 13, hypotensive, distended tender abdomen, FAST positive, open wound over the right thigh. Diagnosed with Polytrauma from a road traffic collision (splenic injury and femoral shaft fracture); damage-control resuscitation and laparotomy with external fixation of the femur.",
+        "encounter_summary": "Aisha was admitted for surgery with injuries from a high-speed road traffic collision 1 hour before arrival, with abdominal pain and a deformed thigh. GCS 13, hypotensive, distended tender abdomen, FAST positive, open wound over the right thigh. Diagnosed with Polytrauma from a road traffic collision (splenic injury and femoral shaft fracture); damage-control resuscitation and laparotomy with external fixation of the femur.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Polytrauma from a road traffic collision (splenic injury and femoral shaft fracture)"
@@ -51627,7 +51923,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 14,
+    "expected_num_encounters": 15,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -51685,6 +51981,40 @@
       },
       {
         "event_index": 3,
+        "planned_date_offset": "-22 months",
+        "care_setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Status Epilepticus",
+        "encounter_summary": "Nyasha was admitted to intensive care with continuous generalised convulsions without regaining consciousness, starting under an hour before arrival. Ongoing generalised tonic-clonic seizure, GCS 3 during convulsion, hypoxic on air, glucose 5.1 mmol/L. Diagnosed with Convulsive status epilepticus; airway and oxygen, IV diazepam repeated once, phenytoin loading, then intubation for refractory status; CT head, lumbar puncture if febrile, and treat the cause.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Convulsive status epilepticus"
+          ],
+          "vitals_highlights": [
+            "Hypoxaemia on room air"
+          ],
+          "lab_highlights": [
+            "Serum Electrolytes: within normal limits",
+            "Random Blood Glucose: within normal limits",
+            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
+            "Malaria Rapid Diagnostic Test: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Head CT: Normal CT head"
+          ],
+          "medication_highlights": [
+            "diazepam 10 mg as needed",
+            "phenytoin 1200 mg every 24 hours"
+          ],
+          "note_highlights": [
+            "Ongoing generalised tonic-clonic seizure, GCS 3 during convulsion, hypoxic on air, glucose 5.1 mmol/L"
+          ]
+        }
+      },
+      {
+        "event_index": 4,
         "planned_date_offset": "-1.4 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -51711,7 +52041,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 5,
         "planned_date_offset": "-1.2 years",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -51744,7 +52074,7 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 6,
         "planned_date_offset": "-1.2 years",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -51774,7 +52104,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 7,
         "planned_date_offset": "-11 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -51808,7 +52138,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 8,
         "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -51838,7 +52168,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 9,
         "planned_date_offset": "-7 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -51862,7 +52192,7 @@
         }
       },
       {
-        "event_index": 9,
+        "event_index": 10,
         "planned_date_offset": "-4 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -51888,7 +52218,7 @@
         }
       },
       {
-        "event_index": 10,
+        "event_index": 11,
         "planned_date_offset": "-4 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -51922,7 +52252,7 @@
         }
       },
       {
-        "event_index": 11,
+        "event_index": 12,
         "planned_date_offset": "-3 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -51955,7 +52285,7 @@
         }
       },
       {
-        "event_index": 12,
+        "event_index": 13,
         "planned_date_offset": "-2 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -51988,7 +52318,7 @@
         }
       },
       {
-        "event_index": 13,
+        "event_index": 14,
         "planned_date_offset": "-7 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -52015,7 +52345,7 @@
         }
       },
       {
-        "event_index": 14,
+        "event_index": 15,
         "planned_date_offset": "-6 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -57135,7 +57465,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 16,
+    "expected_num_encounters": 17,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -57480,6 +57810,39 @@
       },
       {
         "event_index": 13,
+        "planned_date_offset": "-12 months",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Malaria, severe or complicated",
+        "encounter_summary": "Ama was brought to the emergency department with high fever, rigors, repeated vomiting, profound weakness and passing dark urine for 2 days. Febrile, GCS 11/15, deep jaundice, severe pallor, acidotic breathing, reduced urine output on catheter. Diagnosed with Severe falciparum malaria; iV artesunate for at least 24 hours then a full oral ACT course, 4-hourly glucose checks, fluid balance charting and renal function monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe falciparum malaria"
+          ],
+          "vitals_highlights": [
+            "Fever",
+            "Tachypnoea"
+          ],
+          "lab_highlights": [
+            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
+            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
+            "Blood Glucose: Glucose 2.1 mmol/L",
+            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "artesunate 144 mg every 12 hours",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile, GCS 11/15, deep jaundice, severe pallor, acidotic breathing, reduced urine output on catheter"
+          ]
+        }
+      },
+      {
+        "event_index": 14,
         "planned_date_offset": "-10 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -57509,7 +57872,7 @@
         }
       },
       {
-        "event_index": 14,
+        "event_index": 15,
         "planned_date_offset": "-6 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -57541,7 +57904,7 @@
         }
       },
       {
-        "event_index": 15,
+        "event_index": 16,
         "planned_date_offset": "-4 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -57569,7 +57932,7 @@
         }
       },
       {
-        "event_index": 16,
+        "event_index": 17,
         "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -57944,7 +58307,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 14,
+    "expected_num_encounters": 15,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -58295,6 +58658,38 @@
       },
       {
         "event_index": 13,
+        "planned_date_offset": "-2 months",
+        "care_setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)",
+        "encounter_summary": "Chola was admitted to intensive care with torrential watery diarrhoea and vomiting for about 6 hours with collapse and no urine since morning. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Diagnosed with Hypovolaemic shock from severe dehydration due to acute watery diarrhoea; two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert, single-dose antibiotic.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea"
+          ],
+          "vitals_highlights": [
+            "Hypotension"
+          ],
+          "lab_highlights": [
+            "Stool Cholera Rapid Test and Culture: V. cholerae O1 rapid antigen Positive, Culture Vibrio cholerae O1 Ogawa",
+            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L",
+            "Arterial Blood Gas: pH 7.08, Bicarbonate 6 mmol/L, Lactate 6.4 mmol/L"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Ringer's lactate 1000 mL every 8 hours",
+            "azithromycin 1000 mg every 24 hours",
+            "potassium chloride 600 mg three times daily"
+          ],
+          "note_highlights": [
+            "Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse"
+          ]
+        }
+      },
+      {
+        "event_index": 14,
         "planned_date_offset": "-4 weeks",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -58327,7 +58722,7 @@
         }
       },
       {
-        "event_index": 14,
+        "event_index": 15,
         "planned_date_offset": "-6 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -58723,7 +59118,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 11,
+    "expected_num_encounters": 13,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -58909,6 +59304,32 @@
       },
       {
         "event_index": 7,
+        "planned_date_offset": "-19 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Upper Respiratory Tract Infection",
+        "encounter_summary": "Kwabena was seen in clinic with runny nose, sore throat, sneezing, mild cough and low-grade fever for 2 days. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing. Diagnosed with Acute viral upper respiratory tract infection; rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Acute viral upper respiratory tract infection"
+          ],
+          "vitals_highlights": [
+            "Low-grade fever"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "paracetamol 420 mg four times daily"
+          ],
+          "note_highlights": [
+            "Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing"
+          ]
+        }
+      },
+      {
+        "event_index": 8,
         "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -58934,7 +59355,33 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 9,
+        "planned_date_offset": "-8 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Upper Respiratory Tract Infection",
+        "encounter_summary": "Kwabena was seen in clinic with runny nose, sore throat, sneezing, mild cough and low-grade fever for 1 day. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing. Diagnosed with Acute viral upper respiratory tract infection; rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Acute viral upper respiratory tract infection"
+          ],
+          "vitals_highlights": [
+            "Low-grade fever"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "paracetamol 420 mg four times daily"
+          ],
+          "note_highlights": [
+            "Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing"
+          ]
+        }
+      },
+      {
+        "event_index": 10,
         "planned_date_offset": "-7 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -58965,7 +59412,7 @@
         }
       },
       {
-        "event_index": 9,
+        "event_index": 11,
         "planned_date_offset": "-6 months",
         "care_setting": "Emergency Department",
         "severity": "Moderate",
@@ -58999,7 +59446,7 @@
         }
       },
       {
-        "event_index": 10,
+        "event_index": 12,
         "planned_date_offset": "-4 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -59033,7 +59480,7 @@
         }
       },
       {
-        "event_index": 11,
+        "event_index": 13,
         "planned_date_offset": "-2 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -59768,7 +60215,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Road traffic accident injury (polytrauma)",
-        "encounter_summary": "Awino underwent surgery with injuries from a high-speed road traffic collision 2 hours before arrival, with abdominal pain and a deformed thigh. GCS 13, hypotensive, distended tender abdomen, FAST positive, open wound over the right thigh. Diagnosed with Polytrauma from a road traffic collision (splenic injury and femoral shaft fracture); damage-control resuscitation and laparotomy with external fixation of the femur.",
+        "encounter_summary": "Awino was admitted for surgery with injuries from a high-speed road traffic collision 2 hours before arrival, with abdominal pain and a deformed thigh. GCS 13, hypotensive, distended tender abdomen, FAST positive, open wound over the right thigh. Diagnosed with Polytrauma from a road traffic collision (splenic injury and femoral shaft fracture); damage-control resuscitation and laparotomy with external fixation of the femur.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Polytrauma from a road traffic collision (splenic injury and femoral shaft fracture)"
@@ -63202,7 +63649,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute Abdomen (suspected appendicitis, perforation, or obstruction)",
-        "encounter_summary": "Precious underwent surgery with periumbilical pain moving to the right lower abdomen, then becoming generalised, with vomiting and fever over 2 days. Toxic, board-like rigidity of the whole abdomen, absent bowel sounds, hypotensive. Diagnosed with Generalised peritonitis from perforated appendix; resuscitation followed by emergency laparotomy, appendicectomy and peritoneal washout.",
+        "encounter_summary": "Precious was admitted for surgery with periumbilical pain moving to the right lower abdomen, then becoming generalised, with vomiting and fever over 2 days. Toxic, board-like rigidity of the whole abdomen, absent bowel sounds, hypotensive. Diagnosed with Generalised peritonitis from perforated appendix; resuscitation followed by emergency laparotomy, appendicectomy and peritoneal washout.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Generalised peritonitis from perforated appendix"
@@ -64030,7 +64477,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Road traffic accident injury (polytrauma)",
-        "encounter_summary": "Folake underwent surgery with injuries from a high-speed road traffic collision 2 hours before arrival, with abdominal pain and a deformed thigh. GCS 13, hypotensive, distended tender abdomen, FAST positive, open wound over the right thigh. Diagnosed with Polytrauma from a road traffic collision (splenic injury and femoral shaft fracture); damage-control resuscitation and laparotomy with external fixation of the femur.",
+        "encounter_summary": "Folake was admitted for surgery with injuries from a high-speed road traffic collision 2 hours before arrival, with abdominal pain and a deformed thigh. GCS 13, hypotensive, distended tender abdomen, FAST positive, open wound over the right thigh. Diagnosed with Polytrauma from a road traffic collision (splenic injury and femoral shaft fracture); damage-control resuscitation and laparotomy with external fixation of the femur.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Polytrauma from a road traffic collision (splenic injury and femoral shaft fracture)"

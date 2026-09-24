@@ -852,7 +852,7 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Amputee rehabilitation / prosthetic care": _profile(K.CONCERN, (5, 120)),
     "Chronic pain rehabilitation": _profile(K.CONCERN, (15, 120)),
     "Conflict-related limb loss (landmine/blast injury, regional relevance)": _profile(K.CONCERN, (5, 120), req=[R.CONFLICT_OR_DISPLACEMENT]),
-    "Hearing impairment / assistive device query": _profile(K.CONCERN, (1, 120), sev=(S, MO)),
+    "Hearing impairment / assistive device query": _profile(K.CONCERN, (13, 120), sev=(S, MO)),
     "Physiotherapy for post-surgical recovery": _profile(K.CONCERN, (5, 120)),
     "Post-polio syndrome / residual paralysis": _profile(K.CHRONIC, (15, 120), sev=(MI, MO)),
     "Speech and language therapy query": _profile(K.CONCERN, (2, 120), sev=(S, MO)),

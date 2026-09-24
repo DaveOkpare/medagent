@@ -98,10 +98,12 @@ def _emergency_segments():
                         yield segment
 
 
-# A floor, not a target. Removing an emergency that could never have happened -- a newborn with
-# severe burns, an infant with a filovirus -- correctly lowers this count, so the bound is set
-# where a real collapse of the emergency tier would still fail but honest cleanup does not.
-MIN_EMERGENCY_SEGMENTS = 1800
+# A floor, not a target. Two kinds of honest cleanup lower this count: removing an emergency that
+# could never have happened (a newborn with severe burns, an infant with a filovirus), and moving a
+# patient's twelfth conversation about one topic onto the other problems they actually live with,
+# which are usually chronic rather than acute. The bound is set where a real collapse of the
+# emergency tier would still fail but neither of those does.
+MIN_EMERGENCY_SEGMENTS = 1700
 
 
 def test_every_emergency_segment_carries_a_route():

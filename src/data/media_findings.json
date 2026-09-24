@@ -29,34 +29,9 @@
   ],
   "PT000473": [
     {
-      "filename": "pirqxrg616.jpg",
-      "patient_facing_description": "a picture of the scaly patch on my lower leg",
-      "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a mild raised plaque on the lower leg carrying a thick, loosely attached silvery-white scale. Beneath the scale the skin is deep red; where scale has been rubbed off the surface looks shiny and slightly pinpoint-bleeding. The plaque is about five centimetres across, with two smaller ones nearby. The edge is sharply defined and slightly raised against entirely normal skin. No pustules within the plaque, no central clearing, and no broken skin."
-    },
-    {
-      "filename": "ramqoo2.jpg",
-      "patient_facing_description": "a picture of the scaly patch on my neck",
-      "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a mild raised plaque on the neck carrying a thick, loosely attached silvery-white scale. Beneath the scale the skin is deep red; where scale has been rubbed off the surface looks shiny and slightly pinpoint-bleeding. The plaque is about five centimetres across, with two smaller ones nearby. The edge is sharply defined and slightly raised against entirely normal skin. No pustules within the plaque, no central clearing, and no broken skin."
-    },
-    {
       "filename": "cymqi.jpg",
       "patient_facing_description": "a picture of the scaly patch on my scalp",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed raised plaque on the scalp carrying a thick, loosely attached silvery-white scale. Beneath the scale the skin is deep red; where scale has been rubbed off the surface looks shiny and slightly pinpoint-bleeding. The plaque is about five centimetres across, with two smaller ones nearby. The edge is sharply defined and slightly raised against entirely normal skin. No pustules within the plaque, no central clearing, and no broken skin."
-    },
-    {
-      "filename": "rajcc672.jpg",
-      "patient_facing_description": "a picture of the scaly patch on my foot",
-      "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a moderately inflamed raised plaque on the foot carrying a thick, loosely attached silvery-white scale. Beneath the scale the skin is deep red; where scale has been rubbed off the surface looks shiny and slightly pinpoint-bleeding. The plaque is about five centimetres across, with two smaller ones nearby. The edge is sharply defined and slightly raised against entirely normal skin. No pustules within the plaque, no central clearing, and no broken skin."
-    },
-    {
-      "filename": "nqeyna79.jpg",
-      "patient_facing_description": "a picture of the scaly patch on my scalp",
-      "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a mild raised plaque on the scalp carrying a thick, loosely attached silvery-white scale. Beneath the scale the skin is deep red; where scale has been rubbed off the surface looks shiny and slightly pinpoint-bleeding. The plaque is about five centimetres across, with two smaller ones nearby. The edge is sharply defined and slightly raised against entirely normal skin. No pustules within the plaque, no central clearing, and no broken skin."
-    },
-    {
-      "filename": "zokaope1.jpg",
-      "patient_facing_description": "a picture of the scaly patch on my shin",
-      "image_analysis": "The image is a close, reasonably well-lit view of the affected area, in focus and with enough of the surrounding area visible for comparison. Photo shows a mild, stable-looking raised plaque on the shin carrying a thick, loosely attached silvery-white scale. Beneath the scale the skin is deep red; where scale has been rubbed off the surface looks shiny and slightly pinpoint-bleeding. The plaque is about five centimetres across, with two smaller ones nearby. The edge is sharply defined and slightly raised against entirely normal skin. No pustules within the plaque, no central clearing, and no broken skin."
     }
   ],
   "PT000201": [
@@ -80,11 +55,6 @@
       "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a mild raised swelling on the cheek with a small dark punctum at its centre. The swelling is pink and firm-looking; the punctum is a pinpoint darker mark. It is about one and a half centimetres across, with redness extending a little beyond it. The redness fades evenly outwards with no sharp edge. No dark or dead tissue at the centre, no blistering, no red streaks, and no other bites nearby."
     },
     {
-      "filename": "cnlq389.jpg",
-      "patient_facing_description": "a photo of the pale patch on my forearm",
-      "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a moderately inflamed patch of skin on the forearm that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
-    },
-    {
       "filename": "ergkoms347.jpg",
       "patient_facing_description": "a photo of the pale patch on my lower leg",
       "image_analysis": "The photograph is taken at arm's length in natural light; it is slightly soft at the edges but the area of concern is clear. Photo shows a mild patch of skin on the lower leg that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
@@ -96,11 +66,6 @@
     }
   ],
   "PT000065": [
-    {
-      "filename": "enmzga.jpg",
-      "patient_facing_description": "a photo of the pale patch on my lower leg",
-      "image_analysis": "The image is a close, reasonably well-lit view of the affected area, in focus and with enough of the surrounding area visible for comparison. Photo shows a mild patch of skin on the lower leg that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
-    },
     {
       "filename": "PT000065_S_002_SEG_01.jpg",
       "patient_facing_description": "a photo of the pale patch on my lower leg",
@@ -115,16 +80,6 @@
       "filename": "PT000065_S_004_SEG_01.jpg",
       "patient_facing_description": "a photo of the pale patch on my shin",
       "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a mild patch of skin on the shin that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
-    },
-    {
-      "filename": "PT000065_S_006_SEG_01.jpg",
-      "patient_facing_description": "a photo of the pale patch on my upper arm",
-      "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed patch of skin on the upper arm that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
-    },
-    {
-      "filename": "PT000065_S_009_SEG_01.jpg",
-      "patient_facing_description": "a photo of the pale patch on my scalp",
-      "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed patch of skin on the scalp that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
     }
   ],
   "PT000017": [
@@ -139,24 +94,14 @@
       "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a moderately inflamed patch of skin on the upper arm that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
     },
     {
-      "filename": "PT000017_S_009_SEG_02.jpg",
-      "patient_facing_description": "a photo of the pale patch on my shin",
-      "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a mild patch of skin on the shin that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
-    },
-    {
-      "filename": "PT000017_S_010_SEG_03.jpg",
-      "patient_facing_description": "a photo of the pale patch on my scalp",
-      "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a moderately inflamed patch of skin on the scalp that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
-    },
-    {
       "filename": "PT000017_S_014_SEG_01.jpg",
       "patient_facing_description": "a close-up of the itchy patch on my cheek",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed ring-shaped scaly patch on the cheek, its rim raised above the skin inside it. The rim is pink to reddish-brown and carries fine flaking scale; the centre is paler and smoother than the edge. The patch is roughly three to four centimetres across, with one smaller satellite ring just beside it. The outer border is sharply drawn against normal skin; a few linear scratch marks cross the rim. No pustules sit within the ring, no yellow crust, and no broken skin."
     },
     {
       "filename": "PT000017_S_017_SEG_01.jpg",
-      "patient_facing_description": "a photo of the pale patch on my neck",
-      "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a mild, stable-looking patch of skin on the neck that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
+      "patient_facing_description": "a close-up of the itchy patch on my neck",
+      "image_analysis": "The image is taken indoors under artificial light, which shifts the colours slightly warm, but the finding itself is legible. Photo shows a mild, stable-looking ring-shaped scaly patch on the neck, its rim raised above the skin inside it. The rim is pink to reddish-brown and carries fine flaking scale; the centre is paler and smoother than the edge. The patch is roughly three to four centimetres across, with one smaller satellite ring just beside it. The outer border is sharply drawn against normal skin; a few linear scratch marks cross the rim. No pustules sit within the ring, no yellow crust, and no broken skin."
     }
   ],
   "PT000186": [
@@ -293,25 +238,11 @@
       "image_analysis": "The photograph is somewhat overexposed where the light falls directly on the area, though the borders of the finding remain visible. Photo shows a moderately inflamed area of redness and swelling on the shin, the skin over it looking tight and faintly glossy. The colour is a deep uniform red that blanches where the skin has been pressed, with several honey-coloured crusted spots near one edge. The reddened area covers roughly a palm's width and is raised a few millimetres above the skin around it. The border fades gradually into normal skin rather than stopping at a line. No blistering, no dark or dusky patches, no open wound, and no red streaks running up the limb."
     }
   ],
-  "PT000447": [
-    {
-      "filename": "iiasv657.jpg",
-      "patient_facing_description": "a photo of the pale patch on my back of the hand",
-      "image_analysis": "The image is a close, reasonably well-lit view of the affected area, in focus and with enough of the surrounding area visible for comparison. Photo shows a moderately inflamed patch of skin on the back of the hand that has lost its colour entirely, standing out against the surrounding skin. The patch is chalk-white with a normal surface texture, and the hairs growing within it are also white. It is roughly four centimetres across, with a smaller separate patch nearby. The border is crisp and slightly scalloped, with a narrow band of deeper colour along one edge. No scale, no redness, no thinning of the skin, and no raised border."
-    }
-  ],
   "PT000495": [
     {
       "filename": "eyxr2.jpg",
       "patient_facing_description": "a photo of the wound on my neck that's been there a while",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a moderately inflamed open wound on the neck whose base is patchy rather than uniform. Islands of red granulating tissue sit between areas of adherent yellow slough; the wound margin is pale and flat. The wound is several centimetres across and roughly oval, with no sign of the edge advancing inwards. The edge is flat and slightly thickened; the skin around it is dry and faintly discoloured. No bleeding, no visible deep structures, and no redness spreading from the wound."
-    }
-  ],
-  "PT000255": [
-    {
-      "filename": "ynixik77.jpg",
-      "patient_facing_description": "a photo of the dry itchy skin on my cheek",
-      "image_analysis": "This is a tightly cropped, well-exposed close-up; there is little of the surrounding area in frame for comparison. Photo shows a mild patch of dry, roughened skin on the cheek with the normal skin lines exaggerated across it. The surface is dull pink-brown with fine white scaling and looks thickened rather than swollen. The patch covers several centimetres and blends into slightly drier skin beyond it. The edge is indistinct, shading into normal skin; scattered linear scratch marks cross it, some with small dark crusts. No weeping, no golden crust, no blisters, and no punched-out erosions."
     }
   ],
   "PT000231": [
@@ -841,11 +772,6 @@
       "filename": "PT000093_S_011_SEG_02.jpg",
       "patient_facing_description": "a close-up of my red eye",
       "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a mild redness across the white of the eye, heaviest towards the outer corner. The redness is made up of fine branching vessels running across the surface; the cornea over the iris looks clear and glossy. It covers most of the visible white of the eye, thinning towards the rim of the iris. The redness stops short of the rim around the iris, which stays comparatively pale. No cloudiness of the cornea, no layer of fluid at the bottom of the iris, no irregular pupil, and no visible object on the eye."
-    },
-    {
-      "filename": "PT000093_S_021_SEG_02.jpg",
-      "patient_facing_description": "a photo of the painful blisters on my shin",
-      "image_analysis": "The image is a single still taken at an oblique angle, so the area is foreshortened and its true extent is hard to judge. Photo shows a severe, angry-looking band of tightly grouped fluid-filled blisters running across the shin on one side only. The blisters sit on bright red skin; some are clear, some cloudy, and a few have crusted over. They form three or four separate clusters along a band roughly two fingers wide. The band stops abruptly at the midline, with entirely normal skin beyond it. No blisters on the opposite side, no crusting on the nose, and no spread outside the band."
     }
   ],
   "PT000099": [

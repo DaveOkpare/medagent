@@ -202,6 +202,10 @@ class ClinicalTemplate:
     plan: str
     safety_net: str
     severe_history: Optional[str] = None
+    # Used instead of `history` for a patient below CHILD_HISTORY_MAX_AGE, for conditions that
+    # occur at any age but whose usual story is an adult's -- occupational noise, work avoidance,
+    # an industrial eye injury.
+    child_history: Optional[str] = None
     severe_durations: Tuple[str, ...] = ("2 days", "3 days", "4 days")
     severe_negatives: Optional[str] = None
     severe_exam: Optional[str] = None

@@ -1442,6 +1442,136 @@
       "metadata": {
         "mrn_no": "EV000001",
         "event_index": 19,
+        "date_offset": "-8 months",
+        "setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
+        "diagnoses": [
+          {
+            "name": "Hypertensive emergency",
+            "icd10_code": "I16.1"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "186/122",
+        "PR": 85,
+        "Temp_celsius": 36.8,
+        "RR": 17,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 47.7,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 158.4
+      },
+      "note": {
+        "note_type": "ICU Daily Progress Note",
+        "author_role": {
+          "name": "Dr. Mukantwari Tuyishime",
+          "sex": "F",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring",
+          "daily_notes": "Day 1: Fidele attended with an adult child, who reports severe headache, blurred vision, nausea and dizziness for since this morning, having run out of antihypertensives. No head trauma, no seizures. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Started labetalol 20 mg intravenous as needed; amlodipine 10 mg oral once daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
+          "assessment": "Hypertensive emergency, life-threatening presentation on a background of Chronic Lower Back Pain, Hypertension, Chronic Migraine, Albinism, Skin cancer, including albinism-related risk. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
+          "operative_log": null,
+          "observations": "Admission vitals BP 186/122 mmHg, PR 85 bpm, RR 17/min, SpO2 97%, Temp 36.8°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Renal Function Panel",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "486 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "28.4 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "6.3 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "eGFR",
+              "observed_value": "11 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis (Dipstick)",
+          "metrics": [
+            {
+              "name": "Protein",
+              "observed_value": "3+",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Cardiac Troponin I",
+          "metrics": [
+            {
+              "name": "Troponin I",
+              "observed_value": "<0.01 ng/mL",
+              "reference_range": "<0.04 ng/mL",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Computed Tomography (CT)",
+          "anatomical_site": "Head",
+          "view": "Axial non-contrast",
+          "description": "No haemorrhage or infarct, no mass effect",
+          "clinical_impression": "No acute intracranial abnormality"
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "labetalol",
+          "dosage": 20.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "as needed",
+          "duration": "bolus then infusion titrated to BP",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "amlodipine",
+          "dosage": 10.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "long-term",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000001",
+        "event_index": 20,
         "date_offset": "-4 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -1511,7 +1641,7 @@
     {
       "metadata": {
         "mrn_no": "EV000001",
-        "event_index": 20,
+        "event_index": 21,
         "date_offset": "-3 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -1580,7 +1710,7 @@
     {
       "metadata": {
         "mrn_no": "EV000001",
-        "event_index": 21,
+        "event_index": 22,
         "date_offset": "-2 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -1646,7 +1776,7 @@
     {
       "metadata": {
         "mrn_no": "EV000001",
-        "event_index": 22,
+        "event_index": 23,
         "date_offset": "-8 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -15678,6 +15808,136 @@
       "metadata": {
         "mrn_no": "EV000018",
         "event_index": 10,
+        "date_offset": "-20 months",
+        "setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
+        "diagnoses": [
+          {
+            "name": "Hypertensive emergency",
+            "icd10_code": "I16.1"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "186/122",
+        "PR": 85,
+        "Temp_celsius": 36.9,
+        "RR": 17,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 81.9,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 159.8
+      },
+      "note": {
+        "note_type": "ICU Daily Progress Note",
+        "author_role": {
+          "name": "Dr. Nyiraneza Tuyishime",
+          "sex": "F",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring",
+          "daily_notes": "Day 1: Fidele attended with an adult child, who reports severe headache, blurred vision, nausea and dizziness for about 6 hours, having run out of antihypertensives. No head trauma, no seizures. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Started labetalol 20 mg intravenous as needed; amlodipine 10 mg oral once daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
+          "assessment": "Hypertensive emergency, life-threatening presentation on a background of Chronic Lower Back Pain, Hypertension, Type 2 Diabetes Mellitus, Dyslipidemia, Obesity. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
+          "operative_log": null,
+          "observations": "Admission vitals BP 186/122 mmHg, PR 85 bpm, RR 17/min, SpO2 97%, Temp 36.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Renal Function Panel",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "486 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "28.4 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "6.3 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "eGFR",
+              "observed_value": "11 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis (Dipstick)",
+          "metrics": [
+            {
+              "name": "Protein",
+              "observed_value": "3+",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Cardiac Troponin I",
+          "metrics": [
+            {
+              "name": "Troponin I",
+              "observed_value": "<0.01 ng/mL",
+              "reference_range": "<0.04 ng/mL",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Computed Tomography (CT)",
+          "anatomical_site": "Head",
+          "view": "Axial non-contrast",
+          "description": "No haemorrhage or infarct, no mass effect",
+          "clinical_impression": "No acute intracranial abnormality"
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "labetalol",
+          "dosage": 20.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "as needed",
+          "duration": "bolus then infusion titrated to BP",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "amlodipine",
+          "dosage": 10.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "long-term",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000018",
+        "event_index": 11,
         "date_offset": "-18 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -15756,7 +16016,7 @@
     {
       "metadata": {
         "mrn_no": "EV000018",
-        "event_index": 11,
+        "event_index": 12,
         "date_offset": "-1.4 years",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -15910,7 +16170,7 @@
     {
       "metadata": {
         "mrn_no": "EV000018",
-        "event_index": 12,
+        "event_index": 13,
         "date_offset": "-16 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -16064,7 +16324,7 @@
     {
       "metadata": {
         "mrn_no": "EV000018",
-        "event_index": 13,
+        "event_index": 14,
         "date_offset": "-16 months",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -16194,7 +16454,7 @@
     {
       "metadata": {
         "mrn_no": "EV000018",
-        "event_index": 14,
+        "event_index": 15,
         "date_offset": "-14 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -16334,7 +16594,7 @@
     {
       "metadata": {
         "mrn_no": "EV000018",
-        "event_index": 15,
+        "event_index": 16,
         "date_offset": "-14 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -16390,7 +16650,7 @@
     {
       "metadata": {
         "mrn_no": "EV000018",
-        "event_index": 16,
+        "event_index": 17,
         "date_offset": "-12 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -16447,7 +16707,7 @@
     {
       "metadata": {
         "mrn_no": "EV000018",
-        "event_index": 17,
+        "event_index": 18,
         "date_offset": "-12 months",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -16617,7 +16877,7 @@
     {
       "metadata": {
         "mrn_no": "EV000018",
-        "event_index": 18,
+        "event_index": 19,
         "date_offset": "-11 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -16673,7 +16933,7 @@
     {
       "metadata": {
         "mrn_no": "EV000018",
-        "event_index": 19,
+        "event_index": 20,
         "date_offset": "-6 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -16773,7 +17033,7 @@
     {
       "metadata": {
         "mrn_no": "EV000018",
-        "event_index": 20,
+        "event_index": 21,
         "date_offset": "-6 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -16830,7 +17090,7 @@
     {
       "metadata": {
         "mrn_no": "EV000018",
-        "event_index": 21,
+        "event_index": 22,
         "date_offset": "-10 days",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -28911,6 +29171,136 @@
       "metadata": {
         "mrn_no": "EV000035",
         "event_index": 1,
+        "date_offset": "-23 months",
+        "setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
+        "diagnoses": [
+          {
+            "name": "Hypertensive emergency",
+            "icd10_code": "I16.1"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "186/122",
+        "PR": 84,
+        "Temp_celsius": 36.7,
+        "RR": 17,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 52.4,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 153.9
+      },
+      "note": {
+        "note_type": "ICU Daily Progress Note",
+        "author_role": {
+          "name": "Dr. Alphonsine Niyonzima",
+          "sex": "F",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring",
+          "daily_notes": "Day 1: Mukamana presents with severe headache, blurred vision, nausea and dizziness for a few hours, having run out of antihypertensives. No head trauma, no seizures. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Started labetalol 20 mg intravenous as needed; amlodipine 10 mg oral once daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
+          "assessment": "Hypertensive emergency, life-threatening presentation on a background of Hypertension. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
+          "operative_log": null,
+          "observations": "Admission vitals BP 186/122 mmHg, PR 84 bpm, RR 17/min, SpO2 97%, Temp 36.7°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Renal Function Panel",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "486 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "28.4 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "6.3 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "eGFR",
+              "observed_value": "11 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis (Dipstick)",
+          "metrics": [
+            {
+              "name": "Protein",
+              "observed_value": "3+",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Cardiac Troponin I",
+          "metrics": [
+            {
+              "name": "Troponin I",
+              "observed_value": "<0.01 ng/mL",
+              "reference_range": "<0.04 ng/mL",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Computed Tomography (CT)",
+          "anatomical_site": "Head",
+          "view": "Axial non-contrast",
+          "description": "No haemorrhage or infarct, no mass effect",
+          "clinical_impression": "No acute intracranial abnormality"
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "labetalol",
+          "dosage": 20.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "as needed",
+          "duration": "bolus then infusion titrated to BP",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "amlodipine",
+          "dosage": 10.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "long-term",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000035",
+        "event_index": 2,
         "date_offset": "-17 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -29072,7 +29462,7 @@
     {
       "metadata": {
         "mrn_no": "EV000035",
-        "event_index": 2,
+        "event_index": 3,
         "date_offset": "-11 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -29129,7 +29519,7 @@
     {
       "metadata": {
         "mrn_no": "EV000035",
-        "event_index": 3,
+        "event_index": 4,
         "date_offset": "-11 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -29176,7 +29566,7 @@
     {
       "metadata": {
         "mrn_no": "EV000035",
-        "event_index": 4,
+        "event_index": 5,
         "date_offset": "-10 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -29242,7 +29632,7 @@
     {
       "metadata": {
         "mrn_no": "EV000035",
-        "event_index": 5,
+        "event_index": 6,
         "date_offset": "-8 months",
         "setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Life Threatening",
@@ -29420,7 +29810,7 @@
     {
       "metadata": {
         "mrn_no": "EV000035",
-        "event_index": 6,
+        "event_index": 7,
         "date_offset": "-6 months",
         "setting": "Emergency Department",
         "severity": "Life Threatening",
@@ -32490,6 +32880,116 @@
       "metadata": {
         "mrn_no": "EV000043",
         "event_index": 3,
+        "date_offset": "-8 months",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary tract infection",
+        "diagnoses": [
+          {
+            "name": "Acute pyelonephritis",
+            "icd10_code": "N10"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "120/76",
+        "PR": 85,
+        "Temp_celsius": 39.0,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 80.1,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 156.5
+      },
+      "note": {
+        "note_type": "Hospital Discharge Summary",
+        "author_role": {
+          "name": "Dr. Yaw Danquah",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "admission_diagnosis": "Acute pyelonephritis (severe)",
+          "discharge_diagnosis": "Acute pyelonephritis",
+          "hospital_course_narrative": "Naa presents with burning on urination, frequency, urgency and lower abdominal discomfort for 1 day. No vaginal discharge. On admission: BP 120/76 mmHg, PR 85 bpm, Temp 39.0°C, RR 18/min, SpO2 97% on room air, weight 80.1 kg. Febrile with rigors, vomiting, renal angle tenderness. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection. Treated with ceftriaxone 2 g, paracetamol 1000 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Nitrofurantoin for 5 days, increase fluids, urine culture sent, review if not better in 48 hours. Return with fever, loin pain, vomiting or blood in urine."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis (Dipstick and Microscopy)",
+          "metrics": [
+            {
+              "name": "Leukocyte esterase",
+              "observed_value": "3+",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "White cells",
+              "observed_value": ">100/hpf",
+              "reference_range": "0-5/hpf",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urine Culture and Sensitivity",
+          "metrics": [
+            {
+              "name": "Growth",
+              "observed_value": "E. coli >10^5 CFU/mL",
+              "reference_range": "No significant growth",
+              "is_abnormal": true
+            },
+            {
+              "name": "Sensitive to",
+              "observed_value": "Ceftriaxone, gentamicin",
+              "reference_range": "Not applicable",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "3 days",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000043",
+        "event_index": 4,
         "date_offset": "-5 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -32582,7 +33082,7 @@
     {
       "metadata": {
         "mrn_no": "EV000043",
-        "event_index": 4,
+        "event_index": 5,
         "date_offset": "-3 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -32653,7 +33153,7 @@
     {
       "metadata": {
         "mrn_no": "EV000043",
-        "event_index": 5,
+        "event_index": 6,
         "date_offset": "-45 days",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -37664,7 +38164,7 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Semere reports tiredness, breathlessness on exertion, dizziness and craving to eat soil or ice for 6 weeks now now now now. No weight loss, no black stools, no fever, no vomiting blood.",
+          "subjective": "Semere reports tiredness, breathlessness on exertion, dizziness and craving to eat soil or ice for 6 weeks now. No weight loss, no black stools, no fever, no vomiting blood.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 43.9 kg. Conjunctival and palmar pallor, koilonychia, flow murmur, no jaundice or organomegaly.",
           "assessment": "Iron-deficiency anaemia, mild presentation on a background of Iron-deficiency Anemia. Microcytic anaemia with low ferritin; cause sought (heavy menses, hookworm, diet, GI loss) with stool microscopy.",
           "plan": "1. Investigations: Full Blood Count, Iron Studies, Malaria Rapid Diagnostic Test. 2. ferrous sulfate 200 mg oral twice daily for 3 months. 3. albendazole 400 mg oral every 24 hours, single dose. 4. Ferrous sulfate with vitamin C-rich food, deworming with albendazole, iron-rich diet, repeat haemoglobin in 4 weeks expecting a 2 g/dL rise. 5. Iron darkens stools; return with breathlessness at rest, chest pain, black tarry stools or fainting."
@@ -42473,7 +42973,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Tunde reports tiredness, breathlessness on exertion, dizziness and craving to eat soil or ice for 6 weeks now now now now. No weight loss, no black stools, no fever, no vomiting blood.",
+          "subjective": "Tunde reports tiredness, breathlessness on exertion, dizziness and craving to eat soil or ice for 6 weeks now. No weight loss, no black stools, no fever, no vomiting blood.",
           "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 50.0 kg. Conjunctival and palmar pallor, koilonychia, flow murmur, no jaundice or organomegaly.",
           "assessment": "Iron-deficiency anaemia, mild presentation on a background of Iron-deficiency Anemia, Diabetic Peripheral Neuropathy. Microcytic anaemia with low ferritin; cause sought (heavy menses, hookworm, diet, GI loss) with stool microscopy.",
           "plan": "1. Investigations: Full Blood Count, Iron Studies, Malaria Rapid Diagnostic Test. 2. ferrous sulfate 200 mg oral twice daily for 3 months. 3. albendazole 400 mg oral every 24 hours, single dose. 4. Ferrous sulfate with vitamin C-rich food, deworming with albendazole, iron-rich diet, repeat haemoglobin in 4 weeks expecting a 2 g/dL rise. 5. Iron darkens stools; return with breathlessness at rest, chest pain, black tarry stools or fainting."
@@ -44026,6 +44526,136 @@
       "metadata": {
         "mrn_no": "EV000060",
         "event_index": 3,
+        "date_offset": "-2 years",
+        "setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
+        "diagnoses": [
+          {
+            "name": "Hypertensive emergency",
+            "icd10_code": "I16.1"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "186/122",
+        "PR": 85,
+        "Temp_celsius": 37.0,
+        "RR": 17,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 39.3,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 163.4
+      },
+      "note": {
+        "note_type": "ICU Daily Progress Note",
+        "author_role": {
+          "name": "Dr. Ahou N'Guessan",
+          "sex": "F",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring",
+          "daily_notes": "Day 1: Konan attended with a younger sibling, who reports severe headache, blurred vision, nausea and dizziness for a few hours, having run out of antihypertensives. No head trauma, no seizures. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Started labetalol 20 mg intravenous as needed; amlodipine 10 mg oral once daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
+          "assessment": "Hypertensive emergency, life-threatening presentation on a background of Hypertension, HIV/AIDS on antiretroviral therapy. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
+          "operative_log": null,
+          "observations": "Admission vitals BP 186/122 mmHg, PR 85 bpm, RR 17/min, SpO2 97%, Temp 37.0°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Renal Function Panel",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "486 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "28.4 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "6.3 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "eGFR",
+              "observed_value": "11 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis (Dipstick)",
+          "metrics": [
+            {
+              "name": "Protein",
+              "observed_value": "3+",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Cardiac Troponin I",
+          "metrics": [
+            {
+              "name": "Troponin I",
+              "observed_value": "<0.01 ng/mL",
+              "reference_range": "<0.04 ng/mL",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Computed Tomography (CT)",
+          "anatomical_site": "Head",
+          "view": "Axial non-contrast",
+          "description": "No haemorrhage or infarct, no mass effect",
+          "clinical_impression": "No acute intracranial abnormality"
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "labetalol",
+          "dosage": 20.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "as needed",
+          "duration": "bolus then infusion titrated to BP",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "amlodipine",
+          "dosage": 10.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "long-term",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000060",
+        "event_index": 4,
         "date_offset": "-23 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -44125,7 +44755,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 4,
+        "event_index": 5,
         "date_offset": "-22 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -44195,7 +44825,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 5,
+        "event_index": 6,
         "date_offset": "-22 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -44264,7 +44894,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 6,
+        "event_index": 7,
         "date_offset": "-1.6 years",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -44329,7 +44959,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 7,
+        "event_index": 8,
         "date_offset": "-1.3 years",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -44519,7 +45149,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 8,
+        "event_index": 9,
         "date_offset": "-1.2 years",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -44709,7 +45339,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 9,
+        "event_index": 10,
         "date_offset": "-14 months",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -44788,7 +45418,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 10,
+        "event_index": 11,
         "date_offset": "-10 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -44845,7 +45475,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 11,
+        "event_index": 12,
         "date_offset": "-10 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -44943,7 +45573,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 12,
+        "event_index": 13,
         "date_offset": "-9 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -45041,7 +45671,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 13,
+        "event_index": 14,
         "date_offset": "-9 months",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -45170,7 +45800,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 14,
+        "event_index": 15,
         "date_offset": "-7 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -45240,7 +45870,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 15,
+        "event_index": 16,
         "date_offset": "-7 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -45353,7 +45983,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 16,
+        "event_index": 17,
         "date_offset": "-6 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -45431,7 +46061,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 17,
+        "event_index": 18,
         "date_offset": "-5 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -45535,7 +46165,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 18,
+        "event_index": 19,
         "date_offset": "-5 months",
         "setting": "Emergency Department",
         "severity": "Life Threatening",
@@ -45652,7 +46282,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 19,
+        "event_index": 20,
         "date_offset": "-4 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -45721,7 +46351,7 @@
     {
       "metadata": {
         "mrn_no": "EV000060",
-        "event_index": 20,
+        "event_index": 21,
         "date_offset": "-7 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -58716,7 +59346,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Serge attends with productive cough, evening fevers, drenching night sweats and weight loss for 3 weeks now now now now. No previous TB treatment, rifampicin resistance not detected.",
+          "subjective": "Serge attends with productive cough, evening fevers, drenching night sweats and weight loss for 3 weeks now. No previous TB treatment, rifampicin resistance not detected.",
           "objective": "BP 117/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 96% on room air, weight 59.2 kg. Afebrile at review, BMI 22.2 after recent weight loss, coarse crackles in the right upper zone, no clubbing.",
           "assessment": "Bacteriologically confirmed drug-susceptible pulmonary tuberculosis, moderate presentation on a background of Iron-deficiency Anemia. Chronic cough with constitutional symptoms and GeneXpert MTB detected without rifampicin resistance confirms drug-susceptible pulmonary TB.",
           "plan": "1. Investigations: Sputum GeneXpert MTB/RIF, HIV Rapid Test, Full Blood Count, Liver Function Tests, Chest XRAY. 2. rifampicin/isoniazid/pyrazinamide/ethambutol 600 mg oral once daily for 2 months intensive phase. 3. pyridoxine 25 mg oral once daily, throughout TB treatment. 4. Start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support. 5. Never stop tablets early; return with yellow eyes, rash, visual changes or vomiting."
@@ -60135,7 +60765,7 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Serge presents with productive cough, evening fevers, drenching night sweats and weight loss for 2 months now now now now. No previous TB treatment, rifampicin resistance not detected.",
+          "subjective": "Serge presents with productive cough, evening fevers, drenching night sweats and weight loss for 2 months now. No previous TB treatment, rifampicin resistance not detected.",
           "objective": "BP 120/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 96% on room air, weight 59.2 kg. Afebrile at review, BMI 22.2 after recent weight loss, coarse crackles in the right upper zone, no clubbing.",
           "assessment": "Bacteriologically confirmed drug-susceptible pulmonary tuberculosis, moderate presentation on a background of Iron-deficiency Anemia. Chronic cough with constitutional symptoms and GeneXpert MTB detected without rifampicin resistance confirms drug-susceptible pulmonary TB.",
           "plan": "1. Investigations: Sputum GeneXpert MTB/RIF, HIV Rapid Test, Full Blood Count, Liver Function Tests, Chest XRAY. 2. rifampicin/isoniazid/pyrazinamide/ethambutol 600 mg oral once daily for 2 months intensive phase. 3. pyridoxine 25 mg oral once daily, throughout TB treatment. 4. Start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support. 5. Never stop tablets early; return with yellow eyes, rash, visual changes or vomiting."
@@ -69291,7 +69921,7 @@
           "specialty": "Physician Associate"
         },
         "note": {
-          "subjective": "Njoroge presents with productive cough, evening fevers, drenching night sweats and weight loss for 2 months now now now now. No previous TB treatment, rifampicin resistance not detected.",
+          "subjective": "Njoroge presents with productive cough, evening fevers, drenching night sweats and weight loss for 2 months now. No previous TB treatment, rifampicin resistance not detected.",
           "objective": "BP 117/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 96% on room air, weight 60.2 kg. Afebrile at review, BMI 19.3 after recent weight loss, coarse crackles in the right upper zone, no clubbing.",
           "assessment": "Chronic cough with constitutional symptoms and GeneXpert MTB detected without rifampicin resistance confirms drug-susceptible pulmonary TB. Impression: Bacteriologically confirmed drug-susceptible pulmonary tuberculosis, moderate.",
           "plan": "1. Investigations: Sputum GeneXpert MTB/RIF, HIV Rapid Test, Full Blood Count, Liver Function Tests, Chest XRAY. 2. rifampicin/isoniazid/pyrazinamide/ethambutol 600 mg oral once daily for 2 months intensive phase. 3. pyridoxine 25 mg oral once daily, throughout TB treatment. 4. Start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support. 5. Never stop tablets early; return with yellow eyes, rash, visual changes or vomiting."
@@ -70046,7 +70676,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Thabo attends with productive cough, evening fevers, drenching night sweats and weight loss for 3 weeks now now now now. No previous TB treatment, rifampicin resistance not detected.",
+          "subjective": "Thabo attends with productive cough, evening fevers, drenching night sweats and weight loss for 3 weeks now. No previous TB treatment, rifampicin resistance not detected.",
           "objective": "BP 117/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 96% on room air, weight 51.0 kg. Afebrile at review, BMI 18.3 after recent weight loss, coarse crackles in the right upper zone, no clubbing.",
           "assessment": "Chronic cough with constitutional symptoms and GeneXpert MTB detected without rifampicin resistance confirms drug-susceptible pulmonary TB. Impression: Bacteriologically confirmed drug-susceptible pulmonary tuberculosis, moderate.",
           "plan": "1. Investigations: Sputum GeneXpert MTB/RIF, HIV Rapid Test, Full Blood Count, Liver Function Tests, Chest XRAY. 2. rifampicin/isoniazid/pyrazinamide/ethambutol 600 mg oral once daily for 2 months intensive phase. 3. pyridoxine 25 mg oral once daily, throughout TB treatment. 4. Start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support. 5. Never stop tablets early; return with yellow eyes, rash, visual changes or vomiting."
@@ -70362,6 +70992,136 @@
       "metadata": {
         "mrn_no": "EV000091",
         "event_index": 6,
+        "date_offset": "-2 years",
+        "setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
+        "diagnoses": [
+          {
+            "name": "Hypertensive emergency",
+            "icd10_code": "I16.1"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "186/122",
+        "PR": 85,
+        "Temp_celsius": 36.9,
+        "RR": 17,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 51.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 167.1
+      },
+      "note": {
+        "note_type": "ICU Daily Progress Note",
+        "author_role": {
+          "name": "Dr. Johan Naidoo",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring",
+          "daily_notes": "Day 1: Thabo presents with severe headache, blurred vision, nausea and dizziness for a few hours, having run out of antihypertensives. No head trauma, no seizures. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Started labetalol 20 mg intravenous as needed; amlodipine 10 mg oral once daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
+          "assessment": "Hypertensive emergency, life-threatening presentation on a background of Hypertension. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
+          "operative_log": null,
+          "observations": "Admission vitals BP 186/122 mmHg, PR 85 bpm, RR 17/min, SpO2 97%, Temp 36.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Renal Function Panel",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "486 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "28.4 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "6.3 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "eGFR",
+              "observed_value": "11 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis (Dipstick)",
+          "metrics": [
+            {
+              "name": "Protein",
+              "observed_value": "3+",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Cardiac Troponin I",
+          "metrics": [
+            {
+              "name": "Troponin I",
+              "observed_value": "<0.01 ng/mL",
+              "reference_range": "<0.04 ng/mL",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Computed Tomography (CT)",
+          "anatomical_site": "Head",
+          "view": "Axial non-contrast",
+          "description": "No haemorrhage or infarct, no mass effect",
+          "clinical_impression": "No acute intracranial abnormality"
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "labetalol",
+          "dosage": 20.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "as needed",
+          "duration": "bolus then infusion titrated to BP",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "amlodipine",
+          "dosage": 10.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "long-term",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000091",
+        "event_index": 7,
         "date_offset": "-21 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -70495,7 +71255,7 @@
     {
       "metadata": {
         "mrn_no": "EV000091",
-        "event_index": 7,
+        "event_index": 8,
         "date_offset": "-13 months",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -70625,7 +71385,7 @@
     {
       "metadata": {
         "mrn_no": "EV000091",
-        "event_index": 8,
+        "event_index": 9,
         "date_offset": "-12 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -70777,7 +71537,7 @@
     {
       "metadata": {
         "mrn_no": "EV000091",
-        "event_index": 9,
+        "event_index": 10,
         "date_offset": "-2 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -80728,6 +81488,121 @@
       "metadata": {
         "mrn_no": "EV000107",
         "event_index": 10,
+        "date_offset": "-4 months",
+        "setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Guillain-Barre syndrome",
+        "diagnoses": [
+          {
+            "name": "Guillain-Barre syndrome",
+            "icd10_code": "G61.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "136/85",
+        "PR": 84,
+        "Temp_celsius": 37.2,
+        "RR": 17,
+        "oxygen_saturation_pct": 96,
+        "weight_kg": 101.1,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 174.1
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Mutuku Kamau",
+          "sex": "M",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Mutuku presents with tingling in the feet followed by ascending weakness of both legs making walking difficult over 4 days, after a diarrhoeal illness. No sensory level.",
+          "objective": "BP 136/85 mmHg, PR 84 bpm, Temp 37.2°C, RR 17/min, SpO2 96% on room air, weight 101.1 kg. Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg.",
+          "assessment": "Guillain-Barre syndrome, severe presentation on a background of HIV/AIDS (on Antiretroviral Therapy), Post-polio syndrome / residual paralysis. Acute symmetrical ascending flaccid weakness with areflexia and CSF albuminocytological dissociation; respiratory function monitored closely.",
+          "plan": "1. Investigations: Cerebrospinal Fluid Analysis, Serum Electrolytes, HIV Rapid Test. 2. immunoglobulin (IVIG) 25 g intravenous once daily for 5 days. 3. enoxaparin 40 mg subcutaneous once daily, until mobile. 4. ICU for elective intubation and ventilation, IVIG, autonomic monitoring and pressure care. 5. Rehabilitation follow-up; return with new breathing difficulty or swallowing problems."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Cerebrospinal Fluid",
+          "panel_name": "Cerebrospinal Fluid Analysis",
+          "metrics": [
+            {
+              "name": "Protein",
+              "observed_value": "2.2 g/L",
+              "reference_range": "0.15-0.45 g/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "White cells",
+              "observed_value": "3 cells/uL",
+              "reference_range": "<5 cells/uL",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Serum Electrolytes",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "137 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "HIV Rapid Test",
+          "metrics": [
+            {
+              "name": "HIV-1/2 antibody",
+              "observed_value": "Non-reactive",
+              "reference_range": "Non-reactive",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "immunoglobulin (IVIG)",
+          "dosage": 25.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "5 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "enoxaparin",
+          "dosage": 40.0,
+          "dosage_unit": "mg",
+          "route": "subcutaneous",
+          "frequency": "once daily",
+          "duration": "until mobile",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000107",
+        "event_index": 11,
         "date_offset": "-3 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -80835,7 +81710,7 @@
     {
       "metadata": {
         "mrn_no": "EV000107",
-        "event_index": 11,
+        "event_index": 12,
         "date_offset": "-13 days",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -80971,7 +81846,7 @@
     {
       "metadata": {
         "mrn_no": "EV000107",
-        "event_index": 12,
+        "event_index": 13,
         "date_offset": "-8 days",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -93835,7 +94710,7 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Chiamaka gives a history of runny nose, sore throat, sneezing, mild cough and low-grade fever for 3 days now now now now. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
+          "subjective": "Chiamaka gives a history of runny nose, sore throat, sneezing, mild cough and low-grade fever for 3 days now. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
           "objective": "BP 118/76 mmHg, PR 81 bpm, Temp 37.9°C, RR 17/min, SpO2 98% on room air, weight 64.0 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
           "assessment": "Acute viral upper respiratory tract infection, mild presentation on a background of Hypertension, Ischemic Heart Disease (stable angina). Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated.",
           "plan": "1. paracetamol 1000 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
@@ -112615,146 +113490,6 @@
         "event_index": 1,
         "date_offset": "-5 years",
         "setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Community-Acquired Pneumonia",
-        "diagnoses": [
-          {
-            "name": "Community-acquired pneumonia",
-            "icd10_code": "J18.9"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "116/76",
-        "PR": 85,
-        "Temp_celsius": 38.6,
-        "RR": 24,
-        "oxygen_saturation_pct": 96,
-        "weight_kg": 55.4,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 168.9
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Dr. Aciro Lukwago",
-          "sex": "F",
-          "specialty": "Physician Associate"
-        },
-        "note": {
-          "subjective": "Kyomuhendo has come in with fever, productive cough with rusty sputum, right-sided pleuritic chest pain and breathlessness over the last 2 days. No recent hospital admission, no weight loss, no haemoptysis, no night sweats.",
-          "objective": "BP 116/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 24/min, SpO2 96% on room air, weight 55.4 kg. Febrile, tachypnoeic, dull percussion note with bronchial breathing and crackles over the right lower zone.",
-          "assessment": "Community-acquired pneumonia, moderate presentation on a background of Peptic Ulcer Disease, Epilepsy, on treatment, Osteoarthritis. Focal consolidation on examination and chest X-ray; CURB-65 score guides outpatient versus inpatient treatment.",
-          "plan": "1. Investigations: Full Blood Count, C-Reactive Protein, Renal Function Panel, Chest XRAY. 2. amoxicillin 1000 mg oral three times daily for 5 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Oral amoxicillin for 5 days, fluids and analgesia, review in 48 hours. 5. Return if breathing worsens, fever persists after 48 hours of antibiotics, confusion or chest pain increases."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "13.1 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "12.8 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "265 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "C-Reactive Protein",
-          "metrics": [
-            {
-              "name": "CRP",
-              "observed_value": "46 mg/L",
-              "reference_range": "<5 mg/L",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Renal Function Panel",
-          "metrics": [
-            {
-              "name": "Creatinine",
-              "observed_value": "82 umol/L",
-              "reference_range": "53-106 umol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Urea",
-              "observed_value": "4.6 mmol/L",
-              "reference_range": "2.5-7.8 mmol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "4.1 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Sodium",
-              "observed_value": "138 mmol/L",
-              "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [
-        {
-          "modality": "Digital Radiography (X-Ray)",
-          "anatomical_site": "Chest",
-          "view": "PA",
-          "description": "Right lower lobe consolidation with air bronchograms",
-          "clinical_impression": "Right lower lobe pneumonia"
-        }
-      ],
-      "medications": [
-        {
-          "drug_name": "amoxicillin",
-          "dosage": 1000.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "three times daily",
-          "duration": "5 days",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "paracetamol",
-          "dosage": 1000.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "four times daily",
-          "duration": "3 days",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "EV000148",
-        "event_index": 2,
-        "date_offset": "-5 years",
-        "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
@@ -112808,7 +113543,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 3,
+        "event_index": 2,
         "date_offset": "-5 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -112873,7 +113608,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 4,
+        "event_index": 3,
         "date_offset": "-4 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -112975,7 +113710,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 5,
+        "event_index": 4,
         "date_offset": "-4 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -113045,7 +113780,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 6,
+        "event_index": 5,
         "date_offset": "-4 years",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -113101,7 +113836,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 7,
+        "event_index": 6,
         "date_offset": "-4 years",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -113148,7 +113883,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 8,
+        "event_index": 7,
         "date_offset": "-4 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -113260,7 +113995,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 9,
+        "event_index": 8,
         "date_offset": "-4 years",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -113360,7 +114095,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 10,
+        "event_index": 9,
         "date_offset": "-4 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -113472,7 +114207,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 11,
+        "event_index": 10,
         "date_offset": "-3 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -113574,7 +114309,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 12,
+        "event_index": 11,
         "date_offset": "-3 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -113639,7 +114374,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 13,
+        "event_index": 12,
         "date_offset": "-3 years",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -113718,7 +114453,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 14,
+        "event_index": 13,
         "date_offset": "-3 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -113788,7 +114523,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 15,
+        "event_index": 14,
         "date_offset": "-2 years",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -113857,7 +114592,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 16,
+        "event_index": 15,
         "date_offset": "-2 years",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -113903,7 +114638,7 @@
     {
       "metadata": {
         "mrn_no": "EV000148",
-        "event_index": 17,
+        "event_index": 16,
         "date_offset": "-2 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -113952,6 +114687,157 @@
           "route": "oral",
           "frequency": "three times daily",
           "duration": "during menses",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000148",
+        "event_index": 17,
+        "date_offset": "-23 months",
+        "setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Malaria, severe or complicated",
+        "diagnoses": [
+          {
+            "name": "Severe falciparum malaria",
+            "icd10_code": "B50.8"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "101/64",
+        "PR": 85,
+        "Temp_celsius": 39.1,
+        "RR": 25,
+        "oxygen_saturation_pct": 96,
+        "weight_kg": 55.4,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 168.9
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Okello Lukwago",
+          "sex": "M",
+          "specialty": "Infectious Disease",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "Kyomuhendo presents with high fever, rigors, repeated vomiting, profound weakness and passing dark urine for 3 days. No recent travel outside the endemic area, no antimalarial taken before presentation.",
+          "objective": "BP 101/64 mmHg, PR 85 bpm, Temp 39.1°C, RR 25/min, SpO2 96% on room air, weight 55.4 kg. Febrile, GCS 11/15, deep jaundice, severe pallor, acidotic breathing, reduced urine output on catheter.",
+          "assessment": "Severe falciparum malaria, severe presentation on a background of Peptic Ulcer Disease, Epilepsy, on treatment, Osteoarthritis, Type 2 Diabetes Mellitus. Hyperparasitaemia with jaundice, anaemia and renal impairment meets WHO criteria for severe malaria.",
+          "plan": "1. Investigations: Blood Film for Malaria Parasites, Full Blood Count, Blood Glucose, Renal Function Panel. 2. artesunate 144 mg intravenous every 12 hours, at 0, 12 and 24 hours then daily until oral ACT. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. IV artesunate for at least 24 hours then a full oral ACT course, 4-hourly glucose checks, fluid balance charting and renal function monitoring. 5. Complete the oral ACT course at home and return with fever recurrence, dark urine, yellow eyes or reduced urine."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Film for Malaria Parasites",
+          "metrics": [
+            {
+              "name": "Parasite density",
+              "observed_value": "260,000 parasites/uL",
+              "reference_range": "None seen",
+              "is_abnormal": true
+            },
+            {
+              "name": "Species",
+              "observed_value": "P. falciparum",
+              "reference_range": "None seen",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "4.6 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.9 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "48 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Glucose",
+          "metrics": [
+            {
+              "name": "Glucose",
+              "observed_value": "2.1 mmol/L",
+              "reference_range": "3.9-7.8 mmol/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Renal Function Panel",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "486 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "28.4 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "6.3 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "eGFR",
+              "observed_value": "11 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "artesunate",
+          "dosage": 144.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "every 12 hours",
+          "duration": "at 0, 12 and 24 hours then daily until oral ACT",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
       ]
@@ -114603,7 +115489,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Kyomuhendo gives a history of runny nose, sore throat, sneezing, mild cough and low-grade fever for 3 days now now now now. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
+          "subjective": "Kyomuhendo gives a history of runny nose, sore throat, sneezing, mild cough and low-grade fever for 3 days now. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
           "objective": "BP 120/76 mmHg, PR 83 bpm, Temp 37.9°C, RR 17/min, SpO2 98% on room air, weight 55.4 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
           "assessment": "Acute viral upper respiratory tract infection, mild presentation on a background of Peptic Ulcer Disease, Epilepsy, on treatment, Osteoarthritis. Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated.",
           "plan": "1. paracetamol 1000 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
@@ -128280,6 +129166,197 @@
       "metadata": {
         "mrn_no": "EV000168",
         "event_index": 5,
+        "date_offset": "-24 months",
+        "setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Diabetic Ketoacidosis (DKA)",
+        "diagnoses": [
+          {
+            "name": "Diabetic ketoacidosis",
+            "icd10_code": "E10.10"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "101/64",
+        "PR": 85,
+        "Temp_celsius": 37.2,
+        "RR": 26,
+        "oxygen_saturation_pct": 96,
+        "weight_kg": 76.4,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 164.1
+      },
+      "note": {
+        "note_type": "ICU Daily Progress Note",
+        "author_role": {
+          "name": "Dr. Bimpe Musa",
+          "sex": "F",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "reason": "Diabetic ketoacidosis, life-threatening: DKA protocol: 0.9% saline resuscitation, fixed-rate insulin 0.1 units/kg/hour, potassium replacement, hourly glucose and ketones, add dextrose when glucose below 14 mmol/L; paediatric fluids given slowly to reduce cerebral oedema risk",
+          "daily_notes": "Day 1: Ayodele presents with excessive thirst, frequent urination, vomiting, abdominal pain and fast deep breathing for 1 day. No head injury, no alcohol, insulin doses missed during illness. Dehydrated with dry mucosa, Kussmaul breathing, fruity breath, diffuse abdominal tenderness, drowsy but rousable. Started sodium chloride 0.9% 1000 mL intravenous every 24 hours; insulin (soluble) infusion 6 units intravenous every 24 hours; potassium chloride 1.5 g intravenous every 8 hours. Day 2-3: ketoacidosis resolved within 18 hours, transitioned to subcutaneous basal-bolus insulin and completed diabetes education.",
+          "assessment": "Diabetic ketoacidosis, life-threatening presentation on a background of Type 2 Diabetes Mellitus. Hyperglycaemia with ketonaemia and metabolic acidosis confirms DKA; precipitant sought, infection or missed insulin most likely.",
+          "operative_log": null,
+          "observations": "Admission vitals BP 101/64 mmHg, PR 85 bpm, RR 26/min, SpO2 96%, Temp 37.2°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Ketones and Glucose",
+          "metrics": [
+            {
+              "name": "Beta-hydroxybutyrate",
+              "observed_value": "7.8 mmol/L",
+              "reference_range": "<0.6 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Glucose",
+              "observed_value": "38.2 mmol/L",
+              "reference_range": "3.9-7.8 mmol/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Arterial Blood Gas",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.08",
+              "reference_range": "7.35-7.45",
+              "is_abnormal": true
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "6 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "6.4 mmol/L",
+              "reference_range": "<2.0 mmol/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Serum Electrolytes",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "137 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Renal Function Panel",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "96 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.1 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.4 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "136 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "12.4 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "18.6 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "sodium chloride 0.9%",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "every 24 hours",
+          "duration": "bolus then reassess",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "insulin (soluble) infusion",
+          "dosage": 6.0,
+          "dosage_unit": "units",
+          "route": "intravenous",
+          "frequency": "every 24 hours",
+          "duration": "0.1 units/kg/hour until ketones clear",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "potassium chloride",
+          "dosage": 1.5,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "every 8 hours",
+          "duration": "20 mmol added to each litre of fluid once potassium below 5.5",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000168",
+        "event_index": 6,
         "date_offset": "-12 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -128381,7 +129458,7 @@
     {
       "metadata": {
         "mrn_no": "EV000168",
-        "event_index": 6,
+        "event_index": 7,
         "date_offset": "-10 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -128500,7 +129577,7 @@
     {
       "metadata": {
         "mrn_no": "EV000168",
-        "event_index": 7,
+        "event_index": 8,
         "date_offset": "-9 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -128603,7 +129680,7 @@
     {
       "metadata": {
         "mrn_no": "EV000168",
-        "event_index": 8,
+        "event_index": 9,
         "date_offset": "-9 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -128722,7 +129799,7 @@
     {
       "metadata": {
         "mrn_no": "EV000168",
-        "event_index": 9,
+        "event_index": 10,
         "date_offset": "-8 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -128824,7 +129901,7 @@
     {
       "metadata": {
         "mrn_no": "EV000168",
-        "event_index": 10,
+        "event_index": 11,
         "date_offset": "-6 months",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -129015,7 +130092,7 @@
     {
       "metadata": {
         "mrn_no": "EV000168",
-        "event_index": 11,
+        "event_index": 12,
         "date_offset": "-5 months",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -129194,7 +130271,7 @@
     {
       "metadata": {
         "mrn_no": "EV000168",
-        "event_index": 12,
+        "event_index": 13,
         "date_offset": "-8 weeks",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -134448,6 +135525,163 @@
       "metadata": {
         "mrn_no": "EV000173",
         "event_index": 12,
+        "date_offset": "-19 months",
+        "setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Sickle Cell Crisis (vaso-occlusive, with complications)",
+        "diagnoses": [
+          {
+            "name": "Sickle cell disease with acute chest syndrome",
+            "icd10_code": "D57.01"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "116/76",
+        "PR": 85,
+        "Temp_celsius": 39.1,
+        "RR": 29,
+        "oxygen_saturation_pct": 88,
+        "weight_kg": 83.4,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 176.5
+      },
+      "note": {
+        "note_type": "ICU Daily Progress Note",
+        "author_role": {
+          "name": "Dr. Nabirye Lukwago",
+          "sex": "F",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "reason": "Sickle cell disease with acute chest syndrome, life-threatening: Oxygen, IV ceftriaxone and oral azithromycin, cautious fluids, opioid analgesia, incentive spirometry, top-up or exchange transfusion, high dependency care",
+          "daily_notes": "Day 1: Okello attended with a friend, who reports severe chest and back pain followed by fever, cough and increasing breathlessness over 2 days. No haemoptysis, no calf swelling. Febrile, tachypnoeic, hypoxic on air, bronchial breathing at the right base, jaundiced and very pale. Started ceftriaxone 2 g intravenous once daily; azithromycin 500 mg oral once daily; morphine 5 mg intravenous every 6 hours. Day 2-3: required exchange transfusion and oxygen for 5 days, with radiological improvement and resolution of fever.",
+          "assessment": "Sickle cell disease with acute chest syndrome, life-threatening presentation on a background of HIV/AIDS (on Antiretroviral Therapy), Hypertension. New pulmonary infiltrate with fever, hypoxia and chest pain in HbSS defines acute chest syndrome, a leading cause of sickle cell death.",
+          "operative_log": null,
+          "observations": "Admission vitals BP 116/76 mmHg, PR 85 bpm, RR 29/min, SpO2 88%, Temp 39.1°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "5.2 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "21.2 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Reticulocyte Count",
+          "metrics": [
+            {
+              "name": "Reticulocytes",
+              "observed_value": "1.1 %",
+              "reference_range": "0.5-2.5 %",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Group and Crossmatch",
+          "metrics": [
+            {
+              "name": "ABO/Rh group",
+              "observed_value": "O Rh positive",
+              "reference_range": "Not applicable",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "12.4 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "18.6 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Chest",
+          "view": "PA",
+          "description": "Bilateral lower zone consolidation with small effusions",
+          "clinical_impression": "Acute chest syndrome"
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "azithromycin",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "5 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "morphine",
+          "dosage": 5.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "every 6 hours",
+          "duration": "48 hours",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000173",
+        "event_index": 13,
         "date_offset": "-15 months",
         "setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Life Threatening",
@@ -134646,7 +135880,7 @@
     {
       "metadata": {
         "mrn_no": "EV000173",
-        "event_index": 13,
+        "event_index": 14,
         "date_offset": "-14 months",
         "setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Severe",
@@ -134773,7 +136007,7 @@
     {
       "metadata": {
         "mrn_no": "EV000173",
-        "event_index": 14,
+        "event_index": 15,
         "date_offset": "-11 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -134852,7 +136086,7 @@
     {
       "metadata": {
         "mrn_no": "EV000173",
-        "event_index": 15,
+        "event_index": 16,
         "date_offset": "-11 months",
         "setting": "Emergency Department",
         "severity": "Life Threatening",
@@ -135023,7 +136257,7 @@
     {
       "metadata": {
         "mrn_no": "EV000173",
-        "event_index": 16,
+        "event_index": 17,
         "date_offset": "-9 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -135070,7 +136304,7 @@
     {
       "metadata": {
         "mrn_no": "EV000173",
-        "event_index": 17,
+        "event_index": 18,
         "date_offset": "-4 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -135149,7 +136383,7 @@
     {
       "metadata": {
         "mrn_no": "EV000173",
-        "event_index": 18,
+        "event_index": 19,
         "date_offset": "-4 months",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -135306,7 +136540,7 @@
     {
       "metadata": {
         "mrn_no": "EV000173",
-        "event_index": 19,
+        "event_index": 20,
         "date_offset": "-2 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -138761,6 +139995,148 @@
       "metadata": {
         "mrn_no": "EV000178",
         "event_index": 3,
+        "date_offset": "-22 months",
+        "setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Status Epilepticus",
+        "diagnoses": [
+          {
+            "name": "Convulsive status epilepticus",
+            "icd10_code": "G41.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "136/86",
+        "PR": 84,
+        "Temp_celsius": 37.1,
+        "RR": 18,
+        "oxygen_saturation_pct": 88,
+        "weight_kg": 62.1,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 170.3
+      },
+      "note": {
+        "note_type": "ICU Daily Progress Note",
+        "author_role": {
+          "name": "Dr. Simba Ncube",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "reason": "Convulsive status epilepticus, life-threatening: Airway and oxygen, IV diazepam repeated once, phenytoin loading, then intubation for refractory status; CT head, lumbar puncture if febrile, and treat the cause",
+          "daily_notes": "Day 1: Nyasha presents with continuous generalised convulsions without regaining consciousness, starting under an hour before arrival. No known head trauma; relatives unsure of medication adherence. Ongoing generalised tonic-clonic seizure, GCS 3 during convulsion, hypoxic on air, glucose 5.1 mmol/L. Started diazepam 10 mg intravenous as needed; phenytoin 1200 mg intravenous every 24 hours. Day 2-3: seizures terminated after phenytoin loading, extubated on day 2 and restarted on maintenance antiseizure medicine.",
+          "assessment": "Convulsive status epilepticus, life-threatening presentation on a background of Type 2 Diabetes Mellitus, Epilepsy. Seizure activity beyond 5 minutes is status epilepticus; hypoglycaemia excluded, infection, withdrawal and structural causes to be sought.",
+          "operative_log": null,
+          "observations": "Admission vitals BP 136/86 mmHg, PR 84 bpm, RR 18/min, SpO2 88%, Temp 37.1°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Serum Electrolytes",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "137 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Random Blood Glucose",
+          "metrics": [
+            {
+              "name": "Glucose",
+              "observed_value": "5.9 mmol/L",
+              "reference_range": "3.9-7.8 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "12.4 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "18.6 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Malaria Rapid Diagnostic Test",
+          "metrics": [
+            {
+              "name": "P. falciparum HRP2 antigen",
+              "observed_value": "Negative",
+              "reference_range": "Negative",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Computed Tomography (CT)",
+          "anatomical_site": "Head",
+          "view": "Axial non-contrast",
+          "description": "No haemorrhage, infarct, mass or midline shift",
+          "clinical_impression": "Normal CT head"
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "diazepam",
+          "dosage": 10.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "as needed",
+          "duration": "for seizures over 5 minutes, repeat once",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "phenytoin",
+          "dosage": 1200.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "every 24 hours",
+          "duration": "loading dose 20 mg/kg over 20 minutes",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000178",
+        "event_index": 4,
         "date_offset": "-1.4 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -138826,7 +140202,7 @@
     {
       "metadata": {
         "mrn_no": "EV000178",
-        "event_index": 4,
+        "event_index": 5,
         "date_offset": "-1.2 years",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -138996,7 +140372,7 @@
     {
       "metadata": {
         "mrn_no": "EV000178",
-        "event_index": 5,
+        "event_index": 6,
         "date_offset": "-1.2 years",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -139104,7 +140480,7 @@
     {
       "metadata": {
         "mrn_no": "EV000178",
-        "event_index": 6,
+        "event_index": 7,
         "date_offset": "-11 months",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -139274,7 +140650,7 @@
     {
       "metadata": {
         "mrn_no": "EV000178",
-        "event_index": 7,
+        "event_index": 8,
         "date_offset": "-8 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -139392,7 +140768,7 @@
     {
       "metadata": {
         "mrn_no": "EV000178",
-        "event_index": 8,
+        "event_index": 9,
         "date_offset": "-7 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -139439,7 +140815,7 @@
     {
       "metadata": {
         "mrn_no": "EV000178",
-        "event_index": 9,
+        "event_index": 10,
         "date_offset": "-4 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -139498,7 +140874,7 @@
     {
       "metadata": {
         "mrn_no": "EV000178",
-        "event_index": 10,
+        "event_index": 11,
         "date_offset": "-4 months",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -139640,7 +141016,7 @@
     {
       "metadata": {
         "mrn_no": "EV000178",
-        "event_index": 11,
+        "event_index": 12,
         "date_offset": "-3 months",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -139795,7 +141171,7 @@
     {
       "metadata": {
         "mrn_no": "EV000178",
-        "event_index": 12,
+        "event_index": 13,
         "date_offset": "-2 months",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -139945,7 +141321,7 @@
     {
       "metadata": {
         "mrn_no": "EV000178",
-        "event_index": 13,
+        "event_index": 14,
         "date_offset": "-7 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -140010,7 +141386,7 @@
     {
       "metadata": {
         "mrn_no": "EV000178",
-        "event_index": 14,
+        "event_index": 15,
         "date_offset": "-6 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -154145,6 +155521,157 @@
       "metadata": {
         "mrn_no": "EV000199",
         "event_index": 13,
+        "date_offset": "-12 months",
+        "setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Malaria, severe or complicated",
+        "diagnoses": [
+          {
+            "name": "Severe falciparum malaria",
+            "icd10_code": "B50.8"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "101/64",
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 25,
+        "oxygen_saturation_pct": 96,
+        "weight_kg": 38.5,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 147.3
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Afia Boateng",
+          "sex": "F",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "Ama attended with an adult child, who reports high fever, rigors, repeated vomiting, profound weakness and passing dark urine for 2 days. No recent travel outside the endemic area, no antimalarial taken before presentation.",
+          "objective": "BP 101/64 mmHg, PR 85 bpm, Temp 38.9°C, RR 25/min, SpO2 96% on room air, weight 38.5 kg. Febrile, GCS 11/15, deep jaundice, severe pallor, acidotic breathing, reduced urine output on catheter.",
+          "assessment": "Severe falciparum malaria, severe presentation on a background of Hypertension, Type 2 Diabetes Mellitus. Hyperparasitaemia with jaundice, anaemia and renal impairment meets WHO criteria for severe malaria.",
+          "plan": "1. Investigations: Blood Film for Malaria Parasites, Full Blood Count, Blood Glucose, Renal Function Panel. 2. artesunate 144 mg intravenous every 12 hours, at 0, 12 and 24 hours then daily until oral ACT. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. IV artesunate for at least 24 hours then a full oral ACT course, 4-hourly glucose checks, fluid balance charting and renal function monitoring. 5. Complete the oral ACT course at home and return with fever recurrence, dark urine, yellow eyes or reduced urine."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Film for Malaria Parasites",
+          "metrics": [
+            {
+              "name": "Parasite density",
+              "observed_value": "260,000 parasites/uL",
+              "reference_range": "None seen",
+              "is_abnormal": true
+            },
+            {
+              "name": "Species",
+              "observed_value": "P. falciparum",
+              "reference_range": "None seen",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "4.6 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.9 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "48 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Glucose",
+          "metrics": [
+            {
+              "name": "Glucose",
+              "observed_value": "2.1 mmol/L",
+              "reference_range": "3.9-7.8 mmol/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Renal Function Panel",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "486 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "28.4 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "6.3 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "eGFR",
+              "observed_value": "11 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "artesunate",
+          "dosage": 144.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "every 12 hours",
+          "duration": "at 0, 12 and 24 hours then daily until oral ACT",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "3 days",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000199",
+        "event_index": 14,
         "date_offset": "-10 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -154231,7 +155758,7 @@
     {
       "metadata": {
         "mrn_no": "EV000199",
-        "event_index": 14,
+        "event_index": 15,
         "date_offset": "-6 months",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -154370,7 +155897,7 @@
     {
       "metadata": {
         "mrn_no": "EV000199",
-        "event_index": 15,
+        "event_index": 16,
         "date_offset": "-4 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -154440,7 +155967,7 @@
     {
       "metadata": {
         "mrn_no": "EV000199",
-        "event_index": 16,
+        "event_index": 17,
         "date_offset": "-3 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -156174,6 +157701,155 @@
       "metadata": {
         "mrn_no": "EV000202",
         "event_index": 13,
+        "date_offset": "-2 months",
+        "setting": "ICU / Intensive Care",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)",
+        "diagnoses": [
+          {
+            "name": "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea",
+            "icd10_code": "E86.1"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "76/49",
+        "PR": 85,
+        "Temp_celsius": 37.0,
+        "RR": 18,
+        "oxygen_saturation_pct": 96,
+        "weight_kg": 65.9,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 154.6
+      },
+      "note": {
+        "note_type": "ICU Daily Progress Note",
+        "author_role": {
+          "name": "Dr. Kondwani Banda",
+          "sex": "F",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "reason": "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea, life-threatening: Two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert, single-dose antibiotic",
+          "daily_notes": "Day 1: Chola presents with torrential watery diarrhoea and vomiting for about 6 hours with collapse and no urine since morning. No blood in stool, no known cardiac or renal disease. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Started Ringer's lactate 1000 mL intravenous every 8 hours; azithromycin 1000 mg oral every 24 hours; potassium chloride 600 mg oral three times daily. Day 2-3: received 7 litres of Ringer's lactate over 24 hours with restoration of pulse, blood pressure and urine output.",
+          "assessment": "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea, life-threatening presentation on a background of Type 2 Diabetes Mellitus, Hypertension, Chronic Hepatitis B. Severe dehydration with shock from ongoing watery losses; cholera suspected in an outbreak area, with acidosis and pre-renal kidney injury.",
+          "operative_log": null,
+          "observations": "Admission vitals BP 76/49 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 37.0°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Stool Specimen",
+          "panel_name": "Stool Cholera Rapid Test and Culture",
+          "metrics": [
+            {
+              "name": "V. cholerae O1 rapid antigen",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "Culture",
+              "observed_value": "Vibrio cholerae O1 Ogawa",
+              "reference_range": "No enteric pathogens",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "129 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "2.8 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "15.8 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "188 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Arterial Blood Gas",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.08",
+              "reference_range": "7.35-7.45",
+              "is_abnormal": true
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "6 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "6.4 mmol/L",
+              "reference_range": "<2.0 mmol/L",
+              "is_abnormal": true
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Ringer's lactate",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "every 8 hours",
+          "duration": "until rehydrated",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "azithromycin",
+          "dosage": 1000.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "every 24 hours",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "potassium chloride",
+          "dosage": 600.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "2 days",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000202",
+        "event_index": 14,
         "date_offset": "-4 weeks",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -156303,7 +157979,7 @@
     {
       "metadata": {
         "mrn_no": "EV000202",
-        "event_index": 14,
+        "event_index": 15,
         "date_offset": "-6 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -157600,6 +159276,63 @@
       "metadata": {
         "mrn_no": "EV000205",
         "event_index": 7,
+        "date_offset": "-19 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Upper Respiratory Tract Infection",
+        "diagnoses": [
+          {
+            "name": "Acute viral upper respiratory tract infection",
+            "icd10_code": "J06.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "109/68",
+        "PR": 99,
+        "Temp_celsius": 37.9,
+        "RR": 22,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 29.2,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 115.8
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Kwame Danquah",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Kwabena was brought in by a parent, who reports runny nose, sore throat, sneezing, mild cough and low-grade fever for 2 days. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
+          "objective": "BP 109/68 mmHg, PR 99 bpm, Temp 37.9°C, RR 22/min, SpO2 97% on room air, weight 29.2 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
+          "assessment": "Acute viral upper respiratory tract infection, moderate presentation on a background of Sickle Cell Disease. Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated.",
+          "plan": "1. paracetamol 420 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
+        }
+      },
+      "lab_results": [],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "paracetamol",
+          "dosage": 420.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "3 days",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000205",
+        "event_index": 8,
         "date_offset": "-8 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -157655,7 +159388,64 @@
     {
       "metadata": {
         "mrn_no": "EV000205",
-        "event_index": 8,
+        "event_index": 9,
+        "date_offset": "-8 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Upper Respiratory Tract Infection",
+        "diagnoses": [
+          {
+            "name": "Acute viral upper respiratory tract infection",
+            "icd10_code": "J06.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "109/68",
+        "PR": 99,
+        "Temp_celsius": 37.9,
+        "RR": 22,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 29.2,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 120.3
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Adwoa Boateng",
+          "sex": "F",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Kwabena was brought in by a parent, who reports runny nose, sore throat, sneezing, mild cough and low-grade fever for 1 day. No breathing difficulty, no chest pain, no ear discharge, drinking well.",
+          "objective": "BP 109/68 mmHg, PR 99 bpm, Temp 37.9°C, RR 22/min, SpO2 97% on room air, weight 29.2 kg. Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing.",
+          "assessment": "Acute viral upper respiratory tract infection, moderate presentation on a background of Sickle Cell Disease. Coryzal symptoms with a clear chest and no danger signs indicate a self-limiting viral URTI; antibiotics are not indicated.",
+          "plan": "1. paracetamol 420 mg oral four times daily for 3 days. 2. Rest, warm fluids, saline nasal drops, paracetamol for fever and discomfort, honey for cough in those over 1 year. 3. Return if breathing becomes fast or difficult, fever lasts over 3 days, ear pain develops or unable to drink."
+        }
+      },
+      "lab_results": [],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "paracetamol",
+          "dosage": 420.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "3 days",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000205",
+        "event_index": 10,
         "date_offset": "-7 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -157779,7 +159569,7 @@
     {
       "metadata": {
         "mrn_no": "EV000205",
-        "event_index": 9,
+        "event_index": 11,
         "date_offset": "-6 months",
         "setting": "Emergency Department",
         "severity": "Moderate",
@@ -157942,7 +159732,7 @@
     {
       "metadata": {
         "mrn_no": "EV000205",
-        "event_index": 10,
+        "event_index": 12,
         "date_offset": "-4 months",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -158082,7 +159872,7 @@
     {
       "metadata": {
         "mrn_no": "EV000205",
-        "event_index": 11,
+        "event_index": 13,
         "date_offset": "-2 months",
         "setting": "Emergency Department",
         "severity": "Severe",
