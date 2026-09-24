@@ -603,13 +603,35 @@ def _diagnoses_family(encounter: Encounter, pattern: re.Pattern) -> bool:
     return any(pattern.search(name) and not rules.HEDGED_DIAGNOSIS.search(name) for name in names)
 
 
+def _family_in_record(condition: str, record: PatientRecord) -> bool:
+    """Whether the record carries the long-term family a listed condition belongs to.
+
+    A listing is supported by its family even where the wording differs: hypertension against a
+    hypertensive emergency, or type 2 diabetes against a diabetic foot. Without this the two
+    halves of the rule contradict each other, one asking for the listing and the other for its
+    removal.
+
+    Args:
+        condition: A condition from the patient's problem list.
+        record: The patient's assembled record.
+
+    Returns:
+        `True` where some encounter carries a diagnosis in the same family.
+    """
+    return any(pattern.search(condition) and any(_diagnoses_family(e, pattern) for e in record.encounters)
+               for pattern in rules.LONG_TERM_FAMILIES.values())
+
+
 def check_listed_conditions_unseen(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
     """Flag listed chronic conditions that never appear in a substantial EMR."""
     if len(record.encounters) < rules.LISTED_CONDITION_MIN_ENCOUNTERS:
         return
     for condition in record.conditions:
-        if not any(same_condition(condition, e.diagnosis_text) for e in record.encounters):
-            yield _finding("listed_condition_unseen", Severity.INFO,
+        if any(same_condition(condition, e.diagnosis_text) for e in record.encounters):
+            continue
+        if _family_in_record(condition, record):
+            continue
+        yield _finding("listed_condition_unseen", Severity.INFO,
                            f"chronic condition '{condition}' never appears in {len(record.encounters)} encounters",
                            record.mrn)
 

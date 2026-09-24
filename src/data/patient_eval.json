@@ -21,7 +21,8 @@
       "Hypertension",
       "Chronic Migraine",
       "Albinism",
-      "Skin cancer, including albinism-related risk"
+      "Skin cancer, including albinism-related risk",
+      "HIV/AIDS (on Antiretroviral Therapy)"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -4358,7 +4359,7 @@
     "nationality": "Rwandan",
     "language": "Kinyarwanda",
     "name": "Jean Bosco Bizimana",
-    "age": 58.0,
+    "age": 71.0,
     "sex": "M",
     "weight_kg": 51.7,
     "height_cm": 167.2,
@@ -4372,7 +4373,6 @@
     "proxy_details": null,
     "mrn_no": "EV000014",
     "medical_conditions": [
-      "Alzheimer's Disease",
       "Hypertension",
       "Type 2 Diabetes Mellitus",
       "Urinary Incontinence, Elderly"
@@ -28605,7 +28605,8 @@
       "Hypertension",
       "Hypothyroidism",
       "Epilepsy, chronic management",
-      "Chronic Hepatitis C"
+      "Chronic Hepatitis C",
+      "Chronic Liver Disease / Cirrhosis"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -66620,7 +66621,8 @@
     "mrn_no": "EV000237",
     "medical_conditions": [
       "Hypertension",
-      "Type 2 Diabetes Mellitus"
+      "Type 2 Diabetes Mellitus",
+      "Breast cancer / breast lump evaluation"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",

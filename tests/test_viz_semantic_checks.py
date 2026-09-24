@@ -306,6 +306,24 @@ def test_listed_condition_missing_from_a_long_emr_is_flagged():
     assert "listed_condition_unseen" in _codes(patient, encounters)
 
 
+def test_a_mini_stroke_is_not_a_stroke():
+    encounter = _encounter(1, "-2 months", "Transient ischemic attack (TIA, 'mini-stroke')")
+    assert "chronic_list_gap" not in _codes(_patient(), [encounter])
+
+
+def test_listed_condition_is_seen_through_its_family():
+    patient = _patient(medical_conditions=["Hypertension"])
+    encounters = [_encounter(i, f"-{i} months", "Hypertensive emergency") for i in range(1, 7)]
+    assert "listed_condition_unseen" not in _codes(patient, encounters)
+
+
+def test_the_two_halves_of_the_chronic_rule_agree():
+    patient = _patient(medical_conditions=["Type 2 Diabetes Mellitus"])
+    encounters = [_encounter(i, f"-{i} months", "Diabetic foot with gangrene") for i in range(1, 7)]
+    codes = _codes(patient, encounters)
+    assert "chronic_list_gap" not in codes and "listed_condition_unseen" not in codes
+
+
 def test_placeholder_clinician_is_flagged():
     encounter = _encounter(1, "-2 months", "Cough", author="Grace Clinical Officer")
     assert "clinician_placeholder" in _codes(_patient(), [encounter])

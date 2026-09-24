@@ -144,7 +144,8 @@ LONG_TERM_FAMILIES: dict[str, re.Pattern] = {
     "heart failure": re.compile(r"heart failure|cardiomyopathy", re.I),
     "epilepsy": re.compile(r"epilep", re.I),
     "asthma": re.compile(r"\basthma", re.I),
-    "stroke": re.compile(r"(?<!heat )stroke|cerebral infarction", re.I),
+    # "mini-stroke" is the lay name for a TIA, which is not a stroke and puts nothing on a problem list.
+    "stroke": re.compile(r"(?<!heat )(?<!mini-)(?<!mini)stroke|cerebral infarction", re.I),
     "cancer": re.compile(r"carcinoma|cancer(?! (screening|risk))|lymphoma|leuka?emia|sarcoma|myeloma", re.I),
     "cirrhosis / chronic liver disease": re.compile(r"cirrhosis|chronic hepatitis b|chronic liver", re.I),
     "sickle cell disease": re.compile(r"sickle cell (disease|anaemia|anemia|crisis)|\bhbss\b", re.I),

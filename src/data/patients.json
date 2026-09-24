@@ -4759,7 +4759,8 @@
     "proxy_details": "Mother presenting concerns for her 6-year-old son, first time seeking care through this platform",
     "mrn_no": "PT000010",
     "medical_conditions": [
-      "HIV/AIDS, new diagnosis"
+      "HIV/AIDS, new diagnosis",
+      "Wilms tumor (pediatric renal cancer)"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -4783,10 +4784,40 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 4,
+    "expected_num_encounters": 5,
     "expected_event_timeline": [
       {
         "event_index": 1,
+        "planned_date_offset": "-13 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Wilms tumor (pediatric renal cancer)",
+        "encounter_summary": "Chukwuemeka was seen in clinic with a painless abdominal swelling noticed while bathing the child 3 weeks ago. Smooth firm non-tender mass in the left flank not crossing the midline, no aniridia. Diagnosed with Wilms tumour (nephroblastoma); avoid repeated palpation, CT chest and abdomen for staging, paediatric oncology referral for pre-operative chemotherapy then nephrectomy, BP control.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Wilms tumour (nephroblastoma)"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Full Blood Count: within normal limits",
+            "Renal Function Panel: within normal limits",
+            "Urinalysis (Dipstick): within normal limits"
+          ],
+          "imaging_highlights": [
+            "Abdomen ultrasound: Left renal mass consistent with Wilms tumour"
+          ],
+          "medication_highlights": [],
+          "note_highlights": [
+            "Smooth firm non-tender mass in the left flank not crossing the midline, no aniridia"
+          ]
+        }
+      },
+      {
+        "event_index": 2,
         "planned_date_offset": "-5 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -4816,7 +4847,7 @@
         }
       },
       {
-        "event_index": 2,
+        "event_index": 3,
         "planned_date_offset": "-3 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -4842,7 +4873,7 @@
         }
       },
       {
-        "event_index": 3,
+        "event_index": 4,
         "planned_date_offset": "-2 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -4872,7 +4903,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 5,
         "planned_date_offset": "-5 days",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -16324,7 +16355,8 @@
       "Type 2 Diabetes Mellitus",
       "Obesity",
       "Asthma, chronic management and follow-up",
-      "Cerebral Palsy"
+      "Cerebral Palsy",
+      "Breast cancer / breast lump evaluation"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -23771,7 +23803,8 @@
     "mrn_no": "PT000051",
     "medical_conditions": [
       "Chronic Kidney Disease",
-      "Asthma"
+      "Asthma",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -25901,7 +25934,8 @@
     "medical_conditions": [
       "HIV/AIDS (on Antiretroviral Therapy)",
       "Chronic Kidney Disease",
-      "Liver cirrhosis / chronic liver disease"
+      "Liver cirrhosis / chronic liver disease",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -47006,7 +47040,8 @@
     "medical_conditions": [
       "Atrial Fibrillation",
       "Hypertension",
-      "Type 2 Diabetes Mellitus"
+      "Type 2 Diabetes Mellitus",
+      "Chronic Heart Failure"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -48172,7 +48207,8 @@
       "Type 2 Diabetes Mellitus",
       "Atrial Fibrillation",
       "Albinism",
-      "Skin cancer, including albinism-related risk"
+      "Skin cancer, including albinism-related risk",
+      "Chronic Heart Failure"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -57508,7 +57544,8 @@
     "medical_conditions": [
       "Cardiomyopathy",
       "Atrial Fibrillation",
-      "Chronic Heart Failure"
+      "Chronic Heart Failure",
+      "Type 2 Diabetes Mellitus"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -74966,7 +75003,7 @@
     "proxy_details": null,
     "mrn_no": "PT000162",
     "medical_conditions": [
-      "Osteoarthritis"
+      "Rheumatoid Arthritis"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -74990,10 +75027,88 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 17,
+    "expected_num_encounters": 20,
     "expected_event_timeline": [
       {
         "event_index": 1,
+        "planned_date_offset": "-78 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Tendinitis / repetitive strain injury",
+        "encounter_summary": "Ikenna was seen in clinic with pain on the outside of the elbow with gripping and lifting from repetitive work tasks for 3 weeks. Tender lateral epicondyle, pain on resisted wrist extension, full elbow range, normal neurology. Diagnosed with Lateral epicondylitis (overuse tendinopathy); activity modification, forearm counterforce brace, eccentric strengthening exercises, topical NSAID, ergonomic workplace changes.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Lateral epicondylitis (overuse tendinopathy)"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "diclofenac gel 1 % three times daily"
+          ],
+          "note_highlights": [
+            "Tender lateral epicondyle, pain on resisted wrist extension, full elbow range, normal neurology"
+          ]
+        }
+      },
+      {
+        "event_index": 2,
+        "planned_date_offset": "-72 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Tendinitis / repetitive strain injury",
+        "encounter_summary": "Ikenna was seen in clinic with pain on the outside of the elbow with gripping and lifting from repetitive work tasks for 2 weeks. Tender lateral epicondyle, pain on resisted wrist extension, full elbow range, normal neurology. Diagnosed with Lateral epicondylitis (overuse tendinopathy); activity modification, forearm counterforce brace, eccentric strengthening exercises, topical NSAID, ergonomic workplace changes.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Lateral epicondylitis (overuse tendinopathy)"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "diclofenac gel 1 % three times daily"
+          ],
+          "note_highlights": [
+            "Tender lateral epicondyle, pain on resisted wrist extension, full elbow range, normal neurology"
+          ]
+        }
+      },
+      {
+        "event_index": 3,
+        "planned_date_offset": "-66 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Tendinitis / repetitive strain injury",
+        "encounter_summary": "Ikenna was seen in clinic with pain on the outside of the elbow with gripping and lifting from repetitive work tasks for 3 weeks. Tender lateral epicondyle, pain on resisted wrist extension, full elbow range, normal neurology. Diagnosed with Lateral epicondylitis (overuse tendinopathy); activity modification, forearm counterforce brace, eccentric strengthening exercises, topical NSAID, ergonomic workplace changes.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Lateral epicondylitis (overuse tendinopathy)"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "diclofenac gel 1 % three times daily"
+          ],
+          "note_highlights": [
+            "Tender lateral epicondyle, pain on resisted wrist extension, full elbow range, normal neurology"
+          ]
+        }
+      },
+      {
+        "event_index": 4,
         "planned_date_offset": "-5 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -75021,7 +75136,7 @@
         }
       },
       {
-        "event_index": 2,
+        "event_index": 5,
         "planned_date_offset": "-4 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -75049,7 +75164,7 @@
         }
       },
       {
-        "event_index": 3,
+        "event_index": 6,
         "planned_date_offset": "-42 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -75075,7 +75190,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 7,
         "planned_date_offset": "-36 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -75103,7 +75218,7 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 8,
         "planned_date_offset": "-30 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -75131,7 +75246,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 9,
         "planned_date_offset": "-24 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -75159,7 +75274,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 10,
         "planned_date_offset": "-24 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -75186,7 +75301,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 11,
         "planned_date_offset": "-18 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -75214,7 +75329,7 @@
         }
       },
       {
-        "event_index": 9,
+        "event_index": 12,
         "planned_date_offset": "-17 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -75241,7 +75356,7 @@
         }
       },
       {
-        "event_index": 10,
+        "event_index": 13,
         "planned_date_offset": "-16 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -75267,7 +75382,7 @@
         }
       },
       {
-        "event_index": 11,
+        "event_index": 14,
         "planned_date_offset": "-16 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -75294,7 +75409,7 @@
         }
       },
       {
-        "event_index": 12,
+        "event_index": 15,
         "planned_date_offset": "-15 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -75323,7 +75438,7 @@
         }
       },
       {
-        "event_index": 13,
+        "event_index": 16,
         "planned_date_offset": "-12 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -75351,7 +75466,7 @@
         }
       },
       {
-        "event_index": 14,
+        "event_index": 17,
         "planned_date_offset": "-10 months",
         "care_setting": "Emergency Department",
         "severity": "Moderate",
@@ -75384,7 +75499,7 @@
         }
       },
       {
-        "event_index": 15,
+        "event_index": 18,
         "planned_date_offset": "-6 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -75410,7 +75525,7 @@
         }
       },
       {
-        "event_index": 16,
+        "event_index": 19,
         "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -75438,7 +75553,7 @@
         }
       },
       {
-        "event_index": 17,
+        "event_index": 20,
         "planned_date_offset": "-1 month",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -76834,7 +76949,9 @@
     "medical_conditions": [
       "HIV/AIDS (on Antiretroviral Therapy)",
       "Chronic Kidney Disease",
-      "Systemic Lupus Erythematosus"
+      "Systemic Lupus Erythematosus",
+      "Hypertension",
+      "Breast cancer / breast lump evaluation"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -79332,7 +79449,8 @@
     "medical_conditions": [
       "HIV/AIDS (on Antiretroviral Therapy)",
       "Chronic Kidney Disease",
-      "Inflammatory Bowel Disease"
+      "Inflammatory Bowel Disease",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -84061,7 +84179,8 @@
       "Type 2 Diabetes Mellitus",
       "Dyslipidemia",
       "Obesity",
-      "Chronic kidney disease"
+      "Chronic kidney disease",
+      "Chronic post-stroke care"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -87102,7 +87221,8 @@
     "proxy_details": null,
     "mrn_no": "PT000187",
     "medical_conditions": [
-      "Chronic Kidney Disease on Dialysis"
+      "Chronic Kidney Disease on Dialysis",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -87757,7 +87877,8 @@
     "proxy_details": "Mother presenting concerns for her 2-year-old son, diagnosed with familial hypercholesterolemia after a strong family history of early cardiac disease prompted genetic screening",
     "mrn_no": "PT000189",
     "medical_conditions": [
-      "Dyslipidemia"
+      "Dyslipidemia",
+      "Wilms tumor (pediatric renal cancer)"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -91859,7 +91980,8 @@
     "proxy_details": "Mother presenting concerns for her 3-year-old son",
     "mrn_no": "PT000196",
     "medical_conditions": [
-      "Asthma, chronic management and follow-up"
+      "Asthma, chronic management and follow-up",
+      "Sickle Cell Disease"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -92379,7 +92501,8 @@
       "Hypertension",
       "Type 2 Diabetes Mellitus",
       "Atrial Fibrillation",
-      "Terminal cancer symptom management"
+      "Terminal cancer symptom management",
+      "Chronic Heart Failure"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -93354,7 +93477,8 @@
       "Dyslipidemia",
       "Obesity",
       "Chronic Kidney Disease",
-      "Cerebral Palsy"
+      "Cerebral Palsy",
+      "Chronic post-stroke care"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -102644,7 +102768,8 @@
       "Atrial Fibrillation",
       "Post-polio syndrome / residual paralysis",
       "Albinism",
-      "Chronic post-stroke care"
+      "Chronic post-stroke care",
+      "Chronic Heart Failure"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -104929,7 +105054,8 @@
     "mrn_no": "PT000223",
     "medical_conditions": [
       "HIV/AIDS (on Antiretroviral Therapy)",
-      "Chronic Kidney Disease"
+      "Chronic Kidney Disease",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -106863,7 +106989,8 @@
       "Obesity",
       "Hypertension",
       "Chronic Lower Back Pain",
-      "Asthma"
+      "Asthma",
+      "Type 2 Diabetes Mellitus"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -122335,7 +122462,8 @@
     "mrn_no": "PT000260",
     "medical_conditions": [
       "HIV/AIDS (on Antiretroviral Therapy)",
-      "Chronic Kidney Disease"
+      "Chronic Kidney Disease",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -134857,7 +134985,8 @@
     "mrn_no": "PT000285",
     "medical_conditions": [
       "Chronic Hepatitis C",
-      "Hypertension"
+      "Hypertension",
+      "Chronic Liver Disease / Cirrhosis"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -135939,7 +136068,8 @@
       "Cardiomyopathy",
       "Atrial Fibrillation",
       "Chronic Heart Failure",
-      "Inflammatory Bowel Disease"
+      "Inflammatory Bowel Disease",
+      "Chronic post-stroke care"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -139334,7 +139464,8 @@
     "medical_conditions": [
       "HIV/AIDS (on Antiretroviral Therapy)",
       "Chronic Kidney Disease",
-      "Diabetic peripheral neuropathy"
+      "Diabetic peripheral neuropathy",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -140086,7 +140217,8 @@
     "medical_conditions": [
       "Epilepsy",
       "Cerebral Palsy",
-      "Peripheral neuropathy, non-diabetic"
+      "Peripheral neuropathy, non-diabetic",
+      "Spinal cord injury management"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -140825,7 +140957,8 @@
     "mrn_no": "PT000298",
     "medical_conditions": [
       "Chronic Hepatitis C",
-      "End-stage HIV/AIDS palliative care"
+      "End-stage HIV/AIDS palliative care",
+      "Chronic Liver Disease / Cirrhosis"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -147967,7 +148100,8 @@
     "medical_conditions": [
       "HIV/AIDS (on Antiretroviral Therapy)",
       "Chronic Kidney Disease",
-      "Glaucoma"
+      "Glaucoma",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -160842,7 +160976,8 @@
       "Chronic Hepatitis B",
       "Chronic Liver Disease / Cirrhosis",
       "Type 2 Diabetes Mellitus",
-      "Chronic Lower Back Pain"
+      "Chronic Lower Back Pain",
+      "Breast cancer / breast lump evaluation"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -164810,7 +164945,8 @@
     "proxy_details": null,
     "mrn_no": "PT000357",
     "medical_conditions": [
-      "Atrial Fibrillation"
+      "Atrial Fibrillation",
+      "Chronic Heart Failure"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -192905,7 +193041,8 @@
     "mrn_no": "PT000417",
     "medical_conditions": [
       "Hypertension",
-      "Chronic Kidney Disease"
+      "Chronic Kidney Disease",
+      "Type 2 Diabetes Mellitus"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -194591,7 +194728,8 @@
     "mrn_no": "PT000420",
     "medical_conditions": [
       "Chronic Kidney Disease on Dialysis",
-      "Type 2 Diabetes Mellitus"
+      "Type 2 Diabetes Mellitus",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -200045,7 +200183,8 @@
     "medical_conditions": [
       "Atrial Fibrillation",
       "Albinism",
-      "Skin cancer, including albinism-related risk"
+      "Skin cancer, including albinism-related risk",
+      "Chronic Heart Failure"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -209027,7 +209166,8 @@
     "proxy_details": null,
     "mrn_no": "PT000456",
     "medical_conditions": [
-      "Post-Stroke Chronic Disability"
+      "Post-Stroke Chronic Disability",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -214548,7 +214688,8 @@
       "Sickle Cell Disease",
       "Chronic Kidney Disease",
       "Cardiomyopathy",
-      "Post-polio syndrome / residual paralysis"
+      "Post-polio syndrome / residual paralysis",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",

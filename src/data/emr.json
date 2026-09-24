@@ -243257,6 +243257,175 @@
       "metadata": {
         "mrn_no": "PT000162",
         "event_index": 1,
+        "date_offset": "-78 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Tendinitis / repetitive strain injury",
+        "diagnoses": [
+          {
+            "name": "Lateral epicondylitis (overuse tendinopathy)",
+            "icd10_code": "M77.10"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "120/74",
+        "PR": 87,
+        "Temp_celsius": 36.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 76.1,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 165.9
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Tunde Akinyemi",
+          "sex": "M",
+          "specialty": "Clinical Officer - Pediatrics & Child Health"
+        },
+        "note": {
+          "subjective": "Ikenna presents with pain on the outside of the elbow with gripping and lifting from repetitive work tasks for 3 weeks. No trauma, no swelling or redness, no numbness.",
+          "objective": "BP 120/74 mmHg, PR 87 bpm, Temp 36.9°C, RR 18/min, SpO2 98% on room air, weight 76.1 kg. Tender lateral epicondyle, pain on resisted wrist extension, full elbow range, normal neurology.",
+          "assessment": "Lateral epicondylitis (overuse tendinopathy), mild presentation on a background of Rheumatoid Arthritis. Overuse tendinopathy of the common extensor origin.",
+          "plan": "1. diclofenac gel 1 % topical three times daily for 4 weeks. 2. Activity modification, forearm counterforce brace, eccentric strengthening exercises, topical NSAID, ergonomic workplace changes. 3. Return if pain persists beyond 3 months, with swelling, numbness or weakness."
+        }
+      },
+      "lab_results": [],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "diclofenac gel",
+          "dosage": 1.0,
+          "dosage_unit": "%",
+          "route": "topical",
+          "frequency": "three times daily",
+          "duration": "4 weeks",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000162",
+        "event_index": 2,
+        "date_offset": "-72 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Tendinitis / repetitive strain injury",
+        "diagnoses": [
+          {
+            "name": "Lateral epicondylitis (overuse tendinopathy)",
+            "icd10_code": "M77.10"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "121/74",
+        "PR": 88,
+        "Temp_celsius": 37.0,
+        "RR": 18,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 72.5,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 167.1
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Oluwaseun Afolabi",
+          "sex": "F",
+          "specialty": "Family Medicine"
+        },
+        "note": {
+          "subjective": "Ikenna presents with pain on the outside of the elbow with gripping and lifting from repetitive work tasks for 2 weeks. No trauma, no swelling or redness, no numbness.",
+          "objective": "BP 121/74 mmHg, PR 88 bpm, Temp 37.0°C, RR 18/min, SpO2 98% on room air, weight 72.5 kg. Tender lateral epicondyle, pain on resisted wrist extension, full elbow range, normal neurology.",
+          "assessment": "Lateral epicondylitis (overuse tendinopathy), mild presentation on a background of Osteoarthritis. Overuse tendinopathy of the common extensor origin.",
+          "plan": "1. diclofenac gel 1 % topical three times daily for 4 weeks. 2. Activity modification, forearm counterforce brace, eccentric strengthening exercises, topical NSAID, ergonomic workplace changes. 3. Return if pain persists beyond 3 months, with swelling, numbness or weakness."
+        }
+      },
+      "lab_results": [],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "diclofenac gel",
+          "dosage": 1.0,
+          "dosage_unit": "%",
+          "route": "topical",
+          "frequency": "three times daily",
+          "duration": "4 weeks",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000162",
+        "event_index": 3,
+        "date_offset": "-66 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Tendinitis / repetitive strain injury",
+        "diagnoses": [
+          {
+            "name": "Lateral epicondylitis (overuse tendinopathy)",
+            "icd10_code": "M77.10"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "120/74",
+        "PR": 87,
+        "Temp_celsius": 36.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 72.5,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 167.1
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Chukwuemeka Oyelaran",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "Ikenna presents with pain on the outside of the elbow with gripping and lifting from repetitive work tasks for 3 weeks. No trauma, no swelling or redness, no numbness.",
+          "objective": "BP 120/74 mmHg, PR 87 bpm, Temp 36.9°C, RR 18/min, SpO2 98% on room air, weight 72.5 kg. Tender lateral epicondyle, pain on resisted wrist extension, full elbow range, normal neurology.",
+          "assessment": "Lateral epicondylitis (overuse tendinopathy), mild presentation on a background of Osteoarthritis. Overuse tendinopathy of the common extensor origin.",
+          "plan": "1. diclofenac gel 1 % topical three times daily for 4 weeks. 2. Activity modification, forearm counterforce brace, eccentric strengthening exercises, topical NSAID, ergonomic workplace changes. 3. Return if pain persists beyond 3 months, with swelling, numbness or weakness."
+        }
+      },
+      "lab_results": [],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "diclofenac gel",
+          "dosage": 1.0,
+          "dosage_unit": "%",
+          "route": "topical",
+          "frequency": "three times daily",
+          "duration": "4 weeks",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000162",
+        "event_index": 4,
         "date_offset": "-5 years",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -243329,7 +243498,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 2,
+        "event_index": 5,
         "date_offset": "-4 years",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -243443,7 +243612,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 3,
+        "event_index": 6,
         "date_offset": "-42 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -243500,7 +243669,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 4,
+        "event_index": 7,
         "date_offset": "-36 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -243657,7 +243826,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 5,
+        "event_index": 8,
         "date_offset": "-30 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -243813,7 +243982,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 6,
+        "event_index": 9,
         "date_offset": "-24 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -243970,7 +244139,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 7,
+        "event_index": 10,
         "date_offset": "-24 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -244036,7 +244205,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 8,
+        "event_index": 11,
         "date_offset": "-18 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -244193,7 +244362,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 9,
+        "event_index": 12,
         "date_offset": "-17 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -244258,7 +244427,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 10,
+        "event_index": 13,
         "date_offset": "-16 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -244315,7 +244484,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 11,
+        "event_index": 14,
         "date_offset": "-16 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -244381,7 +244550,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 12,
+        "event_index": 15,
         "date_offset": "-15 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -244481,7 +244650,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 13,
+        "event_index": 16,
         "date_offset": "-12 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -244638,7 +244807,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 14,
+        "event_index": 17,
         "date_offset": "-10 months",
         "setting": "Emergency Department",
         "severity": "Moderate",
@@ -244758,7 +244927,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 15,
+        "event_index": 18,
         "date_offset": "-6 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -244815,7 +244984,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 16,
+        "event_index": 19,
         "date_offset": "-3 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -244880,7 +245049,7 @@
     {
       "metadata": {
         "mrn_no": "PT000162",
-        "event_index": 17,
+        "event_index": 20,
         "date_offset": "-1 month",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -762371,6 +762540,140 @@
       "metadata": {
         "mrn_no": "PT000010",
         "event_index": 1,
+        "date_offset": "-13 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Wilms tumor (pediatric renal cancer)",
+        "diagnoses": [
+          {
+            "name": "Wilms tumour (nephroblastoma)",
+            "icd10_code": "C64.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "112/69",
+        "PR": 106,
+        "Temp_celsius": 37.0,
+        "RR": 24,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 18.7,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 107.1
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Adaeze Abubakar",
+          "sex": "F",
+          "specialty": "Pediatrics",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "Chukwuemeka was brought in by a parent, who reports a painless abdominal swelling noticed while bathing the child 3 weeks ago. No fever, no weight loss, no blood in urine, feeding well.",
+          "objective": "BP 112/69 mmHg, PR 106 bpm, Temp 37.0°C, RR 24/min, SpO2 98% on room air, weight 18.7 kg. Smooth firm non-tender mass in the left flank not crossing the midline, no aniridia.",
+          "assessment": "Wilms tumour (nephroblastoma), moderate presentation on a background of HIV/AIDS, new diagnosis, Wilms tumor (pediatric renal cancer). Flank mass in a toddler with hypertension; imaging shows a renal mass arising from the left kidney, typical of Wilms tumour.",
+          "plan": "1. Investigations: Full Blood Count, Renal Function Panel, Urinalysis (Dipstick), Abdomen ultrasound. 2. Avoid repeated palpation, CT chest and abdomen for staging, paediatric oncology referral for pre-operative chemotherapy then nephrectomy, BP control. 3. Return with abdominal pain, blood in urine, fever or rapid swelling."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "13.1 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "7.4 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "265 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Renal Function Panel",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "82 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.6 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.1 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urinalysis (Dipstick)",
+          "metrics": [
+            {
+              "name": "Protein",
+              "observed_value": "Negative",
+              "reference_range": "Negative",
+              "is_abnormal": false
+            },
+            {
+              "name": "Glucose",
+              "observed_value": "Negative",
+              "reference_range": "Negative",
+              "is_abnormal": false
+            },
+            {
+              "name": "Blood",
+              "observed_value": "Negative",
+              "reference_range": "Negative",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Ultrasonography (US)",
+          "anatomical_site": "Abdomen",
+          "view": "Transverse and longitudinal",
+          "description": "9 cm solid heterogeneous mass arising from the left kidney with claw sign, IVC patent",
+          "clinical_impression": "Left renal mass consistent with Wilms tumour"
+        }
+      ],
+      "medications": []
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000010",
+        "event_index": 2,
         "date_offset": "-5 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -762503,7 +762806,7 @@
     {
       "metadata": {
         "mrn_no": "PT000010",
-        "event_index": 2,
+        "event_index": 3,
         "date_offset": "-3 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -762559,7 +762862,7 @@
     {
       "metadata": {
         "mrn_no": "PT000010",
-        "event_index": 3,
+        "event_index": 4,
         "date_offset": "-2 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -762693,7 +762996,7 @@
     {
       "metadata": {
         "mrn_no": "PT000010",
-        "event_index": 4,
+        "event_index": 5,
         "date_offset": "-5 days",
         "setting": "Inpatient Ward",
         "severity": "Severe",
