@@ -17,6 +17,8 @@ from dataclasses import dataclass, field, replace
 from enum import Enum, IntEnum
 from typing import Dict, FrozenSet, Optional, Tuple
 
+from data.belief_topics import canonical_belief_topic
+
 
 class ConditionKind(str, Enum):
     ACUTE = "acute illness episode"
@@ -330,6 +332,9 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Hypertension": _profile(K.CHRONIC, (15, 120), sev=(S, LT)),
     "Type 2 Diabetes Mellitus": _profile(K.CHRONIC, (12, 120), sev=(S, LT)),
     "Type 1 Diabetes Mellitus": _profile(K.CHRONIC, (1, 120), sev=(S, LT)),
+    # Autoimmune diabetes that presents in adulthood and is first mistaken for type 2, so it is
+    # profiled as adult-onset rather than from childhood.
+    "Latent Autoimmune Diabetes in Adults (LADA)": _profile(K.CHRONIC, (30, 120), sev=(S, LT), category="Chronic Disease & Non-Communicable Disease (NCD) Management"),
     "Dyslipidemia": _profile(K.CHRONIC, (2, 120), sev=(S, MO)),
     "Obesity": _profile(K.CHRONIC, (2, 120), sev=(S, SV), req=[R.OBESE]),
     "Metabolic Syndrome": _profile(K.CHRONIC, (18, 120), sev=(S, MO), req=[R.EXCESS_WEIGHT]),
@@ -361,8 +366,13 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Inflammatory Bowel Disease": _profile(K.CHRONIC, (10, 120), sev=(S, SV), category="Gastrointestinal & Digestive Health"),
     "Inflammatory bowel disease (Crohn's / ulcerative colitis)": _profile(K.CHRONIC, (10, 120), sev=(MI, SV)),
     "Hypothyroidism": _profile(K.CHRONIC, (0, 120), sev=(S, SV)),
+    "Hashimoto's thyroiditis with hypothyroidism": _profile(K.CHRONIC, (10, 120), sev=(S, SV), category="Chronic Disease & Non-Communicable Disease (NCD) Management"),
+    # Ablation is deliberate and permanent, so replacement is lifelong from whatever age it was done.
+    "Hypothyroidism following radioiodine for Graves' disease": _profile(K.CHRONIC, (18, 120), sev=(S, SV), category="Chronic Disease & Non-Communicable Disease (NCD) Management"),
     "Hyperthyroidism": _profile(K.CHRONIC, (10, 120), sev=(S, LT)),
     "Systemic Lupus Erythematosus": _profile(K.CHRONIC, (12, 120), sev=(S, LT)),
+    # Named for presenting after midlife, which is what separates it from the usual young-adult onset.
+    "Late-onset systemic lupus erythematosus": _profile(K.CHRONIC, (50, 120), sev=(S, LT), category="Chronic Disease & Non-Communicable Disease (NCD) Management"),
     "Rheumatoid Arthritis": _profile(K.CHRONIC, (16, 120), sev=(S, MO), category="Musculoskeletal, Joint & Pain Disorders"),
     "Rheumatoid arthritis": _profile(K.CHRONIC, (16, 120), sev=(S, MO)),
     "Rheumatoid Arthritis, long-term management": _profile(K.CHRONIC, (16, 120), sev=(S, SV)),
@@ -614,6 +624,7 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Severe Sepsis / Septic Shock": _profile(K.EMERGENCY, (0, 120), sev=(LT, LT)),
     "Severe Pneumonia with Respiratory Distress": _profile(K.EMERGENCY, (0, 120), sev=(SV, LT), recurs=True),
     "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)": _profile(K.EMERGENCY, (0, 120), sev=(LT, LT), recurs=True),
+    "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis)": _profile(K.EMERGENCY, (0, 120), sev=(LT, LT), recurs=True, category="Emergency & Red-Flag Escalation"),
     "Severe Sickle Cell Crisis (vaso-occlusive, with complications)": _profile(K.EMERGENCY, (0.5, 70), recurs=True, req=[R.SICKLE_CELL]),
     "Pediatric sickle cell crisis": _profile(K.ACUTE, (0.5, 17), sev=(MO, LT), req=[R.SICKLE_CELL]),
     "Massive Gastrointestinal Hemorrhage": _profile(K.EMERGENCY, (10, 120), sev=(LT, LT)),
@@ -1090,7 +1101,9 @@ def profile_for(name: str) -> Optional[ConditionProfile]:
     Returns:
         The matching profile, or `None` when the name is not profiled.
     """
-    return CONDITION_PROFILES.get(name) or _plan_profile(name)
+    return (CONDITION_PROFILES.get(name)
+            or CONDITION_PROFILES.get(canonical_belief_topic(name))
+            or _plan_profile(name))
 
 
 def severity_rank(severity: str) -> int:

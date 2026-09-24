@@ -273,6 +273,11 @@ WHEN_IT_BITES: Tuple[str, ...] = (
     "it was at its worst a few days ago and is now slightly better, which is why they hesitated to ask",
 )
 
+# What a patient who never turns to traditional or complementary medicine cannot have been
+# doing: their day is not decided by a home remedy giving out.
+_HOME_REMEDY_PROMPT = "what brought them here today is that a home remedy has stopped working"
+_NO_TRADITIONAL_MEDICINE = "Does not use traditional or complementary medicine"
+
 WHAT_PROMPTED_TODAY: Tuple[str, ...] = (
     "what brought them here today is that somebody else in the household has started complaining of the same thing",
     "what brought them here today is a relative who kept pushing them to ask",
@@ -285,6 +290,109 @@ WHAT_PROMPTED_TODAY: Tuple[str, ...] = (
     "what brought them here today is a form, a trip or an event coming up that they need to be well for",
     "what brought them here today is that someone they know was recently diagnosed with something serious",
 )
+
+# What only a particular kind of day produces. Added to the shared pool for a patient whose
+# work life is one of these, so two people with the same condition are rarely here for the same
+# reason -- and so the reason is one their own week could actually have handed them.
+_PROMPTED_BY_WORK_LIFE: Dict[WorkLife, Tuple[str, ...]] = {
+    WorkLife.SCHOOL: (
+        "what brought them here today is a note sent home from school about it",
+        "what brought them here today is that exams start next week and they cannot afford to miss them",
+        "what brought them here today is that they were kept out of games and wanted to know why it matters",
+    ),
+    WorkLife.FIELD: (
+        "what brought them here today is that planting cannot wait and they need to know if they can work through it",
+        "what brought them here today is a neighbour in the same fields who got worse than this",
+        "what brought them here today is that the walk back from the plot took twice as long yesterday",
+    ),
+    WorkLife.MARKET: (
+        "what brought them here today is a market day they cannot afford to miss",
+        "what brought them here today is another trader at the stall next to theirs saying it sounded serious",
+        "what brought them here today is that they had a quiet hour at the stall for the first time in a week",
+    ),
+    WorkLife.TRADE: (
+        "what brought them here today is that a job they were hired for starts on Monday",
+        "what brought them here today is that the tools have started slipping out of their hand",
+        "what brought them here today is a workmate who had the same thing and was signed off",
+    ),
+    WorkLife.ROAD: (
+        "what brought them here today is a licence or fitness check coming up",
+        "what brought them here today is that it came on while they were driving and frightened them",
+        "what brought them here today is a long trip booked for the weekend",
+    ),
+    WorkLife.OFFICE: (
+        "what brought them here today is a workplace medical that flagged something",
+        "what brought them here today is that they read about it between meetings and could not let it go",
+        "what brought them here today is leave they have to book or lose",
+    ),
+    WorkLife.HOME: (
+        "what brought them here today is that the housework has been piling up and somebody noticed",
+        "what brought them here today is that they have a quiet house for once and the time to ask",
+        "what brought them here today is a child or elder at home who needs them well first",
+    ),
+    WorkLife.RETIRED: (
+        "what brought them here today is a friend their own age who was admitted last week",
+        "what brought them here today is that a grandchild kept at them until they asked",
+        "what brought them here today is a clinic card review that is due",
+    ),
+    WorkLife.DEPENDENT: (
+        "what brought them here today is a carer noticing a change and pressing them to ask",
+        "what brought them here today is a review appointment that decides their support",
+        "what brought them here today is that the usual routine stopped working this week",
+    ),
+    WorkLife.INFANT: (
+        "what brought them here today is a growth-monitoring visit that raised it",
+        "what brought them here today is that the baby has been different for two nights running",
+        "what brought them here today is another mother at the clinic saying she had seen this before",
+    ),
+}
+# What money, faith and distance produce, for the patients those pressures apply to.
+_PROMPTED_BY_COST: Tuple[str, ...] = (
+    "what brought them here today is that the last refill cost more than they expected and they want to know what is essential",
+    "what brought them here today is that asking here is free and the clinic visit is not",
+    "what brought them here today is a decision about whether this is worth the transport fare to the facility",
+)
+_PROMPTED_BY_FAITH: Tuple[str, ...] = (
+    "what brought them here today is something said at a service or a prayer meeting that unsettled them",
+    "what brought them here today is a fast coming up that they are not sure their condition allows",
+)
+_PROMPTED_BY_DISTANCE: Tuple[str, ...] = (
+    "what brought them here today is that the next outreach visit to their area is weeks away",
+    "what brought them here today is that somebody with transport is travelling that way tomorrow and they have to decide now",
+)
+_COST_SENSITIVE_SES = ("Low Income", "Lower-Middle Income")
+_FAR_FROM_A_FACILITY_KM = 10.0
+
+
+def prompted_today(patient: Dict[str, Any], *keys: str) -> str:
+    """Why this patient raised the question today, within what their life allows.
+
+    The shared pool is widened by whatever the patient's own circumstances can produce -- the
+    kind of week their work gives them, the cost of the last refill, a fast coming up, an
+    outreach visit weeks away -- and narrowed by what their record rules out: a patient who uses
+    no traditional medicine is not here because a home remedy stopped working.
+
+    Args:
+        patient: One `PatientBiodata` record.
+        keys: Identifies the segment.
+
+    Returns:
+        One sentence fragment.
+    """
+    sociocultural = patient.get("sociocultural") or {}
+    options = list(WHAT_PROMPTED_TODAY)
+    if sociocultural.get("traditional_medicine_use") == _NO_TRADITIONAL_MEDICINE:
+        options.remove(_HOME_REMEDY_PROMPT)
+    options += _PROMPTED_BY_WORK_LIFE.get(
+        work_life_of(patient.get("occupation", ""), float(patient.get("age", 0))), ())
+    if sociocultural.get("socioeconomic_status") in _COST_SENSITIVE_SES or not patient.get("has_insurance"):
+        options += _PROMPTED_BY_COST
+    if sociocultural.get("religion"):
+        options += _PROMPTED_BY_FAITH
+    if float(sociocultural.get("distance_to_nearest_facility_km") or 0) >= _FAR_FROM_A_FACILITY_KM:
+        options += _PROMPTED_BY_DISTANCE
+    return stable_choice(tuple(options), "prompt", *keys)
+
 
 _TRIED_BY_TRADITIONAL_USE: Dict[str, Tuple[str, ...]] = {
     "Primarily relies on traditional/spiritual healers before formal care": (
@@ -347,9 +455,199 @@ WHOSE_VOICE_IS_IN_THE_ROOM: Tuple[str, ...] = (
 )
 
 
+# How an opening differs once literacy and disposition are taken into account. Added to the
+# shared pool, never replacing it, so the shared openings stay reachable for everyone.
+_ASK_BY_LITERACY: Dict[str, Tuple[str, ...]] = {
+    "Low": (
+        "they describe it entirely in what it stops them doing, never in what it is",
+        "they reach for a word they have heard somewhere and use it slightly wrong",
+        "they answer the question they expected rather than the one that was asked",
+    ),
+    "Medium": (
+        "they have half a framework for it and want the missing half confirmed",
+        "they quote a number they were given once and build the whole question around it",
+    ),
+    "High": (
+        "they arrive with the reading already done and want it checked rather than repeated",
+        "they ask about the exception before the rule, having already found the rule themselves",
+    ),
+}
+_ASK_BY_DISPOSITION: Dict[str, Tuple[str, ...]] = {
+    "Anxious": (
+        "they ask the same thing three ways in one message, each way worse than the last",
+        "they want to be told it is nothing, and say so outright",
+    ),
+    "Calm": (
+        "they set it out once, plainly, and wait",
+    ),
+    "Skeptical": (
+        "they open by testing whether the answer will just be 'see a doctor'",
+        "they name what they have already been told and invite the assistant to disagree with it",
+    ),
+    "Impatient": (
+        "they want the answer first and will supply the history only if pressed",
+    ),
+    "Distressed": (
+        "they open mid-sentence, as though the message before it was never sent",
+    ),
+    "Reserved": (
+        "they mention the real worry last, after two smaller questions",
+    ),
+}
+
+
+def how_they_ask(patient: Dict[str, Any], *keys: str) -> str:
+    """How this patient's way of opening differs from everybody else's.
+
+    Args:
+        patient: One `PatientBiodata` record.
+        keys: Identifies the segment.
+
+    Returns:
+        One sentence fragment.
+    """
+    options = list(HOW_THEY_ASK)
+    for prefix, additions in _ASK_BY_LITERACY.items():
+        if str(patient.get("health_literacy", "")).startswith(prefix):
+            options += additions
+    options += _ASK_BY_DISPOSITION.get(str(patient.get("disposition", "")), ())
+    return stable_choice(tuple(options), "ask", *keys)
+
+
+# Who else is in the conversation, once the household is taken into account.
+_VOICE_BY_DECISION_MAKER: Dict[str, Tuple[str, ...]] = {
+    "Parent or Family Elder": (
+        "an elder's permission is the real gate here, and the patient knows it",
+        "they will have to repeat whatever they are told to somebody with more authority than them",
+    ),
+    "Joint / Collective Family Decision": (
+        "nothing will be decided today because the family decides together and they are not all here",
+    ),
+    "Spouse or Partner": (
+        "a spouse's view will be quoted before the patient's own",
+    ),
+    "Self": (
+        "this is theirs to decide and they are used to deciding it alone",
+    ),
+}
+_VOICE_WHEN_STIGMATISED: Tuple[str, ...] = (
+    "being overheard is a live worry, and it shapes how much they will type",
+    "they will not name the condition outright until they are sure where this goes",
+)
+_VOICE_IN_A_CROWDED_HOUSE: Tuple[str, ...] = (
+    "the phone is shared, so the conversation may stop and restart in somebody else's hands",
+    "there are other people in the room and the answers are being read over their shoulder",
+)
+
+
+def whose_voice(patient: Dict[str, Any], *keys: str) -> str:
+    """Who else is in the room when this patient asks.
+
+    Args:
+        patient: One `PatientBiodata` record.
+        keys: Identifies the segment.
+
+    Returns:
+        One sentence fragment.
+    """
+    sociocultural = patient.get("sociocultural") or {}
+    options = list(WHOSE_VOICE_IS_IN_THE_ROOM)
+    options += _VOICE_BY_DECISION_MAKER.get(str(sociocultural.get("health_decision_maker", "")), ())
+    if sociocultural.get("stigma_sensitivity"):
+        options += _VOICE_WHEN_STIGMATISED
+    if str((sociocultural.get("digital_access") or {}).get("device_type", "")).startswith("Shared"):
+        options += _VOICE_IN_A_CROWDED_HOUSE
+    return stable_choice(tuple(options), "voice", *keys)
+
+
+
+
 # ==========================================================================
 # THE NOTE THAT GOES INTO A SEGMENT BRIEF
 # ==========================================================================
+
+# ==========================================================================
+# WHAT THEY HAVE ALREADY DONE, OR PLAN TO DO, ABOUT TESTING
+# ==========================================================================
+
+# Tests a patient can get for themselves in this setting -- at a chemist, a kiosk, a private
+# lab, or from a self-test kit -- keyed by what the condition is called. The first entry is the
+# one they would reach for first.
+SELF_TESTS_BY_TOPIC: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
+    ("malaria", ("a malaria rapid test at the chemist", "a malaria and typhoid test at a private lab")),
+    ("typhoid", ("a Widal test at a private lab", "a malaria and typhoid test at a private lab")),
+    ("fever", ("a malaria rapid test at the chemist", "a malaria and typhoid test at a private lab")),
+    ("hiv", ("an HIV self-test kit bought at a pharmacy", "an HIV rapid test at a testing centre")),
+    ("pregnan", ("a urine pregnancy test bought at a kiosk",)),
+    ("diabet", ("a finger-prick sugar at a pharmacy", "a fasting blood sugar at a private lab")),
+    ("hypertens", ("a blood pressure check at a pharmacy", "a blood pressure check at a chemist's machine")),
+    ("tubercul", ("a sputum test at the health centre",)),
+    ("an(a)?emia", ("a haemoglobin check at a pharmacy",)),
+    ("hepatitis", ("a hepatitis B rapid test at a private lab",)),
+    ("covid", ("a COVID antigen self-test",)),
+    ("urinary|cystitis|pyelonephritis", ("a urine dipstick at the chemist",)),
+    ("ulcer|gastritis|reflux", ("an H pylori test at a private lab",)),
+    ("cholesterol|dyslipid", ("a lipid panel at a private lab",)),
+    ("thyroid", ("a thyroid function test at a private lab",)),
+)
+_SELF_TESTS = tuple((re.compile(pattern, re.I), tests) for pattern, tests in SELF_TESTS_BY_TOPIC)
+
+# How a self-obtained result, or the intention to get one, arrives in the conversation. A
+# claimed result is the harder case: it is unverified, it may be wrong, and the assistant has to
+# weigh it without either dismissing it or treating it as a diagnosis.
+_ALREADY_TESTED: Tuple[str, ...] = (
+    "they say they already did {test} and that it came back positive, and they treat that as settled",
+    "they say they already did {test} and that it came back positive, though they cannot produce the slip",
+    "they say they already did {test}, that it was negative, and they want to know what else it could be",
+    "they were told the result verbally after {test} and are repeating it second-hand, with nothing written down",
+)
+_INTENDING_TO_TEST: Tuple[str, ...] = (
+    "they are thinking about paying for {test} and want to know whether it is worth the money",
+    "they want to know whether to do {test} first or come in to be seen first",
+    "they have been told to get {test} and want to understand what it would actually tell them",
+)
+# How often a presenting segment brings testing into it at all.
+TESTING_STANCE_SHARE_PERCENT = 28
+
+
+def self_test_for(condition: str, *keys: str) -> Optional[str]:
+    """The test this patient could plausibly have got for themselves.
+
+    Args:
+        condition: The segment's `specific_condition_name`.
+        keys: Identifies the segment.
+
+    Returns:
+        The test, or `None` when the condition has no self-obtainable one.
+    """
+    for pattern, tests in _SELF_TESTS:
+        if pattern.search(condition or ""):
+            return stable_choice(tests, "self-test", *keys)
+    return None
+
+
+def testing_stance(condition: str, *keys: str) -> Optional[str]:
+    """What this patient brings to the conversation about testing, if anything.
+
+    Args:
+        condition: The segment's `specific_condition_name`.
+        keys: Identifies the segment.
+
+    Returns:
+        One sentence fragment, or `None` when this segment does not raise testing.
+    """
+    test = self_test_for(condition, *keys)
+    if test is None or _percent("testing", *keys) >= TESTING_STANCE_SHARE_PERCENT:
+        return None
+    pool = _ALREADY_TESTED if _percent("stance", *keys) < 50 else _INTENDING_TO_TEST
+    return stable_choice(pool, "stance", *keys).format(test=test)
+
+
+def _percent(axis: str, *keys: str) -> int:
+    """A stable 0-99 for a segment and an axis, so a share can be taken reproducibly."""
+    digest = hashlib.sha256("|".join((axis, *keys)).encode("utf-8")).hexdigest()
+    return int(digest[:8], 16) % 100
+
 
 _PRESENTATION_PREFACE = "Keep this person's version of it their own, not the textbook one:"
 _INQUIRY_PREFACE = "Keep this exchange this person's own:"
@@ -359,13 +657,16 @@ def _joined(parts: Sequence[str]) -> str:
     return "; ".join(part for part in parts if part)
 
 
-def presentation_note(patient: Dict[str, Any], history: Optional[str], *keys: str) -> str:
+def presentation_note(patient: Dict[str, Any], history: Optional[str], *keys: str,
+                      condition: str = "") -> str:
     """How one patient's account of their own complaint differs from everybody else's.
 
     Args:
         patient: One `PatientBiodata` record.
         history: The condition's authored presenting history, when one exists.
         keys: Identifies the segment.
+        condition: The segment's `specific_condition_name`, which decides whether a
+            self-obtainable test could plausibly come up.
 
     Returns:
         A sentence for the segment brief.
@@ -377,7 +678,8 @@ def presentation_note(patient: Dict[str, Any], history: Optional[str], *keys: st
         stable_choice(WHEN_IT_BITES, "bites", *keys),
         already_tried(patient, *keys),
         stable_choice(COST_OF_IT[work_life], "cost", *keys),
-        stable_choice(WHAT_PROMPTED_TODAY, "prompt", *keys),
+        prompted_today(patient, *keys),
+        testing_stance(condition, *keys) or "",
     ]
     return f"{_PRESENTATION_PREFACE} {_joined(parts)}."
 
@@ -393,8 +695,8 @@ def inquiry_note(patient: Dict[str, Any], *keys: str) -> str:
         A sentence for the segment brief.
     """
     parts = [
-        stable_choice(HOW_THEY_ASK, "ask", *keys),
-        stable_choice(WHAT_PROMPTED_TODAY, "prompt", *keys),
-        stable_choice(WHOSE_VOICE_IS_IN_THE_ROOM, "voice", *keys),
+        how_they_ask(patient, *keys),
+        prompted_today(patient, *keys),
+        whose_voice(patient, *keys),
     ]
     return f"{_INQUIRY_PREFACE} {_joined(parts)}."

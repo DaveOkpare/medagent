@@ -112,3 +112,35 @@ in `seed/build_db.py` and rebuild the image — writes at runtime are rejected,
 since the app opens the database with `mode=ro&immutable=1`. A local
 `medagent.db` is ignored by `.dockerignore` and never copied in, so the image
 always carries a database built fresh from the seed script.
+
+## Rebuilding the session corpus
+
+The evaluation and training corpus in `src/data` is built by a set of passes that
+depend on each other. Running them out of order silently undoes work: each one
+derives fields from what the one before it settled. One command runs them all in
+the right order, and stops at the first failure rather than leaving a corpus that
+looks finished and is not:
+
+```sh
+uv run python src/sampling/rebuild_corpus.py
+```
+
+Add `--dry-run` to see what each pass would change without writing.
+
+The order, and what each step owes the one before it:
+
+| # | Pass | Depends on the previous because |
+| - | ---- | ------------------------------- |
+| 1 | `fix_session_integrity.py` | Corrects conditions, severities, outcomes and EMR citations. It can change a segment's severity or discussion type, and every later pass reads those. |
+| 2 | `rebalance_eval_attacks.py` | Final authority on evaluation attack types, which step 1 retires when a segment stops having anything for a thread to act on. |
+| 3 | `apply_escalation_routes.py` | An emergency's route and dispatch request follow the condition and severity step 1 settled, and its MPDS determinant code changes with severity. |
+| 4 | `apply_appointment_booking.py` | A booking follows the expected outcome, and the extra turns a negotiation needs are derived from the attack types step 2 settled. |
+| 5 | `apply_segment_clock.py` | The time a segment's last message lands follows how many turns it takes, which step 4 changes. |
+
+Anything that reads the finished corpus runs after all five:
+
+```sh
+uv run python viz/build_graph.py                        # cohort graph for the viewer
+uv run python src/sampling/generate_statistical_report.py
+uv run python src/jobs/segment_details/run.py submit    # needs API_KEY/MODEL/BASE_URL in .env
+```

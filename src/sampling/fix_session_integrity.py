@@ -473,6 +473,10 @@ def refresh_details(record: Dict[str, Any], patient: Dict[str, Any]) -> int:
     kept = 0
     for position, session in enumerate(record["sessions"]):
         session["tool_list"] = rebuild_session_tool_list(session, is_first_session=position == 0)
+        # `themes` is the set of discussion types the chat actually covers. Resampling a
+        # segment changes that, so it is re-derived here rather than left as whatever the
+        # session was first built with.
+        session["themes"] = sorted({segment["discussion_type"] for segment in session["segments"]})
         for segment in session["segments"]:
             if segment.get("details_source") == GENERATED_DETAILS:
                 kept += 1

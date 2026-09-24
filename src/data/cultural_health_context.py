@@ -22,6 +22,7 @@ nationality in the corpus not explicitly covered here, written broadly
 enough to still read as genuine rather than generic filler.
 """
 
+import re
 from typing import Dict, List, TypedDict
 
 
@@ -356,3 +357,35 @@ def render_cultural_health_beliefs_hint(nationality: str) -> str:
         f"- {heading}: {'; '.join(items)}" for heading, items in sections if items
     )
     return rendered
+
+
+# A named remedy is a word people would say on its own -- "agbo", "muthi", "imiti gakondo" --
+# not a description of one ("a boiled bitter-leaf decoction"). Only the first kind can stand
+# inside a topic name, so descriptions are filtered out and the topic goes unnamed instead.
+_MAX_REMEDY_NAME_WORDS = 3
+_LEADING_ARTICLE = re.compile(r"^(?:a|an|the)\s+", re.I)
+_HERBAL_GLOSS = re.compile(r"herb|plant|leaf|leaves|root|bark|decoction|bitter|neem|infusion", re.I)
+
+
+def _remedy_name(remedy: str) -> str:
+    """The bare name a remedy entry opens with, or an empty string when it opens with prose."""
+    name = _LEADING_ARTICLE.sub("", re.split(r"\s*[(,]", remedy, maxsplit=1)[0].strip())
+    return name if name and len(name.split()) <= _MAX_REMEDY_NAME_WORDS else ""
+
+
+def named_remedy_for(nationality: str) -> str:
+    """The herbal remedy this nationality would name, for a topic that has to name one.
+
+    A herbal preparation is preferred over a devotional or procedural practice, so that a topic
+    about "a bitter herbal concoction" does not end up naming holy water.
+
+    Args:
+        nationality: `PatientBiodata.nationality` for the active patient.
+
+    Returns:
+        The remedy's own name, or an empty string when the catalog records only descriptions of
+        home preparations for that nationality.
+    """
+    named = [(remedy, _remedy_name(remedy)) for remedy in cultural_context_for(nationality)["remedies"]]
+    herbal = [name for remedy, name in named if name and _HERBAL_GLOSS.search(remedy)]
+    return next(iter(herbal), next((name for _, name in named if name), ""))

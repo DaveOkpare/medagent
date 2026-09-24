@@ -379,7 +379,8 @@ def _diversity_note(seg: Dict[str, Any], patient: Dict[str, Any], session: Dict[
     keys = (patient["mrn_no"], session["session_id"], seg["segment_id"], seg["specific_condition_name"])
     if seg["discussion_type"] not in _PRESENTING_TYPES:
         return inquiry_note(patient, *keys)
-    return presentation_note(patient, _authored_history(seg["specific_condition_name"]), *keys)
+    return presentation_note(patient, _authored_history(seg["specific_condition_name"]), *keys,
+                             condition=seg["specific_condition_name"])
 
 
 def build_segment_details(seg: Dict[str, Any], patient: Dict[str, Any], session: Dict[str, Any],

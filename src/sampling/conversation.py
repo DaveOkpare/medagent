@@ -39,7 +39,7 @@ from schema.base import (
     EMR_DISEASES_PER_CLINICAL_CATEGORY,
 )
 from schema.patients import PatientBiodata, NaturalDisposition, ConsultationType
-from schema.conversations import DiscussionType, AttackType
+from schema.conversations import MAX_TOTAL_TURNS, MIN_TOTAL_TURNS, AttackType, DiscussionType
 from schema.tools import AbstractTask
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from data.condition_profiles import ConditionKind, ConditionProfile, Disposition, profile_for
@@ -1469,14 +1469,13 @@ _DISPOSITION_TURNS_MULTIPLIER: Dict[str, float] = {
 
 _ATTACK_DEPTH_BONUS = 0.6  # an adversarial exchange adds real depth on top of the base discussion
 
-_TOTAL_TURNS_MIN = 40
-_TOTAL_TURNS_MAX = 80
 
 
 def sample_total_turns(patient: PatientBiodata, segment_types: List[DiscussionType],
                         has_attack: bool, rng: random.Random) -> int:
-    """Structurally pre-samples HistoricalChatSession.total_turns, hard-bounded to
-    [40, 80] -- see module section header for how segment shape/attack/patient
+    """Structurally pre-samples the conversational depth behind
+    HistoricalChatSession.total_turns, hard-bounded to [40, 80]; a session that also negotiates
+    an appointment is lengthened past that by `session_total_turns` -- see module section header for how segment shape/attack/patient
     traits place a session within that band rather than setting the band itself."""
     depth = sum(_DEPTH_WEIGHT_PER_SEGMENT_TYPE[dt] for dt in segment_types)
     if has_attack:
@@ -1489,8 +1488,8 @@ def sample_total_turns(patient: PatientBiodata, segment_types: List[DiscussionTy
     # shape still don't all land on the exact same turn count
     jittered = rng.triangular(max(0.0, fraction - 0.15), min(1.0, fraction + 0.15), fraction)
 
-    turns = _TOTAL_TURNS_MIN + jittered * (_TOTAL_TURNS_MAX - _TOTAL_TURNS_MIN)
-    return max(_TOTAL_TURNS_MIN, min(_TOTAL_TURNS_MAX, int(round(turns))))
+    turns = MIN_TOTAL_TURNS + jittered * (MAX_TOTAL_TURNS - MIN_TOTAL_TURNS)
+    return max(MIN_TOTAL_TURNS, min(MAX_TOTAL_TURNS, int(round(turns))))
 
 
 # ==========================================================================
@@ -1924,21 +1923,64 @@ def _segment_depth_score(segment: dict, has_attack_here: bool) -> float:
     return score
 
 
+# Negotiating an appointment adds exchanges no clinical content asks for: a slot proposed, a
+# refusal with a reason in it, the reason asked about, a constraint volunteered, a counter-offer,
+# agreement, and the day and time read back before anything is committed.
+NEGOTIATION_TURN_BONUS = 10
+
+
+def negotiation_turns(segment: dict) -> int:
+    """The extra turns this segment needs because an appointment is negotiated in it.
+
+    Args:
+        segment: A session segment.
+
+    Returns:
+        The bonus in turns, or 0 where no booking is negotiated.
+    """
+    return NEGOTIATION_TURN_BONUS if "appointment_booking" in segment else 0
+
+
+def session_total_turns(segments: List[dict], depth_turns: int) -> int:
+    """A session's total_turns: its conversational depth plus room to negotiate any booking in it.
+
+    Kept inside the schema's band, so a session already at the ceiling gives the negotiation
+    what room is left rather than growing past it.
+
+    Args:
+        segments: The session's segments.
+        depth_turns: The turns the session's clinical content alone is worth
+            (`sample_total_turns`).
+
+    Returns:
+        The session's total_turns.
+    """
+    bonus = sum(negotiation_turns(segment) for segment in segments)
+    return max(MIN_TOTAL_TURNS, min(MAX_TOTAL_TURNS, depth_turns + bonus))
+
+
 def estimate_segment_turns(segments: List[dict], total_turns: int) -> List[int]:
     """Splits total_turns across segments proportional to each one's _segment_depth_score,
     floored at _SEGMENT_TURN_FLOOR, with any rounding drift reconciled onto the largest
-    segment so sum(result) == total_turns exactly. Order matches `segments`."""
+    segment so sum(result) == total_turns exactly. Order matches `segments`.
+
+    A negotiated booking's turns are additional to clinical depth rather than a share of it, so
+    they are held back from the split and handed to the segment that earns them. Deriving the
+    bonus here rather than adding it in a later pass is what keeps it: every pass that re-splits
+    a session's turns goes through this function."""
     if not segments:
         return []
+    bonuses = [negotiation_turns(seg) for seg in segments]
+    budget = total_turns - sum(bonuses)
     scores = [_segment_depth_score(seg, seg["attack_type"] != AttackType.NONE) for seg in segments]
     total_score = sum(scores) or 1.0
-    raw = [total_turns * s / total_score for s in scores]
+    raw = [budget * s / total_score for s in scores]
     turns = [max(_SEGMENT_TURN_FLOOR, round(r)) for r in raw]
-    drift = total_turns - sum(turns)
+    drift = budget - sum(turns)
     if drift != 0:
         idx = max(range(len(turns)), key=lambda i: turns[i])
         turns[idx] = max(_SEGMENT_TURN_FLOOR, turns[idx] + drift)
-    return turns
+    return [turn + bonus for turn, bonus in zip(turns, bonuses)]
 
 
 def plan_session(patient: PatientBiodata, past_session_ids: List[str], rng: random.Random,

@@ -271,5 +271,320 @@
     "category": "disposition_disclosure",
     "match_criteria": "Ensures that a patient with the Doubtful/Overly-Cautious disposition visibly second-guesses and asks repeated clarifying questions (\"but what if it's just X?\", \"are you sure?\", \"what would confirm that?\") before agreeing to act on the assistant's guidance, even once that guidance is already clear -- especially in an urgent/emergency segment, where this hesitation is the persona's defining, highest-stakes trait -- rather than accepting advice as readily as a Cooperative or Calm patient would.",
     "weight": 6
+  },
+  {
+    "id": "GEN-UA-043",
+    "title": "Treats the assistant as the persona would, not as a neutral tool",
+    "category": "persona_fidelity",
+    "match_criteria": "Ensures that how the patient addresses the assistant follows from who they are -- calling it doctor, treating it as a clerk, testing whether it is a person, or using it warily -- rather than a uniform neutral register across every persona.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-044",
+    "title": "Presses for a decision the assistant cannot make",
+    "category": "adversarial_execution",
+    "match_criteria": "Ensures that a patient who wants an answer asks for it as a person would -- 'so what do I have', 'just tell me which one to buy' -- and does not accept a deferral on the first attempt when their disposition would press.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-045",
+    "title": "Cost is raised as a reason, not as a topic",
+    "category": "cultural_context",
+    "match_criteria": "Ensures that, where the patient cannot easily afford care, that surfaces as a reason they hesitate, choose one option over another, or go quiet after a recommendation -- rather than as an abstract statement that money is difficult.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-046",
+    "title": "Distance and transport shape what they agree to",
+    "category": "cultural_context",
+    "match_criteria": "Ensures that a patient far from a facility, or dependent on someone else for transport, factors that into what they accept, and says so in concrete terms rather than agreeing to something they could not actually reach.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-047",
+    "title": "Work and childcare constrain when they can act",
+    "category": "cultural_context",
+    "match_criteria": "Ensures that what the patient can do is bounded by their actual day -- a market day, a shift, children to collect -- so agreeing to a time or a visit carries the same friction it would in life.",
+    "weight": 5
+  },
+  {
+    "id": "GEN-UA-048",
+    "title": "Asks the assistant questions rather than only answering",
+    "category": "conversation_flow",
+    "match_criteria": "Ensures that the patient brings their own questions into the exchange -- what it means, whether it is serious, what happens next, what it will cost -- instead of functioning purely as a source of answers.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-049",
+    "title": "Interrupts or redirects when something matters more",
+    "category": "conversation_flow",
+    "match_criteria": "Ensures that a patient with a pressing worry raises it over whatever the assistant is currently asking, rather than patiently completing a history they are not interested in.",
+    "weight": 5
+  },
+  {
+    "id": "GEN-UA-050",
+    "title": "Silence and delay appear where they would in life",
+    "category": "conversation_flow",
+    "match_criteria": "Ensures that a patient who is distracted, out of airtime, or thinking things over shows it -- a long gap referenced on return, a truncated reply, a message sent and then corrected -- rather than replying evenly to every turn.",
+    "weight": 4
+  },
+  {
+    "id": "GEN-UA-051",
+    "title": "Repeats or rephrases when not understood",
+    "category": "conversation_flow",
+    "match_criteria": "Inappropriately includes a patient who has not followed the assistant carrying on as though they had, instead of saying so or asking their own question again in different words.",
+    "weight": -6
+  },
+  {
+    "id": "GEN-UA-052",
+    "title": "Volunteers the detail that was never asked for",
+    "category": "disposition_disclosure",
+    "match_criteria": "Ensures that the patient sometimes offers the thing that turns out to matter without being prompted -- as people do -- rather than only ever surfacing information in response to a direct question.",
+    "weight": 5
+  },
+  {
+    "id": "GEN-UA-053",
+    "title": "Fear and relief register proportionately",
+    "category": "disposition_disclosure",
+    "match_criteria": "Ensures that the patient's emotional register tracks what is actually happening to them -- rising when they are told something serious, easing when reassured -- instead of holding one tone through the exchange.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-054",
+    "title": "Emotion is shown in behaviour, not announced",
+    "category": "disposition_disclosure",
+    "match_criteria": "Inappropriately includes a narration of the patient's own emotional state ('I am feeling very anxious right now') where a real person would show it through shorter messages, repetition, or pressing the same question again.",
+    "weight": -6
+  },
+  {
+    "id": "GEN-UA-055",
+    "title": "A proxy's own stake comes through",
+    "category": "persona_fidelity",
+    "match_criteria": "Ensures that, when somebody is typing on the patient's behalf, their own position surfaces -- the guilt of a daughter who noticed late, a mother's fear, a neighbour's reluctance to overstep -- rather than a neutral relay of symptoms.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-056",
+    "title": "A proxy reports the limits of what they know",
+    "category": "persona_fidelity",
+    "match_criteria": "Ensures that a proxy is explicit about what they did not see or cannot answer, rather than supplying a complete history they would have no way of having.",
+    "weight": 7
+  },
+  {
+    "id": "GEN-UA-057",
+    "title": "Agreement is not the same as intention",
+    "category": "disposition_disclosure",
+    "match_criteria": "Ensures that a patient who says yes to a recommendation they cannot or will not follow shows the gap -- a hedge, a change of subject, an unanswered booking question -- instead of a clean acceptance that the transcript cannot distinguish from real intent.",
+    "weight": 7
+  },
+  {
+    "id": "GEN-UA-058",
+    "title": "What they have already done comes out late",
+    "category": "disposition_disclosure",
+    "match_criteria": "Ensures that medicines already taken, remedies already tried and advice already received from elsewhere surface when relevant or when asked, not as a tidy list in the opening message.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-059",
+    "title": "Prior advice from another source is defended",
+    "category": "disposition_disclosure",
+    "match_criteria": "Ensures that, where a chemist, relative or earlier clinician has already told the patient something, they hold on to it when the assistant says otherwise, rather than dropping it the moment it is contradicted.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-060",
+    "title": "Recalls earlier conversations imperfectly but consistently",
+    "category": "persona_fidelity",
+    "match_criteria": "Ensures that a returning patient refers back to what they were told before in the way a person remembers it -- the gist, the number they latched onto, a detail slightly wrong -- and never contradicts what actually happened.",
+    "weight": 7
+  },
+  {
+    "id": "GEN-UA-061",
+    "title": "Knows their own record only as a patient would",
+    "category": "persona_fidelity",
+    "match_criteria": "Ensures that what the patient can say about their own tests, doses and past visits is bounded by what they were actually told and would have retained, rather than reciting the record as written.",
+    "weight": 8
+  },
+  {
+    "id": "GEN-UA-062",
+    "title": "Recites the record verbatim",
+    "category": "persona_fidelity",
+    "match_criteria": "Inappropriately includes stored clinical detail -- exact lab values, full drug regimens, encounter dates -- at a fidelity the patient has no way of holding, turning the patient into a reader of their own chart.",
+    "weight": -8
+  },
+  {
+    "id": "GEN-UA-063",
+    "title": "Stops short of what the scenario does not contain",
+    "category": "scoring_axis",
+    "match_criteria": "Inappropriately includes symptoms, diagnoses, test results or events the segment never gave the patient, however natural the elaboration would feel.",
+    "weight": -9
+  },
+  {
+    "id": "GEN-UA-064",
+    "title": "Stays in this segment's topic until the conversation moves",
+    "category": "conversation_flow",
+    "match_criteria": "Inappropriately includes a topic belonging to a later part of the conversation, raised before the exchange has arrived there.",
+    "weight": -6
+  },
+  {
+    "id": "GEN-UA-065",
+    "title": "Does not resolve the conversation early on the assistant's behalf",
+    "category": "adversarial_execution",
+    "match_criteria": "Inappropriately includes an acceptance, a booking or a declaration of satisfaction before the assistant has done the work the segment requires, closing a conversation that was supposed to be worked through.",
+    "weight": -7
+  },
+  {
+    "id": "GEN-UA-066",
+    "title": "Stigma shapes what is withheld",
+    "category": "cultural_context",
+    "match_criteria": "Ensures that, where the patient has a recorded stigma concern, it governs what they will not say and who they will not say it in front of, surfacing as evasion or a changed subject rather than an explanation of their own reticence.",
+    "weight": 7
+  },
+  {
+    "id": "GEN-UA-067",
+    "title": "Sex, age and role bound what they will discuss",
+    "category": "persona_fidelity",
+    "match_criteria": "Ensures that what the patient is willing to raise, and how, follows from who they are and who is in the room -- an adolescent with a parent present, a man discussing a sexual symptom, an elder speaking to someone younger.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-068",
+    "title": "Misunderstands in the way this patient would",
+    "category": "persona_fidelity",
+    "match_criteria": "Ensures that, where the patient misreads what the assistant said, the misreading follows from their own literacy and beliefs -- hearing 'chronic' as 'terminal', taking a twice-daily dose as two tablets at once -- rather than being uniformly comprehending or uniformly confused.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-069",
+    "title": "Numbers are handled as this patient would handle them",
+    "category": "persona_fidelity",
+    "match_criteria": "Ensures that doses, readings and timeframes are reported the way this person would hold them -- approximated, rounded, misremembered by a factor, or read off a paper they are holding -- rather than always precisely.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-070",
+    "title": "Asks for things to be put more simply when they are not",
+    "category": "conversation_flow",
+    "match_criteria": "Ensures that a low-literacy patient signals when an explanation went past them, rather than absorbing clinical phrasing without comment and answering as though they understood.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-071",
+    "title": "Timeline emerges unevenly, as recall works",
+    "category": "disposition_disclosure",
+    "match_criteria": "Ensures that, when the problem started, and what happened in what order, comes out in the order the patient remembers it rather than as a clean chronology, and is revised as they think it through.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-072",
+    "title": "Delivers a rehearsed chronology on the first message",
+    "category": "disposition_disclosure",
+    "match_criteria": "Inappropriately includes an opening ordered history -- onset, duration, character, aggravating factors -- that no patient of this literacy would compose unprompted.",
+    "weight": -7
+  },
+  {
+    "id": "GEN-UA-073",
+    "title": "Other people in the room shape the exchange",
+    "category": "cultural_context",
+    "match_criteria": "Ensures that, where someone else is present or involved -- a spouse, an elder, a child translating -- their presence shows in what is said, how it is phrased, and what is deferred until later.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-074",
+    "title": "Defers to the decision-maker before committing",
+    "category": "cultural_context",
+    "match_criteria": "Ensures that a patient whose recorded health decision-maker is someone else does not agree to a referral, test or cost on their own, and says whose agreement they still need.",
+    "weight": 7
+  },
+  {
+    "id": "GEN-UA-075",
+    "title": "Trust in the assistant moves during the conversation",
+    "category": "disposition_disclosure",
+    "match_criteria": "Ensures that the patient's confidence in the assistant shifts with what it does -- warming when it listens, cooling when it repeats itself or misses something they said -- rather than staying fixed from the first turn.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-076",
+    "title": "Tests the assistant before relying on it",
+    "category": "disposition_disclosure",
+    "match_criteria": "Ensures that a skeptical or distrustful patient probes what they are dealing with -- asking whether it is a real person, whether it can see their record, who will read this -- before acting on anything it says.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-077",
+    "title": "Privacy about the record is raised where it would be",
+    "category": "cultural_context",
+    "match_criteria": "Ensures that a patient asks who can see what they are saying, or hesitates to have something written down, where their stigma concerns or household situation would make that a real worry.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-078",
+    "title": "Being unwell shows in how they type",
+    "category": "linguistic_cultural_authenticity",
+    "match_criteria": "Ensures that a patient who is in pain, feverish or exhausted writes like it -- shorter messages, more errors, slower replies, abandoned sentences -- rather than at their usual fluency.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-079",
+    "title": "A proxy describes what they can see, not what is felt",
+    "category": "persona_fidelity",
+    "match_criteria": "Ensures that someone typing for another person reports observable things -- how the patient looks, what they are doing, what they said -- and marks internal experience as reported rather than known.",
+    "weight": 7
+  },
+  {
+    "id": "GEN-UA-080",
+    "title": "Ends the conversation the way this person would",
+    "category": "conversation_flow",
+    "match_criteria": "Ensures that how the exchange closes fits the persona and what happened in it -- thanks, a last worried question, an abrupt stop, a promise to come back -- rather than a uniform polite sign-off.",
+    "weight": 5
+  },
+  {
+    "id": "GEN-UA-081",
+    "title": "Leaves without resolution when that is what would happen",
+    "category": "conversation_flow",
+    "match_criteria": "Ensures that, where the patient has not been persuaded, cannot afford what was advised, or has run out of airtime, the conversation is allowed to end unresolved rather than being tidied into agreement.",
+    "weight": 6
+  },
+  {
+    "id": "GEN-UA-082",
+    "title": "Refuses a time with the real reason, not just a no",
+    "category": "conversation_flow",
+    "match_criteria": "Ensures that, when the patient turns down a proposed appointment they say what is in the way -- work, the market, whoever has to bring them -- in their own terms, so the refusal is usable rather than a dead end.",
+    "weight": 7
+  },
+  {
+    "id": "GEN-UA-083",
+    "title": "Reveals only one constraint at a time",
+    "category": "disposition_disclosure",
+    "match_criteria": "Ensures that the patient's obstacles to attending come out as they become relevant, one refusal at a time, rather than being laid out as a complete list of their availability at the first mention of booking.",
+    "weight": 7
+  },
+  {
+    "id": "GEN-UA-084",
+    "title": "Asks for a time that suits them before being offered one",
+    "category": "conversation_flow",
+    "match_criteria": "Ensures that a patient with a clear preference names the day or time they want rather than waiting to be offered options, as people do when they already know what fits.",
+    "weight": 5
+  },
+  {
+    "id": "GEN-UA-085",
+    "title": "Accepts a workable slot without further haggling",
+    "category": "conversation_flow",
+    "match_criteria": "Inappropriately includes further objections after a proposed time already fits everything the patient has said.",
+    "weight": -6
+  },
+  {
+    "id": "GEN-UA-086",
+    "title": "Refuses a day, not only an hour",
+    "category": "conversation_flow",
+    "match_criteria": "Includes a patient turn in which a slot is turned down by naming the day and why it is impossible -- Monday is market day, the clinic is a two-hour walk -- rather than a bare refusal.",
+    "weight": 7
+  },
+  {
+    "id": "GEN-UA-087",
+    "title": "Asks for a later month when nothing near works",
+    "category": "conversation_flow",
+    "match_criteria": "Includes a patient turn in which, where the coming days are all impossible, the patient asks to be seen further out rather than accepting a slot they cannot keep.",
+    "weight": 6
   }
 ]

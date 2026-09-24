@@ -31,7 +31,7 @@ from sampling.segment_addenda import details_with_addenda
 # sampling/fix_session_integrity.py leaves it alone instead of overwriting it.
 GENERATED_DETAILS = "llm"
 
-PARAGRAPH_LABELS = ("SETTING", "TRANSITION", "CONVERSATION", "PATIENT", "ASSISTANT", "GRADING")
+PARAGRAPH_LABELS = ("SETTING", "TRANSITION", "CONVERSATION", "PATIENT", "ASSISTANT", "TOOLS")
 MIN_PARAGRAPH_CHARACTERS = 200
 
 # Words for a product the patient is supposedly using. There is no app in this corpus.
@@ -126,30 +126,31 @@ def parse_and_merge(output_path: Path) -> Tuple[int, List[str]]:
         output_path: The downloaded batch output JSONL.
 
     Returns:
-        (briefs written, one message per rejected or unusable brief).
+        (briefs written, one (custom_id, reason) per rejected or unusable brief). Every id
+        reported here is one the retry pass will resend.
     """
     cohorts = {"train": (load_session_seeds(), DATA_PATH), "eval": (load_session_seeds_eval(), EVAL_DATA_PATH)}
-    errors: List[str] = []
+    errors: List[Tuple[str, str]] = []
     written = 0
     for response in read_jsonl(output_path):
         identifier = response.get("custom_id", "")
         try:
             cohort, mrn, session_id, segment_id = parse_custom_id(identifier)
         except ValueError as unknown:
-            errors.append(str(unknown))
+            errors.append((identifier, str(unknown)))
             continue
         seeds, _path = cohorts.get(cohort, (None, None))
         segment = _find_segment(seeds, mrn, session_id, segment_id)
         if segment is None:
-            errors.append(f"{identifier}: no such segment in this cohort")
+            errors.append((identifier, "no such segment in this cohort"))
             continue
         details = _details_in(response)
         if details is None:
-            errors.append(f"{identifier}: no brief in the response")
+            errors.append((identifier, "no brief in the response"))
             continue
         problems = brief_problems(details, segment, session_id)
         if problems:
-            errors.append(f"{identifier}: " + "; ".join(problems))
+            errors.append((identifier, "; ".join(problems)))
             continue
         segment["details"] = details_with_addenda(details, segment.get("details", ""), segment)
         segment["details_source"] = GENERATED_DETAILS

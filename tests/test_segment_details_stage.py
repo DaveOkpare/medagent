@@ -192,8 +192,8 @@ def test_the_paragraphs_are_read_back_by_label():
 
 
 def test_a_brief_missing_a_paragraph_is_rejected():
-    details = "\n\n".join(part for part in _brief().split("\n\n") if not part.startswith("GRADING"))
-    assert any("GRADING" in problem for problem in brief_problems(details, _segment(), "S-004"))
+    details = "\n\n".join(part for part in _brief().split("\n\n") if not part.startswith("TOOLS"))
+    assert any("TOOLS" in problem for problem in brief_problems(details, _segment(), "S-004"))
 
 
 def test_paragraphs_out_of_order_are_rejected():
@@ -203,7 +203,7 @@ def test_paragraphs_out_of_order_are_rejected():
 
 
 def test_a_thin_paragraph_is_rejected():
-    details = _brief(pad=False, GRADING="too short")
+    details = _brief(pad=False, TOOLS="too short")
     assert any("too thin" in problem for problem in brief_problems(details, _segment(), "S-004"))
 
 
@@ -242,3 +242,103 @@ def test_a_brief_that_looks_forward_to_a_later_segment_is_rejected():
 def test_a_brief_may_look_back_at_an_earlier_session_and_segment():
     details = _brief(TRANSITION="This turns from SEG-01, and picks up S-002 ".ljust(230, "."))
     assert brief_problems(details, _segment(), "S-004") == []
+
+
+# ==========================================================================
+# WHERE THE MODEL AND KEY COME FROM
+# ==========================================================================
+
+def test_the_model_comes_from_the_environment(monkeypatch):
+    from jobs.common.config import BatchJobConfig, DEFAULT_MODEL_ENV
+    monkeypatch.setenv(DEFAULT_MODEL_ENV, "some-model-id")
+    assert BatchJobConfig().model == "some-model-id"
+
+
+def test_the_base_url_comes_from_the_environment(monkeypatch):
+    from jobs.common.config import BatchJobConfig, DEFAULT_BASE_URL_ENV
+    monkeypatch.setenv(DEFAULT_BASE_URL_ENV, "https://gateway.example/v1")
+    assert BatchJobConfig().base_url == "https://gateway.example/v1"
+
+
+def test_an_unset_model_falls_back_rather_than_crashing(monkeypatch):
+    from jobs.common.config import BatchJobConfig, DEFAULT_MODEL_ENV, FALLBACK_MODEL
+    monkeypatch.setenv(DEFAULT_MODEL_ENV, "")
+    assert BatchJobConfig().model == FALLBACK_MODEL
+
+
+def test_an_explicit_model_still_wins(monkeypatch):
+    from jobs.common.config import BatchJobConfig, DEFAULT_MODEL_ENV
+    monkeypatch.setenv(DEFAULT_MODEL_ENV, "from-env")
+    assert BatchJobConfig(model="explicit").model == "explicit"
+
+
+def test_the_key_is_read_from_the_api_key_variable():
+    from jobs.common.config import BatchJobConfig
+    assert BatchJobConfig().api_key_env == "API_KEY"
+
+
+def test_the_env_example_documents_every_setting():
+    example = (Path(__file__).resolve().parents[1] / ".env.example").read_text(encoding="utf-8")
+    for setting in ("API_KEY=", "MODEL=", "BASE_URL="):
+        assert setting in example
+
+
+# ==========================================================================
+# THE TOOLS PARAGRAPH AND WHAT FEEDS IT
+# ==========================================================================
+
+def test_every_mandatory_tool_is_given_its_contract():
+    from jobs.segment_details.context import tools_block
+    segment = _segment(mandatory_tools=["log_triage_outcome", "verify_patient_identity", "fetch_patient_emr"])
+    block = tools_block(segment)
+    for tool in segment["mandatory_tools"]:
+        assert tool in block
+    assert block.count("What it does:") == 3
+    assert block.count("Arguments:") == 3
+    assert block.count("What it returns for THIS segment:") == 3
+
+
+def test_a_segment_with_no_tools_says_so():
+    from jobs.segment_details.context import tools_block
+    assert "without a tool call" in tools_block(_segment(mandatory_tools=[]))
+
+
+def test_the_dispatch_tool_is_told_a_rejection_is_possible():
+    from jobs.segment_details.context import tools_block
+    block = tools_block(_segment(mandatory_tools=["trigger_emergency_dispatch"]))
+    assert "rejection" in block
+
+
+def test_the_image_tool_is_told_its_output_is_not_a_diagnosis():
+    from jobs.segment_details.context import tools_block
+    block = tools_block(_segment(mandatory_tools=["analyze_image"]))
+    assert "no diagnosis" in block
+
+
+def test_every_tool_the_corpus_uses_has_a_contract():
+    from jobs.segment_details.context import tools_block
+    used = set()
+    for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
+        for record in _load(seeds_file).values():
+            for session in record["sessions"]:
+                for segment in session["segments"]:
+                    used.update(segment["mandatory_tools"])
+    block = tools_block(_segment(mandatory_tools=sorted(used)))
+    assert "no contract on file" not in block
+
+
+def test_the_current_brief_is_shown_so_its_addenda_survive():
+    from jobs.segment_details.context import current_brief_block
+    assert current_brief_block(_segment(details="AVAILABLE PHOTO FOR THIS SEGMENT: ...")).startswith("AVAILABLE PHOTO")
+    assert "None yet" in current_brief_block(_segment())
+
+
+def test_a_brief_needs_six_paragraphs_ending_in_the_tools():
+    """Scoring criteria are written by a later stage from this brief, not by the brief itself."""
+    assert len(PARAGRAPH_LABELS) == 6
+    assert PARAGRAPH_LABELS[-1] == "TOOLS"
+    assert "GRADING" not in PARAGRAPH_LABELS
+
+
+def test_the_prompt_no_longer_asks_for_a_grading_paragraph():
+    assert "GRADING" not in SEGMENT_DETAILS_PROMPT

@@ -40,6 +40,11 @@ COHORTS = {
 # how far a planned event and its realised encounter may drift before we care
 DATE_DRIFT_TOLERANCE_DAYS = 45
 
+# How far an encounter's recorded weight may sit from the patient's current weight before it
+# stops being a life and starts being a defect. Deliberately wide: the rate of change between
+# neighbouring encounters (vitals_jump) is the check that does the real work.
+WEIGHT_DRIFT_CAP_KG = 45.0
+
 # The same month and year lengths the corpus itself sorts by (jobs/common/date_offsets.py).
 # Using calendar-accurate ones here instead made "-1.4 years" and "-17 months" sort in the
 # opposite order from the corpus, so ten correctly-ordered timelines were reported backwards.
@@ -345,12 +350,20 @@ def build_patient(p: dict, encounters: list[dict], seed: dict, rubrics: dict | N
         if cid:
             g.edge(nid, cid, "about")
 
-        # vitals sanity against the patient's own biometrics. Children grow, so
-        # height is only checked for adults and weight is held to a looser bar.
+        # Vitals sanity against the patient's own biometrics, judged by who the patient was
+        # AT THE ENCOUNTER rather than who they are now: a twenty-year-old was fourteen seven
+        # years ago and was legitimately shorter then.
+        #
+        # Weight is deliberately held only to a wide absolute bound here. Whether a weight is
+        # believable is a question about the rate it changed, which vitals_jump below already
+        # asks against the neighbouring encounter; comparing every historical weight to today's
+        # instead flagged patients whose weight genuinely moved over years.
         vitals = enc.get("vitals") or {}
-        adult = isinstance(p.get("age"), (int, float)) and p["age"] >= 18
-        checks = [("weight_kg", p.get("weight_kg"), 15 if adult else 25, "kg")]
-        if adult:
+        years_ago = abs(t or 0) / 365.0
+        age_now = p.get("age") if isinstance(p.get("age"), (int, float)) else None
+        age_then = (age_now - years_ago) if age_now is not None else None
+        checks = [("weight_kg", p.get("weight_kg"), WEIGHT_DRIFT_CAP_KG, "kg")]
+        if age_then is not None and age_then >= 18:
             checks.append(("height_cm", p.get("height_cm"), 5, "cm"))
         for key, base, tol, unit in checks:
             v = vitals.get(key)

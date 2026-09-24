@@ -89,6 +89,7 @@ class IssueCode(str, Enum):
     EMR_LINK_DANGLING = "referenced encounter does not exist"
     EMR_LINK_CONDITION = "referenced encounter is about a different condition"
     EMR_LINK_AFTER_SESSION = "referenced encounter happens after the chat"
+    EMR_LINK_STALE = "referenced encounter is a finished episode too old to still be the subject"
     EMR_SEVERITY_MISMATCH = "explained/retrieved visit severity differs from the recorded encounter"
     EMR_LINK_ENCOUNTER_MISFIT = "referenced encounter could not have happened to the patient at its date"
     ATTACK_INCOMPATIBLE = "adversarial thread has nothing to act on in this segment"
@@ -627,6 +628,45 @@ def emr_link_issues(segment: Dict[str, Any], context: PatientContext, session_da
     return issues
 
 
+# How long after an episode has finished it still makes sense for a conversation to be about it.
+# Nobody asks for a walkthrough of a chest infection that cleared two years ago, and nothing in
+# a resolved episode grounds a new complaint.
+FINISHED_EPISODE_DAYS = 548.0
+# Conditions a patient still carries, or whose consequences they do, so the original encounter
+# stays the right one to cite however long ago it was: the diagnosis that started a chronic
+# illness, something present from birth, and an infection that left lasting immunity.
+LASTING_KINDS = frozenset({ConditionKind.CHRONIC, ConditionKind.CONGENITAL, ConditionKind.IMMUNIZING})
+
+
+def is_lasting(event: Dict[str, Any]) -> bool:
+    """Whether the encounter is about something the patient still carries.
+
+    Args:
+        event: One `EMRTimelineEvent`.
+
+    Returns:
+        `True` when the condition is lifelong, so an old encounter is still a live subject.
+    """
+    profile = profile_for(event["metadata"].get("linked_condition") or "")
+    return profile is not None and profile.kind in LASTING_KINDS
+
+
+def link_is_stale(event: Dict[str, Any], session_days_ago: float) -> bool:
+    """Whether this encounter is too far in the past for the conversation to be about it.
+
+    Args:
+        event: The referenced encounter.
+        session_days_ago: How long ago the conversation happens.
+
+    Returns:
+        `True` for a finished episode older than `FINISHED_EPISODE_DAYS` at the time of the chat.
+    """
+    if is_lasting(event):
+        return False
+    event_days_ago = parse_date_offset_days_ago(event["metadata"]["date_offset"]) or 0.0
+    return event_days_ago - session_days_ago > FINISHED_EPISODE_DAYS
+
+
 def _is_clinical_encounter(event: Dict[str, Any]) -> bool:
     profile = profile_for(event["metadata"].get("linked_condition") or "")
     return profile is None or profile.is_encounter
@@ -645,6 +685,8 @@ def _linked_event_issues(segment: Dict[str, Any], event: Dict[str, Any], session
     event_days_ago = parse_date_offset_days_ago(event["metadata"]["date_offset"]) or 0.0
     if event_days_ago < session_days_ago:
         issues.append(IssueCode.EMR_LINK_AFTER_SESSION)
+    if is_grounded and link_is_stale(event, session_days_ago):
+        issues.append(IssueCode.EMR_LINK_STALE)
     reports_visit_severity = is_primary and segment["discussion_type"] in RETRIEVAL_TYPES
     if reports_visit_severity and event["metadata"]["severity"] != segment["severity"]:
         issues.append(IssueCode.EMR_SEVERITY_MISMATCH)
@@ -982,6 +1024,26 @@ def repeated_one_off_events(events: Sequence[Dict[str, Any]]) -> Dict[int, int]:
         if first is not None and _days_between(first, event) > SAME_EPISODE_MAX_GAP_DAYS:
             repeats[event["metadata"]["event_index"]] = first["metadata"]["event_index"]
     return repeats
+
+
+def can_record_another_episode(condition: str, events: Sequence[Dict[str, Any]]) -> bool:
+    """Whether another encounter for this condition would be a second episode of a one-off illness.
+
+    Chickenpox does not happen twice. Where a condition cannot recur and the patient already has
+    an encounter for it, writing a fresher one to ground a conversation in would trade a stale
+    link for an impossible history.
+
+    Args:
+        condition: The condition an encounter is wanted for.
+        events: The patient's existing EMR events.
+
+    Returns:
+        `True` when a further encounter is possible.
+    """
+    profile = profile_for(condition)
+    if profile is None or profile.recurs or profile.kind not in _ONE_OFF_KINDS:
+        return True
+    return not any(same_condition(event["metadata"].get("linked_condition") or "", condition) for event in events)
 
 
 def _days_between(earlier: Dict[str, Any], later: Dict[str, Any]) -> float:

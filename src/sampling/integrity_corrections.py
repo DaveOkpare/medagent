@@ -35,6 +35,10 @@ from data.condition_profiles import (
 )
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.integrity_rules import (
+    FINISHED_EPISODE_DAYS,
+    LASTING_KINDS,
+    can_record_another_episode,
+    link_is_stale,
     AGE_BOUNDARY_TOLERANCE,
     DAYS_PER_YEAR,
     DT,
@@ -551,7 +555,7 @@ def correct_emr_grounding(segment: Dict[str, Any], issues: List[IssueCode], stat
     """Ground an EMR-dependent segment in a real encounter for the same condition, before the chat."""
     grounding_problems = {IssueCode.EMR_LINK_MISSING, IssueCode.EMR_LINK_DANGLING, IssueCode.EMR_LINK_CONDITION,
                           IssueCode.EMR_LINK_AFTER_SESSION, IssueCode.EMR_LINK_ENCOUNTER_MISFIT,
-                          IssueCode.NEW_CASE_CITES_RECORD}
+                          IssueCode.EMR_LINK_STALE, IssueCode.NEW_CASE_CITES_RECORD}
     if not grounding_problems & set(issues):
         return None
     if IssueCode.NEW_CASE_CITES_RECORD in issues:
@@ -577,10 +581,16 @@ def _drop_future_links(segment: Dict[str, Any], state: PatientState, scope: Segm
 
 
 def _latest_matching_event(state: PatientState, condition: str, session_days_ago: float) -> Optional[Dict[str, Any]]:
+    """The most recent usable encounter for this condition before the chat.
+
+    A finished episode that has gone stale is skipped rather than re-linked, or the correction
+    would put back the link the rule just objected to.
+    """
     context = state.context()
     earlier = [event for event in state.events
                if encounter_matches(event, condition) and not encounter_fit_issues(event, context)
-               and (parse_date_offset_days_ago(event["metadata"]["date_offset"]) or 0.0) > session_days_ago]
+               and (parse_date_offset_days_ago(event["metadata"]["date_offset"]) or 0.0) > session_days_ago
+               and not link_is_stale(event, session_days_ago)]
     return min(earlier, key=lambda event: parse_date_offset_days_ago(event["metadata"]["date_offset"]) or 0.0, default=None)
 
 
@@ -597,6 +607,9 @@ def _request_encounter(segment: Dict[str, Any], state: PatientState, session: Di
                        scope: SegmentScope) -> Optional[Dict[str, Any]]:
     """Queue a new encounter for a segment that needs one, when the encounter builder can write its content."""
     if not state.has_encounter_capacity() or not has_template(segment["specific_condition_name"]):
+        return None
+    # Grounding a conversation must not invent a second episode of an illness that happens once.
+    if not can_record_another_episode(segment["specific_condition_name"], state.events):
         return None
     days_ago = _encounter_days_ago(segment, state, session, scope)
     if days_ago is None:
@@ -629,6 +642,11 @@ def _encounter_days_ago(segment: Dict[str, Any], state: PatientState, session: D
     age_days = float(state.patient["age"]) * DAYS_PER_YEAR
     eligible_days = (float(state.patient["age"]) - profile.min_age * (1 - AGE_BOUNDARY_TOLERANCE)) * DAYS_PER_YEAR
     oldest_allowed = min(age_days * 0.98, eligible_days) * (1 - _OFFSET_ROUNDING_MARGIN) - _OFFSET_ROUNDING_DAYS
+    # A finished episode has to be recent enough for the chat to still be about it, or grounding
+    # the segment here would simply move the staleness (integrity_rules.link_is_stale).
+    if profile.kind not in LASTING_KINDS:
+        oldest_allowed = min(oldest_allowed,
+                             scope.session_days_ago + FINISHED_EPISODE_DAYS - _OFFSET_ROUNDING_DAYS)
     latest_allowed = scope.session_days_ago + _MIN_GAP_DAYS
     if oldest_allowed < latest_allowed:
         return None
@@ -776,7 +794,7 @@ def _first_improving_step(segment: Dict[str, Any], issues: List[IssueCode], stat
 # acuity or severity) weigh little; issues that need a clinical decision weigh a lot, so a
 # replacement that fixes a patient misfit is kept even though it briefly needs re-grounding.
 _MECHANICAL_ISSUES = frozenset({IssueCode.EMR_LINK_MISSING, IssueCode.EMR_LINK_CONDITION, IssueCode.EMR_LINK_DANGLING,
-                                IssueCode.NEW_CASE_CITES_RECORD,
+                                IssueCode.NEW_CASE_CITES_RECORD, IssueCode.EMR_LINK_STALE,
                                 IssueCode.EMR_LINK_AFTER_SESSION, IssueCode.EMR_SEVERITY_MISMATCH, IssueCode.CATEGORY_MISMATCH,
                                 IssueCode.ACUITY_MISMATCH, IssueCode.SEVERITY_ABOVE_RANGE, IssueCode.SEVERITY_BELOW_RANGE,
                                 IssueCode.SEVERITY_NOT_APPLICABLE_MISUSED, IssueCode.LEFTOVER_AUDIT_KEYS})

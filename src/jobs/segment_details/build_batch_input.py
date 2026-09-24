@@ -24,6 +24,8 @@ from jobs.common.config import BatchJobConfig
 from jobs.common.openai_batch_client import build_chat_request
 from jobs.common.prompt_utils import split_system_user
 from jobs.segment_details.context import (
+    booking_block,
+    current_brief_block,
     earlier_sessions_block,
     encounter_block,
     escalation_block,
@@ -34,6 +36,7 @@ from jobs.segment_details.context import (
     presentation_axes,
     segment_block,
     session_block,
+    tools_block,
 )
 from prompts.prompts import SEGMENT_DETAILS_PROMPT
 
@@ -111,9 +114,12 @@ def segment_prompts(cohort: str, patients_file: str, emr_file: str, seeds_file: 
                     earlier_sessions_block=earlier,
                     preceding_segment_block=preceding_segment_block(session, segment["segment_id"]),
                     segment_block=segment_block(segment),
+                    tools_block=tools_block(segment),
+                    current_brief_block=current_brief_block(segment),
                     past_sessions_block=past_sessions_block(segment, record),
                     encounter_block=encounter_block(segment, encounters, plan_items),
                     escalation_block=escalation_block(segment),
+                    booking_block=booking_block(segment),
                     media_block=media_block(segment, photos),
                     presentation_axes=presentation_axes(segment, patient, session["session_id"]),
                 )

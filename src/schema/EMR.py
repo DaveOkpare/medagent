@@ -99,6 +99,9 @@ class Route(str, Enum):
     INTRANASAL = "intranasal"
     OPHTHALMIC = "ophthalmic"
     TRANSDERMAL = "transdermal"
+    # Glyceryl trinitrate for chest pain is given this way and no other, so a chest-pain
+    # encounter cannot be recorded without it.
+    SUBLINGUAL = "sublingual"
 
 class Frequency(str, Enum):
     ONCE_DAILY = "once daily"
@@ -110,6 +113,8 @@ class Frequency(str, Enum):
     EVERY_12_HOURS = "every 12 hours"
     EVERY_24_HOURS = "every 24 hours"
     AS_NEEDED = "as needed"
+    # A single dose given once and not repeated, which is neither a schedule nor "as needed".
+    ONCE_ONLY = "once only"
     ONCE_WEEKLY = "once weekly"
     ONCE_MONTHLY = "once monthly"
 

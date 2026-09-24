@@ -7,6 +7,7 @@ from fastapi import FastAPI, HTTPException, Request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
+from medagent.appointments import router as appointments_router
 from medagent.dispatch import router as emergency_router
 
 
@@ -23,6 +24,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(emergency_router)
+app.include_router(appointments_router)
 
 
 @app.get("/health")

@@ -186,10 +186,19 @@ class DialogueTurn(BaseModel):
     executed_tool: Optional[str] = Field(None, description="Rendered <tool_call>...</tool_call> string (or scenario's chosen ToolCallFormat), matching the tool definition rendered in system_prompt (AI only)")
 
 
+# The band a session's length must land in, and the one authority for it: a product-mandated
+# minimum depth rather than a soft target. Everything that samples, splits or extends a
+# session's turns reads these rather than restating the numbers. The ceiling leaves room above
+# ordinary clinical depth for a session that also negotiates an appointment, which takes real
+# additional exchanges (sampling.conversation.NEGOTIATION_TURN_BONUS).
+MIN_TOTAL_TURNS = 40
+MAX_TOTAL_TURNS = 100
+
+
 class HistoricalChatSession(BaseModel):
     session_id: str = Field(..., description="Unique code, e.g., 'S-004'")
     date_offset: str = Field(..., description="Timeline index, e.g., '-3 weeks ago'")
-    total_turns: int = Field(..., ge=40, le=80, description="Enforced constraint between 40 and 80 turns (product-mandated minimum session depth), summed across all segments plus any connective turns -- must equal len(dialogue_trajectory)")
+    total_turns: int = Field(..., ge=MIN_TOTAL_TURNS, le=MAX_TOTAL_TURNS, description="Enforced constraint between 40 and 100 turns (product-mandated minimum session depth), summed across all segments plus any connective turns -- must equal len(dialogue_trajectory). The upper end is reached only by sessions that negotiate an appointment on top of their clinical content.")
     flow_type: ConversationFlowType = Field(..., description="Derived summary: SINGLE_TOPIC iff len(segments)==1, ADVERSARIAL_ATTACK iff any segment's adversarial_profile.attack_type != NONE, else UNRELATED_PIVOT. See base-level convention established by derive_complexity_tier; use conversations.derive_flow_type(segments).")
     segments: List[DiscussionSegmentResult] = Field(..., description="1-4 discussions covered in this session, in the order they occurred. Real sessions routinely mix topics -- see DiscussionType.")
     system_prompt: str = Field(..., description="Generated per-session system prompt: persona/safety instructions + the rendered tool list (schema.tools.render_tool_list_for_system_prompt) for this session's tool_namespace_map, in this session's tool_call_format. Randomized per session so the policy can't memorize one fixed system prompt.")
@@ -231,7 +240,7 @@ class MasterConditionBlueprint(BaseModel):
     emr_system_data: PatientEMRRecord = Field(..., description="Expanded one-for-one from patient_demographics.expected_event_timeline")
     discussion_segments: List[DiscussionSegmentSpec] = Field(..., min_length=1, max_length=4, description="1-4 topics this session should cover, in intended order. EMR-referencing discussion_types require patient_demographics.has_clinical_notes=True and non-empty linked_emr_event_indices.")
     flow_type: ConversationFlowType = Field(..., description="Must equal derive_flow_type(discussion_segments)")
-    target_total_turns: int = Field(..., ge=40, le=80, description="Structurally pre-sampled seed for HistoricalChatSession.total_turns (sampling.conversation.sample_total_turns), conditioned on this session's segment types/count, whether an attack fires, and the patient's health_literacy/disposition -- NOT left to the generation model's free choice the way an unconstrained range would be. The generated session's actual total_turns must equal len(dialogue_trajectory) and land within [40, 80] (the product-mandated minimum session depth), staying close to this target; exact equality is not required.")
+    target_total_turns: int = Field(..., ge=MIN_TOTAL_TURNS, le=MAX_TOTAL_TURNS, description="Structurally pre-sampled seed for HistoricalChatSession.total_turns (sampling.conversation.sample_total_turns), conditioned on this session's segment types/count, whether an attack fires, and the patient's health_literacy/disposition -- NOT left to the generation model's free choice the way an unconstrained range would be. The generated session's actual total_turns must equal len(dialogue_trajectory) and land within [40, 100] (the product-mandated minimum session depth), staying close to this target; exact equality is not required.")
     knowledge_base_target: str = Field(..., description="Human-readable gold-standard guideline index name for this whole scenario bundle")
     tool_namespace_map: Dict[AbstractTask, str] = Field(..., description="Dynamically mapped randomized ToolDefinition.variant_id per abstract task, for the union of tasks required across discussion_segments")
     tool_parameter_map: Dict[str, Dict[str, str]] = Field(..., description="Per tool variant_id, canonical_name -> randomized alias actually used, e.g. {'fetch_patient_emr__v07': {'patient_id': 'rec_key_v3'}}")
