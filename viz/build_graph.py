@@ -17,7 +17,11 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
+from dataclasses import dataclass, field
 from pathlib import Path
+
+from dates import parse_offset
+from semantic_checks import CohortContext, build_record, cohort_context, semantic_findings
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "data"
@@ -44,26 +48,6 @@ DATE_DRIFT_TOLERANCE_DAYS = 45
 # stops being a life and starts being a defect. Deliberately wide: the rate of change between
 # neighbouring encounters (vitals_jump) is the check that does the real work.
 WEIGHT_DRIFT_CAP_KG = 45.0
-
-# The same month and year lengths the corpus itself sorts by (jobs/common/date_offsets.py).
-# Using calendar-accurate ones here instead made "-1.4 years" and "-17 months" sort in the
-# opposite order from the corpus, so ten correctly-ordered timelines were reported backwards.
-UNIT_DAYS = {"day": 1.0, "week": 7.0, "month": 30.0, "year": 365.0}
-
-_OFFSET_RE = re.compile(r"^\s*([+-]?\d+(?:\.\d+)?)\s*(day|week|month|year)s?\s*$", re.I)
-
-
-def parse_offset(raw) -> float | None:
-    """'-8 years' -> -2920.0 days. Returns None when unparseable."""
-    if raw is None:
-        return None
-    text = str(raw).strip().lower()
-    if text in {"0", "now", "today", "current", "present"}:
-        return 0.0
-    m = _OFFSET_RE.match(text)
-    if not m:
-        return None
-    return round(float(m.group(1)) * UNIT_DAYS[m.group(2)], 2)
 
 
 def regressions(times: list[float], slack: float = 3.0) -> bool:
@@ -156,7 +140,27 @@ def _finding_nodes(g: "Graph", mrn: str, idx: int, enc_nid: str, t, enc: dict) -
         g.edge(enc_nid, nid, "found")
 
 
-def build_patient(p: dict, encounters: list[dict], seed: dict, rubrics: dict | None = None) -> dict:
+@dataclass
+class PatientSources:
+    """Everything the cohort files hold about one patient, plus cohort-wide facts."""
+
+    patient: dict
+    encounters: list[dict] = field(default_factory=list)
+    seed: dict = field(default_factory=dict)
+    rubrics: dict = field(default_factory=dict)
+    context: CohortContext = field(default_factory=CohortContext)
+
+
+def build_patient(sources: PatientSources) -> dict:
+    """Flatten one patient into graph nodes, edges and coherence issues.
+
+    Args:
+        sources: The patient's biodata, EMR, chat seeds and rubrics, plus cohort context.
+
+    Returns:
+        The graph payload written to `viz/data/<cohort>/<mrn>.json`.
+    """
+    p, encounters, seed, rubrics = sources.patient, sources.encounters, sources.seed, sources.rubrics
     mrn = p["mrn_no"]
     g = Graph()
 
@@ -595,6 +599,10 @@ def build_patient(p: dict, encounters: list[dict], seed: dict, rubrics: dict | N
                 [snode["nid"]],
             )
 
+    record = build_record(p, encounters, seed)
+    for finding in semantic_findings(record, sources.context):
+        g.issue(finding.code, finding.severity.value, finding.message, list(finding.nodes))
+
     # attach issue indices back onto nodes so the UI can badge them
     by_node: dict[str, list[int]] = {}
     for i, iss in enumerate(g.issues):
@@ -644,6 +652,7 @@ def build_cohort(name: str, files: dict) -> dict | None:
     emr = json.loads(paths["emr"].read_text())
     seeds = json.loads(paths["seeds"].read_text())
     all_rubrics = load_segment_rubrics()
+    context = cohort_context(patients, emr)
 
     out_dir = OUT / name
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -655,7 +664,8 @@ def build_cohort(name: str, files: dict) -> dict | None:
         mrn = p.get("mrn_no")
         if not mrn:
             continue
-        graph = build_patient(p, emr.get(mrn) or [], seeds.get(mrn) or {}, all_rubrics.get(mrn) or {})
+        graph = build_patient(PatientSources(p, emr.get(mrn) or [], seeds.get(mrn) or {},
+                                             all_rubrics.get(mrn) or {}, context))
         (out_dir / f"{mrn}.json").write_text(json.dumps(graph, separators=(",", ":")))
         index.append(
             {

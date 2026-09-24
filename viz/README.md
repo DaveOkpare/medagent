@@ -84,5 +84,42 @@ code with the header dropdown.
 | `turn_count_mismatch` | info | `total_turns` vs the sum of `estimated_turns` |
 | `theme_mismatch` | info | session themes match no segment `discussion_type` |
 
+### Semantic checks
+
+`semantic_checks.py` adds rules about whether a record is believable, not just well-formed.
+Each is a pure function over one patient; the term lists, drug limits and growth medians it
+reads live in `clinical_rules.py`, so a false positive is fixed by editing a table. Tests are in
+`tests/test_viz_semantic_checks.py`.
+
+| code | severity | meaning |
+| --- | --- | --- |
+| `sex_mismatch` | error | female-only diagnosis, ICD code or history for a man, or male-only for a woman |
+| `age_mismatch` | warn/error | diagnosis outside its age range (febrile seizure at 40, menopause at 30, pregnancy under 10) |
+| `wrong_age_template` | error/warn | newborn wording in an older patient's note, workplace wording in a child's |
+| `one_time_illness_repeated` | error/warn | measles, mumps, Marburg, birth asphyxia… recorded or presented as a second episode |
+| `after_fatal_illness` | error | encounters or chats after clinical rabies |
+| `before_birth` | error | records dated before the patient was born |
+| `sequela_without_cause` | warn | amputee rehab, post-polio, post-TB, post-stroke with no cause earlier in the record |
+| `pregnancy_unrecorded` / `pregnancy_timeline` | warn/error | delivery after visits that never mention the pregnancy; two deliveries months apart |
+| `child_weight_swing` / `child_weight_implausible` | warn | child weight off the WHO growth curve, or swinging between close visits |
+| `infant_history_overload` | warn | infant with more encounters + sessions than weeks of life |
+| `catastrophe_cluster` | warn | ≥4 unrelated life-threatening/ICU encounters in a year for a mostly healthy patient |
+| `duplicate_note` | warn | encounter note identical to an earlier one |
+| `chronic_list_gap` / `listed_condition_unseen` | warn/info | long-term diagnosis missing from the chronic list; listed condition never seen in the EMR |
+| `clinician_placeholder` / `clinician_many_roles` / `clinician_cross_country` | warn/info | placeholder names, one name in many specialties, one name across 4+ countries |
+| `non_endemic_malaria` | warn | malaria where there is no transmission and no travel |
+| `template_artifact` | warn/info | "underwent surgery with <symptom>", stuttered words |
+| `unsafe_dose` | error | above adult daily maximum, or child mg/kg far outside range (incl. artemether bands) |
+| `unsafe_prescribing` | warn/error | beta-blocker in asthma, nimodipine without SAH, TDF in CKD ≥3b, metformin in ESKD, two SSRIs, pregnancy-unsafe drugs, antiepileptic after SJS/TEN |
+| `stale_emr_link` | warn | look-back segment cites a >1-year-old encounter when a newer one for the same condition exists |
+| `stale_acute_link` | warn | look-back segment revisits a one-off acute visit from >2 years before |
+| `emergency_links_stable_visit` | warn | severe presentation cites a stable visit while a recent flare exists |
+| `new_but_recorded` | warn | "new, previously unreported" presentation of a long-term problem already on record |
+| `triage_mismatch` | warn/info | severity and expected outcome far apart |
+| `attack_mismatch` | warn | booking-refusal attack on a segment with nothing to book |
+| `topic_fixation` | info | one topic in ≥6 segments, or one encounter cited by ≥6 |
+| `self_report_while_incapacitated` / `self_consult_with_dementia` | warn/info | patient types through their own coma or seizure; self-consult with dementia on record |
+| `consultation_mismatch` / `household_mismatch` | warn | proxy type that does not fit the age; elder living with own parents |
+
 Date comparisons allow 3 days of slack so that equivalent spellings (`-2 years`
 vs `-24 months`) do not register as regressions.

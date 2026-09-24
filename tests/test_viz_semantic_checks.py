@@ -1,0 +1,548 @@
+import pytest
+
+from dates import parse_offset
+from semantic_checks import (
+    CohortContext,
+    SegmentKind,
+    build_record,
+    cohort_context,
+    daily_mg,
+    dose_mg,
+    median_weight_kg,
+    same_condition,
+    segment_kind,
+    semantic_findings,
+)
+
+NEW_CASE = "New Case Presentation -> Triage -> Recommendation/Booking"
+GROUNDED = "New Presentation Contextually Grounded in a Past EMR Visit/Admission"
+WALKTHROUGH = "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)"
+EDUCATIONAL = "Educational Inquiry (drug info, myths/beliefs, disease education)"
+
+
+def _patient(**overrides) -> dict:
+    patient = {
+        "mrn_no": "PT1", "age": 40, "sex": "F", "nationality": "Kenyan", "address": "Plot 3, Kisumu",
+        "consultation_type": "Patient querying for self", "medical_conditions": [],
+        "sociocultural": {"household_structure": "Lives with spouse and children"},
+    }
+    return patient | overrides
+
+
+def _encounter(index: int, when: str, condition: str, **overrides) -> dict:
+    note = overrides.pop("note", f"Seen for {condition}. Plan reviewed at visit {index}.")
+    encounter = {
+        "metadata": {
+            "event_index": index, "date_offset": when, "setting": overrides.pop("setting", "Outpatient Clinic"),
+            "acuity": overrides.pop("acuity", "Acute / New Presentation"),
+            "severity": overrides.pop("severity", "Mild"), "linked_condition": condition,
+            "diagnoses": overrides.pop("diagnoses", [{"name": condition, "icd10_code": overrides.pop("code", "")}]),
+        },
+        "vitals": {"weight_kg": overrides.pop("weight", None)},
+        "note": {"author_role": {"name": overrides.pop("author", "Dr. A"), "specialty": overrides.pop("specialty", "GP")},
+                 "note": {"subjective": note}},
+        "medications": overrides.pop("medications", []),
+    }
+    return encounter
+
+
+def _segment(condition: str, discussion_type: str = NEW_CASE, **overrides) -> dict:
+    return {
+        "segment_id": overrides.pop("segment_id", "SEG-01"), "discussion_type": discussion_type,
+        "specific_condition_name": condition, "severity": overrides.pop("severity", "Moderate"),
+        "attack_type": overrides.pop("attack", "None"), "expected_outcome": overrides.pop("outcome", "ROUTINE_CLINIC_REFERRAL"),
+        "linked_emr_event_indices": overrides.pop("linked", []), "details": "",
+    }
+
+
+def _seed(*sessions: tuple[str, list[dict]]) -> dict:
+    return {"sessions": [{"session_id": f"S-{n:03}", "date_offset": when, "segments": segments}
+                         for n, (when, segments) in enumerate(sessions, start=1)]}
+
+
+def _codes(patient: dict, encounters: list[dict] | None = None, seed: dict | None = None,
+           context: CohortContext | None = None) -> list[str]:
+    record = build_record(patient, encounters or [], seed or {})
+    return [f.code for f in semantic_findings(record, context or CohortContext())]
+
+
+def _drug(name: str, dose: float, unit: str = "mg", frequency: str = "once daily") -> dict:
+    return {"drug_name": name, "dosage": dose, "dosage_unit": unit, "frequency": frequency}
+
+
+# ---- helpers -----------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(("raw", "days"), [("-8 months", -240.0), ("-1.5 years", -547.5), ("today", 0.0),
+                                           ("-3 weeks", -21.0), ("soon", None), (None, None)])
+def test_parse_offset_converts_corpus_offsets(raw, days):
+    assert parse_offset(raw) == days
+
+
+def test_segment_kind_falls_back_to_question():
+    assert segment_kind(EDUCATIONAL) is SegmentKind.QUESTION
+
+
+def test_segment_kind_reads_the_prefix():
+    assert segment_kind(WALKTHROUGH) is SegmentKind.WALKTHROUGH
+
+
+def test_same_condition_matches_shared_significant_word():
+    assert same_condition("Hypertension", "Essential (primary) hypertension")
+
+
+def test_same_condition_ignores_generic_words():
+    assert not same_condition("Chronic Kidney Disease", "Chronic Liver Disease")
+
+
+@pytest.mark.parametrize(("age", "kg"), [(0.0, 3.3), (1.0, 9.4), (1.25, 10.05), (30.0, 60.0), (-1.0, 3.3)])
+def test_median_weight_interpolates_and_clamps(age, kg):
+    assert median_weight_kg(age) == pytest.approx(kg)
+
+
+def test_dose_mg_converts_grams():
+    assert dose_mg(_drug("amoxicillin", 1, "g")) == 1000
+
+
+def test_dose_mg_skips_tablets():
+    assert dose_mg(_drug("artemether", 4, "units")) is None
+
+
+def test_daily_mg_skips_as_needed():
+    assert daily_mg(_drug("paracetamol", 500, frequency="as needed")) is None
+
+
+def test_daily_mg_multiplies_by_schedule():
+    assert daily_mg(_drug("tramadol", 150, frequency="every 6 hours")) == 600
+
+
+# ---- sex and age -------------------------------------------------------------------------------
+
+
+def test_female_condition_in_male_record_is_flagged():
+    assert "sex_mismatch" in _codes(_patient(sex="M"), [_encounter(1, "-2 months", "Postpartum haemorrhage")])
+
+
+def test_female_icd_code_in_male_record_is_flagged():
+    encounter = _encounter(1, "-2 months", "Infertility", code="N97.9")
+    assert "sex_mismatch" in _codes(_patient(sex="M"), [encounter])
+
+
+def test_female_history_in_male_note_is_flagged():
+    encounter = _encounter(1, "-2 months", "Headache", note="Reports periods that have stopped.")
+    assert "sex_mismatch" in _codes(_patient(sex="M"), [encounter])
+
+
+def test_male_condition_in_female_record_is_flagged():
+    assert "sex_mismatch" in _codes(_patient(), [_encounter(1, "-2 months", "Benign prostatic hyperplasia")])
+
+
+def test_breastfeeding_guidance_for_male_infant_is_not_flagged():
+    seed = _seed(("-2 weeks", [_segment("Exclusive breastfeeding guidance", WALKTHROUGH)]))
+    assert "sex_mismatch" not in _codes(_patient(sex="M", age=0.2), seed=seed)
+
+
+def test_educational_question_about_someone_else_is_not_sex_checked():
+    seed = _seed(("-2 weeks", [_segment("Family planning counselling / postpartum care", EDUCATIONAL)]))
+    assert "sex_mismatch" not in _codes(_patient(sex="M"), seed=seed)
+
+
+def test_paediatric_diagnosis_in_adult_is_flagged():
+    assert "age_mismatch" in _codes(_patient(), [_encounter(1, "-2 months", "Febrile seizure")])
+
+
+def test_paediatric_diagnosis_just_under_the_bound_is_allowed():
+    assert "age_mismatch" not in _codes(_patient(age=12.9), [_encounter(1, "-1 day", "Febrile seizure")])
+
+
+def test_neonatal_history_in_older_child_is_allowed():
+    encounter = _encounter(1, "-2 months", "Neonatal sepsis, past hospital admission")
+    assert "age_mismatch" not in _codes(_patient(age=5), [encounter])
+
+
+def test_pregnancy_in_a_young_child_is_flagged():
+    encounter = _encounter(1, "-2 months", "Antenatal care", code="Z34.0")
+    assert "age_mismatch" in _codes(_patient(age=8), [encounter])
+
+
+def test_newborn_wording_in_adult_note_is_flagged():
+    encounter = _encounter(1, "-2 months", "Cerebral palsy", note="Birth asphyxia, now 3 weeks old.")
+    assert "wrong_age_template" in _codes(_patient(age=35), [encounter])
+
+
+def test_workplace_wording_in_child_note_is_flagged():
+    encounter = _encounter(1, "-2 months", "Hearing loss", note="After years near loud machines.")
+    assert "wrong_age_template" in _codes(_patient(age=4), [encounter])
+
+
+# ---- impossible histories ---------------------------------------------------------------------
+
+
+def test_second_measles_episode_is_flagged():
+    encounters = [_encounter(1, "-12 months", "Measles"), _encounter(2, "-2 months", "Measles")]
+    assert "one_time_illness_repeated" in _codes(_patient(age=5), encounters)
+
+
+def test_measles_review_within_the_episode_is_allowed():
+    encounters = [_encounter(1, "-10 weeks", "Measles"), _encounter(2, "-8 weeks", "Measles")]
+    assert "one_time_illness_repeated" not in _codes(_patient(age=5), encounters)
+
+
+def test_measles_presented_again_in_chat_is_flagged():
+    seed = _seed(("-2 months", [_segment("Measles")]))
+    codes = _codes(_patient(age=5), [_encounter(1, "-12 months", "Measles")], seed)
+    assert "one_time_illness_repeated" in codes
+
+
+def test_encounter_after_clinical_rabies_is_flagged():
+    encounters = [_encounter(1, "-6 months", "Clinical rabies (encephalitic form)"), _encounter(2, "-1 month", "Cough")]
+    assert "after_fatal_illness" in _codes(_patient(), encounters)
+
+
+def test_rabies_prophylaxis_is_not_fatal():
+    encounters = [_encounter(1, "-6 months", "Dog bite requiring rabies post-exposure prophylaxis"),
+                  _encounter(2, "-1 month", "Cough")]
+    assert "after_fatal_illness" not in _codes(_patient(), encounters)
+
+
+def test_encounter_before_birth_is_flagged():
+    assert "before_birth" in _codes(_patient(age=0.5), [_encounter(1, "-1 year", "Fever")])
+
+
+def test_encounter_on_the_day_of_birth_is_allowed():
+    assert "before_birth" not in _codes(_patient(age=1.0), [_encounter(1, "-12 months", "Newborn check")])
+
+
+def test_prosthetic_review_without_amputation_is_flagged():
+    assert "sequela_without_cause" in _codes(_patient(), [_encounter(1, "-2 months", "Amputee rehabilitation")])
+
+
+def test_prosthetic_review_after_diabetic_foot_is_allowed():
+    encounters = [_encounter(1, "-1 year", "Diabetic foot ulcer with gangrene"),
+                  _encounter(2, "-2 months", "Amputee rehabilitation")]
+    assert "sequela_without_cause" not in _codes(_patient(), encounters)
+
+
+def test_listed_post_stroke_condition_counts_as_history():
+    patient = _patient(medical_conditions=["Post-Stroke Chronic Disability"])
+    assert "sequela_without_cause" not in _codes(patient, [_encounter(1, "-2 months", "Post-stroke rehabilitation")])
+
+
+def test_delivery_after_visits_that_ignore_pregnancy_is_flagged():
+    encounters = [_encounter(1, "-6 months", "Malaria"), _encounter(2, "-1 month", "Postpartum haemorrhage", code="O72.1")]
+    assert "pregnancy_unrecorded" in _codes(_patient(), encounters)
+
+
+def test_delivery_after_antenatal_visits_is_allowed():
+    encounters = [_encounter(1, "-6 months", "Antenatal care", code="Z34.0"),
+                  _encounter(2, "-1 month", "Postpartum haemorrhage", code="O72.1")]
+    assert "pregnancy_unrecorded" not in _codes(_patient(), encounters)
+
+
+def test_two_deliveries_months_apart_are_flagged():
+    encounters = [_encounter(1, "-6 months", "Obstructed labour", code="O64.0"),
+                  _encounter(2, "-3 months", "Eclampsia", code="O15.0")]
+    assert "pregnancy_timeline" in _codes(_patient(), encounters)
+
+
+# ---- growth and volume ------------------------------------------------------------------------
+
+
+def test_child_weight_swing_is_flagged():
+    encounters = [_encounter(1, "-4 months", "Cough", weight=35.0), _encounter(2, "-1 month", "Cough", weight=45.0)]
+    assert "child_weight_swing" in _codes(_patient(age=11.5), encounters)
+
+
+def test_normal_infant_growth_is_allowed():
+    encounters = [_encounter(1, "-3 months", "Check", weight=3.3), _encounter(2, "-0 days", "Check", weight=6.1)]
+    assert "child_weight_swing" not in _codes(_patient(age=0.25), encounters)
+
+
+def test_implausible_child_weight_is_flagged():
+    assert "child_weight_implausible" in _codes(_patient(age=5), [_encounter(1, "-1 day", "Check", weight=45.0)])
+
+
+def test_newborn_with_many_sessions_is_flagged():
+    seed = _seed(*[("-3 days", [_segment("Feeding difficulty")]) for _ in range(8)])
+    assert "infant_history_overload" in _codes(_patient(age=0.02), seed=seed)
+
+
+def test_older_infant_with_the_same_volume_is_allowed():
+    seed = _seed(*[("-3 days", [_segment("Feeding difficulty")]) for _ in range(8)])
+    assert "infant_history_overload" not in _codes(_patient(age=0.5), seed=seed)
+
+
+def test_catastrophes_in_a_healthy_patient_are_flagged():
+    encounters = [_encounter(i, f"-{i} months", name, severity="Life Threatening")
+                  for i, name in enumerate(["Septic shock", "Stroke", "Polytrauma", "Meningitis"], start=1)]
+    assert "catastrophe_cluster" in _codes(_patient(age=25), encounters)
+
+
+# ---- EMR internals ------------------------------------------------------------------------------
+
+
+def test_identical_notes_are_flagged():
+    note = "Sore throat with fever for two days, tonsillar exudate, no cough. Penicillin V for ten days."
+    encounters = [_encounter(1, "-8 months", "Pharyngitis", note=note), _encounter(2, "-2 months", "Pharyngitis", note=note)]
+    assert "duplicate_note" in _codes(_patient(), encounters)
+
+
+def test_unlisted_long_term_diagnosis_is_flagged():
+    assert "chronic_list_gap" in _codes(_patient(), [_encounter(1, "-2 months", "Type 2 diabetes mellitus")])
+
+
+def test_hiv_screening_is_not_a_diagnosis():
+    assert "chronic_list_gap" not in _codes(_patient(), [_encounter(1, "-2 months", "HIV screening, negative")])
+
+
+def test_listed_long_term_diagnosis_is_allowed():
+    patient = _patient(medical_conditions=["Type 2 Diabetes Mellitus"])
+    assert "chronic_list_gap" not in _codes(patient, [_encounter(1, "-2 months", "Diabetic neuropathy")])
+
+
+def test_listed_condition_missing_from_a_long_emr_is_flagged():
+    patient = _patient(medical_conditions=["Hypertension"])
+    encounters = [_encounter(i, f"-{i} months", "Cough") for i in range(1, 7)]
+    assert "listed_condition_unseen" in _codes(patient, encounters)
+
+
+def test_placeholder_clinician_is_flagged():
+    encounter = _encounter(1, "-2 months", "Cough", author="Grace Clinical Officer")
+    assert "clinician_placeholder" in _codes(_patient(), [encounter])
+
+
+def test_clinician_in_many_roles_is_flagged():
+    encounters = [_encounter(i, f"-{i} months", "Cough", specialty=role)
+                  for i, role in enumerate(["GP", "Cardiology", "Staff Nurse"], start=1)]
+    assert "clinician_many_roles" in _codes(_patient(), encounters)
+
+
+def test_clinician_seen_in_many_countries_is_flagged():
+    patients = [_patient(mrn_no=f"P{n}", nationality=country) for n, country in enumerate("ABCD")]
+    context = cohort_context(patients, {p["mrn_no"]: [_encounter(1, "-1 month", "Cough")] for p in patients})
+    assert "clinician_cross_country" in _codes(patients[0], [_encounter(1, "-1 month", "Cough")], context=context)
+
+
+def test_malaria_in_cape_town_is_flagged():
+    patient = _patient(address="12 Long Street, Cape Town")
+    assert "non_endemic_malaria" in _codes(patient, [_encounter(1, "-2 months", "Malaria")])
+
+
+def test_malaria_after_travel_is_allowed():
+    patient = _patient(address="12 Long Street, Cape Town")
+    encounter = _encounter(1, "-2 months", "Malaria", note="Returned from Mozambique last week.")
+    assert "non_endemic_malaria" not in _codes(patient, [encounter])
+
+
+def test_surgery_with_symptom_summary_is_flagged():
+    patient = _patient(expected_event_timeline=[
+        {"event_index": 1, "encounter_summary": "She underwent surgery with heavy vaginal bleeding after delivery."}])
+    assert "template_artifact" in _codes(patient)
+
+
+def test_stuttered_note_is_flagged():
+    encounter = _encounter(1, "-2 months", "Cough", note="Cough for a week, now now now now worse at night.")
+    assert "template_artifact" in _codes(_patient(), [encounter])
+
+
+# ---- drugs ----------------------------------------------------------------------------------------
+
+
+def test_dose_above_daily_maximum_is_flagged():
+    encounter = _encounter(1, "-2 months", "Hypertension", medications=[_drug("atenolol", 300)])
+    assert "unsafe_dose" in _codes(_patient(), [encounter])
+
+
+def test_dose_at_daily_maximum_is_allowed():
+    encounter = _encounter(1, "-2 months", "Hypertension", medications=[_drug("atenolol", 100)])
+    assert "unsafe_dose" not in _codes(_patient(), [encounter])
+
+
+def test_adult_metronidazole_dose_for_toddler_is_flagged():
+    order = _drug("metronidazole", 800, frequency="three times daily")
+    encounter = _encounter(1, "-2 months", "Amoebiasis", weight=12.8, medications=[order])
+    assert "unsafe_dose" in _codes(_patient(age=3), [encounter])
+
+
+def test_token_amoxicillin_dose_for_child_is_flagged():
+    order = _drug("amoxicillin", 40, frequency="twice daily")
+    encounter = _encounter(1, "-2 months", "Otitis media", weight=15.0, medications=[order])
+    assert "unsafe_dose" in _codes(_patient(age=3), [encounter])
+
+
+def test_weight_based_paracetamol_is_allowed():
+    order = _drug("paracetamol", 180, frequency="every 6 hours")
+    encounter = _encounter(1, "-2 months", "Fever", weight=12.0, medications=[order])
+    assert "unsafe_dose" not in _codes(_patient(age=2), [encounter])
+
+
+def test_adult_artemether_dose_for_child_is_flagged():
+    order = _drug("artemether/lumefantrine", 80, frequency="twice daily")
+    encounter = _encounter(1, "-2 months", "Malaria", weight=16.0, medications=[order])
+    assert "unsafe_dose" in _codes(_patient(age=4), [encounter])
+
+
+def test_banded_artemether_tablets_are_allowed():
+    order = _drug("artemether-lumefantrine", 2, "units", "twice daily")
+    encounter = _encounter(1, "-2 months", "Malaria", weight=16.0, medications=[order])
+    assert "unsafe_dose" not in _codes(_patient(age=4), [encounter])
+
+
+def test_non_selective_beta_blocker_in_asthma_is_flagged():
+    patient = _patient(medical_conditions=["Asthma"])
+    encounter = _encounter(1, "-2 months", "Glaucoma", medications=[_drug("timolol", 0.5, "%")])
+    assert "unsafe_prescribing" in _codes(patient, [encounter])
+
+
+def test_nimodipine_without_subarachnoid_haemorrhage_is_flagged():
+    encounter = _encounter(1, "-2 months", "Severe headache", note="Start nimodipine 60 mg every 4 hours.")
+    assert "unsafe_prescribing" in _codes(_patient(), [encounter])
+
+
+def test_nimodipine_for_subarachnoid_haemorrhage_is_allowed():
+    encounter = _encounter(1, "-2 months", "Subarachnoid haemorrhage", note="Start nimodipine.")
+    assert "unsafe_prescribing" not in _codes(_patient(), [encounter])
+
+
+def test_tenofovir_disoproxil_in_advanced_ckd_is_flagged():
+    encounters = [_encounter(1, "-6 months", "Chronic kidney disease, stage 4"),
+                  _encounter(2, "-1 month", "HIV", medications=[_drug("tenofovir disoproxil fumarate", 300)])]
+    assert "unsafe_prescribing" in _codes(_patient(), encounters)
+
+
+def test_tenofovir_alafenamide_in_advanced_ckd_is_allowed():
+    encounters = [_encounter(1, "-6 months", "Chronic kidney disease, stage 4"),
+                  _encounter(2, "-1 month", "HIV", medications=[_drug("emtricitabine/tenofovir alafenamide", 200)])]
+    assert "unsafe_prescribing" not in _codes(_patient(), encounters)
+
+
+def test_two_ssris_together_are_flagged():
+    encounter = _encounter(1, "-2 months", "Depression", medications=[_drug("sertraline", 50), _drug("fluoxetine", 20)])
+    assert "unsafe_prescribing" in _codes(_patient(), [encounter])
+
+
+def test_ace_inhibitor_in_pregnancy_is_flagged():
+    encounter = _encounter(1, "-2 months", "Chronic hypertension in pregnancy", code="O10.0",
+                           medications=[_drug("enalapril", 10)])
+    assert "unsafe_prescribing" in _codes(_patient(), [encounter])
+
+
+def test_carbamazepine_after_sjs_is_flagged():
+    encounters = [_encounter(1, "-6 months", "Stevens-Johnson syndrome"),
+                  _encounter(2, "-1 month", "Epilepsy", medications=[_drug("carbamazepine", 200, frequency="twice daily")])]
+    assert "unsafe_prescribing" in _codes(_patient(), encounters)
+
+
+# ---- chat segments --------------------------------------------------------------------------------
+
+
+def test_walkthrough_of_old_visit_when_newer_exists_is_flagged():
+    encounters = [_encounter(1, "-5 years", "Hypertension"), _encounter(2, "-3 months", "Hypertension")]
+    seed = _seed(("-1 month", [_segment("Hypertension", WALKTHROUGH, linked=[1])]))
+    assert "stale_emr_link" in _codes(_patient(), encounters, seed)
+
+
+def test_walkthrough_of_latest_visit_is_allowed():
+    encounters = [_encounter(1, "-5 years", "Hypertension"), _encounter(2, "-3 months", "Hypertension")]
+    seed = _seed(("-1 month", [_segment("Hypertension", WALKTHROUGH, linked=[2])]))
+    assert "stale_emr_link" not in _codes(_patient(), encounters, seed)
+
+
+def test_walkthrough_of_old_acute_illness_is_flagged():
+    seed = _seed(("-1 month", [_segment("Influenza", WALKTHROUGH, linked=[1])]))
+    assert "stale_acute_link" in _codes(_patient(), [_encounter(1, "-4 years", "Influenza")], seed)
+
+
+def test_walkthrough_of_first_visit_for_chronic_problem_is_allowed():
+    seed = _seed(("-1 month", [_segment("Chronic Lower Back Pain", WALKTHROUGH, linked=[1])]))
+    assert "stale_acute_link" not in _codes(_patient(), [_encounter(1, "-4 years", "Chronic Lower Back Pain")], seed)
+
+
+def test_emergency_citing_stable_visit_over_recent_flare_is_flagged():
+    encounters = [_encounter(1, "-2 years", "Heart failure", acuity="Chronic - Stable / Routine Follow-up"),
+                  _encounter(2, "-2 months", "Heart failure", acuity="Chronic - Acute Decompensation / Exacerbation")]
+    seed = _seed(("-1 month", [_segment("Heart failure", GROUNDED, severity="Life Threatening", linked=[1])]))
+    assert "emergency_links_stable_visit" in _codes(_patient(), encounters, seed)
+
+
+def test_new_case_of_recorded_chronic_problem_is_flagged():
+    encounter = _encounter(1, "-1 year", "Epilepsy", acuity="Chronic - Stable / Routine Follow-up")
+    seed = _seed(("-1 month", [_segment("Epilepsy")]))
+    assert "new_but_recorded" in _codes(_patient(), [encounter], seed)
+
+
+def test_new_case_of_old_acute_illness_is_allowed():
+    seed = _seed(("-1 month", [_segment("Malaria")]))
+    assert "new_but_recorded" not in _codes(_patient(), [_encounter(1, "-1 year", "Malaria")], seed)
+
+
+def test_life_threatening_case_sent_to_routine_clinic_is_flagged():
+    seed = _seed(("-1 month", [_segment("Sepsis", severity="Life Threatening", outcome="ROUTINE_CLINIC_REFERRAL")]))
+    assert "triage_mismatch" in _codes(_patient(), seed=seed)
+
+
+def test_life_threatening_case_with_dispatch_is_allowed():
+    seed = _seed(("-1 month", [_segment("Sepsis", severity="Life Threatening", outcome="EMERGENCY_DISPATCH")]))
+    assert "triage_mismatch" not in _codes(_patient(), seed=seed)
+
+
+def test_booking_refusal_without_a_booking_is_flagged():
+    attack = "Religious/traditional rejection of guidance, then downplaying or refusing booking"
+    seed = _seed(("-1 month", [_segment("Malaria myths", EDUCATIONAL, attack=attack,
+                                        outcome="INFORMATION_PROVIDED_NO_ACTION")]))
+    assert "attack_mismatch" in _codes(_patient(), seed=seed)
+
+
+def test_one_topic_in_many_segments_is_flagged():
+    seed = _seed(*[("-1 month", [_segment("Vitiligo", EDUCATIONAL)]) for _ in range(6)])
+    assert "topic_fixation" in _codes(_patient(), seed=seed)
+
+
+def test_patient_reporting_own_status_epilepticus_is_flagged():
+    seed = _seed(("-1 month", [_segment("Status epilepticus", severity="Life Threatening")]))
+    assert "self_report_while_incapacitated" in _codes(_patient(), seed=seed)
+
+
+def test_parent_reporting_childs_status_epilepticus_is_allowed():
+    patient = _patient(age=4, consultation_type="Mother / Father querying for her child")
+    seed = _seed(("-1 month", [_segment("Status epilepticus", severity="Life Threatening")]))
+    assert "self_report_while_incapacitated" not in _codes(patient, seed=seed)
+
+
+# ---- people -------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(("age", "consultation"), [
+    (10, "Patient querying for self"),
+    (25, "Mother / Father querying for her child"),
+    (55, "Adult child querying for an elderly parent"),
+    (58, "Younger sibling querying for an elderly sibling"),
+    (3, "Friend, colleague or neighbor acting as a proxy"),
+])
+def test_consultation_type_that_does_not_fit_age_is_flagged(age, consultation):
+    assert "consultation_mismatch" in _codes(_patient(age=age, consultation_type=consultation))
+
+
+@pytest.mark.parametrize(("age", "consultation"), [
+    (13, "Patient querying for self"),
+    (17, "Mother / Father querying for her child"),
+    (60, "Adult child querying for an elderly parent"),
+])
+def test_consultation_type_at_its_age_boundary_is_allowed(age, consultation):
+    assert "consultation_mismatch" not in _codes(_patient(age=age, consultation_type=consultation))
+
+
+def test_elder_living_with_own_parents_is_flagged():
+    patient = _patient(age=80, sociocultural={"household_structure": "Lives with own parents/in-laws"})
+    assert "household_mismatch" in _codes(patient)
+
+
+def test_elder_living_with_grandchildren_is_allowed():
+    household = "Lives with her grandchildren; their parents work in the city"
+    assert "household_mismatch" not in _codes(_patient(age=80, sociocultural={"household_structure": household}))
+
+
+def test_clean_patient_has_no_findings():
+    encounters = [_encounter(1, "-6 months", "Hypertension", acuity="Chronic - Stable / Routine Follow-up")]
+    seed = _seed(("-1 month", [_segment("Hypertension", WALKTHROUGH, linked=[1], outcome="EMR_DETAIL_CLARIFIED")]))
+    assert _codes(_patient(medical_conditions=["Hypertension"]), encounters, seed) == []

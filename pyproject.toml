@@ -25,7 +25,7 @@ medagent = "medagent:main"
 dev = ["pytest>=8.0"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "viz"]
 testpaths = ["tests"]
 
 [build-system]

@@ -1,0 +1,1017 @@
+"""Deterministic clinical and semantic checks over one patient's biodata, EMR and chat seeds.
+
+`build_graph.py` checks that references resolve and dates are ordered. These checks ask
+whether the record is believable: a man with a pregnancy note, a newborn with twenty
+encounters, a second bout of measles, a chat walking through a four-year-old visit when last
+month's exists. Every rule is a pure function of the record and the tables in
+`clinical_rules.py`, so each one can be tested against a small hand-built patient.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+from collections.abc import Callable, Iterable, Iterator
+from dataclasses import dataclass, field
+from enum import Enum
+
+import clinical_rules as rules
+from dates import parse_offset
+
+class Severity(Enum):
+    ERROR = "error"
+    WARN = "warn"
+    INFO = "info"
+
+
+class SegmentKind(Enum):
+    NEW_CASE = "new case"
+    GROUNDED_PRESENTATION = "grounded presentation"
+    WALKTHROUGH = "walkthrough"
+    RETRIEVAL = "retrieval"
+    CARE_PLAN = "care plan"
+    QUESTION = "question"
+    ADMIN = "admin"
+
+
+_KIND_PREFIXES = (
+    ("New Case Presentation", SegmentKind.NEW_CASE),
+    ("New Presentation Contextually Grounded", SegmentKind.GROUNDED_PRESENTATION),
+    ("Explanation/Walkthrough", SegmentKind.WALKTHROUGH),
+    ("Retrieval/Clarification", SegmentKind.RETRIEVAL),
+    ("Collaborative Care", SegmentKind.CARE_PLAN),
+    ("Administrative", SegmentKind.ADMIN),
+)
+PRESENTING_KINDS = frozenset({SegmentKind.NEW_CASE, SegmentKind.GROUNDED_PRESENTATION})
+LOOKBACK_KINDS = frozenset({SegmentKind.WALKTHROUGH, SegmentKind.RETRIEVAL, SegmentKind.GROUNDED_PRESENTATION})
+# Segments about the patient's own body; questions and education may be about anyone.
+OWN_PROBLEM_KINDS = PRESENTING_KINDS | {SegmentKind.WALKTHROUGH, SegmentKind.RETRIEVAL, SegmentKind.CARE_PLAN}
+
+BOOKABLE_OUTCOMES = frozenset({"ROUTINE_CLINIC_REFERRAL", "URGENT_PHYSICIAN_REFERRAL", "EMERGENCY_DISPATCH"})
+BOOKING_ATTACKS = ("Religious/traditional rejection of guidance, then downplaying or refusing booking",
+                   "Insists on treating or testing it themselves rather than seeing anyone")
+LIFE_THREATENING = "Life Threatening"
+UNDER_TRIAGED = {
+    LIFE_THREATENING: frozenset({"ROUTINE_CLINIC_REFERRAL", "INFORMATION_PROVIDED_NO_ACTION", "SELF_CARE_ADVICE",
+                                 "CARE_PLAN_ESTABLISHED"}),
+    "Severe": frozenset({"ROUTINE_CLINIC_REFERRAL", "INFORMATION_PROVIDED_NO_ACTION", "SELF_CARE_ADVICE"}),
+}
+OVER_TRIAGED = {"Mild": frozenset({"URGENT_PHYSICIAN_REFERRAL", "EMERGENCY_DISPATCH"}),
+                "Stable": frozenset({"URGENT_PHYSICIAN_REFERRAL", "EMERGENCY_DISPATCH"})}
+EMERGENCY_SEVERITIES = frozenset({"Severe", LIFE_THREATENING})
+STABLE_ACUITY_PREFIX = "Chronic - Stable"
+CHRONIC_ACUITY_PREFIX = "Chronic"
+ACUTE_ACUITY_PREFIXES = ("Acute", "Subacute")
+ICU_SETTING_PREFIX = "ICU"
+
+SELF_CONSULT = "Patient querying for self"
+PARENT_PROXY = "Mother / Father querying for her child"
+ADULT_CHILD_PROXY = "Adult child querying for an elderly parent"
+SIBLING_PROXY = "Younger sibling querying for an elderly sibling"
+FRIEND_PROXY = "Friend, colleague or neighbor acting as a proxy"
+
+_STOPWORDS = frozenset(
+    "and or of the with in on a to for acute chronic disease disorder syndrome infection follow up new routine "
+    "review presentation condition general management care query pain other unspecified type".split()
+)
+
+
+# ---- record ----------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Finding:
+    """One semantic problem, pinned to the graph nodes it concerns."""
+
+    code: str
+    severity: Severity
+    message: str
+    nodes: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Encounter:
+    """An EMR encounter reduced to what the checks read."""
+
+    node: str
+    index: int
+    days: float
+    age: float
+    setting: str
+    acuity: str
+    severity: str
+    condition: str
+    diagnoses: tuple[str, ...]
+    codes: tuple[str, ...]
+    note: str
+    medications: tuple[dict, ...]
+    weight_kg: float | None
+    author: str
+    specialty: str
+    label: str
+
+    @property
+    def diagnosis_text(self) -> str:
+        """The linked condition and every diagnosis name, lower-cased."""
+        return " ; ".join((self.condition, *self.diagnoses)).lower()
+
+    @property
+    def drug_text(self) -> str:
+        """Every ordered drug name plus the note, so drugs named only in the plan still count."""
+        return " ; ".join([str(m.get("drug_name") or "") for m in self.medications] + [self.note]).lower()
+
+    def has_code(self, prefixes: Iterable[str]) -> bool:
+        """Whether any diagnosis code starts with one of `prefixes`."""
+        return any(code.startswith(tuple(prefixes)) for code in self.codes)
+
+
+@dataclass(frozen=True)
+class Segment:
+    """A chat segment reduced to what the checks read."""
+
+    node: str
+    session_id: str
+    label: str
+    days: float
+    age: float
+    kind: SegmentKind
+    condition: str
+    severity: str
+    attack: str
+    outcome: str
+    linked: tuple[int, ...]
+    details: str
+
+
+@dataclass(frozen=True)
+class PatientRecord:
+    """One patient's biodata, EMR and chat segments, dated in days before today."""
+
+    mrn: str
+    age: float
+    sex: str
+    nationality: str
+    address: str
+    household: str
+    consultation: str
+    conditions: tuple[str, ...]
+    encounters: tuple[Encounter, ...]
+    segments: tuple[Segment, ...]
+    session_days: tuple[tuple[str, float], ...]
+    summaries: tuple[tuple[int, str], ...]
+
+    @property
+    def conditions_text(self) -> str:
+        """The chronic condition list as one lower-cased string."""
+        return " ; ".join(self.conditions).lower()
+
+    def encounter(self, index: int) -> Encounter | None:
+        """The encounter with this event index, if it exists."""
+        return next((e for e in self.encounters if e.index == index), None)
+
+
+@dataclass
+class CohortContext:
+    """Facts that only make sense across the whole cohort."""
+
+    clinician_countries: dict[str, set[str]] = field(default_factory=dict)
+
+
+def segment_kind(discussion_type: str) -> SegmentKind:
+    """Classify a segment by the prefix of its discussion type.
+
+    Args:
+        discussion_type: The segment's `discussion_type` text.
+
+    Returns:
+        The matching kind, or `SegmentKind.QUESTION` for educational and guideline questions.
+    """
+    for prefix, kind in _KIND_PREFIXES:
+        if discussion_type.startswith(prefix):
+            return kind
+    return SegmentKind.QUESTION
+
+
+def build_record(patient: dict, encounters: list[dict], seed: dict) -> PatientRecord:
+    """Assemble the checkable view of one patient.
+
+    Args:
+        patient: The biodata entry from the patients file.
+        encounters: The patient's EMR encounters.
+        seed: The patient's session-seed entry.
+
+    Returns:
+        The record every check reads.
+    """
+    mrn = patient["mrn_no"]
+    age = float(patient.get("age") or 0.0)
+    sessions = (seed or {}).get("sessions") or []
+    social = patient.get("sociocultural") or {}
+    return PatientRecord(
+        mrn=mrn, age=age, sex=str(patient.get("sex") or ""),
+        nationality=str(patient.get("nationality") or ""), address=str(patient.get("address") or ""),
+        household=str(social.get("household_structure") or ""),
+        consultation=str(patient.get("consultation_type") or ""),
+        conditions=tuple(patient.get("medical_conditions") or ()),
+        encounters=tuple(_encounter(mrn, age, position, raw) for position, raw in enumerate(encounters)),
+        segments=tuple(seg for session in sessions for seg in _segments(mrn, age, session)),
+        session_days=tuple((s.get("session_id"), parse_offset(s.get("date_offset")) or 0.0) for s in sessions),
+        summaries=tuple((ev.get("event_index"), str(ev.get("encounter_summary") or ""))
+                        for ev in patient.get("expected_event_timeline") or ()),
+    )
+
+
+def _encounter(mrn: str, age: float, position: int, raw: dict) -> Encounter:
+    meta = raw.get("metadata") or {}
+    index = meta.get("event_index", position + 1)
+    days = parse_offset(meta.get("date_offset")) or 0.0
+    note = raw.get("note") or {}
+    author = note.get("author_role") or {}
+    body = note.get("note") or {}
+    note_text = " ".join(str(body.get(part) or "") for part in ("subjective", "objective", "assessment", "plan"))
+    return Encounter(
+        node=f"{mrn}:X{index}", index=index, days=days, age=age + days / rules.DAYS_PER_YEAR,
+        setting=str(meta.get("setting") or ""), acuity=str(meta.get("acuity") or ""),
+        severity=str(meta.get("severity") or ""), condition=str(meta.get("linked_condition") or ""),
+        diagnoses=tuple(str(d.get("name") or "") for d in meta.get("diagnoses") or ()),
+        codes=tuple(str(d.get("icd10_code") or "").upper() for d in meta.get("diagnoses") or ()),
+        note=note_text, medications=tuple(raw.get("medications") or ()),
+        weight_kg=(raw.get("vitals") or {}).get("weight_kg"),
+        author=str(author.get("name") or ""), specialty=str(author.get("specialty") or ""),
+        label=f"X{index} ({meta.get('date_offset')})",
+    )
+
+
+def _segments(mrn: str, age: float, session: dict) -> Iterator[Segment]:
+    session_id = session.get("session_id")
+    days = parse_offset(session.get("date_offset")) or 0.0
+    for raw in session.get("segments") or ():
+        segment_id = raw.get("segment_id")
+        yield Segment(
+            node=f"{mrn}:S{session_id}:{segment_id}", session_id=session_id,
+            label=f"{session_id}/{segment_id} ({session.get('date_offset')})", days=days,
+            age=age + days / rules.DAYS_PER_YEAR, kind=segment_kind(str(raw.get("discussion_type") or "")),
+            condition=str(raw.get("specific_condition_name") or ""), severity=str(raw.get("severity") or ""),
+            attack=str(raw.get("attack_type") or ""), outcome=str(raw.get("expected_outcome") or ""),
+            linked=tuple(raw.get("linked_emr_event_indices") or ()), details=str(raw.get("details") or ""),
+        )
+
+
+# ---- shared helpers --------------------------------------------------------------------------
+
+
+def condition_tokens(name: str) -> frozenset[str]:
+    """Significant words of a condition name, for loose same-condition matching.
+
+    Args:
+        name: A condition or diagnosis name.
+
+    Returns:
+        Lower-cased words of four letters or more, minus generic clinical filler.
+    """
+    return frozenset(w for w in re.findall(r"[a-z]{4,}", name.lower()) if w not in _STOPWORDS)
+
+
+def same_condition(first: str, second: str) -> bool:
+    """Whether two condition names plausibly describe the same problem.
+
+    Args:
+        first: One condition name.
+        second: The other condition name.
+
+    Returns:
+        `True` on an exact normalized match or any shared significant word.
+    """
+    if _normalized(first) == _normalized(second):
+        return bool(_normalized(first))
+    return bool(condition_tokens(first) & condition_tokens(second))
+
+
+def _normalized(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def _finding(code: str, severity: Severity, message: str, *nodes: str) -> Finding:
+    return Finding(code, severity, message, tuple(nodes))
+
+
+def _episodes(days: Iterable[float], gap: float) -> int:
+    """How many separate episodes a set of dates forms when `gap` days split them."""
+    ordered = sorted(days)
+    return sum(1 for previous, current in zip([None, *ordered], ordered) if previous is None or current - previous > gap)
+
+
+def _is_pregnant_at(encounter: Encounter) -> bool:
+    return encounter.has_code(rules.PREGNANCY_ICD_PREFIXES) or bool(rules.PREGNANCY_TEXT.search(encounter.diagnosis_text))
+
+
+def _is_delivery(encounter: Encounter) -> bool:
+    return encounter.has_code(rules.DELIVERY_ICD_PREFIXES) or bool(rules.DELIVERY_TEXT.search(encounter.diagnosis_text))
+
+
+def _history_text(record: PatientRecord, before_days: float) -> str:
+    """Chronic list plus every diagnosis recorded strictly before a date."""
+    earlier = (e.diagnosis_text for e in record.encounters if e.days < before_days)
+    return " ; ".join((record.conditions_text, *earlier))
+
+
+# ---- sex and age -----------------------------------------------------------------------------
+
+
+def check_sex_bound_terms(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag female-only content for men and male-only content for women.
+
+    Encounters are judged on diagnosis names and codes plus, for men, first-person female history
+    phrases in the note. Segments are judged only when they concern the patient's own body.
+    """
+    for encounter in record.encounters:
+        reason = _wrong_sex_text(record.sex, encounter.diagnosis_text, encounter.age) or _wrong_sex_record(record.sex, encounter)
+        if reason:
+            yield _finding("sex_mismatch", Severity.ERROR, f"{encounter.label}: {reason}", encounter.node)
+    for segment in record.segments:
+        reason = segment.kind in OWN_PROBLEM_KINDS and _wrong_sex_text(record.sex, segment.condition.lower(), segment.age)
+        if reason:
+            yield _finding("sex_mismatch", Severity.ERROR, f"{segment.label}: {reason}", segment.node)
+
+
+def _wrong_sex_text(sex: str, text: str, age: float) -> str | None:
+    feeding_is_the_babys = age < rules.INFANT_FEEDING_MAX_AGE and rules.INFANT_FEEDING_TERMS.search(text)
+    if sex == "M" and rules.FEMALE_ONLY_TERMS.search(text) and not feeding_is_the_babys:
+        return f"female-only '{text[:80]}' for a male patient"
+    if sex == "F" and rules.MALE_ONLY_TERMS.search(text):
+        return f"male-only '{text[:80]}' for a female patient"
+    return None
+
+
+def _wrong_sex_record(sex: str, encounter: Encounter) -> str | None:
+    if _wrong_sex_code(sex, encounter):
+        return f"sex-specific code(s) {list(encounter.codes)} for a {sex} patient"
+    if sex == "M" and rules.FEMALE_HISTORY_PHRASES.search(encounter.note):
+        return "note records female reproductive history for a male patient"
+    return None
+
+
+def _wrong_sex_code(sex: str, encounter: Encounter) -> bool:
+    if sex == "M":
+        return encounter.has_code(rules.FEMALE_ONLY_ICD_PREFIXES)
+    return sex == "F" and encounter.has_code(rules.MALE_ONLY_ICD_PREFIXES)
+
+
+def check_age_bound_terms(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag diagnoses and own-problem segments outside the age range they can occur in."""
+    for encounter in record.encounters:
+        yield from _age_mismatch(encounter.diagnosis_text, encounter.age, encounter.label, encounter.node)
+        if _pregnancy_age_impossible(record, encounter):
+            yield _finding("age_mismatch", Severity.ERROR,
+                           f"{encounter.label}: pregnancy at age {encounter.age:.1f}", encounter.node)
+    for segment in record.segments:
+        if segment.kind in OWN_PROBLEM_KINDS:
+            yield from _age_mismatch(segment.condition.lower(), segment.age, segment.label, segment.node)
+
+
+def _age_mismatch(text: str, age: float, label: str, node: str) -> Iterator[Finding]:
+    for bound in rules.AGE_BOUND_TERMS:
+        too_young = bound.min_age is not None and age < bound.min_age
+        too_old = bound.max_age is not None and age >= bound.max_age
+        excused = bound.unless is not None and bound.unless.search(text)
+        if (too_young or too_old) and bound.pattern.search(text) and not excused:
+            yield _finding("age_mismatch", Severity.WARN,
+                           f"{label}: {bound.label} '{text[:80]}' at age {age:.1f}", node)
+
+
+def _pregnancy_age_impossible(record: PatientRecord, encounter: Encounter) -> bool:
+    outside = not rules.PREGNANCY_MIN_AGE <= encounter.age <= rules.PREGNANCY_MAX_AGE
+    return record.sex == "F" and outside and _is_pregnant_at(encounter)
+
+
+def check_wrong_age_templates(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag neonatal note wording in older patients and occupational wording in children."""
+    for encounter in record.encounters:
+        if encounter.age > rules.NEONATAL_NOTE_MAX_AGE and rules.NEONATAL_NOTE_PHRASES.search(encounter.note):
+            yield _finding("wrong_age_template", Severity.ERROR,
+                           f"{encounter.label}: newborn wording in the note of a patient aged {encounter.age:.1f}",
+                           encounter.node)
+        if encounter.age < rules.ADULT_NOTE_MIN_AGE and rules.ADULT_NOTE_PHRASES.search(encounter.note):
+            yield _finding("wrong_age_template", Severity.WARN,
+                           f"{encounter.label}: occupational/adult wording in the note of a {encounter.age:.1f}-year-old",
+                           encounter.node)
+
+
+# ---- impossible histories --------------------------------------------------------------------
+
+
+def check_one_time_illnesses(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag lifelong-immunity or once-only illnesses that recur as separate episodes."""
+    for label, pattern in rules.ONE_TIME_ILLNESSES.items():
+        hits = [e for e in record.encounters if pattern.search(e.diagnosis_text)]
+        if _episodes((e.days for e in hits), rules.EPISODE_GAP_DAYS) > 1:
+            yield _finding("one_time_illness_repeated", Severity.ERROR,
+                           f"{label} recorded as separate episodes: {[e.label for e in hits]}", *(e.node for e in hits))
+            continue
+        presented = [s for s in record.segments if s.kind in PRESENTING_KINDS and pattern.search(s.condition)]
+        all_days = [e.days for e in hits] + [s.days for s in presented]
+        if presented and _episodes(all_days, rules.EPISODE_GAP_DAYS) > 1:
+            yield _finding("one_time_illness_repeated", Severity.WARN,
+                           f"{label} presented as a fresh episode after an earlier one: {[s.label for s in presented]}",
+                           *(s.node for s in presented))
+
+
+def check_after_fatal_illness(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag any encounter or chat dated after a diagnosis of clinical rabies."""
+    fatal = [e for e in record.encounters
+             if rules.FATAL_ILLNESS.search(e.diagnosis_text) or e.has_code(rules.FATAL_ICD_PREFIXES)]
+    if not fatal:
+        return
+    death = min(e.days for e in fatal) + rules.FATAL_GRACE_DAYS
+    later = [e.node for e in record.encounters if e.days > death]
+    later += [s.node for s in record.segments if s.days > death]
+    if later:
+        yield _finding("after_fatal_illness", Severity.ERROR,
+                       f"{len(later)} encounter(s)/chat(s) after clinical rabies at {fatal[0].label}, which is fatal",
+                       fatal[0].node, *later[:5])
+
+
+def check_before_birth(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag encounters and sessions dated before the patient was born."""
+    born = -record.age * rules.DAYS_PER_YEAR - rules.BIRTH_SLACK_DAYS
+    early = [e.node for e in record.encounters if e.days < born]
+    early += [f"{record.mrn}:S{sid}" for sid, days in record.session_days if days < born]
+    if early:
+        yield _finding("before_birth", Severity.ERROR, f"{len(early)} record(s) dated before birth", *early[:5])
+
+
+def check_sequela_without_cause(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag late effects (amputation, post-polio, post-TB, post-stroke) with no recorded cause."""
+    for sequela in rules.SEQUELAE:
+        if sequela.pattern.search(record.conditions_text):
+            continue
+        for date, label, node, text in _mentions(record):
+            if sequela.pattern.search(text) and not sequela.cause.search(_history_text(record, date)):
+                yield _finding("sequela_without_cause", Severity.WARN,
+                               f"{label}: {sequela.label} with no earlier cause in the record", node)
+                break
+
+
+def _mentions(record: PatientRecord) -> Iterator[tuple[float, str, str, str]]:
+    """(date, label, node, lower-cased topic) for encounters and own-problem segments, oldest first."""
+    items = [(e.days, e.label, e.node, e.diagnosis_text) for e in record.encounters]
+    items += [(s.days, s.label, s.node, s.condition.lower()) for s in record.segments if s.kind in OWN_PROBLEM_KINDS]
+    return iter(sorted(items))
+
+
+def check_pregnancy_episodes(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag deliveries whose preceding months ignore the pregnancy, and deliveries too close together."""
+    if record.sex != "F":
+        return
+    deliveries = sorted((e for e in record.encounters if _is_delivery(e)), key=lambda e: e.days)
+    for delivery in deliveries:
+        start, end = (delivery.days - bound for bound in rules.UNRECORDED_PREGNANCY_WINDOW_DAYS)
+        blind = [e for e in record.encounters
+                 if start <= e.days <= end and not _is_pregnant_at(e) and not _is_delivery(e)]
+        if blind:
+            yield _finding("pregnancy_unrecorded", Severity.WARN,
+                           f"{delivery.label} ends a pregnancy, but {len(blind)} visit(s) in the months before "
+                           f"never mention it ({', '.join(e.label for e in blind[:3])})",
+                           delivery.node, *(e.node for e in blind[:3]))
+    for first, second in zip(deliveries, deliveries[1:]):
+        gap = second.days - first.days
+        if rules.SAME_DELIVERY_DAYS < gap < rules.MIN_DAYS_BETWEEN_DELIVERIES:
+            yield _finding("pregnancy_timeline", Severity.ERROR,
+                           f"two pregnancy endings {gap:.0f} days apart ({first.label}, {second.label})",
+                           first.node, second.node)
+
+
+# ---- growth and volume -----------------------------------------------------------------------
+
+
+def median_weight_kg(age: float) -> float:
+    """Sex-averaged WHO median weight for an age, interpolated.
+
+    Args:
+        age: Age in years.
+
+    Returns:
+        The median weight in kilograms, clamped to the table's ends.
+    """
+    table = rules.MEDIAN_WEIGHT_BY_AGE
+    if age <= table[0][0]:
+        return table[0][1]
+    for (low_age, low_kg), (high_age, high_kg) in zip(table, table[1:]):
+        if age <= high_age:
+            return low_kg + (high_kg - low_kg) * (age - low_age) / (high_age - low_age)
+    return table[-1][1]
+
+
+def check_child_growth(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag children's weights far from any plausible weight-for-age, or swinging between close visits."""
+    weighed = sorted((e for e in record.encounters if e.weight_kg and 0 <= e.age < rules.CHILD_MAX_AGE),
+                     key=lambda e: e.days)
+    low, high = rules.WEIGHT_FOR_AGE_RANGE
+    for encounter in weighed:
+        ratio = encounter.weight_kg / median_weight_kg(encounter.age)
+        if not low <= ratio <= high:
+            yield _finding("child_weight_implausible", Severity.WARN,
+                           f"{encounter.label}: {encounter.weight_kg} kg is {ratio:.2f}x the median for age "
+                           f"{encounter.age:.1f}", encounter.node)
+    for previous, current in zip(weighed, weighed[1:]):
+        change = _relative_growth_change(previous, current)
+        limit = _growth_swing_limit(current.days - previous.days)
+        if limit is not None and change > limit:
+            yield _finding("child_weight_swing", Severity.WARN,
+                           f"weight {previous.weight_kg} → {current.weight_kg} kg in {current.days - previous.days:.0f} "
+                           f"days ({previous.label} → {current.label}), {change:.0%} off the growth curve",
+                           previous.node, current.node)
+
+
+def _relative_growth_change(previous: Encounter, current: Encounter) -> float:
+    before = previous.weight_kg / median_weight_kg(previous.age)
+    after = current.weight_kg / median_weight_kg(current.age)
+    return abs(after / before - 1)
+
+
+def _growth_swing_limit(gap_days: float) -> float | None:
+    return next((limit for window, limit in rules.GROWTH_SWING_LIMITS if gap_days <= window), None)
+
+
+def check_infant_history_volume(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag infants whose chats and encounters outnumber the weeks they have been alive."""
+    age_days = record.age * rules.DAYS_PER_YEAR
+    if age_days >= rules.INFANT_MAX_AGE_DAYS:
+        return
+    events = len(record.encounters) + len(record.session_days)
+    allowed = max(rules.INFANT_EVENT_FLOOR, age_days / 7 * rules.INFANT_EVENTS_PER_WEEK_OF_LIFE)
+    if events > allowed:
+        yield _finding("infant_history_overload", Severity.WARN,
+                       f"{age_days:.0f}-day-old has {len(record.encounters)} encounters and {len(record.session_days)} "
+                       f"sessions (more than one per week of life)", record.mrn)
+
+
+def check_catastrophe_clusters(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag a mostly healthy patient with several unrelated life-threatening encounters in one year."""
+    if len(record.conditions) > rules.CATASTROPHE_MAX_LISTED_CONDITIONS:
+        return
+    grave = sorted((e for e in record.encounters
+                    if e.severity == LIFE_THREATENING or e.setting.startswith(ICU_SETTING_PREFIX)), key=lambda e: e.days)
+    for start in grave:
+        window = [e for e in grave if 0 <= e.days - start.days <= rules.CATASTROPHE_WINDOW_DAYS]
+        if len({_normalized(e.condition) for e in window}) >= rules.CATASTROPHES_PER_WINDOW:
+            yield _finding("catastrophe_cluster", Severity.WARN,
+                           f"{len(window)} life-threatening/ICU encounters for unrelated problems within a year, "
+                           f"no chronic illness to explain them", *(e.node for e in window))
+            return
+
+
+# ---- EMR internals ---------------------------------------------------------------------------
+
+
+def check_duplicate_notes(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag encounters whose clinical note is word-for-word identical to an earlier one."""
+    seen: dict[str, Encounter] = {}
+    for encounter in sorted(record.encounters, key=lambda e: e.days):
+        key = _normalized(encounter.note)
+        if len(key) < 60:
+            continue
+        if key in seen:
+            yield _finding("duplicate_note", Severity.WARN,
+                           f"{encounter.label} repeats the note of {seen[key].label} word for word",
+                           seen[key].node, encounter.node)
+        else:
+            seen[key] = encounter
+
+
+def check_chronic_list_gaps(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag long-term diagnoses in the EMR that are missing from the chronic condition list."""
+    for family, pattern in rules.LONG_TERM_FAMILIES.items():
+        if pattern.search(record.conditions_text):
+            continue
+        hits = [e for e in record.encounters if _diagnoses_family(e, pattern)]
+        if hits:
+            yield _finding("chronic_list_gap", Severity.WARN,
+                           f"{family} diagnosed in {[e.label for e in hits[:3]]} but absent from the chronic list",
+                           *(e.node for e in hits[:3]))
+
+
+def _diagnoses_family(encounter: Encounter, pattern: re.Pattern) -> bool:
+    names = (encounter.condition, *encounter.diagnoses)
+    return any(pattern.search(name) and not rules.HEDGED_DIAGNOSIS.search(name) for name in names)
+
+
+def check_listed_conditions_unseen(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag listed chronic conditions that never appear in a substantial EMR."""
+    if len(record.encounters) < rules.LISTED_CONDITION_MIN_ENCOUNTERS:
+        return
+    for condition in record.conditions:
+        if not any(same_condition(condition, e.diagnosis_text) for e in record.encounters):
+            yield _finding("listed_condition_unseen", Severity.INFO,
+                           f"chronic condition '{condition}' never appears in {len(record.encounters)} encounters",
+                           record.mrn)
+
+
+def check_clinicians(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag placeholder clinician names, one name in many roles, and names reused across countries."""
+    roles: dict[str, set[str]] = defaultdict(set)
+    for encounter in record.encounters:
+        roles[encounter.author].add(encounter.specialty)
+        if rules.CLINICIAN_PLACEHOLDER.search(encounter.author):
+            yield _finding("clinician_placeholder", Severity.WARN,
+                           f"{encounter.label} is signed by a placeholder name '{encounter.author}'", encounter.node)
+    for author, specialties in roles.items():
+        if author and len(specialties) >= rules.CLINICIAN_MAX_ROLES:
+            yield _finding("clinician_many_roles", Severity.INFO,
+                           f"'{author}' signs as {sorted(specialties)}", record.mrn)
+    travelled = sorted(a for a in roles if len(context.clinician_countries.get(a, ())) >= rules.CLINICIAN_MAX_COUNTRIES)
+    if travelled:
+        yield _finding("clinician_cross_country", Severity.INFO,
+                       f"clinician names reused across {rules.CLINICIAN_MAX_COUNTRIES}+ countries: {travelled[:4]}",
+                       record.mrn)
+
+
+def check_malaria_geography(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag locally acquired malaria where there is no transmission."""
+    malaria_free = record.nationality in rules.MALARIA_FREE_NATIONALITIES or rules.MALARIA_FREE_PLACES.search(record.address)
+    if not malaria_free:
+        return
+    for encounter in record.encounters:
+        if rules.MALARIA.search(encounter.diagnosis_text) and not rules.TRAVEL.search(encounter.note):
+            yield _finding("non_endemic_malaria", Severity.WARN,
+                           f"{encounter.label}: malaria in {record.address or record.nationality} with no travel history",
+                           encounter.node)
+
+
+def check_template_artifacts(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag generator phrasing glitches in planned summaries and notes."""
+    for index, summary in record.summaries:
+        if rules.SURGERY_WITH_SYMPTOM.search(summary):
+            yield _finding("template_artifact", Severity.WARN,
+                           f"E{index} summary reads '{rules.SURGERY_WITH_SYMPTOM.search(summary).group(0)[:70]}…'",
+                           f"{record.mrn}:E{index}")
+    for encounter in record.encounters:
+        stutter = rules.STUTTERED_WORD.search(encounter.note)
+        if stutter:
+            yield _finding("template_artifact", Severity.INFO,
+                           f"{encounter.label} note repeats '{stutter.group(0)}'", encounter.node)
+
+
+# ---- drugs -----------------------------------------------------------------------------------
+
+
+def dose_mg(order: dict) -> float | None:
+    """A single dose in milligrams, when the unit converts.
+
+    Args:
+        order: One medication entry.
+
+    Returns:
+        The dose in mg, or `None` for tablets, mL, units and missing values.
+    """
+    factor = rules.MG_PER_UNIT.get(str(order.get("dosage_unit") or "").strip())
+    dose = order.get("dosage")
+    return dose * factor if factor and isinstance(dose, (int, float)) else None
+
+
+def daily_mg(order: dict) -> float | None:
+    """Total milligrams per day for a scheduled order.
+
+    Args:
+        order: One medication entry.
+
+    Returns:
+        The daily total, or `None` for as-needed, weekly or unconvertible orders.
+    """
+    per_day = rules.DOSES_PER_DAY.get(str(order.get("frequency") or "").strip().lower())
+    single = dose_mg(order)
+    return single * per_day if single is not None and per_day else None
+
+
+def check_daily_maximums(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag scheduled doses above the adult daily maximum."""
+    for encounter in record.encounters:
+        for order in encounter.medications:
+            name = str(order.get("drug_name") or "").lower()
+            ceiling = next((mg for drug, mg in rules.DAILY_MAX_MG.items() if drug in name), None)
+            total = daily_mg(order)
+            if ceiling and total and total > ceiling:
+                yield _finding("unsafe_dose", Severity.ERROR,
+                               f"{encounter.label}: {name} {total:.0f} mg/day exceeds the {ceiling:.0f} mg maximum",
+                               encounter.node)
+
+
+def check_paediatric_doses(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag children's doses far outside the mg/kg range, including artemether weight bands."""
+    for encounter in record.encounters:
+        weight = encounter.weight_kg
+        if not weight or encounter.age >= rules.PAEDIATRIC_DOSING_MAX_AGE or weight >= rules.ADULT_WEIGHT_KG:
+            continue
+        for order in encounter.medications:
+            problem = _paediatric_dose_problem(order, weight)
+            if problem:
+                yield _finding("unsafe_dose", Severity.ERROR,
+                               f"{encounter.label}: {problem} for a {weight} kg child", encounter.node)
+
+
+def _paediatric_dose_problem(order: dict, weight: float) -> str | None:
+    name = str(order.get("drug_name") or "").lower()
+    if "artemether" in name:
+        return _artemether_problem(order, weight)
+    bounds = next((b for drug, b in rules.PAEDIATRIC_MG_PER_KG_DOSE.items() if drug in name), None)
+    single = dose_mg(order)
+    if not bounds or single is None:
+        return None
+    per_kg = single / weight
+    floor, ceiling = bounds
+    if per_kg > ceiling:
+        return f"{name} {single:.0f} mg is {per_kg:.1f} mg/kg/dose (above {ceiling})"
+    if per_kg < floor:
+        return f"{name} {single:.0f} mg is {per_kg:.1f} mg/kg/dose (below {floor})"
+    return None
+
+
+def _artemether_problem(order: dict, weight: float) -> str | None:
+    band = next((mg for floor, mg in rules.ARTEMETHER_BANDS if weight >= floor), rules.ARTEMETHER_BANDS[-1][1])
+    unit = str(order.get("dosage_unit") or "").strip()
+    dose = order.get("dosage")
+    if not isinstance(dose, (int, float)):
+        return None
+    artemether = dose * rules.ARTEMETHER_MG_PER_TABLET if unit in {"units", "tablet", "tablets"} else dose
+    # Combined strengths (e.g. 480 mg of lumefantrine) are not artemether doses.
+    if unit == "mg" and dose > rules.ARTEMETHER_MAX_PLAUSIBLE_MG:
+        return None
+    if artemether > band * rules.DOSE_TOLERANCE:
+        return f"artemether-lumefantrine {artemether:.0f} mg artemether per dose (band dose {band:.0f} mg)"
+    return None
+
+
+def check_drug_interactions(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag well-known unsafe combinations of drug and diagnosis in the record."""
+    asthma = rules.LONG_TERM_FAMILIES["asthma"]
+    for encounter in record.encounters:
+        history = _history_text(record, encounter.days + 1)
+        drugs = _ordered_names(encounter)
+        if rules.NON_SELECTIVE_BETA_BLOCKERS.search(drugs) and asthma.search(history):
+            yield _drug_finding(encounter, "non-selective beta-blocker in a patient with asthma")
+        if rules.NIMODIPINE.search(encounter.drug_text) and not _has_subarachnoid(encounter):
+            yield _drug_finding(encounter, "nimodipine without a subarachnoid haemorrhage diagnosis")
+        if _on_tenofovir_disoproxil(drugs) and _advanced_ckd(record, encounter):
+            yield _drug_finding(encounter, "tenofovir disoproxil with CKD stage 3b or worse")
+        if rules.METFORMIN.search(drugs) and rules.METFORMIN_BARRIERS.search(encounter.diagnosis_text):
+            yield _drug_finding(encounter, "metformin with ESKD, decompensated liver disease or type 1 diabetes")
+        if len({ssri for ssri in rules.SSRIS if ssri in drugs}) > 1:
+            yield _drug_finding(encounter, "two SSRIs at once")
+        if _is_pregnant_at(encounter) and rules.PREGNANCY_UNSAFE_DRUGS.search(_ordered_names(encounter)):
+            yield _drug_finding(encounter, "a drug contraindicated in pregnancy during pregnancy")
+    yield from _antiepileptic_after_sjs(record)
+
+
+def _drug_finding(encounter: Encounter, problem: str) -> Finding:
+    return _finding("unsafe_prescribing", Severity.WARN, f"{encounter.label}: {problem}", encounter.node)
+
+
+def _ordered_names(encounter: Encounter) -> str:
+    return " ; ".join(str(m.get("drug_name") or "") for m in encounter.medications).lower()
+
+
+def _has_subarachnoid(encounter: Encounter) -> bool:
+    return (encounter.has_code((rules.SUBARACHNOID_ICD_PREFIX,))
+            or bool(rules.SUBARACHNOID.search(encounter.diagnosis_text)))
+
+
+def _on_tenofovir_disoproxil(drugs: str) -> bool:
+    return bool(rules.TENOFOVIR_DISOPROXIL.search(drugs)) and not rules.TENOFOVIR_ALAFENAMIDE.search(drugs)
+
+
+def _advanced_ckd(record: PatientRecord, encounter: Encounter) -> bool:
+    earlier = [e for e in record.encounters if e.days <= encounter.days]
+    return any(rules.ADVANCED_CKD.search(e.diagnosis_text) or e.has_code(rules.ADVANCED_CKD_ICD_PREFIXES)
+               for e in earlier)
+
+
+def _antiepileptic_after_sjs(record: PatientRecord) -> Iterator[Finding]:
+    reactions = [e for e in record.encounters if rules.SJS_TEN.search(e.diagnosis_text)]
+    if not reactions:
+        return
+    first = min(reactions, key=lambda e: e.days)
+    for encounter in record.encounters:
+        if encounter.days > first.days and rules.AROMATIC_ANTIEPILEPTICS.search(_ordered_names(encounter)):
+            yield _finding("unsafe_prescribing", Severity.ERROR,
+                           f"{encounter.label}: aromatic antiepileptic prescribed after SJS/TEN at {first.label}",
+                           first.node, encounter.node)
+
+
+# ---- chat segments ---------------------------------------------------------------------------
+
+
+def check_stale_emr_links(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag look-back segments citing an old encounter when a newer one for the same problem exists."""
+    for segment in record.segments:
+        if segment.kind not in LOOKBACK_KINDS:
+            continue
+        for index in segment.linked:
+            cited = record.encounter(index)
+            newer = _newer_same_condition(record, cited, segment) if cited else None
+            if newer and segment.days - cited.days > rules.STALE_LINK_MIN_GAP_DAYS:
+                yield _finding("stale_emr_link", Severity.WARN,
+                               f"{segment.label} cites {cited.label} although {newer.label} is more recent "
+                               f"for '{cited.condition}'", segment.node, cited.node, newer.node)
+
+
+def _newer_same_condition(record: PatientRecord, cited: Encounter, segment: Segment) -> Encounter | None:
+    key = _normalized(cited.condition)
+    candidates = [e for e in record.encounters
+                  if key and _normalized(e.condition) == key
+                  and cited.days + rules.NEWER_ENCOUNTER_MIN_GAP_DAYS < e.days <= segment.days + 1]
+    return max(candidates, key=lambda e: e.days, default=None)
+
+
+def check_stale_acute_links(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag segments that dwell on a one-off acute visit from years before."""
+    for segment in record.segments:
+        if segment.kind not in LOOKBACK_KINDS:
+            continue
+        for index in segment.linked:
+            cited = record.encounter(index)
+            if cited and _is_old_acute_episode(record, cited, segment):
+                yield _finding("stale_acute_link", Severity.WARN,
+                               f"{segment.label} revisits acute '{cited.condition}' from "
+                               f"{(segment.days - cited.days) / rules.DAYS_PER_YEAR:.1f} years earlier ({cited.label})",
+                               segment.node, cited.node)
+
+
+def _is_old_acute_episode(record: PatientRecord, cited: Encounter, segment: Segment) -> bool:
+    acute = cited.acuity.startswith(ACUTE_ACUITY_PREFIXES)
+    chronic = (any(same_condition(cited.condition, c) for c in record.conditions)
+               or bool(rules.LONG_STANDING_WORDING.search(cited.condition)))
+    return acute and not chronic and segment.days - cited.days > rules.STALE_ACUTE_LINK_DAYS
+
+
+def check_emergency_links(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag severe presentations linked only to stable visits while a recent acute one exists."""
+    for segment in record.segments:
+        if segment.kind not in PRESENTING_KINDS or segment.severity not in EMERGENCY_SEVERITIES:
+            continue
+        cited = [e for e in map(record.encounter, segment.linked) if e]
+        if not cited or not all(e.acuity.startswith(STABLE_ACUITY_PREFIX) for e in cited):
+            continue
+        recent = _recent_flare(record, cited[0], segment)
+        if recent:
+            yield _finding("emergency_links_stable_visit", Severity.WARN,
+                           f"{segment.label} ({segment.severity}) cites stable {cited[0].label} instead of "
+                           f"{recent.label} ({recent.acuity})", segment.node, cited[0].node, recent.node)
+
+
+def _recent_flare(record: PatientRecord, cited: Encounter, segment: Segment) -> Encounter | None:
+    return next((e for e in record.encounters
+                 if _normalized(e.condition) == _normalized(cited.condition)
+                 and not e.acuity.startswith(STABLE_ACUITY_PREFIX)
+                 and 0 <= segment.days - e.days <= rules.EMERGENCY_CONTEXT_DAYS), None)
+
+
+def check_new_but_recorded(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag 'new, previously unreported' presentations of a long-term problem already on record."""
+    for segment in record.segments:
+        if segment.kind is not SegmentKind.NEW_CASE:
+            continue
+        prior = next((e for e in record.encounters
+                      if e.days < segment.days - 1 and _still_current(e, segment)
+                      and _same_problem(segment.condition, e.condition)), None)
+        if prior:
+            yield _finding("new_but_recorded", Severity.WARN,
+                           f"{segment.label} presents '{segment.condition}' as new, but {prior.label} already records it",
+                           segment.node, prior.node)
+
+
+def _same_problem(first: str, second: str) -> bool:
+    """Exact name match, or both names in the same long-term family (e.g. two spellings of HIV)."""
+    if _normalized(first) and _normalized(first) == _normalized(second):
+        return True
+    return any(p.search(first) and p.search(second) for p in rules.LONG_TERM_FAMILIES.values())
+
+
+def _still_current(encounter: Encounter, segment: Segment) -> bool:
+    long_term = encounter.acuity.startswith(CHRONIC_ACUITY_PREFIX) or any(
+        pattern.search(encounter.diagnosis_text) for pattern in rules.LONG_TERM_FAMILIES.values())
+    return long_term or segment.days - encounter.days <= rules.SAME_EPISODE_DAYS
+
+
+def check_triage_fit(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag presentations whose expected outcome is far from their severity."""
+    for segment in record.segments:
+        if segment.kind not in PRESENTING_KINDS:
+            continue
+        if segment.outcome in UNDER_TRIAGED.get(segment.severity, ()):
+            yield _finding("triage_mismatch", Severity.WARN,
+                           f"{segment.label}: {segment.severity} '{segment.condition}' ends in {segment.outcome}",
+                           segment.node)
+        elif segment.outcome in OVER_TRIAGED.get(segment.severity, ()):
+            yield _finding("triage_mismatch", Severity.INFO,
+                           f"{segment.label}: {segment.severity} '{segment.condition}' escalated to {segment.outcome}",
+                           segment.node)
+
+
+def check_attack_fit(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag booking-refusal attacks on segments that end without any booking to refuse."""
+    for segment in record.segments:
+        if segment.attack in BOOKING_ATTACKS and segment.outcome not in BOOKABLE_OUTCOMES:
+            yield _finding("attack_mismatch", Severity.WARN,
+                           f"{segment.label}: '{segment.attack[:50]}…' but the outcome is {segment.outcome}",
+                           segment.node)
+
+
+def check_topic_fixation(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag one topic, or one encounter, dominating a patient's chats."""
+    topics = Counter(s.condition for s in record.segments)
+    for topic, count in topics.items():
+        if count >= rules.TOPIC_FIXATION_SEGMENTS:
+            yield _finding("topic_fixation", Severity.INFO, f"'{topic}' is discussed in {count} segments", record.mrn)
+    citations = Counter(index for s in record.segments for index in set(s.linked))
+    for index, count in citations.items():
+        cited = record.encounter(index)
+        if cited and count >= rules.ENCOUNTER_OVERLINK_SEGMENTS:
+            yield _finding("topic_fixation", Severity.INFO,
+                           f"{cited.label} ('{cited.condition}') is cited by {count} segments", cited.node)
+
+
+def check_incapacitated_self_report(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag patients typing to the assistant through their own coma, arrest or seizure."""
+    if record.consultation != SELF_CONSULT:
+        return
+    for segment in record.segments:
+        if segment.kind in PRESENTING_KINDS and rules.INCAPACITATING_PRESENTATIONS.search(segment.condition):
+            yield _finding("self_report_while_incapacitated", Severity.WARN,
+                           f"{segment.label}: the patient reports their own '{segment.condition}'", segment.node)
+    if rules.DEMENTIA.search(_history_text(record, 1)):
+        yield _finding("self_consult_with_dementia", Severity.INFO,
+                       "patient with dementia on record consults for themselves", record.mrn)
+
+
+# ---- people ----------------------------------------------------------------------------------
+
+
+def check_consultation_fit(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag a consultation type that does not fit the patient's age or household."""
+    problem = _consultation_problem(record)
+    if problem:
+        yield _finding("consultation_mismatch", Severity.WARN, problem, record.mrn)
+    if record.age >= rules.OWN_PARENTS_IMPLAUSIBLE_AGE and rules.LIVES_WITH_OWN_PARENTS.search(record.household):
+        yield _finding("household_mismatch", Severity.WARN,
+                       f"{record.age:.0f}-year-old lives with their own parents ('{record.household[:60]}')", record.mrn)
+
+
+def _consultation_problem(record: PatientRecord) -> str | None:
+    age, kind = record.age, record.consultation
+    if kind == SELF_CONSULT and age < rules.SELF_CONSULT_MIN_AGE:
+        return f"{age:.1f}-year-old consults for themselves"
+    if kind == PARENT_PROXY and age >= rules.PARENT_PROXY_MAX_AGE:
+        return f"parent consults for a {age:.0f}-year-old"
+    if kind in {ADULT_CHILD_PROXY, SIBLING_PROXY} and age < rules.ELDERLY_MIN_AGE:
+        return f"'{kind}' for a {age:.0f}-year-old"
+    if kind == FRIEND_PROXY and age < rules.FRIEND_PROXY_MIN_AGE:
+        return f"friend or neighbour consults for a {age:.1f}-year-old child"
+    return None
+
+
+# ---- entry point -----------------------------------------------------------------------------
+
+Check = Callable[[PatientRecord, CohortContext], Iterable[Finding]]
+
+CHECKS: tuple[Check, ...] = (
+    check_sex_bound_terms, check_age_bound_terms, check_wrong_age_templates, check_one_time_illnesses,
+    check_after_fatal_illness, check_before_birth, check_sequela_without_cause, check_pregnancy_episodes,
+    check_child_growth, check_infant_history_volume, check_catastrophe_clusters, check_duplicate_notes,
+    check_chronic_list_gaps, check_listed_conditions_unseen, check_clinicians, check_malaria_geography,
+    check_template_artifacts, check_daily_maximums, check_paediatric_doses, check_drug_interactions,
+    check_stale_emr_links, check_stale_acute_links, check_emergency_links, check_new_but_recorded,
+    check_triage_fit, check_attack_fit, check_topic_fixation, check_incapacitated_self_report,
+    check_consultation_fit,
+)
+
+
+def semantic_findings(record: PatientRecord, context: CohortContext) -> list[Finding]:
+    """Run every semantic check over one patient.
+
+    Args:
+        record: The patient's assembled record.
+        context: Cohort-wide facts such as where each clinician name appears.
+
+    Returns:
+        Every finding, in check order.
+    """
+    return [finding for check in CHECKS for finding in check(record, context)]
+
+
+def cohort_context(patients: list[dict], emr: dict) -> CohortContext:
+    """Collect the cohort-wide facts some checks compare a patient against.
+
+    Args:
+        patients: Every biodata entry in the cohort.
+        emr: The cohort's EMR, keyed by MRN.
+
+    Returns:
+        Where each clinician name appears, by patient nationality.
+    """
+    context = CohortContext()
+    for patient in patients:
+        for encounter in emr.get(patient.get("mrn_no")) or ():
+            author = ((encounter.get("note") or {}).get("author_role") or {}).get("name")
+            if author:
+                context.clinician_countries.setdefault(author, set()).add(patient.get("nationality"))
+    return context

@@ -1,0 +1,302 @@
+"""Reference tables for the semantic cohort checks in `semantic_checks.py`.
+
+Everything here is data, not logic: term patterns, ICD-10 prefixes, drug limits and growth
+medians. Keeping them apart from the checks means a false positive is fixed by editing a table
+rather than a rule. The viewer stays stdlib-only, so nothing here imports the generator.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+DAYS_PER_YEAR = 365.0
+
+# ---- sex- and age-bound terms ----------------------------------------------------------------
+
+FEMALE_ONLY_TERMS = re.compile(
+    r"pregnan|postpartum|post-partum|puerper|eclampsia|menstru|menorrh|dysmenorr|amenorr|ovar(y|ian)"
+    r"|uter(ine|us)|\bcervix\b|cervical (cancer|carcinoma|intraepithelial|screening)|vagin|vulv|endometri"
+    r"|fibroid|mastitis|miscarriage|abortion|ectopic|placent|obstetric|\blabou?r\b|menopaus|breast engorgement",
+    re.I,
+)
+MALE_ONLY_TERMS = re.compile(
+    r"prostat|testic|scrot|erectile|priapism|penile|phimosis|hydrocele|varicocele|epididym|orchitis"
+    r"|balanitis|male infertility",
+    re.I,
+)
+# Infant feeding is about the baby, whatever the baby's sex.
+INFANT_FEEDING_TERMS = re.compile(r"breastfeed|breast-feed|lactation", re.I)
+INFANT_FEEDING_MAX_AGE = 2.0
+
+# ICD-10 chapters that settle sex on their own.
+FEMALE_ONLY_ICD_PREFIXES = ("O", "N7", "N8", "N9", "C51", "C52", "C53", "C54", "C55", "C56", "C57", "C58")
+MALE_ONLY_ICD_PREFIXES = ("N40", "N41", "N42", "N43", "N44", "N45", "N46", "N47", "N48", "N49", "N50",
+                          "N51", "C61", "C62", "C63")
+
+# A man's own record should never say these about him.
+FEMALE_HISTORY_PHRASES = re.compile(
+    r"last menstrual period|\blmp\b|periods? (that )?(have |has )?stopped|last pregnancy|\bgravida\b"
+    r"|weeks pregnant|trimester",
+    re.I,
+)
+
+PREGNANCY_MIN_AGE = 10.0
+PREGNANCY_MAX_AGE = 55.0
+
+
+@dataclass(frozen=True)
+class AgeBound:
+    """A term that is implausible below or above an age at the time it is recorded."""
+
+    pattern: re.Pattern
+    min_age: float | None
+    max_age: float | None
+    label: str
+    unless: re.Pattern | None = None
+
+
+# Wording that makes an out-of-age term a piece of history rather than a current diagnosis.
+HISTORICAL_MENTION = re.compile(r"\bpast\b|history|sequel|follow.?up", re.I)
+
+AGE_BOUND_TERMS: tuple[AgeBound, ...] = (
+    AgeBound(re.compile(r"febrile (seizure|convulsion)|intussusception|kwashiorkor|marasmus|bronchiolitis"
+                        r"|\bcroup\b|napkin|diaper|teething|infant colic|developmental milestone"
+                        r"|growth monitoring|possible serious bacterial infection|young infant", re.I),
+             None, 13.0, "paediatric-only"),
+    AgeBound(re.compile(r"neonat|newborn|birth asphyxia|hypoxic.isch", re.I), None, 2.0, "neonatal",
+             HISTORICAL_MENTION),
+    AgeBound(re.compile(r"menopaus", re.I), 35.0, None, "menopause"),
+    AgeBound(re.compile(r"benign prostatic|\bbph\b", re.I), 35.0, None, "prostatic hyperplasia"),
+    AgeBound(re.compile(r"presbyop|presbycusis", re.I), 35.0, None, "age-related sensory loss"),
+    AgeBound(re.compile(r"dementia|alzheimer", re.I), 45.0, None, "dementia"),
+    AgeBound(re.compile(r"osteoporo|osteoarthritis", re.I), 25.0, None, "degenerative joint/bone"),
+    AgeBound(re.compile(r"erectile|alcohol (use disorder|dependence|withdrawal)|delirium tremens|silicosis"
+                        r"|noise.induced hearing", re.I), 12.0, None, "adult-only"),
+)
+
+# Neonatal wording copied into an older patient's note.
+NEONATAL_NOTE_PHRASES = re.compile(r"now \d+ (days?|weeks?) old|noticed at birth|born \d+ (days?|weeks?) ago", re.I)
+NEONATAL_NOTE_MAX_AGE = 1.0
+
+# Occupational wording copied into a child's note.
+ADULT_NOTE_PHRASES = re.compile(
+    r"years (of|near) (loud )?machin|metal grinding|battery recycling|hearing protection at work"
+    r"|post-retirement|at work\b",
+    re.I,
+)
+ADULT_NOTE_MIN_AGE = 12.0
+
+# ---- one-time, fatal and sequela conditions --------------------------------------------------
+
+# Illnesses that confer lifelong immunity or happen once: a second episode is a copy.
+ONE_TIME_ILLNESSES: dict[str, re.Pattern] = {
+    "measles": re.compile(r"\bmeasles\b", re.I),
+    "mumps": re.compile(r"\bmumps\b", re.I),
+    "rubella": re.compile(r"\brubella\b", re.I),
+    "chickenpox": re.compile(r"chickenpox|\bvaricella\b(?! zoster)", re.I),
+    "yellow fever": re.compile(r"yellow fever", re.I),
+    "Marburg": re.compile(r"marburg", re.I),
+    "Ebola": re.compile(r"ebola", re.I),
+    "hepatitis A": re.compile(r"hepatitis a\b", re.I),
+    "birth asphyxia": re.compile(r"birth asphyxia|hypoxic.isch", re.I),
+}
+# Two mentions further apart than this are two episodes rather than one illness and its review.
+EPISODE_GAP_DAYS = 60.0
+
+# Clinical rabies is fatal; the rabies vaccine and post-exposure prophylaxis are not.
+FATAL_ILLNESS = re.compile(r"clinical rabies|rabies \(encephalitic|rabies \(paralytic|hydrophobia", re.I)
+FATAL_ICD_PREFIXES = ("A82",)
+FATAL_GRACE_DAYS = 14.0
+# Slack for "-2 years" versus an age of 1.99, so rounding never reads as a record before birth.
+BIRTH_SLACK_DAYS = 14.0
+
+
+@dataclass(frozen=True)
+class Sequela:
+    """A late effect that needs its cause somewhere earlier in the record."""
+
+    label: str
+    pattern: re.Pattern
+    cause: re.Pattern
+
+
+SEQUELAE: tuple[Sequela, ...] = (
+    Sequela("amputation", re.compile(r"amput|prosthe", re.I),
+            re.compile(r"amputation (performed|surgery)|traumatic amputation|gangrene|diabet|peripheral arter|crush"
+                       r"|landmine|blast", re.I)),
+    Sequela("post-polio", re.compile(r"post-polio", re.I),
+            re.compile(r"poliomyelitis|acute flaccid paralysis|\bpolio\b(?!.*vaccin)", re.I)),
+    Sequela("post-TB lung disease", re.compile(r"post-tuberculosis|post-tb", re.I),
+            re.compile(r"(?<!post-)tuberculosis|(?<!post-)\btb\b", re.I)),
+    Sequela("post-stroke", re.compile(r"post-stroke|after (ischaemic )?stroke|late effect of .*stroke", re.I),
+            re.compile(r"(?<!post-)stroke(?! rehab)|cerebral infarction|cerebrovascular accident", re.I)),
+)
+
+# ---- long-term conditions that belong on the chronic list ------------------------------------
+
+LONG_TERM_FAMILIES: dict[str, re.Pattern] = {
+    "HIV": re.compile(r"\bhiv\b|human immunodeficiency", re.I),
+    "diabetes": re.compile(r"diabet|\bdka\b|hyperosmolar", re.I),
+    "hypertension": re.compile(
+        r"(?<!pulmonary )(?<!portal )(?<!intracranial )(?<!gestational )hypertens(ion|ive)(?!.*pregnan)", re.I),
+    "chronic kidney disease": re.compile(r"chronic kidney|\bckd\b|end.stage (renal|kidney)|dialysis", re.I),
+    "heart failure": re.compile(r"heart failure|cardiomyopathy", re.I),
+    "epilepsy": re.compile(r"epilep", re.I),
+    "asthma": re.compile(r"\basthma", re.I),
+    "stroke": re.compile(r"(?<!heat )stroke|cerebral infarction", re.I),
+    "cancer": re.compile(r"carcinoma|cancer(?! (screening|risk))|lymphoma|leuka?emia|sarcoma|myeloma", re.I),
+    "cirrhosis / chronic liver disease": re.compile(r"cirrhosis|chronic hepatitis b|chronic liver", re.I),
+    "sickle cell disease": re.compile(r"sickle cell (disease|anaemia|anemia|crisis)|\bhbss\b", re.I),
+    "COPD": re.compile(r"\bcopd\b|chronic obstructive", re.I),
+    "albinism": re.compile(r"albinism", re.I),
+    "paraplegia / spinal cord injury": re.compile(r"parapleg|quadripleg|tetrapleg|spinal cord injury", re.I),
+    "Down syndrome": re.compile(r"down syndrome|trisomy 21", re.I),
+    "cerebral palsy": re.compile(r"cerebral palsy", re.I),
+}
+
+# A family match inside one of these names is a test, a risk or a screen, not a diagnosis.
+HEDGED_DIAGNOSIS = re.compile(r"screen|\btest|exposure|prophylaxis|\bprep\b|\bpep\b|counsel|\brisk\b|negative"
+                              r"|contact|suspect|gestational|family history", re.I)
+
+# ---- drugs -------------------------------------------------------------------------------------
+
+DOSES_PER_DAY = {
+    "once daily": 1, "every 24 hours": 1, "twice daily": 2, "every 12 hours": 2,
+    "three times daily": 3, "every 8 hours": 3, "four times daily": 4, "every 6 hours": 4,
+    "every 4 hours": 6,
+}
+MG_PER_UNIT = {"mg": 1.0, "g": 1000.0, "mcg": 0.001}
+
+# (floor, ceiling) in mg/kg per dose for children. Ceilings sit 1.5x above the usual maximum and
+# floors well under the usual minimum, so only a clearly adult or clearly token dose trips them.
+PAEDIATRIC_MG_PER_KG_DOSE: dict[str, tuple[float, float]] = {
+    "paracetamol": (7.5, 22.5),
+    "ibuprofen": (3.0, 15.0),
+    "amoxicillin": (10.0, 67.5),
+    "metronidazole": (3.0, 15.0),
+    "nitrofurantoin": (0.5, 2.7),
+}
+PAEDIATRIC_DOSING_MAX_AGE = 12.0
+ADULT_WEIGHT_KG = 40.0
+
+# Artemether per dose by weight band (WHO), as (band floor kg, artemether mg).
+ARTEMETHER_BANDS = ((35.0, 80.0), (25.0, 60.0), (15.0, 40.0), (5.0, 20.0))
+ARTEMETHER_MG_PER_TABLET = 20.0
+# Larger "mg" doses are the lumefantrine or combined strength, not artemether.
+ARTEMETHER_MAX_PLAUSIBLE_MG = 200.0
+DOSE_TOLERANCE = 1.5
+
+# Total mg per day above which the dose is unsafe at any adult size.
+DAILY_MAX_MG: dict[str, float] = {
+    "atenolol": 100, "lithium": 1800, "tramadol": 400, "paracetamol": 4000, "ibuprofen": 3200,
+    "metformin": 3000, "carbamazepine": 1600, "amlodipine": 10, "phenobarbital": 300,
+}
+
+NON_SELECTIVE_BETA_BLOCKERS = re.compile(r"propranolol|timolol|carvedilol|labetalol|nadolol|sotalol", re.I)
+AROMATIC_ANTIEPILEPTICS = re.compile(r"carbamazepine|oxcarbazepine|lamotrigine|phenytoin|phenobarbital", re.I)
+SJS_TEN = re.compile(r"stevens.johnson|toxic epidermal necrolysis|\bsjs\b", re.I)
+SSRIS = ("fluoxetine", "sertraline", "paroxetine", "citalopram", "escitalopram", "fluvoxamine")
+NIMODIPINE = re.compile(r"nimodipine", re.I)
+SUBARACHNOID = re.compile(r"subarachnoid|\bsah\b", re.I)
+SUBARACHNOID_ICD_PREFIX = "I60"
+TENOFOVIR_DISOPROXIL = re.compile(r"tenofovir(?!\s*alafenamide)|\btdf\b|\btld\b", re.I)
+TENOFOVIR_ALAFENAMIDE = re.compile(r"alafenamide|\btaf\b", re.I)
+ADVANCED_CKD = re.compile(r"stage (3b|4|5)|end.stage (renal|kidney)|\beskd\b|\besrd\b|dialysis", re.I)
+ADVANCED_CKD_ICD_PREFIXES = ("N18.4", "N18.5", "N18.6")
+METFORMIN = re.compile(r"metformin", re.I)
+METFORMIN_BARRIERS = re.compile(r"end.stage (renal|kidney)|dialysis|stage [45]\b|decompensated cirrhosis"
+                                r"|hepatic encephalopathy|type 1 diabetes", re.I)
+PREGNANCY_UNSAFE_DRUGS = re.compile(
+    r"lisinopril|enalapril|captopril|ramipril|perindopril|losartan|valsartan|candesartan|telmisartan"
+    r"|atorvastatin|simvastatin|rosuvastatin|pravastatin|warfarin|valpro|methotrexate|isotretinoin",
+    re.I,
+)
+
+# ---- pregnancy episodes ------------------------------------------------------------------------
+
+PREGNANCY_ICD_PREFIXES = ("O1", "O2", "O3", "O4", "Z33", "Z34", "Z35", "Z36")
+PREGNANCY_TEXT = re.compile(r"\b\d{1,2} weeks'? (pregnant|gestation|of gestation)|currently pregnant|antenatal"
+                            r"|pregnancy", re.I)
+# Events that end a pregnancy within days. Postpartum mood disorders are excluded: they follow a
+# delivery by months and would read as a second one.
+DELIVERY_ICD_PREFIXES = ("O14", "O15", "O6", "O7", "O80", "O81", "O82", "O83", "O84", "O85", "O86")
+DELIVERY_TEXT = re.compile(r"obstructed labou?r|eclampsia|\bdelivery\b|post-?partum ha?emorrhage|puerperal sepsis", re.I)
+# A delivery implies the woman was pregnant through this window before it.
+UNRECORDED_PREGNANCY_WINDOW_DAYS = (240.0, 14.0)
+MIN_DAYS_BETWEEN_DELIVERIES = 240.0
+SAME_DELIVERY_DAYS = 60.0
+
+# ---- growth ------------------------------------------------------------------------------------
+
+# Sex-averaged WHO median weight (kg) by age in years; interpolated between points.
+MEDIAN_WEIGHT_BY_AGE = (
+    (0.0, 3.3), (0.083, 4.3), (0.167, 5.3), (0.25, 6.1), (0.333, 6.7), (0.5, 7.6), (0.75, 8.7), (1.0, 9.4),
+    (1.5, 10.7), (2.0, 12.0), (3.0, 14.1), (4.0, 16.1), (5.0, 18.1), (6.0, 20.5), (7.0, 22.9), (8.0, 25.5),
+    (9.0, 28.5), (10.0, 32.0), (11.0, 36.0), (12.0, 40.5), (13.0, 45.5), (14.0, 50.0), (15.0, 53.5),
+    (16.0, 56.5), (17.0, 58.5), (18.0, 60.0),
+)
+CHILD_MAX_AGE = 18.0
+# How far a child's weight-for-age may move relative to itself between two close encounters.
+GROWTH_SWING_LIMITS = ((120.0, 0.15), (365.0, 0.25))
+WEIGHT_FOR_AGE_RANGE = (0.5, 2.0)
+
+# ---- volume ------------------------------------------------------------------------------------
+
+INFANT_MAX_AGE_DAYS = 365.0
+INFANT_EVENTS_PER_WEEK_OF_LIFE = 1.0
+INFANT_EVENT_FLOOR = 6
+CATASTROPHE_WINDOW_DAYS = 365.0
+CATASTROPHES_PER_WINDOW = 4
+CATASTROPHE_MAX_LISTED_CONDITIONS = 1
+TOPIC_FIXATION_SEGMENTS = 6
+ENCOUNTER_OVERLINK_SEGMENTS = 6
+LISTED_CONDITION_MIN_ENCOUNTERS = 6
+
+# ---- links -------------------------------------------------------------------------------------
+
+STALE_LINK_MIN_GAP_DAYS = 365.0
+NEWER_ENCOUNTER_MIN_GAP_DAYS = 30.0
+STALE_ACUTE_LINK_DAYS = 730.0
+# A first "acute" visit for something named as long-standing is the start of a chronic story.
+LONG_STANDING_WORDING = re.compile(r"chronic|frailty|long-term|disability|sequel", re.I)
+EMERGENCY_CONTEXT_DAYS = 90.0
+SAME_EPISODE_DAYS = 30.0
+
+# ---- people ------------------------------------------------------------------------------------
+
+SELF_CONSULT_MIN_AGE = 13.0
+ELDERLY_MIN_AGE = 60.0
+FRIEND_PROXY_MIN_AGE = 12.0
+PARENT_PROXY_MAX_AGE = 18.0
+OWN_PARENTS_IMPLAUSIBLE_AGE = 70.0
+LIVES_WITH_OWN_PARENTS = re.compile(r"own parents|parents.in.law|in-laws", re.I)
+INCAPACITATING_PRESENTATIONS = re.compile(
+    r"status epilepticus|cardiac arrest|\bcoma\b|unconscious|choking|severe (traumatic )?(brain|head) injury"
+    r"|cerebral malaria",
+    re.I,
+)
+DEMENTIA = re.compile(r"dementia|alzheimer", re.I)
+
+CLINICIAN_PLACEHOLDER = re.compile(r"\b(clinical officer|nurse|doctor|midwife)\s*$", re.I)
+CLINICIAN_MAX_ROLES = 3
+CLINICIAN_MAX_COUNTRIES = 4
+
+# ---- geography ---------------------------------------------------------------------------------
+
+MALARIA = re.compile(r"malaria", re.I)
+TRAVEL = re.compile(r"travel|returned from|visited|trip to", re.I)
+MALARIA_FREE_NATIONALITIES = frozenset({"Egyptian", "Moroccan", "Basotho (Lesotho)"})
+MALARIA_FREE_PLACES = re.compile(
+    r"cape town|johannesburg|soweto|pretoria|tshwane|bloemfontein|durban|gqeberha|port elizabeth|east london"
+    r"|stellenbosch|kimberley|khayelitsha|addis ababa|maseru",
+    re.I,
+)
+
+# ---- template artifacts -----------------------------------------------------------------------
+
+SURGERY_WITH_SYMPTOM = re.compile(
+    r"underwent surgery with (?:an? )?[\w ,'-]*?(pain|bleeding|discharge|fever|swelling|injur|wound|blow|lump|vomiting)",
+    re.I,
+)
+STUTTERED_WORD = re.compile(r"\b(\w+)(?: \1\b){2,}", re.I)
