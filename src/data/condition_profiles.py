@@ -305,6 +305,8 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Eczema / Atopic Dermatitis": _profile(K.CHRONIC, (0, 120), sev=(S, MO), category="Dermatology & Wound Care"),
     "Psoriasis": _profile(K.CHRONIC, (10, 120), sev=(S, MO)),
     "Vitiligo": _profile(K.CHRONIC, (2, 120), sev=(S, MO)),
+    "Albinism": _profile(K.CONGENITAL, (0, 120),
+                         category="Chronic Disease & Non-Communicable Disease (NCD) Management"),
     "Albinism-related skin care": _profile(K.CONCERN, (0, 120), sev=(S, MO)),
     "Chronic non-healing wound": _profile(K.CHRONIC, (15, 120), sev=(MI, MO)),
     "Pressure ulcer / bed sore": _profile(K.CHRONIC, (15, 120), sev=(MI, SV), req=[R.IMMOBILITY]),
