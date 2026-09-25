@@ -37,9 +37,17 @@ MALE_ONLY_ICD_PREFIXES = ("N40", "N41", "N42", "N43", "N44", "N45", "N46", "N47"
 # A man's own record should never say these about him.
 FEMALE_HISTORY_PHRASES = re.compile(
     r"last menstrual period|\blmp\b|periods? (that )?(have |has )?stopped|last pregnancy|\bgravida\b"
-    r"|weeks pregnant|trimester",
+    r"|weeks pregnant|trimester|missed (a )?period|vaginal (discharge|bleeding)|heavy (menstrual )?periods"
+    r"|between periods|intermenstrual",
     re.I,
 )
+# Menstrual wording that cannot describe a young girl or an old woman.
+MENSTRUAL_NOTE_PHRASES = re.compile(
+    r"missed (a )?period|last menstrual period|\blmp\b|heavy (menstrual )?periods|between periods|weeks pregnant", re.I)
+MENSTRUAL_NOTE_AGE_RANGE = (9.0, 60.0)
+
+# Female-typical problems a man has only with a cause of his own.
+MALE_EXCEPTION_TERMS = ((re.compile(r"stress (urinary )?incontinence", re.I), re.compile(r"prostat", re.I)),)
 
 PREGNANCY_MIN_AGE = 10.0
 PREGNANCY_MAX_AGE = 55.0
@@ -71,6 +79,9 @@ AGE_BOUND_TERMS: tuple[AgeBound, ...] = (
     AgeBound(re.compile(r"presbyop|presbycusis", re.I), 35.0, None, "age-related sensory loss"),
     AgeBound(re.compile(r"dementia|alzheimer", re.I), 45.0, None, "dementia"),
     AgeBound(re.compile(r"osteoporo|osteoarthritis", re.I), 25.0, None, "degenerative joint/bone"),
+    AgeBound(re.compile(r"stress (urinary )?incontinence", re.I), 16.0, None, "stress incontinence"),
+    AgeBound(re.compile(r"neck of femur|hip fracture|fractured hip|femoral neck", re.I), 40.0, None,
+             "fragility hip fracture", re.compile(r"road|traffic|motor|\brta\b|crash|collision|high.energy|height", re.I)),
     AgeBound(re.compile(r"erectile|alcohol (use disorder|dependence|withdrawal)|delirium tremens|silicosis"
                         r"|noise.induced hearing", re.I), 12.0, None, "adult-only"),
 )
@@ -108,6 +119,13 @@ EPISODE_GAP_DAYS = 60.0
 FATAL_ILLNESS = re.compile(r"clinical rabies|rabies \(encephalitic|rabies \(paralytic|hydrophobia", re.I)
 FATAL_ICD_PREFIXES = ("A82",)
 FATAL_GRACE_DAYS = 14.0
+# Signs of established rabies written into a note: the diagnosis in all but name.
+FATAL_NOTE_SIGNS = re.compile(r"hydrophobia|fear of water|aerophobia|spasms? (on|when) (drinking|swallowing)"
+                              r"|tingling[^.]{0,40}(healed|bite)", re.I)
+# Sentences that advise, test for or deny something rather than record that it happened:
+# "return with tingling at the bite site", "sickle cell status to be checked".
+NOTE_HEDGE = re.compile(r"\breturn|\bif\b|watch for|warn|advis|should|\bno\b|\bnot\b|denies|without|exclud"
+                        r"|status|screen|\btest|check|rule out|risk", re.I)
 # Slack for "-2 years" versus an age of 1.99, so rounding never reads as a record before birth.
 BIRTH_SLACK_DAYS = 14.0
 
@@ -160,6 +178,26 @@ LONG_TERM_FAMILIES: dict[str, re.Pattern] = {
 HEDGED_DIAGNOSIS = re.compile(r"screen|\btest|exposure|prophylaxis|\bprep\b|\bpep\b|counsel|\brisk\b|negative"
                               r"|contact|suspect|gestational|family history", re.I)
 
+# A comorbidity listed in a note ("background of Alzheimer's, hypertension...") that the patient
+# does not have is another patient's template.
+BACKGROUND_CLAUSE = re.compile(r"background of ([^.;]+)", re.I)
+BACKGROUND_FAMILIES = {"dementia": re.compile(r"dementia|alzheimer", re.I),
+                       "urinary incontinence": re.compile(r"incontinence", re.I)}
+# Sickle-cell content filed under another condition.
+SICKLE_CELL_NOTE = re.compile(r"sickle|vaso-?occlusive|avascular necrosis", re.I)
+SICKLE_CELL = re.compile(r"sickle", re.I)
+
+# A proxy's one-off reason copied into every clinical note.
+PROXY_NOTE_PHRASE = re.compile(r"attended with (a|his|her|their) (friend|colleague|neighbou?r|co-?worker|roommate)"
+                               r"|(friend|colleague|neighbou?r|co-?worker|roommate),? who (reports|describes)", re.I)
+PROXY_NOTE_MIN_ENCOUNTERS = 3
+PROXY_NOTE_SHARE = 0.5
+
+# Two notes sharing this share of word trigrams, once numbers are masked, are one note copied.
+NEAR_DUPLICATE_RATIO = 0.8
+NOTE_COMPARE_WORDS = 150
+NOTE_MIN_SHINGLES = 15
+
 # ---- drugs -------------------------------------------------------------------------------------
 
 DOSES_PER_DAY = {
@@ -192,7 +230,25 @@ DOSE_TOLERANCE = 1.5
 DAILY_MAX_MG: dict[str, float] = {
     "atenolol": 100, "lithium": 1800, "tramadol": 400, "paracetamol": 4000, "ibuprofen": 3200,
     "metformin": 3000, "carbamazepine": 1600, "amlodipine": 10, "phenobarbital": 300,
+    "phenytoin": 600, "digoxin": 0.25, "atorvastatin": 80, "hydrochlorothiazide": 50,
 }
+# Single doses below these are a per-kg value, a per-hour rate or the wrong unit, not a dose.
+MIN_SINGLE_DOSE_MG: dict[str, float] = {
+    "levetiracetam": 125, "carbamazepine": 50, "valpro": 100, "phenytoin": 25, "artesunate": 10,
+    "spironolactone": 12.5, "atorvastatin": 5, "amoxicillin": 50,
+}
+# Drugs given once, whatever the frequency field says.
+SINGLE_DOSE_DRUGS = re.compile(r"antitoxin|immunoglobulin(?!.*ivig)|toxoid|tetanus-diphtheria|benzathine"
+                               r"|tenecteplase|alteplase|streptokinase", re.I)
+SINGLE_DOSE_DURATION = re.compile(r"single|once|\bstat\b|1 dose|one dose|^\s*1 day", re.I)
+REPEATING_FREQUENCIES = frozenset({"once daily", "every 24 hours", "twice daily", "every 12 hours",
+                                   "three times daily", "every 8 hours", "four times daily", "every 6 hours"})
+LOADING_DOSE = re.compile(r"loading", re.I)
+INSULIN = re.compile(r"insulin", re.I)
+# A dose written per unit of time is already a rate, so it needs no period to be read against.
+RATE_UNIT = re.compile(r"/\s*(?:hour|hr|min)|per hour", re.I)
+INFUSION = re.compile(r"infusion|continuous|/\s*h(ou)?r|per hour", re.I)
+INTRAVENOUS = frozenset({"iv", "intravenous"})
 
 NON_SELECTIVE_BETA_BLOCKERS = re.compile(r"propranolol|timolol|carvedilol|labetalol|nadolol|sotalol", re.I)
 AROMATIC_ANTIEPILEPTICS = re.compile(r"carbamazepine|oxcarbazepine|lamotrigine|phenytoin|phenobarbital", re.I)
@@ -225,6 +281,19 @@ DELIVERY_ICD_PREFIXES = ("O14", "O15", "O6", "O7", "O80", "O81", "O82", "O83", "
 DELIVERY_TEXT = re.compile(r"obstructed labou?r|eclampsia|\bdelivery\b|post-?partum ha?emorrhage|puerperal sepsis", re.I)
 # A delivery implies the woman was pregnant through this window before it.
 UNRECORDED_PREGNANCY_WINDOW_DAYS = (240.0, 14.0)
+GESTATION_WEEKS = re.compile(r"(\d{1,2}) weeks'? (?:pregnant|gestation|of gestation|of pregnancy)"
+                             r"|(\d{1,2})[- ]weeks?'? (?:pregnancy|antenatal|gestation)", re.I)
+FUNDAL_HEIGHT_CM = re.compile(r"fundal height (?:of )?(\d+(?:\.\d+)?)", re.I)
+MAX_FUNDAL_HEIGHT_CM = 45.0
+MAX_GESTATION_WEEKS = 44
+# How far two gestational ages may disagree about the conception date before they are two stories.
+CONCEPTION_TOLERANCE_DAYS = 28.0
+PREGNANCY_DAYS = 280.0
+POSTPARTUM_SIGNS = re.compile(r"post-?partum|puerper|engorge|milk came in|delivered (a|her) baby", re.I)
+PREGNANCY_ENDING = re.compile(r"miscarriage|abortion|ectopic|delivery|delivered|post-?partum|stillbirth", re.I)
+# Postpartum wording this far into a pregnancy cannot be about this pregnancy's baby: the upper bound
+# is the threshold of viability, beyond which a postpartum visit is a plausible preterm delivery.
+MID_PREGNANCY_DAYS = (28.0, 24 * 7.0)
 MIN_DAYS_BETWEEN_DELIVERIES = 240.0
 SAME_DELIVERY_DAYS = 60.0
 

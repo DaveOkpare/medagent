@@ -298,6 +298,20 @@ def _normalized(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
 
 
+def asserted(pattern: re.Pattern, text: str) -> bool:
+    """Whether `pattern` appears in a sentence that records it rather than advises, tests or denies it.
+
+    Args:
+        pattern: What to look for.
+        text: Note text, possibly several sentences.
+
+    Returns:
+        `True` when at least one matching sentence carries no hedge.
+    """
+    sentences = re.split(r"(?<=[.;])\s+|\s\d+\.\s", text)
+    return any(pattern.search(s) and not rules.NOTE_HEDGE.search(s) for s in sentences)
+
+
 def _finding(code: str, severity: Severity, message: str, *nodes: str) -> Finding:
     return Finding(code, severity, message, tuple(nodes))
 
@@ -350,6 +364,17 @@ def _wrong_sex_text(sex: str, text: str, age: float) -> str | None:
     return None
 
 
+def check_male_exception_terms(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag female-typical problems in a man who has no cause of his own for them."""
+    if record.sex != "M":
+        return
+    for encounter in record.encounters:
+        for term, cause in rules.MALE_EXCEPTION_TERMS:
+            if term.search(encounter.diagnosis_text) and not cause.search(_history_text(record, encounter.days + 1)):
+                yield _finding("sex_mismatch", Severity.WARN,
+                               f"{encounter.label}: '{encounter.condition}' in a man with no cause for it", encounter.node)
+
+
 def _wrong_sex_record(sex: str, encounter: Encounter) -> str | None:
     if _wrong_sex_code(sex, encounter):
         return f"sex-specific code(s) {list(encounter.codes)} for a {sex} patient"
@@ -398,6 +423,12 @@ def check_wrong_age_templates(record: PatientRecord, context: CohortContext) -> 
             yield _finding("wrong_age_template", Severity.ERROR,
                            f"{encounter.label}: newborn wording in the note of a patient aged {encounter.age:.1f}",
                            encounter.node)
+        youngest, oldest = rules.MENSTRUAL_NOTE_AGE_RANGE
+        outside_menstrual_years = not youngest <= encounter.age <= oldest
+        if record.sex == "F" and outside_menstrual_years and rules.MENSTRUAL_NOTE_PHRASES.search(encounter.note):
+            yield _finding("wrong_age_template", Severity.WARN,
+                           f"{encounter.label}: menstrual or pregnancy wording in the note of a {encounter.age:.0f}-year-old",
+                           encounter.node)
         if encounter.age < rules.ADULT_NOTE_MIN_AGE and rules.ADULT_NOTE_PHRASES.search(encounter.note):
             yield _finding("wrong_age_template", Severity.WARN,
                            f"{encounter.label}: occupational/adult wording in the note of a {encounter.age:.1f}-year-old",
@@ -426,10 +457,16 @@ def check_one_time_illnesses(record: PatientRecord, context: CohortContext) -> I
 def check_after_fatal_illness(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
     """Flag any encounter or chat dated after a diagnosis of clinical rabies."""
     fatal = [e for e in record.encounters
-             if rules.FATAL_ILLNESS.search(e.diagnosis_text) or e.has_code(rules.FATAL_ICD_PREFIXES)]
+             if rules.FATAL_ILLNESS.search(e.diagnosis_text) or e.has_code(rules.FATAL_ICD_PREFIXES)
+             or asserted(rules.FATAL_NOTE_SIGNS, e.note)]
+    for segment in record.segments:
+        if segment.kind in LOOKBACK_KINDS and asserted(rules.FATAL_NOTE_SIGNS, segment.details):
+            yield _finding("after_fatal_illness", Severity.ERROR,
+                           f"{segment.label}: the patient looks back on their own clinical rabies, which is fatal",
+                           segment.node)
     if not fatal:
         return
-    death = min(e.days for e in fatal) + rules.FATAL_GRACE_DAYS
+    death =min(e.days for e in fatal) + rules.FATAL_GRACE_DAYS
     later = [e.node for e in record.encounters if e.days > death]
     later += [s.node for s in record.segments if s.days > death]
     if later:
@@ -486,6 +523,54 @@ def check_pregnancy_episodes(record: PatientRecord, context: CohortContext) -> I
             yield _finding("pregnancy_timeline", Severity.ERROR,
                            f"two pregnancy endings {gap:.0f} days apart ({first.label}, {second.label})",
                            first.node, second.node)
+
+
+def check_gestation_dates(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag gestational ages that imply different conceptions, impossible fundal heights, and
+    postpartum signs in the middle of a recorded pregnancy."""
+    if record.sex != "F":
+        return
+    for encounter in record.encounters:
+        height = rules.FUNDAL_HEIGHT_CM.search(encounter.note)
+        if height and float(height.group(1)) > rules.MAX_FUNDAL_HEIGHT_CM:
+            yield _finding("pregnancy_timeline", Severity.ERROR,
+                           f"{encounter.label}: fundal height {height.group(1)} cm", encounter.node)
+    conceptions = _conceptions(record)
+    for (first, first_day), (second, second_day) in zip(conceptions, conceptions[1:]):
+        same_pregnancy = second.days - first_day < rules.PREGNANCY_DAYS and not _ended_between(record, first, second)
+        if same_pregnancy and abs(second_day - first_day) > rules.CONCEPTION_TOLERANCE_DAYS:
+            yield _finding("pregnancy_timeline", Severity.ERROR,
+                           f"gestational ages at {first.label} and {second.label} imply conceptions "
+                           f"{abs(second_day - first_day):.0f} days apart", first.node, second.node)
+    yield from _postpartum_mid_pregnancy(record, conceptions)
+
+
+def _conceptions(record: PatientRecord) -> list[tuple[Encounter, float]]:
+    """(encounter, conception day) for every note that states a plausible gestational age."""
+    found = []
+    for encounter in sorted(record.encounters, key=lambda e: e.days):
+        match = rules.GESTATION_WEEKS.search(encounter.note)
+        weeks = int(next(g for g in match.groups() if g)) if match else None
+        if weeks and weeks <= rules.MAX_GESTATION_WEEKS:
+            found.append((encounter, encounter.days - weeks * 7))
+    return found
+
+
+def _ended_between(record: PatientRecord, first: Encounter, second: Encounter) -> bool:
+    return any(first.days <= e.days <= second.days and rules.PREGNANCY_ENDING.search(e.diagnosis_text)
+               for e in record.encounters)
+
+
+def _postpartum_mid_pregnancy(record: PatientRecord, conceptions: list[tuple[Encounter, float]]) -> Iterator[Finding]:
+    early, late = rules.MID_PREGNANCY_DAYS
+    for encounter in record.encounters:
+        if not rules.POSTPARTUM_SIGNS.search(encounter.diagnosis_text):
+            continue
+        carrying = next((source for source, day in conceptions if early <= encounter.days - day <= late), None)
+        if carrying:
+            yield _finding("pregnancy_timeline", Severity.ERROR,
+                           f"{encounter.label}: postpartum '{encounter.condition}' while {carrying.label} dates "
+                           "an ongoing pregnancy", encounter.node, carrying.node)
 
 
 # ---- growth and volume -----------------------------------------------------------------------
@@ -572,18 +657,66 @@ def check_catastrophe_clusters(record: PatientRecord, context: CohortContext) ->
 
 
 def check_duplicate_notes(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
-    """Flag encounters whose clinical note is word-for-word identical to an earlier one."""
-    seen: dict[str, Encounter] = {}
+    """Flag encounters whose note is a copy of an earlier one once numbers are masked.
+
+    Copies that differ only in a vital sign or a duration are still copies, so digits are masked
+    before comparing and a high similarity counts rather than exact equality.
+    """
+    kept: list[tuple[Encounter, frozenset[tuple[str, ...]]]] = []
     for encounter in sorted(record.encounters, key=lambda e: e.days):
-        key = _normalized(encounter.note)
-        if len(key) < 60:
+        shingles = _note_shingles(encounter.note)
+        if len(shingles) < rules.NOTE_MIN_SHINGLES:
             continue
-        if key in seen:
+        original = next((earlier for earlier, seen in kept if _overlap(shingles, seen) >= rules.NEAR_DUPLICATE_RATIO), None)
+        if original:
             yield _finding("duplicate_note", Severity.WARN,
-                           f"{encounter.label} repeats the note of {seen[key].label} word for word",
-                           seen[key].node, encounter.node)
+                           f"{encounter.label} repeats the note of {original.label}", original.node, encounter.node)
         else:
-            seen[key] = encounter
+            kept.append((encounter, shingles))
+
+
+def _note_shingles(note: str) -> frozenset[tuple[str, ...]]:
+    """Word trigrams of a note with numbers masked, so a changed vital sign still reads as a copy."""
+    words = re.sub(r"\d+(\.\d+)?", "#", _normalized(note)).split()[: rules.NOTE_COMPARE_WORDS]
+    return frozenset(zip(words, words[1:], words[2:]))
+
+
+def _overlap(first: frozenset, second: frozenset) -> float:
+    return len(first & second) / len(first | second)
+
+
+def check_template_leaks(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag notes carrying another patient's background history, or sickle-cell content under another label."""
+    recorded = _history_text(record, 1)
+    for encounter in record.encounters:
+        for family in _foreign_background(encounter.note, recorded):
+            yield _finding("template_leak", Severity.WARN,
+                           f"{encounter.label}: note gives a background of {family} the patient does not have",
+                           encounter.node)
+        if _misfiled_sickle_cell(encounter, recorded):
+            yield _finding("template_leak", Severity.WARN,
+                           f"{encounter.label}: note describes sickle-cell disease under '{encounter.condition}'",
+                           encounter.node)
+    yield from _proxy_text_in_notes(record)
+
+
+def _foreign_background(note: str, recorded: str) -> list[str]:
+    families = {**rules.LONG_TERM_FAMILIES, **rules.BACKGROUND_FAMILIES}
+    clauses = " ".join(match.group(1) for match in rules.BACKGROUND_CLAUSE.finditer(note))
+    return [name for name, pattern in families.items() if pattern.search(clauses) and not pattern.search(recorded)]
+
+
+def _misfiled_sickle_cell(encounter: Encounter, recorded: str) -> bool:
+    return asserted(rules.SICKLE_CELL_NOTE, encounter.note) and not rules.SICKLE_CELL.search(recorded)
+
+
+def _proxy_text_in_notes(record: PatientRecord) -> Iterator[Finding]:
+    carrying = [e for e in record.encounters if rules.PROXY_NOTE_PHRASE.search(e.note)]
+    enough = len(carrying) >= rules.PROXY_NOTE_MIN_ENCOUNTERS
+    if enough and len(carrying) >= rules.PROXY_NOTE_SHARE * len(record.encounters):
+        yield _finding("proxy_text_in_notes", Severity.WARN,
+                       f"{len(carrying)} of {len(record.encounters)} notes say a friend or colleague attended, "
+                       "copying one visit's circumstance into the whole record", *(e.node for e in carrying[:3]))
 
 
 def check_chronic_list_gaps(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
@@ -718,11 +851,44 @@ def check_daily_maximums(record: PatientRecord, context: CohortContext) -> Itera
         for order in encounter.medications:
             name = str(order.get("drug_name") or "").lower()
             ceiling = next((mg for drug, mg in rules.DAILY_MAX_MG.items() if drug in name), None)
-            total = daily_mg(order)
+            total = None if rules.LOADING_DOSE.search(str(order.get("duration") or "")) else daily_mg(order)
             if ceiling and total and total > ceiling:
                 yield _finding("unsafe_dose", Severity.ERROR,
                                f"{encounter.label}: {name} {total:.0f} mg/day exceeds the {ceiling:.0f} mg maximum",
                                encounter.node)
+
+
+def check_order_shape(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag orders whose dose, frequency and duration cannot all be true at once."""
+    for encounter in record.encounters:
+        for order in encounter.medications:
+            problem, severity = _order_shape_problem(order)
+            if problem:
+                name = str(order.get("drug_name") or "")
+                yield _finding("order_shape", severity, f"{encounter.label}: {name} — {problem}", encounter.node)
+
+
+def _order_shape_problem(order: dict) -> tuple[str | None, Severity]:
+    name = str(order.get("drug_name") or "").lower()
+    frequency = str(order.get("frequency") or "").strip().lower()
+    duration = str(order.get("duration") or "")
+    route = str(order.get("route") or "").strip().lower()
+    repeating = frequency in rules.REPEATING_FREQUENCIES
+    floor = next((mg for drug, mg in rules.MIN_SINGLE_DOSE_MG.items() if drug in name), None)
+    single = dose_mg(order)
+    if floor is not None and single is not None and single < floor:
+        return f"{single:g} mg per dose is below any real dose (per-kg value or wrong unit?)", Severity.WARN
+    unit = str(order.get("dosage_unit") or "")
+    if (rules.INSULIN.search(name) and route in rules.INTRAVENOUS and rules.INFUSION.search(name + " " + duration)
+            and not rules.RATE_UNIT.search(unit)):
+        return f"an infusion rate charted as {order.get('dosage')} {unit or 'units'} {frequency}", Severity.WARN
+    if repeating and rules.LOADING_DOSE.search(duration):
+        return f"a loading dose charted as a repeating '{frequency}' order", Severity.WARN
+    if repeating and rules.SINGLE_DOSE_DRUGS.search(name):
+        if rules.SINGLE_DOSE_DURATION.search(duration):
+            return f"a single dose charted with frequency '{frequency}'", Severity.INFO
+        return f"a once-only drug given '{frequency}' for {duration or 'no stated duration'}", Severity.WARN
+    return None, Severity.INFO
 
 
 def check_paediatric_doses(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
@@ -1043,11 +1209,12 @@ def _consultation_problem(record: PatientRecord) -> str | None:
 Check = Callable[[PatientRecord, CohortContext], Iterable[Finding]]
 
 CHECKS: tuple[Check, ...] = (
-    check_sex_bound_terms, check_age_bound_terms, check_wrong_age_templates, check_one_time_illnesses,
+    check_sex_bound_terms, check_male_exception_terms, check_age_bound_terms, check_wrong_age_templates, check_one_time_illnesses,
     check_after_fatal_illness, check_before_birth, check_sequela_without_cause, check_pregnancy_episodes,
-    check_child_growth, check_infant_history_volume, check_catastrophe_clusters, check_duplicate_notes,
+    check_gestation_dates, check_child_growth, check_infant_history_volume, check_catastrophe_clusters,
+    check_duplicate_notes, check_template_leaks,
     check_chronic_list_gaps, check_listed_conditions_unseen, check_clinicians, check_malaria_geography,
-    check_template_artifacts, check_daily_maximums, check_paediatric_doses, check_drug_interactions,
+    check_template_artifacts, check_daily_maximums, check_order_shape, check_paediatric_doses, check_drug_interactions,
     check_stale_emr_links, check_stale_acute_links, check_emergency_links, check_new_but_recorded,
     check_triage_fit, check_attack_fit, check_topic_fixation, check_incapacitated_self_report,
     check_consultation_fit,

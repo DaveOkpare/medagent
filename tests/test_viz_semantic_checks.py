@@ -281,10 +281,29 @@ def test_catastrophes_in_a_healthy_patient_are_flagged():
 # ---- EMR internals ------------------------------------------------------------------------------
 
 
+SEIZURE_NOTE = ("Aliyu presents with recurrent generalised tonic-clonic seizures, most recently {when}, with tongue "
+                "biting and post-ictal confusion. No fever, no head injury, no alcohol or drug use. BP {bp}/82 mmHg, "
+                "PR 80 bpm. Continue carbamazepine and review seizure diary in three months.")
+
+
 def test_identical_notes_are_flagged():
-    note = "Sore throat with fever for two days, tonsillar exudate, no cough. Penicillin V for ten days."
-    encounters = [_encounter(1, "-8 months", "Pharyngitis", note=note), _encounter(2, "-2 months", "Pharyngitis", note=note)]
-    assert "duplicate_note" in _codes(_patient(), encounters)
+    note = SEIZURE_NOTE.format(when="2 weeks ago", bp=131)
+    encounters = [_encounter(1, "-8 months", "Epilepsy", note=note), _encounter(2, "-2 months", "Epilepsy", note=note)]
+    assert "duplicate_note" in _codes(_patient(medical_conditions=["Epilepsy"]), encounters)
+
+
+def test_notes_differing_only_in_numbers_are_flagged():
+    encounters = [_encounter(1, "-8 months", "Epilepsy", note=SEIZURE_NOTE.format(when="2 weeks ago", bp=131)),
+                  _encounter(2, "-2 months", "Epilepsy", note=SEIZURE_NOTE.format(when="a month ago", bp=140))]
+    assert "duplicate_note" in _codes(_patient(medical_conditions=["Epilepsy"]), encounters)
+
+
+def test_different_notes_for_the_same_condition_are_allowed():
+    other = ("Seizure-free for six months on carbamazepine, working full time, sleeping well, no side effects "
+             "reported. Examination normal. Plan to continue the same dose and repeat blood count at next visit.")
+    encounters = [_encounter(1, "-8 months", "Epilepsy", note=SEIZURE_NOTE.format(when="2 weeks ago", bp=131)),
+                  _encounter(2, "-2 months", "Epilepsy", note=other)]
+    assert "duplicate_note" not in _codes(_patient(medical_conditions=["Epilepsy"]), encounters)
 
 
 def test_unlisted_long_term_diagnosis_is_flagged():
@@ -601,6 +620,146 @@ def test_elder_living_with_own_parents_is_flagged():
 def test_elder_living_with_grandchildren_is_allowed():
     household = "Lives with her grandchildren; their parents work in the city"
     assert "household_mismatch" not in _codes(_patient(age=80, sociocultural={"household_structure": household}))
+
+
+# ---- template leaks, order shape, gestation ---------------------------------------------------
+
+
+def test_another_patients_background_in_a_note_is_flagged():
+    encounter = _encounter(1, "-2 months", "Urinary tract infection",
+                           note="Confused for two days, on a background of Alzheimer's disease and urinary incontinence.")
+    assert "template_leak" in _codes(_patient(), [encounter])
+
+
+def test_background_the_patient_has_is_allowed():
+    patient = _patient(medical_conditions=["Alzheimer's disease", "Urinary incontinence"])
+    encounter = _encounter(1, "-2 months", "Urinary tract infection",
+                           note="Confused for two days, on a background of Alzheimer's disease and urinary incontinence.")
+    assert "template_leak" not in _codes(patient, [encounter])
+
+
+def test_sickle_cell_crisis_filed_as_kidney_disease_is_flagged():
+    encounter = _encounter(1, "-2 months", "Chronic Kidney Disease",
+                           note="Severe bone pain in a vaso-occlusive crisis, icteric, tender long bones.")
+    assert "template_leak" in _codes(_patient(), [encounter])
+
+
+def test_sickle_cell_workup_is_not_a_leak():
+    encounter = _encounter(1, "-2 months", "Stroke", note="Young stroke, so sickle cell status and echo to be checked.")
+    assert "template_leak" not in _codes(_patient(), [encounter])
+
+
+def test_friend_attendance_in_most_notes_is_flagged():
+    encounters = [_encounter(i, f"-{i} months", "Cough", note=f"Attended with a friend, who reports cough {i}.")
+                  for i in range(1, 4)]
+    assert "proxy_text_in_notes" in _codes(_patient(), encounters)
+
+
+def test_friend_attendance_once_is_allowed():
+    encounters = [_encounter(1, "-1 month", "Cough", note="Attended with a friend, who reports cough.")]
+    encounters += [_encounter(i, f"-{i} months", "Cough") for i in range(2, 5)]
+    assert "proxy_text_in_notes" not in _codes(_patient(), encounters)
+
+
+def test_insulin_infusion_rate_as_daily_dose_is_flagged():
+    order = {"drug_name": "insulin (soluble) infusion", "dosage": 6, "dosage_unit": "units", "route": "intravenous",
+             "frequency": "every 24 hours", "duration": "0.1 units/kg/hour until ketosis resolves"}
+    assert "order_shape" in _codes(_patient(), [_encounter(1, "-1 month", "Diabetic ketoacidosis", medications=[order])])
+
+
+def test_subcutaneous_basal_insulin_is_allowed():
+    order = {"drug_name": "insulin glargine", "dosage": 10, "dosage_unit": "units", "route": "subcutaneous",
+             "frequency": "once daily", "duration": "long-term"}
+    assert "order_shape" not in _codes(_patient(), [_encounter(1, "-1 month", "Type 1 diabetes", medications=[order])])
+
+
+def test_loading_dose_as_daily_order_is_flagged():
+    order = _drug("phenytoin", 1200, frequency="every 24 hours") | {"duration": "loading dose 20 mg/kg"}
+    assert "order_shape" in _codes(_patient(), [_encounter(1, "-1 month", "Status epilepticus", medications=[order])])
+
+
+def test_loading_dose_is_not_judged_against_the_daily_maximum():
+    order = _drug("phenytoin", 1200, frequency="every 24 hours") | {"duration": "loading dose 20 mg/kg"}
+    assert "unsafe_dose" not in _codes(_patient(), [_encounter(1, "-1 month", "Status epilepticus", medications=[order])])
+
+
+def test_once_only_drug_given_daily_for_days_is_flagged():
+    order = _drug("diphtheria antitoxin", 40000, "IU", "every 24 hours") | {"duration": "5 days"}
+    codes = _codes(_patient(), [_encounter(1, "-1 month", "Diphtheria", medications=[order])])
+    assert "order_shape" in codes
+
+
+def test_once_only_drug_with_single_dose_duration_is_info_only():
+    order = _drug("tetanus-diphtheria toxoid", 0.5, "mL", "every 24 hours") | {"duration": "single dose"}
+    record = build_record(_patient(), [_encounter(1, "-1 month", "Laceration", medications=[order])], {})
+    severities = {f.severity.value for f in semantic_findings(record, CohortContext()) if f.code == "order_shape"}
+    assert severities == {"info"}
+
+
+@pytest.mark.parametrize(("drug", "dose", "unit"), [("levetiracetam", 30, "mcg"), ("artesunate", 2.4, "mg")])
+def test_dose_below_any_real_dose_is_flagged(drug, dose, unit):
+    encounter = _encounter(1, "-1 month", "Illness", medications=[_drug(drug, dose, unit)])
+    assert "order_shape" in _codes(_patient(), [encounter])
+
+
+def test_gestational_ages_implying_two_conceptions_are_flagged():
+    encounters = [_encounter(1, "-3 months", "Antenatal care", note="She is 14 weeks pregnant."),
+                  _encounter(2, "-2 months", "Antenatal care", note="She is 6 weeks pregnant.")]
+    assert "pregnancy_timeline" in _codes(_patient(), encounters)
+
+
+def test_consistent_gestational_ages_are_allowed():
+    encounters = [_encounter(1, "-3 months", "Antenatal care", note="She is 14 weeks pregnant."),
+                  _encounter(2, "-2 months", "Antenatal care", note="She is 18 weeks pregnant.")]
+    assert "pregnancy_timeline" not in _codes(_patient(), encounters)
+
+
+def test_postpartum_signs_mid_pregnancy_are_flagged():
+    encounters = [_encounter(1, "-3 months", "Antenatal care", note="She is 12 weeks pregnant."),
+                  _encounter(2, "-1 month", "Breast engorgement in a breastfeeding mother")]
+    assert "pregnancy_timeline" in _codes(_patient(), encounters)
+
+
+def test_impossible_fundal_height_is_flagged():
+    encounter = _encounter(1, "-1 month", "Antenatal care", note="Fundal height 164.2 cm, fetal heart heard.")
+    assert "pregnancy_timeline" in _codes(_patient(), [encounter])
+
+
+def test_missed_period_wording_in_a_child_is_flagged():
+    encounter = _encounter(1, "-1 month", "Appendicitis", note="Abdominal pain, no missed period.")
+    assert "wrong_age_template" in _codes(_patient(age=5), [encounter])
+
+
+def test_vaginal_discharge_wording_in_a_man_is_flagged():
+    encounter = _encounter(1, "-1 month", "Pyelonephritis", note="Flank pain and fever, no vaginal discharge.")
+    assert "sex_mismatch" in _codes(_patient(sex="M"), [encounter])
+
+
+def test_stress_incontinence_in_a_man_without_prostate_history_is_flagged():
+    encounter = _encounter(1, "-1 month", "Stress urinary incontinence")
+    assert "sex_mismatch" in _codes(_patient(sex="M"), [encounter])
+
+
+def test_stress_incontinence_after_prostatectomy_is_allowed():
+    encounters = [_encounter(1, "-1 year", "Radical prostatectomy for prostate cancer"),
+                  _encounter(2, "-1 month", "Stress urinary incontinence")]
+    assert "sex_mismatch" not in _codes(_patient(sex="M", medical_conditions=["Prostate cancer"]), encounters)
+
+
+def test_fragility_hip_fracture_in_young_adult_is_flagged():
+    assert "age_mismatch" in _codes(_patient(age=25), [_encounter(1, "-1 month", "Fall with hip fracture")])
+
+
+def test_rabies_safety_net_advice_is_not_rabies():
+    encounters = [_encounter(1, "-6 months", "Dog bite", note="Return with tingling at the bite site."),
+                  _encounter(2, "-1 month", "Cough")]
+    assert "after_fatal_illness" not in _codes(_patient(), encounters)
+
+
+def test_chat_recalling_own_clinical_rabies_is_flagged():
+    segment = _segment("Animal bite", WALKTHROUGH) | {
+        "details": 'Context: "She was brought in with fever, then agitation, fear of water and throat spasms."'}
+    assert "after_fatal_illness" in _codes(_patient(), seed=_seed(("-1 month", [segment])))
 
 
 def test_clean_patient_has_no_findings():
