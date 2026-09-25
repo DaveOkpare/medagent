@@ -1,18 +1,14 @@
 """Who speaks for a patient, settled at two levels."""
 
 import json
-import re
 from pathlib import Path
 
+from clinical_rules import INCAPACITATING_PRESENTATIONS as INCAPACITATING
 from schema.base import ConsultationType
 from schema.conversations import SegmentSpeaker
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
 SELF = ConsultationType.SELF.value
-# The presentations a patient cannot narrate: they are unconscious, fitting or choking.
-INCAPACITATING = re.compile(
-    r"status epilepticus|cardiac arrest|\bcoma\b|unconscious|choking|severe (traumatic )?(brain|head) injury"
-    r"|cerebral malaria", re.I)
 PRESENTING = ("New Case Presentation", "New Presentation Contextually Grounded")
 
 

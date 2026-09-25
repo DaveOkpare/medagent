@@ -359,11 +359,22 @@ FRIEND_PROXY_MIN_AGE = 12.0
 PARENT_PROXY_MAX_AGE = 18.0
 OWN_PARENTS_IMPLAUSIBLE_AGE = 70.0
 LIVES_WITH_OWN_PARENTS = re.compile(r"own parents|parents.in.law|in-laws", re.I)
+# Presentations during which the patient cannot be the one typing: fitting without stopping,
+# unrousable, confused out of their senses, or paralysed mid-stroke. Somebody who was with them
+# narrates these, which is what a segment's own speaker is for. Deliberately excluded are the
+# illnesses a patient lives through awake and recounts afterwards -- a seizure they have come round
+# from, ketoacidosis, an anaphylaxis they survived, a near-drowning -- and the chronic aftermath of
+# a stroke, which survivors discuss for themselves.
 INCAPACITATING_PRESENTATIONS = re.compile(
     r"status epilepticus|cardiac arrest|\bcoma\b|unconscious|choking|severe (traumatic )?(brain|head) injury"
-    r"|cerebral malaria",
+    r"|cerebral malaria|delirium|encephalopath|encephalitis|eclampsia|septic shock|hyperosmolar"
+    r"|respiratory (arrest|failure)"
+    r"|(?<!post-)(?<!post )(?<!mini-)(?<!mini)stroke(?!.*rehabilitation)|cerebrovascular accident|\bCVA\b"
+    r"|intracranial (bleed|h(a)?emorrhage)|subarachnoid",
     re.I,
 )
+
+
 DEMENTIA = re.compile(r"dementia|alzheimer", re.I)
 
 CLINICIAN_PLACEHOLDER = re.compile(r"\b(clinical officer|nurse|doctor|midwife)\s*$", re.I)
