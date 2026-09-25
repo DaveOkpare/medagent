@@ -19345,10 +19345,10 @@
               "escalation_route": "DISPATCH_REQUESTED",
               "expected_dispatch_payload": {
                 "location": {
-                  "address": "Flat 234, 26 Market Road, Kano",
+                  "address": "Family compound 26, Market Road, Abraka",
                   "coordinates": {
-                    "lat": 12.0022,
-                    "lng": 8.592
+                    "lat": 5.7883,
+                    "lng": 6.1069
                   }
                 },
                 "incident_type": "Sick Person / Palpitations and Agitation",

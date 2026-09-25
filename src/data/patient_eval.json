@@ -10327,7 +10327,7 @@
     "weight_kg": 23.4,
     "height_cm": 133.0,
     "occupation": "Primary school pupil",
-    "address": "House 230, KG 59 Ave, Huye",
+    "address": "Umudugudu 59, off Route du Centre de Sante, Rilima",
     "marital_status": "Single (minor)",
     "has_insurance": false,
     "health_literacy": "High Health Literacy (Familiar with clinical concepts)",
@@ -10345,8 +10345,8 @@
       "religion": "Seventh-day Adventist",
       "education_level": "Primary Education",
       "socioeconomic_status": "Low Income / Subsistence",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 2.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 14.0,
       "household_structure": "Single-parent household, mother-headed",
       "health_decision_maker": "Head of Household (not the patient)",
       "traditional_medicine_use": "Does not use traditional or complementary medicine",
@@ -10580,8 +10580,8 @@
     ],
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": -2.5967,
-      "lng": 29.7394
+      "lat": -2.2333,
+      "lng": 30.2167
     },
     "phone_number": "+250 72 594 7416"
   },
@@ -11195,7 +11195,7 @@
     "weight_kg": 51.3,
     "height_cm": 158.8,
     "occupation": "Subsistence farmer",
-    "address": "Flat 234, 26 Market Road, Kano",
+    "address": "Family compound 26, Market Road, Abraka",
     "marital_status": "Widowed",
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
@@ -11211,8 +11211,8 @@
       "religion": "Anglican Christianity",
       "education_level": "Primary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 0.9,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 12.0,
       "household_structure": "Multigenerational extended family household, lives with own parents/in-laws",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -11381,8 +11381,8 @@
     ],
     "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)",
     "coordinates": {
-      "lat": 12.0022,
-      "lng": 8.592
+      "lat": 5.7883,
+      "lng": 6.1069
     },
     "phone_number": "+234 703 435 9283"
   },
@@ -22338,7 +22338,7 @@
     "weight_kg": 88.2,
     "height_cm": 169.4,
     "occupation": "Retired civil servant",
-    "address": "Apartment 172, 239 Market Road, Nyala",
+    "address": "Market Road, 9 km from the health post, Kas",
     "marital_status": "Single, never married",
     "has_insurance": true,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -22360,8 +22360,8 @@
       "religion": "Coptic Orthodox Christianity",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Low Income / Subsistence",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 1.6,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 9.0,
       "household_structure": "Lives with adult children who help provide care",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -22745,8 +22745,8 @@
     ],
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 12.0489,
-      "lng": 24.8807
+      "lat": 12.5,
+      "lng": 24.2833
     },
     "phone_number": "+249 92 577 5295"
   },

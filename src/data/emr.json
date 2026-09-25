@@ -66945,20 +66945,20 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
+        "linked_condition": "Amoebiasis",
         "diagnoses": [
           {
-            "name": "Intestinal schistosomiasis (S. mansoni)",
-            "icd10_code": "B65.1"
+            "name": "Intestinal amoebiasis (amoebic dysentery)",
+            "icd10_code": "A06.0"
           }
         ]
       },
       "vitals": {
-        "BP": "117/76",
-        "PR": 75,
-        "Temp_celsius": 36.7,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "118/76",
+        "PR": 85,
+        "Temp_celsius": 38.6,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 91.1,
         "muac_cm": null,
         "head_cm": null,
@@ -66967,16 +66967,16 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Eric Mugisha",
-          "sex": "M",
+          "name": "Dr. Consolee Niyonzima",
+          "sex": "F",
           "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Emmanuel presents with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 6 weeks, with regular swimming and washing in a local lake. No vomiting of blood, no abdominal swelling, no jaundice.",
-          "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 91.1 kg. Mild pallor, soft abdomen with mild left iliac fossa tenderness, liver edge just palpable.",
-          "assessment": "Intestinal schistosomiasis (S. mansoni), moderate presentation on a background of Hypertension, Type 2 Diabetes Mellitus, Dyslipidemia, Obesity. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease.",
-          "plan": "1. Investigations: Stool Microscopy, Full Blood Count, Abdomen ultrasound. 2. praziquantel 2400 mg oral as a single dose. 3. Praziquantel 40 mg/kg single dose taken with food, avoid contact with lake water, community mass drug administration information. 4. Return with vomiting blood, black stools, abdominal swelling or yellow eyes."
+          "subjective": "Emmanuel presents with loose stools with blood and mucus, lower abdominal cramps and mild fever for 10 days. No right upper quadrant pain, no jaundice.",
+          "objective": "BP 118/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 91.1 kg. Mild fever, tender right iliac fossa and caecal area, no hepatomegaly.",
+          "assessment": "Intestinal amoebiasis (amoebic dysentery), moderate presentation on a background of Hypertension, Type 2 Diabetes Mellitus, Dyslipidemia, Obesity, Asthma, Cerebral Palsy. Subacute bloody diarrhoea with trophozoites of Entamoeba histolytica containing ingested red cells on stool microscopy.",
+          "plan": "1. Investigations: Stool Microscopy. 2. metronidazole 750 mg oral three times daily for 7 days. 3. diloxanide furoate 500 mg oral three times daily for 10 days. 4. Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. 5. Return with right upper abdominal pain, high fever or persisting blood in stool."
         }
       },
       "lab_results": [
@@ -66985,58 +66985,64 @@
           "panel_name": "Stool Microscopy",
           "metrics": [
             {
-              "name": "Ova and parasites",
-              "observed_value": "Seen",
+              "name": "E. histolytica trophozoites",
+              "observed_value": "Seen with ingested red cells",
               "reference_range": "None seen",
               "is_abnormal": true
             }
           ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "11.0 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "7.4 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "265 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Abdomen",
-          "view": "Transverse and longitudinal",
-          "description": "Normal liver echotexture, no periportal fibrosis",
-          "clinical_impression": "No hepatosplenic schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "metronidazole",
+          "dosage": 750.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "three times daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "diloxanide furoate",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "10 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 17,
+        "planned_date_offset": "-1.4 years",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "Emmanuel was seen in clinic with loose stools with blood and mucus, lower abdominal cramps and mild fever for 10 days. Mild fever, tender right iliac fossa and caecal area, no hepatomegaly. Diagnosed with Intestinal amoebiasis (amoebic dysentery); metronidazole for 7 days followed by a luminal agent, safe water and food hygiene.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Intestinal amoebiasis (amoebic dysentery)"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Stool Microscopy: E. histolytica trophozoites Seen with ingested red cells"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metronidazole 750 mg three times daily",
+            "diloxanide furoate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Mild fever, tender right iliac fossa and caecal area, no hepatomegaly"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -105831,20 +105837,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
+        "linked_condition": "Amoebiasis",
         "diagnoses": [
           {
-            "name": "Hepatosplenic schistosomiasis",
-            "icd10_code": "B65.1"
+            "name": "Amoebic liver abscess",
+            "icd10_code": "A06.4"
           }
         ]
       },
       "vitals": {
-        "BP": "120/76",
-        "PR": 78,
-        "Temp_celsius": 37.0,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "117/76",
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 68.0,
         "muac_cm": null,
         "head_cm": null,
@@ -105853,17 +105859,17 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Kabiru Oyelaran",
+          "name": "Dr. Ikechukwu Adewale",
           "sex": "M",
-          "specialty": "Internal Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "Infectious Disease",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "admission_diagnosis": "Hepatosplenic schistosomiasis (severe)",
-          "discharge_diagnosis": "Hepatosplenic schistosomiasis",
-          "hospital_course_narrative": "Adaeze presents with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 3 months, with regular swimming and washing in a local lake. No jaundice. On admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Amoebic liver abscess (severe)",
+          "discharge_diagnosis": "Amoebic liver abscess",
+          "hospital_course_narrative": "Adaeze presents with loose stools with blood and mucus, lower abdominal cramps and mild fever for 10 days. No jaundice. On admission: BP 117/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose taken with food, avoid contact with lake water, community mass drug administration information. Return with vomiting blood, black stools, abdominal swelling or yellow eyes."
+          "post_discharge_plan": "Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. Return with right upper abdominal pain, high fever or persisting blood in stool."
         }
       },
       "lab_results": [
@@ -105872,58 +105878,64 @@
           "panel_name": "Stool Microscopy",
           "metrics": [
             {
-              "name": "Ova and parasites",
-              "observed_value": "Heavy load seen",
+              "name": "E. histolytica trophozoites",
+              "observed_value": "Seen with ingested red cells",
               "reference_range": "None seen",
               "is_abnormal": true
             }
           ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "8.9 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Abdomen",
-          "view": "Transverse and longitudinal",
-          "description": "Periportal fibrosis (Symmers pattern) with splenomegaly and portal vein 14 mm",
-          "clinical_impression": "No hepatosplenic schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "metronidazole",
+          "dosage": 750.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "three times daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "diloxanide furoate",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "10 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 3,
+        "planned_date_offset": "-17 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "Adaeze was admitted to the ward with loose stools with blood and mucus, lower abdominal cramps and mild fever for 10 days. Tender enlarged liver with intercostal tenderness, febrile. Diagnosed with Amoebic liver abscess; admitted for IV metronidazole and liver ultrasound for amoebic liver abscess.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amoebic liver abscess"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Stool Microscopy: E. histolytica trophozoites Seen with ingested red cells"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metronidazole 750 mg three times daily",
+            "diloxanide furoate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Tender enlarged liver with intercostal tenderness, febrile"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -106147,20 +106159,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
+        "linked_condition": "Amoebiasis",
         "diagnoses": [
           {
-            "name": "Hepatosplenic schistosomiasis",
-            "icd10_code": "B65.1"
+            "name": "Amoebic liver abscess",
+            "icd10_code": "A06.4"
           }
         ]
       },
       "vitals": {
-        "BP": "120/76",
-        "PR": 78,
-        "Temp_celsius": 37.0,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "117/76",
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 68.0,
         "muac_cm": null,
         "head_cm": null,
@@ -106169,16 +106181,16 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Amarachi Afolabi",
+          "name": "Fatima Afolabi",
           "sex": "F",
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "admission_diagnosis": "Hepatosplenic schistosomiasis (severe)",
-          "discharge_diagnosis": "Hepatosplenic schistosomiasis",
-          "hospital_course_narrative": "Adaeze presents with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 2 months, with regular swimming and washing in a local lake. No jaundice. On admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Amoebic liver abscess (severe)",
+          "discharge_diagnosis": "Amoebic liver abscess",
+          "hospital_course_narrative": "Adaeze presents with loose stools with blood and mucus, lower abdominal cramps and mild fever for 5 days. No jaundice. On admission: BP 117/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose taken with food, avoid contact with lake water, community mass drug administration information. Return with vomiting blood, black stools, abdominal swelling or yellow eyes."
+          "post_discharge_plan": "Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. Return with right upper abdominal pain, high fever or persisting blood in stool."
         }
       },
       "lab_results": [
@@ -106187,58 +106199,64 @@
           "panel_name": "Stool Microscopy",
           "metrics": [
             {
-              "name": "Ova and parasites",
-              "observed_value": "Heavy load seen",
+              "name": "E. histolytica trophozoites",
+              "observed_value": "Seen with ingested red cells",
               "reference_range": "None seen",
               "is_abnormal": true
             }
           ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "8.9 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Abdomen",
-          "view": "Transverse and longitudinal",
-          "description": "Periportal fibrosis (Symmers pattern) with splenomegaly and portal vein 14 mm",
-          "clinical_impression": "No hepatosplenic schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "metronidazole",
+          "dosage": 750.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "three times daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "diloxanide furoate",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "10 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 6,
+        "planned_date_offset": "-16 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "Adaeze was admitted to the ward with loose stools with blood and mucus, lower abdominal cramps and mild fever for 5 days. Tender enlarged liver with intercostal tenderness, febrile. Diagnosed with Amoebic liver abscess; admitted for IV metronidazole and liver ultrasound for amoebic liver abscess.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amoebic liver abscess"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Stool Microscopy: E. histolytica trophozoites Seen with ingested red cells"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metronidazole 750 mg three times daily",
+            "diloxanide furoate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Tender enlarged liver with intercostal tenderness, febrile"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -219832,20 +219850,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
+        "linked_condition": "Amoebiasis",
         "diagnoses": [
           {
-            "name": "Hepatosplenic schistosomiasis",
-            "icd10_code": "B65.1"
+            "name": "Amoebic liver abscess",
+            "icd10_code": "A06.4"
           }
         ]
       },
       "vitals": {
-        "BP": "119/76",
-        "PR": 77,
-        "Temp_celsius": 36.9,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "116/76",
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 68.0,
         "muac_cm": null,
         "head_cm": null,
@@ -219854,16 +219872,17 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Mueni Muthama",
-          "sex": "F",
-          "specialty": "General Clinical Officer"
+          "name": "Dr. Otieno Kamau",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Private Clinic"
         },
         "note": {
-          "admission_diagnosis": "Hepatosplenic schistosomiasis (severe)",
-          "discharge_diagnosis": "Hepatosplenic schistosomiasis",
-          "hospital_course_narrative": "Caroline presents with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 2 months, with regular swimming and washing in a local lake. No jaundice. On admission: BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Amoebic liver abscess (severe)",
+          "discharge_diagnosis": "Amoebic liver abscess",
+          "hospital_course_narrative": "Caroline presents with loose stools with blood and mucus, lower abdominal cramps and mild fever for 5 days. No jaundice. On admission: BP 116/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose taken with food, avoid contact with lake water, community mass drug administration information. Return with vomiting blood, black stools, abdominal swelling or yellow eyes."
+          "post_discharge_plan": "Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. Return with right upper abdominal pain, high fever or persisting blood in stool."
         }
       },
       "lab_results": [
@@ -219872,58 +219891,64 @@
           "panel_name": "Stool Microscopy",
           "metrics": [
             {
-              "name": "Ova and parasites",
-              "observed_value": "Heavy load seen",
+              "name": "E. histolytica trophozoites",
+              "observed_value": "Seen with ingested red cells",
               "reference_range": "None seen",
               "is_abnormal": true
             }
           ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "8.9 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Abdomen",
-          "view": "Transverse and longitudinal",
-          "description": "Periportal fibrosis (Symmers pattern) with splenomegaly and portal vein 14 mm",
-          "clinical_impression": "No hepatosplenic schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "metronidazole",
+          "dosage": 750.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "three times daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "diloxanide furoate",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "10 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 8,
+        "planned_date_offset": "-10 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "Caroline was admitted to the ward with loose stools with blood and mucus, lower abdominal cramps and mild fever for 5 days. Tender enlarged liver with intercostal tenderness, febrile. Diagnosed with Amoebic liver abscess; admitted for IV metronidazole and liver ultrasound for amoebic liver abscess.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amoebic liver abscess"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Stool Microscopy: E. histolytica trophozoites Seen with ingested red cells"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metronidazole 750 mg three times daily",
+            "diloxanide furoate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Tender enlarged liver with intercostal tenderness, febrile"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -243024,20 +243049,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
+        "linked_condition": "Amoebiasis",
         "diagnoses": [
           {
-            "name": "Hepatosplenic schistosomiasis",
-            "icd10_code": "B65.1"
+            "name": "Amoebic liver abscess",
+            "icd10_code": "A06.4"
           }
         ]
       },
       "vitals": {
-        "BP": "117/76",
-        "PR": 75,
-        "Temp_celsius": 36.7,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "118/76",
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 58.0,
         "muac_cm": null,
         "head_cm": null,
@@ -243046,17 +243071,17 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Rachidatou Kponou",
+          "name": "Dr. Rukayat Oyelaran",
           "sex": "F",
-          "specialty": "Emergency Medicine",
+          "specialty": "Internal Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "admission_diagnosis": "Hepatosplenic schistosomiasis (severe)",
-          "discharge_diagnosis": "Hepatosplenic schistosomiasis",
-          "hospital_course_narrative": "Rejoice presents with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 6 weeks, with regular swimming and washing in a local lake. No jaundice. On admission: BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 58.0 kg. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Amoebic liver abscess (severe)",
+          "discharge_diagnosis": "Amoebic liver abscess",
+          "hospital_course_narrative": "Rejoice presents with loose stools with blood and mucus, lower abdominal cramps and mild fever for 5 days. No jaundice. On admission: BP 118/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 58.0 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose taken with food, avoid contact with lake water, community mass drug administration information. Return with vomiting blood, black stools, abdominal swelling or yellow eyes."
+          "post_discharge_plan": "Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. Return with right upper abdominal pain, high fever or persisting blood in stool."
         }
       },
       "lab_results": [
@@ -243065,58 +243090,64 @@
           "panel_name": "Stool Microscopy",
           "metrics": [
             {
-              "name": "Ova and parasites",
-              "observed_value": "Heavy load seen",
+              "name": "E. histolytica trophozoites",
+              "observed_value": "Seen with ingested red cells",
               "reference_range": "None seen",
               "is_abnormal": true
             }
           ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "8.9 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Abdomen",
-          "view": "Transverse and longitudinal",
-          "description": "Periportal fibrosis (Symmers pattern) with splenomegaly and portal vein 14 mm",
-          "clinical_impression": "No hepatosplenic schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "metronidazole",
+          "dosage": 750.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "three times daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "diloxanide furoate",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "10 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 13,
+        "planned_date_offset": "-1 days",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "Rejoice was admitted to the ward with loose stools with blood and mucus, lower abdominal cramps and mild fever for 5 days. Tender enlarged liver with intercostal tenderness, febrile. Diagnosed with Amoebic liver abscess; admitted for IV metronidazole and liver ultrasound for amoebic liver abscess.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amoebic liver abscess"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Stool Microscopy: E. histolytica trophozoites Seen with ingested red cells"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metronidazole 750 mg three times daily",
+            "diloxanide furoate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Tender enlarged liver with intercostal tenderness, febrile"
+          ]
+        }
+      }
     }
   ],
   "PT000162": [
@@ -417868,20 +417899,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
+        "linked_condition": "Urinary Tract Infection",
         "diagnoses": [
           {
-            "name": "Urogenital schistosomiasis with obstructive uropathy",
-            "icd10_code": "B65.0"
+            "name": "Acute pyelonephritis",
+            "icd10_code": "N10"
           }
         ]
       },
       "vitals": {
-        "BP": "117/76",
-        "PR": 75,
-        "Temp_celsius": 36.7,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "119/76",
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 82.0,
         "muac_cm": null,
         "head_cm": null,
@@ -417890,82 +417921,114 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Thandiwe Khumalo",
-          "sex": "F",
-          "specialty": "General Clinical Officer"
+          "name": "Dr. Thabo Nkuebe",
+          "sex": "M",
+          "specialty": "Internal Medicine",
+          "facility_tier": "District/General Hospital"
         },
         "note": {
-          "admission_diagnosis": "Urogenital schistosomiasis with obstructive uropathy (severe)",
-          "discharge_diagnosis": "Urogenital schistosomiasis with obstructive uropathy",
-          "hospital_course_narrative": "Andre reports blood at the end of urination, painful urination and lower abdominal discomfort for 6 weeks, with frequent swimming or farming in irrigation water. No fever. On admission: BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 82.0 kg. Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream. Terminal haematuria in an endemic area with S. haematobium eggs in urine; ultrasound assesses bladder wall and upper tracts. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Acute pyelonephritis (severe)",
+          "discharge_diagnosis": "Acute pyelonephritis",
+          "hospital_course_narrative": "Andre attended with a friend, who reports burning on urination, frequency, urgency and lower abdominal discomfort for 3 days. On admission: BP 119/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 82.0 kg. Febrile with rigors, vomiting, renal angle tenderness. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection. Treated with ceftriaxone 2 g, paracetamol 1000 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose, repeat urine microscopy in 6 weeks, avoid infested water. Return with persistent blood in urine, flank pain, fever or reduced urine."
+          "post_discharge_plan": "Nitrofurantoin for 5 days, increase fluids, urine culture sent, review if not better in 48 hours. Return with fever, loin pain, vomiting or blood in urine."
         }
       },
       "lab_results": [
         {
           "specimen": "Random Urine / 24hr Urine",
-          "panel_name": "Urine Microscopy (terminal urine)",
+          "panel_name": "Urinalysis (Dipstick and Microscopy)",
           "metrics": [
             {
-              "name": "Schistosoma haematobium eggs",
-              "observed_value": "Heavy load seen",
-              "reference_range": "None seen",
+              "name": "Leukocyte esterase",
+              "observed_value": "3+",
+              "reference_range": "Negative",
               "is_abnormal": true
             },
             {
-              "name": "Red blood cells",
-              "observed_value": "Numerous",
-              "reference_range": "0-2/hpf",
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "White cells",
+              "observed_value": ">100/hpf",
+              "reference_range": "0-5/hpf",
               "is_abnormal": true
             }
           ]
         },
         {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urine Culture and Sensitivity",
           "metrics": [
             {
-              "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
+              "name": "Growth",
+              "observed_value": "E. coli >10^5 CFU/mL",
+              "reference_range": "No significant growth",
+              "is_abnormal": true
             },
             {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
+              "name": "Sensitive to",
+              "observed_value": "Ceftriaxone, gentamicin",
+              "reference_range": "Not applicable",
               "is_abnormal": false
             }
           ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Kidneys and bladder",
-          "view": "Transverse and longitudinal",
-          "description": "Calcified thickened bladder wall with bilateral moderate hydronephrosis",
-          "clinical_impression": "Changes consistent with urinary schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 21,
+        "planned_date_offset": "-3 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Andre was admitted to the ward with burning on urination, frequency, urgency and lower abdominal discomfort for 3 days. Febrile with rigors, vomiting, renal angle tenderness. Diagnosed with Acute pyelonephritis; admitted for IV ceftriaxone for pyelonephritis/urosepsis with renal ultrasound, switch to oral based on culture.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Acute pyelonephritis"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Urinalysis (Dipstick and Microscopy): Leukocyte esterase 3+, Nitrites Positive, White cells >100/hpf",
+            "Urine Culture and Sensitivity: Growth E. coli >10^5 CFU/mL"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "ceftriaxone 2 g once daily",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile with rigors, vomiting, renal angle tenderness"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -429588,20 +429651,20 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
+        "linked_condition": "Urinary Tract Infection",
         "diagnoses": [
           {
-            "name": "Urogenital schistosomiasis (S. haematobium)",
-            "icd10_code": "B65.0"
+            "name": "Lower urinary tract infection",
+            "icd10_code": "N39.0"
           }
         ]
       },
       "vitals": {
-        "BP": "120/76",
-        "PR": 78,
-        "Temp_celsius": 37.0,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "116/76",
+        "PR": 85,
+        "Temp_celsius": 37.2,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 60.0,
         "muac_cm": null,
         "head_cm": null,
@@ -429616,76 +429679,97 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Grace describes blood at the end of urination, painful urination and lower abdominal discomfort for 6 weeks, with frequent swimming or farming in irrigation water. No reduced urine output, no fever, no flank pain.",
-          "objective": "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 60.0 kg. Afebrile, mild suprapubic tenderness, no palpable kidneys.",
-          "assessment": "Urogenital schistosomiasis (S. haematobium), moderate presentation. Terminal haematuria in an endemic area with S. haematobium eggs in urine; ultrasound assesses bladder wall and upper tracts.",
-          "plan": "1. Investigations: Urine Microscopy (terminal urine), Full Blood Count, Kidneys and bladder ultrasound. 2. praziquantel 2400 mg oral as a single dose. 3. Praziquantel 40 mg/kg single dose, repeat urine microscopy in 6 weeks, avoid infested water. 4. Return with persistent blood in urine, flank pain, fever or reduced urine."
+          "subjective": "Grace presents with burning on urination, frequency, urgency and lower abdominal discomfort for 2 days. No loin pain, no rigors, no vaginal discharge, not pregnant.",
+          "objective": "BP 116/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 60.0 kg. Afebrile, suprapubic tenderness, no renal angle tenderness.",
+          "assessment": "Lower urinary tract infection, moderate presentation on a background of Chronic kidney disease, Chronic post-stroke care. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection.",
+          "plan": "1. Investigations: Urinalysis (Dipstick and Microscopy), Urine Culture and Sensitivity. 2. nitrofurantoin 100 mg oral twice daily for 5 days. 3. Nitrofurantoin for 5 days, increase fluids, urine culture sent, review if not better in 48 hours. 4. Return with fever, loin pain, vomiting or blood in urine."
         }
       },
       "lab_results": [
         {
           "specimen": "Random Urine / 24hr Urine",
-          "panel_name": "Urine Microscopy (terminal urine)",
+          "panel_name": "Urinalysis (Dipstick and Microscopy)",
           "metrics": [
             {
-              "name": "Schistosoma haematobium eggs",
-              "observed_value": "Seen",
-              "reference_range": "None seen",
+              "name": "Leukocyte esterase",
+              "observed_value": "2+",
+              "reference_range": "Negative",
               "is_abnormal": true
             },
             {
-              "name": "Red blood cells",
-              "observed_value": "Numerous",
-              "reference_range": "0-2/hpf",
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "White cells",
+              "observed_value": "25-50/hpf",
+              "reference_range": "0-5/hpf",
               "is_abnormal": true
             }
           ]
         },
         {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urine Culture and Sensitivity",
           "metrics": [
             {
-              "name": "Hemoglobin",
-              "observed_value": "13.1 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
+              "name": "Growth",
+              "observed_value": "E. coli >10^5 CFU/mL",
+              "reference_range": "No significant growth",
+              "is_abnormal": true
             },
             {
-              "name": "White Blood Cell Count",
-              "observed_value": "7.4 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "265 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
+              "name": "Sensitive to",
+              "observed_value": "Nitrofurantoin, ceftriaxone",
+              "reference_range": "Not applicable",
               "is_abnormal": false
             }
           ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Kidneys and bladder",
-          "view": "Transverse and longitudinal",
-          "description": "Irregular bladder wall thickening with no hydronephrosis",
-          "clinical_impression": "Changes consistent with urinary schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "nitrofurantoin",
+          "dosage": 100.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "twice daily",
+          "duration": "5 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 13,
+        "planned_date_offset": "-4 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Grace was seen in clinic with burning on urination, frequency, urgency and lower abdominal discomfort for 2 days. Afebrile, suprapubic tenderness, no renal angle tenderness. Diagnosed with Lower urinary tract infection; nitrofurantoin for 5 days, increase fluids, urine culture sent, review if not better in 48 hours.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Lower urinary tract infection"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Urinalysis (Dipstick and Microscopy): Leukocyte esterase 2+, Nitrites Positive, White cells 25-50/hpf",
+            "Urine Culture and Sensitivity: Growth E. coli >10^5 CFU/mL"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "nitrofurantoin 100 mg twice daily"
+          ],
+          "note_highlights": [
+            "Afebrile, suprapubic tenderness, no renal angle tenderness"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -470452,20 +470536,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
+        "linked_condition": "Amoebiasis",
         "diagnoses": [
           {
-            "name": "Hepatosplenic schistosomiasis",
-            "icd10_code": "B65.1"
+            "name": "Amoebic liver abscess",
+            "icd10_code": "A06.4"
           }
         ]
       },
       "vitals": {
-        "BP": "116/76",
-        "PR": 74,
-        "Temp_celsius": 36.6,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "117/76",
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 62.0,
         "muac_cm": null,
         "head_cm": null,
@@ -470474,16 +470558,17 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Amarachi Afolabi",
+          "name": "Dr. Chiamaka Ogundipe",
           "sex": "F",
-          "specialty": "General Clinical Officer"
+          "specialty": "Infectious Disease",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "admission_diagnosis": "Hepatosplenic schistosomiasis (severe)",
-          "discharge_diagnosis": "Hepatosplenic schistosomiasis",
-          "hospital_course_narrative": "Faith reports intermittent abdominal pain, loose stools with streaks of blood and tiredness for 2 months, with regular swimming and washing in a local lake. No jaundice. On admission: BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 62.0 kg. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Amoebic liver abscess (severe)",
+          "discharge_diagnosis": "Amoebic liver abscess",
+          "hospital_course_narrative": "Faith attended with a friend, who reports loose stools with blood and mucus, lower abdominal cramps and mild fever for 5 days. No jaundice. On admission: BP 117/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 62.0 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose taken with food, avoid contact with lake water, community mass drug administration information. Return with vomiting blood, black stools, abdominal swelling or yellow eyes."
+          "post_discharge_plan": "Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. Return with right upper abdominal pain, high fever or persisting blood in stool."
         }
       },
       "lab_results": [
@@ -470492,58 +470577,64 @@
           "panel_name": "Stool Microscopy",
           "metrics": [
             {
-              "name": "Ova and parasites",
-              "observed_value": "Heavy load seen",
+              "name": "E. histolytica trophozoites",
+              "observed_value": "Seen with ingested red cells",
               "reference_range": "None seen",
               "is_abnormal": true
             }
           ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "8.9 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Abdomen",
-          "view": "Transverse and longitudinal",
-          "description": "Periportal fibrosis (Symmers pattern) with splenomegaly and portal vein 14 mm",
-          "clinical_impression": "No hepatosplenic schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "metronidazole",
+          "dosage": 750.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "three times daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "diloxanide furoate",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "10 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 13,
+        "planned_date_offset": "-7 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "Faith was admitted to the ward with loose stools with blood and mucus, lower abdominal cramps and mild fever for 5 days. Tender enlarged liver with intercostal tenderness, febrile. Diagnosed with Amoebic liver abscess; admitted for IV metronidazole and liver ultrasound for amoebic liver abscess.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amoebic liver abscess"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Stool Microscopy: E. histolytica trophozoites Seen with ingested red cells"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metronidazole 750 mg three times daily",
+            "diloxanide furoate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Tender enlarged liver with intercostal tenderness, febrile"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -470554,20 +470645,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
+        "linked_condition": "Amoebiasis",
         "diagnoses": [
           {
-            "name": "Hepatosplenic schistosomiasis",
-            "icd10_code": "B65.1"
+            "name": "Amoebic liver abscess",
+            "icd10_code": "A06.4"
           }
         ]
       },
       "vitals": {
-        "BP": "120/76",
-        "PR": 78,
-        "Temp_celsius": 37.0,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "119/76",
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 62.0,
         "muac_cm": null,
         "head_cm": null,
@@ -470576,17 +470667,17 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Sadiq Adewale",
-          "sex": "M",
-          "specialty": "Infectious Disease",
+          "name": "Dr. Aisha Musa",
+          "sex": "F",
+          "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "admission_diagnosis": "Hepatosplenic schistosomiasis (severe)",
-          "discharge_diagnosis": "Hepatosplenic schistosomiasis",
-          "hospital_course_narrative": "Faith reports intermittent abdominal pain, loose stools with streaks of blood and tiredness for 2 months, with regular swimming and washing in a local lake. No jaundice. On admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 62.0 kg. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Amoebic liver abscess (severe)",
+          "discharge_diagnosis": "Amoebic liver abscess",
+          "hospital_course_narrative": "Faith attended with a friend, who reports loose stools with blood and mucus, lower abdominal cramps and mild fever for 1 week. No jaundice. On admission: BP 119/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 62.0 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose taken with food, avoid contact with lake water, community mass drug administration information. Return with vomiting blood, black stools, abdominal swelling or yellow eyes."
+          "post_discharge_plan": "Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. Return with right upper abdominal pain, high fever or persisting blood in stool."
         }
       },
       "lab_results": [
@@ -470595,58 +470686,64 @@
           "panel_name": "Stool Microscopy",
           "metrics": [
             {
-              "name": "Ova and parasites",
-              "observed_value": "Heavy load seen",
+              "name": "E. histolytica trophozoites",
+              "observed_value": "Seen with ingested red cells",
               "reference_range": "None seen",
               "is_abnormal": true
             }
           ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "8.9 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Abdomen",
-          "view": "Transverse and longitudinal",
-          "description": "Periportal fibrosis (Symmers pattern) with splenomegaly and portal vein 14 mm",
-          "clinical_impression": "No hepatosplenic schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "metronidazole",
+          "dosage": 750.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "three times daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "diloxanide furoate",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "10 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 14,
+        "planned_date_offset": "-6 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "Faith was admitted to the ward with loose stools with blood and mucus, lower abdominal cramps and mild fever for 1 week. Tender enlarged liver with intercostal tenderness, febrile. Diagnosed with Amoebic liver abscess; admitted for IV metronidazole and liver ultrasound for amoebic liver abscess.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amoebic liver abscess"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Stool Microscopy: E. histolytica trophozoites Seen with ingested red cells"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metronidazole 750 mg three times daily",
+            "diloxanide furoate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Tender enlarged liver with intercostal tenderness, febrile"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -550699,20 +550796,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
+        "linked_condition": "Amoebiasis",
         "diagnoses": [
           {
-            "name": "Hepatosplenic schistosomiasis",
-            "icd10_code": "B65.1"
+            "name": "Amoebic liver abscess",
+            "icd10_code": "A06.4"
           }
         ]
       },
       "vitals": {
-        "BP": "117/76",
-        "PR": 75,
-        "Temp_celsius": 36.7,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "119/76",
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 78.0,
         "muac_cm": null,
         "head_cm": null,
@@ -550727,11 +550824,11 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "admission_diagnosis": "Hepatosplenic schistosomiasis (severe)",
-          "discharge_diagnosis": "Hepatosplenic schistosomiasis",
-          "hospital_course_narrative": "Isaac presents with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 6 weeks, with regular swimming and washing in a local lake. No jaundice. On admission: BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Amoebic liver abscess (severe)",
+          "discharge_diagnosis": "Amoebic liver abscess",
+          "hospital_course_narrative": "Isaac presents with loose stools with blood and mucus, lower abdominal cramps and mild fever for 1 week. No jaundice. On admission: BP 119/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose taken with food, avoid contact with lake water, community mass drug administration information. Return with vomiting blood, black stools, abdominal swelling or yellow eyes."
+          "post_discharge_plan": "Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. Return with right upper abdominal pain, high fever or persisting blood in stool."
         }
       },
       "lab_results": [
@@ -550740,58 +550837,64 @@
           "panel_name": "Stool Microscopy",
           "metrics": [
             {
-              "name": "Ova and parasites",
-              "observed_value": "Heavy load seen",
+              "name": "E. histolytica trophozoites",
+              "observed_value": "Seen with ingested red cells",
               "reference_range": "None seen",
               "is_abnormal": true
             }
           ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "8.9 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Abdomen",
-          "view": "Transverse and longitudinal",
-          "description": "Periportal fibrosis (Symmers pattern) with splenomegaly and portal vein 14 mm",
-          "clinical_impression": "No hepatosplenic schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "metronidazole",
+          "dosage": 750.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "three times daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "diloxanide furoate",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "10 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 11,
+        "planned_date_offset": "-6 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "Isaac was admitted to the ward with loose stools with blood and mucus, lower abdominal cramps and mild fever for 1 week. Tender enlarged liver with intercostal tenderness, febrile. Diagnosed with Amoebic liver abscess; admitted for IV metronidazole and liver ultrasound for amoebic liver abscess.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amoebic liver abscess"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Stool Microscopy: E. histolytica trophozoites Seen with ingested red cells"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metronidazole 750 mg three times daily",
+            "diloxanide furoate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Tender enlarged liver with intercostal tenderness, febrile"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -628433,20 +628536,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
+        "linked_condition": "Urinary Tract Infection",
         "diagnoses": [
           {
-            "name": "Urogenital schistosomiasis with obstructive uropathy",
-            "icd10_code": "B65.0"
+            "name": "Acute pyelonephritis",
+            "icd10_code": "N10"
           }
         ]
       },
       "vitals": {
-        "BP": "117/76",
-        "PR": 75,
-        "Temp_celsius": 36.7,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "120/76",
+        "PR": 85,
+        "Temp_celsius": 39.0,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 75.0,
         "muac_cm": null,
         "head_cm": null,
@@ -628455,83 +628558,114 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Mulenga Sakala",
-          "sex": "M",
+          "name": "Dr. Lushomo Banda",
+          "sex": "F",
           "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "admission_diagnosis": "Urogenital schistosomiasis with obstructive uropathy (severe)",
-          "discharge_diagnosis": "Urogenital schistosomiasis with obstructive uropathy",
-          "hospital_course_narrative": "Christopher presents with blood at the end of urination, painful urination and lower abdominal discomfort for 2 months, with frequent swimming or farming in irrigation water. No fever. On admission: BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 75.0 kg. Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream. Terminal haematuria in an endemic area with S. haematobium eggs in urine; ultrasound assesses bladder wall and upper tracts. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Acute pyelonephritis (severe)",
+          "discharge_diagnosis": "Acute pyelonephritis",
+          "hospital_course_narrative": "Christopher presents with burning on urination, frequency, urgency and lower abdominal discomfort for 3 days. On admission: BP 120/76 mmHg, PR 85 bpm, Temp 39.0°C, RR 18/min, SpO2 97% on room air, weight 75.0 kg. Febrile with rigors, vomiting, renal angle tenderness. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection. Treated with ceftriaxone 2 g, paracetamol 1000 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose, repeat urine microscopy in 6 weeks, avoid infested water. Return with persistent blood in urine, flank pain, fever or reduced urine."
+          "post_discharge_plan": "Nitrofurantoin for 5 days, increase fluids, urine culture sent, review if not better in 48 hours. Return with fever, loin pain, vomiting or blood in urine."
         }
       },
       "lab_results": [
         {
           "specimen": "Random Urine / 24hr Urine",
-          "panel_name": "Urine Microscopy (terminal urine)",
+          "panel_name": "Urinalysis (Dipstick and Microscopy)",
           "metrics": [
             {
-              "name": "Schistosoma haematobium eggs",
-              "observed_value": "Heavy load seen",
-              "reference_range": "None seen",
+              "name": "Leukocyte esterase",
+              "observed_value": "3+",
+              "reference_range": "Negative",
               "is_abnormal": true
             },
             {
-              "name": "Red blood cells",
-              "observed_value": "Numerous",
-              "reference_range": "0-2/hpf",
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "White cells",
+              "observed_value": ">100/hpf",
+              "reference_range": "0-5/hpf",
               "is_abnormal": true
             }
           ]
         },
         {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urine Culture and Sensitivity",
           "metrics": [
             {
-              "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
+              "name": "Growth",
+              "observed_value": "E. coli >10^5 CFU/mL",
+              "reference_range": "No significant growth",
+              "is_abnormal": true
             },
             {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
+              "name": "Sensitive to",
+              "observed_value": "Ceftriaxone, gentamicin",
+              "reference_range": "Not applicable",
               "is_abnormal": false
             }
           ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Kidneys and bladder",
-          "view": "Transverse and longitudinal",
-          "description": "Calcified thickened bladder wall with bilateral moderate hydronephrosis",
-          "clinical_impression": "Changes consistent with urinary schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 8,
+        "planned_date_offset": "-7 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Christopher was admitted to the ward with burning on urination, frequency, urgency and lower abdominal discomfort for 3 days. Febrile with rigors, vomiting, renal angle tenderness. Diagnosed with Acute pyelonephritis; admitted for IV ceftriaxone for pyelonephritis/urosepsis with renal ultrasound, switch to oral based on culture.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Acute pyelonephritis"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Urinalysis (Dipstick and Microscopy): Leukocyte esterase 3+, Nitrites Positive, White cells >100/hpf",
+            "Urine Culture and Sensitivity: Growth E. coli >10^5 CFU/mL"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "ceftriaxone 2 g once daily",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile with rigors, vomiting, renal angle tenderness"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -664921,20 +665055,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
+        "linked_condition": "Urinary Tract Infection",
         "diagnoses": [
           {
-            "name": "Urogenital schistosomiasis with obstructive uropathy",
-            "icd10_code": "B65.0"
+            "name": "Acute pyelonephritis",
+            "icd10_code": "N10"
           }
         ]
       },
       "vitals": {
         "BP": "119/76",
-        "PR": 77,
-        "Temp_celsius": 36.9,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 78.0,
         "muac_cm": null,
         "head_cm": null,
@@ -664943,83 +665077,114 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Chukwuemeka Oyelaran",
-          "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "name": "Dr. Amarachi Oyelaran",
+          "sex": "F",
+          "specialty": "Internal Medicine",
+          "facility_tier": "District/General Hospital"
         },
         "note": {
-          "admission_diagnosis": "Urogenital schistosomiasis with obstructive uropathy (severe)",
-          "discharge_diagnosis": "Urogenital schistosomiasis with obstructive uropathy",
-          "hospital_course_narrative": "Bashir presents with blood at the end of urination, painful urination and lower abdominal discomfort for 6 weeks, with frequent swimming or farming in irrigation water. No fever. On admission: BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream. Terminal haematuria in an endemic area with S. haematobium eggs in urine; ultrasound assesses bladder wall and upper tracts. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Acute pyelonephritis (severe)",
+          "discharge_diagnosis": "Acute pyelonephritis",
+          "hospital_course_narrative": "Bashir presents with burning on urination, frequency, urgency and lower abdominal discomfort for 2 days. On admission: BP 119/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Febrile with rigors, vomiting, renal angle tenderness. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection. Treated with ceftriaxone 2 g, paracetamol 1000 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose, repeat urine microscopy in 6 weeks, avoid infested water. Return with persistent blood in urine, flank pain, fever or reduced urine."
+          "post_discharge_plan": "Nitrofurantoin for 5 days, increase fluids, urine culture sent, review if not better in 48 hours. Return with fever, loin pain, vomiting or blood in urine."
         }
       },
       "lab_results": [
         {
           "specimen": "Random Urine / 24hr Urine",
-          "panel_name": "Urine Microscopy (terminal urine)",
+          "panel_name": "Urinalysis (Dipstick and Microscopy)",
           "metrics": [
             {
-              "name": "Schistosoma haematobium eggs",
-              "observed_value": "Heavy load seen",
-              "reference_range": "None seen",
+              "name": "Leukocyte esterase",
+              "observed_value": "3+",
+              "reference_range": "Negative",
               "is_abnormal": true
             },
             {
-              "name": "Red blood cells",
-              "observed_value": "Numerous",
-              "reference_range": "0-2/hpf",
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "White cells",
+              "observed_value": ">100/hpf",
+              "reference_range": "0-5/hpf",
               "is_abnormal": true
             }
           ]
         },
         {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urine Culture and Sensitivity",
           "metrics": [
             {
-              "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
+              "name": "Growth",
+              "observed_value": "E. coli >10^5 CFU/mL",
+              "reference_range": "No significant growth",
+              "is_abnormal": true
             },
             {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
+              "name": "Sensitive to",
+              "observed_value": "Ceftriaxone, gentamicin",
+              "reference_range": "Not applicable",
               "is_abnormal": false
             }
           ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Kidneys and bladder",
-          "view": "Transverse and longitudinal",
-          "description": "Calcified thickened bladder wall with bilateral moderate hydronephrosis",
-          "clinical_impression": "Changes consistent with urinary schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 7,
+        "planned_date_offset": "-10 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Bashir was admitted to the ward with burning on urination, frequency, urgency and lower abdominal discomfort for 2 days. Febrile with rigors, vomiting, renal angle tenderness. Diagnosed with Acute pyelonephritis; admitted for IV ceftriaxone for pyelonephritis/urosepsis with renal ultrasound, switch to oral based on culture.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Acute pyelonephritis"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Urinalysis (Dipstick and Microscopy): Leukocyte esterase 3+, Nitrites Positive, White cells >100/hpf",
+            "Urine Culture and Sensitivity: Growth E. coli >10^5 CFU/mL"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "ceftriaxone 2 g once daily",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile with rigors, vomiting, renal angle tenderness"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -698253,20 +698418,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
+        "linked_condition": "Urinary Tract Infection",
         "diagnoses": [
           {
-            "name": "Urogenital schistosomiasis with obstructive uropathy",
-            "icd10_code": "B65.0"
+            "name": "Acute pyelonephritis",
+            "icd10_code": "N10"
           }
         ]
       },
       "vitals": {
-        "BP": "116/76",
-        "PR": 74,
-        "Temp_celsius": 36.6,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "119/76",
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 68.0,
         "muac_cm": null,
         "head_cm": null,
@@ -698275,83 +698440,114 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Kimani Wekesa",
-          "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "name": "Dr. Chebet Kiptoo",
+          "sex": "F",
+          "specialty": "Internal Medicine",
+          "facility_tier": "District/General Hospital"
         },
         "note": {
-          "admission_diagnosis": "Urogenital schistosomiasis with obstructive uropathy (severe)",
-          "discharge_diagnosis": "Urogenital schistosomiasis with obstructive uropathy",
-          "hospital_course_narrative": "Esther presents with blood at the end of urination, painful urination and lower abdominal discomfort for 2 months, with frequent swimming or farming in irrigation water. No fever. On admission: BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream. Terminal haematuria in an endemic area with S. haematobium eggs in urine; ultrasound assesses bladder wall and upper tracts. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Acute pyelonephritis (severe)",
+          "discharge_diagnosis": "Acute pyelonephritis",
+          "hospital_course_narrative": "Esther presents with burning on urination, frequency, urgency and lower abdominal discomfort for 2 days. No vaginal discharge. On admission: BP 119/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Febrile with rigors, vomiting, renal angle tenderness. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection. Treated with ceftriaxone 2 g, paracetamol 1000 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose, repeat urine microscopy in 6 weeks, avoid infested water. Return with persistent blood in urine, flank pain, fever or reduced urine."
+          "post_discharge_plan": "Nitrofurantoin for 5 days, increase fluids, urine culture sent, review if not better in 48 hours. Return with fever, loin pain, vomiting or blood in urine."
         }
       },
       "lab_results": [
         {
           "specimen": "Random Urine / 24hr Urine",
-          "panel_name": "Urine Microscopy (terminal urine)",
+          "panel_name": "Urinalysis (Dipstick and Microscopy)",
           "metrics": [
             {
-              "name": "Schistosoma haematobium eggs",
-              "observed_value": "Heavy load seen",
-              "reference_range": "None seen",
+              "name": "Leukocyte esterase",
+              "observed_value": "3+",
+              "reference_range": "Negative",
               "is_abnormal": true
             },
             {
-              "name": "Red blood cells",
-              "observed_value": "Numerous",
-              "reference_range": "0-2/hpf",
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "White cells",
+              "observed_value": ">100/hpf",
+              "reference_range": "0-5/hpf",
               "is_abnormal": true
             }
           ]
         },
         {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urine Culture and Sensitivity",
           "metrics": [
             {
-              "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
+              "name": "Growth",
+              "observed_value": "E. coli >10^5 CFU/mL",
+              "reference_range": "No significant growth",
+              "is_abnormal": true
             },
             {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
+              "name": "Sensitive to",
+              "observed_value": "Ceftriaxone, gentamicin",
+              "reference_range": "Not applicable",
               "is_abnormal": false
             }
           ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Kidneys and bladder",
-          "view": "Transverse and longitudinal",
-          "description": "Calcified thickened bladder wall with bilateral moderate hydronephrosis",
-          "clinical_impression": "Changes consistent with urinary schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 12,
+        "planned_date_offset": "-11 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Esther was admitted to the ward with burning on urination, frequency, urgency and lower abdominal discomfort for 2 days. Febrile with rigors, vomiting, renal angle tenderness. Diagnosed with Acute pyelonephritis; admitted for IV ceftriaxone for pyelonephritis/urosepsis with renal ultrasound, switch to oral based on culture.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Acute pyelonephritis"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Urinalysis (Dipstick and Microscopy): Leukocyte esterase 3+, Nitrites Positive, White cells >100/hpf",
+            "Urine Culture and Sensitivity: Growth E. coli >10^5 CFU/mL"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "ceftriaxone 2 g once daily",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile with rigors, vomiting, renal angle tenderness"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -698698,20 +698894,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
+        "linked_condition": "Urinary Tract Infection",
         "diagnoses": [
           {
-            "name": "Urogenital schistosomiasis with obstructive uropathy",
-            "icd10_code": "B65.0"
+            "name": "Acute pyelonephritis",
+            "icd10_code": "N10"
           }
         ]
       },
       "vitals": {
-        "BP": "119/76",
-        "PR": 77,
-        "Temp_celsius": 36.9,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "120/76",
+        "PR": 85,
+        "Temp_celsius": 39.0,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 68.0,
         "muac_cm": null,
         "head_cm": null,
@@ -698720,83 +698916,114 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Kimani Wekesa",
-          "sex": "M",
+          "name": "Dr. Wambui Kamau",
+          "sex": "F",
           "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "admission_diagnosis": "Urogenital schistosomiasis with obstructive uropathy (severe)",
-          "discharge_diagnosis": "Urogenital schistosomiasis with obstructive uropathy",
-          "hospital_course_narrative": "Esther presents with blood at the end of urination, painful urination and lower abdominal discomfort for 3 months, with frequent swimming or farming in irrigation water. No fever. On admission: BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream. Terminal haematuria in an endemic area with S. haematobium eggs in urine; ultrasound assesses bladder wall and upper tracts. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Acute pyelonephritis (severe)",
+          "discharge_diagnosis": "Acute pyelonephritis",
+          "hospital_course_narrative": "Esther presents with burning on urination, frequency, urgency and lower abdominal discomfort for 2 days. No vaginal discharge. On admission: BP 120/76 mmHg, PR 85 bpm, Temp 39.0°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Febrile with rigors, vomiting, renal angle tenderness. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection. Treated with ceftriaxone 2 g, paracetamol 1000 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose, repeat urine microscopy in 6 weeks, avoid infested water. Return with persistent blood in urine, flank pain, fever or reduced urine."
+          "post_discharge_plan": "Nitrofurantoin for 5 days, increase fluids, urine culture sent, review if not better in 48 hours. Return with fever, loin pain, vomiting or blood in urine."
         }
       },
       "lab_results": [
         {
           "specimen": "Random Urine / 24hr Urine",
-          "panel_name": "Urine Microscopy (terminal urine)",
+          "panel_name": "Urinalysis (Dipstick and Microscopy)",
           "metrics": [
             {
-              "name": "Schistosoma haematobium eggs",
-              "observed_value": "Heavy load seen",
-              "reference_range": "None seen",
+              "name": "Leukocyte esterase",
+              "observed_value": "3+",
+              "reference_range": "Negative",
               "is_abnormal": true
             },
             {
-              "name": "Red blood cells",
-              "observed_value": "Numerous",
-              "reference_range": "0-2/hpf",
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "White cells",
+              "observed_value": ">100/hpf",
+              "reference_range": "0-5/hpf",
               "is_abnormal": true
             }
           ]
         },
         {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urine Culture and Sensitivity",
           "metrics": [
             {
-              "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
+              "name": "Growth",
+              "observed_value": "E. coli >10^5 CFU/mL",
+              "reference_range": "No significant growth",
+              "is_abnormal": true
             },
             {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
+              "name": "Sensitive to",
+              "observed_value": "Ceftriaxone, gentamicin",
+              "reference_range": "Not applicable",
               "is_abnormal": false
             }
           ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Kidneys and bladder",
-          "view": "Transverse and longitudinal",
-          "description": "Calcified thickened bladder wall with bilateral moderate hydronephrosis",
-          "clinical_impression": "Changes consistent with urinary schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 16,
+        "planned_date_offset": "-8 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Esther was admitted to the ward with burning on urination, frequency, urgency and lower abdominal discomfort for 2 days. Febrile with rigors, vomiting, renal angle tenderness. Diagnosed with Acute pyelonephritis; admitted for IV ceftriaxone for pyelonephritis/urosepsis with renal ultrasound, switch to oral based on culture.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Acute pyelonephritis"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Urinalysis (Dipstick and Microscopy): Leukocyte esterase 3+, Nitrites Positive, White cells >100/hpf",
+            "Urine Culture and Sensitivity: Growth E. coli >10^5 CFU/mL"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "ceftriaxone 2 g once daily",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile with rigors, vomiting, renal angle tenderness"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -698807,20 +699034,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
+        "linked_condition": "Amoebiasis",
         "diagnoses": [
           {
-            "name": "Hepatosplenic schistosomiasis",
-            "icd10_code": "B65.1"
+            "name": "Amoebic liver abscess",
+            "icd10_code": "A06.4"
           }
         ]
       },
       "vitals": {
         "BP": "120/76",
-        "PR": 78,
-        "Temp_celsius": 37.0,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "PR": 85,
+        "Temp_celsius": 39.0,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 68.0,
         "muac_cm": null,
         "head_cm": null,
@@ -698829,16 +699056,17 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Kevin Wekesa",
-          "sex": "M",
-          "specialty": "General Clinical Officer"
+          "name": "Dr. Wambui Kamau",
+          "sex": "F",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Private Clinic"
         },
         "note": {
-          "admission_diagnosis": "Hepatosplenic schistosomiasis (severe)",
-          "discharge_diagnosis": "Hepatosplenic schistosomiasis",
-          "hospital_course_narrative": "Esther describes intermittent abdominal pain, loose stools with streaks of blood and tiredness for the past 6 weeks, with regular swimming and washing in a local lake. No jaundice. On admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Amoebic liver abscess (severe)",
+          "discharge_diagnosis": "Amoebic liver abscess",
+          "hospital_course_narrative": "Esther presents with loose stools with blood and mucus, lower abdominal cramps and mild fever for 10 days. No jaundice. On admission: BP 120/76 mmHg, PR 85 bpm, Temp 39.0°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose taken with food, avoid contact with lake water, community mass drug administration information. Return with vomiting blood, black stools, abdominal swelling or yellow eyes."
+          "post_discharge_plan": "Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. Return with right upper abdominal pain, high fever or persisting blood in stool."
         }
       },
       "lab_results": [
@@ -698847,58 +699075,64 @@
           "panel_name": "Stool Microscopy",
           "metrics": [
             {
-              "name": "Ova and parasites",
-              "observed_value": "Heavy load seen",
+              "name": "E. histolytica trophozoites",
+              "observed_value": "Seen with ingested red cells",
               "reference_range": "None seen",
               "is_abnormal": true
             }
           ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "8.9 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Abdomen",
-          "view": "Transverse and longitudinal",
-          "description": "Periportal fibrosis (Symmers pattern) with splenomegaly and portal vein 14 mm",
-          "clinical_impression": "No hepatosplenic schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "metronidazole",
+          "dosage": 750.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "three times daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "diloxanide furoate",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "10 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 17,
+        "planned_date_offset": "-6 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "Esther was admitted to the ward with loose stools with blood and mucus, lower abdominal cramps and mild fever for 10 days. Tender enlarged liver with intercostal tenderness, febrile. Diagnosed with Amoebic liver abscess; admitted for IV metronidazole and liver ultrasound for amoebic liver abscess.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amoebic liver abscess"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Stool Microscopy: E. histolytica trophozoites Seen with ingested red cells"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metronidazole 750 mg three times daily",
+            "diloxanide furoate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Tender enlarged liver with intercostal tenderness, febrile"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -761512,20 +761746,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
+        "linked_condition": "Amoebiasis",
         "diagnoses": [
           {
-            "name": "Hepatosplenic schistosomiasis",
-            "icd10_code": "B65.1"
+            "name": "Amoebic liver abscess",
+            "icd10_code": "A06.4"
           }
         ]
       },
       "vitals": {
         "BP": "119/76",
-        "PR": 77,
-        "Temp_celsius": 36.9,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 54.3,
         "muac_cm": null,
         "head_cm": null,
@@ -761534,17 +761768,17 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Bimpe Musa",
+          "name": "Dr. Ngozi Musa",
           "sex": "F",
           "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "facility_tier": "Private Clinic"
         },
         "note": {
-          "admission_diagnosis": "Hepatosplenic schistosomiasis (severe)",
-          "discharge_diagnosis": "Hepatosplenic schistosomiasis",
-          "hospital_course_narrative": "Chidinma presents with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 3 months, with regular swimming and washing in a local lake. No jaundice. On admission: BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 54.3 kg. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Amoebic liver abscess (severe)",
+          "discharge_diagnosis": "Amoebic liver abscess",
+          "hospital_course_narrative": "Chidinma presents with loose stools with blood and mucus, lower abdominal cramps and mild fever for 1 week. No jaundice. On admission: BP 119/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 54.3 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose taken with food, avoid contact with lake water, community mass drug administration information. Return with vomiting blood, black stools, abdominal swelling or yellow eyes."
+          "post_discharge_plan": "Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. Return with right upper abdominal pain, high fever or persisting blood in stool."
         }
       },
       "lab_results": [
@@ -761553,58 +761787,64 @@
           "panel_name": "Stool Microscopy",
           "metrics": [
             {
-              "name": "Ova and parasites",
-              "observed_value": "Heavy load seen",
+              "name": "E. histolytica trophozoites",
+              "observed_value": "Seen with ingested red cells",
               "reference_range": "None seen",
               "is_abnormal": true
             }
           ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "8.9 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Abdomen",
-          "view": "Transverse and longitudinal",
-          "description": "Periportal fibrosis (Symmers pattern) with splenomegaly and portal vein 14 mm",
-          "clinical_impression": "No hepatosplenic schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "metronidazole",
+          "dosage": 750.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "three times daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "diloxanide furoate",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "10 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 2,
+        "planned_date_offset": "-8 weeks",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "Chidinma was admitted to the ward with loose stools with blood and mucus, lower abdominal cramps and mild fever for 1 week. Tender enlarged liver with intercostal tenderness, febrile. Diagnosed with Amoebic liver abscess; admitted for IV metronidazole and liver ultrasound for amoebic liver abscess.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amoebic liver abscess"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Stool Microscopy: E. histolytica trophozoites Seen with ingested red cells"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metronidazole 750 mg three times daily",
+            "diloxanide furoate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Tender enlarged liver with intercostal tenderness, febrile"
+          ]
+        }
+      }
     },
     {
       "metadata": {

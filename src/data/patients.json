@@ -459,28 +459,22 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
-        "encounter_summary": "Chidinma was admitted to the ward with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 3 months, with regular swimming and washing in a local lake. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Diagnosed with Hepatosplenic schistosomiasis; praziquantel, endoscopy referral for oesophageal varices, propranolol if varices present, iron replacement.",
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hepatosplenic schistosomiasis"
+            "Amoebic liver abscess"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 8.9 g/dL"
+            "E. histolytica trophozoites Seen with ingested red cells"
           ],
-          "imaging_highlights": [
-            "Abdomen ultrasound: No hepatosplenic schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "metronidazole 750.0mg",
+            "diloxanide furoate 500.0mg"
           ],
-          "note_highlights": [
-            "Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -3030,7 +3024,7 @@
     "age": 55,
     "sex": "F",
     "occupation": "Seamstress, runs a small tailoring shop",
-    "address": "House 151, Old Post Office Road, Freetown",
+    "address": "Off Old Post Office Road, 8 km from the market, Makali",
     "marital_status": "Divorced",
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
@@ -3051,8 +3045,8 @@
       "religion": "Sunni Islam",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 16.0,
       "household_structure": "Lives alone; adult children have moved away for work",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -3404,8 +3398,8 @@
     "height_cm": 157.7,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 8.4657,
-      "lng": -13.2317
+      "lat": 8.65,
+      "lng": -11.6667
     },
     "phone_number": "+232 77 125 989"
   },
@@ -9027,7 +9021,7 @@
     "age": 79,
     "sex": "M",
     "occupation": "Retired civil servant",
-    "address": "Appartement 176, 62 Rue du Marche, Yaounde",
+    "address": "Parcelle 62, Rue du Marche, Akonolinga",
     "marital_status": "Widowed",
     "has_insurance": true,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -9047,8 +9041,8 @@
       "religion": "Roman Catholic",
       "education_level": "Primary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 15.0,
       "household_structure": "Lives with his eldest son's family in a multigenerational household",
       "health_decision_maker": "Joint / Collective Family Decision",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -9782,8 +9776,8 @@
     "height_cm": 172.7,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 3.848,
-      "lng": 11.5021
+      "lat": 3.7667,
+      "lng": 12.25
     },
     "phone_number": "+237 67 288 9217"
   },
@@ -20852,27 +20846,23 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
-        "encounter_summary": "Emmanuel was seen in clinic with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 6 weeks, with regular swimming and washing in a local lake. Mild pallor, soft abdomen with mild left iliac fossa tenderness, liver edge just palpable. Diagnosed with Intestinal schistosomiasis (S. mansoni); praziquantel 40 mg/kg single dose taken with food, avoid contact with lake water, community mass drug administration information.",
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "Emmanuel presents with loose stools with blood and mucus, lower abdominal cramps and mild fever for 10 days. No right upper quadrant pain, no jaundice. BP 118/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 91.1 kg. Mild fever, tender right iliac fossa and caecal area, no hepatomegaly. Intestinal amoebiasis (amoebic dysentery), moderate presentation on a background of Hypertension, Type 2 Diabetes Mellitus, Dyslipidemia, Obesity, Asthma, Cerebral Palsy. Subacute bloody diarrhoea with trophozoites of Entamoeba histolytica containing ingested red cells on stool microscopy. 1. Investigations: Stool Microscopy. 2. metronidazole 750 mg oral three times daily for 7 days. 3. diloxanide furoate 500 mg oral three times daily for 10 days. 4. Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. 5. Return with right upper abdominal pain, high fever or persisting blood in stool.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Intestinal schistosomiasis (S. mansoni)"
+            "Intestinal amoebiasis (amoebic dysentery)"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Seen",
-            "Full Blood Count: Hemoglobin 11.0 g/dL"
+            "E. histolytica trophozoites Seen with ingested red cells"
           ],
-          "imaging_highlights": [
-            "Abdomen ultrasound: No hepatosplenic schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "metronidazole 750.0mg",
+            "diloxanide furoate 500.0mg"
           ],
           "note_highlights": [
-            "Mild pallor, soft abdomen with mild left iliac fossa tenderness, liver edge just palpable"
+            "BP 118/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 91.1 kg. Mild fever, tender right iliac fossa and caecal area, no hepatomegaly."
           ]
         }
       },
@@ -21104,7 +21094,7 @@
     "age": 24,
     "sex": "F",
     "occupation": "Junior software developer",
-    "address": "Plot 105, KN 61 St, Nyagatare",
+    "address": "Plot 61, 9 km from the sector office, Rwimiyaga",
     "marital_status": "Single",
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
@@ -21120,8 +21110,8 @@
       "religion": "Roman Catholic",
       "education_level": "Tertiary Education (University / Polytechnic)",
       "socioeconomic_status": "Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 2.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 13.0,
       "household_structure": "Lives with a roommate, young professional",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Does not use traditional or complementary medicine",
@@ -21145,27 +21135,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Schistosomiasis",
-        "encounter_summary": "Mukamana was admitted to the ward with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 3 months, with regular swimming and washing in a local lake. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Diagnosed with Hepatosplenic schistosomiasis; praziquantel, endoscopy referral for oesophageal varices, propranolol if varices present, iron replacement.",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hepatosplenic schistosomiasis"
+            "Hepatosplenic schistosomiasis",
+            "Pregnant state, incidental (27 weeks' gestation)"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 8.9 g/dL"
+            "Ova and parasites Heavy load seen",
+            "Hemoglobin 8.9 g/dL"
           ],
           "imaging_highlights": [
-            "Abdomen ultrasound: No hepatosplenic schistosomiasis"
+            "No hepatosplenic schistosomiasis"
           ],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "praziquantel 2400.0mg"
           ],
-          "note_highlights": [
-            "Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -21303,27 +21290,23 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Schistosomiasis",
-        "encounter_summary": "Mukamana was admitted to the ward with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 2 months, with regular swimming and washing in a local lake. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Diagnosed with Hepatosplenic schistosomiasis; praziquantel, endoscopy referral for oesophageal varices, propranolol if varices present, iron replacement.",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hepatosplenic schistosomiasis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 8.9 g/dL"
+            "Ova and parasites Heavy load seen",
+            "Hemoglobin 8.9 g/dL"
           ],
           "imaging_highlights": [
-            "Abdomen ultrasound: No hepatosplenic schistosomiasis"
+            "No hepatosplenic schistosomiasis"
           ],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "praziquantel 2400.0mg"
           ],
-          "note_highlights": [
-            "Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -21397,27 +21380,23 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Schistosomiasis",
-        "encounter_summary": "Mukamana was admitted to the ward with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 2 months, with regular swimming and washing in a local lake. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Diagnosed with Hepatosplenic schistosomiasis; praziquantel, endoscopy referral for oesophageal varices, propranolol if varices present, iron replacement.",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hepatosplenic schistosomiasis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 8.9 g/dL"
+            "Ova and parasites Heavy load seen",
+            "Hemoglobin 8.9 g/dL"
           ],
           "imaging_highlights": [
-            "Abdomen ultrasound: No hepatosplenic schistosomiasis"
+            "No hepatosplenic schistosomiasis"
           ],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "praziquantel 2400.0mg"
           ],
-          "note_highlights": [
-            "Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -21604,8 +21583,8 @@
     "height_cm": 160.4,
     "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)",
     "coordinates": {
-      "lat": -1.2942,
-      "lng": 30.3275
+      "lat": -1.2833,
+      "lng": 30.3833
     },
     "phone_number": "+250 73 966 6291"
   },
@@ -24537,7 +24516,7 @@
     "age": 35,
     "sex": "F",
     "occupation": "Homemaker, sells homemade snacks part-time",
-    "address": "House 36, Route du Centre de Sante, Nyagatare",
+    "address": "Homestead 36, Route du Centre de Sante, Rwimiyaga",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -24555,8 +24534,8 @@
       "religion": "Pentecostal Christianity",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 13.0,
       "household_structure": "Lives with husband and four children",
       "health_decision_maker": "Spouse / Partner",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -25134,8 +25113,8 @@
     "height_cm": 161.1,
     "pregnancy_status": "No current or prior pregnancy",
     "coordinates": {
-      "lat": -1.2942,
-      "lng": 30.3275
+      "lat": -1.2833,
+      "lng": 30.3833
     },
     "phone_number": "+250 72 376 2388"
   },
@@ -31572,28 +31551,22 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
-        "encounter_summary": "Adaeze was admitted to the ward with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 3 months, with regular swimming and washing in a local lake. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Diagnosed with Hepatosplenic schistosomiasis; praziquantel, endoscopy referral for oesophageal varices, propranolol if varices present, iron replacement.",
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hepatosplenic schistosomiasis"
+            "Amoebic liver abscess"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 8.9 g/dL"
+            "E. histolytica trophozoites Seen with ingested red cells"
           ],
-          "imaging_highlights": [
-            "Abdomen ultrasound: No hepatosplenic schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "metronidazole 750.0mg",
+            "diloxanide furoate 500.0mg"
           ],
-          "note_highlights": [
-            "Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -31662,28 +31635,22 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
-        "encounter_summary": "Adaeze was admitted to the ward with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 2 months, with regular swimming and washing in a local lake. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Diagnosed with Hepatosplenic schistosomiasis; praziquantel, endoscopy referral for oesophageal varices, propranolol if varices present, iron replacement.",
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hepatosplenic schistosomiasis"
+            "Amoebic liver abscess"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 8.9 g/dL"
+            "E. histolytica trophozoites Seen with ingested red cells"
           ],
-          "imaging_highlights": [
-            "Abdomen ultrasound: No hepatosplenic schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "metronidazole 750.0mg",
+            "diloxanide furoate 500.0mg"
           ],
-          "note_highlights": [
-            "Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -45502,7 +45469,7 @@
     "age": 24,
     "sex": "F",
     "occupation": "Postgraduate student (studying biochemistry)",
-    "address": "34 Mission Road, Ile-Ife",
+    "address": "Family compound 34, Mission Road, Ipetu-Ijesa",
     "marital_status": "Single",
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
@@ -45520,8 +45487,8 @@
       "religion": "Baptist Christianity",
       "education_level": "Tertiary Education (University / Polytechnic)",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 3.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 12.0,
       "household_structure": "Lives with parents while completing postgraduate studies",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -45704,26 +45671,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Urinary schistosomiasis (bilharzia)",
-        "encounter_summary": "Temitope was seen in clinic with blood at the end of urination, painful urination and lower abdominal discomfort for 6 weeks, with frequent swimming or farming in irrigation water. Afebrile, mild suprapubic tenderness, no palpable kidneys. Diagnosed with Urogenital schistosomiasis (S. haematobium); praziquantel 40 mg/kg single dose, repeat urine microscopy in 6 weeks, avoid infested water.",
+        "encounter_summary": "Temitope reports blood at the end of urination, painful urination and lower abdominal discomfort for 6 weeks now, with frequent swimming or farming in irrigation water. No flank pain, no reduced urine output, no fever. BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 60.0 kg. Afebrile, mild suprapubic tenderness, no palpable kidneys. Urogenital schistosomiasis (S. haematobium), moderate presentation on a background of Rheumatoid Arthritis. Terminal haematuria in an endemic area with S. haematobium eggs in urine; ultrasound assesses bladder wall and upper tracts. 1. Investigations: Urine Microscopy (terminal urine), Full Blood Count, Kidneys and bladder ultrasound. 2. praziquantel 2400 mg oral as a single dose. 3. Praziquantel 40 mg/kg single dose, repeat urine microscopy in 6 weeks, avoid infested water. 4. Return with persistent blood in urine, flank pain, fever or reduced urine.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Urogenital schistosomiasis (S. haematobium)"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Urine Microscopy (terminal urine): Schistosoma haematobium eggs Seen, Red blood cells Numerous",
-            "Full Blood Count: within normal limits"
+            "Schistosoma haematobium eggs Seen",
+            "Red blood cells Numerous"
           ],
           "imaging_highlights": [
-            "Kidneys and bladder ultrasound: Changes consistent with urinary schistosomiasis"
+            "Changes consistent with urinary schistosomiasis"
           ],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "praziquantel 2400.0mg"
           ],
           "note_highlights": [
-            "Afebrile, mild suprapubic tenderness, no palpable kidneys"
+            "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 60.0 kg. Afebrile, mild suprapubic tenderness, no palpable kidneys."
           ]
         }
       },
@@ -45790,26 +45755,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Urinary schistosomiasis (bilharzia)",
-        "encounter_summary": "Temitope was seen in clinic with blood at the end of urination, painful urination and lower abdominal discomfort for 2 months, with frequent swimming or farming in irrigation water. Afebrile, mild suprapubic tenderness, no palpable kidneys. Diagnosed with Urogenital schistosomiasis (S. haematobium); praziquantel 40 mg/kg single dose, repeat urine microscopy in 6 weeks, avoid infested water.",
+        "encounter_summary": "Temitope reports blood at the end of urination, painful urination and lower abdominal discomfort over the last 2 months, with frequent swimming or farming in irrigation water. No fever, no flank pain, no reduced urine output. BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 60.0 kg. Afebrile, mild suprapubic tenderness, no palpable kidneys. Urogenital schistosomiasis (S. haematobium), moderate presentation on a background of Rheumatoid Arthritis. Terminal haematuria in an endemic area with S. haematobium eggs in urine; ultrasound assesses bladder wall and upper tracts. 1. Investigations: Urine Microscopy (terminal urine), Full Blood Count, Kidneys and bladder ultrasound. 2. praziquantel 2400 mg oral as a single dose. 3. Praziquantel 40 mg/kg single dose, repeat urine microscopy in 6 weeks, avoid infested water. 4. Return with persistent blood in urine, flank pain, fever or reduced urine.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Urogenital schistosomiasis (S. haematobium)"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Urine Microscopy (terminal urine): Schistosoma haematobium eggs Seen, Red blood cells Numerous",
-            "Full Blood Count: within normal limits"
+            "Schistosoma haematobium eggs Seen",
+            "Red blood cells Numerous"
           ],
           "imaging_highlights": [
-            "Kidneys and bladder ultrasound: Changes consistent with urinary schistosomiasis"
+            "Changes consistent with urinary schistosomiasis"
           ],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "praziquantel 2400.0mg"
           ],
           "note_highlights": [
-            "Afebrile, mild suprapubic tenderness, no palpable kidneys"
+            "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 60.0 kg. Afebrile, mild suprapubic tenderness, no palpable kidneys."
           ]
         }
       },
@@ -46009,8 +45972,8 @@
     "height_cm": 166.8,
     "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)",
     "coordinates": {
-      "lat": 7.4824,
-      "lng": 4.5601
+      "lat": 7.5333,
+      "lng": 4.8
     },
     "phone_number": "+234 705 336 2238"
   },
@@ -46666,7 +46629,7 @@
     "age": 15,
     "sex": "F",
     "occupation": "Secondary school student",
-    "address": "House 190, Old Highway, Moshi",
+    "address": "Plot 190, off Old Highway, Mwanga",
     "marital_status": "Single",
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
@@ -46684,8 +46647,8 @@
       "religion": "Lutheran Christianity",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 3.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 14.0,
       "household_structure": "Lives with parents and three siblings",
       "health_decision_maker": "Parent or Family Elder",
       "traditional_medicine_use": "Does not use traditional or complementary medicine",
@@ -47000,8 +46963,8 @@
     "height_cm": 183.2,
     "pregnancy_status": "No current or prior pregnancy",
     "coordinates": {
-      "lat": -3.3349,
-      "lng": 37.3408
+      "lat": -3.6667,
+      "lng": 37.6
     },
     "phone_number": "+255 78 854 7295"
   },
@@ -63027,7 +62990,7 @@
     "age": 58,
     "sex": "F",
     "occupation": "Trader (textiles)",
-    "address": "House 147, Hospital Road, Kumasi",
+    "address": "Off Hospital Road, 3 km from the market, Kuntanase",
     "marital_status": "Married",
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
@@ -63048,8 +63011,8 @@
       "religion": "Pentecostal Christianity",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 11.0,
       "household_structure": "Lives with husband; children grown",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -63654,8 +63617,8 @@
     "height_cm": 166.2,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 6.6885,
-      "lng": -1.6244
+      "lat": 6.5,
+      "lng": -1.4167
     },
     "phone_number": "+233 50 849 8324"
   },
@@ -66795,28 +66758,22 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
-        "encounter_summary": "Caroline was admitted to the ward with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 2 months, with regular swimming and washing in a local lake. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Diagnosed with Hepatosplenic schistosomiasis; praziquantel, endoscopy referral for oesophageal varices, propranolol if varices present, iron replacement.",
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hepatosplenic schistosomiasis"
+            "Amoebic liver abscess"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 8.9 g/dL"
+            "E. histolytica trophozoites Seen with ingested red cells"
           ],
-          "imaging_highlights": [
-            "Abdomen ultrasound: No hepatosplenic schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "metronidazole 750.0mg",
+            "diloxanide furoate 500.0mg"
           ],
-          "note_highlights": [
-            "Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -74937,28 +74894,22 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
-        "encounter_summary": "Rejoice was admitted to the ward with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 6 weeks, with regular swimming and washing in a local lake. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Diagnosed with Hepatosplenic schistosomiasis; praziquantel, endoscopy referral for oesophageal varices, propranolol if varices present, iron replacement.",
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hepatosplenic schistosomiasis"
+            "Amoebic liver abscess"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 8.9 g/dL"
+            "E. histolytica trophozoites Seen with ingested red cells"
           ],
-          "imaging_highlights": [
-            "Abdomen ultrasound: No hepatosplenic schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "metronidazole 750.0mg",
+            "diloxanide furoate 500.0mg"
           ],
-          "note_highlights": [
-            "Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins"
-          ]
+          "note_highlights": []
         }
       }
     ],
@@ -92410,7 +92361,7 @@
     "age": 61,
     "sex": "F",
     "occupation": "Retired nurse",
-    "address": "Lot 190, Avenue de la Paix, Lubumbashi",
+    "address": "Concession 190, Avenue de la Paix, Kasenga",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
@@ -92432,8 +92383,8 @@
       "religion": "Roman Catholic",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 5.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 24.0,
       "household_structure": "Lives with husband; children grown",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -93047,8 +92998,8 @@
     "height_cm": 151.3,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": -11.6876,
-      "lng": 27.5026
+      "lat": -10.3667,
+      "lng": 28.6333
     },
     "phone_number": "+243 82 811 9358"
   },
@@ -113005,7 +112956,7 @@
     "age": 9,
     "sex": "M",
     "occupation": "Primary school pupil",
-    "address": "Flat 108, Hospital Road, Nairobi",
+    "address": "Plot 108, off Hospital Road, Yatta",
     "marital_status": "Single",
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
@@ -113023,8 +112974,8 @@
       "religion": "Roman Catholic",
       "education_level": "Primary Education",
       "socioeconomic_status": "Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 3.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 13.0,
       "household_structure": "Lives with parents and one sibling",
       "health_decision_maker": "Parent or Family Elder",
       "traditional_medicine_use": "Does not use traditional or complementary medicine",
@@ -113428,8 +113379,8 @@
     "height_cm": 131.8,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": -1.2921,
-      "lng": 36.8219
+      "lat": -1.2167,
+      "lng": 37.5
     },
     "phone_number": "+254 790 183 516"
   },
@@ -125420,28 +125371,25 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
-        "encounter_summary": "Andre was admitted to the ward with blood at the end of urination, painful urination and lower abdominal discomfort for 6 weeks, with frequent swimming or farming in irrigation water. Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream. Diagnosed with Urogenital schistosomiasis with obstructive uropathy; praziquantel, renal function, urology referral for hydronephrosis and cystoscopy to exclude bladder cancer.",
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Urogenital schistosomiasis with obstructive uropathy"
+            "Acute pyelonephritis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Urine Microscopy (terminal urine): Schistosoma haematobium eggs Heavy load seen, Red blood cells Numerous",
-            "Full Blood Count: within normal limits"
+            "Leukocyte esterase 3+",
+            "Nitrites Positive",
+            "White cells >100/hpf",
+            "Growth E. coli >10^5 CFU/mL"
           ],
-          "imaging_highlights": [
-            "Kidneys and bladder ultrasound: Changes consistent with urinary schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "ceftriaxone 2.0g",
+            "paracetamol 1000.0mg"
           ],
-          "note_highlights": [
-            "Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -128930,27 +128878,25 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
-        "encounter_summary": "Grace was seen in clinic with blood at the end of urination, painful urination and lower abdominal discomfort for 6 weeks, with frequent swimming or farming in irrigation water. Afebrile, mild suprapubic tenderness, no palpable kidneys. Diagnosed with Urogenital schistosomiasis (S. haematobium); praziquantel 40 mg/kg single dose, repeat urine microscopy in 6 weeks, avoid infested water.",
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Grace presents with burning on urination, frequency, urgency and lower abdominal discomfort for 2 days. No loin pain, no rigors, no vaginal discharge, not pregnant. BP 116/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 60.0 kg. Afebrile, suprapubic tenderness, no renal angle tenderness. Lower urinary tract infection, moderate presentation on a background of Chronic kidney disease, Chronic post-stroke care. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection. 1. Investigations: Urinalysis (Dipstick and Microscopy), Urine Culture and Sensitivity. 2. nitrofurantoin 100 mg oral twice daily for 5 days. 3. Nitrofurantoin for 5 days, increase fluids, urine culture sent, review if not better in 48 hours. 4. Return with fever, loin pain, vomiting or blood in urine.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Urogenital schistosomiasis (S. haematobium)"
+            "Lower urinary tract infection"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Urine Microscopy (terminal urine): Schistosoma haematobium eggs Seen, Red blood cells Numerous",
-            "Full Blood Count: within normal limits"
+            "Leukocyte esterase 2+",
+            "Nitrites Positive",
+            "White cells 25-50/hpf",
+            "Growth E. coli >10^5 CFU/mL"
           ],
-          "imaging_highlights": [
-            "Kidneys and bladder ultrasound: Changes consistent with urinary schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "nitrofurantoin 100.0mg"
           ],
           "note_highlights": [
-            "Afebrile, mild suprapubic tenderness, no palpable kidneys"
+            "BP 116/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 60.0 kg. Afebrile, suprapubic tenderness, no renal angle tenderness."
           ]
         }
       },
@@ -141175,28 +141121,22 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
-        "encounter_summary": "Faith was admitted to the ward with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 2 months, with regular swimming and washing in a local lake. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Diagnosed with Hepatosplenic schistosomiasis; praziquantel, endoscopy referral for oesophageal varices, propranolol if varices present, iron replacement.",
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hepatosplenic schistosomiasis"
+            "Amoebic liver abscess"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 8.9 g/dL"
+            "E. histolytica trophozoites Seen with ingested red cells"
           ],
-          "imaging_highlights": [
-            "Abdomen ultrasound: No hepatosplenic schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "metronidazole 750.0mg",
+            "diloxanide furoate 500.0mg"
           ],
-          "note_highlights": [
-            "Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -141206,28 +141146,22 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
-        "encounter_summary": "Faith was admitted to the ward with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 2 months, with regular swimming and washing in a local lake. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Diagnosed with Hepatosplenic schistosomiasis; praziquantel, endoscopy referral for oesophageal varices, propranolol if varices present, iron replacement.",
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hepatosplenic schistosomiasis"
+            "Amoebic liver abscess"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 8.9 g/dL"
+            "E. histolytica trophozoites Seen with ingested red cells"
           ],
-          "imaging_highlights": [
-            "Abdomen ultrasound: No hepatosplenic schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "metronidazole 750.0mg",
+            "diloxanide furoate 500.0mg"
           ],
-          "note_highlights": [
-            "Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -151983,7 +151917,7 @@
     "age": 27,
     "sex": "M",
     "occupation": "Tour guide",
-    "address": "Plot 165, Station Road, Arusha",
+    "address": "Plot 165, off Station Road, Mto wa Mbu",
     "marital_status": "Single",
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
@@ -152002,8 +151936,8 @@
       "religion": "Lutheran Christianity",
       "education_level": "Tertiary Education (University / Polytechnic)",
       "socioeconomic_status": "Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 3.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 17.0,
       "household_structure": "Lives with roommate",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Does not use traditional or complementary medicine",
@@ -152757,8 +152691,8 @@
     "height_cm": 169.8,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": -3.3869,
-      "lng": 36.683
+      "lat": -3.3667,
+      "lng": 35.85
     },
     "phone_number": "+255 67 091 7421"
   },
@@ -166066,28 +166000,22 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
-        "encounter_summary": "Isaac was admitted to the ward with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 6 weeks, with regular swimming and washing in a local lake. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Diagnosed with Hepatosplenic schistosomiasis; praziquantel, endoscopy referral for oesophageal varices, propranolol if varices present, iron replacement.",
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hepatosplenic schistosomiasis"
+            "Amoebic liver abscess"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 8.9 g/dL"
+            "E. histolytica trophozoites Seen with ingested red cells"
           ],
-          "imaging_highlights": [
-            "Abdomen ultrasound: No hepatosplenic schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "metronidazole 750.0mg",
+            "diloxanide furoate 500.0mg"
           ],
-          "note_highlights": [
-            "Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -168610,7 +168538,7 @@
     "age": 46,
     "sex": "F",
     "occupation": "Not employed; participates in a community day program",
-    "address": "110 Sharia El Mahatta, Cairo",
+    "address": "House 110, off El Mahatta, Sidi Salim",
     "marital_status": "Single",
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
@@ -168629,8 +168557,8 @@
       "religion": "Sunni Islam",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 9.0,
       "household_structure": "Lives with her sister, her longtime caregiver",
       "health_decision_maker": "Head of Household (not the patient)",
       "traditional_medicine_use": "Does not use traditional or complementary medicine",
@@ -168919,8 +168847,8 @@
     "height_cm": 157.8,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 30.0444,
-      "lng": 31.2357
+      "lat": 31.2667,
+      "lng": 30.7833
     },
     "phone_number": "+20 15 5420 8781"
   },
@@ -173215,7 +173143,7 @@
     "age": 38,
     "sex": "M",
     "occupation": "Security guard",
-    "address": "Flat 189, 173 Mine Road, Pietermaritzburg",
+    "address": "Plot 173, Mine Road, Nkandla",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -173233,8 +173161,8 @@
       "religion": "Methodist Christianity",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 19.0,
       "household_structure": "Lives with wife and two children",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -173664,8 +173592,8 @@
     "height_cm": 177.5,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": -29.6006,
-      "lng": 30.3794
+      "lat": -28.6167,
+      "lng": 31.0833
     },
     "phone_number": "+27 72 553 5096"
   },
@@ -181761,7 +181689,7 @@
     "age": 37,
     "sex": "F",
     "occupation": "Market vendor",
-    "address": "Lot 145, Avenue de la Paix, Lubumbashi",
+    "address": "Concession 145, Avenue de la Paix, Kasenga",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -181779,8 +181707,8 @@
       "religion": "Kimbanguist Christianity",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Low Income / Subsistence",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 6.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 24.0,
       "household_structure": "Lives with husband and three children",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -182204,8 +182132,8 @@
     "height_cm": 162.2,
     "pregnancy_status": "No current or prior pregnancy",
     "coordinates": {
-      "lat": -11.6876,
-      "lng": 27.5026
+      "lat": -10.3667,
+      "lng": 28.6333
     },
     "phone_number": "+243 97 297 3238"
   },
@@ -185523,7 +185451,7 @@
     "age": 10,
     "sex": "F",
     "occupation": "Primary school student",
-    "address": "House 128, Water Board Road, Onitsha",
+    "address": "Off Water Board Road, 3 km from the market, Nzam",
     "marital_status": "Not applicable (child)",
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
@@ -185541,8 +185469,8 @@
       "religion": "Pentecostal Christianity",
       "education_level": "Primary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 5.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 18.0,
       "household_structure": "Lives with parents and siblings",
       "health_decision_maker": "Parent or Family Elder",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -185594,8 +185522,8 @@
     "height_cm": 135.9,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 6.1414,
-      "lng": 6.8022
+      "lat": 6.3,
+      "lng": 6.7
     },
     "phone_number": "+234 816 643 6111"
   },
@@ -187844,7 +187772,7 @@
     "age": 23,
     "sex": "F",
     "occupation": "Nurse aide",
-    "address": "121 Market Street, Gulu",
+    "address": "Market Street, 7 km past the trading centre, Anaka",
     "marital_status": "Single",
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
@@ -187863,8 +187791,8 @@
       "religion": "Roman Catholic",
       "education_level": "Tertiary Education (University / Polytechnic)",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 5.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 16.0,
       "household_structure": "Lives with roommate",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Does not use traditional or complementary medicine",
@@ -188604,8 +188532,8 @@
     "height_cm": 167.6,
     "pregnancy_status": "No current or prior pregnancy",
     "coordinates": {
-      "lat": 2.7724,
-      "lng": 32.2881
+      "lat": 2.7667,
+      "lng": 32.0167
     },
     "phone_number": "+256 70 044 0283"
   },
@@ -189401,28 +189329,25 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
-        "encounter_summary": "Christopher was admitted to the ward with blood at the end of urination, painful urination and lower abdominal discomfort for 2 months, with frequent swimming or farming in irrigation water. Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream. Diagnosed with Urogenital schistosomiasis with obstructive uropathy; praziquantel, renal function, urology referral for hydronephrosis and cystoscopy to exclude bladder cancer.",
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Urogenital schistosomiasis with obstructive uropathy"
+            "Acute pyelonephritis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Urine Microscopy (terminal urine): Schistosoma haematobium eggs Heavy load seen, Red blood cells Numerous",
-            "Full Blood Count: within normal limits"
+            "Leukocyte esterase 3+",
+            "Nitrites Positive",
+            "White cells >100/hpf",
+            "Growth E. coli >10^5 CFU/mL"
           ],
-          "imaging_highlights": [
-            "Kidneys and bladder ultrasound: Changes consistent with urinary schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "ceftriaxone 2.0g",
+            "paracetamol 1000.0mg"
           ],
-          "note_highlights": [
-            "Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -190591,7 +190516,7 @@
     "age": 63,
     "sex": "F",
     "occupation": "Retired trader",
-    "address": "Plot 224, Church Street, Owerri",
+    "address": "Family compound 224, Church Street, Oguta",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -190610,8 +190535,8 @@
       "religion": "Roman Catholic",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 5.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 12.0,
       "household_structure": "Lives with her husband",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -191092,8 +191017,8 @@
     "height_cm": 161.5,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 5.4836,
-      "lng": 7.0333
+      "lat": 5.7167,
+      "lng": 6.8
     },
     "phone_number": "+234 706 431 1657"
   },
@@ -192800,7 +192725,7 @@
     "age": 67,
     "sex": "M",
     "occupation": "Retired accountant",
-    "address": "Plot 109, Mission Road, Nairobi",
+    "address": "Homestead 109, off Mission Road, Mwea",
     "marital_status": "Married",
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
@@ -192820,8 +192745,8 @@
       "religion": "Presbyterian Christianity",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 3.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 13.0,
       "household_structure": "Lives with wife",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Does not use traditional or complementary medicine",
@@ -193557,8 +193482,8 @@
     "height_cm": 167.4,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": -1.2921,
-      "lng": 36.8219
+      "lat": -0.6833,
+      "lng": 37.35
     },
     "phone_number": "+254 790 939 216"
   },
@@ -200322,28 +200247,25 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
-        "encounter_summary": "Bashir was admitted to the ward with blood at the end of urination, painful urination and lower abdominal discomfort for 6 weeks, with frequent swimming or farming in irrigation water. Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream. Diagnosed with Urogenital schistosomiasis with obstructive uropathy; praziquantel, renal function, urology referral for hydronephrosis and cystoscopy to exclude bladder cancer.",
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Urogenital schistosomiasis with obstructive uropathy"
+            "Acute pyelonephritis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Urine Microscopy (terminal urine): Schistosoma haematobium eggs Heavy load seen, Red blood cells Numerous",
-            "Full Blood Count: within normal limits"
+            "Leukocyte esterase 3+",
+            "Nitrites Positive",
+            "White cells >100/hpf",
+            "Growth E. coli >10^5 CFU/mL"
           ],
-          "imaging_highlights": [
-            "Kidneys and bladder ultrasound: Changes consistent with urinary schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "ceftriaxone 2.0g",
+            "paracetamol 1000.0mg"
           ],
-          "note_highlights": [
-            "Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -210362,28 +210284,25 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
-        "encounter_summary": "Esther was admitted to the ward with blood at the end of urination, painful urination and lower abdominal discomfort for 2 months, with frequent swimming or farming in irrigation water. Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream. Diagnosed with Urogenital schistosomiasis with obstructive uropathy; praziquantel, renal function, urology referral for hydronephrosis and cystoscopy to exclude bladder cancer.",
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Urogenital schistosomiasis with obstructive uropathy"
+            "Acute pyelonephritis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Urine Microscopy (terminal urine): Schistosoma haematobium eggs Heavy load seen, Red blood cells Numerous",
-            "Full Blood Count: within normal limits"
+            "Leukocyte esterase 3+",
+            "Nitrites Positive",
+            "White cells >100/hpf",
+            "Growth E. coli >10^5 CFU/mL"
           ],
-          "imaging_highlights": [
-            "Kidneys and bladder ultrasound: Changes consistent with urinary schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "ceftriaxone 2.0g",
+            "paracetamol 1000.0mg"
           ],
-          "note_highlights": [
-            "Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -210477,28 +210396,25 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
-        "encounter_summary": "Esther was admitted to the ward with blood at the end of urination, painful urination and lower abdominal discomfort for 3 months, with frequent swimming or farming in irrigation water. Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream. Diagnosed with Urogenital schistosomiasis with obstructive uropathy; praziquantel, renal function, urology referral for hydronephrosis and cystoscopy to exclude bladder cancer.",
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Urogenital schistosomiasis with obstructive uropathy"
+            "Acute pyelonephritis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Urine Microscopy (terminal urine): Schistosoma haematobium eggs Heavy load seen, Red blood cells Numerous",
-            "Full Blood Count: within normal limits"
+            "Leukocyte esterase 3+",
+            "Nitrites Positive",
+            "White cells >100/hpf",
+            "Growth E. coli >10^5 CFU/mL"
           ],
-          "imaging_highlights": [
-            "Kidneys and bladder ultrasound: Changes consistent with urinary schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "ceftriaxone 2.0g",
+            "paracetamol 1000.0mg"
           ],
-          "note_highlights": [
-            "Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -210508,28 +210424,22 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
-        "encounter_summary": "Esther was admitted to the ward with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 6 weeks, with regular swimming and washing in a local lake. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Diagnosed with Hepatosplenic schistosomiasis; praziquantel, endoscopy referral for oesophageal varices, propranolol if varices present, iron replacement.",
+        "linked_condition": "Amoebiasis",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hepatosplenic schistosomiasis"
+            "Amoebic liver abscess"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 8.9 g/dL"
+            "E. histolytica trophozoites Seen with ingested red cells"
           ],
-          "imaging_highlights": [
-            "Abdomen ultrasound: No hepatosplenic schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "metronidazole 750.0mg",
+            "diloxanide furoate 500.0mg"
           ],
-          "note_highlights": [
-            "Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -221953,7 +221863,7 @@
     "age": 34,
     "sex": "F",
     "occupation": "Market vendor",
-    "address": "49 Market Street, Mukono",
+    "address": "Market Street, 11 km past the trading centre, Katosi",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -221972,8 +221882,8 @@
       "religion": "Roman Catholic",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 5.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 12.0,
       "household_structure": "Lives with husband and children",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -222515,8 +222425,8 @@
     "height_cm": 154.3,
     "pregnancy_status": "No current or prior pregnancy",
     "coordinates": {
-      "lat": 0.3533,
-      "lng": 32.7553
+      "lat": 0.1667,
+      "lng": 32.85
     },
     "phone_number": "+256 77 493 7145"
   },
