@@ -21,7 +21,9 @@ from dataclasses import dataclass
 from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
 from data.condition_profiles import ConditionKind, profile_for, severity_rank
-from data.encounter_clinical_library import ClinicalTemplate, DrugOrder, LabPanel, clinical_reasoning, diagnosis_entry, template_for
+from data.encounter_clinical_library import (
+    ClinicalTemplate, DrugOrder, LabPanel, clinical_reasoning, diagnosis_entry, template_for, template_for_patient,
+)
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.body_weight_coherence import RecordedWeight, body_mass_index, recorded_weights, size_on
 from sampling.emr_provenance import is_template_encounter
@@ -228,16 +230,54 @@ def _duration_within_a_lifetime(durations: Sequence[str], facts: "EncounterFacts
     return usable[_stable_index(len(usable), facts.key)]
 
 
-def _pertinent_negatives(template: ClinicalTemplate, severe: bool) -> str:
+# Negatives about periods, pregnancy and vaginal symptoms belong in the record of a woman who could
+# be menstruating or pregnant. Asked of a man, a child or a woman past menopause they read as another
+# patient's note.
+_FEMALE_REPRODUCTIVE_NEGATIVE = re.compile(r"period|menstrua|vaginal|pregnan|obstetric", re.I)
+MENARCHE_AGE = 10.0
+MENOPAUSE_AGE = 55.0
+
+
+def could_menstruate_or_conceive(visit: VisitPatient) -> bool:
+    """Whether a negative about periods or pregnancy is worth recording for this patient.
+
+    Args:
+        visit: The patient as they were on the encounter date.
+
+    Returns:
+        `True` for a woman between menarche and menopause.
+    """
+    return visit.sex.upper().startswith("F") and MENARCHE_AGE <= visit.age < MENOPAUSE_AGE
+
+
+def applicable_negatives(authored: str, visit: VisitPatient) -> str:
+    """The authored negatives with those that cannot apply to this patient dropped.
+
+    Args:
+        authored: The template's negatives, one clause per comma.
+        visit: The patient as they were on the encounter date.
+
+    Returns:
+        The remaining clauses as a sentence without its final period, empty when none remain.
+    """
+    if not authored or could_menstruate_or_conceive(visit):
+        return authored
+    kept = ", ".join(clause for clause in authored.split(", ") if not _FEMALE_REPRODUCTIVE_NEGATIVE.search(clause))
+    return kept[:1].upper() + kept[1:]
+
+
+def _pertinent_negatives(template: ClinicalTemplate, facts: "EncounterFacts") -> str:
     """Negatives that hold for this presentation: a distinct severe presentation must not inherit the mild case's negatives."""
-    if severe and template.severe_exam:
-        return template.severe_negatives or ""
-    return template.pertinent_negatives
+    if facts.severe and template.severe_exam:
+        authored = template.severe_negatives or ""
+    else:
+        authored = template.pertinent_negatives
+    return applicable_negatives(authored, facts.visit)
 
 
 def _history_sentence(template: ClinicalTemplate, facts: "EncounterFacts") -> str:
     opener = _HISTORIAN.get(facts.visit.consultation_type, "{name} presents with").format(name=facts.visit.first_name)
-    negatives = _pertinent_negatives(template, facts.severe)
+    negatives = _pertinent_negatives(template, facts)
     return f"{opener} {_presenting_history(template, facts)}." + (f" {negatives}." if negatives else "")
 
 
@@ -544,10 +584,11 @@ def build_encounter(metadata: Dict[str, Any], record: PatientRecord, roster: Cli
         An `EMRTimelineEvent` dict carrying its `EncounterPlanItem` under `_plan_item`.
     """
     condition, severity = metadata["linked_condition"], metadata["severity"]
-    template, profile = template_for(condition), profile_for(condition)
+    profile = profile_for(condition)
     mrn = record.patient["mrn_no"]
     key = f"{mrn}|{metadata['event_index']}|{metadata['date_offset']}|{condition}"
     visit = visit_patient(record, parse_date_offset_days_ago(metadata["date_offset"]) or 0.0)
+    template = template_for_patient(template_for(condition), visit.age, str(record.patient.get("sex") or ""))
     setting = care_setting_for(template, severity, profile.kind)
     severe = severity_rank(severity) >= severity_rank(SeverityLevel.SEVERE.value)
     medications = medication_records(template.severe_drugs if severe and template.severe_drugs else template.drugs, visit)

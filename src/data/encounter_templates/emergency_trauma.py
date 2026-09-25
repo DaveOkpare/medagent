@@ -1,6 +1,8 @@
 """Resuscitation, anaphylaxis and envenomation, environmental injury, trauma and fractures, soft tissue injury, and acute breathlessness."""
 
-from data.encounter_clinical_library import TEMPLATE_ALIASES, ClinicalTemplate, DrugOrder, ImagingStudy, VitalsPattern, lab, register
+from data.encounter_clinical_library import (
+    TEMPLATE_ALIASES, ClinicalTemplate, DrugOrder, ImagingStudy, PatientVariant, VitalsPattern, lab, register,
+)
 from data.encounter_templates.common import (
     ABG_ACIDOSIS, CEFTRIAXONE, COAGULATION, ELECTROLYTES, GENEXPERT_NEGATIVE, GLUCOSE_NORMAL, GROUP_AND_CROSSMATCH, HIV_NEGATIVE,
     HOURS, IBUPROFEN, MINUTES, MORPHINE_IV, PARACETAMOL, RENAL, RINGERS_LACTATE, SHORT, TETANUS_TOXOID, WEEKS,
@@ -14,12 +16,56 @@ _CHLORPHENAMINE_IV = DrugOrder("chlorphenamine", 10, "mg", "intravenous", "every
 _SALBUTAMOL_NEB = DrugOrder("salbutamol nebulised", 5, "mg", "inhalation", "as needed", "every 20 minutes for 3 doses then 4-hourly", child_dose=2.5)
 _IPRATROPIUM_NEB = DrugOrder("ipratropium nebulised", 500, "mcg", "inhalation", "every 6 hours", "first 24 hours", child_dose=250)
 _PREDNISOLONE_ASTHMA = DrugOrder("prednisolone", 40, "mg", "oral", "once daily", "5 days", per_kg=1, dose_step=5)
-_MAGNESIUM_IV = DrugOrder("magnesium sulfate", 2, "g", "intravenous", "every 24 hours", "single dose over 20 minutes", per_kg=0.04, dose_step=0.05)
-_TRANEXAMIC_ACID = DrugOrder("tranexamic acid", 1, "g", "intravenous", "every 8 hours", "loading over 10 minutes then 1 g over 8 hours",
+_MAGNESIUM_IV = DrugOrder("magnesium sulfate", 2, "g", "intravenous", "once only", "single dose over 20 minutes", per_kg=0.04, dose_step=0.05)
+_TRANEXAMIC_ACID = DrugOrder("tranexamic acid", 1, "g", "intravenous", "once only", "over 10 minutes, then 1 g infused over 8 hours",
                              per_kg=0.015, dose_step=0.05)
 _BECLOMETASONE = DrugOrder("beclometasone inhaler", 200, "mcg", "inhalation", "twice daily", "long-term", child_dose=100)
 _SALBUTAMOL_MDI = DrugOrder("salbutamol inhaler", 200, "mcg", "inhalation", "as needed", "via spacer", child_dose=200)
 _CLOSED_REDUCTION_NOTE = "closed reduction under ketamine procedural sedation with neurovascular status checked before and after"
+# A fall breaks an osteoporotic hip in an older patient. A child falls from furniture and a working-age
+# adult falls from a height, and each breaks something else, so each has its own story below.
+_CHILD_FALL = ClinicalTemplate(
+    icd10="W19.XXXA", diagnosis="Injuries from a fall",
+    history="a fall from a chair while playing {duration} ago, crying and holding the left arm since",
+    pertinent_negatives="No loss of consciousness, no vomiting, feeding and playing normally otherwise",
+    exam="Bruised tender left elbow held still, radial pulse present with normal hand movement and sensation, no scalp swelling, alert and consolable",
+    reasoning="Low fall with a soft tissue elbow injury; fracture excluded on X-ray and head injury excluded clinically, and the story fits the injury and the child's stage of development",
+    plan="Weight-based paracetamol, broad arm sling for comfort, head injury advice to the carer, review in 1 week if still not using the arm",
+    safety_net="Return with vomiting, drowsiness, a fit, refusal to use the arm or worsening swelling",
+    severe_negatives="No loss of consciousness at the scene",
+    severe_exam="Swollen deformed elbow held flexed, unable to move the arm, radial pulse present with normal sensation, drowsy with a boggy parietal swelling",
+    severe_diagnosis="Fall from a height with a supracondylar humerus fracture and head injury",
+    severe_icd10="S42.409A",
+    severe_reasoning="Fall from a height with a displaced supracondylar fracture; the brachial artery and median nerve are at risk and the reduced consciousness needs imaging",
+    severe_plan="CT head and elbow X-ray, morphine analgesia, above-elbow backslab with hourly neurovascular checks, urgent orthopaedic referral for reduction and K-wire fixation",
+    vitals=VitalsPattern.PAIN,
+    durations=HOURS,
+    imaging=(ImagingStudy("xray", "Left elbow", "AP and lateral", "No fracture, no joint effusion", "No bony injury",
+                          "Displaced supracondylar fracture of the distal humerus"),
+             ct("Head", "Small left parietal extradural collection without midline shift", "Traumatic extradural haematoma")),
+    drugs=(PARACETAMOL,),
+    severe_drugs=(MORPHINE_IV, PARACETAMOL))
+_YOUNG_ADULT_FALL = ClinicalTemplate(
+    icd10="W19.XXXA", diagnosis="Injuries from a fall",
+    history="a fall from a height {duration} ago, landing on an outstretched hand, with a painful swollen wrist since",
+    pertinent_negatives="No loss of consciousness, no neck pain, no numbness or weakness of the hand",
+    exam="Swollen tender distal forearm with a dinner-fork deformity, radial pulse present, normal hand sensation and movement, no head or neck tenderness",
+    reasoning="Fall from a height onto an outstretched hand with a distal radius fracture; head, neck and neurovascular injury excluded clinically",
+    plan="Analgesia, closed reduction under haematoma block with a below-elbow backslab, check X-ray, fracture clinic in 1 week",
+    safety_net="Return with numbness, worsening pain, or cold or blue fingers",
+    severe_negatives="No loss of consciousness at the scene",
+    severe_exam="Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen",
+    severe_diagnosis="Fall from a height with a femoral shaft fracture",
+    severe_icd10="S72.309A",
+    severe_reasoning="High-energy fall from a height with a femoral shaft fracture; blood loss into the thigh, spinal injury and compartment syndrome are the immediate risks",
+    severe_plan="Trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing",
+    vitals=VitalsPattern.PAIN,
+    durations=HOURS,
+    imaging=(ImagingStudy("xray", "Left wrist", "AP and lateral", "Dorsally angulated extra-articular fracture of the distal radius", "Distal radius fracture",
+                          "Comminuted midshaft femoral fracture"),
+             ct("Head", "No intracranial haemorrhage, no skull fracture", "No traumatic brain injury")),
+    drugs=(PARACETAMOL,),
+    severe_drugs=(MORPHINE_IV, PARACETAMOL))
 _TRAUMA_BLOODS = (fbc(hemoglobin=("11.8 g/dL*", "7.9 g/dL*")), GROUP_AND_CROSSMATCH, COAGULATION, RENAL)
 
 register({
@@ -299,7 +345,7 @@ register({
         vitals=VitalsPattern.PAIN,
         durations=HOURS,
         imaging=(xray("Shoulder", "AP and Y-view", "Anterior dislocation of the humeral head, no fracture; congruent joint after reduction"),),
-        drugs=(DrugOrder("ketamine", 70, "mg", "intravenous", "every 24 hours", "single procedural sedation dose", per_kg=1, dose_step=5), MORPHINE_IV, IBUPROFEN)),
+        drugs=(DrugOrder("ketamine", 70, "mg", "intravenous", "once only", "single procedural sedation dose", per_kg=1, dose_step=5), MORPHINE_IV, IBUPROFEN)),
     "Head injury with neurological deficit": ClinicalTemplate(
         icd10="S06.4X1A", diagnosis="Traumatic extradural haematoma",
         history="a blow to the side of the head with brief unconsciousness, a lucid interval, then worsening headache, vomiting and drowsiness over {duration}",
@@ -313,7 +359,7 @@ register({
         labs=(COAGULATION, fbc(), GROUP_AND_CROSSMATCH),
         imaging=(ImagingStudy("ct", "Head", "Axial non-contrast", "Biconvex 18 mm left temporal extradural haematoma with 6 mm midline shift and overlying skull fracture",
                               "Left temporal extradural haematoma with mass effect"),),
-        drugs=(DrugOrder("mannitol 20%", 100, "g", "intravenous", "every 24 hours", "single dose over 20 minutes", per_kg=1, dose_step=5),
+        drugs=(DrugOrder("mannitol 20%", 100, "g", "intravenous", "once only", "single dose over 20 minutes", per_kg=1, dose_step=5),
                DrugOrder("levetiracetam", 500, "mg", "intravenous", "twice daily", "7 days", per_kg=20, dose_step=50)),
         hospital_course="regained full consciousness after haematoma evacuation, with residual mild weakness improving on physiotherapy",
         operative_log="Emergency left temporal craniotomy under general anaesthesia with evacuation of 60 mL extradural clot, middle meningeal artery bleeding controlled with bipolar diathermy, dura hitched, bone flap replaced. Estimated blood loss 300 mL",
@@ -354,7 +400,8 @@ register({
                               "Displaced intracapsular fracture of the femoral neck"),
                  ct("Head", "Small right frontal contusion without mass effect", "Traumatic brain contusion")),
         drugs=(PARACETAMOL,),
-        severe_drugs=(MORPHINE_IV, PARACETAMOL)),
+        severe_drugs=(MORPHINE_IV, PARACETAMOL),
+        variants=(PatientVariant(_CHILD_FALL, max_age=13.0), PatientVariant(_YOUNG_ADULT_FALL, max_age=50.0))),
     "Intimate-partner-violence-related injury": ClinicalTemplate(
         icd10="T74.11XA", diagnosis="Injuries from intimate partner physical assault",
         history="injuries from being hit and kicked by a partner {duration} ago, with facial pain and a painful forearm",

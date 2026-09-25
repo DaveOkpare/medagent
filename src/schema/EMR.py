@@ -115,6 +115,8 @@ class Frequency(str, Enum):
     AS_NEEDED = "as needed"
     # A single dose given once and not repeated, which is neither a schedule nor "as needed".
     ONCE_ONLY = "once only"
+    # A drug run continuously at a rate, where the dose is titrated rather than repeated.
+    CONTINUOUS_INFUSION = "continuous infusion"
     ONCE_WEEKLY = "once weekly"
     ONCE_MONTHLY = "once monthly"
 
@@ -124,6 +126,8 @@ class DosageUnit(str, Enum):
     G = "g"
     ML = "mL"
     UNITS = "units"
+    # An infusion is prescribed as a rate; charting it as a plain dose leaves "over what period?" unanswered.
+    UNITS_PER_HOUR = "units/hour"
     IU = "IU"
     PERCENT = "%"
     GRAIN = "grain"

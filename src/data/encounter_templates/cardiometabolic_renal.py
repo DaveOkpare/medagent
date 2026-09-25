@@ -1,6 +1,6 @@
 """Cardiovascular disease, diabetes and metabolic disorders, thyroid disease, kidney and urinary tract disease, men's health, and blood disorders."""
 
-from data.encounter_clinical_library import TEMPLATE_ALIASES, ClinicalTemplate, DrugOrder, ImagingStudy, VitalsPattern, lab, register
+from data.encounter_clinical_library import PatientVariant, TEMPLATE_ALIASES, ClinicalTemplate, DrugOrder, ImagingStudy, VitalsPattern, lab, register
 from data.encounter_templates.common import (
     ABG_ACIDOSIS, ANEMIA_FBC, CEFTRIAXONE, COAGULATION, DAYS, ELECTROLYTES, FERRITIN_LOW, FERROUS_SULFATE, FOLIC_ACID,
     GLUCOSE_HIGH, GLUCOSE_NORMAL, GROUP_AND_CROSSMATCH, HIV_NEGATIVE, HOURS, IBUPROFEN, INFECTION_FBC, LAST_REVIEW, LIPIDS,
@@ -14,8 +14,8 @@ _HCTZ = DrugOrder("hydrochlorothiazide", 25, "mg", "oral", "once daily", "long-t
 _LOSARTAN = DrugOrder("losartan", 50, "mg", "oral", "once daily", "long-term")
 _ATORVASTATIN = DrugOrder("atorvastatin", 40, "mg", "oral", "once daily", "long-term")
 _ASPIRIN_75 = DrugOrder("aspirin", 75, "mg", "oral", "once daily", "long-term")
-_ASPIRIN_LOAD = DrugOrder("aspirin", 300, "mg", "oral", "every 24 hours", "loading dose then 75 mg daily")
-_CLOPIDOGREL_LOAD = DrugOrder("clopidogrel", 300, "mg", "oral", "every 24 hours", "loading dose then 75 mg daily for 12 months")
+_ASPIRIN_LOAD = DrugOrder("aspirin", 300, "mg", "oral", "once only", "loading dose then 75 mg daily")
+_CLOPIDOGREL_LOAD = DrugOrder("clopidogrel", 300, "mg", "oral", "once only", "loading dose then 75 mg daily for 12 months")
 _ENOXAPARIN = DrugOrder("enoxaparin", 80, "mg", "subcutaneous", "every 12 hours", "5 days (1 mg/kg)")
 _METFORMIN = DrugOrder("metformin", 1000, "mg", "oral", "twice daily", "long-term")
 _BISOPROLOL = DrugOrder("bisoprolol", 5, "mg", "oral", "once daily", "long-term")
@@ -23,7 +23,8 @@ _FUROSEMIDE_IV = DrugOrder("furosemide", 40, "mg", "intravenous", "twice daily",
 _FUROSEMIDE_ORAL = DrugOrder("furosemide", 40, "mg", "oral", "once daily", "long-term", per_kg=1, dose_step=5)
 _TAMSULOSIN = DrugOrder("tamsulosin", 0.4, "mg", "oral", "once daily", "long-term")
 _HYDROXYUREA = DrugOrder("hydroxyurea", 1000, "mg", "oral", "once daily", "long-term", per_kg=20, dose_step=100)
-_INSULIN_INFUSION = DrugOrder("insulin (soluble) infusion", 6, "units", "intravenous", "every 24 hours", "0.1 units/kg/hour until ketones clear",
+_INSULIN_INFUSION = DrugOrder("insulin (soluble) infusion", 6, "units/hour", "intravenous", "continuous infusion",
+                              "titrated hourly against glucose and ketones",
                               per_kg=0.1, dose_step=0.5)
 _URINE_ACR = lab("Urine Albumin-Creatinine Ratio", "urine", ("ACR", "8 mg/mmol*", "46 mg/mmol*", "<3 mg/mmol"))
 _KETONES = lab("Blood Ketones and Glucose", "blood", ("Beta-hydroxybutyrate", "4.2 mmol/L*", "7.8 mmol/L*", "<0.6 mmol/L"),
@@ -35,6 +36,30 @@ _ECHO_REDUCED_EF = ImagingStudy("us", "Heart (echocardiogram)", "Transthoracic",
                                 "Heart failure with reduced ejection fraction", "Severely dilated left ventricle, ejection fraction 20%, pericardial effusion absent")
 _KUB_STONE = ImagingStudy("ct", "Kidneys, ureters and bladder", "Non-contrast axial", "6 mm calculus at the right vesicoureteric junction with mild hydronephrosis",
                           "Right distal ureteric calculus")
+
+# Stress incontinence follows a pelvic floor weakened by childbirth, so the base story is an adult
+# woman's. A child wets because the bladder is overactive and often constipated, and a man leaks
+# because the bladder is overactive or the outlet obstructed; neither is a pelvic floor problem.
+_CHILD_INCONTINENCE = ClinicalTemplate(
+    icd10="N39.44", diagnosis="Daytime urinary incontinence with an overactive bladder and constipation",
+    history="daytime wetting with sudden dashes to the toilet and holding manoeuvres for {duration}, with hard stools every third day",
+    pertinent_negatives="No burning urination, no excessive thirst or weight loss, no back pain or leg weakness, dry before this and meeting milestones",
+    exam="Abdomen soft with palpable faecal loading in the left iliac fossa, normal external genitalia, normal lower limb power and reflexes, sacral skin normal",
+    reasoning="Overactive bladder with functional constipation, the commonest cause of daytime wetting at this age; urinary infection, diabetes and a spinal cause excluded",
+    plan="Treat the constipation first, timed voiding every 2 hours with double voiding, bladder diary, 6 to 8 drinks spread across the day with none in the hour before bed, praise rather than punishment explained to the family",
+    safety_net="Return with burning urination, fever, new thirst and weight loss, or back pain or leg weakness",
+    durations=MONTHS,
+    labs=(URINE_NORMAL, GLUCOSE_NORMAL))
+_MALE_INCONTINENCE = ClinicalTemplate(
+    icd10="N39.41", diagnosis="Urge urinary incontinence with bladder outlet obstruction",
+    history="sudden urges with leakage before reaching the toilet for {duration}, with a poor stream, terminal dribbling and getting up twice at night",
+    pertinent_negatives="No burning urination, no haematuria, no back pain or leg weakness, no previous prostate or urethral surgery",
+    exam="Abdomen soft with no palpable bladder, prostate smoothly enlarged with no nodules, normal anal tone and lower limb neurology",
+    reasoning="Urgency incontinence with obstructive symptoms; overflow from chronic retention excluded on post-void residual, and diabetes, infection and a neurological cause reviewed",
+    plan="Bladder retraining with timed voiding, reduce evening fluids and caffeine, treat constipation, tamsulosin for the obstruction before any antimuscarinic, urology review if the residual rises",
+    safety_net="Return with inability to pass urine, fever, burning, blood in the urine, or back pain or leg weakness",
+    durations=MONTHS,
+    labs=(URINE_NORMAL, GLUCOSE_NORMAL, RENAL))
 
 register({
     "Hypertension": ClinicalTemplate(
@@ -131,7 +156,7 @@ register({
         vitals=VitalsPattern.CARDIAC,
         durations=("1 hour", "2 hours", "3 hours"),
         labs=(TROPONIN_RAISED, LIPIDS, RENAL, fbc(), GLUCOSE_NORMAL),
-        drugs=(_ASPIRIN_LOAD, _CLOPIDOGREL_LOAD, DrugOrder("tenecteplase", 40, "mg", "intravenous", "every 24 hours", "single weight-based bolus"),
+        drugs=(_ASPIRIN_LOAD, _CLOPIDOGREL_LOAD, DrugOrder("tenecteplase", 40, "mg", "intravenous", "once only", "single weight-based bolus"),
                _ENOXAPARIN, MORPHINE_IV),
         hospital_course="received thrombolysis with ST resolution, remained pain-free and was discharged on dual antiplatelets, statin, beta-blocker and ACE inhibitor",
         icu_when_critical=True),
@@ -190,7 +215,7 @@ register({
         imaging=(ImagingStudy("us", "Heart (echocardiogram)", "Transthoracic", "Mildly dilated left atrium, normal left ventricular function, no mitral stenosis",
                               "Non-valvular atrial fibrillation"),),
         drugs=(_BISOPROLOL, DrugOrder("rivaroxaban", 20, "mg", "oral", "once daily", "long-term")),
-        severe_drugs=(DrugOrder("digoxin", 500, "mcg", "intravenous", "every 24 hours", "loading dose"), _FUROSEMIDE_IV,
+        severe_drugs=(DrugOrder("digoxin", 500, "mcg", "intravenous", "once only", "loading dose"), _FUROSEMIDE_IV,
                       DrugOrder("enoxaparin", 1, "mg", "subcutaneous", "every 12 hours", "until oral anticoagulation")),
         icu_when_critical=True),
     "Chronic Heart Failure": ClinicalTemplate(
@@ -214,7 +239,7 @@ register({
                                               "Cardiomegaly with bilateral alveolar oedema and pleural effusions")),
         drugs=(_FUROSEMIDE_ORAL, DrugOrder("enalapril", 5, "mg", "oral", "twice daily", "long-term"), _BISOPROLOL,
                DrugOrder("spironolactone", 25, "mg", "oral", "once daily", "long-term")),
-        severe_drugs=(_FUROSEMIDE_IV, DrugOrder("glyceryl trinitrate infusion", 10, "mcg", "intravenous", "every 24 hours", "titrated to BP")),
+        severe_drugs=(_FUROSEMIDE_IV, DrugOrder("glyceryl trinitrate infusion", 10, "mcg", "intravenous", "continuous infusion", "titrated to BP")),
         hospital_course="diuresed 6 kg with IV furosemide, breathlessness settled and was restarted on oral heart failure medicines",
         icu_when_critical=True),
     "Symptom control in advanced heart failure": ClinicalTemplate(
@@ -344,7 +369,7 @@ register({
         vitals=VitalsPattern.NEUROLOGICAL,
         durations=("about 30 minutes", "an hour", "2 hours"),
         labs=(lab("Blood Glucose", "blood", ("Glucose", "1.6 mmol/L*", "1.2 mmol/L*", "3.9-7.8 mmol/L")), RENAL_IMPAIRED, ELECTROLYTES),
-        drugs=(DrugOrder("dextrose 10%", 150, "mL", "intravenous", "every 24 hours", "bolus then infusion for 24 hours", per_kg=2, dose_step=1),)),
+        drugs=(DrugOrder("dextrose 10%", 150, "mL", "intravenous", "continuous infusion", "bolus then infusion for 24 hours", per_kg=2, dose_step=1),)),
     "Blood glucose screening for diabetes risk": ClinicalTemplate(
         icd10="Z13.1", diagnosis="Screening for diabetes mellitus",
         history="a request for diabetes screening because of a family history and weight gain, last tested {duration} ago",
@@ -421,7 +446,7 @@ register({
         durations=MONTHS,
         labs=(THYROID_LOW, LIPIDS),
         drugs=(DrugOrder("levothyroxine", 50, "mcg", "oral", "once daily", "long-term, titrated", per_kg=2, dose_step=12.5),),
-        severe_drugs=(DrugOrder("levothyroxine", 200, "mcg", "intravenous", "every 24 hours", "loading then daily"),
+        severe_drugs=(DrugOrder("levothyroxine", 200, "mcg", "intravenous", "once only", "loading dose, then 75 mcg daily"),
                       DrugOrder("hydrocortisone", 100, "mg", "intravenous", "every 8 hours", "until adrenal insufficiency excluded", per_kg=2, dose_step=5))),
     "Iodine deficiency disorder (goiter)": ClinicalTemplate(
         icd10="E01.0", diagnosis="Diffuse endemic goitre from iodine deficiency",
@@ -456,7 +481,7 @@ register({
         drugs=(DrugOrder("lisinopril", 10, "mg", "oral", "once daily", "long-term", per_kg=0.07, dose_step=1.25), _FUROSEMIDE_ORAL,
                DrugOrder("calcium carbonate", 500, "mg", "oral", "three times daily", "with meals", child_dose=250)),
         severe_drugs=(DrugOrder("calcium gluconate 10%", 10, "mL", "intravenous", "every 24 hours", "over 10 minutes, repeat if ECG changes persist", per_kg=0.5, dose_step=0.5),
-                      DrugOrder("insulin (soluble)", 10, "units", "intravenous", "every 24 hours", "with 50 mL 50% dextrose", per_kg=0.1, dose_step=0.5), _FUROSEMIDE_IV),
+                      DrugOrder("insulin (soluble)", 10, "units", "intravenous", "once only", "single dose with 50 mL of 50% dextrose", per_kg=0.1, dose_step=0.5), _FUROSEMIDE_IV),
         hospital_course="received 3 sessions of haemodialysis with correction of potassium and uraemic symptoms, and was listed for arteriovenous fistula creation",
         icu_when_critical=True),
     "Chronic Kidney Disease on Dialysis": ClinicalTemplate(
@@ -506,7 +531,7 @@ register({
         imaging=(ultrasound("Kidneys and bladder", "Normal-sized kidneys without hydronephrosis, bladder empty", "No obstructive uropathy"),),
         drugs=(NORMAL_SALINE_BOLUS,),
         severe_drugs=(DrugOrder("calcium gluconate 10%", 10, "mL", "intravenous", "every 24 hours", "over 10 minutes", per_kg=0.5, dose_step=0.5),
-                      DrugOrder("insulin (soluble)", 10, "units", "intravenous", "every 24 hours", "with dextrose", per_kg=0.1, dose_step=0.5)),
+                      DrugOrder("insulin (soluble)", 10, "units", "intravenous", "once only", "single dose with dextrose", per_kg=0.1, dose_step=0.5)),
         hospital_course="urine output returned after fluid resuscitation and creatinine fell to near baseline by day 5",
         icu_when_critical=True,
         emergency_presentation=True),
@@ -548,7 +573,7 @@ register({
         labs=(lab("Urinalysis (Dipstick)", "urine", ("Blood", "3+*", "3+*", "Negative"), ("Leukocytes", "Negative", "2+*", "Negative"), ("Nitrites", "Negative", "Positive*", "Negative")),
               RENAL, fbc()),
         imaging=(_KUB_STONE,),
-        drugs=(DrugOrder("diclofenac", 75, "mg", "intramuscular", "every 24 hours", "single dose then oral 50 mg three times daily for 5 days", per_kg=1, dose_step=12.5),
+        drugs=(DrugOrder("diclofenac", 75, "mg", "intramuscular", "once only", "single dose then oral 50 mg three times daily for 5 days", per_kg=1, dose_step=12.5),
                _TAMSULOSIN),
         severe_drugs=(CEFTRIAXONE, NORMAL_SALINE_BOLUS, MORPHINE_IV)),
     "Urinary tract infection": ClinicalTemplate(
@@ -630,7 +655,8 @@ register({
         plan="Supervised pelvic floor muscle training for 3 months, weight management, treat constipation, reduce caffeine; in children timed voiding and fluid schedule",
         safety_net="Return with burning urination, blood in urine, back pain or leg weakness",
         durations=MONTHS,
-        labs=(URINE_NORMAL,)),
+        labs=(URINE_NORMAL,),
+        variants=(PatientVariant(_CHILD_INCONTINENCE, max_age=18.0), PatientVariant(_MALE_INCONTINENCE, sex="M"))),
     "Urinary incontinence in the elderly": ClinicalTemplate(
         icd10="N39.41", diagnosis="Urge urinary incontinence in an older adult",
         history="sudden urges to pass urine with leakage before reaching the toilet and night-time wetting for {duration}",
@@ -657,7 +683,7 @@ register({
         labs=(ANEMIA_FBC, RENAL, lab("Urine Microscopy", "urine", ("Red blood cells", "Numerous*", "Numerous*", "0-2/hpf"))),
         imaging=(ImagingStudy("ct", "Abdomen and pelvis", "Contrast-enhanced axial", "4 cm irregular enhancing mass on the posterior bladder wall with wall calcification, no hydronephrosis or lymphadenopathy",
                               "Bladder tumour with schistosomal calcification"),),
-        drugs=(DrugOrder("praziquantel", 2400, "mg", "oral", "every 24 hours", "single dose (40 mg/kg)"),)),
+        drugs=(DrugOrder("praziquantel", 2400, "mg", "oral", "once only", "single dose (40 mg/kg)"),)),
     "Prostate cancer": ClinicalTemplate(
         icd10="C61", diagnosis="Adenocarcinoma of the prostate",
         history="urinary frequency, poor stream and new lower back pain over {duration}",
@@ -743,8 +769,8 @@ register({
         severe_plan="Admitted for packed red cell transfusion if decompensated, IV iron where available and investigation of blood loss",
         durations=MONTHS,
         labs=(fbc(hemoglobin=("9.2 g/dL*", "5.8 g/dL*")), FERRITIN_LOW, MALARIA_RDT_NEGATIVE),
-        drugs=(FERROUS_SULFATE, DrugOrder("albendazole", 400, "mg", "oral", "every 24 hours", "single dose")),
-        severe_drugs=(DrugOrder("ferric carboxymaltose", 1000, "mg", "intravenous", "every 24 hours", "single infusion", per_kg=20, dose_step=50),)),
+        drugs=(FERROUS_SULFATE, DrugOrder("albendazole", 400, "mg", "oral", "once only", "single dose")),
+        severe_drugs=(DrugOrder("ferric carboxymaltose", 1000, "mg", "intravenous", "once only", "single infusion", per_kg=20, dose_step=50),)),
     "Sickle Cell Disease, vaso-occlusive crisis": ClinicalTemplate(
         icd10="D57.0", diagnosis="Sickle cell disease (HbSS) with vaso-occlusive crisis",
         history="severe pain in the back, chest wall and limbs for {duration}, similar to previous crises, after a cold rainy day",
@@ -891,6 +917,30 @@ _TRANEXAMIC_ACID = DrugOrder("tranexamic acid", 1000, "mg", "oral", "three times
 _HYDROXOCOBALAMIN = DrugOrder("hydroxocobalamin", 1, "mg", "intramuscular", "every 24 hours",
                               "alternate days for 2 weeks then every 3 months")
 _FLUDROCORTISONE = DrugOrder("fludrocortisone", 100, "mcg", "oral", "once daily", "under review at each visit")
+
+# Stress incontinence follows a pelvic floor weakened by childbirth, so the base story is an adult
+# woman's. A child wets because the bladder is overactive and often constipated, and a man leaks
+# because the bladder is overactive or the outlet obstructed; neither is a pelvic floor problem.
+_CHILD_INCONTINENCE = ClinicalTemplate(
+    icd10="N39.44", diagnosis="Daytime urinary incontinence with an overactive bladder and constipation",
+    history="daytime wetting with sudden dashes to the toilet and holding manoeuvres for {duration}, with hard stools every third day",
+    pertinent_negatives="No burning urination, no excessive thirst or weight loss, no back pain or leg weakness, dry before this and meeting milestones",
+    exam="Abdomen soft with palpable faecal loading in the left iliac fossa, normal external genitalia, normal lower limb power and reflexes, sacral skin normal",
+    reasoning="Overactive bladder with functional constipation, the commonest cause of daytime wetting at this age; urinary infection, diabetes and a spinal cause excluded",
+    plan="Treat the constipation first, timed voiding every 2 hours with double voiding, bladder diary, 6 to 8 drinks spread across the day with none in the hour before bed, praise rather than punishment explained to the family",
+    safety_net="Return with burning urination, fever, new thirst and weight loss, or back pain or leg weakness",
+    durations=MONTHS,
+    labs=(URINE_NORMAL, GLUCOSE_NORMAL))
+_MALE_INCONTINENCE = ClinicalTemplate(
+    icd10="N39.41", diagnosis="Urge urinary incontinence with bladder outlet obstruction",
+    history="sudden urges with leakage before reaching the toilet for {duration}, with a poor stream, terminal dribbling and getting up twice at night",
+    pertinent_negatives="No burning urination, no haematuria, no back pain or leg weakness, no previous prostate or urethral surgery",
+    exam="Abdomen soft with no palpable bladder, prostate smoothly enlarged with no nodules, normal anal tone and lower limb neurology",
+    reasoning="Urgency incontinence with obstructive symptoms; overflow from chronic retention excluded on post-void residual, and diabetes, infection and a neurological cause reviewed",
+    plan="Bladder retraining with timed voiding, reduce evening fluids and caffeine, treat constipation, tamsulosin for the obstruction before any antimuscarinic, urology review if the residual rises",
+    safety_net="Return with inability to pass urine, fever, burning, blood in the urine, or back pain or leg weakness",
+    durations=MONTHS,
+    labs=(URINE_NORMAL, GLUCOSE_NORMAL, RENAL))
 
 register({
     "Anemia from heavy menstrual bleeding": ClinicalTemplate(

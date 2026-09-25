@@ -9,8 +9,8 @@ from data.encounter_templates.common import (
 )
 
 _ONDANSETRON = DrugOrder("ondansetron", 4, "mg", "intravenous", "every 8 hours", "as required", per_kg=0.15, dose_step=0.5)
-_DOXYCYCLINE_SINGLE = DrugOrder("doxycycline", 300, "mg", "oral", "every 24 hours", "single dose", per_kg=4, dose_step=25)
-_AZITHROMYCIN_CHOLERA = DrugOrder("azithromycin", 1000, "mg", "oral", "every 24 hours", "single dose", per_kg=20, dose_step=50)
+_DOXYCYCLINE_SINGLE = DrugOrder("doxycycline", 300, "mg", "oral", "once only", "single dose", per_kg=4, dose_step=25)
+_AZITHROMYCIN_CHOLERA = DrugOrder("azithromycin", 1000, "mg", "oral", "once only", "single dose", per_kg=20, dose_step=50)
 _STOOL_CHOLERA = lab("Stool Cholera Rapid Test and Culture", "stool",
                      ("V. cholerae O1 rapid antigen", "Positive*", "Positive*", "Negative"),
                      ("Culture", "Vibrio cholerae O1 Ogawa*", "Vibrio cholerae O1 Ogawa*", "No enteric pathogens"))
@@ -159,7 +159,7 @@ register({
         vitals=VitalsPattern.NORMAL,
         durations=WEEKS,
         labs=(lab("Stool Microscopy", "stool", ("Giardia lamblia cysts", "Seen*", "Seen*", "None seen")),),
-        drugs=(DrugOrder("tinidazole", 2000, "mg", "oral", "every 24 hours", "single dose", per_kg=50, dose_step=150),)),
+        drugs=(DrugOrder("tinidazole", 2000, "mg", "oral", "once only", "single dose", per_kg=50, dose_step=150),)),
     "Bacterial-toxin food poisoning": ClinicalTemplate(
         icd10="A05.9", diagnosis="Bacterial food poisoning (preformed toxin)",
         history="abrupt vomiting, abdominal cramps and watery diarrhoea starting {duration} after eating leftover rice and meat at a gathering, with others affected",
@@ -276,7 +276,7 @@ register({
         drugs=(DrugOrder("spironolactone", 100, "mg", "oral", "once daily", "long-term"),
                DrugOrder("furosemide", 40, "mg", "oral", "once daily", "long-term"),
                DrugOrder("propranolol", 20, "mg", "oral", "twice daily", "long-term")),
-        severe_drugs=(DrugOrder("octreotide", 50, "mcg", "intravenous", "every 24 hours", "infusion for 5 days"), CEFTRIAXONE,
+        severe_drugs=(DrugOrder("octreotide", 50, "mcg", "intravenous", "continuous infusion", "infusion for 5 days"), CEFTRIAXONE,
                       DrugOrder("lactulose", 20, "mL", "oral", "three times daily", "titrated to 2 soft stools daily"))),
     "Hepatocellular carcinoma": ClinicalTemplate(
         icd10="C22.0", diagnosis="Hepatocellular carcinoma on a background of chronic hepatitis B",
@@ -568,7 +568,7 @@ register({
         vitals=VitalsPattern.NEUROLOGICAL,
         durations=("1 hour", "2 hours", "4 hours"),
         labs=(ABG_ACIDOSIS, ELECTROLYTES),
-        drugs=(DrugOrder("sodium thiosulfate", 12.5, "g", "intravenous", "every 24 hours", "single dose, repeat if needed", per_kg=0.4, dose_step=0.5),
+        drugs=(DrugOrder("sodium thiosulfate", 12.5, "g", "intravenous", "once only", "single dose, repeat if needed", per_kg=0.4, dose_step=0.5),
                RINGERS_LACTATE),
         icu_when_critical=True),
     "Esophageal cancer": ClinicalTemplate(

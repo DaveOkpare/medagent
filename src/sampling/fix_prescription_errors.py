@@ -1,0 +1,250 @@
+"""
+Corrects medication orders in the EMR whose numbers or schedule cannot be right.
+
+Four kinds of error, all of which read as a real order until you check the arithmetic:
+
+  * a rate written as a dose -- an insulin infusion charted as "8 units every 24 hours" when
+    it runs at units per hour, so the chart reads as a twentieth of the real dose;
+  * a one-off written as a schedule -- tetanus toxoid, antitoxin, immunoglobulin, benzathine
+    penicillin and thrombolytics charted "once daily", which would mean giving them again;
+  * a loading dose written as maintenance -- phenytoin 1200 mg charted daily rather than once;
+  * a drug whose number belongs to a different drug -- levetiracetam at an interferon beta
+    dose and route, artesunate charted at its per-kilogram figure, statin and thiazide doses
+    several times their maximum.
+
+It also completes an antiretroviral regimen left as a single drug, which is never a
+prescription anyone would write.
+
+Usage:
+    python src/sampling/fix_prescription_errors.py [--cohort train|eval|both] [--dry-run]
+"""
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
+
+from schema.EMR import DosageUnit, Frequency
+
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+EMR_FILES = {"train": DATA_DIR / "emr.json", "eval": DATA_DIR / "emr_eval.json"}
+PATIENT_FILES = {"train": DATA_DIR / "patients.json", "eval": DATA_DIR / "patient_eval.json"}
+
+ONCE_ONLY = Frequency.ONCE_ONLY.value
+CONTINUOUS = Frequency.CONTINUOUS_INFUSION.value
+ONCE_DAILY = Frequency.ONCE_DAILY.value
+TWICE_DAILY = Frequency.TWICE_DAILY.value
+
+# A duration that describes a dose given once, however the frequency column was filled in.
+GIVEN_ONCE = re.compile(r"single[a-z0-9 -]*(?:dose|bolus|infusion)|loading|stat\b|2 drops", re.I)
+# Insulin given with concentrated dextrose is the stat dose that drives potassium back into cells,
+# not a standing daily order.
+WITH_DEXTROSE = re.compile(r"dextrose", re.I)
+# A drug that runs at a rate rather than in repeated doses.
+RUNS_AT_A_RATE = re.compile(r"infusion|/hour|per hour", re.I)
+# A schedule, as opposed to "as needed", which is a legitimate way to chart a rescue bolus.
+SCHEDULED = frozenset({Frequency.ONCE_DAILY.value, Frequency.EVERY_24_HOURS.value,
+                       Frequency.TWICE_DAILY.value, Frequency.THREE_TIMES_DAILY.value,
+                       Frequency.FOUR_TIMES_DAILY.value, Frequency.EVERY_6_HOURS.value,
+                       Frequency.EVERY_8_HOURS.value, Frequency.EVERY_12_HOURS.value})
+
+ANTIRETROVIRALS = ("lamivudine", "emtricitabine", "dolutegravir", "efavirenz", "nevirapine", "abacavir",
+                   "zidovudine", "atazanavir", "lopinavir", "ritonavir", "raltegravir", "darunavir")
+# WHO's preferred first-line backbone, added where a regimen was left as one drug.
+REGIMEN_PARTNERS = (("lamivudine", 300.0, "mg"), ("dolutegravir", 50.0, "mg"))
+
+# An insulin infusion runs at 0.1 units/kg/hour; charted as a plain number of units it reads
+# as a whole day's dose, roughly a twentieth of what the patient is actually receiving.
+INSULIN_UNITS_PER_KG_PER_HOUR = 0.1
+INSULIN_RATE_STEP = 0.5
+INSULIN_RATE_BOUNDS = (1.0, 15.0)
+UNITS_PER_HOUR = DosageUnit.UNITS_PER_HOUR.value
+
+ARTESUNATE_MG_PER_KG = 2.4
+ARTESUNATE_MIN_WEIGHT_KG = 5.0
+# Maximum licensed daily dose, above which the number belongs to another drug.
+DAILY_MAXIMUM_MG = {"atorvastatin": 80.0, "hydrochlorothiazide": 50.0, "simvastatin": 80.0}
+# Levetiracetam charted in micrograms by a subcutaneous or intramuscular route is an
+# interferon beta order under the wrong name; the real drug is an oral tablet.
+# An interferon beta order (30 mcg intramuscular once weekly, for multiple sclerosis) was filled with
+# anti-epileptic drug names. These are the oral maintenance orders each is actually written as.
+ORAL_MAINTENANCE = {
+    "levetiracetam": {"dosage": 500.0, "dosage_unit": "mg", "route": "oral",
+                      "frequency": TWICE_DAILY, "duration": "long-term"},
+    "carbamazepine": {"dosage": 200.0, "dosage_unit": "mg", "route": "oral",
+                      "frequency": TWICE_DAILY, "duration": "long-term"},
+    "sodium valproate": {"dosage": 500.0, "dosage_unit": "mg", "route": "oral",
+                         "frequency": TWICE_DAILY, "duration": "long-term"},
+}
+INTERFERON_UNIT = "mcg"
+# The brand the leaked order came from, still carried in the drug name.
+INTERFERON_BRAND = re.compile(r"\s*\((?:Avonex|Rebif|Betaferon|Plegridy)\)", re.I)
+
+# Doses recorded below any real dose of the drug, with the adult dose each is written as.
+STANDARD_ADULT_DOSE_MG = {"spironolactone": 25.0}
+IMPLAUSIBLY_SMALL_DOSE_MG = 5.0
+
+# A vaccine or antitoxin is one injection; a daily schedule lasting a single day is that injection
+# written as though it repeated.
+GIVEN_ONCE_BY_NATURE = re.compile(r"vaccine|toxoid|immunoglobulin|antitoxin|antivenom", re.I)
+SINGLE_DAY = re.compile(r"^1 day$", re.I)
+
+
+def correct_orders(events: List[Dict[str, Any]], weight_kg: Optional[float], tally: Counter) -> int:
+    """Correct every medication order of one patient that cannot be right as written.
+
+    Args:
+        events: The patient's EMR events, updated in place.
+        weight_kg: The patient's weight, for the orders written per kilogram.
+        tally: Counter of what was corrected, updated in place.
+
+    Returns:
+        How many orders changed.
+    """
+    changed = 0
+    for event in events:
+        orders = event.get("medications") or []
+        for order in orders:
+            changed += 1 if _correct_order(order, weight_kg, tally) else 0
+        changed += _complete_regimen(event, orders, tally)
+    return changed
+
+
+def _correct_order(order: Dict[str, Any], weight_kg: Optional[float], tally: Counter) -> bool:
+    """Correct one order, returning whether anything changed."""
+    before = dict(order)
+    drug = (order.get("drug_name") or "").lower()
+    duration = order.get("duration") or ""
+    maintenance = next((standard for name, standard in ORAL_MAINTENANCE.items() if name in drug), None)
+    standard_mg = next((mg for name, mg in STANDARD_ADULT_DOSE_MG.items() if name in drug), None)
+    if maintenance and order.get("dosage_unit") == INTERFERON_UNIT:
+        order.update(maintenance)
+        order["drug_name"] = INTERFERON_BRAND.sub("", order.get("drug_name") or "")
+        tally["an anti-epileptic charted at an interferon beta dose and route"] += 1
+    elif standard_mg and order.get("dosage_unit") == "mg" and (order.get("dosage") or 0) < IMPLAUSIBLY_SMALL_DOSE_MG:
+        order["dosage"] = standard_mg
+        tally["a dose below any real dose of the drug"] += 1
+    elif "artesunate" in drug and _is_per_kg_figure(order):
+        order["dosage"] = round(ARTESUNATE_MG_PER_KG * max(weight_kg or 0.0, ARTESUNATE_MIN_WEIGHT_KG), 1)
+        tally["artesunate charted at its per-kilogram figure"] += 1
+    elif _above_daily_maximum(drug, order):
+        order["dosage"] = DAILY_MAXIMUM_MG[_maximum_key(drug)] / 2
+        tally["dose several times the licensed maximum"] += 1
+    if _is_insulin_infusion(drug, order, duration):
+        order.update(_insulin_rate(weight_kg))
+        tally["an insulin infusion rate charted as a plain dose"] += 1
+    elif RUNS_AT_A_RATE.search(f"{drug} {duration}") and order.get("frequency") in SCHEDULED:
+        order["frequency"] = CONTINUOUS
+        tally["a rate charted as a repeated dose"] += 1
+    elif "insulin" in drug and WITH_DEXTROSE.search(duration) and order.get("frequency") in SCHEDULED:
+        order["frequency"] = ONCE_ONLY
+        tally["insulin-dextrose for hyperkalaemia charted as a daily order"] += 1
+    elif GIVEN_ONCE_BY_NATURE.search(drug) and SINGLE_DAY.search(duration) and order.get("frequency") in SCHEDULED:
+        order.update({"frequency": ONCE_ONLY, "duration": "single dose"})
+        tally["a single injection charted as a daily schedule"] += 1
+    elif GIVEN_ONCE.search(duration) and order.get("frequency") in SCHEDULED:
+        order["frequency"] = ONCE_ONLY
+        tally["a dose given once charted as a schedule"] += 1
+    return order != before
+
+
+def _is_insulin_infusion(drug: str, order: Dict[str, Any], duration: str) -> bool:
+    """An intravenous insulin infusion whose dose is not already written as a rate."""
+    return ("insulin" in drug and order.get("route") == "intravenous"
+            and RUNS_AT_A_RATE.search(f"{drug} {duration}") is not None
+            and order.get("dosage_unit") != UNITS_PER_HOUR)
+
+
+def _insulin_rate(weight_kg: Optional[float]) -> Dict[str, Any]:
+    """The infusion written the way it is actually prescribed: units per hour, titrated."""
+    low, high = INSULIN_RATE_BOUNDS
+    rate = (weight_kg or 60.0) * INSULIN_UNITS_PER_KG_PER_HOUR
+    stepped = round(min(max(rate, low), high) / INSULIN_RATE_STEP) * INSULIN_RATE_STEP
+    return {"dosage": round(stepped, 1), "dosage_unit": UNITS_PER_HOUR, "frequency": CONTINUOUS,
+            "duration": "titrated hourly against glucose and ketones"}
+
+
+def _is_per_kg_figure(order: Dict[str, Any]) -> bool:
+    """A dose small enough to be the milligrams-per-kilogram figure rather than the dose."""
+    dosage = order.get("dosage")
+    return order.get("dosage_unit") == "mg" and isinstance(dosage, (int, float)) and dosage <= 10
+
+
+def _maximum_key(drug: str) -> str:
+    return next(name for name in DAILY_MAXIMUM_MG if name in drug)
+
+
+def _above_daily_maximum(drug: str, order: Dict[str, Any]) -> bool:
+    dosage = order.get("dosage")
+    if order.get("dosage_unit") != "mg" or not isinstance(dosage, (int, float)):
+        return False
+    return any(name in drug and dosage > maximum for name, maximum in DAILY_MAXIMUM_MG.items())
+
+
+def _treats_hiv(event: Dict[str, Any]) -> bool:
+    """Whether this visit is about HIV, rather than the hepatitis B tenofovir also treats.
+
+    Tenofovir alone is a correct, complete treatment for chronic hepatitis B, so a lone
+    tenofovir order is only monotherapy worth completing when the visit is an HIV one.
+    """
+    metadata = event.get("metadata") or {}
+    written = " ".join([metadata.get("linked_condition") or ""]
+                       + [diagnosis.get("name") or "" for diagnosis in metadata.get("diagnoses") or []])
+    return "hiv" in written.lower()
+
+
+def _complete_regimen(event: Dict[str, Any], orders: List[Dict[str, Any]], tally: Counter) -> int:
+    """Give a lone antiretroviral the partners that make it a regimen rather than monotherapy."""
+    names = [(order.get("drug_name") or "").lower() for order in orders]
+    if not any("tenofovir" in name for name in names) or not _treats_hiv(event):
+        return 0
+    if any(partner in name for name in names for partner in ANTIRETROVIRALS):
+        return 0
+    template = next(order for order in orders if "tenofovir" in (order.get("drug_name") or "").lower())
+    for drug, dosage, unit in REGIMEN_PARTNERS:
+        orders.append({**template, "drug_name": drug, "dosage": dosage, "dosage_unit": unit,
+                       "route": "oral", "frequency": ONCE_DAILY, "duration": "long-term"})
+    tally["antiretroviral monotherapy completed into a regimen"] += 1
+    return len(REGIMEN_PARTNERS)
+
+
+def fix_cohort(name: str, dry_run: bool) -> Counter:
+    """Correct one cohort's prescriptions.
+
+    Args:
+        name: `train` or `eval`.
+        dry_run: Report without writing.
+
+    Returns:
+        What was corrected.
+    """
+    emr = json.loads(EMR_FILES[name].read_text(encoding="utf-8"))
+    weights = {patient["mrn_no"]: patient.get("weight_kg")
+               for patient in json.loads(PATIENT_FILES[name].read_text(encoding="utf-8"))}
+    tally: Counter = Counter()
+    for mrn, events in emr.items():
+        correct_orders(events, weights.get(mrn), tally)
+    if not dry_run:
+        EMR_FILES[name].write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+    return tally
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cohort", choices=["train", "eval", "both"], default="both")
+    parser.add_argument("--dry-run", action="store_true")
+    arguments = parser.parse_args()
+    for name in (["train", "eval"] if arguments.cohort == "both" else [arguments.cohort]):
+        tally = fix_cohort(name, arguments.dry_run)
+        print(f"{name}: {sum(tally.values())} orders corrected")
+        for reason, count in tally.most_common():
+            print(f"  {count:>5}  {reason}")
+
+
+if __name__ == "__main__":
+    main()

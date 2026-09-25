@@ -4625,25 +4625,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
-        "encounter_summary": "Immaculee was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 2 days. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
+        "encounter_summary": "Immaculee was brought to the emergency department with a bite to the lower leg by a neighbourhood dog of unknown vaccination status 1 day before presentation. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection. Diagnosed with Category III dog bite requiring rabies post-exposure prophylaxis; wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Clinical rabies (encephalitic form)"
+            "Category III dog bite requiring rabies post-exposure prophylaxis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "midazolam 5 mg as needed",
-            "morphine 5 mg every 6 hours"
+            "rabies vaccine 1 mL every 24 hours",
+            "human rabies immunoglobulin 1200 IU once only",
+            "amoxicillin/clavulanate 625 mg three times daily",
+            "tetanus-diphtheria toxoid 0.5 mL once only"
           ],
           "note_highlights": [
-            "Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness"
+            "Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection"
           ]
         }
       },
@@ -8986,7 +8985,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Pneumonia",
-        "encounter_summary": "Baraka was seen in clinic with fast breathing, poor feeding and a cough for 2 days. Low-grade fever, fast breathing at 66 breaths per minute with mild lower chest indrawing, crackles at both bases. Diagnosed with Pneumonia in a young infant (possible serious bacterial infection); admission advised; as the family declined referral, simplified outpatient treatment with daily IM gentamicin for 2 days and oral amoxicillin for 7 days with daily review.",
+        "encounter_summary": "Baraka was seen in clinic with fast breathing, poor feeding and a cough for 1 day. Low-grade fever, fast breathing at 66 breaths per minute with mild lower chest indrawing, crackles at both bases. Diagnosed with Pneumonia in a young infant (possible serious bacterial infection); admission advised; as the family declined referral, simplified outpatient treatment with daily IM gentamicin for 2 days and oral amoxicillin for 7 days with daily review.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Pneumonia in a young infant (possible serious bacterial infection)"
@@ -10766,25 +10765,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
-        "encounter_summary": "Claudine was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 2 days. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
+        "encounter_summary": "Claudine was brought to the emergency department with a bite to the lower leg by a neighbourhood dog of unknown vaccination status 1 day before presentation. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection. Diagnosed with Category III dog bite requiring rabies post-exposure prophylaxis; wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Clinical rabies (encephalitic form)"
+            "Category III dog bite requiring rabies post-exposure prophylaxis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "midazolam 5 mg as needed",
-            "morphine 5 mg every 6 hours"
+            "rabies vaccine 1 mL every 24 hours",
+            "human rabies immunoglobulin 1200 IU once only",
+            "amoxicillin/clavulanate 625 mg three times daily",
+            "tetanus-diphtheria toxoid 0.5 mL once only"
           ],
           "note_highlights": [
-            "Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness"
+            "Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection"
           ]
         }
       },
@@ -16897,19 +16895,22 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Selamawit was seen in clinic with a follow-up after birth asphyxia with neonatal encephalopathy, now 3 weeks old, with stiffness and poor suck. Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; early intervention physiotherapy and positioning, feeding support, hearing and vision screening, developmental follow-up clinic every 3 months, family counselling.",
+        "encounter_summary": "Selamawit was seen in clinic with increasing leg stiffness, knee pain and difficulty walking over 3 months, with cerebral palsy since early childhood. Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well. Diagnosed with Spastic diplegic cerebral palsy; physiotherapy stretching and strengthening, oral baclofen, orthotics review, pain management, vocational and community participation support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
-          "medication_highlights": [],
+          "medication_highlights": [
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
+          ],
           "note_highlights": [
-            "Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements"
+            "Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well"
           ]
         }
       },
@@ -17981,10 +17982,10 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Divine was admitted to the ward with a follow-up after birth asphyxia with neonatal encephalopathy, now 3 weeks old, with stiffness and poor suck. Marked spasticity with arching, feeding by nasogastric tube, intermittent seizures. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; seizure control with phenobarbital, nasogastric feeding plan and early intervention.",
+        "encounter_summary": "Divine was admitted to the ward with increasing leg stiffness, knee pain and difficulty walking over 3 months, with cerebral palsy since early childhood. Unable to walk, fixed knee flexion contractures, hip pain and sacral skin breakdown. Diagnosed with Spastic diplegic cerebral palsy; orthopaedic review for contracture release, pressure care and wheelchair assessment.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
@@ -17992,10 +17993,11 @@
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "phenobarbital 15 mg once daily"
+            "baclofen 5 mg three times daily",
+            "paracetamol 600 mg four times daily"
           ],
           "note_highlights": [
-            "Marked spasticity with arching, feeding by nasogastric tube, intermittent seizures"
+            "Unable to walk, fixed knee flexion contractures, hip pain and sacral skin breakdown"
           ]
         }
       },
@@ -20509,19 +20511,22 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Emmanuel was seen in clinic with a follow-up after birth asphyxia with neonatal encephalopathy, now 4 weeks old, with stiffness and poor suck. Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; early intervention physiotherapy and positioning, feeding support, hearing and vision screening, developmental follow-up clinic every 3 months, family counselling.",
+        "encounter_summary": "Emmanuel was seen in clinic with increasing leg stiffness, knee pain and difficulty walking over 3 months, with cerebral palsy since early childhood. Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well. Diagnosed with Spastic diplegic cerebral palsy; physiotherapy stretching and strengthening, oral baclofen, orthotics review, pain management, vocational and community participation support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
-          "medication_highlights": [],
+          "medication_highlights": [
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
+          ],
           "note_highlights": [
-            "Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements"
+            "Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well"
           ]
         }
       },
@@ -23791,6 +23796,7 @@
     "proxy_details": "Younger sibling presenting history for their 77-year-old sibling",
     "mrn_no": "PT000051",
     "medical_conditions": [
+      "Sickle Cell Disease",
       "Chronic Kidney Disease",
       "Asthma",
       "Hypertension"
@@ -30486,7 +30492,7 @@
       },
       {
         "event_index": 18,
-        "planned_date_offset": "-8 months",
+        "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -37054,21 +37060,22 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Urinary incontinence",
-        "encounter_summary": "Abu was seen in clinic with leakage of urine when coughing, laughing or lifting for 2 months. Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology. Diagnosed with Stress urinary incontinence; supervised pelvic floor muscle training for 3 months, weight management, treat constipation, reduce caffeine; in children timed voiding and fluid schedule.",
+        "encounter_summary": "Abu was seen in clinic with daytime wetting with sudden dashes to the toilet and holding manoeuvres for 2 months, with hard stools every third day. Abdomen soft with palpable faecal loading in the left iliac fossa, normal external genitalia, normal lower limb power and reflexes, sacral skin normal. Diagnosed with Daytime urinary incontinence with an overactive bladder and constipation; treat the constipation first, timed voiding every 2 hours with double voiding, bladder diary, 6 to 8 drinks spread across the day with none in the hour before bed, praise rather than punishment explained to the family.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Stress urinary incontinence"
+            "Daytime urinary incontinence with an overactive bladder and constipation"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urinalysis (Dipstick): within normal limits"
+            "Urinalysis (Dipstick): within normal limits",
+            "Random Blood Glucose: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
           "note_highlights": [
-            "Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology"
+            "Abdomen soft with palpable faecal loading in the left iliac fossa, normal external genitalia, normal lower limb power and reflexes, sacral skin normal"
           ]
         }
       },
@@ -41034,28 +41041,26 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hyperthyroidism",
-        "encounter_summary": "Bukola was admitted to intensive care with high fever, a racing heartbeat, agitation, vomiting and confusion for 3 days after stopping carbimazole. Febrile, tachycardic in atrial fibrillation, agitated and confused, vomiting. Diagnosed with Thyroid storm (Graves' disease); thyroid storm: propylthiouracil, propranolol, Lugol's iodine after 1 hour, hydrocortisone, cooling and fluids in high dependency care.",
+        "encounter_summary": "Bukola was seen in clinic with weight loss despite good appetite, palpitations, heat intolerance, tremor and anxiety for 2 months. Fine tremor, warm moist skin, regular tachycardia, smooth diffuse goitre with bruit, mild lid retraction. Diagnosed with Graves' disease; carbimazole with propranolol for symptoms, thyroid function every 4-6 weeks, warn about agranulocytosis.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Thyroid storm (Graves' disease)"
+            "Graves' disease"
           ],
           "vitals_highlights": [
-            "Fever",
             "Tachycardia"
           ],
           "lab_highlights": [
-            "Thyroid Function Tests: TSH <0.01 mIU/L, Free T4 71 pmol/L",
+            "Thyroid Function Tests: TSH <0.01 mIU/L, Free T4 38 pmol/L",
             "Full Blood Count: within normal limits",
             "Liver Function Tests: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "propylthiouracil 200 mg every 6 hours",
-            "propranolol 60 mg every 6 hours",
-            "hydrocortisone 100 mg every 8 hours"
+            "carbimazole 20 mg once daily",
+            "propranolol 40 mg three times daily"
           ],
           "note_highlights": [
-            "Febrile, tachycardic in atrial fibrillation, agitated and confused, vomiting"
+            "Fine tremor, warm moist skin, regular tachycardia, smooth diffuse goitre with bruit, mild lid retraction"
           ]
         }
       },
@@ -45240,25 +45245,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
-        "encounter_summary": "Patrick was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 2 days. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
+        "encounter_summary": "Patrick was brought to the emergency department with a bite to the lower leg by a neighbourhood dog of unknown vaccination status 1 day before presentation. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection. Diagnosed with Category III dog bite requiring rabies post-exposure prophylaxis; wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Clinical rabies (encephalitic form)"
+            "Category III dog bite requiring rabies post-exposure prophylaxis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "midazolam 5 mg as needed",
-            "morphine 5 mg every 6 hours"
+            "rabies vaccine 1 mL every 24 hours",
+            "human rabies immunoglobulin 1200 IU once only",
+            "amoxicillin/clavulanate 625 mg three times daily",
+            "tetanus-diphtheria toxoid 0.5 mL once only"
           ],
           "note_highlights": [
-            "Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness"
+            "Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection"
           ]
         }
       },
@@ -50584,25 +50588,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Erick was brought to the emergency department with a fall at home since this morning ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Erick was brought to the emergency department with a fall from a height about 12 hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       }
@@ -54473,19 +54477,22 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Moses was seen in clinic with a follow-up after birth asphyxia with neonatal encephalopathy, now 3 weeks old, with stiffness and poor suck. Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; early intervention physiotherapy and positioning, feeding support, hearing and vision screening, developmental follow-up clinic every 3 months, family counselling.",
+        "encounter_summary": "Moses was seen in clinic with increasing leg stiffness, knee pain and difficulty walking over 2 months, with cerebral palsy since early childhood. Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well. Diagnosed with Spastic diplegic cerebral palsy; physiotherapy stretching and strengthening, oral baclofen, orthotics review, pain management, vocational and community participation support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
-          "medication_highlights": [],
+          "medication_highlights": [
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
+          ],
           "note_highlights": [
-            "Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements"
+            "Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well"
           ]
         }
       },
@@ -54963,10 +54970,10 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Moses was admitted to the ward with a follow-up after birth asphyxia with neonatal encephalopathy, now 3 weeks old, with stiffness and poor suck. Marked spasticity with arching, feeding by nasogastric tube, intermittent seizures. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; seizure control with phenobarbital, nasogastric feeding plan and early intervention.",
+        "encounter_summary": "Moses was admitted to the ward with increasing leg stiffness, knee pain and difficulty walking over 6 weeks, with cerebral palsy since early childhood. Unable to walk, fixed knee flexion contractures, hip pain and sacral skin breakdown. Diagnosed with Spastic diplegic cerebral palsy; orthopaedic review for contracture release, pressure care and wheelchair assessment.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
@@ -54974,10 +54981,11 @@
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "phenobarbital 15 mg once daily"
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Marked spasticity with arching, feeding by nasogastric tube, intermittent seizures"
+            "Unable to walk, fixed knee flexion contractures, hip pain and sacral skin breakdown"
           ]
         }
       },
@@ -58393,19 +58401,22 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Sarah was seen in clinic with a follow-up after birth asphyxia with neonatal encephalopathy, now 2 weeks old, with stiffness and poor suck. Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; early intervention physiotherapy and positioning, feeding support, hearing and vision screening, developmental follow-up clinic every 3 months, family counselling.",
+        "encounter_summary": "Sarah was seen in clinic with increasing leg stiffness, knee pain and difficulty walking over 3 months, with cerebral palsy since early childhood. Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well. Diagnosed with Spastic diplegic cerebral palsy; physiotherapy stretching and strengthening, oral baclofen, orthotics review, pain management, vocational and community participation support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
-          "medication_highlights": [],
+          "medication_highlights": [
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
+          ],
           "note_highlights": [
-            "Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements"
+            "Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well"
           ]
         }
       },
@@ -58543,10 +58554,10 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Sarah was admitted to the ward with a follow-up after birth asphyxia with neonatal encephalopathy, now 2 weeks old, with stiffness and poor suck. Marked spasticity with arching, feeding by nasogastric tube, intermittent seizures. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; seizure control with phenobarbital, nasogastric feeding plan and early intervention.",
+        "encounter_summary": "Sarah was admitted to the ward with increasing leg stiffness, knee pain and difficulty walking over 6 weeks, with cerebral palsy since early childhood. Unable to walk, fixed knee flexion contractures, hip pain and sacral skin breakdown. Diagnosed with Spastic diplegic cerebral palsy; orthopaedic review for contracture release, pressure care and wheelchair assessment.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
@@ -58554,10 +58565,11 @@
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "phenobarbital 15 mg once daily"
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Marked spasticity with arching, feeding by nasogastric tube, intermittent seizures"
+            "Unable to walk, fixed knee flexion contractures, hip pain and sacral skin breakdown"
           ]
         }
       },
@@ -58569,10 +58581,10 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Sarah was admitted to the ward with a follow-up after birth asphyxia with neonatal encephalopathy, now 3 weeks old, with stiffness and poor suck. Marked spasticity with arching, feeding by nasogastric tube, intermittent seizures. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; seizure control with phenobarbital, nasogastric feeding plan and early intervention.",
+        "encounter_summary": "Sarah was admitted to the ward with increasing leg stiffness, knee pain and difficulty walking over 3 months, with cerebral palsy since early childhood. Unable to walk, fixed knee flexion contractures, hip pain and sacral skin breakdown. Diagnosed with Spastic diplegic cerebral palsy; orthopaedic review for contracture release, pressure care and wheelchair assessment.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
@@ -58580,10 +58592,11 @@
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "phenobarbital 15 mg once daily"
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Marked spasticity with arching, feeding by nasogastric tube, intermittent seizures"
+            "Unable to walk, fixed knee flexion contractures, hip pain and sacral skin breakdown"
           ]
         }
       },
@@ -66213,25 +66226,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
-        "encounter_summary": "Nasir was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 1 day. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
+        "encounter_summary": "Nasir was brought to the emergency department with a bite to the lower leg by a neighbourhood dog of unknown vaccination status about 12 hours before presentation. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection. Diagnosed with Category III dog bite requiring rabies post-exposure prophylaxis; wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Clinical rabies (encephalitic form)"
+            "Category III dog bite requiring rabies post-exposure prophylaxis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "midazolam 5 mg as needed",
-            "morphine 5 mg every 6 hours"
+            "rabies vaccine 1 mL every 24 hours",
+            "human rabies immunoglobulin 1200 IU once only",
+            "amoxicillin/clavulanate 625 mg three times daily",
+            "tetanus-diphtheria toxoid 0.5 mL once only"
           ],
           "note_highlights": [
-            "Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness"
+            "Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection"
           ]
         }
       },
@@ -84941,19 +84953,22 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Gift was seen in clinic with a follow-up after birth asphyxia with neonatal encephalopathy, now 2 weeks old, with stiffness and poor suck. Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; early intervention physiotherapy and positioning, feeding support, hearing and vision screening, developmental follow-up clinic every 3 months, family counselling.",
+        "encounter_summary": "Gift was seen in clinic with increasing leg stiffness, knee pain and difficulty walking over 2 months, with cerebral palsy since early childhood. Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well. Diagnosed with Spastic diplegic cerebral palsy; physiotherapy stretching and strengthening, oral baclofen, orthotics review, pain management, vocational and community participation support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
-          "medication_highlights": [],
+          "medication_highlights": [
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
+          ],
           "note_highlights": [
-            "Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements"
+            "Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well"
           ]
         }
       },
@@ -85345,19 +85360,22 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Gift was seen in clinic with a follow-up after birth asphyxia with neonatal encephalopathy, now 2 weeks old, with stiffness and poor suck. Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; early intervention physiotherapy and positioning, feeding support, hearing and vision screening, developmental follow-up clinic every 3 months, family counselling.",
+        "encounter_summary": "Gift was seen in clinic with increasing leg stiffness, knee pain and difficulty walking over 2 months, with cerebral palsy since early childhood. Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well. Diagnosed with Spastic diplegic cerebral palsy; physiotherapy stretching and strengthening, oral baclofen, orthotics review, pain management, vocational and community participation support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
-          "medication_highlights": [],
+          "medication_highlights": [
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
+          ],
           "note_highlights": [
-            "Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements"
+            "Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well"
           ]
         }
       },
@@ -90287,25 +90305,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Charles was brought to the emergency department with a fall at home about 6 hours ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Charles was brought to the emergency department with a fall from a height about 6 hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       },
@@ -92340,25 +92358,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
-        "encounter_summary": "Kwabena was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 1 day. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
+        "encounter_summary": "Kwabena was brought to the emergency department with a bite to the lower leg by a neighbourhood dog of unknown vaccination status 1 day before presentation. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection. Diagnosed with Category III dog bite requiring rabies post-exposure prophylaxis; wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Clinical rabies (encephalitic form)"
+            "Category III dog bite requiring rabies post-exposure prophylaxis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "midazolam 1.5 mg as needed",
-            "morphine 1.5 mg every 6 hours"
+            "rabies vaccine 1 mL every 24 hours",
+            "human rabies immunoglobulin 300 IU once only",
+            "amoxicillin/clavulanate 218.75 mg three times daily",
+            "tetanus-diphtheria toxoid 0.5 mL once only"
           ],
           "note_highlights": [
-            "Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness"
+            "Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection"
           ]
         }
       },
@@ -93818,19 +93835,22 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Chipo was seen in clinic with a follow-up after birth asphyxia with neonatal encephalopathy, now 2 weeks old, with stiffness and poor suck. Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; early intervention physiotherapy and positioning, feeding support, hearing and vision screening, developmental follow-up clinic every 3 months, family counselling.",
+        "encounter_summary": "Chipo was seen in clinic with increasing leg stiffness, knee pain and difficulty walking over 2 months, with cerebral palsy since early childhood. Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well. Diagnosed with Spastic diplegic cerebral palsy; physiotherapy stretching and strengthening, oral baclofen, orthotics review, pain management, vocational and community participation support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
-          "medication_highlights": [],
+          "medication_highlights": [
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
+          ],
           "note_highlights": [
-            "Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements"
+            "Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well"
           ]
         }
       },
@@ -93867,19 +93887,22 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Chipo was seen in clinic with a follow-up after birth asphyxia with neonatal encephalopathy, now 4 weeks old, with stiffness and poor suck. Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; early intervention physiotherapy and positioning, feeding support, hearing and vision screening, developmental follow-up clinic every 3 months, family counselling.",
+        "encounter_summary": "Chipo was seen in clinic with increasing leg stiffness, knee pain and difficulty walking over 2 months, with cerebral palsy since early childhood. Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well. Diagnosed with Spastic diplegic cerebral palsy; physiotherapy stretching and strengthening, oral baclofen, orthotics review, pain management, vocational and community participation support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
-          "medication_highlights": [],
+          "medication_highlights": [
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
+          ],
           "note_highlights": [
-            "Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements"
+            "Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well"
           ]
         }
       },
@@ -95423,17 +95446,17 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Osteomyelitis",
-        "encounter_summary": "Praise was admitted for surgery with high fever and a painful swelling over the shin for 4 days. Febrile, acute swelling with abscess over the tibia and exposed dead bone. Diagnosed with Acute exacerbation of chronic osteomyelitis with abscess; admitted for IV cloxacillin and surgical debridement with sequestrectomy.",
+        "encounter_summary": "Praise was seen in clinic with a discharging sinus over the shin with intermittent pain and fever for 2 months, following an old open fracture. Draining sinus over the anterior tibia with surrounding induration, tender bone, no joint effusion. Diagnosed with Chronic osteomyelitis of the tibia; wound care, bone biopsy culture, antibiotics guided by culture, orthopaedic referral for sequestrectomy, HIV and glucose screening.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Acute exacerbation of chronic osteomyelitis with abscess"
+            "Chronic osteomyelitis of the tibia"
           ],
           "vitals_highlights": [
-            "Fever"
+            "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
-            "C-Reactive Protein: CRP 184 mg/L",
+            "Full Blood Count: White Blood Cell Count 12.8 x10^9/L",
+            "C-Reactive Protein: CRP 46 mg/L",
             "Random Blood Glucose: within normal limits",
             "HIV Rapid Test: within normal limits"
           ],
@@ -95441,10 +95464,10 @@
             "Tibia XRAY: Cortical thickening with a sequestrum and involucrum in the mid tibia"
           ],
           "medication_highlights": [
-            "cloxacillin 2 g every 6 hours"
+            "flucloxacillin 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Febrile, acute swelling with abscess over the tibia and exposed dead bone"
+            "Draining sinus over the anterior tibia with surrounding induration, tender bone, no joint effusion"
           ]
         }
       },
@@ -96481,25 +96504,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Nomvula was brought to the emergency department with a fall at home about 6 hours ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Nomvula was brought to the emergency department with a fall from a height a few hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       },
@@ -97666,25 +97689,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Rahel was brought to the emergency department with a fall at home about 6 hours ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Rahel was brought to the emergency department with a fall from a height about 6 hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       },
@@ -98137,25 +98160,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Rahel was brought to the emergency department with a fall at home a few hours ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Rahel was brought to the emergency department with a fall from a height about 12 hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       },
@@ -98357,19 +98380,22 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Robert was seen in clinic with a follow-up after birth asphyxia with neonatal encephalopathy, now 2 weeks old, with stiffness and poor suck. Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; early intervention physiotherapy and positioning, feeding support, hearing and vision screening, developmental follow-up clinic every 3 months, family counselling.",
+        "encounter_summary": "Robert was seen in clinic with increasing leg stiffness, knee pain and difficulty walking over 3 months, with cerebral palsy since early childhood. Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well. Diagnosed with Spastic diplegic cerebral palsy; physiotherapy stretching and strengthening, oral baclofen, orthotics review, pain management, vocational and community participation support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
-          "medication_highlights": [],
+          "medication_highlights": [
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
+          ],
           "note_highlights": [
-            "Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements"
+            "Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well"
           ]
         }
       },
@@ -98381,19 +98407,22 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Robert was seen in clinic with a follow-up after birth asphyxia with neonatal encephalopathy, now 3 weeks old, with stiffness and poor suck. Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; early intervention physiotherapy and positioning, feeding support, hearing and vision screening, developmental follow-up clinic every 3 months, family counselling.",
+        "encounter_summary": "Robert was seen in clinic with increasing leg stiffness, knee pain and difficulty walking over 6 weeks, with cerebral palsy since early childhood. Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well. Diagnosed with Spastic diplegic cerebral palsy; physiotherapy stretching and strengthening, oral baclofen, orthotics review, pain management, vocational and community participation support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
-          "medication_highlights": [],
+          "medication_highlights": [
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
+          ],
           "note_highlights": [
-            "Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements"
+            "Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well"
           ]
         }
       },
@@ -98558,19 +98587,22 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Robert was seen in clinic with a follow-up after birth asphyxia with neonatal encephalopathy, now 3 weeks old, with stiffness and poor suck. Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; early intervention physiotherapy and positioning, feeding support, hearing and vision screening, developmental follow-up clinic every 3 months, family counselling.",
+        "encounter_summary": "Robert was seen in clinic with increasing leg stiffness, knee pain and difficulty walking over 3 months, with cerebral palsy since early childhood. Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well. Diagnosed with Spastic diplegic cerebral palsy; physiotherapy stretching and strengthening, oral baclofen, orthotics review, pain management, vocational and community participation support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [],
-          "medication_highlights": [],
+          "medication_highlights": [
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
+          ],
           "note_highlights": [
-            "Increased tone in the limbs, fisting of hands, weak suck, head circumference on the 10th centile, abnormal general movements"
+            "Spastic diplegia with hamstring and calf contractures, crouch gait with crutches, normal upper limb function, communicates well"
           ]
         }
       },
@@ -98814,10 +98846,10 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Cerebral Palsy",
-        "encounter_summary": "Robert was admitted to the ward with a follow-up after birth asphyxia with neonatal encephalopathy, now 4 weeks old, with stiffness and poor suck. Marked spasticity with arching, feeding by nasogastric tube, intermittent seizures. Diagnosed with Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy; seizure control with phenobarbital, nasogastric feeding plan and early intervention.",
+        "encounter_summary": "Robert was admitted to the ward with increasing leg stiffness, knee pain and difficulty walking over 3 months, with cerebral palsy since early childhood. Unable to walk, fixed knee flexion contractures, hip pain and sacral skin breakdown. Diagnosed with Spastic diplegic cerebral palsy; orthopaedic review for contracture release, pressure care and wheelchair assessment.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypoxic-ischaemic encephalopathy follow-up, high risk of cerebral palsy"
+            "Spastic diplegic cerebral palsy"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
@@ -98825,10 +98857,11 @@
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "phenobarbital 15 mg once daily"
+            "baclofen 10 mg three times daily",
+            "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Marked spasticity with arching, feeding by nasogastric tube, intermittent seizures"
+            "Unable to walk, fixed knee flexion contractures, hip pain and sacral skin breakdown"
           ]
         }
       },
@@ -99728,21 +99761,23 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Urinary incontinence",
-        "encounter_summary": "Diriba was seen in clinic with leakage of urine when coughing, laughing or lifting for 2 months. Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology. Diagnosed with Stress urinary incontinence; supervised pelvic floor muscle training for 3 months, weight management, treat constipation, reduce caffeine; in children timed voiding and fluid schedule.",
+        "encounter_summary": "Diriba was seen in clinic with sudden urges with leakage before reaching the toilet for 3 months, with a poor stream, terminal dribbling and getting up twice at night. Abdomen soft with no palpable bladder, prostate smoothly enlarged with no nodules, normal anal tone and lower limb neurology. Diagnosed with Urge urinary incontinence with bladder outlet obstruction; bladder retraining with timed voiding, reduce evening fluids and caffeine, treat constipation, tamsulosin for the obstruction before any antimuscarinic, urology review if the residual rises.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Stress urinary incontinence"
+            "Urge urinary incontinence with bladder outlet obstruction"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urinalysis (Dipstick): within normal limits"
+            "Urinalysis (Dipstick): within normal limits",
+            "Random Blood Glucose: within normal limits",
+            "Renal Function Panel: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
           "note_highlights": [
-            "Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology"
+            "Abdomen soft with no palpable bladder, prostate smoothly enlarged with no nodules, normal anal tone and lower limb neurology"
           ]
         }
       },
@@ -99952,19 +99987,19 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute Pyelonephritis (kidney infection)",
-        "encounter_summary": "Blessing was seen in clinic with high fever with rigors, right loin pain, vomiting and burning urination for 3 days. Febrile, tachycardic, right renal angle tenderness, mildly dehydrated. Diagnosed with Acute pyelonephritis; oral cefixime for 7 days adjusted to urine culture, oral fluids, analgesia and review in 48 hours.",
+        "encounter_summary": "Blessing was admitted to the ward with high fever with rigors, right loin pain, vomiting and burning urination for 1 day. Febrile with rigors, hypotensive, vomiting and unable to keep fluids down, marked right renal angle tenderness. Diagnosed with Acute pyelonephritis with sepsis; admitted for IV ceftriaxone and fluids, switch to oral ciprofloxacin guided by culture to complete 7 days.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Acute pyelonephritis"
+            "Acute pyelonephritis with sepsis"
           ],
           "vitals_highlights": [
             "Fever",
-            "Tachycardia"
+            "Hypotension"
           ],
           "lab_highlights": [
-            "Urinalysis (Dipstick and Microscopy): Leukocyte esterase 2+, Nitrites Positive, White cells 25-50/hpf",
+            "Urinalysis (Dipstick and Microscopy): Leukocyte esterase 3+, Nitrites Positive, White cells >100/hpf",
             "Urine Culture and Sensitivity: Growth E. coli >10^5 CFU/mL",
-            "Full Blood Count: White Blood Cell Count 12.8 x10^9/L",
+            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
             "Renal Function Panel: within normal limits",
             "Blood Culture: Growth at 48 hours E. coli"
           ],
@@ -99972,11 +100007,12 @@
             "Kidneys ultrasound: Right pyelonephritis without obstruction"
           ],
           "medication_highlights": [
-            "cefixime 450 mg twice daily",
-            "paracetamol 480 mg four times daily"
+            "ceftriaxone 2 g once daily",
+            "paracetamol 450 mg every 6 hours",
+            "sodium chloride 0.9% 610 mL every 24 hours"
           ],
           "note_highlights": [
-            "Febrile, tachycardic, right renal angle tenderness, mildly dehydrated"
+            "Febrile with rigors, hypotensive, vomiting and unable to keep fluids down, marked right renal angle tenderness"
           ]
         }
       },
@@ -100025,10 +100061,10 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Undifferentiated fever requiring triage",
-        "encounter_summary": "Blessing was brought to the emergency department with fever without a clear focus, tiredness and body aches for 3 days. Febrile and lethargic, cool peripheries, capillary refill 3 seconds, no localising focus. Diagnosed with Sepsis without an identified source; admitted for blood cultures, empirical IV ceftriaxone after cultures and fluid resuscitation pending results.",
+        "encounter_summary": "Blessing was seen in clinic with fever without a clear focus, tiredness and body aches for 3 days. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination. Diagnosed with Acute undifferentiated febrile illness; antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sepsis without an identified source"
+            "Acute undifferentiated febrile illness"
           ],
           "vitals_highlights": [
             "Fever"
@@ -100037,16 +100073,14 @@
             "Malaria Rapid Diagnostic Test: within normal limits",
             "Full Blood Count: within normal limits",
             "Urinalysis (Dipstick): within normal limits",
-            "Blood Culture: Growth at 48 hours Gram-negative bacilli"
+            "Blood Culture: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "ceftriaxone 2 g once daily",
-            "sodium chloride 0.9% 610 mL every 24 hours",
             "paracetamol 480 mg four times daily"
           ],
           "note_highlights": [
-            "Febrile and lethargic, cool peripheries, capillary refill 3 seconds, no localising focus"
+            "Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination"
           ]
         }
       },
@@ -100058,10 +100092,10 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Undifferentiated fever requiring triage",
-        "encounter_summary": "Blessing was admitted to the ward with fever without a clear focus, tiredness and body aches for 3 days. Febrile and lethargic, cool peripheries, capillary refill 3 seconds, no localising focus. Diagnosed with Sepsis without an identified source; admitted for blood cultures, empirical IV ceftriaxone after cultures and fluid resuscitation pending results.",
+        "encounter_summary": "Blessing was seen in clinic with fever without a clear focus, tiredness and body aches for 2 days. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination. Diagnosed with Acute undifferentiated febrile illness; antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Sepsis without an identified source"
+            "Acute undifferentiated febrile illness"
           ],
           "vitals_highlights": [
             "Fever"
@@ -100070,16 +100104,14 @@
             "Malaria Rapid Diagnostic Test: within normal limits",
             "Full Blood Count: within normal limits",
             "Urinalysis (Dipstick): within normal limits",
-            "Blood Culture: Growth at 48 hours Gram-negative bacilli"
+            "Blood Culture: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "ceftriaxone 2 g once daily",
-            "sodium chloride 0.9% 650 mL every 24 hours",
             "paracetamol 480 mg four times daily"
           ],
           "note_highlights": [
-            "Febrile and lethargic, cool peripheries, capillary refill 3 seconds, no localising focus"
+            "Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination"
           ]
         }
       },
@@ -105551,21 +105583,23 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Urinary incontinence",
-        "encounter_summary": "Yakubu was seen in clinic with leakage of urine when coughing, laughing or lifting for 6 weeks. Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology. Diagnosed with Stress urinary incontinence; supervised pelvic floor muscle training for 3 months, weight management, treat constipation, reduce caffeine; in children timed voiding and fluid schedule.",
+        "encounter_summary": "Yakubu was seen in clinic with sudden urges with leakage before reaching the toilet for 3 months, with a poor stream, terminal dribbling and getting up twice at night. Abdomen soft with no palpable bladder, prostate smoothly enlarged with no nodules, normal anal tone and lower limb neurology. Diagnosed with Urge urinary incontinence with bladder outlet obstruction; bladder retraining with timed voiding, reduce evening fluids and caffeine, treat constipation, tamsulosin for the obstruction before any antimuscarinic, urology review if the residual rises.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Stress urinary incontinence"
+            "Urge urinary incontinence with bladder outlet obstruction"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urinalysis (Dipstick): within normal limits"
+            "Urinalysis (Dipstick): within normal limits",
+            "Random Blood Glucose: within normal limits",
+            "Renal Function Panel: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
           "note_highlights": [
-            "Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology"
+            "Abdomen soft with no palpable bladder, prostate smoothly enlarged with no nodules, normal anal tone and lower limb neurology"
           ]
         }
       },
@@ -105821,21 +105855,22 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Urinary incontinence",
-        "encounter_summary": "Adwoa was seen in clinic with leakage of urine when coughing, laughing or lifting for 6 weeks. Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology. Diagnosed with Stress urinary incontinence; supervised pelvic floor muscle training for 3 months, weight management, treat constipation, reduce caffeine; in children timed voiding and fluid schedule.",
+        "encounter_summary": "Adwoa was seen in clinic with daytime wetting with sudden dashes to the toilet and holding manoeuvres for 3 months, with hard stools every third day. Abdomen soft with palpable faecal loading in the left iliac fossa, normal external genitalia, normal lower limb power and reflexes, sacral skin normal. Diagnosed with Daytime urinary incontinence with an overactive bladder and constipation; treat the constipation first, timed voiding every 2 hours with double voiding, bladder diary, 6 to 8 drinks spread across the day with none in the hour before bed, praise rather than punishment explained to the family.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Stress urinary incontinence"
+            "Daytime urinary incontinence with an overactive bladder and constipation"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urinalysis (Dipstick): within normal limits"
+            "Urinalysis (Dipstick): within normal limits",
+            "Random Blood Glucose: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
           "note_highlights": [
-            "Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology"
+            "Abdomen soft with palpable faecal loading in the left iliac fossa, normal external genitalia, normal lower limb power and reflexes, sacral skin normal"
           ]
         }
       },
@@ -113391,21 +113426,22 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Urinary incontinence",
-        "encounter_summary": "Ian was seen in clinic with leakage of urine when coughing, laughing or lifting for 3 months. Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology. Diagnosed with Stress urinary incontinence; supervised pelvic floor muscle training for 3 months, weight management, treat constipation, reduce caffeine; in children timed voiding and fluid schedule.",
+        "encounter_summary": "Ian was seen in clinic with daytime wetting with sudden dashes to the toilet and holding manoeuvres for 3 months, with hard stools every third day. Abdomen soft with palpable faecal loading in the left iliac fossa, normal external genitalia, normal lower limb power and reflexes, sacral skin normal. Diagnosed with Daytime urinary incontinence with an overactive bladder and constipation; treat the constipation first, timed voiding every 2 hours with double voiding, bladder diary, 6 to 8 drinks spread across the day with none in the hour before bed, praise rather than punishment explained to the family.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Stress urinary incontinence"
+            "Daytime urinary incontinence with an overactive bladder and constipation"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urinalysis (Dipstick): within normal limits"
+            "Urinalysis (Dipstick): within normal limits",
+            "Random Blood Glucose: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
           "note_highlights": [
-            "Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology"
+            "Abdomen soft with palpable faecal loading in the left iliac fossa, normal external genitalia, normal lower limb power and reflexes, sacral skin normal"
           ]
         }
       },
@@ -113921,25 +113957,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Obinna was brought to the emergency department with a fall at home since this morning ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Obinna was brought to the emergency department with a fall from a height about 6 hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       },
@@ -124655,25 +124691,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Idriss was brought to the emergency department with a fall at home since this morning ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Idriss was brought to the emergency department with a fall from a height about 12 hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       },
@@ -127954,25 +127990,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
-        "encounter_summary": "Tinashe was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 2 days. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
+        "encounter_summary": "Tinashe was brought to the emergency department with a bite to the lower leg by a neighbourhood dog of unknown vaccination status about 12 hours before presentation. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection. Diagnosed with Category III dog bite requiring rabies post-exposure prophylaxis; wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Clinical rabies (encephalitic form)"
+            "Category III dog bite requiring rabies post-exposure prophylaxis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "midazolam 5 mg as needed",
-            "morphine 5 mg every 6 hours"
+            "rabies vaccine 1 mL every 24 hours",
+            "human rabies immunoglobulin 1200 IU once only",
+            "amoxicillin/clavulanate 625 mg three times daily",
+            "tetanus-diphtheria toxoid 0.5 mL once only"
           ],
           "note_highlights": [
-            "Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness"
+            "Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection"
           ]
         }
       },
@@ -128827,25 +128862,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Grace was brought to the emergency department with a fall at home about 6 hours ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Grace was brought to the emergency department with a fall from a height about 6 hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       },
@@ -134417,25 +134452,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
-        "encounter_summary": "Abena was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 2 days. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
+        "encounter_summary": "Abena was brought to the emergency department with a bite to the lower leg by a neighbourhood dog of unknown vaccination status a few hours before presentation. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection. Diagnosed with Category III dog bite requiring rabies post-exposure prophylaxis; wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Clinical rabies (encephalitic form)"
+            "Category III dog bite requiring rabies post-exposure prophylaxis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "midazolam 5 mg as needed",
-            "morphine 5 mg every 6 hours"
+            "rabies vaccine 1 mL every 24 hours",
+            "human rabies immunoglobulin 1200 IU once only",
+            "amoxicillin/clavulanate 625 mg three times daily",
+            "tetanus-diphtheria toxoid 0.5 mL once only"
           ],
           "note_highlights": [
-            "Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness"
+            "Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection"
           ]
         }
       },
@@ -142095,28 +142129,29 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Pneumonia",
-        "encounter_summary": "Hassan was seen in clinic with fast breathing, poor feeding and a cough for 3 days. Low-grade fever, fast breathing at 66 breaths per minute with mild lower chest indrawing, crackles at both bases. Diagnosed with Pneumonia in a young infant (possible serious bacterial infection); admission advised; as the family declined referral, simplified outpatient treatment with daily IM gentamicin for 2 days and oral amoxicillin for 7 days with daily review.",
+        "encounter_summary": "Hassan was seen in clinic with fever, productive cough with rusty sputum, right-sided pleuritic chest pain and breathlessness for 2 days. Febrile, tachypnoeic, dull percussion note with bronchial breathing and crackles over the right lower zone. Diagnosed with Community-acquired pneumonia; oral amoxicillin for 5 days, fluids and analgesia, review in 48 hours.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Pneumonia in a young infant (possible serious bacterial infection)"
+            "Community-acquired pneumonia"
           ],
           "vitals_highlights": [
-            "Low-grade fever",
+            "Fever",
             "Tachypnoea"
           ],
           "lab_highlights": [
             "Full Blood Count: White Blood Cell Count 12.8 x10^9/L",
-            "Blood Culture: within normal limits"
+            "C-Reactive Protein: CRP 46 mg/L",
+            "Renal Function Panel: within normal limits"
           ],
           "imaging_highlights": [
-            "Chest XRAY: Bronchopneumonia"
+            "Chest XRAY: Right lower lobe pneumonia"
           ],
           "medication_highlights": [
-            "gentamicin 400 mg once daily",
-            "amoxicillin 1000 mg twice daily"
+            "amoxicillin 1000 mg three times daily",
+            "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Low-grade fever, fast breathing at 66 breaths per minute with mild lower chest indrawing, crackles at both bases"
+            "Febrile, tachypnoeic, dull percussion note with bronchial breathing and crackles over the right lower zone"
           ]
         }
       },
@@ -153288,25 +153323,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
-        "encounter_summary": "Zanele was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 2 days. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
+        "encounter_summary": "Zanele was brought to the emergency department with a bite to the lower leg by a neighbourhood dog of unknown vaccination status 1 day before presentation. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection. Diagnosed with Category III dog bite requiring rabies post-exposure prophylaxis; wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Clinical rabies (encephalitic form)"
+            "Category III dog bite requiring rabies post-exposure prophylaxis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "midazolam 5 mg as needed",
-            "morphine 5 mg every 6 hours"
+            "rabies vaccine 1 mL every 24 hours",
+            "human rabies immunoglobulin 1200 IU once only",
+            "amoxicillin/clavulanate 625 mg three times daily",
+            "tetanus-diphtheria toxoid 0.5 mL once only"
           ],
           "note_highlights": [
-            "Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness"
+            "Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection"
           ]
         }
       },
@@ -173041,7 +173075,7 @@
       },
       {
         "event_index": 10,
-        "planned_date_offset": "-3 months",
+        "planned_date_offset": "-7 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -173096,7 +173130,7 @@
       },
       {
         "event_index": 12,
-        "planned_date_offset": "-2 months",
+        "planned_date_offset": "-7 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -179048,25 +179082,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
-        "encounter_summary": "Musa was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 1 day. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
+        "encounter_summary": "Musa was brought to the emergency department with a bite to the lower leg by a neighbourhood dog of unknown vaccination status 1 day before presentation. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection. Diagnosed with Category III dog bite requiring rabies post-exposure prophylaxis; wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Clinical rabies (encephalitic form)"
+            "Category III dog bite requiring rabies post-exposure prophylaxis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "midazolam 5 mg as needed",
-            "morphine 5 mg every 6 hours"
+            "rabies vaccine 1 mL every 24 hours",
+            "human rabies immunoglobulin 1200 IU once only",
+            "amoxicillin/clavulanate 625 mg three times daily",
+            "tetanus-diphtheria toxoid 0.5 mL once only"
           ],
           "note_highlights": [
-            "Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness"
+            "Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection"
           ]
         }
       },
@@ -180765,25 +180798,29 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Neonatal Fever",
-        "encounter_summary": "Neema was admitted to the ward with watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 2 days. Lethargic, sunken eyes, dry mucosa, skin pinch returns slowly, tachycardic with cool peripheries. Diagnosed with Acute gastroenteritis with severe dehydration; admitted for IV Ringer's lactate rehydration, electrolyte correction and antiemetic, then ORS and early refeeding.",
+        "encounter_summary": "Neema was admitted to the ward with fever, poor feeding and reduced activity for 1 day. Febrile, floppy and unresponsive to stimulation, cold mottled peripheries, capillary refill 5 seconds, grunting. Diagnosed with Neonatal sepsis with septic shock; neonatal intensive care: fluid bolus 10 mL/kg, IV ampicillin and gentamicin, glucose correction, oxygen and thermal support.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Acute gastroenteritis with severe dehydration"
+            "Neonatal sepsis with septic shock"
           ],
           "vitals_highlights": [
-            "Tachycardia"
+            "Fever",
+            "Hypotension",
+            "Tachypnoea"
           ],
           "lab_highlights": [
-            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L"
+            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
+            "Blood Culture: Growth at 48 hours Klebsiella pneumoniae",
+            "Cerebrospinal Fluid Analysis: within normal limits",
+            "Random Blood Glucose: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Ringer's lactate 120 mL every 8 hours",
-            "ondansetron 0.5 mg every 8 hours",
-            "oral rehydration salts 100 mL as needed"
+            "ampicillin 150 mg every 12 hours",
+            "gentamicin 15 mg once daily"
           ],
           "note_highlights": [
-            "Lethargic, sunken eyes, dry mucosa, skin pinch returns slowly, tachycardic with cool peripheries"
+            "Febrile, floppy and unresponsive to stimulation, cold mottled peripheries, capillary refill 5 seconds, grunting"
           ]
         }
       },
@@ -183191,21 +183228,23 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Urinary incontinence",
-        "encounter_summary": "Emmanuel was seen in clinic with leakage of urine when coughing, laughing or lifting for 6 weeks. Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology. Diagnosed with Stress urinary incontinence; supervised pelvic floor muscle training for 3 months, weight management, treat constipation, reduce caffeine; in children timed voiding and fluid schedule.",
+        "encounter_summary": "Emmanuel was seen in clinic with sudden urges with leakage before reaching the toilet for 3 months, with a poor stream, terminal dribbling and getting up twice at night. Abdomen soft with no palpable bladder, prostate smoothly enlarged with no nodules, normal anal tone and lower limb neurology. Diagnosed with Urge urinary incontinence with bladder outlet obstruction; bladder retraining with timed voiding, reduce evening fluids and caffeine, treat constipation, tamsulosin for the obstruction before any antimuscarinic, urology review if the residual rises.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Stress urinary incontinence"
+            "Urge urinary incontinence with bladder outlet obstruction"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urinalysis (Dipstick): within normal limits"
+            "Urinalysis (Dipstick): within normal limits",
+            "Random Blood Glucose: within normal limits",
+            "Renal Function Panel: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
           "note_highlights": [
-            "Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology"
+            "Abdomen soft with no palpable bladder, prostate smoothly enlarged with no nodules, normal anal tone and lower limb neurology"
           ]
         }
       },
@@ -201982,25 +202021,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Selamawit was brought to the emergency department with a fall at home a few hours ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Selamawit was brought to the emergency department with a fall from a height a few hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       }
@@ -203683,25 +203722,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Adaeze was brought to the emergency department with a fall at home since this morning ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Adaeze was brought to the emergency department with a fall from a height a few hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       }
@@ -205382,21 +205421,23 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Urinary incontinence",
-        "encounter_summary": "Obinna was seen in clinic with leakage of urine when coughing, laughing or lifting for 3 months. Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology. Diagnosed with Stress urinary incontinence; supervised pelvic floor muscle training for 3 months, weight management, treat constipation, reduce caffeine; in children timed voiding and fluid schedule.",
+        "encounter_summary": "Obinna was seen in clinic with sudden urges with leakage before reaching the toilet for 3 months, with a poor stream, terminal dribbling and getting up twice at night. Abdomen soft with no palpable bladder, prostate smoothly enlarged with no nodules, normal anal tone and lower limb neurology. Diagnosed with Urge urinary incontinence with bladder outlet obstruction; bladder retraining with timed voiding, reduce evening fluids and caffeine, treat constipation, tamsulosin for the obstruction before any antimuscarinic, urology review if the residual rises.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Stress urinary incontinence"
+            "Urge urinary incontinence with bladder outlet obstruction"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urinalysis (Dipstick): within normal limits"
+            "Urinalysis (Dipstick): within normal limits",
+            "Random Blood Glucose: within normal limits",
+            "Renal Function Panel: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
           "note_highlights": [
-            "Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology"
+            "Abdomen soft with no palpable bladder, prostate smoothly enlarged with no nodules, normal anal tone and lower limb neurology"
           ]
         }
       },
@@ -206039,7 +206080,7 @@
       },
       {
         "event_index": 10,
-        "planned_date_offset": "-9 months",
+        "planned_date_offset": "-13 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
@@ -213384,25 +213425,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Grace was brought to the emergency department with a fall at home a few hours ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Grace was brought to the emergency department with a fall from a height a few hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       },
@@ -213442,25 +213483,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Grace was brought to the emergency department with a fall at home a few hours ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Grace was brought to the emergency department with a fall from a height a few hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       },
@@ -219405,25 +219446,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Ibrahim was brought to the emergency department with a fall at home a few hours ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Ibrahim was brought to the emergency department with a fall from a height a few hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       }
@@ -221329,25 +221370,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Ese was brought to the emergency department with a fall at home a few hours ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Ese was brought to the emergency department with a fall from a height a few hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 1000 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       },
@@ -223894,20 +223935,20 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Stroke / Cerebrovascular Accident (FAST criteria)",
-        "encounter_summary": "Blessing was brought to the emergency department with sudden right-sided weakness, facial droop and slurred speech that began about 2 hours before arrival. GCS 9, dense right hemiplegia with global aphasia and gaze deviation to the left, NIHSS 22. Diagnosed with Large-territory ischaemic stroke with cerebral oedema; airway protection, head elevation 30 degrees, nasogastric feeding, aspirin, DVT prevention, and neurosurgical review for malignant oedema.",
+        "encounter_summary": "Blessing was brought to the emergency department with sudden right-sided weakness, facial droop and slurred speech that began 6 hours before arrival. FAST positive: right facial droop, right arm and leg power 3/5, dysarthria, GCS 15, NIHSS 8, bedside glucose normal. Diagnosed with Acute ischaemic stroke; swallow screen before oral intake, aspirin 300 mg once haemorrhage excluded (thrombolysis if within 4.5 hours and available), permissive BP unless above 220/120, statin, early mobilisation and stroke rehabilitation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Large-territory ischaemic stroke with cerebral oedema"
+            "Acute ischaemic stroke"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
             "Random Blood Glucose: within normal limits",
-            "Fasting Lipid Profile: Total cholesterol 7.6 mmol/L, LDL cholesterol 5.4 mmol/L, HDL cholesterol 0.8 mmol/L, Triglycerides 3.8 mmol/L",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
             "Full Blood Count: within normal limits",
             "Renal Function Panel: within normal limits",
-            "Coagulation Screen: INR 1.6, Activated partial thromboplastin time 48 s"
+            "Coagulation Screen: within normal limits"
           ],
           "imaging_highlights": [
             "Head CT: Acute left middle cerebral artery territory infarct"
@@ -223917,7 +223958,7 @@
             "atorvastatin 40 mg once daily"
           ],
           "note_highlights": [
-            "GCS 9, dense right hemiplegia with global aphasia and gaze deviation to the left, NIHSS 22"
+            "FAST positive: right facial droop, right arm and leg power 3/5, dysarthria, GCS 15, NIHSS 8, bedside glucose normal"
           ]
         }
       },
@@ -224022,25 +224063,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
-        "encounter_summary": "Blessing was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 1 day. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
+        "encounter_summary": "Blessing was brought to the emergency department with a bite to the lower leg by a neighbourhood dog of unknown vaccination status a few hours before presentation. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection. Diagnosed with Category III dog bite requiring rabies post-exposure prophylaxis; wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Clinical rabies (encephalitic form)"
+            "Category III dog bite requiring rabies post-exposure prophylaxis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "midazolam 5 mg as needed",
-            "morphine 5 mg every 6 hours"
+            "rabies vaccine 1 mL every 24 hours",
+            "human rabies immunoglobulin 1200 IU once only",
+            "amoxicillin/clavulanate 625 mg three times daily",
+            "tetanus-diphtheria toxoid 0.5 mL once only"
           ],
           "note_highlights": [
-            "Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness"
+            "Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection"
           ]
         }
       },
@@ -224303,10 +224343,10 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Gonorrhea",
-        "encounter_summary": "Blessing was seen in clinic with thick purulent genital discharge and burning on urination for 5 days, after unprotected sex with a new partner. Purulent discharge at the cervical os, no adnexal tenderness. Diagnosed with Uncomplicated gonococcal cervicitis; ceftriaxone 500 mg IM single dose with doxycycline for 7 days, partner notification and treatment, HIV and syphilis testing, condoms.",
+        "encounter_summary": "Blessing was seen in clinic with thick purulent genital discharge and burning on urination for 2 days, after unprotected sex with a new partner. Purulent discharge at the urethral meatus or cervical os, no adnexal or testicular tenderness. Diagnosed with Uncomplicated gonococcal urethritis or cervicitis; ceftriaxone 500 mg IM single dose with doxycycline for 7 days, partner notification and treatment, HIV and syphilis testing, condoms.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Uncomplicated gonococcal cervicitis"
+            "Uncomplicated gonococcal urethritis or cervicitis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
@@ -224316,11 +224356,11 @@
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "ceftriaxone 500 mg every 24 hours",
+            "ceftriaxone 500 mg once only",
             "doxycycline 100 mg twice daily"
           ],
           "note_highlights": [
-            "Purulent discharge at the cervical os, no adnexal tenderness"
+            "Purulent discharge at the urethral meatus or cervical os, no adnexal or testicular tenderness"
           ]
         }
       },

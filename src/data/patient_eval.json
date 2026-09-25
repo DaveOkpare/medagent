@@ -248,25 +248,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
-        "encounter_summary": "Fidele was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 1 day. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
+        "encounter_summary": "Fidele was brought to the emergency department with a bite to the lower leg by a neighbourhood dog of unknown vaccination status 1 day before presentation. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection. Diagnosed with Category III dog bite requiring rabies post-exposure prophylaxis; wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Clinical rabies (encephalitic form)"
+            "Category III dog bite requiring rabies post-exposure prophylaxis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "midazolam 5 mg as needed",
-            "morphine 5 mg every 6 hours"
+            "rabies vaccine 1 mL every 24 hours",
+            "human rabies immunoglobulin 1200 IU once only",
+            "amoxicillin/clavulanate 625 mg three times daily",
+            "tetanus-diphtheria toxoid 0.5 mL once only"
           ],
           "note_highlights": [
-            "Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness"
+            "Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection"
           ]
         }
       },
@@ -1175,7 +1174,7 @@
       },
       {
         "event_index": 6,
-        "planned_date_offset": "-8 months",
+        "planned_date_offset": "-6 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
@@ -5038,25 +5037,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
-        "encounter_summary": "Beatrice was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 2 days. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
+        "encounter_summary": "Beatrice was brought to the emergency department with a bite to the lower leg by a neighbourhood dog of unknown vaccination status about 12 hours before presentation. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection. Diagnosed with Category III dog bite requiring rabies post-exposure prophylaxis; wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Clinical rabies (encephalitic form)"
+            "Category III dog bite requiring rabies post-exposure prophylaxis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "midazolam 5 mg as needed",
-            "morphine 5 mg every 6 hours"
+            "rabies vaccine 1 mL every 24 hours",
+            "human rabies immunoglobulin 1200 IU once only",
+            "amoxicillin/clavulanate 625 mg three times daily",
+            "tetanus-diphtheria toxoid 0.5 mL once only"
           ],
           "note_highlights": [
-            "Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness"
+            "Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection"
           ]
         }
       },
@@ -12734,25 +12732,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Folake was brought to the emergency department with a fall at home since this morning ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Folake was brought to the emergency department with a fall from a chair while playing about 12 hours ago, crying and holding the left arm since. Swollen deformed elbow held flexed, unable to move the arm, radial pulse present with normal sensation, drowsy with a boggy parietal swelling. Diagnosed with Fall from a height with a supracondylar humerus fracture and head injury; cT head and elbow X-ray, morphine analgesia, above-elbow backslab with hourly neurovascular checks, urgent orthopaedic referral for reduction and K-wire fixation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a supracondylar humerus fracture and head injury"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left elbow XRAY: No bony injury",
+            "Head CT: Traumatic extradural haematoma"
           ],
           "medication_highlights": [
-            "morphine 2.5 mg every 6 hours",
-            "paracetamol 360 mg four times daily"
+            "morphine 1 mg every 6 hours",
+            "paracetamol 120 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Swollen deformed elbow held flexed, unable to move the arm, radial pulse present with normal sensation, drowsy with a boggy parietal swelling"
           ]
         }
       },
@@ -14632,13 +14630,13 @@
         "planned_date_offset": "-3 years",
         "care_setting": "Emergency Department",
         "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Road Traffic Injury, closed limb fracture",
-        "encounter_summary": "Semere was brought to the emergency department with forearm pain and deformity after a road traffic collision about 6 hours before arrival. Swollen angulated forearm with intact skin, radial pulse present, sensation and finger movement normal. Diagnosed with Closed forearm shaft fracture; analgesia, closed reduction under ketamine procedural sedation with neurovascular status checked before and after, above-elbow cast, elevation, fracture clinic in 1 week with X-ray.",
+        "encounter_summary": "Semere was brought to the emergency department with forearm pain and deformity after a road traffic collision a few hours before arrival. Tense swollen forearm with pain on passive finger extension, reduced sensation in the hand, radial pulse weak. Diagnosed with Closed forearm fracture with compartment syndrome; remove cast padding, elevate to heart level, urgent orthopaedic review for fasciotomy and fixation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Closed forearm shaft fracture"
+            "Closed forearm fracture with compartment syndrome"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
@@ -14652,7 +14650,7 @@
             "ibuprofen 400 mg three times daily"
           ],
           "note_highlights": [
-            "Swollen angulated forearm with intact skin, radial pulse present, sensation and finger movement normal"
+            "Tense swollen forearm with pain on passive finger extension, reduced sensation in the hand, radial pulse weak"
           ]
         }
       },
@@ -15004,25 +15002,24 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Animal bite (dog, cat) with rabies-risk assessment",
-        "encounter_summary": "Kyomuhendo was brought to the emergency department with fever, tingling and pain at the site of a healed dog bite, then agitation, fear of water and throat spasms for 2 days. Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness. Diagnosed with Clinical rabies (encephalitic form); palliative care in a quiet single room with staff barrier precautions, sedation and analgesia, family counselling, and post-exposure prophylaxis for exposed contacts.",
+        "encounter_summary": "Kyomuhendo was brought to the emergency department with a bite to the lower leg by a neighbourhood dog of unknown vaccination status a few hours before presentation. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection. Diagnosed with Category III dog bite requiring rabies post-exposure prophylaxis; wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Clinical rabies (encephalitic form)"
+            "Category III dog bite requiring rabies post-exposure prophylaxis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "midazolam 5 mg as needed",
-            "morphine 5 mg every 6 hours"
+            "rabies vaccine 1 mL every 24 hours",
+            "human rabies immunoglobulin 1200 IU once only",
+            "amoxicillin/clavulanate 625 mg three times daily",
+            "tetanus-diphtheria toxoid 0.5 mL once only"
           ],
           "note_highlights": [
-            "Agitated and anxious, hydrophobic spasms on offering water, aerophobia, hypersalivation, fluctuating consciousness"
+            "Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection"
           ]
         }
       },
@@ -36332,7 +36329,7 @@
       },
       {
         "event_index": 11,
-        "planned_date_offset": "-21 months",
+        "planned_date_offset": "-16 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -36672,7 +36669,7 @@
       },
       {
         "event_index": 23,
-        "planned_date_offset": "-3 weeks",
+        "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -38400,25 +38397,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Fall-related injury",
-        "encounter_summary": "Kabiru was brought to the emergency department with a fall at home since this morning ago with pain and bruising where the patient landed. Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma. Diagnosed with Fall with hip fracture and head injury; cT head and hip X-ray, analgesia with fascia iliaca block, orthopaedic referral for hip fixation, delirium prevention.",
+        "encounter_summary": "Kabiru was brought to the emergency department with a fall from a height about 12 hours ago, landing on an outstretched hand, with a painful swollen wrist since. Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen. Diagnosed with Fall from a height with a femoral shaft fracture; trauma primary survey with spinal precautions, fluid resuscitation with group and crossmatch, femoral nerve block and Thomas splint, orthopaedic referral for intramedullary nailing.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Fall with hip fracture and head injury"
+            "Fall from a height with a femoral shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [],
           "imaging_highlights": [
-            "Pelvis and hip XRAY: No bony injury",
-            "Head CT: Traumatic brain contusion"
+            "Left wrist XRAY: Distal radius fracture",
+            "Head CT: No traumatic brain injury"
           ],
           "medication_highlights": [
             "morphine 5 mg every 6 hours",
             "paracetamol 780 mg four times daily"
           ],
           "note_highlights": [
-            "Shortened externally rotated leg, unable to bear weight, drowsy with a large scalp haematoma"
+            "Deformed swollen thigh, unable to move the leg, tender lumbar spine, alert with a normal chest and abdomen"
           ]
         }
       }
@@ -44915,7 +44912,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Peptic Ulcer Disease",
-        "encounter_summary": "Kagiso was seen in clinic with burning epigastric pain that wakes the patient at night and eases with food, with bloating, for 4 weeks. Mild epigastric tenderness, no guarding, no masses, conjunctivae pink. Diagnosed with Peptic ulcer disease; h. pylori eradication triple therapy for 14 days then omeprazole for 4 more weeks, stop NSAIDs, avoid smoking and alcohol, test of cure after 4 weeks off PPI.",
+        "encounter_summary": "Kagiso was seen in clinic with burning epigastric pain that wakes the patient at night and eases with food, with bloating, for 3 weeks. Mild epigastric tenderness, no guarding, no masses, conjunctivae pink. Diagnosed with Peptic ulcer disease; h. pylori eradication triple therapy for 14 days then omeprazole for 4 more weeks, stop NSAIDs, avoid smoking and alcohol, test of cure after 4 weeks off PPI.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Peptic ulcer disease"
@@ -53227,7 +53224,7 @@
         "planned_date_offset": "-3 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Uncomplicated Malaria",
         "encounter_summary": "Halima was seen in clinic with intermittent fever with chills, headache, body aches and poor appetite for 4 days. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable. Diagnosed with Uncomplicated falciparum malaria; take artemether/lumefantrine with fatty food and complete all 6 doses; oral fluids and antipyretics; sleep under an insecticide-treated net.",
@@ -60493,21 +60490,22 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Urinary incontinence",
-        "encounter_summary": "Ama was seen in clinic with leakage of urine when coughing, laughing or lifting for 2 months. Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology. Diagnosed with Stress urinary incontinence; supervised pelvic floor muscle training for 3 months, weight management, treat constipation, reduce caffeine; in children timed voiding and fluid schedule.",
+        "encounter_summary": "Ama was seen in clinic with daytime wetting with sudden dashes to the toilet and holding manoeuvres for 6 weeks, with hard stools every third day. Abdomen soft with palpable faecal loading in the left iliac fossa, normal external genitalia, normal lower limb power and reflexes, sacral skin normal. Diagnosed with Daytime urinary incontinence with an overactive bladder and constipation; treat the constipation first, timed voiding every 2 hours with double voiding, bladder diary, 6 to 8 drinks spread across the day with none in the hour before bed, praise rather than punishment explained to the family.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Stress urinary incontinence"
+            "Daytime urinary incontinence with an overactive bladder and constipation"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urinalysis (Dipstick): within normal limits"
+            "Urinalysis (Dipstick): within normal limits",
+            "Random Blood Glucose: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
           "note_highlights": [
-            "Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology"
+            "Abdomen soft with palpable faecal loading in the left iliac fossa, normal external genitalia, normal lower limb power and reflexes, sacral skin normal"
           ]
         }
       }

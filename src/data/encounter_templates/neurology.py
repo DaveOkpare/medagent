@@ -12,7 +12,7 @@ _ATORVASTATIN = DrugOrder("atorvastatin", 40, "mg", "oral", "once daily", "long-
 _AMLODIPINE = DrugOrder("amlodipine", 5, "mg", "oral", "once daily", "long-term")
 _CARBAMAZEPINE = DrugOrder("carbamazepine", 200, "mg", "oral", "twice daily", "long-term", per_kg=5, dose_step=50)
 _DIAZEPAM_IV = DrugOrder("diazepam", 10, "mg", "intravenous", "as needed", "for seizures over 5 minutes, repeat once", per_kg=0.3, dose_step=0.5)
-_PHENYTOIN_LOAD = DrugOrder("phenytoin", 1200, "mg", "intravenous", "every 24 hours", "loading dose 20 mg/kg over 20 minutes",
+_PHENYTOIN_LOAD = DrugOrder("phenytoin", 1200, "mg", "intravenous", "once only", "loading dose 20 mg/kg over 20 minutes",
                             per_kg=20, dose_step=10)
 _MENINGITIS_CEFTRIAXONE = DrugOrder("ceftriaxone", 2, "g", "intravenous", "every 12 hours", "7 days", per_kg=0.05, dose_step=0.05)
 _DONEPEZIL = DrugOrder("donepezil", 5, "mg", "oral", "once daily", "long-term, increase to 10 mg after 4 weeks")

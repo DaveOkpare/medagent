@@ -1,6 +1,11 @@
 """Respiratory infections, chronic lung disease, tuberculosis and HIV."""
 
-from data.encounter_clinical_library import TEMPLATE_ALIASES, ClinicalTemplate, DrugOrder, ImagingStudy, VitalsPattern, lab, register
+from dataclasses import replace
+
+from data.encounter_clinical_library import (
+    TEMPLATE_ALIASES, ClinicalTemplate, DrugOrder, ImagingStudy, PatientVariant, VitalsPattern, lab, register,
+    template_for,
+)
 from data.encounter_templates.common import (
     AMOXICILLIN, BLOOD_CULTURE, CEFTRIAXONE, CRP_RAISED, DAYS, GENEXPERT_NEGATIVE, GENEXPERT_POSITIVE, HIV_MONITORING, HIV_NEGATIVE,
     INFECTION_FBC, LAST_REVIEW, LIVER, LONG, MALARIA_RDT_NEGATIVE, MONTHS, PARACETAMOL, RENAL, SHORT, WEEK, WEEKS,
@@ -131,7 +136,7 @@ register({
         drugs=(AMOXICILLIN, PARACETAMOL),
         severe_drugs=(CEFTRIAXONE, DrugOrder("azithromycin", 500, "mg", "oral", "once daily", "3 days", per_kg=10, dose_step=50)),
         hospital_course="defervesced within 72 hours of IV antibiotics, weaned off oxygen and completed oral amoxicillin at home"),
-    "Pneumonia": ClinicalTemplate(
+    "Pneumonia in a young infant": ClinicalTemplate(
         icd10="P23.9", diagnosis="Pneumonia in a young infant (possible serious bacterial infection)",
         history="fast breathing, poor feeding and a cough for {duration}",
         pertinent_negatives="No convulsions, no apnoea, no jaundice",
@@ -222,7 +227,7 @@ register({
         vitals=VitalsPattern.FEBRILE,
         durations=SHORT,
         labs=(INFECTION_FBC, RENAL),
-        drugs=(DrugOrder("diphtheria antitoxin", 40000, "IU", "intravenous", "every 24 hours", "single dose"),
+        drugs=(DrugOrder("diphtheria antitoxin", 40000, "IU", "intravenous", "once only", "single dose"),
                DrugOrder("benzylpenicillin", 1.2, "g", "intravenous", "every 6 hours", "14 days in total", per_kg=0.05, dose_step=0.05)),
         hospital_course="the membrane separated by day 6, ECG remained normal and two throat cultures were negative before discharge",
         icu_when_critical=True),
@@ -503,3 +508,13 @@ register({
         hospital_course="abscess drained with rapid relief of pain and trismus, switched to oral antibiotics after 48 hours",
         discharge_condition="Swallowing comfortably, afebrile, completing the oral course"),
 })
+
+
+# A record says "Pneumonia" at every age. The adult story is the base; a young infant and a child are
+# pneumonia by different definitions, with different antibiotics and a different place of care.
+INFANT_MAX_AGE_YEARS = 2 / 12
+CHILD_MAX_AGE_YEARS = 13.0
+register({"Pneumonia": replace(
+    template_for("Community-Acquired Pneumonia"),
+    variants=(PatientVariant(template_for("Pneumonia in a young infant"), max_age=INFANT_MAX_AGE_YEARS),
+              PatientVariant(template_for("Pediatric pneumonia"), max_age=CHILD_MAX_AGE_YEARS)))})

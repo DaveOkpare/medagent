@@ -199,7 +199,7 @@ register({
         plan="SAFE strategy: single-dose azithromycin for patient and household, facial cleanliness, improved water and sanitation, community mass drug administration information",
         safety_net="Return if eyelashes turn in, vision reduces or eyes become painful",
         durations=WEEKS,
-        drugs=(DrugOrder("azithromycin", 1000, "mg", "oral", "every 24 hours", "single dose", per_kg=20, dose_step=50),)),
+        drugs=(DrugOrder("azithromycin", 1000, "mg", "oral", "once only", "single dose", per_kg=20, dose_step=50),)),
     "Vitamin A deficiency night blindness": ClinicalTemplate(
         icd10="E50.5", diagnosis="Vitamin A deficiency with night blindness",
         history="difficulty seeing in dim light and at dusk with dry eyes for {duration}, with a diet low in animal foods and leafy greens",

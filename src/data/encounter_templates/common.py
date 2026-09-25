@@ -11,7 +11,7 @@ from typing import Optional, Tuple
 
 from data.encounter_clinical_library import DrugOrder, ImagingStudy, LabPanel, lab
 
-HOURS = ("a few hours", "about 6 hours", "since this morning")
+HOURS = ("a few hours", "about 6 hours", "about 12 hours")
 MINUTES = ("about 10 minutes", "about 20 minutes", "under an hour")
 SHORT = ("1 day", "2 days", "3 days")
 DAYS = ("2 days", "3 days", "4 days", "5 days")
@@ -200,8 +200,8 @@ MORPHINE_IV = DrugOrder("morphine", 5, "mg", "intravenous", "every 6 hours", "48
 NORMAL_SALINE_BOLUS = DrugOrder("sodium chloride 0.9%", 1000, "mL", "intravenous", "every 24 hours", "bolus then reassess",
                                 per_kg=20, dose_step=10)
 RINGERS_LACTATE = DrugOrder("Ringer's lactate", 1000, "mL", "intravenous", "every 8 hours", "until rehydrated", per_kg=30, dose_step=10)
-TETANUS_TOXOID = DrugOrder("tetanus-diphtheria toxoid", 0.5, "mL", "intramuscular", "every 24 hours", "single dose")
+TETANUS_TOXOID = DrugOrder("tetanus-diphtheria toxoid", 0.5, "mL", "intramuscular", "once only", "single dose")
 FERROUS_SULFATE = DrugOrder("ferrous sulfate", 200, "mg", "oral", "twice daily", "3 months", per_kg=3, dose_step=25)
 FOLIC_ACID = DrugOrder("folic acid", 5, "mg", "oral", "once daily", "indefinite", child_dose=2.5)
-ALBENDAZOLE = DrugOrder("albendazole", 400, "mg", "oral", "every 24 hours", "single dose")
-PRAZIQUANTEL = DrugOrder("praziquantel", 2400, "mg", "oral", "every 24 hours", "single dose", per_kg=40, dose_step=150)
+ALBENDAZOLE = DrugOrder("albendazole", 400, "mg", "oral", "once only", "single dose")
+PRAZIQUANTEL = DrugOrder("praziquantel", 2400, "mg", "oral", "once only", "single dose", per_kg=40, dose_step=150)

@@ -12,7 +12,7 @@ _VITAMIN_A_MEASLES = DrugOrder("vitamin A (retinol)", 200000, "IU", "oral", "onc
 _FLUCLOXACILLIN = DrugOrder("flucloxacillin", 500, "mg", "oral", "four times daily", "7 days", per_kg=12.5, dose_step=62.5)
 _CLOXACILLIN_IV = DrugOrder("cloxacillin", 2, "g", "intravenous", "every 6 hours", "until improving then oral to complete 10 days",
                             per_kg=0.05, dose_step=0.05)
-_CEFTRIAXONE_IM_500 = DrugOrder("ceftriaxone", 500, "mg", "intramuscular", "every 24 hours", "single dose")
+_CEFTRIAXONE_IM_500 = DrugOrder("ceftriaxone", 500, "mg", "intramuscular", "once only", "single dose")
 _DOXYCYCLINE_7 = DrugOrder("doxycycline", 100, "mg", "oral", "twice daily", "7 days")
 _WOUND_SWAB_NOTE = "wound swab culture grew Staphylococcus aureus sensitive to cloxacillin"
 _URINE_SCHISTO = lab("Urine Microscopy (terminal urine)", "urine", ("Schistosoma haematobium eggs", "Seen*", "Heavy load seen*", "None seen"),
@@ -78,7 +78,7 @@ register({
         safety_net="Return with seizures, severe headache or new lumps under the skin",
         durations=WEEKS,
         labs=(lab("Stool Microscopy", "stool", ("Taenia eggs", "Seen*", "Seen*", "None seen")),),
-        drugs=(DrugOrder("praziquantel", 600, "mg", "oral", "every 24 hours", "single dose", per_kg=10, dose_step=150),)),
+        drugs=(DrugOrder("praziquantel", 600, "mg", "oral", "once only", "single dose", per_kg=10, dose_step=150),)),
     "Neurocysticercosis": ClinicalTemplate(
         icd10="B69.0", diagnosis="Neurocysticercosis",
         history="a first generalised seizure preceded by recurrent headaches for {duration}, in a pig-rearing household",
@@ -129,7 +129,7 @@ register({
         severe_diagnosis="Onchocerciasis with sclerosing keratitis",
         severe_plan="Ivermectin, ophthalmology referral for keratitis and low vision support",
         durations=YEARS,
-        drugs=(DrugOrder("ivermectin", 12, "mg", "oral", "every 24 hours", "single dose, repeat every 6 months", per_kg=0.15, dose_step=3), CETIRIZINE)),
+        drugs=(DrugOrder("ivermectin", 12, "mg", "oral", "once only", "single dose, repeat every 6 months", per_kg=0.15, dose_step=3), CETIRIZINE)),
     "Buruli ulcer": ClinicalTemplate(
         icd10="A31.1", diagnosis="Buruli ulcer (Mycobacterium ulcerans infection)",
         history="a painless swelling on the forearm that broke down into an enlarging ulcer over {duration}, living near a swampy area",
@@ -614,7 +614,7 @@ register({
         durations=WEEKS,
         labs=(lab("Syphilis Serology", "blood", ("Treponemal rapid test", "Reactive*", "Reactive*", "Non-reactive"), ("RPR titre", "1:32*", "1:128*", "Non-reactive")),
               HIV_NEGATIVE),
-        drugs=(DrugOrder("benzathine benzylpenicillin", 2400000, "IU", "intramuscular", "every 24 hours", "single dose"),),
+        drugs=(DrugOrder("benzathine benzylpenicillin", 2400000, "IU", "intramuscular", "once only", "single dose"),),
         severe_drugs=(DrugOrder("benzylpenicillin", 4000000, "IU", "intravenous", "every 6 hours", "14 days"),)),
     "Gonorrhea": ClinicalTemplate(
         icd10="A54.0", diagnosis="Uncomplicated gonococcal urethritis or cervicitis",

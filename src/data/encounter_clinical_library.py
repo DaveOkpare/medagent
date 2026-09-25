@@ -225,6 +225,55 @@ class ClinicalTemplate:
     surgical: bool = False
     icu_when_critical: bool = False
     emergency_presentation: bool = False
+    # Some conditions occur at any age and in either sex but have one usual story: a fall that breaks
+    # an osteoporotic hip, leakage from a pelvic floor weakened by childbirth. Recorded against a young
+    # man that story is wrong rather than merely unusual, so `variants` holds the templates used in its
+    # place, the first that fits the patient winning.
+    variants: Tuple["PatientVariant", ...] = ()
+
+
+@dataclass(frozen=True)
+class PatientVariant:
+    """An alternative template for the patients whose presentation the base story does not describe.
+
+    A variant with neither bound fits everyone, which makes it a base template in disguise; author at
+    least one bound.
+    """
+
+    template: ClinicalTemplate
+    max_age: Optional[float] = None
+    min_age: Optional[float] = None
+    sex: Optional[str] = None
+
+    def fits(self, age: float, sex: str) -> bool:
+        """Whether this variant is the one to tell the patient's story.
+
+        Args:
+            age: The patient's age in years at the encounter.
+            sex: The patient's recorded sex.
+
+        Returns:
+            `True` when every bound the variant declares holds.
+        """
+        if self.max_age is not None and age >= self.max_age:
+            return False
+        if self.min_age is not None and age < self.min_age:
+            return False
+        return self.sex is None or self.sex.upper() == sex.upper()
+
+
+def template_for_patient(template: ClinicalTemplate, age: float, sex: str) -> ClinicalTemplate:
+    """The template whose story fits this patient, the base one when no variant does.
+
+    Args:
+        template: The condition's base template.
+        age: The patient's age in years at the encounter.
+        sex: The patient's recorded sex.
+
+    Returns:
+        The template to build the encounter from.
+    """
+    return next((variant.template for variant in template.variants if variant.fits(age, sex)), template)
 
 
 def diagnosis_entry(template: ClinicalTemplate, severe: bool) -> Tuple[str, str]:

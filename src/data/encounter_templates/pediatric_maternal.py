@@ -1,6 +1,6 @@
 """Newborn and child health, congenital and developmental conditions, childhood cancer, pregnancy and obstetric emergencies, and reproductive and breast health."""
 
-from data.encounter_clinical_library import TEMPLATE_ALIASES, ClinicalTemplate, DrugOrder, ImagingStudy, VitalsPattern, lab, register
+from data.encounter_clinical_library import PatientVariant, TEMPLATE_ALIASES, ClinicalTemplate, DrugOrder, ImagingStudy, VitalsPattern, lab, register
 from data.encounter_templates.common import (
     ANEMIA_FBC, COAGULATION, FERROUS_SULFATE, FOLIC_ACID, GLUCOSE_NORMAL, GROUP_AND_CROSSMATCH, HIV_MONITORING,
     HIV_NEGATIVE, HOURS, IBUPROFEN, INFECTION_FBC, LONG, MALARIA_RDT_NEGATIVE, MONTHS, MORPHINE_IV, NORMAL_SALINE_BOLUS, PARACETAMOL,
@@ -13,7 +13,7 @@ _MAGNESIUM_PRITCHARD = DrugOrder("magnesium sulfate", 4, "g", "intravenous", "ev
                                  "4 g IV loading with 10 g IM, then 5 g IM every 4 hours for 24 hours after the last seizure or delivery")
 _LABETALOL_IV = DrugOrder("labetalol", 20, "mg", "intravenous", "as needed", "repeat every 10 minutes to target BP below 160/110")
 _NIFEDIPINE = DrugOrder("nifedipine", 10, "mg", "oral", "every 8 hours", "until BP controlled")
-_OXYTOCIN = DrugOrder("oxytocin", 10, "IU", "intramuscular", "every 24 hours", "single dose then 40 IU in 1 L infusion over 4 hours")
+_OXYTOCIN = DrugOrder("oxytocin", 10, "IU", "intramuscular", "once only", "single dose then 40 IU in 1 L infusion over 4 hours")
 _TXA_OBSTETRIC = DrugOrder("tranexamic acid", 1, "g", "intravenous", "as needed", "within 3 hours of birth, repeat once after 30 minutes if bleeding continues")
 _CSF_NORMAL = lab("Cerebrospinal Fluid Analysis", "csf", ("White cells", "4 cells/uL", "6 cells/uL", "<20 cells/uL (neonate)"),
                   ("Glucose", "2.8 mmol/L", "2.6 mmol/L", "1.8-3.8 mmol/L"))
@@ -21,10 +21,29 @@ _PREECLAMPSIA_LABS = (fbc(platelets=("142 x10^9/L*", "82 x10^9/L*")), RENAL,
                       lab("Liver Function Tests", "blood", ("ALT", "48 U/L", "186 U/L*", "7-56 U/L")),
                       lab("Urinalysis (Dipstick)", "urine", ("Protein", "2+*", "3+*", "Negative")))
 _BETA_HCG_HIGH = lab("Serum Quantitative beta-hCG", "blood", ("beta-hCG", "3,400 mIU/mL*", "6,800 mIU/mL*", "<5 mIU/mL (non-pregnant)"))
-_PENTAVALENT = DrugOrder("DTP-HepB-Hib (pentavalent) vaccine", 0.5, "mL", "intramuscular", "every 24 hours", "single dose in the schedule")
-_PCV = DrugOrder("pneumococcal conjugate vaccine (PCV13)", 0.5, "mL", "intramuscular", "every 24 hours", "single dose in the schedule")
-_OPV = DrugOrder("oral polio vaccine (bOPV)", 0.1, "mL", "oral", "every 24 hours", "2 drops, single dose in the schedule")
+_PENTAVALENT = DrugOrder("DTP-HepB-Hib (pentavalent) vaccine", 0.5, "mL", "intramuscular", "once only", "single dose in the schedule")
+_PCV = DrugOrder("pneumococcal conjugate vaccine (PCV13)", 0.5, "mL", "intramuscular", "once only", "single dose in the schedule")
+_OPV = DrugOrder("oral polio vaccine (bOPV)", 0.1, "mL", "oral", "once only", "2 drops, single dose in the schedule")
 _RUTF = DrugOrder("ready-to-use supplementary food (RUSF)", 92, "g", "oral", "once daily", "until recovery, maximum 3 months")
+
+# Cervical cancer most often declares itself as bleeding after sex and between periods. After menopause
+# there are no periods to bleed between, and the same tumour presents as postmenopausal bleeding.
+_POSTMENOPAUSAL_CERVICAL_CANCER = ClinicalTemplate(
+    icd10="C53.9", diagnosis="Squamous cell carcinoma of the cervix",
+    history="vaginal bleeding years after her periods stopped, with a watery blood-stained discharge, for {duration}",
+    pertinent_negatives="No urinary or bowel symptoms, no leg swelling, no weight loss, not on hormone therapy",
+    exam="Speculum shows a 2 cm friable exophytic lesion on an atrophic cervix, parametria free on rectovaginal examination",
+    reasoning="Postmenopausal bleeding is cancer until proven otherwise; a visible cervical lesion is biopsied rather than investigated as endometrial bleeding, and biopsy confirms squamous cell carcinoma",
+    plan="Staging with examination and imaging, HIV test, gynaecological oncology referral for radical hysterectomy or chemoradiation, anaemia correction",
+    safety_net="Return with heavy bleeding, leg swelling, reduced urine or severe pain",
+    severe_negatives="No bowel symptoms",
+    severe_exam="Bulky 5 cm cervical tumour extending to the left parametrium, anaemic",
+    severe_diagnosis="Locally advanced cervical cancer",
+    severe_plan="Chemoradiation referral, transfusion and pain management",
+    vitals=VitalsPattern.NORMAL,
+    durations=MONTHS,
+    labs=(fbc(hemoglobin=("10.6 g/dL*", "7.8 g/dL*")), RENAL, HIV_NEGATIVE),
+    imaging=(ImagingStudy("mri", "Pelvis", "Axial and sagittal T2", "2.1 cm cervical mass without parametrial invasion or hydronephrosis", "Early-stage cervical carcinoma"),))
 
 register({
     "Neonatal Fever": ClinicalTemplate(
@@ -172,7 +191,7 @@ register({
         severe_reasoning="Weight crossing two major centile lines downward indicates growth faltering; feeding, infection and social causes assessed",
         severe_plan="Feeding history and counselling, screen for infection, review weight in 2 weeks",
         durations=("1 month", "2 months", "3 months"),
-        drugs=(DrugOrder("vitamin A (retinol)", 100000, "IU", "oral", "every 24 hours", "single 6-monthly dose"),)),
+        drugs=(DrugOrder("vitamin A (retinol)", 100000, "IU", "oral", "once only", "single 6-monthly dose"),)),
     "Well-child visit and routine immunization, no acute diagnosis": ClinicalTemplate(
         icd10="Z23", diagnosis="Routine infant immunisation visit",
         history="a scheduled immunisation visit, last vaccines given {duration} ago",
@@ -198,7 +217,7 @@ register({
         severe_plan="Supplementary feeding programme enrolment and investigation for TB and HIV",
         durations=MONTHS,
         labs=(ANEMIA_FBC, HIV_NEGATIVE),
-        drugs=(DrugOrder("albendazole", 400, "mg", "oral", "every 24 hours", "single dose"), FERROUS_SULFATE)),
+        drugs=(DrugOrder("albendazole", 400, "mg", "oral", "once only", "single dose"), FERROUS_SULFATE)),
     "Malnutrition, moderate acute": ClinicalTemplate(
         icd10="E44.0", diagnosis="Moderate acute malnutrition",
         history="weight loss and poor appetite for {duration} after a bout of diarrhoea",
@@ -209,7 +228,7 @@ register({
         safety_net="Return with swelling of the feet, refusal to eat, diarrhoea, fever or drowsiness",
         durations=WEEKS,
         labs=(MALARIA_RDT_NEGATIVE, HIV_NEGATIVE),
-        drugs=(_RUTF, DrugOrder("albendazole", 400, "mg", "oral", "every 24 hours", "single dose", child_dose=200))),
+        drugs=(_RUTF, DrugOrder("albendazole", 400, "mg", "oral", "once only", "single dose", child_dose=200))),
     "Down syndrome": ClinicalTemplate(
         icd10="Q90.9", diagnosis="Down syndrome (trisomy 21)",
         history="a newborn review of features of Down syndrome noticed at birth {duration} ago, with slow feeding",
@@ -409,7 +428,7 @@ register({
         vitals=VitalsPattern.BLEEDING,
         durations=("30 minutes", "1 hour", "2 hours"),
         labs=(fbc(hemoglobin=("7.4 g/dL*", "5.9 g/dL*")), COAGULATION, GROUP_AND_CROSSMATCH),
-        drugs=(_OXYTOCIN, _TXA_OBSTETRIC, DrugOrder("misoprostol", 800, "mcg", "rectal", "every 24 hours", "single dose"), RINGERS_LACTATE),
+        drugs=(_OXYTOCIN, _TXA_OBSTETRIC, DrugOrder("misoprostol", 800, "mcg", "rectal", "once only", "single dose"), RINGERS_LACTATE),
         hospital_course="bleeding controlled after compression suture and transfusion, discharged on oral iron with haemoglobin 8.6 g/dL",
         operative_log="Examination under anaesthesia: retained placental fragments removed, uterine atony persisting despite uterotonics; B-Lynch compression suture placed at laparotomy with haemostasis achieved. Transfused 4 units red cells. Estimated blood loss 2,000 mL",
         surgical=True),
@@ -424,7 +443,7 @@ register({
         vitals=VitalsPattern.FEBRILE_DEHYDRATED,
         durations=("18 hours", "24 hours", "36 hours"),
         labs=(fbc(), GROUP_AND_CROSSMATCH, URINE_NORMAL),
-        drugs=(RINGERS_LACTATE, DrugOrder("cefazolin", 2, "g", "intravenous", "every 24 hours", "single prophylactic dose"), _OXYTOCIN),
+        drugs=(RINGERS_LACTATE, DrugOrder("cefazolin", 2, "g", "intravenous", "once only", "single prophylactic dose"), _OXYTOCIN),
         hospital_course="recovered from caesarean section with the catheter kept for 7 days and no fistula on discharge",
         operative_log="Emergency lower segment caesarean section under spinal anaesthesia: deeply impacted head disimpacted from below, live baby with Apgar 5 and 8 at 1 and 5 minutes, uterus closed in two layers, bladder intact, catheter kept for 7 days. Estimated blood loss 900 mL",
         surgical=True),
@@ -461,7 +480,7 @@ register({
         labs=(fbc(), lab("Blood Group", "blood", ("Rh D", "Positive", "Positive", "Not applicable"))),
         imaging=(ultrasound("Pelvis (transvaginal)", "Single intrauterine gestational sac with fetal pole, CRL 22 mm, fetal heart present, small subchorionic haematoma",
                             "Viable intrauterine pregnancy at 9 weeks"),),
-        severe_drugs=(DrugOrder("misoprostol", 400, "mcg", "oral", "every 24 hours", "single sublingual dose"), RINGERS_LACTATE),
+        severe_drugs=(DrugOrder("misoprostol", 400, "mcg", "oral", "once only", "single sublingual dose"), RINGERS_LACTATE),
         emergency_presentation=True),
     "Puerperal sepsis": ClinicalTemplate(
         icd10="O85", diagnosis="Puerperal sepsis (endometritis)",
@@ -569,7 +588,8 @@ register({
         vitals=VitalsPattern.NORMAL,
         durations=MONTHS,
         labs=(fbc(hemoglobin=("10.6 g/dL*", "7.8 g/dL*")), RENAL, HIV_NEGATIVE),
-        imaging=(ImagingStudy("mri", "Pelvis", "Axial and sagittal T2", "2.1 cm cervical mass without parametrial invasion or hydronephrosis", "Early-stage cervical carcinoma"),)),
+        imaging=(ImagingStudy("mri", "Pelvis", "Axial and sagittal T2", "2.1 cm cervical mass without parametrial invasion or hydronephrosis", "Early-stage cervical carcinoma"),),
+        variants=(PatientVariant(_POSTMENOPAUSAL_CERVICAL_CANCER, min_age=55.0),)),
     "Cervical cancer screening (VIA / Pap smear) query": ClinicalTemplate(
         icd10="Z12.4", diagnosis="Cervical cancer screening",
         history="a request for cervical cancer screening, last screened {duration}",

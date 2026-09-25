@@ -1,0 +1,188 @@
+"""Fitting a condition's story to the patient, and keeping a note's prose true to its own orders."""
+
+import pytest
+
+from data.encounter_clinical_library import PatientVariant, template_for, template_for_patient
+from sampling.emr_encounter_builder import MENARCHE_AGE, MENOPAUSE_AGE, VisitPatient, applicable_negatives
+from sampling.fix_note_content import (
+    NoteContext, align_plan_orders, reconcile_exposure, restate_background, restate_duration,
+)
+from sampling.fix_pregnancy_timeline import GESTATION_BOUNDS_WEEKS, _as_offset, _weeks_from
+
+CHILD_FALL = "Fall from a height with a supracondylar humerus fracture and head injury"
+YOUNG_ADULT_FALL = "Fall from a height with a femoral shaft fracture"
+FRAGILITY_FALL = "Fall with hip fracture and head injury"
+
+
+def visit(age: float, sex: str = "F") -> VisitPatient:
+    return VisitPatient(first_name="Ama", sex=sex, age=age, weight_kg=60.0, height_cm=160.0,
+                        consultation_type="Self", nationality="Ghana", background=())
+
+
+def note_context(event: dict, age: float = 40.0, sex: str = "F") -> NoteContext:
+    return NoteContext({"age": age, "sex": sex, "medical_conditions": ["Hypertension"]}, event)
+
+
+# ---- choosing the template that fits the patient ------------------------------------------------
+
+
+@pytest.mark.parametrize(("age", "expected"), [
+    (0.5, CHILD_FALL), (12.9, CHILD_FALL), (13.0, YOUNG_ADULT_FALL),
+    (49.9, YOUNG_ADULT_FALL), (50.0, FRAGILITY_FALL), (88.0, FRAGILITY_FALL),
+])
+def test_a_fall_breaks_what_that_age_breaks(age, expected):
+    fitting = template_for_patient(template_for("Fall-related injury"), age, "M")
+    assert fitting.severe_diagnosis == expected
+
+
+@pytest.mark.parametrize(("age", "sex", "expected"), [
+    (9.0, "M", "Daytime urinary incontinence with an overactive bladder and constipation"),
+    (17.9, "F", "Daytime urinary incontinence with an overactive bladder and constipation"),
+    (18.0, "M", "Urge urinary incontinence with bladder outlet obstruction"),
+    (40.0, "F", "Stress urinary incontinence"),
+])
+def test_incontinence_is_diagnosed_by_who_is_leaking(age, sex, expected):
+    fitting = template_for_patient(template_for("Urinary incontinence"), age, sex)
+    assert fitting.diagnosis == expected
+
+
+def test_pneumonia_at_every_age_is_that_age_s_pneumonia():
+    pneumonia = template_for("Pneumonia")
+    diagnoses = [template_for_patient(pneumonia, age, "F").diagnosis for age in (0.05, 6.0, 36.0, 82.0)]
+    assert diagnoses == ["Pneumonia in a young infant (possible serious bacterial infection)",
+                         "Pneumonia in a child", "Community-acquired pneumonia", "Community-acquired pneumonia"]
+
+
+def test_cervical_cancer_after_menopause_does_not_bleed_between_periods():
+    fitting = template_for_patient(template_for("Cervical cancer"), 68.0, "F")
+    assert "between periods" not in fitting.history
+    assert "periods stopped" in fitting.history
+
+
+def test_a_variant_with_no_bound_fits_everyone():
+    base = template_for("Pneumonia")
+    assert PatientVariant(base).fits(0.0, "M")
+    assert PatientVariant(base, max_age=1.0, sex="F").fits(0.5, "f")
+    assert not PatientVariant(base, max_age=1.0, sex="F").fits(0.5, "M")
+
+
+# ---- questions only some patients can be asked ---------------------------------------------------
+
+
+NEGATIVES = "No diarrhoea, no urinary symptoms, no vaginal discharge or missed period"
+
+
+@pytest.mark.parametrize(("age", "sex"), [(30.0, "M"), (8.0, "F"), (70.0, "F")])
+def test_nobody_is_asked_about_a_period_they_cannot_have(age, sex):
+    assert applicable_negatives(NEGATIVES, visit(age, sex)) == "No diarrhoea, no urinary symptoms"
+
+
+@pytest.mark.parametrize("age", [MENARCHE_AGE, 30.0, MENOPAUSE_AGE - 0.1])
+def test_a_woman_of_reproductive_age_is_asked(age):
+    assert applicable_negatives(NEGATIVES, visit(age)) == NEGATIVES
+
+
+def test_negatives_that_are_all_inapplicable_leave_nothing_behind():
+    assert applicable_negatives("No vaginal discharge", visit(30.0, "M")) == ""
+
+
+def test_no_negatives_stay_no_negatives():
+    assert applicable_negatives("", visit(30.0, "M")) == ""
+
+
+# ---- a plan line states its own order -------------------------------------------------------------
+
+
+def test_a_plan_line_is_restated_from_the_order_it_came_from():
+    event = {"metadata": {}, "medications": [{"drug_name": "azithromycin", "dosage": 750.0, "dosage_unit": "mg",
+                                              "route": "oral", "frequency": "once only"}]}
+    written = "2. azithromycin 750 mg oral every 24 hours, single dose."
+    assert align_plan_orders(written, note_context(event)) == "2. azithromycin 750 mg oral once only, single dose."
+
+
+def test_restating_keeps_the_author_s_spelling_and_register():
+    event = {"metadata": {}, "medications": [{"drug_name": "insulin glargine", "dosage": 10.0, "dosage_unit": "units",
+                                              "route": "subcutaneous", "frequency": "once daily"}]}
+    written = "Continue Insulin glargine 10 units PO twice daily."
+    assert align_plan_orders(written, note_context(event)) == "Continue Insulin glargine 10 units subcutaneous once daily."
+
+
+def test_a_route_written_as_an_abbreviation_is_left_alone():
+    event = {"metadata": {}, "medications": [{"drug_name": "amlodipine", "dosage": 5.0, "dosage_unit": "mg",
+                                              "route": "oral", "frequency": "once daily"}]}
+    written = "amlodipine 5 mg PO once daily"
+    assert align_plan_orders(written, note_context(event)) == written
+
+
+def test_a_line_with_no_order_behind_it_is_left_alone():
+    written = "cephalexin 500 mg oral every 6 hours for 7 days."
+    assert align_plan_orders(written, note_context({"metadata": {}, "medications": []})) == written
+
+
+# ---- prose the record contradicts ----------------------------------------------------------------
+
+
+def test_a_background_keeps_only_what_the_patient_has():
+    text = "Cellulitis, mild presentation against a background of Alzheimer's disease, Hypertension."
+    assert restate_background(text, note_context({"metadata": {}})) == \
+        "Cellulitis, mild presentation against a background of Hypertension."
+
+
+def test_a_background_of_nothing_true_is_dropped_whole():
+    text = "Cellulitis, mild presentation on a background of Alzheimer's disease."
+    assert restate_background(text, note_context({"metadata": {}})) == "Cellulitis, mild presentation."
+
+
+def test_a_duration_states_its_time_reference_once():
+    assert restate_duration("a fall at home since this morning ago.", note_context({"metadata": {}})) == \
+        "a fall at home about 12 hours ago."
+
+
+# ---- an exposure the patient could have had ------------------------------------------------------
+
+
+SILICOSIS = "dry cough for 4 months after years of quarrying and stone crushing without a respirator."
+LEAD = "tingling in the hands for 2 months, working in battery recycling."
+
+
+def exposure_context(occupation: str) -> NoteContext:
+    return NoteContext({"age": 40, "sex": "M", "occupation": occupation}, {"metadata": {}})
+
+
+@pytest.mark.parametrize("occupation", ["Stone quarry worker", "Bricklayer / construction worker", "Day laborer"])
+def test_dusty_work_keeps_the_exposure_as_written(occupation):
+    assert reconcile_exposure(SILICOSIS, exposure_context(occupation)) == SILICOSIS
+
+
+@pytest.mark.parametrize("occupation", ["Bank branch supervisor", "Pharmacist", "Retired civil servant"])
+def test_silicosis_without_dusty_work_is_dated_to_earlier_working_life(occupation):
+    assert reconcile_exposure(SILICOSIS, exposure_context(occupation)).endswith(
+        "after years of quarrying and stone crushing in earlier working life, without a respirator.")
+
+
+def test_lead_reaches_the_student_who_lives_beside_the_yard_not_the_one_who_works_there():
+    assert reconcile_exposure(LEAD, exposure_context("University student")).endswith(
+        "living beside an informal battery-recycling yard.")
+    assert reconcile_exposure(LEAD, exposure_context("Battery recycling worker")) == LEAD
+
+
+def test_environmental_lead_is_notified_to_public_health_not_to_an_employer():
+    written = "Occupational lead exposure with symptoms. Remove from exposure, occupational health notification."
+    assert reconcile_exposure(written, exposure_context("Retired bank executive")) == (
+        "Environmental lead exposure with symptoms. Remove from exposure, public health notification.")
+
+
+# ---- dating a pregnancy ---------------------------------------------------------------------------
+
+
+def test_a_visit_outside_any_pregnancy_carries_no_gestation():
+    conception, low, high = 300.0, *GESTATION_BOUNDS_WEEKS
+    assert _weeks_from(conception, {"metadata": {"date_offset": "-301 days"}}) is None
+    assert _weeks_from(conception, {"metadata": {"date_offset": "-1 days"}}) is None
+    assert _weeks_from(conception, {"metadata": {"date_offset": f"-{conception - low * 7:.0f} days"}}) == low
+    assert _weeks_from(conception, {"metadata": {"date_offset": f"-{conception - high * 7:.0f} days"}}) == high
+
+
+@pytest.mark.parametrize(("days", "expected"), [(7, "-1 weeks"), (44, "-6 weeks"), (60, "-2 months"), (365, "-12 months")])
+def test_a_date_offset_is_written_the_way_the_record_writes_it(days, expected):
+    assert _as_offset(days) == expected

@@ -156,8 +156,10 @@ SEQUELAE: tuple[Sequela, ...] = (
 LONG_TERM_FAMILIES: dict[str, re.Pattern] = {
     "HIV": re.compile(r"\bhiv\b|human immunodeficiency", re.I),
     "diabetes": re.compile(r"diabet|\bdka\b|hyperosmolar", re.I),
+    # The pregnancy exclusion is confined to the same clause: a history lists many diagnoses, and a
+    # pregnancy recorded elsewhere in it does not make an earlier hypertension gestational.
     "hypertension": re.compile(
-        r"(?<!pulmonary )(?<!portal )(?<!intracranial )(?<!gestational )hypertens(ion|ive)(?!.*pregnan)", re.I),
+        r"(?<!pulmonary )(?<!portal )(?<!intracranial )(?<!gestational )hypertens(ion|ive)(?![^;]*pregnan)", re.I),
     "chronic kidney disease": re.compile(r"chronic kidney|\bckd\b|end.stage (renal|kidney)|dialysis", re.I),
     "heart failure": re.compile(r"heart failure|cardiomyopathy", re.I),
     "epilepsy": re.compile(r"epilep", re.I),
@@ -184,7 +186,7 @@ BACKGROUND_CLAUSE = re.compile(r"background of ([^.;]+)", re.I)
 BACKGROUND_FAMILIES = {"dementia": re.compile(r"dementia|alzheimer", re.I),
                        "urinary incontinence": re.compile(r"incontinence", re.I)}
 # Sickle-cell content filed under another condition.
-SICKLE_CELL_NOTE = re.compile(r"sickle|vaso-?occlusive|avascular necrosis", re.I)
+SICKLE_CELL_NOTE = re.compile(r"sickle[\s\u2010-\u2015-]?cell|vaso-?occlusive|avascular necrosis", re.I)
 SICKLE_CELL = re.compile(r"sickle", re.I)
 
 # A proxy's one-off reason copied into every clinical note.
