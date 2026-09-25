@@ -13,6 +13,7 @@ from sampling.integrity_rules import (
     clinical_issues,
     contradicted_background,
     patient_issues,
+    outranking_flare,
     same_condition,
     segment_scope,
     session_issues,
@@ -191,3 +192,18 @@ def test_profiles_order_severities_and_floors():
 def test_lifestyle_plan_names_are_profiled_by_pattern():
     profile = profile_for("General nutrition planning for a growing child")
     assert profile is not None and profile.max_age <= 12
+
+
+def _visit(index, when, acuity):
+    return {"metadata": {"event_index": index, "date_offset": when, "acuity": acuity}}
+
+
+def test_an_emergency_reaches_for_the_flare_not_the_later_check_up():
+    flare = _visit(1, "-15 months", "Chronic - Acute Decompensation / Exacerbation")
+    routine = _visit(2, "-14 months", "Chronic - Stable / Routine Follow-up")
+    assert outranking_flare([flare, routine], 390.0) is flare
+
+
+def test_a_flare_outside_the_window_does_not_outrank():
+    flare = _visit(1, "-2 years", "Chronic - Acute Decompensation / Exacerbation")
+    assert outranking_flare([flare], 390.0) is None

@@ -324,6 +324,49 @@ def test_the_two_halves_of_the_chronic_rule_agree():
     assert "chronic_list_gap" not in codes and "listed_condition_unseen" not in codes
 
 
+def test_a_newer_visit_that_ignores_the_problem_does_not_make_a_citation_stale():
+    patient = _patient(medical_conditions=["Chronic Kidney Disease"])
+    encounters = [_encounter(1, "-24 months", "Chronic Kidney Disease",
+                             diagnoses=[{"name": "Chronic kidney disease, stage 3"},
+                                        {"name": "Essential (primary) hypertension"}]),
+                  _encounter(2, "-7 months", "Chronic Kidney Disease",
+                             diagnoses=[{"name": "Chronic kidney disease with uraemia"}])]
+    seed = _seed(("-6 months", [_segment("Hypertension", GROUNDED, linked=[1])]))
+    assert "stale_emr_link" not in _codes(patient, encounters, seed)
+
+
+def test_a_visit_after_the_chat_is_not_what_it_should_have_cited():
+    encounters = [_encounter(1, "-15 months", "Atrial Fibrillation"),
+                  _encounter(2, "-11 days", "Atrial Fibrillation")]
+    seed = _seed(("-12 days", [_segment("Atrial Fibrillation", GROUNDED, linked=[1])]))
+    assert "stale_emr_link" not in _codes(_patient(), encounters, seed)
+
+
+def test_a_crisis_in_a_known_chronic_illness_is_a_new_presentation():
+    patient = _patient(medical_conditions=["Hypertension"])
+    encounters = [_encounter(1, "-7 years", "Hypertension", acuity="Chronic - Stable / Routine Follow-up")]
+    seed = _seed(("-5 months", [_segment("Hypertensive Crisis (urgency/emergency)")]))
+    assert "new_but_recorded" not in _codes(patient, encounters, seed)
+
+
+def test_a_healed_wound_does_not_make_the_next_cut_old_news():
+    encounters = [_encounter(1, "-1 month", "Laceration Wound")]
+    seed = _seed(("-0 days", [_segment("Laceration Wound")]))
+    assert "new_but_recorded" not in _codes(_patient(), encounters, seed)
+
+
+def test_the_same_wound_days_later_is_still_the_same_wound():
+    encounters = [_encounter(1, "-1 month", "Laceration Wound")]
+    seed = _seed(("-3 weeks", [_segment("Laceration Wound")]))
+    assert "new_but_recorded" in _codes(_patient(), encounters, seed)
+
+
+def test_insomnia_returning_years_later_is_not_a_stale_episode():
+    encounters = [_encounter(1, "-5 years", "Insomnia, psychophysiological")]
+    seed = _seed(("-5 weeks", [_segment("Insomnia, psychophysiological", GROUNDED, linked=[1])]))
+    assert "stale_acute_link" not in _codes(_patient(), encounters, seed)
+
+
 def test_placeholder_clinician_is_flagged():
     encounter = _encounter(1, "-2 months", "Cough", author="Grace Clinical Officer")
     assert "clinician_placeholder" in _codes(_patient(), [encounter])

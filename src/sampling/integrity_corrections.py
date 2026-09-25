@@ -39,6 +39,7 @@ from sampling.integrity_rules import (
     LASTING_KINDS,
     can_record_another_episode,
     link_is_stale,
+    outranking_flare,
     AGE_BOUNDARY_TOLERANCE,
     DAYS_PER_YEAR,
     DT,
@@ -565,11 +566,17 @@ def correct_emr_grounding(segment: Dict[str, Any], issues: List[IssueCode], stat
     if segment["specific_condition_name"] in RETRIEVABLE_ADMIN_TOPICS:
         event = _latest_event_with_records(state, scope.session_days_ago)
     else:
-        event = (_latest_matching_event(state, segment["specific_condition_name"], scope.session_days_ago)
+        event = (_latest_matching_event(state, segment["specific_condition_name"], scope.session_days_ago,
+                                        urgent=_is_urgent(segment))
                  or _request_encounter(segment, state, session, scope))
     if event is None:
         return _ungroundable(segment, state.context(), scope)
     return _link_event(segment, event)
+
+
+def _is_urgent(segment: Dict[str, Any]) -> bool:
+    """Whether a segment presents as an emergency, and so belongs to a flare rather than a check-up."""
+    return segment["severity"] in (SeverityLevel.SEVERE.value, SeverityLevel.LIFE_THREATENING.value)
 
 
 def _drop_future_links(segment: Dict[str, Any], state: PatientState, scope: SegmentScope) -> Dict[str, Any]:
@@ -580,18 +587,31 @@ def _drop_future_links(segment: Dict[str, Any], state: PatientState, scope: Segm
     return _with(segment, linked_emr_event_indices=kept)
 
 
-def _latest_matching_event(state: PatientState, condition: str, session_days_ago: float) -> Optional[Dict[str, Any]]:
-    """The most recent usable encounter for this condition before the chat.
+def _latest_matching_event(state: PatientState, condition: str, session_days_ago: float,
+                           urgent: bool = False) -> Optional[Dict[str, Any]]:
+    """The encounter this segment should cite: the one it is about, before the chat.
 
     A finished episode that has gone stale is skipped rather than re-linked, or the correction
-    would put back the link the rule just objected to.
+    would put back the link the rule just objected to. A severe presentation reaches for the flare
+    it belongs to rather than the routine visit that happened to come after it.
+
+    Args:
+        state: The patient being corrected.
+        condition: What the segment is about.
+        session_days_ago: How long ago the conversation happens.
+        urgent: Whether the segment is a severe or life-threatening presentation.
+
+    Returns:
+        The encounter to cite, or `None` where the record holds none.
     """
     context = state.context()
     earlier = [event for event in state.events
                if encounter_matches(event, condition) and not encounter_fit_issues(event, context)
                and (parse_date_offset_days_ago(event["metadata"]["date_offset"]) or 0.0) > session_days_ago
                and not link_is_stale(event, session_days_ago)]
-    return min(earlier, key=lambda event: parse_date_offset_days_ago(event["metadata"]["date_offset"]) or 0.0, default=None)
+    flare = outranking_flare(earlier, session_days_ago) if urgent else None
+    return flare or min(earlier, key=lambda event: parse_date_offset_days_ago(event["metadata"]["date_offset"]) or 0.0,
+                        default=None)
 
 
 def _latest_event_with_records(state: PatientState, session_days_ago: float) -> Optional[Dict[str, Any]]:

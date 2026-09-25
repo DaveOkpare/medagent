@@ -667,6 +667,36 @@ def link_is_stale(event: Dict[str, Any], session_days_ago: float) -> bool:
     return event_days_ago - session_days_ago > FINISHED_EPISODE_DAYS
 
 
+# An emergency is grounded in the admission it belongs to, and a stable visit within this window
+# is the wrong thing for it to cite when a flare is sitting right there.
+FLARE_CONTEXT_DAYS = 90.0
+STABLE_ACUITY = "Chronic - Stable"
+
+
+def outranking_flare(events: Sequence[Dict[str, Any]], session_days_ago: float) -> Optional[Dict[str, Any]]:
+    """The recent unstable visit a severe presentation belongs to, if there is one.
+
+    A flare within `FLARE_CONTEXT_DAYS` outranks a routine follow-up even where the follow-up is
+    fractionally more recent: the admission is what the conversation is actually about. Every rule
+    that chooses what a segment cites asks this first, so they cannot overwrite one another.
+
+    Args:
+        events: The encounters already known to suit the segment.
+        session_days_ago: How long ago the conversation happens.
+
+    Returns:
+        The most recent qualifying flare, or `None`.
+    """
+    flares = [event for event in events
+              if not (event["metadata"].get("acuity") or "").startswith(STABLE_ACUITY)
+              and _days_ago(event) - session_days_ago <= FLARE_CONTEXT_DAYS]
+    return min(flares, key=_days_ago, default=None)
+
+
+def _days_ago(event: Dict[str, Any]) -> float:
+    return parse_date_offset_days_ago(event["metadata"]["date_offset"]) or 0.0
+
+
 def _is_clinical_encounter(event: Dict[str, Any]) -> bool:
     profile = profile_for(event["metadata"].get("linked_condition") or "")
     return profile is None or profile.is_encounter

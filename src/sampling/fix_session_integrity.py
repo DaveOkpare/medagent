@@ -68,6 +68,7 @@ from sampling.integrity_rules import (
     contradicted_background,
     encounter_fit_issues,
     expected_complexity,
+    outranking_flare,
     patient_issues,
     repeated_one_off_events,
     same_condition,
@@ -548,12 +549,6 @@ def fix_patient(mrn: str, data: CohortData, run: CohortRun) -> None:
     run.report.after.update(_audit(state.patient, state.events, record, data.media))
 
 
-# An emergency is grounded in the admission it belongs to, and a stable visit within this window
-# is the wrong thing for it to cite when a flare is sitting right there.
-FLARE_CONTEXT_DAYS = 90.0
-STABLE_ACUITY = "Chronic - Stable"
-
-
 def prefer_the_closest_encounter(state: PatientState, record: Dict[str, Any]) -> List[str]:
     """Repoint every citation at the most recent visit for that problem before the chat.
 
@@ -610,13 +605,9 @@ def _closest_for_condition(state: PatientState, cited: Dict[str, Any], session_d
     def days_ago(event):
         return parse_date_offset_days_ago(event["metadata"]["date_offset"]) or 0.0
 
-    if urgent:
-        flares = [event for event in candidates
-                  if not (event["metadata"].get("acuity") or "").startswith(STABLE_ACUITY)
-                  and days_ago(event) - session_days <= FLARE_CONTEXT_DAYS]
-        if flares:
-            return min(flares, key=days_ago)["metadata"]["event_index"]
-    return min(candidates, key=days_ago)["metadata"]["event_index"]
+    flare = outranking_flare(candidates, session_days) if urgent else None
+    chosen = flare or min(candidates, key=days_ago)
+    return chosen["metadata"]["event_index"]
 
 
 def _audit(patient: Dict[str, Any], events: Sequence[Dict[str, Any]], record: Dict[str, Any], media: MediaByMrn) -> Counter:

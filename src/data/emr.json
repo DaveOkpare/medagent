@@ -243502,7 +243502,7 @@
         "date_offset": "-4 years",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Knee Sprain",
         "diagnoses": [
@@ -255167,7 +255167,7 @@
       "note": {
         "note_type": "ICU Daily Progress Note",
         "author_role": {
-          "name": "Dr. Omar Bashir",
+          "name": "Dr. Khalid Bashir",
           "sex": "M",
           "specialty": "Emergency Medicine",
           "facility_tier": "District/General Hospital"

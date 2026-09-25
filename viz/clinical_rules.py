@@ -261,8 +261,18 @@ NEWER_ENCOUNTER_MIN_GAP_DAYS = 30.0
 STALE_ACUTE_LINK_DAYS = 730.0
 # A first "acute" visit for something named as long-standing is the start of a chronic story.
 LONG_STANDING_WORDING = re.compile(r"chronic|frailty|long-term|disability|sequel", re.I)
+# Problems that go quiet for years and then return. The visit that first worked one up stays the
+# right thing for a later conversation to reach for, however long the gap.
+RELAPSING_CONDITION = re.compile(r"insomnia|migraine|gout|eczema|atopic dermatitis", re.I)
 EMERGENCY_CONTEXT_DAYS = 90.0
 SAME_EPISODE_DAYS = 30.0
+# A wound heals. An injury recorded longer ago than this is a closed episode, so a fresh cut is a
+# fresh cut rather than the same one being presented twice.
+INJURY_HEALING_DAYS = 21.0
+INJURY_WORDING = re.compile(r"injur|wound|laceration|burn|sprain|fracture|bite|trauma", re.I)
+# An acute event in a known chronic illness -- a hypertensive crisis, an asthma attack, a sickle
+# cell crisis -- is a new presentation, not the standing disease being reported twice.
+ACUTE_EVENT_WORDING = re.compile(r"crisis|attack|exacerbation|decompensat|emergency|flare|ketoacidosis|\bdka\b", re.I)
 
 # ---- people ------------------------------------------------------------------------------------
 

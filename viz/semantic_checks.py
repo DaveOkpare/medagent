@@ -843,11 +843,35 @@ def check_stale_emr_links(record: PatientRecord, context: CohortContext) -> Iter
                                f"for '{cited.condition}'", segment.node, cited.node, newer.node)
 
 
+def _covers(encounter: Encounter, condition: str) -> bool:
+    """Whether a visit addressed a condition, as its headline problem or among what it diagnosed.
+
+    A kidney visit that codes essential hypertension is where that patient's blood pressure was
+    last dealt with, and a later admission for uraemia that never mentions it is not.
+
+    Args:
+        encounter: The visit.
+        condition: The condition to look for.
+
+    Returns:
+        `True` where the visit addressed the condition.
+    """
+    if not condition:
+        return False
+    return same_condition(condition, encounter.condition) or same_condition(condition, encounter.diagnosis_text)
+
+
 def _newer_same_condition(record: PatientRecord, cited: Encounter, segment: Segment) -> Encounter | None:
-    key = _normalized(cited.condition)
+    """The most recent visit before the chat that addresses what the segment is about.
+
+    A newer visit for the same problem only displaces the citation where it also addresses what
+    the segment is about: a later admission for uraemia does not supersede the kidney visit where
+    this patient's blood pressure was last dealt with.
+    """
+    key, topic = _normalized(cited.condition), segment.condition or cited.condition
     candidates = [e for e in record.encounters
-                  if key and _normalized(e.condition) == key
-                  and cited.days + rules.NEWER_ENCOUNTER_MIN_GAP_DAYS < e.days <= segment.days + 1]
+                  if key and _normalized(e.condition) == key and _covers(e, topic)
+                  and cited.days + rules.NEWER_ENCOUNTER_MIN_GAP_DAYS < e.days <= segment.days]
     return max(candidates, key=lambda e: e.days, default=None)
 
 
@@ -868,7 +892,8 @@ def check_stale_acute_links(record: PatientRecord, context: CohortContext) -> It
 def _is_old_acute_episode(record: PatientRecord, cited: Encounter, segment: Segment) -> bool:
     acute = cited.acuity.startswith(ACUTE_ACUITY_PREFIXES)
     chronic = (any(same_condition(cited.condition, c) for c in record.conditions)
-               or bool(rules.LONG_STANDING_WORDING.search(cited.condition)))
+               or bool(rules.LONG_STANDING_WORDING.search(cited.condition))
+               or bool(rules.RELAPSING_CONDITION.search(cited.condition)))
     return acute and not chronic and segment.days - cited.days > rules.STALE_ACUTE_LINK_DAYS
 
 
@@ -888,8 +913,10 @@ def check_emergency_links(record: PatientRecord, context: CohortContext) -> Iter
 
 
 def _recent_flare(record: PatientRecord, cited: Encounter, segment: Segment) -> Encounter | None:
+    """A recent unstable visit for what the segment presents, which it should cite instead."""
+    topic = segment.condition or cited.condition
     return next((e for e in record.encounters
-                 if _normalized(e.condition) == _normalized(cited.condition)
+                 if _normalized(e.condition) == _normalized(cited.condition) and _covers(e, topic)
                  and not e.acuity.startswith(STABLE_ACUITY_PREFIX)
                  and 0 <= segment.days - e.days <= rules.EMERGENCY_CONTEXT_DAYS), None)
 
@@ -909,13 +936,22 @@ def check_new_but_recorded(record: PatientRecord, context: CohortContext) -> Ite
 
 
 def _same_problem(first: str, second: str) -> bool:
-    """Exact name match, or both names in the same long-term family (e.g. two spellings of HIV)."""
+    """Exact name match, or both names in the same long-term family (e.g. two spellings of HIV).
+
+    An acute event is never the standing illness it belongs to: a hypertensive crisis in a known
+    hypertensive is a new presentation, which is most of acute care.
+    """
     if _normalized(first) and _normalized(first) == _normalized(second):
         return True
+    if rules.ACUTE_EVENT_WORDING.search(first):
+        return False
     return any(p.search(first) and p.search(second) for p in rules.LONG_TERM_FAMILIES.values())
 
 
 def _still_current(encounter: Encounter, segment: Segment) -> bool:
+    """Whether the recorded episode is still the one a chat this much later would be about."""
+    if rules.INJURY_WORDING.search(encounter.condition):
+        return segment.days - encounter.days <= rules.INJURY_HEALING_DAYS
     long_term = encounter.acuity.startswith(CHRONIC_ACUITY_PREFIX) or any(
         pattern.search(encounter.diagnosis_text) for pattern in rules.LONG_TERM_FAMILIES.values())
     return long_term or segment.days - encounter.days <= rules.SAME_EPISODE_DAYS
