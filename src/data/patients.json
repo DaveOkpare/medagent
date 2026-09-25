@@ -205874,7 +205874,7 @@
       },
       {
         "event_index": 3,
-        "planned_date_offset": "-14 months",
+        "planned_date_offset": "-13 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",

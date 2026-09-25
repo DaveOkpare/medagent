@@ -68019,7 +68019,7 @@
             "icd10_code": "B65.1"
           },
           {
-            "name": "Pregnant state, incidental (33 weeks' gestation)",
+            "name": "Pregnant state, incidental (27 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -68046,7 +68046,7 @@
         "note": {
           "admission_diagnosis": "Hepatosplenic schistosomiasis (severe)",
           "discharge_diagnosis": "Hepatosplenic schistosomiasis",
-          "hospital_course_narrative": "Mukamana presents with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 3 months, with regular swimming and washing in a local lake. No jaundice. On admission: BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 59.5 kg. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "hospital_course_narrative": "Mukamana presents with intermittent abdominal pain, loose stools with streaks of blood and tiredness for 3 months, with regular swimming and washing in a local lake. No jaundice. On admission: BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 59.5 kg. Pale, firm hepatomegaly with splenomegaly 8 cm below the costal margin, prominent abdominal veins. Freshwater exposure with S. mansoni eggs on Kato-Katz stool microscopy; periportal fibrosis on ultrasound marks hepatosplenic disease. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge. She is 27 weeks' pregnant by dates and booked for antenatal care.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "Praziquantel 40 mg/kg single dose taken with food, avoid contact with lake water, community mass drug administration information. Return with vomiting blood, black stools, abdominal swelling or yellow eyes."
         }
@@ -68126,7 +68126,7 @@
             "icd10_code": "R60.1"
           },
           {
-            "name": "Pregnant state, incidental (35 weeks' gestation)",
+            "name": "Pregnant state, incidental (29 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -68151,7 +68151,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Mukamana presents with progressive swelling of the face, legs and abdomen for 4 weeks. No chest pain, no jaundice, no reduced urine. She is 35 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Mukamana presents with progressive swelling of the face, legs and abdomen for 4 weeks. No chest pain, no jaundice, no reduced urine. She is 29 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 59.5 kg. Periorbital puffiness, pitting oedema to the knees, JVP not raised, no hepatomegaly, no ascites.",
           "assessment": "Generalised oedema under evaluation, moderate presentation. Generalised oedema assessed for renal (nephrotic), cardiac, hepatic and nutritional causes; heavy proteinuria with low albumin points to nephrotic syndrome.",
           "plan": "1. Investigations: Urinalysis (Dipstick), Renal Function Panel, Liver Function Tests, Serum Albumin. 2. Urine protein quantification, albumin, renal and liver function, echocardiogram if cardiac features, salt restriction and review with results. 3. Return with breathlessness, reduced urine, chest pain or fever."
@@ -68256,7 +68256,7 @@
             "icd10_code": "O00.10"
           },
           {
-            "name": "Pregnant state, incidental (40 weeks' gestation)",
+            "name": "Pregnant state, incidental (8 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -101093,10 +101093,6 @@
           {
             "name": "Acute liver failure from hepatitis A",
             "icd10_code": "B15.0"
-          },
-          {
-            "name": "Pregnant state, incidental (27 weeks' gestation)",
-            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -101122,7 +101118,7 @@
         "note": {
           "admission_diagnosis": "Acute liver failure from hepatitis A (severe)",
           "discharge_diagnosis": "Acute liver failure from hepatitis A",
-          "hospital_course_narrative": "Chiamaka presents with fever, nausea, loss of appetite and right upper abdominal discomfort followed by yellow eyes and dark urine for 5 days. No alcohol use. On admission: BP 118/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 62.0 kg. Deep jaundice, drowsy with asterixis, bruising at venepuncture sites. Acute hepatitis with markedly raised ALT and positive anti-HAV IgM; INR guides assessment for acute liver failure. Treated with supportive care; improved steadily with treatment and was clinically stable for discharge. She is 27 weeks' pregnant by dates and booked for antenatal care.",
+          "hospital_course_narrative": "Chiamaka presents with fever, nausea, loss of appetite and right upper abdominal discomfort followed by yellow eyes and dark urine for 5 days. No alcohol use. On admission: BP 118/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 62.0 kg. Deep jaundice, drowsy with asterixis, bruising at venepuncture sites. Acute hepatitis with markedly raised ALT and positive anti-HAV IgM; INR guides assessment for acute liver failure. Treated with supportive care; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "Rest, adequate oral fluids and carbohydrate intake, avoid alcohol and paracetamol above 2 g daily, hand hygiene, household contacts offered vaccination. Return urgently with confusion, sleepiness, vomiting, or bleeding from gums or nose."
         }
@@ -101192,7 +101188,7 @@
             "icd10_code": "K58.9"
           },
           {
-            "name": "Pregnant state, incidental (37 weeks' gestation)",
+            "name": "Pregnant state, incidental (5 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -101216,7 +101212,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Chiamaka gives a history of recurrent lower abdominal cramping relieved by opening the bowels, alternating constipation and loose stools, and bloating for about a year. No rectal bleeding, no weight loss, no family history of bowel cancer, no nocturnal diarrhoea. She is 37 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Chiamaka gives a history of recurrent lower abdominal cramping relieved by opening the bowels, alternating constipation and loose stools, and bloating for about a year. No rectal bleeding, no weight loss, no family history of bowel cancer, no nocturnal diarrhoea. She is 5 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 62.0 kg. Well, abdomen soft with mild left iliac fossa tenderness, no masses.",
           "assessment": "Irritable bowel syndrome (mixed type), moderate presentation on a background of Hypertension, Chronic Kidney Disease, Chronic Heart Failure. Rome IV criteria met with no red flags; normal blood count, CRP and stool microscopy.",
           "plan": "1. Investigations: Full Blood Count, C-Reactive Protein, Stool Microscopy. 2. hyoscine butylbromide 10 mg oral three times daily, as required for 4 weeks. 3. Explanation and reassurance, regular meals, soluble fibre, reduce gas-forming foods, stress management and hyoscine for cramps. 4. Return with rectal bleeding, weight loss, night-time symptoms or change in pattern after age 50."
@@ -101301,7 +101297,7 @@
             "icd10_code": "J47.9"
           },
           {
-            "name": "Pregnant state, incidental (37 weeks' gestation)",
+            "name": "Pregnant state, incidental (5 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -101328,7 +101324,7 @@
         "note": {
           "admission_diagnosis": "Infective exacerbation of bronchiectasis (severe)",
           "discharge_diagnosis": "Infective exacerbation of bronchiectasis",
-          "hospital_course_narrative": "Chiamaka presents with fever, more sputum than usual with streaks of blood and breathlessness for 3 days. On admission: BP 120/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 88% on room air, weight 62.0 kg. Febrile, increased sputum volume with streaks of blood, hypoxic on air. Chronic suppurative cough with clubbing and crackles; imaging shows dilated thick-walled bronchi consistent with bronchiectasis. Treated with ceftriaxone 2 g; improved steadily with treatment and was clinically stable for discharge. She is 37 weeks' pregnant by dates and booked for antenatal care.",
+          "hospital_course_narrative": "Chiamaka presents with fever, more sputum than usual with streaks of blood and breathlessness for 3 days. On admission: BP 120/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 88% on room air, weight 62.0 kg. Febrile, increased sputum volume with streaks of blood, hypoxic on air. Chronic suppurative cough with clubbing and crackles; imaging shows dilated thick-walled bronchi consistent with bronchiectasis. Treated with ceftriaxone 2 g; improved steadily with treatment and was clinically stable for discharge. She is 5 weeks' pregnant by dates and booked for antenatal care.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "Daily airway clearance physiotherapy, sputum culture, salbutamol before physiotherapy, and early antibiotics for exacerbations. Return with increasing sputum, fever, breathlessness or coughing more than a spoonful of blood."
         }
@@ -101396,7 +101392,7 @@
             "icd10_code": "O00.10"
           },
           {
-            "name": "Pregnant state, incidental (40 weeks' gestation)",
+            "name": "Pregnant state, incidental (8 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -101421,7 +101417,7 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Ruptured tubal ectopic pregnancy, life-threatening: Two large-bore lines, crossmatch 4 units, resuscitate and immediate laparotomy She is 40 weeks' pregnant by dates and booked for antenatal care.",
+          "reason": "Ruptured tubal ectopic pregnancy, life-threatening: Two large-bore lines, crossmatch 4 units, resuscitate and immediate laparotomy She is 8 weeks' pregnant by dates and booked for antenatal care.",
           "daily_notes": "Day 1: Chiamaka presents with sudden severe lower abdominal pain, shoulder tip pain and fainting about 6 hours before arrival, with 7 weeks of missed periods. No fever, no previous similar episodes. Pale, hypotensive, tachycardic, distended tender abdomen with guarding, cervical excitation tenderness. Started Ringer's lactate 1000 mL intravenous every 8 hours; morphine 5 mg intravenous every 6 hours. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
           "assessment": "Ruptured tubal ectopic pregnancy, life-threatening presentation on a background of Hypertension, Chronic Kidney Disease, Chronic Heart Failure. Haemodynamic shock with positive pregnancy test and haemoperitoneum on ultrasound is a ruptured ectopic pregnancy until proven otherwise.",
           "operative_log": "Emergency laparotomy under general anaesthesia: 1.8 L haemoperitoneum, ruptured left ampullary ectopic pregnancy; left salpingectomy, right tube normal, autotransfusion not available, peritoneal lavage. Transfused 3 units. Estimated blood loss 2,000 mL",
@@ -102306,6 +102302,10 @@
           {
             "name": "Chronic Kidney Disease, unspecified",
             "icd10_code": "N18.9"
+          },
+          {
+            "name": "Pregnant state, incidental (13 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -102329,7 +102329,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Chiamaka presents for routine chronic‑disease follow‑up. She reports feeling generally stable with mild shortness of breath only when climbing several flights of stairs and occasional mild ankle swelling at the end of the day. She states she is able to rest when needed and has not needed to interrupt daily activities beyond pacing herself. No chest pain, palpitations, syncope, orthopnea, or nocturnal cough. No new gastrointestinal or urinary symptoms. She notes that her parents remain actively involved in coordinating appointments and medication refills. Financial concerns persist, but no immediate barrier to obtaining current medicines was reported.",
+          "subjective": "Chiamaka presents for routine chronic‑disease follow‑up. She reports feeling generally stable with mild shortness of breath only when climbing several flights of stairs and occasional mild ankle swelling at the end of the day. She states she is able to rest when needed and has not needed to interrupt daily activities beyond pacing herself. No chest pain, palpitations, syncope, orthopnea, or nocturnal cough. No new gastrointestinal or urinary symptoms. She notes that her parents remain actively involved in coordinating appointments and medication refills. Financial concerns persist, but no immediate barrier to obtaining current medicines was reported. She is 13 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "Vital signs: BP 138/84 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.8 °C, SpO2 96% on room air. Weight 62 kg, Height 165 cm, BMI 25.0 kg/m2. General: alert, oriented, no acute distress. HEENT: normocephalic, mucous membranes moist. Cardiovascular: regular rate and rhythm, S1,S2 normal, mild S3 gallop audible, no murmurs. Pulmonary: clear to auscultation bilaterally, no crackles. Extremities: 1+ pitting edema to both ankles, no cyanosis. Abdomen: soft, non-tender, no hepatomegaly. No peripheral cyanosis or clubbing.\nLaboratory review: BNP 150 pg/mL (↑), Creatinine 1.5 mg/dL (↑), eGFR 45 mL/min/1.73m2 (↓), K+ 4.6 mEq/L (normal), Na+ 138 mEq/L (normal), Hemoglobin 11.2 g/dL (↓).",
           "assessment": "1. Chronic heart failure, NYHA class II – mild exertional dyspnea and trace ankle edema, BNP mildly elevated but stable.\n2. Essential hypertension – BP mildly elevated today but overall controlled with current regimen.\n3. Chronic kidney disease stage 3 – stable creatinine/eGFR, no electrolyte abnormalities.\nOverall clinical picture remains stable compared with prior visits; no evidence of decompensation.",
           "plan": "1. Continue current guideline‑directed medical therapy: furosemide 40 mg PO daily, methyldopa 250 mg PO daily, metoprolol succinate 50 mg PO daily, spironolactone 25 mg PO daily, amlodipine 5 mg PO daily. Reinforce adherence; verify refill availability given lack of insurance and explore generic options if cost becomes barrier.\n2. Fluid management: advise sodium restriction <2 g/day, fluid intake ≤2 L/day, daily weight monitoring; increase furosemide by 20 mg if edema progresses.\n3. Activity: encourage gentle ambulation as tolerated, avoid abrupt exertion; reassess functional class at next visit.\n4. Labs: repeat BNP, renal panel (creatinine, eGFR, electrolytes) and CBC in 3 months or sooner if symptoms worsen.\n5. Education: reviewed signs of worsening heart failure (rapid weight gain >2 kg in 3 days, increased dyspnea, new cough, swelling) and instructed patient and parents to seek care promptly.\n6. Follow‑up: schedule routine outpatient CHF clinic review in 3 months; earlier appointment if any decompensation signs develop.\n7. Social/Financial: offered counseling on medication assistance programs and discussed potential use of lower‑cost generic formulations."
@@ -102581,6 +102581,10 @@
           {
             "name": "Chronic kidney disease with uraemia and hyperkalaemia",
             "icd10_code": "N18.5"
+          },
+          {
+            "name": "Pregnant state, incidental (21 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -102605,7 +102609,7 @@
         },
         "note": {
           "reason": "Chronic kidney disease with uraemia and hyperkalaemia, life-threatening: Admitted for uraemia with hyperkalaemia: calcium gluconate, insulin-dextrose, furosemide and urgent haemodialysis via temporary catheter",
-          "daily_notes": "Day 1: Chiamaka presents with reduced urine, breathlessness, vomiting, itching and confusion over 4 days. No NSAID or herbal use. Breathless with bibasal crackles, confused, asterixis, uraemic fetor, pericardial rub. Started calcium gluconate 10% 10 mL intravenous every 24 hours; insulin (soluble) 10 units intravenous once only; furosemide 40 mg intravenous twice daily. Day 2-3: received 3 sessions of haemodialysis with correction of potassium and uraemic symptoms, and was listed for arteriovenous fistula creation.",
+          "daily_notes": "Day 1: Chiamaka presents with reduced urine, breathlessness, vomiting, itching and confusion over 4 days. No NSAID or herbal use. Breathless with bibasal crackles, confused, asterixis, uraemic fetor, pericardial rub. Started calcium gluconate 10% 10 mL intravenous every 24 hours; insulin (soluble) 10 units intravenous once only; furosemide 40 mg intravenous twice daily. Day 2-3: received 3 sessions of haemodialysis with correction of potassium and uraemic symptoms, and was listed for arteriovenous fistula creation. She is 21 weeks' pregnant by dates and booked for antenatal care.",
           "assessment": "Chronic kidney disease with uraemia and hyperkalaemia, life-threatening presentation on a background of Hypertension, Chronic Heart Failure. Progressive CKD with anaemia and proteinuria, secondary to hypertension and diabetes; renal replacement planning started as eGFR declines.",
           "operative_log": null,
           "observations": "Admission vitals BP 136/86 mmHg, PR 85 bpm, RR 17/min, SpO2 97%, Temp 37.0°C; hourly observations and fluid balance charted, trending toward normal by day 3."
@@ -102732,6 +102736,10 @@
           {
             "name": "Tuberculous lymphadenitis",
             "icd10_code": "A18.2"
+          },
+          {
+            "name": "Pregnant state, incidental (25 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -102755,7 +102763,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Chiamaka gives a history of painless enlarging neck swellings with night sweats and weight loss for 6 weeks now. No dental infection, no difficulty swallowing.",
+          "subjective": "Chiamaka gives a history of painless enlarging neck swellings with night sweats and weight loss for 6 weeks now. No dental infection, no difficulty swallowing. She is 25 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 116/76 mmHg, PR 85 bpm, Temp 39.1°C, RR 18/min, SpO2 97% on room air, weight 65 kg. Matted cervical nodes with a discharging sinus, fever and wasting.",
           "assessment": "Tuberculous lymphadenitis, life-threatening presentation on a background of Hypertension, Chronic Kidney Disease, Chronic Heart Failure. Chronic matted cervical lymphadenopathy with constitutional symptoms; fine needle aspirate showed caseating granulomas with GeneXpert MTB detected.",
           "plan": "1. Investigations: HIV Rapid Test, Full Blood Count, Liver Function Tests, Chest XRAY. 2. rifampicin/isoniazid/pyrazinamide/ethambutol 600 mg oral once daily for 2 months intensive phase. 3. pyridoxine 25 mg oral once daily, throughout TB treatment. 4. Start 6-month RHZE/RH regimen with pyridoxine, HIV test, and review nodes monthly; paradoxical enlargement may occur early. 5. Return with increasing neck swelling, discharge, yellow eyes or rash."
@@ -102879,6 +102887,10 @@
           {
             "name": "Chronic heart failure, unspecified",
             "icd10_code": "I50.9"
+          },
+          {
+            "name": "Pregnant state, incidental (30 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -102902,7 +102914,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Chiamaka presents with a 2‑day history of burning sensation during urination, increased frequency, and cloudy urine. Denies fever, flank pain, vaginal discharge, nausea or vomiting. No recent sexual activity change. Adherent to her chronic meds. Concerned about cost of treatment but wishes to resolve symptoms quickly. Reports baseline fatigue from CHF but no change today.\nPast medical history: hypertension, chronic kidney disease (stage 3), chronic heart failure (NYHA II). No known drug allergies.\nSocial: University law student, lives with parents who assist with medical care. Uninsured. No tobacco or alcohol use.\nFamily: Non‑contributory.\nReview of systems: otherwise negative.",
+          "subjective": "Chiamaka presents with a 2‑day history of burning sensation during urination, increased frequency, and cloudy urine. Denies fever, flank pain, vaginal discharge, nausea or vomiting. No recent sexual activity change. Adherent to her chronic meds. Concerned about cost of treatment but wishes to resolve symptoms quickly. Reports baseline fatigue from CHF but no change today.\nPast medical history: hypertension, chronic kidney disease (stage 3), chronic heart failure (NYHA II). No known drug allergies.\nSocial: University law student, lives with parents who assist with medical care. Uninsured. No tobacco or alcohol use.\nFamily: Non‑contributory.\nReview of systems: otherwise negative. She is 30 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "Vital signs: BP 150/92 mmHg, HR 92 bpm, Temp 38.2°C, RR 16 breaths/min, O2 sat 98% on room air. Weight 68 kg, Height 165 cm. General: alert, in no acute distress. Abdomen: soft, non‑tender, no suprapubic tenderness. No costovertebral angle tenderness. No lower extremity edema. Urine dipstick: +leukocyte esterase, +nitrites, cloudy appearance. Microscopy: 12 WBC/HPF, numerous bacteria.\nLaboratory: Renal panel as above; CBC within normal limits.",
           "assessment": "1. Acute uncomplicated urinary tract infection (cystitis) confirmed by positive leukocyte esterase, nitrites and pyuria on urinalysis. No systemic signs of pyelonephritis.\n2. Essential hypertension, currently controlled on methyldopa 250 mg3. Chronic kidney disease, stage 3, stable (eGFR 45).\n4. Chronic heart failure, compensated, on guideline‑directed therapy.",
           "plan": "1. Start cefixime 400 mg PO daily for 5 days.\n2. Phenazopyridine 200 mg PO TID for symptomatic relief, max 2 days.\n3. Encourage oral hydration (≥2 L/day) and complete full course of antibiotics.\n4. Continue current antihypertensive, diuretic, and heart‑failure regimen unchanged.\n5. Re‑check serum creatinine/eGFR in 2 weeks; monitor for any worsening of renal function.\n6. Educate patient on red‑flag symptoms: fever >38.5°C, flank pain, new edema, decreased urine output – return promptly if occur.\n7. Follow‑up visit in 1 week (or sooner if symptoms persist)."
@@ -103036,6 +103048,10 @@
           {
             "name": "Chronic kidney disease with uraemia and hyperkalaemia",
             "icd10_code": "N18.5"
+          },
+          {
+            "name": "Pregnant state, incidental (34 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -103060,7 +103076,7 @@
         },
         "note": {
           "reason": "Chronic kidney disease with uraemia and hyperkalaemia, life-threatening: Admitted for uraemia with hyperkalaemia: calcium gluconate, insulin-dextrose, furosemide and urgent haemodialysis via temporary catheter",
-          "daily_notes": "Day 1: Chiamaka presents with reduced urine, breathlessness, vomiting, itching and confusion over 2 days. No NSAID or herbal use. Breathless with bibasal crackles, confused, asterixis, uraemic fetor, pericardial rub. Started calcium gluconate 10% 10 mL intravenous every 24 hours; insulin (soluble) 10 units intravenous once only; furosemide 40 mg intravenous twice daily. Day 2-3: received 3 sessions of haemodialysis with correction of potassium and uraemic symptoms, and was listed for arteriovenous fistula creation.",
+          "daily_notes": "Day 1: Chiamaka presents with reduced urine, breathlessness, vomiting, itching and confusion over 2 days. No NSAID or herbal use. Breathless with bibasal crackles, confused, asterixis, uraemic fetor, pericardial rub. Started calcium gluconate 10% 10 mL intravenous every 24 hours; insulin (soluble) 10 units intravenous once only; furosemide 40 mg intravenous twice daily. Day 2-3: received 3 sessions of haemodialysis with correction of potassium and uraemic symptoms, and was listed for arteriovenous fistula creation. She is 34 weeks' pregnant by dates and booked for antenatal care.",
           "assessment": "Chronic kidney disease with uraemia and hyperkalaemia, life-threatening presentation on a background of Hypertension, Chronic Heart Failure, Chronic post-stroke care, Chronic Liver Disease. Progressive CKD with anaemia and proteinuria, secondary to hypertension and diabetes; renal replacement planning started as eGFR declines.",
           "operative_log": null,
           "observations": "Admission vitals BP 136/86 mmHg, PR 83 bpm, RR 17/min, SpO2 97%, Temp 36.6°C; hourly observations and fluid balance charted, trending toward normal by day 3."
@@ -267903,10 +267919,6 @@
           {
             "name": "Chronic peptic ulcer disease, unspecified site",
             "icd10_code": "K27.9"
-          },
-          {
-            "name": "Pregnant state, incidental (6 weeks' gestation)",
-            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -267930,7 +267942,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Betty reports a 2‑day history of mild dysuria characterized by burning sensation during urination and increased urinary frequency. She denies fever, flank pain, hematuria, vaginal discharge or foul odor. No recent sexual activity changes. No known drug allergies. She is taking omeprazole 20 mg daily for chronic peptic ulcer disease and reports good adherence. No new medications or herbal products started recently. She is 6 weeks' pregnant by dates, newly confirmed and not yet booked for antenatal care.",
+          "subjective": "Betty reports a 2‑day history of mild dysuria characterized by burning sensation during urination and increased urinary frequency. She denies fever, flank pain, hematuria, vaginal discharge or foul odor. No recent sexual activity changes. No known drug allergies. She is taking omeprazole 20 mg daily for chronic peptic ulcer disease and reports good adherence. No new medications or herbal products started recently.",
           "objective": "Vitals: BP 118/76 mmHg, HR 80 bpm, RR 16 breaths/min, Temp 37.2°C, SpO2 98% on room air. Weight 64 kg, Height 162 cm. General: well‑appearing, no fever. Abdomen soft, non‑tender, no CVA tenderness. External genitalia normal, mild suprapubic tenderness on palpation. Urine dipstick: leukocyte esterase positive, nitrite positive. Microscopy: >10 WBC/HPF, bacteria present, minimal RBC. No peripheral edema.\nPhysical exam otherwise unremarkable.",
           "assessment": "Uncomplicated acute cystitis (urinary tract infection) confirmed by positive leukocyte esterase, nitrite on dipstick and pyuria on microscopy. No signs of upper tract involvement or systemic illness. Chronic peptic ulcer disease remains stable on omeprazole.",
           "plan": "1. Nitrofurantoin 100 mg PO BID for 5 days – complete full course.\n2. Continue omeprazole 20 mg PO daily for chronic ulcer disease.\n3. Paracetamol 500 mg PO PRN for dysuria discomfort.\n4. Increase fluid intake, empty bladder frequently.\n5. Education on medication adherence, possible side‑effects of nitrofurantoin (nausea, GI upset), and when to seek care (fever, flank pain, worsening urgency).\n6. Return visit in 7‑10 days or sooner if symptoms persist or worsen.\n7. No urine culture ordered at this visit due to classic presentation and low resistance pattern locally, but advise to obtain culture if no improvement."
@@ -268043,10 +268055,6 @@
           {
             "name": "HIV infection, newly diagnosed",
             "icd10_code": "B20"
-          },
-          {
-            "name": "Pregnant state, incidental (10 weeks' gestation)",
-            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -268069,7 +268077,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Betty reports recurrent fevers, weight loss and oral sores for 2 months now, with a reactive HIV test at the testing centre. No cough on tb screen, no neck stiffness, no severe headache. She is 10 weeks' pregnant by dates, newly confirmed and not yet booked for antenatal care.",
+          "subjective": "Betty reports recurrent fevers, weight loss and oral sores for 2 months now, with a reactive HIV test at the testing centre. No cough on tb screen, no neck stiffness, no severe headache.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 64.0 kg. Oral candidiasis, generalised small lymph nodes, weight 4 kg below usual, chest clear.",
           "assessment": "HIV infection, newly diagnosed, moderate presentation on a background of Chronic Peptic Ulcer Disease. Confirmed HIV infection by national testing algorithm; baseline CD4 and cryptococcal antigen guide same-day ART start and prophylaxis.",
           "plan": "1. Investigations: HIV Confirmatory Testing, CD4 Count, Serum Cryptococcal Antigen, Renal Function Panel. 2. tenofovir/lamivudine/dolutegravir 300 mg oral once daily, lifelong. 3. co-trimoxazole 960 mg oral once daily, until CD4 above 350 and viral load suppressed. 4. fluconazole 200 mg oral once daily for 14 days. 5. Same-week ART start with TLD after counselling, co-trimoxazole prophylaxis, TB preventive therapy once active TB excluded, partner notification and disclosure support. 6. Return with fever, cough, severe headache, confusion or rash in the first weeks of ART."
@@ -268188,10 +268196,6 @@
           {
             "name": "Acute breathlessness under evaluation",
             "icd10_code": "R06.02"
-          },
-          {
-            "name": "Pregnant state, incidental (10 weeks' gestation)",
-            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -268214,7 +268218,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Betty attends with increasing breathlessness over the last day. No choking episode. She is 10 weeks' pregnant by dates, newly confirmed and not yet booked for antenatal care.",
+          "subjective": "Betty attends with increasing breathlessness over the last day. No choking episode.",
           "objective": "BP 118/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 29/min, SpO2 88% on room air, weight 64.0 kg. Speaking in single words, tachypnoeic, hypoxic on air, accessory muscle use.",
           "assessment": "Acute breathlessness under evaluation, life-threatening presentation on a background of Chronic Peptic Ulcer Disease. Breathlessness triaged for asthma, pneumonia, heart failure, pulmonary embolism, anaemia and anxiety; wheeze with good response to bronchodilator favours bronchospasm.",
           "plan": "1. Investigations: Full Blood Count, Chest XRAY. 2. salbutamol nebulised 5 mg inhalation as needed, every 20 minutes for 3 doses then 4-hourly. 3. ipratropium nebulised 500 mcg inhalation every 6 hours, first 24 hours. 4. prednisolone 40 mg oral once daily for 5 days. 5. High-flow oxygen, nebulised bronchodilators, IV access, chest X-ray, blood gas, and treatment directed by the cause. 6. Return immediately with worsening breathlessness, chest pain, blue lips or confusion."
@@ -268301,7 +268305,7 @@
             "icd10_code": "S52.501A"
           },
           {
-            "name": "Pregnant state, incidental (19 weeks' gestation)",
+            "name": "Pregnant state, incidental (13 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -268423,7 +268427,7 @@
             "icd10_code": "B65.0"
           },
           {
-            "name": "Pregnant state, incidental (19 weeks' gestation)",
+            "name": "Pregnant state, incidental (13 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -268447,7 +268451,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Betty describes blood at the end of urination, painful urination and lower abdominal discomfort for the past 2 months, with frequent swimming or farming in irrigation water. No flank pain, no reduced urine output, no fever. She is 19 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Betty describes blood at the end of urination, painful urination and lower abdominal discomfort for the past 2 months, with frequent swimming or farming in irrigation water. No flank pain, no reduced urine output, no fever. She is 13 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 64.0 kg. Afebrile, mild suprapubic tenderness, no palpable kidneys.",
           "assessment": "Urogenital schistosomiasis (S. haematobium), mild presentation on a background of Chronic Peptic Ulcer Disease. Terminal haematuria in an endemic area with S. haematobium eggs in urine; ultrasound assesses bladder wall and upper tracts.",
           "plan": "1. Investigations: Urine Microscopy (terminal urine), Full Blood Count, Kidneys and bladder ultrasound. 2. praziquantel 2400 mg oral as a single dose. 3. Praziquantel 40 mg/kg single dose, repeat urine microscopy in 6 weeks, avoid infested water. 4. Return with persistent blood in urine, flank pain, fever or reduced urine."
@@ -268534,7 +268538,7 @@
             "icd10_code": "K29.7"
           },
           {
-            "name": "Pregnant state, incidental (23 weeks' gestation)",
+            "name": "Pregnant state, incidental (17 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -268559,7 +268563,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Betty has come in with upper abdominal burning pain, nausea and early fullness after meals for the past 3 weeks. No vomiting of blood, no weight loss, no black stools. She is 23 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Betty has come in with upper abdominal burning pain, nausea and early fullness after meals for the past 3 weeks. No vomiting of blood, no weight loss, no black stools. She is 17 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 64.0 kg. Epigastric tenderness without guarding, no organomegaly, not pale.",
           "assessment": "Gastritis, moderate presentation on a background of Chronic Peptic Ulcer Disease. Dyspepsia related to irregular meals, NSAID use and alcohol without alarm features; H. pylori stool antigen negative.",
           "plan": "1. Investigations: Helicobacter pylori Stool Antigen. 2. omeprazole 20 mg oral once daily for 4 weeks. 3. Omeprazole for 4 weeks, regular smaller meals, stop NSAIDs and alcohol, avoid late-night meals. 4. Return with vomiting blood, black stools, weight loss, difficulty swallowing or symptoms persisting after 4 weeks."
@@ -268608,7 +268612,7 @@
             "icd10_code": "N13.6"
           },
           {
-            "name": "Pregnant state, incidental (23 weeks' gestation)",
+            "name": "Pregnant state, incidental (17 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -268774,7 +268778,7 @@
             "icd10_code": "S52.501A"
           },
           {
-            "name": "Pregnant state, incidental (36 weeks' gestation)",
+            "name": "Pregnant state, incidental (30 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -268894,6 +268898,10 @@
           {
             "name": "Chronic Peptic Ulcer Disease",
             "icd10_code": "K27.9"
+          },
+          {
+            "name": "Pregnant state, incidental (34 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -268917,7 +268925,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Patient reports feeling well with no abdominal pain, heartburn, nausea, or black stools. She notes that the urinary infection treated last visit has fully resolved and she has no urinary frequency, dysuria or flank pain. She mentions ongoing general anxiety about her health but states it has not worsened. She denies new medication use, alcohol, tobacco, or NSAID intake.",
+          "subjective": "Patient reports feeling well with no abdominal pain, heartburn, nausea, or black stools. She notes that the urinary infection treated last visit has fully resolved and she has no urinary frequency, dysuria or flank pain. She mentions ongoing general anxiety about her health but states it has not worsened. She denies new medication use, alcohol, tobacco, or NSAID intake. She is 34 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "Vitals: BP 118/76 mmHg, PR 78 bpm, Temp 36.8 °C, RR 14 breaths/min, SpO2 98%. Weight 60 kg, Height 162 cm, BMI ~22.9. General: alert, well‑nourished, no acute distress. HEENT: oral mucosa pink, no lesions. Abdomen: soft, non‑tender, no organomegaly, no guarding. No peripheral edema. No signs of anemia.",
           "assessment": "Chronic peptic ulcer disease remains well controlled on current omeprazole therapy. No dyspeptic symptoms, melena, or abdominal pain reported. Prior urinary tract infection has resolved with no residual urinary symptoms. Generalized anxiety persists but is stable and not currently impairing daily function.",
           "plan": "1. Continue omeprazole 20 mg orally once daily indefinitely.\n2. H. pylori stool antigen test performed today – result negative; no further eradication therapy needed.\n3. No new medications required; reinforce adherence.\n4. Counsel on ulcer‑friendly diet (avoid excess NSAIDs, limit spicy/citrus foods) and stress‑reduction techniques.\n5. Anxiety: provide brief counseling, encourage mindfulness exercises; consider referral to mental‑health counselor if symptoms worsen.\n6. Schedule routine follow‑up in 6 months or sooner if new gastrointestinal symptoms develop.\n7. Encourage regular monitoring of blood pressure and weight."
@@ -269132,6 +269140,10 @@
           {
             "name": "Traumatic extradural haematoma",
             "icd10_code": "S06.4X1A"
+          },
+          {
+            "name": "Pregnant state, incidental (34 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -269156,7 +269168,7 @@
         },
         "note": {
           "reason": "Traumatic extradural haematoma, severe: Airway protection, head elevation, avoid hypoxia and hypotension, urgent CT, neurosurgical referral, hypertonic saline or mannitol for signs of herniation",
-          "daily_notes": "Day 1: Betty presents with a blow to the side of the head with brief unconsciousness, a lucid interval, then worsening headache, vomiting and drowsiness over about 6 hours. No anticoagulant use, no seizures. GCS 12, right-sided weakness, left pupil sluggish, left temporal boggy scalp swelling. Started mannitol 20% 100 g intravenous once only; levetiracetam 500 mg intravenous twice daily. Day 2-3: regained full consciousness after haematoma evacuation, with residual mild weakness improving on physiotherapy.",
+          "daily_notes": "Day 1: Betty presents with a blow to the side of the head with brief unconsciousness, a lucid interval, then worsening headache, vomiting and drowsiness over about 6 hours. No anticoagulant use, no seizures. GCS 12, right-sided weakness, left pupil sluggish, left temporal boggy scalp swelling. Started mannitol 20% 100 g intravenous once only; levetiracetam 500 mg intravenous twice daily. Day 2-3: regained full consciousness after haematoma evacuation, with residual mild weakness improving on physiotherapy. She is 34 weeks' pregnant by dates and booked for antenatal care.",
           "assessment": "Traumatic extradural haematoma, severe presentation on a background of Chronic Peptic Ulcer Disease, HIV/AIDS, new diagnosis, Chronic Liver Disease / Cirrhosis. Head injury with a lucid interval, falling GCS and lateralising signs; CT shows a biconvex extradural haematoma requiring evacuation.",
           "operative_log": "Emergency left temporal craniotomy under general anaesthesia with evacuation of 60 mL extradural clot, middle meningeal artery bleeding controlled with bipolar diathermy, dura hitched, bone flap replaced. Estimated blood loss 300 mL",
           "observations": "Admission vitals BP 136/85 mmHg, PR 84 bpm, RR 17/min, SpO2 96%, Temp 37.2°C; hourly observations and fluid balance charted, trending toward normal by day 3."
@@ -310264,6 +310276,10 @@
           {
             "name": "Obesity, unspecified",
             "icd10_code": "E66.9"
+          },
+          {
+            "name": "Pregnant state, incidental (14 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -310286,7 +310302,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Patient reports that after adopting a new routine of carrying extra medication supplies while traveling, her glucose readings at home are now mostly within the target range. She occasionally records higher readings when meals are skipped. She feels less worried about her diabetes control but remains anxious about medication costs and overall household expenses.",
+          "subjective": "Patient reports that after adopting a new routine of carrying extra medication supplies while traveling, her glucose readings at home are now mostly within the target range. She occasionally records higher readings when meals are skipped. She feels less worried about her diabetes control but remains anxious about medication costs and overall household expenses. She is 14 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "Vital signs: BP 138/84 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.7 °C, SpO2 98%, weight 92 kg, height 165 cm (BMI 36.2 kg/m2). General: well‑appearing, no acute distress. HEENT: normal. Cardiovascular: regular rate and rhythm, no murmurs. Respiratory: clear bilaterally. Abdomen: soft, non‑tender, no organomegaly. Extremities: no edema, pedal pulses present, no foot ulcers. Laboratory: fasting glucose 130 mg/dL (high), HbA1c 7.5 % (high).",
           "assessment": "The patient continues to have Type 2 Diabetes Mellitus, now in a more stable range but still mildly above target (fasting glucose 130 mg/dL, HbA1c 7.5 %).Obesity persists (BMI ~34 kg/m2). She reports that the new travel‑supply routine has helped her keep regular medication intake and perform home glucose monitoring, though occasional high readings occur when meals are irregular. Financial anxiety is still present but she feels reassured by the recent improvement.",
           "plan": "1. Continue insulin glargine 10 units subcutaneous once daily; reinforce adherence and timing with meals. 2. Continue methyldopa 250 mg orally three times daily; monitor BP at home; plan repeat BP check in 3 months. 3.4. Review home glucose monitoring logs at each visit; advise target fasting 80-130 mg/dL and post‑prandial <180 mg/dL. If HbA1c remains >7 % at next 3‑month review, consider titrating insulin glargine to 850 mg BID or adding a second oral agent (e.g., glimepiride) with cost‑effective options. 5. Dietary counseling: emphasize regular meals, portion control, and low‑glycemic foods; provide simple printed guide in Shona. 6. Discuss low‑cost medication sources and possible bulk purchase for travel. 7. Schedule follow‑up in 3 months for repeat labs and BP check. 8. Continue to address financial anxiety; refer to social worker if needed."
@@ -337060,7 +337076,7 @@
             "icd10_code": "T63.001A"
           },
           {
-            "name": "Pregnant state, incidental (15 weeks' gestation)",
+            "name": "Pregnant state, incidental (14 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -337085,7 +337101,7 @@
           "facility_tier": "Private Clinic"
         },
         "note": {
-          "subjective": "Rita gives a history of a snakebite on the foot while walking on a farm path a few hours before arrival, followed by painful swelling and bleeding gums. No ptosis. She is 15 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Rita gives a history of a snakebite on the foot while walking on a farm path a few hours before arrival, followed by painful swelling and bleeding gums. No ptosis. She is 14 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 87/53 mmHg, PR 85 bpm, Temp 37.0°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Swelling to the thigh with compartment tension, haematuria, persistent bleeding and hypotension.",
           "assessment": "Carpet viper (Echis) envenomation with coagulopathy, severe presentation on a background of Generalized Anxiety Disorder. Local swelling with incoagulable blood on the 20-minute whole blood clotting test indicates systemic viper envenomation needing antivenom.",
           "plan": "1. Investigations: 20-Minute Whole Blood Clotting Test, Coagulation Screen, Full Blood Count, Renal Function Panel. 2. polyvalent snake antivenom (EchiTAb) 30 mL intravenous as needed, over 30 minutes, repeat if blood still unclotted at 6 hours. 3. adrenaline (epinephrine) 1:1000 0.5 mg intramuscular as needed, repeat every 5 minutes if no improvement. 4. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 5. paracetamol 1000 mg oral four times daily for 3 days. 6. Immobilise the limb, IV polyvalent antivenom (children receive the same dose), repeat 20WBCT every 6 hours with further antivenom if still unclotted, tetanus toxoid, analgesia, no fasciotomy unless measured compartment pressure is high. 7. Watch for delayed serum sickness (fever, rash, joint pains) in 1-2 weeks; return with any bleeding."
@@ -337612,7 +337628,7 @@
             "icd10_code": "F41.1"
           },
           {
-            "name": "Pregnant state, incidental (32 weeks' gestation)",
+            "name": "Pregnant state, incidental (31 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -337637,7 +337653,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Patient reports marked improvement in anxiety symptoms since last visit after medication adjustment. States she feels her body \"correct\" again, with less tension and better sleep. Notes increased help from extended family (sister and aunt) with childcare, which she finds reassuring. Denies new somatic complaints, suicidal thoughts, or substance use. She is 32 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Patient reports marked improvement in anxiety symptoms since last visit after medication adjustment. States she feels her body \"correct\" again, with less tension and better sleep. Notes increased help from extended family (sister and aunt) with childcare, which she finds reassuring. Denies new somatic complaints, suicidal thoughts, or substance use. She is 31 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "Alert and oriented x3, cooperative, normal eye contact, speech clear, mood improved, affect appropriate. No psychomotor agitation or retardation. Vitals within normal limits: BP 118/76 mmHg, PR 78 bpm, Temp 36.8 °C, RR 14 breaths/min, oxygen saturation 98% on room air. Weight 68 kg, height 165 cm.",
           "assessment": "Generalized Anxiety Disorder, currently stable with partial remission. No new safety concerns or depressive symptoms noted.",
           "plan": "Continue sertraline 50 mg PO once daily, no dose change. Encourage use of prescribed medication as directed and monitor for side effects. Continue regular counseling sessions, emphasize importance of family support already noted. Return for follow-up in 3 months or sooner if symptoms recur. Provide mental health hotline number for crisis support."
@@ -533340,6 +533356,10 @@
           {
             "name": "Chronic Low Back Pain",
             "icd10_code": "M54.5"
+          },
+          {
+            "name": "Pregnant state, incidental (34 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -533362,7 +533382,7 @@
           "specialty": "General/Staff Nurse"
         },
         "note": {
-          "subjective": "Patient reports feeling generally well since the recent urinary tract infection resolved. No polyuria, polydipsia, or visual changes. She expresses ongoing anxiety about treatment costs and mentions her parents attend appointments with her. She brings home glucose logs showing fasting values 130‑160 mg/dL. Adheres to medication regimen.",
+          "subjective": "Patient reports feeling generally well since the recent urinary tract infection resolved. No polyuria, polydipsia, or visual changes. She expresses ongoing anxiety about treatment costs and mentions her parents attend appointments with her. She brings home glucose logs showing fasting values 130‑160 mg/dL. Adheres to medication regimen. She is 34 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "Vitals: BP 118/76 mmHg, PR 78 bpm, Temp 36.8°C, RR 16 breaths/min, O2 saturation 98%. Weight 68 kg, Height 165 cm. General exam unremarkable; no scleral icterus, no ascites, no pedal edema. Musculoskeletal exam: no acute back tenderness, normal range of motion. No hypoglycemia signs.",
           "assessment": "Type 2 Diabetes Mellitus (E11.9) with suboptimal glycemic control; Chronic Hepatitis B (B18.1) stable; Chronic liver disease/cirrhosis (K74.60) stable; Chronic low back pain (M54.5) stable. No new symptoms reported.",
           "plan": "- Continue insulin glargine 10 units PO BID; consider titration to 1000 mg BID if fasting glucose remains >130 mg/dL.\n- Continue Tenofovir 300 mg PO daily for Hepatitis B.\n- Review home glucose logs: patient and parents demonstrate good monitoring; reinforce target 80‑130 mg/dL fasting.\n- Dietary counseling: low‑cost carbohydrate‑controlled meals; refer to nutritionist for affordable plan.\n- Labs: repeat fasting glucose and HbA1c in 3 months; continue 6‑monthly liver function panel.\n- Encourage regular low‑impact back exercises; consider physiotherapy if pain worsens.\n- Discuss financial concerns; explore generic medication options and possible community health subsidies.\n- Follow‑up in 3 months or sooner if symptoms develop."
@@ -539566,7 +539586,7 @@
             "icd10_code": "N39.0"
           },
           {
-            "name": "Pregnant state, incidental (12 weeks' gestation)",
+            "name": "Pregnant state, incidental (6 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -539591,7 +539611,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Patient reports a one‑day history of burning sensation during urination, increased urinary frequency, and mild suprapubic discomfort. Denies fever, flank pain, hematuria, vaginal discharge, or recent new sexual partners. No prior history of urinary infections. She is 12 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Patient reports a one‑day history of burning sensation during urination, increased urinary frequency, and mild suprapubic discomfort. Denies fever, flank pain, hematuria, vaginal discharge, or recent new sexual partners. No prior history of urinary infections. She is 6 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "Vital signs: BP 110/70 mmHg, pulse 78 bpm, temperature 37.2°C, respiratory rate 14 breaths/min, oxygen saturation 98%. Weight 60 kg, height 165 cm, MUAC 24 cm. Physical exam: alert, well‑hydrated, mild suprapubic tenderness on palpation, no costovertebral angle tenderness, external genitalia normal, no vaginal discharge. Urine dipstick performed in clinic shows positive leukocyte esterase and nitrites. Microscopy reveals pyuria.",
           "assessment": "The clinical picture is consistent with an uncomplicated urinary tract infection. No signs of pyelonephritis or complicated infection are evident. The positive urine dipstick for leukocyte esterase and nitrites together with pyuria on microscopy support the diagnosis.",
           "plan": "Prescribe nitrofurantoin 100 mg orally twice daily for 5 days. Advise increased fluid intake, urinating after sexual activity, and use of a sitz bath for comfort. Offer paracetamol 500 mg orally as needed for dysuria discomfort or low‑grade fever, up to every 6 hours, max 3 g per day. Educate patient on signs of worsening infection (fever, flank pain, vomiting) and to return if symptoms persist beyond 3 days or worsen. Discuss generic medication to minimize cost given lack of insurance."
@@ -539679,7 +539699,7 @@
             "icd10_code": "G14"
           },
           {
-            "name": "Pregnant state, incidental (12 weeks' gestation)",
+            "name": "Pregnant state, incidental (6 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -539703,7 +539723,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Hadiza presents with new fatigue, muscle aches and increasing weakness in the previously affected leg for 6 weeks, with childhood poliomyelitis. No bladder symptoms, no breathing or swallowing difficulty, no sensory loss. She is 12 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Hadiza presents with new fatigue, muscle aches and increasing weakness in the previously affected leg for 6 weeks, with childhood poliomyelitis. No bladder symptoms, no breathing or swallowing difficulty, no sensory loss. She is 6 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 60.0 kg. Wasted flaccid left leg with shortening, power 3/5 at the hip, absent knee reflex, normal sensation, walks with a caliper.",
           "assessment": "Post-polio syndrome, mild presentation. New weakness decades after paralytic polio with no alternative cause; energy conservation and orthotic review needed.",
           "plan": "1. Investigations: Thyroid Function Tests, Full Blood Count. 2. paracetamol 1000 mg oral as needed for 2 weeks. 3. Pacing and energy conservation, non-fatiguing strengthening exercises with physiotherapy, orthotic and mobility aid review, weight management. 4. Return with breathing difficulty, swallowing problems or falls."
@@ -539782,7 +539802,7 @@
             "icd10_code": "V89.2XXA"
           },
           {
-            "name": "Pregnant state, incidental (25 weeks' gestation)",
+            "name": "Pregnant state, incidental (19 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -539970,7 +539990,7 @@
             "icd10_code": "F10.231"
           },
           {
-            "name": "Pregnant state, incidental (25 weeks' gestation)",
+            "name": "Pregnant state, incidental (19 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -540120,7 +540140,7 @@
             "icd10_code": "L23.9"
           },
           {
-            "name": "Pregnant state, incidental (29 weeks' gestation)",
+            "name": "Pregnant state, incidental (23 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -540145,7 +540165,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Patient reports a 2‑day history of an intensely itchy rash on her right hand that began shortly after she started using a new brand of chalk at school. The rash is confined to the hand, is non‑painful, and there are no systemic symptoms such as fever, malaise, or swelling. No prior similar reactions. She is 29 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Patient reports a 2‑day history of an intensely itchy rash on her right hand that began shortly after she started using a new brand of chalk at school. The rash is confined to the hand, is non‑painful, and there are no systemic symptoms such as fever, malaise, or swelling. No prior similar reactions. She is 23 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "Vitals: BP 118/72 mmHg, PR 78 bpm, Temp 36.9°C, RR 16 breaths/min, SpO2 98%. \nSkin exam: Erythematous, mildly scaly papular eruption localized to the dorsal aspect of the right hand extending to the lateral fingers. No vesiculation, oozing, or pustules. No regional lymphadenopathy. No other cutaneous lesions noted.",
           "assessment": "Mild contact dermatitis likely secondary to recent exposure to a new school chalk brand. No signs of secondary bacterial infection, and systemic symptoms are absent.",
           "plan": "1. Advise avoidance of the new chalk and any similar irritants. 2. Apply Hydrocortisone 1% cream thinly to the affected area twice daily for 7 days. 3. Take Cetirizine 10 mg orally once daily as needed for pruritus. 4. Use gentle skin moisturizers and avoid hot water exposure. 5. Reassess in 1 week or sooner if rash spreads, becomes painful, or shows signs of infection. 6. Educate patient on signs of worsening and when to seek urgent care."
@@ -540366,6 +540386,10 @@
           {
             "name": "Acute Gastroenteritis",
             "icd10_code": "A09"
+          },
+          {
+            "name": "Pregnant state, incidental (36 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -540389,7 +540413,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Patient reports onset 12 hours ago of watery diarrhea (about 5 loose stools) and non‑bloody vomiting (3 episodes) after eating a communal meal. She complains of mild abdominal cramping and feels generally weak. She notes a low‑grade fever (subjective chills) but no blood in stool, no recent travel, and no sick contacts. No prior similar episodes. No known chronic illnesses.",
+          "subjective": "Patient reports onset 12 hours ago of watery diarrhea (about 5 loose stools) and non‑bloody vomiting (3 episodes) after eating a communal meal. She complains of mild abdominal cramping and feels generally weak. She notes a low‑grade fever (subjective chills) but no blood in stool, no recent travel, and no sick contacts. No prior similar episodes. No known chronic illnesses. She is 36 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "Vitals: BP 110/70 mmHg, PR 92 bpm, Temp 37.8°C, RR 16 breaths/min, SpO2 98% on room air. Weight 61 kg, Height 165 cm. General: alert, mildly dehydrated with dry oral mucosa, reduced skin turgor, capillary refill 2-3 s. Abdomen: soft, non‑tender, no distension, normal bowel sounds. No rash, no focal neurological deficits.",
           "assessment": "She has an acute, likely viral gastroenteritis precipitated by a recent household meal. Clinical examination shows mild dehydration (dry mucous membranes, reduced skin turgor, capillary refill 2-3 seconds) but no signs of severe volume loss, blood in stool, or high fever. No red‑flag features (persistent vomiting, bloody diarrhea, high fever >38.5°C, severe abdominal pain) are present. The overall picture is consistent with uncomplicated acute gastroenteritis.",
           "plan": "1. Oral rehydration therapy: give 500 mL of ORS after each episode of vomiting and sip frequently; aim for 2-3 L total fluid intake over the next 24 h.\n2. Antiemetic: ondansetron 4 mg PO every 8 h PRN for up to 2 days.\n3. Dietary advice: resume bland diet (BRAT) as tolerated, avoid dairy, caffeine, and fatty foods.\n4. Education: counsel on signs of worsening dehydration (increased thirst, dizziness, markedly reduced urine output), fever >38.5°C lasting >48 h, blood in stool, or persistent vomiting >24 h – return immediately if any occur.\n5. No antibiotics are indicated at this time given the lack of dysentery or suspicion of bacterial etiology.\n6. Follow‑up: phone or clinic review in 48 h if symptoms persist or worsen."
@@ -540481,6 +540505,10 @@
           {
             "name": "Contact dermatitis",
             "icd10_code": "L25.9"
+          },
+          {
+            "name": "Pregnant state, incidental (37 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -540504,7 +540532,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Hadiza has come in with an itchy red rash with small blisters where the skin touched a new product for 5 days. No breathing difficulty, no fever, no swelling of lips or tongue.",
+          "subjective": "Hadiza has come in with an itchy red rash with small blisters where the skin touched a new product for 5 days. No breathing difficulty, no fever, no swelling of lips or tongue. She is 37 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 61.0 kg. Well-demarcated erythematous, vesicular and scaly plaques confined to the area of contact, no secondary infection.",
           "assessment": "Contact dermatitis, moderate presentation. Rash in the distribution of contact with an identified trigger, consistent with irritant or allergic contact dermatitis.",
           "plan": "1. hydrocortisone 1 % topical twice daily for 7 days. 2. cetirizine 10 mg oral once daily for 2 weeks. 3. Avoid the trigger, emollient as soap substitute, topical hydrocortisone twice daily for 7 days, antihistamine at night for itch. 4. Return if spreading, oozing with pus, involving the eyes, or not settling after 2 weeks."
@@ -545505,6 +545533,10 @@
           {
             "name": "Severe multiple dog bite injuries requiring rabies post-exposure prophylaxis",
             "icd10_code": "W54.0"
+          },
+          {
+            "name": "Pregnant state, incidental (34 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -545527,7 +545559,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Folake presents with a bite to the lower leg by a neighbourhood dog of unknown vaccination status 1 day before presentation.",
+          "subjective": "Folake presents with a bite to the lower leg by a neighbourhood dog of unknown vaccination status 1 day before presentation. She is 34 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 134/83 mmHg, PR 85 bpm, Temp 37.0°C, RR 18/min, SpO2 98% on room air, weight 68.0 kg. Multiple deep lacerations to the face and hands with tissue loss, active bleeding, no bone exposure.",
           "assessment": "Severe multiple dog bite injuries requiring rabies post-exposure prophylaxis, severe presentation on a background of Sickle Cell Disease. Transdermal bite from an animal of unknown rabies status is a WHO category III exposure needing wound care, rabies immunoglobulin and vaccine.",
           "plan": "1. rabies vaccine 1 mL intramuscular on days 0, 3, 7 and 2. 3. human rabies immunoglobulin 1200 IU intramuscular as a single dose infiltrated into the wounds. 4. amoxicillin/clavulanate 625 mg oral three times daily for 5 days. 5. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 6. Wound irrigation and debridement in theatre, rabies immunoglobulin infiltration, rabies vaccine schedule, antibiotics, tetanus and delayed closure. 7. Attend every vaccine appointment; return with wound redness, pus, fever, or tingling at the bite site."
@@ -560434,6 +560466,10 @@
           {
             "name": "Hemiparesis as a late effect of ischaemic stroke",
             "icd10_code": "I69.351"
+          },
+          {
+            "name": "Pregnant state, incidental (14 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -560456,7 +560492,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Rania presents with a post-stroke review 6 months after a left hemisphere stroke, with right-sided weakness and stiffness limiting walking. No new weakness, no seizures, no swallowing difficulty.",
+          "subjective": "Rania presents with a post-stroke review 6 months after a left hemisphere stroke, with right-sided weakness and stiffness limiting walking. No new weakness, no seizures, no swallowing difficulty. She is 14 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 148/94 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 65.0 kg. Right hemiparesis power 4/5 with spasticity at the elbow and ankle, walks with a stick, mild expressive dysphasia, hypertensive.",
           "assessment": "Hemiparesis as a late effect of ischaemic stroke, stable presentation on a background of Chronic post-stroke care. Chronic post-stroke disability with spasticity and incompletely controlled BP; secondary prevention and function reviewed.",
           "plan": "1. Investigations: Fasting Lipid Profile, Renal Function Panel. 2. clopidogrel 75 mg oral once daily, long-term. 3.4. amlodipine 5 mg oral once daily, long-term. 5. baclofen 10 mg oral three times daily, long-term. 6. Continue clopidogrel and statin, intensify BP control, baclofen for spasticity, physiotherapy and occupational therapy, depression screening, caregiver training. 7. Return immediately with new weakness, speech change, seizures or chest infection."
@@ -571354,6 +571390,10 @@
           {
             "name": "Down syndrome (trisomy 21), adult health surveillance",
             "icd10_code": "Q90.9"
+          },
+          {
+            "name": "Pregnant state, incidental (17 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -571376,7 +571416,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Esther presents with a routine review of Down syndrome over 6 weeks, brought by a relative, with the family noticing more tiredness and a quieter manner at home. No chest pain, no fainting, no new swallowing difficulty, no seizures, no new incontinence.",
+          "subjective": "Esther presents with a routine review of Down syndrome over 6 weeks, brought by a relative, with the family noticing more tiredness and a quieter manner at home. No chest pain, no fainting, no new swallowing difficulty, no seizures, no new incontinence. She is 17 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 55.0 kg. Short stature with the facial features of trisomy 21, neck movement full, soft ejection systolic murmur unchanged, chest clear, no goitre, gait steady, engaged and following two-step instructions.",
           "assessment": "Down syndrome (trisomy 21), adult health surveillance, stable presentation on a background of Post-polio syndrome / residual paralysis. Adults with Down syndrome need a surveillance schedule rather than symptom-led care: hypothyroidism, hearing and vision loss, obstructive sleep apnoea, coeliac disease and early-onset dementia are all common and all treatable, and tiring easily has a long differential here that starts with the thyroid and the heart.",
           "plan": "1. Investigations: Thyroid Function Tests. 2. levothyroxine 50 mcg oral once daily, long-term. 3. Annual thyroid function, hearing and vision assessment, screening questions for sleep apnoea, weight and dental review, baseline cognitive and functional assessment with the family as historian, and echocardiography where a murmur or reduced exercise tolerance is new. 4. Return with chest pain, fainting, a change in walking or continence, new confusion, or choking on food or fluids."
@@ -571429,6 +571469,10 @@
           {
             "name": "Cervical cancer screening",
             "icd10_code": "Z12.4"
+          },
+          {
+            "name": "Pregnant state, incidental (24 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -571452,7 +571496,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Esther presents with a request for cervical cancer screening, last screened never before. No postcoital or intermenstrual bleeding, no abnormal discharge.",
+          "subjective": "Esther presents with a request for cervical cancer screening, last screened never before. No postcoital or intermenstrual bleeding, no abnormal discharge. She is 24 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 55.0 kg. Speculum examination: healthy-appearing cervix, VIA negative with no acetowhite lesions.",
           "assessment": "Cervical cancer screening, mild presentation on a background of Down Syndrome. Routine screening in an eligible woman; VIA negative; HPV DNA testing preferred where available.",
           "plan": "1. Investigations: HIV Rapid Test. 2. VIA negative so repeat screening in 3-5 years (3 years if living with HIV), HPV vaccination information for daughters, HIV testing offered. 3. Return earlier with bleeding after sex, between periods or after menopause."
@@ -571812,10 +571856,6 @@
           {
             "name": "Invasive ductal carcinoma of the breast",
             "icd10_code": "C50.919"
-          },
-          {
-            "name": "Pregnant state, incidental (6 weeks' gestation)",
-            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -571838,7 +571878,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Esther presents with a breast cancer follow-up a year after diagnosis of a hormone receptor-positive tumour, on endocrine therapy. No bone pain, no breathlessness, no new lumps, no arm swelling. She is 6 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Esther presents with a breast cancer follow-up a year after diagnosis of a hormone receptor-positive tumour, on endocrine therapy. No bone pain, no breathlessness, no new lumps, no arm swelling.",
           "objective": "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 55.0 kg. Healed mastectomy scar, no chest wall or axillary recurrence, contralateral breast normal, no hepatomegaly.",
           "assessment": "Invasive ductal carcinoma of the breast, moderate presentation on a background of Down Syndrome, Post-polio syndrome / residual paralysis, Hypertension, Breast cancer. Early-stage ER-positive breast cancer after surgery on adjuvant endocrine therapy; surveillance and side effect management.",
           "plan": "1. Investigations: Full Blood Count, Liver Function Tests. 2. tamoxifen 20 mg oral once daily for 5-10 years. 3. Continue tamoxifen for 5-10 years, annual mammogram of the remaining breast, bone health, manage hot flushes, lymphoedema prevention advice. 4. Return with new lumps, bone pain, breathlessness, headaches or abnormal vaginal bleeding."
@@ -571909,10 +571949,6 @@
           {
             "name": "Bacteriologically confirmed drug-susceptible pulmonary tuberculosis",
             "icd10_code": "A15.0"
-          },
-          {
-            "name": "Pregnant state, incidental (6 weeks' gestation)",
-            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -571936,7 +571972,7 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Esther presents with productive cough, evening fevers, drenching night sweats and weight loss for 3 weeks. No previous TB treatment, rifampicin resistance not detected. She is 6 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Esther presents with productive cough, evening fevers, drenching night sweats and weight loss for 3 weeks. No previous TB treatment, rifampicin resistance not detected.",
           "objective": "BP 119/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 96% on room air, weight 55.0 kg. Afebrile at review, BMI 22.5 after recent weight loss, coarse crackles in the right upper zone, no clubbing.",
           "assessment": "Bacteriologically confirmed drug-susceptible pulmonary tuberculosis, moderate presentation on a background of Down syndrome, adult health review, Post-polio syndrome / residual paralysis, Hypertension, Breast cancer. Chronic cough with constitutional symptoms and GeneXpert MTB detected without rifampicin resistance confirms drug-susceptible pulmonary TB.",
           "plan": "1. Investigations: Sputum GeneXpert MTB/RIF, HIV Rapid Test, Full Blood Count, Liver Function Tests, Chest XRAY. 2. rifampicin/isoniazid/pyrazinamide/ethambutol 600 mg oral once daily for 2 months intensive phase. 3. pyridoxine 25 mg oral once daily, throughout TB treatment. 4. Start 6-month regimen (2 months RHZE, 4 months RH) under DOT, pyridoxine, HIV test, household contact screening and nutritional support. 5. Never stop tablets early; return with yellow eyes, rash, visual changes or vomiting."
@@ -572066,10 +572102,6 @@
           {
             "name": "Uncomplicated urinary tract infection",
             "icd10_code": "N39.0"
-          },
-          {
-            "name": "Pregnant state, incidental (10 weeks' gestation)",
-            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -572093,7 +572125,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Esther presents with a 2‑day history of burning sensation during urination, increased frequency, and mild suprapubic discomfort. Denies fever, flank pain, hematuria, or vaginal discharge. No new sexual partners. Able to perform daily activities and work at the bakery. She is 10 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Esther presents with a 2‑day history of burning sensation during urination, increased frequency, and mild suprapubic discomfort. Denies fever, flank pain, hematuria, or vaginal discharge. No new sexual partners. Able to perform daily activities and work at the bakery.",
           "objective": "Vital signs: BP 120/78 mmHg, PR 88 bpm, RR 16 breaths/min, Temp 37.8°C, O2 sat 98%. Appears comfortable, alert, oriented. Abdomen soft with mild suprapubic tenderness, no costovertebral angle tenderness. External genitalia normal. Urine dipstick positive for leukocyte esterase and nitrite; microscopy shows pyuria (>10 WBC/hpf).",
           "assessment": "Uncomplicated urinary tract infection (cystitis) in a 40‑year‑old female with Down syndrome. No flank pain, fever, or signs of pyelonephritis. Diagnosis supported by positive leukocyte esterase, nitrites, and pyuria on urinalysis.",
           "plan": "1. Nitrofurantoin 100 mg PO twice daily for 5 days. 2. Acetaminophen 500 mg PO as needed for dysuria discomfort, max 3 g per day. 3. Increase oral fluid intake, empty bladder regularly. 4. Educate on completing antibiotics and signs requiring return (fever, flank pain, worsening symptoms). 5. Follow‑up in 7 days or sooner if no improvement.\n"
@@ -572185,10 +572217,6 @@
           {
             "name": "Infective exacerbation of post-tuberculosis lung disease with haemoptysis",
             "icd10_code": "B90.9"
-          },
-          {
-            "name": "Pregnant state, incidental (31 weeks' gestation)",
-            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -572214,7 +572242,7 @@
         "note": {
           "admission_diagnosis": "Infective exacerbation of post-tuberculosis lung disease with haemoptysis (severe)",
           "discharge_diagnosis": "Infective exacerbation of post-tuberculosis lung disease with haemoptysis",
-          "hospital_course_narrative": "Esther presents with fever, increasing breathlessness and coughing blood for 2 days. On admission: BP 118/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 26/min, SpO2 88% on room air, weight 68.0 kg. Breathless at rest, hypoxic on air, bilateral crackles, haemoptysis. Structural lung damage after cured TB with a mixed obstructive-restrictive pattern on spirometry; TB relapse excluded by GeneXpert. Treated with salbutamol 200 mcg; improved steadily with treatment and was clinically stable for discharge. She is 31 weeks' pregnant by dates and booked for antenatal care.",
+          "hospital_course_narrative": "Esther presents with fever, increasing breathlessness and coughing blood for 2 days. On admission: BP 118/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 26/min, SpO2 88% on room air, weight 68.0 kg. Breathless at rest, hypoxic on air, bilateral crackles, haemoptysis. Structural lung damage after cured TB with a mixed obstructive-restrictive pattern on spirometry; TB relapse excluded by GeneXpert. Treated with salbutamol 200 mcg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "Pulmonary rehabilitation exercises, salbutamol inhaler as needed, airway clearance techniques, pneumococcal and influenza vaccination. Return with coughing blood, fever or worsening breathlessness."
         }
@@ -572272,10 +572300,6 @@
           {
             "name": "Down syndrome (trisomy 21), adult health surveillance",
             "icd10_code": "Q90.9"
-          },
-          {
-            "name": "Pregnant state, incidental (36 weeks' gestation)",
-            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -572298,7 +572322,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Esther presents with a routine review of Down syndrome over 3 months, brought by a relative, with the family noticing more tiredness and a quieter manner at home. No chest pain, no fainting, no new swallowing difficulty, no seizures, no new incontinence. She is 36 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Esther presents with a routine review of Down syndrome over 3 months, brought by a relative, with the family noticing more tiredness and a quieter manner at home. No chest pain, no fainting, no new swallowing difficulty, no seizures, no new incontinence.",
           "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Short stature with the facial features of trisomy 21, neck movement full, soft ejection systolic murmur unchanged, chest clear, no goitre, gait steady, engaged and following two-step instructions.",
           "assessment": "Down syndrome (trisomy 21), adult health surveillance, stable presentation on a background of Post-polio syndrome / residual paralysis. Adults with Down syndrome need a surveillance schedule rather than symptom-led care: hypothyroidism, hearing and vision loss, obstructive sleep apnoea, coeliac disease and early-onset dementia are all common and all treatable, and tiring easily has a long differential here that starts with the thyroid and the heart.",
           "plan": "1. Investigations: Thyroid Function Tests. 2. levothyroxine 50 mcg oral once daily, long-term. 3. Annual thyroid function, hearing and vision assessment, screening questions for sleep apnoea, weight and dental review, baseline cognitive and functional assessment with the family as historian, and echocardiography where a murmur or reduced exercise tolerance is new. 4. Return with chest pain, fainting, a change in walking or continence, new confusion, or choking on food or fluids."
@@ -572351,10 +572375,6 @@
           {
             "name": "Local hypersensitivity reaction to insect bites",
             "icd10_code": "T63.441"
-          },
-          {
-            "name": "Pregnant state, incidental (36 weeks' gestation)",
-            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -572378,7 +572398,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Esther gives a history of itchy swollen red lumps on the arms and legs after insect bites 1 day ago. No lip or tongue swelling, no breathing difficulty, no fever. She is 36 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Esther gives a history of itchy swollen red lumps on the arms and legs after insect bites 1 day ago. No lip or tongue swelling, no breathing difficulty, no fever.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Multiple urticarial papules with central punctum on exposed limbs, some excoriated, no spreading cellulitis.",
           "assessment": "Local hypersensitivity reaction to insect bites, moderate presentation on a background of Down Syndrome. Papular urticaria from insect bites without systemic allergy or secondary infection.",
           "plan": "1. cetirizine 10 mg oral once daily for 2 weeks. 2. hydrocortisone 1 % topical twice daily for 7 days. 3. Oral antihistamine, hydrocortisone cream, cool compresses, bed nets and insect repellent, check bedding for bedbugs. 4. Seek emergency care for facial swelling or breathing difficulty; return if bites become hot, painful or pus-filled."
@@ -572421,10 +572441,6 @@
           {
             "name": "Infective exacerbation of post-tuberculosis lung disease with haemoptysis",
             "icd10_code": "B90.9"
-          },
-          {
-            "name": "Pregnant state, incidental (36 weeks' gestation)",
-            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -572450,7 +572466,7 @@
         "note": {
           "admission_diagnosis": "Infective exacerbation of post-tuberculosis lung disease with haemoptysis (severe)",
           "discharge_diagnosis": "Infective exacerbation of post-tuberculosis lung disease with haemoptysis",
-          "hospital_course_narrative": "Esther presents with fever, increasing breathlessness and coughing blood for 3 days. On admission: BP 117/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 26/min, SpO2 88% on room air, weight 68.0 kg. Breathless at rest, hypoxic on air, bilateral crackles, haemoptysis. Structural lung damage after cured TB with a mixed obstructive-restrictive pattern on spirometry; TB relapse excluded by GeneXpert. Treated with salbutamol 200 mcg; improved steadily with treatment and was clinically stable for discharge. She is 36 weeks' pregnant by dates and booked for antenatal care.",
+          "hospital_course_narrative": "Esther presents with fever, increasing breathlessness and coughing blood for 3 days. On admission: BP 117/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 26/min, SpO2 88% on room air, weight 68.0 kg. Breathless at rest, hypoxic on air, bilateral crackles, haemoptysis. Structural lung damage after cured TB with a mixed obstructive-restrictive pattern on spirometry; TB relapse excluded by GeneXpert. Treated with salbutamol 200 mcg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "Pulmonary rehabilitation exercises, salbutamol inhaler as needed, airway clearance techniques, pneumococcal and influenza vaccination. Return with coughing blood, fever or worsening breathlessness."
         }
@@ -572504,10 +572520,6 @@
           {
             "name": "Hypertensive emergency",
             "icd10_code": "I16.1"
-          },
-          {
-            "name": "Pregnant state, incidental (36 weeks' gestation)",
-            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -572531,7 +572543,7 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring She is 36 weeks' pregnant by dates and booked for antenatal care.",
+          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring",
           "daily_notes": "Day 1: Esther presents with severe headache, blurred vision, nausea and dizziness for since this morning, having run out of antihypertensives. No head trauma, no seizures. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Started labetalol 20 mg intravenous as needed; amlodipine 10 mg oral once daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
           "assessment": "Hypertensive emergency, life-threatening presentation on a background of Down Syndrome. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
           "operative_log": null,
@@ -572640,7 +572652,7 @@
             "icd10_code": "C50.919"
           },
           {
-            "name": "Pregnant state, incidental (40 weeks' gestation)",
+            "name": "Pregnant state, incidental (8 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -572665,7 +572677,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Esther describes a breast cancer follow-up 6 months after diagnosis of a hormone receptor-positive tumour, on endocrine therapy. No new lumps, no arm swelling, no bone pain, no breathlessness. She is 40 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Esther describes a breast cancer follow-up 6 months after diagnosis of a hormone receptor-positive tumour, on endocrine therapy. No new lumps, no arm swelling, no bone pain, no breathlessness. She is 8 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Healed mastectomy scar, no chest wall or axillary recurrence, contralateral breast normal, no hepatomegaly.",
           "assessment": "Invasive ductal carcinoma of the breast, moderate presentation on a background of Down Syndrome. Early-stage ER-positive breast cancer after surgery on adjuvant endocrine therapy; surveillance and side effect management.",
           "plan": "1. Investigations: Full Blood Count, Liver Function Tests. 2. tamoxifen 20 mg oral once daily for 5-10 years. 3. Continue tamoxifen for 5-10 years, annual mammogram of the remaining breast, bone health, manage hot flushes, lymphoedema prevention advice. 4. Return with new lumps, bone pain, breathlessness, headaches or abnormal vaginal bleeding."
@@ -572738,7 +572750,7 @@
             "icd10_code": "O00.10"
           },
           {
-            "name": "Pregnant state, incidental (40 weeks' gestation)",
+            "name": "Pregnant state, incidental (8 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -572763,7 +572775,7 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Ruptured tubal ectopic pregnancy, life-threatening: Two large-bore lines, crossmatch 4 units, resuscitate and immediate laparotomy She is 40 weeks' pregnant by dates and booked for antenatal care.",
+          "reason": "Ruptured tubal ectopic pregnancy, life-threatening: Two large-bore lines, crossmatch 4 units, resuscitate and immediate laparotomy She is 8 weeks' pregnant by dates and booked for antenatal care.",
           "daily_notes": "Day 1: Esther presents with sudden severe lower abdominal pain, shoulder tip pain and fainting about 6 hours before arrival, with 7 weeks of missed periods. No fever, no previous similar episodes. Pale, hypotensive, tachycardic, distended tender abdomen with guarding, cervical excitation tenderness. Started Ringer's lactate 1000 mL intravenous every 8 hours; morphine 5 mg intravenous every 6 hours. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
           "assessment": "Ruptured tubal ectopic pregnancy, life-threatening presentation on a background of Down Syndrome. Haemodynamic shock with positive pregnancy test and haemoperitoneum on ultrasound is a ruptured ectopic pregnancy until proven otherwise.",
           "operative_log": "Emergency laparotomy under general anaesthesia: 1.8 L haemoperitoneum, ruptured left ampullary ectopic pregnancy; left salpingectomy, right tube normal, autotransfusion not available, peritoneal lavage. Transfused 3 units. Estimated blood loss 2,000 mL",
@@ -578243,6 +578255,10 @@
           {
             "name": "Obesity, unspecified",
             "icd10_code": "E66.9"
+          },
+          {
+            "name": "Pregnant state, incidental (34 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -578266,7 +578282,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Patient reports that over the past few months she has noticed further weight gain (now feels heavier, waist larger) and feels distressed by the accumulation of chronic diagnoses (hypertension, diabetes, high cholesterol, now obesity). She denies chest pain, palpitations, shortness of breath, polyuria, or visual changes. She says she is taking all her medicines but sometimes forgets doses when busy at the market. She understands the need for lifestyle changes but finds it hard to maintain diet and exercise with her work schedule. Husband is supportive and helps remind her about medicines.",
+          "subjective": "Patient reports that over the past few months she has noticed further weight gain (now feels heavier, waist larger) and feels distressed by the accumulation of chronic diagnoses (hypertension, diabetes, high cholesterol, now obesity). She denies chest pain, palpitations, shortness of breath, polyuria, or visual changes. She says she is taking all her medicines but sometimes forgets doses when busy at the market. She understands the need for lifestyle changes but finds it hard to maintain diet and exercise with her work schedule. Husband is supportive and helps remind her about medicines. She is 34 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "Vitals: BP 138/86 mmHg, Pulse 78/min, RR 16/min, Temp 36.8°C, SpO₂ 98% on room air. Weight 85 kg, Height 160 cm, BMI 33.2 kg/m², MUAC 30 cm. General appearance: alert, no acute distress. Cardiovascular: regular rate and rhythm, no murmurs. Respiratory: clear bilaterally. Abdomen: soft, non‑tender, no hepatosplenomegaly. No edema, no skin lesions.\nLaboratory: Lipid panel shows total cholesterol 240 mg/dL, LDL 160 mg/dL, HDL 38 mg/dL, triglycerides 210 mg/dL (all above desired ranges).",
           "assessment": "1. Hyperlipidemia: LDL 160 mg/dL and triglycerides 210 mg/dL indicate sub‑optimal control; statin dose will be increased. 2. Hypertension: BP 138/86 mmHg today, well‑controlled on amlodipine. 3. Type 2 Diabetes Mellitus: patient reports stable glucose, continuing metformin 500 mg BID. 4. Obesity (BMI 33 kg/m²) – weight has risen since last visit; reinforces need for weight‑loss plan.",
           "plan": "1. Statin: increase atorvastatin to 40 mg PO daily; counsel on possible muscle aches, remind to report. 2. Continue amlodipine 5 mg PO daily; re‑check BP in 4 weeks. 3. Continue metformin 500 mg PO BID; advise spacing from meals if GI upset. 4. Lifestyle: provide written diet and physical‑activity counseling; refer to clinic nutritionist for structured weight‑loss program. 5. Follow‑up lipid panel in 3 months; fasting glucose/HbA1c in 6 months. 6. Address patient anxiety about multiple diagnoses: brief counseling, encourage husband’s support, offer pamphlet in Igbo language. 7. Document that patient has no insurance – prescribe generic atorvastatin and recommend pharmacy discount program."
@@ -578306,15 +578322,6 @@
       ],
       "imaging_results": [],
       "medications": [
-        {
-          "drug_name": "atorvastatin",
-          "dosage": 40.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "indefinite",
-          "adherence_status_verified": true
-        },
         {
           "drug_name": "amlodipine",
           "dosage": 5.0,
@@ -601700,7 +601707,7 @@
             "icd10_code": "M32.9"
           },
           {
-            "name": "Pregnant state, incidental (28 weeks' gestation)",
+            "name": "Pregnant state, incidental (22 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]
@@ -601724,7 +601731,7 @@
           "specialty": "General/Staff Nurse"
         },
         "note": {
-          "subjective": "Zainab reports feeling generally well, with no new fatigue, weight change, heat/cold intolerance, or palpitations. She notes mild occasional fatigue but attributes it to recent increased work hours. She came for routine labs as scheduled and reviewed the results with the clinician. She is interested in understanding the dose adjustment for her thyroid medication. She is 28 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Zainab reports feeling generally well, with no new fatigue, weight change, heat/cold intolerance, or palpitations. She notes mild occasional fatigue but attributes it to recent increased work hours. She came for routine labs as scheduled and reviewed the results with the clinician. She is interested in understanding the dose adjustment for her thyroid medication. She is 22 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "Vitals: BP 118/76 mmHg, PR 78 bpm, RR 14 breaths/min, Temp 36.8°C, SpO2 98% on room air, weight 68 kg, height 165 cm. Physical exam unremarkable: no goiter, skin warm and dry, cardiovascular and respiratory exams normal, no joint swelling or rash. Laboratory review shows elevated TSH (8.5 mIU/L) with low‑normal free T4, other metabolic panel values within normal limits.",
           "assessment": "The patient has primary hypothyroidism with sub‑optimal biochemical control (TSH 8.5 mIU/L). No clinical features of hypo‑ or hyperthyroidism are present at this visit. Type 1 diabetes mellitus remains well controlled on current basal‑bolus insulin regimen, and systemic lupus erythematosus is stable on hydroxychloroquine with no flare signs.",
           "plan": "1. Increase levothyroxine dose to 100 mcg orally once daily; repeat TSH and free T4 in 6 weeks.\n2. Continue insulin glargine 20 units subcutaneously nightly and insulin lispro 5 units with each main meal; check fasting glucose daily and HbA1c in 3 months.\n3. Continue hydroxychloroquine 200 mg orally twice daily; monitor for any new lupus symptoms.\n4. Counsel patient on medication adherence, timing of levothyroxine (take on empty stomach, separate from calcium/iron), and signs of over/under‑replacement.\n5. Return to clinic in 6 weeks for repeat thyroid labs or sooner if symptoms of hypo‑ or hyperthyroidism develop."
@@ -675304,6 +675311,10 @@
           {
             "name": "Post-traumatic stress disorder",
             "icd10_code": "F43.10"
+          },
+          {
+            "name": "Pregnant state, incidental (27 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -675329,7 +675340,7 @@
         "note": {
           "admission_diagnosis": "Post-traumatic stress disorder (severe)",
           "discharge_diagnosis": "Post-traumatic stress disorder",
-          "hospital_course_narrative": "Sarah presents with nightmares, flashbacks, jumpiness, avoidance of reminders and poor sleep for 2 months after witnessing violent conflict. No psychotic symptoms. On admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Dissociative episodes, severe insomnia, intrusive memories throughout the day, passive suicidal thoughts. Trauma exposure with intrusion, avoidance, negative mood and hyperarousal beyond 1 month causing impairment. Treated with supportive care; improved steadily with treatment and was clinically stable for discharge.",
+          "hospital_course_narrative": "Sarah presents with nightmares, flashbacks, jumpiness, avoidance of reminders and poor sleep for 2 months after witnessing violent conflict. No psychotic symptoms. On admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Dissociative episodes, severe insomnia, intrusive memories throughout the day, passive suicidal thoughts. Trauma exposure with intrusion, avoidance, negative mood and hyperarousal beyond 1 month causing impairment. Treated with supportive care; improved steadily with treatment and was clinically stable for discharge. She is 27 weeks' pregnant by dates and booked for antenatal care.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "Trauma-focused CBT or EMDR with a trained counsellor, psychoeducation, grounding techniques, sleep hygiene, sertraline for adults if therapy alone is insufficient, social support linkage. Seek help immediately with thoughts of self-harm or harming others."
         }
@@ -675395,6 +675406,10 @@
           {
             "name": "Anogenital warts (HPV infection)",
             "icd10_code": "A63.0"
+          },
+          {
+            "name": "Pregnant state, incidental (27 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -675418,7 +675433,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Sarah describes painless fleshy growths in the genital area gradually increasing in number over 3 months. No bleeding, no discharge, no ulcers.",
+          "subjective": "Sarah describes painless fleshy growths in the genital area gradually increasing in number over 3 months. No bleeding, no discharge, no ulcers. She is 27 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Multiple soft skin-coloured papillomatous warts, the largest 5 mm, no ulceration or induration.",
           "assessment": "Anogenital warts (HPV infection), moderate presentation. Clinical anogenital warts from low-risk HPV types; cervical screening status and HIV checked.",
           "plan": "1. Investigations: HIV Rapid Test. 2. podophyllotoxin solution 0.5 % topical twice daily for 3 days a week for 4 weeks. 3. Podophyllotoxin 0.5% solution twice daily for 3 days each week for up to 4 weeks, or cryotherapy; condoms, HIV test, cervical screening where applicable, HPV vaccine information for eligible relatives. 4. Return with bleeding, ulceration, rapid growth or no response after 4 weeks."
@@ -675465,6 +675480,10 @@
           {
             "name": "Herpes zoster",
             "icd10_code": "B02.9"
+          },
+          {
+            "name": "Pregnant state, incidental (31 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -675488,7 +675507,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Sarah reports burning pain in a band on one side of the chest followed by a blistering rash in the same area for 4 days. No weakness, no eye involvement, no rash crossing the midline.",
+          "subjective": "Sarah reports burning pain in a band on one side of the chest followed by a blistering rash in the same area for 4 days. No weakness, no eye involvement, no rash crossing the midline. She is 31 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 125/78 mmHg, PR 83 bpm, Temp 37.0°C, RR 17/min, SpO2 98% on room air, weight 68.0 kg. Grouped vesicles on an erythematous base in a single left thoracic dermatome, not crossing the midline.",
           "assessment": "Herpes zoster, mild presentation. Dermatomal painful vesicular eruption; HIV testing offered as zoster may be the first sign of immunosuppression.",
           "plan": "1. Investigations: HIV Rapid Test. 2. valaciclovir 1000 mg oral three times daily for 7 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. amitriptyline 10 mg oral once daily for 4 weeks. 5. Valaciclovir for 7 days, paracetamol with amitriptyline at night for neuropathic pain, keep lesions covered, HIV test. 6. Return with eye pain or blurred vision, rash spreading widely, confusion, or pain persisting after the rash heals."
@@ -675553,6 +675572,10 @@
           {
             "name": "Lightheadedness, likely orthostatic",
             "icd10_code": "R42"
+          },
+          {
+            "name": "Pregnant state, incidental (36 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -675575,7 +675598,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Sarah presents with lightheadedness on standing up quickly and after long periods without eating for 3 weeks now. No spinning, no black stools, no chest pain or palpitations, no fainting.",
+          "subjective": "Sarah presents with lightheadedness on standing up quickly and after long periods without eating for 3 weeks now. No spinning, no black stools, no chest pain or palpitations, no fainting. She is 36 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Symptomatic postural drop in blood pressure on standing, heart sounds normal, neurological examination normal, not pale.",
           "assessment": "Lightheadedness, likely orthostatic, mild presentation. Orthostatic lightheadedness with a postural BP drop related to low fluid intake; anaemia, hypoglycaemia and arrhythmia screened.",
           "plan": "1. Investigations: Full Blood Count, Random Blood Glucose, Serum Electrolytes. 2. Increase fluids to 2 litres daily, regular meals, rise slowly from lying or sitting, review medicines that lower BP. 3. Return with fainting, chest pain, palpitations, black stools or new weakness."
@@ -681079,6 +681102,10 @@
           {
             "name": "Type 2 diabetes mellitus",
             "icd10_code": "E11.9"
+          },
+          {
+            "name": "Pregnant state, incidental (10 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -681101,10 +681128,10 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Bethlehem presents with increased thirst, frequent urination, tiredness and blurred vision for 2 months. No vomiting, no abdominal pain, no weight loss beyond 2 kg, no foot ulcers.",
+          "subjective": "Bethlehem presents with increased thirst, frequent urination, tiredness and blurred vision for 2 months. No vomiting, no abdominal pain, no weight loss beyond 2 kg, no foot ulcers. She is 10 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 62.0 kg. BMI 21.5, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present.",
           "assessment": "Type 2 diabetes mellitus, stable presentation. Symptomatic hyperglycaemia with HbA1c above 6.5% confirms type 2 diabetes; screening for complications started.",
-          "plan": "1. Investigations: Blood Glucose and HbA1c, Renal Function Panel, Fasting Lipid Profile, Urine Albumin-Creatinine Ratio. 2. metformin 1000 mg oral twice daily, long-term. 3. atorvastatin 40 mg oral once daily, long-term. 4. Metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk. 5. Return with vomiting, abdominal pain, confusion, foot wounds or glucose persistently above 15 mmol/L."
+          "plan": "1. Investigations: Blood Glucose and HbA1c, Renal Function Panel, Fasting Lipid Profile, Urine Albumin-Creatinine Ratio. 2. metformin 1000 mg oral twice daily, long-term. 3. atorvastatin stopped on confirming the pregnancy, to be restarted after delivery. 4. Metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk. 5. Return with vomiting, abdominal pain, confusion, foot wounds or glucose persistently above 15 mmol/L."
         }
       },
       "lab_results": [
@@ -681209,15 +681236,6 @@
           "frequency": "twice daily",
           "duration": "long-term",
           "adherence_status_verified": true
-        },
-        {
-          "drug_name": "atorvastatin",
-          "dosage": 40.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "long-term",
-          "adherence_status_verified": true
         }
       ]
     },
@@ -681235,6 +681253,10 @@
           {
             "name": "General medical examination without abnormal findings",
             "icd10_code": "Z00.00"
+          },
+          {
+            "name": "Pregnant state, incidental (33 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -681258,7 +681280,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Bethlehem describes a general health examination with no current complaints, last examined several years ago. No weight loss, no bowel or urinary symptoms, no breathlessness, no chest pain.",
+          "subjective": "Bethlehem describes a general health examination with no current complaints, last examined several years ago. No weight loss, no bowel or urinary symptoms, no breathlessness, no chest pain. She is 33 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 62.0 kg. Well, weight and height appropriate for age, BP normal for age, cardiovascular, respiratory, abdominal and neurological examinations normal.",
           "assessment": "General medical examination without abnormal findings, mild presentation. No abnormal findings; age-appropriate preventive care reviewed.",
           "plan": "1. Investigations: Full Blood Count, Urinalysis (Dipstick). 2. Age-appropriate screening and immunisations updated, healthy diet, physical activity and sleep advice, dental and eye checks, next routine review in 1 year. 3. Return with any new symptoms."
@@ -681321,7 +681343,7 @@
       "metadata": {
         "mrn_no": "PT000449",
         "event_index": 3,
-        "date_offset": "-14 months",
+        "date_offset": "-13 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -730399,6 +730421,10 @@
           {
             "name": "Acute confusional state (delirium) under evaluation",
             "icd10_code": "R41.82"
+          },
+          {
+            "name": "Pregnant state, incidental (38 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -730424,7 +730450,7 @@
         "note": {
           "admission_diagnosis": "Acute confusional state (delirium) under evaluation (severe)",
           "discharge_diagnosis": "Acute confusional state (delirium) under evaluation",
-          "hospital_course_narrative": "Ese presents with new confusion, disorientation and drowsiness developing over 3 days. No head injury witnessed. On admission: BP 136/85 mmHg, PR 83 bpm, Temp 38.9°C, RR 17/min, SpO2 96% on room air, weight 68.0 kg. GCS 9, agitated then unresponsive to voice, febrile, no focal signs. Acute confusion screened for hypoglycaemia, sepsis (urinary and chest), malaria, electrolyte disturbance, drugs, stroke and meningitis; bedside glucose normal. Treated with ceftriaxone 2 g, sodium chloride 0.9% 1000 mL; improved steadily with treatment and was clinically stable for discharge.",
+          "hospital_course_narrative": "Ese presents with new confusion, disorientation and drowsiness developing over 3 days. No head injury witnessed. On admission: BP 136/85 mmHg, PR 83 bpm, Temp 38.9°C, RR 17/min, SpO2 96% on room air, weight 68.0 kg. GCS 9, agitated then unresponsive to voice, febrile, no focal signs. Acute confusion screened for hypoglycaemia, sepsis (urinary and chest), malaria, electrolyte disturbance, drugs, stroke and meningitis; bedside glucose normal. Treated with ceftriaxone 2 g, sodium chloride 0.9% 1000 mL; improved steadily with treatment and was clinically stable for discharge. She is 38 weeks' pregnant by dates and booked for antenatal care.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "Treat reversible causes: IV fluids, urine and blood cultures, malaria test, electrolytes, review medicines, reorientation and family presence. Family taught delirium signs; return with recurrent confusion, falls or reduced eating and drinking."
         }
@@ -756646,6 +756672,10 @@
           {
             "name": "Normal Pregnancy, Antenatal Follow-up",
             "icd10_code": "Z34.9"
+          },
+          {
+            "name": "Pregnant state, incidental (17 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -756668,7 +756698,7 @@
           "specialty": "Midwifery / Nursing"
         },
         "note": {
-          "subjective": "Abena reports feeling well, first antenatal visit. No headache, visual changes, or swelling.",
+          "subjective": "Abena reports feeling well, first antenatal visit. No headache, visual changes, or swelling. She is 17 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 112/70 mmHg, PR 80 bpm, weight 65 kg. Fundal height consistent with 16 weeks. Fetal heart rate 150 bpm.",
           "assessment": "Normal early pregnancy, antenatal booking visit.",
           "plan": "1. Start iron/folic acid supplementation. 2. Routine antenatal labs. 3. Next visit in 4 weeks."
@@ -756840,6 +756870,10 @@
           {
             "name": "Gestational hypertension, mild",
             "icd10_code": "O13.9"
+          },
+          {
+            "name": "Pregnant state, incidental (28 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -756862,7 +756896,7 @@
           "specialty": "Midwifery / Nursing"
         },
         "note": {
-          "subjective": "Abena reports mild swelling of the feet by evening, no headache or visual changes. Fetal movements normal.",
+          "subjective": "Abena reports mild swelling of the feet by evening, no headache or visual changes. Fetal movements normal. She is 28 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 142/92 mmHg, PR 84 bpm, weight 71 kg (up 2 kg since last visit). Trace pedal edema. Fundal height consistent with dates.",
           "assessment": "Gestational hypertension, mild, no proteinuria of concern yet. No features of severe pre-eclampsia today.",
           "plan": "1. Increase visit frequency to every 2 weeks. 2. Counsel on danger signs (headache, visual changes, epigastric pain, reduced fetal movement) and to return immediately if they occur. 3. Recheck BP and urine protein at next visit."
@@ -757202,6 +757236,10 @@
           {
             "name": "Normal Pregnancy, Antenatal Follow-up",
             "icd10_code": "Z34.9"
+          },
+          {
+            "name": "Pregnant state, incidental (6 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -757224,7 +757262,7 @@
           "specialty": "Midwifery / Nursing"
         },
         "note": {
-          "subjective": "Sarah reports feeling well. First antenatal visit at this facility, no complaints.",
+          "subjective": "Sarah reports feeling well. First antenatal visit at this facility, no complaints. She is 6 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 108/68 mmHg, PR 82 bpm, weight 50 kg. Fundal height consistent with 20 weeks. Fetal heart rate 152 bpm.",
           "assessment": "Normal pregnancy, routine antenatal visit.",
           "plan": "1. Start iron/folic acid supplementation. 2. Tetanus toxoid vaccination. 3. Next visit in 4 weeks."
@@ -757260,7 +757298,7 @@
             "icd10_code": "K56.69"
           },
           {
-            "name": "Pregnant state, incidental (16 weeks' gestation)",
+            "name": "Pregnant state, incidental (15 weeks' gestation)",
             "icd10_code": "Z33.1"
           }
         ]

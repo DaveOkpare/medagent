@@ -7,7 +7,10 @@ from sampling.emr_encounter_builder import MENARCHE_AGE, MENOPAUSE_AGE, VisitPat
 from sampling.fix_note_content import (
     NoteContext, align_plan_orders, reconcile_exposure, restate_background, restate_duration,
 )
-from sampling.fix_pregnancy_timeline import GESTATION_BOUNDS_WEEKS, _as_offset, _weeks_from
+from sampling.fix_pregnancy_timeline import (
+    DELIVERY_ENDS, GESTATION_BOUNDS_WEEKS, _as_offset, _conceptions_that_ended, _gestation_at_ending,
+    _weeks_from, withdraw_unsafe_orders,
+)
 
 CHILD_FALL = "Fall from a height with a supracondylar humerus fracture and head injury"
 YOUNG_ADULT_FALL = "Fall from a height with a femoral shaft fracture"
@@ -186,3 +189,79 @@ def test_a_visit_outside_any_pregnancy_carries_no_gestation():
 @pytest.mark.parametrize(("days", "expected"), [(7, "-1 weeks"), (44, "-6 weeks"), (60, "-2 months"), (365, "-12 months")])
 def test_a_date_offset_is_written_the_way_the_record_writes_it(days, expected):
     assert _as_offset(days) == expected
+
+
+# ---- which visits ended a pregnancy, and when it began -------------------------------------------
+
+
+def ending(diagnosis: str, offset: str, note: str = "") -> dict:
+    return {"metadata": {"date_offset": offset, "diagnoses": [{"name": diagnosis, "icd10_code": "O00"}]},
+            "note": {"note": {"subjective": note}}}
+
+
+@pytest.mark.parametrize(("diagnosis", "ends"), [
+    ("Eclampsia", True), ("Primary postpartum haemorrhage from uterine atony", True),
+    ("Puerperal sepsis", True), ("Obstructed labour", True),
+    ("Pre-eclampsia without severe features", False), ("Severe pre-eclampsia", False),
+])
+def test_pre_eclampsia_is_carried_on_rather_than_delivered_by(diagnosis, ends):
+    assert bool(DELIVERY_ENDS.search(diagnosis)) is ends
+
+
+@pytest.mark.parametrize(("diagnosis", "weeks"), [
+    ("Ruptured tubal ectopic pregnancy", 8), ("Incomplete miscarriage with haemorrhage", 10),
+    ("Eclampsia", 34), ("Primary postpartum haemorrhage from uterine atony", 40),
+])
+def test_an_ending_dates_the_pregnancy_by_how_it_ended(diagnosis, weeks):
+    assert _gestation_at_ending(ending(diagnosis, "-3 months")) == weeks
+
+
+def test_a_stated_gestation_outranks_the_kind_of_ending():
+    assert _gestation_at_ending(ending("Eclampsia", "-3 months", "seizure at 28 weeks of pregnancy")) == 28
+
+
+def test_one_delivery_recorded_twice_dates_one_conception():
+    events = [ending("Eclampsia", "-3 months", "seizure at 34 weeks of pregnancy"),
+              ending("Primary postpartum haemorrhage from uterine atony", "-3 months")]
+    assert _conceptions_that_ended(events) == [90 + 34 * 7]
+
+
+def test_a_miscarriage_and_a_later_delivery_are_two_pregnancies():
+    events = [ending("Incomplete miscarriage with haemorrhage", "-24 months"),
+              ending("Primary postpartum haemorrhage from uterine atony", "-3 months")]
+    assert len(_conceptions_that_ended(events)) == 2
+
+
+# ---- drugs that cannot continue once the pregnancy is known ---------------------------------------
+
+
+def encounter_with(orders: list, plan: str) -> dict:
+    return {"metadata": {}, "medications": orders, "note": {"note": {"plan": plan}}}
+
+
+def test_a_statin_is_stopped_and_not_replaced():
+    event = encounter_with([{"drug_name": "metformin", "dosage": 1000.0, "dosage_unit": "mg",
+                             "route": "oral", "frequency": "twice daily"},
+                            {"drug_name": "atorvastatin", "dosage": 40.0, "dosage_unit": "mg",
+                             "route": "oral", "frequency": "once daily"}],
+                           "2. atorvastatin 40 mg oral once daily, long-term.")
+    assert withdraw_unsafe_orders(event) == 1
+    assert [order["drug_name"] for order in event["medications"]] == ["metformin"]
+    assert event["note"]["note"]["plan"] == (
+        "2. atorvastatin stopped on confirming the pregnancy, to be restarted after delivery.")
+
+
+def test_an_ace_inhibitor_is_replaced_by_methyldopa():
+    event = encounter_with([{"drug_name": "lisinopril", "dosage": 10.0, "dosage_unit": "mg",
+                             "route": "oral", "frequency": "once daily"}],
+                           "1. lisinopril 10 mg oral once daily, long-term.")
+    assert withdraw_unsafe_orders(event) == 1
+    assert [order["drug_name"] for order in event["medications"]] == ["methyldopa"]
+    assert "methyldopa 250 mg oral three times daily in its place" in event["note"]["note"]["plan"]
+
+
+def test_an_encounter_with_nothing_to_stop_is_left_alone():
+    event = encounter_with([{"drug_name": "paracetamol", "dosage": 1000.0, "dosage_unit": "mg",
+                             "route": "oral", "frequency": "four times daily"}], "1. paracetamol.")
+    assert withdraw_unsafe_orders(event) == 0
+    assert [order["drug_name"] for order in event["medications"]] == ["paracetamol"]

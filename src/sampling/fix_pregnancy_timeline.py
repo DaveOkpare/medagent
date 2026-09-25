@@ -38,17 +38,46 @@ INCIDENTAL_SENTENCE = re.compile(r"\s*(?:She|He|They) is (\d{1,2}) weeks' pregna
 STATED_GESTATION = re.compile(r"(\d{1,2}) weeks'? (?:pregnant|gestation|of gestation|of pregnancy)")
 FUNDAL_HEIGHT = re.compile(r"(?i)(fundal height )(\d+(?:\.\d+)?)( cm)")
 # A pregnancy that has ended, or a body that has just fed a baby, cannot also be carrying one.
-PREGNANCY_ENDS = re.compile(r"miscarriage|abortion|ectopic|delivery|delivered|stillbirth|postpartum haemorrhage", re.I)
+PREGNANCY_ENDS = re.compile(r"miscarriage|abortion|ectopic|delivery|delivered|stillbirth|obstructed labou?r"
+                            r"|(?<!pre-)(?<!pre)eclampsia|puerperal|post-?partum ha?emorrhage", re.I)
 FULL_TERM_WEEKS = 40
+# How far a pregnancy had run when the record shows it ending, where the note does not say: an ectopic
+# ruptures in the first weeks and a miscarriage is usually first-trimester, so neither dates a
+# conception nine months back.
+GESTATION_AT_ENDING_WEEKS = ((re.compile(r"ectopic", re.I), 8),
+                             (re.compile(r"miscarriage|abortion", re.I), 10),
+                             (re.compile(r"(?<!pre-)(?<!pre)eclampsia", re.I), 34))
 INCIDENTAL_ICD10 = "Z33.1"
-ANTENATAL_SENTENCE = " She is {weeks} weeks' pregnant by dates and booked for antenatal care."
+ANTENATAL_SENTENCE = "She is {weeks} weeks' pregnant by dates and booked for antenatal care."
 # The field a visit's story is told in, where the pregnancy belongs alongside it.
-NARRATIVE_FIELDS = ("subjective", "history_of_presenting_illness", "hospital_course_narrative", "reason")
-# Noting a pregnancy on a visit that prescribed one of these would turn a gap in the record into a
-# contradiction in it, so the visit is left as it stands for a clinician to judge.
-UNSAFE_IN_PREGNANCY = re.compile(
-    r"lisinopril|enalapril|captopril|ramipril|perindopril|losartan|valsartan|candesartan|telmisartan"
-    r"|atorvastatin|simvastatin|rosuvastatin|pravastatin|warfarin|valpro|methotrexate|isotretinoin", re.I)
+NARRATIVE_FIELDS = ("subjective", "history_of_presenting_illness", "hospital_course_narrative", "daily_notes")
+# The endings that date a pregnancy back over its whole length, so that the visits through it should
+# already have recorded it. An ectopic or a miscarriage ends one too early to expect that.
+DELIVERY_ENDS = re.compile(
+    r"obstructed labou?r|(?<!pre-)(?<!pre)eclampsia|\bdelivery\b|post-?partum ha?emorrhage|puerperal sepsis", re.I)
+# A pregnancy that ended in its first weeks. Grouped apart from deliveries, since a miscarriage and a
+# delivery two months apart are two pregnancies, not one ending recorded twice.
+EARLY_ENDS = re.compile(r"miscarriage|abortion|ectopic|stillbirth", re.I)
+# Before this a pregnancy is not yet knowable: the missed period is what brings a woman in.
+PREGNANCY_KNOWABLE_DAYS = 35
+# A visit this close to the end is part of the delivery rather than a visit through the pregnancy.
+DELIVERY_TAIL_DAYS = 14
+# Records of one ending this close together describe the same delivery.
+SAME_DELIVERY_DAYS = 60
+# Finding a pregnancy on a visit that had prescribed one of these is not a reason to leave the
+# pregnancy unrecorded: it is the moment the drug is stopped, and the record should show that.
+BLOOD_PRESSURE_TERATOGEN = re.compile(r"lisinopril|enalapril|captopril|ramipril|perindopril"
+                                      r"|losartan|valsartan|candesartan|telmisartan", re.I)
+WITHDRAWN_IN_PREGNANCY = re.compile(r"atorvastatin|simvastatin|rosuvastatin|pravastatin|warfarin"
+                                    r"|valpro|methotrexate|isotretinoin", re.I)
+# Methyldopa is the blood-pressure drug of longest standing safety record in pregnancy; a statin or an
+# anticoagulant has no pregnancy-safe equivalent and is simply withheld until after delivery.
+METHYLDOPA = {"drug_name": "methyldopa", "dosage": 250.0, "dosage_unit": "mg", "route": "oral",
+              "frequency": "three times daily", "duration": "until delivery", "adherence_status_verified": True}
+SUBSTITUTED_PLAN = "stopped on confirming the pregnancy, methyldopa 250 mg oral three times daily in its place"
+WITHDRAWN_PLAN = "stopped on confirming the pregnancy, to be restarted after delivery"
+# A visit about a body that has already finished a pregnancy, as distinct from the visit at which the
+# pregnancy ended: the first is misplaced inside a pregnancy, the second is what closes it.
 PREGNANCY_OVER = re.compile(r"post-?partum|puerper|engorge|lactation|miscarriage|abortion|delivery|delivered", re.I)
 
 
@@ -146,13 +175,48 @@ def _median_conception(stamped: List[Dict[str, Any]]) -> List[float]:
     return [conceptions[len(conceptions) // 2]] if conceptions else []
 
 
+def _gestation_at_ending(event: Dict[str, Any]) -> int:
+    """How far the pregnancy had run at the visit that ended it."""
+    recorded = " ".join(entry.get("name") or "" for entry in event["metadata"].get("diagnoses") or [])
+    stated = _narrated_weeks(event)
+    if stated:
+        return stated
+    return next((weeks for pattern, weeks in GESTATION_AT_ENDING_WEEKS if pattern.search(recorded)), FULL_TERM_WEEKS)
+
+
+def _endings(events: List[Dict[str, Any]], matching: "re.Pattern") -> List[Dict[str, Any]]:
+    """The encounters whose diagnoses say a pregnancy ended, oldest first."""
+    return sorted((event for event in events
+                   if any(matching.search(entry.get("name") or "") for entry in event["metadata"].get("diagnoses") or [])),
+                  key=lambda event: -_days_ago(event))
+
+
+def _conceptions(events: List[Dict[str, Any]], matching: "re.Pattern") -> List[float]:
+    """One conception day per pregnancy that ended.
+
+    An eclamptic delivery and the haemorrhage that follows it are two records of one ending, so
+    endings within `SAME_DELIVERY_DAYS` are read as one and dated from whichever states a gestation.
+    """
+    conceptions, group = [], []
+    for event in _endings(events, matching):
+        if group and abs(_days_ago(group[0]) - _days_ago(event)) > SAME_DELIVERY_DAYS:
+            conceptions.append(_conception_of(group))
+            group = []
+        group.append(event)
+    if group:
+        conceptions.append(_conception_of(group))
+    return sorted(conceptions)
+
+
+def _conception_of(group: List[Dict[str, Any]]) -> float:
+    """The conception day one ending implies, preferring the record that states a gestation."""
+    dating = next((event for event in group if _narrated_weeks(event)), group[0])
+    return _conception_days_ago(dating, _gestation_at_ending(dating))
+
+
 def _conceptions_that_ended(events: List[Dict[str, Any]]) -> List[float]:
     """The conception day of every pregnancy the record shows coming to an end."""
-    days = []
-    for event in events:
-        if any(PREGNANCY_ENDS.search(entry.get("name") or "") for entry in event["metadata"].get("diagnoses") or []):
-            days.append(_conception_days_ago(event, _narrated_weeks(event) or FULL_TERM_WEEKS))
-    return sorted(days)
+    return sorted(set(_conceptions(events, DELIVERY_ENDS)) | set(_conceptions(events, EARLY_ENDS)))
 
 
 def _mentions_a_pregnancy(event: Dict[str, Any]) -> bool:
@@ -160,17 +224,61 @@ def _mentions_a_pregnancy(event: Dict[str, Any]) -> bool:
     return _stamp_weeks(event) is not None or _narrated_weeks(event) is not None
 
 
-def _prescribes_a_teratogen(event: Dict[str, Any]) -> bool:
-    """Whether this encounter ordered a drug that must not be given in pregnancy."""
-    ordered = " ".join(str(order.get("drug_name") or "") for order in event.get("medications") or [])
-    return UNSAFE_IN_PREGNANCY.search(ordered) is not None
+def _stop_order_in_plan(text: str, drug: str, ending: str) -> str:
+    """Rewrite the written plan line for a drug that is being stopped."""
+    ordered = re.compile(re.escape(drug) + r" [\d.]+ \S+ \S+ [a-z ]+?(?:,[a-z\- ]+)?(?=[.;\n]|$)", re.I)
+    return ordered.sub(f"{drug} {ending}", text)
+
+
+def withdraw_unsafe_orders(event: Dict[str, Any]) -> int:
+    """Stop the drugs that must not continue once the pregnancy is known.
+
+    A blood-pressure drug is replaced by methyldopa, which has the longest safety record in pregnancy.
+    A statin or an anticoagulant has no pregnancy-safe equivalent and is withheld until after delivery.
+
+    Args:
+        event: One encounter, whose orders and written plan are corrected in place.
+
+    Returns:
+        How many orders were stopped.
+    """
+    substituted, withdrawn, kept = [], [], []
+    for order in event.get("medications") or []:
+        name = str(order.get("drug_name") or "")
+        target = (substituted if BLOOD_PRESSURE_TERATOGEN.search(name)
+                  else withdrawn if WITHDRAWN_IN_PREGNANCY.search(name) else kept)
+        target.append(name if target is not kept else order)
+    if not substituted and not withdrawn:
+        return 0
+    if substituted and all(str(order.get("drug_name")) != METHYLDOPA["drug_name"] for order in kept):
+        kept.append(dict(METHYLDOPA))
+    event["medications"] = kept
+    note = (event.get("note") or {}).get("note") or {}
+    for key, value in _note_fields(event).items():
+        for drug in substituted:
+            value = _stop_order_in_plan(value, drug, SUBSTITUTED_PLAN)
+        for drug in withdrawn:
+            value = _stop_order_in_plan(value, drug, WITHDRAWN_PLAN)
+        note[key] = value
+    return len(substituted) + len(withdrawn)
+
+
+def _ends_a_pregnancy(event: Dict[str, Any]) -> bool:
+    """Whether this visit is where a pregnancy ended, rather than one made during it."""
+    return any(PREGNANCY_ENDS.search(entry.get("name") or "")
+               for entry in event["metadata"].get("diagnoses") or [])
+
+
+def _deliveries(events: List[Dict[str, Any]]) -> List[float]:
+    """The conception day of every pregnancy the record carries to a delivery."""
+    return _conceptions(events, DELIVERY_ENDS)
 
 
 def record_the_pregnancy(events: List[Dict[str, Any]]) -> int:
-    """Note the pregnancy on the visits that happened during it and never mentioned it.
+    """Note the pregnancy on the visits made during it that never mentioned it.
 
-    A delivery or a miscarriage dates a pregnancy backwards. A visit inside those months that says
-    nothing about it reads as though the patient were not pregnant at the time.
+    A delivery dates a pregnancy backwards over nine months. A visit in those months that says nothing
+    about it reads as though the patient were not pregnant at the time.
 
     Args:
         events: The patient's encounters, corrected in place.
@@ -179,21 +287,29 @@ def record_the_pregnancy(events: List[Dict[str, Any]]) -> int:
         How many encounters gained the pregnancy.
     """
     recorded = 0
-    for conception in _conceptions_that_ended(events):
+    for conception in _deliveries(events):
         if _still_carrying_at(conception, events):
             continue
         for event in events:
             note = (event.get("note") or {}).get("note") or {}
             field = next((name for name in NARRATIVE_FIELDS if isinstance(note.get(name), str)), None)
             weeks = _weeks_from(conception, event)
-            if (weeks is None or field is None or _mentions_a_pregnancy(event) or _is_postpartum(event)
-                    or _prescribes_a_teratogen(event)):
+            known = conception - PREGNANCY_KNOWABLE_DAYS >= _days_ago(event) >= conception - PREGNANCY_DAYS + DELIVERY_TAIL_DAYS
+            if (weeks is None or field is None or not known or _mentions_a_pregnancy(event)
+                    or _is_postpartum(event) or _ends_a_pregnancy(event)):
                 continue
+            withdraw_unsafe_orders(event)
             event["metadata"].setdefault("diagnoses", []).append(
                 {"name": f"Pregnant state, incidental ({weeks} weeks' gestation)", "icd10_code": INCIDENTAL_ICD10})
-            note[field] = note[field].rstrip() + ANTENATAL_SENTENCE.format(weeks=weeks)
+            note[field] = _sentence(note[field]) + ANTENATAL_SENTENCE.format(weeks=weeks).lstrip()
             recorded += 1
     return recorded
+
+
+def _sentence(text: str) -> str:
+    """The note field with a full stop and a space ready for the sentence that follows it."""
+    stripped = text.rstrip()
+    return f"{stripped} " if stripped.endswith((".", "!", "?")) else f"{stripped}. "
 
 
 def correct_fundal_heights(events: List[Dict[str, Any]]) -> int:
@@ -274,9 +390,8 @@ def rehome_postpartum_visits(events: List[Dict[str, Any]], timeline: List[Dict[s
         if not _is_postpartum(event) or _narrated_weeks(event):
             continue
         days = _days_ago(event)
-        carrying = next((_conception_days_ago(source, weeks) for source in events
-                         for weeks in (_narrated_weeks(source),) if weeks
-                         and _conception_days_ago(source, weeks) - PREGNANCY_DAYS < days < _conception_days_ago(source, weeks)), None)
+        carrying = next((conception for conception in _anchors(events)
+                         if conception - PREGNANCY_DAYS < days < conception), None)
         if carrying is None:
             continue
         _redate(event, timeline, _rehomed_days(carrying, events))
@@ -297,6 +412,14 @@ def correct_patient(events: List[Dict[str, Any]], timeline: List[Dict[str, Any]]
     counts: Counter = Counter()
     counts["fundal heights corrected"] += correct_fundal_heights(events)
     counts["postpartum visits moved"] += rehome_postpartum_visits(events, timeline)
+    counts.update(_redate_stamps(events))
+    counts["pregnancies noted on the visits during them"] += record_the_pregnancy(events)
+    return counts
+
+
+def _redate_stamps(events: List[Dict[str, Any]]) -> Counter:
+    """Move every incidental pregnancy onto the pregnancy the record describes, or take it off."""
+    counts: Counter = Counter()
     stamped = [event for event in events if _stamp_weeks(event) is not None]
     if not stamped:
         return counts
@@ -307,7 +430,6 @@ def correct_patient(events: List[Dict[str, Any]], timeline: List[Dict[str, Any]]
             continue
         counts["stamps dropped" if weeks is None else "stamps re-dated"] += 1
         _restamp(event, weeks)
-    counts["pregnancies noted on the visits during them"] += record_the_pregnancy(events)
     return counts
 
 

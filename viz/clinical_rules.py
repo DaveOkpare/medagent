@@ -279,10 +279,16 @@ PREGNANCY_TEXT = re.compile(r"\b\d{1,2} weeks'? (pregnant|gestation|of gestation
                             r"|pregnancy", re.I)
 # Events that end a pregnancy within days. Postpartum mood disorders are excluded: they follow a
 # delivery by months and would read as a second one.
-DELIVERY_ICD_PREFIXES = ("O14", "O15", "O6", "O7", "O80", "O81", "O82", "O83", "O84", "O85", "O86")
-DELIVERY_TEXT = re.compile(r"obstructed labou?r|eclampsia|\bdelivery\b|post-?partum ha?emorrhage|puerperal sepsis", re.I)
+# O14 is pre-eclampsia, which is carried on rather than delivered by; O15 is eclampsia, which is not.
+DELIVERY_ICD_PREFIXES = ("O15", "O6", "O7", "O80", "O81", "O82", "O83", "O84", "O85", "O86")
+DELIVERY_TEXT = re.compile(
+    r"obstructed labou?r|(?<!pre-)(?<!pre)eclampsia|\bdelivery\b|post-?partum ha?emorrhage|puerperal sepsis", re.I)
 # A delivery implies the woman was pregnant through this window before it.
-UNRECORDED_PREGNANCY_WINDOW_DAYS = (240.0, 14.0)
+# Before this a pregnancy is not yet knowable: the missed period is what brings a woman in, so a visit
+# in the fortnight either side of conception cannot be faulted for saying nothing about it.
+PREGNANCY_KNOWABLE_DAYS = 35.0
+# A visit this close to the end belongs to the delivery rather than to the months leading to it.
+UNRECORDED_PREGNANCY_TAIL_DAYS = 14.0
 GESTATION_WEEKS = re.compile(r"(\d{1,2}) weeks'? (?:pregnant|gestation|of gestation|of pregnancy)"
                              r"|(\d{1,2})[- ]weeks?'? (?:pregnancy|antenatal|gestation)", re.I)
 FUNDAL_HEIGHT_CM = re.compile(r"fundal height (?:of )?(\d+(?:\.\d+)?)", re.I)

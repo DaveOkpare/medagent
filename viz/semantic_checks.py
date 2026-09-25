@@ -327,7 +327,13 @@ def _is_pregnant_at(encounter: Encounter) -> bool:
 
 
 def _is_delivery(encounter: Encounter) -> bool:
-    return encounter.has_code(rules.DELIVERY_ICD_PREFIXES) or bool(rules.DELIVERY_TEXT.search(encounter.diagnosis_text))
+    """Whether a pregnancy ended at this encounter.
+
+    Judged on the diagnoses actually recorded rather than the condition the visit is filed under: a
+    visit filed as "Pre-eclampsia / eclampsia" may have diagnosed only the first of the two.
+    """
+    recorded = " ".join(encounter.diagnoses).lower()
+    return encounter.has_code(rules.DELIVERY_ICD_PREFIXES) or bool(rules.DELIVERY_TEXT.search(recorded))
 
 
 def _history_text(record: PatientRecord, before_days: float) -> str:
@@ -508,8 +514,8 @@ def check_pregnancy_episodes(record: PatientRecord, context: CohortContext) -> I
     if record.sex != "F":
         return
     deliveries = sorted((e for e in record.encounters if _is_delivery(e)), key=lambda e: e.days)
-    for delivery in deliveries:
-        start, end = (delivery.days - bound for bound in rules.UNRECORDED_PREGNANCY_WINDOW_DAYS)
+    for delivery in _distinct_deliveries(deliveries):
+        start, end = _unrecorded_window(delivery)
         blind = [e for e in record.encounters
                  if start <= e.days <= end and not _is_pregnant_at(e) and not _is_delivery(e)]
         if blind:
@@ -517,12 +523,50 @@ def check_pregnancy_episodes(record: PatientRecord, context: CohortContext) -> I
                            f"{delivery.label} ends a pregnancy, but {len(blind)} visit(s) in the months before "
                            f"never mention it ({', '.join(e.label for e in blind[:3])})",
                            delivery.node, *(e.node for e in blind[:3]))
-    for first, second in zip(deliveries, deliveries[1:]):
+    for first, second in zip(_distinct_deliveries(deliveries), _distinct_deliveries(deliveries)[1:]):
         gap = second.days - first.days
         if rules.SAME_DELIVERY_DAYS < gap < rules.MIN_DAYS_BETWEEN_DELIVERIES:
             yield _finding("pregnancy_timeline", Severity.ERROR,
                            f"two pregnancy endings {gap:.0f} days apart ({first.label}, {second.label})",
                            first.node, second.node)
+
+
+def _distinct_deliveries(deliveries: list[Encounter]) -> list[Encounter]:
+    """One encounter per delivery: an eclamptic birth and the haemorrhage after it are one event.
+
+    Args:
+        deliveries: The patient's delivery encounters, oldest first.
+
+    Returns:
+        The same list with repeat records of one delivery collapsed, keeping whichever states a
+        gestational age.
+    """
+    kept: list[Encounter] = []
+    for delivery in deliveries:
+        if kept and delivery.days - kept[-1].days <= rules.SAME_DELIVERY_DAYS:
+            if rules.GESTATION_WEEKS.search(delivery.note) and not rules.GESTATION_WEEKS.search(kept[-1].note):
+                kept[-1] = delivery
+            continue
+        kept.append(delivery)
+    return kept
+
+
+def _unrecorded_window(delivery: Encounter) -> tuple[float, float]:
+    """The days over which this pregnancy should already have been in the record.
+
+    Dated from the gestation the delivery states rather than a fixed nine months, so a birth at
+    thirty-four weeks does not fault a visit made before the pregnancy began.
+
+    Args:
+        delivery: The encounter at which the pregnancy ended.
+
+    Returns:
+        (earliest, latest) day, on the record's own negative-days-ago scale.
+    """
+    match = rules.GESTATION_WEEKS.search(delivery.note)
+    weeks = int(next((group for group in match.groups() if group), 0)) if match else 0
+    carried = weeks * 7 if 0 < weeks <= rules.MAX_GESTATION_WEEKS else rules.PREGNANCY_DAYS
+    return delivery.days - carried + rules.PREGNANCY_KNOWABLE_DAYS, delivery.days - rules.UNRECORDED_PREGNANCY_TAIL_DAYS
 
 
 def check_gestation_dates(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
