@@ -17047,7 +17047,7 @@
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
     "consultation_type": "Adult child querying for an elderly parent",
-    "proxy_details": "Grandson presenting on behalf of his 86-year-old grandfather",
+    "proxy_details": "Son presenting on behalf of his 86-year-old father",
     "mrn_no": "PT000036",
     "medical_conditions": [
       "Hypertension",
@@ -27963,7 +27963,7 @@
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
     "consultation_type": "Adult child querying for an elderly parent",
-    "proxy_details": "Granddaughter presenting on behalf of her 84-year-old grandmother, who has multiple longstanding chronic conditions",
+    "proxy_details": "Daughter presenting on behalf of her 84-year-old mother, who has multiple longstanding chronic conditions",
     "mrn_no": "PT000057",
     "medical_conditions": [
       "Hypertension",
@@ -35104,7 +35104,7 @@
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
     "consultation_type": "Adult child querying for an elderly parent",
-    "proxy_details": "Granddaughter presenting on behalf of her 83-year-old grandmother, who has longstanding Epilepsy",
+    "proxy_details": "Daughter presenting on behalf of her 83-year-old mother, who has longstanding Epilepsy",
     "mrn_no": "PT000073",
     "medical_conditions": [
       "Epilepsy",
@@ -42335,7 +42335,7 @@
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
     "consultation_type": "Adult child querying for an elderly parent",
-    "proxy_details": "Great-granddaughter presenting on behalf of her 91-year-old great-grandmother",
+    "proxy_details": "Daughter presenting on behalf of her 91-year-old mother",
     "mrn_no": "PT000088",
     "medical_conditions": [
       "Hypothyroidism",
@@ -52389,7 +52389,7 @@
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
     "consultation_type": "Adult child querying for an elderly parent",
-    "proxy_details": "Great-granddaughter presenting on behalf of her 91-year-old great-grandmother, who has long-standing untreated ear discharge",
+    "proxy_details": "Daughter presenting on behalf of her 91-year-old mother, who has long-standing untreated ear discharge",
     "mrn_no": "PT000112",
     "medical_conditions": [
       "Chronic Otitis Media",
@@ -61802,7 +61802,7 @@
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
     "consultation_type": "Adult child querying for an elderly parent",
-    "proxy_details": "Grandson presenting on behalf of his 94-year-old grandfather, who has multiple longstanding chronic conditions",
+    "proxy_details": "Son presenting on behalf of his 94-year-old father, who has multiple longstanding chronic conditions",
     "mrn_no": "PT000132",
     "medical_conditions": [
       "Osteoporosis",
@@ -79360,7 +79360,7 @@
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
     "consultation_type": "Adult child querying for an elderly parent",
-    "proxy_details": "Great-granddaughter presenting on behalf of her 91-year-old great-grandmother, who has multiple longstanding chronic conditions",
+    "proxy_details": "Daughter presenting on behalf of her 91-year-old mother, who has multiple longstanding chronic conditions",
     "mrn_no": "PT000173",
     "medical_conditions": [
       "HIV/AIDS (on Antiretroviral Therapy)",
@@ -135942,7 +135942,7 @@
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
     "consultation_type": "Adult child querying for an elderly parent",
-    "proxy_details": "Granddaughter presenting on behalf of her 80-year-old grandmother, who has multiple longstanding cardiac and digestive conditions",
+    "proxy_details": "Daughter presenting on behalf of her 80-year-old mother, who has multiple longstanding cardiac and digestive conditions",
     "mrn_no": "PT000288",
     "medical_conditions": [
       "Cardiomyopathy",
@@ -155460,7 +155460,7 @@
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Calm",
     "consultation_type": "Adult child querying for an elderly parent",
-    "proxy_details": "Grandson presenting on behalf of his 77-year-old grandmother, who has some age-related mobility limitations",
+    "proxy_details": "Son presenting on behalf of his 77-year-old mother, who has some age-related mobility limitations",
     "mrn_no": "PT000334",
     "medical_conditions": [
       "Alzheimer's Disease",
@@ -161833,7 +161833,7 @@
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Terrified of Financial Cost",
     "consultation_type": "Adult child querying for an elderly parent",
-    "proxy_details": "Granddaughter presenting on behalf of her 86-year-old grandmother, who has multiple longstanding complex chronic conditions",
+    "proxy_details": "Daughter presenting on behalf of her 86-year-old mother, who has multiple longstanding complex chronic conditions",
     "mrn_no": "PT000350",
     "medical_conditions": [
       "Hypothyroidism following radioiodine for Graves' disease",
