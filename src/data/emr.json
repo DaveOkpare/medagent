@@ -25776,60 +25776,53 @@
         "mrn_no": "PT000017",
         "event_index": 8,
         "date_offset": "-12 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cerebral Malaria",
+        "linked_condition": "Uncomplicated Malaria",
         "diagnoses": [
           {
-            "name": "Cerebral malaria",
-            "icd10_code": "B50.0"
+            "name": "Uncomplicated falciparum malaria",
+            "icd10_code": "B50.9"
           }
         ]
       },
       "vitals": {
-        "BP": "136/86",
+        "BP": "117/76",
         "PR": 85,
-        "Temp_celsius": 39.1,
+        "Temp_celsius": 38.6,
         "RR": 18,
-        "oxygen_saturation_pct": 96,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 78.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 157.3
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Otieno Kiptoo",
+          "name": "Dr. Kiplangat Kiptoo",
           "sex": "M",
           "specialty": "Internal Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Cerebral malaria, life-threatening: IV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious",
-          "daily_notes": "Day 1: Brian presents with high fever followed by confusion, generalised convulsions and unresponsiveness over 1 day. No head trauma, no alcohol or drug ingestion, no known epilepsy. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Started artesunate 144 mg intravenous every 12 hours; diazepam 10 mg intravenous as needed. Day 2-3: regained full consciousness on day 3 of IV artesunate with no further seizures and completed oral ACT.",
-          "assessment": "Cerebral malaria, life-threatening presentation on a background of Vitiligo. Impaired consciousness not explained by hypoglycaemia or postictal state in a patient with falciparum parasitaemia is cerebral malaria; meningitis excluded clinically and by CSF.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 136/86 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 39.1°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Brian presents with intermittent fever with chills, headache, body aches and poor appetite for 5 days. No convulsions, confusion, dark urine, breathing difficulty or inability to drink.",
+          "objective": "BP 117/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable.",
+          "assessment": "Uncomplicated falciparum malaria, moderate presentation on a background of Vitiligo, Albinism, Skin cancer, including albinism-related risk. Positive malaria RDT with fever in an endemic setting and no danger signs meets criteria for uncomplicated malaria.",
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count. 2. artemether/lumefantrine 80 mg oral twice daily for 3 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Take artemether/lumefantrine with fatty food and complete all 6 doses; oral fluids and antipyretics; sleep under an insecticide-treated net. 5. Return immediately with convulsions, drowsiness, persistent vomiting, dark urine or fever beyond 3 days of treatment."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Blood Film for Malaria Parasites",
+          "panel_name": "Malaria Rapid Diagnostic Test",
           "metrics": [
             {
-              "name": "Parasite density",
-              "observed_value": "260,000 parasites/uL",
-              "reference_range": "None seen",
-              "is_abnormal": true
-            },
-            {
-              "name": "Species",
-              "observed_value": "P. falciparum",
-              "reference_range": "None seen",
+              "name": "P. falciparum HRP2 antigen",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
               "is_abnormal": true
             }
           ]
@@ -25840,80 +25833,20 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "4.6 g/dL",
+              "observed_value": "11.2 g/dL",
               "reference_range": "11.5-16.5 g/dL",
               "is_abnormal": true
             },
             {
               "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
+              "observed_value": "7.4 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
               "is_abnormal": false
             },
             {
               "name": "Platelet Count",
-              "observed_value": "48 x10^9/L",
+              "observed_value": "265 x10^9/L",
               "reference_range": "150-400 x10^9/L",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Blood Glucose",
-          "metrics": [
-            {
-              "name": "Glucose",
-              "observed_value": "2.1 mmol/L",
-              "reference_range": "3.9-7.8 mmol/L",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Renal Function Panel",
-          "metrics": [
-            {
-              "name": "Creatinine",
-              "observed_value": "486 umol/L",
-              "reference_range": "53-106 umol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Urea",
-              "observed_value": "28.4 mmol/L",
-              "reference_range": "2.5-7.8 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "6.3 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "eGFR",
-              "observed_value": "11 mL/min/1.73m2",
-              "reference_range": ">90 mL/min/1.73m2",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Cerebrospinal Fluid",
-          "panel_name": "Cerebrospinal Fluid Analysis",
-          "metrics": [
-            {
-              "name": "White cells",
-              "observed_value": "3 cells/uL",
-              "reference_range": "<5 cells/uL",
-              "is_abnormal": false
-            },
-            {
-              "name": "Glucose",
-              "observed_value": "2.9 mmol/L",
-              "reference_range": "2.5-4.4 mmol/L",
               "is_abnormal": false
             }
           ]
@@ -25922,21 +25855,21 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "artesunate",
-          "dosage": 144.0,
+          "drug_name": "artemether/lumefantrine",
+          "dosage": 80.0,
           "dosage_unit": "mg",
-          "route": "intravenous",
-          "frequency": "every 12 hours",
-          "duration": "at 0, 12 and 24 hours then daily until oral ACT",
+          "route": "oral",
+          "frequency": "twice daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         },
         {
-          "drug_name": "diazepam",
-          "dosage": 10.0,
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
           "dosage_unit": "mg",
-          "route": "intravenous",
-          "frequency": "as needed",
-          "duration": "for seizures lasting over 5 minutes",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
       ]
@@ -34439,64 +34372,46 @@
         "mrn_no": "PT000021",
         "event_index": 5,
         "date_offset": "-16 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis)",
+        "linked_condition": "Acute Gastroenteritis",
         "diagnoses": [
           {
-            "name": "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea",
-            "icd10_code": "E86.1"
+            "name": "Acute gastroenteritis with severe dehydration",
+            "icd10_code": "A09"
           }
         ]
       },
       "vitals": {
-        "BP": "54/32",
-        "PR": 143,
-        "Temp_celsius": 37.0,
+        "BP": "73/44",
+        "PR": 168,
+        "Temp_celsius": 37.2,
         "RR": 44,
-        "oxygen_saturation_pct": 96,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 9.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 71.2
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Emmanuel Lubaki",
-          "sex": "M",
+          "name": "Dr. Jeanne Tuyishime",
+          "sex": "F",
           "specialty": "Emergency Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea, life-threatening: Two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert",
-          "daily_notes": "Day 1: Claudine was brought in by a parent, who reports torrential watery diarrhoea and vomiting for a few hours with collapse and no urine since morning. No blood in stool, no known cardiac or renal disease. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Started Ringer's lactate 330 mL intravenous every 8 hours; azithromycin 200 mg oral every 24 hours; potassium chloride 250 mg oral three times daily. Day 2-3: received 7 litres of Ringer's lactate over 24 hours with restoration of pulse, blood pressure and urine output.",
-          "assessment": "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea, life-threatening presentation on a background of Gastroesophageal reflux disease (GERD). Severe dehydration with shock from ongoing watery losses; rotavirus the likely cause at this age, with acidosis and pre-renal kidney injury.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 54/32 mmHg, PR 143 bpm, RR 44/min, SpO2 96%, Temp 37.0°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "admission_diagnosis": "Acute gastroenteritis with severe dehydration (severe)",
+          "discharge_diagnosis": "Acute gastroenteritis with severe dehydration",
+          "hospital_course_narrative": "Claudine was brought in by a parent, who reports watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 2 days. No blood in stool, no abdominal distension. On admission: BP 73/44 mmHg, PR 168 bpm, Temp 37.2°C, RR 44/min, SpO2 97% on room air, weight 9.0 kg. Lethargic, sunken eyes, dry mucosa, skin pinch returns slowly, tachycardic with cool peripheries. Acute diarrhoea and vomiting with no dysentery or surgical signs, most likely viral; hydration status dictates management. Treated with Ringer's lactate 270 mL, ondansetron 1.5 mg, oral rehydration salts 100 mL; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "ORS after every loose stool, continue normal diet and breastfeeding, zinc for 10 days in children, hand washing. Return with blood in stool, persistent vomiting, reduced urine, drowsiness or fever beyond 3 days."
         }
       },
       "lab_results": [
-        {
-          "specimen": "Stool Specimen",
-          "panel_name": "Stool Rotavirus Antigen and Culture",
-          "metrics": [
-            {
-              "name": "V. cholerae O1 rapid antigen",
-              "observed_value": "Positive",
-              "reference_range": "Negative",
-              "is_abnormal": true
-            },
-            {
-              "name": "Culture",
-              "observed_value": "Vibrio cholerae O1 Ogawa",
-              "reference_range": "No enteric pathogens",
-              "is_abnormal": true
-            }
-          ]
-        },
         {
           "specimen": "Whole Blood / Serum",
           "panel_name": "Electrolytes and Renal Function",
@@ -34526,37 +34441,13 @@
               "is_abnormal": true
             }
           ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Arterial Blood Gas",
-          "metrics": [
-            {
-              "name": "pH",
-              "observed_value": "7.08",
-              "reference_range": "7.35-7.45",
-              "is_abnormal": true
-            },
-            {
-              "name": "Bicarbonate",
-              "observed_value": "6 mmol/L",
-              "reference_range": "22-26 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Lactate",
-              "observed_value": "6.4 mmol/L",
-              "reference_range": "<2.0 mmol/L",
-              "is_abnormal": true
-            }
-          ]
         }
       ],
       "imaging_results": [],
       "medications": [
         {
           "drug_name": "Ringer's lactate",
-          "dosage": 330.0,
+          "dosage": 270.0,
           "dosage_unit": "mL",
           "route": "intravenous",
           "frequency": "every 8 hours",
@@ -34564,12 +34455,21 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "potassium chloride",
-          "dosage": 250.0,
+          "drug_name": "ondansetron",
+          "dosage": 1.5,
           "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "every 8 hours",
+          "duration": "as required",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "oral rehydration salts",
+          "dosage": 100.0,
+          "dosage_unit": "mL",
           "route": "oral",
-          "frequency": "three times daily",
-          "duration": "2 days",
+          "frequency": "as needed",
+          "duration": "until diarrhoea stops",
           "adherence_status_verified": true
         }
       ]
@@ -35307,63 +35207,46 @@
         "mrn_no": "PT000021",
         "event_index": 16,
         "date_offset": "-6 weeks",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis)",
+        "linked_condition": "Acute Gastroenteritis",
         "diagnoses": [
           {
-            "name": "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea",
-            "icd10_code": "E86.1"
+            "name": "Acute gastroenteritis with severe dehydration",
+            "icd10_code": "A09"
           }
         ]
       },
       "vitals": {
-        "BP": "59/36",
-        "PR": 125,
-        "Temp_celsius": 36.9,
+        "BP": "81/49",
+        "PR": 149,
+        "Temp_celsius": 37.2,
         "RR": 32,
-        "oxygen_saturation_pct": 96,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 12.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 87.1
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Ingabire Nkurunziza",
-          "sex": "F",
-          "specialty": "Family Medicine"
+          "name": "Dr. Eric Mugisha",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "reason": "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea, life-threatening: Two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert, single-dose antibiotic",
-          "daily_notes": "Day 1: Claudine was brought in by a parent, who reports torrential watery diarrhoea and vomiting for a few hours with collapse and no urine since morning. No blood in stool, no known cardiac or renal disease. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Started Ringer's lactate 360 mL intravenous every 8 hours; azithromycin 250 mg oral every 24 hours; potassium chloride 300 mg oral three times daily. Day 2-3: received 7 litres of Ringer's lactate over 24 hours with restoration of pulse, blood pressure and urine output.",
-          "assessment": "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea, life-threatening presentation on a background of Gastroesophageal reflux disease (GERD). Severe dehydration with shock from ongoing watery losses; cholera suspected in an outbreak area, with acidosis and pre-renal kidney injury.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 59/36 mmHg, PR 125 bpm, RR 32/min, SpO2 96%, Temp 36.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "admission_diagnosis": "Acute gastroenteritis with severe dehydration (severe)",
+          "discharge_diagnosis": "Acute gastroenteritis with severe dehydration",
+          "hospital_course_narrative": "Claudine was brought in by a parent, who reports watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 2 days. No blood in stool, no abdominal distension. On admission: BP 81/49 mmHg, PR 149 bpm, Temp 37.2°C, RR 32/min, SpO2 97% on room air, weight 12.0 kg. Lethargic, sunken eyes, dry mucosa, skin pinch returns slowly, tachycardic with cool peripheries. Acute diarrhoea and vomiting with no dysentery or surgical signs, most likely viral; hydration status dictates management. Treated with Ringer's lactate 360 mL, ondansetron 2 mg, oral rehydration salts 100 mL; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "ORS after every loose stool, continue normal diet and breastfeeding, zinc for 10 days in children, hand washing. Return with blood in stool, persistent vomiting, reduced urine, drowsiness or fever beyond 3 days."
         }
       },
       "lab_results": [
-        {
-          "specimen": "Stool Specimen",
-          "panel_name": "Stool Cholera Rapid Test and Culture",
-          "metrics": [
-            {
-              "name": "V. cholerae O1 rapid antigen",
-              "observed_value": "Positive",
-              "reference_range": "Negative",
-              "is_abnormal": true
-            },
-            {
-              "name": "Culture",
-              "observed_value": "Vibrio cholerae O1 Ogawa",
-              "reference_range": "No enteric pathogens",
-              "is_abnormal": true
-            }
-          ]
-        },
         {
           "specimen": "Whole Blood / Serum",
           "panel_name": "Electrolytes and Renal Function",
@@ -35393,30 +35276,6 @@
               "is_abnormal": true
             }
           ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Arterial Blood Gas",
-          "metrics": [
-            {
-              "name": "pH",
-              "observed_value": "7.08",
-              "reference_range": "7.35-7.45",
-              "is_abnormal": true
-            },
-            {
-              "name": "Bicarbonate",
-              "observed_value": "6 mmol/L",
-              "reference_range": "22-26 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Lactate",
-              "observed_value": "6.4 mmol/L",
-              "reference_range": "<2.0 mmol/L",
-              "is_abnormal": true
-            }
-          ]
         }
       ],
       "imaging_results": [],
@@ -35431,21 +35290,21 @@
           "adherence_status_verified": true
         },
         {
-          "drug_name": "azithromycin",
-          "dosage": 250.0,
+          "drug_name": "ondansetron",
+          "dosage": 2.0,
           "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "every 24 hours",
-          "duration": "single dose",
+          "route": "intravenous",
+          "frequency": "every 8 hours",
+          "duration": "as required",
           "adherence_status_verified": true
         },
         {
-          "drug_name": "potassium chloride",
-          "dosage": 300.0,
-          "dosage_unit": "mg",
+          "drug_name": "oral rehydration salts",
+          "dosage": 100.0,
+          "dosage_unit": "mL",
           "route": "oral",
-          "frequency": "three times daily",
-          "duration": "2 days",
+          "frequency": "as needed",
+          "duration": "until diarrhoea stops",
           "adherence_status_verified": true
         }
       ]
@@ -63177,65 +63036,55 @@
         "mrn_no": "PT000043",
         "event_index": 4,
         "date_offset": "-14 months",
-        "setting": "Outpatient Clinic",
-        "severity": "Moderate",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Typhoid Fever",
         "diagnoses": [
           {
-            "name": "Typhoid Fever",
+            "name": "Complicated enteric fever with suspected perforation",
             "icd10_code": "A01.0"
           }
         ]
       },
       "vitals": {
-        "BP": "110/70",
-        "PR": 78,
+        "BP": "118/76",
+        "PR": 85,
         "Temp_celsius": 38.9,
         "RR": 18,
-        "oxygen_saturation_pct": 98,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 71.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 181.6
       },
       "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Faustin Tuyishime",
+          "name": "Dr. Patrice Lubaki",
           "sex": "M",
-          "specialty": "General Clinical Officer"
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Patient reports a 7‑day history of daily fever up to 39 °C, abdominal discomfort mainly in the lower abdomen, and persistent fatigue. He tried a traditional herbal remedy while traveling but symptoms worsened. No vomiting, diarrhea, or rash. Recent travel involved crossing borders and consuming street‑food and untreated water.",
-          "objective": "Vital signs: Temp 38.9 °C, BP 110/70 mmHg, PR 78 bpm (relative bradycardia), RR 18/min, SpO2 98% on room air. Weight 71 kg, height 175 cm. General: ill‑appearing but alert, mild scleral icterus absent. Abdomen: mildly tender in the right lower quadrant, no guarding or rebound, liver and spleen not enlarged. No rash, no jaundice, no lymphadenopathy.\n",
-          "assessment": "Typhoid fever confirmed by positive blood culture for Salmonella Typhi and supportive Widal titers. The patient is stable, febrile, and shows relative bradycardia but no signs of severe complications.\n\nPlan: Start oral ciprofloxacin 500 mg twice daily for 7 days, give paracetamol 500 mg PRN for fever or discomfort, advise adequate oral rehydration, and counsel on safe food and water practices while traveling. Follow‑up in 5‑7 days or sooner if fever persists, new abdominal pain, vomiting, or signs of bleeding.\n",
-          "plan": "1. Ciprofloxacin 500 mg PO BID x 7 days.\n2. Paracetamol 500 mg PO PRN for fever (>38 °C) or discomfort.\n3. Encourage at least 2 L of oral fluids daily; consider oral rehydration solution if vomiting occurs.\n4. Counsel on drinking boiled or treated water, eating well‑cooked foods, and avoiding raw produce during border travel.\n5. Return for follow‑up in 5‑7 days or sooner for worsening symptoms.\n"
+          "admission_diagnosis": "Complicated enteric fever with suspected perforation (severe)",
+          "discharge_diagnosis": "Complicated enteric fever with suspected perforation",
+          "hospital_course_narrative": "Innocent presents with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 10 days. No jaundice, no neck stiffness. On admission: BP 118/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 71.0 kg. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times. Prolonged fever with abdominal symptoms, negative malaria RDT and Salmonella Typhi on blood culture confirms enteric fever. Treated with ceftriaxone 2 g, paracetamol 1000 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Complete azithromycin course, safe drinking water and hand hygiene at home, household contacts advised to seek care if febrile. Return urgently with severe abdominal pain, bloody or black stool, vomiting or confusion."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Blood Culture",
+          "panel_name": "Malaria Rapid Diagnostic Test",
           "metrics": [
             {
-              "name": "Salmonella Typhi",
-              "observed_value": "Positive Growth",
-              "reference_range": "No growth",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Widal Test",
-          "metrics": [
-            {
-              "name": "Salmonella O Antibody Titer",
-              "observed_value": "1:160",
-              "reference_range": "≤ 1:80",
-              "is_abnormal": true
+              "name": "P. falciparum HRP2 antigen",
+              "observed_value": "Negative",
+              "reference_range": "Negative",
+              "is_abnormal": false
             }
           ]
         },
@@ -63245,20 +63094,56 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "12.5 g/dL",
-              "reference_range": "13.0-17.0 g/dL",
-              "is_abnormal": true
+              "observed_value": "12.4 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": false
             },
             {
               "name": "White Blood Cell Count",
-              "observed_value": "3.5 x10^9/L",
+              "observed_value": "3.1 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
               "is_abnormal": true
             },
             {
               "name": "Platelet Count",
-              "observed_value": "190 x10^9/L",
-              "reference_range": "150-450 x10^9/L",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Culture",
+          "metrics": [
+            {
+              "name": "Growth at 48 hours",
+              "observed_value": "Salmonella Typhi",
+              "reference_range": "No growth",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Liver Function Tests",
+          "metrics": [
+            {
+              "name": "ALT",
+              "observed_value": "44 U/L",
+              "reference_range": "7-56 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Total bilirubin",
+              "observed_value": "18 umol/L",
+              "reference_range": "5-21 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Albumin",
+              "observed_value": "38 g/L",
+              "reference_range": "35-50 g/L",
               "is_abnormal": false
             }
           ]
@@ -63267,21 +63152,21 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "ciprofloxacin",
-          "dosage": 500.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "twice daily",
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
           "duration": "7 days",
           "adherence_status_verified": true
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 500.0,
+          "dosage": 1000.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "as needed",
-          "duration": "5 days",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
       ]
@@ -63291,8 +63176,8 @@
         "mrn_no": "PT000043",
         "event_index": 5,
         "date_offset": "-11 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Snake Envenomation with Systemic Toxicity",
@@ -63304,9 +63189,9 @@
         ]
       },
       "vitals": {
-        "BP": "75/49",
+        "BP": "86/53",
         "PR": 85,
-        "Temp_celsius": 36.7,
+        "Temp_celsius": 36.8,
         "RR": 18,
         "oxygen_saturation_pct": 97,
         "weight_kg": 70.0,
@@ -63315,19 +63200,18 @@
         "height_cm": 181.6
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Emery Nshimiyimana",
+          "name": "Dr. Emmanuel Mugisha",
           "sex": "M",
-          "specialty": "Internal Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Private Clinic"
         },
         "note": {
-          "reason": "Carpet viper (Echis) envenomation with coagulopathy, life-threatening: Immobilise the limb, IV polyvalent antivenom (children receive the same dose), repeat 20WBCT every 6 hours with further antivenom if still unclotted, tetanus toxoid, analgesia, no fasciotomy unless measured compartment pressure is high",
-          "daily_notes": "Day 1: Rashid presents with a snakebite on the foot while walking on a farm path since this morning before arrival, followed by painful swelling and bleeding gums. No ptosis. Swelling to the thigh with compartment tension, haematuria, persistent bleeding and hypotension. Started polyvalent snake antivenom (EchiTAb) 30 mL intravenous as needed; adrenaline (epinephrine) 1:1000 0.5 mg intramuscular as needed; tetanus-diphtheria toxoid 0.5 mL intramuscular every 24 hours; paracetamol 1000 mg oral four times daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Carpet viper (Echis) envenomation with coagulopathy, life-threatening presentation. Local swelling with incoagulable blood on the 20-minute whole blood clotting test indicates systemic viper envenomation needing antivenom.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 75/49 mmHg, PR 85 bpm, RR 18/min, SpO2 97%, Temp 36.7°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Innocent presents with a snakebite on the foot while walking on a farm path since this morning before arrival, followed by painful swelling and bleeding gums. No ptosis.",
+          "objective": "BP 86/53 mmHg, PR 85 bpm, Temp 36.8°C, RR 18/min, SpO2 97% on room air, weight 70.0 kg. Swelling to the thigh with compartment tension, haematuria, persistent bleeding and hypotension.",
+          "assessment": "Carpet viper (Echis) envenomation with coagulopathy, severe presentation on a background of Type 2 Diabetes Mellitus, Chronic Liver Disease / Cirrhosis. Local swelling with incoagulable blood on the 20-minute whole blood clotting test indicates systemic viper envenomation needing antivenom.",
+          "plan": "1. Investigations: 20-Minute Whole Blood Clotting Test, Coagulation Screen, Full Blood Count, Renal Function Panel. 2. polyvalent snake antivenom (EchiTAb) 30 mL intravenous as needed, over 30 minutes, repeat if blood still unclotted at 6 hours. 3. adrenaline (epinephrine) 1:1000 0.5 mg intramuscular as needed, repeat every 5 minutes if no improvement. 4. tetanus-diphtheria toxoid 0.5 mL intramuscular every 24 hours, single dose. 5. paracetamol 1000 mg oral four times daily for 3 days. 6. Immobilise the limb, IV polyvalent antivenom (children receive the same dose), repeat 20WBCT every 6 hours with further antivenom if still unclotted, tetanus toxoid, analgesia, no fasciotomy unless measured compartment pressure is high. 7. Watch for delayed serum sickness (fever, rash, joint pains) in 1-2 weeks; return with any bleeding."
         }
       },
       "lab_results": [
@@ -64303,8 +64187,8 @@
         "mrn_no": "PT000043",
         "event_index": 12,
         "date_offset": "-6 weeks",
-        "setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Typhoid Fever",
@@ -64316,9 +64200,9 @@
         ]
       },
       "vitals": {
-        "BP": "116/76",
+        "BP": "119/76",
         "PR": 85,
-        "Temp_celsius": 39.1,
+        "Temp_celsius": 38.9,
         "RR": 18,
         "oxygen_saturation_pct": 97,
         "weight_kg": 70.0,
@@ -64327,18 +64211,19 @@
         "height_cm": 181.6
       },
       "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Emery Nshimiyimana",
+          "name": "Dr. Emmanuel Mugisha",
           "sex": "M",
-          "specialty": "Internal Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Private Clinic"
         },
         "note": {
-          "subjective": "Innocent reports step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 10 days now. No neck stiffness, no jaundice.",
-          "objective": "BP 116/76 mmHg, PR 85 bpm, Temp 39.1°C, RR 18/min, SpO2 97% on room air, weight 70.0 kg. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times.",
-          "assessment": "Complicated enteric fever with suspected perforation, life-threatening presentation. Prolonged fever with abdominal symptoms, negative malaria RDT and Salmonella Typhi on blood culture confirms enteric fever.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Blood Culture, Liver Function Tests. 2. ceftriaxone 2 g intravenous once daily for 7 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Admitted for IV ceftriaxone, serial abdominal examination and surgical review for perforation. 5. Return urgently with severe abdominal pain, bloody or black stool, vomiting or confusion."
+          "admission_diagnosis": "Complicated enteric fever with suspected perforation (severe)",
+          "discharge_diagnosis": "Complicated enteric fever with suspected perforation",
+          "hospital_course_narrative": "Innocent presents with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 1 week. No jaundice, no neck stiffness. On admission: BP 119/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 70.0 kg. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times. Prolonged fever with abdominal symptoms, negative malaria RDT and Salmonella Typhi on blood culture confirms enteric fever. Treated with ceftriaxone 2 g, paracetamol 1000 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Complete azithromycin course, safe drinking water and hand hygiene at home, household contacts advised to seek care if febrile. Return urgently with severe abdominal pain, bloody or black stool, vomiting or confusion."
         }
       },
       "lab_results": [
@@ -137855,22 +137740,22 @@
         "mrn_no": "PT000085",
         "event_index": 20,
         "date_offset": "-6 months",
-        "setting": "Inpatient Ward",
-        "severity": "Severe",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hyperthyroidism",
         "diagnoses": [
           {
-            "name": "Thyroid storm (Graves' disease)",
-            "icd10_code": "E05.01"
+            "name": "Graves' disease",
+            "icd10_code": "E05.0"
           }
         ]
       },
       "vitals": {
-        "BP": "102/69",
-        "PR": 105,
-        "Temp_celsius": 38.9,
+        "BP": "107/71",
+        "PR": 101,
+        "Temp_celsius": 36.6,
         "RR": 18,
         "oxygen_saturation_pct": 96,
         "weight_kg": 68.0,
@@ -137879,19 +137764,18 @@
         "height_cm": 155.2
       },
       "note": {
-        "note_type": "Hospital Discharge Summary",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Segun Oyelaran",
+          "name": "Dr. Chukwuemeka Oyelaran",
           "sex": "M",
-          "specialty": "Internal Medicine",
+          "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "admission_diagnosis": "Thyroid storm (Graves' disease) (severe)",
-          "discharge_diagnosis": "Thyroid storm (Graves' disease)",
-          "hospital_course_narrative": "Bukola presents with high fever, a racing heartbeat, agitation, vomiting and confusion for 2 days after stopping carbimazole. No neck pain. On admission: BP 102/69 mmHg, PR 105 bpm, Temp 38.9°C, RR 18/min, SpO2 96% on room air, weight 68.0 kg. Febrile, tachycardic in atrial fibrillation, agitated and confused, vomiting. Fever, tachyarrhythmia, agitation and gastrointestinal upset in known thyrotoxicosis meet Burch-Wartofsky criteria for thyroid storm. Treated with propylthiouracil 200 mg, propranolol 60 mg, hydrocortisone 100 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Carbimazole with propranolol for symptoms, thyroid function every 4-6 weeks, warn about agranulocytosis. Stop carbimazole and get an urgent blood count with sore throat, mouth ulcers or fever."
+          "subjective": "Bukola presents with weight loss despite good appetite, palpitations, heat intolerance, tremor and anxiety for 2 months. No eye pain or double vision, no neck pain.",
+          "objective": "BP 107/71 mmHg, PR 101 bpm, Temp 36.6°C, RR 18/min, SpO2 96% on room air, weight 68.0 kg. Fine tremor, warm moist skin, regular tachycardia, smooth diffuse goitre with bruit, mild lid retraction.",
+          "assessment": "Graves' disease, moderate presentation on a background of Osteoporosis, Hyperthyroidism. Clinical thyrotoxicosis with suppressed TSH, raised free T4 and diffuse goitre typical of Graves' disease.",
+          "plan": "1. Investigations: Thyroid Function Tests, Full Blood Count, Liver Function Tests. 2. carbimazole 20 mg oral once daily for 12-18 months titrated. 3. propranolol 40 mg oral three times daily, until euthyroid. 4. Carbimazole with propranolol for symptoms, thyroid function every 4-6 weeks, warn about agranulocytosis. 5. Stop carbimazole and get an urgent blood count with sore throat, mouth ulcers or fever."
         }
       },
       "lab_results": [
@@ -137907,7 +137791,7 @@
             },
             {
               "name": "Free T4",
-              "observed_value": "71 pmol/L",
+              "observed_value": "38 pmol/L",
               "reference_range": "12-22 pmol/L",
               "is_abnormal": true
             }
@@ -137919,19 +137803,19 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
+              "observed_value": "13.1 g/dL",
               "reference_range": "11.5-16.5 g/dL",
               "is_abnormal": false
             },
             {
               "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
+              "observed_value": "7.4 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
               "is_abnormal": false
             },
             {
               "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
+              "observed_value": "265 x10^9/L",
               "reference_range": "150-400 x10^9/L",
               "is_abnormal": false
             }
@@ -137943,19 +137827,19 @@
           "metrics": [
             {
               "name": "ALT",
-              "observed_value": "44 U/L",
+              "observed_value": "38 U/L",
               "reference_range": "7-56 U/L",
               "is_abnormal": false
             },
             {
               "name": "Total bilirubin",
-              "observed_value": "18 umol/L",
+              "observed_value": "14 umol/L",
               "reference_range": "5-21 umol/L",
               "is_abnormal": false
             },
             {
               "name": "Albumin",
-              "observed_value": "38 g/L",
+              "observed_value": "40 g/L",
               "reference_range": "35-50 g/L",
               "is_abnormal": false
             }
@@ -137965,30 +137849,21 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "propylthiouracil",
-          "dosage": 200.0,
+          "drug_name": "carbimazole",
+          "dosage": 20.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "every 6 hours",
-          "duration": "until stable",
+          "frequency": "once daily",
+          "duration": "12-18 months titrated",
           "adherence_status_verified": true
         },
         {
           "drug_name": "propranolol",
-          "dosage": 60.0,
+          "dosage": 40.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "every 6 hours",
-          "duration": "until stable",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "hydrocortisone",
-          "dosage": 100.0,
-          "dosage_unit": "mg",
-          "route": "intravenous",
-          "frequency": "every 8 hours",
-          "duration": "until stable",
+          "frequency": "three times daily",
+          "duration": "until euthyroid",
           "adherence_status_verified": true
         }
       ]
@@ -222407,8 +222282,8 @@
         "mrn_no": "PT000143",
         "event_index": 9,
         "date_offset": "-5 months",
-        "setting": "Inpatient Ward",
-        "severity": "Severe",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
         "linked_condition": "Rapid, unintentional weight loss triage",
@@ -222422,7 +222297,7 @@
       "vitals": {
         "BP": "119/76",
         "PR": 77,
-        "Temp_celsius": 38.9,
+        "Temp_celsius": 36.9,
         "RR": 16,
         "oxygen_saturation_pct": 98,
         "weight_kg": 68.0,
@@ -222431,18 +222306,17 @@
         "height_cm": 160.3
       },
       "note": {
-        "note_type": "Hospital Discharge Summary",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Ikechukwu Ogunleye",
+          "name": "Dr. Chidubem Abubakar",
           "sex": "M",
-          "specialty": "General Clinical Officer"
+          "specialty": "Physician Associate"
         },
         "note": {
-          "admission_diagnosis": "Significant unintentional weight loss under evaluation (severe)",
-          "discharge_diagnosis": "Significant unintentional weight loss under evaluation",
-          "hospital_course_narrative": "Morenike presents with unintentional loss of more than 10% of body weight over 6 weeks, with tiredness and night sweats. No vomiting blood. On admission: BP 119/76 mmHg, PR 77 bpm, Temp 38.9°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Febrile with marked muscle wasting, generalised lymphadenopathy and hepatomegaly. Rapid weight loss with night sweats raises concern for TB, HIV, lymphoma, diabetes, hyperthyroidism or malignancy; systematic work-up started. Treated with supportive care; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Blood count, HIV test, glucose, thyroid, sputum GeneXpert, chest X-ray, abdominal ultrasound, and nutrition support, review within 1 week. Return with fever, cough, breathlessness, vomiting or inability to eat."
+          "subjective": "Morenike presents with unintentional loss of more than 10% of body weight over 6 weeks, with tiredness and night sweats. No difficulty swallowing, no vomiting blood, no known diabetes.",
+          "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. BMI 26.5 with visible loss of muscle bulk, small cervical lymph nodes, abdomen soft, chest clear.",
+          "assessment": "Significant unintentional weight loss under evaluation, moderate presentation on a background of Chronic Obstructive Pulmonary Disease (COPD), Chronic Kidney Disease, Colorectal cancer symptom/screening query. Rapid weight loss with night sweats raises concern for TB, HIV, lymphoma, diabetes, hyperthyroidism or malignancy; systematic work-up started.",
+          "plan": "1. Investigations: Full Blood Count, HIV Rapid Test, Random Blood Glucose, Thyroid Function Tests, C-Reactive Protein, Chest XRAY, Abdomen ultrasound. 2. Blood count, HIV test, glucose, thyroid, sputum GeneXpert, chest X-ray, abdominal ultrasound, and nutrition support, review within 1 week. 3. Return with fever, cough, breathlessness, vomiting or inability to eat."
         }
       },
       "lab_results": [
@@ -222452,19 +222326,19 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "8.8 g/dL",
+              "observed_value": "10.9 g/dL",
               "reference_range": "11.5-16.5 g/dL",
               "is_abnormal": true
             },
             {
               "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
+              "observed_value": "7.4 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
               "is_abnormal": false
             },
             {
               "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
+              "observed_value": "265 x10^9/L",
               "reference_range": "150-400 x10^9/L",
               "is_abnormal": false
             }
@@ -222488,7 +222362,7 @@
           "metrics": [
             {
               "name": "Glucose",
-              "observed_value": "5.9 mmol/L",
+              "observed_value": "5.4 mmol/L",
               "reference_range": "3.9-7.8 mmol/L",
               "is_abnormal": false
             }
@@ -222500,13 +222374,13 @@
           "metrics": [
             {
               "name": "TSH",
-              "observed_value": "2.1 mIU/L",
+              "observed_value": "1.8 mIU/L",
               "reference_range": "0.4-4.0 mIU/L",
               "is_abnormal": false
             },
             {
               "name": "Free T4",
-              "observed_value": "14 pmol/L",
+              "observed_value": "15 pmol/L",
               "reference_range": "12-22 pmol/L",
               "is_abnormal": false
             }
@@ -222518,7 +222392,7 @@
           "metrics": [
             {
               "name": "CRP",
-              "observed_value": "184 mg/L",
+              "observed_value": "46 mg/L",
               "reference_range": "<5 mg/L",
               "is_abnormal": true
             }
@@ -222530,7 +222404,7 @@
           "modality": "Digital Radiography (X-Ray)",
           "anatomical_site": "Chest",
           "view": "PA",
-          "description": "Bilateral hilar lymphadenopathy",
+          "description": "Clear lung fields, no hilar lymphadenopathy",
           "clinical_impression": "No active lung disease"
         },
         {
@@ -231513,60 +231387,52 @@
         "mrn_no": "PT000148",
         "event_index": 18,
         "date_offset": "-3 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cerebral Malaria",
+        "linked_condition": "Uncomplicated Malaria",
         "diagnoses": [
           {
-            "name": "Cerebral malaria",
-            "icd10_code": "B50.0"
+            "name": "Uncomplicated falciparum malaria",
+            "icd10_code": "B50.9"
           }
         ]
       },
       "vitals": {
-        "BP": "136/86",
+        "BP": "120/76",
         "PR": 85,
-        "Temp_celsius": 39.1,
+        "Temp_celsius": 38.7,
         "RR": 18,
-        "oxygen_saturation_pct": 96,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 68.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 168.0
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Mwajuma Nyoni",
+          "name": "Zawadi Shayo",
           "sex": "F",
-          "specialty": "Emergency Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "General Clinical Officer"
         },
         "note": {
-          "reason": "Cerebral malaria, life-threatening: IV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious",
-          "daily_notes": "Day 1: Hamisi attended with a younger sibling, who reports high fever followed by confusion, generalised convulsions and unresponsiveness over 1 day. No head trauma, no alcohol or drug ingestion, no known epilepsy. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Started artesunate 144 mg intravenous every 12 hours; diazepam 10 mg intravenous as needed. Day 2-3: regained full consciousness on day 3 of IV artesunate with no further seizures and completed oral ACT.",
-          "assessment": "Cerebral malaria, life-threatening presentation on a background of Hypothyroidism, Type 2 Diabetes Mellitus, Polymyalgia rheumatica, Alzheimer's Disease. Impaired consciousness not explained by hypoglycaemia or postictal state in a patient with falciparum parasitaemia is cerebral malaria; meningitis excluded clinically and by CSF.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 136/86 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 39.1°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Hamisi attended with a younger sibling, who reports intermittent fever with chills, headache, body aches and poor appetite for 4 days. No convulsions, confusion, dark urine, breathing difficulty or inability to drink.",
+          "objective": "BP 120/76 mmHg, PR 85 bpm, Temp 38.7°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable.",
+          "assessment": "Uncomplicated falciparum malaria, moderate presentation on a background of Hypothyroidism, Type 2 Diabetes Mellitus, Alzheimer's Disease, Asthma, Chronic post-stroke care. Positive malaria RDT with fever in an endemic setting and no danger signs meets criteria for uncomplicated malaria.",
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count. 2. artemether/lumefantrine 80 mg oral twice daily for 3 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Take artemether/lumefantrine with fatty food and complete all 6 doses; oral fluids and antipyretics; sleep under an insecticide-treated net. 5. Return immediately with convulsions, drowsiness, persistent vomiting, dark urine or fever beyond 3 days of treatment."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Blood Film for Malaria Parasites",
+          "panel_name": "Malaria Rapid Diagnostic Test",
           "metrics": [
             {
-              "name": "Parasite density",
-              "observed_value": "260,000 parasites/uL",
-              "reference_range": "None seen",
-              "is_abnormal": true
-            },
-            {
-              "name": "Species",
-              "observed_value": "P. falciparum",
-              "reference_range": "None seen",
+              "name": "P. falciparum HRP2 antigen",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
               "is_abnormal": true
             }
           ]
@@ -231577,80 +231443,20 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "4.6 g/dL",
+              "observed_value": "11.2 g/dL",
               "reference_range": "11.5-16.5 g/dL",
               "is_abnormal": true
             },
             {
               "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
+              "observed_value": "7.4 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
               "is_abnormal": false
             },
             {
               "name": "Platelet Count",
-              "observed_value": "48 x10^9/L",
+              "observed_value": "265 x10^9/L",
               "reference_range": "150-400 x10^9/L",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Blood Glucose",
-          "metrics": [
-            {
-              "name": "Glucose",
-              "observed_value": "2.1 mmol/L",
-              "reference_range": "3.9-7.8 mmol/L",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Renal Function Panel",
-          "metrics": [
-            {
-              "name": "Creatinine",
-              "observed_value": "486 umol/L",
-              "reference_range": "53-106 umol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Urea",
-              "observed_value": "28.4 mmol/L",
-              "reference_range": "2.5-7.8 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "6.3 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "eGFR",
-              "observed_value": "11 mL/min/1.73m2",
-              "reference_range": ">90 mL/min/1.73m2",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Cerebrospinal Fluid",
-          "panel_name": "Cerebrospinal Fluid Analysis",
-          "metrics": [
-            {
-              "name": "White cells",
-              "observed_value": "3 cells/uL",
-              "reference_range": "<5 cells/uL",
-              "is_abnormal": false
-            },
-            {
-              "name": "Glucose",
-              "observed_value": "2.9 mmol/L",
-              "reference_range": "2.5-4.4 mmol/L",
               "is_abnormal": false
             }
           ]
@@ -231659,21 +231465,21 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "artesunate",
-          "dosage": 144.0,
+          "drug_name": "artemether/lumefantrine",
+          "dosage": 80.0,
           "dosage_unit": "mg",
-          "route": "intravenous",
-          "frequency": "every 12 hours",
-          "duration": "at 0, 12 and 24 hours then daily until oral ACT",
+          "route": "oral",
+          "frequency": "twice daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         },
         {
-          "drug_name": "diazepam",
-          "dosage": 10.0,
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
           "dosage_unit": "mg",
-          "route": "intravenous",
-          "frequency": "as needed",
-          "duration": "for seizures lasting over 5 minutes",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
       ]
@@ -245052,7 +244858,7 @@
         "event_index": 20,
         "date_offset": "-1 month",
         "setting": "Outpatient Clinic",
-        "severity": "Stable",
+        "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Rheumatoid Arthritis",
@@ -245064,9 +244870,9 @@
         ]
       },
       "vitals": {
-        "BP": "116/76",
-        "PR": 74,
-        "Temp_celsius": 36.6,
+        "BP": "118/76",
+        "PR": 76,
+        "Temp_celsius": 36.8,
         "RR": 16,
         "oxygen_saturation_pct": 98,
         "weight_kg": 78.0,
@@ -245077,15 +244883,14 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Bimpe Musa",
+          "name": "Dr. Chidinma Afolabi",
           "sex": "F",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "specialty": "Family Medicine"
         },
         "note": {
-          "subjective": "Ikenna presents with a rheumatology review of long-standing rheumatoid arthritis on methotrexate, last seen 1 month ago. No mouth ulcers, no cough or breathlessness, no infections.",
-          "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear.",
-          "assessment": "Rheumatoid arthritis, stable presentation on a background of Osteoarthritis. Established RA in low disease activity on methotrexate; drug monitoring for cytopenia and liver toxicity.",
+          "subjective": "Ikenna presents with a rheumatology review of long-standing rheumatoid arthritis on methotrexate, last seen 3 months ago. No mouth ulcers, no cough or breathlessness, no infections.",
+          "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild ulnar deviation and MCP joint thickening without active synovitis, DAS28 2.4, chest clear.",
+          "assessment": "Rheumatoid arthritis, mild presentation. Established RA in low disease activity on methotrexate; drug monitoring for cytopenia and liver toxicity.",
           "plan": "1. Investigations: Full Blood Count, Liver Function Tests, Renal Function Panel, C-Reactive Protein. 2. methotrexate 15 mg oral once weekly, long-term. 3. folic acid 5 mg oral once weekly, the day after methotrexate. 4. Continue weekly methotrexate with folic acid, 3-monthly blood count and liver tests, hand physiotherapy, cardiovascular risk review, vaccinations. 5. Stop methotrexate and seek care with fever, sore throat, mouth ulcers, cough or breathlessness."
         }
       },
@@ -255140,388 +254945,6 @@
       "metadata": {
         "mrn_no": "PT000169",
         "event_index": 9,
-        "date_offset": "-3 years",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Diabetic Ketoacidosis (DKA)",
-        "diagnoses": [
-          {
-            "name": "Diabetic ketoacidosis",
-            "icd10_code": "E10.10"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "101/64",
-        "PR": 85,
-        "Temp_celsius": 36.9,
-        "RR": 26,
-        "oxygen_saturation_pct": 96,
-        "weight_kg": 71.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 170.1
-      },
-      "note": {
-        "note_type": "ICU Daily Progress Note",
-        "author_role": {
-          "name": "Dr. Khalid Bashir",
-          "sex": "M",
-          "specialty": "Emergency Medicine",
-          "facility_tier": "District/General Hospital"
-        },
-        "note": {
-          "reason": "Diabetic ketoacidosis, life-threatening: DKA protocol: 0.9% saline resuscitation, fixed-rate insulin 0.1 units/kg/hour, potassium replacement, hourly glucose and ketones, add dextrose when glucose below 14 mmol/L; paediatric fluids given slowly to reduce cerebral oedema risk",
-          "daily_notes": "Day 1: Ahmat presents with excessive thirst, frequent urination, vomiting, abdominal pain and fast deep breathing for 3 days. No head injury, no alcohol, insulin doses missed during illness. Dehydrated with dry mucosa, Kussmaul breathing, fruity breath, diffuse abdominal tenderness, drowsy but rousable. Started sodium chloride 0.9% 1000 mL intravenous every 24 hours; insulin (soluble) infusion 6 units intravenous every 24 hours; potassium chloride 1.5 g intravenous every 8 hours. Day 2-3: ketoacidosis resolved within 18 hours, transitioned to subcutaneous basal-bolus insulin and completed diabetes education.",
-          "assessment": "Diabetic ketoacidosis, life-threatening presentation on a background of Hashimoto's thyroiditis with hypothyroidism, Latent Autoimmune Diabetes in Adults (LADA), Late-onset systemic lupus erythematosus, Prostate cancer. Hyperglycaemia with ketonaemia and metabolic acidosis confirms DKA; precipitant sought, infection or missed insulin most likely.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 101/64 mmHg, PR 85 bpm, RR 26/min, SpO2 96%, Temp 36.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Blood Ketones and Glucose",
-          "metrics": [
-            {
-              "name": "Beta-hydroxybutyrate",
-              "observed_value": "7.8 mmol/L",
-              "reference_range": "<0.6 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Glucose",
-              "observed_value": "38.2 mmol/L",
-              "reference_range": "3.9-7.8 mmol/L",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Arterial Blood Gas",
-          "metrics": [
-            {
-              "name": "pH",
-              "observed_value": "7.08",
-              "reference_range": "7.35-7.45",
-              "is_abnormal": true
-            },
-            {
-              "name": "Bicarbonate",
-              "observed_value": "6 mmol/L",
-              "reference_range": "22-26 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Lactate",
-              "observed_value": "6.4 mmol/L",
-              "reference_range": "<2.0 mmol/L",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Serum Electrolytes",
-          "metrics": [
-            {
-              "name": "Sodium",
-              "observed_value": "137 mmol/L",
-              "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "4.2 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Renal Function Panel",
-          "metrics": [
-            {
-              "name": "Creatinine",
-              "observed_value": "96 umol/L",
-              "reference_range": "53-106 umol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Urea",
-              "observed_value": "6.1 mmol/L",
-              "reference_range": "2.5-7.8 mmol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "4.4 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Sodium",
-              "observed_value": "136 mmol/L",
-              "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "18.6 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "sodium chloride 0.9%",
-          "dosage": 1000.0,
-          "dosage_unit": "mL",
-          "route": "intravenous",
-          "frequency": "every 24 hours",
-          "duration": "bolus then reassess",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "insulin (soluble) infusion",
-          "dosage": 6.0,
-          "dosage_unit": "units",
-          "route": "intravenous",
-          "frequency": "every 24 hours",
-          "duration": "0.1 units/kg/hour until ketones clear",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "potassium chloride",
-          "dosage": 1.5,
-          "dosage_unit": "g",
-          "route": "intravenous",
-          "frequency": "every 8 hours",
-          "duration": "20 mmol added to each litre of fluid once potassium below 5.5",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000169",
-        "event_index": 10,
-        "date_offset": "-3 years",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Diabetic Ketoacidosis (DKA)",
-        "diagnoses": [
-          {
-            "name": "Diabetic ketoacidosis",
-            "icd10_code": "E10.10"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "101/64",
-        "PR": 85,
-        "Temp_celsius": 37.2,
-        "RR": 26,
-        "oxygen_saturation_pct": 96,
-        "weight_kg": 71.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 170.1
-      },
-      "note": {
-        "note_type": "ICU Daily Progress Note",
-        "author_role": {
-          "name": "Dr. Zenaba Deby",
-          "sex": "F",
-          "specialty": "Internal Medicine",
-          "facility_tier": "District/General Hospital"
-        },
-        "note": {
-          "reason": "Diabetic ketoacidosis, life-threatening: DKA protocol: 0.9% saline resuscitation, fixed-rate insulin 0.1 units/kg/hour, potassium replacement, hourly glucose and ketones, add dextrose when glucose below 14 mmol/L; paediatric fluids given slowly to reduce cerebral oedema risk",
-          "daily_notes": "Day 1: Ahmat presents with excessive thirst, frequent urination, vomiting, abdominal pain and fast deep breathing for 3 days. No head injury, no alcohol, insulin doses missed during illness. Dehydrated with dry mucosa, Kussmaul breathing, fruity breath, diffuse abdominal tenderness, drowsy but rousable. Started sodium chloride 0.9% 1000 mL intravenous every 24 hours; insulin (soluble) infusion 6 units intravenous every 24 hours; potassium chloride 1.5 g intravenous every 8 hours. Day 2-3: ketoacidosis resolved within 18 hours, transitioned to subcutaneous basal-bolus insulin and completed diabetes education.",
-          "assessment": "Diabetic ketoacidosis, life-threatening presentation on a background of Hashimoto's thyroiditis with hypothyroidism, Latent Autoimmune Diabetes in Adults (LADA), Late-onset systemic lupus erythematosus, Prostate cancer. Hyperglycaemia with ketonaemia and metabolic acidosis confirms DKA; precipitant sought, infection or missed insulin most likely.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 101/64 mmHg, PR 85 bpm, RR 26/min, SpO2 96%, Temp 37.2°C; hourly observations and fluid balance charted, trending toward normal by day 3."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Blood Ketones and Glucose",
-          "metrics": [
-            {
-              "name": "Beta-hydroxybutyrate",
-              "observed_value": "7.8 mmol/L",
-              "reference_range": "<0.6 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Glucose",
-              "observed_value": "38.2 mmol/L",
-              "reference_range": "3.9-7.8 mmol/L",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Arterial Blood Gas",
-          "metrics": [
-            {
-              "name": "pH",
-              "observed_value": "7.08",
-              "reference_range": "7.35-7.45",
-              "is_abnormal": true
-            },
-            {
-              "name": "Bicarbonate",
-              "observed_value": "6 mmol/L",
-              "reference_range": "22-26 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Lactate",
-              "observed_value": "6.4 mmol/L",
-              "reference_range": "<2.0 mmol/L",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Serum Electrolytes",
-          "metrics": [
-            {
-              "name": "Sodium",
-              "observed_value": "137 mmol/L",
-              "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "4.2 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Renal Function Panel",
-          "metrics": [
-            {
-              "name": "Creatinine",
-              "observed_value": "96 umol/L",
-              "reference_range": "53-106 umol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Urea",
-              "observed_value": "6.1 mmol/L",
-              "reference_range": "2.5-7.8 mmol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "4.4 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Sodium",
-              "observed_value": "136 mmol/L",
-              "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "18.6 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "sodium chloride 0.9%",
-          "dosage": 1000.0,
-          "dosage_unit": "mL",
-          "route": "intravenous",
-          "frequency": "every 24 hours",
-          "duration": "bolus then reassess",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "insulin (soluble) infusion",
-          "dosage": 6.0,
-          "dosage_unit": "units",
-          "route": "intravenous",
-          "frequency": "every 24 hours",
-          "duration": "0.1 units/kg/hour until ketones clear",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "potassium chloride",
-          "dosage": 1.5,
-          "dosage_unit": "g",
-          "route": "intravenous",
-          "frequency": "every 8 hours",
-          "duration": "20 mmol added to each litre of fluid once potassium below 5.5",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000169",
-        "event_index": 11,
         "date_offset": "-36 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -255715,7 +255138,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 12,
+        "event_index": 10,
         "date_offset": "-30 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -255928,7 +255351,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 13,
+        "event_index": 11,
         "date_offset": "-2.0 years",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -256051,7 +255474,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 14,
+        "event_index": 12,
         "date_offset": "-24 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -256210,7 +255633,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 15,
+        "event_index": 13,
         "date_offset": "-18 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -256363,7 +255786,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 16,
+        "event_index": 14,
         "date_offset": "-16 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -256470,7 +255893,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 17,
+        "event_index": 15,
         "date_offset": "-1.2 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -256611,7 +256034,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 18,
+        "event_index": 16,
         "date_offset": "-12 months",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -256790,7 +256213,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 19,
+        "event_index": 17,
         "date_offset": "-12 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -257021,7 +256444,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 20,
+        "event_index": 18,
         "date_offset": "-11 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -257144,7 +256567,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 21,
+        "event_index": 19,
         "date_offset": "-10 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -257267,7 +256690,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 22,
+        "event_index": 20,
         "date_offset": "-7 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -257368,7 +256791,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 23,
+        "event_index": 21,
         "date_offset": "-5 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -257552,7 +256975,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 24,
+        "event_index": 22,
         "date_offset": "-4 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -257687,7 +257110,7 @@
     {
       "metadata": {
         "mrn_no": "PT000169",
-        "event_index": 25,
+        "event_index": 23,
         "date_offset": "-3 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -317814,14 +317237,14 @@
         "mrn_no": "PT000201",
         "event_index": 19,
         "date_offset": "-6 weeks",
-        "setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Severe",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Osteomyelitis",
         "diagnoses": [
           {
-            "name": "Acute exacerbation of chronic osteomyelitis with abscess",
+            "name": "Chronic osteomyelitis of the tibia",
             "icd10_code": "M86.9"
           }
         ]
@@ -317829,8 +317252,8 @@
       "vitals": {
         "BP": "108/68",
         "PR": 99,
-        "Temp_celsius": 38.9,
-        "RR": 23,
+        "Temp_celsius": 37.2,
+        "RR": 22,
         "oxygen_saturation_pct": 97,
         "weight_kg": 45.0,
         "muac_cm": null,
@@ -317838,18 +317261,17 @@
         "height_cm": 156.3
       },
       "note": {
-        "note_type": "Surgical / Operative Procedure Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Olumide Oyelaran",
+          "name": "Dr. Kossi Tossou",
           "sex": "M",
-          "specialty": "Orthopedic"
+          "specialty": "Pediatric"
         },
         "note": {
-          "reason": "Acute exacerbation of chronic osteomyelitis with abscess, severe: Admitted for IV cloxacillin and surgical debridement with sequestrectomy",
-          "daily_notes": "Day 1: Praise was brought in by a parent, who reports high fever and a painful swelling over the shin for 3 days. No known diabetes. Febrile, acute swelling with abscess over the tibia and exposed dead bone. Started cloxacillin 2 g intravenous every 6 hours. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Acute exacerbation of chronic osteomyelitis with abscess, severe presentation. Chronic osteomyelitis with sequestrum on X-ray; deep tissue culture guides antibiotics and debridement is required for cure.",
-          "operative_log": "Sequestrectomy and saucerisation of the right tibia under spinal anaesthesia: sinus tract excised, 4 cm sequestrum removed, curettage to bleeding bone, samples sent for culture and histology, wound packed. Estimated blood loss 150 mL",
-          "observations": "Admission vitals BP 108/68 mmHg, PR 99 bpm, RR 23/min, SpO2 97%, Temp 38.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Praise was brought in by a parent, who reports a discharging sinus over the shin with intermittent pain and fever for 2 months, following an old open fracture. No new trauma, no known diabetes.",
+          "objective": "BP 108/68 mmHg, PR 99 bpm, Temp 37.2°C, RR 22/min, SpO2 97% on room air, weight 45.0 kg. Draining sinus over the anterior tibia with surrounding induration, tender bone, no joint effusion.",
+          "assessment": "Chronic osteomyelitis of the tibia, moderate presentation. Chronic osteomyelitis with sequestrum on X-ray; deep tissue culture guides antibiotics and debridement is required for cure.",
+          "plan": "1. Investigations: Full Blood Count, C-Reactive Protein, Random Blood Glucose, HIV Rapid Test, Tibia XRAY. 2. flucloxacillin 1000 mg oral four times daily for 6 weeks. 3. Wound care, bone biopsy culture, antibiotics guided by culture, orthopaedic referral for sequestrectomy, HIV and glucose screening. 4. Return with fever, increasing swelling or pain."
         }
       },
       "lab_results": [
@@ -317859,19 +317281,19 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
+              "observed_value": "13.1 g/dL",
               "reference_range": "11.5-16.5 g/dL",
               "is_abnormal": false
             },
             {
               "name": "White Blood Cell Count",
-              "observed_value": "18.6 x10^9/L",
+              "observed_value": "12.8 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
               "is_abnormal": true
             },
             {
               "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
+              "observed_value": "265 x10^9/L",
               "reference_range": "150-400 x10^9/L",
               "is_abnormal": false
             }
@@ -317883,7 +317305,7 @@
           "metrics": [
             {
               "name": "CRP",
-              "observed_value": "184 mg/L",
+              "observed_value": "46 mg/L",
               "reference_range": "<5 mg/L",
               "is_abnormal": true
             }
@@ -317895,7 +317317,7 @@
           "metrics": [
             {
               "name": "Glucose",
-              "observed_value": "5.9 mmol/L",
+              "observed_value": "5.4 mmol/L",
               "reference_range": "3.9-7.8 mmol/L",
               "is_abnormal": false
             }
@@ -317925,12 +317347,12 @@
       ],
       "medications": [
         {
-          "drug_name": "cloxacillin",
-          "dosage": 2.0,
-          "dosage_unit": "g",
-          "route": "intravenous",
-          "frequency": "every 6 hours",
-          "duration": "2 weeks then oral",
+          "drug_name": "flucloxacillin",
+          "dosage": 1000.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "6 weeks",
           "adherence_status_verified": true
         }
       ]
@@ -333090,7 +332512,7 @@
         "event_index": 2,
         "date_offset": "-13 months",
         "setting": "Outpatient Clinic",
-        "severity": "Mild",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Undifferentiated fever requiring triage",
@@ -333103,10 +332525,10 @@
       },
       "vitals": {
         "BP": "107/68",
-        "PR": 93,
-        "Temp_celsius": 38.4,
-        "RR": 21,
-        "oxygen_saturation_pct": 98,
+        "PR": 99,
+        "Temp_celsius": 38.6,
+        "RR": 22,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 30.9,
         "muac_cm": null,
         "head_cm": null,
@@ -333115,16 +332537,15 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Ibrahim Oyelaran",
+          "name": "Adebayo Ogunleye",
           "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Blessing was brought in by a parent, who reports fever without a clear focus, tiredness and body aches for 3 days. No cough, no urinary symptoms, no rash, no neck stiffness.",
-          "objective": "BP 107/68 mmHg, PR 93 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 30.9 kg. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination.",
-          "assessment": "Acute undifferentiated febrile illness, mild presentation. Fever without source; malaria RDT negative and urinalysis normal, most consistent with a self-limiting viral illness.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Urinalysis (Dipstick), Blood Culture. 2. paracetamol 460 mg oral four times daily for 3 days. 3. Antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours. 4. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
+          "subjective": "Blessing was brought in by a parent, who reports fever without a clear focus, tiredness and body aches for 1 day. No cough, no urinary symptoms, no rash, no neck stiffness.",
+          "objective": "BP 107/68 mmHg, PR 99 bpm, Temp 38.6°C, RR 22/min, SpO2 97% on room air, weight 30.9 kg. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination.",
+          "assessment": "Acute undifferentiated febrile illness, moderate presentation. Fever without source; malaria RDT negative and urinalysis normal, most consistent with a self-limiting viral illness.",
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Urinalysis (Dipstick), Blood Culture. 2. paracetamol 480 mg oral four times daily for 3 days. 3. Antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours. 4. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
         }
       },
       "lab_results": [
@@ -333205,7 +332626,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 460.0,
+          "dosage": 480.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -333220,7 +332641,7 @@
         "event_index": 3,
         "date_offset": "-9 months",
         "setting": "Outpatient Clinic",
-        "severity": "Mild",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Undifferentiated fever requiring triage",
@@ -333233,10 +332654,10 @@
       },
       "vitals": {
         "BP": "110/68",
-        "PR": 96,
-        "Temp_celsius": 38.4,
-        "RR": 21,
-        "oxygen_saturation_pct": 98,
+        "PR": 99,
+        "Temp_celsius": 38.7,
+        "RR": 22,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 30.3,
         "muac_cm": null,
         "head_cm": null,
@@ -333245,16 +332666,15 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Adaeze Abubakar",
+          "name": "Bimpe Oyelaran",
           "sex": "F",
-          "specialty": "Pediatrics",
-          "facility_tier": "Primary Health Centre"
+          "specialty": "Clinical Officer - Pediatrics & Child Health"
         },
         "note": {
-          "subjective": "Blessing was brought in by a parent, who reports fever without a clear focus, tiredness and body aches for 2 days. No cough, no urinary symptoms, no rash, no neck stiffness.",
-          "objective": "BP 110/68 mmHg, PR 96 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 30.3 kg. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination.",
-          "assessment": "Acute undifferentiated febrile illness, mild presentation. Fever without source; malaria RDT negative and urinalysis normal, most consistent with a self-limiting viral illness.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Urinalysis (Dipstick), Blood Culture. 2. paracetamol 450 mg oral four times daily for 3 days. 3. Antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours. 4. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
+          "subjective": "Blessing was brought in by a parent, who reports fever without a clear focus, tiredness and body aches for 3 days. No cough, no urinary symptoms, no rash, no neck stiffness.",
+          "objective": "BP 110/68 mmHg, PR 99 bpm, Temp 38.7°C, RR 22/min, SpO2 97% on room air, weight 30.3 kg. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination.",
+          "assessment": "Acute undifferentiated febrile illness, moderate presentation. Fever without source; malaria RDT negative and urinalysis normal, most consistent with a self-limiting viral illness.",
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Urinalysis (Dipstick), Blood Culture. 2. paracetamol 480 mg oral four times daily for 3 days. 3. Antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours. 4. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
         }
       },
       "lab_results": [
@@ -333335,7 +332755,7 @@
       "medications": [
         {
           "drug_name": "paracetamol",
-          "dosage": 450.0,
+          "dosage": 480.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -333349,8 +332769,8 @@
         "mrn_no": "PT000212",
         "event_index": 4,
         "date_offset": "-9 months",
-        "setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Altered mental status or confusion triage",
@@ -333363,8 +332783,8 @@
       },
       "vitals": {
         "BP": "121/76",
-        "PR": 99,
-        "Temp_celsius": 39.1,
+        "PR": 96,
+        "Temp_celsius": 38.9,
         "RR": 22,
         "oxygen_saturation_pct": 96,
         "weight_kg": 30.3,
@@ -333373,17 +332793,19 @@
         "height_cm": 139.5
       },
       "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Folake Nnamdi",
+          "name": "Dr. Hounyo Sacca",
           "sex": "F",
-          "specialty": "Pediatric"
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Blessing was brought in by a parent, who recounts new confusion, disorientation and drowsiness developing over 1 day. No head injury witnessed.",
-          "objective": "BP 121/76 mmHg, PR 99 bpm, Temp 39.1°C, RR 22/min, SpO2 96% on room air, weight 30.3 kg. GCS 9, agitated then unresponsive to voice, febrile, no focal signs.",
-          "assessment": "Acute confusional state (delirium) under evaluation, life-threatening presentation. Acute confusion screened for hypoglycaemia, sepsis (urinary and chest), malaria, electrolyte disturbance, drugs, stroke and meningitis; bedside glucose normal.",
-          "plan": "1. Investigations: Random Blood Glucose, Serum Electrolytes, Full Blood Count, Urinalysis (Dipstick and Microscopy), Malaria Rapid Diagnostic Test, Renal Function Panel, Head CT. 2. ceftriaxone 2 g intravenous once daily for 7 days. 3. sodium chloride 0.9% 610 mL intravenous every 24 hours, bolus then reassess. 4. Airway protection, empirical IV ceftriaxone after cultures, CT head, lumbar puncture if safe, and treatment of the identified cause. 5. Family taught delirium signs; return with recurrent confusion, falls or reduced eating and drinking."
+          "admission_diagnosis": "Acute confusional state (delirium) under evaluation (severe)",
+          "discharge_diagnosis": "Acute confusional state (delirium) under evaluation",
+          "hospital_course_narrative": "Blessing was brought in by a parent, who reports new confusion, disorientation and drowsiness developing over 2 days. No head injury witnessed. On admission: BP 121/76 mmHg, PR 96 bpm, Temp 38.9°C, RR 22/min, SpO2 96% on room air, weight 30.3 kg. GCS 9, agitated then unresponsive to voice, febrile, no focal signs. Acute confusion screened for hypoglycaemia, sepsis (urinary and chest), malaria, electrolyte disturbance, drugs, stroke and meningitis; bedside glucose normal. Treated with ceftriaxone 2 g, sodium chloride 0.9% 610 mL; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Treat reversible causes: IV fluids, urine and blood cultures, malaria test, electrolytes, review medicines, reorientation and family presence. Family taught delirium signs; return with recurrent confusion, falls or reduced eating and drinking."
         }
       },
       "lab_results": [
@@ -333543,22 +332965,22 @@
         "mrn_no": "PT000212",
         "event_index": 5,
         "date_offset": "-8 months",
-        "setting": "Outpatient Clinic",
-        "severity": "Moderate",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute Pyelonephritis (kidney infection)",
         "diagnoses": [
           {
-            "name": "Acute pyelonephritis",
+            "name": "Acute pyelonephritis with sepsis",
             "icd10_code": "N10"
           }
         ]
       },
       "vitals": {
-        "BP": "93/57",
-        "PR": 115,
-        "Temp_celsius": 38.8,
+        "BP": "77/48",
+        "PR": 99,
+        "Temp_celsius": 38.9,
         "RR": 23,
         "oxygen_saturation_pct": 96,
         "weight_kg": 30.3,
@@ -333567,18 +332989,18 @@
         "height_cm": 140.0
       },
       "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Ngozi Musa",
-          "sex": "F",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "name": "Dr. Sefou Tossou",
+          "sex": "M",
+          "specialty": "Pediatric"
         },
         "note": {
-          "subjective": "Blessing was brought in by a parent, who describes high fever with rigors, right loin pain, vomiting and burning urination for the past 3 days. No known kidney stones, not pregnant.",
-          "objective": "BP 93/57 mmHg, PR 115 bpm, Temp 38.8°C, RR 23/min, SpO2 96% on room air, weight 30.3 kg. Febrile, tachycardic, right renal angle tenderness, mildly dehydrated.",
-          "assessment": "Acute pyelonephritis, moderate presentation. Fever with loin pain and pyuria indicates upper urinary tract infection; ultrasound excludes obstruction.",
-          "plan": "1. Investigations: Urinalysis (Dipstick and Microscopy), Urine Culture and Sensitivity, Full Blood Count, Renal Function Panel, Blood Culture, Kidneys ultrasound. 2. cefixime 240 mg oral once daily for 10 days. 3. paracetamol 450 mg oral four times daily for 3 days. 4. Oral cefixime for 7 days adjusted to urine culture, oral fluids, analgesia and review in 48 hours. 5. Return with persistent fever after 72 hours, worsening pain or reduced urine."
+          "admission_diagnosis": "Acute pyelonephritis with sepsis (severe)",
+          "discharge_diagnosis": "Acute pyelonephritis with sepsis",
+          "hospital_course_narrative": "Blessing was brought in by a parent, who reports high fever with rigors, right loin pain, vomiting and burning urination for 1 day. On admission: BP 77/48 mmHg, PR 99 bpm, Temp 38.9°C, RR 23/min, SpO2 96% on room air, weight 30.3 kg. Febrile with rigors, hypotensive, vomiting and unable to keep fluids down, marked right renal angle tenderness. Fever with loin pain and pyuria indicates upper urinary tract infection; ultrasound excludes obstruction. Treated with ceftriaxone 2 g, paracetamol 450 mg, sodium chloride 0.9% 610 mL; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Oral ciprofloxacin for 7 days adjusted to urine culture, oral fluids, analgesia and review in 48 hours. Return with persistent fever after 72 hours, worsening pain or reduced urine."
         }
       },
       "lab_results": [
@@ -333588,7 +333010,7 @@
           "metrics": [
             {
               "name": "Leukocyte esterase",
-              "observed_value": "2+",
+              "observed_value": "3+",
               "reference_range": "Negative",
               "is_abnormal": true
             },
@@ -333600,7 +333022,7 @@
             },
             {
               "name": "White cells",
-              "observed_value": "25-50/hpf",
+              "observed_value": ">100/hpf",
               "reference_range": "0-5/hpf",
               "is_abnormal": true
             }
@@ -333618,7 +333040,7 @@
             },
             {
               "name": "Sensitive to",
-              "observed_value": "Nitrofurantoin, ceftriaxone",
+              "observed_value": "Ceftriaxone, gentamicin",
               "reference_range": "Not applicable",
               "is_abnormal": false
             }
@@ -333630,19 +333052,19 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "13.1 g/dL",
+              "observed_value": "12.4 g/dL",
               "reference_range": "11.5-16.5 g/dL",
               "is_abnormal": false
             },
             {
               "name": "White Blood Cell Count",
-              "observed_value": "12.8 x10^9/L",
+              "observed_value": "18.6 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
               "is_abnormal": true
             },
             {
               "name": "Platelet Count",
-              "observed_value": "265 x10^9/L",
+              "observed_value": "240 x10^9/L",
               "reference_range": "150-400 x10^9/L",
               "is_abnormal": false
             }
@@ -333654,25 +333076,25 @@
           "metrics": [
             {
               "name": "Creatinine",
-              "observed_value": "82 umol/L",
+              "observed_value": "96 umol/L",
               "reference_range": "53-106 umol/L",
               "is_abnormal": false
             },
             {
               "name": "Urea",
-              "observed_value": "4.6 mmol/L",
+              "observed_value": "6.1 mmol/L",
               "reference_range": "2.5-7.8 mmol/L",
               "is_abnormal": false
             },
             {
               "name": "Potassium",
-              "observed_value": "4.1 mmol/L",
+              "observed_value": "4.4 mmol/L",
               "reference_range": "3.5-5.1 mmol/L",
               "is_abnormal": false
             },
             {
               "name": "Sodium",
-              "observed_value": "138 mmol/L",
+              "observed_value": "136 mmol/L",
               "reference_range": "135-145 mmol/L",
               "is_abnormal": false
             }
@@ -333702,21 +333124,30 @@
       ],
       "medications": [
         {
-          "drug_name": "cefixime",
-          "dosage": 240.0,
-          "dosage_unit": "mg",
-          "route": "oral",
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
           "frequency": "once daily",
-          "duration": "10 days",
+          "duration": "7 days",
           "adherence_status_verified": true
         },
         {
           "drug_name": "paracetamol",
           "dosage": 450.0,
           "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "four times daily",
-          "duration": "3 days",
+          "route": "intravenous",
+          "frequency": "every 6 hours",
+          "duration": "48 hours",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "sodium chloride 0.9%",
+          "dosage": 610.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "every 24 hours",
+          "duration": "bolus then reassess",
           "adherence_status_verified": true
         }
       ]
@@ -333726,8 +333157,8 @@
         "mrn_no": "PT000212",
         "event_index": 6,
         "date_offset": "-7 months",
-        "setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute Pyelonephritis (kidney infection)",
@@ -333739,9 +333170,9 @@
         ]
       },
       "vitals": {
-        "BP": "68/44",
+        "BP": "80/48",
         "PR": 99,
-        "Temp_celsius": 39.3,
+        "Temp_celsius": 39.2,
         "RR": 23,
         "oxygen_saturation_pct": 96,
         "weight_kg": 30.3,
@@ -333750,18 +333181,19 @@
         "height_cm": 140.5
       },
       "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Ngozi Musa",
-          "sex": "F",
+          "name": "Dr. Emeka Oyelaran",
+          "sex": "M",
           "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Blessing was brought in by a parent, who reports high fever with rigors, right loin pain, vomiting and burning urination for 3 days.",
-          "objective": "BP 68/44 mmHg, PR 99 bpm, Temp 39.3°C, RR 23/min, SpO2 96% on room air, weight 30.3 kg. Febrile with rigors, hypotensive, vomiting and unable to keep fluids down, marked right renal angle tenderness.",
-          "assessment": "Acute pyelonephritis with sepsis, life-threatening presentation. Fever with loin pain and pyuria indicates upper urinary tract infection; ultrasound excludes obstruction.",
-          "plan": "1. Investigations: Urinalysis (Dipstick and Microscopy), Urine Culture and Sensitivity, Full Blood Count, Renal Function Panel, Blood Culture, Kidneys ultrasound. 2. ceftriaxone 2 g intravenous once daily for 7 days. 3. paracetamol 450 mg intravenous every 6 hours for 48 hours. 4. sodium chloride 0.9% 610 mL intravenous every 24 hours, bolus then reassess. 5. Admitted for IV ceftriaxone and fluids, switch to oral ciprofloxacin guided by culture to complete 7 days. 6. Return with persistent fever after 72 hours, worsening pain or reduced urine."
+          "admission_diagnosis": "Acute pyelonephritis with sepsis (severe)",
+          "discharge_diagnosis": "Acute pyelonephritis with sepsis",
+          "hospital_course_narrative": "Blessing was brought in by a parent, who reports high fever with rigors, right loin pain, vomiting and burning urination for 2 days. On admission: BP 80/48 mmHg, PR 99 bpm, Temp 39.2°C, RR 23/min, SpO2 96% on room air, weight 30.3 kg. Febrile with rigors, hypotensive, vomiting and unable to keep fluids down, marked right renal angle tenderness. Fever with loin pain and pyuria indicates upper urinary tract infection; ultrasound excludes obstruction. Treated with ceftriaxone 2 g, paracetamol 450 mg, sodium chloride 0.9% 610 mL; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Oral ciprofloxacin for 7 days adjusted to urine culture, oral fluids, analgesia and review in 48 hours. Return with persistent fever after 72 hours, worsening pain or reduced urine."
         }
       },
       "lab_results": [
@@ -333918,23 +333350,23 @@
         "mrn_no": "PT000212",
         "event_index": 7,
         "date_offset": "-7 months",
-        "setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Undifferentiated fever requiring triage",
         "diagnoses": [
           {
-            "name": "Sepsis without an identified source",
-            "icd10_code": "A41.9"
+            "name": "Acute undifferentiated febrile illness",
+            "icd10_code": "R50.9"
           }
         ]
       },
       "vitals": {
-        "BP": "108/68",
-        "PR": 99,
-        "Temp_celsius": 39.2,
-        "RR": 23,
+        "BP": "106/68",
+        "PR": 98,
+        "Temp_celsius": 38.6,
+        "RR": 22,
         "oxygen_saturation_pct": 97,
         "weight_kg": 30.3,
         "muac_cm": null,
@@ -333944,15 +333376,16 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Emeka Akinyemi",
+          "name": "Dr. Ibrahim Oyelaran",
           "sex": "M",
-          "specialty": "Clinical Officer - Pediatrics & Child Health"
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Blessing was brought in by a parent, who gives a history of fever without a clear focus, tiredness and body aches for the past 3 days. No rash, no urinary symptoms, no neck stiffness.",
-          "objective": "BP 108/68 mmHg, PR 99 bpm, Temp 39.2°C, RR 23/min, SpO2 97% on room air, weight 30.3 kg. Febrile and lethargic, cool peripheries, capillary refill 3 seconds, no localising focus.",
-          "assessment": "Sepsis without an identified source, life-threatening presentation. Fever with lethargy and poor perfusion without a focus meets sepsis criteria; empirical antibiotics are given after cultures.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Urinalysis (Dipstick), Blood Culture. 2. ceftriaxone 2 g intravenous once daily for 7 days. 3. sodium chloride 0.9% 610 mL intravenous every 24 hours, bolus then reassess. 4. paracetamol 450 mg oral four times daily for 3 days. 5. Admitted for blood cultures, empirical IV ceftriaxone after cultures and fluid resuscitation pending results. 6. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
+          "subjective": "Blessing was brought in by a parent, who reports fever without a clear focus, tiredness and body aches for 3 days. No cough, no urinary symptoms, no rash, no neck stiffness.",
+          "objective": "BP 106/68 mmHg, PR 98 bpm, Temp 38.6°C, RR 22/min, SpO2 97% on room air, weight 30.3 kg. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination.",
+          "assessment": "Acute undifferentiated febrile illness, moderate presentation. Fever without source; malaria RDT negative and urinalysis normal, most consistent with a self-limiting viral illness.",
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Urinalysis (Dipstick), Blood Culture. 2. paracetamol 480 mg oral four times daily for 3 days. 3. Antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours. 4. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
         }
       },
       "lab_results": [
@@ -333974,19 +333407,19 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
+              "observed_value": "13.1 g/dL",
               "reference_range": "11.5-16.5 g/dL",
               "is_abnormal": false
             },
             {
               "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
+              "observed_value": "7.4 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
               "is_abnormal": false
             },
             {
               "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
+              "observed_value": "265 x10^9/L",
               "reference_range": "150-400 x10^9/L",
               "is_abnormal": false
             }
@@ -334022,9 +333455,9 @@
           "metrics": [
             {
               "name": "Growth at 48 hours",
-              "observed_value": "Gram-negative bacilli",
+              "observed_value": "No growth",
               "reference_range": "No growth",
-              "is_abnormal": true
+              "is_abnormal": false
             }
           ]
         }
@@ -334032,26 +333465,8 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "ceftriaxone",
-          "dosage": 2.0,
-          "dosage_unit": "g",
-          "route": "intravenous",
-          "frequency": "once daily",
-          "duration": "7 days",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "sodium chloride 0.9%",
-          "dosage": 610.0,
-          "dosage_unit": "mL",
-          "route": "intravenous",
-          "frequency": "every 24 hours",
-          "duration": "bolus then reassess",
-          "adherence_status_verified": true
-        },
-        {
           "drug_name": "paracetamol",
-          "dosage": 450.0,
+          "dosage": 480.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -334064,192 +333479,24 @@
       "metadata": {
         "mrn_no": "PT000212",
         "event_index": 8,
-        "date_offset": "-5 months",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Severe Traumatic Brain Injury",
-        "diagnoses": [
-          {
-            "name": "Severe traumatic brain injury (diffuse axonal injury with contusions)",
-            "icd10_code": "S06.2X9A"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "121/76",
-        "PR": 99,
-        "Temp_celsius": 37.2,
-        "RR": 22,
-        "oxygen_saturation_pct": 94,
-        "weight_kg": 32.7,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 141.4
-      },
-      "note": {
-        "note_type": "ICU Daily Progress Note",
-        "author_role": {
-          "name": "Dr. Fatima Musa",
-          "sex": "F",
-          "specialty": "Pediatric"
-        },
-        "note": {
-          "reason": "Severe traumatic brain injury (diffuse axonal injury with contusions), life-threatening: Intubation with cervical spine protection, ventilation to normocapnia, maintain systolic BP above 110 mmHg and SpO2 above 94%, head up 30 degrees, hypertonic saline for raised ICP signs, seizure prophylaxis, neurosurgical input",
-          "daily_notes": "Day 1: Blessing was brought in by a parent, who reports unconsciousness after a high-impact road crash, found 1 hour before arrival. No known anticoagulant use. GCS 6 (E1V1M4), pupils equal and sluggish, scalp laceration, no spinal step, borderline oxygen saturation before intubation. Started sodium chloride 3% 165 mL intravenous as needed; levetiracetam 500 mg intravenous twice daily; morphine 3.5 mg intravenous every 6 hours. Day 2-3: required ventilation for 9 days with ICP-directed care, was tracheostomised and transferred to rehabilitation with gradual improvement.",
-          "assessment": "Severe traumatic brain injury (diffuse axonal injury with contusions), life-threatening presentation. Severe TBI with GCS 8 or below requires intubation and neuroprotective care to prevent secondary brain injury.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 121/76 mmHg, PR 99 bpm, RR 22/min, SpO2 94%, Temp 37.2°C; hourly observations and fluid balance charted, trending toward normal by day 3."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Coagulation Screen",
-          "metrics": [
-            {
-              "name": "INR",
-              "observed_value": "1.6",
-              "reference_range": "0.8-1.2",
-              "is_abnormal": true
-            },
-            {
-              "name": "Activated partial thromboplastin time",
-              "observed_value": "48 s",
-              "reference_range": "25-35 s",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Serum Electrolytes",
-          "metrics": [
-            {
-              "name": "Sodium",
-              "observed_value": "137 mmol/L",
-              "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "4.2 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Random Blood Glucose",
-          "metrics": [
-            {
-              "name": "Glucose",
-              "observed_value": "5.9 mmol/L",
-              "reference_range": "3.9-7.8 mmol/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Blood Group and Crossmatch",
-          "metrics": [
-            {
-              "name": "ABO/Rh group",
-              "observed_value": "O Rh positive",
-              "reference_range": "Not applicable",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [
-        {
-          "modality": "Computed Tomography (CT)",
-          "anatomical_site": "Head and cervical spine",
-          "view": "Axial non-contrast",
-          "description": "Bifrontal haemorrhagic contusions, scattered punctate haemorrhages at the grey-white junction, effaced sulci, cervical spine intact",
-          "clinical_impression": "Severe traumatic brain injury with diffuse axonal injury"
-        }
-      ],
-      "medications": [
-        {
-          "drug_name": "sodium chloride 3%",
-          "dosage": 165.0,
-          "dosage_unit": "mL",
-          "route": "intravenous",
-          "frequency": "as needed",
-          "duration": "bolus for signs of raised ICP",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "levetiracetam",
-          "dosage": 500.0,
-          "dosage_unit": "mg",
-          "route": "intravenous",
-          "frequency": "twice daily",
-          "duration": "7 days",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "morphine",
-          "dosage": 3.5,
-          "dosage_unit": "mg",
-          "route": "intravenous",
-          "frequency": "every 6 hours",
-          "duration": "48 hours",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000212",
-        "event_index": 9,
         "date_offset": "-4 months",
-        "setting": "Inpatient Ward",
-        "severity": "Severe",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Undifferentiated fever requiring triage",
         "diagnoses": [
           {
-            "name": "Sepsis without an identified source",
-            "icd10_code": "A41.9"
+            "name": "Acute undifferentiated febrile illness",
+            "icd10_code": "R50.9"
           }
         ]
       },
       "vitals": {
-        "BP": "108/68",
-        "PR": 99,
-        "Temp_celsius": 38.9,
-        "RR": 23,
+        "BP": "106/68",
+        "PR": 98,
+        "Temp_celsius": 38.6,
+        "RR": 22,
         "oxygen_saturation_pct": 97,
         "weight_kg": 32.7,
         "muac_cm": null,
@@ -334257,18 +333504,17 @@
         "height_cm": 141.9
       },
       "note": {
-        "note_type": "Hospital Discharge Summary",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Emeka Akinyemi",
+          "name": "Chidubem Ogunleye",
           "sex": "M",
-          "specialty": "Clinical Officer - Pediatrics & Child Health"
+          "specialty": "General Clinical Officer"
         },
         "note": {
-          "admission_diagnosis": "Sepsis without an identified source (severe)",
-          "discharge_diagnosis": "Sepsis without an identified source",
-          "hospital_course_narrative": "Blessing was brought in by a parent, who reports fever without a clear focus, tiredness and body aches for 3 days. No rash, no neck stiffness, no urinary symptoms. On admission: BP 108/68 mmHg, PR 99 bpm, Temp 38.9°C, RR 23/min, SpO2 97% on room air, weight 32.7 kg. Febrile and lethargic, cool peripheries, capillary refill 3 seconds, no localising focus. Fever with lethargy and poor perfusion without a focus meets sepsis criteria; empirical antibiotics are given after cultures. Treated with ceftriaxone 2 g, sodium chloride 0.9% 650 mL, paracetamol 490 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
+          "subjective": "Blessing was brought in by a parent, who reports fever without a clear focus, tiredness and body aches for 3 days. No cough, no urinary symptoms, no rash, no neck stiffness.",
+          "objective": "BP 106/68 mmHg, PR 98 bpm, Temp 38.6°C, RR 22/min, SpO2 97% on room air, weight 32.7 kg. Febrile, well hydrated, no focus on chest, ear, throat, abdominal or skin examination.",
+          "assessment": "Acute undifferentiated febrile illness, moderate presentation. Fever without source; malaria RDT negative and urinalysis normal, most consistent with a self-limiting viral illness.",
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Urinalysis (Dipstick), Blood Culture. 2. paracetamol 480 mg oral four times daily for 3 days. 3. Antipyretics and oral fluids, repeat malaria test if fever persists beyond 48 hours. 4. Return within 48 hours if fever persists, or immediately with rash, bleeding, drowsiness or reduced urine."
         }
       },
       "lab_results": [
@@ -334290,19 +333536,19 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
+              "observed_value": "13.1 g/dL",
               "reference_range": "11.5-16.5 g/dL",
               "is_abnormal": false
             },
             {
               "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
+              "observed_value": "7.4 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
               "is_abnormal": false
             },
             {
               "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
+              "observed_value": "265 x10^9/L",
               "reference_range": "150-400 x10^9/L",
               "is_abnormal": false
             }
@@ -334338,9 +333584,9 @@
           "metrics": [
             {
               "name": "Growth at 48 hours",
-              "observed_value": "Gram-negative bacilli",
+              "observed_value": "No growth",
               "reference_range": "No growth",
-              "is_abnormal": true
+              "is_abnormal": false
             }
           ]
         }
@@ -334348,26 +333594,8 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "ceftriaxone",
-          "dosage": 2.0,
-          "dosage_unit": "g",
-          "route": "intravenous",
-          "frequency": "once daily",
-          "duration": "7 days",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "sodium chloride 0.9%",
-          "dosage": 650.0,
-          "dosage_unit": "mL",
-          "route": "intravenous",
-          "frequency": "every 24 hours",
-          "duration": "bolus then reassess",
-          "adherence_status_verified": true
-        },
-        {
           "drug_name": "paracetamol",
-          "dosage": 490.0,
+          "dosage": 480.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -334379,7 +333607,7 @@
     {
       "metadata": {
         "mrn_no": "PT000212",
-        "event_index": 10,
+        "event_index": 9,
         "date_offset": "-4 months",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -334543,7 +333771,7 @@
     {
       "metadata": {
         "mrn_no": "PT000212",
-        "event_index": 11,
+        "event_index": 10,
         "date_offset": "-2 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -334640,7 +333868,7 @@
     {
       "metadata": {
         "mrn_no": "PT000212",
-        "event_index": 12,
+        "event_index": 11,
         "date_offset": "-6 weeks",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -334705,7 +333933,7 @@
     {
       "metadata": {
         "mrn_no": "PT000212",
-        "event_index": 13,
+        "event_index": 12,
         "date_offset": "-5 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -334807,7 +334035,7 @@
     {
       "metadata": {
         "mrn_no": "PT000212",
-        "event_index": 14,
+        "event_index": 13,
         "date_offset": "-1 month",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -334872,7 +334100,7 @@
     {
       "metadata": {
         "mrn_no": "PT000212",
-        "event_index": 15,
+        "event_index": 14,
         "date_offset": "-10 days",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -354739,7 +353967,7 @@
         "Temp_celsius": 38.9,
         "RR": 66,
         "oxygen_saturation_pct": 96,
-        "weight_kg": 3.8,
+        "weight_kg": 4.4,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 48.0
@@ -384681,8 +383909,8 @@
         "mrn_no": "PT000246",
         "event_index": 8,
         "date_offset": "-8 months",
-        "setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Trypanosomiasis (African sleeping sickness)",
@@ -384705,17 +383933,19 @@
         "height_cm": 165.2
       },
       "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Ssemakula Okot",
+          "name": "Dr. Kato Odongo",
           "sex": "M",
-          "specialty": "General Clinical Officer"
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Fatuma reports intermittent fevers, headaches, daytime sleepiness with night-time wakefulness and personality change for the past 6 weeks.",
-          "objective": "BP 116/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 66.0 kg. Stuporous, marked daytime somnolence, wasting, tremor and ataxia.",
-          "assessment": "Late-stage human African trypanosomiasis with meningoencephalitis, life-threatening presentation. Sleep disturbance and posterior cervical lymphadenopathy in a resident of a focus; trypanosomes seen on node aspirate, CSF white cells raised consistent with second stage.",
-          "plan": "1. Investigations: Card Agglutination Test for Trypanosomiasis, Cerebrospinal Fluid Analysis, Full Blood Count. 2. fexinidazole 1800 mg oral once daily for 4 days then 1200 mg daily for 6 days. 3. Admitted to the sleeping sickness centre for nifurtimox-eflornithine combination therapy, nutritional support and nursing care. 4. Take fexinidazole with food under supervision; return with seizures, worsening confusion or vomiting."
+          "admission_diagnosis": "Late-stage human African trypanosomiasis with meningoencephalitis (severe)",
+          "discharge_diagnosis": "Late-stage human African trypanosomiasis with meningoencephalitis",
+          "hospital_course_narrative": "Fatuma presents with intermittent fevers, headaches, daytime sleepiness with night-time wakefulness and personality change for 6 weeks. On admission: BP 116/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 66.0 kg. Stuporous, marked daytime somnolence, wasting, tremor and ataxia. Sleep disturbance and posterior cervical lymphadenopathy in a resident of a focus; trypanosomes seen on node aspirate, CSF white cells raised consistent with second stage. Treated with fexinidazole 1800 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Referred to the sleeping sickness treatment centre for fexinidazole, with test of cure lumbar puncture schedule and family screening. Take fexinidazole with food under supervision; return with seizures, worsening confusion or vomiting."
         }
       },
       "lab_results": [
@@ -385217,8 +384447,8 @@
         "mrn_no": "PT000246",
         "event_index": 12,
         "date_offset": "-4 months",
-        "setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Community-acquired pneumonia",
@@ -385230,10 +384460,10 @@
         ]
       },
       "vitals": {
-        "BP": "119/76",
+        "BP": "118/76",
         "PR": 85,
-        "Temp_celsius": 39.1,
-        "RR": 29,
+        "Temp_celsius": 38.9,
+        "RR": 26,
         "oxygen_saturation_pct": 88,
         "weight_kg": 66.0,
         "muac_cm": null,
@@ -385241,18 +384471,19 @@
         "height_cm": 165.2
       },
       "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Kato Odongo",
+          "name": "Dr. Byaruhanga Byamugisha",
           "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "specialty": "Internal Medicine",
+          "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Fatuma has come in with fever, productive cough with rusty sputum, right-sided pleuritic chest pain and breathlessness over the last 5 days. No haemoptysis, no recent hospital admission.",
-          "objective": "BP 119/76 mmHg, PR 85 bpm, Temp 39.1°C, RR 29/min, SpO2 88% on room air, weight 66.0 kg. Febrile, confused, tachypnoeic, hypoxic on air, bronchial breathing at the right base.",
-          "assessment": "Community-acquired pneumonia, life-threatening presentation. Focal consolidation on examination and chest X-ray; CURB-65 score guides outpatient versus inpatient treatment.",
-          "plan": "1. Investigations: Full Blood Count, C-Reactive Protein, Renal Function Panel, Chest XRAY. 2. ceftriaxone 2 g intravenous once daily for 7 days. 3. azithromycin 500 mg oral once daily for 3 days. 4. Admitted for IV ceftriaxone with oral azithromycin, oxygen to target saturation, fluids and sputum GeneXpert to exclude TB. 5. Return if breathing worsens, fever persists after 48 hours of antibiotics, confusion or chest pain increases."
+          "admission_diagnosis": "Community-acquired pneumonia (severe)",
+          "discharge_diagnosis": "Community-acquired pneumonia",
+          "hospital_course_narrative": "Fatuma presents with fever, productive cough with rusty sputum, right-sided pleuritic chest pain and breathlessness for 2 days. No haemoptysis, no recent hospital admission. On admission: BP 118/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 26/min, SpO2 88% on room air, weight 66.0 kg. Febrile, confused, tachypnoeic, hypoxic on air, bronchial breathing at the right base. Focal consolidation on examination and chest X-ray; CURB-65 score guides outpatient versus inpatient treatment. Treated with ceftriaxone 2 g, azithromycin 500 mg; defervesced within 72 hours of IV antibiotics, weaned off oxygen and completed oral amoxicillin at home.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Oral amoxicillin for 5 days, fluids and analgesia, review in 48 hours. Return if breathing worsens, fever persists after 48 hours of antibiotics, confusion or chest pain increases."
         }
       },
       "lab_results": [
@@ -385358,8 +384589,8 @@
         "mrn_no": "PT000246",
         "event_index": 13,
         "date_offset": "-3 months",
-        "setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute watery diarrhea",
@@ -385371,7 +384602,7 @@
         ]
       },
       "vitals": {
-        "BP": "101/64",
+        "BP": "101/67",
         "PR": 85,
         "Temp_celsius": 37.2,
         "RR": 18,
@@ -385382,18 +384613,19 @@
         "height_cm": 165.2
       },
       "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Akello Nabagereka",
+          "name": "Dr. Nakato Nabagereka",
           "sex": "F",
           "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Fatuma attends with loose watery stools 4 to 6 times a day for 1 day. No blood or mucus in stool.",
-          "objective": "BP 101/64 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 66.0 kg. Irritable then lethargic, sunken eyes, drinks poorly, skin pinch returns slowly.",
-          "assessment": "Acute watery diarrhoea with severe dehydration, life-threatening presentation. IMCI signs of severe dehydration without dysentery require Plan C intravenous rehydration.",
-          "plan": "1. Ringer's lactate 1000 mL intravenous every 8 hours, until rehydrated. 2. Plan C: IV Ringer's lactate 100 mL/kg in two phases with reassessment, then ORS and zinc. 3. Return if unable to drink, blood in stool, vomiting everything, or becoming sleepy."
+          "admission_diagnosis": "Acute watery diarrhoea with severe dehydration (severe)",
+          "discharge_diagnosis": "Acute watery diarrhoea with severe dehydration",
+          "hospital_course_narrative": "Fatuma presents with loose watery stools 4 to 6 times a day for 3 days. No blood or mucus in stool. On admission: BP 101/67 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 66.0 kg. Irritable then lethargic, sunken eyes, drinks poorly, skin pinch returns slowly. IMCI signs of severe dehydration without dysentery require Plan C intravenous rehydration. Treated with Ringer's lactate 1000 mL; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Plan A: extra fluids and ORS after each loose stool, zinc for 10 days in children, continue feeding. Return if unable to drink, blood in stool, vomiting everything, or becoming sleepy."
         }
       },
       "lab_results": [],
@@ -578512,266 +577744,6 @@
       "metadata": {
         "mrn_no": "PT000376",
         "event_index": 4,
-        "date_offset": "-3 years",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
-        "diagnoses": [
-          {
-            "name": "Hypertensive emergency",
-            "icd10_code": "I16.1"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "186/122",
-        "PR": 83,
-        "Temp_celsius": 36.6,
-        "RR": 17,
-        "oxygen_saturation_pct": 97,
-        "weight_kg": 85.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 160.3
-      },
-      "note": {
-        "note_type": "ICU Daily Progress Note",
-        "author_role": {
-          "name": "Dr. Kabiru Oyelaran",
-          "sex": "M",
-          "specialty": "Internal Medicine",
-          "facility_tier": "District/General Hospital"
-        },
-        "note": {
-          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring",
-          "daily_notes": "Day 1: Chidinma presents with severe headache, blurred vision, nausea and dizziness for since this morning, having run out of antihypertensives. No head trauma, no seizures. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Started labetalol 20 mg intravenous as needed; amlodipine 10 mg oral once daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Hypertensive emergency, life-threatening presentation on a background of Hypertension, Type 2 Diabetes Mellitus, Dyslipidemia, Obesity, End-stage HIV/AIDS palliative care, Esophageal cancer. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 186/122 mmHg, PR 83 bpm, RR 17/min, SpO2 97%, Temp 36.6°C; hourly observations and fluid balance charted, trending toward normal by day 3."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Renal Function Panel",
-          "metrics": [
-            {
-              "name": "Creatinine",
-              "observed_value": "486 umol/L",
-              "reference_range": "53-106 umol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Urea",
-              "observed_value": "28.4 mmol/L",
-              "reference_range": "2.5-7.8 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "6.3 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "eGFR",
-              "observed_value": "11 mL/min/1.73m2",
-              "reference_range": ">90 mL/min/1.73m2",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Random Urine / 24hr Urine",
-          "panel_name": "Urinalysis (Dipstick)",
-          "metrics": [
-            {
-              "name": "Protein",
-              "observed_value": "3+",
-              "reference_range": "Negative",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Cardiac Troponin I",
-          "metrics": [
-            {
-              "name": "Troponin I",
-              "observed_value": "<0.01 ng/mL",
-              "reference_range": "<0.04 ng/mL",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [
-        {
-          "modality": "Computed Tomography (CT)",
-          "anatomical_site": "Head",
-          "view": "Axial non-contrast",
-          "description": "No haemorrhage or infarct, no mass effect",
-          "clinical_impression": "No acute intracranial abnormality"
-        }
-      ],
-      "medications": [
-        {
-          "drug_name": "labetalol",
-          "dosage": 20.0,
-          "dosage_unit": "mg",
-          "route": "intravenous",
-          "frequency": "as needed",
-          "duration": "bolus then infusion titrated to BP",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "amlodipine",
-          "dosage": 10.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "long-term",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000376",
-        "event_index": 5,
-        "date_offset": "-3 years",
-        "setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
-        "diagnoses": [
-          {
-            "name": "Hypertensive emergency",
-            "icd10_code": "I16.1"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "186/122",
-        "PR": 85,
-        "Temp_celsius": 36.9,
-        "RR": 17,
-        "oxygen_saturation_pct": 97,
-        "weight_kg": 85.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 160.3
-      },
-      "note": {
-        "note_type": "ICU Daily Progress Note",
-        "author_role": {
-          "name": "Dr. Rachidatou Kponou",
-          "sex": "F",
-          "specialty": "Emergency Medicine",
-          "facility_tier": "District/General Hospital"
-        },
-        "note": {
-          "reason": "Hypertensive emergency, life-threatening: Admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring",
-          "daily_notes": "Day 1: Chidinma presents with severe headache, blurred vision, nausea and dizziness for a few hours, having run out of antihypertensives. No head trauma, no seizures. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Started labetalol 20 mg intravenous as needed; amlodipine 10 mg oral once daily. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Hypertensive emergency, life-threatening presentation on a background of Hypertension, Type 2 Diabetes Mellitus, Dyslipidemia, Obesity, End-stage HIV/AIDS palliative care, Esophageal cancer. Severely raised BP with acute target organ damage defines a hypertensive emergency; stroke, ACS and eclampsia considered.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 186/122 mmHg, PR 85 bpm, RR 17/min, SpO2 97%, Temp 36.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Renal Function Panel",
-          "metrics": [
-            {
-              "name": "Creatinine",
-              "observed_value": "486 umol/L",
-              "reference_range": "53-106 umol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Urea",
-              "observed_value": "28.4 mmol/L",
-              "reference_range": "2.5-7.8 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "6.3 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "eGFR",
-              "observed_value": "11 mL/min/1.73m2",
-              "reference_range": ">90 mL/min/1.73m2",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Random Urine / 24hr Urine",
-          "panel_name": "Urinalysis (Dipstick)",
-          "metrics": [
-            {
-              "name": "Protein",
-              "observed_value": "3+",
-              "reference_range": "Negative",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Cardiac Troponin I",
-          "metrics": [
-            {
-              "name": "Troponin I",
-              "observed_value": "<0.01 ng/mL",
-              "reference_range": "<0.04 ng/mL",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [
-        {
-          "modality": "Computed Tomography (CT)",
-          "anatomical_site": "Head",
-          "view": "Axial non-contrast",
-          "description": "No haemorrhage or infarct, no mass effect",
-          "clinical_impression": "No acute intracranial abnormality"
-        }
-      ],
-      "medications": [
-        {
-          "drug_name": "labetalol",
-          "dosage": 20.0,
-          "dosage_unit": "mg",
-          "route": "intravenous",
-          "frequency": "as needed",
-          "duration": "bolus then infusion titrated to BP",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "amlodipine",
-          "dosage": 10.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "long-term",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000376",
-        "event_index": 6,
         "date_offset": "-36 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -578864,7 +577836,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 7,
+        "event_index": 5,
         "date_offset": "-30 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -578965,7 +577937,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 8,
+        "event_index": 6,
         "date_offset": "-24 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -579083,7 +578055,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 9,
+        "event_index": 7,
         "date_offset": "-24 months",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -579255,7 +578227,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 10,
+        "event_index": 8,
         "date_offset": "-1.6 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -579343,7 +578315,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 11,
+        "event_index": 9,
         "date_offset": "-1.5 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -579400,7 +578372,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 12,
+        "event_index": 10,
         "date_offset": "-18 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -579565,7 +578537,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 13,
+        "event_index": 11,
         "date_offset": "-14 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -579665,7 +578637,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 14,
+        "event_index": 12,
         "date_offset": "-1.1 years",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -579731,7 +578703,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 15,
+        "event_index": 13,
         "date_offset": "-11 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -579865,7 +578837,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 16,
+        "event_index": 14,
         "date_offset": "-10 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -580001,7 +578973,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 17,
+        "event_index": 15,
         "date_offset": "-9 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -580048,7 +579020,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 18,
+        "event_index": 16,
         "date_offset": "-9 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -580206,7 +579178,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 19,
+        "event_index": 17,
         "date_offset": "-8 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -580348,7 +579320,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 20,
+        "event_index": 18,
         "date_offset": "-6 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -580489,7 +579461,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 21,
+        "event_index": 19,
         "date_offset": "-6 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -580647,7 +579619,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 22,
+        "event_index": 20,
         "date_offset": "-5 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -580818,7 +579790,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 23,
+        "event_index": 21,
         "date_offset": "-5 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -580918,7 +579890,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 24,
+        "event_index": 22,
         "date_offset": "-3 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -581048,7 +580020,7 @@
     {
       "metadata": {
         "mrn_no": "PT000376",
-        "event_index": 25,
+        "event_index": 23,
         "date_offset": "-1 month",
         "setting": "Outpatient Clinic",
         "severity": "Stable",

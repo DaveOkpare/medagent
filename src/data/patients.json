@@ -7740,33 +7740,28 @@
       {
         "event_index": 8,
         "planned_date_offset": "-12 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cerebral Malaria",
-        "encounter_summary": "Brian was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 1 day. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious.",
+        "linked_condition": "Uncomplicated Malaria",
+        "encounter_summary": "Brian presents with intermittent fever with chills, headache, body aches and poor appetite for 5 days. No convulsions, confusion, dark urine, breathing difficulty or inability to drink. BP 117/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable. Uncomplicated falciparum malaria, moderate presentation on a background of Vitiligo, Albinism, Skin cancer, including albinism-related risk. Positive malaria RDT with fever in an endemic setting and no danger signs meets criteria for uncomplicated malaria. 1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count. 2. artemether/lumefantrine 80 mg oral twice daily for 3 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Take artemether/lumefantrine with fatty food and complete all 6 doses; oral fluids and antipyretics; sleep under an insecticide-treated net. 5. Return immediately with convulsions, drowsiness, persistent vomiting, dark urine or fever beyond 3 days of treatment.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Cerebral malaria"
+            "Uncomplicated falciparum malaria"
           ],
-          "vitals_highlights": [
-            "Fever"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Cerebrospinal Fluid Analysis: within normal limits"
+            "P. falciparum HRP2 antigen Positive",
+            "Hemoglobin 11.2 g/dL"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "artesunate 144 mg every 12 hours",
-            "diazepam 10 mg as needed"
+            "artemether/lumefantrine 80.0mg",
+            "paracetamol 1000.0mg"
           ],
           "note_highlights": [
-            "Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy"
+            "BP 117/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable."
           ]
         }
       },
@@ -9949,33 +9944,30 @@
       {
         "event_index": 5,
         "planned_date_offset": "-16 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis)",
-        "encounter_summary": "Claudine was admitted to intensive care with torrential watery diarrhoea and vomiting for a few hours with collapse and no urine since morning. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Diagnosed with Hypovolaemic shock from severe dehydration due to acute watery diarrhoea; two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert, single-dose antibiotic.",
+        "linked_condition": "Acute Gastroenteritis",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea"
+            "Acute gastroenteritis with severe dehydration"
           ],
-          "vitals_highlights": [
-            "Hypotension"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Cholera Rapid Test and Culture: V. cholerae O1 rapid antigen Positive, Culture Vibrio cholerae O1 Ogawa",
-            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L",
-            "Arterial Blood Gas: pH 7.08, Bicarbonate 6 mmol/L, Lactate 6.4 mmol/L"
+            "Sodium 129 mmol/L",
+            "Potassium 2.8 mmol/L",
+            "Urea 15.8 mmol/L",
+            "Creatinine 188 umol/L"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Ringer's lactate 330 mL every 8 hours",
-            "azithromycin 200 mg every 24 hours",
-            "potassium chloride 250 mg three times daily"
+            "Ringer's lactate 270.0mL",
+            "ondansetron 1.5mg",
+            "oral rehydration salts 100.0mL"
           ],
-          "note_highlights": [
-            "Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -10260,33 +10252,30 @@
       {
         "event_index": 16,
         "planned_date_offset": "-6 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis)",
-        "encounter_summary": "Claudine was admitted to intensive care with torrential watery diarrhoea and vomiting for about 6 hours with collapse and no urine since morning. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Diagnosed with Hypovolaemic shock from severe dehydration due to acute watery diarrhoea; two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert, single-dose antibiotic.",
+        "linked_condition": "Acute Gastroenteritis",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea"
+            "Acute gastroenteritis with severe dehydration"
           ],
-          "vitals_highlights": [
-            "Hypotension"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Stool Cholera Rapid Test and Culture: V. cholerae O1 rapid antigen Positive, Culture Vibrio cholerae O1 Ogawa",
-            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L",
-            "Arterial Blood Gas: pH 7.08, Bicarbonate 6 mmol/L, Lactate 6.4 mmol/L"
+            "Sodium 129 mmol/L",
+            "Potassium 2.8 mmol/L",
+            "Urea 15.8 mmol/L",
+            "Creatinine 188 umol/L"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "Ringer's lactate 360 mL every 8 hours",
-            "azithromycin 250 mg every 24 hours",
-            "potassium chloride 300 mg three times daily"
+            "Ringer's lactate 360.0mL",
+            "ondansetron 2.0mg",
+            "oral rehydration salts 100.0mL"
           ],
-          "note_highlights": [
-            "Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -19788,8 +19777,8 @@
       {
         "event_index": 4,
         "planned_date_offset": "-14 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Moderate",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Typhoid Fever",
@@ -19814,8 +19803,8 @@
       {
         "event_index": 5,
         "planned_date_offset": "-11 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Snake Envenomation with Systemic Toxicity",
@@ -20042,8 +20031,8 @@
       {
         "event_index": 12,
         "planned_date_offset": "-6 weeks",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Typhoid Fever",
@@ -41040,8 +41029,8 @@
       {
         "event_index": 20,
         "planned_date_offset": "-6 months",
-        "care_setting": "Inpatient Ward",
-        "severity": "Severe",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hyperthyroidism",
@@ -67579,8 +67568,8 @@
       {
         "event_index": 9,
         "planned_date_offset": "-5 months",
-        "care_setting": "Inpatient Ward",
-        "severity": "Severe",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
         "linked_condition": "Rapid, unintentional weight loss triage",
@@ -70484,33 +70473,28 @@
       {
         "event_index": 18,
         "planned_date_offset": "-3 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cerebral Malaria",
-        "encounter_summary": "Hamisi was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 1 day. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious.",
+        "linked_condition": "Uncomplicated Malaria",
+        "encounter_summary": "Hamisi attended with a younger sibling, who reports intermittent fever with chills, headache, body aches and poor appetite for 4 days. No convulsions, confusion, dark urine, breathing difficulty or inability to drink. BP 120/76 mmHg, PR 85 bpm, Temp 38.7°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable. Uncomplicated falciparum malaria, moderate presentation on a background of Hypothyroidism, Type 2 Diabetes Mellitus, Alzheimer's Disease, Asthma, Chronic post-stroke care. Positive malaria RDT with fever in an endemic setting and no danger signs meets criteria for uncomplicated malaria. 1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count. 2. artemether/lumefantrine 80 mg oral twice daily for 3 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Take artemether/lumefantrine with fatty food and complete all 6 doses; oral fluids and antipyretics; sleep under an insecticide-treated net. 5. Return immediately with convulsions, drowsiness, persistent vomiting, dark urine or fever beyond 3 days of treatment.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Cerebral malaria"
+            "Uncomplicated falciparum malaria"
           ],
-          "vitals_highlights": [
-            "Fever"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Cerebrospinal Fluid Analysis: within normal limits"
+            "P. falciparum HRP2 antigen Positive",
+            "Hemoglobin 11.2 g/dL"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "artesunate 144 mg every 12 hours",
-            "diazepam 10 mg as needed"
+            "artemether/lumefantrine 80.0mg",
+            "paracetamol 1000.0mg"
           ],
           "note_highlights": [
-            "Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy"
+            "BP 120/76 mmHg, PR 85 bpm, Temp 38.7°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable."
           ]
         }
       },
@@ -75140,7 +75124,7 @@
         "planned_date_offset": "-4 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Knee Sprain",
         "encounter_summary": "Follow-up showed his knee had not healed as expected despite following the rehabilitation plan. He remained frustrated and impatient, having missed several matches already. Further imaging was ordered to understand the persistent symptoms.",
@@ -75556,7 +75540,7 @@
         "event_index": 20,
         "planned_date_offset": "-1 month",
         "care_setting": "Outpatient Clinic",
-        "severity": "Stable",
+        "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Rheumatoid Arthritis",
@@ -78028,7 +78012,7 @@
     },
     "has_disability": true,
     "has_clinical_notes": true,
-    "expected_num_encounters": 25,
+    "expected_num_encounters": 23,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -78244,74 +78228,6 @@
       },
       {
         "event_index": 9,
-        "planned_date_offset": "-3 years",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Diabetic Ketoacidosis (DKA)",
-        "encounter_summary": "Ahmat was admitted to intensive care with excessive thirst, frequent urination, vomiting, abdominal pain and fast deep breathing for 3 days. Dehydrated with dry mucosa, Kussmaul breathing, fruity breath, diffuse abdominal tenderness, drowsy but rousable. Diagnosed with Diabetic ketoacidosis; dKA protocol: 0.9% saline resuscitation, fixed-rate insulin 0.1 units/kg/hour, potassium replacement, hourly glucose and ketones, add dextrose when glucose below 14 mmol/L; paediatric fluids given slowly to reduce cerebral oedema risk.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Diabetic ketoacidosis"
-          ],
-          "vitals_highlights": [
-            "Tachypnoea"
-          ],
-          "lab_highlights": [
-            "Blood Ketones and Glucose: Beta-hydroxybutyrate 7.8 mmol/L, Glucose 38.2 mmol/L",
-            "Arterial Blood Gas: pH 7.08, Bicarbonate 6 mmol/L, Lactate 6.4 mmol/L",
-            "Serum Electrolytes: within normal limits",
-            "Renal Function Panel: within normal limits",
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "sodium chloride 0.9% 1000 mL every 24 hours",
-            "insulin (soluble) infusion 6 units every 24 hours",
-            "potassium chloride 1.5 g every 8 hours"
-          ],
-          "note_highlights": [
-            "Dehydrated with dry mucosa, Kussmaul breathing, fruity breath, diffuse abdominal tenderness, drowsy but rousable"
-          ]
-        }
-      },
-      {
-        "event_index": 10,
-        "planned_date_offset": "-3 years",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Diabetic Ketoacidosis (DKA)",
-        "encounter_summary": "Ahmat was admitted to intensive care with excessive thirst, frequent urination, vomiting, abdominal pain and fast deep breathing for 3 days. Dehydrated with dry mucosa, Kussmaul breathing, fruity breath, diffuse abdominal tenderness, drowsy but rousable. Diagnosed with Diabetic ketoacidosis; dKA protocol: 0.9% saline resuscitation, fixed-rate insulin 0.1 units/kg/hour, potassium replacement, hourly glucose and ketones, add dextrose when glucose below 14 mmol/L; paediatric fluids given slowly to reduce cerebral oedema risk.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Diabetic ketoacidosis"
-          ],
-          "vitals_highlights": [
-            "Tachypnoea"
-          ],
-          "lab_highlights": [
-            "Blood Ketones and Glucose: Beta-hydroxybutyrate 7.8 mmol/L, Glucose 38.2 mmol/L",
-            "Arterial Blood Gas: pH 7.08, Bicarbonate 6 mmol/L, Lactate 6.4 mmol/L",
-            "Serum Electrolytes: within normal limits",
-            "Renal Function Panel: within normal limits",
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "sodium chloride 0.9% 1000 mL every 24 hours",
-            "insulin (soluble) infusion 6 units every 24 hours",
-            "potassium chloride 1.5 g every 8 hours"
-          ],
-          "note_highlights": [
-            "Dehydrated with dry mucosa, Kussmaul breathing, fruity breath, diffuse abdominal tenderness, drowsy but rousable"
-          ]
-        }
-      },
-      {
-        "event_index": 11,
         "planned_date_offset": "-36 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -78337,7 +78253,7 @@
         }
       },
       {
-        "event_index": 12,
+        "event_index": 10,
         "planned_date_offset": "-30 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -78363,7 +78279,7 @@
         }
       },
       {
-        "event_index": 13,
+        "event_index": 11,
         "planned_date_offset": "-2.0 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -78393,7 +78309,7 @@
         }
       },
       {
-        "event_index": 14,
+        "event_index": 12,
         "planned_date_offset": "-24 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -78419,7 +78335,7 @@
         }
       },
       {
-        "event_index": 15,
+        "event_index": 13,
         "planned_date_offset": "-18 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -78445,7 +78361,7 @@
         }
       },
       {
-        "event_index": 16,
+        "event_index": 14,
         "planned_date_offset": "-16 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -78473,7 +78389,7 @@
         }
       },
       {
-        "event_index": 17,
+        "event_index": 15,
         "planned_date_offset": "-1.2 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -78506,7 +78422,7 @@
         }
       },
       {
-        "event_index": 18,
+        "event_index": 16,
         "planned_date_offset": "-12 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -78541,7 +78457,7 @@
         }
       },
       {
-        "event_index": 19,
+        "event_index": 17,
         "planned_date_offset": "-12 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -78576,7 +78492,7 @@
         }
       },
       {
-        "event_index": 20,
+        "event_index": 18,
         "planned_date_offset": "-11 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -78602,7 +78518,7 @@
         }
       },
       {
-        "event_index": 21,
+        "event_index": 19,
         "planned_date_offset": "-10 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -78632,7 +78548,7 @@
         }
       },
       {
-        "event_index": 22,
+        "event_index": 20,
         "planned_date_offset": "-7 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -78658,7 +78574,7 @@
         }
       },
       {
-        "event_index": 23,
+        "event_index": 21,
         "planned_date_offset": "-5 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -78683,7 +78599,7 @@
         }
       },
       {
-        "event_index": 24,
+        "event_index": 22,
         "planned_date_offset": "-4 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -78714,7 +78630,7 @@
         }
       },
       {
-        "event_index": 25,
+        "event_index": 23,
         "planned_date_offset": "-3 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -95502,8 +95418,8 @@
       {
         "event_index": 19,
         "planned_date_offset": "-6 weeks",
-        "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Severe",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Osteomyelitis",
@@ -99902,7 +99818,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 15,
+    "expected_num_encounters": 14,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -99934,7 +99850,7 @@
         "event_index": 2,
         "planned_date_offset": "-13 months",
         "care_setting": "Outpatient Clinic",
-        "severity": "Mild",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Undifferentiated fever requiring triage",
@@ -99965,7 +99881,7 @@
         "event_index": 3,
         "planned_date_offset": "-9 months",
         "care_setting": "Outpatient Clinic",
-        "severity": "Mild",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Undifferentiated fever requiring triage",
@@ -99995,8 +99911,8 @@
       {
         "event_index": 4,
         "planned_date_offset": "-9 months",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Altered mental status or confusion triage",
@@ -100031,8 +99947,8 @@
       {
         "event_index": 5,
         "planned_date_offset": "-8 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Moderate",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute Pyelonephritis (kidney infection)",
@@ -100067,8 +99983,8 @@
       {
         "event_index": 6,
         "planned_date_offset": "-7 months",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute Pyelonephritis (kidney infection)",
@@ -100104,8 +100020,8 @@
       {
         "event_index": 7,
         "planned_date_offset": "-7 months",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Undifferentiated fever requiring triage",
@@ -100136,45 +100052,9 @@
       },
       {
         "event_index": 8,
-        "planned_date_offset": "-5 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Severe Traumatic Brain Injury",
-        "encounter_summary": "Blessing was admitted to intensive care with unconsciousness after a high-impact road crash, found 1 hour before arrival. GCS 6 (E1V1M4), pupils equal and sluggish, scalp laceration, no spinal step, borderline oxygen saturation before intubation. Diagnosed with Severe traumatic brain injury (diffuse axonal injury with contusions); intubation with cervical spine protection, ventilation to normocapnia, maintain systolic BP above 110 mmHg and SpO2 above 94%, head up 30 degrees, hypertonic saline for raised ICP signs, seizure prophylaxis, neurosurgical input.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Severe traumatic brain injury (diffuse axonal injury with contusions)"
-          ],
-          "vitals_highlights": [
-            "Borderline oxygen saturation"
-          ],
-          "lab_highlights": [
-            "Coagulation Screen: INR 1.6, Activated partial thromboplastin time 48 s",
-            "Full Blood Count: within normal limits",
-            "Serum Electrolytes: within normal limits",
-            "Random Blood Glucose: within normal limits",
-            "Blood Group and Crossmatch: within normal limits"
-          ],
-          "imaging_highlights": [
-            "Head and cervical spine CT: Severe traumatic brain injury with diffuse axonal injury"
-          ],
-          "medication_highlights": [
-            "sodium chloride 3% 165 mL as needed",
-            "levetiracetam 500 mg twice daily",
-            "morphine 3.5 mg every 6 hours"
-          ],
-          "note_highlights": [
-            "GCS 6 (E1V1M4), pupils equal and sluggish, scalp laceration, no spinal step, borderline oxygen saturation before intubation"
-          ]
-        }
-      },
-      {
-        "event_index": 9,
         "planned_date_offset": "-4 months",
-        "care_setting": "Inpatient Ward",
-        "severity": "Severe",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Undifferentiated fever requiring triage",
@@ -100204,7 +100084,7 @@
         }
       },
       {
-        "event_index": 10,
+        "event_index": 9,
         "planned_date_offset": "-4 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -100238,7 +100118,7 @@
         }
       },
       {
-        "event_index": 11,
+        "event_index": 10,
         "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -100267,7 +100147,7 @@
         }
       },
       {
-        "event_index": 12,
+        "event_index": 11,
         "planned_date_offset": "-6 weeks",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -100296,7 +100176,7 @@
         }
       },
       {
-        "event_index": 13,
+        "event_index": 12,
         "planned_date_offset": "-5 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -100326,7 +100206,7 @@
         }
       },
       {
-        "event_index": 14,
+        "event_index": 13,
         "planned_date_offset": "-1 month",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -100350,7 +100230,7 @@
         }
       },
       {
-        "event_index": 15,
+        "event_index": 14,
         "planned_date_offset": "-10 days",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -115743,8 +115623,8 @@
       {
         "event_index": 8,
         "planned_date_offset": "-8 months",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Trypanosomiasis (African sleeping sickness)",
@@ -115871,8 +115751,8 @@
       {
         "event_index": 12,
         "planned_date_offset": "-4 months",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Community-acquired pneumonia",
@@ -115906,8 +115786,8 @@
       {
         "event_index": 13,
         "planned_date_offset": "-3 months",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute watery diarrhea",
@@ -174327,7 +174207,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 25,
+    "expected_num_encounters": 23,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -174415,72 +174295,6 @@
       },
       {
         "event_index": 4,
-        "planned_date_offset": "-3 years",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
-        "encounter_summary": "Chidinma was admitted to intensive care with severe headache, blurred vision, nausea and dizziness for since this morning, having run out of antihypertensives. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Diagnosed with Hypertensive emergency; admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Hypertensive emergency"
-          ],
-          "vitals_highlights": [
-            "Severely raised blood pressure"
-          ],
-          "lab_highlights": [
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Urinalysis (Dipstick): Protein 3+",
-            "Cardiac Troponin I: within normal limits"
-          ],
-          "imaging_highlights": [
-            "Head CT: No acute intracranial abnormality"
-          ],
-          "medication_highlights": [
-            "labetalol 20 mg as needed",
-            "amlodipine 10 mg once daily"
-          ],
-          "note_highlights": [
-            "Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine"
-          ]
-        }
-      },
-      {
-        "event_index": 5,
-        "planned_date_offset": "-3 years",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Hypertensive Crisis (urgency/emergency)",
-        "encounter_summary": "Chidinma was admitted to intensive care with severe headache, blurred vision, nausea and dizziness for a few hours, having run out of antihypertensives. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Diagnosed with Hypertensive emergency; admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Hypertensive emergency"
-          ],
-          "vitals_highlights": [
-            "Severely raised blood pressure"
-          ],
-          "lab_highlights": [
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Urinalysis (Dipstick): Protein 3+",
-            "Cardiac Troponin I: within normal limits"
-          ],
-          "imaging_highlights": [
-            "Head CT: No acute intracranial abnormality"
-          ],
-          "medication_highlights": [
-            "labetalol 20 mg as needed",
-            "amlodipine 10 mg once daily"
-          ],
-          "note_highlights": [
-            "Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine"
-          ]
-        }
-      },
-      {
-        "event_index": 6,
         "planned_date_offset": "-36 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -174510,7 +174324,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 5,
         "planned_date_offset": "-30 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -174534,7 +174348,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 6,
         "planned_date_offset": "-24 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -174558,7 +174372,7 @@
         }
       },
       {
-        "event_index": 9,
+        "event_index": 7,
         "planned_date_offset": "-24 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -174592,7 +174406,7 @@
         }
       },
       {
-        "event_index": 10,
+        "event_index": 8,
         "planned_date_offset": "-1.6 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -174622,7 +174436,7 @@
         }
       },
       {
-        "event_index": 11,
+        "event_index": 9,
         "planned_date_offset": "-1.5 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -174648,7 +174462,7 @@
         }
       },
       {
-        "event_index": 12,
+        "event_index": 10,
         "planned_date_offset": "-18 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -174672,7 +174486,7 @@
         }
       },
       {
-        "event_index": 13,
+        "event_index": 11,
         "planned_date_offset": "-14 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -174699,7 +174513,7 @@
         }
       },
       {
-        "event_index": 14,
+        "event_index": 12,
         "planned_date_offset": "-1.1 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -174726,7 +174540,7 @@
         }
       },
       {
-        "event_index": 15,
+        "event_index": 13,
         "planned_date_offset": "-11 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -174756,7 +174570,7 @@
         }
       },
       {
-        "event_index": 16,
+        "event_index": 14,
         "planned_date_offset": "-10 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -174783,7 +174597,7 @@
         }
       },
       {
-        "event_index": 17,
+        "event_index": 15,
         "planned_date_offset": "-9 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -174807,7 +174621,7 @@
         }
       },
       {
-        "event_index": 18,
+        "event_index": 16,
         "planned_date_offset": "-9 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -174839,7 +174653,7 @@
         }
       },
       {
-        "event_index": 19,
+        "event_index": 17,
         "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -174864,7 +174678,7 @@
         }
       },
       {
-        "event_index": 20,
+        "event_index": 18,
         "planned_date_offset": "-6 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -174897,7 +174711,7 @@
         }
       },
       {
-        "event_index": 21,
+        "event_index": 19,
         "planned_date_offset": "-6 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -174929,7 +174743,7 @@
         }
       },
       {
-        "event_index": 22,
+        "event_index": 20,
         "planned_date_offset": "-5 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -174953,7 +174767,7 @@
         }
       },
       {
-        "event_index": 23,
+        "event_index": 21,
         "planned_date_offset": "-5 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -174979,7 +174793,7 @@
         }
       },
       {
-        "event_index": 24,
+        "event_index": 22,
         "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -175003,7 +174817,7 @@
         }
       },
       {
-        "event_index": 25,
+        "event_index": 23,
         "planned_date_offset": "-1 month",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",

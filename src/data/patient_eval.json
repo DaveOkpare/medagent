@@ -31412,33 +31412,28 @@
       {
         "event_index": 15,
         "planned_date_offset": "-2 years",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cerebral Malaria",
-        "encounter_summary": "Abebe was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 1 day. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious.",
+        "linked_condition": "Uncomplicated Malaria",
+        "encounter_summary": "Abebe presents with intermittent fever with chills, headache, body aches and poor appetite for 2 days. No convulsions, confusion, dark urine, breathing difficulty or inability to drink. BP 116/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 95.5 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable. Uncomplicated falciparum malaria, moderate presentation on a background of Peptic Ulcer Disease, Vitiligo. Positive malaria RDT with fever in an endemic setting and no danger signs meets criteria for uncomplicated malaria. 1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count. 2. artemether/lumefantrine 80 mg oral twice daily for 3 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Take artemether/lumefantrine with fatty food and complete all 6 doses; oral fluids and antipyretics; sleep under an insecticide-treated net. 5. Return immediately with convulsions, drowsiness, persistent vomiting, dark urine or fever beyond 3 days of treatment.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Cerebral malaria"
+            "Uncomplicated falciparum malaria"
           ],
-          "vitals_highlights": [
-            "Fever"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Cerebrospinal Fluid Analysis: within normal limits"
+            "P. falciparum HRP2 antigen Positive",
+            "Hemoglobin 11.2 g/dL"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "artesunate 144 mg every 12 hours",
-            "diazepam 10 mg as needed"
+            "artemether/lumefantrine 80.0mg",
+            "paracetamol 1000.0mg"
           ],
           "note_highlights": [
-            "Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy"
+            "BP 116/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 95.5 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable."
           ]
         }
       },
@@ -31509,33 +31504,28 @@
       {
         "event_index": 18,
         "planned_date_offset": "-19 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cerebral Malaria",
-        "encounter_summary": "Abebe was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 3 days. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious.",
+        "linked_condition": "Uncomplicated Malaria",
+        "encounter_summary": "Abebe presents with intermittent fever with chills, headache, body aches and poor appetite for 4 days. No convulsions, confusion, dark urine, breathing difficulty or inability to drink. BP 116/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 95.5 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable. Uncomplicated falciparum malaria, moderate presentation on a background of Peptic Ulcer Disease, Vitiligo. Positive malaria RDT with fever in an endemic setting and no danger signs meets criteria for uncomplicated malaria. 1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count. 2. artemether/lumefantrine 80 mg oral twice daily for 3 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Take artemether/lumefantrine with fatty food and complete all 6 doses; oral fluids and antipyretics; sleep under an insecticide-treated net. 5. Return immediately with convulsions, drowsiness, persistent vomiting, dark urine or fever beyond 3 days of treatment.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Cerebral malaria"
+            "Uncomplicated falciparum malaria"
           ],
-          "vitals_highlights": [
-            "Fever"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Cerebrospinal Fluid Analysis: within normal limits"
+            "P. falciparum HRP2 antigen Positive",
+            "Hemoglobin 11.2 g/dL"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "artesunate 144 mg every 12 hours",
-            "diazepam 10 mg as needed"
+            "artemether/lumefantrine 80.0mg",
+            "paracetamol 1000.0mg"
           ],
           "note_highlights": [
-            "Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy"
+            "BP 116/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 95.5 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable."
           ]
         }
       },
@@ -37052,34 +37042,28 @@
       {
         "event_index": 11,
         "planned_date_offset": "-13 months",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Severe Malaria with Complications (severe anemia, hypoglycemia)",
-        "encounter_summary": "Abdullahi was admitted to intensive care with fever, vomiting, extreme weakness, breathlessness and increasing drowsiness for 3 days. Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L. Diagnosed with Severe falciparum malaria with severe anaemia and hypoglycaemia; 10% dextrose bolus then maintenance, IV artesunate, transfuse packed red cells, hourly glucose until stable, then oral ACT.",
+        "linked_condition": "Uncomplicated Malaria",
+        "encounter_summary": "Abdullahi attended with a friend, who reports intermittent fever with chills, headache, body aches and poor appetite for 4 days. No convulsions, confusion, dark urine, breathing difficulty or inability to drink. BP 119/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 70.4 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable. Uncomplicated falciparum malaria, moderate presentation on a background of Chronic Kidney Disease, Metabolic Syndrome, Epilepsy. Positive malaria RDT with fever in an endemic setting and no danger signs meets criteria for uncomplicated malaria. 1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count. 2. artemether/lumefantrine 80 mg oral twice daily for 3 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Take artemether/lumefantrine with fatty food and complete all 6 doses; oral fluids and antipyretics; sleep under an insecticide-treated net. 5. Return immediately with convulsions, drowsiness, persistent vomiting, dark urine or fever beyond 3 days of treatment.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Severe falciparum malaria with severe anaemia and hypoglycaemia"
+            "Uncomplicated falciparum malaria"
           ],
-          "vitals_highlights": [
-            "Fever",
-            "Tachypnoea"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Blood Group and Crossmatch: within normal limits"
+            "P. falciparum HRP2 antigen Positive",
+            "Hemoglobin 11.2 g/dL"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "artesunate 144 mg every 12 hours",
-            "dextrose 10% 250 mL every 8 hours"
+            "artemether/lumefantrine 80.0mg",
+            "paracetamol 1000.0mg"
           ],
           "note_highlights": [
-            "Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L"
+            "BP 119/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 70.4 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable."
           ]
         }
       },
@@ -37335,34 +37319,28 @@
       {
         "event_index": 21,
         "planned_date_offset": "-7 weeks",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Severe Malaria with Complications (severe anemia, hypoglycemia)",
-        "encounter_summary": "Abdullahi was admitted to intensive care with fever, vomiting, extreme weakness, breathlessness and increasing drowsiness for 3 days. Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L. Diagnosed with Severe falciparum malaria with severe anaemia and hypoglycaemia; 10% dextrose bolus then maintenance, IV artesunate, transfuse packed red cells, hourly glucose until stable, then oral ACT.",
+        "linked_condition": "Uncomplicated Malaria",
+        "encounter_summary": "Abdullahi attended with a friend, who reports intermittent fever with chills, headache, body aches and poor appetite for 3 days. No convulsions, confusion, dark urine, breathing difficulty or inability to drink. BP 118/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 70.4 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable. Uncomplicated falciparum malaria, moderate presentation on a background of Chronic Kidney Disease, Metabolic Syndrome, Epilepsy. Positive malaria RDT with fever in an endemic setting and no danger signs meets criteria for uncomplicated malaria. 1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count. 2. artemether/lumefantrine 80 mg oral twice daily for 3 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Take artemether/lumefantrine with fatty food and complete all 6 doses; oral fluids and antipyretics; sleep under an insecticide-treated net. 5. Return immediately with convulsions, drowsiness, persistent vomiting, dark urine or fever beyond 3 days of treatment.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Severe falciparum malaria with severe anaemia and hypoglycaemia"
+            "Uncomplicated falciparum malaria"
           ],
-          "vitals_highlights": [
-            "Fever",
-            "Tachypnoea"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Blood Group and Crossmatch: within normal limits"
+            "P. falciparum HRP2 antigen Positive",
+            "Hemoglobin 11.2 g/dL"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "artesunate 144 mg every 12 hours",
-            "dextrose 10% 250 mL every 8 hours"
+            "artemether/lumefantrine 80.0mg",
+            "paracetamol 1000.0mg"
           ],
           "note_highlights": [
-            "Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L"
+            "BP 118/76 mmHg, PR 85 bpm, Temp 38.6°C, RR 18/min, SpO2 97% on room air, weight 70.4 kg. Febrile and mildly pale, fully alert, no jaundice, no neck stiffness, spleen tip palpable."
           ]
         }
       },
@@ -45863,7 +45841,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 25,
+    "expected_num_encounters": 23,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -45900,72 +45878,6 @@
       },
       {
         "event_index": 2,
-        "planned_date_offset": "-3 years",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Cerebral Malaria",
-        "encounter_summary": "Segun was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 1 day. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Cerebral malaria"
-          ],
-          "vitals_highlights": [
-            "Fever"
-          ],
-          "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Cerebrospinal Fluid Analysis: within normal limits"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "artesunate 144 mg every 12 hours",
-            "diazepam 10 mg as needed"
-          ],
-          "note_highlights": [
-            "Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy"
-          ]
-        }
-      },
-      {
-        "event_index": 3,
-        "planned_date_offset": "-3 years",
-        "care_setting": "ICU / Intensive Care",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Cerebral Malaria",
-        "encounter_summary": "Segun was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 2 days. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Cerebral malaria"
-          ],
-          "vitals_highlights": [
-            "Fever"
-          ],
-          "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Cerebrospinal Fluid Analysis: within normal limits"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "artesunate 144 mg every 12 hours",
-            "diazepam 10 mg as needed"
-          ],
-          "note_highlights": [
-            "Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy"
-          ]
-        }
-      },
-      {
-        "event_index": 4,
         "planned_date_offset": "-2.2 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -45994,7 +45906,7 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 3,
         "planned_date_offset": "-1.8 years",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -46027,7 +45939,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 4,
         "planned_date_offset": "-20 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -46060,7 +45972,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 5,
         "planned_date_offset": "-1.6 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -46090,7 +46002,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 6,
         "planned_date_offset": "-10 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -46116,7 +46028,7 @@
         }
       },
       {
-        "event_index": 9,
+        "event_index": 7,
         "planned_date_offset": "-9 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -46142,7 +46054,7 @@
         }
       },
       {
-        "event_index": 10,
+        "event_index": 8,
         "planned_date_offset": "-9 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -46168,7 +46080,7 @@
         }
       },
       {
-        "event_index": 11,
+        "event_index": 9,
         "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -46196,7 +46108,7 @@
         }
       },
       {
-        "event_index": 12,
+        "event_index": 10,
         "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -46220,7 +46132,7 @@
         }
       },
       {
-        "event_index": 13,
+        "event_index": 11,
         "planned_date_offset": "-7 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -46246,7 +46158,7 @@
         }
       },
       {
-        "event_index": 14,
+        "event_index": 12,
         "planned_date_offset": "-7 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -46273,7 +46185,7 @@
         }
       },
       {
-        "event_index": 15,
+        "event_index": 13,
         "planned_date_offset": "-6 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -46299,7 +46211,7 @@
         }
       },
       {
-        "event_index": 16,
+        "event_index": 14,
         "planned_date_offset": "-5 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -46325,7 +46237,7 @@
         }
       },
       {
-        "event_index": 17,
+        "event_index": 15,
         "planned_date_offset": "-4 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -46356,7 +46268,7 @@
         }
       },
       {
-        "event_index": 18,
+        "event_index": 16,
         "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -46382,7 +46294,7 @@
         }
       },
       {
-        "event_index": 19,
+        "event_index": 17,
         "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -46408,7 +46320,7 @@
         }
       },
       {
-        "event_index": 20,
+        "event_index": 18,
         "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -46434,7 +46346,7 @@
         }
       },
       {
-        "event_index": 21,
+        "event_index": 19,
         "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -46460,7 +46372,7 @@
         }
       },
       {
-        "event_index": 22,
+        "event_index": 20,
         "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -46486,7 +46398,7 @@
         }
       },
       {
-        "event_index": 23,
+        "event_index": 21,
         "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -46514,7 +46426,7 @@
         }
       },
       {
-        "event_index": 24,
+        "event_index": 22,
         "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -46540,7 +46452,7 @@
         }
       },
       {
-        "event_index": 25,
+        "event_index": 23,
         "planned_date_offset": "-2 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -57028,7 +56940,7 @@
         "event_index": 7,
         "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
-        "severity": "Moderate",
+        "severity": "Mild",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
         "linked_condition": "Medication side-effect reporting",
