@@ -61003,20 +61003,20 @@
         "date_offset": "-7 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Onchocerciasis",
+        "linked_condition": "Scabies (communicable skin infestation)",
         "diagnoses": [
           {
-            "name": "Onchocerciasis with sclerosing keratitis",
-            "icd10_code": "B73"
+            "name": "Scabies with secondary bacterial infection",
+            "icd10_code": "B86"
           }
         ]
       },
       "vitals": {
-        "BP": "116/76",
-        "PR": 74,
-        "Temp_celsius": 36.6,
+        "BP": "118/76",
+        "PR": 76,
+        "Temp_celsius": 36.8,
         "RR": 16,
         "oxygen_saturation_pct": 98,
         "weight_kg": 60.0,
@@ -61027,84 +61027,68 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Ibrahim Oyelaran",
+          "name": "Dr. Ikechukwu Adewale",
           "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
+          "specialty": "Infectious Disease",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "admission_diagnosis": "Onchocerciasis with sclerosing keratitis (severe)",
-          "discharge_diagnosis": "Onchocerciasis with sclerosing keratitis",
-          "hospital_course_narrative": "Ogechi presents with intense itching with a papular rash and skin nodules over the hips for 3 years, living near a fast-flowing river. No eye pain. On admission: BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 60.0 kg. Leopard skin depigmentation, lichenified skin, reduced visual acuity with sclerosing keratitis. Onchodermatitis with nodules in an endemic riverine area; skin snip shows microfilariae. Treated with ivermectin 12 mg, cetirizine 10 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Scabies with secondary bacterial infection (severe)",
+          "discharge_diagnosis": "Scabies with secondary bacterial infection",
+          "hospital_course_narrative": "Ogechi presents with intense itching worse at night with a rash between the fingers, wrists and waist for 2 weeks, with family members also itching. No fever. On admission: BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 60.0 kg. Widespread excoriations with pustules, crusting and tender regional lymph nodes from secondary impetigo. Nocturnal itch with burrows in typical sites and affected household contacts. Treated with permethrin cream 5 %, flucloxacillin 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Ivermectin single dose repeated 6-monthly, antihistamine for itch, eye examination, Loa loa co-infection excluded before treatment. Return with eye pain, worsening vision or severe itching after ivermectin."
+          "post_discharge_plan": "Permethrin 5% cream neck to toes left overnight, repeated after 7 days, all household members treated at the same time, wash bedding and clothes in hot water. Itch can persist 2 to 4 weeks after cure; return with fever, spreading pus or new burrows after 2 weeks."
         }
       },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Admission Screen",
-          "metrics": [
-            {
-              "name": "Haemoglobin",
-              "observed_value": "9.4 g/dL",
-              "reference_range": "12.0-16.0 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White cell count",
-              "observed_value": "16.8 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Sodium",
-              "observed_value": "131 mmol/L",
-              "reference_range": "135-145 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "3.2 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Creatinine",
-              "observed_value": "162 umol/L",
-              "reference_range": "60-110 umol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Random blood glucose",
-              "observed_value": "3.1 mmol/L",
-              "reference_range": "3.9-7.8 mmol/L",
-              "is_abnormal": true
-            }
-          ]
-        }
-      ],
+      "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "ivermectin",
-          "dosage": 12.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose, repeat every 6 months",
+          "drug_name": "permethrin cream",
+          "dosage": 5.0,
+          "dosage_unit": "%",
+          "route": "topical",
+          "frequency": "every 24 hours",
+          "duration": "overnight application repeated after 7 days",
           "adherence_status_verified": true
         },
         {
-          "drug_name": "cetirizine",
-          "dosage": 10.0,
+          "drug_name": "flucloxacillin",
+          "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once daily",
-          "duration": "2 weeks",
+          "frequency": "four times daily",
+          "duration": "7 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 16,
+        "planned_date_offset": "-7 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Scabies (communicable skin infestation)",
+        "encounter_summary": "Ogechi was admitted to the ward with intense itching worse at night with a rash between the fingers, wrists and waist for 2 weeks, with family members also itching. Widespread excoriations with pustules, crusting and tender regional lymph nodes from secondary impetigo. Diagnosed with Scabies with secondary bacterial infection; permethrin plus oral flucloxacillin for secondary bacterial infection, oral ivermectin for household mass treatment.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Scabies with secondary bacterial infection"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "permethrin cream 5 % every 24 hours",
+            "flucloxacillin 500 mg four times daily"
+          ],
+          "note_highlights": [
+            "Widespread excoriations with pustules, crusting and tender regional lymph nodes from secondary impetigo"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -146538,22 +146522,22 @@
         "date_offset": "-8 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cutaneous leishmaniasis",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
         "diagnoses": [
           {
-            "name": "Cutaneous leishmaniasis",
-            "icd10_code": "B55.1"
+            "name": "Impetigo with localised cellulitis",
+            "icd10_code": "L01.0"
           }
         ]
       },
       "vitals": {
-        "BP": "119/76",
-        "PR": 77,
-        "Temp_celsius": 36.9,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "120/76",
+        "PR": 85,
+        "Temp_celsius": 37.2,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 78.0,
         "muac_cm": null,
         "head_cm": null,
@@ -146562,30 +146546,57 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Otieno Wekesa",
+          "name": "Dr. Odhiambo Wekesa",
           "sex": "M",
-          "specialty": "General Clinical Officer"
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Daniel presents with a slowly enlarging painless crusted sore on the cheek for 3 months now, after sandfly bites. No nasal or oral lesions, no weight loss, no fever.",
-          "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Single 2 cm ulcerated nodule with raised indurated border and central crust, no satellite lesions, no lymphadenopathy.",
-          "assessment": "Cutaneous leishmaniasis, moderate presentation. Chronic painless ulcerated nodule in an endemic area with Leishman-Donovan bodies on slit-skin smear.",
-          "plan": "1. paromomycin ointment 15 % topical twice daily for 20 days. 2. Topical paromomycin for 20 days with lesion photographs; cryotherapy if not healing in 6 weeks; sandfly bite prevention. 3. Return if the sore spreads, new sores appear, or lesions develop in the nose or mouth."
+          "subjective": "Daniel presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 2 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth.",
+          "objective": "BP 120/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling.",
+          "assessment": "Impetigo with localised cellulitis, moderate presentation on a background of Type 1 Diabetes Mellitus, Chronic Liver Disease / Cirrhosis. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone.",
+          "plan": "1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks."
         }
       },
       "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "paromomycin ointment",
-          "dosage": 15.0,
-          "dosage_unit": "%",
-          "route": "topical",
-          "frequency": "twice daily",
-          "duration": "20 days",
+          "drug_name": "flucloxacillin",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "7 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 6,
+        "planned_date_offset": "-8 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Daniel was seen in clinic with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 2 days. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Diagnosed with Impetigo with localised cellulitis; oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Impetigo with localised cellulitis"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "flucloxacillin 500 mg four times daily"
+          ],
+          "note_highlights": [
+            "Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -217130,18 +217141,18 @@
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Trypanosomiasis (African sleeping sickness)",
+        "linked_condition": "Typhoid Fever",
         "diagnoses": [
           {
-            "name": "Late-stage human African trypanosomiasis with meningoencephalitis",
-            "icd10_code": "B56.9"
+            "name": "Complicated enteric fever with suspected perforation",
+            "icd10_code": "A01.0"
           }
         ]
       },
       "vitals": {
-        "BP": "116/76",
+        "BP": "119/76",
         "PR": 85,
-        "Temp_celsius": 37.2,
+        "Temp_celsius": 39.3,
         "RR": 18,
         "oxygen_saturation_pct": 97,
         "weight_kg": 78.0,
@@ -217152,46 +217163,28 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Emmanuel Shayo",
+          "name": "Dr. Msafiri Shayo",
           "sex": "M",
           "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Emmanuel describes intermittent fevers, headaches, daytime sleepiness with night-time wakefulness and personality change for 6 weeks now.",
-          "objective": "BP 116/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Stuporous, marked daytime somnolence, wasting, tremor and ataxia.",
-          "assessment": "Late-stage human African trypanosomiasis with meningoencephalitis, life-threatening presentation. Sleep disturbance and posterior cervical lymphadenopathy in a resident of a focus; trypanosomes seen on node aspirate, CSF white cells raised consistent with second stage.",
-          "plan": "1. Investigations: Card Agglutination Test for Trypanosomiasis, Cerebrospinal Fluid Analysis, Full Blood Count. 2. fexinidazole 1800 mg oral once daily for 4 days then 1200 mg daily for 6 days. 3. Admitted to the sleeping sickness centre for nifurtimox-eflornithine combination therapy, nutritional support and nursing care. 4. Take fexinidazole with food under supervision; return with seizures, worsening confusion or vomiting."
+          "subjective": "Emmanuel presents with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 10 days. No jaundice, no neck stiffness.",
+          "objective": "BP 119/76 mmHg, PR 85 bpm, Temp 39.3°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times.",
+          "assessment": "Complicated enteric fever with suspected perforation, life-threatening presentation on a background of Albinism. Prolonged fever with abdominal symptoms, negative malaria RDT and Salmonella Typhi on blood culture confirms enteric fever.",
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Blood Culture, Liver Function Tests. 2. ceftriaxone 2 g intravenous once daily for 7 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Admitted for IV ceftriaxone, serial abdominal examination and surgical review for perforation. 5. Return urgently with severe abdominal pain, bloody or black stool, vomiting or confusion."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Card Agglutination Test for Trypanosomiasis",
+          "panel_name": "Malaria Rapid Diagnostic Test",
           "metrics": [
             {
-              "name": "CATT",
-              "observed_value": "Positive",
+              "name": "P. falciparum HRP2 antigen",
+              "observed_value": "Negative",
               "reference_range": "Negative",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Cerebrospinal Fluid",
-          "panel_name": "Cerebrospinal Fluid Analysis",
-          "metrics": [
-            {
-              "name": "White cells",
-              "observed_value": "64 cells/uL",
-              "reference_range": "<5 cells/uL",
-              "is_abnormal": true
-            },
-            {
-              "name": "Trypanosomes",
-              "observed_value": "Seen",
-              "reference_range": "None seen",
-              "is_abnormal": true
+              "is_abnormal": false
             }
           ]
         },
@@ -217201,15 +217194,15 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "6.4 g/dL",
+              "observed_value": "12.4 g/dL",
               "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
+              "is_abnormal": false
             },
             {
               "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
+              "observed_value": "3.1 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
+              "is_abnormal": true
             },
             {
               "name": "Platelet Count",
@@ -217218,20 +217211,97 @@
               "is_abnormal": false
             }
           ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Culture",
+          "metrics": [
+            {
+              "name": "Growth at 48 hours",
+              "observed_value": "Salmonella Typhi",
+              "reference_range": "No growth",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Liver Function Tests",
+          "metrics": [
+            {
+              "name": "ALT",
+              "observed_value": "44 U/L",
+              "reference_range": "7-56 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Total bilirubin",
+              "observed_value": "18 umol/L",
+              "reference_range": "5-21 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Albumin",
+              "observed_value": "38 g/L",
+              "reference_range": "35-50 g/L",
+              "is_abnormal": false
+            }
+          ]
         }
       ],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "fexinidazole",
-          "dosage": 1800.0,
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once daily",
-          "duration": "4 days then 1200 mg daily for 6 days",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 11,
+        "planned_date_offset": "-6 months",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Typhoid Fever",
+        "encounter_summary": "Emmanuel was brought to the emergency department with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 10 days. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times. Diagnosed with Complicated enteric fever with suspected perforation; admitted for IV ceftriaxone, serial abdominal examination and surgical review for perforation.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Complicated enteric fever with suspected perforation"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Malaria Rapid Diagnostic Test: within normal limits",
+            "Full Blood Count: White Blood Cell Count 3.1 x10^9/L",
+            "Blood Culture: Growth at 48 hours Salmonella Typhi",
+            "Liver Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "ceftriaxone 2 g once daily",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -316864,17 +316934,17 @@
         "linked_condition": "Herpes simplex virus infection",
         "diagnoses": [
           {
-            "name": "Genital herpes simplex infection, first episode",
-            "icd10_code": "A60.0"
+            "name": "Primary herpetic gingivostomatitis",
+            "icd10_code": "B00.2"
           }
         ]
       },
       "vitals": {
-        "BP": "115/72",
-        "PR": 98,
-        "Temp_celsius": 36.6,
-        "RR": 22,
-        "oxygen_saturation_pct": 98,
+        "BP": "96/63",
+        "PR": 99,
+        "Temp_celsius": 38.6,
+        "RR": 23,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 42.0,
         "muac_cm": null,
         "head_cm": null,
@@ -316883,57 +316953,32 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Ikechukwu Ogunleye",
-          "sex": "M",
-          "specialty": "General Clinical Officer"
+          "name": "Dr. Temitope Abubakar",
+          "sex": "F",
+          "specialty": "Pediatric/Malnutrition Specialist"
         },
         "note": {
-          "subjective": "Praise was brought in by a parent, who reports painful genital ulcers, burning on urination and tender groin swellings for 5 days. No urinary retention, no severe headache or neck stiffness.",
-          "objective": "BP 115/72 mmHg, PR 98 bpm, Temp 36.6°C, RR 22/min, SpO2 98% on room air, weight 42 kg. Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy.",
-          "assessment": "Genital herpes simplex infection, first episode, moderate presentation. Painful grouped genital ulcers typical of first-episode herpes; syphilis and HIV serology sent as part of genital ulcer syndrome management.",
-          "plan": "1. Investigations: HIV Rapid Test, Syphilis Serology. 2. aciclovir 300 mg oral three times daily for 7 days. 3. paracetamol 420 mg oral four times daily for 3 days. 4. Aciclovir for 7 days, salt water bathing, analgesia, partner notification, condom use and HIV and syphilis testing. 5. Return if unable to pass urine, severe headache or recurrent episodes for suppressive therapy discussion."
+          "subjective": "Praise was brought in by a parent, who reports fever, refusing food and drink, drooling and painful mouth sores for 5 days. No breathing difficulty, no reduced urine output, no blisters near the eye, no rash elsewhere.",
+          "objective": "BP 96/63 mmHg, PR 99 bpm, Temp 38.6°C, RR 23/min, SpO2 97% on room air, weight 42.0 kg. Febrile and miserable, swollen bleeding gums with clustered shallow ulcers on the tongue and palate, drooling, tender submandibular nodes, moist mucosa with normal skin turgor.",
+          "assessment": "Primary herpetic gingivostomatitis, moderate presentation. Primary HSV-1 gingivostomatitis, the usual first herpes infection of early childhood; what threatens the child is dehydration from painful swallowing rather than the virus.",
+          "plan": "1. aciclovir 400 mg oral four times daily for 7 days. 2. paracetamol 600 mg oral four times daily for 3 days. 3. Aciclovir while within 72 hours of onset, paracetamol timed before feeds, cold milk, yoghurt and soft foods, small frequent fluids by cup or syringe, hydration reviewed in 48 hours. 4. Return if drinking too little, passing less urine, drowsy, or if ulcers spread to the eye or the fingers."
         }
       },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "HIV Rapid Test",
-          "metrics": [
-            {
-              "name": "HIV-1/2 antibody",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Syphilis Serology",
-          "metrics": [
-            {
-              "name": "Treponemal rapid test",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
+      "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
           "drug_name": "aciclovir",
-          "dosage": 300.0,
+          "dosage": 400.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "three times daily",
+          "frequency": "four times daily",
           "duration": "7 days",
           "adherence_status_verified": true
         },
         {
           "drug_name": "paracetamol",
-          "dosage": 420.0,
+          "dosage": 600.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
@@ -317024,97 +317069,6 @@
       "metadata": {
         "mrn_no": "PT000201",
         "event_index": 17,
-        "date_offset": "-2 months",
-        "setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Herpes simplex virus infection",
-        "diagnoses": [
-          {
-            "name": "Genital herpes simplex infection, first episode",
-            "icd10_code": "A60.0"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "116/72",
-        "PR": 99,
-        "Temp_celsius": 36.7,
-        "RR": 22,
-        "oxygen_saturation_pct": 98,
-        "weight_kg": 45.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 156.0
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Dr. Chukwuemeka Oyelaran",
-          "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
-        },
-        "note": {
-          "subjective": "Praise was brought in by a parent, who describes painful genital ulcers, burning on urination and tender groin swellings for 4 days now. No severe headache or neck stiffness, no urinary retention.",
-          "objective": "BP 116/72 mmHg, PR 99 bpm, Temp 36.7°C, RR 22/min, SpO2 98% on room air, weight 45.0 kg. Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy.",
-          "assessment": "Genital herpes simplex infection, first episode, moderate presentation. Painful grouped genital ulcers typical of first-episode herpes; syphilis and HIV serology sent as part of genital ulcer syndrome management.",
-          "plan": "1. Investigations: HIV Rapid Test, Syphilis Serology. 2. aciclovir 400 mg oral three times daily for 7 days. 3. paracetamol 660 mg oral four times daily for 3 days. 4. Aciclovir for 7 days, salt water bathing, analgesia, partner notification, condom use and HIV and syphilis testing. 5. Return if unable to pass urine, severe headache or recurrent episodes for suppressive therapy discussion."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "HIV Rapid Test",
-          "metrics": [
-            {
-              "name": "HIV-1/2 antibody",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Syphilis Serology",
-          "metrics": [
-            {
-              "name": "Treponemal rapid test",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "aciclovir",
-          "dosage": 400.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "three times daily",
-          "duration": "7 days",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "paracetamol",
-          "dosage": 660.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "four times daily",
-          "duration": "3 days",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000201",
-        "event_index": 18,
         "date_offset": "-8 weeks",
         "setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Severe",
@@ -317240,7 +317194,7 @@
     {
       "metadata": {
         "mrn_no": "PT000201",
-        "event_index": 19,
+        "event_index": 18,
         "date_offset": "-6 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -317365,7 +317319,7 @@
     {
       "metadata": {
         "mrn_no": "PT000201",
-        "event_index": 20,
+        "event_index": 19,
         "date_offset": "-1 month",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -317431,7 +317385,7 @@
     {
       "metadata": {
         "mrn_no": "PT000201",
-        "event_index": 21,
+        "event_index": 20,
         "date_offset": "-3 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -359566,18 +359520,18 @@
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Trypanosomiasis (African sleeping sickness)",
+        "linked_condition": "Typhoid Fever",
         "diagnoses": [
           {
-            "name": "Late-stage human African trypanosomiasis with meningoencephalitis",
-            "icd10_code": "B56.9"
+            "name": "Complicated enteric fever with suspected perforation",
+            "icd10_code": "A01.0"
           }
         ]
       },
       "vitals": {
-        "BP": "117/76",
+        "BP": "116/76",
         "PR": 85,
-        "Temp_celsius": 37.2,
+        "Temp_celsius": 39.1,
         "RR": 18,
         "oxygen_saturation_pct": 97,
         "weight_kg": 62.0,
@@ -359588,46 +359542,27 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Ngozi Musa",
-          "sex": "F",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "name": "Chidubem Ogunleye",
+          "sex": "M",
+          "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Ngozi presents with intermittent fevers, headaches, daytime sleepiness with night-time wakefulness and personality change for 6 weeks.",
-          "objective": "BP 117/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 62.0 kg. Stuporous, marked daytime somnolence, wasting, tremor and ataxia.",
-          "assessment": "Late-stage human African trypanosomiasis with meningoencephalitis, life-threatening presentation. Sleep disturbance and posterior cervical lymphadenopathy in a resident of a focus; trypanosomes seen on node aspirate, CSF white cells raised consistent with second stage.",
-          "plan": "1. Investigations: Card Agglutination Test for Trypanosomiasis, Cerebrospinal Fluid Analysis, Full Blood Count. 2. fexinidazole 1800 mg oral once daily for 4 days then 1200 mg daily for 6 days. 3. Admitted to the sleeping sickness centre for nifurtimox-eflornithine combination therapy, nutritional support and nursing care. 4. Take fexinidazole with food under supervision; return with seizures, worsening confusion or vomiting."
+          "subjective": "Ngozi presents with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 10 days. No jaundice, no neck stiffness.",
+          "objective": "BP 116/76 mmHg, PR 85 bpm, Temp 39.1°C, RR 18/min, SpO2 97% on room air, weight 62.0 kg. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times.",
+          "assessment": "Complicated enteric fever with suspected perforation, life-threatening presentation on a background of Hypertension, Albinism. Prolonged fever with abdominal symptoms, negative malaria RDT and Salmonella Typhi on blood culture confirms enteric fever.",
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Blood Culture, Liver Function Tests. 2. ceftriaxone 2 g intravenous once daily for 7 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Admitted for IV ceftriaxone, serial abdominal examination and surgical review for perforation. 5. Return urgently with severe abdominal pain, bloody or black stool, vomiting or confusion."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Card Agglutination Test for Trypanosomiasis",
+          "panel_name": "Malaria Rapid Diagnostic Test",
           "metrics": [
             {
-              "name": "CATT",
-              "observed_value": "Positive",
+              "name": "P. falciparum HRP2 antigen",
+              "observed_value": "Negative",
               "reference_range": "Negative",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Cerebrospinal Fluid",
-          "panel_name": "Cerebrospinal Fluid Analysis",
-          "metrics": [
-            {
-              "name": "White cells",
-              "observed_value": "64 cells/uL",
-              "reference_range": "<5 cells/uL",
-              "is_abnormal": true
-            },
-            {
-              "name": "Trypanosomes",
-              "observed_value": "Seen",
-              "reference_range": "None seen",
-              "is_abnormal": true
+              "is_abnormal": false
             }
           ]
         },
@@ -359637,15 +359572,15 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "6.4 g/dL",
+              "observed_value": "12.4 g/dL",
               "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
+              "is_abnormal": false
             },
             {
               "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
+              "observed_value": "3.1 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
+              "is_abnormal": true
             },
             {
               "name": "Platelet Count",
@@ -359654,20 +359589,97 @@
               "is_abnormal": false
             }
           ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Culture",
+          "metrics": [
+            {
+              "name": "Growth at 48 hours",
+              "observed_value": "Salmonella Typhi",
+              "reference_range": "No growth",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Liver Function Tests",
+          "metrics": [
+            {
+              "name": "ALT",
+              "observed_value": "44 U/L",
+              "reference_range": "7-56 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Total bilirubin",
+              "observed_value": "18 umol/L",
+              "reference_range": "5-21 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Albumin",
+              "observed_value": "38 g/L",
+              "reference_range": "35-50 g/L",
+              "is_abnormal": false
+            }
+          ]
         }
       ],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "fexinidazole",
-          "dosage": 1800.0,
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once daily",
-          "duration": "4 days then 1200 mg daily for 6 days",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 6,
+        "planned_date_offset": "-10 months",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Typhoid Fever",
+        "encounter_summary": "Ngozi was brought to the emergency department with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 10 days. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times. Diagnosed with Complicated enteric fever with suspected perforation; admitted for IV ceftriaxone, serial abdominal examination and surgical review for perforation.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Complicated enteric fever with suspected perforation"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Malaria Rapid Diagnostic Test: within normal limits",
+            "Full Blood Count: White Blood Cell Count 3.1 x10^9/L",
+            "Blood Culture: Growth at 48 hours Salmonella Typhi",
+            "Liver Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "ceftriaxone 2 g once daily",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -381958,18 +381970,18 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Trypanosomiasis (African sleeping sickness)",
+        "linked_condition": "Typhoid Fever",
         "diagnoses": [
           {
-            "name": "Human African trypanosomiasis (T. b. gambiense)",
-            "icd10_code": "B56.9"
+            "name": "Enteric (typhoid) fever",
+            "icd10_code": "A01.0"
           }
         ]
       },
       "vitals": {
-        "BP": "118/76",
-        "PR": 85,
-        "Temp_celsius": 37.2,
+        "BP": "120/76",
+        "PR": 55,
+        "Temp_celsius": 38.7,
         "RR": 18,
         "oxygen_saturation_pct": 97,
         "weight_kg": 78.0,
@@ -381983,43 +381995,25 @@
           "name": "Dr. Ibrahim Oyelaran",
           "sex": "M",
           "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Private Clinic"
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Chukwuma presents with intermittent fevers, headaches, daytime sleepiness with night-time wakefulness and personality change for 3 months. No focal weakness, no seizures.",
-          "objective": "BP 118/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Afebrile at review, enlarged soft posterior cervical lymph nodes (Winterbottom's sign), slowed responses, no focal neurology.",
-          "assessment": "Human African trypanosomiasis (T. b. gambiense), moderate presentation. Sleep disturbance and posterior cervical lymphadenopathy in a resident of a focus; trypanosomes seen on node aspirate, CSF white cells raised consistent with second stage.",
-          "plan": "1. Investigations: Card Agglutination Test for Trypanosomiasis, Cerebrospinal Fluid Analysis, Full Blood Count. 2. fexinidazole 1800 mg oral once daily for 4 days then 1200 mg daily for 6 days. 3. Referred to the sleeping sickness treatment centre for fexinidazole, with test of cure lumbar puncture schedule and family screening. 4. Take fexinidazole with food under supervision; return with seizures, worsening confusion or vomiting."
+          "subjective": "Chukwuma presents with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 1 week. No bloody stool, no jaundice, no neck stiffness.",
+          "objective": "BP 120/76 mmHg, PR 55 bpm, Temp 38.7°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Febrile with relative bradycardia, coated tongue, diffuse abdominal tenderness, soft hepatosplenomegaly.",
+          "assessment": "Enteric (typhoid) fever, moderate presentation. Prolonged fever with abdominal symptoms, negative malaria RDT and Salmonella Typhi on blood culture confirms enteric fever.",
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Blood Culture, Liver Function Tests. 2. azithromycin 500 mg oral once daily for 7 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Complete azithromycin course, safe drinking water and hand hygiene at home, household contacts advised to seek care if febrile. 5. Return urgently with severe abdominal pain, bloody or black stool, vomiting or confusion."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Card Agglutination Test for Trypanosomiasis",
+          "panel_name": "Malaria Rapid Diagnostic Test",
           "metrics": [
             {
-              "name": "CATT",
-              "observed_value": "Positive",
+              "name": "P. falciparum HRP2 antigen",
+              "observed_value": "Negative",
               "reference_range": "Negative",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Cerebrospinal Fluid",
-          "panel_name": "Cerebrospinal Fluid Analysis",
-          "metrics": [
-            {
-              "name": "White cells",
-              "observed_value": "18 cells/uL",
-              "reference_range": "<5 cells/uL",
-              "is_abnormal": true
-            },
-            {
-              "name": "Trypanosomes",
-              "observed_value": "Seen",
-              "reference_range": "None seen",
-              "is_abnormal": true
+              "is_abnormal": false
             }
           ]
         },
@@ -382029,15 +382023,15 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "9.6 g/dL",
+              "observed_value": "13.1 g/dL",
               "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
+              "is_abnormal": false
             },
             {
               "name": "White Blood Cell Count",
-              "observed_value": "7.4 x10^9/L",
+              "observed_value": "3.9 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
+              "is_abnormal": true
             },
             {
               "name": "Platelet Count",
@@ -382046,20 +382040,98 @@
               "is_abnormal": false
             }
           ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Culture",
+          "metrics": [
+            {
+              "name": "Growth at 48 hours",
+              "observed_value": "Salmonella Typhi",
+              "reference_range": "No growth",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Liver Function Tests",
+          "metrics": [
+            {
+              "name": "ALT",
+              "observed_value": "38 U/L",
+              "reference_range": "7-56 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Total bilirubin",
+              "observed_value": "14 umol/L",
+              "reference_range": "5-21 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Albumin",
+              "observed_value": "40 g/L",
+              "reference_range": "35-50 g/L",
+              "is_abnormal": false
+            }
+          ]
         }
       ],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "fexinidazole",
-          "dosage": 1800.0,
+          "drug_name": "azithromycin",
+          "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "once daily",
-          "duration": "4 days then 1200 mg daily for 6 days",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 6,
+        "planned_date_offset": "-8 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Typhoid Fever",
+        "encounter_summary": "Chukwuma was seen in clinic with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 1 week. Febrile with relative bradycardia, coated tongue, diffuse abdominal tenderness, soft hepatosplenomegaly. Diagnosed with Enteric (typhoid) fever; complete azithromycin course, safe drinking water and hand hygiene at home, household contacts advised to seek care if febrile.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Enteric (typhoid) fever"
+          ],
+          "vitals_highlights": [
+            "Fever",
+            "Bradycardia"
+          ],
+          "lab_highlights": [
+            "Malaria Rapid Diagnostic Test: within normal limits",
+            "Full Blood Count: White Blood Cell Count 3.9 x10^9/L",
+            "Blood Culture: Growth at 48 hours Salmonella Typhi",
+            "Liver Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "azithromycin 500 mg once daily",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile with relative bradycardia, coated tongue, diffuse abdominal tenderness, soft hepatosplenomegaly"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -384081,18 +384153,18 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Trypanosomiasis (African sleeping sickness)",
+        "linked_condition": "Typhoid Fever",
         "diagnoses": [
           {
-            "name": "Late-stage human African trypanosomiasis with meningoencephalitis",
-            "icd10_code": "B56.9"
+            "name": "Complicated enteric fever with suspected perforation",
+            "icd10_code": "A01.0"
           }
         ]
       },
       "vitals": {
         "BP": "116/76",
         "PR": 85,
-        "Temp_celsius": 37.2,
+        "Temp_celsius": 38.9,
         "RR": 18,
         "oxygen_saturation_pct": 97,
         "weight_kg": 66.0,
@@ -384103,47 +384175,29 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Kato Odongo",
-          "sex": "M",
+          "name": "Dr. Namutebi Nabagereka",
+          "sex": "F",
           "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "admission_diagnosis": "Late-stage human African trypanosomiasis with meningoencephalitis (severe)",
-          "discharge_diagnosis": "Late-stage human African trypanosomiasis with meningoencephalitis",
-          "hospital_course_narrative": "Fatuma presents with intermittent fevers, headaches, daytime sleepiness with night-time wakefulness and personality change for 6 weeks. On admission: BP 116/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 66.0 kg. Stuporous, marked daytime somnolence, wasting, tremor and ataxia. Sleep disturbance and posterior cervical lymphadenopathy in a resident of a focus; trypanosomes seen on node aspirate, CSF white cells raised consistent with second stage. Treated with fexinidazole 1800 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Complicated enteric fever with suspected perforation (severe)",
+          "discharge_diagnosis": "Complicated enteric fever with suspected perforation",
+          "hospital_course_narrative": "Fatuma presents with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 1 week. No jaundice, no neck stiffness. On admission: BP 116/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 66.0 kg. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times. Prolonged fever with abdominal symptoms, negative malaria RDT and Salmonella Typhi on blood culture confirms enteric fever. Treated with ceftriaxone 2 g, paracetamol 1000 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Referred to the sleeping sickness treatment centre for fexinidazole, with test of cure lumbar puncture schedule and family screening. Take fexinidazole with food under supervision; return with seizures, worsening confusion or vomiting."
+          "post_discharge_plan": "Complete azithromycin course, safe drinking water and hand hygiene at home, household contacts advised to seek care if febrile. Return urgently with severe abdominal pain, bloody or black stool, vomiting or confusion."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Card Agglutination Test for Trypanosomiasis",
+          "panel_name": "Malaria Rapid Diagnostic Test",
           "metrics": [
             {
-              "name": "CATT",
-              "observed_value": "Positive",
+              "name": "P. falciparum HRP2 antigen",
+              "observed_value": "Negative",
               "reference_range": "Negative",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Cerebrospinal Fluid",
-          "panel_name": "Cerebrospinal Fluid Analysis",
-          "metrics": [
-            {
-              "name": "White cells",
-              "observed_value": "64 cells/uL",
-              "reference_range": "<5 cells/uL",
-              "is_abnormal": true
-            },
-            {
-              "name": "Trypanosomes",
-              "observed_value": "Seen",
-              "reference_range": "None seen",
-              "is_abnormal": true
+              "is_abnormal": false
             }
           ]
         },
@@ -384153,15 +384207,15 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "6.4 g/dL",
+              "observed_value": "12.4 g/dL",
               "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
+              "is_abnormal": false
             },
             {
               "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
+              "observed_value": "3.1 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
+              "is_abnormal": true
             },
             {
               "name": "Platelet Count",
@@ -384170,20 +384224,97 @@
               "is_abnormal": false
             }
           ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Culture",
+          "metrics": [
+            {
+              "name": "Growth at 48 hours",
+              "observed_value": "Salmonella Typhi",
+              "reference_range": "No growth",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Liver Function Tests",
+          "metrics": [
+            {
+              "name": "ALT",
+              "observed_value": "44 U/L",
+              "reference_range": "7-56 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Total bilirubin",
+              "observed_value": "18 umol/L",
+              "reference_range": "5-21 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Albumin",
+              "observed_value": "38 g/L",
+              "reference_range": "35-50 g/L",
+              "is_abnormal": false
+            }
+          ]
         }
       ],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "fexinidazole",
-          "dosage": 1800.0,
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once daily",
-          "duration": "4 days then 1200 mg daily for 6 days",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 8,
+        "planned_date_offset": "-8 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Typhoid Fever",
+        "encounter_summary": "Fatuma was admitted to the ward with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 1 week. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times. Diagnosed with Complicated enteric fever with suspected perforation; admitted for IV ceftriaxone, serial abdominal examination and surgical review for perforation.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Complicated enteric fever with suspected perforation"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Malaria Rapid Diagnostic Test: within normal limits",
+            "Full Blood Count: White Blood Cell Count 3.1 x10^9/L",
+            "Blood Culture: Growth at 48 hours Salmonella Typhi",
+            "Liver Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "ceftriaxone 2 g once daily",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -431697,17 +431828,17 @@
         "linked_condition": "Herpes simplex virus infection",
         "diagnoses": [
           {
-            "name": "Genital herpes simplex infection, first episode",
-            "icd10_code": "A60.0"
+            "name": "Primary herpetic gingivostomatitis",
+            "icd10_code": "B00.2"
           }
         ]
       },
       "vitals": {
-        "BP": "106/66",
+        "BP": "88/57",
         "PR": 110,
-        "Temp_celsius": 36.6,
-        "RR": 25,
-        "oxygen_saturation_pct": 98,
+        "Temp_celsius": 38.6,
+        "RR": 26,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 20.0,
         "muac_cm": null,
         "head_cm": null,
@@ -431716,52 +431847,27 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Ibrahim Oyelaran",
+          "name": "Dr. Emeka Oyelaran",
           "sex": "M",
           "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "David was brought in by a parent, who reports painful genital ulcers, burning on urination and tender groin swellings for 2 days. No urinary retention, no severe headache or neck stiffness.",
-          "objective": "BP 106/66 mmHg, PR 110 bpm, Temp 36.6°C, RR 25/min, SpO2 98% on room air, weight 20.0 kg. Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy.",
-          "assessment": "Genital herpes simplex infection, first episode, moderate presentation. Painful grouped genital ulcers typical of first-episode herpes; syphilis and HIV serology sent as part of genital ulcer syndrome management.",
-          "plan": "1. Investigations: HIV Rapid Test, Syphilis Serology. 2. aciclovir 200 mg oral three times daily for 7 days. 3. paracetamol 300 mg oral four times daily for 3 days. 4. Aciclovir for 7 days, salt water bathing, analgesia, partner notification, condom use and HIV and syphilis testing. 5. Return if unable to pass urine, severe headache or recurrent episodes for suppressive therapy discussion."
+          "subjective": "David was brought in by a parent, who reports fever, refusing food and drink, drooling and painful mouth sores for 2 days. No breathing difficulty, no reduced urine output, no blisters near the eye, no rash elsewhere.",
+          "objective": "BP 88/57 mmHg, PR 110 bpm, Temp 38.6°C, RR 26/min, SpO2 97% on room air, weight 20.0 kg. Febrile and miserable, swollen bleeding gums with clustered shallow ulcers on the tongue and palate, drooling, tender submandibular nodes, moist mucosa with normal skin turgor.",
+          "assessment": "Primary herpetic gingivostomatitis, moderate presentation on a background of HIV/AIDS, new diagnosis. Primary HSV-1 gingivostomatitis, the usual first herpes infection of early childhood; what threatens the child is dehydration from painful swallowing rather than the virus.",
+          "plan": "1. aciclovir 300 mg oral four times daily for 7 days. 2. paracetamol 300 mg oral four times daily for 3 days. 3. Aciclovir while within 72 hours of onset, paracetamol timed before feeds, cold milk, yoghurt and soft foods, small frequent fluids by cup or syringe, hydration reviewed in 48 hours. 4. Return if drinking too little, passing less urine, drowsy, or if ulcers spread to the eye or the fingers."
         }
       },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "HIV Rapid Test",
-          "metrics": [
-            {
-              "name": "HIV-1/2 antibody",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Syphilis Serology",
-          "metrics": [
-            {
-              "name": "Treponemal rapid test",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
+      "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
           "drug_name": "aciclovir",
-          "dosage": 200.0,
+          "dosage": 300.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "three times daily",
+          "frequency": "four times daily",
           "duration": "7 days",
           "adherence_status_verified": true
         },
@@ -459161,21 +459267,21 @@
         "date_offset": "-3 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Buruli ulcer",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
         "diagnoses": [
           {
-            "name": "Buruli ulcer (Mycobacterium ulcerans infection)",
-            "icd10_code": "A31.1"
+            "name": "Impetigo with localised cellulitis",
+            "icd10_code": "L01.0"
           }
         ]
       },
       "vitals": {
-        "BP": "119/76",
-        "PR": 77,
-        "Temp_celsius": 36.9,
-        "RR": 16,
+        "BP": "120/76",
+        "PR": 83,
+        "Temp_celsius": 37.2,
+        "RR": 17,
         "oxygen_saturation_pct": 98,
         "weight_kg": 65.0,
         "muac_cm": null,
@@ -459185,53 +459291,57 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Aciro Tumusiime",
+          "name": "Dr. Akello Nabagereka",
           "sex": "F",
-          "specialty": "Internal Medicine",
-          "facility_tier": "District/General Hospital"
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Sarah gives a history of a painless swelling on the forearm that broke down into an enlarging ulcer over 6 weeks, living near a swampy area. No fever, no known trauma to the site.",
-          "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 65.0 kg. Painless 4 cm ulcer with undermined edges and a necrotic white-yellow base, surrounding induration, no lymphadenopathy.",
-          "assessment": "Buruli ulcer (Mycobacterium ulcerans infection), mild presentation. Painless undermined ulcer in an endemic wetland setting with IS2404 PCR positive on swab.",
-          "plan": "1. Investigations: HIV Rapid Test. 2. rifampicin 600 mg oral once daily for 8 weeks. 3. clarithromycin 500 mg oral twice daily for 8 weeks. 4. Rifampicin and clarithromycin daily for 8 weeks, wound dressings, physiotherapy to prevent contractures, HIV test. 5. Continue daily tablets for the full 8 weeks; return with fever, spreading redness or joint stiffness."
+          "subjective": "Sarah presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 2 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth.",
+          "objective": "BP 120/76 mmHg, PR 83 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 65.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling.",
+          "assessment": "Impetigo with localised cellulitis, mild presentation on a background of Albinism, Skin cancer, including albinism-related risk. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone.",
+          "plan": "1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks."
         }
       },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "HIV Rapid Test",
-          "metrics": [
-            {
-              "name": "HIV-1/2 antibody",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
+      "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "rifampicin",
-          "dosage": 600.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "8 weeks",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "clarithromycin",
+          "drug_name": "flucloxacillin",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "twice daily",
-          "duration": "8 weeks",
+          "frequency": "four times daily",
+          "duration": "7 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 9,
+        "planned_date_offset": "-3 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Sarah was seen in clinic with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 2 days. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Diagnosed with Impetigo with localised cellulitis; oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Impetigo with localised cellulitis"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "flucloxacillin 500 mg four times daily"
+          ],
+          "note_highlights": [
+            "Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -459350,21 +459460,21 @@
         "date_offset": "-2 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Buruli ulcer",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
         "diagnoses": [
           {
-            "name": "Buruli ulcer (Mycobacterium ulcerans infection)",
-            "icd10_code": "A31.1"
+            "name": "Impetigo with localised cellulitis",
+            "icd10_code": "L01.0"
           }
         ]
       },
       "vitals": {
-        "BP": "118/76",
-        "PR": 76,
-        "Temp_celsius": 36.8,
-        "RR": 16,
+        "BP": "116/76",
+        "PR": 79,
+        "Temp_celsius": 37.2,
+        "RR": 17,
         "oxygen_saturation_pct": 98,
         "weight_kg": 65.0,
         "muac_cm": null,
@@ -459374,53 +459484,57 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Okello Byamugisha",
-          "sex": "M",
-          "specialty": "Internal Medicine",
+          "name": "Dr. Namutebi Nabagereka",
+          "sex": "F",
+          "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Sarah attends with a painless swelling on the forearm that broke down into an enlarging ulcer over 2 months, living near a swampy area. No fever, no known trauma to the site.",
-          "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 65.0 kg. Painless 4 cm ulcer with undermined edges and a necrotic white-yellow base, surrounding induration, no lymphadenopathy.",
-          "assessment": "Buruli ulcer (Mycobacterium ulcerans infection), mild presentation. Painless undermined ulcer in an endemic wetland setting with IS2404 PCR positive on swab.",
-          "plan": "1. Investigations: HIV Rapid Test. 2. rifampicin 600 mg oral once daily for 8 weeks. 3. clarithromycin 500 mg oral twice daily for 8 weeks. 4. Rifampicin and clarithromycin daily for 8 weeks, wound dressings, physiotherapy to prevent contractures, HIV test. 5. Continue daily tablets for the full 8 weeks; return with fever, spreading redness or joint stiffness."
+          "subjective": "Sarah presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 3 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth.",
+          "objective": "BP 116/76 mmHg, PR 79 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 65.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling.",
+          "assessment": "Impetigo with localised cellulitis, mild presentation on a background of Albinism, Skin cancer, including albinism-related risk. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone.",
+          "plan": "1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks."
         }
       },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "HIV Rapid Test",
-          "metrics": [
-            {
-              "name": "HIV-1/2 antibody",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
+      "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "rifampicin",
-          "dosage": 600.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "8 weeks",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "clarithromycin",
+          "drug_name": "flucloxacillin",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "twice daily",
-          "duration": "8 weeks",
+          "frequency": "four times daily",
+          "duration": "7 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 11,
+        "planned_date_offset": "-2 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Sarah was seen in clinic with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 3 days. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Diagnosed with Impetigo with localised cellulitis; oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Impetigo with localised cellulitis"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "flucloxacillin 500 mg four times daily"
+          ],
+          "note_highlights": [
+            "Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -499866,17 +499980,17 @@
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Pediatric malaria",
+        "linked_condition": "Acute Gastroenteritis",
         "diagnoses": [
           {
-            "name": "Falciparum malaria in a child",
-            "icd10_code": "B50.9"
+            "name": "Acute infectious gastroenteritis",
+            "icd10_code": "A09"
           }
         ]
       },
       "vitals": {
-        "BP": "107/68",
-        "PR": 93,
+        "BP": "103/65",
+        "PR": 97,
         "Temp_celsius": 38.4,
         "RR": 21,
         "oxygen_saturation_pct": 98,
@@ -499888,63 +500002,44 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Nomvula Van der Merwe",
-          "sex": "F",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "name": "Thabo Mofolo",
+          "sex": "M",
+          "specialty": "Clinical Officer - Pediatrics & Child Health"
         },
         "note": {
-          "subjective": "Palesa was brought in by a parent, who describes fever, reduced feeding, irritability and vomiting after feeds for 2 days now. No convulsions, no lethargy, able to drink and breastfeed. The family had returned two weeks earlier from a trip to family in Maputo, which is where the exposure is presumed to have happened.",
-          "objective": "BP 107/68 mmHg, PR 93 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 37.9 kg. Febrile, alert and interactive, mild pallor, no chest indrawing, capillary refill under 2 seconds, spleen palpable 2 cm.",
-          "assessment": "Falciparum malaria in a child, mild presentation on a background of Schizophrenia. Fever in an endemic area with a positive RDT; IMCI danger signs decide between oral ACT and injectable artesunate.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Random Blood Glucose. 2. artemether/lumefantrine 80 mg oral twice daily for 3 days. 3. paracetamol 570 mg oral four times daily for 3 days. 4. Artemether/lumefantrine by weight with a fatty feed, repeat the dose if vomited within 30 minutes, tepid sponging and continued breastfeeding. 5. Bring the child back at once if unable to drink, vomiting everything, convulsing, very sleepy or breathing fast."
+          "subjective": "Palesa was brought in by a parent, who reports watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 1 day. No blood in stool, no severe abdominal pain, passing urine.",
+          "objective": "BP 103/65 mmHg, PR 97 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 37.9 kg. Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds.",
+          "assessment": "Acute infectious gastroenteritis, mild presentation on a background of Schizophrenia. Acute diarrhoea and vomiting with no dysentery or surgical signs, most likely viral; hydration status dictates management.",
+          "plan": "1. Investigations: Electrolytes and Renal Function. 2. oral rehydration salts 100 mL oral as needed, until diarrhoea stops. 3. zinc sulfate 20 mg oral once daily for 10 days. 4. ORS after every loose stool, continue normal diet and breastfeeding, zinc for 10 days in children, hand washing. 5. Return with blood in stool, persistent vomiting, reduced urine, drowsiness or fever beyond 3 days."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Malaria Rapid Diagnostic Test",
+          "panel_name": "Electrolytes and Renal Function",
           "metrics": [
             {
-              "name": "P. falciparum HRP2 antigen",
-              "observed_value": "Positive",
-              "reference_range": "Negative",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "9.6 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
+              "name": "Sodium",
+              "observed_value": "134 mmol/L",
+              "reference_range": "135-145 mmol/L",
               "is_abnormal": true
             },
             {
-              "name": "White Blood Cell Count",
-              "observed_value": "7.4 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
+              "name": "Potassium",
+              "observed_value": "3.3 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": true
             },
             {
-              "name": "Platelet Count",
-              "observed_value": "265 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Random Blood Glucose",
-          "metrics": [
+              "name": "Urea",
+              "observed_value": "8.4 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": true
+            },
             {
-              "name": "Glucose",
-              "observed_value": "5.4 mmol/L",
-              "reference_range": "3.9-7.8 mmol/L",
+              "name": "Creatinine",
+              "observed_value": "104 umol/L",
+              "reference_range": "53-106 umol/L",
               "is_abnormal": false
             }
           ]
@@ -499953,24 +500048,53 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "artemether/lumefantrine",
-          "dosage": 80.0,
-          "dosage_unit": "mg",
+          "drug_name": "oral rehydration salts",
+          "dosage": 100.0,
+          "dosage_unit": "mL",
           "route": "oral",
-          "frequency": "twice daily",
-          "duration": "3 days",
+          "frequency": "as needed",
+          "duration": "until diarrhoea stops",
           "adherence_status_verified": true
         },
         {
-          "drug_name": "paracetamol",
-          "dosage": 570.0,
+          "drug_name": "zinc sulfate",
+          "dosage": 20.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "four times daily",
-          "duration": "3 days",
+          "frequency": "once daily",
+          "duration": "10 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 3,
+        "planned_date_offset": "-1.6 years",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Acute Gastroenteritis",
+        "encounter_summary": "Palesa was seen in clinic with watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 1 day. Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds. Diagnosed with Acute infectious gastroenteritis; oRS after every loose stool, continue normal diet and breastfeeding, zinc for 10 days in children, hand washing.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Acute infectious gastroenteritis"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Electrolytes and Renal Function: Sodium 134 mmol/L, Potassium 3.3 mmol/L, Urea 8.4 mmol/L"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "oral rehydration salts 100 mL as needed",
+            "zinc sulfate 20 mg once daily"
+          ],
+          "note_highlights": [
+            "Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -500246,17 +500370,17 @@
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Pediatric malaria",
+        "linked_condition": "Acute Gastroenteritis",
         "diagnoses": [
           {
-            "name": "Falciparum malaria in a child",
-            "icd10_code": "B50.9"
+            "name": "Acute infectious gastroenteritis",
+            "icd10_code": "A09"
           }
         ]
       },
       "vitals": {
-        "BP": "107/68",
-        "PR": 93,
+        "BP": "105/65",
+        "PR": 99,
         "Temp_celsius": 38.4,
         "RR": 21,
         "oxygen_saturation_pct": 98,
@@ -500268,63 +500392,44 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Mandla Naidoo",
+          "name": "Themba Van der Merwe",
           "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Palesa was brought in by a parent, who recounts fever, reduced feeding, irritability and vomiting after feeds for 1 day. No convulsions, no lethargy, able to drink and breastfeed. The family had returned two weeks earlier from a trip to northern KwaZulu-Natal near the Mozambican border, which is where the exposure is presumed to have happened.",
-          "objective": "BP 107/68 mmHg, PR 93 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 39.5 kg. Febrile, alert and interactive, mild pallor, no chest indrawing, capillary refill under 2 seconds, spleen palpable 2 cm.",
-          "assessment": "Falciparum malaria in a child, mild presentation on a background of Schizophrenia. Fever in an endemic area with a positive RDT; IMCI danger signs decide between oral ACT and injectable artesunate.",
-          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Random Blood Glucose. 2. artemether/lumefantrine 80 mg oral twice daily for 3 days. 3. paracetamol 590 mg oral four times daily for 3 days. 4. Artemether/lumefantrine by weight with a fatty feed, repeat the dose if vomited within 30 minutes, tepid sponging and continued breastfeeding. 5. Bring the child back at once if unable to drink, vomiting everything, convulsing, very sleepy or breathing fast."
+          "subjective": "Palesa was brought in by a parent, who reports watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 3 days. No blood in stool, no severe abdominal pain, passing urine.",
+          "objective": "BP 105/65 mmHg, PR 99 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 39.5 kg. Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds.",
+          "assessment": "Acute infectious gastroenteritis, mild presentation on a background of Schizophrenia. Acute diarrhoea and vomiting with no dysentery or surgical signs, most likely viral; hydration status dictates management.",
+          "plan": "1. Investigations: Electrolytes and Renal Function. 2. oral rehydration salts 100 mL oral as needed, until diarrhoea stops. 3. zinc sulfate 20 mg oral once daily for 10 days. 4. ORS after every loose stool, continue normal diet and breastfeeding, zinc for 10 days in children, hand washing. 5. Return with blood in stool, persistent vomiting, reduced urine, drowsiness or fever beyond 3 days."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Malaria Rapid Diagnostic Test",
+          "panel_name": "Electrolytes and Renal Function",
           "metrics": [
             {
-              "name": "P. falciparum HRP2 antigen",
-              "observed_value": "Positive",
-              "reference_range": "Negative",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "9.6 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
+              "name": "Sodium",
+              "observed_value": "134 mmol/L",
+              "reference_range": "135-145 mmol/L",
               "is_abnormal": true
             },
             {
-              "name": "White Blood Cell Count",
-              "observed_value": "7.4 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
+              "name": "Potassium",
+              "observed_value": "3.3 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": true
             },
             {
-              "name": "Platelet Count",
-              "observed_value": "265 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Random Blood Glucose",
-          "metrics": [
+              "name": "Urea",
+              "observed_value": "8.4 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": true
+            },
             {
-              "name": "Glucose",
-              "observed_value": "5.4 mmol/L",
-              "reference_range": "3.9-7.8 mmol/L",
+              "name": "Creatinine",
+              "observed_value": "104 umol/L",
+              "reference_range": "53-106 umol/L",
               "is_abnormal": false
             }
           ]
@@ -500333,24 +500438,53 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "artemether/lumefantrine",
-          "dosage": 80.0,
-          "dosage_unit": "mg",
+          "drug_name": "oral rehydration salts",
+          "dosage": 100.0,
+          "dosage_unit": "mL",
           "route": "oral",
-          "frequency": "twice daily",
-          "duration": "3 days",
+          "frequency": "as needed",
+          "duration": "until diarrhoea stops",
           "adherence_status_verified": true
         },
         {
-          "drug_name": "paracetamol",
-          "dosage": 590.0,
+          "drug_name": "zinc sulfate",
+          "dosage": 20.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "four times daily",
-          "duration": "3 days",
+          "frequency": "once daily",
+          "duration": "10 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 7,
+        "planned_date_offset": "-15 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Acute Gastroenteritis",
+        "encounter_summary": "Palesa was seen in clinic with watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 3 days. Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds. Diagnosed with Acute infectious gastroenteritis; oRS after every loose stool, continue normal diet and breastfeeding, zinc for 10 days in children, hand washing.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Acute infectious gastroenteritis"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Electrolytes and Renal Function: Sodium 134 mmol/L, Potassium 3.3 mmol/L, Urea 8.4 mmol/L"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "oral rehydration salts 100 mL as needed",
+            "zinc sulfate 20 mg once daily"
+          ],
+          "note_highlights": [
+            "Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -510678,21 +510812,21 @@
         "date_offset": "-9 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cutaneous leishmaniasis",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
         "diagnoses": [
           {
-            "name": "Cutaneous leishmaniasis",
-            "icd10_code": "B55.1"
+            "name": "Impetigo with localised cellulitis",
+            "icd10_code": "L01.0"
           }
         ]
       },
       "vitals": {
-        "BP": "116/76",
-        "PR": 74,
-        "Temp_celsius": 36.6,
-        "RR": 16,
+        "BP": "119/76",
+        "PR": 82,
+        "Temp_celsius": 37.2,
+        "RR": 17,
         "oxygen_saturation_pct": 98,
         "weight_kg": 68.0,
         "muac_cm": null,
@@ -510702,31 +510836,57 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Ibrahim Oyelaran",
-          "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "name": "Dr. Morenike Oyelaran",
+          "sex": "F",
+          "specialty": "Internal Medicine",
+          "facility_tier": "Private Clinic"
         },
         "note": {
-          "subjective": "Blessing attends with a slowly enlarging painless crusted sore on the cheek for the past 6 weeks, after sandfly bites. No nasal or oral lesions, no weight loss, no fever.",
-          "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Single 2 cm ulcerated nodule with raised indurated border and central crust, no satellite lesions, no lymphadenopathy.",
-          "assessment": "Cutaneous leishmaniasis, mild presentation on a background of Chronic Heart Failure. Chronic painless ulcerated nodule in an endemic area with Leishman-Donovan bodies on slit-skin smear.",
-          "plan": "1. paromomycin ointment 15 % topical twice daily for 20 days. 2. Topical paromomycin for 20 days with lesion photographs; cryotherapy if not healing in 6 weeks; sandfly bite prevention. 3. Return if the sore spreads, new sores appear, or lesions develop in the nose or mouth."
+          "subjective": "Blessing presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 2 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth.",
+          "objective": "BP 119/76 mmHg, PR 82 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 68.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling.",
+          "assessment": "Impetigo with localised cellulitis, mild presentation on a background of Chronic Heart Failure. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone.",
+          "plan": "1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks."
         }
       },
       "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "paromomycin ointment",
-          "dosage": 15.0,
-          "dosage_unit": "%",
-          "route": "topical",
-          "frequency": "twice daily",
-          "duration": "20 days",
+          "drug_name": "flucloxacillin",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "7 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 7,
+        "planned_date_offset": "-9 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Blessing was seen in clinic with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 2 days. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Diagnosed with Impetigo with localised cellulitis; oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Impetigo with localised cellulitis"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "flucloxacillin 500 mg four times daily"
+          ],
+          "note_highlights": [
+            "Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -519457,21 +519617,21 @@
         "date_offset": "-7 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cutaneous leishmaniasis",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
         "diagnoses": [
           {
-            "name": "Cutaneous leishmaniasis",
-            "icd10_code": "B55.1"
+            "name": "Impetigo with localised cellulitis",
+            "icd10_code": "L01.0"
           }
         ]
       },
       "vitals": {
-        "BP": "106/68",
-        "PR": 86,
-        "Temp_celsius": 36.6,
-        "RR": 20,
+        "BP": "110/68",
+        "PR": 96,
+        "Temp_celsius": 37.2,
+        "RR": 21,
         "oxygen_saturation_pct": 98,
         "weight_kg": 32.3,
         "muac_cm": null,
@@ -519481,31 +519641,57 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Fatima Nwachinemelu",
-          "sex": "F",
-          "specialty": "Pediatrics",
+          "name": "Dr. Musa Afolabi",
+          "sex": "M",
+          "specialty": "Dermatology",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Peace was brought in by a parent, who reports a slowly enlarging painless crusted sore on the cheek for 3 months, after sandfly bites. No fever, no nasal or oral lesions, no weight loss.",
-          "objective": "BP 106/68 mmHg, PR 86 bpm, Temp 36.6°C, RR 20/min, SpO2 98% on room air, weight 32.3 kg. Single 2 cm ulcerated nodule with raised indurated border and central crust, no satellite lesions, no lymphadenopathy.",
-          "assessment": "Cutaneous leishmaniasis, mild presentation. Chronic painless ulcerated nodule in an endemic area with Leishman-Donovan bodies on slit-skin smear.",
-          "plan": "1. paromomycin ointment 15 % topical twice daily for 20 days. 2. Topical paromomycin for 20 days with lesion photographs; cryotherapy if not healing in 6 weeks; sandfly bite prevention. 3. Return if the sore spreads, new sores appear, or lesions develop in the nose or mouth."
+          "subjective": "Peace was brought in by a parent, who reports spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 4 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth.",
+          "objective": "BP 110/68 mmHg, PR 96 bpm, Temp 37.2°C, RR 21/min, SpO2 98% on room air, weight 32.3 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling.",
+          "assessment": "Impetigo with localised cellulitis, mild presentation. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone.",
+          "plan": "1. flucloxacillin 375 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks."
         }
       },
       "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "paromomycin ointment",
-          "dosage": 15.0,
-          "dosage_unit": "%",
-          "route": "topical",
-          "frequency": "twice daily",
-          "duration": "20 days",
+          "drug_name": "flucloxacillin",
+          "dosage": 375.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "7 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 3,
+        "planned_date_offset": "-7 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Peace was seen in clinic with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 4 days. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Diagnosed with Impetigo with localised cellulitis; oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Impetigo with localised cellulitis"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "flucloxacillin 375 mg four times daily"
+          ],
+          "note_highlights": [
+            "Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -570462,17 +570648,17 @@
         "linked_condition": "Herpes simplex virus infection",
         "diagnoses": [
           {
-            "name": "Genital herpes simplex infection, first episode",
-            "icd10_code": "A60.0"
+            "name": "Primary herpetic gingivostomatitis",
+            "icd10_code": "B00.2"
           }
         ]
       },
       "vitals": {
-        "BP": "100/59",
+        "BP": "85/52",
         "PR": 125,
-        "Temp_celsius": 36.6,
-        "RR": 31,
-        "oxygen_saturation_pct": 98,
+        "Temp_celsius": 38.6,
+        "RR": 32,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 12.3,
         "muac_cm": null,
         "head_cm": null,
@@ -570481,52 +570667,27 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Tumusiime Lukwago",
+          "name": "Dr. Wasswa Ssekandi",
           "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
+          "specialty": "Pediatrics",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Winnie was brought in by a parent, who recounts painful genital ulcers, burning on urination and tender groin swellings over the last 4 days. No urinary retention, no severe headache or neck stiffness.",
-          "objective": "BP 100/59 mmHg, PR 125 bpm, Temp 36.6°C, RR 31/min, SpO2 98% on room air, weight 12.3 kg. Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy.",
-          "assessment": "Genital herpes simplex infection, first episode, moderate presentation. Painful grouped genital ulcers typical of first-episode herpes; syphilis and HIV serology sent as part of genital ulcer syndrome management.",
-          "plan": "1. Investigations: HIV Rapid Test, Syphilis Serology. 2. aciclovir 100 mg oral three times daily for 7 days. 3. paracetamol 180 mg oral four times daily for 3 days. 4. Aciclovir for 7 days, salt water bathing, analgesia, partner notification, condom use and HIV and syphilis testing. 5. Return if unable to pass urine, severe headache or recurrent episodes for suppressive therapy discussion."
+          "subjective": "Winnie was brought in by a parent, who reports fever, refusing food and drink, drooling and painful mouth sores for 4 days. No breathing difficulty, no reduced urine output, no blisters near the eye, no rash elsewhere.",
+          "objective": "BP 85/52 mmHg, PR 125 bpm, Temp 38.6°C, RR 32/min, SpO2 97% on room air, weight 12.3 kg. Febrile and miserable, swollen bleeding gums with clustered shallow ulcers on the tongue and palate, drooling, tender submandibular nodes, moist mucosa with normal skin turgor.",
+          "assessment": "Primary herpetic gingivostomatitis, moderate presentation on a background of Asthma. Primary HSV-1 gingivostomatitis, the usual first herpes infection of early childhood; what threatens the child is dehydration from painful swallowing rather than the virus.",
+          "plan": "1. aciclovir 200 mg oral four times daily for 7 days. 2. paracetamol 180 mg oral four times daily for 3 days. 3. Aciclovir while within 72 hours of onset, paracetamol timed before feeds, cold milk, yoghurt and soft foods, small frequent fluids by cup or syringe, hydration reviewed in 48 hours. 4. Return if drinking too little, passing less urine, drowsy, or if ulcers spread to the eye or the fingers."
         }
       },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "HIV Rapid Test",
-          "metrics": [
-            {
-              "name": "HIV-1/2 antibody",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Syphilis Serology",
-          "metrics": [
-            {
-              "name": "Treponemal rapid test",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
+      "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
           "drug_name": "aciclovir",
-          "dosage": 100.0,
+          "dosage": 200.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "three times daily",
+          "frequency": "four times daily",
           "duration": "7 days",
           "adherence_status_verified": true
         },
@@ -680348,20 +680509,20 @@
         "date_offset": "-10 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Onchocerciasis (skin manifestations)",
+        "linked_condition": "Scabies (communicable skin infestation)",
         "diagnoses": [
           {
-            "name": "Onchocerciasis (river blindness) with onchodermatitis",
-            "icd10_code": "B73"
+            "name": "Scabies",
+            "icd10_code": "B86"
           }
         ]
       },
       "vitals": {
-        "BP": "117/76",
-        "PR": 75,
-        "Temp_celsius": 36.7,
+        "BP": "119/76",
+        "PR": 77,
+        "Temp_celsius": 36.9,
         "RR": 16,
         "oxygen_saturation_pct": 98,
         "weight_kg": 80.0,
@@ -680372,28 +680533,28 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Aisha Musa",
+          "name": "Dr. Ngozi Musa",
           "sex": "F",
           "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Private Clinic"
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Obinna has come in with intense itching with a papular rash and skin nodules over the hips for about 2 years, living near a fast-flowing river. No night blindness, no visual loss yet.",
-          "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 80.0 kg. Excoriated papular dermatitis, depigmented patches on the shins, firm non-tender nodules over the iliac crests, visual acuity 6/9 both eyes.",
-          "assessment": "Onchocerciasis (river blindness) with onchodermatitis, moderate presentation. Onchodermatitis with nodules in an endemic riverine area; skin snip shows microfilariae.",
-          "plan": "1. ivermectin 12 mg oral as a single dose, repeat every 6 months. 2. cetirizine 10 mg oral once daily for 2 weeks. 3. Ivermectin single dose repeated 6-monthly, antihistamine for itch, eye examination, Loa loa co-infection excluded before treatment. 4. Return with eye pain, worsening vision or severe itching after ivermectin."
+          "subjective": "Obinna presents with intense itching worse at night with a rash between the fingers, wrists and waist for 2 weeks, with family members also itching. No fever, no crusted plaques.",
+          "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 80.0 kg. Excoriated papules and burrows in the finger webs, flexor wrists, axillae and waistband area.",
+          "assessment": "Scabies, moderate presentation on a background of Type 2 Diabetes Mellitus. Nocturnal itch with burrows in typical sites and affected household contacts.",
+          "plan": "1. permethrin cream 5 % topical every 24 hours, overnight application repeated after 7 days. 2. cetirizine 10 mg oral once daily for 2 weeks. 3. Permethrin 5% cream neck to toes left overnight, repeated after 7 days, all household members treated at the same time, wash bedding and clothes in hot water. 4. Itch can persist 2 to 4 weeks after cure; return with fever, spreading pus or new burrows after 2 weeks."
         }
       },
       "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "ivermectin",
-          "dosage": 12.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose, repeat every 6 months",
+          "drug_name": "permethrin cream",
+          "dosage": 5.0,
+          "dosage_unit": "%",
+          "route": "topical",
+          "frequency": "every 24 hours",
+          "duration": "overnight application repeated after 7 days",
           "adherence_status_verified": true
         },
         {
@@ -680405,7 +680566,34 @@
           "duration": "2 weeks",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 10,
+        "planned_date_offset": "-10 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Scabies (communicable skin infestation)",
+        "encounter_summary": "Obinna was seen in clinic with intense itching worse at night with a rash between the fingers, wrists and waist for 2 weeks, with family members also itching. Excoriated papules and burrows in the finger webs, flexor wrists, axillae and waistband area. Diagnosed with Scabies; permethrin 5% cream neck to toes left overnight, repeated after 7 days, all household members treated at the same time, wash bedding and clothes in hot water.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Scabies"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "permethrin cream 5 % every 24 hours",
+            "cetirizine 10 mg once daily"
+          ],
+          "note_highlights": [
+            "Excoriated papules and burrows in the finger webs, flexor wrists, axillae and waistband area"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -682925,20 +683113,20 @@
         "date_offset": "-3 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Onchocerciasis",
+        "linked_condition": "Scabies (communicable skin infestation)",
         "diagnoses": [
           {
-            "name": "Onchocerciasis with sclerosing keratitis",
-            "icd10_code": "B73"
+            "name": "Scabies with secondary bacterial infection",
+            "icd10_code": "B86"
           }
         ]
       },
       "vitals": {
-        "BP": "119/76",
-        "PR": 77,
-        "Temp_celsius": 36.9,
+        "BP": "118/76",
+        "PR": 76,
+        "Temp_celsius": 36.8,
         "RR": 16,
         "oxygen_saturation_pct": 98,
         "weight_kg": 62.0,
@@ -682949,84 +683137,68 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Abebe Kebede",
+          "name": "Dr. Mulugeta Kebede",
           "sex": "M",
           "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "admission_diagnosis": "Onchocerciasis with sclerosing keratitis (severe)",
-          "discharge_diagnosis": "Onchocerciasis with sclerosing keratitis",
-          "hospital_course_narrative": "Bethlehem presents with intense itching with a papular rash and skin nodules over the hips for several years, living near a fast-flowing river. No eye pain. On admission: BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 62.0 kg. Leopard skin depigmentation, lichenified skin, reduced visual acuity with sclerosing keratitis. Onchodermatitis with nodules in an endemic riverine area; skin snip shows microfilariae. Treated with ivermectin 12 mg, cetirizine 10 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Scabies with secondary bacterial infection (severe)",
+          "discharge_diagnosis": "Scabies with secondary bacterial infection",
+          "hospital_course_narrative": "Bethlehem presents with intense itching worse at night with a rash between the fingers, wrists and waist for 4 weeks, with family members also itching. No fever. On admission: BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 62.0 kg. Widespread excoriations with pustules, crusting and tender regional lymph nodes from secondary impetigo. Nocturnal itch with burrows in typical sites and affected household contacts. Treated with permethrin cream 5 %, flucloxacillin 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Ivermectin single dose repeated 6-monthly, antihistamine for itch, eye examination, Loa loa co-infection excluded before treatment. Return with eye pain, worsening vision or severe itching after ivermectin."
+          "post_discharge_plan": "Permethrin 5% cream neck to toes left overnight, repeated after 7 days, all household members treated at the same time, wash bedding and clothes in hot water. Itch can persist 2 to 4 weeks after cure; return with fever, spreading pus or new burrows after 2 weeks."
         }
       },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Admission Screen",
-          "metrics": [
-            {
-              "name": "Haemoglobin",
-              "observed_value": "9.4 g/dL",
-              "reference_range": "12.0-16.0 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White cell count",
-              "observed_value": "16.8 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Sodium",
-              "observed_value": "131 mmol/L",
-              "reference_range": "135-145 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "3.2 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Creatinine",
-              "observed_value": "162 umol/L",
-              "reference_range": "60-110 umol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Random blood glucose",
-              "observed_value": "3.1 mmol/L",
-              "reference_range": "3.9-7.8 mmol/L",
-              "is_abnormal": true
-            }
-          ]
-        }
-      ],
+      "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "ivermectin",
-          "dosage": 12.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose, repeat every 6 months",
+          "drug_name": "permethrin cream",
+          "dosage": 5.0,
+          "dosage_unit": "%",
+          "route": "topical",
+          "frequency": "every 24 hours",
+          "duration": "overnight application repeated after 7 days",
           "adherence_status_verified": true
         },
         {
-          "drug_name": "cetirizine",
-          "dosage": 10.0,
+          "drug_name": "flucloxacillin",
+          "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once daily",
-          "duration": "2 weeks",
+          "frequency": "four times daily",
+          "duration": "7 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 19,
+        "planned_date_offset": "-3 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Scabies (communicable skin infestation)",
+        "encounter_summary": "Bethlehem was admitted to the ward with intense itching worse at night with a rash between the fingers, wrists and waist for 4 weeks, with family members also itching. Widespread excoriations with pustules, crusting and tender regional lymph nodes from secondary impetigo. Diagnosed with Scabies with secondary bacterial infection; permethrin plus oral flucloxacillin for secondary bacterial infection, oral ivermectin for household mass treatment.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Scabies with secondary bacterial infection"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "permethrin cream 5 % every 24 hours",
+            "flucloxacillin 500 mg four times daily"
+          ],
+          "note_highlights": [
+            "Widespread excoriations with pustules, crusting and tender regional lymph nodes from secondary impetigo"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -717299,13 +717471,13 @@
         "date_offset": "-14 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Onchocerciasis",
+        "linked_condition": "Scabies (communicable skin infestation)",
         "diagnoses": [
           {
-            "name": "Onchocerciasis with sclerosing keratitis",
-            "icd10_code": "B73"
+            "name": "Scabies with secondary bacterial infection",
+            "icd10_code": "B86"
           }
         ]
       },
@@ -717323,40 +717495,68 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Rukayat Afolabi",
-          "sex": "F",
-          "specialty": "General Clinical Officer"
+          "name": "Dr. Chukwuemeka Oyelaran",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "admission_diagnosis": "Onchocerciasis with sclerosing keratitis (severe)",
-          "discharge_diagnosis": "Onchocerciasis with sclerosing keratitis",
-          "hospital_course_narrative": "Tobi presents with intense itching with a papular rash and skin nodules over the hips for 3 years, living near a fast-flowing river. No eye pain. On admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Leopard skin depigmentation, lichenified skin, reduced visual acuity with sclerosing keratitis. Onchodermatitis with nodules in an endemic riverine area; skin snip shows microfilariae. Treated with ivermectin 12 mg, cetirizine 10 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Scabies with secondary bacterial infection (severe)",
+          "discharge_diagnosis": "Scabies with secondary bacterial infection",
+          "hospital_course_narrative": "Tobi presents with intense itching worse at night with a rash between the fingers, wrists and waist for 2 weeks, with family members also itching. No fever. On admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Widespread excoriations with pustules, crusting and tender regional lymph nodes from secondary impetigo. Nocturnal itch with burrows in typical sites and affected household contacts. Treated with permethrin cream 5 %, flucloxacillin 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Ivermectin single dose repeated 6-monthly, antihistamine for itch, eye examination, Loa loa co-infection excluded before treatment. Return with eye pain, worsening vision or severe itching after ivermectin."
+          "post_discharge_plan": "Permethrin 5% cream neck to toes left overnight, repeated after 7 days, all household members treated at the same time, wash bedding and clothes in hot water. Itch can persist 2 to 4 weeks after cure; return with fever, spreading pus or new burrows after 2 weeks."
         }
       },
       "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "ivermectin",
-          "dosage": 12.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose, repeat every 6 months",
+          "drug_name": "permethrin cream",
+          "dosage": 5.0,
+          "dosage_unit": "%",
+          "route": "topical",
+          "frequency": "every 24 hours",
+          "duration": "overnight application repeated after 7 days",
           "adherence_status_verified": true
         },
         {
-          "drug_name": "cetirizine",
-          "dosage": 10.0,
+          "drug_name": "flucloxacillin",
+          "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once daily",
-          "duration": "2 weeks",
+          "frequency": "four times daily",
+          "duration": "7 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 6,
+        "planned_date_offset": "-14 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Scabies (communicable skin infestation)",
+        "encounter_summary": "Tobi was admitted to the ward with intense itching worse at night with a rash between the fingers, wrists and waist for 2 weeks, with family members also itching. Widespread excoriations with pustules, crusting and tender regional lymph nodes from secondary impetigo. Diagnosed with Scabies with secondary bacterial infection; permethrin plus oral flucloxacillin for secondary bacterial infection, oral ivermectin for household mass treatment.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Scabies with secondary bacterial infection"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "permethrin cream 5 % every 24 hours",
+            "flucloxacillin 500 mg four times daily"
+          ],
+          "note_highlights": [
+            "Widespread excoriations with pustules, crusting and tender regional lymph nodes from secondary impetigo"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -724942,22 +725142,22 @@
         "date_offset": "-5 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Buruli ulcer",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
         "diagnoses": [
           {
-            "name": "Buruli ulcer (Mycobacterium ulcerans infection)",
-            "icd10_code": "A31.1"
+            "name": "Impetigo with localised cellulitis",
+            "icd10_code": "L01.0"
           }
         ]
       },
       "vitals": {
-        "BP": "119/76",
-        "PR": 77,
-        "Temp_celsius": 36.9,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "120/76",
+        "PR": 85,
+        "Temp_celsius": 37.2,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 68.0,
         "muac_cm": null,
         "head_cm": null,
@@ -724972,47 +725172,51 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Morenike has come in with a painless swelling on the forearm that broke down into an enlarging ulcer over 6 weeks, living near a swampy area. No known trauma to the site, no fever.",
-          "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Painless 4 cm ulcer with undermined edges and a necrotic white-yellow base, surrounding induration, no lymphadenopathy.",
-          "assessment": "Buruli ulcer (Mycobacterium ulcerans infection), moderate presentation. Painless undermined ulcer in an endemic wetland setting with IS2404 PCR positive on swab.",
-          "plan": "1. Investigations: HIV Rapid Test. 2. rifampicin 600 mg oral once daily for 8 weeks. 3. clarithromycin 500 mg oral twice daily for 8 weeks. 4. Rifampicin and clarithromycin daily for 8 weeks, wound dressings, physiotherapy to prevent contractures, HIV test. 5. Continue daily tablets for the full 8 weeks; return with fever, spreading redness or joint stiffness."
+          "subjective": "Morenike presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 3 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth.",
+          "objective": "BP 120/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling.",
+          "assessment": "Impetigo with localised cellulitis, moderate presentation on a background of Post-polio syndrome / residual paralysis. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone.",
+          "plan": "1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks."
         }
       },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "HIV Rapid Test",
-          "metrics": [
-            {
-              "name": "HIV-1/2 antibody",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
+      "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "rifampicin",
-          "dosage": 600.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "8 weeks",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "clarithromycin",
+          "drug_name": "flucloxacillin",
           "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "twice daily",
-          "duration": "8 weeks",
+          "frequency": "four times daily",
+          "duration": "7 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 14,
+        "planned_date_offset": "-5 weeks",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Morenike was seen in clinic with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 3 days. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Diagnosed with Impetigo with localised cellulitis; oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Impetigo with localised cellulitis"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "flucloxacillin 500 mg four times daily"
+          ],
+          "note_highlights": [
+            "Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -746854,20 +747058,20 @@
         "date_offset": "-3 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Onchocerciasis",
+        "linked_condition": "Scabies (communicable skin infestation)",
         "diagnoses": [
           {
-            "name": "Onchocerciasis with sclerosing keratitis",
-            "icd10_code": "B73"
+            "name": "Scabies with secondary bacterial infection",
+            "icd10_code": "B86"
           }
         ]
       },
       "vitals": {
-        "BP": "118/76",
-        "PR": 76,
-        "Temp_celsius": 36.8,
+        "BP": "117/76",
+        "PR": 75,
+        "Temp_celsius": 36.7,
         "RR": 16,
         "oxygen_saturation_pct": 98,
         "weight_kg": 68.0,
@@ -746878,84 +747082,68 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Emeka Oyelaran",
+          "name": "Dr. Ibrahim Oyelaran",
           "sex": "M",
           "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "facility_tier": "Private Clinic"
         },
         "note": {
-          "admission_diagnosis": "Onchocerciasis with sclerosing keratitis (severe)",
-          "discharge_diagnosis": "Onchocerciasis with sclerosing keratitis",
-          "hospital_course_narrative": "Ijeoma presents with intense itching with a papular rash and skin nodules over the hips for about 2 years, living near a fast-flowing river. No eye pain. On admission: BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Leopard skin depigmentation, lichenified skin, reduced visual acuity with sclerosing keratitis. Onchodermatitis with nodules in an endemic riverine area; skin snip shows microfilariae. Treated with ivermectin 12 mg, cetirizine 10 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Scabies with secondary bacterial infection (severe)",
+          "discharge_diagnosis": "Scabies with secondary bacterial infection",
+          "hospital_course_narrative": "Ijeoma presents with intense itching worse at night with a rash between the fingers, wrists and waist for 2 weeks, with family members also itching. No fever. On admission: BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Widespread excoriations with pustules, crusting and tender regional lymph nodes from secondary impetigo. Nocturnal itch with burrows in typical sites and affected household contacts. Treated with permethrin cream 5 %, flucloxacillin 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Ivermectin single dose repeated 6-monthly, antihistamine for itch, eye examination, Loa loa co-infection excluded before treatment. Return with eye pain, worsening vision or severe itching after ivermectin."
+          "post_discharge_plan": "Permethrin 5% cream neck to toes left overnight, repeated after 7 days, all household members treated at the same time, wash bedding and clothes in hot water. Itch can persist 2 to 4 weeks after cure; return with fever, spreading pus or new burrows after 2 weeks."
         }
       },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Admission Screen",
-          "metrics": [
-            {
-              "name": "Haemoglobin",
-              "observed_value": "9.4 g/dL",
-              "reference_range": "12.0-16.0 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White cell count",
-              "observed_value": "16.8 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Sodium",
-              "observed_value": "131 mmol/L",
-              "reference_range": "135-145 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "3.2 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Creatinine",
-              "observed_value": "162 umol/L",
-              "reference_range": "60-110 umol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Random blood glucose",
-              "observed_value": "3.1 mmol/L",
-              "reference_range": "3.9-7.8 mmol/L",
-              "is_abnormal": true
-            }
-          ]
-        }
-      ],
+      "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "ivermectin",
-          "dosage": 12.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose, repeat every 6 months",
+          "drug_name": "permethrin cream",
+          "dosage": 5.0,
+          "dosage_unit": "%",
+          "route": "topical",
+          "frequency": "every 24 hours",
+          "duration": "overnight application repeated after 7 days",
           "adherence_status_verified": true
         },
         {
-          "drug_name": "cetirizine",
-          "dosage": 10.0,
+          "drug_name": "flucloxacillin",
+          "dosage": 500.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once daily",
-          "duration": "2 weeks",
+          "frequency": "four times daily",
+          "duration": "7 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 22,
+        "planned_date_offset": "-3 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Scabies (communicable skin infestation)",
+        "encounter_summary": "Ijeoma was admitted to the ward with intense itching worse at night with a rash between the fingers, wrists and waist for 2 weeks, with family members also itching. Widespread excoriations with pustules, crusting and tender regional lymph nodes from secondary impetigo. Diagnosed with Scabies with secondary bacterial infection; permethrin plus oral flucloxacillin for secondary bacterial infection, oral ivermectin for household mass treatment.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Scabies with secondary bacterial infection"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "permethrin cream 5 % every 24 hours",
+            "flucloxacillin 500 mg four times daily"
+          ],
+          "note_highlights": [
+            "Widespread excoriations with pustules, crusting and tender regional lymph nodes from secondary impetigo"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -767986,20 +768174,20 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
+        "linked_condition": "Urinary Tract Infection",
         "diagnoses": [
           {
-            "name": "Urogenital schistosomiasis with obstructive uropathy",
-            "icd10_code": "B65.0"
+            "name": "Acute pyelonephritis",
+            "icd10_code": "N10"
           }
         ]
       },
       "vitals": {
-        "BP": "117/76",
-        "PR": 75,
-        "Temp_celsius": 36.7,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
+        "BP": "119/76",
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 83.7,
         "muac_cm": null,
         "head_cm": null,
@@ -768008,83 +768196,114 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Bimpe Musa",
+          "name": "Dr. Amarachi Oyelaran",
           "sex": "F",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "specialty": "Internal Medicine",
+          "facility_tier": "District/General Hospital"
         },
         "note": {
-          "admission_diagnosis": "Urogenital schistosomiasis with obstructive uropathy (severe)",
-          "discharge_diagnosis": "Urogenital schistosomiasis with obstructive uropathy",
-          "hospital_course_narrative": "Godwin presents with blood at the end of urination, painful urination and lower abdominal discomfort for 2 months, with frequent swimming or farming in irrigation water. No fever. On admission: BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 83.7 kg. Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream. Terminal haematuria in an endemic area with S. haematobium eggs in urine; ultrasound assesses bladder wall and upper tracts. Treated with praziquantel 2400 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Acute pyelonephritis (severe)",
+          "discharge_diagnosis": "Acute pyelonephritis",
+          "hospital_course_narrative": "Godwin presents with burning on urination, frequency, urgency and lower abdominal discomfort for 1 day. On admission: BP 119/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 83.7 kg. Febrile with rigors, vomiting, renal angle tenderness. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection. Treated with ceftriaxone 2 g, paracetamol 1000 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Praziquantel 40 mg/kg single dose, repeat urine microscopy in 6 weeks, avoid infested water. Return with persistent blood in urine, flank pain, fever or reduced urine."
+          "post_discharge_plan": "Nitrofurantoin for 5 days, increase fluids, urine culture sent, review if not better in 48 hours. Return with fever, loin pain, vomiting or blood in urine."
         }
       },
       "lab_results": [
         {
           "specimen": "Random Urine / 24hr Urine",
-          "panel_name": "Urine Microscopy (terminal urine)",
+          "panel_name": "Urinalysis (Dipstick and Microscopy)",
           "metrics": [
             {
-              "name": "Schistosoma haematobium eggs",
-              "observed_value": "Heavy load seen",
-              "reference_range": "None seen",
+              "name": "Leukocyte esterase",
+              "observed_value": "3+",
+              "reference_range": "Negative",
               "is_abnormal": true
             },
             {
-              "name": "Red blood cells",
-              "observed_value": "Numerous",
-              "reference_range": "0-2/hpf",
+              "name": "Nitrites",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "White cells",
+              "observed_value": ">100/hpf",
+              "reference_range": "0-5/hpf",
               "is_abnormal": true
             }
           ]
         },
         {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
+          "specimen": "Random Urine / 24hr Urine",
+          "panel_name": "Urine Culture and Sensitivity",
           "metrics": [
             {
-              "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
+              "name": "Growth",
+              "observed_value": "E. coli >10^5 CFU/mL",
+              "reference_range": "No significant growth",
+              "is_abnormal": true
             },
             {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
+              "name": "Sensitive to",
+              "observed_value": "Ceftriaxone, gentamicin",
+              "reference_range": "Not applicable",
               "is_abnormal": false
             }
           ]
         }
       ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Kidneys and bladder",
-          "view": "Transverse and longitudinal",
-          "description": "Calcified thickened bladder wall with bilateral moderate hydronephrosis",
-          "clinical_impression": "Changes consistent with urinary schistosomiasis"
-        }
-      ],
+      "imaging_results": [],
       "medications": [
         {
-          "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 6,
+        "planned_date_offset": "-6 weeks",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "Godwin was admitted to the ward with burning on urination, frequency, urgency and lower abdominal discomfort for 1 day. Febrile with rigors, vomiting, renal angle tenderness. Diagnosed with Acute pyelonephritis; admitted for IV ceftriaxone for pyelonephritis/urosepsis with renal ultrasound, switch to oral based on culture.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Acute pyelonephritis"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Urinalysis (Dipstick and Microscopy): Leukocyte esterase 3+, Nitrites Positive, White cells >100/hpf",
+            "Urine Culture and Sensitivity: Growth E. coli >10^5 CFU/mL"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "ceftriaxone 2 g once daily",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile with rigors, vomiting, renal angle tenderness"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -768342,11 +768561,11 @@
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Trypanosomiasis (African sleeping sickness)",
+        "linked_condition": "Dengue fever outbreak",
         "diagnoses": [
           {
-            "name": "Late-stage human African trypanosomiasis with meningoencephalitis",
-            "icd10_code": "B56.9"
+            "name": "Severe dengue (dengue with warning signs)",
+            "icd10_code": "A91"
           }
         ]
       },
@@ -768364,45 +768583,27 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Bimpe Musa",
+          "name": "Dr. Rachidatou Kponou",
           "sex": "F",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Godwin describes intermittent fevers, headaches, daytime sleepiness with night-time wakefulness and personality change for 2 months now.",
-          "objective": "BP 116/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 83.7 kg. Stuporous, marked daytime somnolence, wasting, tremor and ataxia.",
-          "assessment": "Late-stage human African trypanosomiasis with meningoencephalitis, life-threatening presentation. Sleep disturbance and posterior cervical lymphadenopathy in a resident of a focus; trypanosomes seen on node aspirate, CSF white cells raised consistent with second stage.",
-          "plan": "1. Investigations: Card Agglutination Test for Trypanosomiasis, Cerebrospinal Fluid Analysis, Full Blood Count. 2. fexinidazole 1800 mg oral once daily for 4 days then 1200 mg daily for 6 days. 3. Admitted to the sleeping sickness centre for nifurtimox-eflornithine combination therapy, nutritional support and nursing care. 4. Take fexinidazole with food under supervision; return with seizures, worsening confusion or vomiting."
+          "subjective": "Godwin presents with sudden high fever, severe headache with pain behind the eyes, joint and muscle pains and a flushing rash for 1 day. No previous dengue illness known.",
+          "objective": "BP 116/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 83.7 kg. Cold extremities, narrowing pulse pressure, tender hepatomegaly, gum bleeding and petechiae.",
+          "assessment": "Severe dengue (dengue with warning signs), life-threatening presentation on a background of Chronic kidney disease, Asthma, chronic management and follow-up. Febrile illness during a dengue outbreak with leucopenia, thrombocytopenia and positive NS1 antigen; warning signs guide admission.",
+          "plan": "1. Investigations: Dengue NS1 Antigen, Full Blood Count, Malaria Rapid Diagnostic Test. 2. Ringer's lactate 1000 mL intravenous every 8 hours, until rehydrated. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Admitted for careful IV crystalloid titrated to haematocrit and urine output during the critical phase. 5. Return immediately with abdominal pain, persistent vomiting, bleeding, drowsiness or cold hands and feet, especially as fever falls."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Card Agglutination Test for Trypanosomiasis",
+          "panel_name": "Dengue NS1 Antigen",
           "metrics": [
             {
-              "name": "CATT",
+              "name": "NS1 antigen",
               "observed_value": "Positive",
               "reference_range": "Negative",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Cerebrospinal Fluid",
-          "panel_name": "Cerebrospinal Fluid Analysis",
-          "metrics": [
-            {
-              "name": "White cells",
-              "observed_value": "64 cells/uL",
-              "reference_range": "<5 cells/uL",
-              "is_abnormal": true
-            },
-            {
-              "name": "Trypanosomes",
-              "observed_value": "Seen",
-              "reference_range": "None seen",
               "is_abnormal": true
             }
           ]
@@ -768413,20 +768614,32 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "6.4 g/dL",
+              "observed_value": "12.4 g/dL",
               "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
               "is_abnormal": false
             },
             {
+              "name": "White Blood Cell Count",
+              "observed_value": "2.4 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
               "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
+              "observed_value": "26 x10^9/L",
               "reference_range": "150-400 x10^9/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Malaria Rapid Diagnostic Test",
+          "metrics": [
+            {
+              "name": "P. falciparum HRP2 antigen",
+              "observed_value": "Negative",
+              "reference_range": "Negative",
               "is_abnormal": false
             }
           ]
@@ -768435,15 +768648,55 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "fexinidazole",
-          "dosage": 1800.0,
+          "drug_name": "Ringer's lactate",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "every 8 hours",
+          "duration": "until rehydrated",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "once daily",
-          "duration": "4 days then 1200 mg daily for 6 days",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 10,
+        "planned_date_offset": "-9 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Dengue fever outbreak",
+        "encounter_summary": "Godwin was brought to the emergency department with sudden high fever, severe headache with pain behind the eyes, joint and muscle pains and a flushing rash for 1 day. Cold extremities, narrowing pulse pressure, tender hepatomegaly, gum bleeding and petechiae. Diagnosed with Severe dengue (dengue with warning signs); admitted for careful IV crystalloid titrated to haematocrit and urine output during the critical phase.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe dengue (dengue with warning signs)"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Dengue NS1 Antigen: NS1 antigen Positive",
+            "Full Blood Count: White Blood Cell Count 2.4 x10^9/L, Platelet Count 26 x10^9/L",
+            "Malaria Rapid Diagnostic Test: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Ringer's lactate 1000 mL every 8 hours",
+            "paracetamol 1000 mg four times daily"
+          ],
+          "note_highlights": [
+            "Cold extremities, narrowing pulse pressure, tender hepatomegaly, gum bleeding and petechiae"
+          ]
+        }
+      }
     }
   ],
   "PT000059": [],
@@ -789428,17 +789681,17 @@
         "linked_condition": "Herpes simplex virus infection",
         "diagnoses": [
           {
-            "name": "Genital herpes simplex infection, first episode",
-            "icd10_code": "A60.0"
+            "name": "Primary herpetic gingivostomatitis",
+            "icd10_code": "B00.2"
           }
         ]
       },
       "vitals": {
-        "BP": "115/72",
-        "PR": 98,
-        "Temp_celsius": 36.6,
-        "RR": 22,
-        "oxygen_saturation_pct": 98,
+        "BP": "98/63",
+        "PR": 99,
+        "Temp_celsius": 38.6,
+        "RR": 23,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 15.7,
         "muac_cm": null,
         "head_cm": null,
@@ -789447,51 +789700,27 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Thabo Mofolo",
+          "name": "Dr. Mandla Nkosi",
           "sex": "M",
-          "specialty": "Clinical Officer - Pediatrics & Child Health"
+          "specialty": "Pediatrics",
+          "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Anika was brought in by a parent, who reports painful genital ulcers, burning on urination and tender groin swellings for 3 days. No urinary retention, no severe headache or neck stiffness.",
-          "objective": "BP 115/72 mmHg, PR 98 bpm, Temp 36.6°C, RR 22/min, SpO2 98% on room air, weight 15.7 kg. Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy.",
-          "assessment": "Genital herpes simplex infection, first episode, moderate presentation. Painful grouped genital ulcers typical of first-episode herpes; syphilis and HIV serology sent as part of genital ulcer syndrome management.",
-          "plan": "1. Investigations: HIV Rapid Test, Syphilis Serology. 2. aciclovir 150 mg oral three times daily for 7 days. 3. paracetamol 240 mg oral four times daily for 3 days. 4. Aciclovir for 7 days, salt water bathing, analgesia, partner notification, condom use and HIV and syphilis testing. 5. Return if unable to pass urine, severe headache or recurrent episodes for suppressive therapy discussion."
+          "subjective": "Anika was brought in by a parent, who reports fever, refusing food and drink, drooling and painful mouth sores for 4 days. No breathing difficulty, no reduced urine output, no blisters near the eye, no rash elsewhere.",
+          "objective": "BP 98/63 mmHg, PR 99 bpm, Temp 38.6°C, RR 23/min, SpO2 97% on room air, weight 15.7 kg. Febrile and miserable, swollen bleeding gums with clustered shallow ulcers on the tongue and palate, drooling, tender submandibular nodes, moist mucosa with normal skin turgor.",
+          "assessment": "Primary herpetic gingivostomatitis, moderate presentation on a background of Chronic Liver Disease / Cirrhosis. Primary HSV-1 gingivostomatitis, the usual first herpes infection of early childhood; what threatens the child is dehydration from painful swallowing rather than the virus.",
+          "plan": "1. aciclovir 250 mg oral four times daily for 7 days. 2. paracetamol 240 mg oral four times daily for 3 days. 3. Aciclovir while within 72 hours of onset, paracetamol timed before feeds, cold milk, yoghurt and soft foods, small frequent fluids by cup or syringe, hydration reviewed in 48 hours. 4. Return if drinking too little, passing less urine, drowsy, or if ulcers spread to the eye or the fingers."
         }
       },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "HIV Rapid Test",
-          "metrics": [
-            {
-              "name": "HIV-1/2 antibody",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Syphilis Serology",
-          "metrics": [
-            {
-              "name": "Treponemal rapid test",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
+      "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
           "drug_name": "aciclovir",
-          "dosage": 150.0,
+          "dosage": 250.0,
           "dosage_unit": "mg",
           "route": "oral",
-          "frequency": "three times daily",
+          "frequency": "four times daily",
           "duration": "7 days",
           "adherence_status_verified": true
         },

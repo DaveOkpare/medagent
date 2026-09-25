@@ -1,6 +1,8 @@
 """Neglected tropical diseases and helminths, rash illnesses of childhood, skin infections and dermatoses, wounds, and sexually transmitted infections."""
 
-from data.encounter_clinical_library import TEMPLATE_ALIASES, ClinicalTemplate, DrugOrder, ImagingStudy, VitalsPattern, lab, register
+from data.encounter_clinical_library import (
+    TEMPLATE_ALIASES, ClinicalTemplate, DrugOrder, ImagingStudy, PatientVariant, VitalsPattern, lab, register,
+)
 from data.encounter_templates.common import (
     ALBENDAZOLE, CEFTRIAXONE, CETIRIZINE, CRP_RAISED, DAYS, GLUCOSE_HIGH, GLUCOSE_NORMAL, GROUP_AND_CROSSMATCH, HIV_NEGATIVE,
     HYDROCORTISONE_CREAM, INFECTION_FBC, LONG, MONTHS, MORPHINE_IV, PARACETAMOL, PRAZIQUANTEL, RENAL, RINGERS_LACTATE, SHORT,
@@ -17,6 +19,25 @@ _DOXYCYCLINE_7 = DrugOrder("doxycycline", 100, "mg", "oral", "twice daily", "7 d
 _WOUND_SWAB_NOTE = "wound swab culture grew Staphylococcus aureus sensitive to cloxacillin"
 _URINE_SCHISTO = lab("Urine Microscopy (terminal urine)", "urine", ("Schistosoma haematobium eggs", "Seen*", "Heavy load seen*", "None seen"),
                      ("Red blood cells", "Numerous*", "Numerous*", "0-2/hpf"))
+# A first herpes infection before puberty is HSV-1 of the mouth, caught from a kiss from a relative.
+# The genital story below it is an adult one, and writing it for a child both states something
+# nobody examined for and buries the only question that would matter if it were true.
+_CHILD_HERPETIC_GINGIVOSTOMATITIS = ClinicalTemplate(
+    icd10="B00.2", diagnosis="Primary herpetic gingivostomatitis",
+    history="fever, refusing food and drink, drooling and painful mouth sores for {duration}",
+    pertinent_negatives="No breathing difficulty, no reduced urine output, no blisters near the eye, no rash elsewhere",
+    exam="Febrile and miserable, swollen bleeding gums with clustered shallow ulcers on the tongue and palate, drooling, tender submandibular nodes, moist mucosa with normal skin turgor",
+    reasoning="Primary HSV-1 gingivostomatitis, the usual first herpes infection of early childhood; what threatens the child is dehydration from painful swallowing rather than the virus",
+    plan="Aciclovir while within 72 hours of onset, paracetamol timed before feeds, cold milk, yoghurt and soft foods, small frequent fluids by cup or syringe, hydration reviewed in 48 hours",
+    safety_net="Return if drinking too little, passing less urine, drowsy, or if ulcers spread to the eye or the fingers",
+    severe_negatives="No stridor, no neck swelling",
+    severe_exam="Febrile, extensive ulceration of gums, tongue and lips with bleeding, unable to swallow saliva, dry mucosa with sunken eyes and reduced skin turgor",
+    severe_diagnosis="Primary herpetic gingivostomatitis with dehydration",
+    severe_reasoning="Painful ulceration has stopped oral intake and the child is now dehydrated, which is the reason for admission rather than the infection itself",
+    severe_plan="Admit for intravenous fluids, intravenous aciclovir until swallowing, analgesia before feeds, oral intake and urine output charted, gradual return to soft diet",
+    vitals=VitalsPattern.FEBRILE_DEHYDRATED,
+    durations=DAYS,
+    drugs=(DrugOrder("aciclovir", 400, "mg", "oral", "four times daily", "7 days", per_kg=15, dose_step=50), PARACETAMOL))
 
 register({
     "Schistosomiasis": ClinicalTemplate(
@@ -249,7 +270,8 @@ register({
         vitals=VitalsPattern.PAIN,
         durations=DAYS,
         labs=(HIV_NEGATIVE, lab("Syphilis Serology", "blood", ("Treponemal rapid test", "Non-reactive", "Non-reactive", "Non-reactive"))),
-        drugs=(DrugOrder("aciclovir", 400, "mg", "oral", "three times daily", "7 days", per_kg=10, dose_step=50), PARACETAMOL)),
+        drugs=(DrugOrder("aciclovir", 400, "mg", "oral", "three times daily", "7 days", per_kg=10, dose_step=50), PARACETAMOL),
+        variants=(PatientVariant(_CHILD_HERPETIC_GINGIVOSTOMATITIS, max_age=13.0),)),
     "Measles": ClinicalTemplate(
         icd10="B05.9", diagnosis="Measles",
         history="high fever, cough, runny nose and red watery eyes followed by a blotchy rash spreading from the face downward, over {duration}",

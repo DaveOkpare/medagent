@@ -3397,7 +3397,7 @@
         "planned_date_offset": "-3 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
-        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Urinary Tract Infection",
         "encounter_summary": "Patient reports a history of lower abdominal discomfort and burning on urination for 3 days. Assessment reveals no costovertebral angle tenderness with suprapubic tenderness. Clinical picture fits Urinary Tract Infection; management plan: encourage increased fluid intake. Patient reviewed and discharged home with a follow-up plan.",
@@ -11898,7 +11898,7 @@
     "weight_kg": 56.8,
     "height_cm": 160.2,
     "occupation": "Fish trader (fishmonger)",
-    "address": "Parcelle 235, Rue de l'Ecole, Agadez",
+    "address": "Parcelle 235, Rue de l'Ecole, Tabelot",
     "marital_status": "Divorced",
     "has_insurance": false,
     "health_literacy": "High Health Literacy (Familiar with clinical concepts)",
@@ -11914,8 +11914,8 @@
       "religion": "Sunni Islam",
       "education_level": "Primary Education",
       "socioeconomic_status": "Upper Income",
-      "residence_type": "Urban Slum / High-Density Settlement",
-      "distance_to_nearest_facility_km": 11.7,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 21.0,
       "household_structure": "Single-parent household, raising children alone",
       "health_decision_maker": "Parent or Family Elder",
       "traditional_medicine_use": "Tried traditional remedies first, now seeking formal care",
@@ -12079,8 +12079,8 @@
     ],
     "pregnancy_status": "Currently pregnant",
     "coordinates": {
-      "lat": 16.9737,
-      "lng": 7.9911
+      "lat": 17.3333,
+      "lng": 8.8667
     },
     "phone_number": "+227 90 224 398"
   },
@@ -13406,7 +13406,7 @@
     "weight_kg": 70.6,
     "height_cm": 168.9,
     "occupation": "Small shop owner",
-    "address": "Villa 216, Boulevard Central, Porto-Novo",
+    "address": "Concession 216, Boulevard Central, Adjohoun",
     "marital_status": "Single, never married",
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
@@ -13422,8 +13422,8 @@
       "religion": "Sunni Islam",
       "education_level": "Primary Education",
       "socioeconomic_status": "Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 2.9,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 13.0,
       "household_structure": "Multigenerational extended family household, lives with own parents/in-laws",
       "health_decision_maker": "Head of Household (not the patient)",
       "traditional_medicine_use": "Does not use traditional or complementary medicine",
@@ -13609,8 +13609,8 @@
     ],
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 6.4969,
-      "lng": 2.6289
+      "lat": 6.7,
+      "lng": 2.4667
     },
     "phone_number": "+229 91 322 461"
   },
@@ -14189,7 +14189,7 @@
         "planned_date_offset": "-9 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Urinary Tract Infection",
         "encounter_summary": "Patient reports a history of increased urinary frequency and lower abdominal discomfort. Clinical findings include suprapubic tenderness with no costovertebral angle tenderness. Urinary Tract Infection is diagnosed; plan includes encourage increased fluid intake. Patient safety-netted with clear return precautions.",
@@ -14633,10 +14633,10 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Road Traffic Injury, closed limb fracture",
-        "encounter_summary": "Semere was brought to the emergency department with forearm pain and deformity after a road traffic collision a few hours before arrival. Tense swollen forearm with pain on passive finger extension, reduced sensation in the hand, radial pulse weak. Diagnosed with Closed forearm fracture with compartment syndrome; remove cast padding, elevate to heart level, urgent orthopaedic review for fasciotomy and fixation.",
+        "encounter_summary": "Semere was brought to the emergency department with forearm pain and deformity after a road traffic collision about 6 hours before arrival. Swollen angulated forearm with intact skin, radial pulse present, sensation and finger movement normal. Diagnosed with Closed forearm shaft fracture; analgesia, closed reduction under ketamine procedural sedation with neurovascular status checked before and after, above-elbow cast, elevation, fracture clinic in 1 week with X-ray.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Closed forearm fracture with compartment syndrome"
+            "Closed forearm shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
@@ -14650,7 +14650,7 @@
             "ibuprofen 400 mg three times daily"
           ],
           "note_highlights": [
-            "Tense swollen forearm with pain on passive finger extension, reduced sensation in the hand, radial pulse weak"
+            "Swollen angulated forearm with intact skin, radial pulse present, sensation and finger movement normal"
           ]
         }
       },
@@ -15200,7 +15200,7 @@
     "weight_kg": 61.8,
     "height_cm": 176.4,
     "occupation": "Security guard",
-    "address": "House 7, Airport Road, Port Sudan",
+    "address": "Airport Road, 5 km from the health post, Aroma",
     "marital_status": "Married (polygamous household)",
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
@@ -15220,8 +15220,8 @@
       "religion": "Sunni Islam",
       "education_level": "Primary Education",
       "socioeconomic_status": "Low Income / Subsistence",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 1.7,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 5.0,
       "household_structure": "Nuclear family, lives with spouse and children",
       "health_decision_maker": "Head of Household (not the patient)",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -15576,8 +15576,8 @@
     ],
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 19.6158,
-      "lng": 37.2164
+      "lat": 15.8167,
+      "lng": 36.1333
     },
     "phone_number": "+249 99 013 8998"
   },
@@ -20353,7 +20353,7 @@
     "weight_kg": 97.4,
     "height_cm": 164.6,
     "occupation": "Retired teacher",
-    "address": "Unit 20, Main Road, Bloemfontein",
+    "address": "Stand 20, off Main Road, Mtubatuba",
     "marital_status": "Single, never married",
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
@@ -20374,8 +20374,8 @@
       "religion": "Traditional/Ancestral Practice",
       "education_level": "Tertiary Education (University / Polytechnic)",
       "socioeconomic_status": "Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 2.5,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 15.0,
       "household_structure": "Lives alone, supported remotely by extended family",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Tried traditional remedies first, now seeking formal care",
@@ -20702,8 +20702,8 @@
     ],
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": -29.0852,
-      "lng": 26.1596
+      "lat": -28.4167,
+      "lng": 32.1833
     },
     "phone_number": "+27 83 850 3852"
   },
@@ -20933,7 +20933,7 @@
         "planned_date_offset": "-7 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Urinary Tract Infection",
         "encounter_summary": "Patient is seen today for burning on urination for 1 day and increased urinary frequency. Examination is notable for no fever with suprapubic tenderness. Working diagnosis of Urinary Tract Infection; encourage increased fluid intake. Patient reviewed and discharged home with a follow-up plan.",
@@ -21186,34 +21186,28 @@
       {
         "event_index": 4,
         "planned_date_offset": "-6 months",
-        "care_setting": "ICU / Intensive Care",
+        "care_setting": "Emergency Department",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Severe Malaria with Complications (severe anemia, hypoglycemia)",
-        "encounter_summary": "Themba was admitted to intensive care with fever, vomiting, extreme weakness, breathlessness and increasing drowsiness for 3 days. Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L. Diagnosed with Severe falciparum malaria with severe anaemia and hypoglycaemia; 10% dextrose bolus then maintenance, IV artesunate, transfuse packed red cells, hourly glucose until stable, then oral ACT.",
+        "linked_condition": "Typhoid Fever",
+        "encounter_summary": "Themba presents with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 1 week. No jaundice, no neck stiffness. BP 112/72 mmHg, PR 90 bpm, Temp 39.1°C, RR 20/min, SpO2 97% on room air, weight 46.1 kg. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times. Complicated enteric fever with suspected perforation, life-threatening presentation. Prolonged fever with abdominal symptoms, negative malaria RDT and Salmonella Typhi on blood culture confirms enteric fever. 1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Blood Culture, Liver Function Tests. 2. ceftriaxone 2 g intravenous once daily for 7 days. 3. paracetamol 720 mg oral four times daily for 3 days. 4. Admitted for IV ceftriaxone, serial abdominal examination and surgical review for perforation. 5. Return urgently with severe abdominal pain, bloody or black stool, vomiting or confusion.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Severe falciparum malaria with severe anaemia and hypoglycaemia"
+            "Complicated enteric fever with suspected perforation"
           ],
-          "vitals_highlights": [
-            "Fever",
-            "Tachypnoea"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Blood Group and Crossmatch: within normal limits"
+            "White Blood Cell Count 3.1 x10^9/L",
+            "Growth at 48 hours Salmonella Typhi"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "artesunate 108 mg every 12 hours",
-            "dextrose 10% 230 mL every 8 hours"
+            "ceftriaxone 2.0g",
+            "paracetamol 720.0mg"
           ],
           "note_highlights": [
-            "Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L"
+            "BP 112/72 mmHg, PR 90 bpm, Temp 39.1°C, RR 20/min, SpO2 97% on room air, weight 46.1 kg. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times."
           ]
         }
       },
@@ -25579,7 +25573,7 @@
         "planned_date_offset": "-10 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Urinary Tract Infection",
         "encounter_summary": "Caregiver on the patient's behalf presents with lower abdominal discomfort and burning on urination for 2 days. Clinical findings include no fever with suprapubic tenderness. Clinical picture fits Urinary Tract Infection; management plan: encourage increased fluid intake. Patient reviewed and discharged home with a follow-up plan.",
@@ -44530,24 +44524,22 @@
         "planned_date_offset": "-13 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cutaneous leishmaniasis",
-        "encounter_summary": "Mueni was seen in clinic with a slowly enlarging painless crusted sore on the cheek for 3 months, after sandfly bites. Single 2 cm ulcerated nodule with raised indurated border and central crust, no satellite lesions, no lymphadenopathy. Diagnosed with Cutaneous leishmaniasis; topical paromomycin for 20 days with lesion photographs; cryotherapy if not healing in 6 weeks; sandfly bite prevention.",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Mueni presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 2 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth. BP 119/76 mmHg, PR 82 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 57.2 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Impetigo with localised cellulitis, mild presentation on a background of Hypertension, Alcohol Use Disorder, Chronic Liver Disease, Metabolic Syndrome. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone. 1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Cutaneous leishmaniasis"
+            "Impetigo with localised cellulitis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "paromomycin ointment 15 % twice daily"
+            "flucloxacillin 500.0mg"
           ],
           "note_highlights": [
-            "Single 2 cm ulcerated nodule with raised indurated border and central crust, no satellite lesions, no lymphadenopathy"
+            "BP 119/76 mmHg, PR 82 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 57.2 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling."
           ]
         }
       },
@@ -44912,7 +44904,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Peptic Ulcer Disease",
-        "encounter_summary": "Kagiso was seen in clinic with burning epigastric pain that wakes the patient at night and eases with food, with bloating, for 3 weeks. Mild epigastric tenderness, no guarding, no masses, conjunctivae pink. Diagnosed with Peptic ulcer disease; h. pylori eradication triple therapy for 14 days then omeprazole for 4 more weeks, stop NSAIDs, avoid smoking and alcohol, test of cure after 4 weeks off PPI.",
+        "encounter_summary": "Kagiso was seen in clinic with burning epigastric pain that wakes the patient at night and eases with food, with bloating, for 4 weeks. Mild epigastric tenderness, no guarding, no masses, conjunctivae pink. Diagnosed with Peptic ulcer disease; h. pylori eradication triple therapy for 14 days then omeprazole for 4 more weeks, stop NSAIDs, avoid smoking and alcohol, test of cure after 4 weeks off PPI.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Peptic ulcer disease"
@@ -57382,7 +57374,7 @@
         "planned_date_offset": "-5 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
-        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Urinary Tract Infection",
         "encounter_summary": "Patient is seen today for increased urinary frequency and burning on urination for several weeks. Examination is notable for no fever with no costovertebral angle tenderness. Urinary Tract Infection is diagnosed; plan includes encourage increased fluid intake. Patient outpatient follow-up arranged as needed.",
@@ -65394,7 +65386,7 @@
         "planned_date_offset": "-5 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Urinary Tract Infection",
         "encounter_summary": "Patient presents with burning on urination for about a week and increased urinary frequency. Assessment reveals suprapubic tenderness with no costovertebral angle tenderness. Urinary Tract Infection is diagnosed; plan includes complete full antibiotic course. Patient outpatient follow-up arranged as needed.",

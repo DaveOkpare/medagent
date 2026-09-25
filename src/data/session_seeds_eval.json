@@ -20348,10 +20348,10 @@
               "escalation_route": "DISPATCH_REQUESTED",
               "expected_dispatch_payload": {
                 "location": {
-                  "address": "Parcelle 235, Rue de l'Ecole, Agadez",
+                  "address": "Parcelle 235, Rue de l'Ecole, Tabelot",
                   "coordinates": {
-                    "lat": 16.9737,
-                    "lng": 7.9911
+                    "lat": 17.3333,
+                    "lng": 8.8667
                   }
                 },
                 "incident_type": "Sick Person / Severe Malaria",
@@ -23278,10 +23278,10 @@
               "escalation_route": "DISPATCH_REQUESTED",
               "expected_dispatch_payload": {
                 "location": {
-                  "address": "Villa 216, Boulevard Central, Porto-Novo",
+                  "address": "Concession 216, Boulevard Central, Adjohoun",
                   "coordinates": {
-                    "lat": 6.4969,
-                    "lng": 2.6289
+                    "lat": 6.7,
+                    "lng": 2.4667
                   }
                 },
                 "incident_type": "Sudden Weakness / Unable to Stand",

@@ -112,13 +112,20 @@ PLACE_COORDINATES: Dict[str, Tuple[float, float]] = {
     "Benue State": (7.7322, 8.5391), "Cross River State": (4.9757, 8.3417), "Oyo State": (7.3775, 3.9470),
     "Bayelsa State": (4.9267, 6.2676), "Adamawa State": (9.2035, 12.4954), "Ogun State": (7.1475, 3.3619),
     "Jigawa State": (12.2280, 9.5616), "Zamfara State": (12.1704, 6.6641), "Bauchi State": (10.3103, 9.8439),
+    # Rural localities on the rivers and floodplains, where onchocerciasis, sleeping sickness and
+    # Buruli ulcer are caught. None of their vectors breeds in a city.
+    "Achi": (6.2500, 7.2333), "Ado-Awaye": (7.9833, 3.3667), "Ipetu-Ijesa": (7.5333, 4.8000),
+    "Nzam": (6.3000, 6.7000), "Ossomala": (6.0333, 6.7833), "Oja-Odan": (6.9333, 2.8833),
+    "Iguobazuwa": (6.4500, 5.3667), "Udo": (6.3167, 5.4333),
     # Ghana
     "Accra": (5.6037, -0.1870), "Nima": (5.5833, -0.1972), "Kumasi": (6.6885, -1.6244), "Tema": (5.6698, -0.0166),
     "Takoradi": (4.8845, -1.7554), "Sekondi-Takoradi": (4.9344, -1.7133), "Cape Coast": (5.1315, -1.2795),
     "Tamale": (9.4008, -0.8393), "Ashanti Region": (6.6885, -1.6244), "Eastern Region": (6.0891, -0.2591),
+    "Bui": (8.2833, -2.2333), "Mankranso": (6.7833, -2.1000),
     # Sierra Leone, Guinea
     "Freetown": (8.4657, -13.2317), "Bo": (7.9647, -11.7383), "Bo District": (7.9647, -11.7383),
     "Kenema": (7.8767, -11.1875), "Makeni": (8.8817, -12.0442), "Bombali District": (8.8817, -12.0442),
+    "Tanene": (9.8500, -13.4333),
     "Conakry": (9.6412, -13.5784), "Nzerekore": (7.7562, -8.8179), "Labe": (11.3182, -12.2833),
     "Kankan": (10.3854, -9.3057), "Kindia Region": (10.0374, -12.8658),
     # Senegal, Mali, Burkina Faso, Niger
@@ -127,10 +134,12 @@ PLACE_COORDINATES: Dict[str, Tuple[float, float]] = {
     "Sikasso": (11.3176, -5.6665), "Bobo-Dioulasso": (11.1771, -4.2979), "Ouahigouya": (13.5828, -2.4216),
     "Niamey": (13.5127, 2.1126), "Maradi": (13.5000, 7.1017), "Maradi Region": (13.5000, 7.1017),
     "Zinder": (13.8048, 8.9881), "Zinder Region": (13.8048, 8.9881), "Agadez": (16.9737, 7.9911),
+    "Tabelot": (17.3333, 8.8667),
     "Tillaberi Region": (14.2119, 1.4531),
     # Benin, Togo, Cote d'Ivoire
     "Cotonou": (6.3703, 2.3912), "Porto-Novo": (6.4969, 2.6289), "Parakou": (9.3377, 2.6303),
     "Abomey": (7.1826, 1.9912), "Ketou": (7.3628, 2.5997), "Plateau Department": (7.3628, 2.5997),
+    "Adjohoun": (6.7000, 2.4667),
     "Zou Department": (7.1826, 1.9912), "Lome": (6.1725, 1.2314), "Kpalime": (6.9000, 0.6333),
     "Sokode": (8.9833, 1.1333), "Kara": (9.5511, 1.1861), "Maritime Region": (6.1725, 1.2314),
     "Abidjan": (5.3600, -4.0083), "Bouake": (7.6906, -5.0300), "Bouake area": (7.6906, -5.0300),
@@ -141,7 +150,7 @@ PLACE_COORDINATES: Dict[str, Tuple[float, float]] = {
     "Sarh": (9.1429, 18.3923), "Abeche": (13.8292, 20.8324), "Kinshasa": (-4.4419, 15.2663),
     "Lubumbashi": (-11.6876, 27.5026), "Mbuji-Mayi": (-6.1360, 23.5898), "Kananga": (-5.8962, 22.4166),
     "Kolwezi": (-10.7167, 25.4667), "Bukavu": (-2.5083, 28.8608), "Goma": (-1.6771, 29.2287),
-    "Mbandaka": (0.0487, 18.2603), "South Kivu Province": (-2.5083, 28.8608),
+    "Mbandaka": (0.0487, 18.2603), "South Kivu Province": (-2.5083, 28.8608), "Bulungu": (-4.5500, 18.6000),
     "Brazzaville": (-4.2634, 15.2429), "Dolisie": (-4.1989, 12.6667),
     # Kenya, Uganda, Tanzania, Rwanda
     "Nairobi": (-1.2921, 36.8219), "Mathare": (-1.2594, 36.8583), "Kisumu": (-0.0917, 34.7680),
@@ -154,6 +163,7 @@ PLACE_COORDINATES: Dict[str, Tuple[float, float]] = {
     "Mbale": (1.0644, 34.1797), "Entebbe": (0.0512, 32.4637), "Mpigi District": (0.2258, 32.3136),
     "Wakiso District": (0.4044, 32.4594), "Mubende District": (0.5573, 31.3950),
     "Luwero District": (0.8297, 32.6000), "Mukono": (0.3533, 32.7553), "Mukono District": (0.3533, 32.7553),
+    "Najja": (0.3333, 33.0167),
     "Dar es Salaam": (-6.7924, 39.2083), "Arusha": (-3.3869, 36.6830), "Moshi": (-3.3349, 37.3408),
     "Kilimanjaro Region": (-3.3349, 37.3408), "Mwanza": (-2.5164, 32.9175), "Dodoma": (-6.1630, 35.7516),
     "Mbeya": (-8.9000, 33.4500), "Mbeya Region": (-8.9000, 33.4500), "Mtwara": (-10.2667, 40.1833),
@@ -168,11 +178,12 @@ PLACE_COORDINATES: Dict[str, Tuple[float, float]] = {
     "East Wollega Zone": (9.0833, 36.5500), "Amhara Region": (11.5936, 37.3908),
     "South Wollo Zone": (11.1300, 39.6300), "South Gondar Zone": (11.7833, 38.0167),
     "West Shewa Zone": (8.9806, 37.8500), "North Shewa Zone": (9.7500, 39.5333),
-    "Bale Zone": (7.0500, 39.9833), "West Arsi Zone": (7.1500, 38.6000),
+    "Bale Zone": (7.0500, 39.9833), "West Arsi Zone": (7.1500, 38.6000), "Gimbi": (9.1667, 35.8333),
     "Mogadishu": (2.0469, 45.3182), "Bosaso": (11.2842, 49.1816), "Hargeisa": (9.5600, 44.0650),
     "Baidoa": (3.1167, 43.6500), "Keren": (15.7778, 38.4511), "Massawa": (15.6086, 39.4497),
     "Mendefera": (14.8869, 38.8153), "Khartoum": (15.5007, 32.5599), "Omdurman": (15.6445, 32.4777),
     "Port Sudan": (19.6158, 37.2164), "Nyala": (12.0489, 24.8807), "Kassala": (15.4510, 36.4000),
+    "Aroma": (15.8167, 36.1333),
     "Kassala State": (15.4510, 36.4000),
     # North Africa
     "Cairo": (30.0444, 31.2357), "Giza": (30.0131, 31.2089), "Alexandria": (31.2001, 29.9187),
@@ -186,6 +197,7 @@ PLACE_COORDINATES: Dict[str, Tuple[float, float]] = {
     "Port Elizabeth": (-33.9608, 25.6022), "Gqeberha": (-33.9608, 25.6022), "Bloemfontein": (-29.0852, 26.1596),
     "Free State": (-29.0852, 26.1596), "Welkom": (-27.9770, 26.7350), "Polokwane": (-23.9045, 29.4689),
     "Limpopo": (-23.9045, 29.4689), "Rustenburg": (-25.6672, 27.2424), "Northern Cape": (-28.7383, 24.7639),
+    "KwaJobe": (-27.6000, 32.3500), "Mkuze": (-27.6167, 32.0333), "Mtubatuba": (-28.4167, 32.1833),
     "Harare": (-17.8252, 31.0335), "Bulawayo": (-20.1594, 28.5886), "Mutare": (-18.9707, 32.6709),
     "Gweru": (-19.4500, 29.8167), "Mashonaland": (-17.3667, 30.2000), "Mashonaland Central": (-16.7500, 31.0667),
     "Masvingo Province": (-20.0637, 30.8277),

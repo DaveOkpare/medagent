@@ -19200,26 +19200,22 @@
         "planned_date_offset": "-7 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Onchocerciasis",
-        "encounter_summary": "Ogechi was admitted to the ward with intense itching with a papular rash and skin nodules over the hips for 3 years, living near a fast-flowing river. Leopard skin depigmentation, lichenified skin, reduced visual acuity with sclerosing keratitis. Diagnosed with Onchocerciasis with sclerosing keratitis; ivermectin, ophthalmology referral for keratitis and low vision support.",
+        "linked_condition": "Scabies (communicable skin infestation)",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Onchocerciasis with sclerosing keratitis"
+            "Scabies with secondary bacterial infection"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "ivermectin 12 mg every 24 hours",
-            "cetirizine 10 mg once daily"
+            "permethrin cream 5.0%",
+            "flucloxacillin 500.0mg"
           ],
-          "note_highlights": [
-            "Leopard skin depigmentation, lichenified skin, reduced visual acuity with sclerosing keratitis"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -21823,28 +21819,25 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Urinary schistosomiasis (bilharzia)",
-        "encounter_summary": "Godwin was admitted to the ward with blood at the end of urination, painful urination and lower abdominal discomfort for 2 months, with frequent swimming or farming in irrigation water. Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream. Diagnosed with Urogenital schistosomiasis with obstructive uropathy; praziquantel, renal function, urology referral for hydronephrosis and cystoscopy to exclude bladder cancer.",
+        "linked_condition": "Urinary Tract Infection",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Urogenital schistosomiasis with obstructive uropathy"
+            "Acute pyelonephritis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Urine Microscopy (terminal urine): Schistosoma haematobium eggs Heavy load seen, Red blood cells Numerous",
-            "Full Blood Count: within normal limits"
+            "Leukocyte esterase 3+",
+            "Nitrites Positive",
+            "White cells >100/hpf",
+            "Growth E. coli >10^5 CFU/mL"
           ],
-          "imaging_highlights": [
-            "Kidneys and bladder ultrasound: Changes consistent with urinary schistosomiasis"
-          ],
+          "imaging_highlights": [],
           "medication_highlights": [
-            "praziquantel 2400 mg every 24 hours"
+            "ceftriaxone 2.0g",
+            "paracetamol 1000.0mg"
           ],
-          "note_highlights": [
-            "Pale, bilateral flank tenderness, suprapubic tenderness, reduced urine stream"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -21937,26 +21930,25 @@
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Trypanosomiasis (African sleeping sickness)",
-        "encounter_summary": "Godwin was brought to the emergency department with intermittent fevers, headaches, daytime sleepiness with night-time wakefulness and personality change for 2 months. Stuporous, marked daytime somnolence, wasting, tremor and ataxia. Diagnosed with Late-stage human African trypanosomiasis with meningoencephalitis; admitted to the sleeping sickness centre for nifurtimox-eflornithine combination therapy, nutritional support and nursing care.",
+        "linked_condition": "Dengue fever outbreak",
+        "encounter_summary": "Godwin presents with sudden high fever, severe headache with pain behind the eyes, joint and muscle pains and a flushing rash for 1 day. No previous dengue illness known. BP 116/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 83.7 kg. Cold extremities, narrowing pulse pressure, tender hepatomegaly, gum bleeding and petechiae. Severe dengue (dengue with warning signs), life-threatening presentation on a background of Chronic kidney disease, Asthma, chronic management and follow-up. Febrile illness during a dengue outbreak with leucopenia, thrombocytopenia and positive NS1 antigen; warning signs guide admission. 1. Investigations: Dengue NS1 Antigen, Full Blood Count, Malaria Rapid Diagnostic Test. 2. Ringer's lactate 1000 mL intravenous every 8 hours, until rehydrated. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Admitted for careful IV crystalloid titrated to haematocrit and urine output during the critical phase. 5. Return immediately with abdominal pain, persistent vomiting, bleeding, drowsiness or cold hands and feet, especially as fever falls.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Late-stage human African trypanosomiasis with meningoencephalitis"
+            "Severe dengue (dengue with warning signs)"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Card Agglutination Test for Trypanosomiasis: CATT Positive",
-            "Cerebrospinal Fluid Analysis: White cells 64 cells/uL, Trypanosomes Seen",
-            "Full Blood Count: Hemoglobin 6.4 g/dL"
+            "NS1 antigen Positive",
+            "White Blood Cell Count 2.4 x10^9/L",
+            "Platelet Count 26 x10^9/L"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "fexinidazole 1800 mg once daily"
+            "Ringer's lactate 1000.0mL",
+            "paracetamol 1000.0mg"
           ],
           "note_highlights": [
-            "Stuporous, marked daytime somnolence, wasting, tremor and ataxia"
+            "BP 116/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 83.7 kg. Cold extremities, narrowing pulse pressure, tender hepatomegaly, gum bleeding and petechiae."
           ]
         }
       }
@@ -43910,24 +43902,22 @@
         "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cutaneous leishmaniasis",
-        "encounter_summary": "Daniel was seen in clinic with a slowly enlarging painless crusted sore on the cheek for 3 months, after sandfly bites. Single 2 cm ulcerated nodule with raised indurated border and central crust, no satellite lesions, no lymphadenopathy. Diagnosed with Cutaneous leishmaniasis; topical paromomycin for 20 days with lesion photographs; cryotherapy if not healing in 6 weeks; sandfly bite prevention.",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Daniel presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 2 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth. BP 120/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Impetigo with localised cellulitis, moderate presentation on a background of Type 1 Diabetes Mellitus, Chronic Liver Disease / Cirrhosis. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone. 1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Cutaneous leishmaniasis"
+            "Impetigo with localised cellulitis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "paromomycin ointment 15 % twice daily"
+            "flucloxacillin 500.0mg"
           ],
           "note_highlights": [
-            "Single 2 cm ulcerated nodule with raised indurated border and central crust, no satellite lesions, no lymphadenopathy"
+            "BP 120/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling."
           ]
         }
       },
@@ -51662,7 +51652,7 @@
     "age": 69,
     "sex": "M",
     "occupation": "Retired civil servant",
-    "address": "House 99, Stadium Road, Abeokuta",
+    "address": "Compound 99, off Stadium Road, Oja-Odan",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
@@ -51681,8 +51671,8 @@
       "religion": "Anglican Christianity",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 5.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 15.0,
       "household_structure": "Lives with wife; children live abroad",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -52375,8 +52365,8 @@
     "height_cm": 162.7,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 7.1475,
-      "lng": 3.3619
+      "lat": 6.9333,
+      "lng": 2.8833
     },
     "phone_number": "+234 810 617 8193"
   },
@@ -60765,7 +60755,7 @@
     "age": 52,
     "sex": "F",
     "occupation": "Market trader (fabrics)",
-    "address": "33 Boulevard Central, Conakry",
+    "address": "Parcelle 33, Boulevard Central, Tanene",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -60783,8 +60773,8 @@
       "religion": "Sunni Islam",
       "education_level": "Primary Education",
       "socioeconomic_status": "Low Income / Subsistence",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 5.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 17.0,
       "household_structure": "Lives with her husband; children grown",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -61317,8 +61307,8 @@
     "height_cm": 151.0,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 9.6412,
-      "lng": -13.5784
+      "lat": 9.85,
+      "lng": -13.4333
     },
     "phone_number": "+224 64 733 8061"
   },
@@ -65895,26 +65885,24 @@
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Trypanosomiasis (African sleeping sickness)",
-        "encounter_summary": "Emmanuel was brought to the emergency department with intermittent fevers, headaches, daytime sleepiness with night-time wakefulness and personality change for 6 weeks. Stuporous, marked daytime somnolence, wasting, tremor and ataxia. Diagnosed with Late-stage human African trypanosomiasis with meningoencephalitis; admitted to the sleeping sickness centre for nifurtimox-eflornithine combination therapy, nutritional support and nursing care.",
+        "linked_condition": "Typhoid Fever",
+        "encounter_summary": "Emmanuel presents with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 10 days. No jaundice, no neck stiffness. BP 119/76 mmHg, PR 85 bpm, Temp 39.3°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times. Complicated enteric fever with suspected perforation, life-threatening presentation on a background of Albinism. Prolonged fever with abdominal symptoms, negative malaria RDT and Salmonella Typhi on blood culture confirms enteric fever. 1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Blood Culture, Liver Function Tests. 2. ceftriaxone 2 g intravenous once daily for 7 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Admitted for IV ceftriaxone, serial abdominal examination and surgical review for perforation. 5. Return urgently with severe abdominal pain, bloody or black stool, vomiting or confusion.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Late-stage human African trypanosomiasis with meningoencephalitis"
+            "Complicated enteric fever with suspected perforation"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Card Agglutination Test for Trypanosomiasis: CATT Positive",
-            "Cerebrospinal Fluid Analysis: White cells 64 cells/uL, Trypanosomes Seen",
-            "Full Blood Count: Hemoglobin 6.4 g/dL"
+            "White Blood Cell Count 3.1 x10^9/L",
+            "Growth at 48 hours Salmonella Typhi"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "fexinidazole 1800 mg once daily"
+            "ceftriaxone 2.0g",
+            "paracetamol 1000.0mg"
           ],
           "note_highlights": [
-            "Stuporous, marked daytime somnolence, wasting, tremor and ataxia"
+            "BP 119/76 mmHg, PR 85 bpm, Temp 39.3°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times."
           ]
         }
       },
@@ -70596,7 +70584,7 @@
     "age": 39,
     "sex": "F",
     "occupation": "Market vendor (fresh produce)",
-    "address": "Plot 176, School Lane, Kampala",
+    "address": "Plot 176, off School Lane, Najja",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -70616,8 +70604,8 @@
       "religion": "Roman Catholic",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 12.0,
       "household_structure": "Lives with husband and three children",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -71110,8 +71098,8 @@
     "height_cm": 162.1,
     "pregnancy_status": "No current or prior pregnancy",
     "coordinates": {
-      "lat": 0.3476,
-      "lng": 32.5825
+      "lat": 0.3333,
+      "lng": 33.0167
     },
     "phone_number": "+256 79 027 1406"
   },
@@ -81165,7 +81153,7 @@
     "age": 12,
     "sex": "M",
     "occupation": "Primary school pupil",
-    "address": "Lot 168, Rue du Commerce, Kinshasa",
+    "address": "Parcelle 168, Rue du Commerce, Bulungu",
     "marital_status": "Single",
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -81181,8 +81169,8 @@
       "religion": "Kimbanguist Church",
       "education_level": "Primary Education",
       "socioeconomic_status": "Low Income / Subsistence",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 5.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 22.0,
       "household_structure": "Lives with parents and three siblings",
       "health_decision_maker": "Parent or Family Elder",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -81579,8 +81567,8 @@
     "height_cm": 153.2,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": -4.4419,
-      "lng": 15.2663
+      "lat": -4.55,
+      "lng": 18.6
     },
     "phone_number": "+243 84 980 1251"
   },
@@ -81915,7 +81903,7 @@
     "age": 31,
     "sex": "F",
     "occupation": "Hairdresser",
-    "address": "House 194, Hospital Road, Kampala",
+    "address": "Plot 194, off Hospital Road, Najja",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
@@ -81935,8 +81923,8 @@
       "religion": "Roman Catholic",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 14.0,
       "household_structure": "Lives with husband and one child",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -82683,8 +82671,8 @@
     "height_cm": 164.2,
     "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)",
     "coordinates": {
-      "lat": 0.3476,
-      "lng": 32.5825
+      "lat": 0.3333,
+      "lng": 33.0167
     },
     "phone_number": "+256 75 667 2982"
   },
@@ -83478,7 +83466,7 @@
     "age": 10,
     "sex": "M",
     "occupation": "Primary school pupil",
-    "address": "Unit 232, Church Street, Durban",
+    "address": "Church Street, 6 km from the clinic, KwaJobe",
     "marital_status": "Single",
     "has_insurance": true,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -83496,8 +83484,8 @@
       "religion": "Methodist Christianity",
       "education_level": "Primary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 6.0,
       "household_structure": "Lives with parents and one sibling",
       "health_decision_maker": "Parent or Family Elder",
       "traditional_medicine_use": "Does not use traditional or complementary medicine",
@@ -84082,8 +84070,8 @@
     "height_cm": 145.5,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": -29.8587,
-      "lng": 31.0218
+      "lat": -27.6,
+      "lng": 32.35
     },
     "phone_number": "+27 74 913 4855"
   },
@@ -89107,7 +89095,7 @@
     "age": 37,
     "sex": "M",
     "occupation": "Auto mechanic",
-    "address": "204 Hospital Road, Nnewi",
+    "address": "Off Hospital Road, 10 km from the market, Nzam",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -89128,8 +89116,8 @@
       "religion": "Roman Catholic",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Low Income / Subsistence",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 5.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 20.0,
       "household_structure": "Lives with wife and two children",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -89898,8 +89886,8 @@
     "height_cm": 166.9,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 6.0193,
-      "lng": 6.9166
+      "lat": 6.3,
+      "lng": 6.7
     },
     "phone_number": "+234 803 243 5406"
   },
@@ -94909,7 +94897,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 21,
+    "expected_num_encounters": 20,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -95323,25 +95311,22 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Herpes simplex virus infection",
-        "encounter_summary": "Praise was seen in clinic with painful genital ulcers, burning on urination and tender groin swellings for 5 days. Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy. Diagnosed with Genital herpes simplex infection, first episode; aciclovir for 7 days, salt water bathing, analgesia, partner notification, condom use and HIV and syphilis testing.",
+        "encounter_summary": "Praise was seen in clinic with fever, refusing food and drink, drooling and painful mouth sores for 5 days. Febrile and miserable, swollen bleeding gums with clustered shallow ulcers on the tongue and palate, drooling, tender submandibular nodes, moist mucosa with normal skin turgor. Diagnosed with Primary herpetic gingivostomatitis; aciclovir while within 72 hours of onset, paracetamol timed before feeds, cold milk, yoghurt and soft foods, small frequent fluids by cup or syringe, hydration reviewed in 48 hours.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Genital herpes simplex infection, first episode"
+            "Primary herpetic gingivostomatitis"
           ],
           "vitals_highlights": [
-            "Vital signs within normal limits for age"
+            "Fever"
           ],
-          "lab_highlights": [
-            "HIV Rapid Test: within normal limits",
-            "Syphilis Serology: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "aciclovir 300 mg three times daily",
-            "paracetamol 420 mg four times daily"
+            "aciclovir 400 mg four times daily",
+            "paracetamol 600 mg four times daily"
           ],
           "note_highlights": [
-            "Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy"
+            "Febrile and miserable, swollen bleeding gums with clustered shallow ulcers on the tongue and palate, drooling, tender submandibular nodes, moist mucosa with normal skin turgor"
           ]
         }
       },
@@ -95377,36 +95362,6 @@
       },
       {
         "event_index": 17,
-        "planned_date_offset": "-2 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Herpes simplex virus infection",
-        "encounter_summary": "Praise was seen in clinic with painful genital ulcers, burning on urination and tender groin swellings for 4 days. Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy. Diagnosed with Genital herpes simplex infection, first episode; aciclovir for 7 days, salt water bathing, analgesia, partner notification, condom use and HIV and syphilis testing.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Genital herpes simplex infection, first episode"
-          ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
-          "lab_highlights": [
-            "HIV Rapid Test: within normal limits",
-            "Syphilis Serology: within normal limits"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "aciclovir 400 mg three times daily",
-            "paracetamol 660 mg four times daily"
-          ],
-          "note_highlights": [
-            "Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy"
-          ]
-        }
-      },
-      {
-        "event_index": 18,
         "planned_date_offset": "-8 weeks",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Severe",
@@ -95439,7 +95394,7 @@
         }
       },
       {
-        "event_index": 19,
+        "event_index": 18,
         "planned_date_offset": "-6 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -95472,7 +95427,7 @@
         }
       },
       {
-        "event_index": 20,
+        "event_index": 19,
         "planned_date_offset": "-1 month",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -95494,7 +95449,7 @@
         }
       },
       {
-        "event_index": 21,
+        "event_index": 20,
         "planned_date_offset": "-3 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -107800,26 +107755,24 @@
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Trypanosomiasis (African sleeping sickness)",
-        "encounter_summary": "Ngozi was brought to the emergency department with intermittent fevers, headaches, daytime sleepiness with night-time wakefulness and personality change for 6 weeks. Stuporous, marked daytime somnolence, wasting, tremor and ataxia. Diagnosed with Late-stage human African trypanosomiasis with meningoencephalitis; admitted to the sleeping sickness centre for nifurtimox-eflornithine combination therapy, nutritional support and nursing care.",
+        "linked_condition": "Typhoid Fever",
+        "encounter_summary": "Ngozi presents with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 10 days. No jaundice, no neck stiffness. BP 116/76 mmHg, PR 85 bpm, Temp 39.1°C, RR 18/min, SpO2 97% on room air, weight 62.0 kg. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times. Complicated enteric fever with suspected perforation, life-threatening presentation on a background of Hypertension, Albinism. Prolonged fever with abdominal symptoms, negative malaria RDT and Salmonella Typhi on blood culture confirms enteric fever. 1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Blood Culture, Liver Function Tests. 2. ceftriaxone 2 g intravenous once daily for 7 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Admitted for IV ceftriaxone, serial abdominal examination and surgical review for perforation. 5. Return urgently with severe abdominal pain, bloody or black stool, vomiting or confusion.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Late-stage human African trypanosomiasis with meningoencephalitis"
+            "Complicated enteric fever with suspected perforation"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Card Agglutination Test for Trypanosomiasis: CATT Positive",
-            "Cerebrospinal Fluid Analysis: White cells 64 cells/uL, Trypanosomes Seen",
-            "Full Blood Count: Hemoglobin 6.4 g/dL"
+            "White Blood Cell Count 3.1 x10^9/L",
+            "Growth at 48 hours Salmonella Typhi"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "fexinidazole 1800 mg once daily"
+            "ceftriaxone 2.0g",
+            "paracetamol 1000.0mg"
           ],
           "note_highlights": [
-            "Stuporous, marked daytime somnolence, wasting, tremor and ataxia"
+            "BP 116/76 mmHg, PR 85 bpm, Temp 39.1°C, RR 18/min, SpO2 97% on room air, weight 62.0 kg. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times."
           ]
         }
       },
@@ -114906,26 +114859,24 @@
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Trypanosomiasis (African sleeping sickness)",
-        "encounter_summary": "Chukwuma was seen in clinic with intermittent fevers, headaches, daytime sleepiness with night-time wakefulness and personality change for 3 months. Afebrile at review, enlarged soft posterior cervical lymph nodes (Winterbottom's sign), slowed responses, no focal neurology. Diagnosed with Human African trypanosomiasis (T. b. gambiense); referred to the sleeping sickness treatment centre for fexinidazole, with test of cure lumbar puncture schedule and family screening.",
+        "linked_condition": "Typhoid Fever",
+        "encounter_summary": "Chukwuma presents with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 1 week. No bloody stool, no jaundice, no neck stiffness. BP 120/76 mmHg, PR 55 bpm, Temp 38.7°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Febrile with relative bradycardia, coated tongue, diffuse abdominal tenderness, soft hepatosplenomegaly. Enteric (typhoid) fever, moderate presentation. Prolonged fever with abdominal symptoms, negative malaria RDT and Salmonella Typhi on blood culture confirms enteric fever. 1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Blood Culture, Liver Function Tests. 2. azithromycin 500 mg oral once daily for 7 days. 3. paracetamol 1000 mg oral four times daily for 3 days. 4. Complete azithromycin course, safe drinking water and hand hygiene at home, household contacts advised to seek care if febrile. 5. Return urgently with severe abdominal pain, bloody or black stool, vomiting or confusion.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Human African trypanosomiasis (T. b. gambiense)"
+            "Enteric (typhoid) fever"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Card Agglutination Test for Trypanosomiasis: CATT Positive",
-            "Cerebrospinal Fluid Analysis: White cells 18 cells/uL, Trypanosomes Seen",
-            "Full Blood Count: Hemoglobin 9.6 g/dL"
+            "White Blood Cell Count 3.9 x10^9/L",
+            "Growth at 48 hours Salmonella Typhi"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "fexinidazole 1800 mg once daily"
+            "azithromycin 500.0mg",
+            "paracetamol 1000.0mg"
           ],
           "note_highlights": [
-            "Afebrile at review, enlarged soft posterior cervical lymph nodes (Winterbottom's sign), slowed responses, no focal neurology"
+            "BP 120/76 mmHg, PR 55 bpm, Temp 38.7°C, RR 18/min, SpO2 97% on room air, weight 78.0 kg. Febrile with relative bradycardia, coated tongue, diffuse abdominal tenderness, soft hepatosplenomegaly."
           ]
         }
       },
@@ -115663,27 +115614,23 @@
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Trypanosomiasis (African sleeping sickness)",
-        "encounter_summary": "Fatuma was brought to the emergency department with intermittent fevers, headaches, daytime sleepiness with night-time wakefulness and personality change for 6 weeks. Stuporous, marked daytime somnolence, wasting, tremor and ataxia. Diagnosed with Late-stage human African trypanosomiasis with meningoencephalitis; admitted to the sleeping sickness centre for nifurtimox-eflornithine combination therapy, nutritional support and nursing care.",
+        "linked_condition": "Typhoid Fever",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Late-stage human African trypanosomiasis with meningoencephalitis"
+            "Complicated enteric fever with suspected perforation"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Card Agglutination Test for Trypanosomiasis: CATT Positive",
-            "Cerebrospinal Fluid Analysis: White cells 64 cells/uL, Trypanosomes Seen",
-            "Full Blood Count: Hemoglobin 6.4 g/dL"
+            "White Blood Cell Count 3.1 x10^9/L",
+            "Growth at 48 hours Salmonella Typhi"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "fexinidazole 1800 mg once daily"
+            "ceftriaxone 2.0g",
+            "paracetamol 1000.0mg"
           ],
-          "note_highlights": [
-            "Stuporous, marked daytime somnolence, wasting, tremor and ataxia"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -129927,25 +129874,22 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Herpes simplex virus infection",
-        "encounter_summary": "David was seen in clinic with painful genital ulcers, burning on urination and tender groin swellings for 2 days. Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy. Diagnosed with Genital herpes simplex infection, first episode; aciclovir for 7 days, salt water bathing, analgesia, partner notification, condom use and HIV and syphilis testing.",
+        "encounter_summary": "David was seen in clinic with fever, refusing food and drink, drooling and painful mouth sores for 2 days. Febrile and miserable, swollen bleeding gums with clustered shallow ulcers on the tongue and palate, drooling, tender submandibular nodes, moist mucosa with normal skin turgor. Diagnosed with Primary herpetic gingivostomatitis; aciclovir while within 72 hours of onset, paracetamol timed before feeds, cold milk, yoghurt and soft foods, small frequent fluids by cup or syringe, hydration reviewed in 48 hours.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Genital herpes simplex infection, first episode"
+            "Primary herpetic gingivostomatitis"
           ],
           "vitals_highlights": [
-            "Vital signs within normal limits for age"
+            "Fever"
           ],
-          "lab_highlights": [
-            "HIV Rapid Test: within normal limits",
-            "Syphilis Serology: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "aciclovir 200 mg three times daily",
+            "aciclovir 300 mg four times daily",
             "paracetamol 300 mg four times daily"
           ],
           "note_highlights": [
-            "Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy"
+            "Febrile and miserable, swollen bleeding gums with clustered shallow ulcers on the tongue and palate, drooling, tender submandibular nodes, moist mucosa with normal skin turgor"
           ]
         }
       },
@@ -136767,7 +136711,7 @@
     "age": 43,
     "sex": "M",
     "occupation": "Auto spare parts trader",
-    "address": "No. 160 Market Road, Onitsha",
+    "address": "Compound 160, off Market Road, Ossomala",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
@@ -136785,8 +136729,8 @@
       "religion": "Anglican Christianity",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Low Income / Subsistence",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 15.0,
       "household_structure": "Lives with wife and three children",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -137208,8 +137152,8 @@
     "height_cm": 169.8,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 6.1414,
-      "lng": 6.8022
+      "lat": 6.0333,
+      "lng": 6.7833
     },
     "phone_number": "+234 816 211 9149"
   },
@@ -137712,27 +137656,22 @@
         "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Buruli ulcer",
-        "encounter_summary": "Sarah was seen in clinic with a painless swelling on the forearm that broke down into an enlarging ulcer over 6 weeks, living near a swampy area. Painless 4 cm ulcer with undermined edges and a necrotic white-yellow base, surrounding induration, no lymphadenopathy. Diagnosed with Buruli ulcer (Mycobacterium ulcerans infection); rifampicin and clarithromycin daily for 8 weeks, wound dressings, physiotherapy to prevent contractures, HIV test.",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Sarah presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 2 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth. BP 120/76 mmHg, PR 83 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 65.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Impetigo with localised cellulitis, mild presentation on a background of Albinism, Skin cancer, including albinism-related risk. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone. 1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Buruli ulcer (Mycobacterium ulcerans infection)"
+            "Impetigo with localised cellulitis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
-          "lab_highlights": [
-            "HIV Rapid Test: within normal limits"
-          ],
+          "vitals_highlights": [],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "rifampicin 600 mg once daily",
-            "clarithromycin 500 mg twice daily"
+            "flucloxacillin 500.0mg"
           ],
           "note_highlights": [
-            "Painless 4 cm ulcer with undermined edges and a necrotic white-yellow base, surrounding induration, no lymphadenopathy"
+            "BP 120/76 mmHg, PR 83 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 65.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling."
           ]
         }
       },
@@ -137771,27 +137710,22 @@
         "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Buruli ulcer",
-        "encounter_summary": "Sarah was seen in clinic with a painless swelling on the forearm that broke down into an enlarging ulcer over 2 months, living near a swampy area. Painless 4 cm ulcer with undermined edges and a necrotic white-yellow base, surrounding induration, no lymphadenopathy. Diagnosed with Buruli ulcer (Mycobacterium ulcerans infection); rifampicin and clarithromycin daily for 8 weeks, wound dressings, physiotherapy to prevent contractures, HIV test.",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Sarah presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 3 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth. BP 116/76 mmHg, PR 79 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 65.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Impetigo with localised cellulitis, mild presentation on a background of Albinism, Skin cancer, including albinism-related risk. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone. 1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Buruli ulcer (Mycobacterium ulcerans infection)"
+            "Impetigo with localised cellulitis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
-          "lab_highlights": [
-            "HIV Rapid Test: within normal limits"
-          ],
+          "vitals_highlights": [],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "rifampicin 600 mg once daily",
-            "clarithromycin 500 mg twice daily"
+            "flucloxacillin 500.0mg"
           ],
           "note_highlights": [
-            "Painless 4 cm ulcer with undermined edges and a necrotic white-yellow base, surrounding induration, no lymphadenopathy"
+            "BP 116/76 mmHg, PR 79 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 65.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling."
           ]
         }
       },
@@ -138055,25 +137989,22 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Herpes simplex virus infection",
-        "encounter_summary": "Anika was seen in clinic with painful genital ulcers, burning on urination and tender groin swellings for 3 days. Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy. Diagnosed with Genital herpes simplex infection, first episode; aciclovir for 7 days, salt water bathing, analgesia, partner notification, condom use and HIV and syphilis testing.",
+        "encounter_summary": "Anika was seen in clinic with fever, refusing food and drink, drooling and painful mouth sores for 4 days. Febrile and miserable, swollen bleeding gums with clustered shallow ulcers on the tongue and palate, drooling, tender submandibular nodes, moist mucosa with normal skin turgor. Diagnosed with Primary herpetic gingivostomatitis; aciclovir while within 72 hours of onset, paracetamol timed before feeds, cold milk, yoghurt and soft foods, small frequent fluids by cup or syringe, hydration reviewed in 48 hours.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Genital herpes simplex infection, first episode"
+            "Primary herpetic gingivostomatitis"
           ],
           "vitals_highlights": [
-            "Vital signs within normal limits for age"
+            "Fever"
           ],
-          "lab_highlights": [
-            "HIV Rapid Test: within normal limits",
-            "Syphilis Serology: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "aciclovir 150 mg three times daily",
+            "aciclovir 250 mg four times daily",
             "paracetamol 240 mg four times daily"
           ],
           "note_highlights": [
-            "Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy"
+            "Febrile and miserable, swollen bleeding gums with clustered shallow ulcers on the tongue and palate, drooling, tender submandibular nodes, moist mucosa with normal skin turgor"
           ]
         }
       },
@@ -138215,7 +138146,7 @@
     "age": 37,
     "sex": "M",
     "occupation": "Taxi driver",
-    "address": "Plot 84, School Road, Tamale",
+    "address": "Off School Road, 4 km from the market, Bui",
     "marital_status": "Married",
     "has_insurance": true,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -138231,8 +138162,8 @@
       "religion": "Pentecostal Christianity",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 5.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 18.0,
       "household_structure": "Lives with wife and two children",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -138336,8 +138267,8 @@
     "height_cm": 173.8,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 9.4008,
-      "lng": -0.8393
+      "lat": 8.2833,
+      "lng": -2.2333
     },
     "phone_number": "+233 20 710 5438"
   },
@@ -145845,7 +145776,7 @@
     "age": 45,
     "sex": "F",
     "occupation": "Petty trader",
-    "address": "House 69, Old Post Office Road, Ilesa",
+    "address": "Off Old Post Office Road, 4 km from the market, Ipetu-Ijesa",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -145861,8 +145792,8 @@
       "religion": "Anglican Christianity",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Low Income / Subsistence",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 5.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 12.0,
       "household_structure": "Lives with her three children; husband works away",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -146128,8 +146059,8 @@
     "height_cm": 160.6,
     "pregnancy_status": "No current or prior pregnancy",
     "coordinates": {
-      "lat": 7.6167,
-      "lng": 4.7167
+      "lat": 7.5333,
+      "lng": 4.8
     },
     "phone_number": "+234 703 799 2470"
   },
@@ -150715,27 +150646,25 @@
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Pediatric malaria",
-        "encounter_summary": "Palesa was seen in clinic with fever, reduced feeding, irritability and vomiting after feeds for 2 days. Febrile, alert and interactive, mild pallor, no chest indrawing, capillary refill under 2 seconds, spleen palpable 2 cm. Diagnosed with Falciparum malaria in a child; artemether/lumefantrine by weight with a fatty feed, repeat the dose if vomited within 30 minutes, tepid sponging and continued breastfeeding.",
+        "linked_condition": "Acute Gastroenteritis",
+        "encounter_summary": "Palesa was brought in by a parent, who reports watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 1 day. No blood in stool, no severe abdominal pain, passing urine. BP 103/65 mmHg, PR 97 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 37.9 kg. Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds. Acute infectious gastroenteritis, mild presentation on a background of Schizophrenia. Acute diarrhoea and vomiting with no dysentery or surgical signs, most likely viral; hydration status dictates management. 1. Investigations: Electrolytes and Renal Function. 2. oral rehydration salts 100 mL oral as needed, until diarrhoea stops. 3. zinc sulfate 20 mg oral once daily for 10 days. 4. ORS after every loose stool, continue normal diet and breastfeeding, zinc for 10 days in children, hand washing. 5. Return with blood in stool, persistent vomiting, reduced urine, drowsiness or fever beyond 3 days.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Falciparum malaria in a child"
+            "Acute infectious gastroenteritis"
           ],
-          "vitals_highlights": [
-            "Fever"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Malaria Rapid Diagnostic Test: P. falciparum HRP2 antigen Positive",
-            "Full Blood Count: Hemoglobin 9.6 g/dL",
-            "Random Blood Glucose: within normal limits"
+            "Sodium 134 mmol/L",
+            "Potassium 3.3 mmol/L",
+            "Urea 8.4 mmol/L"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "artemether/lumefantrine 80 mg twice daily",
-            "paracetamol 540 mg four times daily"
+            "oral rehydration salts 100.0mL",
+            "zinc sulfate 20.0mg"
           ],
           "note_highlights": [
-            "Febrile, alert and interactive, mild pallor, no chest indrawing, capillary refill under 2 seconds, spleen palpable 2 cm"
+            "BP 103/65 mmHg, PR 97 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 37.9 kg. Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds."
           ]
         }
       },
@@ -150825,27 +150754,25 @@
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Pediatric malaria",
-        "encounter_summary": "Palesa was seen in clinic with fever, reduced feeding, irritability and vomiting after feeds for 1 day. Febrile, alert and interactive, mild pallor, no chest indrawing, capillary refill under 2 seconds, spleen palpable 2 cm. Diagnosed with Falciparum malaria in a child; artemether/lumefantrine by weight with a fatty feed, repeat the dose if vomited within 30 minutes, tepid sponging and continued breastfeeding.",
+        "linked_condition": "Acute Gastroenteritis",
+        "encounter_summary": "Palesa was brought in by a parent, who reports watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 3 days. No blood in stool, no severe abdominal pain, passing urine. BP 105/65 mmHg, PR 99 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 39.5 kg. Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds. Acute infectious gastroenteritis, mild presentation on a background of Schizophrenia. Acute diarrhoea and vomiting with no dysentery or surgical signs, most likely viral; hydration status dictates management. 1. Investigations: Electrolytes and Renal Function. 2. oral rehydration salts 100 mL oral as needed, until diarrhoea stops. 3. zinc sulfate 20 mg oral once daily for 10 days. 4. ORS after every loose stool, continue normal diet and breastfeeding, zinc for 10 days in children, hand washing. 5. Return with blood in stool, persistent vomiting, reduced urine, drowsiness or fever beyond 3 days.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Falciparum malaria in a child"
+            "Acute infectious gastroenteritis"
           ],
-          "vitals_highlights": [
-            "Fever"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [
-            "Malaria Rapid Diagnostic Test: P. falciparum HRP2 antigen Positive",
-            "Full Blood Count: Hemoglobin 9.6 g/dL",
-            "Random Blood Glucose: within normal limits"
+            "Sodium 134 mmol/L",
+            "Potassium 3.3 mmol/L",
+            "Urea 8.4 mmol/L"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "artemether/lumefantrine 80 mg twice daily",
-            "paracetamol 600 mg four times daily"
+            "oral rehydration salts 100.0mL",
+            "zinc sulfate 20.0mg"
           ],
           "note_highlights": [
-            "Febrile, alert and interactive, mild pallor, no chest indrawing, capillary refill under 2 seconds, spleen palpable 2 cm"
+            "BP 105/65 mmHg, PR 99 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 39.5 kg. Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds."
           ]
         }
       },
@@ -154001,24 +153928,22 @@
         "planned_date_offset": "-9 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cutaneous leishmaniasis",
-        "encounter_summary": "Blessing was seen in clinic with a slowly enlarging painless crusted sore on the cheek for 6 weeks, after sandfly bites. Single 2 cm ulcerated nodule with raised indurated border and central crust, no satellite lesions, no lymphadenopathy. Diagnosed with Cutaneous leishmaniasis; topical paromomycin for 20 days with lesion photographs; cryotherapy if not healing in 6 weeks; sandfly bite prevention.",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Blessing presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 2 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth. BP 119/76 mmHg, PR 82 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 68.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Impetigo with localised cellulitis, mild presentation on a background of Chronic Heart Failure. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone. 1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Cutaneous leishmaniasis"
+            "Impetigo with localised cellulitis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "paromomycin ointment 15 % twice daily"
+            "flucloxacillin 500.0mg"
           ],
           "note_highlights": [
-            "Single 2 cm ulcerated nodule with raised indurated border and central crust, no satellite lesions, no lymphadenopathy"
+            "BP 119/76 mmHg, PR 82 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 68.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling."
           ]
         }
       },
@@ -157095,7 +157020,7 @@
     "age": 9,
     "sex": "F",
     "occupation": "Primary school pupil",
-    "address": "House 216, Station Road, Benin City",
+    "address": "Off Station Road, 12 km from the market, Udo",
     "marital_status": "Single",
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -157111,8 +157036,8 @@
       "religion": "Pentecostal Christianity",
       "education_level": "Primary Education",
       "socioeconomic_status": "Low Income / Subsistence",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 5.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 17.0,
       "household_structure": "Lives with parents and two siblings",
       "health_decision_maker": "Parent or Family Elder",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -157193,24 +157118,22 @@
         "planned_date_offset": "-7 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cutaneous leishmaniasis",
-        "encounter_summary": "Peace was seen in clinic with a slowly enlarging painless crusted sore on the cheek for 3 months, after sandfly bites. Single 2 cm ulcerated nodule with raised indurated border and central crust, no satellite lesions, no lymphadenopathy. Diagnosed with Cutaneous leishmaniasis; topical paromomycin for 20 days with lesion photographs; cryotherapy if not healing in 6 weeks; sandfly bite prevention.",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Peace was brought in by a parent, who reports spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 4 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth. BP 110/68 mmHg, PR 96 bpm, Temp 37.2°C, RR 21/min, SpO2 98% on room air, weight 32.3 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Impetigo with localised cellulitis, mild presentation. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone. 1. flucloxacillin 375 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Cutaneous leishmaniasis"
+            "Impetigo with localised cellulitis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "paromomycin ointment 15 % twice daily"
+            "flucloxacillin 375.0mg"
           ],
           "note_highlights": [
-            "Single 2 cm ulcerated nodule with raised indurated border and central crust, no satellite lesions, no lymphadenopathy"
+            "BP 110/68 mmHg, PR 96 bpm, Temp 37.2°C, RR 21/min, SpO2 98% on room air, weight 32.3 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling."
           ]
         }
       },
@@ -157566,8 +157489,8 @@
     "height_cm": 135.0,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 6.335,
-      "lng": 5.6037
+      "lat": 6.3167,
+      "lng": 5.4333
     },
     "phone_number": "+234 915 381 1855"
   },
@@ -170614,7 +170537,7 @@
     "age": 23,
     "sex": "F",
     "occupation": "Homemaker",
-    "address": "House 3, Ring Road, Bishoftu",
+    "address": "Homestead 3, Ring Road, Gimbi",
     "marital_status": "Married",
     "has_insurance": true,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -170635,8 +170558,8 @@
       "religion": "Ethiopian Orthodox Tewahedo Christianity",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 16.0,
       "household_structure": "Lives with husband and one child",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -171323,8 +171246,8 @@
     "height_cm": 162.1,
     "pregnancy_status": "No current or prior pregnancy",
     "coordinates": {
-      "lat": 8.751,
-      "lng": 38.976
+      "lat": 9.1667,
+      "lng": 35.8333
     },
     "phone_number": "+251 70 874 0214"
   },
@@ -171872,25 +171795,22 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Herpes simplex virus infection",
-        "encounter_summary": "Winnie was seen in clinic with painful genital ulcers, burning on urination and tender groin swellings for 4 days. Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy. Diagnosed with Genital herpes simplex infection, first episode; aciclovir for 7 days, salt water bathing, analgesia, partner notification, condom use and HIV and syphilis testing.",
+        "encounter_summary": "Winnie was seen in clinic with fever, refusing food and drink, drooling and painful mouth sores for 4 days. Febrile and miserable, swollen bleeding gums with clustered shallow ulcers on the tongue and palate, drooling, tender submandibular nodes, moist mucosa with normal skin turgor. Diagnosed with Primary herpetic gingivostomatitis; aciclovir while within 72 hours of onset, paracetamol timed before feeds, cold milk, yoghurt and soft foods, small frequent fluids by cup or syringe, hydration reviewed in 48 hours.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Genital herpes simplex infection, first episode"
+            "Primary herpetic gingivostomatitis"
           ],
           "vitals_highlights": [
-            "Vital signs within normal limits for age"
+            "Fever"
           ],
-          "lab_highlights": [
-            "HIV Rapid Test: within normal limits",
-            "Syphilis Serology: within normal limits"
-          ],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "aciclovir 100 mg three times daily",
+            "aciclovir 200 mg four times daily",
             "paracetamol 180 mg four times daily"
           ],
           "note_highlights": [
-            "Multiple shallow painful ulcers on an erythematous base, tender bilateral inguinal lymphadenopathy"
+            "Febrile and miserable, swollen bleeding gums with clustered shallow ulcers on the tongue and palate, drooling, tender submandibular nodes, moist mucosa with normal skin turgor"
           ]
         }
       },
@@ -174894,7 +174814,7 @@
     "age": 58,
     "sex": "M",
     "occupation": "Taxi driver",
-    "address": "No. 154 Market Road, Kumasi",
+    "address": "Family compound 154, Market Road, Mankranso",
     "marital_status": "Married",
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
@@ -174912,8 +174832,8 @@
       "religion": "Methodist Christianity",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 13.0,
       "household_structure": "Lives with wife",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Does not use traditional or complementary medicine",
@@ -175634,8 +175554,8 @@
     "height_cm": 172.9,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 6.6885,
-      "lng": -1.6244
+      "lat": 6.7833,
+      "lng": -2.1
     },
     "phone_number": "+233 50 009 3215"
   },
@@ -180798,29 +180718,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Neonatal Fever",
-        "encounter_summary": "Neema was admitted to the ward with fever, poor feeding and reduced activity for 1 day. Febrile, floppy and unresponsive to stimulation, cold mottled peripheries, capillary refill 5 seconds, grunting. Diagnosed with Neonatal sepsis with septic shock; neonatal intensive care: fluid bolus 10 mL/kg, IV ampicillin and gentamicin, glucose correction, oxygen and thermal support.",
+        "encounter_summary": "Neema was admitted to the ward with watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 2 days. Lethargic, sunken eyes, dry mucosa, skin pinch returns slowly, tachycardic with cool peripheries. Diagnosed with Acute gastroenteritis with severe dehydration; admitted for IV Ringer's lactate rehydration, electrolyte correction and antiemetic, then ORS and early refeeding.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Neonatal sepsis with septic shock"
+            "Acute gastroenteritis with severe dehydration"
           ],
           "vitals_highlights": [
-            "Fever",
-            "Hypotension",
-            "Tachypnoea"
+            "Tachycardia"
           ],
           "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
-            "Blood Culture: Growth at 48 hours Klebsiella pneumoniae",
-            "Cerebrospinal Fluid Analysis: within normal limits",
-            "Random Blood Glucose: within normal limits"
+            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "ampicillin 150 mg every 12 hours",
-            "gentamicin 15 mg once daily"
+            "Ringer's lactate 120 mL every 8 hours",
+            "ondansetron 0.5 mg every 8 hours",
+            "oral rehydration salts 100 mL as needed"
           ],
           "note_highlights": [
-            "Febrile, floppy and unresponsive to stimulation, cold mottled peripheries, capillary refill 5 seconds, grunting"
+            "Lethargic, sunken eyes, dry mucosa, skin pinch returns slowly, tachycardic with cool peripheries"
           ]
         }
       },
@@ -205568,25 +205484,23 @@
         "planned_date_offset": "-10 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Onchocerciasis (skin manifestations)",
-        "encounter_summary": "Obinna was seen in clinic with intense itching with a papular rash and skin nodules over the hips for about 2 years, living near a fast-flowing river. Excoriated papular dermatitis, depigmented patches on the shins, firm non-tender nodules over the iliac crests, visual acuity 6/9 both eyes. Diagnosed with Onchocerciasis (river blindness) with onchodermatitis; ivermectin single dose repeated 6-monthly, antihistamine for itch, eye examination, Loa loa co-infection excluded before treatment.",
+        "linked_condition": "Scabies (communicable skin infestation)",
+        "encounter_summary": "Obinna presents with intense itching worse at night with a rash between the fingers, wrists and waist for 2 weeks, with family members also itching. No fever, no crusted plaques. BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 80.0 kg. Excoriated papules and burrows in the finger webs, flexor wrists, axillae and waistband area. Scabies, moderate presentation on a background of Type 2 Diabetes Mellitus. Nocturnal itch with burrows in typical sites and affected household contacts. 1. permethrin cream 5 % topical every 24 hours, overnight application repeated after 7 days. 2. cetirizine 10 mg oral once daily for 2 weeks. 3. Permethrin 5% cream neck to toes left overnight, repeated after 7 days, all household members treated at the same time, wash bedding and clothes in hot water. 4. Itch can persist 2 to 4 weeks after cure; return with fever, spreading pus or new burrows after 2 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Onchocerciasis (river blindness) with onchodermatitis"
+            "Scabies"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "ivermectin 12 mg every 24 hours",
-            "cetirizine 10 mg once daily"
+            "permethrin cream 5.0%",
+            "cetirizine 10.0mg"
           ],
           "note_highlights": [
-            "Excoriated papular dermatitis, depigmented patches on the shins, firm non-tender nodules over the iliac crests, visual acuity 6/9 both eyes"
+            "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 80.0 kg. Excoriated papules and burrows in the finger webs, flexor wrists, axillae and waistband area."
           ]
         }
       },
@@ -206329,26 +206243,22 @@
         "planned_date_offset": "-3 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Onchocerciasis",
-        "encounter_summary": "Bethlehem was admitted to the ward with intense itching with a papular rash and skin nodules over the hips for several years, living near a fast-flowing river. Leopard skin depigmentation, lichenified skin, reduced visual acuity with sclerosing keratitis. Diagnosed with Onchocerciasis with sclerosing keratitis; ivermectin, ophthalmology referral for keratitis and low vision support.",
+        "linked_condition": "Scabies (communicable skin infestation)",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Onchocerciasis with sclerosing keratitis"
+            "Scabies with secondary bacterial infection"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "ivermectin 12 mg every 24 hours",
-            "cetirizine 10 mg once daily"
+            "permethrin cream 5.0%",
+            "flucloxacillin 500.0mg"
           ],
-          "note_highlights": [
-            "Leopard skin depigmentation, lichenified skin, reduced visual acuity with sclerosing keratitis"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -208413,7 +208323,7 @@
     "age": 7,
     "sex": "M",
     "occupation": "Primary school student",
-    "address": "House 22, Station Road, Durban",
+    "address": "Plot 22, Station Road, Mkuze",
     "marital_status": "Not applicable (child)",
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
@@ -208429,8 +208339,8 @@
       "religion": "Hinduism",
       "education_level": "Primary Education",
       "socioeconomic_status": "Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 3.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 18.0,
       "household_structure": "Lives with parents and sibling",
       "health_decision_maker": "Parent or Family Elder",
       "traditional_medicine_use": "Does not use traditional or complementary medicine",
@@ -209000,8 +208910,8 @@
     "height_cm": 112.8,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": -29.8587,
-      "lng": 31.0218
+      "lat": -27.6167,
+      "lng": 32.0333
     },
     "phone_number": "+27 62 627 7371"
   },
@@ -209359,7 +209269,7 @@
     "age": 26,
     "sex": "F",
     "occupation": "Hair stylist",
-    "address": "No. 38 Hospital Road, Benin City",
+    "address": "Off Hospital Road, 9 km from the market, Iguobazuwa",
     "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
@@ -209381,8 +209291,8 @@
       "religion": "Pentecostal Christianity",
       "education_level": "Tertiary Education (University / Polytechnic)",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 18.0,
       "household_structure": "Lives with husband",
       "health_decision_maker": "Self",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -210106,8 +210016,8 @@
     "height_cm": 156.8,
     "pregnancy_status": "No current or prior pregnancy",
     "coordinates": {
-      "lat": 6.335,
-      "lng": 5.6037
+      "lat": 6.45,
+      "lng": 5.3667
     },
     "phone_number": "+234 706 630 4287"
   },
@@ -213857,7 +213767,7 @@
     "age": 12,
     "sex": "F",
     "occupation": "Primary school student",
-    "address": "No. 35 Church Street, Enugu",
+    "address": "Family compound 35, Church Street, Achi",
     "marital_status": "Single",
     "has_insurance": false,
     "health_literacy": "Medium Health Literacy",
@@ -213876,8 +213786,8 @@
       "religion": "Roman Catholic",
       "education_level": "Primary Education",
       "socioeconomic_status": "Lower-Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 4.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 11.0,
       "household_structure": "Lives with parents and siblings",
       "health_decision_maker": "Parent or Family Elder",
       "traditional_medicine_use": "Uses traditional/herbal remedies alongside formal care",
@@ -214519,8 +214429,8 @@
     "height_cm": 149.4,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 6.4584,
-      "lng": 7.5464
+      "lat": 6.25,
+      "lng": 7.2333
     },
     "phone_number": "+234 807 703 8604"
   },
@@ -216866,26 +216776,22 @@
         "planned_date_offset": "-14 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Onchocerciasis",
-        "encounter_summary": "Tobi was admitted to the ward with intense itching with a papular rash and skin nodules over the hips for 3 years, living near a fast-flowing river. Leopard skin depigmentation, lichenified skin, reduced visual acuity with sclerosing keratitis. Diagnosed with Onchocerciasis with sclerosing keratitis; ivermectin, ophthalmology referral for keratitis and low vision support.",
+        "linked_condition": "Scabies (communicable skin infestation)",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Onchocerciasis with sclerosing keratitis"
+            "Scabies with secondary bacterial infection"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "ivermectin 12 mg every 24 hours",
-            "cetirizine 10 mg once daily"
+            "permethrin cream 5.0%",
+            "flucloxacillin 500.0mg"
           ],
-          "note_highlights": [
-            "Leopard skin depigmentation, lichenified skin, reduced visual acuity with sclerosing keratitis"
-          ]
+          "note_highlights": []
         }
       },
       {
@@ -219164,27 +219070,22 @@
         "planned_date_offset": "-5 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Buruli ulcer",
-        "encounter_summary": "Morenike was seen in clinic with a painless swelling on the forearm that broke down into an enlarging ulcer over 6 weeks, living near a swampy area. Painless 4 cm ulcer with undermined edges and a necrotic white-yellow base, surrounding induration, no lymphadenopathy. Diagnosed with Buruli ulcer (Mycobacterium ulcerans infection); rifampicin and clarithromycin daily for 8 weeks, wound dressings, physiotherapy to prevent contractures, HIV test.",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Morenike presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 3 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth. BP 120/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Impetigo with localised cellulitis, moderate presentation on a background of Post-polio syndrome / residual paralysis. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone. 1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Buruli ulcer (Mycobacterium ulcerans infection)"
+            "Impetigo with localised cellulitis"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
-          "lab_highlights": [
-            "HIV Rapid Test: within normal limits"
-          ],
+          "vitals_highlights": [],
+          "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "rifampicin 600 mg once daily",
-            "clarithromycin 500 mg twice daily"
+            "flucloxacillin 500.0mg"
           ],
           "note_highlights": [
-            "Painless 4 cm ulcer with undermined edges and a necrotic white-yellow base, surrounding induration, no lymphadenopathy"
+            "BP 120/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling."
           ]
         }
       },
@@ -220376,7 +220277,7 @@
     "age": 9,
     "sex": "F",
     "occupation": "Primary school student",
-    "address": "90 Hospital Road, Ibadan",
+    "address": "Compound 90, off Hospital Road, Ado-Awaye",
     "marital_status": "Not applicable (child)",
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
@@ -220392,8 +220293,8 @@
       "religion": "Anglican Christianity",
       "education_level": "Primary Education",
       "socioeconomic_status": "Middle Income",
-      "residence_type": "Urban",
-      "distance_to_nearest_facility_km": 3.0,
+      "residence_type": "Rural",
+      "distance_to_nearest_facility_km": 16.0,
       "household_structure": "Lives with parents and siblings",
       "health_decision_maker": "Parent or Family Elder",
       "traditional_medicine_use": "Does not use traditional or complementary medicine",
@@ -220494,8 +220395,8 @@
     "height_cm": 123.5,
     "pregnancy_status": "Not applicable",
     "coordinates": {
-      "lat": 7.3775,
-      "lng": 3.947
+      "lat": 7.9833,
+      "lng": 3.3667
     },
     "phone_number": "+234 706 612 1376"
   },
@@ -223935,20 +223836,20 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Stroke / Cerebrovascular Accident (FAST criteria)",
-        "encounter_summary": "Blessing was brought to the emergency department with sudden right-sided weakness, facial droop and slurred speech that began 6 hours before arrival. FAST positive: right facial droop, right arm and leg power 3/5, dysarthria, GCS 15, NIHSS 8, bedside glucose normal. Diagnosed with Acute ischaemic stroke; swallow screen before oral intake, aspirin 300 mg once haemorrhage excluded (thrombolysis if within 4.5 hours and available), permissive BP unless above 220/120, statin, early mobilisation and stroke rehabilitation.",
+        "encounter_summary": "Blessing was brought to the emergency department with sudden right-sided weakness, facial droop and slurred speech that began about 2 hours before arrival. GCS 9, dense right hemiplegia with global aphasia and gaze deviation to the left, NIHSS 22. Diagnosed with Large-territory ischaemic stroke with cerebral oedema; airway protection, head elevation 30 degrees, nasogastric feeding, aspirin, DVT prevention, and neurosurgical review for malignant oedema.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Acute ischaemic stroke"
+            "Large-territory ischaemic stroke with cerebral oedema"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
             "Random Blood Glucose: within normal limits",
-            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Fasting Lipid Profile: Total cholesterol 7.6 mmol/L, LDL cholesterol 5.4 mmol/L, HDL cholesterol 0.8 mmol/L, Triglycerides 3.8 mmol/L",
             "Full Blood Count: within normal limits",
             "Renal Function Panel: within normal limits",
-            "Coagulation Screen: within normal limits"
+            "Coagulation Screen: INR 1.6, Activated partial thromboplastin time 48 s"
           ],
           "imaging_highlights": [
             "Head CT: Acute left middle cerebral artery territory infarct"
@@ -223958,7 +223859,7 @@
             "atorvastatin 40 mg once daily"
           ],
           "note_highlights": [
-            "FAST positive: right facial droop, right arm and leg power 3/5, dysarthria, GCS 15, NIHSS 8, bedside glucose normal"
+            "GCS 9, dense right hemiplegia with global aphasia and gaze deviation to the left, NIHSS 22"
           ]
         }
       },
@@ -226185,26 +226086,22 @@
         "planned_date_offset": "-3 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Onchocerciasis",
-        "encounter_summary": "Ijeoma was admitted to the ward with intense itching with a papular rash and skin nodules over the hips for about 2 years, living near a fast-flowing river. Leopard skin depigmentation, lichenified skin, reduced visual acuity with sclerosing keratitis. Diagnosed with Onchocerciasis with sclerosing keratitis; ivermectin, ophthalmology referral for keratitis and low vision support.",
+        "linked_condition": "Scabies (communicable skin infestation)",
+        "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Onchocerciasis with sclerosing keratitis"
+            "Scabies with secondary bacterial infection"
           ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
+          "vitals_highlights": [],
           "lab_highlights": [],
           "imaging_highlights": [],
           "medication_highlights": [
-            "ivermectin 12 mg every 24 hours",
-            "cetirizine 10 mg once daily"
+            "permethrin cream 5.0%",
+            "flucloxacillin 500.0mg"
           ],
-          "note_highlights": [
-            "Leopard skin depigmentation, lichenified skin, reduced visual acuity with sclerosing keratitis"
-          ]
+          "note_highlights": []
         }
       },
       {

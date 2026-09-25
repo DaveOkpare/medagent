@@ -46,10 +46,11 @@ from typing import Any, Dict, List, Optional
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.cultural_health_context import cultural_context_for
-from data.encounter_clinical_library import has_template, template_for
+from data.encounter_clinical_library import has_template, template_for, template_for_patient
 from data.patients_store import load_patients
 from data.presentation_axes import inquiry_note, presentation_note
 from data.session_seeds_store import load_session_seeds, save_session_seeds
+from jobs.common.date_offsets import parse_date_offset_days_ago
 
 # ==========================================================================
 # LAY-PHRASE LOOKUP TABLES
@@ -355,9 +356,25 @@ _PRESENTING_TYPES = (
 )
 
 
-def _authored_history(condition: str) -> Optional[str]:
-    """The condition's authored presenting history, when the clinical library has one."""
-    return template_for(condition).history if has_template(condition) else None
+DAYS_PER_YEAR = 365.0
+
+
+def _age_at(patient: Dict[str, Any], session: Dict[str, Any]) -> float:
+    """The patient's age when this conversation happened, not the age they are now."""
+    days_ago = parse_date_offset_days_ago(session.get("date_offset") or "") or 0.0
+    return max(0.0, float(patient["age"]) - days_ago / DAYS_PER_YEAR)
+
+
+def _authored_history(condition: str, patient: Dict[str, Any], session: Dict[str, Any]) -> Optional[str]:
+    """The presenting history for this condition as this patient would tell it.
+
+    A condition whose story differs by age or sex carries variants, and the complaint a patient
+    leads with has to come from the variant that describes them: a child's first herpes infection
+    is in the mouth, so the brief cannot have a toddler leading with genital ulcers.
+    """
+    if not has_template(condition):
+        return None
+    return template_for_patient(template_for(condition), _age_at(patient, session), patient["sex"]).history
 
 
 def _diversity_note(seg: Dict[str, Any], patient: Dict[str, Any], session: Dict[str, Any]) -> str:
@@ -379,7 +396,7 @@ def _diversity_note(seg: Dict[str, Any], patient: Dict[str, Any], session: Dict[
     keys = (patient["mrn_no"], session["session_id"], seg["segment_id"], seg["specific_condition_name"])
     if seg["discussion_type"] not in _PRESENTING_TYPES:
         return inquiry_note(patient, *keys)
-    return presentation_note(patient, _authored_history(seg["specific_condition_name"]), *keys,
+    return presentation_note(patient, _authored_history(seg["specific_condition_name"], patient, session), *keys,
                              condition=seg["specific_condition_name"])
 
 

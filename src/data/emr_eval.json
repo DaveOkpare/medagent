@@ -57458,61 +57458,54 @@
         "mrn_no": "EV000068",
         "event_index": 4,
         "date_offset": "-6 months",
-        "setting": "ICU / Intensive Care",
+        "setting": "Emergency Department",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Severe Malaria with Complications (severe anemia, hypoglycemia)",
+        "linked_condition": "Typhoid Fever",
         "diagnoses": [
           {
-            "name": "Severe falciparum malaria with severe anaemia and hypoglycaemia",
-            "icd10_code": "B50.8"
+            "name": "Complicated enteric fever with suspected perforation",
+            "icd10_code": "A01.0"
           }
         ]
       },
       "vitals": {
-        "BP": "98/60",
+        "BP": "112/72",
         "PR": 90,
-        "Temp_celsius": 39.3,
-        "RR": 28,
-        "oxygen_saturation_pct": 96,
+        "Temp_celsius": 39.1,
+        "RR": 20,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 46.1,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 158.7
       },
       "note": {
-        "note_type": "ICU Daily Progress Note",
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Sipho Botha",
-          "sex": "M",
-          "specialty": "Emergency Medicine",
+          "name": "Dr. Nomvula Van der Merwe",
+          "sex": "F",
+          "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Severe falciparum malaria with severe anaemia and hypoglycaemia, life-threatening: 10% dextrose bolus then maintenance, IV artesunate, transfuse packed red cells, hourly glucose until stable, then oral ACT The family had returned two weeks earlier from a trip to the Mpumalanga lowveld, which is where the exposure is presumed to have happened.",
-          "daily_notes": "Day 1: Themba presents with fever, vomiting, extreme weakness, breathlessness and increasing drowsiness for 3 days. No head injury, no known diabetes, no bleeding. Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L. Started artesunate 108 mg intravenous every 12 hours; dextrose 10% 230 mL intravenous every 8 hours. Day 2-3: was transfused 2 units, hypoglycaemia corrected, completed IV artesunate and was discharged on oral ACT with haemoglobin 8.9 g/dL. The family had returned two weeks earlier from a trip to the Mpumalanga lowveld, which is where the exposure is presumed to have happened.",
-          "assessment": "Severe malaria with haemoglobin under 5 g/dL and hypoglycaemia requires IV artesunate, dextrose and transfusion. Impression: Severe falciparum malaria with severe anaemia and hypoglycaemia, life-threatening. Imported case: the family had returned two weeks earlier from a trip to the Mpumalanga lowveld, which is where the exposure is presumed to have happened.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 98/60 mmHg, PR 90 bpm, RR 28/min, SpO2 96%, Temp 39.3°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "subjective": "Themba presents with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 1 week. No jaundice, no neck stiffness.",
+          "objective": "BP 112/72 mmHg, PR 90 bpm, Temp 39.1°C, RR 20/min, SpO2 97% on room air, weight 46.1 kg. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times.",
+          "assessment": "Complicated enteric fever with suspected perforation, life-threatening presentation. Prolonged fever with abdominal symptoms, negative malaria RDT and Salmonella Typhi on blood culture confirms enteric fever.",
+          "plan": "1. Investigations: Malaria Rapid Diagnostic Test, Full Blood Count, Blood Culture, Liver Function Tests. 2. ceftriaxone 2 g intravenous once daily for 7 days. 3. paracetamol 720 mg oral four times daily for 3 days. 4. Admitted for IV ceftriaxone, serial abdominal examination and surgical review for perforation. 5. Return urgently with severe abdominal pain, bloody or black stool, vomiting or confusion."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Blood Film for Malaria Parasites",
+          "panel_name": "Malaria Rapid Diagnostic Test",
           "metrics": [
             {
-              "name": "Parasite density",
-              "observed_value": "260,000 parasites/uL",
-              "reference_range": "None seen",
-              "is_abnormal": true
-            },
-            {
-              "name": "Species",
-              "observed_value": "P. falciparum",
-              "reference_range": "None seen",
-              "is_abnormal": true
+              "name": "P. falciparum HRP2 antigen",
+              "observed_value": "Negative",
+              "reference_range": "Negative",
+              "is_abnormal": false
             }
           ]
         },
@@ -57522,74 +57515,56 @@
           "metrics": [
             {
               "name": "Hemoglobin",
-              "observed_value": "4.6 g/dL",
+              "observed_value": "12.4 g/dL",
               "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
               "is_abnormal": false
             },
             {
+              "name": "White Blood Cell Count",
+              "observed_value": "3.1 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
               "name": "Platelet Count",
-              "observed_value": "48 x10^9/L",
+              "observed_value": "240 x10^9/L",
               "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Culture",
+          "metrics": [
+            {
+              "name": "Growth at 48 hours",
+              "observed_value": "Salmonella Typhi",
+              "reference_range": "No growth",
               "is_abnormal": true
             }
           ]
         },
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Blood Glucose",
+          "panel_name": "Liver Function Tests",
           "metrics": [
             {
-              "name": "Glucose",
-              "observed_value": "2.1 mmol/L",
-              "reference_range": "3.9-7.8 mmol/L",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Renal Function Panel",
-          "metrics": [
-            {
-              "name": "Creatinine",
-              "observed_value": "486 umol/L",
-              "reference_range": "53-106 umol/L",
-              "is_abnormal": true
+              "name": "ALT",
+              "observed_value": "44 U/L",
+              "reference_range": "7-56 U/L",
+              "is_abnormal": false
             },
             {
-              "name": "Urea",
-              "observed_value": "28.4 mmol/L",
-              "reference_range": "2.5-7.8 mmol/L",
-              "is_abnormal": true
+              "name": "Total bilirubin",
+              "observed_value": "18 umol/L",
+              "reference_range": "5-21 umol/L",
+              "is_abnormal": false
             },
             {
-              "name": "Potassium",
-              "observed_value": "6.3 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "eGFR",
-              "observed_value": "11 mL/min/1.73m2",
-              "reference_range": ">90 mL/min/1.73m2",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Blood Group and Crossmatch",
-          "metrics": [
-            {
-              "name": "ABO/Rh group",
-              "observed_value": "B Rh positive",
-              "reference_range": "Not applicable",
+              "name": "Albumin",
+              "observed_value": "38 g/L",
+              "reference_range": "35-50 g/L",
               "is_abnormal": false
             }
           ]
@@ -57598,24 +57573,56 @@
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "artesunate",
-          "dosage": 108.0,
-          "dosage_unit": "mg",
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
           "route": "intravenous",
-          "frequency": "every 12 hours",
-          "duration": "at 0, 12 and 24 hours then daily until oral ACT",
+          "frequency": "once daily",
+          "duration": "7 days",
           "adherence_status_verified": true
         },
         {
-          "drug_name": "dextrose 10%",
-          "dosage": 230.0,
-          "dosage_unit": "mL",
-          "route": "intravenous",
-          "frequency": "every 8 hours",
-          "duration": "until eating and glucose stable",
+          "drug_name": "paracetamol",
+          "dosage": 720.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "3 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 4,
+        "planned_date_offset": "-6 months",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Typhoid Fever",
+        "encounter_summary": "Themba was brought to the emergency department with step-wise rising fever, frontal headache, abdominal discomfort, constipation and loss of appetite for 1 week. Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times. Diagnosed with Complicated enteric fever with suspected perforation; admitted for IV ceftriaxone, serial abdominal examination and surgical review for perforation.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Complicated enteric fever with suspected perforation"
+          ],
+          "vitals_highlights": [
+            "Fever"
+          ],
+          "lab_highlights": [
+            "Malaria Rapid Diagnostic Test: within normal limits",
+            "Full Blood Count: White Blood Cell Count 3.1 x10^9/L",
+            "Blood Culture: Growth at 48 hours Salmonella Typhi",
+            "Liver Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "ceftriaxone 2 g once daily",
+            "paracetamol 720 mg four times daily"
+          ],
+          "note_highlights": [
+            "Febrile, toxic and dehydrated, distended tender abdomen with guarding, confused at times"
+          ]
+        }
+      }
     },
     {
       "metadata": {
@@ -118926,21 +118933,21 @@
         "date_offset": "-13 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Cutaneous leishmaniasis",
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
         "diagnoses": [
           {
-            "name": "Cutaneous leishmaniasis",
-            "icd10_code": "B55.1"
+            "name": "Impetigo with localised cellulitis",
+            "icd10_code": "L01.0"
           }
         ]
       },
       "vitals": {
-        "BP": "117/76",
-        "PR": 75,
-        "Temp_celsius": 36.7,
-        "RR": 16,
+        "BP": "119/76",
+        "PR": 82,
+        "Temp_celsius": 37.2,
+        "RR": 17,
         "oxygen_saturation_pct": 98,
         "weight_kg": 57.2,
         "muac_cm": null,
@@ -118950,30 +118957,57 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Dr. Njeri Njuguna",
+          "name": "Dr. Wambui Kamau",
           "sex": "F",
-          "specialty": "Physician Associate"
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Mueni attends with a slowly enlarging painless crusted sore on the cheek for 3 months, after sandfly bites. No fever, no nasal or oral lesions, no weight loss.",
-          "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 57.2 kg. Single 2 cm ulcerated nodule with raised indurated border and central crust, no satellite lesions, no lymphadenopathy.",
-          "assessment": "Cutaneous leishmaniasis, mild presentation on a background of Hypertension, Alcohol Use Disorder, Chronic Liver Disease, Metabolic Syndrome. Chronic painless ulcerated nodule in an endemic area with Leishman-Donovan bodies on slit-skin smear.",
-          "plan": "1. paromomycin ointment 15 % topical twice daily for 20 days. 2. Topical paromomycin for 20 days with lesion photographs; cryotherapy if not healing in 6 weeks; sandfly bite prevention. 3. Return if the sore spreads, new sores appear, or lesions develop in the nose or mouth."
+          "subjective": "Mueni presents with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 2 days. No eye swelling, no fever above 38.5°C, no blisters in the mouth.",
+          "objective": "BP 119/76 mmHg, PR 82 bpm, Temp 37.2°C, RR 17/min, SpO2 98% on room air, weight 57.2 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling.",
+          "assessment": "Impetigo with localised cellulitis, mild presentation on a background of Hypertension, Alcohol Use Disorder, Chronic Liver Disease, Metabolic Syndrome. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone.",
+          "plan": "1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks."
         }
       },
       "lab_results": [],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "paromomycin ointment",
-          "dosage": 15.0,
-          "dosage_unit": "%",
-          "route": "topical",
-          "frequency": "twice daily",
-          "duration": "20 days",
+          "drug_name": "flucloxacillin",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "7 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "_plan_item": {
+        "event_index": 11,
+        "planned_date_offset": "-13 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Bacterial skin infection (cellulitis, impetigo)",
+        "encounter_summary": "Mueni was seen in clinic with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 2 days. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling. Diagnosed with Impetigo with localised cellulitis; oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Impetigo with localised cellulitis"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "flucloxacillin 500 mg four times daily"
+          ],
+          "note_highlights": [
+            "Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling"
+          ]
+        }
+      }
     },
     {
       "metadata": {
