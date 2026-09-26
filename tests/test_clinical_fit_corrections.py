@@ -5,7 +5,8 @@ import pytest
 from data.encounter_clinical_library import PatientVariant, template_for, template_for_patient
 from sampling.emr_encounter_builder import MENARCHE_AGE, MENOPAUSE_AGE, VisitPatient, applicable_negatives
 from sampling.fix_note_content import (
-    NoteContext, align_plan_orders, reconcile_exposure, restate_background, restate_duration,
+    NoteContext, align_plan_orders, reconcile_exposure, resolve_pregnancy_branch, restate_background,
+    restate_duration,
 )
 from sampling.fix_pregnancy_timeline import (
     DELIVERY_ENDS, GESTATION_BOUNDS_WEEKS, _as_offset, _conceptions_that_ended, _gestation_at_ending,
@@ -265,3 +266,45 @@ def test_an_encounter_with_nothing_to_stop_is_left_alone():
                              "route": "oral", "frequency": "four times daily"}], "1. paracetamol.")
     assert withdraw_unsafe_orders(event) == 0
     assert [order["drug_name"] for order in event["medications"]] == ["paracetamol"]
+
+
+# ---- a course of dated doses is not a daily order -------------------------------------------------
+
+
+def test_a_dated_course_states_its_days_rather_than_an_interval():
+    event = {"metadata": {}, "medications": [{"drug_name": "rabies vaccine", "dosage": 1.0, "dosage_unit": "mL",
+                                              "route": "intramuscular", "frequency": "on scheduled days",
+                                              "duration": "days 0, 3, 7 and 14"}]}
+    written = "2. rabies vaccine 1 mL intramuscular every 24 hours, days 0, 3, 7 and 2."
+    assert align_plan_orders(written, note_context(event)) == (
+        "2. rabies vaccine 1 mL intramuscular on scheduled days, days 0, 3, 7 and 14.")
+
+
+def test_a_teratogenic_dose_is_only_capped_where_a_pregnancy_is_recorded():
+    from sampling.fix_prescription_errors import _cap_retinol_in_pregnancy
+    from collections import Counter
+
+    order = {"drug_name": "vitamin A (retinol)", "dosage": 200000.0, "dosage_unit": "IU",
+             "route": "oral", "frequency": "on scheduled days", "duration": "days 1, 2 and 14"}
+    not_pregnant = {"metadata": {"diagnoses": [{"name": "Vitamin A deficiency with night blindness"}]}}
+    assert _cap_retinol_in_pregnancy(dict(order), not_pregnant, Counter()) is False
+
+    pregnant = {"metadata": {"diagnoses": [{"name": "Vitamin A deficiency with night blindness"},
+                                           {"name": "Pregnant state, incidental (13 weeks' gestation)"}]}}
+    capped = dict(order)
+    assert _cap_retinol_in_pregnancy(capped, pregnant, Counter()) is True
+    assert (capped["dosage"], capped["frequency"]) == (10000.0, "once daily")
+
+
+def test_a_conditional_is_only_resolved_where_a_pregnancy_is_recorded():
+    written = ("No eye pain, not pregnant. Vitamin A 200,000 IU on days 1, 2 and 14 "
+               "(lower daily dosing if pregnant), dietary counselling.")
+    context = NoteContext({"age": 35, "sex": "F", "medical_conditions": []},
+                          {"metadata": {"diagnoses": [{"name": "Pregnant state, incidental (13 weeks' gestation)"}]}})
+    resolved = resolve_pregnancy_branch(written, context)
+    assert "not pregnant" not in resolved
+    assert "Vitamin A 10,000 IU daily for 14 days, the lower dosing used in pregnancy" in resolved
+
+    unchanged = NoteContext({"age": 35, "sex": "F", "medical_conditions": []},
+                            {"metadata": {"diagnoses": [{"name": "Vitamin A deficiency with night blindness"}]}})
+    assert resolve_pregnancy_branch(written, unchanged) == written

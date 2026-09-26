@@ -575,7 +575,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -13347,7 +13347,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -39290,7 +39290,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -49683,7 +49683,7 @@
           "subjective": "Mohau reports difficulty seeing in dim light and at dusk with dry eyes over the last 6 weeks, with a diet low in animal foods and leafy greens. No reduced daytime vision, no eye pain.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 115.3 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, moderate presentation on a background of Epilepsy, on treatment, Peptic Ulcer Disease. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -49707,7 +49707,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -60409,7 +60409,7 @@
           "subjective": "Serge presents with loss of side vision with bumping into objects and difficulty seeing at dusk over several years, with a family history of glaucoma. No eye pain, no halos, no red eye, no headaches with vomiting.",
           "objective": "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 59.2 kg. Intraocular pressure 28 mmHg right, 30 mmHg left, cup-to-disc ratio 0.8, open angles on gonioscopy, peripheral field loss on confrontation.",
           "assessment": "Primary open-angle glaucoma, mild presentation. Raised pressure with glaucomatous optic disc cupping and field loss in open angles confirms primary open-angle glaucoma; advanced disease in people of African descent progresses quickly.",
-          "plan": "1. latanoprost eye drops 0.005 % ophthalmic once daily, lifelong. 2. bisoprolol 5 mg oral once daily, lifelong. 3. Latanoprost nightly and timolol twice daily, visual field testing, lifelong 3-monthly pressure checks, screening of first-degree relatives. 4. Never stop drops without advice; return with eye pain, redness or sudden vision change."
+          "plan": "1. latanoprost eye drops 0.005 % ophthalmic once daily, lifelong. 2. bisoprolol 5 mg oral once daily, long-term. 3. Latanoprost nightly and timolol twice daily, visual field testing, lifelong 3-monthly pressure checks, screening of first-degree relatives. 4. Never stop drops without advice; return with eye pain, redness or sudden vision change."
         }
       },
       "lab_results": [],
@@ -65887,7 +65887,7 @@
           "subjective": "Mohamed was brought in by a parent, who reports a bite to the lower leg by a neighbourhood dog of unknown vaccination status a few hours before presentation.",
           "objective": "BP 121/74 mmHg, PR 99 bpm, Temp 36.8°C, RR 23/min, SpO2 98% on room air, weight 26.3 kg. Multiple deep lacerations to the face and hands with tissue loss, active bleeding, no bone exposure.",
           "assessment": "Severe multiple dog bite injuries requiring rabies post-exposure prophylaxis, severe presentation. Transdermal bite from an animal of unknown rabies status is a WHO category III exposure needing wound care, rabies immunoglobulin and vaccine.",
-          "plan": "1. rabies vaccine 1 mL intramuscular on days 0, 3, 7 and 2. 3. human rabies immunoglobulin 550 IU intramuscular as a single dose infiltrated into the wounds. 4. amoxicillin/clavulanate 660 mg oral three times daily for 5 days. 5. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 6. Wound irrigation and debridement in theatre, rabies immunoglobulin infiltration, rabies vaccine schedule, antibiotics, tetanus and delayed closure. 7. Attend every vaccine appointment; return with wound redness, pus, fever, or tingling at the bite site."
+          "plan": "1. rabies vaccine 1 mL intramuscular on days 0, 3, 7 and 14. 3. human rabies immunoglobulin 550 IU intramuscular as a single dose infiltrated into the wounds. 4. amoxicillin/clavulanate 660 mg oral three times daily for 5 days. 5. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 6. Wound irrigation and debridement in theatre, rabies immunoglobulin infiltration, rabies vaccine schedule, antibiotics, tetanus and delayed closure. 7. Attend every vaccine appointment; return with wound redness, pus, fever, or tingling at the bite site."
         }
       },
       "lab_results": [],
@@ -65898,7 +65898,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -73795,7 +73795,7 @@
           "subjective": "Tinashe presents with a bite to the lower leg by a neighbourhood dog of unknown vaccination status a few hours before presentation. Dog not available for observation, no previous rabies vaccination.",
           "objective": "BP 127/81 mmHg, PR 85 bpm, Temp 36.8°C, RR 18/min, SpO2 98% on room air, weight 63.2 kg. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection.",
           "assessment": "Category III dog bite requiring rabies post-exposure prophylaxis, moderate presentation on a background of Diabetic Peripheral Neuropathy, Benign Prostatic Hyperplasia, Chronic Lower Back Pain. Transdermal bite from an animal of unknown rabies status is a WHO category III exposure needing wound care, rabies immunoglobulin and vaccine.",
-          "plan": "1. rabies vaccine 1 mL intramuscular on days 0, 3, 7 and 2. 3. human rabies immunoglobulin 1200 IU intramuscular as a single dose infiltrated into the wounds. 4. amoxicillin/clavulanate 625 mg oral three times daily for 5 days. 5. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 6. Wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate. 7. Attend every vaccine appointment; return with wound redness, pus, fever, or tingling at the bite site."
+          "plan": "1. rabies vaccine 1 mL intramuscular on days 0, 3, 7 and 14. 3. human rabies immunoglobulin 1200 IU intramuscular as a single dose infiltrated into the wounds. 4. amoxicillin/clavulanate 625 mg oral three times daily for 5 days. 5. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 6. Wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate. 7. Attend every vaccine appointment; return with wound redness, pus, fever, or tingling at the bite site."
         }
       },
       "lab_results": [],
@@ -73806,7 +73806,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },

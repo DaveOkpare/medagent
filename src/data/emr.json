@@ -568,7 +568,7 @@
           "subjective": "Innocent was brought in by a parent, who reports difficulty seeing in dim light and at dusk with dry eyes for 2 months, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision.",
           "objective": "BP 107/68 mmHg, PR 87 bpm, Temp 36.7°C, RR 20/min, SpO2 98% on room air, weight 39.3 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -592,7 +592,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -6837,7 +6837,7 @@
           "subjective": "Rachelle Dossou, a 64-year-old woman with hypertension, type 2 diabetes, dyslipidemia and obesity, presented to the outpatient clinic accompanied by her daughter. She reports a two-day history of burning sensation during urination and mild lower abdominal discomfort. She denies fever, chills, flank pain, nausea, vomiting, vaginal discharge, or change in urinary frequency. No recent sexual activity changes. She states she has been drinking her usual amount of water, but her daughter notes she could increase fluid intake. Her chronic medications have been taken as prescribed, though occasional missed doses occur at month-end due to cost.",
           "objective": "Alert, oriented, in no acute distress. Vitals: BP 148/90 mmHg, pulse 85 bpm, RR 16/min, temperature 37.0 °C, SpO2 97% on room air. Weight 85 kg, height 155 cm (BMI ≇35 kg/m2), MUAC 28 cm. Abdomen soft, non-tender, no costovertebral angle tenderness. External genitalia normal. Dipstick urinalysis: positive leukocyte esterase, positive nitrites, pH 6.5, specific gravity 1.020. Urine microscopy shows WBC 15-20/hpf (pyuria). Serum creatinine 1.2 mg/dL (eGFR ≉55 mL/min/1.73 m2).",
           "assessment": "Uncomplicated urinary tract infection, most likely community-acquired cystitis due to Escherichia coli. No signs of pyelonephritis or systemic infection. Kidney function is mildly reduced but still acceptable for nitrofurantoin. Chronic conditions (HTN, T2DM, dyslipidemia) remain stable.",
-          "plan": "1. Nitrofurantoin macrocrystals 100 mg PO twice daily for 5 days. (Renal function acceptable; cost-effective generic.)\n2. Paracetamol 500 mg PO every 6 hours PRN for dysuria discomfort, max 4 g/day.\n3. Encourage fluid intake of at least 2 L/day and complete the antibiotic course.\n4. Continue current chronic medications: amlodipine 5 mg PO daily, insulin glargine 10 units subcutaneous once daily, atorvastatin 20 mg PO nightly.\n5. Advise return if fever ≨38 °C, worsening pain, flank tenderness, or no improvement within 48-72 h.\n6. Urine culture result to be reviewed when available; consider alternative agent if resistant.\n7. Education in French about medication timing and importance of adherence; daughter to assist with medication organization to avoid month-end gaps.\n8. Schedule routine follow-up for chronic disease management in 3 months."
+          "plan": "1. Nitrofurantoin macrocrystals 100 mg PO twice daily for 5 days. (Renal function acceptable; cost-effective generic.)\n2. Paracetamol 500 mg PO every 6 hours PRN for dysuria discomfort, max 4 g/day.\n3. Encourage fluid intake of at least 2 L/day and complete the antibiotic course.\n4. Continue current chronic medications: amlodipine 5 mg PO daily, insulin glargine 10 units subcutaneous once daily, long-term.\n5. Advise return if fever ≨38 °C, worsening pain, flank tenderness, or no improvement within 48-72 h.\n6. Urine culture result to be reviewed when available; consider alternative agent if resistant.\n7. Education in French about medication timing and importance of adherence; daughter to assist with medication organization to avoid month-end gaps.\n8. Schedule routine follow-up for chronic disease management in 3 months."
         }
       },
       "lab_results": [
@@ -16628,7 +16628,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -18680,7 +18680,7 @@
           "subjective": "Patient presents for routine follow‑up blood work. No complaints of increased thirst, urination, or weight change. He reports feeling well. His paternal grandparents accompany him and ask about the new diagnosis, medication cost, and diet. Patient expresses mild anxiety about the diagnosis but understands the need for treatment.",
           "objective": "Vitals: BP 118/76 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.8 °C, SpO2 98 %. Weight 68 kg, Height 175 cm. Physical exam unremarkable – no peripheral edema, normal cardiac and pulmonary exam, abdomen soft without tenderness. Review of recent labs shows elevated fasting glucose and HbA1c as above.",
           "assessment": "The patient is a 16‑year‑old male with newly identified hyperglycaemia on routine screening. Laboratory studies confirm fasting glucose of 156 mg/dL and HbA1c of 8.2 %, consistent with a new diagnosis of type 2 diabetes mellitus. Liver enzymes are mildly elevated, reflecting his known chronic hepatitis B‑related cirrhosis, which may contribute to insulin resistance. No symptoms of polyuria, polydipsia or weight loss are reported at this visit.",
-          "plan": "1. Initiate insulin glargine 10 units subcutaneous once daily, indefinite duration. Counsel on potential gastrointestinal side effects and the importance of adherence. 2. Provide culturally appropriate dietary counselling focused on low‑cost, high‑fiber foods (e.g., beans, local vegetables, modest portions of rice) and portion control. 3. Teach home glucose monitoring using a glucometer; target fasting glucose 80‑130 mg/dL. 4. Schedule follow‑up in 3 months for repeat HbA1c, liver function monitoring, and medication tolerance. 5. Discuss financial considerations; prescribe generic insulin glargine and provide information on local subsidised glucose test strips. 6. Grandparents were present and verbalised commitment to support medication adherence and dietary changes."
+          "plan": "1. Initiate insulin glargine 10 units subcutaneous once daily, long-term. Counsel on potential gastrointestinal side effects and the importance of adherence. 2. Provide culturally appropriate dietary counselling focused on low‑cost, high‑fiber foods (e.g., beans, local vegetables, modest portions of rice) and portion control. 3. Teach home glucose monitoring using a glucometer; target fasting glucose 80‑130 mg/dL. 4. Schedule follow‑up in 3 months for repeat HbA1c, liver function monitoring, and medication tolerance. 5. Discuss financial considerations; prescribe generic insulin glargine and provide information on local subsidised glucose test strips. 6. Grandparents were present and verbalised commitment to support medication adherence and dietary changes."
         }
       },
       "lab_results": [
@@ -36943,7 +36943,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -39049,7 +39049,7 @@
           "subjective": "Grace was brought in by a parent, who reports difficulty seeing in dim light and at dusk with dry eyes for 6 weeks, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision, not pregnant.",
           "objective": "BP 106/68 mmHg, PR 86 bpm, Temp 36.6°C, RR 20/min, SpO2 98% on room air, weight 28.5 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -39073,7 +39073,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -39118,7 +39118,7 @@
           "subjective": "Grace was brought in by a parent, who reports difficulty seeing in dim light and at dusk with dry eyes for 2 months, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision, not pregnant.",
           "objective": "BP 108/68 mmHg, PR 88 bpm, Temp 36.8°C, RR 20/min, SpO2 98% on room air, weight 27.5 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -39142,7 +39142,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -59591,7 +59591,7 @@
           "subjective": "Patient reports continued good glycemic control over the past 3 months. She checks capillary glucose 4-6 times daily, average readings 90-130 mg/dL. No episodes of severe hypoglycemia or hyperglycemia. She is preparing to apply to university for pharmacy studies; anxiety about her health has settled and she feels confident managing diabetes. Denies polyuria, polydipsia, weight change, fatigue, or any new symptoms.",
           "objective": "Well‑appearing young adult female, BMI 25.5 kg/m2. Vitals: BP 112/70 mmHg, PR 78 bpm, Temp 36.8°C, RR 14 breaths/min, O2 sat 98%. Physical exam unremarkable; no peripheral neuropathy, foot exam normal, injection sites clean. Weight stable at 58 kg, height 167 cm. Review of glucometer log shows 85% of readings within target range (70-180 mg/dL).",
           "assessment": "Type 1 Diabetes Mellitus, stable, good control (HbA1c 6.8%). No acute complications noted.",
-          "plan": "Continue current basal‑bolus insulin regimen (insulin glargine 20 units subcutaneously once daily, insulin lispro 4 units subcutaneously before each main meal). No dose adjustment needed at this visit. Reinforce sick‑day rules, carbohydrate counting, and hypoglycemia awareness. Repeat HbA1c in 3 months. Provide written transition plan for university housing and pharmacy studies. Encourage ongoing self‑monitoring; discuss future CGM use. Follow‑up in 3 months or sooner if symptoms develop."
+          "plan": "Continue current basal‑bolus insulin regimen (insulin glargine 20 units subcutaneously once daily, indefinite. No dose adjustment needed at this visit. Reinforce sick‑day rules, carbohydrate counting, and hypoglycemia awareness. Repeat HbA1c in 3 months. Provide written transition plan for university housing and pharmacy studies. Encourage ongoing self‑monitoring; discuss future CGM use. Follow‑up in 3 months or sooner if symptoms develop."
         }
       },
       "lab_results": [
@@ -69946,7 +69946,7 @@
           "subjective": "The patient reports that over the past few weeks she feels more energetic, has less fatigue, and no longer experiences hair thinning or constipation. She notes her weight is stable and she feels generally well. She asked specific, informed questions about whether her levothyroxine dose should be altered based on the recent lab results.",
           "objective": "Vitals: BP 118/76 mmHg, pulse 78 bpm, respirations 14 /min, temperature 36.8°C, SpO2 98%. Physical exam unremarkable; heart rate regular, lungs clear, thyroid gland non‑enlarged, no peripheral edema. Reviewed thyroid function test results (TSH 3.8 µIU/mL, Free T4 1.2 ng/dL).",
           "assessment": "Primary hypothyroidism is currently well-controlled on levothyroxine. TSH is 3.8 µIU/mL, within the target reference range, and the patient reports improvement in fatigue, energy, and resolution of mild constipation. No dose adjustment is indicated at this time.",
-          "plan": "Continue levothyroxine 75 mcg orally once daily, taken on an empty stomach each morning. Recheck TSH and Free T4 in 6 months. Reinforced importance of consistent daily dosing and proper timing. Answered patient’s detailed questions regarding potential dose adjustments and the relationship between lab values and symptoms. No additional medications or referrals at this visit."
+          "plan": "Continue levothyroxine 75 mcg orally once daily, indefinite. Recheck TSH and Free T4 in 6 months. Reinforced importance of consistent daily dosing and proper timing. Answered patient’s detailed questions regarding potential dose adjustments and the relationship between lab values and symptoms. No additional medications or referrals at this visit."
         }
       },
       "lab_results": [
@@ -72495,7 +72495,7 @@
           "subjective": "Jean reports that his weight has increased noticeably since the last visit; he feels more tired during the day. His wife says he seems to have low energy and a low mood, but he says it is just the hard work on the farm. He checks his blood sugar at home twice daily and notes readings around 150-180 mg/dL. No visual changes, polyuria, or thirst reported.",
           "objective": "Vital signs: BP 148/90 mmHg, PR 82 bpm, Temp 36.8 °C, RR 16 breaths/min, SpO2 98% on room air. Weight 95 kg, Height 170 cm, BMI 31.5 kg/m2. General examination: No peripheral edema, foot inspection shows intact skin, no ulcers. No acute distress.\n\nLaboratory: Fasting glucose 160 mg/dL (high), HbA1c 8.2% (high).",
           "assessment": "Jean has type 2 diabetes mellitus with suboptimal glycaemic control (fasting glucose 160 mg/dL, HbA1c 8.2%). His weight has increased to a level that classifies him as obese (BMI >30 kg/m2). He reports low energy, and his wife notes a low mood, but he attributes these to farm work and does not meet criteria for a depressive disorder at this visit. Blood pressure is mildly elevated, likely secondary to obesity and diabetes.\n\nPlan includes continuation of metformin with dose increase to 500 mg twice daily, reinforced dietary counseling using locally relevant foods, review of home glucose monitoring logs, consider adding a statin if lipid panel later shows dyslipidaemia, and schedule repeat HbA1c in 3 months. Counsel wife on supporting medication adherence and encourage discussion of mood if symptoms persist.",
-          "plan": "1. Metformin 500 mg oral twice daily, continue indefinitely.\n2. Dietary counseling: emphasize portion control, reduce refined carbohydrates, incorporate more vegetables and lean protein; provide simple meal examples using staple foods (maize, beans, vegetables).\n3. Review glucose log at next visit; encourage daily fasting glucose checks.\n4. Repeat HbA1c in 3 months.\n5. Discuss mood symptoms with wife; consider screening for depression if low mood persists.\n6. Lifestyle: encourage 30 min moderate walking most days, reduce sedentary time.\n7. Return visit in 3 months or sooner if symptoms worsen."
+          "plan": "1. Metformin 500 mg oral twice daily, indefinite.\n2. Dietary counseling: emphasize portion control, reduce refined carbohydrates, incorporate more vegetables and lean protein; provide simple meal examples using staple foods (maize, beans, vegetables).\n3. Review glucose log at next visit; encourage daily fasting glucose checks.\n4. Repeat HbA1c in 3 months.\n5. Discuss mood symptoms with wife; consider screening for depression if low mood persists.\n6. Lifestyle: encourage 30 min moderate walking most days, reduce sedentary time.\n7. Return visit in 3 months or sooner if symptoms worsen."
         }
       },
       "lab_results": [
@@ -80886,7 +80886,7 @@
           "subjective": "Divine reports difficulty seeing in dim light and at dusk with dry eyes for the past 2 months, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision, not pregnant.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 70.1 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, moderate presentation on a background of Hyperthyroidism. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -80910,7 +80910,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -89704,7 +89704,7 @@
           "subjective": "Yeshi reports that over the past 3‑4 weeks she has become more short of breath when walking to her garden and notices swelling in both ankles by the end of the day. She says she can no longer work the fields for as long as before. She denies chest pain, palpitations beyond her known irregular heartbeat, or fever. Her husband expresses worry about the increasing medication costs for her three chronic conditions.",
           "objective": "Vitals: Blood pressure 130/80 mmHg, pulse 88 bpm irregular, respiratory rate 20 breaths/min, temperature 36.8°C, oxygen saturation 93% on room air, weight 68 kg, height 160 cm. Physical exam: mild bilateral pedal edema (2+), clear lung fields with faint basal crackles, S3 gallop audible, no hepatomegaly. No wheezes beyond baseline COPD. No acute distress.\nLaboratory: BNP 350 pg/mL (elevated), basic metabolic panel within normal limits, CBC normal, INR 2.2 therapeutic.\nMedication list reviewed – patient adherent to current regimen.\n",
           "assessment": "Yeshi Alemu presents with worsening exertional dyspnea over the past several weeks and new bilateral ankle edema. Examination shows mild 2+ pitting edema, an irregularly irregular pulse consistent with known atrial fibrillation, elevated jugular venous pressure and faint basal crackles. These findings represent an acute decompensation of her chronic heart failure (likely NYHA class III) superimposed on stable COPD. BNP is mildly elevated and renal function remains preserved, supporting a fluid‑overload picture without renal compromise. Overall condition is moderate; she is stable but requires adjustment of her heart‑failure regimen and close monitoring of volume status.",
-          "plan": "1. Increase furosemide dose to 40 mg PO daily (already listed) and advise daily weight monitoring; if weight gain >2 kg in 3 days, return to clinic.\n2. Continue lisinopril 10 mg PO daily, bisoprolol 5 mg PO once daily, spironolactone 12.5 mg PO daily – check serum potassium at next visit.\n3. Maintain warfarin 5 mg PO daily with INR check in 2 weeks.\n4. Continue salbutamol inhaler PRN for COPD symptoms.\n5. Low‑sodium diet (<2 g Na per day) and fluid restriction to 1.5 L/day.\n6. Schedule follow‑up in 2 weeks for repeat vitals, weight, labs (BMP, potassium, INR) and reassess edema.\n7. Educate husband on recognizing worsening dyspnea, rapid weight gain, and when to seek care; provide printed simple checklist in Amharic.\n8. Discuss cost‑saving options: use generic lisinopril, bulk purchase of furosemide tablets, and consider community health worker support for medication refills."
+          "plan": "1. Increase furosemide dose to 40 mg PO daily (already listed) and advise daily weight monitoring; if weight gain >2 kg in 3 days, return to clinic.\n2. Continue lisinopril 10 mg PO daily, bisoprolol 5 mg PO once daily, long-term.5 mg PO daily – check serum potassium at next visit.\n3. Maintain warfarin 5 mg PO daily with INR check in 2 weeks.\n4. Continue salbutamol inhaler PRN for COPD symptoms.\n5. Low‑sodium diet (<2 g Na per day) and fluid restriction to 1.5 L/day.\n6. Schedule follow‑up in 2 weeks for repeat vitals, weight, labs (BMP, potassium, INR) and reassess edema.\n7. Educate husband on recognizing worsening dyspnea, rapid weight gain, and when to seek care; provide printed simple checklist in Amharic.\n8. Discuss cost‑saving options: use generic lisinopril, bulk purchase of furosemide tablets, and consider community health worker support for medication refills."
         }
       },
       "lab_results": [
@@ -117385,7 +117385,7 @@
           "subjective": "Aisha presents with difficulty seeing in dim light and at dusk with dry eyes for the past 3 months, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision, not pregnant.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 62.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, moderate presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -117409,7 +117409,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -117891,7 +117891,7 @@
           "subjective": "Comfort attended with an adult child, who reports a routine ART clinic review with no new complaints, last reviewed 1 month ago. No cough, fever, night sweats or weight loss on TB symptom screen, no missed doses reported.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 59.0 kg. Well, weight stable, no oral thrush, no lymphadenopathy, no rash.",
           "assessment": "HIV infection on antiretroviral therapy, stable presentation on a background of Epilepsy, HIV/AIDS (on Antiretroviral Therapy), Chronic Kidney Disease, Osteoarthritis. Established on dolutegravir-based ART with good adherence and virological suppression.",
-          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, lifelong. 3. Continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered. 4. Return with fever, cough, weight loss, severe headache or if unable to take ART."
+          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, long-term. 3. Continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered. 4. Return with fever, cough, weight loss, severe headache or if unable to take ART."
         }
       },
       "lab_results": [
@@ -137662,7 +137662,7 @@
           "subjective": "Patient reports feeling well with no palpitations, heat intolerance, or tremor. She notes she is “much more at ease” compared with the prior visit. No new symptoms of bone pain, fractures, or falls. She confirms taking all prescribed medications as directed.",
           "objective": "Vital signs: BP 118/76 mmHg, PR 78 bpm, Temp 36.8 °C, RR 14 breaths/min, SpO2 98% on room air. Weight 70 kg, Height 165 cm. Physical exam: well‑appearing, no thyromegaly, no tremor, heart regular rate and rhythm, lungs clear, no peripheral edema. No bone pain or new fractures reported.",
           "assessment": "Hyperthyroidism is now biochemically euthyroid on the current methimazole dose with TSH and free T4 within target ranges. No clinical signs of overt hyperthyroidism (palpitations, tremor, heat intolerance) are present. Osteoporosis remains stable on bisphosphonate, calcium, and vitamin D supplementation, with recent labs showing normal calcium and adequate vitamin D levels.",
-          "plan": "1. Continue methimazole 5 mg PO daily; no dose change needed.\n2. Continue propranolol 20 mg PO daily for occasional symptom control; reassess if symptoms recur.\n3. Maintain alendronate 70 mg PO once weekly, calcium carbonate 500 mg PO twice daily, and vitamin D3 1000 IU PO daily.\n4. Repeat thyroid function tests (TSH, free T4) in 3 months.\n5. Schedule bone density (DEXA) follow‑up in 12 months.\n6. Counsel patient on medication adherence, signs of hyperthyroid recurrence, and fall prevention strategies. Patient reports feeling more at ease and is adherent to regimen."
+          "plan": "1. Continue methimazole 5 mg PO daily; no dose change needed.\n2. Continue propranolol 20 mg PO daily for occasional symptom control; reassess if symptoms recur.\n3. Maintain alendronate 70 mg PO once weekly, indefinite.\n4. Repeat thyroid function tests (TSH, free T4) in 3 months.\n5. Schedule bone density (DEXA) follow‑up in 12 months.\n6. Counsel patient on medication adherence, signs of hyperthyroid recurrence, and fall prevention strategies. Patient reports feeling more at ease and is adherent to regimen."
         }
       },
       "lab_results": [
@@ -138502,7 +138502,7 @@
           "subjective": "The patient reports feeling well overall. Wrist sprain from three months ago is fully healed with no residual pain or limitation. She denies new fractures, bone pain, palpitations, heat intolerance, or weight changes. She expresses ongoing mild anxiety about bone health despite reassurance from prior labs and scans. No new medications or supplements started since last visit.",
           "objective": "Vitals: BP 122/78 mmHg, PR 72 bpm, Temp 36.8 °C, RR 14 breaths/min, SpO2 98% on room air. Weight 68 kg, Height 162 cm. General: well‑appearing, no tremor, no diaphoresis. Neck: no thyroid enlargement. Musculoskeletal: full range of motion of both wrists, no tenderness over distal radius, no deformities. No signs of acute injury. No skin lesions or bruises. Neurologic: normal gait, steady balance. Labs (see above) within normal limits for calcium, vitamin D, and thyroid function.",
           "assessment": "1. Postmenopausal osteoporosis remains stable; bone‑protective therapy is effective with no new fractures or pain. 2. Graves disease (hyperthyroidism) is well‑controlled on current methimazole dose; no symptoms of over‑ or under‑treatment. 3. Fall‑risk assessment shows adequate gait and balance, but patient expresses anxiety about bone health, which has been addressed with counseling.",
-          "plan": "1. Continue calcium carbonate 500 mg po daily, vitamin D3 1000 IU po daily, alendronate 70 mg po once weekly, and methimazole 5 mg po daily. 2. Repeat serum calcium, vitamin D, and thyroid function tests in 3 months. 3. Schedule repeat DEXA scan in 12 months to monitor bone density trends. 4. Re‑emphasize fall‑prevention strategies: adequate lighting, remove loose rugs, use non‑slip footwear, and consider home safety assessment. 5. Provide reassurance regarding bone health; offer referral to counseling if anxiety persists. 6. Return for routine follow‑up in 6 months or sooner if new symptoms (e.g., pain, fracture, hyperthyroid symptoms)."
+          "plan": "1. Continue calcium carbonate 500 mg po daily, vitamin D3 1000 IU po daily, alendronate 70 mg po once weekly, indefinite. 2. Repeat serum calcium, vitamin D, and thyroid function tests in 3 months. 3. Schedule repeat DEXA scan in 12 months to monitor bone density trends. 4. Re‑emphasize fall‑prevention strategies: adequate lighting, remove loose rugs, use non‑slip footwear, and consider home safety assessment. 5. Provide reassurance regarding bone health; offer referral to counseling if anxiety persists. 6. Return for routine follow‑up in 6 months or sooner if new symptoms (e.g., pain, fracture, hyperthyroid symptoms)."
         }
       },
       "lab_results": [
@@ -151890,7 +151890,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -153229,7 +153229,7 @@
           "subjective": "Patient reports that the recent flare of hand and wrist pain resolved after the medication adjustment two weeks ago. She denies current joint pain, swelling, stiffness, or morning stiffness. She is concerned about future flares interfering with her laboratory work for her biochemistry degree and asks about practical adaptations. No fever, weight loss, or fatigue. Adheres to current medication regimen.",
           "objective": "Vitals within normal limits: BP 112/70 mmHg, PR 78 bpm, Temp 36.8°C, RR 14 breaths/min, SpO2 98% RA. Weight 62 kg, height 165 cm. Hand and wrist examination reveals no swelling, erythema, tenderness, or limited range of motion; no palpable synovitis. ESR 12 mm/hr, CRP 4 mg/L.",
           "assessment": "Rheumatoid arthritis, low disease activity / remission after recent adjustment of DMARD regimen. No clinical evidence of active synovitis on exam.",
-          "plan": "1. Continue methotrexate 15 mg orally once weekly, folic acid 1 mg daily, hydroxychloroquine 200 mg twice daily.\n2. Use naproxen 250 mg orally as needed for joint discomfort.\n3. Reinforce use of adaptive laboratory tools (ergonomic pipette grips, voice‑activated data entry) for future flares.\n4. Repeat ESR/CRP in 3 months to monitor disease activity.\n5. Return for routine follow‑up in 3 months. Provide patient education handout on flare self‑management and coping strategies.\n6. Emphasize medication adherence and safe handling of DMARDs."
+          "plan": "1. Continue methotrexate 15 mg orally once weekly, indefinite.\n2. Use naproxen 250 mg orally as needed for joint discomfort.\n3. Reinforce use of adaptive laboratory tools (ergonomic pipette grips, voice‑activated data entry) for future flares.\n4. Repeat ESR/CRP in 3 months to monitor disease activity.\n5. Return for routine follow‑up in 3 months. Provide patient education handout on flare self‑management and coping strategies.\n6. Emphasize medication adherence and safe handling of DMARDs."
         }
       },
       "lab_results": [
@@ -203291,7 +203291,7 @@
           "subjective": "Grandson reports patient feels well, no pain in hip, able to transfer from bed to chair with assistance and uses walking stick for ambulation. No new falls since discharge. He notes that additional grab bars were installed in bathroom and bedroom. No symptoms of hyperthyroidism (no palpitations, heat intolerance, weight loss). Appetite stable, weight unchanged.",
           "objective": "Vitals: BP 132/78 mmHg, PR 74 bpm, Temp 36.7°C, RR 16 breaths/min, SpO2 97% on room air, Weight 68 kg, Height 165 cm, BMI 21.5 kg/m2. General: alert, oriented, well‑hydrated, no edema. Musculoskeletal: surgical scar over right hip well healed, no tenderness, range of motion hip 0‑90° flexion, gait stable with walking stick. No new bruises or injuries. Fall‑risk assessment: gait steady, but reduced balance confidence noted; home safety modifications (grab bars, night lights) present.\nLaboratory: calcium 9.2 mg/dL (normal), 25‑OH vitamin D 28 ng/mL (low), TSH 1.2 µIU/mL (within target), free T4 1.1 ng/dL (within target). Imaging: recent right hip X‑ray shows cortical bridging and remodeling, no displacement.\nMedication adherence: patient and grandson report taking all meds daily; no side‑effects noted.",
           "assessment": "Healed right femoral neck fracture with satisfactory callus formation. Osteoporosis remains stable but vitamin D level is borderline low; continue calcium/vitamin D supplementation and bisphosphonate therapy. Hyperthyroidism is controlled on current methimazole dose. Fall‑risk remains moderate; home adaptations and walking stick continue to be effective.",
-          "plan": "1. Continue calcium carbonate 500 mg PO twice daily (total 1200 mg elemental calcium).\n2. Increase vitamin D3 to 2000 IU PO daily until repeat level in 3 months, then maintain 1000 IU daily.\n3. Continue alendronate 70 mg PO once weekly, take with full glass of water on empty stomach, remain upright for 30 min.\n4. Continue methimazole 5 mg PO daily; next thyroid panel in 6 months.\n5. Referral to physiotherapy for balance and strength training (geriatric rehab).\n6. Reinforce fall‑prevention: keep walking stick, avoid loose rugs, use night lights, keep bedroom on ground floor.\n7. Repeat serum calcium/vitamin D in 3 months; repeat hip X‑ray only if pain or functional decline.\n8. Return to clinic in 6 months for routine osteoporosis and thyroid follow‑up, or sooner if new fall, pain, or hyperthyroid symptoms.\n9. Educate grandson (in simple French) on signs of hyperthyroid flare (palpitations, heat intolerance) and when to seek urgent care."
+          "plan": "1. Continue calcium carbonate 500 mg PO twice daily (total 1200 mg elemental calcium).\n2. Increase vitamin D3 to 2000 IU PO daily until repeat level in 3 months, then maintain 1000 IU daily.\n3. Continue alendronate 70 mg PO once weekly, indefinite.\n4. Continue methimazole 5 mg PO daily; next thyroid panel in 6 months.\n5. Referral to physiotherapy for balance and strength training (geriatric rehab).\n6. Reinforce fall‑prevention: keep walking stick, avoid loose rugs, use night lights, keep bedroom on ground floor.\n7. Repeat serum calcium/vitamin D in 3 months; repeat hip X‑ray only if pain or functional decline.\n8. Return to clinic in 6 months for routine osteoporosis and thyroid follow‑up, or sooner if new fall, pain, or hyperthyroid symptoms.\n9. Educate grandson (in simple French) on signs of hyperthyroid flare (palpitations, heat intolerance) and when to seek urgent care."
         }
       },
       "lab_results": [
@@ -218019,7 +218019,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -234568,7 +234568,7 @@
           "subjective": "Patient reports he is increasingly accustomed to the thrice‑weekly dialysis schedule and feels physically stable. He denies any new pain, cramping, shortness of breath, or infections. He expresses ongoing anxiety about the cost of treatment despite his children's financial support from abroad. No new urinary symptoms or changes in appetite reported.",
           "objective": "BP pre‑dialysis: 138/82 mmHg; post‑dialysis: 132/78 mmHg. PR 78 bpm, RR 16 breaths/min, Temp 36.7 °C, O2 sat 96% on room air. Weight pre‑dialysis 68.0 kg, post‑dialysis 65.5 kg indicating appropriate fluid removal. No peripheral edema; lungs clear bilaterally. AV fistula site shows a clean incision scar, palpable thrill, and no signs of infection or stenosis.\n\nLaboratory values as listed above. Imaging confirms fistula patency.",
           "assessment": "The patient is tolerating his thrice‑weekly hemodialysis schedule with stable vitals and no new symptoms. Laboratory studies show persistent anemia of CKD, mildly elevated potassium and phosphorus, and overall acceptable dialysis adequacy (estimated Kt/V >1.2). Vascular access (left arm AV fistula) remains patent with good flow on duplex ultrasound. Blood pressure is well‑controlled on amlodipine. The primary concern remains his anxiety about the ongoing financial burden of dialysis despite support from his children.\n\nOverall, ESRD on dialysis is stable; continue current regimen and address psychosocial needs.",
-          "plan": "1. Continue epoetin alfa 4000 IU subcut once weekly, sevelamer 800 mg PO TID, calcitriol 0.5 mcg PO daily, and amlodipine 5 mg PO daily.\n2. Repeat CBC, renal panel, and potassium/phosphorus levels prior to next scheduled dialysis (in 1 week).\n3. Monitor dialysis adequacy (Kt/V) monthly; adjust prescription if Kt/V falls below 1.2.\n4. Reinforce fluid and dietary restrictions, especially potassium‑rich foods.\n5. Provide counseling on financial assistance options; refer to Social Worker for exploring subsidy programs and transport support.\n6. Schedule next follow‑up in 4 weeks or sooner if symptoms develop (e.g., shortness of breath, edema, or worsening labs)."
+          "plan": "1. Continue epoetin alfa 4000 IU subcut once weekly, indefinite.5 mcg PO daily, and amlodipine 5 mg PO daily.\n2. Repeat CBC, renal panel, and potassium/phosphorus levels prior to next scheduled dialysis (in 1 week).\n3. Monitor dialysis adequacy (Kt/V) monthly; adjust prescription if Kt/V falls below 1.2.\n4. Reinforce fluid and dietary restrictions, especially potassium‑rich foods.\n5. Provide counseling on financial assistance options; refer to Social Worker for exploring subsidy programs and transport support.\n6. Schedule next follow‑up in 4 weeks or sooner if symptoms develop (e.g., shortness of breath, edema, or worsening labs)."
         }
       },
       "lab_results": [
@@ -242376,7 +242376,7 @@
           "subjective": "Patient reports 12‑hour history of multiple episodes of watery diarrhea (≈5 stools) and non‑bloody vomiting (≈3 episodes) that began after a meal at the hostel cafeteria. She feels mildly weak and thirsty but denies fever, abdominal pain, or recent travel. No prior similar episodes. She is a nursing student and understands the advice given.",
           "objective": "Patient appears alert and cooperative. Vitals: Temp 37.8°C, Pulse 110 bpm, Respirations 20/min, BP 100/60 mmHg, SpO2 98% on room air. Dry oral mucosa, decreased skin turgor, no abdominal tenderness, normal bowel sounds. Weight 55 kg, Height 165 cm.\nLaboratory: CBC within normal limits; stool microscopy negative for parasites/leukocytes.\nNo imaging indicated.",
           "assessment": "Acute gastroenteritis likely viral in origin with mild dehydration. No red‑flag features (no blood in stool, no high fever >39°C, no severe abdominal pain).",
-          "plan": "1. Oral Rehydration Solution 500 mL PO every 6 hours, continue until urine output ≥ 0.5 mL/kg/h and symptoms improve.\n2. Ondansetron 4 mg PO single dose for persistent nausea/vomiting.\n3. Advise bland diet, frequent small sips of fluids, and avoid solid foods until vomiting subsides.\n4. Educate on warning signs: worsening vomiting, bloody diarrhea, fever >39°C, dizziness, or decreased urine output; return to clinic if any develop.\n5. Follow‑up in 48‑72 hours or sooner if condition deteriorates."
+          "plan": "1. Oral Rehydration Solution 500 mL PO every 6 hours, as needed until rehydrated.5 mL/kg/h and symptoms improve.\n2. Ondansetron 4 mg PO single dose for persistent nausea/vomiting.\n3. Advise bland diet, frequent small sips of fluids, and avoid solid foods until vomiting subsides.\n4. Educate on warning signs: worsening vomiting, bloody diarrhea, fever >39°C, dizziness, or decreased urine output; return to clinic if any develop.\n5. Follow‑up in 48‑72 hours or sooner if condition deteriorates."
         }
       },
       "lab_results": [
@@ -248796,7 +248796,7 @@
           "subjective": "Emma attends with difficulty seeing in dim light and at dusk with dry eyes for 2 months now, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision, not pregnant.",
           "objective": "BP 115/72 mmHg, PR 81 bpm, Temp 36.9°C, RR 17/min, SpO2 98% on room air, weight 58.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -248820,7 +248820,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -277734,7 +277734,7 @@
           "subjective": "Patient reports increased thirst (polydipsia) and constant fatigue for the past few weeks. Denies excessive urination, blurred vision, or unintended weight loss. Very anxious about being labeled diabetic at age 28; thought this would only happen later in life. Husband supportive and helps with diet changes.",
           "objective": "Vitals: BP 132/84 mmHg, PR 88 bpm, RR 16 breaths/min, Temp 36.8 °C, SpO2 98 %. Height 160 cm, Weight 95 kg, BMI 38.5 kg/m2 (obese). Alert, oriented, appears anxious. No focal neurological deficits, no peripheral neuropathy, no foot ulcers. Cardiovascular exam normal, lungs clear, abdomen soft, no hepatosplenomegaly.",
           "assessment": "Newly diagnosed Type 2 Diabetes Mellitus (E11.9) with suboptimal glycaemic control (HbA1c 8.2 %). Patient is anxious about a chronic disease diagnosis at a relatively young age but is motivated to learn self‑management.",
-          "plan": "1. insulin glargine 10 units subcutaneous once daily, start now; educate on gradual titration to 1000 mg BID if tolerated.\n2. Lifestyle: low‑glycaemic index diet, portion control, limit sugary drinks, increase physical activity (30 min walking most days).\n3. Home glucose monitoring: teach use of glucometer, record fasting and 2‑hour post‑prandial values; target fasting <130 mg/dL, post‑prandial <180 mg/dL.\n4. Review glucose logs and diet adherence at 3‑month follow‑up.\n5. Address anxiety: brief counselling, provide pamphlet in simplified Pidgin English; consider referral to mental‑health counsellor if anxiety persists.\n6. Schedule repeat HbA1c in 3 months.\n7. Discuss importance of medication adherence; reinforce that insulin glargine is low‑cost generic suitable for uninsured patients."
+          "plan": "1. insulin glargine 10 units subcutaneous once daily, long-term; educate on gradual titration to 1000 mg BID if tolerated.\n2. Lifestyle: low‑glycaemic index diet, portion control, limit sugary drinks, increase physical activity (30 min walking most days).\n3. Home glucose monitoring: teach use of glucometer, record fasting and 2‑hour post‑prandial values; target fasting <130 mg/dL, post‑prandial <180 mg/dL.\n4. Review glucose logs and diet adherence at 3‑month follow‑up.\n5. Address anxiety: brief counselling, provide pamphlet in simplified Pidgin English; consider referral to mental‑health counsellor if anxiety persists.\n6. Schedule repeat HbA1c in 3 months.\n7. Discuss importance of medication adherence; reinforce that insulin glargine is low‑cost generic suitable for uninsured patients."
         }
       },
       "lab_results": [
@@ -278268,7 +278268,7 @@
           "subjective": "Patient reports that the recent blood test showed high cholesterol and that the nurse noted she is now classified as obese. She appears upset and says she feels ‘overwhelmed’ by the growing list of health problems. She denies chest pain, shortness of breath, or new symptoms. She reports mild fatigue but no changes in vision, urination, or extremity pain.",
           "objective": "Vitals: BP 138/86 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.8°C, SpO2 98% on room air. Weight 95 kg, Height 165 cm (BMI 38.5 kg/m2). General exam: obese female, no xanthomas, cardiovascular exam normal, lungs clear, abdomen soft, no peripheral edema.\nLab: Lipid panel shows total cholesterol 240 mg/dL, LDL 160 mg/dL, HDL 38 mg/dL, triglycerides 190 mg/dL. Diabetes monitoring panel shows fasting glucose 140 mg/dL, HbA1c 8.3%.\nCurrent meds: insulin glargine 10 units BID, Lisinopril 10 mg daily.",
           "assessment": "The patient has newly documented dyslipidemia with markedly elevated LDL and triglycerides, likely driven by her existing obesity, type 2 diabetes, and hypertension. Obesity is now formally recorded as a separate diagnosis. Blood pressure remains at target with current antihypertensive therapy, and diabetes control is suboptimal (HbA1c 8.3%).",
-          "plan": "1. Initiate Atorvastatin 20 mg PO once daily, continue indefinitely; repeat lipid panel in 12 weeks.\n2. Counsel on lifestyle modification: calorie‑restricted diet, increase physical activity (at least 150 min moderate exercise weekly), limit saturated fats and simple sugars.\n3. Reinforce diabetes self‑management: continue insulin glargine, consider referral to diabetes educator; check fasting glucose in 4 weeks.\n4. Continue current antihypertensive regimen; monitor BP at home.\n5. Schedule follow‑up in 3 months for repeat labs and assessment of weight loss progress.\n6. Provide educational pamphlet in Nigerian Pidgin describing dyslipidemia and obesity, and arrange interpreter support as needed.\n7. Document patient’s distress and provide brief counseling; consider referral to mental‑health counselor if anxiety persists."
+          "plan": "1. Initiate Atorvastatin 20 mg PO once daily, indefinite; repeat lipid panel in 12 weeks.\n2. Counsel on lifestyle modification: calorie‑restricted diet, increase physical activity (at least 150 min moderate exercise weekly), limit saturated fats and simple sugars.\n3. Reinforce diabetes self‑management: continue insulin glargine, consider referral to diabetes educator; check fasting glucose in 4 weeks.\n4. Continue current antihypertensive regimen; monitor BP at home.\n5. Schedule follow‑up in 3 months for repeat labs and assessment of weight loss progress.\n6. Provide educational pamphlet in Nigerian Pidgin describing dyslipidemia and obesity, and arrange interpreter support as needed.\n7. Document patient’s distress and provide brief counseling; consider referral to mental‑health counselor if anxiety persists."
         }
       },
       "lab_results": [
@@ -286281,7 +286281,7 @@
           "subjective": "Patient reports dialysis sessions proceeding smoothly with no new symptoms. Denies shortness of breath, muscle cramps, or swelling. Expresses ongoing anxiety about supporting five children on reduced income; notes wife’s continued support.",
           "objective": "Vitals: BP 148/92 mmHg, PR 78 bpm, Temp 36.8°C, RR 16 breaths/min, O2 sat 98 %. Weight 68 kg, height 170 cm. Physical exam: alert, no edema, lungs clear, heart regular rate/rhythm, left brachial AV fistula with palpable thrill, no erythema or tenderness.",
           "assessment": "End-stage renal disease on dialysis, stable. Volume status euvolemic. No signs of access infection. Labs show potassium within target and hemoglobin slightly low but stable on erythropoietic therapy.",
-          "plan": "Continue current thrice‑weekly dialysis schedule. Continue epoetin alfa 4000 units subcut once weekly, sevelamer 800 mg PO TID with meals, calcitriol 0.25 mcg PO daily, amlodipine 5 mg PO daily for blood pressure control. Repeat renal panel and CBC in 4 weeks. Repeat AV fistula duplex in 3 months. Refer to social worker for financial counseling and explore possible subsidy programs. Educate patient and wife on fluid and dietary restrictions; reassure about stable course."
+          "plan": "Continue current thrice‑weekly dialysis schedule. Continue epoetin alfa 4000 units subcut once weekly, indefinite.25 mcg PO daily, amlodipine 5 mg PO daily for blood pressure control. Repeat renal panel and CBC in 4 weeks. Repeat AV fistula duplex in 3 months. Refer to social worker for financial counseling and explore possible subsidy programs. Educate patient and wife on fluid and dietary restrictions; reassure about stable course."
         }
       },
       "lab_results": [
@@ -286894,7 +286894,7 @@
           "subjective": "Patient reports that his fluid balance has improved since the last schedule adjustment; he feels more comfortable between dialysis sessions and has not experienced new swelling, shortness of breath, or dizziness. No itchiness, nausea, or vomiting. He continues to worry about the financial burden of supporting his five children but says he is managing the costs for now. No new medications or hospitalizations since last visit.",
           "objective": "Vitals (pre‑dialysis): BP 138/84 mmHg, HR 78 bpm, RR 16/min, Temp 36.8°C, SpO2 98%, weight 76 kg, height 175 cm. Physical exam: No peripheral edema, lungs clear to auscultation, heart regular rhythm, AV fistula thrill palpable and bruit audible, site clean without erythema. Post‑dialysis weight loss 2.2 kg, BP 132/80 mmHg.\n\nLaboratory results reviewed above. Ultrasound of fistula demonstrates patency.",
           "assessment": "Patient with End‑Stage Renal Disease on thrice‑weekly hemodialysis demonstrates improved fluid balance and feels more comfortable between sessions. No signs of volume overload, infection, or uremic symptoms. Laboratory values show stable renal chemistry, acceptable potassium, mild hyperphosphatemia, and anemia consistent with CKD. Vascular access is patent. Continue current dialysis prescription and renal‑replacement related medications.",
-          "plan": "1. Continue current dialysis schedule (3 times/week). Emphasize adherence to fluid restriction (target <1.5 L/day) and low‑potassium diet.\n2. Medications: continue epoetin alfa 4000 IU SC once weekly, sevelamer carbonate 800 mg PO TID with meals, calcitriol 0.25 mcg PO daily, amlodipine 5 mg PO daily, and oral iron sucrose as previously prescribed.\n3. Labs: repeat CBC and renal panel in 4 weeks; potassium weekly as per dialysis protocol.\n4. Imaging: repeat fistula Doppler US in 3 months or sooner if access problems arise.\n5. Education: reviewed signs of fluid overload, infection, and when to seek urgent care. Discussed community financial assistance resources for dialysis supplies.\n6. Follow‑up: routine outpatient visit in 2 months or sooner if symptoms change."
+          "plan": "1. Continue current dialysis schedule (3 times/week). Emphasize adherence to fluid restriction (target <1.5 L/day) and low‑potassium diet.\n2. Medications: continue epoetin alfa 4000 IU SC once weekly, indefinite.25 mcg PO daily, amlodipine 5 mg PO daily, and oral iron sucrose as previously prescribed.\n3. Labs: repeat CBC and renal panel in 4 weeks; potassium weekly as per dialysis protocol.\n4. Imaging: repeat fistula Doppler US in 3 months or sooner if access problems arise.\n5. Education: reviewed signs of fluid overload, infection, and when to seek urgent care. Discussed community financial assistance resources for dialysis supplies.\n6. Follow‑up: routine outpatient visit in 2 months or sooner if symptoms change."
         }
       },
       "lab_results": [
@@ -295673,7 +295673,7 @@
           "subjective": "Patient reports that over the past 4 days his left leg started swelling and his right leg followed, and he feels short of breath when climbing a single flight of stairs or walking to his workshop. He describes the breathlessness as a 'tight feeling' and says he has to sit down more often. He is anxious about this setback and worries about another hospital admission. No chest pain, cough, fever, or syncope. He has been taking his heart medications as prescribed.\n",
           "objective": "Vital signs: BP 132/82 mmHg, PR 78 bpm (irregularly irregular), RR 20 breaths/min, Temp 36.7°C, SpO2 94% on room air. Weight 78 kg (up 2 kg since last visit). Physical exam: 2+ pitting edema to mid‑calf bilaterally, mild bibasilar crackles, clear upper lung fields, no JVD, heart sounds S1 S2 with irregular rhythm, no murmurs. Peripheral pulses palpable. No new chest pain.\nLaboratory: NT‑proBNP 250 pg/mL (elevated), electrolytes and renal function within acceptable limits. Chest X‑ray shows mild vascular congestion, no infiltrate.\n",
           "assessment": "Acute decompensation of chronic heart failure (NYHA Class III) with mild peripheral edema and increased exertional dyspnea. Atrial fibrillation remains rate‑controlled. COPD remains stable. No evidence of infection or pulmonary embolism.",
-          "plan": "1. Increase furosemide to 40 mg PO once daily; advise daily weight monitoring and to return if weight rises >2 kg in 3 days.\n2. Continue lisinopril 20 mg PO daily, bisoprolol 5 mg PO once daily, spironolactone 25 mg PO daily; reinforce adherence.\n3. Maintain apixaban 5 mg PO twice daily; check renal function in 3 months.\n4. Continue albuterol inhaler PRN; advise proper technique.\n5. Low‑sodium diet (<2 g Na/day) and fluid restriction to 2 L/day.\n6. Schedule follow‑up in 2 weeks or sooner if dyspnea worsens, edema increases, or new symptoms develop.\n7. Provide education in Igbo about signs of worsening heart failure and when to seek urgent care."
+          "plan": "1. Increase furosemide to 40 mg PO once daily; advise daily weight monitoring and to return if weight rises >2 kg in 3 days.\n2. Continue lisinopril 20 mg PO daily, bisoprolol 5 mg PO once daily, long-term; reinforce adherence.\n3. Maintain apixaban 5 mg PO twice daily; check renal function in 3 months.\n4. Continue albuterol inhaler PRN; advise proper technique.\n5. Low‑sodium diet (<2 g Na/day) and fluid restriction to 2 L/day.\n6. Schedule follow‑up in 2 weeks or sooner if dyspnea worsens, edema increases, or new symptoms develop.\n7. Provide education in Igbo about signs of worsening heart failure and when to seek urgent care."
         }
       },
       "lab_results": [
@@ -304548,7 +304548,7 @@
           "subjective": "Kwabena was brought in by a parent, who reports painful swelling of both hands and feet with crying, refusal to walk and low-grade fever for 1 day. No breathing difficulty, no sudden pallor, no abdominal swelling, no weakness.",
           "objective": "BP 100/59 mmHg, PR 125 bpm, Temp 38.6°C, RR 31/min, SpO2 98% on room air, weight 13.4 kg. Warm tender swollen fingers and feet, febrile, spleen tip palpable, chest clear.",
           "assessment": "Sickle cell dactylitis (hand-foot syndrome), moderate presentation. Dactylitis is often the first vaso-occlusive event in HbSS toddlers; splenic sequestration and infection must be excluded.",
-          "plan": "1. Investigations: Full Blood Count, Malaria Rapid Diagnostic Test, Blood Culture. 2. ibuprofen 100 mg oral three times daily for 5 days. 3. paracetamol 200 mg oral four times daily for 3 days. 4. phenoxymethylpenicillin 125 mg oral twice daily, until 2 years old. 5. folic acid 2.5 mg oral once daily, indefinite. 6. Oral analgesia with ibuprofen and paracetamol, fluids, malaria test and blood culture for fever, continue penicillin prophylaxis and folic acid, teach family to palpate the spleen. 7. Bring back at once with fever above 38.5°C, pallor, a growing tummy, breathing difficulty or weakness."
+          "plan": "1. Investigations: Full Blood Count, Malaria Rapid Diagnostic Test, Blood Culture. 2. ibuprofen 100 mg oral three times daily for 5 days. 3. paracetamol 200 mg oral four times daily for 3 days. 4. phenoxymethylpenicillin 125 mg oral twice daily, until 5 years old. 5. folic acid 2.5 mg oral once daily, indefinite. 6. Oral analgesia with ibuprofen and paracetamol, fluids, malaria test and blood culture for fever, continue penicillin prophylaxis and folic acid, teach family to palpate the spleen. 7. Bring back at once with fever above 38.5°C, pallor, a growing tummy, breathing difficulty or weakness."
         }
       },
       "lab_results": [
@@ -304825,7 +304825,7 @@
           "subjective": "Kwabena was brought in by a parent, who reports painful swelling of both hands and feet with crying, refusal to walk and low-grade fever for 1 day. No breathing difficulty, no sudden pallor, no abdominal swelling, no weakness.",
           "objective": "BP 102/59 mmHg, PR 125 bpm, Temp 38.6°C, RR 31/min, SpO2 98% on room air, weight 13.9 kg. Warm tender swollen fingers and feet, febrile, spleen tip palpable, chest clear.",
           "assessment": "Sickle cell dactylitis (hand-foot syndrome), moderate presentation. Dactylitis is often the first vaso-occlusive event in HbSS toddlers; splenic sequestration and infection must be excluded.",
-          "plan": "1. Investigations: Full Blood Count, Malaria Rapid Diagnostic Test, Blood Culture. 2. ibuprofen 100 mg oral three times daily for 5 days. 3. paracetamol 210 mg oral four times daily for 3 days. 4. phenoxymethylpenicillin 125 mg oral twice daily, until 2 years old. 5. folic acid 2.5 mg oral once daily, indefinite. 6. Oral analgesia with ibuprofen and paracetamol, fluids, malaria test and blood culture for fever, continue penicillin prophylaxis and folic acid, teach family to palpate the spleen. 7. Bring back at once with fever above 38.5°C, pallor, a growing tummy, breathing difficulty or weakness."
+          "plan": "1. Investigations: Full Blood Count, Malaria Rapid Diagnostic Test, Blood Culture. 2. ibuprofen 100 mg oral three times daily for 5 days. 3. paracetamol 210 mg oral four times daily for 3 days. 4. phenoxymethylpenicillin 125 mg oral twice daily, until 5 years old. 5. folic acid 2.5 mg oral once daily, indefinite. 6. Oral analgesia with ibuprofen and paracetamol, fluids, malaria test and blood culture for fever, continue penicillin prophylaxis and folic acid, teach family to palpate the spleen. 7. Bring back at once with fever above 38.5°C, pallor, a growing tummy, breathing difficulty or weakness."
         }
       },
       "lab_results": [
@@ -305954,7 +305954,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -326363,7 +326363,7 @@
           "subjective": "The patient reports feeling generally well. She notes mild shortness of breath when climbing a few stairs and occasional swelling of her ankles in the evenings, which improves with leg elevation. No chest pain, palpitations, or orthopnea. She denies new cough, fever, or urinary symptoms. Her husband confirms she has been taking all medications as prescribed and assists with household tasks.",
           "objective": "Vital signs: BP 128/78 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.7°C, O2 saturation 98% on room air, weight 68 kg, height 165 cm. Physical exam: mild 1+ pitting edema bilateral ankles, clear lung fields bilaterally, regular rate and rhythm, no murmurs, JVD not visible, abdomen soft, no hepatomegaly. Labs: BNP 120 pg/mL (mildly elevated), creatinine 1.4 mg/dL, eGFR 45 mL/min/1.73m2, electrolytes within normal limits, CBC unremarkable.",
           "assessment": "The patient has chronic heart failure, now NYHA class II, with mild peripheral edema and occasional exertional dyspnea. Blood pressure is well controlled and chronic kidney disease remains stable (stage 3). No acute decompensation is evident.\n\nOverall status: stable, functional, and adherent to therapy.",
-          "plan": "1. Continue current guideline-directed medical therapy: furosemide 40 mg PO daily, lisinopril 10 mg PO daily, carvedilol 6.25 mg PO twice daily, spironolactone 25 mg PO daily.\n2. Daily weight monitoring; report gain >2 kg in 24 hrs.\n3. Sodium restriction <2 g/day, fluid intake ~2 L/day.\n4. Repeat BNP, renal panel, and electrolytes in 3 months.\n5. Follow‑up in outpatient clinic in 3 months or sooner if dyspnea worsens, edema increases, or new symptoms develop.\n6. Education reinforced with husband about signs of decompensation and importance of medication adherence; offered low‑cost medication options given lack of insurance.\n7. No changes to current diet beyond low‑sodium guidance."
+          "plan": "1. Continue current guideline-directed medical therapy: furosemide 40 mg PO daily, lisinopril 10 mg PO daily, carvedilol 6.25 mg PO twice daily, indefinite.\n2. Daily weight monitoring; report gain >2 kg in 24 hrs.\n3. Sodium restriction <2 g/day, fluid intake ~2 L/day.\n4. Repeat BNP, renal panel, and electrolytes in 3 months.\n5. Follow‑up in outpatient clinic in 3 months or sooner if dyspnea worsens, edema increases, or new symptoms develop.\n6. Education reinforced with husband about signs of decompensation and importance of medication adherence; offered low‑cost medication options given lack of insurance.\n7. No changes to current diet beyond low‑sodium guidance."
         }
       },
       "lab_results": [
@@ -327051,7 +327051,7 @@
           "subjective": "Robert reports ongoing low energy, loss of interest in farming and family activities, difficulty sleeping, and poor appetite over the past 6 weeks. He attributes these to personal weakness rather than illness. No suicidal thoughts, no hallucinations. Wife reports increased support and notes he sometimes forgets his diabetes pills.\n\nNo recent substance use, no significant medical changes other than the depressive symptoms.\n\nHe declines to discuss the medication in detail but agrees to start the prescribed sertraline.\n\nHe reports occasional headaches but no chest pain, dyspnea, or gastrointestinal bleeding.\n",
           "objective": "Vitals: BP 138/86 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.8 °C, O2 sat 98% on room air, Weight 95 kg, Height 175 cm (BMI ~31). General appearance: mildly disheveled, affect flat, eye contact limited but oriented to person, place, time. No suicidal gestures. No focal neurologic deficits. No acute distress.\n\nLaboratory review shows fasting glucose 152 mg/dL and HbA1c 8.2 %, indicating suboptimal diabetes control; CBC within normal limits.",
           "assessment": "The patient meets criteria for Recurrent Depressive Disorder, moderate (F33.1) based on reported anhedonia, low energy, sleep disturbance, and persistent low mood for >2 weeks. No psychotic features. Suicide-risk screening is negative for active ideation, plan, or intent. Diabetes remains uncontrolled (HbA1c 8.2 %) and will continue current metformin.\n\nThe patient expresses reluctance toward the antidepressant, viewing symptoms as personal weakness; counseling emphasized depression as a medical illness and the importance of adherence.",
-          "plan": "1. Initiate Sertraline 25 mg PO once daily, titrate to 50 mg after 2 weeks if tolerated.\n2. Continue Metformin 500 mg PO BID; reinforce adherence and dietary counseling.\n3. Schedule follow-up in 4 weeks for depression and diabetes review; earlier if mood worsens or suicidal thoughts emerge.\n4. Provide psychoeducation to patient and wife about depression as illness; encourage wife to assist with medication monitoring.\n5. Counsel on lifestyle: low‑glycemic diet, 150 min moderate exercise weekly, weight loss goal.\n6. Provide printed material in simple language; arrange community health worker phone check in 2 weeks.\n"
+          "plan": "1. Initiate Sertraline 25 mg PO once daily, indefinite.\n2. Continue Metformin 500 mg PO BID; reinforce adherence and dietary counseling.\n3. Schedule follow-up in 4 weeks for depression and diabetes review; earlier if mood worsens or suicidal thoughts emerge.\n4. Provide psychoeducation to patient and wife about depression as illness; encourage wife to assist with medication monitoring.\n5. Counsel on lifestyle: low‑glycemic diet, 150 min moderate exercise weekly, weight loss goal.\n6. Provide printed material in simple language; arrange community health worker phone check in 2 weeks."
         }
       },
       "lab_results": [
@@ -337665,7 +337665,7 @@
           "subjective": "Patient reports marked improvement in anxiety symptoms since last visit after medication adjustment. States she feels her body \"correct\" again, with less tension and better sleep. Notes increased help from extended family (sister and aunt) with childcare, which she finds reassuring. Denies new somatic complaints, suicidal thoughts, or substance use. She is 31 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "Alert and oriented x3, cooperative, normal eye contact, speech clear, mood improved, affect appropriate. No psychomotor agitation or retardation. Vitals within normal limits: BP 118/76 mmHg, PR 78 bpm, Temp 36.8 °C, RR 14 breaths/min, oxygen saturation 98% on room air. Weight 68 kg, height 165 cm.",
           "assessment": "Generalized Anxiety Disorder, currently stable with partial remission. No new safety concerns or depressive symptoms noted.",
-          "plan": "Continue sertraline 50 mg PO once daily, no dose change. Encourage use of prescribed medication as directed and monitor for side effects. Continue regular counseling sessions, emphasize importance of family support already noted. Return for follow-up in 3 months or sooner if symptoms recur. Provide mental health hotline number for crisis support."
+          "plan": "Continue sertraline 50 mg PO once daily, indefinite. Encourage use of prescribed medication as directed and monitor for side effects. Continue regular counseling sessions, emphasize importance of family support already noted. Return for follow-up in 3 months or sooner if symptoms recur. Provide mental health hotline number for crisis support."
         }
       },
       "lab_results": [
@@ -350766,7 +350766,7 @@
           "subjective": "Yakubu presents with weight loss, mouth sores and diarrhoea for 6 weeks after missing ART doses.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Weight loss of 6 kg, oral thrush, chronic diarrhoea and generalised lymphadenopathy.",
           "assessment": "HIV infection with suspected antiretroviral treatment failure, life-threatening presentation on a background of HIV/AIDS (on Antiretroviral Therapy), Chronic Kidney Disease. Weight loss, oral thrush and chronic diarrhoea with missed doses suggest virological failure; viral load after enhanced adherence counselling confirms it.",
-          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, lifelong. 3. co-trimoxazole 960 mg oral once daily, until CD4 above 350 and viral load suppressed. 4. Enhanced adherence counselling with repeat viral load in 3 months, co-trimoxazole prophylaxis restarted and opportunistic infection screen. 5. Return with fever, cough, weight loss, severe headache or if unable to take ART."
+          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, long-term. 3. co-trimoxazole 960 mg oral once daily, until CD4 above 350 and viral load suppressed. 4. Enhanced adherence counselling with repeat viral load in 3 months, co-trimoxazole prophylaxis restarted and opportunistic infection screen. 5. Return with fever, cough, weight loss, severe headache or if unable to take ART."
         }
       },
       "lab_results": [
@@ -350899,7 +350899,7 @@
           "subjective": "Yakubu presents with weight loss, mouth sores and diarrhoea for 6 weeks after missing ART doses.",
           "objective": "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Weight loss of 6 kg, oral thrush, chronic diarrhoea and generalised lymphadenopathy.",
           "assessment": "HIV infection with suspected antiretroviral treatment failure, life-threatening presentation on a background of HIV/AIDS (on Antiretroviral Therapy), Chronic Kidney Disease. Weight loss, oral thrush and chronic diarrhoea with missed doses suggest virological failure; viral load after enhanced adherence counselling confirms it.",
-          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, lifelong. 3. co-trimoxazole 960 mg oral once daily, until CD4 above 350 and viral load suppressed. 4. Enhanced adherence counselling with repeat viral load in 3 months, co-trimoxazole prophylaxis restarted and opportunistic infection screen. 5. Return with fever, cough, weight loss, severe headache or if unable to take ART."
+          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, long-term. 3. co-trimoxazole 960 mg oral once daily, until CD4 above 350 and viral load suppressed. 4. Enhanced adherence counselling with repeat viral load in 3 months, co-trimoxazole prophylaxis restarted and opportunistic infection screen. 5. Return with fever, cough, weight loss, severe headache or if unable to take ART."
         }
       },
       "lab_results": [
@@ -351174,7 +351174,7 @@
           "subjective": "Yakubu presents with weight loss, mouth sores and diarrhoea for the past 3 weeks after missing ART doses.",
           "objective": "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 71.0 kg. Weight loss of 6 kg, oral thrush, chronic diarrhoea and generalised lymphadenopathy.",
           "assessment": "HIV infection with suspected antiretroviral treatment failure, life-threatening presentation on a background of HIV/AIDS (on Antiretroviral Therapy), Chronic Kidney Disease. Weight loss, oral thrush and chronic diarrhoea with missed doses suggest virological failure; viral load after enhanced adherence counselling confirms it.",
-          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, lifelong. 3. co-trimoxazole 960 mg oral once daily, until CD4 above 350 and viral load suppressed. 4. Enhanced adherence counselling with repeat viral load in 3 months, co-trimoxazole prophylaxis restarted and opportunistic infection screen. 5. Return with fever, cough, weight loss, severe headache or if unable to take ART."
+          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, long-term. 3. co-trimoxazole 960 mg oral once daily, until CD4 above 350 and viral load suppressed. 4. Enhanced adherence counselling with repeat viral load in 3 months, co-trimoxazole prophylaxis restarted and opportunistic infection screen. 5. Return with fever, cough, weight loss, severe headache or if unable to take ART."
         }
       },
       "lab_results": [
@@ -406740,7 +406740,7 @@
           "subjective": "Patient reports being told she tested positive for HIV during a routine health screening at the clinic. She expresses skepticism about the result and asked for a second confirmatory test before accepting the diagnosis. No fever, weight loss, night sweats, or other symptoms reported. Husband was present, supportive, and will accompany her to future appointments. Patient wishes to keep the diagnosis private from extended family.",
           "objective": "Alert, oriented woman, appears mildly anxious. VITALS: BP 122/78 mmHg, PR 88 bpm, Temp 36.8°C, RR 16 breaths/min, SpO2 98% on room air. Weight 65 kg, Height 160 cm. Physical exam unremarkable: no oral thrush, lymphadenopathy, skin lesions, or hepatosplenomegaly. Neurologic exam normal.",
           "assessment": "Newly diagnosed HIV infection, confirmed by ELISA and PCR. Baseline CD4 count 350 cells/µL and viral load 5.0 x 10^4 copies/mL indicate advanced infection but no current opportunistic disease. Patient is anxious and requests confirmation; counseling provided regarding disease, treatment benefits, and confidentiality. No other acute complaints identified.",
-          "plan": "1. Initiate first‑line ART (Tenofovir 300 mg + Lamivudine 300 mg + Efavirenz 600 mg oral once daily, indefinitely. 2. Counsel on adherence, side‑effects, and importance of confidentiality; partner to be offered testing. 3. Schedule follow‑up in 4 weeks for ART tolerance, repeat CD4 and viral load in 12 weeks. 4. Order baseline labs (CBC, liver function tests, serum creatinine, fasting lipid panel) today – results to be reviewed at next visit. 5. Provide educational pamphlet in Hausa language; encourage husband’s involvement as support person."
+          "plan": "1. Initiate first‑line ART (Tenofovir 300 mg + Lamivudine 300 mg + Efavirenz 600 mg oral once daily, indefinite. 2. Counsel on adherence, side‑effects, and importance of confidentiality; partner to be offered testing. 3. Schedule follow‑up in 4 weeks for ART tolerance, repeat CD4 and viral load in 12 weeks. 4. Order baseline labs (CBC, liver function tests, serum creatinine, fasting lipid panel) today – results to be reviewed at next visit. 5. Provide educational pamphlet in Hausa language; encourage husband’s involvement as support person."
         }
       },
       "lab_results": [
@@ -408260,7 +408260,7 @@
           "subjective": "Amina attended with an adult child, who reports weight loss, mouth sores and diarrhoea for a month after missing ART doses.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 62.1 kg. Weight loss of 6 kg, oral thrush, chronic diarrhoea and generalised lymphadenopathy.",
           "assessment": "HIV infection with suspected antiretroviral treatment failure, life-threatening presentation on a background of HIV/AIDS (on Antiretroviral Therapy), Chronic Kidney Disease. Weight loss, oral thrush and chronic diarrhoea with missed doses suggest virological failure; viral load after enhanced adherence counselling confirms it.",
-          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, lifelong. 3. co-trimoxazole 960 mg oral once daily, until CD4 above 350 and viral load suppressed. 4. Enhanced adherence counselling with repeat viral load in 3 months, co-trimoxazole prophylaxis restarted and opportunistic infection screen. 5. Return with fever, cough, weight loss, severe headache or if unable to take ART."
+          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, long-term. 3. co-trimoxazole 960 mg oral once daily, until CD4 above 350 and viral load suppressed. 4. Enhanced adherence counselling with repeat viral load in 3 months, co-trimoxazole prophylaxis restarted and opportunistic infection screen. 5. Return with fever, cough, weight loss, severe headache or if unable to take ART."
         }
       },
       "lab_results": [
@@ -417953,7 +417953,7 @@
         "note": {
           "admission_diagnosis": "Acute pyelonephritis (severe)",
           "discharge_diagnosis": "Acute pyelonephritis",
-          "hospital_course_narrative": "Andre attended with a friend, who reports burning on urination, frequency, urgency and lower abdominal discomfort for 3 days. On admission: BP 119/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 82.0 kg. Febrile with rigors, vomiting, renal angle tenderness. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection. Treated with ceftriaxone 2 g, paracetamol 1000 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "hospital_course_narrative": "Andre reports burning on urination, frequency, urgency and lower abdominal discomfort for 3 days. On admission: BP 119/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 82.0 kg. Febrile with rigors, vomiting, renal angle tenderness. Uncomplicated cystitis with positive leukocyte esterase and nitrites; febrile children and adults with loin pain are treated as upper tract infection. Treated with ceftriaxone 2 g, paracetamol 1000 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "Nitrofurantoin for 5 days, increase fluids, urine culture sent, review if not better in 48 hours. Return with fever, loin pain, vomiting or blood in urine."
         }
@@ -423727,7 +423727,7 @@
           "subjective": "Abdullahi gives a history of difficulty seeing in dim light and at dusk with dry eyes for the past 2 months, with a diet low in animal foods and leafy greens. No reduced daytime vision, no eye pain.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, moderate presentation on a background of Chronic Hepatitis B, Chronic Liver Disease / Cirrhosis, Type 2 Diabetes Mellitus. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -423751,7 +423751,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -425209,7 +425209,7 @@
           "subjective": "Tinashe reports difficulty seeing in dim light and at dusk with dry eyes for 2 months, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 64 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -425233,7 +425233,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -425982,7 +425982,7 @@
           "subjective": "Tinashe reports difficulty seeing in dim light and at dusk with dry eyes for 6 weeks, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 70.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -426006,7 +426006,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -426177,7 +426177,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -432778,7 +432778,7 @@
           "subjective": "Patient reports feeling well, no new pain or weakness. No falls since the last visit 12 months ago. He continues his calcium and vitamin D tablets daily, and alendronate weekly as instructed. Son reports that he helps Ahmed remember his medications and assists with mobility around the house. No new complaints.",
           "objective": "Vitals: BP 130/80 mmHg, PR 78 bpm, Temp 36.8°C, RR 16 breaths/min, SpO2 98% on room air. Weight 68 kg, Height 170 cm. General: alert, well‑hydrated, no acute distress. Musculoskeletal: spine alignment normal, no tenderness over lumbar or thoracic spine, gait steady, no signs of joint deformity. Skin intact, no bruising or wounds. No focal neurological deficits.",
           "assessment": "The patient has stable osteoporosis on current bone‑protective therapy (calcium, vitamin D and weekly alendronate). Serum calcium and 25‑OH vitamin D are within normal limits, indicating adequate supplementation. No new falls or fractures reported since the last visit. Fall‑risk assessment (Timed Up‑and‑Go 13 seconds, no gait instability) suggests low immediate risk but warrants continued home safety measures.",
-          "plan": "1. Continue calcium carbonate 500 mg elemental calcium PO daily.\n2. Continue cholecalciferol (Vitamin D3) 800 IU PO daily.\n3. Continue alendronate sodium 70 mg PO once weekly, with instructions to take with a full glass of water, remain upright for at least 30 minutes, and avoid calcium-containing meds within 2 hours.\n4. Repeat serum calcium and vitamin D in 6 months.\n5. Schedule repeat DEXA scan in 24 months (or sooner if clinical change).\n6. Reinforce fall‑prevention: ensure clear walkways, use non‑slip mats, keep night‑lights, encourage regular light‑intensity activity.\n7. Return visit in 6 months or sooner if he experiences a fall, new pain, or medication side‑effects.\n8. Education provided to son (translator used as needed) regarding adherence, proper administration of alendronate, and signs of possible fracture."
+          "plan": "1. Continue calcium carbonate 500 mg elemental calcium PO daily.\n2. Continue cholecalciferol (Vitamin D3) 800 IU PO daily.\n3. Continue alendronate sodium 70 mg PO once weekly, indefinite.\n4. Repeat serum calcium and vitamin D in 6 months.\n5. Schedule repeat DEXA scan in 24 months (or sooner if clinical change).\n6. Reinforce fall‑prevention: ensure clear walkways, use non‑slip mats, keep night‑lights, encourage regular light‑intensity activity.\n7. Return visit in 6 months or sooner if he experiences a fall, new pain, or medication side‑effects.\n8. Education provided to son (translator used as needed) regarding adherence, proper administration of alendronate, and signs of possible fracture."
         }
       },
       "lab_results": [
@@ -432981,7 +432981,7 @@
           "subjective": "The patient reports feeling well after the fall that occurred two weeks ago; he has no pain, no limping, and no new bruising. His son reports that they have added handrails to the bathroom, cleared clutter, and placed night‑lights along the hallway. The patient feels confident moving around the house and has no concerns at this time.",
           "objective": "Vital signs: BP 132/78 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.8°C, SpO2 97% on room air. Weight 68 kg, Height 165 cm. General: Alert, oriented, well‑nutriented. HEENT: No bruising, no scalp lacerations. Musculoskeletal: Normal gait, no tenderness over hips, spine, or peripheral joints. No swelling or deformity. Skin: Intact, no wounds.\n\nLaboratory: Serum calcium 9.4 mg/dL (normal), 25‑OH vitamin D 30 ng/mL (borderline sufficient).",
           "assessment": "The patient has stable osteoporosis without new fracture. Full recovery from the recent fall is confirmed; no pain, no functional limitation. Home modifications performed by his son have reduced fall risk. Current bone health appears maintained on calcium, vitamin D and weekly alendronate therapy.\n\nFall‑risk assessment: Low risk today given stable gait, no orthostatic symptoms, and environmental safety measures in place.",
-          "plan": "1. Continue calcium carbonate 500 mg PO once daily, vitamin D3 800 IU PO once daily, and alendronate 70 mg PO once weekly (take with a full glass of water, remain upright for 30 minutes, avoid calcium products within 2 hrs).\n2. Repeat serum calcium and 25‑OH vitamin D in 6 months to ensure adequacy.\n3. Schedule a DEXA scan in 12 months to monitor bone mineral density trend.\n4. Reinforce fall‑prevention measures: keep floor clear, use nonslip mats, ensure adequate lighting, install grab bars where needed.\n5. Encourage weight‑bearing activity (e.g., short daily walks) as tolerated.\n6. Return to clinic in 12 months or sooner if new fall, pain, or fracture occurs.\n\nPatient and son verbalized understanding and agreed with the plan."
+          "plan": "1. Continue calcium carbonate 500 mg PO once daily, indefinite.\n2. Repeat serum calcium and 25‑OH vitamin D in 6 months to ensure adequacy.\n3. Schedule a DEXA scan in 12 months to monitor bone mineral density trend.\n4. Reinforce fall‑prevention measures: keep floor clear, use nonslip mats, ensure adequate lighting, install grab bars where needed.\n5. Encourage weight‑bearing activity (e.g., short daily walks) as tolerated.\n6. Return to clinic in 12 months or sooner if new fall, pain, or fracture occurs. Patient and son verbalized understanding and agreed with the plan."
         }
       },
       "lab_results": [
@@ -435052,7 +435052,7 @@
           "subjective": "Ahmed was brought in by his son. He reports that the fall two months ago resolved completely with no lingering pain or bruising. He feels generally well, has good appetite, and denies any new weakness, dizziness, or chest pain. His son confirms home safety modifications (removing loose rugs, adding handrails).",
           "objective": "Vitals: BP 132/78 mmHg, PR 78 bpm, Temp 36.8°C, RR 16 breaths/min, O2 sat 98%. Weight 68 kg, height 168 cm. Alert, oriented, no musculoskeletal tenderness, normal gait, no bruising. Cardiopulmonary exam unremarkable.",
           "assessment": "Ahmed's osteoporosis remains stable with no new fractures or pain. Fall-risk assessment shows that home modifications made by his son have reduced hazards; gait is steady and there are no bruises or tenderness. Laboratory results show normal calcium and adequate vitamin D levels. Continue current bone health regimen.",
-          "plan": "1. Continue calcium carbonate 500 mg PO once daily, vitamin D3 1000 IU PO once daily, and alendronate 70 mg PO once weekly.\n2. Repeat serum calcium and 25-OH vitamin D in 6 months to ensure adequacy.\n3. No repeat DEXA scan at this visit; schedule next bone density study in 2 years or sooner if clinical change.\n4. Reinforce fall-prevention measures at home; son to maintain clear pathways and install grab bars as needed.\n5. Return to clinic in 6 months for routine osteoporosis follow‑up or sooner if he experiences any new falls, pain, or mobility issues."
+          "plan": "1. Continue calcium carbonate 500 mg PO once daily, indefinite.\n2. Repeat serum calcium and 25-OH vitamin D in 6 months to ensure adequacy.\n3. No repeat DEXA scan at this visit; schedule next bone density study in 2 years or sooner if clinical change.\n4. Reinforce fall-prevention measures at home; son to maintain clear pathways and install grab bars as needed.\n5. Return to clinic in 6 months for routine osteoporosis follow‑up or sooner if he experiences any new falls, pain, or mobility issues."
         }
       },
       "lab_results": [
@@ -442603,7 +442603,7 @@
           "subjective": "The patient reports feeling well over the past month with no episodes of shortness of breath, chest pain, or swelling. She expresses relief that the new medication plan is more affordable, though she continues to worry about ongoing costs while caring for her three children. No new cough, fever, or constitutional symptoms. Denies missed doses.",
           "objective": "Vitals: BP 118/78 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.8°C, SpO2 98% on room air. Weight 68 kg (stable), height 162 cm. Physical exam: regular rate and rhythm, no murmurs, lungs clear to auscultation, no rales or wheezes, neck veins not distended, no peripheral edema. No hepatomegaly. Laboratory trends: NT‑proBNP 150 pg/mL (mildly above normal but unchanged from prior visit), normal electrolytes, stable hemoglobin and renal function.",
           "assessment": "The patient has stable cardiomyopathy (ICD‑10 I42.9) with no new symptoms of decompensation. NYHA functional class remains II. Current guideline‑directed medical therapy appears well‑tolerated and is financially sustainable for the patient.",
-          "plan": "1. Continue current regimen of enalapril 10 mg PO daily, carvedilol 12.5 mg PO twice daily, and furosemide 40 mg PO daily. 2. Refill medications for 30 days; discuss generic options to keep costs low. 3. Counsel on low‑sodium diet, daily weight monitoring, and prompt reporting of increased dyspnea, edema, or weight gain >2 kg in 3 days. 4. Repeat NT‑proBNP and basic metabolic panel in 3 months; schedule transthoracic echocardiogram in 6 months to reassess ventricular function. 5. Provide education on medication adherence; patient reports good adherence despite financial concerns. Follow‑up in 3 months or sooner if symptoms worsen."
+          "plan": "1. Continue current regimen of enalapril 10 mg PO daily, carvedilol 12.5 mg PO twice daily, indefinite. 2. Refill medications for 30 days; discuss generic options to keep costs low. 3. Counsel on low‑sodium diet, daily weight monitoring, and prompt reporting of increased dyspnea, edema, or weight gain >2 kg in 3 days. 4. Repeat NT‑proBNP and basic metabolic panel in 3 months; schedule transthoracic echocardiogram in 6 months to reassess ventricular function. 5. Provide education on medication adherence; patient reports good adherence despite financial concerns. Follow‑up in 3 months or sooner if symptoms worsen."
         }
       },
       "lab_results": [
@@ -449311,7 +449311,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -452576,7 +452576,7 @@
           "subjective": "Ikenna has come in with difficulty seeing in dim light and at dusk with dry eyes over the last 2 months, with a diet low in animal foods and leafy greens. No reduced daytime vision, no eye pain.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -452600,7 +452600,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -452896,7 +452896,7 @@
           "subjective": "Ikenna attends with difficulty seeing in dim light and at dusk with dry eyes for 2 months now, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision.",
           "objective": "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -452920,7 +452920,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -456130,7 +456130,7 @@
           "subjective": "Akua reports that her breathing has returned to her usual baseline. She notes mild ankle swelling that she can see in the mirror but says it has not worsened. She denies chest pain, palpitations, or new cough. Her granddaughter confirms that they have been weighing her daily and have not observed any rapid weight gain.",
           "objective": "Vital signs: BP 130/80 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.8°C, O2 sat 96% on room air, weight 65 kg, height 155 cm (BMI 25.8). Physical exam reveals 1+ pitting edema at both ankles, clear lung fields bilaterally, regular rhythm, S3 gallop absent, no jugular venous distention. Labs show NT‑proBNP 420 pg/mL (mildly elevated) with stable renal function and electrolytes.",
           "assessment": "The patient has chronic heart failure that remains compensated after recent hospitalization. Mild peripheral edema and occasional dyspnea on exertion are present but stable. NYHA functional class is II. No new cardiac or non‑cardiac issues identified.",
-          "plan": "Continue current guideline‑directed medical therapy: furosemide 40 mg PO daily, lisinopril 10 mg PO daily, carvedilol 6.25 mg PO twice daily, spironolactone 25 mg PO daily, apixaban 5 mg PO twice daily. Reinforce daily weight monitoring and low‑sodium diet. If weight gain >2 kg in 3 days or increase in dyspnea, increase furosemide by 20 mg and call clinic. Repeat NT‑proBNP, renal panel, and electrolytes in 4 weeks. Follow‑up in the outpatient clinic in 3 months. Education provided to patient and granddaughter in Twi about symptom monitoring and medication adherence."
+          "plan": "Continue current guideline‑directed medical therapy: furosemide 40 mg PO daily, lisinopril 10 mg PO daily, carvedilol 6.25 mg PO twice daily, indefinite. Reinforce daily weight monitoring and low‑sodium diet. If weight gain >2 kg in 3 days or increase in dyspnea, increase furosemide by 20 mg and call clinic. Repeat NT‑proBNP, renal panel, and electrolytes in 4 weeks. Follow‑up in the outpatient clinic in 3 months. Education provided to patient and granddaughter in Twi about symptom monitoring and medication adherence."
         }
       },
       "lab_results": [
@@ -470590,7 +470590,7 @@
         "note": {
           "admission_diagnosis": "Amoebic liver abscess (severe)",
           "discharge_diagnosis": "Amoebic liver abscess",
-          "hospital_course_narrative": "Faith attended with a friend, who reports loose stools with blood and mucus, lower abdominal cramps and mild fever for 5 days. No jaundice. On admission: BP 117/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 62.0 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "hospital_course_narrative": "Faith reports loose stools with blood and mucus, lower abdominal cramps and mild fever for 5 days. No jaundice. On admission: BP 117/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 62.0 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. Return with right upper abdominal pain, high fever or persisting blood in stool."
         }
@@ -470699,7 +470699,7 @@
         "note": {
           "admission_diagnosis": "Amoebic liver abscess (severe)",
           "discharge_diagnosis": "Amoebic liver abscess",
-          "hospital_course_narrative": "Faith attended with a friend, who reports loose stools with blood and mucus, lower abdominal cramps and mild fever for 1 week. No jaundice. On admission: BP 119/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 62.0 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "hospital_course_narrative": "Faith reports loose stools with blood and mucus, lower abdominal cramps and mild fever for 1 week. No jaundice. On admission: BP 119/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 62.0 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. Return with right upper abdominal pain, high fever or persisting blood in stool."
         }
@@ -475465,7 +475465,7 @@
           "subjective": "Innocent presents with difficulty seeing in dim light and at dusk with dry eyes over the last 3 months, with a diet low in animal foods and leafy greens. No reduced daytime vision, no eye pain.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation on a background of Chronic Venous Insufficiency. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -475489,7 +475489,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -483562,7 +483562,7 @@
           "subjective": "Mandla presents after a routine health screening that identified hepatitis B surface antigen positivity. He reports feeling well with no abdominal pain, fatigue, or jaundice. He traveled over 200 km from his rural home for this appointment and expressed fear about the diagnosis and worries about the cost of regular monitoring and medication. He understands the need for follow‑up but is concerned about affordability.",
           "objective": "Vitals: BP 130/80 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.8 °C, SpO2 98% on room air, weight 68 kg, height 170 cm. General: alert, oriented, no acute distress. HEENT: sclerae clear, no icterus. Abdomen: soft, non‑tender, no hepatomegaly or splenomegaly. No peripheral edema, no spider nevi. No asterixis. Laboratory results as above (mildly elevated ALT/AST, HBV DNA 2.5 x10^5 IU/mL).",
           "assessment": "Mandla Zondo is a 54-year-old man newly diagnosed with chronic hepatitis B infection (ICD‑10 B18.1). Laboratory testing shows mildly elevated transaminases and a high HBV DNA level, indicating active viral replication and the need for antiviral therapy. He is otherwise asymptomatic, with normal physical examination and no stigmata of advanced liver disease. The patient expressed significant anxiety about the diagnosis and the cost of ongoing care.\n\nThe plan is to initiate antiviral treatment with Tenofovir, arrange repeat LFTs and HBV DNA in three months, and provide counseling on adherence and available low‑cost medication programs.",
-          "plan": "1. Start Tenofovir disoproxil fumarate 300 mg PO once daily, indefinite duration. 2. Repeat LFTs and HBV DNA quantitative in 12 weeks to assess response. 3. Counsel patient on medication adherence, potential side effects, and cost‑saving options (government drug supply programme). 4. Schedule follow‑up visit in 3 months, with interim phone check‑in if any new symptoms (e.g., jaundice, fatigue). 5. Provide educational pamphlet in isiZulu describing hepatitis B and importance of monitoring.\n\nThe patient was encouraged to bring his wife to the next visit for additional support."
+          "plan": "1. Start Tenofovir disoproxil fumarate 300 mg PO once daily, indefinite. 2. Repeat LFTs and HBV DNA quantitative in 12 weeks to assess response. 3. Counsel patient on medication adherence, potential side effects, and cost‑saving options (government drug supply programme). 4. Schedule follow‑up visit in 3 months, with interim phone check‑in if any new symptoms (e.g., jaundice, fatigue). 5. Provide educational pamphlet in isiZulu describing hepatitis B and importance of monitoring. The patient was encouraged to bring his wife to the next visit for additional support."
         }
       },
       "lab_results": [
@@ -509537,7 +509537,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -510309,7 +510309,7 @@
           "subjective": "Patient reports that over the past few weeks her shortness of breath and leg swelling have improved since starting her heart failure medications. She feels she can work at her hair-dressing salon but worries she may not keep up with long days. She says her husband helps her take frequent rests and reminds her to limit fluid intake. She denies chest pain, palpitations, new swelling, or fainting. She is anxious about her future ability to work.",
           "objective": "Alert, oriented female. Vitals: BP 118/76 mmHg, pulse 78/min regular, respirations 16/min, temperature 36.8°C, SpO2 97% on room air. Weight 68 kg, height 162 cm. Physical exam: mild pitting edema 1+ bilateral ankles, lungs clear to auscultation, no basal crackles, normal S1 S2, no murmurs. No jugular venous distension. No peripheral cyanosis.",
           "assessment": "Chronic Heart Failure, currently NYHA class II (mild dyspnea on exertion, mild peripheral edema) with stable hemodynamics. Anxiety regarding functional capacity noted but no acute decompensation.",
-          "plan": "- Continue current guideline-directed medical therapy: furosemide 40 mg PO once daily, lisinopril 10 mg PO once daily, carvedilol 12.5 mg PO twice daily, spironolactone 25 mg PO once daily.\n- Repeat basic metabolic panel and BNP in 3 months to monitor renal function, electrolytes, and heart-failure status.\n- Encourage low-sodium diet (<2 g Na/day) and fluid restriction to 1.5-2 L/day.\n- Advise pacing of work activities; take short breaks every hour, avoid prolonged standing.\n- Provide brief counseling on anxiety, offer referral to mental-health counselor if anxiety worsens.\n- Schedule follow-up visit in 3 months or sooner if symptoms worsen (increased dyspnea, swelling, dizziness)."
+          "plan": "- Continue current guideline-directed medical therapy: furosemide 40 mg PO once daily, indefinite.5 mg PO twice daily, spironolactone 25 mg PO once daily.\n- Repeat basic metabolic panel and BNP in 3 months to monitor renal function, electrolytes, and heart-failure status.\n- Encourage low-sodium diet (<2 g Na/day) and fluid restriction to 1.5-2 L/day.\n- Advise pacing of work activities; take short breaks every hour, avoid prolonged standing.\n- Provide brief counseling on anxiety, offer referral to mental-health counselor if anxiety worsens.\n- Schedule follow-up visit in 3 months or sooner if symptoms worsen (increased dyspnea, swelling, dizziness)."
         }
       },
       "lab_results": [
@@ -522469,7 +522469,7 @@
           "subjective": "Kwame was brought in by a parent, who reports difficulty seeing in dim light and at dusk with dry eyes for 3 months, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision.",
           "objective": "BP 92/56 mmHg, PR 110 bpm, Temp 36.6°C, RR 28/min, SpO2 98% on room air, weight 11.9 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -522493,7 +522493,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -527198,7 +527198,7 @@
           "subjective": "Patient presents demanding a stronger prescription to relieve her current discomfort after attempting to cut back on tramadol by herself.  She reports feeling shaky, sweaty, restless, nauseated, and has intense cravings for tramadol.  She says, \"I need more medicine now, I cannot wait for a slow plan,\" and remains hostile when the provider suggests a gradual taper.  No recent use of other substances reported.  She lives alone with two children, has no health insurance, and expresses financial stress.",
           "objective": "Vitals: BP 138/86 mmHg, Pulse 112 bpm (tachycardic), Temp 37.2°C, RR 18 breaths/min, SpO2 98% RA.  Weight 68 kg, Height 162 cm.  General: alert but agitated, hostile toward discussion of slower taper.  HEENT: pupils 5 mm, reactive, no nystagmus.  Cardiovascular: tachycardia, regular rhythm, no murmurs.  Respiratory: clear bilaterally.  Abdomen: soft, non‑tender, normal bowel sounds.  Neurologic: fine bilateral hand tremor, hyperreflexic, no focal deficits.  Skin: diaphoretic, no rash.  Psychiatric: anxious, craving tramadol, resistant to slower taper.",
           "assessment": "The patient meets criteria for Opioid (Tramadol) Use Disorder with acute withdrawal.  Presenting features—restlessness, anxiety, diaphoresis, tremor, yawning, dilated pupils, gastrointestinal upset, and a strong craving for tramadol—are consistent with moderate opioid withdrawal.  No evidence of medical complications (e.g., dehydration, electrolyte disturbance) on exam or labs.\n\nPlan: Initiate buprenorphine/naloxone as a substitution therapy to stabilize opioid receptors, add clonidine for symptomatic control, and restart tramadol at a low dose with a structured taper.  Provide counseling on the taper schedule, arrange weekly follow‑up, and refer to a community substance‑use counselor.  Obtain a urine drug screen to document current use and repeat basic metabolic panel if symptoms worsen.  Discuss cost‑effective generic options due to lack of insurance.",
-          "plan": "1. Buprenorphine/naloxone 2 mg subcutaneous twice daily, start today, monitor for precipitated withdrawal.\n2. Clonidine 0.1 mg oral three times daily PRN for withdrawal symptoms, max 7 days.\n3. Restart tramadol 50 mg oral every 6 hours for 2 weeks, then reduce by 10 mg each week until discontinuation.\n4. Counsel patient on the taper schedule, emphasize importance of adherence, and address hostility with empathetic communication.\n5. Order urine drug screen (tramadol) and basic metabolic panel (already sent). Results to be reviewed at next visit.\n6. Refer to community substance‑use counselor (no‑cost program) for weekly counseling.\n7. Schedule follow‑up in 5 days to reassess withdrawal severity and adherence.\n8. Document cost‑effective generic medication options given uninsured status."
+          "plan": "1. Buprenorphine/naloxone 2 mg subcutaneous twice daily, indefinite.\n2. Clonidine 0.1 mg oral three times daily PRN for withdrawal symptoms, max 7 days.\n3. Restart tramadol 50 mg oral every 6 hours for 2 weeks, then reduce by 10 mg each week until discontinuation.\n4. Counsel patient on the taper schedule, emphasize importance of adherence, and address hostility with empathetic communication.\n5. Order urine drug screen (tramadol) and basic metabolic panel (already sent). Results to be reviewed at next visit.\n6. Refer to community substance‑use counselor (no‑cost program) for weekly counseling.\n7. Schedule follow‑up in 5 days to reassess withdrawal severity and adherence.\n8. Document cost‑effective generic medication options given uninsured status."
         }
       },
       "lab_results": [
@@ -545621,7 +545621,7 @@
           "subjective": "Folake presents with a bite to the lower leg by a neighbourhood dog of unknown vaccination status a few hours before presentation. She is 30 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 131/83 mmHg, PR 85 bpm, Temp 36.7°C, RR 18/min, SpO2 98% on room air, weight 68.0 kg. Multiple deep lacerations to the face and hands with tissue loss, active bleeding, no bone exposure.",
           "assessment": "Severe multiple dog bite injuries requiring rabies post-exposure prophylaxis, severe presentation on a background of Sickle Cell Disease. Transdermal bite from an animal of unknown rabies status is a WHO category III exposure needing wound care, rabies immunoglobulin and vaccine.",
-          "plan": "1. rabies vaccine 1 mL intramuscular on days 0, 3, 7 and 2. 3. human rabies immunoglobulin 1200 IU intramuscular as a single dose infiltrated into the wounds. 4. amoxicillin/clavulanate 625 mg oral three times daily for 5 days. 5. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 6. Wound irrigation and debridement in theatre, rabies immunoglobulin infiltration, rabies vaccine schedule, antibiotics, tetanus and delayed closure. 7. Attend every vaccine appointment; return with wound redness, pus, fever, or tingling at the bite site."
+          "plan": "1. rabies vaccine 1 mL intramuscular on days 0, 3, 7 and 14. 3. human rabies immunoglobulin 1200 IU intramuscular as a single dose infiltrated into the wounds. 4. amoxicillin/clavulanate 625 mg oral three times daily for 5 days. 5. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 6. Wound irrigation and debridement in theatre, rabies immunoglobulin infiltration, rabies vaccine schedule, antibiotics, tetanus and delayed closure. 7. Attend every vaccine appointment; return with wound redness, pus, fever, or tingling at the bite site."
         }
       },
       "lab_results": [],
@@ -545632,7 +545632,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -545869,7 +545869,7 @@
           "subjective": "Folake presents with a bite to the lower leg by a neighbourhood dog of unknown vaccination status 1 day before presentation. She is 34 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 134/83 mmHg, PR 85 bpm, Temp 37.0°C, RR 18/min, SpO2 98% on room air, weight 68.0 kg. Multiple deep lacerations to the face and hands with tissue loss, active bleeding, no bone exposure.",
           "assessment": "Severe multiple dog bite injuries requiring rabies post-exposure prophylaxis, severe presentation on a background of Sickle Cell Disease. Transdermal bite from an animal of unknown rabies status is a WHO category III exposure needing wound care, rabies immunoglobulin and vaccine.",
-          "plan": "1. rabies vaccine 1 mL intramuscular on days 0, 3, 7 and 2. 3. human rabies immunoglobulin 1200 IU intramuscular as a single dose infiltrated into the wounds. 4. amoxicillin/clavulanate 625 mg oral three times daily for 5 days. 5. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 6. Wound irrigation and debridement in theatre, rabies immunoglobulin infiltration, rabies vaccine schedule, antibiotics, tetanus and delayed closure. 7. Attend every vaccine appointment; return with wound redness, pus, fever, or tingling at the bite site."
+          "plan": "1. rabies vaccine 1 mL intramuscular on days 0, 3, 7 and 14. 3. human rabies immunoglobulin 1200 IU intramuscular as a single dose infiltrated into the wounds. 4. amoxicillin/clavulanate 625 mg oral three times daily for 5 days. 5. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 6. Wound irrigation and debridement in theatre, rabies immunoglobulin infiltration, rabies vaccine schedule, antibiotics, tetanus and delayed closure. 7. Attend every vaccine appointment; return with wound redness, pus, fever, or tingling at the bite site."
         }
       },
       "lab_results": [],
@@ -545880,7 +545880,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -574413,7 +574413,7 @@
           "subjective": "Comfort has come in with difficulty seeing in dim light and at dusk with dry eyes for 6 weeks, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision, not pregnant.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 60 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, moderate presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -574437,7 +574437,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -574714,7 +574714,7 @@
           "subjective": "Comfort gives a history of difficulty seeing in dim light and at dusk with dry eyes for 6 weeks, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision, not pregnant.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 57 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, moderate presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -574738,7 +574738,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -586782,7 +586782,7 @@
           "subjective": "The patient reports that over the past month his shortness of breath and fatigue have improved compared with his previous visit. He denies chest pain, palpitations, or orthopnea. He notes mild ankle swelling after long days of standing and experiences dyspnea when climbing multiple flights of stairs (NYHA class II). He expresses continued anxiety about how his heart condition might affect his ability to complete his university studies. He lives with his parents who are supportive and help with medication schedules.",
           "objective": "Vitals: BP 118/76 mmHg, HR 72 bpm, RR 16 breaths/min, Temp 36.8 °C, SpO2 98% on room air, weight 77 kg, height 180 cm. Physical exam reveals trace 1+ pitting edema at both ankles, lungs clear to auscultation bilaterally, no JVD, normal S1/S2, no murmurs. No jugular venous distension. No peripheral cyanosis.\nLaboratory: BNP 180 pg/mL (high); BMP within normal limits (Na 138, K 4.5, Cr 1.1, eGFR 92).",
           "assessment": "The patient has chronic systolic heart failure, currently compensated (NYHA class II). Mild bilateral ankle pitting edema (1+) and occasional exertional dyspnea on climbing stairs are noted, consistent with the mild fluid retention described in the visit summary. BNP remains mildly elevated at 180 pg/mL, supporting stable but not fully resolved congestion. Renal function and electrolytes are within acceptable limits, indicating current diuretic and ACE‑inhibitor regimen remains safe.",
-          "plan": "1. Continue current guideline‑directed medical therapy: furosemide 40 mg PO daily, lisinopril 10 mg PO daily, carvedilol 25 mg PO twice daily, spironolactone 25 mg PO daily. 2. Repeat BNP, BMP and weight check in 3 months; earlier if symptoms worsen. 3. Counsel patient on daily weight monitoring, low‑sodium diet, and adherence to medication schedule. 4. Address anxiety regarding academic performance: provide brief counseling, offer referral to university counseling services and consider low‑dose anxiolytic if anxiety escalates. 5. Encourage moderate aerobic activity as tolerated (e.g., walking 20‑30 minutes most days). 6. Schedule next routine follow‑up in 6 months."
+          "plan": "1. Continue current guideline‑directed medical therapy: furosemide 40 mg PO daily, lisinopril 10 mg PO daily, carvedilol 25 mg PO twice daily, indefinite. 2. Repeat BNP, BMP and weight check in 3 months; earlier if symptoms worsen. 3. Counsel patient on daily weight monitoring, low‑sodium diet, and adherence to medication schedule. 4. Address anxiety regarding academic performance: provide brief counseling, offer referral to university counseling services and consider low‑dose anxiolytic if anxiety escalates. 5. Encourage moderate aerobic activity as tolerated (e.g., walking 20‑30 minutes most days). 6. Schedule next routine follow‑up in 6 months."
         }
       },
       "lab_results": [
@@ -595458,7 +595458,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -620411,7 +620411,7 @@
           "subjective": "Patient reports increased thirst (polydipsia) and feeling unusually fatigued over the past two weeks. He denies polyuria, nocturia, weight loss, or visual changes. He checks his blood glucose at home with a glucometer and notes values often above 180 mg/dL. His wife reports he has been eating his usual traditional meals (sadza, beans, vegetables) but feels less energetic. He remains calm and accepts the need for additional medication and dietary changes.\n",
           "objective": "Vital signs: BP 148/86 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.7°C, SpO2 96% on room air. Weight 95 kg, Height 165 cm, BMI 34.1 kg/m² (obese). General: alert, oriented, appears fatigued but in no distress. HEENT: oral mucosa moist, no thrush. Cardiovascular: regular rate and rhythm, no murmurs. Respiratory: clear bilaterally. Abdomen: soft, non‑tender, no hepatosplenomegaly. Extremities: no edema, peripheral pulses intact. No retinopathy noted on quick retinal screen.\n",
           "assessment": "New onset Type 2 Diabetes Mellitus, confirmed by elevated fasting glucose (142 mg/dL) and HbA1c (8.2%). Hypertension remains on lisinopril with mild elevation of BP today. Patient is calm, accepts diagnosis, and reports good home glucose monitoring adherence.\n\nPlan includes initiation of metformin, diet modification suited to traditional meals, continuation of antihypertensive, and scheduled follow‑up.\n",
-          "plan": "1. Metformin 500 mg oral twice daily, start today; educate on gastrointestinal side effects and titration if needed.\n2. Continue Lisinopril 5 mg oral once daily.\n3. Dietary counseling: reduce intake of refined carbohydrates in staple meals (e.g., mahewu, sadza) and increase non‑starchy vegetables and lean protein; provide culturally appropriate meal plan handout.\n4. Home glucose monitoring: advise fasting morning capillary glucose daily; record values in logbook; bring log to next visit.\n5. Repeat fasting glucose and HbA1c in 3 months.\n6. Review medication adherence with wife at each visit; set phone reminders.\n7. Follow‑up in 3 months at outpatient clinic or sooner if symptomatic (polyuria, blurred vision, dizziness).\n"
+          "plan": "1. Metformin 500 mg oral twice daily, indefinite; educate on gastrointestinal side effects and titration if needed.\n2. Continue Lisinopril 5 mg oral once daily.\n3. Dietary counseling: reduce intake of refined carbohydrates in staple meals (e.g., mahewu, sadza) and increase non‑starchy vegetables and lean protein; provide culturally appropriate meal plan handout.\n4. Home glucose monitoring: advise fasting morning capillary glucose daily; record values in logbook; bring log to next visit.\n5. Repeat fasting glucose and HbA1c in 3 months.\n6. Review medication adherence with wife at each visit; set phone reminders.\n7. Follow‑up in 3 months at outpatient clinic or sooner if symptomatic (polyuria, blurred vision, dizziness)."
         }
       },
       "lab_results": [
@@ -632624,7 +632624,7 @@
           "subjective": "Yonas has come in with difficulty seeing in dim light and at dusk with dry eyes for 6 weeks now, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 70.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -632648,7 +632648,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -639459,7 +639459,7 @@
           "subjective": "Patient reports a 3‑month history of recurrent crampy lower abdominal pain, associated with 3‑4 loose stools per day and occasional bright red blood streaks. Pain worsens during demanding banking shifts. She notes a 4‑kg weight loss and fatigue. No fever, nausea, or vomiting. She is concerned about managing her condition while maintaining work performance and asks practical dietary and medication timing advice.",
           "objective": "Vitals: BP 118/76 mmHg, pulse 78/min, temperature 36.8°C, respiratory rate 16/min, SpO2 98% on room air. Weight 68 kg, height 165 cm. Abdomen soft, mild diffuse tenderness, no rebound, no palpable masses. No perianal disease noted. Labs as above show CRP 12 mg/L (elevated) and hemoglobin 11.8 g/dL (low).",
           "assessment": "Active inflammatory bowel disease, most consistent with Crohn disease, moderate activity. Elevated CRP and mild anemia support active inflammation. No evidence of acute complications.\n\nPlan includes induction with oral prednisone and maintenance with mesalamine, dietary counseling, and scheduled colonoscopic surveillance.",
-          "plan": "1. Mesalamine 800 mg PO three times daily, continue indefinitely.\n2. Prednisone 40 mg PO daily for 7 days, then taper 10 mg every 3 days over 2 weeks.\n3. Dietary counseling: low‑residue diet, small frequent meals, adequate hydration, avoid trigger foods (spicy, high‑fat).\n4. Follow‑up in 4 weeks for symptom review and repeat CRP/FBC.\n5. Colonoscopy results (performed today) showed segmental ulcerations consistent with Crohn disease; biopsy pending.\n6. Education on medication adherence, signs of flare (fever, severe pain, blood in stool) and when to seek urgent care.\n7. Provide written information in English and simplified Pidgin for workplace reference."
+          "plan": "1. Mesalamine 800 mg PO three times daily, indefinite.\n2. Prednisone 40 mg PO daily for 7 days, then taper 10 mg every 3 days over 2 weeks.\n3. Dietary counseling: low‑residue diet, small frequent meals, adequate hydration, avoid trigger foods (spicy, high‑fat).\n4. Follow‑up in 4 weeks for symptom review and repeat CRP/FBC.\n5. Colonoscopy results (performed today) showed segmental ulcerations consistent with Crohn disease; biopsy pending.\n6. Education on medication adherence, signs of flare (fever, severe pain, blood in stool) and when to seek urgent care.\n7. Provide written information in English and simplified Pidgin for workplace reference."
         }
       },
       "lab_results": [
@@ -640062,7 +640062,7 @@
           "subjective": "Patricia attends with difficulty seeing in dim light and at dusk with dry eyes over the last 2 months, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision, not pregnant.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 70.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation on a background of Inflammatory Bowel Disease. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -640086,7 +640086,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -640131,7 +640131,7 @@
           "subjective": "Patricia attends with difficulty seeing in dim light and at dusk with dry eyes for 3 months, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision, not pregnant.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 70.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation on a background of Inflammatory Bowel Disease. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -640155,7 +640155,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -646672,7 +646672,7 @@
           "subjective": "Victoria reports feeling terrified about the ongoing cost of her dialysis treatments despite having insurance. She admits to mild fatigue and occasional shortness of breath on exertion but denies chest pain, palpitations, fever, nausea, vomiting, or dysuria. She notes that her husband has been very supportive and accompanies her to appointments. No new symptoms since starting dialysis three days ago.",
           "objective": "Vitals (pre‑dialysis): BP 160/92 mmHg, HR 78 bpm, RR 16 /min, Temp 36.8°C, SpO2 98% on room air, weight 70 kg, height 162 cm. General: alert, oriented, mildly fatigued. HEENT: normocephalic, no mucosal dryness. Cardiovascular: regular rate and rhythm, no murmurs. Respiratory: clear bilaterally, no wheezes. Abdomen: soft, non‑tender, no organomegaly. Extremities: 1+ pitting edema bilateral lower legs. Vascular access: left upper‑arm AV fistula palpable thrill, no erythema, tenderness, or bruit abnormality.\n\nSkin: warm, dry, no rashes. Neurologic: intact gross motor and sensory function.",
           "assessment": "End‑Stage Renal Disease on maintenance hemodialysis, currently stable. Vascular access (left arm AV fistula) is patent with adequate flow. Pre‑dialysis volume status shows mild hypervolemia but no pulmonary congestion. Laboratory trends demonstrate expected uremic parameters and chronic anemia; potassium is mildly elevated. Patient is very anxious about the ongoing cost of dialysis despite having insurance coverage.\n\nPlan: Continue thrice‑weekly hemodialysis schedule. Repeat renal panel and CBC weekly. Continue current medications (epoetin alfa, sevelamer carbonate, calcitriol, lisinopril). Provide detailed education on dietary phosphate restriction and fluid management. Refer to social worker for financial counseling and possible subsidy programs. Follow‑up appointment in 4 weeks; earlier return if symptoms worsen (e.g., dyspnea, edema, chest pain, vomiting).",
-          "plan": "1. Hemodialysis thrice weekly (Mon, Wed, Fri) as scheduled.\n2. Labs: Weekly renal panel (creatinine, BUN, electrolytes) and CBC.\n3. Medications: continue epoetin alfa 4000 units SC once weekly, sevelamer carbonate 800 mg PO TID with meals, calcitriol 0.25 mcg PO daily, lisinopril 10 mg PO daily.\n4. Education: reinforce fluid restriction (≤1.5 L/day), low‑phosphate diet, importance of medication adherence.\n5. Financial counseling: refer to social worker for assistance programs; discuss budgeting for dialysis costs.\n6. Follow‑up in outpatient nephrology clinic in 4 weeks; earlier if new symptoms (shortness of breath, chest pain, vomiting, severe edema, or signs of infection). Patient and husband verbalized understanding and expressed continued concern about costs but agreed to the plan."
+          "plan": "1. Hemodialysis thrice weekly (Mon, Wed, Fri) as scheduled.\n2. Labs: Weekly renal panel (creatinine, BUN, electrolytes) and CBC.\n3. Medications: continue epoetin alfa 4000 units SC once weekly, indefinite.25 mcg PO daily, lisinopril 10 mg PO daily.\n4. Education: reinforce fluid restriction (≤1.5 L/day), low‑phosphate diet, importance of medication adherence.\n5. Financial counseling: refer to social worker for assistance programs; discuss budgeting for dialysis costs.\n6. Follow‑up in outpatient nephrology clinic in 4 weeks; earlier if new symptoms (shortness of breath, chest pain, vomiting, severe edema, or signs of infection). Patient and husband verbalized understanding and expressed continued concern about costs but agreed to the plan."
         }
       },
       "lab_results": [
@@ -665461,7 +665461,7 @@
           "subjective": "Bashir gives a history of difficulty seeing in dim light and at dusk with dry eyes for 3 months, with a diet low in animal foods and leafy greens. No reduced daytime vision, no eye pain.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -665485,7 +665485,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -683939,10 +683939,10 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Caroline attends with difficulty seeing in dim light and at dusk with dry eyes for 6 weeks now, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision, not pregnant. She is 13 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Caroline attends with difficulty seeing in dim light and at dusk with dry eyes for 6 weeks now, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision. She is 13 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, moderate presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 10000 IU oral once daily, 14 days. 4. Vitamin A 10,000 IU daily for 14 days, the lower dosing used in pregnancy, dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -683963,11 +683963,11 @@
       "medications": [
         {
           "drug_name": "vitamin A (retinol)",
-          "dosage": 200000.0,
+          "dosage": 10000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
-          "duration": "days 1, 2 and 14",
+          "frequency": "once daily",
+          "duration": "14 days",
           "adherence_status_verified": true
         }
       ]
@@ -684131,10 +684131,10 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Caroline reports difficulty seeing in dim light and at dusk with dry eyes for 3 months, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision, not pregnant. She is 25 weeks' pregnant by dates and booked for antenatal care.",
+          "subjective": "Caroline reports difficulty seeing in dim light and at dusk with dry eyes for 3 months, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision. She is 25 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, moderate presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 10000 IU oral once daily, 14 days. 4. Vitamin A 10,000 IU daily for 14 days, the lower dosing used in pregnancy, dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -684155,11 +684155,11 @@
       "medications": [
         {
           "drug_name": "vitamin A (retinol)",
-          "dosage": 200000.0,
+          "dosage": 10000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
-          "duration": "days 1, 2 and 14",
+          "frequency": "once daily",
+          "duration": "14 days",
           "adherence_status_verified": true
         }
       ]
@@ -684359,7 +684359,7 @@
           "subjective": "Caroline presents with severe headache, blurred vision and upper abdominal pain followed by a generalised seizure at 34 weeks of pregnancy, a few hours before arrival. No known epilepsy, no head injury, no fever.",
           "objective": "BP 186/118 mmHg, PR 82 bpm, Temp 36.7°C, RR 17/min, SpO2 97% on room air, weight 68.0 kg. Severely hypertensive, drowsy but rousable, hyperreflexia with clonus, generalised oedema, fundal height consistent with 34 weeks, fetal heart 148.",
           "assessment": "Eclampsia, severe presentation on a background of Chronic kidney disease, Asthma, chronic management and follow-up. Seizure in pregnancy with severe hypertension and proteinuria is eclampsia; HELLP syndrome screened.",
-          "plan": "1. Investigations: Full Blood Count, Renal Function Panel, Liver Function Tests, Urinalysis (Dipstick), Coagulation Screen. 2. magnesium sulfate 4 g intravenous once only for 4 g IV loading with 10 g IM, then 5 g IM every 4 hours for 24 hours after the last seizure or delivery. 3. bisoprolol 5 mg oral once daily, repeat every 10 minutes to target BP below 160/110. 4. nifedipine 10 mg oral every 8 hours, until BP controlled. 5. Left lateral position and airway, magnesium sulfate (Pritchard regimen), IV bisoprolol or oral nifedipine to BP below 160/110, catheter and fluid balance, stabilise then expedite delivery. 6. Postnatal BP checks daily for a week; low-dose aspirin from 12 weeks in future pregnancies."
+          "plan": "1. Investigations: Full Blood Count, Renal Function Panel, Liver Function Tests, Urinalysis (Dipstick), Coagulation Screen. 2. magnesium sulfate 4 g intravenous once only for 4 g IV loading with 10 g IM, then 5 g IM every 4 hours for 24 hours after the last seizure or delivery. 3. bisoprolol 5 mg oral once daily, long-term. 4. nifedipine 10 mg oral every 8 hours, until BP controlled. 5. Left lateral position and airway, magnesium sulfate (Pritchard regimen), IV bisoprolol or oral nifedipine to BP below 160/110, catheter and fluid balance, stabilise then expedite delivery. 6. Postnatal BP checks daily for a week; low-dose aspirin from 12 weeks in future pregnancies."
         }
       },
       "lab_results": [
@@ -704781,7 +704781,7 @@
           "subjective": "Naomi presents with low mood, loss of interest, oversleeping, low energy and withdrawal for 4 weeks now, with past episodes of elevated mood and reduced need for sleep. No psychotic symptoms, no substance use, no suicidal plan, no current elevated mood.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 59.6 kg. Low mood with psychomotor slowing, coherent thought, no psychotic features, no pressured speech, PHQ-9 score 16.",
           "assessment": "Bipolar affective disorder, current episode depressed, moderate presentation. Depressive episode in established bipolar disorder; antidepressant monotherapy is avoided because it can trigger mania or rapid cycling.",
-          "plan": "1. Investigations: Thyroid Function Tests, Renal Function Panel, Full Blood Count. 2. quetiapine 300 mg oral once daily, titrated from 50 mg over 4 days, long-term. 3. levetiracetam 500 mg oral twice daily, titrated slowly to 200 mg over 6 weeks. 4. Continue or optimise the mood stabiliser, add quetiapine for bipolar depression, no antidepressant monotherapy, sleep routine, psychoeducation and relapse signature plan, review in 2 weeks. 5. Contact the clinic at once with thoughts of self-harm, or with reduced need for sleep, racing thoughts or overspending."
+          "plan": "1. Investigations: Thyroid Function Tests, Renal Function Panel, Full Blood Count. 2. quetiapine 300 mg oral once daily, titrated from 50 mg over 4 days, long-term. 3. levetiracetam 500 mg oral twice daily, long-term. 4. Continue or optimise the mood stabiliser, add quetiapine for bipolar depression, no antidepressant monotherapy, sleep routine, psychoeducation and relapse signature plan, review in 2 weeks. 5. Contact the clinic at once with thoughts of self-harm, or with reduced need for sleep, racing thoughts or overspending."
         }
       },
       "lab_results": [
@@ -704920,7 +704920,7 @@
           "subjective": "Naomi describes low mood, loss of interest, oversleeping, low energy and withdrawal for 2 weeks now, with past episodes of elevated mood and reduced need for sleep. No suicidal plan, no current elevated mood, no psychotic symptoms, no substance use.",
           "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 65.0 kg. Low mood with psychomotor slowing, coherent thought, no psychotic features, no pressured speech, PHQ-9 score 16.",
           "assessment": "Bipolar affective disorder, current episode depressed, moderate presentation. Depressive episode in established bipolar disorder; antidepressant monotherapy is avoided because it can trigger mania or rapid cycling.",
-          "plan": "1. Investigations: Thyroid Function Tests, Renal Function Panel, Full Blood Count. 2. quetiapine 300 mg oral once daily, titrated from 50 mg over 4 days, long-term. 3. levetiracetam 500 mg oral twice daily, titrated slowly to 200 mg over 6 weeks. 4. Continue or optimise the mood stabiliser, add quetiapine for bipolar depression, no antidepressant monotherapy, sleep routine, psychoeducation and relapse signature plan, review in 2 weeks. 5. Contact the clinic at once with thoughts of self-harm, or with reduced need for sleep, racing thoughts or overspending."
+          "plan": "1. Investigations: Thyroid Function Tests, Renal Function Panel, Full Blood Count. 2. quetiapine 300 mg oral once daily, titrated from 50 mg over 4 days, long-term. 3. levetiracetam 500 mg oral twice daily, long-term. 4. Continue or optimise the mood stabiliser, add quetiapine for bipolar depression, no antidepressant monotherapy, sleep routine, psychoeducation and relapse signature plan, review in 2 weeks. 5. Contact the clinic at once with thoughts of self-harm, or with reduced need for sleep, racing thoughts or overspending."
         }
       },
       "lab_results": [
@@ -705563,7 +705563,7 @@
           "subjective": "Naomi gives a history of low mood, loss of interest, oversleeping, low energy and withdrawal over the last 3 weeks, with past episodes of elevated mood and reduced need for sleep. No psychotic symptoms, no substance use, no suicidal plan, no current elevated mood.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 57.3 kg. Low mood with psychomotor slowing, coherent thought, no psychotic features, no pressured speech, PHQ-9 score 16.",
           "assessment": "Bipolar affective disorder, current episode depressed, moderate presentation. Depressive episode in established bipolar disorder; antidepressant monotherapy is avoided because it can trigger mania or rapid cycling.",
-          "plan": "1. Investigations: Thyroid Function Tests, Renal Function Panel, Full Blood Count. 2. quetiapine 300 mg oral once daily, titrated from 50 mg over 4 days, long-term. 3. levetiracetam 500 mg oral twice daily, titrated slowly to 200 mg over 6 weeks. 4. Continue or optimise the mood stabiliser, add quetiapine for bipolar depression, no antidepressant monotherapy, sleep routine, psychoeducation and relapse signature plan, review in 2 weeks. 5. Contact the clinic at once with thoughts of self-harm, or with reduced need for sleep, racing thoughts or overspending."
+          "plan": "1. Investigations: Thyroid Function Tests, Renal Function Panel, Full Blood Count. 2. quetiapine 300 mg oral once daily, titrated from 50 mg over 4 days, long-term. 3. levetiracetam 500 mg oral twice daily, long-term. 4. Continue or optimise the mood stabiliser, add quetiapine for bipolar depression, no antidepressant monotherapy, sleep routine, psychoeducation and relapse signature plan, review in 2 weeks. 5. Contact the clinic at once with thoughts of self-harm, or with reduced need for sleep, racing thoughts or overspending."
         }
       },
       "lab_results": [
@@ -705846,7 +705846,7 @@
           "subjective": "Naomi gives a history of low mood, loss of interest, oversleeping, low energy and withdrawal for 4 weeks now, with past episodes of elevated mood and reduced need for sleep. No substance use, no suicidal plan, no current elevated mood, no psychotic symptoms.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 57.3 kg. Low mood with psychomotor slowing, coherent thought, no psychotic features, no pressured speech, PHQ-9 score 16.",
           "assessment": "Bipolar affective disorder, current episode depressed, moderate presentation. Depressive episode in established bipolar disorder; antidepressant monotherapy is avoided because it can trigger mania or rapid cycling.",
-          "plan": "1. Investigations: Thyroid Function Tests, Renal Function Panel, Full Blood Count. 2. quetiapine 300 mg oral once daily, titrated from 50 mg over 4 days, long-term. 3. levetiracetam 500 mg oral twice daily, titrated slowly to 200 mg over 6 weeks. 4. Continue or optimise the mood stabiliser, add quetiapine for bipolar depression, no antidepressant monotherapy, sleep routine, psychoeducation and relapse signature plan, review in 2 weeks. 5. Contact the clinic at once with thoughts of self-harm, or with reduced need for sleep, racing thoughts or overspending."
+          "plan": "1. Investigations: Thyroid Function Tests, Renal Function Panel, Full Blood Count. 2. quetiapine 300 mg oral once daily, titrated from 50 mg over 4 days, long-term. 3. levetiracetam 500 mg oral twice daily, long-term. 4. Continue or optimise the mood stabiliser, add quetiapine for bipolar depression, no antidepressant monotherapy, sleep routine, psychoeducation and relapse signature plan, review in 2 weeks. 5. Contact the clinic at once with thoughts of self-harm, or with reduced need for sleep, racing thoughts or overspending."
         }
       },
       "lab_results": [
@@ -705984,7 +705984,7 @@
           "subjective": "Naomi presents with low mood, loss of interest, oversleeping, low energy and withdrawal for the past 4 weeks, with past episodes of elevated mood and reduced need for sleep. No substance use, no suicidal plan, no current elevated mood, no psychotic symptoms.",
           "objective": "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 57.3 kg. Low mood with psychomotor slowing, coherent thought, no psychotic features, no pressured speech, PHQ-9 score 16.",
           "assessment": "Bipolar affective disorder, current episode depressed, moderate presentation. Depressive episode in established bipolar disorder; antidepressant monotherapy is avoided because it can trigger mania or rapid cycling.",
-          "plan": "1. Investigations: Thyroid Function Tests, Renal Function Panel, Full Blood Count. 2. quetiapine 300 mg oral once daily, titrated from 50 mg over 4 days, long-term. 3. levetiracetam 500 mg oral twice daily, titrated slowly to 200 mg over 6 weeks. 4. Continue or optimise the mood stabiliser, add quetiapine for bipolar depression, no antidepressant monotherapy, sleep routine, psychoeducation and relapse signature plan, review in 2 weeks. 5. Contact the clinic at once with thoughts of self-harm, or with reduced need for sleep, racing thoughts or overspending."
+          "plan": "1. Investigations: Thyroid Function Tests, Renal Function Panel, Full Blood Count. 2. quetiapine 300 mg oral once daily, titrated from 50 mg over 4 days, long-term. 3. levetiracetam 500 mg oral twice daily, long-term. 4. Continue or optimise the mood stabiliser, add quetiapine for bipolar depression, no antidepressant monotherapy, sleep routine, psychoeducation and relapse signature plan, review in 2 weeks. 5. Contact the clinic at once with thoughts of self-harm, or with reduced need for sleep, racing thoughts or overspending."
         }
       },
       "lab_results": [
@@ -706618,7 +706618,7 @@
           "subjective": "Naomi gives a history of low mood, loss of interest, oversleeping, low energy and withdrawal for 3 weeks now, with past episodes of elevated mood and reduced need for sleep. No suicidal plan, no current elevated mood, no psychotic symptoms, no substance use.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Low mood with psychomotor slowing, coherent thought, no psychotic features, no pressured speech, PHQ-9 score 16.",
           "assessment": "Bipolar affective disorder, current episode depressed, moderate presentation. Depressive episode in established bipolar disorder; antidepressant monotherapy is avoided because it can trigger mania or rapid cycling.",
-          "plan": "1. Investigations: Thyroid Function Tests, Renal Function Panel, Full Blood Count. 2. quetiapine 300 mg oral once daily, titrated from 50 mg over 4 days, long-term. 3. levetiracetam 500 mg oral twice daily, titrated slowly to 200 mg over 6 weeks. 4. Continue or optimise the mood stabiliser, add quetiapine for bipolar depression, no antidepressant monotherapy, sleep routine, psychoeducation and relapse signature plan, review in 2 weeks. 5. Contact the clinic at once with thoughts of self-harm, or with reduced need for sleep, racing thoughts or overspending."
+          "plan": "1. Investigations: Thyroid Function Tests, Renal Function Panel, Full Blood Count. 2. quetiapine 300 mg oral once daily, titrated from 50 mg over 4 days, long-term. 3. levetiracetam 500 mg oral twice daily, long-term. 4. Continue or optimise the mood stabiliser, add quetiapine for bipolar depression, no antidepressant monotherapy, sleep routine, psychoeducation and relapse signature plan, review in 2 weeks. 5. Contact the clinic at once with thoughts of self-harm, or with reduced need for sleep, racing thoughts or overspending."
         }
       },
       "lab_results": [
@@ -707625,7 +707625,7 @@
           "subjective": "Grace reports difficulty seeing in dim light and at dusk with dry eyes for 6 weeks, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision, not pregnant.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 62.0 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, mild presentation on a background of Epilepsy. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -707649,7 +707649,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -714323,7 +714323,7 @@
           "subjective": "Patient reports feeling well since last visit, no chest discomfort, dyspnea, palpitations, or lower extremity swelling. Mother notes adherence to all medications and no new concerns. He mentions complete recovery from a urinary tract infection treated two months ago. No new sickle cell crises.",
           "objective": "Vitals: BP 118/76 mmHg, PR 78 bpm, RR 14 breaths/min, Temp 36.8°C, SpO2 98% on room air. Weight 70 kg, height 175 cm. Cardiac exam: regular rate and rhythm, no murmurs, no gallops, no peripheral edema. Lung fields clear bilaterally. No icterus. Laboratory: CBC: Hb 11.5 g/dL (baseline), WBC 7.0 x10^9/L, Platelets 210 x10^9/L. Serum creatinine 1.5 mg/dL, eGFR 55 mL/min/1.73m2. NT‑proBNP 340 pg/mL (stable). Urinalysis: trace protein, no hematuria.",
           "assessment": "1. Dilated cardiomyopathy, stable on guideline‑directed medical therapy. 2. Sickle cell disease, no recent vaso‑occlusive crises. 3. Chronic kidney disease stage 3, stable renal function. 4. Resolved urinary tract infection.",
-          "plan": "Continue current heart failure regimen: Lisinopril 10 mg oral once daily, bisoprolol 5 mg oral once daily, Spironolactone 25 mg oral once daily, Furosemide 20 mg oral as needed for edema. Continue hydroxyurea 1000 mg oral once daily for sickle cell disease. Repeat labs (CBC, renal panel, NT‑proBNP) in 3 months. Encourage low‑salt diet, regular exercise as tolerated, adequate hydration. Follow‑up in cardiology clinic in 6 months or earlier if symptoms worsen."
+          "plan": "Continue current heart failure regimen: Lisinopril 10 mg oral once daily, indefinite. Continue hydroxyurea 1000 mg oral once daily for sickle cell disease. Repeat labs (CBC, renal panel, NT‑proBNP) in 3 months. Encourage low‑salt diet, regular exercise as tolerated, adequate hydration. Follow‑up in cardiology clinic in 6 months or earlier if symptoms worsen."
         }
       },
       "lab_results": [
@@ -722575,7 +722575,7 @@
           "subjective": "The patient reports mild shortness of breath when walking a short distance and occasional mild ankle swelling. He says these symptoms have been unchanged over the past month. He uses his cane for stability and denies chest pain, palpitations, orthopnea, or nocturnal cough. He feels his blood pressure is 'okay' and has no new urinary or gastrointestinal complaints. His family expresses ongoing concern about medication costs and the long travel distance to the clinic, but states adherence to the current regimen is good.\n",
           "objective": "Vitals: BP 138/86 mmHg, HR 78 bpm, RR 18 breaths/min, Temp 36.8°C, SpO2 96% on room air, weight 78.0 kg, height 170 cm. General: alert, oriented, appears his stated age. HEENT: normal. Neck: no Jugular Venous Distension. Cardiovascular: regular rate and rhythm, S1 S2 normal, a faint S3 noted, no murmurs. Pulmonary: clear to auscultation bilaterally, no rales. Abdomen: soft, non‑tender, no hepatosplenomegaly. Extremities: 1+ pitting edema bilaterally at ankles, no cyanosis. Neurologic: grossly intact. ",
           "assessment": "The patient is stable on guideline‑directed medical therapy for chronic heart failure. NYHA functional class is II (slight limitation of physical activity; comfortable at rest, but ordinary activity results in fatigue and dyspnea). Blood pressure remains controlled on ACE‑inhibitor, and renal function is stable for CKD stage 3. Liver enzymes are mildly elevated consistent with chronic hepatitis C but unchanged from prior. No new cardiac or pulmonary findings.",
-          "plan": "1. Continue current heart failure regimen (furosemide 40 mg PO daily, lisinopril 10 mg PO daily, bisoprolol 5 mg PO twice daily, spironolactone 25 mg PO daily, aspirin 81 mg PO daily). 2. Encourage daily weight monitoring; increase furosemide by 20 mg if weight gain >2 kg in 3 days. 3. Sodium restriction <2 g/day and fluid restriction <2 L/day. 4. Repeat labs (BNP, CMP, CBC, LFT) in 3 months or sooner if symptoms worsen. 5. Follow‑up in 3 months for chronic disease review; earlier if increased dyspnea, edema, or chest discomfort. 6. Discuss medication cost-saving options (generic supplies, pharmacy assistance) with family; provide written summary in Arabic. 7. Reinforce use of cane for ambulation; arrange community health worker home‑visit for medication pick‑up assistance. 8. Continue hepatitis C monitoring; no antiviral therapy initiated at this time given stable liver enzymes and financial constraints.\n"
+          "plan": "1. Continue current heart failure regimen (furosemide 40 mg PO daily, lisinopril 10 mg PO daily, bisoprolol 5 mg PO twice daily, indefinite. 2. Encourage daily weight monitoring; increase furosemide by 20 mg if weight gain >2 kg in 3 days. 3. Sodium restriction <2 g/day and fluid restriction <2 L/day. 4. Repeat labs (BNP, CMP, CBC, LFT) in 3 months or sooner if symptoms worsen. 5. Follow‑up in 3 months for chronic disease review; earlier if increased dyspnea, edema, or chest discomfort. 6. Discuss medication cost-saving options (generic supplies, pharmacy assistance) with family; provide written summary in Arabic. 7. Reinforce use of cane for ambulation; arrange community health worker home‑visit for medication pick‑up assistance. 8. Continue hepatitis C monitoring; no antiviral therapy initiated at this time given stable liver enzymes and financial constraints."
         }
       },
       "lab_results": [
@@ -739947,7 +739947,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -747787,7 +747787,7 @@
         },
         "note": {
           "subjective": "Patient presents for routine health screening; during screening hepatitis B surface antigen was positive. He is visibly terrified about the diagnosis and the cost of ongoing monitoring. He reports no symptoms such as fatigue, abdominal pain, or jaundice. He works as a safari driver with irregular income and expresses concern about affording medication and labs. No prior medical history besides this new diagnosis. He has low health literacy and prefers simple explanations.\n",
-          "objective": "Vitals: BP 118/76 mmHg, PR 78 bpm, Temp 36.8 °C, RR 16 breaths/min, O2 sat 98%, weight 70 kg, height 175 cm. General: alert, oriented, appears anxious but in no acute distress. HEENT: no scleral icterus, oral mucosa moist. Cardiovascular: regular rate and rhythm, no murmurs. Respiratory: clear breath sounds bilaterally. Abdomen: soft, non-tender, liver edge palpated 2 cm below costal margin, no splenomegaly. No stigmata of chronic liver disease.\nLabs: ALT 58 U/L (↑), AST 45 U/L (↑), ALP 110 U/L (normal), total bilirubin 0.9 mg/dL (normal), HBV DNA 2.5 x10^5 IU/mL (↑). Imaging: abdominal US shows normal echotexture, mild hepatomegaly, no focal lesions.\nSubjective: Patient reports being 'scared' by the hepatitis B diagnosis and worried about cost of medication and labs. Denies abdominal pain, nausea, vomiting, jaundice, dark urine, fatigue, or weight loss. No prior hepatitis treatment.\nPlan: 1) Initiate Tenofovir disoproxil fumarate 300 mg orally once daily, indefinite therapy. 2) Counsel patient on importance of adherence, discuss generic options and potential assistance programs due to lack of insurance. 3) Schedule repeat liver function tests and HBV DNA in 12 weeks to assess treatment response. 4) Provide education on lifestyle: avoid alcohol, limit hepatotoxic medications, maintain healthy diet. 5) Arrange referral to hepatology clinic for long‑term monitoring. 6) Provide printed education material in simple language; encourage patient to bring partner or family for support.\n",
+          "objective": "Vitals: BP 118/76 mmHg, PR 78 bpm, Temp 36.8 °C, RR 16 breaths/min, O2 sat 98%, weight 70 kg, height 175 cm. General: alert, oriented, appears anxious but in no acute distress. HEENT: no scleral icterus, oral mucosa moist. Cardiovascular: regular rate and rhythm, no murmurs. Respiratory: clear breath sounds bilaterally. Abdomen: soft, non-tender, liver edge palpated 2 cm below costal margin, no splenomegaly. No stigmata of chronic liver disease.\nLabs: ALT 58 U/L (↑), AST 45 U/L (↑), ALP 110 U/L (normal), total bilirubin 0.9 mg/dL (normal), HBV DNA 2.5 x10^5 IU/mL (↑). Imaging: abdominal US shows normal echotexture, mild hepatomegaly, no focal lesions.\nSubjective: Patient reports being 'scared' by the hepatitis B diagnosis and worried about cost of medication and labs. Denies abdominal pain, nausea, vomiting, jaundice, dark urine, fatigue, or weight loss. No prior hepatitis treatment.\nPlan: 1) Initiate Tenofovir disoproxil fumarate 300 mg orally once daily, indefinite. 2) Counsel patient on importance of adherence, discuss generic options and potential assistance programs due to lack of insurance. 3) Schedule repeat liver function tests and HBV DNA in 12 weeks to assess treatment response. 4) Provide education on lifestyle: avoid alcohol, limit hepatotoxic medications, maintain healthy diet. 5) Arrange referral to hepatology clinic for long‑term monitoring. 6) Provide printed education material in simple language; encourage patient to bring partner or family for support.",
           "assessment": "Chronic hepatitis B infection, asymptomatic, with mild transaminitis (ALT/AST modestly elevated) and high HBV DNA level, indicating active replication. No evidence of cirrhosis or hepatic decompensation on exam or ultrasound. Patient expresses significant anxiety about diagnosis and financial costs of ongoing monitoring and treatment.",
           "plan": "Start Tenofovir, repeat labs in 12 weeks, lifestyle counseling, discuss cost‑saving options, refer to hepatology, provide education material."
         }
@@ -764938,7 +764938,7 @@
           "subjective": "Komla was brought in by a parent, who reports a bite to the lower leg by a neighbourhood dog of unknown vaccination status 1 day before presentation. Dog not available for observation, no previous rabies vaccination.",
           "objective": "BP 116/72 mmHg, PR 99 bpm, Temp 36.7°C, RR 22/min, SpO2 98% on room air, weight 22.1 kg. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection.",
           "assessment": "Category III dog bite requiring rabies post-exposure prophylaxis, moderate presentation. Transdermal bite from an animal of unknown rabies status is a WHO category III exposure needing wound care, rabies immunoglobulin and vaccine.",
-          "plan": "1. rabies vaccine 1 mL intramuscular on days 0, 3, 7 and 2. 3. human rabies immunoglobulin 450 IU intramuscular as a single dose infiltrated into the wounds. 4. amoxicillin/clavulanate 550 mg oral three times daily for 5 days. 5. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 6. Wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate. 7. Attend every vaccine appointment; return with wound redness, pus, fever, or tingling at the bite site."
+          "plan": "1. rabies vaccine 1 mL intramuscular on days 0, 3, 7 and 14. 3. human rabies immunoglobulin 450 IU intramuscular as a single dose infiltrated into the wounds. 4. amoxicillin/clavulanate 550 mg oral three times daily for 5 days. 5. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 6. Wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate. 7. Attend every vaccine appointment; return with wound redness, pus, fever, or tingling at the bite site."
         }
       },
       "lab_results": [],
@@ -764949,7 +764949,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -765221,7 +765221,7 @@
           "subjective": "Komla was brought in by a parent, who reports a bite to the lower leg by a neighbourhood dog of unknown vaccination status about 12 hours before presentation. Dog not available for observation, no previous rabies vaccination.",
           "objective": "BP 119/72 mmHg, PR 99 bpm, Temp 37.0°C, RR 22/min, SpO2 98% on room air, weight 22.1 kg. Two puncture wounds with bleeding on the left calf, no tendon or vessel involvement, no signs of infection.",
           "assessment": "Category III dog bite requiring rabies post-exposure prophylaxis, moderate presentation. Transdermal bite from an animal of unknown rabies status is a WHO category III exposure needing wound care, rabies immunoglobulin and vaccine.",
-          "plan": "1. rabies vaccine 1 mL intramuscular on days 0, 3, 7 and 2. 3. human rabies immunoglobulin 450 IU intramuscular as a single dose infiltrated into the wounds. 4. amoxicillin/clavulanate 550 mg oral three times daily for 5 days. 5. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 6. Wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate. 7. Attend every vaccine appointment; return with wound redness, pus, fever, or tingling at the bite site."
+          "plan": "1. rabies vaccine 1 mL intramuscular on days 0, 3, 7 and 14. 3. human rabies immunoglobulin 450 IU intramuscular as a single dose infiltrated into the wounds. 4. amoxicillin/clavulanate 550 mg oral three times daily for 5 days. 5. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 6. Wound washed with soap and running water for 15 minutes, left unsutured, rabies immunoglobulin infiltrated into the wound, rabies vaccine on days 0, 3, 7 and 14, tetanus toxoid and amoxicillin-clavulanate. 7. Attend every vaccine appointment; return with wound redness, pus, fever, or tingling at the bite site."
         }
       },
       "lab_results": [],
@@ -765232,7 +765232,7 @@
           "dosage": 1.0,
           "dosage_unit": "mL",
           "route": "intramuscular",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 0, 3, 7 and 14",
           "adherence_status_verified": true
         },
@@ -769591,7 +769591,7 @@
           "subjective": "Feyisayo describes difficulty seeing in dim light and at dusk with dry eyes for 6 weeks, with a diet low in animal foods and leafy greens. No eye pain, no reduced daytime vision, not pregnant.",
           "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 49.5 kg. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity.",
           "assessment": "Vitamin A deficiency with night blindness, moderate presentation. Night blindness with Bitot's spots indicates xerophthalmia from vitamin A deficiency; malabsorption and pregnancy screened.",
-          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 3. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
+          "plan": "1. Investigations: Serum Retinol. 2. vitamin A (retinol) 200000 IU oral on days 1, 2 and 14. 4. Vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening. 5. Return urgently with eye pain, cloudy cornea or loss of daytime vision."
         }
       },
       "lab_results": [
@@ -769615,7 +769615,7 @@
           "dosage": 200000.0,
           "dosage_unit": "IU",
           "route": "oral",
-          "frequency": "every 24 hours",
+          "frequency": "on scheduled days",
           "duration": "days 1, 2 and 14",
           "adherence_status_verified": true
         }
@@ -785067,7 +785067,7 @@
           "subjective": "Nawal presents with a routine ART clinic review with no new complaints, last reviewed 1 month ago. No cough, fever, night sweats or weight loss on TB symptom screen, no missed doses reported.",
           "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 40.2 kg. Well, weight stable, no oral thrush, no lymphadenopathy, no rash.",
           "assessment": "HIV infection on antiretroviral therapy, stable presentation on a background of HIV/AIDS (on Antiretroviral Therapy), Chronic Kidney Disease. Established on dolutegravir-based ART with good adherence and virological suppression.",
-          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, lifelong. 3. Continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered. 4. Return with fever, cough, weight loss, severe headache or if unable to take ART."
+          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, long-term. 3. Continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered. 4. Return with fever, cough, weight loss, severe headache or if unable to take ART."
         }
       },
       "lab_results": [
@@ -799244,7 +799244,7 @@
           "subjective": "Harriet presents with a routine ART clinic review with no new complaints, last reviewed 3 months ago. No cough, fever, night sweats or weight loss on TB symptom screen, no missed doses reported.",
           "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air, weight 48.2 kg. Well, weight stable, no oral thrush, no lymphadenopathy, no rash.",
           "assessment": "HIV infection on antiretroviral therapy, mild presentation on a background of HIV/AIDS (on Antiretroviral Therapy), Chronic Kidney Disease, Chronic Otitis Media. Established on dolutegravir-based ART with good adherence and virological suppression.",
-          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, lifelong. 3. Continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered. 4. Return with fever, cough, weight loss, severe headache or if unable to take ART."
+          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, long-term. 3. Continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered. 4. Return with fever, cough, weight loss, severe headache or if unable to take ART."
         }
       },
       "lab_results": [
@@ -801327,7 +801327,7 @@
           "subjective": "Mandla presents with a routine ART clinic review with no new complaints, last reviewed 3 months ago. No cough, fever, night sweats or weight loss on TB symptom screen, no missed doses reported.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 60.5 kg. Well, weight stable, no oral thrush, no lymphadenopathy, no rash.",
           "assessment": "HIV infection on antiretroviral therapy, stable presentation on a background of HIV/AIDS (on Antiretroviral Therapy), Chronic Kidney Disease. Established on dolutegravir-based ART with good adherence and virological suppression.",
-          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, lifelong. 3. Continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered. 4. Return with fever, cough, weight loss, severe headache or if unable to take ART."
+          "plan": "1. Investigations: HIV Treatment Monitoring, Renal Function Panel. 2. tenofovir alafenamide 25 mg oral once daily, long-term. 3. Continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered. 4. Return with fever, cough, weight loss, severe headache or if unable to take ART."
         }
       },
       "lab_results": [

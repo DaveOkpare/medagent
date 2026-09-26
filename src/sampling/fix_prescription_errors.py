@@ -116,6 +116,7 @@ def correct_orders(events: List[Dict[str, Any]], weight_kg: Optional[float], tal
         orders = event.get("medications") or []
         for order in orders:
             changed += 1 if _correct_order(order, weight_kg, tally) else 0
+            changed += 1 if _cap_retinol_in_pregnancy(order, event, tally) else 0
         changed += _complete_regimen(event, orders, tally)
     return changed
 
@@ -192,6 +193,40 @@ def _above_daily_maximum(drug: str, order: Dict[str, Any]) -> bool:
     if order.get("dosage_unit") != "mg" or not isinstance(dosage, (int, float)):
         return False
     return any(name in drug and dosage > maximum for name, maximum in DAILY_MAXIMUM_MG.items())
+
+
+RETINOL = re.compile(r"vitamin a|retinol", re.I)
+# WHO caps vitamin A in pregnancy at 10,000 IU a day, against a 200,000 IU treatment dose that is
+# teratogenic. Night blindness is still treated, daily and for longer.
+RETINOL_TERATOGENIC_IU = 25000.0
+RETINOL_IN_PREGNANCY = {"dosage": 10000.0, "dosage_unit": "IU", "route": "oral",
+                        "frequency": ONCE_DAILY, "duration": "14 days"}
+
+
+def _is_pregnant(event: Dict[str, Any]) -> bool:
+    """Whether this encounter records the patient as pregnant."""
+    recorded = " ".join(entry.get("name") or "" for entry in (event.get("metadata") or {}).get("diagnoses") or [])
+    return "pregnan" in recorded.lower()
+
+
+def _cap_retinol_in_pregnancy(order: Dict[str, Any], event: Dict[str, Any], tally: Counter) -> bool:
+    """Bring a teratogenic vitamin A dose down to the daily dose used in pregnancy.
+
+    Args:
+        order: One medication order, updated in place.
+        event: The encounter it belongs to, read for a recorded pregnancy.
+        tally: Counter of what was corrected, updated in place.
+
+    Returns:
+        Whether the order changed.
+    """
+    if not RETINOL.search(order.get("drug_name") or "") or not _is_pregnant(event):
+        return False
+    if float(order.get("dosage") or 0.0) < RETINOL_TERATOGENIC_IU:
+        return False
+    order.update(RETINOL_IN_PREGNANCY)
+    tally["a teratogenic vitamin A dose given in pregnancy"] += 1
+    return True
 
 
 def _treats_hiv(event: Dict[str, Any]) -> bool:

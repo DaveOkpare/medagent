@@ -122,6 +122,31 @@ def reconcile_exposure(text: str, context: NoteContext) -> str:
     return text
 
 
+PREGNANCY_RECORDED = re.compile(r"pregnan", re.I)
+NOT_PREGNANT_NEGATIVE = re.compile(r",?\s*not pregnant\b", re.I)
+PREGNANCY_BRANCHES = (
+    (re.compile(r"Vitamin A 200,000 IU on days 1, 2 and 14 \(lower daily dosing if pregnant\)", re.I),
+     "Vitamin A 10,000 IU daily for 14 days, the lower dosing used in pregnancy"),
+)
+
+
+def resolve_pregnancy_branch(text: str, context: NoteContext) -> str:
+    """Take the branch a template left open, for a visit the record shows was during a pregnancy.
+
+    Args:
+        text: One note field.
+        context: The note's patient and encounter.
+
+    Returns:
+        The field with the pregnancy alternative chosen and the contradicted negative struck.
+    """
+    if not PREGNANCY_RECORDED.search(context.diagnoses):
+        return text
+    for conditional, replacement in PREGNANCY_BRANCHES:
+        text = conditional.sub(replacement, text)
+    return NOT_PREGNANT_NEGATIVE.sub("", text)
+
+
 def drop_companion_clause(text: str, context: NoteContext) -> str:
     """Remove who came along, which belongs to the conversation rather than the record.
 
@@ -194,7 +219,8 @@ def restate_duration(text: str, context: NoteContext) -> str:
 # A plan line names the order it came from: "<drug> <dose> <unit> <route> <frequency>".
 _ORDERED_AS = "([\\d.]+) (\\S+) (\\S+) (" + "|".join((
     r"every \d+ hours", "once daily", "twice daily", "three times daily", "four times daily",
-    "once only", "continuous infusion", "as needed", "weekly", "monthly", "every other day")) + ")"
+    "once only", "continuous infusion", "as needed", "weekly", "monthly", "every other day",
+    "on scheduled days", "once weekly", "once monthly")) + r")(,\s*[^.;\n]*)?"
 
 
 # A note writes a route in whichever register its author used; only a route that names a different
@@ -239,10 +265,11 @@ def align_plan_orders(text: str, context: NoteContext) -> str:
 
 def _restated(match: "re.Match", order: Dict[str, Any]) -> str:
     """One plan line rewritten from its order, keeping the author's spelling of the drug and route."""
-    written_drug, _, _, written_route, _ = match.groups()
+    written_drug, _, _, written_route, _, written_duration = match.groups()
     route = written_route if _same_route(written_route, order.get("route")) else order.get("route")
+    duration = f", {order.get('duration')}" if written_duration and order.get("duration") else written_duration or ""
     return (f"{written_drug} {_as_written(order.get('dosage'))} {order.get('dosage_unit')} "
-            f"{route} {order.get('frequency')}")
+            f"{route} {order.get('frequency')}{duration}")
 
 
 def align_plan_frequency(text: str, context: NoteContext) -> str:
@@ -269,6 +296,7 @@ CORRECTORS: Tuple[Tuple[str, Callable[[str, NoteContext], str]], ...] = (
     ("a plan line whose schedule contradicted a dose given once", align_plan_frequency),
     ("a duration that read its time reference twice", restate_duration),
     ("a companion from one chat copied through the record", drop_companion_clause),
+    ("a conditional left unresolved for a patient the record shows was pregnant", resolve_pregnancy_branch),
     ("an exposure the patient's own work could not have given them", reconcile_exposure),
     ("a background of conditions the patient does not have", restate_background),
 )
