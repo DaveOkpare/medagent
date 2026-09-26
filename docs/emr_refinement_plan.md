@@ -1,0 +1,123 @@
+# Refining the EMR into records a clinician would recognise
+
+## 1. How the EMR was generated
+
+Four stages, patient-first, each one seeded by the last. The shape is in `src/README.md` and
+`src/jobs/README.md`; this is what actually ran.
+
+| Stage | Code | In | Out |
+|---|---|---|---|
+| 0. Personas | `src/sampling/` | prevalence and language priors | `data/patients.json` — biodata, sociocultural context, background conditions, `expected_num_encounters` |
+| 1. Encounter plan | `src/jobs/eventplan/` | one patient | `expected_event_timeline`: an `EncounterPlanItem` per visit — date offset, setting, severity, acuity, linked condition, a two-to-five sentence `encounter_summary`, and `key_highlights` naming the decisive diagnosis/vitals/lab/imaging/medication facts |
+| 2. Encounter notes | `src/jobs/event_timeline/` | one plan item + the patient + the whole plan for continuity | `data/emr.json`: an `EMRTimelineEvent` per encounter — diagnoses, vitals, note, labs, imaging, medications |
+| 3. Chat sessions | `src/jobs/segment_details/` | the finished EMR | `data/session_seeds.json` — segments carrying `linked_emr_event_indices` back into the EMR |
+
+Planning the whole history as an outline *before* writing any note is what keeps a twenty-year
+record coherent — medication continuity, monotonic labs, diagnoses that follow one another. The
+templates in `src/data/encounter_templates/` back-fill encounters deterministically where a model
+call was not needed, and the `src/sampling/fix_*.py` and `repair_*.py` correctors have been
+repairing the result ever since.
+
+**Why the records are thin.** Not a prompting failure — a schema limit. `EMRTimelineEvent` had one
+`VitalSigns` and one flat `lab_results` list. There was nowhere to put a second set of observations,
+so an admission was recorded as though it were an instant. `Inpatient_ICU.observations` is a *string*
+described as "fluid balance charts and intensive vitals tracking", so the generator did the only
+thing it could and wrote a sentence *asserting* that a chart existed.
+
+## 2. What is wrong now
+
+From `src/sampling/audit_emr_detail.py` (counts across both cohorts):
+
+| n | Defect |
+|---|---|
+| 3,491 | note author has no facility tier |
+| 1,660 | admission carries a single vitals snapshot, no chart |
+| 1,624 | admission labs are a single point in time, not a series |
+| 1,139 | identical lab panel *and values* reused 3+ times for one patient |
+| 1,020 | multi-day stay whose notes name no day |
+| 886 | discharge summary with no observations at discharge |
+| 841 | discharge summary that never says how long the stay was |
+| 603 | identical vitals reused across a patient's encounters |
+| 515 | note asserts observations were charted but shows none |
+| 326 | three or more encounters on the same date offset |
+| 191 | one drug written with two capitalisations (`Paracetamol`/`paracetamol`) |
+| 107 | discharge summary with no observations at admission |
+| 83 | duration phrase reads ungrammatically (`for since this morning`) |
+| 6 | two names for one investigation (`Full Blood Count` 2,453 vs `Complete Blood Count` 544) |
+
+## 3. Schema extension
+
+Added to `src/schema/EMR.py`, all optional so nothing already stored becomes invalid:
+
+- `ObservationRound` — day, ward-clock time, vitals, pain score, consciousness, early-warning score,
+  nursing note. One per set of observations taken.
+- `FluidBalance` — a day's oral and intravenous intake, urine output, other losses, balance.
+- `LabInvestigationReport.day` / `.clock_time` / `.indication` — without a day, the same panel drawn
+  on day 1 and day 3 is two indistinguishable entries and the trend cannot be read back.
+- `ImagingInvestigationReport.day` / `.indication`.
+- `EMRTimelineEvent.length_of_stay_days` / `.observation_chart` / `.fluid_balance`.
+
+## 4. Seed data
+
+`src/data/emr_refinement_seeds.py`. It decides cadence, depth and register — never clinical content.
+
+- **`OBSERVATION_TIMES`** — rounds per day by setting and severity. Intensive care four-hourly, a
+  moderate ward patient three times a day, a resuscitation room on arrival then at 15 and 30 minutes.
+- **`STAY_NIGHTS` + `SHORT_STAY_CONDITIONS`** — nights in the bed, with the condition overriding the
+  setting where the problem resolves overnight however bad it looked. Anaphylaxis is one night, not
+  the three-to-nine an ICU bed would otherwise imply.
+- **`MONITORING_PROTOCOLS`** — 18 protocols covering 64% of admissions: what gets repeated, how
+  often, which way the series should move, and what the team was watching. DKA gets hourly glucose
+  and ketones with potassium before insulin; sepsis gets daily counts, 48-hourly CRP and a lactate
+  that clears; burns get six-hourly electrolytes through resuscitation and urine output against the
+  calculated requirement. The remaining 36% fall back to general monitoring rather than being forced
+  into a protocol that does not fit.
+- **`CADRE_HABITS`** — how each cadre writes. A nurse records observations, teaching and handover and
+  defers the diagnosis; a clinical officer is protocol-shaped and names the referral threshold; an
+  intensivist writes system by system with the day's targets.
+- **`CANONICAL_PANELS`** — one name per investigation.
+
+## 5. Modification plan
+
+**The invariant: `event_index` never changes.** Chat segments point at encounters by index, so
+enrichment happens in place. Nothing is inserted, split or renumbered, and all 4,523 existing links
+stay valid without remapping. If a future pass ever does need to split an admission, the safe order
+is: append the new encounters at fresh indices, repoint the segments that referenced the original,
+and only then retire it — never renumber in place.
+
+**What is fixed and what is added.** Fixed: diagnoses, medication orders, the arrival observations,
+and every laboratory and imaging value already recorded. Added: the observation chart, the fluid
+balance, the repeat investigations with the day and the reason, the length of stay, and a note
+rewritten to the depth and in the voice of its author.
+
+**Order of work**
+
+1. `--scope admissions` (1,676 encounters) — where the structural gap is. Run first, verify, commit.
+2. `--scope visits` (7,469) — depth and voice only; no chart applies to a single visit.
+3. Deterministic sweeps afterwards, which need no model: canonicalise panel names and drug
+   capitalisation, fill the missing facility tiers from the author's cadre and the encounter setting,
+   and repair the `for since this morning` durations.
+4. Re-run `audit_emr_detail.py`, the `viz/` cohort checks, and the four `fix_*.py` correctors to
+   convergence.
+
+## 6. The batch stage
+
+`src/jobs/emr_refinement/`, in the same submit/collect shape as the existing stages, on
+`src/jobs/common/together_batch_client.py`.
+
+```sh
+python src/jobs/emr_refinement/run.py build --scope admissions
+python src/jobs/emr_refinement/run.py submit
+python src/jobs/emr_refinement/run.py status
+python src/jobs/emr_refinement/run.py collect
+```
+
+`build` skips anything already refined, so every stage is safe to run twice. `collect` checks each
+answer against the record it refines and keeps the original on any failure: a renamed or emptied note
+field, a note shorter than the one it replaces, a changed or dropped result, a dropped imaging study,
+a chart that stops before the stay does, fluid charted for a day the stay never had, or an
+observation no patient could have.
+
+Measured on three live admissions: 3,500–6,200 completion tokens each, producing 12–18 observation
+rounds, a day-by-day fluid balance and 5–21 dated laboratory entries. Input is 16.3 MB for the
+admissions run and 57.1 MB for the visits run, both inside the 100 MB and 50,000-request limits.
