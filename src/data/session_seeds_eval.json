@@ -121485,7 +121485,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              2
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -121825,7 +121825,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              2
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -122944,7 +122944,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              2
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -123771,7 +123771,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              2
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -126722,7 +126722,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -127131,7 +127131,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -127679,7 +127679,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              2
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -128324,7 +128324,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -128671,7 +128671,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -129081,7 +129081,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -133299,7 +133299,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -133949,7 +133949,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -134962,7 +134962,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -135297,7 +135297,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -136431,7 +136431,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -139095,7 +139095,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -143523,7 +143523,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -143866,7 +143866,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -144525,7 +144525,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -150238,7 +150238,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -150574,7 +150574,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              2
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -153654,7 +153654,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -154311,7 +154311,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              2
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -156025,7 +156025,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -157094,7 +157094,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -158298,7 +158298,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              1
+              4
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",

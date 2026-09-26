@@ -15,6 +15,34 @@ class VitalSigns(BaseModel):
     head_cm: Optional[float] = Field(None, description="Head circumference")
     height_cm: Optional[float] = Field(None, description= "Height")
 
+class ObservationRound(BaseModel):
+    """One set of observations taken at one time, as a ward or ICU chart records them.
+
+    A single `VitalSigns` snapshot answers "how was the patient on arrival". An admission is a
+    sequence of rounds, and it is the sequence that shows whether the patient turned the corner.
+    """
+
+    day: int = Field(..., ge=1, description="Day of admission, day 1 being the day of arrival")
+    clock_time: str = Field(..., description="24-hour ward-clock time, e.g. '06:00', '14:30'")
+    vitals: "VitalSigns"
+    pain_score: Optional[int] = Field(None, ge=0, le=10, description="0-10 where the patient can report it")
+    consciousness: Optional[str] = Field(None, description="AVPU or GCS as the chart records it, e.g. 'Alert', 'GCS 11'")
+    early_warning_score: Optional[int] = Field(None, ge=0, description="NEWS/PEWS total, where the facility uses one")
+    nursing_note: Optional[str] = Field(None, description="What the nurse recorded at this round, one or two lines")
+
+
+class FluidBalance(BaseModel):
+    """One day's intake and output, the other half of a nursing chart."""
+
+    day: int = Field(..., ge=1)
+    oral_intake_ml: Optional[int] = Field(None)
+    intravenous_intake_ml: Optional[int] = Field(None)
+    urine_output_ml: Optional[int] = Field(None)
+    other_losses_ml: Optional[int] = Field(None, description="Vomit, drains, stool losses, insensible where charted")
+    balance_ml: Optional[int] = Field(None, description="Intake minus output for the day")
+    notes: Optional[str] = Field(None, description="e.g. 'catheterised', 'nasogastric aspirate 300 mL'")
+
+
 class SpecimenType(str, Enum):
     BLOOD = "Whole Blood / Serum"
     URINE = "Random Urine / 24hr Urine"
@@ -80,6 +108,11 @@ class LabInvestigationReport(BaseModel):
     specimen: SpecimenType
     panel_name: str = Field(..., description="Standardized (name in full) e.g., 'Full Blood Count', 'Renal Panel'")
     metrics: List[LabMetric] = Field(default_factory=list)
+    # Without this, the same panel drawn on day 1 and day 3 is two indistinguishable entries and the
+    # trend the clinician acted on cannot be read back.
+    day: Optional[int] = Field(None, ge=1, description="Day of admission the specimen was taken, where this is an inpatient stay")
+    clock_time: Optional[str] = Field(None, description="24-hour time of the draw, where the day alone is not enough")
+    indication: Optional[str] = Field(None, description="Why this was repeated, e.g. 'recheck after 2 units transfused'")
 
 class ImagingInvestigationReport(BaseModel):
     modality: ImagingModality
@@ -87,6 +120,8 @@ class ImagingInvestigationReport(BaseModel):
     view: str = Field(..., description= "e.g AP, PA")
     description: str = Field(..., description="Narrative structural assessment text")
     clinical_impression: str = Field(..., description="Final radiologic interpretive conclusion")
+    day: Optional[int] = Field(None, ge=1, description="Day of admission the study was done, where this is an inpatient stay")
+    indication: Optional[str] = Field(None, description="Why this study was requested, or repeated")
 
 class Route(str, Enum):
     ORAL = "oral"
@@ -191,11 +226,16 @@ class EMRTimelineEvent(BaseModel):
     """The final, stored shape (data/emr.json) -- metadata assembled programmatically plus
     the model's GeneratedEncounterNote fields. Never produced directly by a model call."""
     metadata: MetadataEvent
-    vitals: Optional[VitalSigns] = Field(None)
+    vitals: Optional[VitalSigns] = Field(None, description="Observations on arrival; `observation_chart` carries the rest of the stay")
     note: ClinicalNoteRecord
     lab_results: List[LabInvestigationReport] = Field(default_factory=list)
     imaging_results: List[ImagingInvestigationReport] = Field(default_factory=list)
     medications: List[MedicationRecord] = Field(default_factory=list)
+    # An admission is a period, not an instant. These are empty for an outpatient visit and populated
+    # for a ward, ICU or surgical stay, where the chart is most of what the record is for.
+    length_of_stay_days: Optional[int] = Field(None, ge=1, description="Nights in the bed, for an admission")
+    observation_chart: List[ObservationRound] = Field(default_factory=list, description="Every set of observations taken through the stay, in order")
+    fluid_balance: List[FluidBalance] = Field(default_factory=list, description="Daily intake and output, where it was charted")
 
 
 # ==========================================================================

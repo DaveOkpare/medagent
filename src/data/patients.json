@@ -10325,7 +10325,8 @@
     "medical_conditions": [
       "Post-polio syndrome / residual paralysis",
       "Chronic kidney disease",
-      "Oral cancer, tobacco-related"
+      "Oral cancer, tobacco-related",
+      "Ischemic Heart Disease (stable angina)"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -18279,7 +18280,8 @@
     "proxy_details": null,
     "mrn_no": "PT000040",
     "medical_conditions": [
-      "Nasopharyngeal carcinoma"
+      "Nasopharyngeal carcinoma",
+      "Ischemic Heart Disease (stable angina)"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -19356,7 +19358,9 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "PT000042",
-    "medical_conditions": [],
+    "medical_conditions": [
+      "Ischemic Heart Disease"
+    ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
@@ -19651,7 +19655,9 @@
     "mrn_no": "PT000043",
     "medical_conditions": [
       "Type 2 Diabetes Mellitus",
-      "Chronic Liver Disease / Cirrhosis"
+      "Chronic Liver Disease / Cirrhosis",
+      "Ischemic Heart Disease",
+      "Chronic Hepatitis B"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -25131,7 +25137,8 @@
     "mrn_no": "PT000053",
     "medical_conditions": [
       "Chronic Peptic Ulcer Disease",
-      "Chronic Liver Disease / Cirrhosis"
+      "Chronic Liver Disease / Cirrhosis",
+      "Chronic Hepatitis B"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -38482,7 +38489,8 @@
     "medical_conditions": [
       "Chronic kidney disease",
       "Liver cirrhosis / chronic liver disease",
-      "Cervical cancer"
+      "Cervical cancer",
+      "Chronic Hepatitis B"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -43681,7 +43689,8 @@
     "mrn_no": "PT000092",
     "medical_conditions": [
       "Type 1 Diabetes Mellitus",
-      "Chronic Liver Disease / Cirrhosis"
+      "Chronic Liver Disease / Cirrhosis",
+      "Chronic Hepatitis B"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -50583,7 +50592,9 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "PT000108",
-    "medical_conditions": [],
+    "medical_conditions": [
+      "Ischemic Heart Disease (stable angina)"
+    ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
@@ -55781,7 +55792,8 @@
     "medical_conditions": [
       "Atrial Fibrillation",
       "Chronic Heart Failure",
-      "Chronic Liver Disease / Cirrhosis"
+      "Chronic Liver Disease / Cirrhosis",
+      "Chronic Hepatitis B"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -58910,7 +58922,8 @@
       "Osteoarthritis",
       "Obesity",
       "Hypertension",
-      "Chronic Lower Back Pain"
+      "Chronic Lower Back Pain",
+      "Ischemic Heart Disease (stable angina)"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -59638,7 +59651,8 @@
     "proxy_details": null,
     "mrn_no": "PT000127",
     "medical_conditions": [
-      "Bladder cancer, schistosomiasis-associated"
+      "Bladder cancer, schistosomiasis-associated",
+      "Ischemic Heart Disease"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -63634,7 +63648,8 @@
     "mrn_no": "PT000135",
     "medical_conditions": [
       "Type 2 Diabetes Mellitus",
-      "Chronic post-stroke care"
+      "Chronic post-stroke care",
+      "Ischemic Heart Disease"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -71857,7 +71872,9 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "PT000152",
-    "medical_conditions": [],
+    "medical_conditions": [
+      "Ischemic Heart Disease"
+    ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
@@ -74489,7 +74506,8 @@
     "proxy_details": null,
     "mrn_no": "PT000161",
     "medical_conditions": [
-      "Chronic Liver Disease / Cirrhosis"
+      "Chronic Liver Disease / Cirrhosis",
+      "Chronic Hepatitis B"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -81860,7 +81878,8 @@
     "medical_conditions": [
       "Chronic Peptic Ulcer Disease",
       "HIV/AIDS, new diagnosis",
-      "Chronic Liver Disease / Cirrhosis"
+      "Chronic Liver Disease / Cirrhosis",
+      "Chronic Hepatitis B"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -98247,7 +98266,8 @@
       "Type 2 Diabetes Mellitus",
       "Obesity",
       "Chronic post-stroke care",
-      "Cerebral Palsy"
+      "Cerebral Palsy",
+      "Ischemic Heart Disease (stable angina)"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -110720,7 +110740,8 @@
     "proxy_details": null,
     "mrn_no": "PT000237",
     "medical_conditions": [
-      "Chronic post-stroke care"
+      "Chronic post-stroke care",
+      "Ischemic Heart Disease (stable angina)"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -112960,7 +112981,8 @@
     "proxy_details": "Mother presenting concerns for her 9-year-old son",
     "mrn_no": "PT000241",
     "medical_conditions": [
-      "Chronic Liver Disease / Cirrhosis"
+      "Chronic Liver Disease / Cirrhosis",
+      "Chronic Hepatitis B"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -118048,7 +118070,8 @@
     "proxy_details": null,
     "mrn_no": "PT000251",
     "medical_conditions": [
-      "Hypertension"
+      "Hypertension",
+      "Ischemic Heart Disease (stable angina)"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -125466,7 +125489,8 @@
     "mrn_no": "PT000266",
     "medical_conditions": [
       "Chronic Liver Disease / Cirrhosis",
-      "Spinal cord injury management"
+      "Spinal cord injury management",
+      "Chronic Hepatitis B"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -137751,7 +137775,8 @@
     "proxy_details": "Mother presenting concerns for her 7-year-old daughter, first time using this service",
     "mrn_no": "PT000292",
     "medical_conditions": [
-      "Chronic Liver Disease / Cirrhosis"
+      "Chronic Liver Disease / Cirrhosis",
+      "Chronic Hepatitis B"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -138725,7 +138750,8 @@
     "medical_conditions": [
       "Chronic kidney disease",
       "Chronic Liver Disease / Cirrhosis",
-      "Sickle Cell Disease"
+      "Sickle Cell Disease",
+      "Chronic Hepatitis B"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -140744,7 +140770,8 @@
     "medical_conditions": [
       "Chronic Hepatitis C",
       "End-stage HIV/AIDS palliative care",
-      "Chronic Liver Disease / Cirrhosis"
+      "Chronic Liver Disease / Cirrhosis",
+      "Chronic Hepatitis B"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -167782,7 +167809,8 @@
       "Dyslipidemia",
       "Obesity",
       "Post-polio syndrome / residual paralysis",
-      "Terminal cancer symptom management"
+      "Terminal cancer symptom management",
+      "Ischemic Heart Disease (stable angina)"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -170028,7 +170056,9 @@
     "consultation_type": "Friend, colleague or neighbor acting as a proxy",
     "proxy_details": "A trusted neighbor is messaging on her behalf while she manages her children at home",
     "mrn_no": "PT000368",
-    "medical_conditions": [],
+    "medical_conditions": [
+      "Ischemic Heart Disease (stable angina)"
+    ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
@@ -177067,7 +177097,8 @@
     "mrn_no": "PT000381",
     "medical_conditions": [
       "Chronic post-stroke care",
-      "Breast cancer"
+      "Breast cancer",
+      "Ischemic Heart Disease (stable angina)"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -191473,7 +191504,8 @@
       "Osteoarthritis",
       "Obesity",
       "Hypertension",
-      "Chronic Lower Back Pain"
+      "Chronic Lower Back Pain",
+      "Ischemic Heart Disease (stable angina)"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -195305,7 +195337,8 @@
     "proxy_details": "He injured his dominant hand at work today and is unable to type, so a colleague is messaging on his behalf describing his symptoms",
     "mrn_no": "PT000422",
     "medical_conditions": [
-      "Type 2 Diabetes Mellitus"
+      "Type 2 Diabetes Mellitus",
+      "Ischemic Heart Disease (stable angina)"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -207268,7 +207301,8 @@
     "medical_conditions": [
       "Chronic Obstructive Pulmonary Disease (COPD)",
       "Chronic Heart Failure",
-      "Atrial Fibrillation"
+      "Atrial Fibrillation",
+      "Ischemic Heart Disease (stable angina)"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -219066,7 +219100,8 @@
     "proxy_details": null,
     "mrn_no": "PT000480",
     "medical_conditions": [
-      "Chronic Liver Disease / Cirrhosis"
+      "Chronic Liver Disease / Cirrhosis",
+      "Chronic Hepatitis B"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
