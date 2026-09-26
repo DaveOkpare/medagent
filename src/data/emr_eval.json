@@ -3099,7 +3099,7 @@
         },
         {
           "drug_name": "phenytoin",
-          "dosage": 1200.0,
+          "dosage": 1050.0,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "once only",
@@ -6082,7 +6082,7 @@
         },
         {
           "drug_name": "phenytoin",
-          "dosage": 1200.0,
+          "dosage": 1650.0,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "once only",
@@ -45340,7 +45340,7 @@
           "subjective": "On 1 August 2025 the patient’s younger sibling presented on his behalf. He reported new episodes of chest tightness at rest and with minimal exertion over the preceding two days. Each episode lasted about 10–15 minutes, resolved spontaneously, and was not associated with back pain, leg swelling, haemoptysis or syncope. The sibling expressed concern about the potential financial cost of further care but understood the need for urgent evaluation. No other new symptoms were reported.",
           "objective": "BP 102/69 mmHg, PR 85 bpm, Temp 36.6 °C, RR 18/min, SpO2 96 % on room air, weight 39.3 kg, height 163.4 cm. The patient appeared anxious but was alert. Cardiovascular exam: regular rhythm, normal S1/S2, no murmurs, equal pulses in both arms. Respiratory exam: clear breath sounds bilaterally. No peripheral oedema. ECG demonstrated dynamic T‑wave inversion in leads V4–V6. Laboratory results: Troponin I <0.01 ng/mL (reference <0.04 ng/mL, normal); Total cholesterol 7.6 mmol/L (high); LDL 5.4 mmol/L (high); HDL 0.8 mmol/L (low); Triglycerides 3.8 mmol/L (high); Creatinine 96 µmol/L (normal); Urea 6.1 mmol/L (normal); Potassium 4.4 mmol/L (normal); Sodium 136 mmol/L (normal); Hemoglobin 12.4 g/dL (normal); WCC 8.9 ×10⁹/L (normal); Platelets 240 ×10⁹/L (normal).",
           "assessment": "Unstable angina (I20.0) – severe presentation, characterised by crescendo chest pain at rest, dynamic ECG changes and negative serial troponins, on a background of known hypertension and HIV infection on antiretroviral therapy. GRACE risk score is high, indicating need for intensive cardiac care.",
-          "plan": "1. Admit to coronary care unit for continuous cardiac monitoring, intravenous glyceryl trinitrate infusion and early invasive strategy.\n2. aspirin 300 mg oral as a loading dose then 75 mg daily.\n3. clopidogrel 300 mg oral as a loading dose then 75 mg daily for 12 months.\n4. enoxaparin 80 mg subcutaneous every 12 hours, 5 days (1 mg/kg).\n5. atorvastatin 40 mg oral once daily, long-term.\n6. bisoprolol 5 mg oral once daily, long-term.\n7. Arrange urgent coronary angiography within 48 hours of admission.\n8. Provide cardiac rehabilitation referral on discharge and educate patient/caregiver to call emergency services if chest pain persists >10 minutes or worsens.\n9. Review hypertension control and HIV therapy adherence at next outpatient visit.\n10. Document all interventions and monitor for bleeding, renal function, and statin‑related adverse effects."
+          "plan": "1. Admit to coronary care unit for continuous cardiac monitoring, intravenous glyceryl trinitrate infusion and early invasive strategy.\n2. aspirin 300 mg oral as a loading dose then 75 mg daily.\n3. clopidogrel 300 mg oral as a loading dose then 75 mg daily for 12 months.\n4. enoxaparin 40 mg subcutaneous every 12 hours, 5 days (1 mg/kg).\n5. atorvastatin 40 mg oral once daily, long-term.\n6. bisoprolol 5 mg oral once daily, long-term.\n7. Arrange urgent coronary angiography within 48 hours of admission.\n8. Provide cardiac rehabilitation referral on discharge and educate patient/caregiver to call emergency services if chest pain persists >10 minutes or worsens.\n9. Review hypertension control and HIV therapy adherence at next outpatient visit.\n10. Document all interventions and monitor for bleeding, renal function, and statin‑related adverse effects."
         }
       },
       "lab_results": [
@@ -45463,7 +45463,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 80.0,
+          "dosage": 40.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -98952,7 +98952,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 80.0,
+          "dosage": 70.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -130185,7 +130185,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Emmanuel presents with increased thirst, frequent urination, tiredness and blurred vision for 3 months. No vomiting, no abdominal pain, no weight loss beyond 2 kg, no foot ulcers.",
+          "subjective": "Juma presents with increased thirst, frequent urination, tiredness and blurred vision for 3 months. No vomiting, no abdominal pain, no weight loss beyond 2 kg, no foot ulcers.",
           "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 83.5 kg. BMI 27.6, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present.",
           "assessment": "Type 2 diabetes mellitus, stable presentation on a background of Chronic Kidney Disease, Alzheimer's Disease, Hypertension, Asthma. Symptomatic hyperglycaemia with HbA1c above 6.5% confirms type 2 diabetes; screening for complications started.",
           "plan": "1. Investigations: Blood Glucose and HbA1c, Renal Function Panel, Fasting Lipid Profile, Urine Albumin-Creatinine Ratio. 2. metformin 1000 mg oral twice daily, long-term. 3. atorvastatin 40 mg oral once daily, long-term. 4. Metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk. 5. Return with vomiting, abdominal pain, confusion, foot wounds or glucose persistently above 15 mmol/L."
@@ -130342,7 +130342,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Emmanuel presents with a blood pressure review with occasional morning headaches, last check 6 weeks ago, taking medication most days. No chest pain, no breathlessness, no visual disturbance, no weakness.",
+          "subjective": "Juma presents with a blood pressure review with occasional morning headaches, last check 6 weeks ago, taking medication most days. No chest pain, no breathlessness, no visual disturbance, no weakness.",
           "objective": "BP 148/94 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 83.5 kg. Hypertensive on repeated readings, BMI 27.6, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing.",
           "assessment": "Essential hypertension, stable presentation on a background of Chronic Kidney Disease, Alzheimer's Disease, Type 2 Diabetes Mellitus, Asthma. Sustained hypertension above target on current therapy; cardiovascular risk and target organ damage assessed.",
           "plan": "1. Investigations: Renal Function Panel, Urinalysis (Dipstick), Fasting Lipid Profile, Random Blood Glucose. 2. amlodipine 10 mg oral once daily, long-term. 3. hydrochlorothiazide 25 mg oral once daily, long-term. 4. Add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks. 5. Return urgently with chest pain, severe headache, confusion, weakness or visual loss; never stop medicines abruptly."
@@ -130505,7 +130505,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Emmanuel presents with progressive forgetfulness, repeating questions, getting lost in familiar places and difficulty managing money over 3 years. No sudden onset, no focal weakness, no fever, no new medicines.",
+          "subjective": "Juma presents with progressive forgetfulness, repeating questions, getting lost in familiar places and difficulty managing money over 3 years. No sudden onset, no focal weakness, no fever, no new medicines.",
           "objective": "BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 83.5 kg. Alert, disoriented to date, MMSE 18/30 with poor recall, no focal neurological signs.",
           "assessment": "Alzheimer's disease dementia, mild presentation on a background of Chronic Kidney Disease, Hypertension, Type 2 Diabetes Mellitus, Asthma. Insidious progressive amnestic cognitive decline affecting daily function; reversible causes (thyroid, B12, depression, syphilis, HIV) excluded.",
           "plan": "1. Investigations: Thyroid Function Tests, Vitamin B12, HIV Rapid Test, Random Blood Glucose, Head CT. 2. donepezil 5 mg oral once daily, long-term, increase to 10 mg after 4 weeks. 3. Donepezil started, caregiver education and support, safety at home, advance care planning, hearing and vision optimised. 4. Return with sudden worsening confusion, falls, fever or reduced eating."
@@ -130703,7 +130703,7 @@
           "specialty": "Family Medicine"
         },
         "note": {
-          "subjective": "Emmanuel gives a history of a band-like pressing headache on both sides of the head, worse with stress and long screen use, for the past 2 weeks. No nausea or vomiting, no visual change, no fever or neck stiffness, no light sensitivity.",
+          "subjective": "Juma gives a history of a band-like pressing headache on both sides of the head, worse with stress and long screen use, for the past 2 weeks. No nausea or vomiting, no visual change, no fever or neck stiffness, no light sensitivity.",
           "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 83.5 kg. Pericranial and neck muscle tenderness, normal neurological examination and fundi, BP normal.",
           "assessment": "Tension-type headache, mild presentation on a background of Chronic Kidney Disease, Alzheimer's Disease, Hypertension, Type 2 Diabetes Mellitus. Bilateral pressing non-pulsatile headache without migrainous features or red flags.",
           "plan": "1. paracetamol 1000 mg oral as needed for 2 weeks. 2. Paracetamol or ibuprofen as needed (under 10 days a month), stress management, posture and screen breaks, regular sleep and hydration, eye test. 3. Return with a sudden severe headache, fever, vomiting, weakness, visual loss or headaches waking from sleep."
@@ -130760,7 +130760,7 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Emmanuel presents with bouts of violent coughing ending in a whoop or vomiting for 2 weeks now, after an initial runny nose. Afebrile, no chest pain, well between coughing bouts.",
+          "subjective": "Juma presents with bouts of violent coughing ending in a whoop or vomiting for 2 weeks now, after an initial runny nose. Afebrile, no chest pain, well between coughing bouts.",
           "objective": "BP 120/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 96% on room air, weight 83.5 kg. Well between paroxysms, subconjunctival haemorrhages, chest clear, a paroxysm with inspiratory whoop observed.",
           "assessment": "Pertussis (whooping cough), moderate presentation on a background of Chronic Kidney Disease, Alzheimer's Disease, Hypertension, Type 2 Diabetes Mellitus. Paroxysmal cough with whoop and post-tussive vomiting; nasopharyngeal swab PCR positive for Bordetella pertussis with marked lymphocytosis.",
           "plan": "1. Investigations: Full Blood Count. 2. azithromycin 500 mg oral once daily for 5 days (250 mg on days 2-5 in adults). 3. Azithromycin for 5 days to reduce transmission, avoid contact with infants, household contacts offered prophylaxis and vaccination status checked. 4. Return immediately with pauses in breathing, turning blue during coughs or inability to feed."
@@ -131303,7 +131303,7 @@
           "specialty": "Family Medicine"
         },
         "note": {
-          "subjective": "Emmanuel presents with unresponsiveness with sweating, found at home an hour before arrival after skipping dinner while taking glibenclamide. No head injury, no seizure activity witnessed, no alcohol.",
+          "subjective": "Juma presents with unresponsiveness with sweating, found at home an hour before arrival after skipping dinner while taking glibenclamide. No head injury, no seizure activity witnessed, no alcohol.",
           "objective": "BP 136/86 mmHg, PR 109 bpm, Temp 37.1°C, RR 18/min, SpO2 96% on room air, weight 83.5 kg. GCS 8/15, sweaty, tachycardic, capillary glucose 1.6 mmol/L, pupils equal and reactive, no focal signs.",
           "assessment": "Severe hypoglycaemia with coma (sulfonylurea-related), life-threatening presentation on a background of Chronic Kidney Disease, Alzheimer's Disease, Hypertension, Type 2 Diabetes Mellitus. Coma with hypoglycaemia in an older adult on sulfonylurea with reduced renal function; prolonged risk of recurrence.",
           "plan": "1. Investigations: Blood Glucose, Renal Function Panel, Serum Electrolytes. 2. dextrose 10% 150 mL intravenous continuous infusion, bolus then infusion for 24 hours. 3. IV 10% dextrose bolus with maintenance infusion, hourly glucose for at least 24 hours, stop glibenclamide and switch to a safer agent, renal function check. 4. Family taught to give sugary drinks and call for help if drowsy or sweaty; never skip meals while on diabetes tablets."
@@ -131422,7 +131422,7 @@
         },
         "note": {
           "reason": "Acute anterior ST-elevation myocardial infarction, life-threatening: Aspirin and clopidogrel loading, anticoagulation, morphine and oxygen if hypoxic, thrombolysis with tenecteplase where PCI is not available within 120 minutes, then coronary care",
-          "daily_notes": "Day 1: Emmanuel presents with crushing central chest pain radiating to the left arm and jaw with sweating and vomiting, starting 3 hours before arrival. No tearing back pain, no recent surgery, no known bleeding disorder. Pale, sweaty and distressed, heart sounds normal, few basal crackles, ECG with ST elevation in V1-V4. Started aspirin 300 mg oral once only; clopidogrel 300 mg oral once only; tenecteplase 40 mg intravenous once only; enoxaparin 80 mg subcutaneous every 12 hours; morphine 5 mg intravenous every 6 hours. Day 2-3: received thrombolysis with ST resolution, remained pain-free and was discharged on dual antiplatelets, statin, beta-blocker and ACE inhibitor.",
+          "daily_notes": "Day 1: Juma presents with crushing central chest pain radiating to the left arm and jaw with sweating and vomiting, starting 3 hours before arrival. No tearing back pain, no recent surgery, no known bleeding disorder. Pale, sweaty and distressed, heart sounds normal, few basal crackles, ECG with ST elevation in V1-V4. Started aspirin 300 mg oral once only; clopidogrel 300 mg oral once only; tenecteplase 40 mg intravenous once only; enoxaparin 80 mg subcutaneous every 12 hours; morphine 5 mg intravenous every 6 hours. Day 2-3: received thrombolysis with ST resolution, remained pain-free and was discharged on dual antiplatelets, statin, beta-blocker and ACE inhibitor.",
           "assessment": "Acute anterior ST-elevation myocardial infarction, life-threatening presentation on a background of Chronic Kidney Disease, Alzheimer's Disease, Hypertension, Type 2 Diabetes Mellitus. Ischaemic chest pain with anterior ST elevation and raised troponin; time-critical reperfusion needed, and cocaine or stimulant use and early familial disease considered given young age.",
           "operative_log": null,
           "observations": "Admission vitals BP 101/67 mmHg, PR 85 bpm, RR 18/min, SpO2 96%, Temp 36.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
@@ -131624,7 +131624,7 @@
           "facility_tier": "Private Clinic"
         },
         "note": {
-          "subjective": "Emmanuel has come in with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 4 days. No fever above 38, no eye swelling.5°C, no blisters in the mouth.",
+          "subjective": "Juma has come in with spreading honey-crusted sores around the nose and mouth with a red tender swelling of the cheek for 4 days. No fever above 38, no eye swelling.5°C, no blisters in the mouth.",
           "objective": "BP 119/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 83.5 kg. Golden crusted erosions around the nares and lips, 3 cm area of warm tender erythema on the cheek, no periorbital swelling.",
           "assessment": "Impetigo with localised cellulitis, moderate presentation on a background of Chronic Kidney Disease, Alzheimer's Disease, Hypertension, Type 2 Diabetes Mellitus. Impetigo with early cellulitis; oral anti-staphylococcal treatment is needed rather than topical treatment alone.",
           "plan": "1. flucloxacillin 500 mg oral four times daily for 7 days. 2. Oral flucloxacillin for 7 days, gently remove crusts with soapy water, keep fingernails short, separate towels, stay off school until crusts dry. 3. Return with spreading redness, eye swelling, fever or dark urine in the following weeks."
@@ -131775,7 +131775,7 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Emmanuel presents with rapidly worsening breathlessness and wheeze unresponsive to repeated reliever puffs over since this morning. No foreign body inhalation, no chest trauma.",
+          "subjective": "Juma presents with rapidly worsening breathlessness and wheeze unresponsive to repeated reliever puffs over since this morning. No foreign body inhalation, no chest trauma.",
           "objective": "BP 120/76 mmHg, PR 105 bpm, Temp 37.2°C, RR 26/min, SpO2 88% on room air, weight 83.5 kg. Exhausted, unable to speak, hypoxic on air, silent chest on the right, tachycardic, drowsy.",
           "assessment": "Acute severe (life-threatening) asthma, severe presentation on a background of Chronic Kidney Disease, Alzheimer's Disease, Hypertension, Type 2 Diabetes Mellitus. Life-threatening asthma with silent chest, hypoxaemia and altered consciousness; pneumothorax excluded on X-ray.",
           "plan": "1. Investigations: Arterial Blood Gas, Chest XRAY. 2. salbutamol nebulised 5 mg inhalation as needed, every 20 minutes for 3 doses then 4-hourly. 3. ipratropium nebulised 500 mcg inhalation every 6 hours, first 24 hours. 4. hydrocortisone 200 mg intravenous every 6 hours for 24 hours. 5. magnesium sulfate 2 g intravenous as a single dose over 20 minutes. 6. High-flow oxygen, continuous nebulised salbutamol with ipratropium, IV hydrocortisone, IV magnesium sulfate, IV aminophylline or salbutamol infusion if refractory, ICU for possible ventilation. 7. Asthma action plan and controller inhaler review before discharge; follow-up within 48 hours."
@@ -131880,7 +131880,7 @@
       "note": {
         "note_type": "Inpatient Note",
         "author_role": {
-          "name": "Dr. Emmanuel Lema",
+          "name": "Dr. Juma Lema",
           "sex": "M",
           "specialty": "Physician Associate"
         },
@@ -131963,7 +131963,7 @@
           "specialty": "Family Medicine"
         },
         "note": {
-          "subjective": "Emmanuel's family reports two days of worsening confusion and agitation, plus a report of burning on urination and increased urinary frequency, against a background of Alzheimer's disease, hypertension, type 2 diabetes.",
+          "subjective": "Juma's family reports two days of worsening confusion and agitation, plus a report of burning on urination and increased urinary frequency, against a background of Alzheimer's disease, hypertension, type 2 diabetes.",
           "objective": "BP 148/88 mmHg, PR 92 bpm, Temp 37.8C, RR 18/min. Alert but disoriented to time (consistent with known cognitive impairment, family reports acutely worse than baseline). Suprapubic tenderness present. Urinalysis positive for leukocyte esterase and nitrites.",
           "assessment": "Urinary tract infection, most likely precipitant of acute-on-chronic confusion in a patient with pre-existing dementia -- a common presentation where classic urinary symptoms are masked or under-reported by cognitive impairment and pre-existing incontinence.",
           "plan": "1. Nitrofurantoin 100mg twice daily for 5 days. 2. Encourage oral fluids. 3. Family counseled that confusion should improve as the infection clears; return sooner if it worsens or new fever develops. 4. Continue existing antihypertensive and diabetes medications unchanged."

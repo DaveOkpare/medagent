@@ -64455,7 +64455,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 80.0,
+          "dosage": 70.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -108159,7 +108159,7 @@
         },
         {
           "drug_name": "phenytoin",
-          "dosage": 1200.0,
+          "dosage": 1300.0,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "once only",
@@ -195000,7 +195000,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 80.0,
+          "dosage": 70.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -236634,7 +236634,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 80.0,
+          "dosage": 70.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -237572,7 +237572,7 @@
       "medications": [
         {
           "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "dosage": 3000.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "once only",
@@ -238098,7 +238098,7 @@
       "medications": [
         {
           "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "dosage": 3000.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "once only",
@@ -387605,7 +387605,7 @@
       "medications": [
         {
           "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "dosage": 3000.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "once only",
@@ -515055,7 +515055,7 @@
         },
         {
           "drug_name": "phenytoin",
-          "dosage": 320.0,
+          "dosage": 300.0,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "once only",
@@ -554206,7 +554206,7 @@
         },
         {
           "drug_name": "phenytoin",
-          "dosage": 330.0,
+          "dosage": 300.0,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "once only",
@@ -555696,7 +555696,7 @@
       "medications": [
         {
           "drug_name": "praziquantel",
-          "dosage": 2400.0,
+          "dosage": 3000.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "once only",
@@ -700808,7 +700808,7 @@
         },
         {
           "drug_name": "phenytoin",
-          "dosage": 1050.0,
+          "dosage": 1200.0,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "once only",
@@ -779419,7 +779419,7 @@
         },
         {
           "drug_name": "phenytoin",
-          "dosage": 1200.0,
+          "dosage": 1500.0,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "once only",
@@ -780021,7 +780021,7 @@
         },
         {
           "drug_name": "phenytoin",
-          "dosage": 1200.0,
+          "dosage": 1500.0,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "once only",
