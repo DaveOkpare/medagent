@@ -21129,64 +21129,7 @@
     "expected_event_timeline": [
       {
         "event_index": 1,
-        "planned_date_offset": "-15 months",
-        "care_setting": "Inpatient Ward",
-        "severity": "Severe",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Schistosomiasis",
-        "encounter_summary": "",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Hepatosplenic schistosomiasis",
-            "Pregnant state, incidental (27 weeks' gestation)"
-          ],
-          "vitals_highlights": [],
-          "lab_highlights": [
-            "Ova and parasites Heavy load seen",
-            "Hemoglobin 8.9 g/dL"
-          ],
-          "imaging_highlights": [
-            "No hepatosplenic schistosomiasis"
-          ],
-          "medication_highlights": [
-            "praziquantel 2400.0mg"
-          ],
-          "note_highlights": []
-        }
-      },
-      {
-        "event_index": 2,
-        "planned_date_offset": "-1.2 years",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Generalized body swelling (edema) triage",
-        "encounter_summary": "Mukamana was seen in clinic with progressive swelling of the face, legs and abdomen for 4 weeks. Periorbital puffiness, pitting oedema to the knees, JVP not raised, no hepatomegaly, no ascites. Diagnosed with Generalised oedema under evaluation; urine protein quantification, albumin, renal and liver function, echocardiogram if cardiac features, salt restriction and review with results.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Generalised oedema under evaluation"
-          ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
-          "lab_highlights": [
-            "Urinalysis (Dipstick): Protein 3+",
-            "Renal Function Panel: within normal limits",
-            "Liver Function Tests: within normal limits",
-            "Serum Albumin: Albumin 22 g/L"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [],
-          "note_highlights": [
-            "Periorbital puffiness, pitting oedema to the knees, JVP not raised, no hepatomegaly, no ascites"
-          ]
-        }
-      },
-      {
-        "event_index": 3,
-        "planned_date_offset": "-1.1 years",
+        "planned_date_offset": "-40 months",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
@@ -21215,6 +21158,63 @@
           ],
           "note_highlights": [
             "Pale, hypotensive, tachycardic, distended tender abdomen with guarding, cervical excitation tenderness"
+          ]
+        }
+      },
+      {
+        "event_index": 2,
+        "planned_date_offset": "-15 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Schistosomiasis",
+        "encounter_summary": "",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hepatosplenic schistosomiasis",
+            "Pregnant state, incidental (27 weeks' gestation)"
+          ],
+          "vitals_highlights": [],
+          "lab_highlights": [
+            "Ova and parasites Heavy load seen",
+            "Hemoglobin 8.9 g/dL"
+          ],
+          "imaging_highlights": [
+            "No hepatosplenic schistosomiasis"
+          ],
+          "medication_highlights": [
+            "praziquantel 2400.0mg"
+          ],
+          "note_highlights": []
+        }
+      },
+      {
+        "event_index": 3,
+        "planned_date_offset": "-1.2 years",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Generalized body swelling (edema) triage",
+        "encounter_summary": "Mukamana was seen in clinic with progressive swelling of the face, legs and abdomen for 4 weeks. Periorbital puffiness, pitting oedema to the knees, JVP not raised, no hepatomegaly, no ascites. Diagnosed with Generalised oedema under evaluation; urine protein quantification, albumin, renal and liver function, echocardiogram if cardiac features, salt restriction and review with results.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Generalised oedema under evaluation"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Urinalysis (Dipstick): Protein 3+",
+            "Renal Function Panel: within normal limits",
+            "Liver Function Tests: within normal limits",
+            "Serum Albumin: Albumin 22 g/L"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [],
+          "note_highlights": [
+            "Periorbital puffiness, pitting oedema to the knees, JVP not raised, no hepatomegaly, no ascites"
           ]
         }
       },
@@ -22042,6 +22042,30 @@
       },
       {
         "event_index": 3,
+        "planned_date_offset": "-44 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Hypothyroidism",
+        "encounter_summary": "Routine annual thyroid check remained stable and well controlled. Immaculee mentioned she and her husband were expecting their first child, and the clinician noted her thyroid dose would likely need adjustment during pregnancy. She appreciated the proactive heads-up given her clinical background.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hypothyroidism"
+          ],
+          "vitals_highlights": [],
+          "lab_highlights": [
+            "Thyroid-stimulating hormone (TSH) reviewed against target, guiding levothyroxine dose"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Continue/adjust levothyroxine dose"
+          ],
+          "note_highlights": []
+        }
+      },
+      {
+        "event_index": 4,
         "planned_date_offset": "-42 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -22065,7 +22089,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 5,
         "planned_date_offset": "-3 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -22094,38 +22118,14 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 6,
         "planned_date_offset": "-36 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypothyroidism",
-        "encounter_summary": "Routine follow-up showed her thyroid levels had normalized on her current dose. She reported feeling back to her usual energy levels at work. No changes were needed to her regimen.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Hypothyroidism"
-          ],
-          "vitals_highlights": [],
-          "lab_highlights": [
-            "Thyroid-stimulating hormone (TSH) reviewed against target, guiding levothyroxine dose"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "Continue/adjust levothyroxine dose"
-          ],
-          "note_highlights": []
-        }
-      },
-      {
-        "event_index": 6,
-        "planned_date_offset": "-30 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Stable",
-        "acuity": "Chronic - Stable / Routine Follow-up",
-        "is_condition_related": true,
-        "linked_condition": "Hypothyroidism",
-        "encounter_summary": "Routine annual thyroid check remained stable and well controlled. Immaculee mentioned she and her husband were expecting their first child, and the clinician noted her thyroid dose would likely need adjustment during pregnancy. She appreciated the proactive heads-up given her clinical background.",
+        "encounter_summary": "As anticipated, her thyroid hormone requirements shifted during her pregnancy, and her levothyroxine dose was increased based on repeat testing. She monitored her own symptoms closely given her nursing training, flagging the need for the adjustment herself before her levels were even rechecked. Both she and the baby were otherwise doing well.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypothyroidism"
@@ -22143,7 +22143,7 @@
       },
       {
         "event_index": 7,
-        "planned_date_offset": "-24 months",
+        "planned_date_offset": "-36 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -22167,236 +22167,7 @@
       },
       {
         "event_index": 8,
-        "planned_date_offset": "-18 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Stable",
-        "acuity": "Chronic - Stable / Routine Follow-up",
-        "is_condition_related": true,
-        "linked_condition": "Hypothyroidism",
-        "encounter_summary": "Post-partum follow-up confirmed her thyroid dose needed to be reduced back toward her pre-pregnancy level. Her new baby was healthy and she was adjusting well to motherhood alongside her nursing shifts. Her levels stabilized appropriately on the adjusted dose.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Hypothyroidism"
-          ],
-          "vitals_highlights": [],
-          "lab_highlights": [
-            "Thyroid-stimulating hormone (TSH) reviewed against target, guiding levothyroxine dose"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "Continue/adjust levothyroxine dose"
-          ],
-          "note_highlights": []
-        }
-      },
-      {
-        "event_index": 9,
-        "planned_date_offset": "-17 months",
-        "care_setting": "Emergency Department",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Cholera",
-        "encounter_summary": "Immaculee was brought to the emergency department with sudden profuse painless rice-water stools, vomiting and leg cramps for about 6 hours, during a local cholera outbreak. Lethargic, very sunken eyes, unable to drink, skin pinch returns very slowly, weak thready pulse, hypotensive. Diagnosed with Cholera with severe dehydration; iV Ringer's lactate 100 mL/kg over 3 hours (30 mL/kg in the first 30 minutes), reassess hourly, ORS once able to drink, single-dose antibiotic.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Cholera with severe dehydration"
-          ],
-          "vitals_highlights": [
-            "Hypotension"
-          ],
-          "lab_highlights": [
-            "Stool Cholera Rapid Test and Culture: V. cholerae O1 rapid antigen Positive, Culture Vibrio cholerae O1 Ogawa",
-            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "Ringer's lactate 1000 mL every 8 hours",
-            "oral rehydration salts 200 mL as needed",
-            "doxycycline 300 mg every 24 hours"
-          ],
-          "note_highlights": [
-            "Lethargic, very sunken eyes, unable to drink, skin pinch returns very slowly, weak thready pulse, hypotensive"
-          ]
-        }
-      },
-      {
-        "event_index": 10,
-        "planned_date_offset": "-13 months",
-        "care_setting": "Inpatient Ward",
-        "severity": "Severe",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Influenza",
-        "encounter_summary": "Immaculee was admitted to the ward with sudden high fever, dry cough, sore throat, headache and marked muscle aches for 2 days. Febrile, tachypnoeic with bibasal crackles, hypoxic on air. Diagnosed with Influenza with secondary pneumonia; admitted for oxygen, oseltamivir and empirical antibiotics for secondary bacterial pneumonia.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Influenza with secondary pneumonia"
-          ],
-          "vitals_highlights": [
-            "Fever",
-            "Tachypnoea",
-            "Hypoxaemia on room air"
-          ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Malaria Rapid Diagnostic Test: within normal limits"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "oseltamivir 75 mg twice daily",
-            "ceftriaxone 2 g once daily"
-          ],
-          "note_highlights": [
-            "Febrile, tachypnoeic with bibasal crackles, hypoxic on air"
-          ]
-        }
-      },
-      {
-        "event_index": 11,
-        "planned_date_offset": "-12 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Stable",
-        "acuity": "Chronic - Stable / Routine Follow-up",
-        "is_condition_related": true,
-        "linked_condition": "Hypothyroidism",
-        "encounter_summary": "Routine annual follow-up showed her thyroid function remained stable on her current dose. She continued to manage her condition confidently alongside her nursing career and new motherhood. No changes were needed.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Hypothyroidism"
-          ],
-          "vitals_highlights": [],
-          "lab_highlights": [
-            "Thyroid-stimulating hormone (TSH) reviewed against target, guiding levothyroxine dose"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "Continue/adjust levothyroxine dose"
-          ],
-          "note_highlights": []
-        }
-      },
-      {
-        "event_index": 12,
-        "planned_date_offset": "-11 months",
-        "care_setting": "Emergency Department",
-        "severity": "Severe",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Guillain-Barre syndrome",
-        "encounter_summary": "Immaculee was brought to the emergency department with tingling in the feet followed by ascending weakness of both legs making walking difficult over 3 days, after a diarrhoeal illness. Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg. Diagnosed with Guillain-Barre syndrome; iCU for elective intubation and ventilation, IVIG, autonomic monitoring and pressure care.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Guillain-Barre syndrome"
-          ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
-          "lab_highlights": [
-            "Cerebrospinal Fluid Analysis: Protein 2.2 g/L",
-            "Serum Electrolytes: within normal limits",
-            "HIV Rapid Test: within normal limits"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "immunoglobulin (IVIG) 25 g once daily",
-            "enoxaparin 40 mg once daily"
-          ],
-          "note_highlights": [
-            "Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg"
-          ]
-        }
-      },
-      {
-        "event_index": 13,
-        "planned_date_offset": "-8 months",
-        "care_setting": "Inpatient Ward",
-        "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
-        "is_condition_related": true,
-        "linked_condition": "Nasopharyngeal carcinoma",
-        "encounter_summary": "Immaculee was admitted to the ward with a painless enlarging neck lump, blood-stained nasal discharge, a blocked ear and one-sided nasal obstruction over 3 months. Firm 4 cm non-tender upper cervical lymph node, left serous otitis media, nasoendoscopy shows a friable mass in the left fossa of Rosenmüller. Diagnosed with Nasopharyngeal carcinoma; mRI and staging, chemoradiotherapy referral, dental review before radiotherapy, nutrition support and pain control.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Nasopharyngeal carcinoma"
-          ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
-          "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Renal Function Panel: within normal limits",
-            "HIV Rapid Test: within normal limits"
-          ],
-          "imaging_highlights": [
-            "Nasopharynx and neck MRI: Locally advanced nasopharyngeal carcinoma"
-          ],
-          "medication_highlights": [],
-          "note_highlights": [
-            "Firm 4 cm non-tender upper cervical lymph node, left serous otitis media, nasoendoscopy shows a friable mass in the left fossa of Rosenmüller"
-          ]
-        }
-      },
-      {
-        "event_index": 14,
-        "planned_date_offset": "-6 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Mild",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Upper Respiratory Tract Infection",
-        "encounter_summary": "Immaculee presented with a mild cough and congestion, unrelated to her thyroid condition, which she had already largely self-diagnosed correctly given her professional experience. She was managed symptomatically and recovered within a week. She appreciated a brief, efficient visit given her own busy hospital shifts.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Upper Respiratory Tract Infection (viral)"
-          ],
-          "vitals_highlights": [
-            "Mild fever possible; otherwise unremarkable"
-          ],
-          "lab_highlights": [],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "Symptomatic/supportive care (antipyretic/analgesic); no antibiotics indicated for viral illness"
-          ],
-          "note_highlights": [
-            "Counseling on self-limited course and red-flag symptoms to watch for"
-          ]
-        }
-      },
-      {
-        "event_index": 15,
-        "planned_date_offset": "-6 months",
-        "care_setting": "Inpatient Ward",
-        "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
-        "is_condition_related": true,
-        "linked_condition": "Hypothyroidism",
-        "encounter_summary": "Immaculee was admitted to the ward with increasing drowsiness, feeling cold, slowed speech and swelling for 1 week after stopping levothyroxine. Hypothermic, drowsy, bradycardic, non-pitting oedema, slow speech. Diagnosed with Myxoedema coma; admitted for suspected myxoedema coma: IV levothyroxine with hydrocortisone cover, passive rewarming and glucose monitoring.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Myxoedema coma"
-          ],
-          "vitals_highlights": [
-            "Hypothermia",
-            "Bradycardia"
-          ],
-          "lab_highlights": [
-            "Thyroid Function Tests: TSH 48.2 mIU/L, Free T4 4.2 pmol/L",
-            "Fasting Lipid Profile: Total cholesterol 7.6 mmol/L, LDL cholesterol 5.4 mmol/L, HDL cholesterol 0.8 mmol/L, Triglycerides 3.8 mmol/L"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "levothyroxine 200 mcg every 24 hours",
-            "hydrocortisone 100 mg every 8 hours"
-          ],
-          "note_highlights": [
-            "Hypothermic, drowsy, bradycardic, non-pitting oedema, slow speech"
-          ]
-        }
-      },
-      {
-        "event_index": 16,
-        "planned_date_offset": "-3 months",
+        "planned_date_offset": "-2.6 years",
         "care_setting": "Emergency Department",
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
@@ -22429,8 +22200,8 @@
         }
       },
       {
-        "event_index": 17,
-        "planned_date_offset": "-3 months",
+        "event_index": 9,
+        "planned_date_offset": "-2.6 years",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
@@ -22457,6 +22228,235 @@
           ],
           "note_highlights": [
             "Exhausted and dehydrated, tachycardic, contractions strong, cervix 7 cm with oedematous lip, caput and moulding +3, Bandl's ring absent, fetal heart 168"
+          ]
+        }
+      },
+      {
+        "event_index": 10,
+        "planned_date_offset": "-30 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Hypothyroidism",
+        "encounter_summary": "Post-partum follow-up confirmed her thyroid dose needed to be reduced back toward her pre-pregnancy level. Her new baby was healthy and she was adjusting well to motherhood alongside her nursing shifts. Her levels stabilized appropriately on the adjusted dose.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hypothyroidism"
+          ],
+          "vitals_highlights": [],
+          "lab_highlights": [
+            "Thyroid-stimulating hormone (TSH) reviewed against target, guiding levothyroxine dose"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Continue/adjust levothyroxine dose"
+          ],
+          "note_highlights": []
+        }
+      },
+      {
+        "event_index": 11,
+        "planned_date_offset": "-17 months",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Cholera",
+        "encounter_summary": "Immaculee was brought to the emergency department with sudden profuse painless rice-water stools, vomiting and leg cramps for about 6 hours, during a local cholera outbreak. Lethargic, very sunken eyes, unable to drink, skin pinch returns very slowly, weak thready pulse, hypotensive. Diagnosed with Cholera with severe dehydration; iV Ringer's lactate 100 mL/kg over 3 hours (30 mL/kg in the first 30 minutes), reassess hourly, ORS once able to drink, single-dose antibiotic.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Cholera with severe dehydration"
+          ],
+          "vitals_highlights": [
+            "Hypotension"
+          ],
+          "lab_highlights": [
+            "Stool Cholera Rapid Test and Culture: V. cholerae O1 rapid antigen Positive, Culture Vibrio cholerae O1 Ogawa",
+            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Ringer's lactate 1000 mL every 8 hours",
+            "oral rehydration salts 200 mL as needed",
+            "doxycycline 300 mg every 24 hours"
+          ],
+          "note_highlights": [
+            "Lethargic, very sunken eyes, unable to drink, skin pinch returns very slowly, weak thready pulse, hypotensive"
+          ]
+        }
+      },
+      {
+        "event_index": 12,
+        "planned_date_offset": "-13 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Influenza",
+        "encounter_summary": "Immaculee was admitted to the ward with sudden high fever, dry cough, sore throat, headache and marked muscle aches for 2 days. Febrile, tachypnoeic with bibasal crackles, hypoxic on air. Diagnosed with Influenza with secondary pneumonia; admitted for oxygen, oseltamivir and empirical antibiotics for secondary bacterial pneumonia.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Influenza with secondary pneumonia"
+          ],
+          "vitals_highlights": [
+            "Fever",
+            "Tachypnoea",
+            "Hypoxaemia on room air"
+          ],
+          "lab_highlights": [
+            "Full Blood Count: within normal limits",
+            "Malaria Rapid Diagnostic Test: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "oseltamivir 75 mg twice daily",
+            "ceftriaxone 2 g once daily"
+          ],
+          "note_highlights": [
+            "Febrile, tachypnoeic with bibasal crackles, hypoxic on air"
+          ]
+        }
+      },
+      {
+        "event_index": 13,
+        "planned_date_offset": "-12 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Hypothyroidism",
+        "encounter_summary": "Routine annual follow-up showed her thyroid function remained stable on her current dose. She continued to manage her condition confidently alongside her nursing career and new motherhood. No changes were needed.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hypothyroidism"
+          ],
+          "vitals_highlights": [],
+          "lab_highlights": [
+            "Thyroid-stimulating hormone (TSH) reviewed against target, guiding levothyroxine dose"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Continue/adjust levothyroxine dose"
+          ],
+          "note_highlights": []
+        }
+      },
+      {
+        "event_index": 14,
+        "planned_date_offset": "-11 months",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Guillain-Barre syndrome",
+        "encounter_summary": "Immaculee was brought to the emergency department with tingling in the feet followed by ascending weakness of both legs making walking difficult over 3 days, after a diarrhoeal illness. Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg. Diagnosed with Guillain-Barre syndrome; iCU for elective intubation and ventilation, IVIG, autonomic monitoring and pressure care.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Guillain-Barre syndrome"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Cerebrospinal Fluid Analysis: Protein 2.2 g/L",
+            "Serum Electrolytes: within normal limits",
+            "HIV Rapid Test: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "immunoglobulin (IVIG) 25 g once daily",
+            "enoxaparin 40 mg once daily"
+          ],
+          "note_highlights": [
+            "Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg"
+          ]
+        }
+      },
+      {
+        "event_index": 15,
+        "planned_date_offset": "-8 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Nasopharyngeal carcinoma",
+        "encounter_summary": "Immaculee was admitted to the ward with a painless enlarging neck lump, blood-stained nasal discharge, a blocked ear and one-sided nasal obstruction over 3 months. Firm 4 cm non-tender upper cervical lymph node, left serous otitis media, nasoendoscopy shows a friable mass in the left fossa of Rosenmüller. Diagnosed with Nasopharyngeal carcinoma; mRI and staging, chemoradiotherapy referral, dental review before radiotherapy, nutrition support and pain control.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Nasopharyngeal carcinoma"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Full Blood Count: within normal limits",
+            "Renal Function Panel: within normal limits",
+            "HIV Rapid Test: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Nasopharynx and neck MRI: Locally advanced nasopharyngeal carcinoma"
+          ],
+          "medication_highlights": [],
+          "note_highlights": [
+            "Firm 4 cm non-tender upper cervical lymph node, left serous otitis media, nasoendoscopy shows a friable mass in the left fossa of Rosenmüller"
+          ]
+        }
+      },
+      {
+        "event_index": 16,
+        "planned_date_offset": "-6 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Upper Respiratory Tract Infection",
+        "encounter_summary": "Immaculee presented with a mild cough and congestion, unrelated to her thyroid condition, which she had already largely self-diagnosed correctly given her professional experience. She was managed symptomatically and recovered within a week. She appreciated a brief, efficient visit given her own busy hospital shifts.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Upper Respiratory Tract Infection (viral)"
+          ],
+          "vitals_highlights": [
+            "Mild fever possible; otherwise unremarkable"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Symptomatic/supportive care (antipyretic/analgesic); no antibiotics indicated for viral illness"
+          ],
+          "note_highlights": [
+            "Counseling on self-limited course and red-flag symptoms to watch for"
+          ]
+        }
+      },
+      {
+        "event_index": 17,
+        "planned_date_offset": "-6 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Hypothyroidism",
+        "encounter_summary": "Immaculee was admitted to the ward with increasing drowsiness, feeling cold, slowed speech and swelling for 1 week after stopping levothyroxine. Hypothermic, drowsy, bradycardic, non-pitting oedema, slow speech. Diagnosed with Myxoedema coma; admitted for suspected myxoedema coma: IV levothyroxine with hydrocortisone cover, passive rewarming and glucose monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Myxoedema coma"
+          ],
+          "vitals_highlights": [
+            "Hypothermia",
+            "Bradycardia"
+          ],
+          "lab_highlights": [
+            "Thyroid Function Tests: TSH 48.2 mIU/L, Free T4 4.2 pmol/L",
+            "Fasting Lipid Profile: Total cholesterol 7.6 mmol/L, LDL cholesterol 5.4 mmol/L, HDL cholesterol 0.8 mmol/L, Triglycerides 3.8 mmol/L"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "levothyroxine 200 mcg every 24 hours",
+            "hydrocortisone 100 mg every 8 hours"
+          ],
+          "note_highlights": [
+            "Hypothermic, drowsy, bradycardic, non-pitting oedema, slow speech"
           ]
         }
       },
@@ -22583,26 +22583,22 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": false,
         "linked_condition": null,
-        "encounter_summary": "Immaculee attended a routine antenatal visit at approximately 24 weeks gestation. Fundal height and fetal heart rate were normal; blood pressure and urinalysis were unremarkable. Iron/folic acid supplementation and the next scheduled visit were reviewed.",
+        "encounter_summary": "Immaculee attends with feeling well, fetal movements present and normal. No headache, visual disturbance, epigastric pain, or vaginal bleeding. BP 118/74 mmHg, PR 82 bpm, Temp 36.7C, RR 16/min, weight 68.9 kg. Fundal height 34 cm, consistent with dates. Fetal heart rate 148 bpm, regular. No pedal edema. Normal pregnancy at approximately 34 weeks gestation, antenatal follow-up. No signs of pre-eclampsia or growth restriction. 1. Continue iron and folic acid supplementation. 2. Tetanus toxoid vaccination per schedule. 3. Counsel on danger signs (bleeding, severe headache, reduced fetal movement) requiring immediate return. 4. Next antenatal visit in 4 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Normal Pregnancy, Antenatal Follow-up"
           ],
-          "vitals_highlights": [
-            "Blood pressure within normal limits",
-            "Fundal height consistent with dates"
-          ],
-          "lab_highlights": [
-            "Urinalysis: no proteinuria",
-            "Hemoglobin within normal limits"
-          ],
+          "vitals_highlights": [],
+          "lab_highlights": [],
           "imaging_highlights": [
-            "Obstetric ultrasound: fetal growth appropriate for gestational age"
+            "Normal intrauterine pregnancy, appropriate interval growth."
           ],
           "medication_highlights": [
-            "Iron and folic acid supplementation"
+            "Ferrous sulfate + folic acid 200.0mg"
           ],
-          "note_highlights": []
+          "note_highlights": [
+            "BP 118/74 mmHg, PR 82 bpm, Temp 36.7C, RR 16/min, weight 68.9 kg. Fundal height 34 cm, consistent with dates. Fetal heart rate 148 bpm, regular. No pedal edema."
+          ]
         }
       },
       {

@@ -78,6 +78,9 @@ SUBSTITUTED_PLAN = "stopped on confirming the pregnancy, methyldopa 250 mg oral 
 WITHDRAWN_PLAN = "stopped on confirming the pregnancy, to be restarted after delivery"
 # A visit about a body that has already finished a pregnancy, as distinct from the visit at which the
 # pregnancy ended: the first is misplaced inside a pregnancy, the second is what closes it.
+# The note's own pertinent negative. A visit that asked and recorded the answer is not a visit that
+# forgot to mention a pregnancy.
+PREGNANCY_DENIED = re.compile(r"not pregnant|pregnancy test negative|no missed period", re.I)
 PREGNANCY_OVER = re.compile(r"post-?partum|puerper|engorge|lactation|miscarriage|abortion|delivery|delivered", re.I)
 
 
@@ -157,7 +160,7 @@ def _still_carrying_at(conception_days_ago: float, events: List[Dict[str, Any]])
 
 def _resolved_weeks(event: Dict[str, Any], anchors: List[float], events: List[Dict[str, Any]]) -> Optional[int]:
     """The gestation this encounter's incidental stamp should carry, `None` when no pregnancy holds it."""
-    if _is_postpartum(event):
+    if _is_postpartum(event) or _denies_a_pregnancy(event):
         return None
     narrated = _narrated_weeks(event)
     if narrated:
@@ -296,7 +299,7 @@ def record_the_pregnancy(events: List[Dict[str, Any]]) -> int:
             weeks = _weeks_from(conception, event)
             known = conception - PREGNANCY_KNOWABLE_DAYS >= _days_ago(event) >= conception - PREGNANCY_DAYS + DELIVERY_TAIL_DAYS
             if (weeks is None or field is None or not known or _mentions_a_pregnancy(event)
-                    or _is_postpartum(event) or _ends_a_pregnancy(event)):
+                    or _is_postpartum(event) or _ends_a_pregnancy(event) or _denies_a_pregnancy(event)):
                 continue
             withdraw_unsafe_orders(event)
             event["metadata"].setdefault("diagnoses", []).append(

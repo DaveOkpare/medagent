@@ -36,6 +36,7 @@ EMR_FILES = {"train": DATA_DIR / "emr.json", "eval": DATA_DIR / "emr_eval.json"}
 PATIENT_FILES = {"train": DATA_DIR / "patients.json", "eval": DATA_DIR / "patient_eval.json"}
 
 ONCE_ONLY = Frequency.ONCE_ONLY.value
+ON_SCHEDULED_DAYS = Frequency.ON_SCHEDULED_DAYS.value
 CONTINUOUS = Frequency.CONTINUOUS_INFUSION.value
 ONCE_DAILY = Frequency.ONCE_DAILY.value
 TWICE_DAILY = Frequency.TWICE_DAILY.value
@@ -88,6 +89,10 @@ INTERFERON_BRAND = re.compile(r"\s*\((?:Avonex|Rebif|Betaferon|Plegridy)\)", re.
 # Doses recorded below any real dose of the drug, with the adult dose each is written as.
 STANDARD_ADULT_DOSE_MG = {"spironolactone": 25.0}
 IMPLAUSIBLY_SMALL_DOSE_MG = 5.0
+
+# A duration that names the days of a course -- "days 0, 3, 7 and 14" -- is a schedule, not an
+# interval that repeats, so no daily frequency can be true of it.
+DATED_COURSE = re.compile(r"\bdays? \d+(?:[,\s]|$)", re.I)
 
 # A vaccine or antitoxin is one injection; a daily schedule lasting a single day is that injection
 # written as though it repeated.
@@ -144,6 +149,9 @@ def _correct_order(order: Dict[str, Any], weight_kg: Optional[float], tally: Cou
     elif "insulin" in drug and WITH_DEXTROSE.search(duration) and order.get("frequency") in SCHEDULED:
         order["frequency"] = ONCE_ONLY
         tally["insulin-dextrose for hyperkalaemia charted as a daily order"] += 1
+    elif DATED_COURSE.search(duration) and order.get("frequency") in SCHEDULED:
+        order["frequency"] = ON_SCHEDULED_DAYS
+        tally["a course of dated doses charted as a daily schedule"] += 1
     elif GIVEN_ONCE_BY_NATURE.search(drug) and SINGLE_DAY.search(duration) and order.get("frequency") in SCHEDULED:
         order.update({"frequency": ONCE_ONLY, "duration": "single dose"})
         tally["a single injection charted as a daily schedule"] += 1

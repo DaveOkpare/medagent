@@ -386,6 +386,31 @@ def test_insomnia_returning_years_later_is_not_a_stale_episode():
     assert "stale_acute_link" not in _codes(_patient(), encounters, seed)
 
 
+def test_a_note_that_states_the_gestation_has_recorded_the_pregnancy():
+    """A thyroid review assessing a woman at 20 weeks knows she is pregnant, however it is coded."""
+    encounters = [_encounter(1, "-8 months", "Hypothyroidism",
+                             note="Review of a 33-year-old pregnant woman (20 weeks gestation) on levothyroxine.",
+                             diagnoses=[{"name": "Hypothyroidism"}]),
+                  _encounter(2, "-3 months", "Obstructed / Prolonged Labour",
+                             diagnoses=[{"name": "Obstructed labour"}])]
+    assert "pregnancy_unrecorded" not in _codes(_patient(), encounters)
+
+
+def test_a_pregnant_contact_does_not_make_the_patient_pregnant():
+    """Rubella advice names the pregnant women a child must stay away from, not the child."""
+    encounters = [_encounter(1, "-6 months", "Rubella",
+                             note="Not in contact with a known pregnant woman. Stay away from pregnant women for 7 days.")]
+    assert "age_mismatch" not in _codes(_patient(age=2), encounters)
+
+
+def test_a_woman_expecting_again_may_ask_about_her_last_delivery():
+    """How a previous baby was born governs the pregnancy she is carrying now."""
+    encounters = [_encounter(1, "-2.6 years", "Obstructed / Prolonged Labour",
+                             diagnoses=[{"name": "Obstructed labour"}])]
+    seed = _seed(("-4 weeks", [_segment("Obstructed / Prolonged Labour", WALKTHROUGH, linked=[1])]))
+    assert "stale_acute_link" not in _codes(_patient(), encounters, seed)
+
+
 def test_placeholder_clinician_is_flagged():
     encounter = _encounter(1, "-2 months", "Cough", author="Grace Clinical Officer")
     assert "clinician_placeholder" in _codes(_patient(), [encounter])

@@ -323,7 +323,15 @@ def _episodes(days: Iterable[float], gap: float) -> int:
 
 
 def _is_pregnant_at(encounter: Encounter) -> bool:
-    return encounter.has_code(rules.PREGNANCY_ICD_PREFIXES) or bool(rules.PREGNANCY_TEXT.search(encounter.diagnosis_text))
+    """Whether this visit knows the patient is pregnant, from its codes or from what it wrote down.
+
+    A thyroid review that assesses "a pregnant woman at 20 weeks' gestation" has recorded the
+    pregnancy as surely as an obstetric code would, and reading only the coded diagnoses calls it
+    silent.
+    """
+    return (encounter.has_code(rules.PREGNANCY_ICD_PREFIXES)
+            or bool(rules.PREGNANCY_TEXT.search(encounter.diagnosis_text))
+            or bool(rules.PREGNANCY_STATED.search(encounter.note)))
 
 
 def _is_delivery(encounter: Encounter) -> bool:
@@ -1103,7 +1111,10 @@ def _is_old_acute_episode(record: PatientRecord, cited: Encounter, segment: Segm
     acute = cited.acuity.startswith(ACUTE_ACUITY_PREFIXES)
     chronic = (any(same_condition(cited.condition, c) for c in record.conditions)
                or bool(rules.LONG_STANDING_WORDING.search(cited.condition))
-               or bool(rules.RELAPSING_CONDITION.search(cited.condition)))
+               or bool(rules.RELAPSING_CONDITION.search(cited.condition))
+               # How a previous baby was born is a permanent fact that governs every pregnancy
+               # after it, so a woman expecting again is right to ask about her last delivery.
+               or bool(rules.OBSTETRIC_HISTORY.search(cited.condition)))
     return acute and not chronic and segment.days - cited.days > rules.STALE_ACUTE_LINK_DAYS
 
 

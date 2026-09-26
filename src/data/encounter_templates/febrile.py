@@ -335,7 +335,7 @@ lab("Cerebrospinal Fluid Analysis", "csf", ("White cells", "2 cells/uL", "3 cell
         severe_plan="Wound irrigation and debridement in theatre, rabies immunoglobulin infiltration, rabies vaccine schedule, antibiotics, tetanus and delayed closure",
         vitals=VitalsPattern.PAIN,
         durations=("a few hours", "about 12 hours", "1 day"),
-        drugs=(DrugOrder("rabies vaccine", 1, "mL", "intramuscular", "every 24 hours", "days 0, 3, 7 and 14"),
+        drugs=(DrugOrder("rabies vaccine", 1, "mL", "intramuscular", "on scheduled days", "days 0, 3, 7 and 14"),
                DrugOrder("human rabies immunoglobulin", 1200, "IU", "intramuscular", "once only", "single dose infiltrated into the wounds",
                          per_kg=20, dose_step=50),
                DrugOrder("amoxicillin/clavulanate", 625, "mg", "oral", "three times daily", "5 days", per_kg=15, dose_step=31.25), TETANUS_TOXOID)),

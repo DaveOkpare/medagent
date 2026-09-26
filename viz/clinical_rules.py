@@ -277,6 +277,16 @@ PREGNANCY_UNSAFE_DRUGS = re.compile(
 PREGNANCY_ICD_PREFIXES = ("O1", "O2", "O3", "O4", "Z33", "Z34", "Z35", "Z36")
 PREGNANCY_TEXT = re.compile(r"\b\d{1,2} weeks'? (pregnant|gestation|of gestation)|currently pregnant|antenatal"
                             r"|pregnancy", re.I)
+# What counts as a note stating this patient is pregnant now. Narrower than the wording accepted in
+# a coded diagnosis, because free text says "pregnancy" while advising about future ones, warning
+# against a drug in pregnancy, or recording that there is none.
+# "a pregnant woman" is almost always somebody else -- the contact a child with rubella must stay
+# away from -- so only a stated gestation or a booked antenatal visit counts.
+PREGNANCY_STATED = re.compile(r"\b\d{1,2} weeks'? (?:pregnant|gestation|of gestation)|currently pregnant"
+                              r"|antenatal (?:care|visit|follow|clinic|booking)", re.I)
+# How a previous baby was born, which stays relevant for the rest of a woman's obstetric life.
+OBSTETRIC_HISTORY = re.compile(r"miscarriage|abortion|ectopic|delivery|delivered|labour|labor|"
+                               r"caesarean|cesarean|stillbirth|post-?partum", re.I)
 # Events that end a pregnancy within days. Postpartum mood disorders are excluded: they follow a
 # delivery by months and would read as a second one.
 # O14 is pre-eclampsia, which is carried on rather than delivered by; O15 is eclampsia, which is not.

@@ -67997,6 +67997,134 @@
       "metadata": {
         "mrn_no": "PT000046",
         "event_index": 1,
+        "date_offset": "-40 months",
+        "setting": "Surgical Inpatient Ward / Operating Room",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Ruptured Ectopic Pregnancy",
+        "diagnoses": [
+          {
+            "name": "Ruptured tubal ectopic pregnancy",
+            "icd10_code": "O00.10"
+          },
+          {
+            "name": "Pregnant state, incidental (8 weeks' gestation)",
+            "icd10_code": "Z33.1"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "77/49",
+        "PR": 113,
+        "Temp_celsius": 36.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 59.5,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 160.4
+      },
+      "note": {
+        "note_type": "Surgical / Operative Procedure Note",
+        "author_role": {
+          "name": "Dr. Marie Claire Niyonzima",
+          "sex": "F",
+          "specialty": "Internal Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "reason": "Ruptured tubal ectopic pregnancy, life-threatening: Two large-bore lines, crossmatch 4 units, resuscitate and immediate laparotomy",
+          "daily_notes": "Day 1: Mukamana presents with sudden severe lower abdominal pain, shoulder tip pain and fainting a few hours before arrival, with 7 weeks of missed periods. No fever, no previous similar episodes. Pale, hypotensive, tachycardic, distended tender abdomen with guarding, cervical excitation tenderness. Started Ringer's lactate 1000 mL intravenous every 8 hours; morphine 5 mg intravenous every 6 hours. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
+          "assessment": "Ruptured tubal ectopic pregnancy, life-threatening presentation. Haemodynamic shock with positive pregnancy test and haemoperitoneum on ultrasound is a ruptured ectopic pregnancy until proven otherwise.",
+          "operative_log": "Emergency laparotomy under general anaesthesia: 1.8 L haemoperitoneum, ruptured left ampullary ectopic pregnancy; left salpingectomy, right tube normal, autotransfusion not available, peritoneal lavage. Transfused 3 units. Estimated blood loss 2,000 mL",
+          "observations": "Admission vitals BP 77/49 mmHg, PR 113 bpm, RR 18/min, SpO2 97%, Temp 36.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Serum Quantitative beta-hCG",
+          "metrics": [
+            {
+              "name": "beta-hCG",
+              "observed_value": "6,800 mIU/mL",
+              "reference_range": "<5 mIU/mL (non-pregnant)",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "5.6 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.9 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Group and Crossmatch",
+          "metrics": [
+            {
+              "name": "ABO/Rh group",
+              "observed_value": "O Rh positive",
+              "reference_range": "Not applicable",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Ultrasonography (US)",
+          "anatomical_site": "Pelvis",
+          "view": "Transverse and longitudinal",
+          "description": "Empty uterus, large volume free fluid with clots in the pouch of Douglas and a left adnexal mass",
+          "clinical_impression": "Ruptured left ectopic pregnancy with haemoperitoneum"
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "Ringer's lactate",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "every 8 hours",
+          "duration": "until rehydrated",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "morphine",
+          "dosage": 5.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "every 6 hours",
+          "duration": "48 hours",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000046",
+        "event_index": 2,
         "date_offset": "-15 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -68103,7 +68231,7 @@
     {
       "metadata": {
         "mrn_no": "PT000046",
-        "event_index": 2,
+        "event_index": 3,
         "date_offset": "-1.2 years",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -68229,134 +68357,6 @@
       ],
       "imaging_results": [],
       "medications": []
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000046",
-        "event_index": 3,
-        "date_offset": "-1.1 years",
-        "setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Ruptured Ectopic Pregnancy",
-        "diagnoses": [
-          {
-            "name": "Ruptured tubal ectopic pregnancy",
-            "icd10_code": "O00.10"
-          },
-          {
-            "name": "Pregnant state, incidental (8 weeks' gestation)",
-            "icd10_code": "Z33.1"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "77/49",
-        "PR": 113,
-        "Temp_celsius": 36.9,
-        "RR": 18,
-        "oxygen_saturation_pct": 97,
-        "weight_kg": 59.5,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 160.4
-      },
-      "note": {
-        "note_type": "Surgical / Operative Procedure Note",
-        "author_role": {
-          "name": "Dr. Marie Claire Niyonzima",
-          "sex": "F",
-          "specialty": "Internal Medicine",
-          "facility_tier": "District/General Hospital"
-        },
-        "note": {
-          "reason": "Ruptured tubal ectopic pregnancy, life-threatening: Two large-bore lines, crossmatch 4 units, resuscitate and immediate laparotomy",
-          "daily_notes": "Day 1: Mukamana presents with sudden severe lower abdominal pain, shoulder tip pain and fainting a few hours before arrival, with 7 weeks of missed periods. No fever, no previous similar episodes. Pale, hypotensive, tachycardic, distended tender abdomen with guarding, cervical excitation tenderness. Started Ringer's lactate 1000 mL intravenous every 8 hours; morphine 5 mg intravenous every 6 hours. Day 2-3: improved steadily with treatment and was clinically stable for discharge.",
-          "assessment": "Ruptured tubal ectopic pregnancy, life-threatening presentation. Haemodynamic shock with positive pregnancy test and haemoperitoneum on ultrasound is a ruptured ectopic pregnancy until proven otherwise.",
-          "operative_log": "Emergency laparotomy under general anaesthesia: 1.8 L haemoperitoneum, ruptured left ampullary ectopic pregnancy; left salpingectomy, right tube normal, autotransfusion not available, peritoneal lavage. Transfused 3 units. Estimated blood loss 2,000 mL",
-          "observations": "Admission vitals BP 77/49 mmHg, PR 113 bpm, RR 18/min, SpO2 97%, Temp 36.9°C; hourly observations and fluid balance charted, trending toward normal by day 3."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Serum Quantitative beta-hCG",
-          "metrics": [
-            {
-              "name": "beta-hCG",
-              "observed_value": "6,800 mIU/mL",
-              "reference_range": "<5 mIU/mL (non-pregnant)",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "5.6 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Blood Group and Crossmatch",
-          "metrics": [
-            {
-              "name": "ABO/Rh group",
-              "observed_value": "O Rh positive",
-              "reference_range": "Not applicable",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [
-        {
-          "modality": "Ultrasonography (US)",
-          "anatomical_site": "Pelvis",
-          "view": "Transverse and longitudinal",
-          "description": "Empty uterus, large volume free fluid with clots in the pouch of Douglas and a left adnexal mass",
-          "clinical_impression": "Ruptured left ectopic pregnancy with haemoperitoneum"
-        }
-      ],
-      "medications": [
-        {
-          "drug_name": "Ringer's lactate",
-          "dosage": 1000.0,
-          "dosage_unit": "mL",
-          "route": "intravenous",
-          "frequency": "every 8 hours",
-          "duration": "until rehydrated",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "morphine",
-          "dosage": 5.0,
-          "dosage_unit": "mg",
-          "route": "intravenous",
-          "frequency": "every 6 hours",
-          "duration": "48 hours",
-          "adherence_status_verified": true
-        }
-      ]
     },
     {
       "metadata": {
@@ -69825,283 +69825,7 @@
       "metadata": {
         "mrn_no": "PT000048",
         "event_index": 3,
-        "date_offset": "-42 months",
-        "setting": "Outpatient Clinic",
-        "severity": "Stable",
-        "acuity": "Chronic - Stable / Routine Follow-up",
-        "is_condition_related": true,
-        "linked_condition": "Hypothyroidism",
-        "diagnoses": [
-          {
-            "name": "Hypothyroidism",
-            "icd10_code": "E03.9"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "118/76",
-        "PR": 78,
-        "Temp_celsius": 36.8,
-        "RR": 14,
-        "oxygen_saturation_pct": 98,
-        "weight_kg": 68.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 165.0
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Dr. Consolee Niyonzima",
-          "sex": "F",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
-        },
-        "note": {
-          "subjective": "The patient reports that over the past few weeks she feels more energetic, has less fatigue, and no longer experiences hair thinning or constipation. She notes her weight is stable and she feels generally well. She asked specific, informed questions about whether her levothyroxine dose should be altered based on the recent lab results.",
-          "objective": "Vitals: BP 118/76 mmHg, pulse 78 bpm, respirations 14 /min, temperature 36.8°C, SpO2 98%. Physical exam unremarkable; heart rate regular, lungs clear, thyroid gland non‑enlarged, no peripheral edema. Reviewed thyroid function test results (TSH 3.8 µIU/mL, Free T4 1.2 ng/dL).",
-          "assessment": "Primary hypothyroidism is currently well-controlled on levothyroxine. TSH is 3.8 µIU/mL, within the target reference range, and the patient reports improvement in fatigue, energy, and resolution of mild constipation. No dose adjustment is indicated at this time.",
-          "plan": "Continue levothyroxine 75 mcg orally once daily, taken on an empty stomach each morning. Recheck TSH and Free T4 in 6 months. Reinforced importance of consistent daily dosing and proper timing. Answered patient’s detailed questions regarding potential dose adjustments and the relationship between lab values and symptoms. No additional medications or referrals at this visit."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Thyroid Function Test",
-          "metrics": [
-            {
-              "name": "Thyroid-stimulating hormone (TSH)",
-              "observed_value": "3.8 µIU/mL",
-              "reference_range": "0.4-4.0 µIU/mL",
-              "is_abnormal": false
-            },
-            {
-              "name": "Free thyroxine (Free T4)",
-              "observed_value": "1.2 ng/dL",
-              "reference_range": "0.8-1.8 ng/dL",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "levothyroxine",
-          "dosage": 75.0,
-          "dosage_unit": "mcg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "indefinite",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000048",
-        "event_index": 4,
-        "date_offset": "-3 years",
-        "setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
-        "is_condition_related": true,
-        "linked_condition": "Post-polio syndrome / residual paralysis",
-        "diagnoses": [
-          {
-            "name": "Post-polio syndrome",
-            "icd10_code": "G14"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "116/76",
-        "PR": 74,
-        "Temp_celsius": 36.6,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
-        "weight_kg": 68.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 164.7
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Dr. Emmanuel Mugisha",
-          "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
-        },
-        "note": {
-          "subjective": "Immaculee presents with new fatigue, muscle aches and increasing weakness in the previously affected leg for 2 months, with childhood poliomyelitis. No bladder symptoms, no breathing or swallowing difficulty, no sensory loss.",
-          "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Wasted flaccid left leg with shortening, power 3/5 at the hip, absent knee reflex, normal sensation, walks with a caliper.",
-          "assessment": "Post-polio syndrome, moderate presentation on a background of Hypothyroidism. New weakness decades after paralytic polio with no alternative cause; energy conservation and orthotic review needed.",
-          "plan": "1. Investigations: Thyroid Function Tests, Full Blood Count. 2. paracetamol 1000 mg oral as needed for 2 weeks. 3. Pacing and energy conservation, non-fatiguing strengthening exercises with physiotherapy, orthotic and mobility aid review, weight management. 4. Return with breathing difficulty, swallowing problems or falls."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Thyroid Function Tests",
-          "metrics": [
-            {
-              "name": "TSH",
-              "observed_value": "1.8 mIU/L",
-              "reference_range": "0.4-4.0 mIU/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Free T4",
-              "observed_value": "15 pmol/L",
-              "reference_range": "12-22 pmol/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "13.1 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "7.4 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "265 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "paracetamol",
-          "dosage": 1000.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "as needed",
-          "duration": "2 weeks",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000048",
-        "event_index": 5,
-        "date_offset": "-36 months",
-        "setting": "Outpatient Clinic",
-        "severity": "Stable",
-        "acuity": "Chronic - Stable / Routine Follow-up",
-        "is_condition_related": true,
-        "linked_condition": "Hypothyroidism",
-        "diagnoses": [
-          {
-            "name": "Hypothyroidism, unspecified",
-            "icd10_code": "E03.9"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "118/76",
-        "PR": 78,
-        "Temp_celsius": 36.8,
-        "RR": 14,
-        "oxygen_saturation_pct": 98,
-        "weight_kg": 68.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 165.0
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Dr. Emmanuel Mugisha",
-          "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
-        },
-        "note": {
-          "subjective": "Patient reports feeling back to her usual energy levels at work. No fatigue, cold intolerance, weight change, hair loss, or constipation since last visit. Denies palpitations, anxiety, or menstrual irregularities. States she has been taking levothyroxine as prescribed without missed doses.",
-          "objective": "Vitals: BP 118/76 mmHg, PR 78 bpm, Temp 36.8°C, RR 14 breaths/min, SpO2 98% on room air. Weight 68 kg, Height 165 cm. Physical exam unremarkable: no goiter, skin normal, no tremor, reflexes 2+ and symmetrical. Labs: TSH 2.1 µIU/mL (ref 0.4-4.0), Free T4 1.2 ng/dL (ref 0.8-1.8), CBC within normal limits.\n\n",
-          "assessment": "Well-controlled primary hypothyroidism on current levothyroxine regimen. Thyroid function tests are within target range and the patient reports return to baseline energy levels with no residual hypothyroid symptoms.",
-          "plan": "Continue levothyroxine 100 mcg orally once daily. No dose adjustment needed at this time. Repeat thyroid function tests in 6 months. Counsel patient on medication adherence, timing of levothyroxine intake (30 minutes before breakfast), and to report any new symptoms such as fatigue, weight gain, or heat intolerance. Encourage routine health maintenance and continue regular follow‑up.\n\n"
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Thyroid Function Test",
-          "metrics": [
-            {
-              "name": "Thyroid Stimulating Hormone (TSH)",
-              "observed_value": "2.1 µIU/mL",
-              "reference_range": "0.4-4.0 µIU/mL",
-              "is_abnormal": false
-            },
-            {
-              "name": "Free T4",
-              "observed_value": "1.2 ng/dL",
-              "reference_range": "0.8-1.8 ng/dL",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Complete Blood Count (CBC)",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "13.2 g/dL",
-              "reference_range": "12.0-15.5 g/dL",
-              "is_abnormal": false
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "6.5 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "250 x10^9/L",
-              "reference_range": "150-450 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "levothyroxine",
-          "dosage": 100.0,
-          "dosage_unit": "mcg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "indefinite",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000048",
-        "event_index": 6,
-        "date_offset": "-30 months",
+        "date_offset": "-44 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -70185,8 +69909,292 @@
     {
       "metadata": {
         "mrn_no": "PT000048",
+        "event_index": 4,
+        "date_offset": "-42 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Hypothyroidism",
+        "diagnoses": [
+          {
+            "name": "Hypothyroidism",
+            "icd10_code": "E03.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "118/76",
+        "PR": 78,
+        "Temp_celsius": 36.8,
+        "RR": 14,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 68.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 165.0
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Consolee Niyonzima",
+          "sex": "F",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "The patient reports that over the past few weeks she feels more energetic, has less fatigue, and no longer experiences hair thinning or constipation. She notes her weight is stable and she feels generally well. She asked specific, informed questions about whether her levothyroxine dose should be altered based on the recent lab results.",
+          "objective": "Vitals: BP 118/76 mmHg, pulse 78 bpm, respirations 14 /min, temperature 36.8°C, SpO2 98%. Physical exam unremarkable; heart rate regular, lungs clear, thyroid gland non‑enlarged, no peripheral edema. Reviewed thyroid function test results (TSH 3.8 µIU/mL, Free T4 1.2 ng/dL).",
+          "assessment": "Primary hypothyroidism is currently well-controlled on levothyroxine. TSH is 3.8 µIU/mL, within the target reference range, and the patient reports improvement in fatigue, energy, and resolution of mild constipation. No dose adjustment is indicated at this time.",
+          "plan": "Continue levothyroxine 75 mcg orally once daily, taken on an empty stomach each morning. Recheck TSH and Free T4 in 6 months. Reinforced importance of consistent daily dosing and proper timing. Answered patient’s detailed questions regarding potential dose adjustments and the relationship between lab values and symptoms. No additional medications or referrals at this visit."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Thyroid Function Test",
+          "metrics": [
+            {
+              "name": "Thyroid-stimulating hormone (TSH)",
+              "observed_value": "3.8 µIU/mL",
+              "reference_range": "0.4-4.0 µIU/mL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Free thyroxine (Free T4)",
+              "observed_value": "1.2 ng/dL",
+              "reference_range": "0.8-1.8 ng/dL",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "levothyroxine",
+          "dosage": 75.0,
+          "dosage_unit": "mcg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "indefinite",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000048",
+        "event_index": 5,
+        "date_offset": "-3 years",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Post-polio syndrome / residual paralysis",
+        "diagnoses": [
+          {
+            "name": "Post-polio syndrome",
+            "icd10_code": "G14"
+          },
+          {
+            "name": "Pregnant state, incidental (18 weeks' gestation)",
+            "icd10_code": "Z33.1"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "116/76",
+        "PR": 74,
+        "Temp_celsius": 36.6,
+        "RR": 16,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 68.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 164.7
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Emmanuel Mugisha",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "Immaculee presents with new fatigue, muscle aches and increasing weakness in the previously affected leg for 2 months, with childhood poliomyelitis. No bladder symptoms, no breathing or swallowing difficulty, no sensory loss. She is 18 weeks' pregnant by dates and booked for antenatal care.",
+          "objective": "BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Wasted flaccid left leg with shortening, power 3/5 at the hip, absent knee reflex, normal sensation, walks with a caliper.",
+          "assessment": "Post-polio syndrome, moderate presentation on a background of Hypothyroidism. New weakness decades after paralytic polio with no alternative cause; energy conservation and orthotic review needed.",
+          "plan": "1. Investigations: Thyroid Function Tests, Full Blood Count. 2. paracetamol 1000 mg oral as needed for 2 weeks. 3. Pacing and energy conservation, non-fatiguing strengthening exercises with physiotherapy, orthotic and mobility aid review, weight management. 4. Return with breathing difficulty, swallowing problems or falls."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Thyroid Function Tests",
+          "metrics": [
+            {
+              "name": "TSH",
+              "observed_value": "1.8 mIU/L",
+              "reference_range": "0.4-4.0 mIU/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Free T4",
+              "observed_value": "15 pmol/L",
+              "reference_range": "12-22 pmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "13.1 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "7.4 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "265 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "as needed",
+          "duration": "2 weeks",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000048",
+        "event_index": 6,
+        "date_offset": "-36 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Hypothyroidism",
+        "diagnoses": [
+          {
+            "name": "Hypothyroidism, unspecified",
+            "icd10_code": "E03.9"
+          },
+          {
+            "name": "Pregnant state, incidental (20 weeks' gestation)",
+            "icd10_code": "Z33.1"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "118/76",
+        "PR": 78,
+        "Temp_celsius": 36.8,
+        "RR": 14,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 68.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 165.0
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Emmanuel Mugisha",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "Patient reports feeling back to her usual energy levels at work. No fatigue, cold intolerance, weight change, hair loss, or constipation since last visit. Denies palpitations, anxiety, or menstrual irregularities. States she has been taking levothyroxine as prescribed without missed doses. She is 20 weeks' pregnant by dates and booked for antenatal care.",
+          "objective": "Vitals: BP 118/76 mmHg, PR 78 bpm, Temp 36.8°C, RR 14 breaths/min, SpO2 98% on room air. Weight 68 kg, Height 165 cm. Physical exam unremarkable: no goiter, skin normal, no tremor, reflexes 2+ and symmetrical. Labs: TSH 2.1 µIU/mL (ref 0.4-4.0), Free T4 1.2 ng/dL (ref 0.8-1.8), CBC within normal limits.\n\n",
+          "assessment": "Well-controlled primary hypothyroidism on current levothyroxine regimen. Thyroid function tests are within target range and the patient reports return to baseline energy levels with no residual hypothyroid symptoms.",
+          "plan": "Continue levothyroxine 100 mcg orally once daily. No dose adjustment needed at this time. Repeat thyroid function tests in 6 months. Counsel patient on medication adherence, timing of levothyroxine intake (30 minutes before breakfast), and to report any new symptoms such as fatigue, weight gain, or heat intolerance. Encourage routine health maintenance and continue regular follow‑up.\n\n"
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Thyroid Function Test",
+          "metrics": [
+            {
+              "name": "Thyroid Stimulating Hormone (TSH)",
+              "observed_value": "2.1 µIU/mL",
+              "reference_range": "0.4-4.0 µIU/mL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Free T4",
+              "observed_value": "1.2 ng/dL",
+              "reference_range": "0.8-1.8 ng/dL",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Complete Blood Count (CBC)",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "13.2 g/dL",
+              "reference_range": "12.0-15.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "6.5 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10^9/L",
+              "reference_range": "150-450 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "levothyroxine",
+          "dosage": 100.0,
+          "dosage_unit": "mcg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "indefinite",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000048",
         "event_index": 7,
-        "date_offset": "-24 months",
+        "date_offset": "-36 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -70221,7 +70229,7 @@
         "note": {
           "subjective": "Patient reports feeling generally well but notes mild increase in fatigue and occasional cold intolerance over the past few weeks. She proactively requested a medication review before labs were drawn, describing her nursing background and close self‑monitoring of symptoms. She denies any new cardiac symptoms, palpitations, weight gain, or pregnancy‑related complications. Current gestational age ~20 weeks, fetal movements normal.",
           "objective": "Vitals: BP 118/76 mmHg, PR 78 bpm, RR 16/min, Temp 36.8 °C, SpO2 98 %. Weight 68 kg, Height 165 cm. Physical exam: alert, no goiter, thyroid non‑tender, heart regular, lungs clear, no peripheral edema. Lab: TSH 3.2 µIU/mL (high for 2nd trimester); free T4 within normal limits.",
-          "assessment": "The patient is a 33‑year‑old pregnant woman (≈20 weeks gestation) with a known history of hypothyroidism. Current TSH of 3.2 µIU/mL is above the trimester‑specific target range, indicating under‑replacement. No signs of overt hyper- or hypothyroidism on exam; the pregnancy and fetal growth are proceeding well.",
+          "assessment": "The patient is a 32‑year‑old pregnant woman (≈20 weeks gestation) with a known history of hypothyroidism. Current TSH of 3.2 µIU/mL is above the trimester‑specific target range, indicating under‑replacement. No signs of overt hyper- or hypothyroidism on exam; the pregnancy and fetal growth are proceeding well.",
           "plan": "Increase levothyroxine to 125 µg orally once daily. Repeat thyroid function tests (TSH, free T4) in 4 weeks to assess adequacy of adjustment. Continue prenatal vitamins and standard obstetric care. Counsel patient on symptoms of over‑ or under‑replacement and advise prompt reporting of fatigue, palpitations, or weight changes. Schedule follow‑up appointment in 4‑6 weeks or sooner if symptoms evolve."
         }
       },
@@ -70256,822 +70264,7 @@
       "metadata": {
         "mrn_no": "PT000048",
         "event_index": 8,
-        "date_offset": "-18 months",
-        "setting": "Outpatient Clinic",
-        "severity": "Stable",
-        "acuity": "Chronic - Stable / Routine Follow-up",
-        "is_condition_related": true,
-        "linked_condition": "Hypothyroidism",
-        "diagnoses": [
-          {
-            "name": "Primary hypothyroidism, stable",
-            "icd10_code": "E03.9"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "118/76",
-        "PR": 78,
-        "Temp_celsius": 36.8,
-        "RR": 14,
-        "oxygen_saturation_pct": 98,
-        "weight_kg": 66.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 165.0
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Dr. Consolee Niyonzima",
-          "sex": "F",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
-        },
-        "note": {
-          "subjective": "Patient presents for routine postpartum follow‑up (18 months ago) after recent adjustment of levothyroxine dose during pregnancy. She reports feeling well, with energy comparable to pre‑pregnancy levels. Newborn is healthy, and she is adapting to motherhood and her rotating nursing shifts. She denies fatigue, weight gain, constipation, heat intolerance, palpitations, or menstrual changes. She is confident in managing her medication schedule.\n",
-          "objective": "Vitals: BP 118/76 mmHg, HR 78 bpm, RR 14 breaths/min, Temp 36.8°C, SpO2 98% RA. Weight 66 kg, Height 165 cm. General appearance well‑nourished, alert, no tremor. Neck: soft, non‑tender, thyroid not enlarged, no bruit. Skin warm and dry. No peripheral edema.\n\nLaboratory: TSH 2.5 mIU/L (ref 0.4‑4.0), Free T4 1.2 ng/dL (ref 0.8‑1.8).\n",
-          "assessment": "The patient is a 35‑year‑old postpartum nurse with known primary hypothyroidism. Current TSH (2.5 mIU/L) is within target range, indicating adequate control after recent dose reduction. No clinical signs of hypo‑ or hyperthyroidism are evident.\n\nPlan: Continue levothyroxine 100 mcg orally once daily. Repeat thyroid function tests (TSH, free T4) in 6 weeks to confirm stability. Educate patient on symptoms of over‑ or under‑replacement and advise to notify clinic if fatigue, weight changes, or palpitations develop. Encourage adherence and coordinate medication refills through insurance.\n",
-          "plan": "1. Levothyroxine 100 mcg PO daily (continue). 2. Re‑check TSH & free T4 in 6 weeks. 3. Review breastfeeding tolerance – levothyroxine is compatible. 4. Lifestyle: maintain adequate nutrition, regular sleep, and stress management while balancing nursing shifts. 5. Contact clinic earlier if symptoms of hypo‑ or hyperthyroidism arise.\n"
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Thyroid Stimulating Hormone (TSH)",
-          "metrics": [
-            {
-              "name": "Thyroid Stimulating Hormone (TSH)",
-              "observed_value": "2.5 mIU/L",
-              "reference_range": "0.4-4.0 mIU/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Free Thyroxine (Free T4)",
-          "metrics": [
-            {
-              "name": "Free T4",
-              "observed_value": "1.2 ng/dL",
-              "reference_range": "0.8-1.8 ng/dL",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "levothyroxine",
-          "dosage": 100.0,
-          "dosage_unit": "mcg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "indefinite",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000048",
-        "event_index": 9,
-        "date_offset": "-17 months",
-        "setting": "Emergency Department",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Cholera",
-        "diagnoses": [
-          {
-            "name": "Cholera with severe dehydration",
-            "icd10_code": "A00.1"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "87/53",
-        "PR": 85,
-        "Temp_celsius": 37.2,
-        "RR": 18,
-        "oxygen_saturation_pct": 97,
-        "weight_kg": 66.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 164.7
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Dr. Emery Nshimiyimana",
-          "sex": "M",
-          "specialty": "Internal Medicine",
-          "facility_tier": "District/General Hospital"
-        },
-        "note": {
-          "subjective": "Immaculee gives a history of sudden profuse painless rice-water stools, vomiting and leg cramps for about 6 hours, during a local cholera outbreak. No blood in stool, no fever.",
-          "objective": "BP 87/53 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 66.0 kg. Lethargic, very sunken eyes, unable to drink, skin pinch returns very slowly, weak thready pulse, hypotensive.",
-          "assessment": "Cholera with severe dehydration, life-threatening presentation on a background of Hypothyroidism. Acute watery diarrhoea with dehydration in an outbreak setting; stool rapid test positive for V. cholerae O1.",
-          "plan": "1. Investigations: Stool Cholera Rapid Test and Culture, Electrolytes and Renal Function. 2. Ringer's lactate 1000 mL intravenous every 8 hours, until rehydrated. 3. oral rehydration salts 200 mL oral as needed, until diarrhoea stops. 4. doxycycline 300 mg oral as a single dose. 5. IV Ringer's lactate 100 mL/kg over 3 hours (30 mL/kg in the first 30 minutes), reassess hourly, ORS once able to drink, single-dose antibiotic. 6. Return immediately if stools increase, vomiting prevents drinking, or no urine for 6 hours; boil or chlorinate all drinking water."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Stool Specimen",
-          "panel_name": "Stool Cholera Rapid Test and Culture",
-          "metrics": [
-            {
-              "name": "V. cholerae O1 rapid antigen",
-              "observed_value": "Positive",
-              "reference_range": "Negative",
-              "is_abnormal": true
-            },
-            {
-              "name": "Culture",
-              "observed_value": "Vibrio cholerae O1 Ogawa",
-              "reference_range": "No enteric pathogens",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Electrolytes and Renal Function",
-          "metrics": [
-            {
-              "name": "Sodium",
-              "observed_value": "129 mmol/L",
-              "reference_range": "135-145 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "2.8 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Urea",
-              "observed_value": "15.8 mmol/L",
-              "reference_range": "2.5-7.8 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Creatinine",
-              "observed_value": "188 umol/L",
-              "reference_range": "53-106 umol/L",
-              "is_abnormal": true
-            }
-          ]
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "Ringer's lactate",
-          "dosage": 1000.0,
-          "dosage_unit": "mL",
-          "route": "intravenous",
-          "frequency": "every 8 hours",
-          "duration": "until rehydrated",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "oral rehydration salts",
-          "dosage": 200.0,
-          "dosage_unit": "mL",
-          "route": "oral",
-          "frequency": "as needed",
-          "duration": "until diarrhoea stops",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "doxycycline",
-          "dosage": 300.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once only",
-          "duration": "single dose",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000048",
-        "event_index": 10,
-        "date_offset": "-13 months",
-        "setting": "Inpatient Ward",
-        "severity": "Severe",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Influenza",
-        "diagnoses": [
-          {
-            "name": "Influenza with secondary pneumonia",
-            "icd10_code": "J11.00"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "118/76",
-        "PR": 85,
-        "Temp_celsius": 38.9,
-        "RR": 25,
-        "oxygen_saturation_pct": 88,
-        "weight_kg": 68.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 164.7
-      },
-      "note": {
-        "note_type": "Hospital Discharge Summary",
-        "author_role": {
-          "name": "Dr. Emmanuel Mugisha",
-          "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
-        },
-        "note": {
-          "admission_diagnosis": "Influenza with secondary pneumonia (severe)",
-          "discharge_diagnosis": "Influenza with secondary pneumonia",
-          "hospital_course_narrative": "Immaculee presents with sudden high fever, dry cough, sore throat, headache and marked muscle aches for 2 days. No chest pain reported. On admission: BP 118/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 25/min, SpO2 88% on room air, weight 68.0 kg. Febrile, tachypnoeic with bibasal crackles, hypoxic on air. Abrupt febrile respiratory illness during influenza season; features of pneumonia or hypoxia determine admission. Treated with oseltamivir 75 mg, ceftriaxone 2 g; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Rest, oral fluids, paracetamol; oseltamivir as within 48 hours of onset with risk factors; stay home until 24 hours fever-free. Return with breathlessness, chest pain, confusion, or fever returning after initial improvement."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Malaria Rapid Diagnostic Test",
-          "metrics": [
-            {
-              "name": "P. falciparum HRP2 antigen",
-              "observed_value": "Negative",
-              "reference_range": "Negative",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "oseltamivir",
-          "dosage": 75.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "twice daily",
-          "duration": "5 days",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "ceftriaxone",
-          "dosage": 2.0,
-          "dosage_unit": "g",
-          "route": "intravenous",
-          "frequency": "once daily",
-          "duration": "7 days",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000048",
-        "event_index": 11,
-        "date_offset": "-12 months",
-        "setting": "Outpatient Clinic",
-        "severity": "Stable",
-        "acuity": "Chronic - Stable / Routine Follow-up",
-        "is_condition_related": true,
-        "linked_condition": "Hypothyroidism",
-        "diagnoses": [
-          {
-            "name": "Hypothyroidism",
-            "icd10_code": "E03.9"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "118/76",
-        "PR": 78,
-        "Temp_celsius": 36.8,
-        "RR": 14,
-        "oxygen_saturation_pct": 98,
-        "weight_kg": 68.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 164.7
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Dr. Divine Munyaneza",
-          "sex": "F",
-          "specialty": "Endocrinology",
-          "facility_tier": "Primary Health Centre"
-        },
-        "note": {
-          "subjective": "The patient reports feeling well with no fatigue, cold intolerance, weight change, or other hypothyroid symptoms. She states she has been taking levothyroxine daily without missed doses. As a nurse and new mother, she feels confident in monitoring her health.",
-          "objective": "Vital signs: BP 118/76 mmHg, pulse 78 bpm, temperature 36.8°C, respiratory rate 14 breaths/min, SpO2 98% on room air. Weight 68 kg, height 168 cm. General exam unremarkable, no thyromegaly, no tremor, skin normal, cardiac and pulmonary exam normal.",
-          "assessment": "The patient has hypothyroidism that remains biochemically controlled on her current levothyroxine regimen. TSH is within the target range and the patient is asymptomatic.",
-          "plan": "Continue levothyroxine 100 mcg orally once daily. No dose adjustment needed at this time. Repeat thyroid function tests in 12 months or sooner if symptoms recur. Counsel on medication adherence, adequate dietary iodine, and routine follow‑up. Patient feels confident managing her condition alongside her nursing duties and new motherhood."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Thyroid Function Test",
-          "metrics": [
-            {
-              "name": "Thyroid-stimulating hormone (TSH)",
-              "observed_value": "2.1 mIU/L",
-              "reference_range": "0.4-4.0 mIU/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Free T4",
-              "observed_value": "1.2 ng/dL",
-              "reference_range": "0.8-1.8 ng/dL",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "levothyroxine",
-          "dosage": 100.0,
-          "dosage_unit": "mcg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "indefinite",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000048",
-        "event_index": 12,
-        "date_offset": "-11 months",
-        "setting": "Emergency Department",
-        "severity": "Severe",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Guillain-Barre syndrome",
-        "diagnoses": [
-          {
-            "name": "Guillain-Barre syndrome",
-            "icd10_code": "G61.0"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "136/85",
-        "PR": 83,
-        "Temp_celsius": 37.1,
-        "RR": 17,
-        "oxygen_saturation_pct": 96,
-        "weight_kg": 68.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 164.7
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Dr. Fidele Ntirenganya",
-          "sex": "M",
-          "specialty": "Neurological Rehabilitation"
-        },
-        "note": {
-          "subjective": "Immaculee presents with tingling in the feet followed by ascending weakness of both legs making walking difficult over 3 days, after a diarrhoeal illness. No sensory level.",
-          "objective": "BP 136/85 mmHg, PR 83 bpm, Temp 37.1°C, RR 17/min, SpO2 96% on room air, weight 68.0 kg. Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg.",
-          "assessment": "Guillain-Barre syndrome, severe presentation on a background of Hypothyroidism, Post-polio syndrome / residual paralysis, Nasopharyngeal carcinoma. Acute symmetrical ascending flaccid weakness with areflexia and CSF albuminocytological dissociation; respiratory function monitored closely.",
-          "plan": "1. Investigations: Cerebrospinal Fluid Analysis, Serum Electrolytes, HIV Rapid Test. 2. immunoglobulin (IVIG) 25 g intravenous once daily for 5 days. 3. enoxaparin 40 mg subcutaneous once daily, until mobile. 4. ICU for elective intubation and ventilation, IVIG, autonomic monitoring and pressure care. 5. Rehabilitation follow-up; return with new breathing difficulty or swallowing problems."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Cerebrospinal Fluid",
-          "panel_name": "Cerebrospinal Fluid Analysis",
-          "metrics": [
-            {
-              "name": "Protein",
-              "observed_value": "2.2 g/L",
-              "reference_range": "0.15-0.45 g/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "White cells",
-              "observed_value": "3 cells/uL",
-              "reference_range": "<5 cells/uL",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Serum Electrolytes",
-          "metrics": [
-            {
-              "name": "Sodium",
-              "observed_value": "137 mmol/L",
-              "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "4.2 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "HIV Rapid Test",
-          "metrics": [
-            {
-              "name": "HIV-1/2 antibody",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "immunoglobulin (IVIG)",
-          "dosage": 25.0,
-          "dosage_unit": "g",
-          "route": "intravenous",
-          "frequency": "once daily",
-          "duration": "5 days",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "enoxaparin",
-          "dosage": 40.0,
-          "dosage_unit": "mg",
-          "route": "subcutaneous",
-          "frequency": "once daily",
-          "duration": "until mobile",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000048",
-        "event_index": 13,
-        "date_offset": "-8 months",
-        "setting": "Inpatient Ward",
-        "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
-        "is_condition_related": true,
-        "linked_condition": "Nasopharyngeal carcinoma",
-        "diagnoses": [
-          {
-            "name": "Nasopharyngeal carcinoma",
-            "icd10_code": "C11.9"
-          },
-          {
-            "name": "Pregnant state, incidental (13 weeks' gestation)",
-            "icd10_code": "Z33.1"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "120/76",
-        "PR": 78,
-        "Temp_celsius": 37.0,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
-        "weight_kg": 65.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 164.7
-      },
-      "note": {
-        "note_type": "Hospital Discharge Summary",
-        "author_role": {
-          "name": "Dr. Nyiraneza Tuyishime",
-          "sex": "F",
-          "specialty": "Emergency Medicine",
-          "facility_tier": "District/General Hospital"
-        },
-        "note": {
-          "admission_diagnosis": "Nasopharyngeal carcinoma (severe)",
-          "discharge_diagnosis": "Nasopharyngeal carcinoma",
-          "hospital_course_narrative": "Immaculee presents with a painless enlarging neck lump, blood-stained nasal discharge, a blocked ear and one-sided nasal obstruction over 3 months. No fever, no night sweats, no dental infection. On admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 65.0 kg. Firm 4 cm non-tender upper cervical lymph node, left serous otitis media, nasoendoscopy shows a friable mass in the left fossa of Rosenmüller. Nasopharyngeal mass with cervical nodal metastasis and middle ear effusion; biopsy confirms non-keratinising carcinoma, EBV associated. Treated with supportive care; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "MRI and staging, chemoradiotherapy referral, dental review before radiotherapy, nutrition support and pain control. Return with heavy nosebleeds, difficulty swallowing, double vision or severe headache."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "12.4 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": false
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Renal Function Panel",
-          "metrics": [
-            {
-              "name": "Creatinine",
-              "observed_value": "96 umol/L",
-              "reference_range": "53-106 umol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Urea",
-              "observed_value": "6.1 mmol/L",
-              "reference_range": "2.5-7.8 mmol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Potassium",
-              "observed_value": "4.4 mmol/L",
-              "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Sodium",
-              "observed_value": "136 mmol/L",
-              "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "HIV Rapid Test",
-          "metrics": [
-            {
-              "name": "HIV-1/2 antibody",
-              "observed_value": "Non-reactive",
-              "reference_range": "Non-reactive",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [
-        {
-          "modality": "Magnetic Resonance Imaging (MRI)",
-          "anatomical_site": "Nasopharynx and neck",
-          "view": "Axial and coronal contrast",
-          "description": "Left nasopharyngeal mass extending to the parapharyngeal space with skull base erosion and bilateral cervical nodes",
-          "clinical_impression": "Locally advanced nasopharyngeal carcinoma"
-        }
-      ],
-      "medications": []
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000048",
-        "event_index": 14,
-        "date_offset": "-6 months",
-        "setting": "Outpatient Clinic",
-        "severity": "Mild",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Upper Respiratory Tract Infection",
-        "diagnoses": [
-          {
-            "name": "Upper Respiratory Tract Infection, viral",
-            "icd10_code": "J06.9"
-          },
-          {
-            "name": "Pregnant state, incidental (21 weeks' gestation)",
-            "icd10_code": "Z33.1"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "118/78",
-        "PR": 88,
-        "Temp_celsius": 37.8,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
-        "weight_kg": 65.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 165.0
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Gervais Nshimiyimana",
-          "sex": "M",
-          "specialty": "General/Staff Nurse"
-        },
-        "note": {
-          "subjective": "Patient reports three days of mild dry cough, nasal congestion, and a low‑grade fever (max 37.9 °C). She denies sore throat, ear pain, dyspnea, chest pain, or gastrointestinal symptoms. She notes the symptoms are interfering modestly with night sleep but she remains able to work her nursing shifts. Past medical history significant for hypothyroidism, well‑controlled on levothyroxine. No drug allergies. She is 21 weeks' pregnant by dates and booked for antenatal care.",
-          "objective": "Vital signs: BP 118/78 mmHg, PR 88 bpm, Temp 37.8 °C, RR 16 breaths/min, SpO₂ 98% on room air. Weight 65 kg, Height 165 cm. HEENT exam: mildly erythematous nasal mucosa, clear discharge, throat mildly erythematous without exudate, no tonsillar enlargement. Lungs clear bilaterally, no wheezes or rales. Heart regular rate and rhythm. No cervical lymphadenopathy, no skin rash. No signs of respiratory distress.",
-          "assessment": "Viral upper respiratory tract infection (URTI) consistent with mild cough, nasal congestion, and low‑grade fever. No concerning features such as high fever, dyspnea, chest pain, or focal ear findings. Continue chronic levothyroxine therapy unchanged.",
-          "plan": "1. Symptomatic treatment: Paracetamol 500 mg PO every 6 h PRN for fever/pain, up to 5 days. Saline nasal spray q4h as needed.\n2. Continue levothyroxine 75 mcg PO daily as prescribed.\n3. Encourage adequate hydration, rest, and avoidance of irritants (smoke, strong odors).\n4. Education on self‑limited nature of viral URTI and red‑flag symptoms: fever >39 °C lasting >48 h, worsening cough, shortness of breath, chest pain, inability to tolerate oral intake, or new wheezing. Return sooner if any develop.\n5. No antibiotics indicated at this time."
-        }
-      },
-      "lab_results": [],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "levothyroxine",
-          "dosage": 75.0,
-          "dosage_unit": "mcg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "indefinite",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "paracetamol",
-          "dosage": 500.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "every 6 hours",
-          "duration": "5 days",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000048",
-        "event_index": 15,
-        "date_offset": "-6 months",
-        "setting": "Inpatient Ward",
-        "severity": "Severe",
-        "acuity": "Chronic - Acute Decompensation / Exacerbation",
-        "is_condition_related": true,
-        "linked_condition": "Hypothyroidism",
-        "diagnoses": [
-          {
-            "name": "Myxoedema coma",
-            "icd10_code": "E03.5"
-          },
-          {
-            "name": "Pregnant state, incidental (21 weeks' gestation)",
-            "icd10_code": "Z33.1"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "119/76",
-        "PR": 55,
-        "Temp_celsius": 35.3,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
-        "weight_kg": 65.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 164.7
-      },
-      "note": {
-        "note_type": "Hospital Discharge Summary",
-        "author_role": {
-          "name": "Mukantwari Bizimana",
-          "sex": "F",
-          "specialty": "General Clinical Officer"
-        },
-        "note": {
-          "admission_diagnosis": "Myxoedema coma (severe)",
-          "discharge_diagnosis": "Myxoedema coma",
-          "hospital_course_narrative": "Immaculee presents with increasing drowsiness, feeling cold, slowed speech and swelling for 1 week after stopping levothyroxine. No chest pain. On admission: BP 119/76 mmHg, PR 55 bpm, Temp 35.3°C, RR 16/min, SpO2 98% on room air, weight 65.0 kg. Hypothermic, drowsy, bradycardic, non-pitting oedema, slow speech. Hypothermia, bradycardia and depressed consciousness after stopping levothyroxine indicate myxoedema coma. Treated with levothyroxine 200 mcg, hydrocortisone 100 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Levothyroxine started at low dose in older patients and titrated to TSH every 6 weeks, take on an empty stomach. Return with chest pain or palpitations after starting levothyroxine, or with increasing drowsiness."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Thyroid Function Tests",
-          "metrics": [
-            {
-              "name": "TSH",
-              "observed_value": "48.2 mIU/L",
-              "reference_range": "0.4-4.0 mIU/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Free T4",
-              "observed_value": "4.2 pmol/L",
-              "reference_range": "12-22 pmol/L",
-              "is_abnormal": true
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Fasting Lipid Profile",
-          "metrics": [
-            {
-              "name": "Total cholesterol",
-              "observed_value": "7.6 mmol/L",
-              "reference_range": "<5.2 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "LDL cholesterol",
-              "observed_value": "5.4 mmol/L",
-              "reference_range": "<3.0 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "HDL cholesterol",
-              "observed_value": "0.8 mmol/L",
-              "reference_range": ">1.0 mmol/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Triglycerides",
-              "observed_value": "3.8 mmol/L",
-              "reference_range": "<1.7 mmol/L",
-              "is_abnormal": true
-            }
-          ]
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "levothyroxine",
-          "dosage": 200.0,
-          "dosage_unit": "mcg",
-          "route": "intravenous",
-          "frequency": "once only",
-          "duration": "loading then daily",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "hydrocortisone",
-          "dosage": 100.0,
-          "dosage_unit": "mg",
-          "route": "intravenous",
-          "frequency": "every 8 hours",
-          "duration": "until adrenal insufficiency excluded",
-          "adherence_status_verified": true
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000048",
-        "event_index": 16,
-        "date_offset": "-3 months",
+        "date_offset": "-2.6 years",
         "setting": "Emergency Department",
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
@@ -71104,8 +70297,8 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Immaculee attends with severe headache, blurred vision and upper abdominal pain followed by a generalised seizure at 34 weeks of pregnancy, a few hours before arrival. No head injury, no known epilepsy, no fever.",
-          "objective": "BP 186/118 mmHg, PR 81 bpm, Temp 36.6°C, RR 17/min, SpO2 97% on room air, weight 68 kg. Severely hypertensive, drowsy but rousable, hyperreflexia with clonus, generalised oedema, fundal height consistent with 34 weeks, fetal heart 148.",
+          "subjective": "Immaculee attends with severe headache, blurred vision and upper abdominal pain followed by a generalised seizure at 39 weeks of pregnancy, a few hours before arrival. No head injury, no known epilepsy, no fever.",
+          "objective": "BP 186/118 mmHg, PR 81 bpm, Temp 36.6°C, RR 17/min, SpO2 97% on room air, weight 68 kg. Severely hypertensive, drowsy but rousable, hyperreflexia with clonus, generalised oedema, fundal height consistent with 39 weeks, fetal heart 148.",
           "assessment": "Eclampsia, severe presentation on a background of Hypothyroidism. Seizure in pregnancy with severe hypertension and proteinuria is eclampsia; HELLP syndrome screened.",
           "plan": "1. Investigations: Full Blood Count, Renal Function Panel, Liver Function Tests, Urinalysis (Dipstick), Coagulation Screen. 2. magnesium sulfate 4 g intravenous once only for 4 g IV loading with 10 g IM, then 5 g IM every 4 hours for 24 hours after the last seizure or delivery. 3. labetalol 20 mg intravenous as needed, repeat every 10 minutes to target BP below 160/110. 4. nifedipine 10 mg oral every 8 hours, until BP controlled. 5. Left lateral position and airway, magnesium sulfate (Pritchard regimen), IV labetalol or oral nifedipine to BP below 160/110, catheter and fluid balance, stabilise then expedite delivery. 6. Postnatal BP checks daily for a week; low-dose aspirin from 12 weeks in future pregnancies."
         }
@@ -71242,8 +70435,8 @@
     {
       "metadata": {
         "mrn_no": "PT000048",
-        "event_index": 17,
-        "date_offset": "-3 months",
+        "event_index": 9,
+        "date_offset": "-2.6 years",
         "setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
@@ -71379,6 +70572,817 @@
     {
       "metadata": {
         "mrn_no": "PT000048",
+        "event_index": 10,
+        "date_offset": "-30 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Hypothyroidism",
+        "diagnoses": [
+          {
+            "name": "Primary hypothyroidism, stable",
+            "icd10_code": "E03.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "118/76",
+        "PR": 78,
+        "Temp_celsius": 36.8,
+        "RR": 14,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 66.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 165.0
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Consolee Niyonzima",
+          "sex": "F",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "Patient presents for routine postpartum follow‑up after recent adjustment of levothyroxine dose during pregnancy. She reports feeling well, with energy comparable to pre‑pregnancy levels. Newborn is healthy, and she is adapting to motherhood and her rotating nursing shifts. She denies fatigue, weight gain, constipation, heat intolerance, palpitations, or menstrual changes. She is confident in managing her medication schedule.\n",
+          "objective": "Vitals: BP 118/76 mmHg, HR 78 bpm, RR 14 breaths/min, Temp 36.8°C, SpO2 98% RA. Weight 66 kg, Height 165 cm. General appearance well‑nourished, alert, no tremor. Neck: soft, non‑tender, thyroid not enlarged, no bruit. Skin warm and dry. No peripheral edema.\n\nLaboratory: TSH 2.5 mIU/L (ref 0.4‑4.0), Free T4 1.2 ng/dL (ref 0.8‑1.8).\n",
+          "assessment": "The patient is a 32‑year‑old postpartum nurse with known primary hypothyroidism. Current TSH (2.5 mIU/L) is within target range, indicating adequate control after recent dose reduction. No clinical signs of hypo‑ or hyperthyroidism are evident.\n\nPlan: Continue levothyroxine 100 mcg orally once daily. Repeat thyroid function tests (TSH, free T4) in 6 weeks to confirm stability. Educate patient on symptoms of over‑ or under‑replacement and advise to notify clinic if fatigue, weight changes, or palpitations develop. Encourage adherence and coordinate medication refills through insurance.\n",
+          "plan": "1. Levothyroxine 100 mcg PO daily (continue). 2. Re‑check TSH & free T4 in 6 weeks. 3. Review breastfeeding tolerance – levothyroxine is compatible. 4. Lifestyle: maintain adequate nutrition, regular sleep, and stress management while balancing nursing shifts. 5. Contact clinic earlier if symptoms of hypo‑ or hyperthyroidism arise.\n"
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Thyroid Stimulating Hormone (TSH)",
+          "metrics": [
+            {
+              "name": "Thyroid Stimulating Hormone (TSH)",
+              "observed_value": "2.5 mIU/L",
+              "reference_range": "0.4-4.0 mIU/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Free Thyroxine (Free T4)",
+          "metrics": [
+            {
+              "name": "Free T4",
+              "observed_value": "1.2 ng/dL",
+              "reference_range": "0.8-1.8 ng/dL",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "levothyroxine",
+          "dosage": 100.0,
+          "dosage_unit": "mcg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "indefinite",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000048",
+        "event_index": 11,
+        "date_offset": "-17 months",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Cholera",
+        "diagnoses": [
+          {
+            "name": "Cholera with severe dehydration",
+            "icd10_code": "A00.1"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "87/53",
+        "PR": 85,
+        "Temp_celsius": 37.2,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 66.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 164.7
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Emery Nshimiyimana",
+          "sex": "M",
+          "specialty": "Internal Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Immaculee gives a history of sudden profuse painless rice-water stools, vomiting and leg cramps for about 6 hours, during a local cholera outbreak. No blood in stool, no fever.",
+          "objective": "BP 87/53 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 97% on room air, weight 66.0 kg. Lethargic, very sunken eyes, unable to drink, skin pinch returns very slowly, weak thready pulse, hypotensive.",
+          "assessment": "Cholera with severe dehydration, life-threatening presentation on a background of Hypothyroidism. Acute watery diarrhoea with dehydration in an outbreak setting; stool rapid test positive for V. cholerae O1.",
+          "plan": "1. Investigations: Stool Cholera Rapid Test and Culture, Electrolytes and Renal Function. 2. Ringer's lactate 1000 mL intravenous every 8 hours, until rehydrated. 3. oral rehydration salts 200 mL oral as needed, until diarrhoea stops. 4. doxycycline 300 mg oral as a single dose. 5. IV Ringer's lactate 100 mL/kg over 3 hours (30 mL/kg in the first 30 minutes), reassess hourly, ORS once able to drink, single-dose antibiotic. 6. Return immediately if stools increase, vomiting prevents drinking, or no urine for 6 hours; boil or chlorinate all drinking water."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Stool Specimen",
+          "panel_name": "Stool Cholera Rapid Test and Culture",
+          "metrics": [
+            {
+              "name": "V. cholerae O1 rapid antigen",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "Culture",
+              "observed_value": "Vibrio cholerae O1 Ogawa",
+              "reference_range": "No enteric pathogens",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "129 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "2.8 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "15.8 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "188 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": true
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Ringer's lactate",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "every 8 hours",
+          "duration": "until rehydrated",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "oral rehydration salts",
+          "dosage": 200.0,
+          "dosage_unit": "mL",
+          "route": "oral",
+          "frequency": "as needed",
+          "duration": "until diarrhoea stops",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "doxycycline",
+          "dosage": 300.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000048",
+        "event_index": 12,
+        "date_offset": "-13 months",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Influenza",
+        "diagnoses": [
+          {
+            "name": "Influenza with secondary pneumonia",
+            "icd10_code": "J11.00"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "118/76",
+        "PR": 85,
+        "Temp_celsius": 38.9,
+        "RR": 25,
+        "oxygen_saturation_pct": 88,
+        "weight_kg": 68.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 164.7
+      },
+      "note": {
+        "note_type": "Hospital Discharge Summary",
+        "author_role": {
+          "name": "Dr. Emmanuel Mugisha",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "admission_diagnosis": "Influenza with secondary pneumonia (severe)",
+          "discharge_diagnosis": "Influenza with secondary pneumonia",
+          "hospital_course_narrative": "Immaculee presents with sudden high fever, dry cough, sore throat, headache and marked muscle aches for 2 days. No chest pain reported. On admission: BP 118/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 25/min, SpO2 88% on room air, weight 68.0 kg. Febrile, tachypnoeic with bibasal crackles, hypoxic on air. Abrupt febrile respiratory illness during influenza season; features of pneumonia or hypoxia determine admission. Treated with oseltamivir 75 mg, ceftriaxone 2 g; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Rest, oral fluids, paracetamol; oseltamivir as within 48 hours of onset with risk factors; stay home until 24 hours fever-free. Return with breathlessness, chest pain, confusion, or fever returning after initial improvement."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "12.4 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.9 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Malaria Rapid Diagnostic Test",
+          "metrics": [
+            {
+              "name": "P. falciparum HRP2 antigen",
+              "observed_value": "Negative",
+              "reference_range": "Negative",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "oseltamivir",
+          "dosage": 75.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "twice daily",
+          "duration": "5 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000048",
+        "event_index": 13,
+        "date_offset": "-12 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Hypothyroidism",
+        "diagnoses": [
+          {
+            "name": "Hypothyroidism",
+            "icd10_code": "E03.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "118/76",
+        "PR": 78,
+        "Temp_celsius": 36.8,
+        "RR": 14,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 68.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 164.7
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Divine Munyaneza",
+          "sex": "F",
+          "specialty": "Endocrinology",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "The patient reports feeling well with no fatigue, cold intolerance, weight change, or other hypothyroid symptoms. She states she has been taking levothyroxine daily without missed doses. As a nurse and new mother, she feels confident in monitoring her health.",
+          "objective": "Vital signs: BP 118/76 mmHg, pulse 78 bpm, temperature 36.8°C, respiratory rate 14 breaths/min, SpO2 98% on room air. Weight 68 kg, height 168 cm. General exam unremarkable, no thyromegaly, no tremor, skin normal, cardiac and pulmonary exam normal.",
+          "assessment": "The patient has hypothyroidism that remains biochemically controlled on her current levothyroxine regimen. TSH is within the target range and the patient is asymptomatic.",
+          "plan": "Continue levothyroxine 100 mcg orally once daily. No dose adjustment needed at this time. Repeat thyroid function tests in 12 months or sooner if symptoms recur. Counsel on medication adherence, adequate dietary iodine, and routine follow‑up. Patient feels confident managing her condition alongside her nursing duties and new motherhood."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Thyroid Function Test",
+          "metrics": [
+            {
+              "name": "Thyroid-stimulating hormone (TSH)",
+              "observed_value": "2.1 mIU/L",
+              "reference_range": "0.4-4.0 mIU/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Free T4",
+              "observed_value": "1.2 ng/dL",
+              "reference_range": "0.8-1.8 ng/dL",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "levothyroxine",
+          "dosage": 100.0,
+          "dosage_unit": "mcg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "indefinite",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000048",
+        "event_index": 14,
+        "date_offset": "-11 months",
+        "setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Guillain-Barre syndrome",
+        "diagnoses": [
+          {
+            "name": "Guillain-Barre syndrome",
+            "icd10_code": "G61.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "136/85",
+        "PR": 83,
+        "Temp_celsius": 37.1,
+        "RR": 17,
+        "oxygen_saturation_pct": 96,
+        "weight_kg": 68.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 164.7
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Fidele Ntirenganya",
+          "sex": "M",
+          "specialty": "Neurological Rehabilitation"
+        },
+        "note": {
+          "subjective": "Immaculee presents with tingling in the feet followed by ascending weakness of both legs making walking difficult over 3 days, after a diarrhoeal illness. No sensory level.",
+          "objective": "BP 136/85 mmHg, PR 83 bpm, Temp 37.1°C, RR 17/min, SpO2 96% on room air, weight 68.0 kg. Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg.",
+          "assessment": "Guillain-Barre syndrome, severe presentation on a background of Hypothyroidism, Post-polio syndrome / residual paralysis, Nasopharyngeal carcinoma. Acute symmetrical ascending flaccid weakness with areflexia and CSF albuminocytological dissociation; respiratory function monitored closely.",
+          "plan": "1. Investigations: Cerebrospinal Fluid Analysis, Serum Electrolytes, HIV Rapid Test. 2. immunoglobulin (IVIG) 25 g intravenous once daily for 5 days. 3. enoxaparin 40 mg subcutaneous once daily, until mobile. 4. ICU for elective intubation and ventilation, IVIG, autonomic monitoring and pressure care. 5. Rehabilitation follow-up; return with new breathing difficulty or swallowing problems."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Cerebrospinal Fluid",
+          "panel_name": "Cerebrospinal Fluid Analysis",
+          "metrics": [
+            {
+              "name": "Protein",
+              "observed_value": "2.2 g/L",
+              "reference_range": "0.15-0.45 g/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "White cells",
+              "observed_value": "3 cells/uL",
+              "reference_range": "<5 cells/uL",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Serum Electrolytes",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "137 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "HIV Rapid Test",
+          "metrics": [
+            {
+              "name": "HIV-1/2 antibody",
+              "observed_value": "Non-reactive",
+              "reference_range": "Non-reactive",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "immunoglobulin (IVIG)",
+          "dosage": 25.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "5 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "enoxaparin",
+          "dosage": 40.0,
+          "dosage_unit": "mg",
+          "route": "subcutaneous",
+          "frequency": "once daily",
+          "duration": "until mobile",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000048",
+        "event_index": 15,
+        "date_offset": "-8 months",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Nasopharyngeal carcinoma",
+        "diagnoses": [
+          {
+            "name": "Nasopharyngeal carcinoma",
+            "icd10_code": "C11.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "120/76",
+        "PR": 78,
+        "Temp_celsius": 37.0,
+        "RR": 16,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 65.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 164.7
+      },
+      "note": {
+        "note_type": "Hospital Discharge Summary",
+        "author_role": {
+          "name": "Dr. Nyiraneza Tuyishime",
+          "sex": "F",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "admission_diagnosis": "Nasopharyngeal carcinoma (severe)",
+          "discharge_diagnosis": "Nasopharyngeal carcinoma",
+          "hospital_course_narrative": "Immaculee presents with a painless enlarging neck lump, blood-stained nasal discharge, a blocked ear and one-sided nasal obstruction over 3 months. No fever, no night sweats, no dental infection. On admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 65.0 kg. Firm 4 cm non-tender upper cervical lymph node, left serous otitis media, nasoendoscopy shows a friable mass in the left fossa of Rosenmüller. Nasopharyngeal mass with cervical nodal metastasis and middle ear effusion; biopsy confirms non-keratinising carcinoma, EBV associated. Treated with supportive care; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "MRI and staging, chemoradiotherapy referral, dental review before radiotherapy, nutrition support and pain control. Return with heavy nosebleeds, difficulty swallowing, double vision or severe headache."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "12.4 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.9 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Renal Function Panel",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "96 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.1 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.4 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "136 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "HIV Rapid Test",
+          "metrics": [
+            {
+              "name": "HIV-1/2 antibody",
+              "observed_value": "Non-reactive",
+              "reference_range": "Non-reactive",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Magnetic Resonance Imaging (MRI)",
+          "anatomical_site": "Nasopharynx and neck",
+          "view": "Axial and coronal contrast",
+          "description": "Left nasopharyngeal mass extending to the parapharyngeal space with skull base erosion and bilateral cervical nodes",
+          "clinical_impression": "Locally advanced nasopharyngeal carcinoma"
+        }
+      ],
+      "medications": []
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000048",
+        "event_index": 16,
+        "date_offset": "-6 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Upper Respiratory Tract Infection",
+        "diagnoses": [
+          {
+            "name": "Upper Respiratory Tract Infection, viral",
+            "icd10_code": "J06.9"
+          },
+          {
+            "name": "Pregnant state, incidental (10 weeks' gestation)",
+            "icd10_code": "Z33.1"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "118/78",
+        "PR": 88,
+        "Temp_celsius": 37.8,
+        "RR": 16,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 65.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 165.0
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Gervais Nshimiyimana",
+          "sex": "M",
+          "specialty": "General/Staff Nurse"
+        },
+        "note": {
+          "subjective": "Patient reports three days of mild dry cough, nasal congestion, and a low‑grade fever (max 37.9 °C). She denies sore throat, ear pain, dyspnea, chest pain, or gastrointestinal symptoms. She notes the symptoms are interfering modestly with night sleep but she remains able to work her nursing shifts. Past medical history significant for hypothyroidism, well‑controlled on levothyroxine. No drug allergies. She is 10 weeks' pregnant by dates and booked for antenatal care.",
+          "objective": "Vital signs: BP 118/78 mmHg, PR 88 bpm, Temp 37.8 °C, RR 16 breaths/min, SpO₂ 98% on room air. Weight 65 kg, Height 165 cm. HEENT exam: mildly erythematous nasal mucosa, clear discharge, throat mildly erythematous without exudate, no tonsillar enlargement. Lungs clear bilaterally, no wheezes or rales. Heart regular rate and rhythm. No cervical lymphadenopathy, no skin rash. No signs of respiratory distress.",
+          "assessment": "Viral upper respiratory tract infection (URTI) consistent with mild cough, nasal congestion, and low‑grade fever. No concerning features such as high fever, dyspnea, chest pain, or focal ear findings. Continue chronic levothyroxine therapy unchanged.",
+          "plan": "1. Symptomatic treatment: Paracetamol 500 mg PO every 6 h PRN for fever/pain, up to 5 days. Saline nasal spray q4h as needed.\n2. Continue levothyroxine 75 mcg PO daily as prescribed.\n3. Encourage adequate hydration, rest, and avoidance of irritants (smoke, strong odors).\n4. Education on self‑limited nature of viral URTI and red‑flag symptoms: fever >39 °C lasting >48 h, worsening cough, shortness of breath, chest pain, inability to tolerate oral intake, or new wheezing. Return sooner if any develop.\n5. No antibiotics indicated at this time."
+        }
+      },
+      "lab_results": [],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "levothyroxine",
+          "dosage": 75.0,
+          "dosage_unit": "mcg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "indefinite",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "every 6 hours",
+          "duration": "5 days",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000048",
+        "event_index": 17,
+        "date_offset": "-6 months",
+        "setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Hypothyroidism",
+        "diagnoses": [
+          {
+            "name": "Myxoedema coma",
+            "icd10_code": "E03.5"
+          },
+          {
+            "name": "Pregnant state, incidental (10 weeks' gestation)",
+            "icd10_code": "Z33.1"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "119/76",
+        "PR": 55,
+        "Temp_celsius": 35.3,
+        "RR": 16,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 65.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 164.7
+      },
+      "note": {
+        "note_type": "Hospital Discharge Summary",
+        "author_role": {
+          "name": "Mukantwari Bizimana",
+          "sex": "F",
+          "specialty": "General Clinical Officer"
+        },
+        "note": {
+          "admission_diagnosis": "Myxoedema coma (severe)",
+          "discharge_diagnosis": "Myxoedema coma",
+          "hospital_course_narrative": "Immaculee presents with increasing drowsiness, feeling cold, slowed speech and swelling for 1 week after stopping levothyroxine. No chest pain. On admission: BP 119/76 mmHg, PR 55 bpm, Temp 35.3°C, RR 16/min, SpO2 98% on room air, weight 65.0 kg. Hypothermic, drowsy, bradycardic, non-pitting oedema, slow speech. Hypothermia, bradycardia and depressed consciousness after stopping levothyroxine indicate myxoedema coma. Treated with levothyroxine 200 mcg, hydrocortisone 100 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "discharge_condition": "Stable, eating and mobilising independently",
+          "post_discharge_plan": "Levothyroxine started at low dose in older patients and titrated to TSH every 6 weeks, take on an empty stomach. Return with chest pain or palpitations after starting levothyroxine, or with increasing drowsiness."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Thyroid Function Tests",
+          "metrics": [
+            {
+              "name": "TSH",
+              "observed_value": "48.2 mIU/L",
+              "reference_range": "0.4-4.0 mIU/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Free T4",
+              "observed_value": "4.2 pmol/L",
+              "reference_range": "12-22 pmol/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Fasting Lipid Profile",
+          "metrics": [
+            {
+              "name": "Total cholesterol",
+              "observed_value": "7.6 mmol/L",
+              "reference_range": "<5.2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "LDL cholesterol",
+              "observed_value": "5.4 mmol/L",
+              "reference_range": "<3.0 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "HDL cholesterol",
+              "observed_value": "0.8 mmol/L",
+              "reference_range": ">1.0 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Triglycerides",
+              "observed_value": "3.8 mmol/L",
+              "reference_range": "<1.7 mmol/L",
+              "is_abnormal": true
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "levothyroxine",
+          "dosage": 200.0,
+          "dosage_unit": "mcg",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "loading then daily",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "hydrocortisone",
+          "dosage": 100.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "every 8 hours",
+          "duration": "until adrenal insufficiency excluded",
+          "adherence_status_verified": true
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000048",
         "event_index": 18,
         "date_offset": "-58 days",
         "setting": "Inpatient Ward",
@@ -71390,6 +71394,10 @@
           {
             "name": "Nasopharyngeal carcinoma",
             "icd10_code": "C11.9"
+          },
+          {
+            "name": "Pregnant state, incidental (28 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -71415,7 +71423,7 @@
         "note": {
           "admission_diagnosis": "Nasopharyngeal carcinoma (severe)",
           "discharge_diagnosis": "Nasopharyngeal carcinoma",
-          "hospital_course_narrative": "Immaculee presents with a painless enlarging neck lump, blood-stained nasal discharge, a blocked ear and one-sided nasal obstruction over 2 months. No fever, no night sweats, no dental infection. On admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Firm 4 cm non-tender upper cervical lymph node, left serous otitis media, nasoendoscopy shows a friable mass in the left fossa of Rosenmüller. Nasopharyngeal mass with cervical nodal metastasis and middle ear effusion; biopsy confirms non-keratinising carcinoma, EBV associated. Treated with supportive care; improved steadily with treatment and was clinically stable for discharge.",
+          "hospital_course_narrative": "Immaculee presents with a painless enlarging neck lump, blood-stained nasal discharge, a blocked ear and one-sided nasal obstruction over 2 months. No fever, no night sweats, no dental infection. On admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Firm 4 cm non-tender upper cervical lymph node, left serous otitis media, nasoendoscopy shows a friable mass in the left fossa of Rosenmüller. Nasopharyngeal mass with cervical nodal metastasis and middle ear effusion; biopsy confirms non-keratinising carcinoma, EBV associated. Treated with supportive care; improved steadily with treatment and was clinically stable for discharge. She is 28 weeks' pregnant by dates and booked for antenatal care.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "MRI and staging, chemoradiotherapy referral, dental review before radiotherapy, nutrition support and pain control. Return with heavy nosebleeds, difficulty swallowing, double vision or severe headache."
         }
@@ -71513,6 +71521,10 @@
           {
             "name": "Acute otitis externa",
             "icd10_code": "H60.339"
+          },
+          {
+            "name": "Pregnant state, incidental (29 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -71535,7 +71547,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Immaculee attends with itchy then painful ear with discharge and muffled hearing for the past 5 days, after swimming or cleaning with cotton buds. No fever, no known diabetes, no facial weakness.",
+          "subjective": "Immaculee attends with itchy then painful ear with discharge and muffled hearing for the past 5 days, after swimming or cleaning with cotton buds. No fever, no known diabetes, no facial weakness. She is 29 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 123/78 mmHg, PR 81 bpm, Temp 36.8°C, RR 17/min, SpO2 98% on room air, weight 68.0 kg. Tender tragus and pinna on movement, oedematous ear canal with debris, tympanic membrane intact where visible.",
           "assessment": "Acute otitis externa, mild presentation on a background of Hypothyroidism. Diffuse external canal inflammation with an intact drum; necrotising otitis externa unlikely without diabetes or immunosuppression.",
           "plan": "1. ciprofloxacin/hydrocortisone ear drops 0.3 % topical twice daily for 7 days. 2. ibuprofen 400 mg oral three times daily for 5 days. 3. Aural toilet, ciprofloxacin-hydrocortisone drops for 7 days, keep the ear dry, avoid cotton buds, analgesia. 4. Return with fever, spreading redness, severe pain or facial weakness."
@@ -71578,6 +71590,10 @@
           {
             "name": "Hypothyroidism, unspecified",
             "icd10_code": "E03.9"
+          },
+          {
+            "name": "Pregnant state, incidental (32 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -71600,7 +71616,7 @@
           "specialty": "General/Staff Nurse"
         },
         "note": {
-          "subjective": "The patient reports feeling well, with normal energy levels and no cold intolerance. No recent weight change, hair loss, or constipation. She adheres to levothyroxine daily and has not missed doses. No new medications or supplements started. Works full‑time as a nurse without functional limitations.",
+          "subjective": "The patient reports feeling well, with normal energy levels and no cold intolerance. No recent weight change, hair loss, or constipation. She adheres to levothyroxine daily and has not missed doses. No new medications or supplements started. Works full‑time as a nurse without functional limitations. She is 32 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "Vitals: BP 118/76 mmHg, HR 72 bpm, RR 14 breaths/min, Temp 36.8 °C, SpO2 99% on room air, weight 68.0 kg, height 165 cm. General: well‑appearing, no acute distress. HEENT: normocephalic, atraumatic; thyroid non‑palpable, no nodules. Cardiovascular: regular rate and rhythm, no murmurs. Pulmonary: clear to auscultation bilaterally. Abdomen: soft, non‑tender, no organomegaly. No peripheral edema.",
           "assessment": "The patient’s hypothyroidism remains well controlled on her current levothyroxine regimen. Thyroid function tests (TSH 2.1 mIU/L, Free T4 1.2 ng/dL) are within target ranges. No new signs or symptoms of under‑ or over‑replacement are reported.",
           "plan": "- Continue levothyroxine 75 mcg orally once daily.\n- Repeat thyroid function testing in 6 months.\n- Reinforce adherence, take medication on empty stomach with water, and avoid concomitant calcium or iron supplements within 4 h.\n- Encourage routine follow‑up and to report any fatigue, weight changes, heat/cold intolerance, palpitations, or menstrual irregularities.\n- Lifestyle counseling: balanced diet, regular exercise, and adequate sleep."
@@ -71653,6 +71669,10 @@
           {
             "name": "Carpet viper (Echis) envenomation with coagulopathy",
             "icd10_code": "T63.001A"
+          },
+          {
+            "name": "Pregnant state, incidental (32 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -71676,7 +71696,7 @@
           "facility_tier": "Private Clinic"
         },
         "note": {
-          "subjective": "Immaculee attends with a snakebite on the foot while walking on a farm path a few hours before arrival, followed by painful swelling and bleeding gums. No ptosis.",
+          "subjective": "Immaculee attends with a snakebite on the foot while walking on a farm path a few hours before arrival, followed by painful swelling and bleeding gums. No ptosis. She is 32 weeks' pregnant by dates and booked for antenatal care.",
           "objective": "BP 86/53 mmHg, PR 85 bpm, Temp 36.8°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Swelling to the thigh with compartment tension, haematuria, persistent bleeding and hypotension.",
           "assessment": "Carpet viper (Echis) envenomation with coagulopathy, severe presentation on a background of Hypothyroidism. Local swelling with incoagulable blood on the 20-minute whole blood clotting test indicates systemic viper envenomation needing antivenom.",
           "plan": "1. Investigations: 20-Minute Whole Blood Clotting Test, Coagulation Screen, Full Blood Count, Renal Function Panel. 2. polyvalent snake antivenom (EchiTAb) 30 mL intravenous as needed, over 30 minutes, repeat if blood still unclotted at 6 hours. 3. adrenaline (epinephrine) 1:1000 0.5 mg intramuscular as needed, repeat every 5 minutes if no improvement. 4. tetanus-diphtheria toxoid 0.5 mL intramuscular as a single dose. 5. paracetamol 1000 mg oral four times daily for 3 days. 6. Immobilise the limb, IV polyvalent antivenom (children receive the same dose), repeat 20WBCT every 6 hours with further antivenom if still unclotted, tetanus toxoid, analgesia, no fasciotomy unless measured compartment pressure is high. 7. Watch for delayed serum sickness (fever, rash, joint pains) in 1-2 weeks; return with any bleeding."
@@ -71845,8 +71865,8 @@
         },
         "note": {
           "subjective": "Immaculee attends with feeling well, fetal movements present and normal. No headache, visual disturbance, epigastric pain, or vaginal bleeding.",
-          "objective": "BP 118/74 mmHg, PR 82 bpm, Temp 36.7C, RR 16/min, weight 68.9 kg. Fundal height 24 cm, consistent with dates. Fetal heart rate 148 bpm, regular. No pedal edema.",
-          "assessment": "Normal pregnancy at approximately 24 weeks gestation, antenatal follow-up. No signs of pre-eclampsia or growth restriction.",
+          "objective": "BP 118/74 mmHg, PR 82 bpm, Temp 36.7C, RR 16/min, weight 68.9 kg. Fundal height 34 cm, consistent with dates. Fetal heart rate 148 bpm, regular. No pedal edema.",
+          "assessment": "Normal pregnancy at approximately 34 weeks gestation, antenatal follow-up. No signs of pre-eclampsia or growth restriction.",
           "plan": "1. Continue iron and folic acid supplementation. 2. Tetanus toxoid vaccination per schedule. 3. Counsel on danger signs (bleeding, severe headache, reduced fetal movement) requiring immediate return. 4. Next antenatal visit in 4 weeks."
         }
       },
@@ -71899,6 +71919,10 @@
           {
             "name": "Myxoedema coma",
             "icd10_code": "E03.5"
+          },
+          {
+            "name": "Pregnant state, incidental (35 weeks' gestation)",
+            "icd10_code": "Z33.1"
           }
         ]
       },
@@ -71924,7 +71948,7 @@
         "note": {
           "admission_diagnosis": "Myxoedema coma (severe)",
           "discharge_diagnosis": "Myxoedema coma",
-          "hospital_course_narrative": "Immaculee presents with increasing drowsiness, feeling cold, slowed speech and swelling for 10 days after stopping levothyroxine. No chest pain. On admission: BP 120/76 mmHg, PR 55 bpm, Temp 35.3°C, RR 16/min, SpO2 98% on room air, weight 68.9 kg. Hypothermic, drowsy, bradycardic, non-pitting oedema, slow speech. Hypothermia, bradycardia and depressed consciousness after stopping levothyroxine indicate myxoedema coma. Treated with levothyroxine 200 mcg, hydrocortisone 100 mg; improved steadily with treatment and was clinically stable for discharge.",
+          "hospital_course_narrative": "Immaculee presents with increasing drowsiness, feeling cold, slowed speech and swelling for 10 days after stopping levothyroxine. No chest pain. On admission: BP 120/76 mmHg, PR 55 bpm, Temp 35.3°C, RR 16/min, SpO2 98% on room air, weight 68.9 kg. Hypothermic, drowsy, bradycardic, non-pitting oedema, slow speech. Hypothermia, bradycardia and depressed consciousness after stopping levothyroxine indicate myxoedema coma. Treated with levothyroxine 200 mcg, hydrocortisone 100 mg; improved steadily with treatment and was clinically stable for discharge. She is 35 weeks' pregnant by dates and booked for antenatal care.",
           "discharge_condition": "Stable, eating and mobilising independently",
           "post_discharge_plan": "Levothyroxine started at low dose in older patients and titrated to TSH every 6 weeks, take on an empty stomach. Return with chest pain or palpitations after starting levothyroxine, or with increasing drowsiness."
         }

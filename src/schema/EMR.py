@@ -117,6 +117,9 @@ class Frequency(str, Enum):
     ONCE_ONLY = "once only"
     # A drug run continuously at a rate, where the dose is titrated rather than repeated.
     CONTINUOUS_INFUSION = "continuous infusion"
+    # A course of individually dated doses -- a vaccine series, a vitamin A regimen -- where the days
+    # are named in the duration rather than separated by one repeating interval.
+    ON_SCHEDULED_DAYS = "on scheduled days"
     ONCE_WEEKLY = "once weekly"
     ONCE_MONTHLY = "once monthly"
 

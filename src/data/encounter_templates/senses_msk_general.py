@@ -210,7 +210,7 @@ register({
         safety_net="Return urgently with eye pain, cloudy cornea or loss of daytime vision",
         durations=MONTHS,
         labs=(lab("Serum Retinol", "blood", ("Retinol", "0.5 umol/L*", "0.3 umol/L*", "1.05-2.8 umol/L")),),
-        drugs=(DrugOrder("vitamin A (retinol)", 200000, "IU", "oral", "every 24 hours", "days 1, 2 and 14"),)),
+        drugs=(DrugOrder("vitamin A (retinol)", 200000, "IU", "oral", "on scheduled days", "days 1, 2 and 14"),)),
     "Visual impairment / low vision support": ClinicalTemplate(
         icd10="H54.2", diagnosis="Low vision (moderate visual impairment)",
         history="long-standing poor vision limiting reading, school or work and mobility, reviewed last {duration} ago",

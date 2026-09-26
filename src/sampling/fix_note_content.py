@@ -51,6 +51,7 @@ PLAN_FREQUENCY_PHRASES = (
     (re.compile(r"\b(?:every 24 hours|once daily|once only), (days \d[^.,;]*)", re.I), r"on \1"),
     (re.compile(r"\b(?:every 24 hours|once daily|once only), (single infusion\b)", re.I), r"as a \1"),
     (re.compile(r"\b(?:every 24 hours|once daily), (2 drops[^.,;]*)", re.I), r"as \1"),
+    (re.compile(r"\bon scheduled days, (days? \d[^.,;]*)", re.I), r"on \1"),
 )
 
 # The duration vocabulary once offered "since this morning", which the histories that end in "ago"
