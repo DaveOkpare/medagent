@@ -35,7 +35,11 @@ PREGNANCY_DAYS = 280
 
 INCIDENTAL_DIAGNOSIS = re.compile(r"^Pregnant state, incidental \((\d{1,2}) weeks' gestation\)$")
 INCIDENTAL_SENTENCE = re.compile(r"\s*(?:She|He|They) is (\d{1,2}) weeks' pregnant by dates[^.]*\.")
-STATED_GESTATION = re.compile(r"(\d{1,2}) weeks'? (?:pregnant|gestation|of gestation|of pregnancy)")
+# A note states a gestation in whichever register its author used: "24 weeks gestation", "28 weeks'
+# gestation" with a typographic apostrophe, "34-week pregnancy", "9 wk gestation".
+STATED_GESTATION = re.compile(
+    r"(\d{1,2})\s*[\s\u2010-\u2015-]*(?:weeks?|wks?)['\u2019]?\s*"
+    r"(?:pregnant|pregnancy|gestation|of gestation|of pregnancy)", re.I)
 FUNDAL_HEIGHT = re.compile(r"(?i)(fundal height )(\d+(?:\.\d+)?)( cm)")
 # A pregnancy that has ended, or a body that has just fed a baby, cannot also be carrying one.
 PREGNANCY_ENDS = re.compile(r"miscarriage|abortion|ectopic|delivery|delivered|stillbirth|obstructed labou?r"
@@ -386,15 +390,18 @@ def rehome_postpartum_visits(events: List[Dict[str, Any]], timeline: List[Dict[s
         How many encounters were moved.
     """
     moved = 0
-    for event in events:
-        if not _is_postpartum(event) or _narrated_weeks(event):
+    # The pregnancies are dated once, before anything moves: a move changes what the record dates, and
+    # re-reading it mid-pass lets two visits push each other back and forth for ever.
+    conceptions, placed = _anchors(events), list(events)
+    for event in placed:
+        if not _is_postpartum(event) or _narrated_weeks(event) or _ends_a_pregnancy(event):
             continue
         days = _days_ago(event)
-        carrying = next((conception for conception in _anchors(events)
+        carrying = next((conception for conception in conceptions
                          if conception - PREGNANCY_DAYS < days < conception), None)
         if carrying is None:
             continue
-        _redate(event, timeline, _rehomed_days(carrying, events))
+        _redate(event, timeline, _rehomed_days(carrying, placed))
         moved += 1
     return moved
 

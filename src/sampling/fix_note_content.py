@@ -216,11 +216,13 @@ def restate_duration(text: str, context: NoteContext) -> str:
     return SINCE_THIS_MORNING.sub("about 12 hours ago", text)
 
 
-# A plan line names the order it came from: "<drug> <dose> <unit> <route> <frequency>".
+# A plan line names the order it came from: "<drug> <dose> <unit> <route> <frequency>, <duration>".
+# The duration runs to the end of its sentence, and a full stop inside a number does not end one:
+# "potassium below 5.5" is one duration, not a duration that stops at "5".
 _ORDERED_AS = "([\\d.]+) (\\S+) (\\S+) (" + "|".join((
     r"every \d+ hours", "once daily", "twice daily", "three times daily", "four times daily",
     "once only", "continuous infusion", "as needed", "weekly", "monthly", "every other day",
-    "on scheduled days", "once weekly", "once monthly")) + r")(,\s*[^.;\n]*)?"
+    "on scheduled days", "once weekly", "once monthly")) + r")(,\s*(?:[^.;\n]|\.(?=\d))*)?"
 
 
 # A note writes a route in whichever register its author used; only a route that names a different

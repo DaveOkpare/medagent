@@ -14633,10 +14633,10 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Road Traffic Injury, closed limb fracture",
-        "encounter_summary": "Semere was brought to the emergency department with forearm pain and deformity after a road traffic collision about 6 hours before arrival. Swollen angulated forearm with intact skin, radial pulse present, sensation and finger movement normal. Diagnosed with Closed forearm shaft fracture; analgesia, closed reduction under ketamine procedural sedation with neurovascular status checked before and after, above-elbow cast, elevation, fracture clinic in 1 week with X-ray.",
+        "encounter_summary": "Semere was brought to the emergency department with forearm pain and deformity after a road traffic collision a few hours before arrival. Tense swollen forearm with pain on passive finger extension, reduced sensation in the hand, radial pulse weak. Diagnosed with Closed forearm fracture with compartment syndrome; remove cast padding, elevate to heart level, urgent orthopaedic review for fasciotomy and fixation.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Closed forearm shaft fracture"
+            "Closed forearm fracture with compartment syndrome"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
@@ -14650,7 +14650,7 @@
             "ibuprofen 400 mg three times daily"
           ],
           "note_highlights": [
-            "Swollen angulated forearm with intact skin, radial pulse present, sensation and finger movement normal"
+            "Tense swollen forearm with pain on passive finger extension, reduced sensation in the hand, radial pulse weak"
           ]
         }
       },

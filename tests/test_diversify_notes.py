@@ -10,8 +10,11 @@ from sampling.diversify_notes import (
     STRUCTURES,
     VOICES,
     _completion_text,
+    _folded,
+    _names_for,
     _parsed,
     _rejection,
+    _stored,
     _style_for,
 )
 
@@ -93,9 +96,47 @@ def test_a_rewrite_that_renames_a_field_is_refused():
     assert _rejection(rewrite, {"fields": FIELDS}, encounter(sound_note())) == "fields differ"
 
 
-def test_a_rewrite_with_an_empty_field_is_refused():
+def test_a_rewrite_that_empties_a_field_the_original_had_is_refused():
     rewrite = sound_note() | {"plan": "   "}
-    assert _rejection(rewrite, {"fields": FIELDS}, encounter(sound_note())) == "empty field"
+    assert _rejection(rewrite, {"fields": FIELDS}, encounter(sound_note())) == \
+        "empties a field the original had filled"
+
+
+@pytest.mark.parametrize("left_as", ["", "   ", "None", None])
+def test_a_field_the_original_left_unfilled_may_stay_unfilled(left_as):
+    """An operative log on a visit with no operation is not a field the rewrite has to invent."""
+    original = sound_note() | {"plan": "None"}
+    rewrite = sound_note() | {"plan": left_as}
+    assert _rejection(rewrite, {"fields": FIELDS}, encounter(original, orders=())) is None
+
+
+@pytest.mark.parametrize(("written", "kept"), [("  a plan  ", "a plan"), ("", "None"), (None, "None")])
+def test_an_unfilled_rewrite_keeps_what_the_original_held(written, kept):
+    assert _stored(written, "None") == kept
+
+
+# ---- the corpus's own typography --------------------------------------------------------------------
+
+
+def test_a_drug_named_with_a_typographic_hyphen_still_counts_as_recorded():
+    """The corpus writes clinical text with non-breaking hyphens, so comparisons fold them."""
+    rewrite = sound_note() | {"plan": "co\u2011trimoxazole 960 mg oral once daily, long-term."}
+    order = {"drug_name": "co-trimoxazole", "dosage": 960.0, "dosage_unit": "mg",
+             "route": "oral", "frequency": "once daily", "duration": "long-term"}
+    assert _rejection(rewrite, {"fields": FIELDS}, encounter(sound_note(), orders=(order,))) is None
+
+
+def test_folding_leaves_plain_text_alone():
+    assert _folded("co-trimoxazole 960 mg") == "co-trimoxazole 960 mg"
+
+
+def test_a_combination_product_may_be_named_by_any_of_its_parts():
+    names = _names_for("rifampicin/isoniazid/pyrazinamide/ethambutol")
+    assert "rifampicin" in names and "ethambutol" in names
+
+
+def test_a_single_drug_is_named_by_itself():
+    assert _names_for("amoxicillin") == ("amoxicillin",)
 
 
 def test_a_rewrite_that_drops_an_order_is_refused():

@@ -236,6 +236,8 @@ CONSTRAINTS = (
     "6. Keep British clinical spelling: haemorrhage, oedema, paracetamol, anaemia.",
     "7. Do not open with, or paraphrase, any of the openings under ALREADY USED.",
     "8. Write as much as the visit warrants, at least as full as the note being replaced.",
+    "9. State a gestational age only if one is given above. The patient being pregnant is not a "
+    "licence to decide how many weeks along, which the rest of the record already dates.",
 )
 
 
@@ -312,6 +314,44 @@ FENCE = re.compile(r"^\s*```(?:json)?\s*|\s*```\s*$", re.S)
 COMPANION = re.compile(r"attended with (?:a|his|her|their) (?:friend|colleague|neighbou?r|co-?worker|roommate)", re.I)
 # A rewrite that loses this much of the original has dropped clinical content rather than reworded it.
 MIN_LENGTH_RATIO = 0.6
+# The corpus writes clinical text with typographic hyphens and thin spaces, so a drug name may be
+# spelled "co-trimoxazole" in the order and "co‑trimoxazole" in the note. Comparisons fold them; the
+# note keeps them, because that is how the rest of the corpus reads.
+TYPOGRAPHY = str.maketrans({character: "-" for character in "\u2010\u2011\u2012\u2013\u2014\u2212"}
+                           | {character: " " for character in "\u00a0\u2007\u2009\u202f"})
+# A field the original left as nothing, or as "None", is not a field the rewrite has to fill.
+UNFILLED = {"", "none", "n/a", "nil"}
+
+
+def _folded(text: str) -> str:
+    """Text with typographic hyphens and thin spaces folded to their plain forms, for comparing."""
+    return text.translate(TYPOGRAPHY).lower()
+
+
+def _stored(written: Any, original: Any) -> str:
+    """What to keep for one field: the rewrite, or the original where the rewrite left it unfilled."""
+    return str(written).strip() if not _unfilled(written) else str(original if original is not None else "")
+
+
+def _names_for(drug: str) -> Tuple[str, ...]:
+    """The ways a note may legitimately name one order.
+
+    A combination product is written either whole or by its components, so any component counts as
+    having recorded it.
+
+    Args:
+        drug: The order's drug name.
+
+    Returns:
+        The acceptable spellings, folded for comparing.
+    """
+    head = _folded(drug).split()[0] if drug.strip() else ""
+    return tuple(dict.fromkeys(part for part in (head, *head.split("/")) if len(part) > 3))
+
+
+def _unfilled(value: Any) -> bool:
+    """Whether a note field holds nothing worth keeping."""
+    return str(value or "").strip().lower() in UNFILLED
 
 
 def build() -> int:
@@ -423,15 +463,16 @@ def _rejection(rewrite: Dict[str, str], entry: Dict[str, Any], event: Dict[str, 
     original = (event.get("note") or {}).get("note") or {}
     if set(rewrite) != set(entry["fields"]):
         return "fields differ"
-    if any(not isinstance(value, str) or not value.strip() for value in rewrite.values()):
-        return "empty field"
-    written = " ".join(rewrite.values())
+    if any(_unfilled(rewrite[field]) and not _unfilled(original.get(field)) for field in entry["fields"]):
+        return "empties a field the original had filled"
+    written = " ".join(str(value) for value in rewrite.values())
     if len(written) < MIN_LENGTH_RATIO * len(" ".join(str(value) for value in original.values())):
         return "much shorter than the note it replaces"
     if COMPANION.search(written):
         return "reintroduces a companion from the chat"
+    folded = _folded(written)
     missing = [str(order.get("drug_name")) for order in event.get("medications") or []
-               if str(order.get("drug_name", "")).split()[0].lower() not in written.lower()]
+               if not any(name in folded for name in _names_for(str(order.get("drug_name") or "")))]
     return f"drops the order for {missing[0]}" if missing else None
 
 
@@ -463,7 +504,8 @@ def collect() -> Dict[str, Any]:
         if reason:
             refused[reason] = refused.get(reason, 0) + 1
             continue
-        event["note"]["note"] = {field: rewrite[field].strip() for field in entry["fields"]}
+        previous = (event.get("note") or {}).get("note") or {}
+        event["note"]["note"] = {field: _stored(rewrite[field], previous.get(field)) for field in entry["fields"]}
         replaced += 1
     for cohort, files in COHORT_FILES.items():
         (DATA_DIR / files[1]).write_text(json.dumps(emr[cohort], indent=2, ensure_ascii=False), encoding="utf-8")
