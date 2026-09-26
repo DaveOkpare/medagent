@@ -27942,8 +27942,7 @@
       "Hypertension",
       "Type 2 Diabetes Mellitus",
       "Dyslipidemia",
-      "Obesity",
-      "Down syndrome, adult health review"
+      "Obesity"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -28612,18 +28611,18 @@
         "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Down syndrome, adult health review",
+        "linked_condition": "Age-related frailty",
         "encounter_summary": "",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Down syndrome with untreated hypothyroidism"
+            "Frailty in an older adult"
           ],
           "vitals_highlights": [],
-          "lab_highlights": [],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "levothyroxine 50.0mcg"
+          "lab_highlights": [
+            "25-OH vitamin D 18 nmol/L"
           ],
+          "imaging_highlights": [],
+          "medication_highlights": [],
           "note_highlights": []
         }
       },
@@ -64983,7 +64982,7 @@
         "data_cost_sensitivity": true
       }
     },
-    "has_disability": false,
+    "has_disability": true,
     "has_clinical_notes": true,
     "expected_num_encounters": 17,
     "expected_event_timeline": [
@@ -66542,7 +66541,7 @@
         "data_cost_sensitivity": false
       }
     },
-    "has_disability": false,
+    "has_disability": true,
     "has_clinical_notes": true,
     "expected_num_encounters": 21,
     "expected_event_timeline": [
@@ -89877,7 +89876,7 @@
         "data_cost_sensitivity": false
       }
     },
-    "has_disability": false,
+    "has_disability": true,
     "has_clinical_notes": true,
     "expected_num_encounters": 16,
     "expected_event_timeline": [
@@ -105638,7 +105637,7 @@
         "data_cost_sensitivity": true
       }
     },
-    "has_disability": false,
+    "has_disability": true,
     "has_clinical_notes": true,
     "expected_num_encounters": 17,
     "expected_event_timeline": [
@@ -123766,7 +123765,7 @@
         "data_cost_sensitivity": true
       }
     },
-    "has_disability": false,
+    "has_disability": true,
     "has_clinical_notes": true,
     "expected_num_encounters": 3,
     "expected_event_timeline": [
@@ -125489,7 +125488,7 @@
         "data_cost_sensitivity": false
       }
     },
-    "has_disability": false,
+    "has_disability": true,
     "has_clinical_notes": true,
     "expected_num_encounters": 12,
     "expected_event_timeline": [
@@ -141699,7 +141698,7 @@
         "data_cost_sensitivity": true
       }
     },
-    "has_disability": false,
+    "has_disability": true,
     "has_clinical_notes": true,
     "expected_num_encounters": 25,
     "expected_event_timeline": [
@@ -164023,7 +164022,7 @@
         "data_cost_sensitivity": false
       }
     },
-    "has_disability": false,
+    "has_disability": true,
     "has_clinical_notes": true,
     "expected_num_encounters": 21,
     "expected_event_timeline": [
@@ -180642,29 +180641,25 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Neonatal Fever",
-        "encounter_summary": "Neema was admitted to the ward with fever, poor feeding and reduced activity for 1 day. Febrile, floppy and unresponsive to stimulation, cold mottled peripheries, capillary refill 5 seconds, grunting. Diagnosed with Neonatal sepsis with septic shock; neonatal intensive care: fluid bolus 10 mL/kg, IV ampicillin and gentamicin, glucose correction, oxygen and thermal support.",
+        "encounter_summary": "Neema was admitted to the ward with watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 2 days. Lethargic, sunken eyes, dry mucosa, skin pinch returns slowly, tachycardic with cool peripheries. Diagnosed with Acute gastroenteritis with severe dehydration; admitted for IV Ringer's lactate rehydration, electrolyte correction and antiemetic, then ORS and early refeeding.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Neonatal sepsis with septic shock"
+            "Acute gastroenteritis with severe dehydration"
           ],
           "vitals_highlights": [
-            "Fever",
-            "Hypotension",
-            "Tachypnoea"
+            "Tachycardia"
           ],
           "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
-            "Blood Culture: Growth at 48 hours Klebsiella pneumoniae",
-            "Cerebrospinal Fluid Analysis: within normal limits",
-            "Random Blood Glucose: within normal limits"
+            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "ampicillin 150 mg every 12 hours",
-            "gentamicin 15 mg once daily"
+            "Ringer's lactate 120 mL every 8 hours",
+            "ondansetron 0.5 mg every 8 hours",
+            "oral rehydration salts 100 mL as needed"
           ],
           "note_highlights": [
-            "Febrile, floppy and unresponsive to stimulation, cold mottled peripheries, capillary refill 5 seconds, grunting"
+            "Lethargic, sunken eyes, dry mucosa, skin pinch returns slowly, tachycardic with cool peripheries"
           ]
         }
       },
@@ -189431,8 +189426,7 @@
     "medical_conditions": [
       "Glaucoma",
       "Type 2 Diabetes Mellitus",
-      "Hypertension",
-      "Down syndrome, adult health review"
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -189463,23 +189457,20 @@
         "planned_date_offset": "-38 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Down syndrome, adult health review",
-        "encounter_summary": "Oladipo presents with a routine review of Down syndrome over 2 months, brought by a relative, with the family noticing more tiredness and a quieter manner at home. No chest pain, no fainting, no new swallowing difficulty, no seizures, no new incontinence. BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Short stature with the facial features of trisomy 21, neck movement full, soft ejection systolic murmur unchanged, chest clear, no goitre, gait steady, engaged and following two-step instructions. Down syndrome (trisomy 21), adult health surveillance, stable presentation on a background of Glaucoma, Type 2 Diabetes Mellitus, Hypertension. Adults with Down syndrome need a surveillance schedule rather than symptom-led care: hypothyroidism, hearing and vision loss, obstructive sleep apnoea, coeliac disease and early-onset dementia are all common and all treatable, and tiring easily has a long differential here that starts with the thyroid and the heart. 1. Investigations: Thyroid Function Tests. 2. levothyroxine 50 mcg oral once daily, long-term. 3. Annual thyroid function, hearing and vision assessment, screening questions for sleep apnoea, weig",
+        "linked_condition": "Polypharmacy review",
+        "encounter_summary": "Oladipo presents with a medication review for taking many medicines from different clinics, with dizziness and tiredness over 3 months. No falls with injury, no chest pain, no black stools. BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Postural BP drop of 18 mmHg, mild confusion on brief cognitive test, eGFR reduced for age, 11 regular medicines including herbal products. Polypharmacy medication review, stable presentation on a background of Glaucoma, Type 2 Diabetes Mellitus, Hypertension. Potentially inappropriate medicines (duplicate antihypertensives, sedating antihistamine, NSAID with reduced kidney function) contribute to symptoms by STOPP/START criteria. 1. Investigations: Renal Function Panel, Serum Sodium, Full Blood Count. 2. Stop duplicate and inappropriate medicines, adjust doses for kidney function, single medicine list and pill organiser, involve family, review in 4 weeks. 3. Bring all medicines to every visit; return with falls, confusion or new symptoms.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Down syndrome (trisomy 21), adult health surveillance",
-            "Down syndrome (trisomy 21)"
+            "Polypharmacy medication review"
           ],
           "vitals_highlights": [],
           "lab_highlights": [],
           "imaging_highlights": [],
-          "medication_highlights": [
-            "levothyroxine 50.0mcg"
-          ],
+          "medication_highlights": [],
           "note_highlights": [
-            "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Short stature with the facial features of trisomy 21, neck movement full, soft ejection systolic murmur unchanged, chest clear, no goitre, gait steady, engaged and following two-step instructions."
+            "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Postural BP drop of 18 mmHg, mild confusion on brief cognitive test, eGFR reduced for age, 11 regular medicines including herbal products."
           ]
         }
       },
@@ -193493,7 +193484,7 @@
     "name": "Moussa Idi",
     "age": 33,
     "sex": "M",
-    "occupation": "Livestock trader",
+    "occupation": "Small shop owner",
     "address": "Parcelle 186, Route Nationale, Zinder",
     "marital_status": "Married",
     "has_insurance": false,
@@ -193527,7 +193518,7 @@
         "data_cost_sensitivity": true
       }
     },
-    "has_disability": false,
+    "has_disability": true,
     "has_clinical_notes": true,
     "expected_num_encounters": 18,
     "expected_event_timeline": [
@@ -204740,7 +204731,7 @@
         "data_cost_sensitivity": true
       }
     },
-    "has_disability": false,
+    "has_disability": true,
     "has_clinical_notes": true,
     "expected_num_encounters": 13,
     "expected_event_timeline": [
@@ -223746,20 +223737,20 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Stroke / Cerebrovascular Accident (FAST criteria)",
-        "encounter_summary": "Blessing was brought to the emergency department with sudden right-sided weakness, facial droop and slurred speech that began 6 hours before arrival. FAST positive: right facial droop, right arm and leg power 3/5, dysarthria, GCS 15, NIHSS 8, bedside glucose normal. Diagnosed with Acute ischaemic stroke; swallow screen before oral intake, aspirin 300 mg once haemorrhage excluded (thrombolysis if within 4.5 hours and available), permissive BP unless above 220/120, statin, early mobilisation and stroke rehabilitation.",
+        "encounter_summary": "Blessing was brought to the emergency department with sudden right-sided weakness, facial droop and slurred speech that began about 2 hours before arrival. GCS 9, dense right hemiplegia with global aphasia and gaze deviation to the left, NIHSS 22. Diagnosed with Large-territory ischaemic stroke with cerebral oedema; airway protection, head elevation 30 degrees, nasogastric feeding, aspirin, DVT prevention, and neurosurgical review for malignant oedema.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Acute ischaemic stroke"
+            "Large-territory ischaemic stroke with cerebral oedema"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
             "Random Blood Glucose: within normal limits",
-            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Fasting Lipid Profile: Total cholesterol 7.6 mmol/L, LDL cholesterol 5.4 mmol/L, HDL cholesterol 0.8 mmol/L, Triglycerides 3.8 mmol/L",
             "Full Blood Count: within normal limits",
             "Renal Function Panel: within normal limits",
-            "Coagulation Screen: within normal limits"
+            "Coagulation Screen: INR 1.6, Activated partial thromboplastin time 48 s"
           ],
           "imaging_highlights": [
             "Head CT: Acute left middle cerebral artery territory infarct"
@@ -223769,7 +223760,7 @@
             "atorvastatin 40 mg once daily"
           ],
           "note_highlights": [
-            "FAST positive: right facial droop, right arm and leg power 3/5, dysarthria, GCS 15, NIHSS 8, bedside glucose normal"
+            "GCS 9, dense right hemiplegia with global aphasia and gaze deviation to the left, NIHSS 22"
           ]
         }
       },

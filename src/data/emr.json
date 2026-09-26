@@ -96118,11 +96118,11 @@
         "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
-        "linked_condition": "Down syndrome, adult health review",
+        "linked_condition": "Age-related frailty",
         "diagnoses": [
           {
-            "name": "Down syndrome with untreated hypothyroidism",
-            "icd10_code": "Q90.9"
+            "name": "Frailty in an older adult",
+            "icd10_code": "R54"
           }
         ]
       },
@@ -96140,20 +96140,98 @@
       "note": {
         "note_type": "Hospital Discharge Summary",
         "author_role": {
-          "name": "Dr. Patrice Lubaki",
-          "sex": "M",
-          "specialty": "Emergency Medicine",
+          "name": "Dr. Alphonsine Niyonzima",
+          "sex": "F",
+          "specialty": "General Practitioner / Family Medicine",
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "admission_diagnosis": "Down syndrome with untreated hypothyroidism (severe)",
-          "discharge_diagnosis": "Down syndrome with untreated hypothyroidism",
-          "hospital_course_narrative": "Josiane attended with an adult child, who reports a routine review of Down syndrome over 2 months, brought by a relative, with the family noticing more tiredness and a quieter manner at home. No chest pain. On admission: BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 85.0 kg. Drowsy with a slow pulse, coarse dry skin, delayed reflex relaxation and a hoarse voice. Adults with Down syndrome need a surveillance schedule rather than symptom-led care: hypothyroidism, hearing and vision loss, obstructive sleep apnoea, coeliac disease and early-onset dementia are all common and all treatable, and tiring easily has a long differential here that starts with the thyroid and the heart. Treated with levothyroxine 50 mcg; improved steadily with treatment and was clinically stable for discharge.",
+          "admission_diagnosis": "Frailty in an older adult (severe)",
+          "discharge_diagnosis": "Frailty in an older adult",
+          "hospital_course_narrative": "Josiane attended with an adult child, who reports increasing tiredness, weight loss, slow walking and needing help with shopping and bathing over 2 months. No chest pain. On admission: BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 85.0 kg. Clinical Frailty Scale 7, bedbound, poor oral intake, sacral skin at risk. Frailty with multimorbidity and functional decline; comprehensive geriatric assessment identifies reversible contributors. Treated with supportive care; improved steadily with treatment and was clinically stable for discharge.",
           "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Annual thyroid function, hearing and vision assessment, screening questions for sleep apnoea, weight and dental review, baseline cognitive and functional assessment with the family as historian, and echocardiography where a murmur or reduced exercise tolerance is new. Return with chest pain, fainting, a change in walking or continence, new confusion, or choking on food or fluids."
+          "post_discharge_plan": "Comprehensive geriatric assessment, medication review, nutrition supplementation, strength and balance exercise, falls prevention, caregiver support and advance care planning. Return with falls, fever, confusion or stopping eating and drinking."
         }
       },
       "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "12.4 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.9 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Renal Function Panel",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "96 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.1 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.4 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "136 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Random Blood Glucose",
+          "metrics": [
+            {
+              "name": "Glucose",
+              "observed_value": "5.9 mmol/L",
+              "reference_range": "3.9-7.8 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "25-Hydroxy Vitamin D",
+          "metrics": [
+            {
+              "name": "25-OH vitamin D",
+              "observed_value": "18 nmol/L",
+              "reference_range": "75-250 nmol/L",
+              "is_abnormal": true
+            }
+          ]
+        },
         {
           "specimen": "Whole Blood / Serum",
           "panel_name": "Thyroid Function Tests",
@@ -96174,17 +96252,37 @@
         }
       ],
       "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "levothyroxine",
-          "dosage": 50.0,
-          "dosage_unit": "mcg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "long-term",
-          "adherence_status_verified": true
+      "medications": [],
+      "_plan_item": {
+        "event_index": 24,
+        "planned_date_offset": "-3 months",
+        "care_setting": "Inpatient Ward",
+        "severity": "Severe",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Age-related frailty",
+        "encounter_summary": "Josiane was admitted to the ward with increasing tiredness, weight loss, slow walking and needing help with shopping and bathing over 2 months. Clinical Frailty Scale 7, bedbound, poor oral intake, sacral skin at risk. Diagnosed with Frailty in an older adult; home-based care planning, pressure area care, nutrition support and goals-of-care discussion.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Frailty in an older adult"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Full Blood Count: within normal limits",
+            "Renal Function Panel: within normal limits",
+            "Random Blood Glucose: within normal limits",
+            "25-Hydroxy Vitamin D: 25-OH vitamin D 18 nmol/L",
+            "Thyroid Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [],
+          "note_highlights": [
+            "Clinical Frailty Scale 7, bedbound, poor oral intake, sacral skin at risk"
+          ]
         }
-      ]
+      }
     },
     {
       "metadata": {
@@ -214455,7 +214553,7 @@
           "admission_diagnosis": "Urosepsis and pressure ulcer in chronic paraplegia (severe)",
           "discharge_diagnosis": "Urosepsis and pressure ulcer in chronic paraplegia",
           "hospital_course_narrative": "Esperance was brought in by a parent, who reports fever, cloudy foul-smelling urine and a worsening sacral sore for 3 days. No new arm weakness. On admission: BP 109/68 mmHg, PR 89 bpm, Temp 38.9°C, RR 20/min, SpO2 98% on room air, weight 21.2 kg. Febrile with a grade 3 sacral pressure ulcer and cloudy urine. Chronic complete spinal cord injury; priorities are bladder and bowel management, skin integrity, spasticity and community participation. Treated with ceftriaxone 1.7 g; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Clean intermittent catheterisation every 4-6 hours, bowel programme, pressure relief every 30 minutes in the wheelchair, baclofen for spasticity, vocational rehabilitation. Seek urgent care for fever, pounding headache with sweating (autonomic dysreflexia) or new skin breakdown."
         }
       },
@@ -214706,7 +214804,7 @@
           "admission_diagnosis": "Post-traumatic stress disorder (severe)",
           "discharge_diagnosis": "Post-traumatic stress disorder",
           "hospital_course_narrative": "Esperance was brought in by a parent, who reports nightmares, flashbacks, jumpiness, avoidance of reminders and poor sleep for 6 weeks after witnessing violent conflict. No psychotic symptoms. On admission: BP 108/68 mmHg, PR 88 bpm, Temp 36.8°C, RR 20/min, SpO2 98% on room air, weight 24.1 kg. Dissociative episodes, severe insomnia, intrusive memories throughout the day, passive suicidal thoughts. Trauma exposure with intrusion, avoidance, negative mood and hyperarousal beyond 1 month causing impairment. Treated with supportive care; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Trauma-focused CBT or EMDR with a trained counsellor, psychoeducation, grounding techniques, sleep hygiene, sertraline for adults if therapy alone is insufficient, social support linkage. Seek help immediately with thoughts of self-harm or harming others."
         }
       },
@@ -215195,7 +215293,7 @@
           "admission_diagnosis": "Neck lymphadenopathy suspicious for malignancy or tuberculosis (severe)",
           "discharge_diagnosis": "Neck lymphadenopathy suspicious for malignancy or tuberculosis",
           "hospital_course_narrative": "Esperance was brought in by a parent, who reports a lump in the neck noticed 3 weeks ago. No difficulty swallowing. On admission: BP 109/68 mmHg, PR 89 bpm, Temp 36.9°C, RR 20/min, SpO2 98% on room air, weight 21.6 kg. 3 cm hard fixed painless cervical node with a supraclavicular node. Small tender mobile node after a throat infection is likely reactive; hard fixed or growing nodes need ultrasound and biopsy to exclude TB, lymphoma or metastatic cancer. Treated with supportive care; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Review in 4 weeks, expecting the node to shrink; ultrasound if persisting beyond 6 weeks. Return if the lump grows, becomes hard or fixed, or with weight loss, fever or night sweats."
         }
       },
@@ -219626,7 +219724,7 @@
           "admission_diagnosis": "Measles complicated by pneumonia and keratitis (severe)",
           "discharge_diagnosis": "Measles complicated by pneumonia and keratitis",
           "hospital_course_narrative": "Caroline presents with high fever, cough, runny nose and red watery eyes followed by a blotchy rash spreading from the face downward, over 4 days. No measles vaccination recorded. On admission: BP 119/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 25/min, SpO2 97% on room air, weight 68.0 kg. Febrile, tachypnoeic with chest indrawing and crackles, mouth ulcers preventing drinking, clouding of the cornea. Fever with the 3 Cs and Koplik spots during an outbreak in an under-vaccinated community; complications screened by IMCI. Treated with ceftriaxone 2 g; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Vitamin A for children today and tomorrow, paracetamol, fluids and continued feeding, tetracycline eye ointment if eye discharge, isolate at home 4 days after rash onset. Return with fast breathing, inability to drink, convulsions, eye pain or cloudy eyes; unvaccinated siblings to receive measles vaccine."
         }
       },
@@ -219795,7 +219893,7 @@
           "admission_diagnosis": "Scabies with secondary bacterial infection (severe)",
           "discharge_diagnosis": "Scabies with secondary bacterial infection",
           "hospital_course_narrative": "Caroline presents with intense itching worse at night with a rash between the fingers, wrists and waist for 3 weeks, with family members also itching. No fever. On admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Widespread excoriations with pustules, crusting and tender regional lymph nodes from secondary impetigo. Nocturnal itch with burrows in typical sites and affected household contacts. Treated with permethrin cream 5 %, flucloxacillin 500 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Permethrin 5% cream neck to toes left overnight, repeated after 7 days, all household members treated at the same time, wash bedding and clothes in hot water. Itch can persist 2 to 4 weeks after cure; return with fever, spreading pus or new burrows after 2 weeks."
         }
       },
@@ -219905,7 +220003,7 @@
           "admission_diagnosis": "Amoebic liver abscess (severe)",
           "discharge_diagnosis": "Amoebic liver abscess",
           "hospital_course_narrative": "Caroline presents with loose stools with blood and mucus, lower abdominal cramps and mild fever for 5 days. No jaundice. On admission: BP 116/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 68.0 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. Return with right upper abdominal pain, high fever or persisting blood in stool."
         }
       },
@@ -220106,7 +220204,7 @@
           "admission_diagnosis": "Thyroid storm (Graves' disease) (severe)",
           "discharge_diagnosis": "Thyroid storm (Graves' disease)",
           "hospital_course_narrative": "Caroline presents with high fever, a racing heartbeat, agitation, vomiting and confusion for 3 days after stopping carbimazole. No neck pain. On admission: BP 102/69 mmHg, PR 105 bpm, Temp 38.9°C, RR 18/min, SpO2 96% on room air, weight 68.0 kg. Febrile, tachycardic in atrial fibrillation, agitated and confused, vomiting. Fever, tachyarrhythmia, agitation and gastrointestinal upset in known thyrotoxicosis meet Burch-Wartofsky criteria for thyroid storm. Treated with propylthiouracil 200 mg, propranolol 60 mg, hydrocortisone 100 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Carbimazole with propranolol for symptoms, thyroid function every 4-6 weeks, warn about agranulocytosis. Stop carbimazole and get an urgent blood count with sore throat, mouth ulcers or fever."
         }
       },
@@ -220248,7 +220346,7 @@
           "admission_diagnosis": "Scabies with secondary bacterial infection (severe)",
           "discharge_diagnosis": "Scabies with secondary bacterial infection",
           "hospital_course_narrative": "Admit: severe scabies w/ secondary bacterial infection. Vitals day 1: BP 116/76, PR 74, Temp 36.6 °C, RR 16, SpO₂ 98 % RA, weight 68 kg, height 161.8 cm. Labs: Hb 9.4 g/dL (low), WCC 16.8 ×10⁹/L (high), Na⁺ 131 mmol/L (low), K⁺ 3.2 mmol/L (low), Creat 162 µmol/L (high), RBG 3.1 mmol/L (low). Skin exam: diffuse excoriations, pustules, crusting, tender regional nodes, typical burrows, household contacts symptomatic. Tx: permethrin 5 % cream applied overnight, repeat after 7 days; flucloxacillin 500 mg PO qid ×7 days. 1. permethrin 5 % topical every 24 h, overnight application, repeat after 7 days. 2. flucloxacillin 500 mg oral four times daily, 7 days. Clinical response: pruritus markedly reduced, lesions cleared, afebrile by day 3, vitals stable. Discharged day 5. Cost/transport: travelled 3 km, fare ≈Ksh 200; noted need for affordable meds, arranged community health worker support. Teaching point: differentiate scabies with impetiginous superinfection from primary bacterial cellulitis – nocturnal itch, burrows, household spread are key.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Continue permethrin 5 % cream from neck to toes overnight, repeat after 7 days; all household members to apply same regimen simultaneously; wash bedding and clothing in hot water; monitor for fever, spreading pus or new burrows and return if these occur within 2 weeks. Outpatient review in 2 weeks; arrange transport assistance if needed; advise low‑cost balanced diet and to report any symptoms of hypoglycaemia given low random glucose on admission."
         }
       },
@@ -220524,7 +220622,7 @@
           "admission_diagnosis": "Hemiparesis as a late effect of ischaemic stroke (severe)",
           "discharge_diagnosis": "Hemiparesis as a late effect of ischaemic stroke",
           "hospital_course_narrative": "Caroline presents with a post-stroke review 2 years after a left hemisphere stroke, with right-sided weakness and stiffness limiting walking. No new weakness. On admission: BP 136/85 mmHg, PR 83 bpm, Temp 37.1°C, RR 17/min, SpO2 96% on room air, weight 68.0 kg. Bedbound with dense right hemiplegia, contractures, sacral pressure area and poor oral intake. Chronic post-stroke disability with spasticity and incompletely controlled BP; secondary prevention and function reviewed. Treated with clopidogrel 75 mg, atorvastatin 40 mg, amlodipine 5 mg, baclofen 10 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Continue clopidogrel and statin, intensify BP control, baclofen for spasticity, physiotherapy and occupational therapy, depression screening, caregiver training. Return immediately with new weakness, speech change, seizures or chest infection."
         }
       },
@@ -220780,7 +220878,7 @@
           "admission_diagnosis": "Infective exacerbation of bronchiectasis (severe)",
           "discharge_diagnosis": "Infective exacerbation of bronchiectasis",
           "hospital_course_narrative": "Caroline presents with fever, more sputum than usual with streaks of blood and breathlessness for 4 days. On admission: BP 118/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 88% on room air, weight 68.0 kg. Febrile, increased sputum volume with streaks of blood, hypoxic on air. Chronic suppurative cough with clubbing and crackles; imaging shows dilated thick-walled bronchi consistent with bronchiectasis. Treated with ceftriaxone 2 g; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Daily airway clearance physiotherapy, sputum culture, salbutamol before physiotherapy, and early antibiotics for exacerbations. Return with increasing sputum, fever, breathlessness or coughing more than a spoonful of blood."
         }
       },
@@ -221182,7 +221280,7 @@
           "admission_diagnosis": "Hemiparesis as a late effect of ischaemic stroke (severe)",
           "discharge_diagnosis": "Hemiparesis as a late effect of ischaemic stroke",
           "hospital_course_narrative": "Caroline Njoroge was admitted to the inpatient ward with a severe exacerbation of chronic post‑stroke disability. On admission her blood pressure was 136/86 mmHg, pulse 85 bpm, temperature 37.0 °C, respiratory rate 17 /min and oxygen saturation 97 % on room air; she weighed 68.0 kg and measured 161.8 cm in height. She was bedbound with dense right‑sided haemiparesis, marked spasticity, contractures and a sacral pressure area, and her oral intake was poor. Laboratory assessment revealed a dyslipidaemic profile: total cholesterol 7.6 mmol/L (reference <5.2), LDL cholesterol 5.4 mmol/L (reference <3.0), HDL cholesterol 0.8 mmol/L (reference >1.0) and triglycerides 3.8 mmol/L (reference <1.7). Renal function was within normal limits with creatinine 96 µmol/L (53‑106), urea 6.1 mmol/L (2.5‑7.8), potassium 4.4 mmol/L (3.5‑5.1) and sodium 136 mmol/L (135‑145). Management focused on secondary stroke prevention, optimisation of blood pressure, control of spasticity and improvement of nutrition and mobility. She was continued on clopidogrel 75 mg orally once daily long‑term, atorvastatin 40 mg orally once daily long‑term, amlodipine 5 mg orally once daily long‑term and baclofen 10 mg orally three times daily long‑term, with adherence confirmed. Physiotherapy and occupational therapy were intensified to address contractures and facilitate gradual mobilisation, while pressure‑relieving measures and a high‑protein diet were instituted to support wound healing and weight gain. Over the course of the admission her haemodynamic parameters remained stable, spasticity modestly improved, and she progressed from being completely bedbound to being able to sit upright with assistance and to take short steps with a walker. By discharge she was clinically stable, tolerating oral intake, and able to ambulate independently for short distances with aid.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "On discharge Caroline is to continue clopidogrel 75 mg orally once daily, atorvastatin 40 mg orally once daily, amlodipine 5 mg orally once daily and baclofen 10 mg orally three times daily on a long‑term basis. Blood pressure control should be intensified with home monitoring and dose adjustment of amlodipine as needed. Ongoing physiotherapy and occupational therapy are essential to maintain and further improve mobility and function, and a structured nutrition plan focusing on adequate protein and caloric intake should be followed to support weight gain. Screening for depression should be performed at her next outpatient visit, and her caregiver should receive training in safe transfers, pressure‑area care and recognition of red‑flag symptoms. She should return promptly if she develops new weakness, changes in speech, seizures, or signs of chest infection."
         }
       },
@@ -296386,10 +296484,10 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Charles reports modest but steady weight loss since the last visit. He notes that he now walks 20–30 minutes during layovers on his frequent business trips. No new symptoms such as fatigue, dizziness, chest pain, or shortness of breath. He remains cooperative and engaged with the weight‑management plan.",
+          "subjective": "Charles reports modest but steady weight loss since the last visit. He notes that he now does 20–30 minutes of arm-crank exercise in his room during layovers on his frequent business trips. No new symptoms such as fatigue, dizziness, chest pain, or shortness of breath. He remains cooperative and engaged with the weight‑management plan.",
           "objective": "Vitals: BP 138/86 mmHg, PR 78 bpm, RR 16 breaths/min, Temp 36.8°C, SpO2 98% on room air. Weight 105 kg, Height 172 cm, calculated BMI 39.2 kg/m² (obese). General appearance: well‑appearing, no edema, cardiac and pulmonary auscultation normal, abdomen soft, non‑tender, no hepatomegaly.",
           "assessment": "Obesity (E66.9) remains the primary health issue. The patient has demonstrated modest but steady weight loss and increased incidental activity during travel. No complications such as hypertension, dysglycemia, or cardiovascular symptoms are reported at this visit.",
-          "plan": "1. Continue current calorie‑controlled diet; reinforce portion control and reduction of sugary beverages.\n2. Encourage walking 30‑45 minutes daily, especially during layovers; consider pedometer or phone step‑counter to track progress.\n3. Refer to physiotherapist for a structured aerobic and resistance program tailored to frequent travel schedule.\n4. Order fasting lipid panel and HbA1c (results documented above) to monitor cardiometabolic risk; repeat in 6 months.\n5. Re‑measure weight and BMI at next follow‑up in 3 months.\n6. No pharmacologic anti‑obesity agents initiated at this time; patient adherent to lifestyle plan.\n7. Provide printed educational material on travel‑friendly healthy eating and physical activity.\n8. Patient advised to return sooner if he experiences new chest discomfort, dyspnea, or rapid weight gain."
+          "plan": "1. Continue current calorie‑controlled diet; reinforce portion control and reduction of sugary beverages.\n2. Encourage 30‑45 minutes of wheelchair propulsion or arm-crank work daily, especially during layovers; consider an activity tracker on the wristr or phone step‑counter to track progress.\n3. Refer to physiotherapist for a structured aerobic and resistance program tailored to frequent travel schedule.\n4. Order fasting lipid panel and HbA1c (results documented above) to monitor cardiometabolic risk; repeat in 6 months.\n5. Re‑measure weight and BMI at next follow‑up in 3 months.\n6. No pharmacologic anti‑obesity agents initiated at this time; patient adherent to lifestyle plan.\n7. Provide printed educational material on travel‑friendly healthy eating and physical activity.\n8. Patient advised to return sooner if he experiences new chest discomfort, dyspnea, or rapid weight gain."
         }
       },
       "lab_results": [
@@ -296785,7 +296883,7 @@
           "admission_diagnosis": "Neurocysticercosis with raised intracranial pressure (severe)",
           "discharge_diagnosis": "Neurocysticercosis with raised intracranial pressure",
           "hospital_course_narrative": "Charles presents with a first generalised seizure preceded by recurrent headaches for 2 weeks, in a pig-rearing household. No fever, no head injury. On admission: BP 136/86 mmHg, PR 83 bpm, Temp 36.8°C, RR 17/min, SpO2 97% on room air, weight 105.0 kg. Drowsy with repeated seizures, bilateral papilloedema. New-onset seizure with multiple viable parenchymal cysts with scolex on CT in an endemic setting. Treated with albendazole 400 mg, prednisolone 40 mg, carbamazepine 200 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Albendazole with prednisolone cover for 14 days, carbamazepine for seizures, fundoscopy, pork hygiene education. Return with prolonged seizures, severe headache, vomiting or visual loss; no driving until seizure-free per local rules."
         }
       },
@@ -297018,7 +297116,7 @@
           "admission_diagnosis": "Neurocysticercosis with raised intracranial pressure (severe)",
           "discharge_diagnosis": "Neurocysticercosis with raised intracranial pressure",
           "hospital_course_narrative": "Admission: The patient was admitted from the emergency department with a first generalised seizure preceded by a four‑week history of recurrent headaches. On examination he was drowsy, had bilateral papilloedema and repeated seizure activity. Vitals on arrival were BP 136/86 mmHg, pulse 82 bpm, temperature 36.7 °C, respiratory rate 17 /min, SpO₂ 97 % on room air; weight 105 kg, height 163.6 cm.\n\nInvestigations: Full blood count was within normal limits (Hb 12.4 g/dL, WBC 8.9 ×10⁹/L, platelets 240 ×10⁹/L). Cysticercosis serology was positive for Taenia solium EITB. Head CT with contrast showed multiple small cystic lesions with eccentric scolex in both cerebral hemispheres and minimal oedema, consistent with parenchymal neurocysticercosis in the vesicular stage.\n\nTreatment: The patient was started on albendazole 400 mg oral twice daily for 14 days, prednisolone 40 mg oral once daily for 14 days with a subsequent taper, and carbamazepine 200 mg oral twice daily as long‑term seizure prophylaxis. No herbal or traditional remedies had been tried prior to admission.\n\nCourse: Over the two‑week inpatient stay the patient’s seizures abated, level of consciousness improved and papilloedema resolved. He tolerated the medication regimen without adverse effects and was able to sit up, eat independently and mobilise with assistance by discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "1. albendazole 400 mg oral twice daily, 14 days\n2. prednisolone 40 mg oral once daily, 14 days then taper\n3. carbamazepine 200 mg oral twice daily, long-term\n\nThe patient should continue the above regimen as prescribed. Follow‑up appointment in the outpatient clinic in two weeks for clinical review and repeat fundoscopy. Advise strict pork hygiene and avoidance of undercooked pork to prevent reinfection. Seek urgent care if he experiences recurrent seizures, worsening headache, vomiting, visual loss or any new neurological signs. He is advised not to drive until he has been seizure‑free for at least six months, in accordance with local regulations."
         }
       },
@@ -353197,8 +353295,8 @@
         "linked_condition": "Sprain or ligament injury",
         "diagnoses": [
           {
-            "name": "Lateral ankle ligament sprain",
-            "icd10_code": "S93.401A"
+            "name": "Wrist ligament sprain",
+            "icd10_code": "S63.509A"
           }
         ]
       },
@@ -353222,10 +353320,10 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Adwoa presents with an inversion injury of the ankle while playing or walking 1 day ago, with swelling and pain on walking. No bony tenderness at the malleoli or base of fifth metatarsal, able to bear weight for four steps.",
-          "objective": "BP 124/76 mmHg, PR 90 bpm, Temp 36.9°C, RR 19/min, SpO2 98% on room air, weight 50.5 kg. Swelling and tenderness over the anterior talofibular ligament, stable anterior drawer, Ottawa ankle rules negative.",
-          "assessment": "Lateral ankle ligament sprain, moderate presentation. Grade I-II lateral ankle sprain; X-ray not required by Ottawa rules.",
-          "plan": "1. ibuprofen 400 mg oral three times daily for 5 days. 2. Rest, ice, compression and elevation for 48 hours, ibuprofen, early weight-bearing as tolerated, balance exercises, return to sport gradually. 3. Return if unable to bear weight, increasing swelling or pain not improving after 1 week."
+          "subjective": "Adwoa presents with a wrist injury sustained yesterday while transferring from her wheelchair to her bed, with swelling and pain on pushing the chair. No numbness in the fingers, no deformity, able to grip but not to bear weight through the heel of the hand.",
+          "objective": "BP 124/76 mmHg, PR 90 bpm, Temp 36.9°C, RR 19/min, SpO2 98% on room air, weight 50.5 kg. Swelling and tenderness over the dorsal wrist and scapholunate area, no scaphoid tubercle tenderness, full finger movement, normal capillary refill.",
+          "assessment": "Wrist ligament sprain, moderate presentation. Grade I-II sprain from a transfer; scaphoid fracture excluded clinically. Her arms carry every transfer she makes, so protecting the wrist matters more here than it would in someone who walks.",
+          "plan": "1. ibuprofen 400 mg oral three times daily for 5 days. 2. Wrist splint for comfort, ice and elevation for 48 hours, and help with transfers at home for a week so the wrist is not loaded. 3. Physiotherapy for transfer technique and pressure relief once pain settles. 4. Return if numbness, increasing swelling, or pain not improving after 1 week."
         }
       },
       "lab_results": [],
@@ -353281,7 +353379,7 @@
           "admission_diagnosis": "Infective exacerbation of bronchiectasis (severe)",
           "discharge_diagnosis": "Infective exacerbation of bronchiectasis",
           "hospital_course_narrative": "Adwoa presents with fever, more sputum than usual with streaks of blood and breathlessness for 2 days. On admission: BP 114/72 mmHg, PR 90 bpm, Temp 38.9°C, RR 20/min, SpO2 88% on room air, weight 50.5 kg. Febrile, increased sputum volume with streaks of blood, hypoxic on air. Chronic suppurative cough with clubbing and crackles; imaging shows dilated thick-walled bronchi consistent with bronchiectasis. Treated with ceftriaxone 2 g; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Daily airway clearance physiotherapy, sputum culture, salbutamol before physiotherapy, and early antibiotics for exacerbations. Return with increasing sputum, fever, breathlessness or coughing more than a spoonful of blood."
         }
       },
@@ -353427,7 +353525,7 @@
           "admission_diagnosis": "Infective exacerbation of bronchiectasis (severe)",
           "discharge_diagnosis": "Infective exacerbation of bronchiectasis",
           "hospital_course_narrative": "Adwoa was admitted with a three‑day history of fever, increased purulent sputum with occasional blood‑streaked expectoration and worsening breathlessness. On arrival her blood pressure was 114/72 mmHg, pulse 90 bpm, temperature 38.9 °C, respiratory rate 20 breaths/min and oxygen saturation 88 % on room air. She weighed 49.8 kg and measured 160.7 cm in height. Examination revealed tachypnoea and crackles at both lung bases. High‑resolution CT of the chest demonstrated dilated, thick‑walled bronchi in the lower lobes with the classic signet‑ring appearance, confirming bilateral lower‑lobe bronchiectasis. Sputum culture grew Pseudomonas aeruginosa, an abnormal finding, while GeneXpert testing for Mycobacterium tuberculosis was negative. She was commenced on intravenous ceftriaxone 2 g once daily for a planned seven‑day course; adherence was verified. Over the ensuing days her fever subsided, sputum volume decreased, and oxygen saturation improved to acceptable levels on ambient air. She remained haemodynamically stable and was able to sit up and eat without assistance. By the day of discharge she was clinically well, with no new respiratory distress and a stable vital sign profile.",
-          "discharge_condition": "Clinically stable, tolerating oral intake and mobilising independently",
+          "discharge_condition": "Clinically stable, tolerating oral intake and transferring independently in the wheelchair",
           "post_discharge_plan": "Adwoa should continue airway clearance techniques daily, including chest physiotherapy and postural drainage, with salbutamol inhaled prior to each session to aid bronchodilation. Repeat sputum culture is advised if symptoms recur. She should seek medical review promptly for any increase in sputum volume, new haemoptysis, fever or worsening dyspnoea. A follow‑up appointment in the respiratory clinic is scheduled in two weeks. 1. ceftriaxone 2 g intravenous once daily, 7 days"
         }
       },
@@ -418530,7 +418628,7 @@
           "admission_diagnosis": "Influenza with secondary pneumonia (severe)",
           "discharge_diagnosis": "Influenza with secondary pneumonia",
           "hospital_course_narrative": "Bongani presents with sudden high fever, dry cough, sore throat, headache and marked muscle aches for 3 days. No chest pain reported. On admission: BP 116/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 25/min, SpO2 88% on room air, weight 78.0 kg. Febrile, tachypnoeic with bibasal crackles, hypoxic on air. Abrupt febrile respiratory illness during influenza season; features of pneumonia or hypoxia determine admission. Treated with oseltamivir 75 mg, ceftriaxone 2 g; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Rest, oral fluids, paracetamol; oseltamivir as within 48 hours of onset with risk factors; stay home until 24 hours fever-free. Return with breathlessness, chest pain, confusion, or fever returning after initial improvement."
         }
       },
@@ -418942,7 +419040,7 @@
           "admission_diagnosis": "Influenza with secondary pneumonia (severe)",
           "discharge_diagnosis": "Influenza with secondary pneumonia",
           "hospital_course_narrative": "Admission details:\nBP 116/76 mmHg, PR 85 bpm, Temp 38.9 °C, RR 25/min, SpO₂ 88 % on room air, weight 78.0 kg, height 172.2 cm.\n\nInvestigations:\nFull Blood Count – Haemoglobin 12.4 g/dL (11.5‑16.5), White Blood Cell Count 8.9 ×10⁹/L (4.0‑11.0), Platelet Count 240 ×10⁹/L (150‑400). Malaria rapid test – P. falciparum HRP2 antigen negative.\n\nManagement:\nThe patient received oseltamivir 75 mg orally twice daily for 5 days and ceftriaxone 2 g intravenously once daily for 7 days. Clinical status improved steadily with resolution of fever, reduction in respiratory rate and improved oxygenation. By day 5 the patient was afebrile, SpO₂ rose to 95 % on room air, and lung auscultation showed only minimal crackles.\n\nSocial impact:\nDuring admission the patient was unable to attend work as a financial analyst, resulting in a temporary loss of income. He reported that the illness limited his ability to assist his children with school tasks during the acute phase, but functional recovery has allowed resumption of normal duties.\n\nDisposition:\nPatient was deemed clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Recovery instructions:\n- Rest and maintain adequate oral fluid intake.\n- Paracetamol for fever or discomfort as needed.\n- Continue the prescribed antivirals and antibiotics: 1. oseltamivir 75 mg oral twice daily, 5 days; 2. ceftriaxone 2 g intravenous once daily, 7 days.\n- Remain at home until fever‑free for at least 24 hours.\n- Return promptly if breathlessness, chest pain, confusion, or recurrence of fever occurs.\nWork considerations:\n- He may resume light duties after 48 hours of symptom resolution; full duties as a financial analyst can be resumed once he feels fully recovered, typically within one week.\n- Monitor ability to attend to children's school responsibilities; seek support if fatigue persists.\nFollow‑up:\n- Outpatient review in 7 days at the primary health centre.\n- No further laboratory testing required unless symptoms worsen."
         }
       },
@@ -419136,7 +419234,7 @@
           "admission_diagnosis": "Chronic hepatitis B with advanced fibrosis (severe)",
           "discharge_diagnosis": "Chronic hepatitis B with advanced fibrosis",
           "hospital_course_narrative": "Bongani presents with a hepatitis B clinic review, first found HBsAg positive 3 years ago, with occasional fatigue. No gastrointestinal bleeding. On admission: BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 78.0 kg. Mild jaundice, palmar erythema, spider naevi and firm liver edge. HBsAg positive beyond 6 months; HBV DNA, ALT and fibrosis assessment determine eligibility for antiviral therapy per WHO criteria. Treated with tenofovir disoproxil fumarate 300 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Tenofovir started given elevated ALT and viral load, 6-monthly ultrasound and AFP for liver cancer surveillance, household contacts screened and vaccinated. Do not stop tenofovir abruptly; return with jaundice, abdominal swelling, vomiting blood or confusion."
         }
       },
@@ -419304,7 +419402,7 @@
           "admission_diagnosis": "Chronic hepatitis B with advanced fibrosis – severe",
           "discharge_diagnosis": "Chronic hepatitis B with advanced fibrosis",
           "hospital_course_narrative": "Unscheduled return 4 months post‑admission; patient reports worsening fatigue and concern about transport cost (3 km, taxi fare ≈R30) and difficulty attending follow‑up. Interpreter confirms patient’s words. Vitals on review: BP 117/76 mmHg, PR 75 bpm, Temp 36.7 °C, RR 16 /min, SpO₂ 98 % RA, weight 78 kg, height 172.2 cm. Labs unchanged: HBsAg Positive, HBeAg Positive, HBV DNA 2.4 ×10⁶ IU/mL; ALT 44 U/L, total bilirubin 18 µmol/L, albumin 38 g/L; creatinine 96 µmol/L, urea 6.1 mmol/L, K⁺ 4.4 mmol/L, Na⁺ 136 mmol/L; HIV‑1/2 non‑reactive; AFP 6 ng/mL. Abdomen US: normal liver size, mildly coarse echotexture, no focal lesion – impression no HCC. Continued tenofovir 300 mg PO od; clinical status improved, no new bleed or encephalopathy. Patient counselled on medication adherence, transport logistics, and cost mitigation (use of nearest PHC for routine labs).",
-          "discharge_condition": "Stable, tolerating oral intake, ambulating independently, no acute distress",
+          "discharge_condition": "Stable, tolerating oral intake, transferring independently in the wheelchair, no acute distress",
           "post_discharge_plan": "1. tenofovir disoproxil fumarate 300 mg oral once daily, long-term.\nHe was started on tenofovir disoproxil fumarate 300 mg oral once daily for long‑term therapy. Follow‑up liver function and HBV DNA every 6 months; ultrasound and AFP surveillance q6 months for HCC. Screen household contacts, vaccinate susceptible members. Advise not to stop tenofovir abruptly. Return urgently if jaundice, abdominal distension, vomiting blood, or confusion develops. Arrange next visit at nearest primary care centre to reduce transport cost; arrange transport voucher if available."
         }
       },
@@ -468190,7 +468288,7 @@
           "admission_diagnosis": "Chronic musculoskeletal pain in an older adult (severe)",
           "discharge_diagnosis": "Chronic musculoskeletal pain in an older adult",
           "hospital_course_narrative": "Tapiwa presents with persistent knee and back pain limiting walking and sleep for 3 years. No new weakness. On admission: BP 130/83 mmHg, PR 85 bpm, Temp 36.6°C, RR 18/min, SpO2 98% on room air, weight 55.0 kg. Severe pain on minimal movement, housebound, low mood and poor sleep. Chronic pain from osteoarthritis and spondylosis in an older adult with reduced kidney function, which limits NSAID use. Treated with tramadol 50 mg, lactulose 15 mL; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Regular paracetamol, topical NSAID, physiotherapy and walking aid, heat, sleep hygiene, avoid oral NSAIDs and sedatives, review function in 4 weeks. Return with falls, confusion, constipation or pain that suddenly worsens."
         }
       },
@@ -468713,7 +468811,7 @@
           "admission_diagnosis": "Adverse drug effects from polypharmacy (fall and hyponatraemia) (severe)",
           "discharge_diagnosis": "Adverse drug effects from polypharmacy (fall and hyponatraemia)",
           "hospital_course_narrative": "Tapiwa presents with a fall with drowsiness and confusion 1 day ago. No chest pain. On admission: BP 116/76 mmHg, PR 55 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 65.0 kg. Recent fall, drowsy, bradycardic with hyponatraemia. Potentially inappropriate medicines (duplicate antihypertensives, sedating antihistamine, NSAID with reduced kidney function) contribute to symptoms by STOPP/START criteria. Treated with supportive care; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Stop duplicate and inappropriate medicines, adjust doses for kidney function, single medicine list and pill organiser, involve family, review in 4 weeks. Bring all medicines to every visit; return with falls, confusion or new symptoms."
         }
       },
@@ -474352,7 +474450,7 @@
           "admission_diagnosis": "Parkinson's disease (severe)",
           "discharge_diagnosis": "Parkinson's disease",
           "hospital_course_narrative": "Hassan attended with an adult child, who reports a slow resting tremor of the right hand, stiffness, slowness and a shuffling walk worsening over about 2 years. No antipsychotic use. On admission: BP 87/53 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Marked freezing of gait with falls, postural instability, orthostatic hypotension and dysphagia. Asymmetric bradykinesia with rest tremor and rigidity meets clinical criteria for idiopathic Parkinson's disease; drug-induced parkinsonism excluded. Treated with levodopa/carbidopa 100 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Levodopa/carbidopa started and titrated, physiotherapy for gait, constipation and mood screening, fall prevention. Never stop levodopa abruptly; return with falls, choking, confusion or hallucinations."
         }
       },
@@ -544811,7 +544909,7 @@
           "admission_diagnosis": "Obstructed infected kidney from a ureteric calculus (severe)",
           "discharge_diagnosis": "Obstructed infected kidney from a ureteric calculus",
           "hospital_course_narrative": "Folake presents with sudden severe colicky right loin pain radiating to the groin with nausea and blood-tinged urine for about 6 hours. No previous stones. On admission: BP 87/53 mmHg, PR 105 bpm, Temp 38.9°C, RR 18/min, SpO2 98% on room air, weight 70.0 kg. Febrile with rigors, marked loin tenderness, tachycardic and hypotensive. Fever with an obstructing ureteric stone is an obstructed infected kidney needing urgent decompression. Treated with ceftriaxone 2 g, sodium chloride 0.9% 1000 mL, morphine 5 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Diclofenac for pain, tamsulosin to aid passage, oral fluids 2.5-3 L daily, strain urine, urology review if not passed in 4 weeks. Return urgently with fever, shivering, uncontrolled pain, vomiting or no urine."
         }
       },
@@ -544977,7 +545075,7 @@
           "admission_diagnosis": "Sickle cell disease with acute anaemic crisis (severe)",
           "discharge_diagnosis": "Sickle cell disease with acute anaemic crisis",
           "hospital_course_narrative": "Folake presents with sudden profound weakness, pallor and breathlessness for 1 day. No bone pain. On admission: BP 87/53 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 70.0 kg. Profound pallor, breathless, splenomegaly with circulatory collapse. Sudden fall in haemoglobin with splenic enlargement or low reticulocytes indicates sequestration or aplastic crisis needing urgent transfusion. Treated with hydroxyurea 1000 mg, folic acid 5 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Start or optimise hydroxyurea with blood count monitoring, folic acid, malaria prophylaxis, penicillin prophylaxis in children, annual TCD in children and eye checks in adults. Stay hydrated and warm; seek care urgently with fever, chest pain, breathlessness, sudden pallor, weakness or priapism."
         }
       },
@@ -545257,7 +545355,7 @@
           "admission_diagnosis": "Obstructed infected kidney from a ureteric calculus (severe)",
           "discharge_diagnosis": "Obstructed infected kidney from a ureteric calculus",
           "hospital_course_narrative": "Pt (F, 38) admitted with acute right flank colic, nausea, haematuria. \"It started suddenly this morning, the pain is sharp and goes to my groin, I feel feverish,\" she reported. On admission: BP 87/53 mmHg, PR 105 bpm, Temp 38.9°C, RR 18/min, SpO2 98% RA, weight 70.0 kg, height 163.2 cm. Urine dipstick: Blood 3+ (abn), Leukocytes 2+ (abn), Nitrites + (abn). Renal function: Creatinine 96 µmol/L (nl), Urea 6.1 mmol/L (nl), Potassium 4.4 mmol/L (nl), Sodium 136 mmol/L (nl). FBC: Hb 12.4 g/dL (nl), WCC 8.9 x10^9/L (nl), Platelets 240 x10^9/L (nl). CT KUB non‑contrast: 6 mm right vesicoureteric junction calculus with mild hydronephrosis – right distal ureteric calculus. Diagnoses: Obstructed infected kidney from a ureteric calculus (N13.6); incidental pregnant state 13 weeks (Z33.1). Treated with IV ceftriaxone 2 g qd ×7 days, IV 0.9% sodium chloride 1000 mL q24h bolus then reassess, IV morphine 5 mg q6h ×48 h. Fever resolved by day 2, vitals stabilised, pain improved, urine output adequate. Discharged day 5 in stable condition.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "1. ceftriaxone 2 g IV once daily, 7 days\n2. sodium chloride 0.9% 1000 mL IV every 24 hours, bolus then reassess\n3. morphine 5 mg IV every 6 hours, 48 hours\nShe was prescribed ceftriaxone 2 g IV once daily for 7 days, sodium chloride 0.9 % 1000 mL IV every 24 h as a bolus with reassessment, and morphine 5 mg IV q6h for 48 h for analgesia. Advise oral fluid intake 2.5‑3 L/day, strain urine, return urgently if fever, rigours, worsening pain, vomiting or anuria. Urology follow‑up in 4 weeks; earlier if stone not passed."
         }
       },
@@ -545707,8 +545805,8 @@
         "note": {
           "admission_diagnosis": "Sickle cell disease with acute anaemic crisis (severe)",
           "discharge_diagnosis": "Sickle cell disease with acute anaemic crisis",
-          "hospital_course_narrative": "10 months ago Folake was brought by her husband to the inpatient ward. She reported a sudden onset of profound weakness, marked pallor and breathlessness lasting two days. She said she felt “very tired” and could not keep food down, describing a reduced appetite. The interpreter conveyed her Yoruba words “Mo n rilara bi mo ti n pa” (I feel like I am dying). Her family insisted on admission, fearing collapse; Folake was hesitant, hoping it would improve with fluids. \n\nDay 0 (admission): BP 87/53 mmHg, pulse 74 bpm, temperature 36.6 °C, respiratory rate 16/min, SpO₂ 98 % on room air, weight 68 kg, height 163.2 cm. Examination showed severe pallor, splenomegaly, no bone pain. Laboratory results: haemoglobin 3.8 g/dL (ref 11.5‑16.5), white cell count 8.9 ×10⁹/L (ref 4.0‑11.0), platelet count 240 ×10⁹/L (ref 150‑400), reticulocytes 1.1 % (ref 0.5‑2.5), creatinine 96 µmol/L (ref 53‑106), urea 6.1 mmol/L (ref 2.5‑7.8), potassium 4.4 mmol/L (ref 3.5‑5.1), sodium 136 mmol/L (ref 135‑145), ALT 44 U/L (ref 7‑56), total bilirubin 18 µmol/L (ref 5‑21), albumin 38 g/L (ref 35‑50). The low haemoglobin together with splenomegaly was interpreted as a splenic sequestration crisis; an incidental pregnancy at 30 weeks gestation was noted. \n\nDay 1: Transfused two units of packed red cells; haemoglobin rose to 6.5 g/dL. Hydroxyurea 1000 mg oral once daily was continued and folic acid 5 mg oral once daily was confirmed. She was encouraged to maintain oral intake and reported a slight improvement in appetite, tolerating small meals of porridge. \n\nDay 3: Repeat haemoglobin 7.2 g/dL, vital signs stabilised (BP 100/65 mmHg). She reported feeling “better”, able to sit up and eat moderate portions. No new pain episodes. Ongoing monitoring of full blood count. \n\nDay 5 (discharge): Patient stable, ambulatory, eating normally, weight unchanged at 68 kg. Discharge condition documented as stable, eating and mobilising independently. All prescribed medicines were recorded and adherence verified.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "hospital_course_narrative": "10 months ago Folake was brought by her husband to the inpatient ward. She reported a sudden onset of profound weakness, marked pallor and breathlessness lasting two days. She said she felt “very tired” and could not keep food down, describing a reduced appetite. The interpreter conveyed her Yoruba words “Mo n rilara bi mo ti n pa” (I feel like I am dying). Her family insisted on admission, fearing collapse; Folake was hesitant, hoping it would improve with fluids. \n\nDay 0 (admission): BP 87/53 mmHg, pulse 74 bpm, temperature 36.6 °C, respiratory rate 16/min, SpO₂ 98 % on room air, weight 68 kg, height 163.2 cm. Examination showed severe pallor, splenomegaly, no bone pain. Laboratory results: haemoglobin 3.8 g/dL (ref 11.5‑16.5), white cell count 8.9 ×10⁹/L (ref 4.0‑11.0), platelet count 240 ×10⁹/L (ref 150‑400), reticulocytes 1.1 % (ref 0.5‑2.5), creatinine 96 µmol/L (ref 53‑106), urea 6.1 mmol/L (ref 2.5‑7.8), potassium 4.4 mmol/L (ref 3.5‑5.1), sodium 136 mmol/L (ref 135‑145), ALT 44 U/L (ref 7‑56), total bilirubin 18 µmol/L (ref 5‑21), albumin 38 g/L (ref 35‑50). The low haemoglobin together with splenomegaly was interpreted as a splenic sequestration crisis; an incidental pregnancy at 30 weeks gestation was noted. \n\nDay 1: Transfused two units of packed red cells; haemoglobin rose to 6.5 g/dL. Hydroxyurea 1000 mg oral once daily was continued and folic acid 5 mg oral once daily was confirmed. She was encouraged to maintain oral intake and reported a slight improvement in appetite, tolerating small meals of porridge. \n\nDay 3: Repeat haemoglobin 7.2 g/dL, vital signs stabilised (BP 100/65 mmHg). She reported feeling “better”, able to sit up and eat moderate portions. No new pain episodes. Ongoing monitoring of full blood count. \n\nDay 5 (discharge): Patient stable, ambulatory, eating normally, weight unchanged at 68 kg. Discharge condition documented as stable, eating and transferring independently in the wheelchair. All prescribed medicines were recorded and adherence verified.",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "1. Hydroxyurea 1000 mg oral once daily, long‑term; 2. Folic acid 5 mg oral once daily, indefinite. Continue antenatal care with obstetric team and monitor fetal growth. Arrange weekly full blood count for the first month, then monthly while on hydroxyurea. Maintain adequate hydration and keep warm. Advise prompt presentation if fever, chest pain, increasing breathlessness, sudden pallor, profound weakness or any signs of infection. Schedule follow‑up in the sickle cell clinic in two weeks and again at six weeks postpartum. Ensure vaccination status up to date, including pneumococcal and influenza vaccines. Provide education on recognising vaso‑occlusive crises and when to seek emergency care."
         }
       },
@@ -546449,7 +546547,7 @@
           "admission_diagnosis": "Sickle cell disease with acute anaemic crisis (severe)",
           "discharge_diagnosis": "Sickle cell disease with acute anaemic crisis",
           "hospital_course_narrative": "Admit: acute anaemic crisis secondary to SCD. 2‑day history of profound weakness, pallor, dyspnoea, no bone pain. Vitals on admission BP 87/53, PR 77, Temp 36.9°C, RR 16, SpO₂ 98% RA, weight 68 kg. Exam: severe pallor, breathlessness, splenomegaly, circulatory compromise. Labs: Hb 3.8 g/dL (marked anaemia), WCC 8.9 ×10⁹/L, Plt 240 ×10⁹/L, Retic 1.1 % (low‑normal), Creat 96 µmol/L, Urea 6.1 mmol/L, K⁺ 4.4 mmol/L, Na⁺ 136 mmol/L, ALT 44 U/L, Bilirubin 18 µmol/L, Albumin 38 g/L – otherwise unremarkable. Management: supportive care, hydroxyurea 1000 mg PO od long‑term, folic acid 5 mg PO od indefinite; adherence verified. Clinical response: gradual Hb rise, pallor and dyspnoea improved, vitals stabilised. Discharged after 5 days, stable for home.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Continue hydroxyurea 1000 mg orally once daily long‑term and folic acid 5 mg orally once daily indefinitely. Arrange full blood count monitoring every 4 weeks, maintain good hydration, avoid extreme temperatures, and present urgently for fever, chest pain, dyspnoea, sudden pallor, marked weakness or priapism. Provide malaria prophylaxis per local protocol and schedule routine ophthalmic review.\n1. hydroxyurea 1000 mg oral once daily, long-term\n2. folic acid 5 mg oral once daily, indefinite"
         }
       },
@@ -628898,24 +628996,20 @@
         "date_offset": "-38 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
-        "acuity": "Chronic - Stable / Routine Follow-up",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
-        "linked_condition": "Down syndrome, adult health review",
+        "linked_condition": "Polypharmacy review",
         "diagnoses": [
           {
-            "name": "Down syndrome (trisomy 21), adult health surveillance",
-            "icd10_code": "Q90.9"
-          },
-          {
-            "name": "Down syndrome (trisomy 21)",
-            "icd10_code": "Q90.9"
+            "name": "Polypharmacy medication review",
+            "icd10_code": "Z79.899"
           }
         ]
       },
       "vitals": {
-        "BP": "119/76",
-        "PR": 77,
-        "Temp_celsius": 36.9,
+        "BP": "120/76",
+        "PR": 78,
+        "Temp_celsius": 37.0,
         "RR": 16,
         "oxygen_saturation_pct": 98,
         "weight_kg": 68.0,
@@ -628926,49 +629020,116 @@
       "note": {
         "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
         "author_role": {
-          "name": "Bimpe Oyelaran",
+          "name": "Dr. Morenike Oyelaran",
           "sex": "F",
-          "specialty": "Clinical Officer - Pediatrics & Child Health"
+          "specialty": "Internal Medicine",
+          "facility_tier": "Private Clinic"
         },
         "note": {
-          "subjective": "Oladipo presents with a routine review of Down syndrome over 2 months, brought by a relative, with the family noticing more tiredness and a quieter manner at home. No chest pain, no fainting, no new swallowing difficulty, no seizures, no new incontinence.",
-          "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Short stature with the facial features of trisomy 21, neck movement full, soft ejection systolic murmur unchanged, chest clear, no goitre, gait steady, engaged and following two-step instructions.",
-          "assessment": "Down syndrome (trisomy 21), adult health surveillance, stable presentation on a background of Glaucoma, Type 2 Diabetes Mellitus, Hypertension. Adults with Down syndrome need a surveillance schedule rather than symptom-led care: hypothyroidism, hearing and vision loss, obstructive sleep apnoea, coeliac disease and early-onset dementia are all common and all treatable, and tiring easily has a long differential here that starts with the thyroid and the heart.",
-          "plan": "1. Investigations: Thyroid Function Tests. 2. levothyroxine 50 mcg oral once daily, long-term. 3. Annual thyroid function, hearing and vision assessment, screening questions for sleep apnoea, weight and dental review, baseline cognitive and functional assessment with the family as historian, and echocardiography where a murmur or reduced exercise tolerance is new. 4. Return with chest pain, fainting, a change in walking or continence, new confusion, or choking on food or fluids."
+          "subjective": "Oladipo presents with a medication review for taking many medicines from different clinics, with dizziness and tiredness over 3 months. No falls with injury, no chest pain, no black stools.",
+          "objective": "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Postural BP drop of 18 mmHg, mild confusion on brief cognitive test, eGFR reduced for age, 11 regular medicines including herbal products.",
+          "assessment": "Polypharmacy medication review, stable presentation on a background of Glaucoma, Type 2 Diabetes Mellitus, Hypertension. Potentially inappropriate medicines (duplicate antihypertensives, sedating antihistamine, NSAID with reduced kidney function) contribute to symptoms by STOPP/START criteria.",
+          "plan": "1. Investigations: Renal Function Panel, Serum Sodium, Full Blood Count. 2. Stop duplicate and inappropriate medicines, adjust doses for kidney function, single medicine list and pill organiser, involve family, review in 4 weeks. 3. Bring all medicines to every visit; return with falls, confusion or new symptoms."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
-          "panel_name": "Thyroid Function Tests",
+          "panel_name": "Renal Function Panel",
           "metrics": [
             {
-              "name": "TSH",
-              "observed_value": "1.8 mIU/L",
-              "reference_range": "0.4-4.0 mIU/L",
+              "name": "Creatinine",
+              "observed_value": "82 umol/L",
+              "reference_range": "53-106 umol/L",
               "is_abnormal": false
             },
             {
-              "name": "Free T4",
-              "observed_value": "15 pmol/L",
-              "reference_range": "12-22 pmol/L",
+              "name": "Urea",
+              "observed_value": "4.6 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.1 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Serum Sodium",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "136 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "13.1 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "7.4 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "265 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
               "is_abnormal": false
             }
           ]
         }
       ],
       "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "levothyroxine",
-          "dosage": 50.0,
-          "dosage_unit": "mcg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "long-term",
-          "adherence_status_verified": true
+      "medications": [],
+      "_plan_item": {
+        "event_index": 1,
+        "planned_date_offset": "-38 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Polypharmacy review",
+        "encounter_summary": "Oladipo was seen in clinic with a medication review for taking many medicines from different clinics, with dizziness and tiredness over 3 months. Postural BP drop of 18 mmHg, mild confusion on brief cognitive test, eGFR reduced for age, 11 regular medicines including herbal products. Diagnosed with Polypharmacy medication review; stop duplicate and inappropriate medicines, adjust doses for kidney function, single medicine list and pill organiser, involve family, review in 4 weeks.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Polypharmacy medication review"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: within normal limits",
+            "Serum Sodium: within normal limits",
+            "Full Blood Count: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [],
+          "note_highlights": [
+            "Postural BP drop of 18 mmHg, mild confusion on brief cognitive test, eGFR reduced for age, 11 regular medicines including herbal products"
+          ]
         }
-      ]
+      }
     },
     {
       "metadata": {
@@ -643931,7 +644092,7 @@
           "specialty": "General Clinical Officer"
         },
         "note": {
-          "subjective": "Moussa reports two days of fever (subjective feeling of heat) and generalized body aches after a long trek trading livestock. He says he feels weak but can walk. No vomiting, diarrhea, cough, or chest pain. He is eager to recover quickly to return to his herds.",
+          "subjective": "Moussa reports two days of fever (subjective feeling of heat) and generalized body aches after a long day at the livestock market. He says he feels weak but can walk. No vomiting, diarrhea, cough, or chest pain. He is eager to recover quickly to return to his herds.",
           "objective": "Alert, cooperative adult male. Temp 38.5°C, BP 110/70 mmHg, PR 96 bpm, RR 20 breaths/min, SpO2 98% on room air. No jaundice, no pallor visible, capillary refill <2 seconds, no signs of severe dehydration. Abdomen soft, non-tender. No rash or lymphadenopathy. Weight 68 kg, height 170 cm, MUAC 27 cm.",
           "assessment": "The patient meets criteria for uncomplicated malaria confirmed by a positive rapid diagnostic test. No danger signs (no vomiting, no altered consciousness, no severe anemia) are present. Vitals and laboratory findings are consistent with a mild infection that can be safely managed in the outpatient setting.",
           "plan": "1. Start artemether‑lumefantrine 4 tablets twice daily for 3 days (adult dosing) – ensure completion of full course.\n2. Provide paracetamol 500 mg orally as needed for fever or body aches, not exceeding 4 g per day.\n3. Encourage oral rehydration: at least 2‑3 L of fluids per day, balanced meals, and rest.\n4. Counsel patient on warning signs that require immediate return: persistent fever >48 hrs after treatment start, vomiting, severe weakness, dark urine, or any new symptoms.\n5. Schedule follow‑up visit in 3‑5 days or sooner if symptoms worsen. Provide printed instructions in Hausa language due to low health literacy.\n6. No additional labs or imaging required at this visit."
@@ -644036,7 +644197,7 @@
           "admission_diagnosis": "HIV infection, newly diagnosed (severe)",
           "discharge_diagnosis": "HIV infection, newly diagnosed",
           "hospital_course_narrative": "Moussa presents with recurrent fevers, weight loss and oral sores for 2 months, with a reactive HIV test at the testing centre. On admission: BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 68.0 kg. Muscle wasting, extensive oral and oesophageal candidiasis, chronic diarrhoea. Confirmed HIV infection by national testing algorithm; baseline CD4 and cryptococcal antigen guide same-day ART start and prophylaxis. Treated with tenofovir/lamivudine/dolutegravir 300 mg, co-trimoxazole 960 mg, fluconazole 200 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Same-week ART start with TLD after counselling, co-trimoxazole prophylaxis, TB preventive therapy once active TB excluded, partner notification and disclosure support. Return with fever, cough, severe headache, confusion or rash in the first weeks of ART."
         }
       },
@@ -644383,7 +644544,7 @@
           "admission_diagnosis": "Newly diagnosed HIV infection with severe immunosuppression",
           "discharge_diagnosis": "HIV infection, newly diagnosed",
           "hospital_course_narrative": "Admitted from home (19 km) with 2‑month history of recurrent fever, marked weight loss, oral and oesophageal candidiasis, chronic diarrhoea. Vitals on admission: BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% RA, weight 68.0 kg, height 165.6 cm. Labs: HIV‑1/2 antibody reactive, CD4 count 86 cells/µL, serum CrAg negative, creatinine 96 µmol/L, urea 6.1 mmol/L, K+ 4.4 mmol/L, Na+ 136 mmol/L. Started on tenofovir/lamivudine/dolutegravir 300 mg PO once daily (lifelong), co‑trimoxazole 960 mg PO once daily (until CD4 >350 cells/µL and viral load suppressed), fluconazole 200 mg PO once daily (14 days). Clinical response: gradual resolution of fever, improvement of oral lesions, weight gain, able to eat and ambulate. No adverse drug reactions. Discharged after stabilisation.",
-          "discharge_condition": "Stable, tolerating oral intake, ambulating independently",
+          "discharge_condition": "Stable, tolerating oral intake, transferring independently in the wheelchair",
           "post_discharge_plan": "1. tenofovir/lamivudine/dolutegravir 300 mg oral once daily, lifelong.\n2. co‑trimoxazole 960 mg oral once daily, until CD4 >350 cells/µL and viral load suppressed.\n3. fluconazole 200 mg oral once daily, 14 days.\nCounsell patient on ART adherence, potential side‑effects, and importance of daily dosing. Arrange TB screening; if active TB excluded, initiate TB preventive therapy. Advise partner notification and support disclosure. Return to clinic urgently if fever, cough, severe headache, neurological changes, or rash develop. Provide referral for community health worker follow‑up to mitigate transport cost (19 km, low income) and ensure drug refill access."
         }
       },
@@ -644663,7 +644824,7 @@
           "admission_diagnosis": "Passive suicidal ideation with depressive symptoms (severe)",
           "discharge_diagnosis": "Passive suicidal ideation with depressive symptoms",
           "hospital_course_narrative": "Moussa presents with thoughts that life is not worth living and wishing not to wake up, without a plan, for 2 weeks, with low mood after job loss. No plan or intent. On admission: BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 70.0 kg. Hopeless, recurrent death wishes, poor sleep and intake, limited protective factors. Passive ideation without plan or intent in the context of moderate depression; risk assessed as moderate with protective factors present. Treated with fluoxetine 20 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Collaborative safety plan with warning signs and contacts, means restriction at home, fluoxetine, problem-solving therapy, family informed with consent, review in 1 week. Call the emergency line or come immediately if thoughts become a plan or intent."
         }
       },
@@ -644819,7 +644980,7 @@
           "admission_diagnosis": "Acute dermatolymphangioadenitis in lymphatic filariasis (severe)",
           "discharge_diagnosis": "Acute dermatolymphangioadenitis in lymphatic filariasis",
           "hospital_course_narrative": "Moussa presents with a hot, painful, red and swollen leg with fever and chills for 4 days. No chest pain. On admission: BP 119/76 mmHg, PR 77 bpm, Temp 38.9°C, RR 16/min, SpO2 98% on room air, weight 70.0 kg. Massive lymphoedema to the thigh with warty skin changes, deep skin folds, acute dermatolymphangioadenitis with fever. Chronic lymphoedema in an endemic area with positive filarial antigen; acute attacks are driven by secondary bacterial entry. Treated with cloxacillin 2 g, paracetamol 1000 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "WHO morbidity package: twice-daily washing and drying of the leg, treat interdigital fungus, elevation and exercises, footwear; annual albendazole mass drug administration. Return early with redness, pain or fever in the leg to treat attacks promptly."
         }
       },
@@ -645299,7 +645460,7 @@
           "admission_diagnosis": "Hookworm-related severe iron-deficiency anaemia (severe)",
           "discharge_diagnosis": "Hookworm-related severe iron-deficiency anaemia",
           "hospital_course_narrative": "Moussa presents with vague abdominal pain, poor appetite, tiredness and passing a worm in stool 4 weeks ago. No vomiting, no abdominal distension. On admission: BP 101/64 mmHg, PR 85 bpm, Temp 36.9°C, RR 18/min, SpO2 97% on room air, weight 71.0 kg. Marked pallor with koilonychia, pedal oedema and a flow murmur. Ascaris and hookworm ova on stool microscopy with iron-deficiency anaemia from hookworm blood loss. Treated with albendazole 400 mg, ferrous sulfate 200 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Albendazole single dose, iron and folic acid, footwear, latrine use and hand washing, deworming for household children. Return with vomiting, abdominal distension, no stool or wind, or breathlessness."
         }
       },
@@ -786399,7 +786560,7 @@
           "admission_diagnosis": "Urosepsis and pressure ulcer in chronic paraplegia (severe)",
           "discharge_diagnosis": "Urosepsis and pressure ulcer in chronic paraplegia",
           "hospital_course_narrative": "Amahle was brought in by a parent, who reports fever, cloudy foul-smelling urine and a worsening sacral sore for 2 days. No new arm weakness. On admission: BP 101/62 mmHg, PR 99 bpm, Temp 38.9°C, RR 23/min, SpO2 98% on room air, weight 20.5 kg. Febrile with a grade 3 sacral pressure ulcer and cloudy urine. Chronic complete spinal cord injury; priorities are bladder and bowel management, skin integrity, spasticity and community participation. Treated with ceftriaxone 1.65 g; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
+          "discharge_condition": "Stable, eating and transferring independently in the wheelchair",
           "post_discharge_plan": "Clean intermittent catheterisation every 4-6 hours, bowel programme, pressure relief every 30 minutes in the wheelchair, baclofen for spasticity, vocational rehabilitation. Seek urgent care for fever, pounding headache with sweating (autonomic dysreflexia) or new skin breakdown."
         }
       },

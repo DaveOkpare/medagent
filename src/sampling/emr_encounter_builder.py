@@ -361,6 +361,29 @@ def soap_note(template: ClinicalTemplate, facts: "EncounterFacts") -> Dict[str, 
     }
 
 
+# A discharge summary records how the patient left the ward. For someone whose legs are paralysed,
+# "mobilising independently" is not recovery but a contradiction: they leave as they arrived, moving
+# themselves in the wheelchair they came in.
+_USES_A_WHEELCHAIR = re.compile(r"spinal cord injury|parapleg|quadripleg|tetrapleg", re.I)
+_WALKED_OUT = re.compile(r"(?:mobilising|ambulating|walking) independently", re.I)
+_WHEELED_OUT = "transferring independently in the wheelchair"
+
+
+def discharge_condition_for(template: ClinicalTemplate, visit: VisitPatient) -> str:
+    """How the patient left the ward, told truthfully for one who cannot walk.
+
+    Args:
+        template: The condition's clinical template.
+        visit: The patient as of the encounter date, which carries their standing problems.
+
+    Returns:
+        The discharge condition to record.
+    """
+    if not _USES_A_WHEELCHAIR.search(" ; ".join(visit.background)):
+        return template.discharge_condition
+    return _WALKED_OUT.sub(_WHEELED_OUT, template.discharge_condition)
+
+
 def discharge_note(template: ClinicalTemplate, facts: "EncounterFacts") -> Dict[str, str]:
     """Write a hospital discharge summary for a ward admission.
 
@@ -378,7 +401,7 @@ def discharge_note(template: ClinicalTemplate, facts: "EncounterFacts") -> Dict[
         "hospital_course_narrative": (f"{_history_sentence(template, facts)} On admission: "
                                       f"{_objective_sentence(facts)} {clinical_reasoning(template, facts.severe)}. "
                                       f"Treated with {drugs or 'supportive care'}; {template.hospital_course}."),
-        "discharge_condition": template.discharge_condition,
+        "discharge_condition": discharge_condition_for(template, facts.visit),
         "post_discharge_plan": f"{template.plan}. {template.safety_net}.",
     }
 

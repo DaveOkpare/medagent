@@ -12106,7 +12106,7 @@
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Ga",
-      "religion": "Jehovah's Witness",
+      "religion": "Celestial Church of Christ",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Middle Income",
       "residence_type": "IDP / Refugee Camp Settlement",
@@ -14633,10 +14633,10 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Road Traffic Injury, closed limb fracture",
-        "encounter_summary": "Semere was brought to the emergency department with forearm pain and deformity after a road traffic collision a few hours before arrival. Tense swollen forearm with pain on passive finger extension, reduced sensation in the hand, radial pulse weak. Diagnosed with Closed forearm fracture with compartment syndrome; remove cast padding, elevate to heart level, urgent orthopaedic review for fasciotomy and fixation.",
+        "encounter_summary": "Semere was brought to the emergency department with forearm pain and deformity after a road traffic collision about 6 hours before arrival. Swollen angulated forearm with intact skin, radial pulse present, sensation and finger movement normal. Diagnosed with Closed forearm shaft fracture; analgesia, closed reduction under ketamine procedural sedation with neurovascular status checked before and after, above-elbow cast, elevation, fracture clinic in 1 week with X-ray.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Closed forearm fracture with compartment syndrome"
+            "Closed forearm shaft fracture"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
@@ -14650,7 +14650,7 @@
             "ibuprofen 400 mg three times daily"
           ],
           "note_highlights": [
-            "Tense swollen forearm with pain on passive finger extension, reduced sensation in the hand, radial pulse weak"
+            "Swollen angulated forearm with intact skin, radial pulse present, sensation and finger movement normal"
           ]
         }
       },
@@ -24307,7 +24307,7 @@
     "height_cm": 164.9,
     "occupation": "Mechanic",
     "address": "Homestead 74, Ring Road, Adama",
-    "marital_status": "Married (polygamous, second wife)",
+    "marital_status": "Married",
     "has_insurance": false,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Anxious",
@@ -24826,7 +24826,7 @@
     "height_cm": 160.1,
     "occupation": "Tailor / seamstress",
     "address": "Hospital Road, 2 km past the trading centre, Mombasa",
-    "marital_status": "Married (polygamous, second wife)",
+    "marital_status": "Married",
     "has_insurance": true,
     "health_literacy": "High Health Literacy (Familiar with clinical concepts)",
     "disposition": "Calm",
@@ -25706,7 +25706,7 @@
     "height_cm": 170.6,
     "occupation": "Long-distance truck driver",
     "address": "Flat 77, 13 Station Road, Abeokuta",
-    "marital_status": "Married (polygamous, second wife)",
+    "marital_status": "Married",
     "has_insurance": true,
     "health_literacy": "Low Health Literacy (Relies on descriptive/colloquial terms)",
     "disposition": "Impatient",
@@ -27484,7 +27484,7 @@
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Shona",
-      "religion": "Roman Catholic",
+      "religion": "Zion Christian Church",
       "education_level": "Vocational / Technical Training",
       "socioeconomic_status": "Lower-Middle Income",
       "residence_type": "Rural",
@@ -30818,7 +30818,7 @@
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Ijaw",
-      "religion": "Roman Catholic",
+      "religion": "Cherubim and Seraphim Church",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Middle Income",
       "residence_type": "Rural",
@@ -34784,7 +34784,7 @@
     "tier": "Tier 2: Chronic Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Temne",
-      "religion": "Roman Catholic",
+      "religion": "Sunni Islam",
       "education_level": "Vocational / Technical Training",
       "socioeconomic_status": "Low Income / Subsistence",
       "residence_type": "Rural",
@@ -39031,7 +39031,7 @@
     "sex": "M",
     "weight_kg": 70.2,
     "height_cm": 175.1,
-    "occupation": "Domestic worker",
+    "occupation": "Tailor / seamstress",
     "address": "Parcelle 52, Route Nationale, Bobo-Dioulasso",
     "marital_status": "Married (monogamous)",
     "has_insurance": false,
@@ -41937,7 +41937,7 @@
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Malinke",
-      "religion": "Roman Catholic",
+      "religion": "Sunni Islam",
       "education_level": "Tertiary Education (University / Polytechnic)",
       "socioeconomic_status": "Middle Income",
       "residence_type": "Peri-Urban / Informal Settlement",
@@ -47683,7 +47683,7 @@
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Yoruba",
-      "religion": "Jehovah's Witness",
+      "religion": "Celestial Church of Christ",
       "education_level": "Tertiary Education (University / Polytechnic)",
       "socioeconomic_status": "Middle Income",
       "residence_type": "Rural",
@@ -50828,7 +50828,7 @@
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Egyptian",
-      "religion": "Coptic Orthodox Christianity",
+      "religion": "Sunni Islam",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Low Income / Subsistence",
       "residence_type": "Rural",
@@ -55248,7 +55248,7 @@
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Ewe",
-      "religion": "Roman Catholic",
+      "religion": "Celestial Church of Christ",
       "education_level": "Vocational / Technical Training",
       "socioeconomic_status": "Middle Income",
       "residence_type": "Peri-Urban / Informal Settlement",
@@ -63789,7 +63789,7 @@
     "height_cm": 155.6,
     "occupation": "Retired teacher",
     "address": "House 90, Market Street, Nakuru",
-    "marital_status": "Married (polygamous, second wife)",
+    "marital_status": "Married",
     "has_insurance": true,
     "health_literacy": "Medium Health Literacy",
     "disposition": "Terrified of Financial Cost",
@@ -67726,7 +67726,7 @@
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Sudanese Arab",
-      "religion": "Coptic Orthodox Christianity",
+      "religion": "Sunni Islam",
       "education_level": "Vocational / Technical Training",
       "socioeconomic_status": "Lower-Middle Income",
       "residence_type": "Urban Slum / High-Density Settlement",
@@ -72733,7 +72733,7 @@
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
       "ethnicity": "Basotho",
-      "religion": "Roman Catholic",
+      "religion": "Zion Christian Church",
       "education_level": "Secondary Education",
       "socioeconomic_status": "Low Income / Subsistence",
       "residence_type": "Urban",
