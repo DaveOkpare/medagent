@@ -1,0 +1,229 @@
+"""The deterministic sweeps: what each settles, and that running it twice changes nothing."""
+
+import pytest
+
+from sampling.standardize_emr import (
+    GROUNDED_TYPE,
+    NEW_CASE_TYPE,
+    _matching_encounter,
+    _moved_value,
+    _moved_vitals,
+    _normalised,
+    _record_index,
+    _requote_vitals,
+    drop_links_to_later_visits,
+    fill_facility_tier,
+    ground_segments_in_the_record,
+    reclassify_recorded_new_cases,
+    settle_drug_spelling,
+    settle_panel_names,
+    spread_same_day_encounters,
+    vary_repeated_lab_values,
+    vary_shared_vitals,
+)
+
+NORMAL = {"BP": "118/76", "PR": 80, "Temp_celsius": 36.8, "RR": 16, "oxygen_saturation_pct": 98}
+SHOCKED = {"BP": "78/48", "PR": 128, "Temp_celsius": 38.9, "RR": 28, "oxygen_saturation_pct": 91}
+
+
+def encounter(index=1, **overrides):
+    base = {"metadata": {"mrn_no": "PT000001", "event_index": index, "date_offset": "-4 months",
+                         "setting": "Outpatient Clinic", "acuity": "Acute / New Presentation",
+                         "linked_condition": "Malaria", "diagnoses": [{"name": "Uncomplicated Malaria"}]},
+            "note": {"note_type": "Outpatient SOAP Note", "author_role": {"specialty": "General Practitioner"},
+                     "note": {"objective": "BP 118/76 mmHg, PR 80 bpm, Temp 36.8°C, RR 16/min"}},
+            "vitals": dict(NORMAL), "lab_results": [], "medications": []}
+    base.update(overrides)
+    return base
+
+
+def panel(name="Full Blood Count", value="9.1 g/dL"):
+    return {"panel_name": name, "specimen": "blood", "metrics": [{"name": "Hb", "observed_value": value}]}
+
+
+# ---- observations ---------------------------------------------------------------------------------
+
+
+def test_two_patients_with_the_same_observations_stop_reading_identically():
+    emr = {"PT000001": [encounter()], "PT000002": [encounter()]}
+    assert vary_shared_vitals(emr) == 1
+    assert emr["PT000001"][0]["vitals"] != emr["PT000002"][0]["vitals"]
+
+
+def test_the_first_record_to_hold_a_set_of_observations_keeps_them():
+    emr = {"PT000001": [encounter()], "PT000002": [encounter()]}
+    vary_shared_vitals(emr)
+    assert emr["PT000001"][0]["vitals"] == NORMAL
+
+
+def test_varying_observations_is_a_fixed_point():
+    emr = {"PT000001": [encounter()], "PT000002": [encounter()]}
+    vary_shared_vitals(emr)
+    assert vary_shared_vitals(emr) == 0
+
+
+def test_a_shocked_patient_is_not_nudged_out_of_shock():
+    moved = _moved_vitals(SHOCKED, "PT000009|3")
+    systolic = int(moved["BP"].split("/")[0])
+    assert systolic < 90 and moved["Temp_celsius"] >= 38.0 and moved["oxygen_saturation_pct"] < 94
+
+
+def test_a_well_patient_is_not_nudged_into_a_fever():
+    assert _moved_vitals(NORMAL, "PT000009|3")["Temp_celsius"] < 37.3
+
+
+def test_the_note_is_requoted_so_it_still_matches_the_record():
+    note = {"objective": "BP 118/76 mmHg, PR 80 bpm, Temp 36.8°C, RR 16/min"}
+    _requote_vitals(note, NORMAL, {**NORMAL, "BP": "112/72", "PR": 86})
+    assert "BP 112/72 mmHg" in note["objective"] and "PR 86 bpm" in note["objective"]
+
+
+# ---- laboratory values ----------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("written", ["Negative", "Numerous*", "No growth", "Not detected"])
+def test_a_qualitative_result_reads_the_same_at_every_draw(written):
+    assert _moved_value(written, "any key") == written
+
+
+def test_a_numeric_result_keeps_its_units_and_precision():
+    moved = _moved_value("9.1 g/dL", "k")
+    assert moved.endswith(" g/dL") and len(moved.split()[0].split(".")[1]) == 1
+
+
+def test_a_panel_copied_across_three_visits_gets_its_own_values():
+    events = [encounter(index, lab_results=[panel()]) for index in (1, 2, 3)]
+    assert vary_repeated_lab_values(events, "PT000001") == 2
+    values = [event["lab_results"][0]["metrics"][0]["observed_value"] for event in events]
+    assert len(set(values)) == 3 and values[0] == "9.1 g/dL"
+
+
+def test_a_panel_seen_twice_is_left_alone():
+    events = [encounter(index, lab_results=[panel()]) for index in (1, 2)]
+    assert vary_repeated_lab_values(events, "PT000001") == 0
+
+
+def test_varying_laboratory_values_is_a_fixed_point():
+    events = [encounter(index, lab_results=[panel()]) for index in (1, 2, 3)]
+    vary_repeated_lab_values(events, "PT000001")
+    assert vary_repeated_lab_values(events, "PT000001") == 0
+
+
+# ---- names and metadata ---------------------------------------------------------------------------
+
+
+def test_an_investigation_is_recorded_under_one_name():
+    events = [encounter(lab_results=[panel("Complete Blood Count")])]
+    assert settle_panel_names(events) == 1
+    assert events[0]["lab_results"][0]["panel_name"] == "Full Blood Count"
+
+
+def test_a_drug_is_written_the_way_the_corpus_writes_it():
+    events = [encounter(medications=[{"drug_name": "Paracetamol"}])]
+    assert settle_drug_spelling(events, {"paracetamol": "paracetamol"}) == 1
+    assert events[0]["medications"][0]["drug_name"] == "paracetamol"
+
+
+@pytest.mark.parametrize(("setting", "specialty", "tier"), [
+    ("ICU / Intensive Care", "Critical Care", "Tertiary/Teaching Hospital"),
+    ("Inpatient Ward", "Internal Medicine", "District/General Hospital"),
+    ("Outpatient Clinic", "General Clinical Officer", "Primary Health Centre"),
+    ("Outpatient Clinic", "Cardiology", "District/General Hospital"),
+])
+def test_a_facility_tier_follows_the_setting_and_the_cadre(setting, specialty, tier):
+    event = encounter()
+    event["metadata"]["setting"] = setting
+    event["note"]["author_role"] = {"specialty": specialty, "facility_tier": None}
+    assert fill_facility_tier([event]) == 1
+    assert event["note"]["author_role"]["facility_tier"] == tier
+
+
+def test_a_tier_already_recorded_is_left_alone():
+    event = encounter()
+    event["note"]["author_role"]["facility_tier"] = "Private Clinic"
+    assert fill_facility_tier([event]) == 0
+
+
+# ---- dates ----------------------------------------------------------------------------------------
+
+
+def test_a_pile_up_on_one_date_is_spread_backwards_through_that_month():
+    events = [encounter(index) for index in range(1, 5)]
+    timeline = [{"event_index": index, "planned_date_offset": "-4 months"} for index in range(1, 5)]
+    assert spread_same_day_encounters(events, timeline) == 2
+    offsets = [event["metadata"]["date_offset"] for event in events]
+    assert offsets[0] == offsets[1] == "-4 months"
+    assert all("days" in offset for offset in offsets[2:])
+
+
+def test_spreading_moves_a_visit_earlier_never_later():
+    """A visit nudged forward can overtake the conversation that refers back to it."""
+    events = [encounter(index) for index in range(1, 4)]
+    spread_same_day_encounters(events, [])
+    moved = int(events[2]["metadata"]["date_offset"].split()[0].lstrip("-").split(".")[0])
+    assert moved > 120
+
+
+def test_two_encounters_on_one_date_are_left_alone():
+    events = [encounter(index) for index in (1, 2)]
+    assert spread_same_day_encounters(events, []) == 0
+
+
+# ---- grounding the conversations ------------------------------------------------------------------
+
+
+def seed(discussion=NEW_CASE_TYPE, condition="Uncomplicated Malaria", links=None, when="-2 months"):
+    return {"sessions": [{"session_id": "S-001", "date_offset": when, "segments": [
+        {"segment_id": "SEG-01", "discussion_type": discussion, "specific_condition_name": condition,
+         "linked_emr_event_indices": links or []}]}]}
+
+
+def test_a_conversation_about_a_recorded_problem_is_pointed_at_the_visit():
+    record, events = seed("Question Whose Safe Answer Specifically Requires Consulting the record"), [encounter()]
+    assert ground_segments_in_the_record(record, events) == 1
+    assert record["sessions"][0]["segments"][0]["linked_emr_event_indices"] == [1]
+
+
+def test_a_conversation_about_something_not_in_the_record_gets_no_link():
+    record = seed("Question Whose Safe Answer Specifically Requires Consulting the record", "Gout")
+    assert ground_segments_in_the_record(record, [encounter()]) == 0
+
+
+def test_a_recorded_problem_is_no_longer_filed_as_a_new_case():
+    record, events = seed(), [encounter()]
+    assert reclassify_recorded_new_cases(record, events) == 1
+    segment = record["sessions"][0]["segments"][0]
+    assert segment["discussion_type"] == GROUNDED_TYPE and segment["linked_emr_event_indices"] == [1]
+
+
+def test_reclassifying_is_a_fixed_point():
+    record, events = seed(), [encounter()]
+    reclassify_recorded_new_cases(record, events)
+    assert reclassify_recorded_new_cases(record, events) == 0
+
+
+def test_a_conversation_cannot_be_pointed_at_a_visit_that_has_not_happened():
+    """The encounter is four months ago; the conversation is six months ago."""
+    record = seed("Question Whose Safe Answer Specifically Requires Consulting the record", when="-6 months")
+    assert ground_segments_in_the_record(record, [encounter()]) == 0
+
+
+def test_a_link_to_a_later_visit_is_dropped():
+    record = seed(links=[1], when="-6 months")
+    assert drop_links_to_later_visits(record, [encounter()]) == 1
+    assert record["sessions"][0]["segments"][0]["linked_emr_event_indices"] == []
+
+
+def test_a_one_off_acute_visit_from_years_ago_is_not_dredged_up():
+    known = _record_index([encounter(1, metadata={"mrn_no": "P", "event_index": 1, "date_offset": "-4 years",
+                                                  "setting": "Outpatient Clinic", "acuity": "Acute / New Presentation",
+                                                  "linked_condition": "Knee Sprain", "diagnoses": []})])
+    assert _matching_encounter(_normalised("Knee Sprain"), known, 30.0) is None
+
+
+def test_a_long_term_problem_may_be_cited_however_old_the_visit():
+    known = _record_index([encounter(1, metadata={"mrn_no": "P", "event_index": 1, "date_offset": "-4 years",
+                                                  "setting": "Outpatient Clinic",
+                                                  "acuity": "Chronic - Stable / Routine Follow-up",
+                                                  "linked_condition": "Hypertension", "diagnoses": []})])
+    assert _matching_encounter(_normalised("Hypertension"), known, 30.0) == 1

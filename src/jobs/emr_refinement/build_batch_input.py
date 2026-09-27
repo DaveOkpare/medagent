@@ -138,6 +138,18 @@ FIXED_RULES = (
     "instructions. Do not mention charts, protocols or styles by name.",
 )
 
+DISCHARGE_NOTE = "Hospital Discharge Summary"
+
+# A discharge summary is read by whoever sees the patient next, so it has to answer: how sick were
+# they on arrival, how long did they stay, and how were they the day they went home.
+DISCHARGE_BRIEF = (
+    "- this is the summary the next clinician reads, so it states the observations on admission and "
+    "the observations on the day of discharge, both as numbers",
+    "- it says how many days the patient stayed, and what happened on which day",
+    "- the discharge condition is what the patient could actually do that day: eating, walking, "
+    "wound state, what they went home on",
+)
+
 ADMISSION_RETURN = (
     '"note": {the same keys as the existing note, each a string}',
     '"length_of_stay_days": integer nights in the bed',
@@ -182,6 +194,10 @@ def _admission_brief(event: Dict[str, Any]) -> str:
     lines.append("- where the note has an observations field, read the chart back in it: the range the "
                  "observations moved through and the day the patient turned, not the fact that a chart "
                  "was kept")
+    lines.append("- the numbers are this patient's own. Two patients of the same age with the same "
+                 "illness do not produce the same chart, so do not reach for round or textbook values")
+    if event["note"].get("note_type") == DISCHARGE_NOTE:
+        lines += list(DISCHARGE_BRIEF)
     return "\n".join(lines)
 
 

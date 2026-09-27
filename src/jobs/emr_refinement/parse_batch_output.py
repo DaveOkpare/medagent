@@ -9,12 +9,13 @@ segment that points at it keeps pointing at the same visit.
 """
 
 import json
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from data.emr_refinement_seeds import canonical_panel
 from jobs.common.together_batch_client import parsed_object, reply_text
-from jobs.emr_refinement.build_batch_input import COHORTS, DATA_DIR, is_admission
+from jobs.emr_refinement.build_batch_input import COHORTS, DATA_DIR, DISCHARGE_NOTE, is_admission
 
 # A chart with fewer rounds than this is not a chart.
 MIN_ROUNDS_PER_DAY = 2
@@ -101,7 +102,29 @@ def rejection(refined: Dict[str, Any], event: Dict[str, Any]) -> Optional[str]:
         return f"changed or dropped the recorded result for {lost[0][0]} / {lost[0][1]}"
     if len(refined.get("imaging_results") or []) < len(event.get("imaging_results") or []):
         return "dropped an imaging study"
-    return _chart_problem(refined, event) if is_admission(event) else None
+    if not is_admission(event):
+        return None
+    wrong = _chart_problem(refined, event)
+    if wrong:
+        return wrong
+    return _discharge_problem(refined) if event["note"].get("note_type") == DISCHARGE_NOTE else None
+
+
+ADMISSION_NUMBERS = re.compile(r"admission[^.]*\d", re.I)
+DISCHARGE_NUMBERS = re.compile(r"discharge[^.]*?\d", re.I)
+STAY_LENGTH = re.compile(r"day \d|\d+ days?|\d+ nights?", re.I)
+
+
+def _discharge_problem(refined: Dict[str, Any]) -> Optional[str]:
+    """What a discharge summary still fails to tell the next clinician, or `None`."""
+    written = " ".join(str(value) for value in refined["note"].values())
+    if not ADMISSION_NUMBERS.search(written):
+        return "discharge summary with no observations at admission"
+    if not DISCHARGE_NUMBERS.search(written):
+        return "discharge summary with no observations at discharge"
+    if not STAY_LENGTH.search(written):
+        return "discharge summary that never says how long the stay was"
+    return None
 
 
 def _merged(refined: Dict[str, Any], event: Dict[str, Any]) -> None:
@@ -117,6 +140,45 @@ def _merged(refined: Dict[str, Any], event: Dict[str, Any]) -> None:
         event["fluid_balance"] = refined.get("fluid_balance") or []
 
 
+STAY_SENTENCE = (" Stayed {nights} night{plural}; observations moved from {first} to {last}"
+                 " by day {day}.")
+
+
+def refresh_plan_item(patient: Dict[str, Any], event: Dict[str, Any]) -> bool:
+    """Bring the patient's expected timeline into line with the refined encounter.
+
+    The plan item is the outline the encounter was written from, and the chat segments quote it. Once
+    an encounter grows a stay and a chart, the outline has to say so, or the record and the plan
+    disagree about how long the patient was in hospital.
+
+    Args:
+        patient: The patient's biodata entry, whose timeline is corrected in place.
+        event: The refined encounter.
+
+    Returns:
+        Whether the timeline changed.
+    """
+    chart = event.get("observation_chart") or []
+    nights = event.get("length_of_stay_days")
+    item = next((entry for entry in patient.get("expected_event_timeline") or []
+                 if entry.get("event_index") == event["metadata"]["event_index"]), None)
+    if item is None or not chart or not nights:
+        return False
+    first, last = chart[0].get("vitals") or {}, chart[-1].get("vitals") or {}
+    summary = STAY_SENTENCE.format(nights=nights, plural="" if nights == 1 else "s",
+                                   first=f"BP {first.get('BP')}, PR {first.get('PR')}",
+                                   last=f"BP {last.get('BP')}, PR {last.get('PR')}",
+                                   day=chart[-1].get("day"))
+    if summary.strip() in str(item.get("encounter_summary") or ""):
+        return False
+    item["encounter_summary"] = str(item.get("encounter_summary") or "").rstrip() + summary
+    highlights = item.setdefault("key_highlights", {})
+    serial = sorted({str(panel.get("panel_name")) for panel in event.get("lab_results") or [] if panel.get("day")})
+    if serial:
+        highlights["lab_highlights"] = [f"{name}: repeated through the stay" for name in serial]
+    return True
+
+
 def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
     """Check every answer and write the ones that hold up into the EMR.
 
@@ -127,6 +189,8 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
         (how many encounters were refined, counts of refusals by reason).
     """
     emr = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8")) for cohort, files in COHORTS.items()}
+    patients = {cohort: json.loads((DATA_DIR / files[0]).read_text(encoding="utf-8")) for cohort, files in COHORTS.items()}
+    by_mrn = {entry["mrn_no"]: entry for cohort in patients for entry in patients[cohort]}
     index = {(cohort, event["metadata"]["mrn_no"], event["metadata"]["event_index"]): event
              for cohort, cohort_emr in emr.items() for events in cohort_emr.values() for event in events}
     refined_count, refused = 0, {}
@@ -142,7 +206,11 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
             refused[reason] = refused.get(reason, 0) + 1
             continue
         _merged(refined, found[0])
+        patient = by_mrn.get(found[0]["metadata"]["mrn_no"])
+        if patient is not None and refresh_plan_item(patient, found[0]):
+            refused["(timelines refreshed)"] = refused.get("(timelines refreshed)", 0) + 1
         refined_count += 1
     for cohort, files in COHORTS.items():
         (DATA_DIR / files[1]).write_text(json.dumps(emr[cohort], indent=2, ensure_ascii=False), encoding="utf-8")
+        (DATA_DIR / files[0]).write_text(json.dumps(patients[cohort], indent=2, ensure_ascii=False), encoding="utf-8")
     return refined_count, refused

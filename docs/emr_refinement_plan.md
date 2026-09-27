@@ -77,6 +77,43 @@ Added to `src/schema/EMR.py`, all optional so nothing already stored becomes inv
   intensivist writes system by system with the day's targets.
 - **`CANONICAL_PANELS`** — one name per investigation.
 
+## 4a. What the deterministic sweeps already fixed
+
+`src/sampling/standardize_emr.py`, idempotent, no model call. Measured before and after:
+
+| Defect | before | after |
+|---|---|---|
+| note author has no facility tier | 3,491 | **0** |
+| one drug, two capitalisations | 191 | **0** |
+| two names for one investigation | 6 | **0** |
+| `for since this morning` | 83 | **0** |
+| identical vitals across patients/encounters | 603 | **0** |
+| identical lab panel and values 3+ times | 1,139 | **273** (qualitative results, which read the same at every draw) |
+| 3+ encounters on one date offset | 326 | **76** (offsets written in years, not months) |
+
+Plus two things the audit had not looked for:
+
+* **Chat-to-EMR linkage.** Train rose from 4,523 links (31.9% of segments) to 5,847 (41.2%); eval from
+  673 to 728. 1,081 segments filed as a *new case* for a problem the record already held were
+  reclassified as "New Presentation Contextually Grounded in a Past EMR Visit", which is what they
+  are — and which makes the task harder, since the assistant now has to find and reconcile the
+  earlier visit. Eval gains less because its patients have a median of 2 encounters against train's
+  14: raising eval linkage materially needs more eval encounters, which is generation work, not
+  linking work.
+* **Link chronology.** A link may only point at a visit at or before the conversation, and a one-off
+  acute visit more than a year old is passed over rather than dredged up. Long-term conditions may be
+  cited at any age, because they are still the patient's problem.
+
+Drug capitalisation was settled on the spelling the corpus already uses most often for each drug,
+which is lowercase generic (`paracetamol` 1,409 against `Paracetamol` 62) — the prescribing
+convention. `preferred_spellings` is the one place to change if you want Title Case instead.
+
+Laboratory values were varied deterministically rather than by a model: which metrics were sent and
+whether each was abnormal are clinical facts, and a numeric nudge inside a band that cannot change
+the abnormal flag is safer than asking a model to re-invent them. Each later draw is computed from
+the *first* draw, so the sweep is a fixed point instead of walking values further on every run. The
+serial results an admission should carry are a different matter, and those come from the batch.
+
 ## 5. Modification plan
 
 **The invariant: `event_index` never changes.** Chat segments point at encounters by index, so
@@ -92,11 +129,10 @@ rewritten to the depth and in the voice of its author.
 
 **Order of work**
 
-1. `--scope admissions` (1,676 encounters) — where the structural gap is. Run first, verify, commit.
+1. `--scope admissions` (1,676 encounters, including all 961 discharge summaries) — where the
+   structural gap is. Run first, verify, commit.
 2. `--scope visits` (7,469) — depth and voice only; no chart applies to a single visit.
-3. Deterministic sweeps afterwards, which need no model: canonicalise panel names and drug
-   capitalisation, fill the missing facility tiers from the author's cadre and the encounter setting,
-   and repair the `for since this morning` durations.
+3. Deterministic sweeps — **already done**, see section 4a.
 4. Re-run `audit_emr_detail.py`, the `viz/` cohort checks, and the four `fix_*.py` correctors to
    convergence.
 
@@ -116,7 +152,16 @@ python src/jobs/emr_refinement/run.py collect
 answer against the record it refines and keeps the original on any failure: a renamed or emptied note
 field, a note shorter than the one it replaces, a changed or dropped result, a dropped imaging study,
 a chart that stops before the stay does, fluid charted for a day the stay never had, or an
-observation no patient could have.
+observation no patient could have. A discharge summary is additionally refused unless it carries
+observations at admission, observations at discharge, and how long the stay was.
+
+A stay of N nights is charted across N+1 calendar days: admitted on day 1, discharged on day N+1.
+
+**The expected timeline is refreshed with the record.** Once an encounter grows a stay and a chart,
+`refresh_plan_item` appends the nights and the range the observations moved through to that patient's
+`expected_event_timeline` entry, and lists the serially-repeated panels under `lab_highlights`. The
+plan item is what the chat segments quote, so leaving it behind would have the outline and the record
+disagreeing about how long the patient was in hospital.
 
 Measured on three live admissions: 3,500–6,200 completion tokens each, producing 12–18 observation
 rounds, a day-by-day fluid balance and 5–21 dated laboratory entries. Input is 16.3 MB for the
