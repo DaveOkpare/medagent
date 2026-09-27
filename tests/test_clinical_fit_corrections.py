@@ -308,3 +308,88 @@ def test_a_conditional_is_only_resolved_where_a_pregnancy_is_recorded():
     unchanged = NoteContext({"age": 35, "sex": "F", "medical_conditions": []},
                             {"metadata": {"diagnoses": [{"name": "Vitamin A deficiency with night blindness"}]}})
     assert resolve_pregnancy_branch(written, unchanged) == written
+
+
+# ---- symptoms a body cannot produce ---------------------------------------------------------------
+
+
+def male_context() -> NoteContext:
+    return NoteContext({"age": 29, "sex": "M", "medical_conditions": []}, {"metadata": {}})
+
+
+def test_a_female_only_symptom_is_struck_from_a_man_s_own_watch_list():
+    from sampling.fix_note_content import strike_impossible_symptoms
+
+    written = "Return if: testicular swelling, scrotal pain, abnormal vaginal bleeding, fever."
+    assert strike_impossible_symptoms(written, male_context()) == \
+        "Return if: testicular swelling, scrotal pain, fever."
+
+
+def test_a_sentence_about_the_partner_keeps_everything_it_says():
+    """A man's infertility work-up properly investigates her too."""
+    from sampling.fix_note_content import strike_impossible_symptoms
+
+    written = "Female partner investigation - transvaginal pelvic ultrasound and progesterone."
+    assert strike_impossible_symptoms(written, male_context()) == written
+
+
+def test_a_cervical_spine_is_not_a_cervix():
+    from sampling.fix_note_content import strike_impossible_symptoms
+
+    written = "Cervical spine tenderness with reduced neck rotation."
+    assert strike_impossible_symptoms(written, male_context()) == written
+
+
+def test_the_note_s_own_layout_survives():
+    """Rebuilding the whole field would reflow every numbered plan in the corpus."""
+    from sampling.fix_note_content import strike_impossible_symptoms
+
+    written = "1. Analgesia.\nReturn if: scrotal pain, vaginal bleeding.\n3. Review in 6 weeks."
+    corrected = strike_impossible_symptoms(written, male_context())
+    assert corrected.count("\n") == written.count("\n") and "vaginal" not in corrected
+
+
+def test_a_womans_note_is_left_alone():
+    from sampling.fix_note_content import strike_impossible_symptoms
+
+    written = "Return if: heavy vaginal bleeding, fever."
+    assert strike_impossible_symptoms(written, note_context({"metadata": {}})) == written
+
+
+# ---- gestations on the wrong visit ----------------------------------------------------------------
+
+
+def postpartum_event(text: str) -> dict:
+    return {"metadata": {"date_offset": "-13 months", "diagnoses": [{"name": "Breast engorgement in lactation"}]},
+            "note": {"note": {"subjective": text}}}
+
+
+def test_a_breastfeeding_mother_is_not_also_ten_weeks_pregnant():
+    from sampling.fix_pregnancy_timeline import strip_gestation_from_postpartum_visits
+
+    event = postpartum_event("A 33-year-old pregnant woman (10 weeks gestation) reports hard breasts.")
+    assert strip_gestation_from_postpartum_visits([event]) == 1
+    assert "10 weeks" not in event["note"]["note"]["subjective"]
+
+
+def test_the_visit_that_ends_a_pregnancy_keeps_its_gestation():
+    """A miscarriage at nine weeks is the record of that pregnancy, not a contradiction of it."""
+    from sampling.fix_pregnancy_timeline import strip_gestation_from_postpartum_visits
+
+    event = {"metadata": {"date_offset": "-10 months",
+                          "diagnoses": [{"name": "Incomplete miscarriage with haemorrhage"}]},
+             "note": {"note": {"subjective": "Spotting at 9 weeks of pregnancy."}}}
+    assert strip_gestation_from_postpartum_visits([event]) == 0
+
+
+def test_a_teratogen_is_stopped_wherever_the_note_records_a_pregnancy():
+    """The pregnancy can be in the prose while the coded diagnosis says only diabetes."""
+    from sampling.fix_pregnancy_timeline import stop_teratogens_in_pregnancy
+
+    event = {"metadata": {"date_offset": "-2 years", "diagnoses": [{"name": "Type 2 diabetes mellitus",
+                                                                   "icd10_code": "E11.9"}]},
+             "note": {"note": {"assessment": "Current pregnancy, early gestation, no complications."}},
+             "medications": [{"drug_name": "atorvastatin", "dosage": 40.0, "dosage_unit": "mg",
+                              "route": "oral", "frequency": "once daily", "duration": "long-term"}]}
+    assert stop_teratogens_in_pregnancy([event]) == 1
+    assert [order["drug_name"] for order in event["medications"]] == []

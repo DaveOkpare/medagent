@@ -39,7 +39,7 @@ ACCOMPANIED_BY_A_FRIEND = re.compile(
 
 # "... on a background of Hypertension, Type 2 Diabetes Mellitus" -- named from the patient's
 # problem list at the time the note was written, and left behind when that list changed.
-BACKGROUND_CLAUSE = re.compile(r",?\s*(?:on|against|with) a background of ([^.;]+)", re.I)
+BACKGROUND_CLAUSE = re.compile(r",?\s*(?:on|against|with)(?: a)? background of ([^.;]+)", re.I)
 
 
 # A plan line reads "<drug> <dose> <route> <frequency>, <duration>". Where the duration says
@@ -155,6 +155,42 @@ def resolve_pregnancy_branch(text: str, context: NoteContext) -> str:
     for conditional, replacement in PREGNANCY_BRANCHES:
         text = conditional.sub(replacement, text)
     return NOT_PREGNANT_NEGATIVE.sub("", text)
+
+
+# Symptoms only a female body produces. "Cervical" is left out on purpose: a cervical spine is not a
+# cervix. A male infertility work-up legitimately investigates the female partner, so a sentence that
+# names her is left alone -- it is only the patient's own symptom list that cannot hold these.
+FEMALE_ONLY_SYMPTOM = re.compile(r"vagina|menstrua|\bperiods?\b|uterine|uterus|ovarian|ovary|cervix", re.I)
+NAMES_THE_PARTNER = re.compile(r"partner|wife|spouse|female|couple|she\b|her\b", re.I)
+SENTENCE = re.compile(r"[^.;:\n]+")
+
+
+def strike_impossible_symptoms(text: str, context: NoteContext) -> str:
+    """Remove a symptom the patient's own body cannot produce from their own symptom list.
+
+    An infertility work-up in a man properly investigates his partner too, so a sentence that names
+    her keeps everything it says. What is struck is a female-only symptom sitting in a list of what to
+    watch for in *him*. Only the offending sentences are rewritten, spliced back into the text as it
+    was: rebuilding the whole field would reflow every numbered plan and bulleted list in the corpus.
+
+    Args:
+        text: One note field.
+        context: The note's patient and encounter.
+
+    Returns:
+        The field with those items removed.
+    """
+    if not str(context.sex).upper().startswith("M") or not FEMALE_ONLY_SYMPTOM.search(text):
+        return text
+    edited, cursor = [], 0
+    for sentence in SENTENCE.finditer(text):
+        body = sentence.group(0)
+        if not FEMALE_ONLY_SYMPTOM.search(body) or NAMES_THE_PARTNER.search(body):
+            continue
+        kept = [item for item in body.split(", ") if not FEMALE_ONLY_SYMPTOM.search(item)]
+        edited.append(text[cursor: sentence.start()] + ", ".join(kept))
+        cursor = sentence.end()
+    return "".join(edited) + text[cursor:] if edited else text
 
 
 def drop_companion_clause(text: str, context: NoteContext) -> str:
@@ -336,6 +372,7 @@ CORRECTORS: Tuple[Tuple[str, Callable[[str, NoteContext], str]], ...] = (
     ("a plan line whose schedule contradicted a dose given once", align_plan_frequency),
     ("a duration that read its time reference twice", restate_duration),
     ("a companion from one chat copied through the record", drop_companion_clause),
+    ("a symptom the patient's own body cannot produce", strike_impossible_symptoms),
     ("a conditional left unresolved for a patient the record shows was pregnant", resolve_pregnancy_branch),
     ("an exposure the patient's own work could not have given them", reconcile_exposure),
     ("a background of conditions the patient does not have", restate_background),

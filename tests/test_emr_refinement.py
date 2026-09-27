@@ -140,9 +140,26 @@ def test_fluid_charted_for_a_day_the_stay_never_had_is_refused():
     assert rejection(refinement(fluid_balance=[{"day": 9}]), admission()).startswith("fluid balance charted")
 
 
-def test_a_note_shorter_than_the_one_it_refines_is_refused():
+def test_a_note_much_shorter_than_the_one_it_refines_is_refused():
     event = admission(note={"reason": "x" * 400, "daily_notes": "y" * 400})
-    assert rejection(refinement(), event) == "note is shorter than the one it refines"
+    assert rejection(refinement(), event) == "note is much shorter than the one it refines"
+
+
+def test_a_note_a_few_per_cent_shorter_has_been_tightened_not_gutted():
+    """A refinement that comes back at 96% of the length is the same note, edited."""
+    event = admission(note={"reason": "x" * 100, "daily_notes": "y" * 100})
+    assert rejection(refinement(note={"reason": "a" * 96, "daily_notes": "b" * 96}), event) is None
+
+
+def test_extra_keys_are_over_delivery_not_a_refusal():
+    """A signature or a follow-up heading is the model giving more, not a field gone missing."""
+    tidy = refinement()
+    assert rejection({**tidy, "note": {**tidy["note"], "signature": "Dr A"}}, admission()) is None
+
+
+def test_a_missing_required_field_is_still_refused():
+    tidy = refinement()
+    assert rejection({**tidy, "note": {"reason": tidy["note"]["reason"]}}, admission()) == "note fields differ"
 
 
 def test_renaming_a_note_field_is_refused():

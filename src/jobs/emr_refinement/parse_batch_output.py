@@ -29,6 +29,9 @@ from jobs.emr_refinement.build_batch_input import COHORTS, DATA_DIR, DISCHARGE_N
 
 # A chart with fewer rounds than this is not a chart.
 MIN_ROUNDS_PER_DAY = 2
+# A refined note that comes back a few per cent shorter has been tightened, not gutted. Real loss of
+# content shows up well below this.
+MIN_LENGTH_RATIO = 0.9
 # Physiology a human being can have. Anything outside these is a typing slip, not a sick patient.
 PLAUSIBLE = {"PR": (25, 230), "RR": (6, 80), "Temp_celsius": (28.0, 43.0), "oxygen_saturation_pct": (40, 100)}
 # A child's blood pressure runs lower than an adult's, and a chart that hands a twelve-year-old an
@@ -146,15 +149,21 @@ def rejection(refined: Dict[str, Any], event: Dict[str, Any]) -> Optional[str]:
     """
     note = (event.get("note") or {}).get("note") or {}
     written = refined.get("note")
-    if not isinstance(written, dict) or set(written) != set(note):
+    # Extra keys are the model over-delivering -- a signature, a follow-up heading, or the results
+    # repeated inside the note. The required fields are what gets stored, so only a missing one is a
+    # refusal.
+    if not isinstance(written, dict) or set(note) - set(written):
         return "note fields differ"
     misshapen = _malformed(refined)
     if misshapen:
         return misshapen
-    if any(not str(value or "").strip() and str(note.get(field) or "").strip() for field, value in written.items()):
+    if any(not str(written.get(field) or "").strip() and str(note.get(field) or "").strip() for field in note):
         return "empties a note field the original had filled"
-    if len(" ".join(str(v) for v in written.values())) < len(" ".join(str(v) for v in note.values())):
-        return "note is shorter than the one it refines"
+    # Measured over the required fields only, since extras are dropped rather than stored.
+    before = len(" ".join(str(value) for value in note.values()))
+    after = len(" ".join(str(written.get(field) or "") for field in note))
+    if before and after < MIN_LENGTH_RATIO * before:
+        return "note is much shorter than the one it refines"
     established = _metric_values(event.get("lab_results") or [])
     # Folded only for the comparison: the corpus spells one panel two ways, but the refusal should
     # name it the way the record does.
@@ -198,7 +207,7 @@ def _discharge_problem(refined: Dict[str, Any], event: Dict[str, Any]) -> Option
 
 def _merged(refined: Dict[str, Any], event: Dict[str, Any]) -> None:
     """Write one accepted refinement into the encounter, in place, index untouched."""
-    event["note"]["note"] = {field: str(value).strip() for field, value in refined["note"].items()}
+    event["note"]["note"] = {field: str(refined["note"][field]).strip() for field in event["note"]["note"]}
     panels = _dicts(refined.get("lab_results"))
     for panel in panels:
         panel["panel_name"] = canonical_panel(str(panel.get("panel_name")))

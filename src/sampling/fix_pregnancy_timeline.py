@@ -37,6 +37,11 @@ INCIDENTAL_DIAGNOSIS = re.compile(r"^Pregnant state, incidental \((\d{1,2}) week
 INCIDENTAL_SENTENCE = re.compile(r"\s*(?:She|He|They) is (\d{1,2}) weeks' pregnant by dates[^.]*\.")
 # A note states a gestation in whichever register its author used: "24 weeks gestation", "28 weeks'
 # gestation" with a typographic apostrophe, "34-week pregnancy", "9 wk gestation".
+# The clause that states a gestation, with the wrapping a note puts around it, so removing it does not
+# leave ", ," behind.
+GESTATION_CLAUSE = re.compile(
+    r",?\s*(?:\(|\b)(?:who is |she is |currently )?(?:at |now )?\d{1,2}\s*[\s\u2010-\u2015-]*(?:weeks?|wks?)['\u2019]?"
+    r"\s*(?:pregnant|pregnancy|gestation|of gestation|of pregnancy)(?:\s+by dates)?\)?", re.I)
 STATED_GESTATION = re.compile(
     r"(\d{1,2})\s*[\s\u2010-\u2015-]*(?:weeks?|wks?)['\u2019]?\s*"
     r"(?:pregnant|pregnancy|gestation|of gestation|of pregnancy)", re.I)
@@ -393,10 +398,16 @@ def rehome_postpartum_visits(events: List[Dict[str, Any]], timeline: List[Dict[s
     # The pregnancies are dated once, before anything moves: a move changes what the record dates, and
     # re-reading it mid-pass lets two visits push each other back and forth for ever.
     conceptions, placed = _anchors(events), list(events)
+    # A visit already older than every pregnancy the record dates has nowhere further back to go.
+    # Without this, a record describing more conceptions than a person could have had walks the same
+    # visit further into the past on every run.
+    earliest = max(conceptions, default=0.0)
     for event in placed:
         if not _is_postpartum(event) or _narrated_weeks(event) or _ends_a_pregnancy(event):
             continue
         days = _days_ago(event)
+        if days >= earliest:
+            continue
         carrying = next((conception for conception in conceptions
                          if conception - PREGNANCY_DAYS < days < conception), None)
         if carrying is None:
@@ -404,6 +415,107 @@ def rehome_postpartum_visits(events: List[Dict[str, Any]], timeline: List[Dict[s
         _redate(event, timeline, _rehomed_days(carrying, placed))
         moved += 1
     return moved
+
+
+# A visit can say "pregnancy" in its ICD code rather than in the diagnosis it spells out: O24 is
+# diabetes in pregnancy, and the word never appears in the name.
+PREGNANCY_ICD_PREFIXES = ("O0", "O1", "O2", "O3", "O4", "Z33", "Z34", "Z35", "Z36")
+# A note that assesses "current pregnancy, early gestation" has recorded the pregnancy as surely as
+# an obstetric code would, and a teratogen has to come off either way.
+PREGNANCY_IN_PROSE = re.compile(r"\b(?:currently pregnant|current pregnancy|is pregnant|antenatal|"
+                                r"in pregnancy|of pregnancy|weeks'? gestation|gravid)\b", re.I)
+
+
+def _recorded_as_pregnant(event: Dict[str, Any]) -> bool:
+    """Whether this encounter records the patient as pregnant, by name, by code, or in the note."""
+    entries = event["metadata"].get("diagnoses") or []
+    if any("pregnan" in str(entry.get("name") or "").lower() for entry in entries):
+        return True
+    if any(str(entry.get("icd10_code") or "").startswith(PREGNANCY_ICD_PREFIXES) for entry in entries):
+        return True
+    if _narrated_weeks(event) is not None:
+        return True
+    return any(PREGNANCY_IN_PROSE.search(value) for value in _note_fields(event).values())
+
+
+def strip_gestation_from_postpartum_visits(events: List[Dict[str, Any]]) -> int:
+    """Take a current gestation out of a visit about a body that has finished a pregnancy.
+
+    A note treating engorged breasts in a woman who is feeding her baby, which also describes her as
+    ten weeks pregnant, has two pregnancies in one sentence. The visit is about the one that ended, so
+    the gestation belongs to the other and comes out.
+
+    Args:
+        events: The patient's encounters, corrected in place.
+
+    Returns:
+        How many note fields were corrected.
+    """
+    corrected = 0
+    for event in events:
+        if not _is_postpartum(event) or _ends_a_pregnancy(event):
+            continue
+        note = (event.get("note") or {}).get("note") or {}
+        for field, value in _note_fields(event).items():
+            without = GESTATION_CLAUSE.sub("", value)
+            if without != value:
+                note[field] = re.sub(r"\s+([.,;])", r"\1", re.sub(r"\s{2,}", " ", without)).strip()
+                corrected += 1
+    return corrected
+
+
+def redate_narrated_gestations(events: List[Dict[str, Any]]) -> int:
+    """Correct a gestation a note states that no pregnancy in the record can hold.
+
+    Two visits five months apart cannot both be at ten weeks. Where the record fixes a conception --
+    through a delivery, a miscarriage, or a gestation stated elsewhere -- and a note's own figure
+    fits none of them, the figure is brought onto the pregnancy the patient was actually carrying.
+
+    Args:
+        events: The patient's encounters, corrected in place.
+
+    Returns:
+        How many note fields were corrected.
+    """
+    anchors = _anchors(events)
+    corrected = 0
+    for event in events:
+        stated = _narrated_weeks(event)
+        if stated is None or _ends_a_pregnancy(event):
+            continue
+        implied = _conception_days_ago(event, stated)
+        if any(abs(implied - anchor) <= CONCEPTION_TOLERANCE_DAYS for anchor in anchors):
+            continue
+        fitting = next((weeks for anchor in anchors for weeks in (_weeks_from(anchor, event),) if weeks), None)
+        if fitting is None or fitting == stated:
+            continue
+        note = (event.get("note") or {}).get("note") or {}
+        for field, value in _note_fields(event).items():
+            rewritten = STATED_GESTATION.sub(
+                lambda match: match.group(0).replace(match.group(1), str(fitting), 1), value)
+            if rewritten != value:
+                note[field] = rewritten
+                corrected += 1
+    return corrected
+
+
+def stop_teratogens_in_pregnancy(events: List[Dict[str, Any]]) -> int:
+    """Stop the drugs that must not continue, on every visit the record shows was during a pregnancy.
+
+    The withdrawal used to run only where this script was itself adding the pregnancy, which left a
+    teratogen standing wherever the pregnancy had been recorded by something else.
+
+    Args:
+        events: The patient's encounters, corrected in place.
+
+    Returns:
+        How many orders were stopped.
+    """
+    stopped = 0
+    for event in events:
+        if _recorded_as_pregnant(event) and not _is_postpartum(event):
+            stopped += withdraw_unsafe_orders(event)
+    return stopped
 
 
 def correct_patient(events: List[Dict[str, Any]], timeline: List[Dict[str, Any]]) -> Counter:
@@ -419,6 +531,9 @@ def correct_patient(events: List[Dict[str, Any]], timeline: List[Dict[str, Any]]
     counts: Counter = Counter()
     counts["fundal heights corrected"] += correct_fundal_heights(events)
     counts["postpartum visits moved"] += rehome_postpartum_visits(events, timeline)
+    counts["teratogens stopped for a recorded pregnancy"] += stop_teratogens_in_pregnancy(events)
+    counts["gestations taken out of postpartum visits"] += strip_gestation_from_postpartum_visits(events)
+    counts["gestations brought onto the pregnancy the record dates"] += redate_narrated_gestations(events)
     counts.update(_redate_stamps(events))
     counts["pregnancies noted on the visits during them"] += record_the_pregnancy(events)
     return counts
