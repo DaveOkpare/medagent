@@ -76,8 +76,18 @@ class NoteContext:
     def has_background(self, named: str) -> bool:
         """Whether a diagnosis named in the note is one this patient actually carries."""
         listed = [entry.lower() for entry in self.patient.get("medical_conditions") or []]
-        wanted = named.lower().strip()
-        return any(wanted in entry or entry in wanted for entry in listed)
+        wanted = _folded_name(named)
+        return any(wanted in _folded_name(entry) or _folded_name(entry) in wanted for entry in listed)
+
+    def names_one_condition(self, named: str) -> bool:
+        """Whether this phrase is a condition in its own right rather than several joined by 'and'.
+
+        "Grief and Bereavement" is one condition; "hypertension and chronic kidney disease" is two,
+        and the difference decides whether the phrase may be split before each half is checked.
+        """
+        wanted = _folded_name(named)
+        return any(wanted == _folded_name(entry) or wanted in _folded_name(entry)
+                   for entry in self.patient.get("medical_conditions") or [])
 
     @property
     def medications(self) -> list:
@@ -182,11 +192,39 @@ def restate_background(text: str, context: NoteContext) -> str:
     match = BACKGROUND_CLAUSE.search(text)
     if match is None:
         return text
-    kept = [named for named in _named_conditions(match.group(1)) if context.has_background(named)]
+    listed = [name for part in _named_conditions(match.group(1)) for name in _conjuncts(part, context)]
+    kept = [named for named in listed if context.has_background(named)]
     clause = match.group(0)
     lead_in = clause[: clause.lower().index("background of")]
     replacement = f"{lead_in}background of {', '.join(kept)}" if kept else ""
     return text[:match.start()] + replacement + text[match.end():]
+
+
+# The corpus writes clinical text with typographic hyphens, so "long-standing" and "long\u2011standing"
+# must compare equal.
+_NAME_TYPOGRAPHY = str.maketrans({character: "-" for character in "\u2010\u2011\u2012\u2013\u2014\u2212"}
+                                 | {character: " " for character in "\u00a0\u2007\u2009\u202f"})
+CONJUNCTION = re.compile(r"\s+and\s+", re.I)
+
+
+def _folded_name(name: str) -> str:
+    """A condition name with typographic punctuation folded, for comparing."""
+    return " ".join(name.translate(_NAME_TYPOGRAPHY).lower().split())
+
+
+def _conjuncts(part: str, context: "NoteContext") -> list:
+    """One background item, split where it names two conditions joined by 'and'.
+
+    Args:
+        part: One comma-separated item of a background clause.
+        context: The note's patient, which says whether the phrase is one condition or two.
+
+    Returns:
+        The conditions the phrase names.
+    """
+    if context.names_one_condition(part) or not CONJUNCTION.search(part):
+        return [part]
+    return [half.strip() for half in CONJUNCTION.split(part) if half.strip()]
 
 
 def _named_conditions(clause: str) -> list:

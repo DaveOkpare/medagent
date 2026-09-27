@@ -1191,7 +1191,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Postpartum Hemorrhage",
-        "encounter_summary": "Beatrice was admitted for surgery with heavy vaginal bleeding soaking pads with clots and dizziness starting 30 minutes after a vaginal delivery. Pale, sweaty, hypotensive, tachycardic, soft boggy uterus above the umbilicus, estimated blood loss 1,200 mL, no vaginal or cervical tears seen. Diagnosed with Primary postpartum haemorrhage from uterine atony; call for help, uterine massage, IV oxytocin infusion, tranexamic acid, misoprostol, two large-bore lines with warmed fluids, crossmatch and transfuse, catheterise, bimanual compression and theatre if bleeding persists.",
+        "encounter_summary": "Beatrice was admitted for surgery with heavy vaginal bleeding soaking pads with clots and dizziness starting 30 minutes after a vaginal delivery. Pale, sweaty, hypotensive, tachycardic, soft boggy uterus above the umbilicus, estimated blood loss 1,200 mL, no vaginal or cervical tears seen. Diagnosed with Primary postpartum haemorrhage from uterine atony; call for help, uterine massage, IV oxytocin infusion, tranexamic acid, misoprostol, two large-bore lines with warmed fluids, crossmatch and transfuse, catheterise, bimanual compression and theatre if bleeding persists. Stayed 6 nights; observations moved from BP 78/49, PR 114 to BP 138/94, PR 58 by day 6.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Primary postpartum haemorrhage from uterine atony"
@@ -1201,9 +1201,9 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Full Blood Count: Hemoglobin 5.9 g/dL",
-            "Coagulation Screen: INR 1.6, Activated partial thromboplastin time 48 s",
-            "Blood Group and Crossmatch: within normal limits"
+            "Blood Group and Crossmatch: repeated through the stay",
+            "Coagulation Screen: repeated through the stay",
+            "Full Blood Count: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -1225,7 +1225,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Eclampsia / Severe Pre-eclampsia",
-        "encounter_summary": "Beatrice was admitted to intensive care with severe headache, blurred vision and upper abdominal pain followed by a generalised seizure at 34 weeks of pregnancy, since this morning before arrival. Severely hypertensive, drowsy but rousable, hyperreflexia with clonus, generalised oedema, fundal height consistent with 34 weeks, fetal heart 148. Diagnosed with Eclampsia; left lateral position and airway, magnesium sulfate (Pritchard regimen), IV labetalol or oral nifedipine to BP below 160/110, catheter and fluid balance, stabilise then expedite delivery.",
+        "encounter_summary": "Beatrice was admitted to intensive care with severe headache, blurred vision and upper abdominal pain followed by a generalised seizure at 34 weeks of pregnancy, since this morning before arrival. Severely hypertensive, drowsy but rousable, hyperreflexia with clonus, generalised oedema, fundal height consistent with 34 weeks, fetal heart 148. Diagnosed with Eclampsia; left lateral position and airway, magnesium sulfate (Pritchard regimen), IV labetalol or oral nifedipine to BP below 160/110, catheter and fluid balance, stabilise then expedite delivery. Stayed 5 nights; observations moved from BP 186/122, PR 85 to BP 118/72, PR 98 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Eclampsia"
@@ -1234,11 +1234,11 @@
             "Severely raised blood pressure"
           ],
           "lab_highlights": [
-            "Full Blood Count: Platelet Count 82 x10^9/L",
-            "Renal Function Panel: within normal limits",
-            "Liver Function Tests: ALT 186 U/L",
-            "Urinalysis (Dipstick): Protein 3+",
-            "Coagulation Screen: INR 1.6, Activated partial thromboplastin time 48 s"
+            "Coagulation Screen: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Liver Function Tests: repeated through the stay",
+            "Urinalysis (Dipstick): repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -2818,7 +2818,7 @@
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
         "linked_condition": "Cholera",
-        "encounter_summary": "Patient presents with sudden profuse watery diarrhea, 'rice-water' appearance and leg cramps. Assessment reveals signs of severe dehydration with very poor skin turgor. Consistent with Cholera; isolate to prevent transmission discussed and arranged. Patient admission arranged given the acuity of this presentation.",
+        "encounter_summary": "Patient presents with sudden profuse watery diarrhea, 'rice-water' appearance and leg cramps. Assessment reveals signs of severe dehydration with very poor skin turgor. Consistent with Cholera; isolate to prevent transmission discussed and arranged. Patient admission arranged given the acuity of this presentation. Stayed 6 nights; observations moved from BP 85/50, PR 150 to BP 130/90, PR 65 by day 6.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Cholera"
@@ -2827,7 +2827,10 @@
             "gi dehydration pattern, life threatening range"
           ],
           "lab_highlights": [
-            "Stool Studies: Stool culture"
+            "Arterial Blood Gas: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Stool Studies: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -3934,7 +3937,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Patient reports a history of severe bone/joint pain, onset over 4-5 days and fatigue. Clinical findings include no focal neurological deficit with tenderness over long bones. Clinical picture fits Chronic Kidney Disease flare; management plan: monitor for acute chest syndrome. Patient admitted for closer monitoring given the severity of presentation.",
+        "encounter_summary": "Patient reports a history of severe bone/joint pain, onset over 4-5 days and fatigue. Clinical findings include no focal neurological deficit with tenderness over long bones. Clinical picture fits Chronic Kidney Disease flare; management plan: monitor for acute chest syndrome. Patient admitted for closer monitoring given the severity of presentation. Stayed 2 nights; observations moved from BP 114/80, PR 86 to BP 128/90, PR 84 by day 2.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic Kidney Disease flare"
@@ -3943,7 +3946,8 @@
             "febrile infectious pattern, mild range"
           ],
           "lab_highlights": [
-            "Full Blood Count: Hemoglobin (Hb)"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -11047,7 +11051,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypertensive Crisis (urgency/emergency)",
-        "encounter_summary": "Mukamana was admitted to intensive care with severe headache, blurred vision, nausea and dizziness for a few hours, having run out of antihypertensives. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Diagnosed with Hypertensive emergency; admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring.",
+        "encounter_summary": "Mukamana was admitted to intensive care with severe headache, blurred vision, nausea and dizziness for a few hours, having run out of antihypertensives. Severely hypertensive, confused, bilateral papilloedema, bibasal crackles, proteinuria and rising creatinine. Diagnosed with Hypertensive emergency; admitted to high dependency for IV labetalol infusion to lower mean arterial pressure by no more than 25% in the first hour, renal and cardiac monitoring. Stayed 5 nights; observations moved from BP 186/122, PR 84 to BP 118/78, PR 68 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertensive emergency"
@@ -11056,9 +11060,10 @@
             "Severely raised blood pressure"
           ],
           "lab_highlights": [
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Urinalysis (Dipstick): Protein 3+",
-            "Cardiac Troponin I: within normal limits"
+            "Cardiac Troponin I: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Urinalysis (Dipstick): repeated through the stay"
           ],
           "imaging_highlights": [
             "Head CT: No acute intracranial abnormality"
@@ -11814,7 +11819,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Diabetic Ketoacidosis (DKA)",
-        "encounter_summary": "Baraka was admitted to intensive care with excessive thirst, frequent urination, vomiting, abdominal pain and fast deep breathing for 2 days. Dehydrated with dry mucosa, Kussmaul breathing, fruity breath, diffuse abdominal tenderness, drowsy but rousable. Diagnosed with Diabetic ketoacidosis; dKA protocol: 0.9% saline resuscitation, fixed-rate insulin 0.1 units/kg/hour, potassium replacement, hourly glucose and ketones, add dextrose when glucose below 14 mmol/L; paediatric fluids given slowly to reduce cerebral oedema risk.",
+        "encounter_summary": "Baraka was admitted to intensive care with excessive thirst, frequent urination, vomiting, abdominal pain and fast deep breathing for 2 days. Dehydrated with dry mucosa, Kussmaul breathing, fruity breath, diffuse abdominal tenderness, drowsy but rousable. Diagnosed with Diabetic ketoacidosis; dKA protocol: 0.9% saline resuscitation, fixed-rate insulin 0.1 units/kg/hour, potassium replacement, hourly glucose and ketones, add dextrose when glucose below 14 mmol/L; paediatric fluids given slowly to reduce cerebral oedema risk. Stayed 3 nights; observations moved from BP 101/64, PR 85 to BP 132/90, PR 92 by day 3.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Diabetic ketoacidosis"
@@ -11823,11 +11828,12 @@
             "Tachypnoea"
           ],
           "lab_highlights": [
-            "Blood Ketones and Glucose: Beta-hydroxybutyrate 7.8 mmol/L, Glucose 38.2 mmol/L",
-            "Arterial Blood Gas: pH 7.08, Bicarbonate 6 mmol/L, Lactate 6.4 mmol/L",
-            "Serum Electrolytes: within normal limits",
-            "Renal Function Panel: within normal limits",
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L"
+            "Arterial Blood Gas: repeated through the stay",
+            "Blood Ketones: repeated through the stay",
+            "Blood Ketones and Glucose: repeated through the stay",
+            "Capillary Glucose: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -23802,7 +23808,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Malaria with Complications (severe anemia, hypoglycemia)",
-        "encounter_summary": "Adjoa was admitted to intensive care with fever, vomiting, extreme weakness, breathlessness and increasing drowsiness for 3 days. Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L. Diagnosed with Severe falciparum malaria with severe anaemia and hypoglycaemia; 10% dextrose bolus then maintenance, IV artesunate, transfuse packed red cells, hourly glucose until stable, then oral ACT.",
+        "encounter_summary": "Adjoa was admitted to intensive care with fever, vomiting, extreme weakness, breathlessness and increasing drowsiness for 3 days. Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L. Diagnosed with Severe falciparum malaria with severe anaemia and hypoglycaemia; 10% dextrose bolus then maintenance, IV artesunate, transfuse packed red cells, hourly glucose until stable, then oral ACT. Stayed 1 night; observations moved from BP 101/64, PR 85 to BP 118/78, PR 76 by day 2.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Severe falciparum malaria with severe anaemia and hypoglycaemia"
@@ -23812,11 +23818,12 @@
             "Tachypnoea"
           ],
           "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Blood Group and Crossmatch: within normal limits"
+            "Blood Film for Malaria Parasites: repeated through the stay",
+            "Blood Group and Crossmatch: repeated through the stay",
+            "Coagulation Screen: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -26227,7 +26234,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Sepsis / Septic Shock",
-        "encounter_summary": "Njoroge was admitted to intensive care with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 2 days. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Diagnosed with Septic shock; sepsis bundle within the first hour: cultures, IV broad-spectrum antibiotics, 30 mL/kg crystalloid, vasopressors for persistent hypotension, catheter for urine output.",
+        "encounter_summary": "Njoroge was admitted to intensive care with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 2 days. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Diagnosed with Septic shock; sepsis bundle within the first hour: cultures, IV broad-spectrum antibiotics, 30 mL/kg crystalloid, vasopressors for persistent hypotension, catheter for urine output. Stayed 5 nights; observations moved from BP 77/49, PR 85 to BP 135/95, PR 76 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Septic shock"
@@ -26237,12 +26244,12 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
-            "Blood Culture: Growth at 48 hours Gram-negative bacilli",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Serum Lactate: Lactate 6.8 mmol/L",
-            "C-Reactive Protein: CRP 184 mg/L",
-            "Malaria Rapid Diagnostic Test: within normal limits"
+            "Blood Culture: repeated through the stay",
+            "C-Reactive Protein: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Malaria Rapid Diagnostic Test: repeated through the stay",
+            "Serum Lactate: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -27434,7 +27441,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)",
-        "encounter_summary": "Ayodele was admitted to intensive care with torrential watery diarrhoea and vomiting for a few hours with collapse and no urine since morning. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Diagnosed with Hypovolaemic shock from severe dehydration due to acute watery diarrhoea; two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert, single-dose antibiotic.",
+        "encounter_summary": "Ayodele was admitted to intensive care with torrential watery diarrhoea and vomiting for a few hours with collapse and no urine since morning. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Diagnosed with Hypovolaemic shock from severe dehydration due to acute watery diarrhoea; two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert, single-dose antibiotic. Stayed 5 nights; observations moved from BP 76/49, PR 85 to BP 132/92, PR 70 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea"
@@ -27443,9 +27450,10 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Stool Cholera Rapid Test and Culture: V. cholerae O1 rapid antigen Positive, Culture Vibrio cholerae O1 Ogawa",
-            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L",
-            "Arterial Blood Gas: pH 7.08, Bicarbonate 6 mmol/L, Lactate 6.4 mmol/L"
+            "Arterial Blood Gas: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Stool Cholera Rapid Test and Culture: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -30599,7 +30607,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Bronchiectasis",
-        "encounter_summary": "Mutuku was admitted to the ward with fever, more sputum than usual with streaks of blood and breathlessness for 2 days. Febrile, increased sputum volume with streaks of blood, hypoxic on air. Diagnosed with Infective exacerbation of bronchiectasis; admitted for IV antibiotics guided by sputum culture, oxygen and intensive chest physiotherapy.",
+        "encounter_summary": "Mutuku was admitted to the ward with fever, more sputum than usual with streaks of blood and breathlessness for 2 days. Febrile, increased sputum volume with streaks of blood, hypoxic on air. Diagnosed with Infective exacerbation of bronchiectasis; admitted for IV antibiotics guided by sputum culture, oxygen and intensive chest physiotherapy. Stayed 5 nights; observations moved from BP 117/76, PR 85 to BP 117/74, PR 71 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Infective exacerbation of bronchiectasis"
@@ -30609,8 +30617,10 @@
             "Hypoxaemia on room air"
           ],
           "lab_highlights": [
-            "Sputum Culture and Sensitivity: Growth Pseudomonas aeruginosa",
-            "Sputum GeneXpert MTB/RIF: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Sputum Culture and Sensitivity: repeated through the stay",
+            "Sputum GeneXpert MTB/RIF: repeated through the stay"
           ],
           "imaging_highlights": [
             "Chest CT: Bilateral lower lobe bronchiectasis"
@@ -31157,7 +31167,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Post-traumatic stress disorder (conflict/trauma-related)",
-        "encounter_summary": "Aisha was admitted to the ward with nightmares, flashbacks, jumpiness, avoidance of reminders and poor sleep for 3 months after witnessing violent conflict. Dissociative episodes, severe insomnia, intrusive memories throughout the day, passive suicidal thoughts. Diagnosed with Post-traumatic stress disorder; weekly trauma-focused therapy, safety plan, psychiatry review and protection services linkage.",
+        "encounter_summary": "Aisha was admitted to the ward with nightmares, flashbacks, jumpiness, avoidance of reminders and poor sleep for 3 months after witnessing violent conflict. Dissociative episodes, severe insomnia, intrusive memories throughout the day, passive suicidal thoughts. Diagnosed with Post-traumatic stress disorder; weekly trauma-focused therapy, safety plan, psychiatry review and protection services linkage. Stayed 5 nights; observations moved from BP 112/72, PR 78 to BP 118/80, PR 68 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Post-traumatic stress disorder"
@@ -31165,7 +31175,11 @@
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
-          "lab_highlights": [],
+          "lab_highlights": [
+            "Admission Screen: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay"
+          ],
           "imaging_highlights": [],
           "medication_highlights": [],
           "note_highlights": [
@@ -31292,7 +31306,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Cerebral Malaria",
-        "encounter_summary": "Abebe was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 1 day. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious.",
+        "encounter_summary": "Abebe was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 1 day. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious. Stayed 3 nights; observations moved from BP 136/86, PR 84 to BP 118/68, PR 78 by day 3.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Cerebral malaria"
@@ -31301,11 +31315,12 @@
             "Fever"
           ],
           "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Cerebrospinal Fluid Analysis: within normal limits"
+            "Blood Film for Malaria Parasites: repeated through the stay",
+            "Capillary Blood Glucose: repeated through the stay",
+            "Cerebrospinal Fluid Analysis: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -34664,7 +34679,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute Appendicitis",
-        "encounter_summary": "Caregiver on the patient's behalf presents with nausea and one episode of vomiting and periumbilical pain migrating to the right lower abdomen over several weeks. On exam, positive rebound tenderness with low-grade fever is found. Clinical picture fits Acute Appendicitis; management plan: surgical consultation for likely appendectomy. Patient kept for observation and inpatient management.",
+        "encounter_summary": "Caregiver on the patient's behalf presents with nausea and one episode of vomiting and periumbilical pain migrating to the right lower abdomen over several weeks. On exam, positive rebound tenderness with low-grade fever is found. Clinical picture fits Acute Appendicitis; management plan: surgical consultation for likely appendectomy. Patient kept for observation and inpatient management. Stayed 3 nights; observations moved from BP 122/65, PR 117 to BP 124/72, PR 68 by day 4.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute Appendicitis"
@@ -34673,7 +34688,8 @@
             "febrile infectious pattern, severe range"
           ],
           "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -35911,7 +35927,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Post-measles complication",
-        "encounter_summary": "Chiamaka was admitted to intensive care with worsening cough, high fever and breathlessness starting 1 week after a measles rash. Febrile, severe respiratory distress, bilateral crackles and bronchial breathing, desquamating rash, hypoxic on air. Diagnosed with Post-measles pneumonia with respiratory failure; oxygen with non-invasive ventilation, IV ceftriaxone with cloxacillin for staphylococcal cover, vitamin A for children, nutritional support and HIV test.",
+        "encounter_summary": "Chiamaka was admitted to intensive care with worsening cough, high fever and breathlessness starting 1 week after a measles rash. Febrile, severe respiratory distress, bilateral crackles and bronchial breathing, desquamating rash, hypoxic on air. Diagnosed with Post-measles pneumonia with respiratory failure; oxygen with non-invasive ventilation, IV ceftriaxone with cloxacillin for staphylococcal cover, vitamin A for children, nutritional support and HIV test. Stayed 5 nights; observations moved from BP 116/76, PR 85 to BP 124/76, PR 78 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Post-measles pneumonia with respiratory failure"
@@ -35922,9 +35938,10 @@
             "Hypoxaemia on room air"
           ],
           "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
-            "C-Reactive Protein: CRP 184 mg/L",
-            "HIV Rapid Test: within normal limits"
+            "Arterial Blood Gas: repeated through the stay",
+            "C-Reactive Protein: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "HIV Rapid Test: repeated through the stay"
           ],
           "imaging_highlights": [
             "Chest XRAY: Bilateral bronchopneumonia"
@@ -37265,7 +37282,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Malaria with Complications (severe anemia, hypoglycemia)",
-        "encounter_summary": "Abdullahi was admitted to intensive care with fever, vomiting, extreme weakness, breathlessness and increasing drowsiness for 2 days. Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L. Diagnosed with Severe falciparum malaria with severe anaemia and hypoglycaemia; 10% dextrose bolus then maintenance, IV artesunate, transfuse packed red cells, hourly glucose until stable, then oral ACT.",
+        "encounter_summary": "Abdullahi was admitted to intensive care with fever, vomiting, extreme weakness, breathlessness and increasing drowsiness for 2 days. Febrile, very pale, drowsy but rousable, tachypnoeic with a flow murmur, bedside glucose 2.1 mmol/L. Diagnosed with Severe falciparum malaria with severe anaemia and hypoglycaemia; 10% dextrose bolus then maintenance, IV artesunate, transfuse packed red cells, hourly glucose until stable, then oral ACT. Stayed 1 night; observations moved from BP 101/64, PR 85 to BP 122/82, PR 68 by day 2.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Severe falciparum malaria with severe anaemia and hypoglycaemia"
@@ -37275,11 +37292,12 @@
             "Tachypnoea"
           ],
           "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Blood Group and Crossmatch: within normal limits"
+            "Blood Film for Malaria Parasites: repeated through the stay",
+            "Blood Group and Crossmatch: repeated through the stay",
+            "Coagulation Screen: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -38560,7 +38578,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Herpes zoster (shingles)",
-        "encounter_summary": "Kabiru was admitted to the ward with burning pain in a band on one side of the chest followed by a blistering rash in the same area for 5 days. Extensive haemorrhagic vesicles over the ophthalmic division of the trigeminal nerve with Hutchinson's sign and red eye. Diagnosed with Herpes zoster ophthalmicus; urgent ophthalmology review for herpes zoster ophthalmicus with IV aciclovir.",
+        "encounter_summary": "Kabiru was admitted to the ward with burning pain in a band on one side of the chest followed by a blistering rash in the same area for 5 days. Extensive haemorrhagic vesicles over the ophthalmic division of the trigeminal nerve with Hutchinson's sign and red eye. Diagnosed with Herpes zoster ophthalmicus; urgent ophthalmology review for herpes zoster ophthalmicus with IV aciclovir. Stayed 5 nights; observations moved from BP 128/78, PR 90 to BP 130/80, PR 88 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Herpes zoster ophthalmicus"
@@ -38569,7 +38587,9 @@
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "HIV Rapid Test: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "HIV Rapid Test: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -46229,7 +46249,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Cerebral Malaria",
-        "encounter_summary": "Segun was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 2 days. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious.",
+        "encounter_summary": "Segun was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 2 days. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious. Stayed 4 nights; observations moved from BP 136/86, PR 85 to BP 110/64, PR 80 by day 4.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Cerebral malaria"
@@ -46238,11 +46258,11 @@
             "Fever"
           ],
           "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Cerebrospinal Fluid Analysis: within normal limits"
+            "Blood Film for Malaria Parasites: repeated through the stay",
+            "Cerebrospinal Fluid Analysis: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -48702,7 +48722,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Intestinal worm infestation (helminthiasis)",
-        "encounter_summary": "Emmanuel was admitted to the ward with vague abdominal pain, poor appetite, tiredness and passing a worm in stool 2 weeks ago. Marked pallor with koilonychia, pedal oedema and a flow murmur. Diagnosed with Hookworm-related severe iron-deficiency anaemia; albendazole, iron replacement with haemoglobin recheck in 4 weeks, transfusion only if decompensated.",
+        "encounter_summary": "Emmanuel was admitted to the ward with vague abdominal pain, poor appetite, tiredness and passing a worm in stool 2 weeks ago. Marked pallor with koilonychia, pedal oedema and a flow murmur. Diagnosed with Hookworm-related severe iron-deficiency anaemia; albendazole, iron replacement with haemoglobin recheck in 4 weeks, transfusion only if decompensated. Stayed 5 nights; observations moved from BP 101/64, PR 85 to BP 133/93, PR 60 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hookworm-related severe iron-deficiency anaemia"
@@ -48711,8 +48731,10 @@
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 6.8 g/dL"
+            "Coagulation Screen: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Group and Crossmatch: repeated through the stay",
+            "Stool Microscopy: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -50909,7 +50931,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Sickle Cell Crisis (vaso-occlusive, with complications)",
-        "encounter_summary": "Okello was admitted to intensive care with severe chest and back pain followed by fever, cough and increasing breathlessness over 2 days. Febrile, tachypnoeic, hypoxic on air, bronchial breathing at the right base, jaundiced and very pale. Diagnosed with Sickle cell disease with acute chest syndrome; oxygen, IV ceftriaxone and oral azithromycin, cautious fluids, opioid analgesia, incentive spirometry, top-up or exchange transfusion, high dependency care.",
+        "encounter_summary": "Okello was admitted to intensive care with severe chest and back pain followed by fever, cough and increasing breathlessness over 2 days. Febrile, tachypnoeic, hypoxic on air, bronchial breathing at the right base, jaundiced and very pale. Diagnosed with Sickle cell disease with acute chest syndrome; oxygen, IV ceftriaxone and oral azithromycin, cautious fluids, opioid analgesia, incentive spirometry, top-up or exchange transfusion, high dependency care. Stayed 5 nights; observations moved from BP 116/76, PR 85 to BP 136/96, PR 84 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Sickle cell disease with acute chest syndrome"
@@ -50920,10 +50942,10 @@
             "Hypoxaemia on room air"
           ],
           "lab_highlights": [
-            "Full Blood Count: Hemoglobin 5.2 g/dL, White Blood Cell Count 21.2 x10^9/L",
-            "Reticulocyte Count: Reticulocytes 1.1 %",
-            "Blood Group and Crossmatch: within normal limits",
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L"
+            "Blood Group and Crossmatch: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Reticulocyte Count: repeated through the stay"
           ],
           "imaging_highlights": [
             "Chest XRAY: Acute chest syndrome"
@@ -52400,7 +52422,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Cerebral Malaria",
-        "encounter_summary": "Nyasha was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 3 days. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious.",
+        "encounter_summary": "Nyasha was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 3 days. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious. Stayed 3 nights; observations moved from BP 136/86, PR 85 to BP 110/68, PR 66 by day 3.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Cerebral malaria"
@@ -52409,11 +52431,11 @@
             "Fever"
           ],
           "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Cerebrospinal Fluid Analysis: within normal limits"
+            "Blood Film for Malaria Parasites: repeated through the stay",
+            "Cerebrospinal Fluid Analysis: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -55807,7 +55829,7 @@
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
         "linked_condition": "New lump or mass, triage",
-        "encounter_summary": "Nii was admitted to the ward with a lump in the neck noticed 2 weeks ago. 3 cm hard fixed painless cervical node with a supraclavicular node. Diagnosed with Neck lymphadenopathy suspicious for malignancy or tuberculosis; ultrasound-guided fine needle aspiration with GeneXpert, HIV test, and ENT examination for a primary tumour.",
+        "encounter_summary": "Nii was admitted to the ward with a lump in the neck noticed 2 weeks ago. 3 cm hard fixed painless cervical node with a supraclavicular node. Diagnosed with Neck lymphadenopathy suspicious for malignancy or tuberculosis; ultrasound-guided fine needle aspiration with GeneXpert, HIV test, and ENT examination for a primary tumour. Stayed 5 nights; observations moved from BP 117/76, PR 75 to BP 119/78, PR 76 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Neck lymphadenopathy suspicious for malignancy or tuberculosis"
@@ -55816,8 +55838,9 @@
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "HIV Rapid Test: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "HIV Rapid Test: repeated through the stay"
           ],
           "imaging_highlights": [
             "Neck ultrasound: Reactive lymph node"
@@ -56257,7 +56280,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Vertigo (central vs. peripheral)",
-        "encounter_summary": "Jean-Pierre was admitted to the ward with sudden constant spinning dizziness with nausea and vomiting, worse on moving the head, for 2 days, after a cold. Unable to stand or walk with persistent vomiting, dehydrated, HINTS examination peripheral. Diagnosed with Vestibular neuritis; admitted for IV fluids and antiemetics, neurology review and MRI if any central sign emerges.",
+        "encounter_summary": "Jean-Pierre was admitted to the ward with sudden constant spinning dizziness with nausea and vomiting, worse on moving the head, for 2 days, after a cold. Unable to stand or walk with persistent vomiting, dehydrated, HINTS examination peripheral. Diagnosed with Vestibular neuritis; admitted for IV fluids and antiemetics, neurology review and MRI if any central sign emerges. Stayed 5 nights; observations moved from BP 117/76, PR 75 to BP 133/89, PR 65 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Vestibular neuritis"
@@ -56266,8 +56289,9 @@
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Random Blood Glucose: within normal limits",
-            "Serum Electrolytes: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -57153,7 +57177,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Post-measles complication",
-        "encounter_summary": "Obinna was admitted to intensive care with worsening cough, high fever and breathlessness starting 1 week after a measles rash. Febrile, severe respiratory distress, bilateral crackles and bronchial breathing, desquamating rash, hypoxic on air. Diagnosed with Post-measles pneumonia with respiratory failure; oxygen with non-invasive ventilation, IV ceftriaxone with cloxacillin for staphylococcal cover, vitamin A for children, nutritional support and HIV test.",
+        "encounter_summary": "Obinna was admitted to intensive care with worsening cough, high fever and breathlessness starting 1 week after a measles rash. Febrile, severe respiratory distress, bilateral crackles and bronchial breathing, desquamating rash, hypoxic on air. Diagnosed with Post-measles pneumonia with respiratory failure; oxygen with non-invasive ventilation, IV ceftriaxone with cloxacillin for staphylococcal cover, vitamin A for children, nutritional support and HIV test. Stayed 6 nights; observations moved from BP 117/76, PR 85 to BP 132/90, PR 84 by day 6.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Post-measles pneumonia with respiratory failure"
@@ -57164,9 +57188,10 @@
             "Hypoxaemia on room air"
           ],
           "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
-            "C-Reactive Protein: CRP 184 mg/L",
-            "HIV Rapid Test: within normal limits"
+            "ABG: repeated through the stay",
+            "C‑Reactive Protein: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "HIV Rapid Test: repeated through the stay"
           ],
           "imaging_highlights": [
             "Chest XRAY: Bilateral bronchopneumonia"
@@ -58999,7 +59024,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Hepatitis B",
-        "encounter_summary": "Chola was admitted to the ward with a hepatitis B clinic review, first found HBsAg positive 3 years ago, with occasional fatigue. Mild jaundice, palmar erythema, spider naevi and firm liver edge. Diagnosed with Chronic hepatitis B with advanced fibrosis; tenofovir started, referral to hepatology for significant fibrosis, 6-monthly liver cancer surveillance.",
+        "encounter_summary": "Chola was admitted to the ward with a hepatitis B clinic review, first found HBsAg positive 3 years ago, with occasional fatigue. Mild jaundice, palmar erythema, spider naevi and firm liver edge. Diagnosed with Chronic hepatitis B with advanced fibrosis; tenofovir started, referral to hepatology for significant fibrosis, 6-monthly liver cancer surveillance. Stayed 5 nights; observations moved from BP 120/76, PR 78 to BP 118/76, PR 78 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic hepatitis B with advanced fibrosis"
@@ -59008,11 +59033,13 @@
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Hepatitis B Serology: HBsAg Positive, HBeAg Positive, HBV DNA 2.4 x10^6 IU/mL",
-            "Liver Function Tests: within normal limits",
-            "Renal Function Panel: within normal limits",
-            "HIV Rapid Test: within normal limits",
-            "Alpha-Fetoprotein: within normal limits"
+            "Alpha-Fetoprotein: repeated through the stay",
+            "Coagulation Screen: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "HIV Rapid Test: repeated through the stay",
+            "Hepatitis B Serology: repeated through the stay",
+            "Liver Function Tests: repeated through the stay"
           ],
           "imaging_highlights": [
             "Abdomen ultrasound: No hepatocellular carcinoma"
@@ -59418,7 +59445,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Amoebiasis",
-        "encounter_summary": "Karabo was admitted to the ward with loose stools with blood and mucus, lower abdominal cramps and mild fever for 10 days. Tender enlarged liver with intercostal tenderness, febrile. Diagnosed with Amoebic liver abscess; admitted for IV metronidazole and liver ultrasound for amoebic liver abscess.",
+        "encounter_summary": "Karabo was admitted to the ward with loose stools with blood and mucus, lower abdominal cramps and mild fever for 10 days. Tender enlarged liver with intercostal tenderness, febrile. Diagnosed with Amoebic liver abscess; admitted for IV metronidazole and liver ultrasound for amoebic liver abscess. Stayed 5 nights; observations moved from BP 101/62, PR 110 to BP 120/80, PR 80 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Amoebic liver abscess"
@@ -59427,7 +59454,10 @@
             "Fever"
           ],
           "lab_highlights": [
-            "Stool Microscopy: E. histolytica trophozoites Seen with ingested red cells"
+            "C-Reactive Protein: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay",
+            "Stool Microscopy: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -59787,7 +59817,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Cholera outbreak",
-        "encounter_summary": "Kwabena was admitted to the ward with sudden profuse painless rice-water stools, vomiting and leg cramps for a few hours, during a local cholera outbreak. Lethargic, very sunken eyes, unable to drink, skin pinch returns very slowly, weak thready pulse, hypotensive. Diagnosed with Cholera with severe dehydration; iV Ringer's lactate 100 mL/kg over 3 hours (30 mL/kg in the first 30 minutes), reassess hourly, ORS once able to drink, single-dose antibiotic.",
+        "encounter_summary": "Kwabena was admitted to the ward with sudden profuse painless rice-water stools, vomiting and leg cramps for a few hours, during a local cholera outbreak. Lethargic, very sunken eyes, unable to drink, skin pinch returns very slowly, weak thready pulse, hypotensive. Diagnosed with Cholera with severe dehydration; iV Ringer's lactate 100 mL/kg over 3 hours (30 mL/kg in the first 30 minutes), reassess hourly, ORS once able to drink, single-dose antibiotic. Stayed 5 nights; observations moved from BP 80/48, PR 99 to BP 120/80, PR 74 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Cholera with severe dehydration"
@@ -59796,8 +59826,10 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Stool Cholera Rapid Test and Culture: V. cholerae O1 rapid antigen Positive, Culture Vibrio cholerae O1 Ogawa",
-            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L"
+            "ABG: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Stool Cholera Rapid Test and Culture: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -66439,7 +66471,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Kidney stones (urolithiasis)",
-        "encounter_summary": "Nakato was admitted to the ward with sudden severe colicky right loin pain radiating to the groin with nausea and blood-tinged urine for about 6 hours. Febrile with rigors, marked loin tenderness, tachycardic and hypotensive. Diagnosed with Obstructed infected kidney from a ureteric calculus; obstructed infected kidney: IV antibiotics, fluids and urgent urology decompression with nephrostomy or ureteric stent.",
+        "encounter_summary": "Nakato was admitted to the ward with sudden severe colicky right loin pain radiating to the groin with nausea and blood-tinged urine for about 6 hours. Febrile with rigors, marked loin tenderness, tachycardic and hypotensive. Diagnosed with Obstructed infected kidney from a ureteric calculus; obstructed infected kidney: IV antibiotics, fluids and urgent urology decompression with nephrostomy or ureteric stent. Stayed 5 nights; observations moved from BP 87/53, PR 105 to BP 124/82, PR 74 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Obstructed infected kidney from a ureteric calculus"
@@ -66450,9 +66482,9 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Urinalysis (Dipstick): Blood 3+, Leukocytes 2+, Nitrites Positive",
-            "Renal Function Panel: within normal limits",
-            "Full Blood Count: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Urinalysis (Dipstick): repeated through the stay"
           ],
           "imaging_highlights": [
             "Kidneys, ureters and bladder CT: Right distal ureteric calculus"
@@ -68467,17 +68499,19 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "",
+        "encounter_summary": " Stayed 5 nights; observations moved from BP 186/118, PR 82 to BP 122/74, PR 58 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertensive urgency in known hypertension"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
-            "Total cholesterol 7.6 mmol/L",
-            "LDL cholesterol 5.4 mmol/L",
-            "HDL cholesterol 0.8 mmol/L",
-            "Triglycerides 3.8 mmol/L"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Fasting Lipid Profile: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay",
+            "Troponin: repeated through the stay",
+            "Urinalysis (Dipstick): repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -69169,17 +69203,19 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "",
+        "encounter_summary": " Stayed 5 nights; observations moved from BP 186/118, PR 83 to BP 122/70, PR 64 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertensive urgency in known hypertension"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
-            "Total cholesterol 7.6 mmol/L",
-            "LDL cholesterol 5.4 mmol/L",
-            "HDL cholesterol 0.8 mmol/L",
-            "Triglycerides 3.8 mmol/L"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Fasting Lipid Profile: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay",
+            "Troponin: repeated through the stay",
+            "Urinalysis (Dipstick): repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -72312,17 +72348,19 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "",
+        "encounter_summary": " Stayed 5 nights; observations moved from BP 186/118, PR 82 to BP 114/70, PR 60 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertensive urgency in known hypertension"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
-            "Total cholesterol 7.6 mmol/L",
-            "LDL cholesterol 5.4 mmol/L",
-            "HDL cholesterol 0.8 mmol/L",
-            "Triglycerides 3.8 mmol/L"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Fasting Lipid Profile: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay",
+            "Troponin: repeated through the stay",
+            "Urinalysis (Dipstick): repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -74226,17 +74264,19 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "",
+        "encounter_summary": " Stayed 5 nights; observations moved from BP 186/118, PR 85 to BP 120/80, PR 80 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertensive urgency in known hypertension"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
-            "Total cholesterol 7.6 mmol/L",
-            "LDL cholesterol 5.4 mmol/L",
-            "HDL cholesterol 0.8 mmol/L",
-            "Triglycerides 3.8 mmol/L"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Fasting Lipid Profile: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay",
+            "Troponin I: repeated through the stay",
+            "Urinalysis (Dipstick): repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -76510,7 +76550,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)",
-        "encounter_summary": "Habte was admitted to intensive care with torrential watery diarrhoea and vomiting for a few hours with collapse and no urine since morning. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Diagnosed with Hypovolaemic shock from severe dehydration due to acute watery diarrhoea; two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert, single-dose antibiotic.",
+        "encounter_summary": "Habte was admitted to intensive care with torrential watery diarrhoea and vomiting for a few hours with collapse and no urine since morning. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Diagnosed with Hypovolaemic shock from severe dehydration due to acute watery diarrhoea; two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert, single-dose antibiotic. Stayed 5 nights; observations moved from BP 74/49, PR 85 to BP 136/92, PR 78 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea"
@@ -76519,9 +76559,10 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Stool Cholera Rapid Test and Culture: V. cholerae O1 rapid antigen Positive, Culture Vibrio cholerae O1 Ogawa",
-            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L",
-            "Arterial Blood Gas: pH 7.08, Bicarbonate 6 mmol/L, Lactate 6.4 mmol/L"
+            "Arterial Blood Gas: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Stool Cholera Rapid Test and Culture: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
