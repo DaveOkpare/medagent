@@ -14,6 +14,16 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from data.emr_refinement_seeds import canonical_panel
+
+# The corpus writes clinical text with typographic hyphens and thin spaces, so the same panel can be
+# spelled two ways. Comparisons fold them; what is stored keeps the spelling it came with.
+TYPOGRAPHY = str.maketrans({character: "-" for character in "\u2010\u2011\u2012\u2013\u2014\u2212"}
+                           | {character: " " for character in "\u00a0\u2007\u2009\u202f"})
+
+
+def _folded(text: str) -> str:
+    """A name with typographic hyphens and thin spaces folded to their plain forms."""
+    return " ".join(text.translate(TYPOGRAPHY).lower().split())
 from jobs.common.together_batch_client import parsed_object, reply_text
 from jobs.emr_refinement.build_batch_input import COHORTS, DATA_DIR, DISCHARGE_NOTE, is_admission
 
@@ -21,6 +31,36 @@ from jobs.emr_refinement.build_batch_input import COHORTS, DATA_DIR, DISCHARGE_N
 MIN_ROUNDS_PER_DAY = 2
 # Physiology a human being can have. Anything outside these is a typing slip, not a sick patient.
 PLAUSIBLE = {"PR": (25, 230), "RR": (6, 80), "Temp_celsius": (28.0, 43.0), "oxygen_saturation_pct": (40, 100)}
+# A child's blood pressure runs lower than an adult's, and a chart that hands a twelve-year-old an
+# adult hypertensive reading on the morning they go home is not a chart a paediatric ward kept.
+CHILD_MAX_AGE = 13.0
+CHILD_MAX_SYSTOLIC = 140
+ADULT_MAX_SYSTOLIC = 230
+
+
+def _dicts(value: Any) -> List[Dict[str, Any]]:
+    """Only the dict entries of what should have been a list of them.
+
+    A reply is not a trusted structure. Anything shaped differently is dropped here and caught by
+    `_malformed`, so a misshapen answer is refused rather than raising halfway through the merge.
+    """
+    return [entry for entry in value if isinstance(entry, dict)] if isinstance(value, list) else []
+
+
+def _malformed(refined: Dict[str, Any]) -> Optional[str]:
+    """Which part of the reply is not the shape it was asked for, or `None`."""
+    for field in ("lab_results", "imaging_results", "observation_chart", "fluid_balance"):
+        value = refined.get(field)
+        if value is not None and (not isinstance(value, list) or len(_dicts(value)) != len(value)):
+            return f"{field} is not a list of objects"
+    for panel in _dicts(refined.get("lab_results")):
+        metrics = panel.get("metrics")
+        if metrics is not None and (not isinstance(metrics, list) or len(_dicts(metrics)) != len(metrics)):
+            return "a laboratory panel's metrics are not a list of objects"
+    for round_ in _dicts(refined.get("observation_chart")):
+        if not isinstance(round_.get("vitals"), dict):
+            return "an observation round has no vitals object"
+    return None
 
 
 def _metric_values(panels: List[Dict[str, Any]]) -> Dict[Tuple[str, str], set]:
@@ -30,8 +70,8 @@ def _metric_values(panels: List[Dict[str, Any]]) -> Dict[Tuple[str, str], set]:
     preserves an established result by carrying it as one of the draws, not as the only one.
     """
     collected: Dict[Tuple[str, str], set] = {}
-    for panel in panels or []:
-        for metric in panel.get("metrics") or []:
+    for panel in _dicts(panels):
+        for metric in _dicts(panel.get("metrics")):
             key = (canonical_panel(str(panel.get("panel_name"))), str(metric.get("name")))
             collected.setdefault(key, set()).add(str(metric.get("observed_value")))
     return collected
@@ -52,9 +92,22 @@ def _vitals_out_of_range(vitals: Dict[str, Any]) -> Optional[str]:
     return None
 
 
+def _systolic_out_of_range(vitals: Dict[str, Any], age: float) -> Optional[str]:
+    """A systolic pressure no patient of this age could have, or `None`."""
+    written = str(vitals.get("BP") or "")
+    if "/" not in written:
+        return None
+    try:
+        systolic = int(written.split("/")[0].strip())
+    except ValueError:
+        return f"BP of {written} is not a blood pressure"
+    ceiling = CHILD_MAX_SYSTOLIC if age < CHILD_MAX_AGE else ADULT_MAX_SYSTOLIC
+    return f"systolic of {systolic} is impossible at age {age:.0f}" if systolic > ceiling else None
+
+
 def _chart_problem(refined: Dict[str, Any], event: Dict[str, Any]) -> Optional[str]:
     """What is wrong with the observation chart, or `None`."""
-    chart, nights = refined.get("observation_chart") or [], refined.get("length_of_stay_days")
+    chart, nights = _dicts(refined.get("observation_chart")), refined.get("length_of_stay_days")
     if not chart:
         return "no observation chart"
     if not isinstance(nights, int) or nights < 1:
@@ -64,14 +117,18 @@ def _chart_problem(refined: Dict[str, Any], event: Dict[str, Any]) -> Optional[s
     days, required = {round_.get("day") for round_ in chart}, set(range(1, nights + 1))
     if not required <= days <= required | {nights + 1}:
         return f"chart covers days {sorted(days)} of a {nights}-night stay"
-    for day in sorted(required):
+    # The final day is the morning the patient goes home, and one set of observations is what a ward
+    # takes before a discharge round.
+    for day in sorted(required)[:-1]:
         if sum(1 for round_ in chart if round_.get("day") == day) < MIN_ROUNDS_PER_DAY:
             return f"day {day} has fewer than {MIN_ROUNDS_PER_DAY} rounds"
+    age = float(event["metadata"].get("age_at_visit") or 0.0) or CHILD_MAX_AGE
     for round_ in chart:
-        wrong = _vitals_out_of_range(round_.get("vitals") or {})
+        wrong = (_vitals_out_of_range(round_.get("vitals") or {})
+                 or _systolic_out_of_range(round_.get("vitals") or {}, age))
         if wrong:
             return f"day {round_.get('day')} {round_.get('clock_time')}: {wrong}"
-    balance_days = {entry.get("day") for entry in refined.get("fluid_balance") or []}
+    balance_days = {entry.get("day") for entry in _dicts(refined.get("fluid_balance"))}
     if balance_days - days:
         return f"fluid balance charted for days the stay does not have: {sorted(balance_days - days)}"
     return None
@@ -91,57 +148,69 @@ def rejection(refined: Dict[str, Any], event: Dict[str, Any]) -> Optional[str]:
     written = refined.get("note")
     if not isinstance(written, dict) or set(written) != set(note):
         return "note fields differ"
+    misshapen = _malformed(refined)
+    if misshapen:
+        return misshapen
     if any(not str(value or "").strip() and str(note.get(field) or "").strip() for field, value in written.items()):
         return "empties a note field the original had filled"
     if len(" ".join(str(v) for v in written.values())) < len(" ".join(str(v) for v in note.values())):
         return "note is shorter than the one it refines"
     established = _metric_values(event.get("lab_results") or [])
-    kept = _metric_values(refined.get("lab_results") or [])
-    lost = [key for key, values in established.items() if not values <= kept.get(key, set())]
+    # Folded only for the comparison: the corpus spells one panel two ways, but the refusal should
+    # name it the way the record does.
+    kept = {(_folded(panel), _folded(metric)): values
+            for (panel, metric), values in _metric_values(refined.get("lab_results") or []).items()}
+    lost = [key for key, values in established.items()
+            if not values <= kept.get((_folded(key[0]), _folded(key[1])), set())]
     if lost:
         return f"changed or dropped the recorded result for {lost[0][0]} / {lost[0][1]}"
-    if len(refined.get("imaging_results") or []) < len(event.get("imaging_results") or []):
+    if len(_dicts(refined.get("imaging_results"))) < len(event.get("imaging_results") or []):
         return "dropped an imaging study"
     if not is_admission(event):
         return None
     wrong = _chart_problem(refined, event)
     if wrong:
         return wrong
-    return _discharge_problem(refined) if event["note"].get("note_type") == DISCHARGE_NOTE else None
+    return _discharge_problem(refined, event) if event["note"].get("note_type") == DISCHARGE_NOTE else None
 
 
-ADMISSION_NUMBERS = re.compile(r"admission[^.]*\d", re.I)
-DISCHARGE_NUMBERS = re.compile(r"discharge[^.]*?\d", re.I)
-STAY_LENGTH = re.compile(r"day \d|\d+ days?|\d+ nights?", re.I)
+# How a note says the patient had just arrived. Requiring the word "admission" refuses a summary
+# whose first line is "Day 1: patient arrived from home, BP 120/76" -- which is the thing being asked
+# for, written the way a clinician writes it.
+ON_ARRIVAL = re.compile(r"(?:day\s*1|on arrival|admission|admitted|presented|presentation)[^.]{0,160}?\d", re.I)
+DAY_MENTION = re.compile(r"\bday\s*(\d{1,2})", re.I)
+MIN_DAYS_NAMED = 2
 
 
-def _discharge_problem(refined: Dict[str, Any]) -> Optional[str]:
+def _discharge_problem(refined: Dict[str, Any], event: Dict[str, Any]) -> Optional[str]:
     """What a discharge summary still fails to tell the next clinician, or `None`."""
     written = " ".join(str(value) for value in refined["note"].values())
-    if not ADMISSION_NUMBERS.search(written):
-        return "discharge summary with no observations at admission"
-    if not DISCHARGE_NUMBERS.search(written):
-        return "discharge summary with no observations at discharge"
-    if not STAY_LENGTH.search(written):
-        return "discharge summary that never says how long the stay was"
+    if not ON_ARRIVAL.search(written):
+        return "discharge summary that never says how the patient was on arrival"
+    named = {int(match.group(1)) for match in DAY_MENTION.finditer(written)}
+    if len(named) < MIN_DAYS_NAMED:
+        return "discharge summary that never walks through the days of the stay"
+    nights = refined.get("length_of_stay_days") or 0
+    if named and max(named) < nights:
+        return f"discharge summary that stops at day {max(named)} of a {nights}-night stay"
     return None
 
 
 def _merged(refined: Dict[str, Any], event: Dict[str, Any]) -> None:
     """Write one accepted refinement into the encounter, in place, index untouched."""
     event["note"]["note"] = {field: str(value).strip() for field, value in refined["note"].items()}
-    for panel in refined.get("lab_results") or []:
+    panels = _dicts(refined.get("lab_results"))
+    for panel in panels:
         panel["panel_name"] = canonical_panel(str(panel.get("panel_name")))
-    event["lab_results"] = refined.get("lab_results") or event.get("lab_results") or []
-    event["imaging_results"] = refined.get("imaging_results") or event.get("imaging_results") or []
+    event["lab_results"] = panels or event.get("lab_results") or []
+    event["imaging_results"] = _dicts(refined.get("imaging_results")) or event.get("imaging_results") or []
     if is_admission(event):
         event["length_of_stay_days"] = refined["length_of_stay_days"]
-        event["observation_chart"] = refined["observation_chart"]
-        event["fluid_balance"] = refined.get("fluid_balance") or []
+        event["observation_chart"] = _dicts(refined.get("observation_chart"))
+        event["fluid_balance"] = _dicts(refined.get("fluid_balance"))
 
 
-STAY_SENTENCE = (" Stayed {nights} night{plural}; observations moved from {first} to {last}"
-                 " by day {day}.")
+STAY_SENTENCE = " Stayed {nights} night{plural}; observations moved from {first} to {last} by day {day}."
 
 
 def refresh_plan_item(patient: Dict[str, Any], event: Dict[str, Any]) -> bool:
@@ -158,8 +227,7 @@ def refresh_plan_item(patient: Dict[str, Any], event: Dict[str, Any]) -> bool:
     Returns:
         Whether the timeline changed.
     """
-    chart = event.get("observation_chart") or []
-    nights = event.get("length_of_stay_days")
+    chart, nights = event.get("observation_chart") or [], event.get("length_of_stay_days")
     item = next((entry for entry in patient.get("expected_event_timeline") or []
                  if entry.get("event_index") == event["metadata"]["event_index"]), None)
     if item is None or not chart or not nights:
@@ -172,10 +240,10 @@ def refresh_plan_item(patient: Dict[str, Any], event: Dict[str, Any]) -> bool:
     if summary.strip() in str(item.get("encounter_summary") or ""):
         return False
     item["encounter_summary"] = str(item.get("encounter_summary") or "").rstrip() + summary
-    highlights = item.setdefault("key_highlights", {})
     serial = sorted({str(panel.get("panel_name")) for panel in event.get("lab_results") or [] if panel.get("day")})
     if serial:
-        highlights["lab_highlights"] = [f"{name}: repeated through the stay" for name in serial]
+        item.setdefault("key_highlights", {})["lab_highlights"] = [
+            f"{name}: repeated through the stay" for name in serial]
     return True
 
 

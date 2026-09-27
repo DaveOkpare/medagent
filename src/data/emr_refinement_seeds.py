@@ -313,12 +313,17 @@ CANONICAL_PANELS: Dict[str, str] = {
     "Complete Blood Count": "Full Blood Count",
     "CBC": "Full Blood Count",
     "Basic Metabolic Panel": "Electrolytes and Renal Function",
+    "Serum Electrolytes": "Electrolytes and Renal Function",
+    "Electrolyte Panel": "Electrolytes and Renal Function",
+    "Urea and Electrolytes": "Electrolytes and Renal Function",
+    "Serum Urea and Electrolytes": "Electrolytes and Renal Function",
     "Renal Function Panel": "Electrolytes and Renal Function",
     "Renal Panel": "Electrolytes and Renal Function",
     "Urinalysis": "Urinalysis (Dipstick)",
     "Liver Function Panel": "Liver Function Tests",
     "LFTs": "Liver Function Tests",
     "Random Blood Sugar": "Random Blood Glucose",
+    "Blood Glucose": "Random Blood Glucose",
     "CRP": "C-Reactive Protein",
 }
 

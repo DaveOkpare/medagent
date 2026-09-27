@@ -17,6 +17,8 @@ from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 COHORTS = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
 ADMITTED = ("Inpatient Ward", "ICU / Intensive Care", "Surgical Inpatient Ward / Operating Room")
 DAY_MARKER = re.compile(r"\bday\s*\d", re.I)
+ON_ARRIVAL = re.compile(r"(?:day\s*1|on arrival|admission|admitted|presented|presentation)[^.]{0,160}?\d", re.I)
+DAY_MENTION = re.compile(r"\bday\s*(\d{1,2})", re.I)
 ASSERTS_CHARTING = re.compile(r"(?:hourly|\d-?hourly|four-?hourly|regular)\s+observations|observations?\s+(?:and|were|charted)|fluid balance chart", re.I)
 SYNONYMS = {"Full Blood Count": "Complete Blood Count", "Renal Function Panel": "Basic Metabolic Panel",
             "Urinalysis (Dipstick)": "Urinalysis", "Liver Function Tests": "Liver Function Panel"}
@@ -41,26 +43,31 @@ for cohort, (pf, ef) in COHORTS.items():
 
             # --- the admission has no chart behind it
             if where in ADMITTED or e["note"]["note_type"].startswith(("ICU", "Inpatient", "Surgical")):
-                if sum(1 for v in (e.get("vitals") or {}).values() if v is not None) and "observation_chart" not in e:
+                if not e.get("observation_chart"):
                     flag("admission carries a single vitals snapshot, no chart", tag)
-                if ASSERTS_CHARTING.search(body) and not re.search(r"\d{2}:\d{2}", body):
+                if ASSERTS_CHARTING.search(body) and not e.get("observation_chart"):
                     flag("note asserts observations were charted but shows none", tag)
                 panels = [p["panel_name"] for p in e.get("lab_results") or []]
-                if len(panels) != len(set(panels)):
+                undated = [p["panel_name"] for p in e.get("lab_results") or [] if not p.get("day")]
+                if len(panels) != len(set(panels)) and len(undated) != len(set(undated)):
                     flag("same panel repeated with no day to tell the results apart", tag)
-                elif panels:
+                elif panels and not any(p.get("day") for p in e.get("lab_results") or []):
                     flag("admission labs are a single point in time, not a series", tag)
                 if not DAY_MARKER.search(filled.get("daily_notes", "") + filled.get("hospital_course_narrative", "")):
                     flag("multi-day stay whose notes name no day", tag)
             if e["note"]["note_type"].startswith("Surgical") and not filled.get("operative_log"):
                 flag("operative note with an empty operative log", tag)
             if e["note"]["note_type"].startswith("Hospital Discharge"):
-                if not re.search(r"admission[^.]*\d", body, re.I):
-                    flag("discharge summary with no observations at admission", tag)
-                if not re.search(r"(?:at |on )?discharge[^.]*?\d", body, re.I):
-                    flag("discharge summary with no observations at discharge", tag)
-                if not re.search(r"day \d|\d days? (?:of|on|into)|over \d+ days", body, re.I):
-                    flag("discharge summary that never says how long the stay was", tag)
+                # A summary opening "Day 1: arrived from home, BP 120/76" states the arrival
+                # observations; requiring the word "admission" refuses the thing being asked for.
+                if not ON_ARRIVAL.search(body):
+                    flag("discharge summary that never says how the patient was on arrival", tag)
+                named = {int(m.group(1)) for m in DAY_MENTION.finditer(body)}
+                if len(named) < 2:
+                    flag("discharge summary that never walks through the days of the stay", tag)
+                nights = e.get("length_of_stay_days") or 0
+                if named and nights and max(named) < nights:
+                    flag("discharge summary that stops before the stay does", tag)
 
             # --- metadata
             if e["note"]["author_role"].get("facility_tier") in (None, "None"):
