@@ -893,6 +893,11 @@ register({
 })
 
 TEMPLATE_ALIASES.update({
+    # Problem lists name these more loosely than the templates do.
+    "Ischemic Heart Disease": "Ischemic Heart Disease (stable angina)",
+    "Ischaemic Heart Disease": "Ischemic Heart Disease (stable angina)",
+    "Urinary Incontinence, Elderly": "Urinary incontinence in the elderly",
+    "Cardiomyopathy": "Chronic Heart Failure",
     "Diabetic Ketoacidosis": "Diabetic Ketoacidosis (DKA)",
     "Hypertensive Emergency": "Hypertensive Crisis (urgency/emergency)",
     "Urinary Tract Infection with suspected ascending kidney infection (pyelonephritis)": "Acute Pyelonephritis (kidney infection)",

@@ -4080,7 +4080,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 23,
+    "expected_num_encounters": 24,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -4774,6 +4774,38 @@
           ],
           "note_highlights": [
             "Neurological exam unremarkable; no red-flag features"
+          ]
+        }
+      },
+      {
+        "event_index": 24,
+        "planned_date_offset": "-16 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic post-stroke care",
+        "encounter_summary": "Immaculee was seen in clinic with a post-stroke review 2 years after a left hemisphere stroke, with right-sided weakness and stiffness limiting walking. Right hemiparesis power 4/5 with spasticity at the elbow and ankle, walks with a stick, mild expressive dysphasia, hypertensive. Diagnosed with Hemiparesis as a late effect of ischaemic stroke; continue clopidogrel and statin, intensify BP control, baclofen for spasticity, physiotherapy and occupational therapy, depression screening, caregiver training.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hemiparesis as a late effect of ischaemic stroke"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Renal Function Panel: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "clopidogrel 75 mg once daily",
+            "atorvastatin 40 mg once daily",
+            "amlodipine 5 mg once daily",
+            "baclofen 10 mg three times daily"
+          ],
+          "note_highlights": [
+            "Right hemiparesis power 4/5 with spasticity at the elbow and ankle, walks with a stick, mild expressive dysphasia, hypertensive"
           ]
         }
       }
@@ -13351,7 +13383,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 2,
+    "expected_num_encounters": 3,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -13412,6 +13444,38 @@
           ],
           "note_highlights": [
             "Matted cervical nodes with a discharging sinus, fever and wasting"
+          ]
+        }
+      },
+      {
+        "event_index": 3,
+        "planned_date_offset": "-21 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Type 2 Diabetes Mellitus",
+        "encounter_summary": "Neema was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 2 months. BMI 25.8, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 diabetes mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Type 2 diabetes mellitus"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Blood Glucose and HbA1c: Random glucose 13.8 mmol/L, HbA1c 8.6 %",
+            "Renal Function Panel: within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metformin 1000 mg twice daily",
+            "atorvastatin 40 mg once daily"
+          ],
+          "note_highlights": [
+            "BMI 25.8, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present"
           ]
         }
       }
@@ -19536,7 +19600,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 8,
+    "expected_num_encounters": 9,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -19782,6 +19846,40 @@
             "Sudden thunderclap onset reaching maximum within a minute, vomiting, neck stiffness, GCS 14"
           ]
         }
+      },
+      {
+        "event_index": 9,
+        "planned_date_offset": "-45 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Ischemic Heart Disease (stable angina)",
+        "encounter_summary": "Innocent was seen in clinic with central chest tightness on walking uphill or climbing stairs that settles within 5 minutes of rest for 2 months. Heart sounds normal, no murmurs, chest clear, no oedema, BMI 26.2. Diagnosed with Stable angina pectoris; aspirin, atorvastatin, bisoprolol and sublingual GTN as needed, stress test referral, stop smoking, BP and glucose control.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Stable angina pectoris"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Cardiac Troponin I: within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Random Blood Glucose: within normal limits",
+            "Renal Function Panel: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "aspirin 75 mg once daily",
+            "atorvastatin 40 mg once daily",
+            "bisoprolol 5 mg once daily",
+            "glyceryl trinitrate 400 mcg as needed"
+          ],
+          "note_highlights": [
+            "Heart sounds normal, no murmurs, chest clear, no oedema, BMI 26.2"
+          ]
+        }
       }
     ],
     "weight_kg": 78.0,
@@ -19836,7 +19934,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 14,
+    "expected_num_encounters": 15,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -20277,6 +20375,40 @@
           ],
           "note_highlights": [
             "Febrile, conjunctivitis, Koplik spots on buccal mucosa, confluent maculopapular rash on face and trunk, chest clear"
+          ]
+        }
+      },
+      {
+        "event_index": 15,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Ischemic Heart Disease (stable angina)",
+        "encounter_summary": "Innocent was seen in clinic with central chest tightness on walking uphill or climbing stairs that settles within 5 minutes of rest for 6 weeks. Heart sounds normal, no murmurs, chest clear, no oedema, BMI 21.2. Diagnosed with Stable angina pectoris; aspirin, atorvastatin, bisoprolol and sublingual GTN as needed, stress test referral, stop smoking, BP and glucose control.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Stable angina pectoris"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Cardiac Troponin I: within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Random Blood Glucose: within normal limits",
+            "Renal Function Panel: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "aspirin 75 mg once daily",
+            "atorvastatin 40 mg once daily",
+            "bisoprolol 5 mg once daily",
+            "glyceryl trinitrate 400 mcg as needed"
+          ],
+          "note_highlights": [
+            "Heart sounds normal, no murmurs, chest clear, no oedema, BMI 21.2"
           ]
         }
       }
@@ -28954,7 +29086,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 17,
+    "expected_num_encounters": 18,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -29459,6 +29591,38 @@
             "Pale, bimanual examination suggests a mobile bladder mass, no hepatomegaly or lymphadenopathy"
           ]
         }
+      },
+      {
+        "event_index": 18,
+        "planned_date_offset": "-45 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic post-stroke care",
+        "encounter_summary": "Ibrahim was seen in clinic with a post-stroke review a year after a left hemisphere stroke, with right-sided weakness and stiffness limiting walking. Right hemiparesis power 4/5 with spasticity at the elbow and ankle, walks with a stick, mild expressive dysphasia, hypertensive. Diagnosed with Hemiparesis as a late effect of ischaemic stroke; continue clopidogrel and statin, intensify BP control, baclofen for spasticity, physiotherapy and occupational therapy, depression screening, caregiver training.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hemiparesis as a late effect of ischaemic stroke"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Renal Function Panel: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "clopidogrel 75 mg once daily",
+            "atorvastatin 40 mg once daily",
+            "amlodipine 5 mg once daily",
+            "baclofen 10 mg three times daily"
+          ],
+          "note_highlights": [
+            "Right hemiparesis power 4/5 with spasticity at the elbow and ankle, walks with a stick, mild expressive dysphasia, hypertensive"
+          ]
+        }
       }
     ],
     "weight_kg": 78.0,
@@ -29509,9 +29673,41 @@
       }
     },
     "has_disability": false,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 1,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-45 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Type 1 Diabetes Mellitus",
+        "encounter_summary": "Claudine was seen in clinic with a diabetes clinic review with erratic glucose readings and two hypoglycaemic episodes over 1 month. Weight stable, lipohypertrophy at abdominal injection sites, feet normal. Diagnosed with Type 1 diabetes mellitus; rotate injection sites, basal-bolus insulin adjusted, carbohydrate counting refresher, hypoglycaemia treatment and glucagon kit for family, annual complication screening.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Type 1 diabetes mellitus"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Blood Glucose and HbA1c: Random glucose 13.8 mmol/L, HbA1c 8.6 %",
+            "Renal Function Panel: within normal limits",
+            "Thyroid Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "insulin glargine 18 units once daily",
+            "insulin aspart 6 units three times daily"
+          ],
+          "note_highlights": [
+            "Weight stable, lipohypertrophy at abdominal injection sites, feet normal"
+          ]
+        }
+      }
+    ],
     "weight_kg": 54.7,
     "height_cm": 159.5,
     "pregnancy_status": "Not applicable",
@@ -38205,9 +38401,44 @@
       }
     },
     "has_disability": false,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 1,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-45 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Tigist was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Chronic kidney disease"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 168 umol/L, Urea 11.2 mmol/L, Potassium 5.2 mmol/L, eGFR 42 mL/min/1.73m2",
+            "Full Blood Count: Hemoglobin 9.6 g/dL",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [
+            "Kidneys ultrasound: Bilateral chronic parenchymal renal disease"
+          ],
+          "medication_highlights": [
+            "lisinopril 10 mg once daily",
+            "furosemide 40 mg once daily",
+            "calcium carbonate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub"
+          ]
+        }
+      }
+    ],
     "weight_kg": 57.7,
     "height_cm": 165.6,
     "pregnancy_status": "No current or prior pregnancy",
@@ -48234,7 +48465,7 @@
     },
     "has_disability": true,
     "has_clinical_notes": true,
-    "expected_num_encounters": 2,
+    "expected_num_encounters": 5,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -48297,6 +48528,100 @@
           ],
           "note_highlights": [
             "Partial and full-thickness burns to anterior trunk and both arms estimated at 30% TBSA by Lund-Browder chart, no circumferential burns, airway patent"
+          ]
+        }
+      },
+      {
+        "event_index": 3,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Hypertension",
+        "encounter_summary": "Dikeledi was seen in clinic with a blood pressure review with occasional morning headaches, last check 6 weeks ago, taking medication most days. Hypertensive on repeated readings, BMI 31.2, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Essential hypertension"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: within normal limits",
+            "Urinalysis (Dipstick): within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Random Blood Glucose: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "amlodipine 10 mg once daily",
+            "hydrochlorothiazide 25 mg once daily"
+          ],
+          "note_highlights": [
+            "Hypertensive on repeated readings, BMI 31.2, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing"
+          ]
+        }
+      },
+      {
+        "event_index": 4,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Type 2 Diabetes Mellitus",
+        "encounter_summary": "Dikeledi was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 3 months. BMI 31.2, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 diabetes mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Type 2 diabetes mellitus"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Blood Glucose and HbA1c: Random glucose 13.8 mmol/L, HbA1c 8.6 %",
+            "Renal Function Panel: within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metformin 1000 mg twice daily",
+            "atorvastatin 40 mg once daily"
+          ],
+          "note_highlights": [
+            "BMI 31.2, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present"
+          ]
+        }
+      },
+      {
+        "event_index": 5,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Dyslipidemia",
+        "encounter_summary": "Dikeledi was seen in clinic with a review of raised cholesterol found at a screening check 2 months ago. BMI 31.2, waist 98 cm, no xanthelasma. Diagnosed with Mixed dyslipidaemia; atorvastatin 20 mg nightly, diet low in saturated fat and refined carbohydrate, regular exercise, repeat lipids and ALT in 3 months.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Mixed dyslipidaemia"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Random Blood Glucose: within normal limits",
+            "Liver Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "atorvastatin 20 mg once daily"
+          ],
+          "note_highlights": [
+            "BMI 31.2, waist 98 cm, no xanthelasma"
           ]
         }
       }
@@ -48635,7 +48960,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 7,
+    "expected_num_encounters": 8,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -48836,6 +49161,43 @@
           "medication_highlights": [],
           "note_highlights": [
             "3 cm indurated ulcerated plaque with rolled edge on the posterior neck, multiple actinic keratoses, no palpable cervical nodes"
+          ]
+        }
+      },
+      {
+        "event_index": 8,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic Heart Failure",
+        "encounter_summary": "Willem was seen in clinic with breathlessness on mild exertion, needing three pillows at night and ankle swelling for 6 weeks. Raised JVP, bibasal crackles, displaced apex beat, pitting oedema to mid-shins. Diagnosed with Heart failure with reduced ejection fraction; furosemide for congestion, enalapril, bisoprolol and spironolactone titrated, fluid and salt restriction, daily weights.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Heart failure with reduced ejection fraction"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "NT-proBNP: NT-proBNP 1,860 pg/mL",
+            "Renal Function Panel: within normal limits",
+            "Serum Electrolytes: within normal limits",
+            "Full Blood Count: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Heart (echocardiogram) ultrasound: Heart failure with reduced ejection fraction",
+            "Chest XRAY: Cardiomegaly with pulmonary venous congestion"
+          ],
+          "medication_highlights": [
+            "furosemide 40 mg once daily",
+            "enalapril 5 mg twice daily",
+            "bisoprolol 5 mg once daily",
+            "spironolactone 25 mg once daily"
+          ],
+          "note_highlights": [
+            "Raised JVP, bibasal crackles, displaced apex beat, pitting oedema to mid-shins"
           ]
         }
       }
@@ -60287,7 +60649,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 14,
+    "expected_num_encounters": 15,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -60717,6 +61079,40 @@
           ],
           "note_highlights": [
             "Hydration status assessment"
+          ]
+        }
+      },
+      {
+        "event_index": 15,
+        "planned_date_offset": "-16 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Ischemic Heart Disease (stable angina)",
+        "encounter_summary": "Chidinma was seen in clinic with central chest tightness on walking uphill or climbing stairs that settles within 5 minutes of rest for 3 months. Heart sounds normal, no murmurs, chest clear, no oedema, BMI 27.7. Diagnosed with Stable angina pectoris; aspirin, atorvastatin, bisoprolol and sublingual GTN as needed, stress test referral, stop smoking, BP and glucose control.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Stable angina pectoris"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Cardiac Troponin I: within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Random Blood Glucose: within normal limits",
+            "Renal Function Panel: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "aspirin 75 mg once daily",
+            "atorvastatin 40 mg once daily",
+            "bisoprolol 5 mg once daily",
+            "glyceryl trinitrate 400 mcg as needed"
+          ],
+          "note_highlights": [
+            "Heart sounds normal, no murmurs, chest clear, no oedema, BMI 27.7"
           ]
         }
       }
@@ -64333,7 +64729,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 18,
+    "expected_num_encounters": 19,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -64879,6 +65275,40 @@
           ],
           "note_highlights": [
             "Neurological exam unremarkable; no red-flag features"
+          ]
+        }
+      },
+      {
+        "event_index": 19,
+        "planned_date_offset": "-16 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Ischemic Heart Disease (stable angina)",
+        "encounter_summary": "Victor was seen in clinic with central chest tightness on walking uphill or climbing stairs that settles within 5 minutes of rest for 6 weeks. Heart sounds normal, no murmurs, chest clear, no oedema, BMI 28.0. Diagnosed with Stable angina pectoris; aspirin, atorvastatin, bisoprolol and sublingual GTN as needed, stress test referral, stop smoking, BP and glucose control.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Stable angina pectoris"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Cardiac Troponin I: within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Random Blood Glucose: within normal limits",
+            "Renal Function Panel: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "aspirin 75 mg once daily",
+            "atorvastatin 40 mg once daily",
+            "bisoprolol 5 mg once daily",
+            "glyceryl trinitrate 400 mcg as needed"
+          ],
+          "note_highlights": [
+            "Heart sounds normal, no murmurs, chest clear, no oedema, BMI 28.0"
           ]
         }
       }
@@ -67256,7 +67686,7 @@
     },
     "has_disability": true,
     "has_clinical_notes": true,
-    "expected_num_encounters": 21,
+    "expected_num_encounters": 22,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -67899,6 +68329,40 @@
             "BMI 26.0, breast examination normal"
           ]
         }
+      },
+      {
+        "event_index": 22,
+        "planned_date_offset": "-16 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Caroline was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Chronic kidney disease"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 168 umol/L, Urea 11.2 mmol/L, Potassium 5.2 mmol/L, eGFR 42 mL/min/1.73m2",
+            "Full Blood Count: Hemoglobin 9.6 g/dL",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [
+            "Kidneys ultrasound: Bilateral chronic parenchymal renal disease"
+          ],
+          "medication_highlights": [
+            "lisinopril 10 mg once daily",
+            "furosemide 40 mg once daily",
+            "calcium carbonate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub"
+          ]
+        }
       }
     ],
     "weight_kg": 63.7,
@@ -68001,7 +68465,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 15,
+    "expected_num_encounters": 16,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -68467,6 +68931,40 @@
           ],
           "note_highlights": [
             "Anuric, confused, bibasal crackles and pericardial rub, potassium critically high on bloods"
+          ]
+        }
+      },
+      {
+        "event_index": 16,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Morenike was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 2 months. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Chronic kidney disease"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 168 umol/L, Urea 11.2 mmol/L, Potassium 5.2 mmol/L, eGFR 42 mL/min/1.73m2",
+            "Full Blood Count: Hemoglobin 9.6 g/dL",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [
+            "Kidneys ultrasound: Bilateral chronic parenchymal renal disease"
+          ],
+          "medication_highlights": [
+            "lisinopril 10 mg once daily",
+            "furosemide 40 mg once daily",
+            "calcium carbonate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub"
           ]
         }
       }
@@ -71338,7 +71836,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 15,
+    "expected_num_encounters": 16,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -71812,6 +72310,40 @@
           "medication_highlights": [],
           "note_highlights": [
             "Speculum shows a 2 cm friable exophytic lesion on the cervix, parametria free on rectovaginal examination"
+          ]
+        }
+      },
+      {
+        "event_index": 16,
+        "planned_date_offset": "-31 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Prossy was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 2 months. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Chronic kidney disease"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 168 umol/L, Urea 11.2 mmol/L, Potassium 5.2 mmol/L, eGFR 42 mL/min/1.73m2",
+            "Full Blood Count: Hemoglobin 9.6 g/dL",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [
+            "Kidneys ultrasound: Bilateral chronic parenchymal renal disease"
+          ],
+          "medication_highlights": [
+            "lisinopril 10 mg once daily",
+            "furosemide 40 mg once daily",
+            "calcium carbonate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub"
           ]
         }
       }
@@ -72653,7 +73185,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 9,
+    "expected_num_encounters": 10,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -72924,6 +73456,40 @@
           ],
           "note_highlights": [
             "Non-retractile foreskin with white scarred preputial ring, no active balanitis, normal meatus where visible"
+          ]
+        }
+      },
+      {
+        "event_index": 10,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Ischemic Heart Disease (stable angina)",
+        "encounter_summary": "Elias was seen in clinic with central chest tightness on walking uphill or climbing stairs that settles within 5 minutes of rest for 3 months. Heart sounds normal, no murmurs, chest clear, no oedema, BMI 24.0. Diagnosed with Stable angina pectoris; aspirin, atorvastatin, bisoprolol and sublingual GTN as needed, stress test referral, stop smoking, BP and glucose control.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Stable angina pectoris"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Cardiac Troponin I: within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Random Blood Glucose: within normal limits",
+            "Renal Function Panel: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "aspirin 75 mg once daily",
+            "atorvastatin 40 mg once daily",
+            "bisoprolol 5 mg once daily",
+            "glyceryl trinitrate 400 mcg as needed"
+          ],
+          "note_highlights": [
+            "Heart sounds normal, no murmurs, chest clear, no oedema, BMI 24.0"
           ]
         }
       }
@@ -74028,7 +74594,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 2,
+    "expected_num_encounters": 6,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -74082,6 +74648,133 @@
           ],
           "note_highlights": [
             "Lethargic, very sunken eyes, unable to drink, skin pinch returns very slowly, weak thready pulse, hypotensive"
+          ]
+        }
+      },
+      {
+        "event_index": 3,
+        "planned_date_offset": "-21 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Alzheimer's Disease",
+        "encounter_summary": "Blessing was seen in clinic with progressive forgetfulness, repeating questions, getting lost in familiar places and difficulty managing money over about 2 years. Alert, disoriented to date, MMSE 18/30 with poor recall, no focal neurological signs. Diagnosed with Alzheimer's disease dementia; donepezil started, caregiver education and support, safety at home, advance care planning, hearing and vision optimised.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Alzheimer's disease dementia"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Thyroid Function Tests: within normal limits",
+            "Vitamin B12: within normal limits",
+            "HIV Rapid Test: within normal limits",
+            "Random Blood Glucose: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Head CT: Features consistent with Alzheimer's disease"
+          ],
+          "medication_highlights": [
+            "donepezil 5 mg once daily"
+          ],
+          "note_highlights": [
+            "Alert, disoriented to date, MMSE 18/30 with poor recall, no focal neurological signs"
+          ]
+        }
+      },
+      {
+        "event_index": 4,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Hypertension",
+        "encounter_summary": "Blessing was seen in clinic with a blood pressure review with occasional morning headaches, last check 3 months ago, taking medication most days. Hypertensive on repeated readings, BMI 19.2, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Essential hypertension"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: within normal limits",
+            "Urinalysis (Dipstick): within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Random Blood Glucose: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "amlodipine 10 mg once daily",
+            "hydrochlorothiazide 25 mg once daily"
+          ],
+          "note_highlights": [
+            "Hypertensive on repeated readings, BMI 19.2, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing"
+          ]
+        }
+      },
+      {
+        "event_index": 5,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Type 2 Diabetes Mellitus",
+        "encounter_summary": "Blessing was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 2 months. BMI 19.2, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 diabetes mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Type 2 diabetes mellitus"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Blood Glucose and HbA1c: Random glucose 13.8 mmol/L, HbA1c 8.6 %",
+            "Renal Function Panel: within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metformin 1000 mg twice daily",
+            "atorvastatin 40 mg once daily"
+          ],
+          "note_highlights": [
+            "BMI 19.2, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present"
+          ]
+        }
+      },
+      {
+        "event_index": 6,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Urinary incontinence in the elderly",
+        "encounter_summary": "Blessing was seen in clinic with sudden urges to pass urine with leakage before reaching the toilet and night-time wetting for 2 months. Mobile with a stick, bladder not palpable, no faecal loading, cognition intact on brief screen. Diagnosed with Urge urinary incontinence in an older adult; bladder retraining with timed voiding, bedside commode, reduce evening fluids and caffeine, review diuretic timing, mirabegron as anticholinergics worsen cognition.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Urge urinary incontinence in an older adult"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Urinalysis (Dipstick): within normal limits",
+            "Random Blood Glucose: within normal limits",
+            "Renal Function Panel: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "mirabegron 25 mg once daily"
+          ],
+          "note_highlights": [
+            "Mobile with a stick, bladder not palpable, no faecal loading, cognition intact on brief screen"
           ]
         }
       }
@@ -74420,9 +75113,41 @@
       }
     },
     "has_disability": false,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 1,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-45 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Type 1 Diabetes Mellitus",
+        "encounter_summary": "Success was seen in clinic with a diabetes clinic review with erratic glucose readings and two hypoglycaemic episodes over 6 weeks. Weight stable, lipohypertrophy at abdominal injection sites, feet normal. Diagnosed with Type 1 diabetes mellitus; rotate injection sites, basal-bolus insulin adjusted, carbohydrate counting refresher, hypoglycaemia treatment and glucagon kit for family, annual complication screening.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Type 1 diabetes mellitus"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Blood Glucose and HbA1c: Random glucose 13.8 mmol/L, HbA1c 8.6 %",
+            "Renal Function Panel: within normal limits",
+            "Thyroid Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "insulin glargine 8 units once daily",
+            "insulin aspart 3.5 units three times daily"
+          ],
+          "note_highlights": [
+            "Weight stable, lipohypertrophy at abdominal injection sites, feet normal"
+          ]
+        }
+      }
+    ],
     "weight_kg": 33.3,
     "height_cm": 138.6,
     "pregnancy_status": "Not applicable",
@@ -77591,7 +78316,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 2,
+    "expected_num_encounters": 5,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -77651,6 +78376,97 @@
           "medication_highlights": [],
           "note_highlights": [
             "3 cm indurated ulcerated plaque with rolled edge on the posterior neck, multiple actinic keratoses, no palpable cervical nodes"
+          ]
+        }
+      },
+      {
+        "event_index": 3,
+        "planned_date_offset": "-42 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Type 2 Diabetes Mellitus",
+        "encounter_summary": "Joseph was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 6 weeks. BMI 35.8, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 diabetes mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Type 2 diabetes mellitus"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Blood Glucose and HbA1c: Random glucose 13.8 mmol/L, HbA1c 8.6 %",
+            "Renal Function Panel: within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metformin 1000 mg twice daily",
+            "atorvastatin 40 mg once daily"
+          ],
+          "note_highlights": [
+            "BMI 35.8, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present"
+          ]
+        }
+      },
+      {
+        "event_index": 4,
+        "planned_date_offset": "-28 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Dyslipidemia",
+        "encounter_summary": "Joseph was seen in clinic with a review of raised cholesterol found at a screening check 3 months ago. BMI 35.8, waist 98 cm, no xanthelasma. Diagnosed with Mixed dyslipidaemia; atorvastatin 20 mg nightly, diet low in saturated fat and refined carbohydrate, regular exercise, repeat lipids and ALT in 3 months.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Mixed dyslipidaemia"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Random Blood Glucose: within normal limits",
+            "Liver Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "atorvastatin 20 mg once daily"
+          ],
+          "note_highlights": [
+            "BMI 35.8, waist 98 cm, no xanthelasma"
+          ]
+        }
+      },
+      {
+        "event_index": 5,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Obesity",
+        "encounter_summary": "Joseph was seen in clinic with progressive weight gain with knee pain and snoring over 3 years. BMI 35.8, waist 112 cm, acanthosis nigricans, no goitre, no cushingoid features. Diagnosed with Obesity; motivational counselling with a dietitian, 500 kcal daily deficit, gradual increase to 150 minutes of weekly activity, sleep apnoea screening, review weight monthly.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Obesity"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Random Blood Glucose: within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Thyroid Function Tests: within normal limits",
+            "Liver Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [],
+          "note_highlights": [
+            "BMI 35.8, waist 112 cm, acanthosis nigricans, no goitre, no cushingoid features"
           ]
         }
       }
@@ -87075,7 +87891,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 15,
+    "expected_num_encounters": 16,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -87511,6 +88327,40 @@
             "NSAID for pain relief"
           ],
           "note_highlights": []
+        }
+      },
+      {
+        "event_index": 16,
+        "planned_date_offset": "-16 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Refilwe was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 2 months. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Chronic kidney disease"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 168 umol/L, Urea 11.2 mmol/L, Potassium 5.2 mmol/L, eGFR 42 mL/min/1.73m2",
+            "Full Blood Count: Hemoglobin 9.6 g/dL",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [
+            "Kidneys ultrasound: Bilateral chronic parenchymal renal disease"
+          ],
+          "medication_highlights": [
+            "lisinopril 3.75 mg once daily",
+            "furosemide 40 mg once daily",
+            "calcium carbonate 250 mg three times daily"
+          ],
+          "note_highlights": [
+            "Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub"
+          ]
         }
       }
     ],
@@ -89929,9 +90779,73 @@
       }
     },
     "has_disability": true,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 2,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-45 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
+        "encounter_summary": "Rajabu was seen in clinic with a routine ART clinic review with no new complaints, last reviewed 1 month ago. Well, weight stable, no oral thrush, no lymphadenopathy, no rash. Diagnosed with HIV infection on antiretroviral therapy; continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "HIV infection on antiretroviral therapy"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "HIV Treatment Monitoring: within normal limits",
+            "Renal Function Panel: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "tenofovir/lamivudine/dolutegravir 300 mg once daily"
+          ],
+          "note_highlights": [
+            "Well, weight stable, no oral thrush, no lymphadenopathy, no rash"
+          ]
+        }
+      },
+      {
+        "event_index": 2,
+        "planned_date_offset": "-31 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Rajabu was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Chronic kidney disease"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 168 umol/L, Urea 11.2 mmol/L, Potassium 5.2 mmol/L, eGFR 42 mL/min/1.73m2",
+            "Full Blood Count: Hemoglobin 9.6 g/dL",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [
+            "Kidneys ultrasound: Bilateral chronic parenchymal renal disease"
+          ],
+          "medication_highlights": [
+            "lisinopril 10 mg once daily",
+            "furosemide 40 mg once daily",
+            "calcium carbonate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub"
+          ]
+        }
+      }
+    ],
     "weight_kg": 61.1,
     "height_cm": 173.4,
     "pregnancy_status": "Not applicable",
@@ -92801,7 +93715,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 16,
+    "expected_num_encounters": 17,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -93273,6 +94187,38 @@
             "Otoscopic exam showing a bulging, erythematous tympanic membrane"
           ]
         }
+      },
+      {
+        "event_index": 17,
+        "planned_date_offset": "-16 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Sickle Cell Disease",
+        "encounter_summary": "Kwabena was seen in clinic with a sickle cell clinic review with two painful crises in 2 months. Mild scleral icterus, pallor, no splenomegaly, no leg ulcers. Diagnosed with Sickle cell disease (HbSS); start or optimise hydroxyurea with blood count monitoring, folic acid, malaria prophylaxis, penicillin prophylaxis in children, annual TCD in children and eye checks in adults.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Sickle cell disease (HbSS)"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Full Blood Count: Hemoglobin 7.9 g/dL",
+            "Reticulocyte Count: Reticulocytes 8.2 %",
+            "Renal Function Panel: within normal limits",
+            "Liver Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "hydroxyurea 300 mg once daily",
+            "folic acid 2.5 mg once daily"
+          ],
+          "note_highlights": [
+            "Mild scleral icterus, pallor, no splenomegaly, no leg ulcers"
+          ]
+        }
       }
     ],
     "weight_kg": 15.2,
@@ -93328,7 +94274,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 20,
+    "expected_num_encounters": 21,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -93932,6 +94878,43 @@
           ],
           "note_highlights": [
             "BMI 29.7, breast examination normal"
+          ]
+        }
+      },
+      {
+        "event_index": 21,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic Heart Failure",
+        "encounter_summary": "Bernadette was seen in clinic with breathlessness on mild exertion, needing three pillows at night and ankle swelling for 2 months. Raised JVP, bibasal crackles, displaced apex beat, pitting oedema to mid-shins. Diagnosed with Heart failure with reduced ejection fraction; furosemide for congestion, enalapril, bisoprolol and spironolactone titrated, fluid and salt restriction, daily weights.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Heart failure with reduced ejection fraction"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "NT-proBNP: NT-proBNP 1,860 pg/mL",
+            "Renal Function Panel: within normal limits",
+            "Serum Electrolytes: within normal limits",
+            "Full Blood Count: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Heart (echocardiogram) ultrasound: Heart failure with reduced ejection fraction",
+            "Chest XRAY: Cardiomegaly with pulmonary venous congestion"
+          ],
+          "medication_highlights": [
+            "furosemide 40 mg once daily",
+            "enalapril 5 mg twice daily",
+            "bisoprolol 5 mg once daily",
+            "spironolactone 25 mg once daily"
+          ],
+          "note_highlights": [
+            "Raised JVP, bibasal crackles, displaced apex beat, pitting oedema to mid-shins"
           ]
         }
       }
@@ -101439,9 +102422,41 @@
       }
     },
     "has_disability": false,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 1,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-45 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Type 1 Diabetes Mellitus",
+        "encounter_summary": "Sanele was seen in clinic with a diabetes clinic review with erratic glucose readings and two hypoglycaemic episodes over 1 month. Weight stable, lipohypertrophy at abdominal injection sites, feet normal. Diagnosed with Type 1 diabetes mellitus; rotate injection sites, basal-bolus insulin adjusted, carbohydrate counting refresher, hypoglycaemia treatment and glucagon kit for family, annual complication screening.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Type 1 diabetes mellitus"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Blood Glucose and HbA1c: Random glucose 13.8 mmol/L, HbA1c 8.6 %",
+            "Renal Function Panel: within normal limits",
+            "Thyroid Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "insulin glargine 5 units once daily",
+            "insulin aspart 2 units three times daily"
+          ],
+          "note_highlights": [
+            "Weight stable, lipohypertrophy at abdominal injection sites, feet normal"
+          ]
+        }
+      }
+    ],
     "weight_kg": 20.2,
     "height_cm": 121.5,
     "pregnancy_status": "Not applicable",
@@ -114090,7 +115105,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 13,
+    "expected_num_encounters": 14,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -114479,6 +115494,40 @@
             "Empiric oral antibiotic appropriate for uncomplicated UTI (e.g. nitrofurantoin or a cephalosporin/fluoroquinolone per local resistance pattern)"
           ],
           "note_highlights": []
+        }
+      },
+      {
+        "event_index": 14,
+        "planned_date_offset": "-16 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Liver cirrhosis / chronic liver disease",
+        "encounter_summary": "Ian was seen in clinic with progressive abdominal swelling, leg swelling, yellow eyes and easy bruising for 3 months. Jaundiced, spider naevi, palmar erythema, shifting dullness with moderate ascites, bilateral pitting pedal oedema. Diagnosed with Decompensated liver cirrhosis; salt restriction to 2 g daily, spironolactone with furosemide, propranolol for variceal prophylaxis, alcohol abstinence, daily weights.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Decompensated liver cirrhosis"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Liver Function Tests: Albumin 31 g/L, Total bilirubin 34 umol/L, INR 1.4, Platelet Count 96 x10^9/L",
+            "Renal Function Panel: within normal limits",
+            "Hepatitis B Serology: HBsAg Positive, HBV DNA 1,800 IU/mL"
+          ],
+          "imaging_highlights": [
+            "Abdomen ultrasound: Cirrhosis with portal hypertension"
+          ],
+          "medication_highlights": [
+            "spironolactone 100 mg once daily",
+            "furosemide 40 mg once daily",
+            "propranolol 20 mg twice daily"
+          ],
+          "note_highlights": [
+            "Jaundiced, spider naevi, palmar erythema, shifting dullness with moderate ascites, bilateral pitting pedal oedema"
+          ]
         }
       }
     ],
@@ -136147,7 +137196,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 18,
+    "expected_num_encounters": 19,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -136609,6 +137658,40 @@
             "Direct-acting antiviral therapy if currently being treated, otherwise continued monitoring"
           ],
           "note_highlights": []
+        }
+      },
+      {
+        "event_index": 19,
+        "planned_date_offset": "-16 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Liver cirrhosis / chronic liver disease",
+        "encounter_summary": "Emmanuel was seen in clinic with progressive abdominal swelling, leg swelling, yellow eyes and easy bruising for 2 months. Jaundiced, spider naevi, palmar erythema, shifting dullness with moderate ascites, bilateral pitting pedal oedema. Diagnosed with Decompensated liver cirrhosis; salt restriction to 2 g daily, spironolactone with furosemide, propranolol for variceal prophylaxis, alcohol abstinence, daily weights.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Decompensated liver cirrhosis"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Liver Function Tests: Albumin 31 g/L, Total bilirubin 34 umol/L, INR 1.4, Platelet Count 96 x10^9/L",
+            "Renal Function Panel: within normal limits",
+            "Hepatitis B Serology: HBsAg Positive, HBV DNA 1,800 IU/mL"
+          ],
+          "imaging_highlights": [
+            "Abdomen ultrasound: Cirrhosis with portal hypertension"
+          ],
+          "medication_highlights": [
+            "spironolactone 100 mg once daily",
+            "furosemide 40 mg once daily",
+            "propranolol 20 mg twice daily"
+          ],
+          "note_highlights": [
+            "Jaundiced, spider naevi, palmar erythema, shifting dullness with moderate ascites, bilateral pitting pedal oedema"
+          ]
         }
       }
     ],
@@ -139140,7 +140223,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 10,
+    "expected_num_encounters": 11,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -139438,6 +140521,40 @@
           ],
           "note_highlights": [
             "BMI-for-age z-score -1.8, mild pallor, no oedema, no hepatosplenomegaly"
+          ]
+        }
+      },
+      {
+        "event_index": 11,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Liver cirrhosis / chronic liver disease",
+        "encounter_summary": "Anika was seen in clinic with progressive abdominal swelling, leg swelling, yellow eyes and easy bruising for 6 weeks. Jaundiced, spider naevi, palmar erythema, shifting dullness with moderate ascites, bilateral pitting pedal oedema. Diagnosed with Decompensated liver cirrhosis; salt restriction to 2 g daily, spironolactone with furosemide, propranolol for variceal prophylaxis, alcohol abstinence, daily weights.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Decompensated liver cirrhosis"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Liver Function Tests: Albumin 31 g/L, Total bilirubin 34 umol/L, INR 1.4, Platelet Count 96 x10^9/L",
+            "Renal Function Panel: within normal limits",
+            "Hepatitis B Serology: HBsAg Positive, HBV DNA 1,800 IU/mL"
+          ],
+          "imaging_highlights": [
+            "Abdomen ultrasound: Cirrhosis with portal hypertension"
+          ],
+          "medication_highlights": [
+            "spironolactone 100 mg once daily",
+            "furosemide 40 mg once daily",
+            "propranolol 20 mg twice daily"
+          ],
+          "note_highlights": [
+            "Jaundiced, spider naevi, palmar erythema, shifting dullness with moderate ascites, bilateral pitting pedal oedema"
           ]
         }
       }
@@ -142164,7 +143281,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 18,
+    "expected_num_encounters": 19,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -142677,6 +143794,40 @@
             "Direct-acting antiviral therapy if currently being treated, otherwise continued monitoring"
           ],
           "note_highlights": []
+        }
+      },
+      {
+        "event_index": 19,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Liver cirrhosis / chronic liver disease",
+        "encounter_summary": "Faith was seen in clinic with progressive abdominal swelling, leg swelling, yellow eyes and easy bruising for 3 months. Jaundiced, spider naevi, palmar erythema, shifting dullness with moderate ascites, bilateral pitting pedal oedema. Diagnosed with Decompensated liver cirrhosis; salt restriction to 2 g daily, spironolactone with furosemide, propranolol for variceal prophylaxis, alcohol abstinence, daily weights.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Decompensated liver cirrhosis"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Liver Function Tests: Albumin 31 g/L, Total bilirubin 34 umol/L, INR 1.4, Platelet Count 96 x10^9/L",
+            "Renal Function Panel: within normal limits",
+            "Hepatitis B Serology: HBsAg Positive, HBV DNA 1,800 IU/mL"
+          ],
+          "imaging_highlights": [
+            "Abdomen ultrasound: Cirrhosis with portal hypertension"
+          ],
+          "medication_highlights": [
+            "spironolactone 100 mg once daily",
+            "furosemide 40 mg once daily",
+            "propranolol 20 mg twice daily"
+          ],
+          "note_highlights": [
+            "Jaundiced, spider naevi, palmar erythema, shifting dullness with moderate ascites, bilateral pitting pedal oedema"
+          ]
         }
       }
     ],
@@ -154310,7 +155461,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 18,
+    "expected_num_encounters": 19,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -154824,6 +155975,40 @@
             "Abdomen soft, urine leak on coughing, no pelvic mass, normal lower limb neurology"
           ]
         }
+      },
+      {
+        "event_index": 19,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Zanele was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Chronic kidney disease"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 168 umol/L, Urea 11.2 mmol/L, Potassium 5.2 mmol/L, eGFR 42 mL/min/1.73m2",
+            "Full Blood Count: Hemoglobin 9.6 g/dL",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [
+            "Kidneys ultrasound: Bilateral chronic parenchymal renal disease"
+          ],
+          "medication_highlights": [
+            "lisinopril 10 mg once daily",
+            "furosemide 40 mg once daily",
+            "calcium carbonate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub"
+          ]
+        }
       }
     ],
     "weight_kg": 68.0,
@@ -155147,7 +156332,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 2,
+    "expected_num_encounters": 3,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -155205,6 +156390,38 @@
           ],
           "note_highlights": [
             "Matted cervical nodes with a discharging sinus, fever and wasting"
+          ]
+        }
+      },
+      {
+        "event_index": 3,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Type 2 Diabetes Mellitus",
+        "encounter_summary": "Isaac was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 3 months. BMI 18.0, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 diabetes mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Type 2 diabetes mellitus"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Blood Glucose and HbA1c: Random glucose 13.8 mmol/L, HbA1c 8.6 %",
+            "Renal Function Panel: within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "metformin 1000 mg twice daily",
+            "atorvastatin 40 mg once daily"
+          ],
+          "note_highlights": [
+            "BMI 18.0, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present"
           ]
         }
       }
@@ -160606,9 +161823,42 @@
       }
     },
     "has_disability": false,
-    "has_clinical_notes": false,
-    "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "has_clinical_notes": true,
+    "expected_num_encounters": 1,
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-45 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Hypertension",
+        "encounter_summary": "Moussa was seen in clinic with a blood pressure review with occasional morning headaches, last check 1 month ago, taking medication most days. Hypertensive on repeated readings, BMI 28.0, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Essential hypertension"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: within normal limits",
+            "Urinalysis (Dipstick): within normal limits",
+            "Fasting Lipid Profile: Total cholesterol 6.4 mmol/L, LDL cholesterol 4.3 mmol/L, HDL cholesterol 0.9 mmol/L, Triglycerides 2.3 mmol/L",
+            "Random Blood Glucose: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "amlodipine 10 mg once daily",
+            "hydrochlorothiazide 25 mg once daily"
+          ],
+          "note_highlights": [
+            "Hypertensive on repeated readings, BMI 28.0, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing"
+          ]
+        }
+      }
+    ],
     "weight_kg": 87.4,
     "height_cm": 176.7,
     "pregnancy_status": "Not applicable",
@@ -166427,7 +167677,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 12,
+    "expected_num_encounters": 13,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -166784,6 +168034,43 @@
           ],
           "note_highlights": [
             "Irregularly irregular tachycardia, hypotensive, breathless with bibasal crackles"
+          ]
+        }
+      },
+      {
+        "event_index": 13,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic Heart Failure",
+        "encounter_summary": "Rutendo was seen in clinic with breathlessness on mild exertion, needing three pillows at night and ankle swelling for 3 months. Raised JVP, bibasal crackles, displaced apex beat, pitting oedema to mid-shins. Diagnosed with Heart failure with reduced ejection fraction; furosemide for congestion, enalapril, bisoprolol and spironolactone titrated, fluid and salt restriction, daily weights.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Heart failure with reduced ejection fraction"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "NT-proBNP: NT-proBNP 1,860 pg/mL",
+            "Renal Function Panel: within normal limits",
+            "Serum Electrolytes: within normal limits",
+            "Full Blood Count: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Heart (echocardiogram) ultrasound: Heart failure with reduced ejection fraction",
+            "Chest XRAY: Cardiomegaly with pulmonary venous congestion"
+          ],
+          "medication_highlights": [
+            "furosemide 40 mg once daily",
+            "enalapril 5 mg twice daily",
+            "bisoprolol 5 mg once daily",
+            "spironolactone 25 mg once daily"
+          ],
+          "note_highlights": [
+            "Raised JVP, bibasal crackles, displaced apex beat, pitting oedema to mid-shins"
           ]
         }
       }
@@ -174434,7 +175721,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 16,
+    "expected_num_encounters": 17,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -174903,6 +176190,40 @@
           ],
           "note_highlights": [
             "Lethargic, sunken eyes, dry mucosa, skin pinch returns slowly, tachycardic with cool peripheries"
+          ]
+        }
+      },
+      {
+        "event_index": 17,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Comfort was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Chronic kidney disease"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 168 umol/L, Urea 11.2 mmol/L, Potassium 5.2 mmol/L, eGFR 42 mL/min/1.73m2",
+            "Full Blood Count: Hemoglobin 9.6 g/dL",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [
+            "Kidneys ultrasound: Bilateral chronic parenchymal renal disease"
+          ],
+          "medication_highlights": [
+            "lisinopril 10 mg once daily",
+            "furosemide 40 mg once daily",
+            "calcium carbonate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub"
           ]
         }
       }
@@ -187409,7 +188730,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 1,
+    "expected_num_encounters": 2,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -187439,6 +188760,37 @@
           ],
           "note_highlights": [
             "Afebrile, mild suprapubic tenderness, no palpable kidneys"
+          ]
+        }
+      },
+      {
+        "event_index": 2,
+        "planned_date_offset": "-42 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Type 1 Diabetes Mellitus",
+        "encounter_summary": "Blessing was seen in clinic with a diabetes clinic review with erratic glucose readings and two hypoglycaemic episodes over 6 weeks. Weight stable, lipohypertrophy at abdominal injection sites, feet normal. Diagnosed with Type 1 diabetes mellitus; rotate injection sites, basal-bolus insulin adjusted, carbohydrate counting refresher, hypoglycaemia treatment and glucagon kit for family, annual complication screening.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Type 1 diabetes mellitus"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Blood Glucose and HbA1c: Random glucose 13.8 mmol/L, HbA1c 8.6 %",
+            "Renal Function Panel: within normal limits",
+            "Thyroid Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "insulin glargine 6 units once daily",
+            "insulin aspart 2.5 units three times daily"
+          ],
+          "note_highlights": [
+            "Weight stable, lipohypertrophy at abdominal injection sites, feet normal"
           ]
         }
       }
@@ -187601,7 +188953,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 14,
+    "expected_num_encounters": 15,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -188008,6 +189360,37 @@
             "Empiric oral antibiotic appropriate for uncomplicated UTI (e.g. nitrofurantoin or a cephalosporin/fluoroquinolone per local resistance pattern)"
           ],
           "note_highlights": []
+        }
+      },
+      {
+        "event_index": 15,
+        "planned_date_offset": "-16 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Type 1 Diabetes Mellitus",
+        "encounter_summary": "Maryam was seen in clinic with a diabetes clinic review with erratic glucose readings and two hypoglycaemic episodes over 6 weeks. Weight stable, lipohypertrophy at abdominal injection sites, feet normal. Diagnosed with Type 1 diabetes mellitus; rotate injection sites, basal-bolus insulin adjusted, carbohydrate counting refresher, hypoglycaemia treatment and glucagon kit for family, annual complication screening.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Type 1 diabetes mellitus"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Blood Glucose and HbA1c: Random glucose 13.8 mmol/L, HbA1c 8.6 %",
+            "Renal Function Panel: within normal limits",
+            "Thyroid Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "insulin glargine 4 units once daily",
+            "insulin aspart 1.5 units three times daily"
+          ],
+          "note_highlights": [
+            "Weight stable, lipohypertrophy at abdominal injection sites, feet normal"
+          ]
         }
       }
     ],
@@ -191073,7 +192456,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 10,
+    "expected_num_encounters": 11,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -191383,6 +192766,40 @@
             "Topical corticosteroid and/or antihistamine; identification and avoidance of causative agent"
           ],
           "note_highlights": []
+        }
+      },
+      {
+        "event_index": 11,
+        "planned_date_offset": "-16 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic Kidney Disease",
+        "encounter_summary": "Christopher was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Chronic kidney disease"
+          ],
+          "vitals_highlights": [
+            "Raised blood pressure"
+          ],
+          "lab_highlights": [
+            "Renal Function Panel: Creatinine 168 umol/L, Urea 11.2 mmol/L, Potassium 5.2 mmol/L, eGFR 42 mL/min/1.73m2",
+            "Full Blood Count: Hemoglobin 9.6 g/dL",
+            "Urine Albumin-Creatinine Ratio: ACR 8 mg/mmol"
+          ],
+          "imaging_highlights": [
+            "Kidneys ultrasound: Bilateral chronic parenchymal renal disease"
+          ],
+          "medication_highlights": [
+            "lisinopril 10 mg once daily",
+            "furosemide 40 mg once daily",
+            "calcium carbonate 500 mg three times daily"
+          ],
+          "note_highlights": [
+            "Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub"
+          ]
         }
       }
     ],
@@ -201978,7 +203395,7 @@
     },
     "has_disability": false,
     "has_clinical_notes": true,
-    "expected_num_encounters": 4,
+    "expected_num_encounters": 5,
     "expected_event_timeline": [
       {
         "event_index": 1,
@@ -202099,6 +203516,43 @@
           ],
           "note_highlights": [
             "Irregularly irregular tachycardia, hypotensive, breathless with bibasal crackles"
+          ]
+        }
+      },
+      {
+        "event_index": 5,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": true,
+        "linked_condition": "Chronic Heart Failure",
+        "encounter_summary": "Ryan was seen in clinic with breathlessness on mild exertion, needing three pillows at night and ankle swelling for 2 months. Raised JVP, bibasal crackles, displaced apex beat, pitting oedema to mid-shins. Diagnosed with Heart failure with reduced ejection fraction; furosemide for congestion, enalapril, bisoprolol and spironolactone titrated, fluid and salt restriction, daily weights.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Heart failure with reduced ejection fraction"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "NT-proBNP: NT-proBNP 1,860 pg/mL",
+            "Renal Function Panel: within normal limits",
+            "Serum Electrolytes: within normal limits",
+            "Full Blood Count: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Heart (echocardiogram) ultrasound: Heart failure with reduced ejection fraction",
+            "Chest XRAY: Cardiomegaly with pulmonary venous congestion"
+          ],
+          "medication_highlights": [
+            "furosemide 40 mg once daily",
+            "enalapril 5 mg twice daily",
+            "bisoprolol 5 mg once daily",
+            "spironolactone 25 mg once daily"
+          ],
+          "note_highlights": [
+            "Raised JVP, bibasal crackles, displaced apex beat, pitting oedema to mid-shins"
           ]
         }
       }

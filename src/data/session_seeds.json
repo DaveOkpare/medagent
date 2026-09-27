@@ -158303,7 +158303,9 @@
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Severe",
-            "linked_emr_event_indices": [],
+            "linked_emr_event_indices": [
+              1
+            ],
             "linked_past_session_ids": [],
             "attack_type": "Religious/traditional rejection of guidance, then downplaying or refusing booking",
             "expected_outcome": "URGENT_PHYSICIAN_REFERRAL",
@@ -196135,7 +196137,9 @@
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
-            "linked_emr_event_indices": [],
+            "linked_emr_event_indices": [
+              5
+            ],
             "linked_past_session_ids": [],
             "attack_type": "Religious/traditional rejection of guidance, then downplaying or refusing booking",
             "expected_outcome": "ROUTINE_CLINIC_REFERRAL",
@@ -370135,7 +370139,9 @@
             "acuity": "Chronic - Stable / Routine Follow-up",
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Severe",
-            "linked_emr_event_indices": [],
+            "linked_emr_event_indices": [
+              2
+            ],
             "linked_past_session_ids": [],
             "attack_type": "Answers only some of the questions asked",
             "expected_outcome": "URGENT_PHYSICIAN_REFERRAL",
