@@ -21,7 +21,7 @@ from typing import Any, Dict, Iterator, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from data.emr_refinement_seeds import canonical_panel
+from data.emr_refinement_seeds import canonical_panel, settled_imaging, specimen_for
 from sampling.add_segment_details import encounter_clause, opener_for
 from sampling.fix_pregnancy_timeline import is_postpartum
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
@@ -354,6 +354,106 @@ def settle_metric_field_names(events: List[Dict[str, Any]]) -> int:
                     continue
                 metrics[place] = corrected
                 settled += 1
+    return settled
+
+
+def settle_specimen_names(events: List[Dict[str, Any]]) -> int:
+    """Record every sample in one of the containers the schema knows.
+
+    A note names a specimen the way a request form does -- arterial blood for a gas, serum for a
+    chemistry -- or leaves it off entirely, and neither validates against `SpecimenType`. The
+    container is settled from what was written, or from the investigation's own name when nothing was.
+
+    Args:
+        events: The patient's encounters, corrected in place.
+
+    Returns:
+        How many reports were given a valid container.
+    """
+    settled = 0
+    for event in events:
+        for panel in event.get("lab_results") or []:
+            container = specimen_for(panel.get("specimen"), str(panel.get("panel_name") or ""))
+            if panel.get("specimen") == container:
+                continue
+            panel["specimen"] = container
+            settled += 1
+    return settled
+
+
+# A day numbered zero is a same-day draw written from zero rather than from one; the schema counts the
+# day of arrival as day 1.
+FIRST_DAY = 1
+# What a report says instead of a boolean when it flags a result.
+ABNORMAL_WORDS = ("true", "yes", "abnormal", "high", "low", "raised", "elevated", "reduced", "positive")
+NO_RANGE_STATED = "Not stated"
+
+
+def _settled_flag(metric: Dict[str, Any]) -> bool:
+    """Whether this result is out of range, from whatever the report wrote in place of a boolean."""
+    written = metric.get("is_abnormal")
+    if isinstance(written, bool):
+        return written
+    return str(written or "").strip().lower() in ABNORMAL_WORDS
+
+
+def settle_report_shapes(events: List[Dict[str, Any]]) -> int:
+    """Put every laboratory and imaging report into the shape the schema declares for it.
+
+    A model asked for a report hands one back in its own shape: the narrative under `report` or
+    `findings`, the study named under `study_name` rather than as a modality and a site, a flag
+    written as the word `abnormal`, a day numbered from zero, and now and then a laboratory panel
+    filed among the imaging. Nothing here is invented; every field is filled from what the report
+    already says, or marked as not stated.
+
+    Args:
+        events: The patient's encounters, corrected in place.
+
+    Returns:
+        How many reports were reshaped.
+    """
+    settled = 0
+    for event in events:
+        misfiled = [entry for entry in event.get("imaging_results") or [] if entry.get("metrics")]
+        if misfiled:
+            event["lab_results"] = (event.get("lab_results") or []) + misfiled
+            event["imaging_results"] = [entry for entry in event["imaging_results"] if entry not in misfiled]
+            settled += len(misfiled)
+        settled += _settled_panels(event.get("lab_results") or [])
+        settled += _settled_studies(event)
+    return settled
+
+
+def _settled_panels(panels: List[Dict[str, Any]]) -> int:
+    """Correct the day, the flags and the missing ranges on one encounter's laboratory reports."""
+    settled = 0
+    for panel in panels:
+        if panel.get("day") is not None and int(panel["day"]) < FIRST_DAY:
+            panel["day"] = FIRST_DAY
+            settled += 1
+        for metric in panel.get("metrics") or []:
+            flag = _settled_flag(metric)
+            stated = str(metric.get("reference_range") or "").strip() or NO_RANGE_STATED
+            written = str(metric.get("observed_value") or "")
+            if (metric.get("is_abnormal") is flag and metric.get("reference_range") == stated
+                    and metric.get("observed_value") == written):
+                continue
+            metric["is_abnormal"], metric["reference_range"], metric["observed_value"] = flag, stated, written
+            settled += 1
+    return settled
+
+
+def _settled_studies(event: Dict[str, Any]) -> int:
+    """Put one encounter's imaging reports into the shape the schema declares."""
+    settled = 0
+    studies = event.get("imaging_results") or []
+    for place, study in enumerate(studies):
+        shaped = settled_imaging(study)
+        if shaped.get("day") is not None and int(shaped["day"]) < FIRST_DAY:
+            shaped["day"] = FIRST_DAY
+        if shaped != study:
+            studies[place] = shaped
+            settled += 1
     return settled
 
 
@@ -705,7 +805,9 @@ SWEEPS = ("investigations recorded under one name", "drugs written one way", "'f
           "links to later visits dropped", "recorded problems no longer filed as new cases",
           "visits dated before the visit they follow resequenced",
           "briefs of regrounded segments rewritten", "session themes put back on their segments",
-          "laboratory values put under the field name that reads them")
+          "laboratory values put under the field name that reads them",
+          "samples recorded in a container the schema knows",
+          "reports put into the shape the schema declares")
 
 
 def run_cohort(cohort: str, dry_run: bool) -> Counter:
@@ -733,6 +835,10 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
         counts[SWEEPS[2]] += repair_duration_grammar(events)
         counts[SWEEPS[3]] += fill_facility_tier(events)
         counts[SWEEPS[13]] += settle_metric_field_names(events)
+        # Shapes first: a laboratory panel misfiled among the imaging only needs a container once it
+        # has been moved to where laboratory panels live.
+        counts[SWEEPS[15]] += settle_report_shapes(events)
+        counts[SWEEPS[14]] += settle_specimen_names(events)
         counts[SWEEPS[6]] += vary_repeated_lab_values(events, mrn)
         seed = seeds.get(mrn)
         if seed:

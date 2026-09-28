@@ -10,10 +10,14 @@ segment that points at it keeps pointing at the same visit.
 
 import json
 import re
+from copy import deepcopy
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from data.emr_refinement_seeds import canonical_panel
+from pydantic import ValidationError
+
+from data.emr_refinement_seeds import canonical_panel, specimen_for
+from schema.EMR import FluidBalance, ImagingInvestigationReport, LabInvestigationReport, ObservationRound
 
 # The corpus writes clinical text with typographic hyphens and thin spaces, so the same panel can be
 # spelled two ways. Comparisons fold them; what is stored keeps the spelling it came with.
@@ -185,6 +189,48 @@ def rejection(refined: Dict[str, Any], event: Dict[str, Any]) -> Optional[str]:
     Returns:
         A short reason, or `None`.
     """
+    return _contradiction(refined, event) or _schema_complaint(refined, event)
+
+
+MAX_COMPLAINT_CHARS = 90
+
+
+# What a refinement writes, and the shape each has to hold. Only these are validated: a fault
+# anywhere else in the encounter predates the refinement, and refusing a sound one over it would
+# leave the record no better than it was.
+WRITTEN_SHAPES = (("lab_results", LabInvestigationReport), ("imaging_results", ImagingInvestigationReport),
+                  ("observation_chart", ObservationRound), ("fluid_balance", FluidBalance))
+
+
+def _schema_complaint(refined: Dict[str, Any], event: Dict[str, Any]) -> Optional[str]:
+    """What this refinement writes that the schema will not accept, or `None`.
+
+    Every other check names one thing a refinement must not do. This one asks the schema whether what
+    would be stored is the shape it is declared to be, which is what catches a field the model
+    renamed and a value it wrote outside its enum.
+
+    Args:
+        refined: The model's proposed enrichment.
+        event: The encounter as it stands.
+
+    Returns:
+        A short reason, or `None`.
+    """
+    candidate = deepcopy(event)
+    _merged(refined, candidate)
+    for field, shape in WRITTEN_SHAPES:
+        for entry in candidate.get(field) or []:
+            try:
+                shape.model_validate(entry)
+            except ValidationError as complaint:
+                first = complaint.errors()[0]
+                where = ".".join(str(part) for part in first["loc"] if not isinstance(part, int))
+                return f"{field} would not validate: {where} {first['msg']}"[:MAX_COMPLAINT_CHARS]
+    return None
+
+
+def _contradiction(refined: Dict[str, Any], event: Dict[str, Any]) -> Optional[str]:
+    """What this refinement changes that was already established, or `None`."""
     note = (event.get("note") or {}).get("note") or {}
     written = refined.get("note")
     # Extra keys are the model over-delivering -- a signature, a follow-up heading, or the results
@@ -249,6 +295,7 @@ def _merged(refined: Dict[str, Any], event: Dict[str, Any]) -> None:
     panels = _dicts(refined.get("lab_results"))
     for panel in panels:
         panel["panel_name"] = canonical_panel(str(panel.get("panel_name")))
+        panel["specimen"] = specimen_for(panel.get("specimen"), panel["panel_name"])
     event["lab_results"] = panels or event.get("lab_results") or []
     event["imaging_results"] = _dicts(refined.get("imaging_results")) or event.get("imaging_results") or []
     if is_admission(event):

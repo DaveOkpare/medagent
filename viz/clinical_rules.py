@@ -399,7 +399,9 @@ CLINICIAN_MAX_COUNTRIES = 4
 # ---- geography ---------------------------------------------------------------------------------
 
 MALARIA = re.compile(r"malaria", re.I)
-TRAVEL = re.compile(r"travel|returned from|visited|trip to", re.I)
+# A note says where the family had been in its own words: "returned two weeks ago from the lowlands"
+# is the same history as "returned from", so the clause is allowed to carry the interval.
+TRAVEL = re.compile(r"travel|returned\b[^.;]{0,40}\bfrom|came back\b[^.;]{0,40}\bfrom|visited|trip to", re.I)
 MALARIA_FREE_NATIONALITIES = frozenset({"Egyptian", "Moroccan", "Basotho (Lesotho)"})
 MALARIA_FREE_PLACES = re.compile(
     r"cape town|johannesburg|soweto|pretoria|tshwane|bloemfontein|durban|gqeberha|port elizabeth|east london"

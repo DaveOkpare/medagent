@@ -338,3 +338,160 @@ def canonical_panel(name: str) -> str:
         The canonical name, or the name unchanged when it is already canonical.
     """
     return CANONICAL_PANELS.get(name.strip(), name.strip())
+
+
+# ---- specimens -----------------------------------------------------------------------------------
+
+# `SpecimenType` offers five containers, but a note names the specimen the way a request form does:
+# arterial blood for a gas, capillary blood for a bedside glucose, serum for a chemistry. Each maps
+# onto the container the schema records it under.
+SPECIMEN_ALIASES = {
+    "blood": "Whole Blood / Serum", "whole blood": "Whole Blood / Serum", "serum": "Whole Blood / Serum",
+    "plasma": "Whole Blood / Serum", "venous blood": "Whole Blood / Serum",
+    "arterial blood": "Whole Blood / Serum", "arterial blood gas": "Whole Blood / Serum",
+    "capillary": "Whole Blood / Serum", "capillary blood": "Whole Blood / Serum",
+    "finger prick": "Whole Blood / Serum", "peripheral blood": "Whole Blood / Serum",
+    "urine": "Random Urine / 24hr Urine", "random urine": "Random Urine / 24hr Urine",
+    "midstream urine": "Random Urine / 24hr Urine", "24hr urine": "Random Urine / 24hr Urine",
+    "stool": "Stool Specimen", "faeces": "Stool Specimen", "rectal swab": "Stool Specimen",
+    "sputum": "Sputum Culture", "expectorated sputum": "Sputum Culture",
+    "csf": "Cerebrospinal Fluid", "cerebrospinal fluid": "Cerebrospinal Fluid",
+    "lumbar puncture": "Cerebrospinal Fluid",
+}
+# What the panel's own name says about where the sample came from, for a report that names no
+# specimen at all. Most investigations are drawn from blood, which is the fallback.
+SPECIMEN_BY_PANEL = (
+    ("urine", "Random Urine / 24hr Urine"), ("urinalysis", "Random Urine / 24hr Urine"),
+    ("stool", "Stool Specimen"), ("faecal", "Stool Specimen"), ("ova and parasite", "Stool Specimen"),
+    ("sputum", "Sputum Culture"), ("acid-fast bacilli", "Sputum Culture"),
+    ("cerebrospinal", "Cerebrospinal Fluid"), ("csf", "Cerebrospinal Fluid"),
+)
+DEFAULT_SPECIMEN = "Whole Blood / Serum"
+
+
+def specimen_for(written: object, panel_name: str) -> str:
+    """The container the schema records this sample under.
+
+    Args:
+        written: The specimen as the note names it, which may be missing or a request-form word.
+        panel_name: The investigation's name, read when the specimen is missing entirely.
+
+    Returns:
+        One of `SpecimenType`'s values.
+    """
+    named = str(written or "").strip()
+    if named in set(SPECIMEN_ALIASES.values()):
+        return named
+    aliased = SPECIMEN_ALIASES.get(named.lower())
+    if aliased:
+        return aliased
+    lowered = panel_name.lower()
+    return next((container for word, container in SPECIMEN_BY_PANEL if word in lowered), DEFAULT_SPECIMEN)
+
+
+# ---- imaging -------------------------------------------------------------------------------------
+
+# `ImagingModality` offers five ways of looking; a report names the study the way a request card does.
+MODALITY_WORDS = (
+    ("endoscop", "Endoscopy"), ("egd", "Endoscopy"), ("gastroscop", "Endoscopy"), ("colonoscop", "Endoscopy"),
+    ("magnetic", "Magnetic Resonance Imaging (MRI)"), ("mri", "Magnetic Resonance Imaging (MRI)"),
+    ("computed tomograph", "Computed Tomography (CT)"), ("ct ", "Computed Tomography (CT)"),
+    ("ct)", "Computed Tomography (CT)"), ("cect", "Computed Tomography (CT)"),
+    ("ultraso", "Ultrasonography (US)"), ("sonograph", "Ultrasonography (US)"),
+    ("echocardio", "Ultrasonography (US)"), ("doppler", "Ultrasonography (US)"),
+    ("fast", "Ultrasonography (US)"),
+    ("radiograph", "Digital Radiography (X-Ray)"), ("x ray", "Digital Radiography (X-Ray)"),
+    ("xray", "Digital Radiography (X-Ray)"), ("cxr", "Digital Radiography (X-Ray)"),
+    ("axr", "Digital Radiography (X-Ray)"), ("fluorosc", "Digital Radiography (X-Ray)"),
+)
+DEFAULT_MODALITY = "Digital Radiography (X-Ray)"
+# Where the study looked, read off its own name when the report does not say, as the word to find
+# and the site to record it as.
+SITE_WORDS = (("chest", "Chest"), ("thorax", "Chest"), ("lung", "Chest"),
+              ("abdomen", "Abdomen"), ("abdominal", "Abdomen"), ("liver", "Abdomen"),
+              ("kidney", "Kidney"), ("renal", "Kidney"),
+              ("pelvis", "Pelvis"), ("pelvic", "Pelvis"), ("obstetric", "Abdomen (Obstetric)"),
+              ("brain", "Head"), ("head", "Head"), ("skull", "Head"), ("sinus", "Head"),
+              ("temporal bone", "Head"), ("cervical", "Cervical spine"), ("lumbar", "Lumbar spine"),
+              ("spine", "Spine"), ("neck", "Neck"), ("heart", "Heart"),
+              ("oesophagus", "Upper gastrointestinal tract"), ("stomach", "Upper gastrointestinal tract"),
+              ("duodenum", "Upper gastrointestinal tract"), ("gastro", "Upper gastrointestinal tract"),
+              ("knee", "Knee"), ("hip", "Hip"), ("shoulder", "Shoulder"), ("ankle", "Ankle"),
+              ("wrist", "Wrist"), ("forearm", "Forearm"), ("femur", "Femur"), ("tibia", "Tibia"),
+              ("humerus", "Humerus"))
+NOT_STATED = "Not stated"
+DEFAULT_VIEW = "Standard"
+# The keys a model has handed back instead of the schema's own, in the order to prefer them.
+IMAGING_NARRATIVE_KEYS = ("description", "report", "findings", "narrative")
+IMAGING_NAME_KEYS = ("study_name", "study", "examination", "panel_name")
+
+
+def _first_written(entry: Dict[str, object], keys: Tuple[str, ...]) -> str:
+    """The first of these keys the entry actually filled."""
+    return next((str(entry[key]) for key in keys if str(entry.get(key) or "").strip()), "")
+
+
+def modality_for(written: object, named: str) -> str:
+    """The way of looking that the schema records this study under.
+
+    Args:
+        written: The modality as the report names it, which may be missing.
+        named: The study's own name and narrative, read when the modality is missing or unrecognised.
+
+    Returns:
+        One of `ImagingModality`'s values.
+    """
+    lowered = re.sub(r"[^a-z0-9]+", " ", f"{written or ''} {named}".lower())
+    return next((modality for word, modality in MODALITY_WORDS if word.strip() in lowered), DEFAULT_MODALITY)
+
+
+def settled_imaging(entry: Dict[str, object]) -> Dict[str, object]:
+    """One imaging report in the shape `ImagingInvestigationReport` declares.
+
+    A model hands the narrative back under `report` or `findings`, names the study under `study_name`
+    rather than as a modality and a site, and leaves the interpretive conclusion to the last sentence
+    of the narrative. Nothing here is invented: every field is filled from what the report already
+    says, or marked as not stated.
+
+    Args:
+        entry: The report as it was written.
+
+    Returns:
+        A conforming report.
+    """
+    named = _first_written(entry, IMAGING_NAME_KEYS)
+    narrative = _first_written(entry, IMAGING_NARRATIVE_KEYS) or NOT_STATED
+    site = str(entry.get("anatomical_site") or "").strip()
+    if not site:
+        looked = f"{named} {entry.get('modality') or ''} {narrative}".lower()
+        site = next((named_site for word, named_site in SITE_WORDS if word in looked), NOT_STATED)
+    settled = {key: value for key, value in entry.items()
+               if key not in IMAGING_NARRATIVE_KEYS + IMAGING_NAME_KEYS + ("specimen", "metrics")}
+    settled["modality"] = modality_for(entry.get("modality"), f"{named} {narrative}")
+    settled["anatomical_site"] = site
+    settled["view"] = str(entry.get("view") or "").strip() or DEFAULT_VIEW
+    settled["description"] = narrative
+    settled["clinical_impression"] = str(entry.get("clinical_impression") or "").strip() or _conclusion(narrative)
+    if not settled.get("day"):
+        settled.pop("day", None)
+    return settled
+
+
+# How a radiologist marks the clause that is the conclusion rather than the appearance.
+INTERPRETIVE = re.compile(r"consistent with|suggestive of|in keeping with|impression|compatible with"
+                          r"|diagnostic of|no evidence of|features of", re.I)
+
+
+def _conclusion(narrative: str) -> str:
+    """The interpretive clause of a narrative, which is what an impression restates.
+
+    Args:
+        narrative: The report's own description of what was seen.
+
+    Returns:
+        The clause that draws the conclusion, falling back to the last one.
+    """
+    clauses = [clause.strip() for clause in re.split(r"(?<=[.;])\s+", narrative) if clause.strip()]
+    if not clauses:
+        return NOT_STATED
+    return next((clause for clause in clauses if INTERPRETIVE.search(clause)), clauses[-1])

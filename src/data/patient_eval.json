@@ -21453,7 +21453,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Malaria",
-        "encounter_summary": "Patient reports a history of confusion / altered consciousness and extreme weakness, unable to sit up. Assessment reveals prolonged capillary refill with pallor present. Working diagnosis of Severe Malaria; close monitoring for cerebral malaria signs. Patient admitted for closer monitoring given the severity of presentation.",
+        "encounter_summary": "Patient reports a history of confusion / altered consciousness and extreme weakness, unable to sit up. Assessment reveals prolonged capillary refill with pallor present. Working diagnosis of Severe Malaria; close monitoring for cerebral malaria signs. Patient admitted for closer monitoring given the severity of presentation. Stayed 3 nights; observations moved from BP 112/69, PR 114 to BP 135/86, PR 88 by day 3.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Severe Malaria"
@@ -21462,7 +21462,11 @@
             "febrile infectious pattern, life threatening range"
           ],
           "lab_highlights": [
-            "Malaria Diagnostics: Malaria RDT/blood smear"
+            "Capillary Glucose: repeated through the stay",
+            "Electrolytes & Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Malaria Diagnostics: repeated through the stay",
+            "Malaria Parasite Density: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [

@@ -55,6 +55,9 @@ class ImagingModality(str, Enum):
     ULTRASOUND = "Ultrasonography (US)"
     CT = "Computed Tomography (CT)"
     MRI = "Magnetic Resonance Imaging (MRI)"
+    # A direct look inside is reported the same way a scan is -- a described appearance and an
+    # interpretive conclusion -- and the corpus records upper gastrointestinal studies this way.
+    ENDOSCOPY = "Endoscopy"
 
 class CareSetting(str, Enum):
     OUTPATIENT = "Outpatient Clinic"

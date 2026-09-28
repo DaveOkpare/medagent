@@ -12,7 +12,7 @@ from data.emr_refinement_seeds import (
 )
 from jobs.common.doubleword_batch_client import parsed_object, reply_text
 from jobs.emr_refinement.build_batch_input import already_refined, is_admission, request_for
-from jobs.emr_refinement.parse_batch_output import _metric_values, _vitals_out_of_range, rejection
+from jobs.emr_refinement.parse_batch_output import _merged, _metric_values, _vitals_out_of_range, rejection
 
 WARD, ICU, THEATRE = "Inpatient Ward", "ICU / Intensive Care", "Surgical Inpatient Ward / Operating Room"
 
@@ -30,6 +30,11 @@ def admission(note=None, labs=None, imaging=None):
                      "note": note or {"reason": "admitted for sepsis", "daily_notes": "day one"}},
             "vitals": {"BP": "90/60", "PR": 120}, "lab_results": labs or [], "imaging_results": imaging or [],
             "medications": []}
+
+
+def metric(name, value, *, abnormal=False, reference="see laboratory"):
+    """One laboratory metric, complete enough to be one."""
+    return {"name": name, "observed_value": value, "reference_range": reference, "is_abnormal": abnormal}
 
 
 def refinement(**overrides):
@@ -168,9 +173,9 @@ def test_renaming_a_note_field_is_refused():
 
 def test_a_recorded_result_may_be_carried_as_one_draw_of_a_series():
     """A serial panel holds the same metric once per draw; the established value must be among them."""
-    labs = [{"panel_name": "Complete Blood Count", "metrics": [{"name": "Hb", "observed_value": "9.1 g/dL"}]}]
-    series = [{"panel_name": "Full Blood Count", "day": 1, "metrics": [{"name": "Hb", "observed_value": "9.1 g/dL"}]},
-              {"panel_name": "Full Blood Count", "day": 3, "metrics": [{"name": "Hb", "observed_value": "10.4 g/dL"}]}]
+    labs = [{"panel_name": "Complete Blood Count", "metrics": [metric("Hb", "9.1 g/dL")]}]
+    series = [{"panel_name": "Full Blood Count", "day": 1, "metrics": [metric("Hb", "9.1 g/dL")]},
+              {"panel_name": "Full Blood Count", "day": 3, "metrics": [metric("Hb", "10.4 g/dL")]}]
     assert rejection(refinement(lab_results=series), admission(labs=labs)) is None
 
 
@@ -242,24 +247,56 @@ def test_a_reply_whose_metric_lost_its_value_field_is_refused():
 
 def test_the_british_spelling_of_a_panel_is_not_a_changed_result():
     """Rule 6 tells the model to keep British clinical spelling, so it will write Haemoglobin A1c."""
-    labs = [{"panel_name": "Hemoglobin A1c", "metrics": [{"name": "HbA1c", "observed_value": "7.2 %"}]}]
-    series = [{"panel_name": "Haemoglobin A1c", "metrics": [{"name": "HbA1c", "observed_value": "7.2 %"}]}]
+    labs = [{"panel_name": "Hemoglobin A1c", "metrics": [metric("HbA1c", "7.2 %")]}]
+    series = [{"panel_name": "Haemoglobin A1c", "metrics": [metric("HbA1c", "7.2 %")]}]
     assert rejection(refinement(lab_results=series), admission(labs=labs)) is None
 
 
 def test_a_non_breaking_hyphen_inside_a_value_is_not_a_changed_result():
-    labs = [{"panel_name": "Blood Culture", "metrics": [{"name": "Growth at 48 hours",
-                                                         "observed_value": "Gram-negative bacilli"}]}]
-    series = [{"panel_name": "Blood Culture", "metrics": [{"name": "Growth at 48 hours",
-                                                           "observed_value": "Gram‑negative bacilli"}]}]
+    labs = [{"panel_name": "Blood Culture", "metrics": [metric("Growth at 48 hours", "Gram-negative bacilli")]}]
+    series = [{"panel_name": "Blood Culture",
+               "metrics": [metric("Growth at 48 hours", "Gram‑negative bacilli")]}]
     assert rejection(refinement(lab_results=series), admission(labs=labs)) is None
 
 
 def test_a_result_dropped_altogether_is_still_refused():
-    labs = [{"panel_name": "Full Blood Count", "metrics": [{"name": "Hb", "observed_value": "9.1 g/dL"}]}]
+    labs = [{"panel_name": "Full Blood Count", "metrics": [metric("Hb", "9.1 g/dL")]}]
     assert rejection(refinement(lab_results=[]), admission(labs=labs)) is not None
 
 
 def test_a_single_metric_report_is_keyed_by_its_panel_when_the_metric_is_unnamed():
     panels = [{"panel_name": "Malaria Rapid Diagnostic Test", "metrics": [{"observed_value": "Positive"}]}]
     assert _metric_values(panels) == {"malaria rapid diagnostic test": {"positive"}}
+
+
+# ---- the shape of what gets stored -----------------------------------------------------------------
+
+
+def test_a_specimen_named_the_way_a_request_form_names_it_is_recorded_in_its_container():
+    """The schema offers five containers; a note says arterial blood, or serum, or nothing at all."""
+    series = [{"panel_name": "Arterial Blood Gas", "specimen": "Arterial Blood",
+               "metrics": [metric("pH", "7.31")]}]
+    event = admission()
+    assert rejection(refinement(lab_results=series), event) is None
+    _merged(refinement(lab_results=series), event)
+    assert event["lab_results"][0]["specimen"] == "Whole Blood / Serum"
+
+
+def test_a_metric_missing_its_reference_range_is_refused():
+    series = [{"panel_name": "Full Blood Count", "specimen": "Whole Blood / Serum",
+               "metrics": [{"name": "Hb", "observed_value": "9.1 g/dL"}]}]
+    assert "lab_results would not validate" in str(rejection(refinement(lab_results=series), admission()))
+
+
+def test_an_observation_round_with_no_clock_time_is_refused():
+    chart = [{"day": day, "vitals": {"BP": "110/70", "PR": 88, "RR": 18, "Temp_celsius": 37.0,
+                                     "oxygen_saturation_pct": 97}} for day in (1, 1, 2, 2)]
+    assert "observation_chart would not validate" in str(
+        rejection(refinement(observation_chart=chart), admission()))
+
+
+def test_a_fault_that_predates_the_refinement_does_not_refuse_it():
+    """A sound refinement should not be turned away for a field it never touched."""
+    event = admission()
+    event["metadata"].pop("setting")
+    assert rejection(refinement(), event) is None

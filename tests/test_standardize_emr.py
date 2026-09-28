@@ -4,6 +4,7 @@ import pytest
 
 from sampling.standardize_emr import (
     GLUCOSE_RANGE,
+    NO_RANGE_STATED,
     GROUNDED_TYPE,
     NEW_CASE_TYPE,
     _matching_encounter,
@@ -21,6 +22,8 @@ from sampling.standardize_emr import (
     resettle_session_themes,
     settle_drug_spelling,
     settle_metric_field_names,
+    settle_report_shapes,
+    settle_specimen_names,
     settle_panel_names,
     spread_same_day_encounters,
     vary_repeated_lab_values,
@@ -449,3 +452,116 @@ def test_settling_the_field_names_twice_changes_nothing_more():
                            "reference_range": "135-145 mmol/L", "is_abnormal": False})
     settle_metric_field_names(events)
     assert settle_metric_field_names(events) == 0
+
+
+# ---- the shape a report is declared to have -------------------------------------------------------
+
+
+def with_studies(*studies: dict) -> list:
+    """One encounter carrying those imaging reports."""
+    event = encounter()
+    event["imaging_results"] = list(studies)
+    return [event]
+
+
+def only_study(events: list) -> dict:
+    """The single imaging report."""
+    return events[0]["imaging_results"][0]
+
+
+def test_a_narrative_written_under_report_becomes_the_description():
+    events = with_studies({"modality": "Chest Radiograph", "day": 1,
+                           "report": "Patchy right lower zone consolidation consistent with pneumonia."})
+    assert settle_report_shapes(events) == 1
+    assert only_study(events)["description"].startswith("Patchy right lower zone")
+    assert only_study(events)["modality"] == "Digital Radiography (X-Ray)"
+    assert only_study(events)["anatomical_site"] == "Chest"
+
+
+def test_the_impression_restates_the_clause_that_draws_the_conclusion():
+    events = with_studies({"modality": "Chest Radiograph",
+                           "report": "Bilateral congestion consistent with pulmonary oedema; no infiltrates."})
+    settle_report_shapes(events)
+    assert "consistent with pulmonary oedema" in only_study(events)["clinical_impression"]
+
+
+def test_a_study_named_only_by_its_own_name_still_gets_a_modality():
+    events = with_studies({"study_name": "Abdominal Ultrasound", "report": "Free fluid in Morison's pouch."})
+    settle_report_shapes(events)
+    assert only_study(events)["modality"] == "Ultrasonography (US)"
+    assert only_study(events)["anatomical_site"] == "Abdomen"
+
+
+def test_a_report_already_in_shape_is_left_alone():
+    events = with_studies({"modality": "Ultrasonography (US)", "anatomical_site": "Abdomen", "view": "Standard",
+                           "description": "Free fluid.", "clinical_impression": "Haemoperitoneum."})
+    assert settle_report_shapes(events) == 0
+
+
+def test_a_laboratory_panel_filed_among_the_imaging_is_moved_to_the_laboratory():
+    events = with_studies({"panel_name": "Full Blood Count", "specimen": "Serum", "day": 1,
+                           "metrics": [{"name": "Hb", "observed_value": "9.1 g/dL",
+                                        "reference_range": "12-15", "is_abnormal": True}]})
+    settle_report_shapes(events)
+    assert events[0]["imaging_results"] == []
+    assert events[0]["lab_results"][0]["panel_name"] == "Full Blood Count"
+
+
+def test_a_day_numbered_from_zero_is_the_day_of_arrival():
+    events = with_metrics({"name": "Sodium", "observed_value": "138 mmol/L",
+                           "reference_range": "135-145", "is_abnormal": False})
+    events[0]["lab_results"][0]["day"] = 0
+    settle_report_shapes(events)
+    assert events[0]["lab_results"][0]["day"] == 1
+
+
+@pytest.mark.parametrize(("written", "flag"), [
+    ("abnormal", True), ("high", True), ("positive", True), ("true", True),
+    ("normal", False), ("", False), (None, False),
+])
+def test_a_flag_written_as_a_word_is_read_as_a_flag(written, flag):
+    events = with_metrics({"name": "Sodium", "observed_value": "138 mmol/L",
+                           "reference_range": "135-145", "is_abnormal": written})
+    settle_report_shapes(events)
+    assert only_metric(events)["is_abnormal"] is flag
+
+
+def test_a_metric_with_no_range_says_so_rather_than_carrying_none():
+    events = with_metrics({"name": "Sodium", "observed_value": "138 mmol/L", "is_abnormal": False})
+    settle_report_shapes(events)
+    assert only_metric(events)["reference_range"] == NO_RANGE_STATED
+
+
+def test_settling_the_shapes_twice_changes_nothing_more():
+    events = with_studies({"modality": "Chest Radiograph", "report": "Normal chest."})
+    settle_report_shapes(events)
+    assert settle_report_shapes(events) == 0
+
+
+# ---- the container a sample is recorded in ---------------------------------------------------------
+
+
+@pytest.mark.parametrize(("written", "container"), [
+    ("Arterial Blood", "Whole Blood / Serum"), ("Serum", "Whole Blood / Serum"),
+    ("Capillary blood", "Whole Blood / Serum"), ("Urine", "Random Urine / 24hr Urine"),
+    ("Stool", "Stool Specimen"), ("CSF", "Cerebrospinal Fluid"),
+])
+def test_a_specimen_named_as_a_request_form_names_it_is_recorded_in_its_container(written, container):
+    events = with_metrics({"name": "x", "observed_value": "1", "reference_range": "1", "is_abnormal": False})
+    events[0]["lab_results"][0]["specimen"] = written
+    assert settle_specimen_names(events) == 1
+    assert events[0]["lab_results"][0]["specimen"] == container
+
+
+def test_a_report_naming_no_specimen_takes_one_from_its_own_name():
+    events = with_metrics({"name": "Protein", "observed_value": "++", "reference_range": "nil",
+                           "is_abnormal": True}, name="Urinalysis (Dipstick)")
+    events[0]["lab_results"][0].pop("specimen")
+    settle_specimen_names(events)
+    assert events[0]["lab_results"][0]["specimen"] == "Random Urine / 24hr Urine"
+
+
+def test_a_container_already_valid_is_left_alone():
+    events = with_metrics({"name": "x", "observed_value": "1", "reference_range": "1", "is_abnormal": False})
+    events[0]["lab_results"][0]["specimen"] = "Whole Blood / Serum"
+    assert settle_specimen_names(events) == 0
