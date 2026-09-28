@@ -4,8 +4,11 @@ A read-only EHR service: a seeded SQLite database behind a FastAPI app, plus the
 evaluation and data-generation tooling around it. Python 3.13, managed with `uv`.
 
 - Install: `uv sync`
-- Test: `uv run pytest` (`pytest` is currently installed in the virtualenv but is
-  not declared in `pyproject.toml`; declare it when you next touch the test setup)
+- Test: `uv run pytest --ignore=tests/test_agentinstruct.py` (that one module fails
+  to import: it tests the `agentinstruct.env` architecture that commit `2b96d81`
+  removed, and six of the eight names it imports no longer exist anywhere. Until
+  it is rewritten against the current `agentinstruct` surface or deleted, its
+  collection error aborts the whole run)
 - Run the service: see `README.md` (Docker build and run)
 
 Keep it to one command to install and one command to test. If a new step is
