@@ -227,3 +227,14 @@ def test_a_visit_with_no_panels_and_no_marker_still_needs_work():
 def test_a_panel_carrying_the_day_it_was_taken_marks_a_visit_refined():
     assert already_refined({"metadata": {"setting": "Outpatient Clinic"},
                             "lab_results": [{"panel_name": "Full Blood Count", "day": 1}]})
+
+
+def test_a_reply_whose_metric_lost_its_value_field_is_refused():
+    """A misspelt key leaves the result in the reply and invisible to everything that reads one."""
+    event = admission(labs=[{"panel_name": "Full Blood Count", "specimen": "Blood",
+                             "metrics": [{"name": "Hemoglobin", "observed_value": "9.1 g/dL",
+                                          "reference_range": "12-15 g/dL", "is_abnormal": True}]}])
+    refined = refinement()
+    refined["lab_results"] = [{"panel_name": "Full Blood Count", "day": 1,
+                               "metrics": [{"name": "Hemoglobin", "observated_value": "9.1 g/dL"}]}]
+    assert rejection(refined, event) is not None

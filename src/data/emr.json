@@ -538462,20 +538462,28 @@
           "panel_name": "Capillary Blood Glucose",
           "metrics": [
             {
-              "time": "06:00",
-              "value": "6.2 mmol/L"
+              "name": "Capillary blood glucose at 06:00",
+              "observed_value": "6.2 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "12:00",
-              "value": "6.8 mmol/L"
+              "name": "Capillary blood glucose at 12:00",
+              "observed_value": "6.8 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "18:00",
-              "value": "7.1 mmol/L"
+              "name": "Capillary blood glucose at 18:00",
+              "observed_value": "7.1 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "00:00",
-              "value": "6.5 mmol/L"
+              "name": "Capillary blood glucose at 00:00",
+              "observed_value": "6.5 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             }
           ],
           "indication": "monitor glucose"
@@ -538544,20 +538552,28 @@
           "panel_name": "Capillary Blood Glucose",
           "metrics": [
             {
-              "time": "06:00",
-              "value": "6.3 mmol/L"
+              "name": "Capillary blood glucose at 06:00",
+              "observed_value": "6.3 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "12:00",
-              "value": "6.9 mmol/L"
+              "name": "Capillary blood glucose at 12:00",
+              "observed_value": "6.9 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "18:00",
-              "value": "7.0 mmol/L"
+              "name": "Capillary blood glucose at 18:00",
+              "observed_value": "7.0 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "00:00",
-              "value": "6.4 mmol/L"
+              "name": "Capillary blood glucose at 00:00",
+              "observed_value": "6.4 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             }
           ],
           "indication": "monitor glucose"
@@ -538626,20 +538642,28 @@
           "panel_name": "Capillary Blood Glucose",
           "metrics": [
             {
-              "time": "06:00",
-              "value": "6.4 mmol/L"
+              "name": "Capillary blood glucose at 06:00",
+              "observed_value": "6.4 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "12:00",
-              "value": "7.0 mmol/L"
+              "name": "Capillary blood glucose at 12:00",
+              "observed_value": "7.0 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "18:00",
-              "value": "7.2 mmol/L"
+              "name": "Capillary blood glucose at 18:00",
+              "observed_value": "7.2 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "00:00",
-              "value": "6.6 mmol/L"
+              "name": "Capillary blood glucose at 00:00",
+              "observed_value": "6.6 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             }
           ],
           "indication": "monitor glucose"
@@ -538708,20 +538732,28 @@
           "panel_name": "Capillary Blood Glucose",
           "metrics": [
             {
-              "time": "06:00",
-              "value": "6.5 mmol/L"
+              "name": "Capillary blood glucose at 06:00",
+              "observed_value": "6.5 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "12:00",
-              "value": "7.1 mmol/L"
+              "name": "Capillary blood glucose at 12:00",
+              "observed_value": "7.1 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "18:00",
-              "value": "7.3 mmol/L"
+              "name": "Capillary blood glucose at 18:00",
+              "observed_value": "7.3 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "00:00",
-              "value": "6.7 mmol/L"
+              "name": "Capillary blood glucose at 00:00",
+              "observed_value": "6.7 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             }
           ],
           "indication": "monitor glucose"
@@ -538790,20 +538822,28 @@
           "panel_name": "Capillary Blood Glucose",
           "metrics": [
             {
-              "time": "06:00",
-              "value": "6.6 mmol/L"
+              "name": "Capillary blood glucose at 06:00",
+              "observed_value": "6.6 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "12:00",
-              "value": "7.2 mmol/L"
+              "name": "Capillary blood glucose at 12:00",
+              "observed_value": "7.2 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "18:00",
-              "value": "7.4 mmol/L"
+              "name": "Capillary blood glucose at 18:00",
+              "observed_value": "7.4 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             },
             {
-              "time": "00:00",
-              "value": "6.8 mmol/L"
+              "name": "Capillary blood glucose at 00:00",
+              "observed_value": "6.8 mmol/L",
+              "reference_range": "4.0-7.8 mmol/L",
+              "is_abnormal": false
             }
           ],
           "indication": "monitor glucose"
@@ -927443,9 +927483,9 @@
             },
             {
               "name": "Platelet Count",
-              "obse rved_value": "235 x10^9/L",
               "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "235 x10^9/L"
             }
           ],
           "indication": "monitoring"
@@ -982043,27 +982083,27 @@
           "metrics": [
             {
               "name": "Sodium",
-              "observated_value": "138 mmol/L",
               "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "138 mmol/L"
             },
             {
               "name": "Potassium",
-              "observated_value": "4.2 mmol/L",
               "reference_range": "3.5-5.0 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "4.2 mmol/L"
             },
             {
               "name": "Creatinine",
-              "observated_value": "80 µmol/L",
               "reference_range": "44-97 µmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "80 µmol/L"
             },
             {
               "name": "Urea",
-              "observated_value": "4.5 mmol/L",
               "reference_range": "2.5-7.5 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "4.5 mmol/L"
             }
           ],
           "indication": "Baseline electrolytes"
@@ -982075,27 +982115,27 @@
           "metrics": [
             {
               "name": "Sodium",
-              "observated_value": "139 mmol/L",
               "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "139 mmol/L"
             },
             {
               "name": "Potassium",
-              "observated_value": "4.1 mmol/L",
               "reference_range": "3.5-5.0 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "4.1 mmol/L"
             },
             {
               "name": "Creatinine",
-              "observated_value": "75 µmol/L",
               "reference_range": "44-97 µmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "75 µmol/L"
             },
             {
               "name": "Urea",
-              "observated_value": "4.2 mmol/L",
               "reference_range": "2.5-7.5 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "4.2 mmol/L"
             }
           ],
           "indication": "Daily monitoring"
@@ -982107,27 +982147,27 @@
           "metrics": [
             {
               "name": "Sodium",
-              "observated_value": "140 mmol/L",
               "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "140 mmol/L"
             },
             {
               "name": "Potassium",
-              "observated_value": "4.0 mmol/L",
               "reference_range": "3.5-5.0 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "4.0 mmol/L"
             },
             {
               "name": "Creatinine",
-              "observated_value": "70 µmol/L",
               "reference_range": "44-97 µmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "70 µmol/L"
             },
             {
               "name": "Urea",
-              "observated_value": "4.0 mmol/L",
               "reference_range": "2.5-7.5 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "4.0 mmol/L"
             }
           ],
           "indication": "Daily monitoring"
@@ -982139,27 +982179,27 @@
           "metrics": [
             {
               "name": "Sodium",
-              "observated_value": "141 mmol/L",
               "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "141 mmol/L"
             },
             {
               "name": "Potassium",
-              "observated_value": "3.9 mmol/L",
               "reference_range": "3.5-5.0 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "3.9 mmol/L"
             },
             {
               "name": "Creatinine",
-              "observated_value": "68 µmol/L",
               "reference_range": "44-97 µmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "68 µmol/L"
             },
             {
               "name": "Urea",
-              "observated_value": "3.8 mmol/L",
               "reference_range": "2.5-7.5 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "3.8 mmol/L"
             }
           ],
           "indication": "Daily monitoring"
@@ -982171,27 +982211,27 @@
           "metrics": [
             {
               "name": "Sodium",
-              "observated_value": "141 mmol/L",
               "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "141 mmol/L"
             },
             {
               "name": "Potassium",
-              "observated_value": "3.9 mmol/L",
               "reference_range": "3.5-5.0 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "3.9 mmol/L"
             },
             {
               "name": "Creatinine",
-              "observated_value": "66 µmol/L",
               "reference_range": "44-97 µmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "66 µmol/L"
             },
             {
               "name": "Urea",
-              "observated_value": "3.6 mmol/L",
               "reference_range": "2.5-7.5 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "3.6 mmol/L"
             }
           ],
           "indication": "Pre‑discharge check"
@@ -1008317,9 +1008357,9 @@
             },
             {
               "name": "Urea",
-              "obse rved_value": "5.9 mmol/L",
               "reference_range": "2.5-7.8 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "5.9 mmol/L"
             },
             {
               "name": "Potassium",
@@ -1087833,9 +1087873,9 @@
             },
             {
               "name": "Total Bilirubin",
-              "observated_value": "1.2 mg/dL",
               "reference_range": "0.2-1.2 mg/dL",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "1.2 mg/dL"
             }
           ]
         }
@@ -1167866,9 +1167906,9 @@
             },
             {
               "name": "Potassium",
-              "observated_value": "4.1 mmol/L",
               "reference_range": "3.5-5.0 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "4.1 mmol/L"
             },
             {
               "name": "Bicarbonate",
@@ -1225527,9 +1225567,9 @@
             },
             {
               "name": "Sodium",
-              "obse rved_value": "141 mmol/L",
               "reference_range": "135-145 mmol/L",
-              "is_abnormal": false
+              "is_abnormal": false,
+              "observed_value": "141 mmol/L"
             }
           ],
           "indication": "Renal function trend"

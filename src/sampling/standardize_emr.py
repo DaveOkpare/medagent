@@ -292,6 +292,71 @@ def fill_facility_tier(events: List[Dict[str, Any]]) -> int:
     return changed
 
 
+# ---- laboratory field names -----------------------------------------------------------------------
+
+# The generation wrote these on a handful of metrics instead of `observed_value`, which leaves the
+# result in the record and invisible to everything that reads one.
+MISSPELT_VALUE_KEYS = ("observated_value", "obse rved_value")
+# A capillary glucose series was written as bare {time, value} pairs. The range is the standard
+# random-glucose one, so the series can be read back like every other panel.
+GLUCOSE_RANGE = "4.0-7.8 mmol/L"
+GLUCOSE_BOUNDS_MMOL = (4.0, 7.8)
+
+
+def _renamed_value(metric: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The metric with its value back under `observed_value`, or `None` when nothing needs moving."""
+    if str(metric.get("observed_value") or "").strip():
+        return None
+    written = next((str(metric[key]) for key in MISSPELT_VALUE_KEYS if metric.get(key)), None)
+    if written is None:
+        return None
+    settled = {key: value for key, value in metric.items() if key not in MISSPELT_VALUE_KEYS}
+    settled["observed_value"] = written
+    return settled
+
+
+def _glucose_reading(metric: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """A bare {time, value} pair written up as the metric it should have been.
+
+    Args:
+        metric: The stored metric.
+
+    Returns:
+        The metric a glucose series entry should carry, or `None` when this is not one.
+    """
+    if metric.get("name") or not (metric.get("time") and metric.get("value")):
+        return None
+    floor, ceiling = GLUCOSE_BOUNDS_MMOL
+    try:
+        millimoles = float(str(metric["value"]).split()[0])
+    except ValueError:
+        return None
+    return {"name": f"Capillary blood glucose at {metric['time']}", "observed_value": str(metric["value"]),
+            "reference_range": GLUCOSE_RANGE, "is_abnormal": not floor <= millimoles <= ceiling}
+
+
+def settle_metric_field_names(events: List[Dict[str, Any]]) -> int:
+    """Put every laboratory value under the field name its readers look for.
+
+    Args:
+        events: The patient's encounters, corrected in place.
+
+    Returns:
+        How many metrics were put right.
+    """
+    settled = 0
+    for event in events:
+        for panel in event.get("lab_results") or []:
+            metrics = panel.get("metrics") or []
+            for place, metric in enumerate(metrics):
+                corrected = _glucose_reading(metric) or _renamed_value(metric)
+                if corrected is None:
+                    continue
+                metrics[place] = corrected
+                settled += 1
+    return settled
+
+
 # ---- dates -------------------------------------------------------------------------------------
 
 DAYS_PER_MONTH = 30.44
@@ -639,7 +704,8 @@ SWEEPS = ("investigations recorded under one name", "drugs written one way", "'f
           "copied laboratory panels given their own values", "conversations grounded in the record",
           "links to later visits dropped", "recorded problems no longer filed as new cases",
           "visits dated before the visit they follow resequenced",
-          "briefs of regrounded segments rewritten", "session themes put back on their segments")
+          "briefs of regrounded segments rewritten", "session themes put back on their segments",
+          "laboratory values put under the field name that reads them")
 
 
 def run_cohort(cohort: str, dry_run: bool) -> Counter:
@@ -666,6 +732,7 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
         counts[SWEEPS[1]] += settle_drug_spelling(events, preferred)
         counts[SWEEPS[2]] += repair_duration_grammar(events)
         counts[SWEEPS[3]] += fill_facility_tier(events)
+        counts[SWEEPS[13]] += settle_metric_field_names(events)
         counts[SWEEPS[6]] += vary_repeated_lab_values(events, mrn)
         seed = seeds.get(mrn)
         if seed:

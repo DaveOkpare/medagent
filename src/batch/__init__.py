@@ -1,4 +1,4 @@
-"""Together AI batch runner for the generation stages under jobs/."""
+"""Doubleword batch runner for the generation stages under jobs/."""
 
 from pathlib import Path
 

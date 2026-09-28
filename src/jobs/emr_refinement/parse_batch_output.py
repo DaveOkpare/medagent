@@ -173,6 +173,9 @@ def rejection(refined: Dict[str, Any], event: Dict[str, Any]) -> Optional[str]:
             if not values <= kept.get((_folded(key[0]), _folded(key[1])), set())]
     if lost:
         return f"changed or dropped the recorded result for {lost[0][0]} / {lost[0][1]}"
+    if any(not str(metric.get("observed_value") or "").strip()
+           for panel in _dicts(refined.get("lab_results")) for metric in _dicts(panel.get("metrics"))):
+        return "a laboratory metric carries no observed value"
     if len(_dicts(refined.get("imaging_results"))) < len(event.get("imaging_results") or []):
         return "dropped an imaging study"
     if not is_admission(event):

@@ -3,6 +3,7 @@
 import pytest
 
 from sampling.standardize_emr import (
+    GLUCOSE_RANGE,
     GROUNDED_TYPE,
     NEW_CASE_TYPE,
     _matching_encounter,
@@ -19,6 +20,7 @@ from sampling.standardize_emr import (
     resequence_out_of_order_visits,
     resettle_session_themes,
     settle_drug_spelling,
+    settle_metric_field_names,
     settle_panel_names,
     spread_same_day_encounters,
     vary_repeated_lab_values,
@@ -380,3 +382,70 @@ def test_resettling_twice_changes_nothing_more():
     seed = regrounded_seed(STALE_OPENER)
     resettle_session_themes(seed)
     assert resettle_session_themes(seed) == 0
+
+
+# ---- laboratory field names -----------------------------------------------------------------------
+
+
+def with_metrics(*metrics: dict, name: str = "Electrolytes and Renal Function") -> list:
+    """One encounter carrying one panel of those metrics."""
+    event = encounter()
+    event["lab_results"] = [{"panel_name": name, "specimen": "Blood", "metrics": list(metrics)}]
+    return [event]
+
+
+def only_metric(events: list) -> dict:
+    """The single metric of the single panel."""
+    return events[0]["lab_results"][0]["metrics"][0]
+
+
+@pytest.mark.parametrize("misspelt", ["observated_value", "obse rved_value"])
+def test_a_value_under_a_misspelt_key_is_moved_to_the_one_readers_look_for(misspelt):
+    events = with_metrics({"name": "Sodium", misspelt: "138 mmol/L",
+                           "reference_range": "135-145 mmol/L", "is_abnormal": False})
+    assert settle_metric_field_names(events) == 1
+    assert only_metric(events)["observed_value"] == "138 mmol/L"
+    assert misspelt not in only_metric(events)
+
+
+def test_the_rest_of_the_metric_survives_the_rename():
+    events = with_metrics({"name": "Sodium", "observated_value": "138 mmol/L",
+                           "reference_range": "135-145 mmol/L", "is_abnormal": False})
+    settle_metric_field_names(events)
+    assert only_metric(events)["reference_range"] == "135-145 mmol/L"
+    assert only_metric(events)["is_abnormal"] is False
+
+
+def test_a_metric_already_right_is_left_alone():
+    events = with_metrics({"name": "Sodium", "observed_value": "138 mmol/L",
+                           "reference_range": "135-145 mmol/L", "is_abnormal": False})
+    assert settle_metric_field_names(events) == 0
+
+
+def test_a_bare_time_and_value_pair_becomes_a_glucose_reading():
+    events = with_metrics({"time": "12:00", "value": "6.8 mmol/L"}, name="Capillary Blood Glucose")
+    assert settle_metric_field_names(events) == 1
+    assert only_metric(events) == {"name": "Capillary blood glucose at 12:00", "observed_value": "6.8 mmol/L",
+                                   "reference_range": GLUCOSE_RANGE, "is_abnormal": False}
+
+
+def test_a_glucose_reading_outside_the_range_is_flagged():
+    events = with_metrics({"time": "12:00", "value": "14.2 mmol/L"}, name="Capillary Blood Glucose")
+    settle_metric_field_names(events)
+    assert only_metric(events)["is_abnormal"] is True
+
+
+def test_a_reading_whose_value_is_not_a_number_is_left_for_a_person():
+    events = with_metrics({"time": "12:00", "value": "not recorded"}, name="Capillary Blood Glucose")
+    assert settle_metric_field_names(events) == 0
+
+
+def test_an_encounter_with_no_panels_is_no_trouble():
+    assert settle_metric_field_names([encounter()]) == 0
+
+
+def test_settling_the_field_names_twice_changes_nothing_more():
+    events = with_metrics({"name": "Sodium", "observated_value": "138 mmol/L",
+                           "reference_range": "135-145 mmol/L", "is_abnormal": False})
+    settle_metric_field_names(events)
+    assert settle_metric_field_names(events) == 0

@@ -194599,9 +194599,9 @@
             },
             {
               "name": "Potassium",
-              "observated_value": "5.8 mmol/L",
               "reference_range": "3.5-5.1 mmol/L",
-              "is_abnormal": true
+              "is_abnormal": true,
+              "observed_value": "5.8 mmol/L"
             },
             {
               "name": "eGFR",

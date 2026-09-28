@@ -1,4 +1,4 @@
-"""Run one of the jobs/ generation stages on Together AI's Batch API.
+"""Run one of the jobs/ generation stages on Doubleword's Batch API.
 
 The stage decides what a request is and where a result goes. For event_timeline,
 one request is one planned encounter and one result is one EMRTimelineEvent merged
