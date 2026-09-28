@@ -283,6 +283,7 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
             refused[reason] = refused.get(reason, 0) + 1
             continue
         _merged(refined, found[0])
+        found[0]["is_refined"] = True
         patient = by_mrn.get(found[0]["metadata"]["mrn_no"])
         if patient is not None and refresh_plan_item(patient, found[0]):
             refused["(timelines refreshed)"] = refused.get("(timelines refreshed)", 0) + 1

@@ -11,7 +11,7 @@ from data.emr_refinement_seeds import (
     stay_nights,
 )
 from jobs.common.doubleword_batch_client import parsed_object, reply_text
-from jobs.emr_refinement.build_batch_input import is_admission, request_for
+from jobs.emr_refinement.build_batch_input import already_refined, is_admission, request_for
 from jobs.emr_refinement.parse_batch_output import _metric_values, _vitals_out_of_range, rejection
 
 WARD, ICU, THEATRE = "Inpatient Ward", "ICU / Intensive Care", "Surgical Inpatient Ward / Operating Room"
@@ -210,3 +210,20 @@ def test_a_reply_that_ran_out_of_tokens_while_thinking_reads_as_empty():
 @pytest.mark.parametrize("text", ['{"a": 1}', '```json\n{"a": 1}\n```', 'Here:\n{"a": 1}\n'])
 def test_json_is_found_however_it_is_wrapped(text):
     assert parsed_object(text) == {"a": 1}
+
+
+# ---- knowing what has already been refined ---------------------------------------------------------
+
+
+def test_a_visit_says_so_itself_when_it_carries_no_panels_to_show_it():
+    """An outpatient visit with no laboratory results has nothing else that would mark it refined."""
+    assert already_refined({"metadata": {"setting": "Outpatient Clinic"}, "lab_results": [], "is_refined": True})
+
+
+def test_a_visit_with_no_panels_and_no_marker_still_needs_work():
+    assert not already_refined({"metadata": {"setting": "Outpatient Clinic"}, "lab_results": []})
+
+
+def test_a_panel_carrying_the_day_it_was_taken_marks_a_visit_refined():
+    assert already_refined({"metadata": {"setting": "Outpatient Clinic"},
+                            "lab_results": [{"panel_name": "Full Blood Count", "day": 1}]})

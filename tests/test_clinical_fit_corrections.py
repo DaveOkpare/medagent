@@ -9,8 +9,9 @@ from sampling.fix_note_content import (
     restate_duration,
 )
 from sampling.fix_pregnancy_timeline import (
-    DELIVERY_ENDS, GESTATION_BOUNDS_WEEKS, _as_offset, _conceptions_that_ended, _gestation_at_ending,
-    _weeks_from, withdraw_unsafe_orders,
+    DELIVERY_ENDS, GESTATION_BOUNDS_WEEKS, _anchors, _as_offset, _conceptions_that_ended,
+    _gestation_at_ending, _narrated_weeks, _restate_gestation, _weeks_from,
+    drop_unsupportable_pregnancies, withdraw_unsafe_orders,
 )
 
 CHILD_FALL = "Fall from a height with a supracondylar humerus fracture and head injury"
@@ -393,3 +394,127 @@ def test_a_teratogen_is_stopped_wherever_the_note_records_a_pregnancy():
                               "route": "oral", "frequency": "once daily", "duration": "long-term"}]}
     assert stop_teratogens_in_pregnancy([event]) == 1
     assert [order["drug_name"] for order in event["medications"]] == []
+
+
+# ---- pregnancies the record could not have held ----------------------------------------------------
+
+
+def obstetric(index: int, offset: str, diagnosis: str, note: str = "") -> dict:
+    """One encounter recording an obstetric event."""
+    return {"metadata": {"mrn_no": "PT000449", "event_index": index, "date_offset": offset,
+                         "linked_condition": diagnosis, "diagnoses": [{"name": diagnosis}]},
+            "note": {"note": {"subjective": note}}}
+
+
+def conversation(links: list, turns: int = 40, position: int = 1) -> dict:
+    """One chat segment citing those encounters."""
+    return {"segment_id": f"SEG-{position:02d}", "estimated_turns": turns,
+            "linked_emr_event_indices": list(links), "when": {"segment_position": position}}
+
+
+def seeded(*segments: dict) -> dict:
+    """A seed holding one session of those segments."""
+    return {"sessions": [{"session_id": "S-001", "total_turns": sum(s["estimated_turns"] for s in segments),
+                          "segments": list(segments)}]}
+
+
+def test_a_conception_four_weeks_after_a_delivery_is_not_a_history():
+    patient = {"mrn_no": "PT000449", "expected_event_timeline": [{"event_index": 9}, {"event_index": 10}]}
+    events = [obstetric(9, "-10 months", "Incomplete miscarriage with haemorrhage",
+                        "She is about 9 weeks' pregnant."),
+              obstetric(10, "-13 months", "Primary postpartum haemorrhage from uterine atony")]
+    assert drop_unsupportable_pregnancies(patient, events, None) == 1
+    assert [event["metadata"]["event_index"] for event in events] == [10]
+    assert patient["expected_event_timeline"] == [{"event_index": 10}]
+    assert patient["expected_num_encounters"] == 1
+
+
+def test_two_pregnancies_a_year_apart_are_both_kept():
+    patient = {"mrn_no": "PT000366", "expected_event_timeline": []}
+    events = [obstetric(2, "-14 months", "Puerperal sepsis with septic shock"),
+              obstetric(4, "-10 months", "Ruptured tubal ectopic pregnancy")]
+    assert drop_unsupportable_pregnancies(patient, events, None) == 0
+
+
+def test_one_delivery_recorded_twice_is_one_pregnancy():
+    """An eclamptic delivery and the haemorrhage that follows it are the same ending."""
+    patient = {"mrn_no": "PT000048", "expected_event_timeline": []}
+    events = [obstetric(8, "-2.6 years", "Eclampsia"), obstetric(9, "-2.6 years", "Obstructed labour")]
+    assert drop_unsupportable_pregnancies(patient, events, None) == 0
+
+
+def test_a_segment_whose_only_subject_was_the_dropped_visit_goes_with_it():
+    patient = {"mrn_no": "PT000449", "expected_event_timeline": []}
+    events = [obstetric(9, "-10 months", "Incomplete miscarriage with haemorrhage", "About 9 weeks' pregnant."),
+              obstetric(10, "-13 months", "Primary postpartum haemorrhage from uterine atony")]
+    seed = seeded(conversation([9], turns=8, position=1), conversation([10], turns=44, position=2))
+    drop_unsupportable_pregnancies(patient, events, seed)
+    session = seed["sessions"][0]
+    assert [segment["segment_id"] for segment in session["segments"]] == ["SEG-02"]
+    assert session["segments"][0]["when"]["segment_position"] == 1
+    assert session["total_turns"] == 44
+
+
+def test_a_segment_that_cited_the_visit_alongside_another_keeps_the_other():
+    patient = {"mrn_no": "PT000449", "expected_event_timeline": []}
+    events = [obstetric(9, "-10 months", "Incomplete miscarriage with haemorrhage", "About 9 weeks' pregnant."),
+              obstetric(10, "-13 months", "Primary postpartum haemorrhage from uterine atony")]
+    seed = seeded(conversation([9, 10], turns=44))
+    drop_unsupportable_pregnancies(patient, events, seed)
+    assert seed["sessions"][0]["segments"][0]["linked_emr_event_indices"] == [10]
+
+
+def test_a_session_left_too_short_to_be_a_conversation_goes_entirely():
+    patient = {"mrn_no": "PT000449", "expected_event_timeline": []}
+    events = [obstetric(9, "-10 months", "Incomplete miscarriage with haemorrhage", "About 9 weeks' pregnant."),
+              obstetric(10, "-13 months", "Primary postpartum haemorrhage from uterine atony")]
+    seed = seeded(conversation([9], turns=30, position=1), conversation([10], turns=8, position=2))
+    drop_unsupportable_pregnancies(patient, events, seed)
+    assert seed["sessions"] == []
+
+
+def test_a_patient_holding_no_conversations_is_no_trouble():
+    patient = {"mrn_no": "PT000449", "expected_event_timeline": []}
+    events = [obstetric(9, "-10 months", "Incomplete miscarriage with haemorrhage", "About 9 weeks' pregnant."),
+              obstetric(10, "-13 months", "Primary postpartum haemorrhage from uterine atony")]
+    assert drop_unsupportable_pregnancies(patient, events, {}) == 1
+
+
+# ---- a gestation recalled from an earlier visit ----------------------------------------------------
+
+
+def stating(text: str) -> dict:
+    """An encounter whose note states that."""
+    return {"metadata": {"mrn_no": "PT000449", "event_index": 2, "date_offset": "-1.2 years", "diagnoses": []},
+            "note": {"note": {"subjective": text}}}
+
+
+def test_a_gestation_recalled_from_an_earlier_visit_is_not_todays():
+    event = stating("Her diabetes was reviewed at 10 weeks' gestation. She is now 33 weeks pregnant.")
+    assert _narrated_weeks(event) == 33
+
+
+def test_a_single_stated_gestation_is_todays():
+    assert _narrated_weeks(stating("She is 33 weeks pregnant.")) == 33
+
+
+def test_a_note_stating_no_gestation_states_none():
+    assert _narrated_weeks(stating("She reports three days of cough.")) is None
+
+
+def test_restating_a_gestation_leaves_the_recalled_figure_alone():
+    text = "Her diabetes was reviewed at 10 weeks' gestation. She is now 22 weeks pregnant."
+    assert _restate_gestation(text, 33) == (
+        "Her diabetes was reviewed at 10 weeks' gestation. She is now 33 weeks pregnant.")
+
+
+def test_restating_a_gestation_keeps_the_layout_it_found():
+    text = "1. She is 22 weeks pregnant.\n2. Booked for antenatal care."
+    assert _restate_gestation(text, 33) == "1. She is 33 weeks pregnant.\n2. Booked for antenatal care."
+
+
+def test_a_delivery_dates_the_record_before_a_note_that_disagrees_with_it():
+    """Endings come first, so a stated gestation cannot outvote the delivery it contradicts."""
+    events = [obstetric(10, "-13 months", "Primary postpartum haemorrhage from uterine atony"),
+              stating("She is 22 weeks pregnant.")]
+    assert _anchors(events)[0] == pytest.approx(390 + 280, abs=2)

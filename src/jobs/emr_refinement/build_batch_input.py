@@ -64,6 +64,8 @@ def is_admission(event: Dict[str, Any]) -> bool:
 
 def already_refined(event: Dict[str, Any]) -> bool:
     """Whether this encounter already carries what this stage adds."""
+    if event.get("is_refined"):
+        return True
     if is_admission(event):
         return bool(event.get("observation_chart"))
     return any(panel.get("day") or panel.get("indication") for panel in event.get("lab_results") or [])

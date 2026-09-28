@@ -13,6 +13,7 @@ from semantic_checks import (
     segment_kind,
     semantic_findings,
 )
+from semantic_checks import _stated_weeks
 
 NEW_CASE = "New Case Presentation -> Triage -> Recommendation/Booking"
 GROUNDED = "New Presentation Contextually Grounded in a Past EMR Visit/Admission"
@@ -791,3 +792,23 @@ def test_clean_patient_has_no_findings():
     encounters = [_encounter(1, "-6 months", "Hypertension", acuity="Chronic - Stable / Routine Follow-up")]
     seed = _seed(("-1 month", [_segment("Hypertension", WALKTHROUGH, linked=[1], outcome="EMR_DETAIL_CLARIFIED")]))
     assert _codes(_patient(medical_conditions=["Hypertension"]), encounters, seed) == []
+
+
+# ---- a gestation recalled from an earlier visit ----------------------------------------------------
+
+
+def test_a_gestation_recalled_from_an_earlier_visit_is_not_read_as_todays():
+    note = "Her diabetes was reviewed at 10 weeks' gestation. She is now 33 weeks pregnant."
+    assert _stated_weeks(note) == 33
+
+
+def test_a_single_stated_gestation_is_read_as_todays():
+    assert _stated_weeks("She is 33 weeks pregnant.") == 33
+
+
+def test_a_note_stating_no_gestation_reads_as_none():
+    assert _stated_weeks("She reports three days of cough.") is None
+
+
+def test_a_gestation_in_a_sentence_recalling_how_long_ago_is_not_todays():
+    assert _stated_weeks("She delivered at 38 weeks' gestation two years ago.") is None

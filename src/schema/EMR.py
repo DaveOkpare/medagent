@@ -236,6 +236,9 @@ class EMRTimelineEvent(BaseModel):
     length_of_stay_days: Optional[int] = Field(None, ge=1, description="Nights in the bed, for an admission")
     observation_chart: List[ObservationRound] = Field(default_factory=list, description="Every set of observations taken through the stay, in order")
     fluid_balance: List[FluidBalance] = Field(default_factory=list, description="Daily intake and output, where it was charted")
+    # An outpatient visit with no laboratory panels carries nothing else that would show the
+    # refinement stage had been over it, so it says so itself.
+    is_refined: bool = Field(False, description="Whether the refinement stage has already deepened this encounter")
 
 
 # ==========================================================================

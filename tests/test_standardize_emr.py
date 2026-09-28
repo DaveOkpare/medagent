@@ -15,6 +15,9 @@ from sampling.standardize_emr import (
     fill_facility_tier,
     ground_segments_in_the_record,
     reclassify_recorded_new_cases,
+    reground_recorded_briefs,
+    resequence_out_of_order_visits,
+    resettle_session_themes,
     settle_drug_spelling,
     settle_panel_names,
     spread_same_day_encounters,
@@ -247,3 +250,133 @@ def test_a_long_term_problem_may_be_cited_however_old_the_visit():
                                                   "acuity": "Chronic - Stable / Routine Follow-up",
                                                   "linked_condition": "Hypertension", "diagnoses": []})])
     assert _matching_encounter(_normalised("Hypertension"), known, 30.0) == 1
+
+
+# ---- a visit dated outside its neighbours' window -------------------------------------------------
+
+
+def dated(index: int, offset: str, **meta) -> dict:
+    """An encounter at one offset, with whatever metadata the case needs."""
+    event = encounter(index)
+    event["metadata"]["date_offset"] = offset
+    event["metadata"].update(meta)
+    return event
+
+
+def test_a_visit_dated_months_before_the_one_it_follows_is_pulled_into_their_window():
+    events = [dated(1, "-9 months"), dated(2, "-2 months"), dated(3, "-7 months")]
+    assert resequence_out_of_order_visits(events, []) == 1
+    assert events[1]["metadata"]["date_offset"] == "-240 days"
+
+
+def test_a_visit_whose_own_date_is_the_coherent_one_is_left_alone():
+    """Moving it would mean moving it later, past a conversation that may already cite it."""
+    events = [dated(1, "-3 months"), dated(2, "-7 months"), dated(3, "-2 months")]
+    assert resequence_out_of_order_visits(events, []) == 0
+    assert events[1]["metadata"]["date_offset"] == "-7 months"
+
+
+def test_an_obstetric_visit_is_left_to_the_pregnancy_corrector():
+    events = [dated(1, "-9 months"),
+              dated(2, "-2 months", diagnoses=[{"name": "Postpartum haemorrhage"}]),
+              dated(3, "-7 months")]
+    assert resequence_out_of_order_visits(events, []) == 0
+
+
+def test_a_run_of_dates_already_in_order_is_left_alone():
+    events = [dated(1, "-9 months"), dated(2, "-7 months"), dated(3, "-2 months")]
+    assert resequence_out_of_order_visits(events, []) == 0
+
+
+def test_resequencing_twice_changes_nothing_more():
+    events = [dated(1, "-9 months"), dated(2, "-2 months"), dated(3, "-7 months")]
+    resequence_out_of_order_visits(events, [])
+    assert resequence_out_of_order_visits(events, []) == 0
+
+
+# ---- the brief of a regrounded segment ------------------------------------------------------------
+
+
+STALE_OPENER = ("Amina opens this segment with a new, previously-unreported problem: Malaria. The AI must guide "
+                "the conversation from an open-ended symptom description, through proper triage questioning, to a "
+                "concrete recommendation -- it should not skip straight to advice before gathering enough history.")
+PATIENT = {"mrn_no": "PT000001", "name": "Amina Diallo", "consultation_type": "Patient querying for self"}
+
+
+def regrounded_seed(details: str) -> dict:
+    """One session holding one regrounded segment with the brief it was left with."""
+    return {"sessions": [{"session_id": "S-001", "themes": [NEW_CASE_TYPE], "total_turns": 40,
+                          "segments": [{"segment_id": "SEG-01", "discussion_type": GROUNDED_TYPE,
+                                        "specific_condition_name": "Malaria", "category": "Acute Infections",
+                                        "severity": "Moderate", "acuity": "Acute / New Presentation",
+                                        "estimated_turns": 40, "linked_emr_event_indices": [4],
+                                        "details": details}]}]}
+
+
+TIMELINE = [{"event_index": 4, "encounter_summary": "Amina was treated for malaria with artemether-lumefantrine."}]
+
+
+def test_the_stale_opener_is_replaced_with_one_that_cites_the_visit():
+    seed = regrounded_seed(STALE_OPENER + " Severity/acuity to portray: moderate.")
+    assert reground_recorded_briefs(seed, TIMELINE, PATIENT) == 1
+    details = seed["sessions"][0]["segments"][0]["details"]
+    assert "previously-unreported" not in details
+    assert "presenting again with something that echoes a past visit" in details
+    assert "artemether-lumefantrine" in details
+
+
+def test_everything_a_later_script_appended_survives_the_rewrite():
+    seed = regrounded_seed(STALE_OPENER + " Cultural grounding for this segment: she will mention a herbalist.")
+    reground_recorded_briefs(seed, TIMELINE, PATIENT)
+    assert "Cultural grounding for this segment:" in seed["sessions"][0]["segments"][0]["details"]
+
+
+def test_a_brief_that_already_reads_right_is_left_alone():
+    seed = regrounded_seed("Amina is presenting again with something that echoes a past visit.")
+    assert reground_recorded_briefs(seed, TIMELINE, PATIENT) == 0
+
+
+def test_a_cited_visit_with_no_summary_on_file_still_gets_an_opener():
+    seed = regrounded_seed(STALE_OPENER)
+    assert reground_recorded_briefs(seed, [], PATIENT) == 1
+    assert "own recollection" in seed["sessions"][0]["segments"][0]["details"]
+
+
+def test_regrounding_twice_changes_nothing_more():
+    seed = regrounded_seed(STALE_OPENER)
+    reground_recorded_briefs(seed, TIMELINE, PATIENT)
+    assert reground_recorded_briefs(seed, TIMELINE, PATIENT) == 0
+
+
+# ---- the themes a session advertises --------------------------------------------------------------
+
+
+def test_a_theme_whose_segment_was_retyped_follows_it():
+    seed = regrounded_seed(STALE_OPENER)
+    assert resettle_session_themes(seed) == 1
+    assert seed["sessions"][0]["themes"] == [GROUNDED_TYPE]
+
+
+def test_a_theme_that_still_matches_a_segment_is_left_alone():
+    seed = regrounded_seed(STALE_OPENER)
+    seed["sessions"][0]["themes"] = [GROUNDED_TYPE]
+    assert resettle_session_themes(seed) == 0
+
+
+def test_two_themes_collapsing_onto_one_are_not_listed_twice():
+    seed = regrounded_seed(STALE_OPENER)
+    seed["sessions"][0]["themes"] = [NEW_CASE_TYPE, NEW_CASE_TYPE]
+    resettle_session_themes(seed)
+    assert seed["sessions"][0]["themes"] == [GROUNDED_TYPE]
+
+
+def test_a_session_with_no_themes_is_left_alone():
+    seed = regrounded_seed(STALE_OPENER)
+    seed["sessions"][0]["themes"] = []
+    assert resettle_session_themes(seed) == 0
+
+
+def test_resettling_twice_changes_nothing_more():
+    seed = regrounded_seed(STALE_OPENER)
+    resettle_session_themes(seed)
+    assert resettle_session_themes(seed) == 0

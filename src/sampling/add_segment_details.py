@@ -400,31 +400,50 @@ def _diversity_note(seg: Dict[str, Any], patient: Dict[str, Any], session: Dict[
                              condition=seg["specific_condition_name"])
 
 
+def encounter_clause(summary: Optional[str]) -> str:
+    """How a brief refers to the visit it cites, or to there being no one record behind it.
+
+    Quoting the actual summary reads naturally ('What actually happened then: "..."'); quoting the
+    no-summary fallback instead produced a broken-looking artifact, a meta-instruction sentence
+    wrapped in quotes as if it were dialogue. So the two cases get genuinely different sentence
+    structure, not one template with a placeholder swapped.
+
+    Args:
+        summary: The cited visit's planned summary, or `None` when no one record is behind it.
+
+    Returns:
+        The clause, ready to drop into an opener.
+    """
+    if summary:
+        return f'"{summary}"'
+    return "that visit isn't tied to one single logged record here, so ground it in the patient's own recollection instead."
+
+
+def opener_for(seg: Dict[str, Any], patient: Dict[str, Any], cited: str) -> str:
+    """The first sentence of a segment's brief, which says what kind of exchange this is.
+
+    Args:
+        seg: The segment, read for its discussion type, condition and category.
+        patient: The patient, read for who is actually speaking.
+        cited: What the visit being referenced recorded, from `encounter_clause`.
+
+    Returns:
+        The opener.
+    """
+    template = _DISCUSSION_OPENER.get(seg["discussion_type"], "{speaker} raises {condition} in this segment.")
+    return template.format(speaker=_speaker_opener(patient), condition=seg["specific_condition_name"],
+                           category_lay=_category_lay(seg["category"]), encounter_clause=cited)
+
+
 def build_segment_details(seg: Dict[str, Any], patient: Dict[str, Any], session: Dict[str, Any],
                            emr_by_index: Dict[int, Dict[str, Any]], sessions_by_id: Dict[str, Dict[str, Any]]) -> str:
-    encounter_summary = None
+    summary = None
     if seg["linked_emr_event_indices"]:
         primary = emr_by_index.get(seg["linked_emr_event_indices"][0])
         if primary:
-            encounter_summary = primary.get("encounter_summary")
+            summary = primary.get("encounter_summary")
 
-    # Quoting the actual encounter_summary reads naturally ('What actually happened then: "..."');
-    # quoting the NO-SUMMARY fallback instead produced a broken-looking artifact (a meta-instruction
-    # sentence wrapped in quotes as if it were dialogue). So the two cases get genuinely different
-    # sentence structure, not the same template with one placeholder swapped for the other.
-    encounter_clause = (
-        f'"{encounter_summary}"' if encounter_summary
-        else "that visit isn't tied to one single logged record here, so ground it in the patient's own recollection instead."
-    )
-    opener_template = _DISCUSSION_OPENER.get(seg["discussion_type"], "{speaker} raises {condition} in this segment.")
-    opener = opener_template.format(
-        speaker=_speaker_opener(patient),
-        condition=seg["specific_condition_name"],
-        category_lay=_category_lay(seg["category"]),
-        encounter_clause=encounter_clause,
-    )
-
-    sentences = [opener]
+    sentences = [opener_for(seg, patient, encounter_clause(summary))]
 
     if seg["discussion_type"] in (
         "New Case Presentation -> Triage -> Recommendation/Booking",

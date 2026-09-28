@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.emr_refinement_seeds import canonical_panel
+from sampling.add_segment_details import encounter_clause, opener_for
 from sampling.fix_pregnancy_timeline import is_postpartum
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
@@ -573,11 +574,72 @@ def reclassify_recorded_new_cases(seed: Dict[str, Any], events: List[Dict[str, A
     return reclassified
 
 
+def reground_recorded_briefs(seed: Dict[str, Any], timeline: List[Dict[str, Any]],
+                            patient: Dict[str, Any]) -> int:
+    """Rewrite the brief of a segment retyped from a new case to one grounded in the record.
+
+    `reclassify_recorded_new_cases` changes what kind of exchange a segment is, but the brief that
+    tells the writer how to play it still opened by calling the problem previously unreported. Only
+    that opening sentence is replaced, so every addendum a later script appended survives.
+
+    Args:
+        seed: The patient's session seed, corrected in place.
+        timeline: The patient's expected event timeline, read for what the cited visit recorded.
+        patient: The patient's biodata entry, read for who is speaking.
+
+    Returns:
+        How many briefs were rewritten.
+    """
+    recorded = {item.get("event_index"): item.get("encounter_summary") for item in timeline}
+    regrounded = 0
+    for session in seed.get("sessions") or []:
+        for segment in session.get("segments") or []:
+            if str(segment.get("discussion_type")) != GROUNDED_TYPE:
+                continue
+            details = str(segment.get("details") or "")
+            stale = opener_for({**segment, "discussion_type": NEW_CASE_TYPE}, patient, "")
+            if stale not in details:
+                continue
+            cited = next(iter(segment.get("linked_emr_event_indices") or []), None)
+            segment["details"] = details.replace(stale, opener_for(segment, patient,
+                                                                  encounter_clause(recorded.get(cited))), 1)
+            regrounded += 1
+    return regrounded
+
+
+def resettle_session_themes(seed: Dict[str, Any]) -> int:
+    """Put a session's advertised themes back on the segments it actually holds.
+
+    The themes are named in the same vocabulary as the segments' discussion types, so retyping a
+    segment leaves the session advertising a kind of exchange it no longer contains. Only the theme
+    that has lost its segment is replaced, and only where the session holds the type that replaced it.
+
+    Args:
+        seed: The patient's session seed, corrected in place.
+
+    Returns:
+        How many sessions had a theme put right.
+    """
+    resettled = 0
+    for session in seed.get("sessions") or []:
+        held = [str(segment.get("discussion_type")) for segment in session.get("segments") or []]
+        themes = [str(theme) for theme in session.get("themes") or []]
+        if not held or not themes or set(themes) & set(held) or GROUNDED_TYPE not in held:
+            continue
+        settled = list(dict.fromkeys(GROUNDED_TYPE if theme == NEW_CASE_TYPE else theme for theme in themes))
+        if settled == themes:
+            continue
+        session["themes"] = settled
+        resettled += 1
+    return resettled
+
+
 SWEEPS = ("investigations recorded under one name", "drugs written one way", "'for since' repaired",
           "facility tier filled in", "same-day pile-ups spread", "observations varied between patients",
           "copied laboratory panels given their own values", "conversations grounded in the record",
           "links to later visits dropped", "recorded problems no longer filed as new cases",
-          "visits dated before the visit they follow resequenced")
+          "visits dated before the visit they follow resequenced",
+          "briefs of regrounded segments rewritten", "session themes put back on their segments")
 
 
 def run_cohort(cohort: str, dry_run: bool) -> Counter:
@@ -613,6 +675,8 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
         if seed:
             counts[SWEEPS[7]] += ground_segments_in_the_record(seed, events)
             counts[SWEEPS[9]] += reclassify_recorded_new_cases(seed, events)
+            counts[SWEEPS[11]] += reground_recorded_briefs(seed, timeline, patient)
+            counts[SWEEPS[12]] += resettle_session_themes(seed)
     counts[SWEEPS[5]] += vary_shared_vitals(emr)
     if not dry_run:
         for filename, payload in ((patients_file, patients), (emr_file, emr), (seeds_file, seeds)):
