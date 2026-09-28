@@ -294,21 +294,22 @@ def refresh_plan_item(patient: Dict[str, Any], event: Dict[str, Any]) -> bool:
     return True
 
 
-def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
+def merge(output_path: Path) -> Tuple[int, Dict[str, int], int]:
     """Check every answer and write the ones that hold up into the EMR.
 
     Args:
         output_path: The downloaded batch output.
 
     Returns:
-        (how many encounters were refined, counts of refusals by reason).
+        (how many encounters were refined, counts of refusals by reason, how many planned events were
+        refreshed to match the record that grew under them).
     """
     emr = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8")) for cohort, files in COHORTS.items()}
     patients = {cohort: json.loads((DATA_DIR / files[0]).read_text(encoding="utf-8")) for cohort, files in COHORTS.items()}
     by_mrn = {entry["mrn_no"]: entry for cohort in patients for entry in patients[cohort]}
     index = {(cohort, event["metadata"]["mrn_no"], event["metadata"]["event_index"]): event
              for cohort, cohort_emr in emr.items() for events in cohort_emr.values() for event in events}
-    refined_count, refused = 0, {}
+    refined_count, refused, refreshed = 0, {}, 0
     for line in output_path.open(encoding="utf-8"):
         answer = json.loads(line)
         mrn, _, event_index = str(answer.get("custom_id", "")).partition(":")
@@ -323,10 +324,9 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
         _merged(refined, found[0])
         found[0]["is_refined"] = True
         patient = by_mrn.get(found[0]["metadata"]["mrn_no"])
-        if patient is not None and refresh_plan_item(patient, found[0]):
-            refused["(timelines refreshed)"] = refused.get("(timelines refreshed)", 0) + 1
+        refreshed += bool(patient is not None and refresh_plan_item(patient, found[0]))
         refined_count += 1
     for cohort, files in COHORTS.items():
         (DATA_DIR / files[1]).write_text(json.dumps(emr[cohort], indent=2, ensure_ascii=False), encoding="utf-8")
         (DATA_DIR / files[0]).write_text(json.dumps(patients[cohort], indent=2, ensure_ascii=False), encoding="utf-8")
-    return refined_count, refused
+    return refined_count, refused, refreshed

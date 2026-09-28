@@ -69,8 +69,8 @@ def collect(arguments: argparse.Namespace) -> Dict:
     """Download the answers, check them, and merge the ones that hold up."""
     job_id = json.loads((RUN_DIR / STATE_NAME).read_text(encoding="utf-8"))["job_id"]
     lines = download(job_id, RUN_DIR / OUTPUT_NAME)
-    refined, refused = merge(RUN_DIR / OUTPUT_NAME)
-    return {"answers": lines, "refined": refined, "refused": refused}
+    refined, refused, refreshed = merge(RUN_DIR / OUTPUT_NAME)
+    return {"answers": lines, "refined": refined, "refused": refused, "timelines refreshed": refreshed}
 
 
 STAGES = {"build": build, "submit": start, "status": report, "collect": collect}
