@@ -90,6 +90,16 @@ Added to `src/schema/EMR.py`, all optional so nothing already stored becomes inv
 | identical vitals across patients/encounters | 603 | **0** |
 | identical lab panel and values 3+ times | 1,139 | **273** (qualitative results, which read the same at every draw) |
 | 3+ encounters on one date offset | 326 | **76** (offsets written in years, not months) |
+| planned dates running backwards against `event_index` | 200 | **5** (the date is right and the index is the odd thing out) |
+| segment brief contradicting its own discussion type | 1,070 | **0** |
+| session advertising a theme no segment of it holds | 288 | **0** |
+| laboratory value stored under a misspelt field name | 46 | **0** |
+
+Spreading a pile-up moves the *leading* visits earlier and leaves the last at the offset, so the
+dates keep running in `event_index` order; moving the later one instead is what put 200 timelines
+backwards. A visit stamped months away from the two it sits between is pulled into their window,
+earlier only, because a visit nudged later can land after the conversation that cites it -- and an
+obstetric visit is left alone, since `fix_pregnancy_timeline` owns its date.
 
 Plus two things the audit had not looked for:
 
@@ -139,7 +149,12 @@ rewritten to the depth and in the voice of its author.
 ## 6. The batch stage
 
 `src/jobs/emr_refinement/`, in the same submit/collect shape as the existing stages, on
-`src/jobs/common/doubleword_batch_client.py`.
+`src/jobs/common/doubleword_batch_client.py`. Doubleword implements OpenAI's own `/v1/batches`
+contract, so the OpenAI SDK reaches it unchanged at `https://api.doubleword.ai/v1` with
+`DOUBLEWORD_API_KEY` in the environment. Two differences are worth knowing: a job's answers are
+readable while it is still running, which is what makes a job that dies partway worth collecting and
+lets a validator rule be checked against real answers before the rest arrive; and progress has to be
+counted off `request_counts`, because there is no single progress number.
 
 ```sh
 python src/jobs/emr_refinement/run.py build --scope admissions
@@ -148,12 +163,20 @@ python src/jobs/emr_refinement/run.py status
 python src/jobs/emr_refinement/run.py collect
 ```
 
-`build` skips anything already refined, so every stage is safe to run twice. `collect` checks each
+`build` skips anything already refined, so every stage is safe to run twice -- an outpatient visit
+with no laboratory panels carries `is_refined` to say so, since it has nothing else that would show
+it. `collect` sets that flag. `collect` checks each
 answer against the record it refines and keeps the original on any failure: a renamed or emptied note
-field, a note shorter than the one it replaces, a changed or dropped result, a dropped imaging study,
+field, a note shorter than the one it replaces, a changed or dropped result, a metric
+with no observed value, a dropped imaging study,
 a chart that stops before the stay does, fluid charted for a day the stay never had, or an
 observation no patient could have. A discharge summary is additionally refused unless it carries
 observations at admission, observations at discharge, and how long the stay was.
+
+A result is compared by its metric name with both names and values folded: typographic hyphens, thin
+spaces and the British clinical spellings all fold away, because the note rules ask for the British
+forms and a model that returns `Haemoglobin A1c` for `Hemoglobin A1c` has changed a spelling, not a
+result. `settle_panel_names` is what settles the panel's own name.
 
 A stay of N nights is charted across N+1 calendar days: admitted on day 1, discharged on day N+1.
 
