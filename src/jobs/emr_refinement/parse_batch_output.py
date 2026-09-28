@@ -21,9 +21,27 @@ TYPOGRAPHY = str.maketrans({character: "-" for character in "\u2010\u2011\u2012\
                            | {character: " " for character in "\u00a0\u2007\u2009\u202f"})
 
 
+# British and American clinical spelling both appear in the corpus by design, and a model told to
+# keep the British forms will hand back `Haemoglobin` for a panel the record calls `Hemoglobin`.
+SPELLINGS = (("haem", "hem"), ("oe", "e"), ("ae", "e"))
+
+
 def _folded(text: str) -> str:
-    """A name with typographic hyphens and thin spaces folded to their plain forms."""
-    return " ".join(text.translate(TYPOGRAPHY).lower().split())
+    """A name reduced to what two spellings of it have in common.
+
+    Typographic hyphens and thin spaces fold to their plain forms, and the British clinical spellings
+    fold to the American ones, so a comparison turns on the value rather than on the orthography.
+
+    Args:
+        text: A panel name, a metric name or a recorded value.
+
+    Returns:
+        The folded form, for comparison only.
+    """
+    folded = " ".join(text.translate(TYPOGRAPHY).lower().split())
+    for british, american in SPELLINGS:
+        folded = folded.replace(british, american)
+    return folded
 from jobs.common.doubleword_batch_client import parsed_object, reply_text
 from jobs.emr_refinement.build_batch_input import COHORTS, DATA_DIR, DISCHARGE_NOTE, is_admission
 
@@ -66,18 +84,38 @@ def _malformed(refined: Dict[str, Any]) -> Optional[str]:
     return None
 
 
-def _metric_values(panels: List[Dict[str, Any]]) -> Dict[Tuple[str, str], set]:
-    """Every recorded value, keyed by panel and metric.
+def _metric_values(panels: List[Dict[str, Any]]) -> Dict[str, set]:
+    """Every recorded value, keyed by the metric it belongs to.
 
-    A serial panel holds the same metric once per draw, so this collects a set per key: a refinement
-    preserves an established result by carrying it as one of the draws, not as the only one.
+    A serial panel holds the same metric once per draw, so this collects a set per metric: a
+    refinement preserves an established result by carrying it as one of the draws, not as the only
+    one. Keyed by the metric alone rather than by panel and metric, because a model handing back
+    `Haemoglobin A1c` for the panel the record calls `Hemoglobin A1c` has changed a spelling, not a
+    result, and `settle_panel_names` is what settles the panel's own name.
+
+    Args:
+        panels: The encounter's laboratory reports.
+
+    Returns:
+        The folded values recorded for each metric name, both folded.
     """
-    collected: Dict[Tuple[str, str], set] = {}
+    collected: Dict[str, set] = {}
     for panel in _dicts(panels):
         for metric in _dicts(panel.get("metrics")):
-            key = (canonical_panel(str(panel.get("panel_name"))), str(metric.get("name")))
-            collected.setdefault(key, set()).add(str(metric.get("observed_value")))
+            collected.setdefault(_folded(_metric_name(panel, metric)), set()).add(
+                _folded(str(metric.get("observed_value"))))
     return collected
+
+
+def _metric_name(panel: Dict[str, Any], metric: Dict[str, Any]) -> str:
+    """What the record calls this measurement, falling back to the panel for a single-metric report."""
+    return str(metric.get("name") or canonical_panel(str(panel.get("panel_name"))))
+
+
+def _recorded_names(panels: List[Dict[str, Any]]) -> Dict[str, str]:
+    """The name the record writes for each folded metric, so a refusal can quote the record's spelling."""
+    return {_folded(_metric_name(panel, metric)): _metric_name(panel, metric)
+            for panel in _dicts(panels) for metric in _dicts(panel.get("metrics"))}
 
 
 def _vitals_out_of_range(vitals: Dict[str, Any]) -> Optional[str]:
@@ -165,14 +203,11 @@ def rejection(refined: Dict[str, Any], event: Dict[str, Any]) -> Optional[str]:
     if before and after < MIN_LENGTH_RATIO * before:
         return "note is much shorter than the one it refines"
     established = _metric_values(event.get("lab_results") or [])
-    # Folded only for the comparison: the corpus spells one panel two ways, but the refusal should
-    # name it the way the record does.
-    kept = {(_folded(panel), _folded(metric)): values
-            for (panel, metric), values in _metric_values(refined.get("lab_results") or []).items()}
-    lost = [key for key, values in established.items()
-            if not values <= kept.get((_folded(key[0]), _folded(key[1])), set())]
+    kept = _metric_values(refined.get("lab_results") or [])
+    lost = [metric for metric, values in established.items() if not values <= kept.get(metric, set())]
     if lost:
-        return f"changed or dropped the recorded result for {lost[0][0]} / {lost[0][1]}"
+        named = _recorded_names(event.get("lab_results") or [])
+        return f"changed or dropped the recorded result for {named.get(lost[0], lost[0])}"
     if any(not str(metric.get("observed_value") or "").strip()
            for panel in _dicts(refined.get("lab_results")) for metric in _dicts(panel.get("metrics"))):
         return "a laboratory metric carries no observed value"

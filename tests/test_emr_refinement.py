@@ -178,7 +178,7 @@ def test_changing_a_recorded_result_is_refused():
     labs = [{"panel_name": "Full Blood Count", "metrics": [{"name": "Hb", "observed_value": "9.1 g/dL"}]}]
     series = [{"panel_name": "Full Blood Count", "day": 1, "metrics": [{"name": "Hb", "observed_value": "11.0 g/dL"}]}]
     assert rejection(refinement(lab_results=series), admission(labs=labs)) == \
-        "changed or dropped the recorded result for Full Blood Count / Hb"
+        "changed or dropped the recorded result for Hb"
 
 
 def test_dropping_an_imaging_study_is_refused():
@@ -197,7 +197,7 @@ def test_observations_no_patient_could_have_are_caught(vitals, wrong):
 def test_a_series_collects_every_value_for_one_metric():
     series = [{"panel_name": "Full Blood Count", "metrics": [{"name": "Hb", "observed_value": "9.1"}]},
               {"panel_name": "Full Blood Count", "metrics": [{"name": "Hb", "observed_value": "10.4"}]}]
-    assert _metric_values(series)[("Full Blood Count", "Hb")] == {"9.1", "10.4"}
+    assert _metric_values(series)["hb"] == {"9.1", "10.4"}
 
 
 # ---- reading the batch's reply ---------------------------------------------------------------------
@@ -238,3 +238,28 @@ def test_a_reply_whose_metric_lost_its_value_field_is_refused():
     refined["lab_results"] = [{"panel_name": "Full Blood Count", "day": 1,
                                "metrics": [{"name": "Hemoglobin", "observated_value": "9.1 g/dL"}]}]
     assert rejection(refined, event) is not None
+
+
+def test_the_british_spelling_of_a_panel_is_not_a_changed_result():
+    """Rule 6 tells the model to keep British clinical spelling, so it will write Haemoglobin A1c."""
+    labs = [{"panel_name": "Hemoglobin A1c", "metrics": [{"name": "HbA1c", "observed_value": "7.2 %"}]}]
+    series = [{"panel_name": "Haemoglobin A1c", "metrics": [{"name": "HbA1c", "observed_value": "7.2 %"}]}]
+    assert rejection(refinement(lab_results=series), admission(labs=labs)) is None
+
+
+def test_a_non_breaking_hyphen_inside_a_value_is_not_a_changed_result():
+    labs = [{"panel_name": "Blood Culture", "metrics": [{"name": "Growth at 48 hours",
+                                                         "observed_value": "Gram-negative bacilli"}]}]
+    series = [{"panel_name": "Blood Culture", "metrics": [{"name": "Growth at 48 hours",
+                                                           "observed_value": "Gram‑negative bacilli"}]}]
+    assert rejection(refinement(lab_results=series), admission(labs=labs)) is None
+
+
+def test_a_result_dropped_altogether_is_still_refused():
+    labs = [{"panel_name": "Full Blood Count", "metrics": [{"name": "Hb", "observed_value": "9.1 g/dL"}]}]
+    assert rejection(refinement(lab_results=[]), admission(labs=labs)) is not None
+
+
+def test_a_single_metric_report_is_keyed_by_its_panel_when_the_metric_is_unnamed():
+    panels = [{"panel_name": "Malaria Rapid Diagnostic Test", "metrics": [{"observed_value": "Positive"}]}]
+    assert _metric_values(panels) == {"malaria rapid diagnostic test": {"positive"}}
