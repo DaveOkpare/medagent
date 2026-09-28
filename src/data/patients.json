@@ -175742,7 +175742,7 @@
     "expected_event_timeline": [
       {
         "event_index": 1,
-        "planned_date_offset": "-455 days",
+        "planned_date_offset": "-365 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -176005,7 +176005,7 @@
       },
       {
         "event_index": 10,
-        "planned_date_offset": "-15 months",
+        "planned_date_offset": "-12 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -176032,7 +176032,7 @@
       },
       {
         "event_index": 11,
-        "planned_date_offset": "-315 days",
+        "planned_date_offset": "-555 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -176060,7 +176060,7 @@
       },
       {
         "event_index": 12,
-        "planned_date_offset": "-15 months",
+        "planned_date_offset": "-12 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",

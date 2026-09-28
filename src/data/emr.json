@@ -1037825,7 +1037825,7 @@
       "metadata": {
         "mrn_no": "PT000372",
         "event_index": 1,
-        "date_offset": "-455 days",
+        "date_offset": "-365 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -1039404,7 +1039404,7 @@
       "metadata": {
         "mrn_no": "PT000372",
         "event_index": 10,
-        "date_offset": "-15 months",
+        "date_offset": "-12 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -1039471,7 +1039471,7 @@
       "metadata": {
         "mrn_no": "PT000372",
         "event_index": 11,
-        "date_offset": "-315 days",
+        "date_offset": "-555 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -1039541,7 +1039541,7 @@
       "metadata": {
         "mrn_no": "PT000372",
         "event_index": 12,
-        "date_offset": "-15 months",
+        "date_offset": "-12 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",

@@ -280276,10 +280276,10 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Nyasha reports an itchy red rash with small blisters where the skin touched a new product for 4 days. No swelling of lips or tongue, no breathing difficulty, no fever.",
-          "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 62.1 kg. Well-demarcated erythematous, vesicular and scaly plaques confined to the area of contact, no secondary infection.",
-          "assessment": "Rash in the distribution of contact with an identified trigger, consistent with irritant or allergic contact dermatitis. Impression: Contact dermatitis, mild.",
-          "plan": "1. hydrocortisone 1 % topical twice daily for 7 days. 2. cetirizine 10 mg oral once daily for 2 weeks. 3. Avoid the trigger, emollient as soap substitute, topical hydrocortisone twice daily for 7 days, antihistamine at night for itch. 4. Return if spreading, oozing with pus, involving the eyes, or not settling after 2 weeks."
+          "subjective": "Nyasha reports a recurrence of an itchy, red rash with small vesicles where her skin contacted a new cleaning product used in the truck cabin for the past four days. She denies swelling of lips or tongue, dyspnoea, fever or systemic symptoms. She recalls a similar episode seven weeks ago that resolved with topical steroids and antihistamine.",
+          "objective": "BP 119/76 mmHg, PR 77 bpm, Temp 36.9°C, RR 16/min, SpO2 98% on room air, weight 62.1 kg, height 170.3 cm. Examination shows well‑demarcated erythematous, vesicular and scaly plaques confined to the area of contact. No secondary bacterial infection, no mucosal involvement, no ocular signs.",
+          "assessment": "1. Irritant/Allergic contact dermatitis, mild, recurrent. 2. Type 2 diabetes mellitus, stable on current regimen. 3. Epilepsy, stable with no recent seizures.",
+          "plan": "1. Hydrocortisone 1% topical twice daily for 7 days (continue as prescribed). 2. Cetirizine 10 mg oral once daily for 2 weeks (continue as prescribed). 3. Strict avoidance of the identified trigger; use fragrance‑free emollient as a soap substitute and keep the area clean and dry. 4. Review blood‑glucose log at next diabetes appointment; no change to current diabetes therapy at this visit. 5. Continue current antiepileptic medication; advise to seek urgent care if breakthrough seizures occur. 6. Return sooner if the rash spreads, becomes pustular or oozing, involves the eyes, or fails to improve within two weeks."
         }
       },
       "lab_results": [],
@@ -280303,7 +280303,8 @@
           "duration": "2 weeks",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -280342,15 +280343,16 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Nyasha reports difficulty falling and staying asleep at least 4 nights a week with daytime tiredness and worry about sleep for the past 3 months. No loud snoring or witnessed apnoeas, no restless legs, no low mood predominance, low caffeine intake.",
-          "objective": "BP 121/79 mmHg, PR 78 bpm, Temp 36.8°C, RR 15/min, SpO2 98% on room air, weight 62.1 kg. Tired-appearing, normal examination, ISI score 17, BMI 21.4.",
-          "assessment": "Conditioned arousal around sleep without medical, psychiatric or sleep apnoea cause; hypnotics avoided long-term. Impression: Chronic insomnia disorder, mild.",
-          "plan": "1. CBT for insomnia: fixed wake time, stimulus control (bed only for sleep), sleep restriction, no screens an hour before bed, limit caffeine after midday, sleep diary. 2. Avoid driving when sleepy; return with low mood, snoring with pauses in breathing or no improvement in 6 weeks."
+          "subjective": "Nyasha reports difficulty falling asleep and maintaining sleep at least four nights per week for the past three months. She describes frequent awakenings, prolonged sleep latency and non‑restorative sleep, leading to daytime tiredness and pre‑occupation with her sleep. She denies loud snoring, witnessed apnoeas, restless‑leg sensations or any low mood predominance. Caffeine intake is low and limited to early in the day.",
+          "objective": "BP 121/79 mmHg, PR 78 bpm, Temp 36.8 °C, RR 15/min, SpO₂ 98 % on room air, weight 62.1 kg, height 170.3 cm, BMI 21.4 kg/m². Patient appears tired but is otherwise well. General physical examination is unremarkable. Insomnia Severity Index (ISI) score 17 (moderate insomnia).",
+          "assessment": "Chronic insomnia disorder, mild (ICD‑10 F51.01). The pattern is consistent with conditioned arousal around sleep without identifiable medical, psychiatric or obstructive sleep‑apnoea cause. Long‑term hypnotic therapy is undesirable; behavioural interventions are preferred.",
+          "plan": "1. Initiate Cognitive‑Behavioural Therapy for Insomnia (CBT‑i):\n   • Fixed wake‑time each day, including weekends.\n   • Stimulus control – reserve the bed for sleep and sex only; get out of bed if unable to sleep within 20 min.\n   • Sleep restriction – limit time in bed to total sleep time + 30 min, gradually expanding as efficiency improves.\n   • Eliminate electronic screens at least one hour before intended bedtime.\n   • Limit caffeine intake after midday.\n   • Keep a daily sleep diary to monitor adherence and progress.\n2. Safety: Advise Nyasha to avoid driving or operating heavy machinery when she feels sleepy.\n3. Follow‑up: Return in six weeks for reassessment or sooner if she develops low mood, new snoring with pauses in breathing, or if insomnia does not improve.\n4. No pharmacological hypnotics prescribed at this stage."
         }
       },
       "lab_results": [],
       "imaging_results": [],
-      "medications": []
+      "medications": [],
+      "is_refined": true
     }
   ],
   "EV000179": [
@@ -280395,10 +280397,10 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Ama presents with tingling in the feet followed by ascending weakness of both legs making walking difficult over 2 days, after a diarrhoeal illness. No sensory level.",
-          "objective": "BP 136/85 mmHg, PR 81 bpm, Temp 36.9°C, RR 17/min, SpO2 96% on room air, weight 68.4 kg. Quadriparesis power 2/5, bilateral facial weakness, weak cough, vital capacity falling to 15 mL/kg.",
-          "assessment": "Guillain-Barre syndrome, severe presentation. Acute symmetrical ascending flaccid weakness with areflexia and CSF albuminocytological dissociation; respiratory function monitored closely.",
-          "plan": "1. Investigations: Cerebrospinal Fluid Analysis, Serum Electrolytes, HIV Rapid Test. 2. immunoglobulin (IVIG) 25 g intravenous once daily for 5 days. 3. enoxaparin 40 mg subcutaneous once daily, until mobile. 4. ICU for elective intubation and ventilation, IVIG, autonomic monitoring and pressure care. 5. Rehabilitation follow-up; return with new breathing difficulty or swallowing problems."
+          "subjective": "Ama Ankrah, 28‑year‑old Ghanaian electrician, presents with a 2‑day history of tingling in the feet progressing to ascending weakness of both legs, making walking difficult. Symptoms began after a recent diarrhoeal illness. She denies any sensory level. She reports a prior history of post‑poliomyelitis weakness but notes that the current weakness is new and rapidly worsening.",
+          "objective": "BP 136/85 mmHg, PR 81 bpm, Temp 36.9 °C, RR 17/min, SpO2 96 % on room air, weight 68.4 kg, height 165.2 cm. Neurological exam: quadriparesis, Medical Research Council (MRC) power 2/5 in all limbs, bilateral facial weakness, areflexia, weak cough effort. Vital capacity 15 mL/kg (declining). No cranial sensory deficits. No signs of autonomic instability at present.",
+          "assessment": "1. Guillain‑Barré syndrome – severe presentation with ascending flaccid paralysis, areflexia and CSF albuminocytological dissociation. \n2. Impending respiratory failure – vital capacity <20 mL/kg. \n3. Immobility‑related deep‑vein thrombosis risk – requires prophylaxis. \n4. Baseline post‑poliomyelitis residual weakness – chronic but currently superseded by acute GBS changes.",
+          "plan": "1. Continue intravenous immunoglobulin 25 g once daily for a total of 5 days (already initiated). \n2. Enoxaparin 40 mg subcutaneously once daily until the patient is mobile. \n3. Respiratory monitoring: record vital capacity every 4 hours; prepare for elective intubation if VC falls below 20 mL/kg or if clinical fatigue worsens. \n4. Transfer to ICU for ventilatory support, autonomic monitoring, and pressure‑area care. \n5. Daily serum electrolytes and renal function tests to monitor IVIG safety. \n6. Physiotherapy and early mobilisation as tolerated; arrange rehabilitation follow‑up. \n7. Patient and family education on red‑flag symptoms (increased shortness of breath, dysphagia, new chest pain). \n8. Outpatient neurology review in 2 weeks after discharge."
         }
       },
       "lab_results": [
@@ -280418,7 +280420,8 @@
               "reference_range": "<5 cells/uL",
               "is_abnormal": false
             }
-          ]
+          ],
+          "indication": "To confirm albuminocytological dissociation supporting the diagnosis of Guillain‑Barré syndrome."
         },
         {
           "specimen": "Whole Blood / Serum",
@@ -280436,7 +280439,8 @@
               "reference_range": "3.5-5.1 mmol/L",
               "is_abnormal": false
             }
-          ]
+          ],
+          "indication": "Baseline assessment prior to IVIG therapy and ongoing monitoring of renal safety."
         },
         {
           "specimen": "Whole Blood / Serum",
@@ -280448,7 +280452,8 @@
               "reference_range": "Non-reactive",
               "is_abnormal": false
             }
-          ]
+          ],
+          "indication": "Routine screening before immunoglobulin administration and per infection control policy."
         }
       ],
       "imaging_results": [],
@@ -280471,7 +280476,8 @@
           "duration": "until mobile",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -280510,16 +280516,16 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Ama presents with new fatigue, muscle aches and increasing weakness in the previously affected leg for 3 months, with childhood poliomyelitis. No bladder symptoms, no breathing or swallowing difficulty, no sensory loss.",
-          "objective": "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.4 kg. Wasted flaccid left leg with shortening, power 3/5 at the hip, absent knee reflex, normal sensation, walks with a caliper.",
-          "assessment": "Post-polio syndrome, mild presentation. New weakness decades after paralytic polio with no alternative cause; energy conservation and orthotic review needed.",
-          "plan": "1. Investigations: Thyroid Function Tests, Full Blood Count. 2. paracetamol 1000 mg oral as needed for 2 weeks. 3. Pacing and energy conservation, non-fatiguing strengthening exercises with physiotherapy, orthotic and mobility aid review, weight management. 4. Return with breathing difficulty, swallowing problems or falls."
+          "subjective": "Ama returns for review of the same chronic problem of post‑polio syndrome. Over the past three months she notes persistent fatigue, diffuse muscle aches and a gradual increase in weakness of her left leg, which was already flaccid from childhood poliomyelitis. She denies new bladder symptoms, shortness of breath, dysphagia or sensory changes. She reports that the weakness has become more noticeable when she tries to climb stairs or stand for longer periods. She is aware of the need to pace activities and has been using her caliper as advised.",
+          "objective": "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 68.4 kg. Examination reveals a wasted, flaccid left lower limb with mild shortening. Power is 3/5 at the left hip, knee reflex absent, ankle reflex absent, sensation intact. Gait remains assisted with a caliper. No signs of respiratory compromise or oedema.",
+          "assessment": "Post‑polio syndrome, mild to moderate progression. The new fatigue and incremental leg weakness are consistent with the natural history of post‑polio syndrome and not explained by thyroid dysfunction or haematological abnormality. Energy‑conservation strategies and optimisation of orthotics remain the mainstay of management.",
+          "plan": "1. Investigations: Thyroid Function Tests and Full Blood Count (already performed) to rule out reversible contributors to fatigue.\n2. Medication: Continue paracetamol 1000 mg orally as needed for pain, up to 2 weeks.\n3. Rehabilitation: Refer to physiotherapy for non‑fatiguing strengthening exercises and gait training; arrange orthotic review to ensure optimal fit of the caliper and consider a supportive ankle‑foot orthosis.\n4. Lifestyle: Advise pacing of daily activities, weight‑management counselling, and adequate hydration and nutrition.\n5. Red‑flag advice: Return sooner if she develops breathing difficulty, swallowing problems, new sensory loss, falls, or rapid worsening of weakness."
         }
       },
       "lab_results": [
         {
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Thyroid Function Tests",
+          "indication": "Exclude thyroid dysfunction as a reversible cause of fatigue and muscle weakness",
           "metrics": [
             {
               "name": "TSH",
@@ -280533,11 +280539,12 @@
               "reference_range": "12-22 pmol/L",
               "is_abnormal": false
             }
-          ]
+          ],
+          "specimen": "Whole Blood / Serum"
         },
         {
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Full Blood Count",
+          "indication": "Baseline haematology to assess for anaemia, infection or other haematological causes of fatigue",
           "metrics": [
             {
               "name": "Hemoglobin",
@@ -280557,7 +280564,8 @@
               "reference_range": "150-400 x10^9/L",
               "is_abnormal": false
             }
-          ]
+          ],
+          "specimen": "Whole Blood / Serum"
         }
       ],
       "imaging_results": [],
@@ -280571,7 +280579,8 @@
           "duration": "2 weeks",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     }
   ],
   "EV000180": [],
@@ -280613,10 +280622,10 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Uche presents with progressive abdominal swelling, leg swelling, yellow eyes and easy bruising for 6 weeks. No vomiting of blood, no confusion, no fever.",
-          "objective": "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 48.3 kg. Jaundiced, spider naevi, palmar erythema, shifting dullness with moderate ascites, bilateral pitting pedal oedema.",
-          "assessment": "Decompensated liver cirrhosis, stable presentation on a background of Chronic Kidney Disease, Chronic Lower Back Pain, Epilepsy, chronic management. Chronic liver disease with ascites and synthetic dysfunction (Child-Pugh C) secondary to hepatitis B and alcohol; SBP excluded on ascitic tap.",
-          "plan": "1. Investigations: Liver Function Tests, Renal Function Panel, Hepatitis B Serology, Abdomen ultrasound. 2. spironolactone 100 mg oral once daily, long-term. 3. furosemide 40 mg oral once daily, long-term. 4. propranolol 20 mg oral twice daily, long-term. 5. Salt restriction to 2 g daily, spironolactone with furosemide, propranolol for variceal prophylaxis, alcohol abstinence, daily weights. 6. Return urgently with vomiting blood, black stools, confusion, fever or abdominal pain."
+          "subjective": "Uche presents with a 6‑week history of progressive abdominal swelling, bilateral leg swelling, yellowing of the eyes and easy bruising. He denies any vomiting of blood, melena, confusion, fever or recent abdominal pain. He reports taking spironolactone, furosemide and propranolol as prescribed and states he has not missed doses. He confirms complete abstinence from alcohol since his last visit and reports that his seizures remain well‑controlled on his usual anti‑epileptic regimen.",
+          "objective": "BP 120/76 mmHg, PR 78 bpm, Temp 37.0°C, RR 16/min, SpO2 98% on room air, weight 48.3 kg, height 168.2 cm. General: jaundice evident, spider naevi on chest, palmar erythema. Abdomen: shifting dullness consistent with moderate ascites, liver edge not palpable, splenomegaly noted on prior imaging. Extremities: bilateral pitting pedal oedema up to the mid‑calf. No asterixis, mental status alert and oriented. No signs of active gastrointestinal haemorrhage.",
+          "assessment": "Decompensated liver cirrhosis, Child‑Pugh class C, secondary to chronic hepatitis B infection and historic alcohol use, now presenting with ascites and synthetic dysfunction. Co‑existing chronic kidney disease (stable), chronic lower back pain, well‑controlled epilepsy and stable ischaemic heart disease. Spontaneous bacterial peritonitis excluded on recent ascitic tap.",
+          "plan": "1. Investigations: repeat Liver Function Tests, Renal Function Panel and Hepatitis B Serology to monitor disease activity and drug safety; repeat abdominal ultrasound in 3 months to assess ascites volume and portal hypertension. 2. Continue current diuretic regimen – spironolactone 100 mg PO once daily and furosemide 40 mg PO once daily – with regular electrolyte monitoring. 3. Continue propranolol 20 mg PO twice daily for variceal bleed prophylaxis. 4. Salt restriction to ≤2 g/day, fluid restriction 1.5–2 L/day, daily weight recordings and adjustment of diuretics based on weight trend. 5. Reinforce alcohol abstinence and counsel on low‑sodium diet. 6. Provide education on red‑flag symptoms that require urgent review: haematemesis, melena, sudden increase in abdominal pain, fever, new confusion or encephalopathy, rapid weight gain >2 kg in 48 h. 7. Follow‑up appointment in 4 weeks for clinical review and lab results. Return sooner if any red‑flag symptoms develop."
         }
       },
       "lab_results": [
@@ -280648,7 +280657,8 @@
               "reference_range": "150-400 x10^9/L",
               "is_abnormal": true
             }
-          ]
+          ],
+          "indication": "Assess hepatic synthetic function and monitor progression of decompensated cirrhosis."
         },
         {
           "specimen": "Whole Blood / Serum",
@@ -280678,7 +280688,8 @@
               "reference_range": "135-145 mmol/L",
               "is_abnormal": false
             }
-          ]
+          ],
+          "indication": "Baseline renal function assessment given known chronic kidney disease and diuretic therapy."
         },
         {
           "specimen": "Whole Blood / Serum",
@@ -280702,7 +280713,8 @@
               "reference_range": "Not detected",
               "is_abnormal": true
             }
-          ]
+          ],
+          "indication": "Determine viral replication activity to guide antiviral consideration."
         }
       ],
       "imaging_results": [
@@ -280711,7 +280723,8 @@
           "anatomical_site": "Abdomen",
           "view": "Transverse and longitudinal",
           "description": "Small shrunken nodular liver, splenomegaly 15 cm and moderate ascites",
-          "clinical_impression": "Cirrhosis with portal hypertension"
+          "clinical_impression": "Cirrhosis with portal hypertension",
+          "indication": "Evaluate liver morphology, ascites volume and signs of portal hypertension."
         }
       ],
       "medications": [
@@ -280742,7 +280755,8 @@
           "duration": "long-term",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -280781,10 +280795,10 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Uche attends with pain on the outside of the elbow with gripping and lifting from repetitive work tasks for 3 weeks now. No trauma, no numbness, no swelling or redness.",
-          "objective": "BP 129/81 mmHg, PR 85 bpm, Temp 37.0°C, RR 18/min, SpO2 98% on room air, weight 48.3 kg. Tender lateral epicondyle, pain on resisted wrist extension, full elbow range, normal neurology.",
-          "assessment": "Lateral epicondylitis (overuse tendinopathy), moderate presentation on a background of Chronic Kidney Disease, Chronic Lower Back Pain. Overuse tendinopathy of the common extensor origin.",
-          "plan": "1. diclofenac gel 1 % topical three times daily for 4 weeks. 2. Activity modification, forearm counterforce brace, eccentric strengthening exercises, topical NSAID, ergonomic workplace changes. 3. Return if pain persists beyond 3 months, with swelling, numbness or weakness."
+          "subjective": "Uche presents with a three‑week history of lateral elbow pain that worsens with gripping and lifting during his repetitive shop work. He denies any specific trauma, swelling, redness or paraesthesia.",
+          "objective": "BP 129/81 mmHg, PR 85 bpm, Temp 37.0°C, RR 18/min, SpO2 98% on room air, weight 48.3 kg, height 168.2 cm. Tenderness over the lateral epicondyle, pain on resisted wrist extension. Full elbow range of motion, neurovascular examination normal.",
+          "assessment": "1. Lateral epicondylitis (M77.10) – moderate overuse tendinopathy of the common extensor origin, occurring against a background of chronic kidney disease, chronic lower back pain.\n2. Chronic kidney disease – stable, no acute change.\n3. Chronic lower back pain – stable.\n4. Chronic liver disease / cirrhosis – stable, no current decompensation.\n5. Ischaemic heart disease (stable angina) – stable.",
+          "plan": "1. Lateral epicondylitis:\n   a. Diclofenac gel 1 % topical, apply thin layer to the affected area three times daily for 4 weeks (adherence verified).\n   b. Fit a forearm counter‑force brace for use during work‑related activities.\n   c. Initiate eccentric strengthening of the wrist extensors – 3 sets of 15 repetitions, twice daily.\n   d. Advise activity modification: limit repetitive gripping, use ergonomic tools, take regular micro‑breaks.\n   e. Review in 6 weeks or sooner if pain persists beyond 3 months, or if swelling, numbness or weakness develop.\n2. Chronic kidney disease:\n   a. Continue current renal‑protective diet and fluid management.\n   b. Avoid nephrotoxic agents; diclofenac gel is acceptable as topical formulation.\n   c. Arrange eGFR and electrolytes in 3 months.\n3. Chronic lower back pain:\n   a. Continue gentle stretching and core‑strengthening exercises.\n   b. Consider physiotherapy referral if pain escalates.\n4. Chronic liver disease / cirrhosis:\n   a. Reinforce abstinence from alcohol and maintain vaccinations.\n   b. Monitor for signs of decompensation (ascites, encephalopathy).\n   c. Routine liver function tests in 3 months.\n5. Ischaemic heart disease (stable angina):\n   a. Continue existing anti‑anginal regimen (aspirin, statin, etc.).\n   b. Counsel on recognising worsening chest discomfort.\n   c. Routine cardiac review in 6 months."
         }
       },
       "lab_results": [],
@@ -280799,7 +280813,8 @@
           "duration": "4 weeks",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -280838,10 +280853,10 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Uche has come in with intrusive fears of contamination with repeated hand washing and checking taking over 2 hours a day for 6 weeks now. No tics, no low mood predominance, no psychotic symptoms.",
-          "objective": "BP 113/79 mmHg, PR 72 bpm, Temp 37.0°C, RR 17/min, SpO2 97% on room air, weight 48.3 kg. Anxious, dry cracked hands from washing, insight retained that fears are excessive, Y-BOCS score 24.",
-          "assessment": "Obsessive-compulsive disorder, moderate presentation on a background of Chronic Kidney Disease, Chronic Lower Back Pain. Time-consuming obsessions and compulsions with preserved insight and functional impairment.",
-          "plan": "1. fluoxetine 20 mg oral once daily for at least 6 months after remission. 2. CBT with exposure and response prevention, fluoxetine, emollient for hands, family guidance to avoid accommodating rituals. 3. Return with low mood, thoughts of self-harm or new tics."
+          "subjective": "Uche presents again with persistent intrusive fears of contamination. He reports hand‑washing and checking compulsions now occupying about 2–2.5 hours each day for the past six weeks, similar to the previous visit. No new tics, no depressive symptoms, no psychotic features, and no thoughts of self‑harm. He mentions that his hands remain dry and cracked despite using a basic moisturiser.",
+          "objective": "BP 113/79 mmHg, PR 72 bpm, Temp 37.0 °C, RR 17/min, SpO₂ 97 % on room air, weight 48.3 kg, height 168.2 cm. Patient appears anxious, with visibly dry, fissured palmar skin. Insight into the irrational nature of his fears is retained. Yale‑Brown Obsessive‑Compulsive Scale (Y‑BOCS) score 24 (unchanged). No focal neurological deficits.",
+          "assessment": "Obsessive‑compulsive disorder, moderate severity, on a background of chronic kidney disease, chronic lower back pain. The symptom pattern mirrors the prior presentation with no new psychiatric or medical complications. Functional impairment persists due to time‑consuming compulsions.",
+          "plan": "1. Continue fluoxetine 20 mg PO once daily; review in 6 weeks and consider dose escalation to 40 mg if Y‑BOCS does not improve by ≥25 %. 2. Refer for weekly cognitive‑behavioural therapy with exposure and response prevention, emphasizing hand‑washing hierarchy. 3. Apply thick, fragrance‑free emollient (e.g., petroleum‑jelly) to hands twice daily; consider adding a barrier cream if skin breakdown worsens. 4. Provide family education to minimise accommodation of rituals. 5. Advise return sooner if depressive symptoms, suicidal ideation, new tics, or worsening renal/hepatic status develop. 6. Review renal function and liver enzymes at next routine blood draw (in 3 months) to ensure fluoxetine remains safe."
         }
       },
       "lab_results": [],
@@ -280856,7 +280871,8 @@
           "duration": "at least 6 months after remission",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -281581,10 +281597,10 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Patient reports routine follow-up, mild ankle swelling. Denies other associated symptoms today. No reduced urine output, no breathlessness at rest, no itching or confusion, no NSAID or herbal use.",
-          "objective": "Vitals: BP 138/88, PR 75/min, Temp 36.5 C, RR 17/min, SpO2 96%. Examination: pallor consistent with anemia of chronic disease; mild bilateral pedal edema. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub.",
-          "assessment": "Clinical picture consistent with Chronic Kidney Disease, stable presentation. Clinical picture and findings support this diagnosis over alternatives. Progressive CKD with anaemia and proteinuria, secondary to hypertension and diabetes; renal replacement planning started as eGFR declines.",
-          "plan": "dietary protein/potassium counseling; monitor for progression, nephrology referral if worsening. Medications: Amlodipine 10.0mg oral once daily for indefinite. Return with reduced urine, breathlessness, confusion, chest pain or muscle weakness."
+          "subjective": "The patient attended his routine outpatient review and reports mild ankle swelling. He denies any reduction in urine output, breathlessness at rest, pruritus, confusion or other new symptoms. He confirms he has not taken NSAIDs or any herbal preparations since his last visit.",
+          "objective": "Vital signs on arrival were: blood pressure 138/88 mmHg, pulse 75 beats per minute, temperature 36.5 °C, respiratory rate 17 breaths per minute and oxygen saturation 96 % on room air. Examination revealed pallor consistent with anaemia of chronic disease and mild bilateral pitting ankle oedema. Cardiovascular assessment showed a hypertensive profile without murmurs; the chest was clear and there was no pericardial rub. Weight remains 48.3 kg and height 168.2 cm.",
+          "assessment": "The overall picture remains most compatible with stable chronic kidney disease, currently stage 2–3, complicated by anaemia of chronic disease and a small volume overload. Acute heart failure is unlikely given the absence of dyspnoea, clear lung fields and a stable eGFR of 95 mL/min/1.73 m². Nephritic syndrome is also improbable in the setting of a normal creatinine and lack of haematuria. The mild pedal oedema is most plausibly related to hypertension‑mediated sodium retention. Ongoing surveillance of renal function and proteinuria is essential; a rapid fall in eGFR or emergence of nephrotic‑range proteinuria would prompt earlier nephrology referral and consideration of renal replacement planning.",
+          "plan": "Continue dietary counselling with emphasis on moderate protein intake and restriction of potassium‑rich foods. Reinforce adherence to antihypertensive therapy; amlodipine 10 mg orally once daily will be continued indefinitely. Arrange repeat serum electrolytes, creatinine and eGFR in three months, and obtain a spot urine protein‑to‑creatinine ratio at that visit to assess proteinuria trends. Advise the patient to return promptly if he notices reduced urine output, new breathlessness, confusion, chest pain, muscle weakness or worsening oedema. A referral to the nephrology service will be made should eGFR decline below 30 mL/min/1.73 m² or if proteinuria progresses."
         }
       },
       "lab_results": [
@@ -281604,7 +281620,8 @@
               "reference_range": ">90 mL/min/1.73m2",
               "is_abnormal": false
             }
-          ]
+          ],
+          "indication": "Baseline renal function monitoring for chronic kidney disease"
         }
       ],
       "imaging_results": [
@@ -281613,7 +281630,8 @@
           "anatomical_site": "Kidneys",
           "view": "Transverse and longitudinal",
           "description": "Small echogenic kidneys (right 8.4 cm, left 8.6 cm) with reduced corticomedullary differentiation",
-          "clinical_impression": "Bilateral chronic parenchymal renal disease"
+          "clinical_impression": "Bilateral chronic parenchymal renal disease",
+          "indication": "Assessment of renal size and parenchymal texture in known chronic kidney disease"
         }
       ],
       "medications": [
@@ -281626,7 +281644,8 @@
           "duration": "indefinite",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -281665,10 +281684,10 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Uche returns reporting that the lateral elbow discomfort has persisted for the last three weeks despite using the prescribed topical gel. He describes a dull ache that worsens with gripping and lifting items at his shop, but denies any swelling, numbness, tingling or recent injury. He states he has been applying the gel three times daily as instructed and notes a modest reduction in pain intensity, yet the symptoms remain functionally limiting. He expresses some scepticism about whether the treatment will resolve the problem fully.",
-          "objective": "BP 127/81 mmHg, PR 85 bpm, Temp 36.8°C, RR 18/min, SpO2 98% on room air, weight 48.3 kg, height 168.2 cm. Examination of the right elbow reveals tenderness over the lateral epicondyle and pain on resisted wrist extension. Elbow range of motion is full and neurovascular status of the hand is intact. No erythema or effusion noted.",
-          "assessment": "Lateral epicondylitis (overuse tendinopathy) – moderate severity, recurrent despite prior topical NSAID therapy. Background comorbidities include chronic kidney disease, chronic lower back pain, epilepsy and chronic liver disease; none appear to be contributing to the current presentation.",
-          "plan": "1. diclofenac gel 1 % topical three times daily, 4 weeks. 2. Reinforce activity modification: avoid repetitive gripping, incorporate frequent breaks, and use a forearm counter‑force strap during work. 3. Initiate a home programme of eccentric wrist extensor strengthening and advise on ergonomic adjustments at the shop counter. 4. Return for review in four weeks or sooner if pain escalates, swelling develops, or neurological symptoms appear."
+          "subjective": "Uche Chukwu, a 57‑year‑old male, returns for repeat evaluation of right lateral elbow pain. He reports that the discomfort has been present for the past three weeks despite regular use of diclofenac 1 % gel as prescribed at his previous visit 22 months ago. The pain is a dull ache that worsens with gripping items in his shop and with resisted wrist extension. He notes a modest reduction in intensity since starting the gel but the symptoms remain functionally limiting. He denies swelling, erythema, numbness, tingling, recent injury or systemic features. He is mildly sceptical that topical NSAID alone will resolve the problem and asks about additional measures such as braces or exercises.",
+          "objective": "BP 127/81 mmHg, PR 85 bpm, Temp 36.8 °C, RR 18/min, SpO₂ 98 % on room air, weight 48.3 kg, height 168.2 cm. Examination of the right elbow shows tenderness over the lateral epicondyle and pain on resisted wrist extension. Elbow range of motion is full, no effusion, no erythema. Neurovascular examination of the hand is intact.",
+          "assessment": "Recurrent lateral epicondylitis (M77.10) – moderate severity, persisting despite prior topical NSAID therapy. Background comorbidities (chronic kidney disease, chronic liver disease, epilepsy, chronic lower back pain, stable ischaemic heart disease) are stable and not contributing to the current presentation.",
+          "plan": "1. Continue diclofenac gel 1 % topical applied to the affected area three times daily for a further 4 weeks.\n2. Reinforce activity modification: avoid repetitive gripping, take regular breaks, and use a forearm counter‑force strap while working.\n3. Initiate a home programme of eccentric wrist‑extensor strengthening (3 sets of 10 repetitions, twice daily) and advise ergonomic adjustments at the shop counter (e.g., padded wrist support).\n4. Advise the patient to return for review in four weeks, or sooner if pain escalates, swelling develops, or neurological symptoms appear.\n5. No new investigations required at this stage."
         }
       },
       "lab_results": [],
@@ -281683,7 +281702,8 @@
           "duration": "4 weeks",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -281722,16 +281742,17 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Patient gives a history of facial skin irritation and thinning after using a skin-lightening cream for 2 days now. No red-flag symptoms reported on systematic review. No numbness, tremor or kidney symptoms.",
-          "objective": "Vitals: BP 118/84, PR 95/min, Temp 37.1 C, RR 14/min, SpO2 98%. Examination: thin, fragile skin with visible telangiectasia; hyperpigmented patches at the jawline. Erythematous scaly plaques on the cheeks with blue-black speckled hyperpigmentation, thin atrophic skin with visible striae on the neck.",
-          "assessment": "Clinical picture consistent with Chemical Dermatitis from Skin-Bleaching Products, mild presentation. Chemical dermatitis with ochronosis and steroid atrophy from unregulated bleaching products; mercury toxicity screened.",
-          "plan": "counsel on stopping the product and risks of continued use; gentle skin-barrier repair regimen. Medications: no new medications indicated. Return with tremor, mood change, swelling of legs or frothy urine; pigment changes take months to fade."
+          "subjective": "Uche Chukwu, a 57‑year‑old male with chronic kidney disease, chronic liver disease and stable ischaemic heart disease, attended the outpatient clinic reporting a two‑day history of facial skin irritation and thinning after applying a skin‑lightening cream. He denies any systemic symptoms such as fever, malaise, tremor, mood change, peripheral oedema or urinary changes. He reports no new neurological complaints and no worsening of his known back pain or liver‑related symptoms. His medication adherence, including the prescribed topical hydrocortisone, remains good.",
+          "objective": "On examination his vital signs were stable: blood pressure 118/84 mmHg, pulse 95 beats/min, temperature 37.1 °C, respiratory rate 14 breaths/min, oxygen saturation 98 % on room air. The skin over the face was thin and fragile with visible telangiectasia; hyperpigmented patches were noted along the jawline. Erythematous, scaly plaques were present on both cheeks with blue‑black speckled hyperpigmentation and areas of atrophic skin with fine striae on the neck. No peripheral oedema or stigmata of decompensated liver disease were evident. Laboratory testing showed creatinine 85 µmol/L, urea 4.5 mmol/L, potassium 4.3 mmol/L, sodium 134 mmol/L – all within his baseline range, and urine dipstick was negative for protein.",
+          "assessment": "The clinical picture is consistent with a mild chemical dermatitis secondary to an unregulated skin‑bleaching product, complicated by steroid‑induced atrophy and early ochronosis. There is no evidence of systemic toxicity at this stage, and his renal and hepatic function remain stable in the context of his chronic disease burden.",
+          "plan": "I counselled Mr Chukwu to discontinue the bleaching cream immediately and explained the risks of continued use, including worsening dermatitis, potential mercury exposure and further skin atrophy. He was instructed to use a gentle skin‑barrier repair regimen consisting of fragrance‑free emollients applied twice daily and to avoid further topical steroids beyond the prescribed hydrocortisone course. I reiterated the importance of monitoring for red‑flag symptoms such as new tremor, mood changes, leg swelling or frothy urine, and advised that any of these should prompt an earlier return. Routine follow‑up of his chronic kidney and liver disease will continue as scheduled, with repeat biochemistry in three months to confirm stability. A referral for counselling on safe skin‑care practices was offered, and he accepted. He agreed to return sooner if any systemic signs develop."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
           "panel_name": "Electrolytes and Renal Function",
+          "indication": "Baseline assessment of renal function and electrolytes given chronic kidney disease and potential nephrotoxic exposure from skin‑bleaching agents.",
           "metrics": [
             {
               "name": "Creatinine",
@@ -281762,6 +281783,7 @@
         {
           "specimen": "Random Urine / 24hr Urine",
           "panel_name": "Urinalysis (Dipstick)",
+          "indication": "Screen for proteinuria as part of chronic kidney disease monitoring.",
           "metrics": [
             {
               "name": "Protein",
@@ -281783,7 +281805,8 @@
           "duration": "7 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -281822,10 +281845,10 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Uche tells me, through the interpreter, that over the past two weeks he has been experiencing a worsening ache on the outer side of his right elbow. The discomfort flares when he grips the scales for his shop or lifts parcels, and it is relieved somewhat by rest. He denies any numbness, swelling, redness or recent injury. He has not taken any herbal or traditional remedies for this problem and has only used over‑the‑counter paracetamol with minimal effect.",
-          "objective": "Vital signs: blood pressure 128/81 mmHg, pulse 85 beats per minute, temperature 36.9 °C, respiratory rate 18 breaths per minute, oxygen saturation 98% on room air, weight 48.3 kg, height 168.2 cm. Inspection of the right elbow shows no obvious swelling or erythema. Palpation reveals tenderness over the lateral epicondyle and pain on resisted wrist extension. Elbow range of motion is full and neurology of the hand is intact.",
-          "assessment": "The clinical picture is consistent with lateral epicondylitis (overuse tendinopathy) of moderate severity, superimposed on his chronic kidney disease, chronic lower back pain and epilepsy. The over‑use of the common extensor origin during his shop duties appears to be the precipitating factor.",
-          "plan": "1. diclofenac gel 1 % topical three times daily, 4 weeks. 2. Advise activity modification, including avoidance of prolonged gripping and heavy lifting, and fitting of a forearm counter‑force brace; commence a programme of eccentric strengthening exercises for the wrist extensors and adjust his workstation ergonomically. 3. Arrange a return visit if pain persists beyond three months or if any new swelling, numbness or weakness develops."
+          "subjective": "Uche reports, via interpreter, that over the past two weeks he has had a progressively worsening ache on the lateral aspect of his right elbow. The pain intensifies when he grips the weighing scales for his shop or lifts parcels and eases somewhat with rest. He denies any numbness, swelling, erythema or recent trauma. He has not used any herbal or traditional remedies and has only tried over‑the‑counter paracetamol with minimal relief. He is aware of his chronic kidney disease and wishes to avoid systemic medication where possible.",
+          "objective": "Vital signs on arrival: BP 128/81 mmHg, pulse 85 bpm, temperature 36.9 °C, respiratory rate 18 breaths/min, SpO₂ 98 % on room air, weight 48.3 kg, height 168.2 cm. Inspection of the right elbow shows no visible swelling or erythema. Palpation elicits tenderness over the lateral epicondyle with pain on resisted wrist extension. Elbow range of motion is full, and hand sensation and power are intact. No signs of infection or acute joint effusion.",
+          "assessment": "The presentation is consistent with lateral epicondylitis (M77.10) of moderate severity, precipitated by repetitive gripping during his shop duties. The condition is superimposed on his existing chronic kidney disease, chronic lower back pain and epilepsy; therefore systemic NSAIDs are avoided. No new neurological deficits or inflammatory signs are present.",
+          "plan": "1. Continue diclofenac gel 1 % topical applied to the lateral epicondyle three times daily for four weeks; adherence confirmed at this visit.\n2. Activity modification: avoid prolonged gripping and heavy lifting where possible; fit a forearm counter‑force brace and advise ergonomic adjustments to his workstation.\n3. Initiate a supervised programme of eccentric wrist‑extensor strengthening exercises, to be performed twice daily.\n4. Educate the patient on red‑flag symptoms (increasing swelling, new numbness, weakness, fever) and advise immediate return if they occur.\n5. Schedule a follow‑up visit in six weeks to reassess pain and function; if symptoms persist beyond three months, consider referral to physiotherapy or orthopaedics.\n6. No further investigations are required at this time given the clear clinical picture."
         }
       },
       "lab_results": [],
@@ -281840,7 +281863,8 @@
           "duration": "4 weeks",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -281897,7 +281921,8 @@
           "duration": "7 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -282725,15 +282750,16 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Uche Chukwu reports persistent sadness since the death of a close family member a week ago, describing difficulty resuming his usual routine and feeling tearful when the loss is mentioned. He denies any thoughts of self‑harm, remains able to look after his wife and children, and notes only brief, non‑distressing sensations of a presence that do not interfere with daily activities.",
-          "objective": "On examination his vital signs are within normal limits (BP 115/73 mmHg, pulse 80/min, temperature 37.1 °C, respiratory rate 17/min, SpO₂ 99%). He appears tearful but is fully oriented, maintains coherent speech, and displays an affect that is appropriate to the situation. No psychotic features, no agitation, and no physical signs of illness are evident.",
-          "assessment": "The clinical picture aligns with uncomplicated grief and bereavement (ICD‑10 Z63.4). The emotional response is proportionate to the loss, falls within expected cultural norms, and does not meet criteria for prolonged grief disorder or a major depressive episode at this stage.",
-          "plan": "Provide supportive counselling and arrange referral to a community mental‑health worker in line with the WHO mhGAP guideline step 2 for bereavement support. Emphasise the normal trajectory of grief, encourage engagement with family and community networks, and establish a safety plan. No pharmacological treatment is indicated at present. Advise the patient to return promptly if functional ability declines, if grief intensifies markedly after six months, or if any suicidal thoughts emerge. Should symptoms persist beyond six months with significant impairment, or if self‑harm ideation occurs, initiate referral to a specialist psychiatrist for further assessment."
+          "subjective": "Uche Chukwu reports persistent sadness since the death of a close family member a week ago. He describes difficulty resuming his usual routine and becomes tearful when the loss is mentioned. He denies any thoughts of self‑harm and remains able to look after his wife and children. He notes only brief, non‑distressing sensations of a presence that do not interfere with daily activities.",
+          "objective": "On examination his vital signs are within normal limits with a blood pressure of 115/73 mmHg, pulse 80 per minute, temperature 37.1 °C, respiratory rate 17 per minute and oxygen saturation 99 %. He appears tearful but is fully oriented, speaks coherently and displays an affect appropriate to the situation. There are no psychotic features, agitation or physical signs of illness.",
+          "assessment": "The clinical picture is consistent with uncomplicated grief and bereavement (ICD‑10 Z63.4). His emotional response is proportionate to the loss, aligns with expected cultural norms and does not fulfil criteria for prolonged grief disorder or a major depressive episode at this stage.",
+          "plan": "I provided supportive counselling and explained the normal trajectory of grief, encouraging him to engage with his family and community networks. I arranged a referral to a community mental‑health worker in line with WHO mhGAP step 2 for bereavement support and established a safety plan, stressing that he should return promptly if functional ability declines, if grief intensifies markedly after six months, or if any suicidal thoughts emerge. No pharmacological treatment is indicated at present. Should symptoms persist beyond six months with significant impairment, or should self‑harm ideation occur, I will refer him to a specialist psychiatrist for further assessment."
         }
       },
       "lab_results": [],
       "imaging_results": [],
-      "medications": []
+      "medications": [],
+      "is_refined": true
     },
     {
       "metadata": {
