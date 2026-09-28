@@ -139,7 +139,7 @@ rewritten to the depth and in the voice of its author.
 ## 6. The batch stage
 
 `src/jobs/emr_refinement/`, in the same submit/collect shape as the existing stages, on
-`src/jobs/common/together_batch_client.py`.
+`src/jobs/common/doubleword_batch_client.py`.
 
 ```sh
 python src/jobs/emr_refinement/run.py build --scope admissions

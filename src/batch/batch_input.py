@@ -9,6 +9,7 @@ from pathlib import Path
 
 from batch.stage import Stage
 from jobs.common.config import BatchJobConfig
+from jobs.common.doubleword_batch_client import CHAT_ENDPOINT
 
 MODEL = "openai/gpt-oss-120b"
 MAX_OUTPUT_TOKENS = 64000
@@ -24,7 +25,7 @@ def build_request_lines(stage: Stage, response_format: dict, limit: int | None =
         response_format=response_format,
         reasoning_effort="medium",  # also tells build_chat_request to omit temperature
     )
-    return [_to_together_line(request) for request in stage.build_requests(config)[:limit]]
+    return [_to_batch_line(request) for request in stage.build_requests(config)[:limit]]
 
 
 def write_input_files(lines: list[dict], run_dir: Path) -> list[Path]:
@@ -37,12 +38,12 @@ def write_input_files(lines: list[dict], run_dir: Path) -> list[Path]:
     return paths
 
 
-def _to_together_line(request: dict) -> dict:
-    """Together wants custom_id + body only, and calls the token limit `max_tokens`."""
+def _to_batch_line(request: dict) -> dict:
+    """One line as the batch API wants it: the route, and `max_tokens` for the token limit."""
     body = dict(request["body"])
     body["max_tokens"] = body.pop("max_completion_tokens")
     body["reasoning"] = {"enabled": True}
-    return {"custom_id": request["custom_id"], "body": body}
+    return {"custom_id": request["custom_id"], "method": "POST", "url": CHAT_ENDPOINT, "body": body}
 
 
 def _split_by_size(lines: list[dict]) -> list[list[str]]:

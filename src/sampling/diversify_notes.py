@@ -33,6 +33,8 @@ sys.path.insert(0, str(ROOT.parent / "viz"))
 
 import semantic_checks as checks
 
+from jobs.common import doubleword_batch_client as batch
+
 DATA_DIR = ROOT / "data"
 WORK_DIR = Path(os.environ.get("NOTE_DIVERSITY_DIR") or "/tmp/note_diversity")
 COHORT_FILES: Dict[str, Tuple[str, str, str]] = {
@@ -47,7 +49,6 @@ TOP_P = 0.95
 # gpt-oss-120b thinks before it answers and both halves come out of this budget, so the cap has to
 # cover the reasoning as well as the note: around 550 tokens of thought and 500 of note, with room.
 MAX_TOKENS = 4000
-BATCH_ENDPOINT = "/v1/chat/completions"
 
 # How much of a neighbouring note to quote as something this one must not sound like.
 OPENING_CHARS = 140
@@ -310,7 +311,6 @@ JOB_FILE = "note_rewrites_job.json"
 OUTPUT_FILE = "note_rewrites_out.jsonl"
 REPORT_FILE = "note_rewrites_report.json"
 
-FENCE = re.compile(r"^\s*```(?:json)?\s*|\s*```\s*$", re.S)
 COMPANION = re.compile(r"attended with (?:a|his|her|their) (?:friend|colleague|neighbou?r|co-?worker|roommate)", re.I)
 # A rewrite that loses this much of the original has dropped clinical content rather than reworded it.
 MIN_LENGTH_RATIO = 0.6
@@ -374,15 +374,9 @@ def build() -> int:
     return written
 
 
-def _client():
-    """The Together client, which reads its key from the environment."""
-    import together
-
-    key = os.environ.get("TOGETHER_API_KEY")
-    if not key:
-        msg = "TOGETHER_API_KEY is not set"
-        raise RuntimeError(msg)
-    return together.Together(api_key=key)
+def _job_id() -> str:
+    """The id of the batch this stage started."""
+    return json.loads((WORK_DIR / JOB_FILE).read_text(encoding="utf-8"))["job_id"]
 
 
 def submit() -> str:
@@ -391,11 +385,8 @@ def submit() -> str:
     Returns:
         The batch job id.
     """
-    client = _client()
-    uploaded = client.files.upload(file=WORK_DIR / INPUT_FILE, purpose="batch-api", check=False)
-    created = client.batches.create(endpoint=BATCH_ENDPOINT, input_file_id=uploaded.id)
-    job_id = created.job.id
-    (WORK_DIR / JOB_FILE).write_text(json.dumps({"input_file_id": uploaded.id, "job_id": job_id}), encoding="utf-8")
+    job_id = batch.submit(WORK_DIR / INPUT_FILE)
+    (WORK_DIR / JOB_FILE).write_text(json.dumps({"job_id": job_id}), encoding="utf-8")
     return job_id
 
 
@@ -405,48 +396,16 @@ def status() -> Dict[str, Any]:
     Returns:
         The job's status, progress and output file, if it has one yet.
     """
-    job_id = json.loads((WORK_DIR / JOB_FILE).read_text(encoding="utf-8"))["job_id"]
-    job = _client().batches.retrieve(job_id)
-    return {"status": job.status, "progress": job.progress, "output_file_id": job.output_file_id,
-            "error": job.error, "error_file_id": job.error_file_id}
+    return batch.status(_job_id())
 
 
 def download() -> int:
-    """Fetch the finished batch's answers.
+    """Fetch the batch's answers, including those of a job still running.
 
     Returns:
         How many answer lines were written.
     """
-    reported = status()
-    if not reported["output_file_id"]:
-        msg = f"batch has no output yet: {reported}"
-        raise RuntimeError(msg)
-    downloaded = _client().files.content(reported["output_file_id"])
-    (WORK_DIR / OUTPUT_FILE).write_bytes(downloaded.read())
-    return sum(1 for _ in (WORK_DIR / OUTPUT_FILE).open(encoding="utf-8"))
-
-
-def _completion_text(answer: Dict[str, Any]) -> str:
-    """The model's reply, wherever the batch envelope put it."""
-    for holder in (answer.get("response") or {}, answer):
-        body = holder.get("body") if isinstance(holder.get("body"), dict) else holder
-        choices = (body or {}).get("choices") or []
-        if choices:
-            return (choices[0].get("message") or {}).get("content") or ""
-    return ""
-
-
-def _parsed(text: str) -> Optional[Dict[str, str]]:
-    """The JSON object in a reply, or `None` when there is not one."""
-    stripped = FENCE.sub("", text).strip()
-    opening = stripped.find("{")
-    if opening < 0:
-        return None
-    try:
-        parsed = json.loads(stripped[opening: stripped.rfind("}") + 1])
-    except json.JSONDecodeError:
-        return None
-    return parsed if isinstance(parsed, dict) else None
+    return batch.download(_job_id(), WORK_DIR / OUTPUT_FILE)
 
 
 def _rejection(rewrite: Dict[str, str], entry: Dict[str, Any], event: Dict[str, Any]) -> Optional[str]:
@@ -497,7 +456,7 @@ def collect() -> Dict[str, Any]:
             continue
         event = next((candidate for candidate in emr[entry["cohort"]].get(entry["mrn"]) or []
                       if candidate["metadata"]["event_index"] == entry["event_index"]), None)
-        rewrite = _parsed(_completion_text(answer))
+        rewrite = batch.parsed_object(batch.reply_text(answer))
         reason = ("no longer a copy" if answer["custom_id"] not in still_copies else
                   "no JSON in reply" if rewrite is None else
                   "encounter is gone" if event is None else _rejection(rewrite, entry, event))

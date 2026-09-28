@@ -301,6 +301,11 @@ PREGNANCY_KNOWABLE_DAYS = 35.0
 UNRECORDED_PREGNANCY_TAIL_DAYS = 14.0
 GESTATION_WEEKS = re.compile(r"(\d{1,2}) weeks'? (?:pregnant|gestation|of gestation|of pregnancy)"
                              r"|(\d{1,2})[- ]weeks?'? (?:pregnancy|antenatal|gestation)", re.I)
+# One clause of a note, so a gestation is read against the sentence that states it.
+NOTE_SENTENCE = re.compile(r"[^.;\n]+")
+# A sentence looking back at an earlier visit states that visit's gestation, not the one today.
+RECALLED_VISIT = re.compile(r"\b(?:was|were|had been)\b[^.;]*\b(?:reviewed|seen|attended|booked|recorded|diagnosed)\b"
+                            r"|\b(?:days?|weeks?|months?|years?) ago\b|\blast (?:visit|review|admission)\b", re.I)
 FUNDAL_HEIGHT_CM = re.compile(r"fundal height (?:of )?(\d+(?:\.\d+)?)", re.I)
 MAX_FUNDAL_HEIGHT_CM = 45.0
 MAX_GESTATION_WEEKS = 44

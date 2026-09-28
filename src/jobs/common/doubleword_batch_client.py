@@ -1,9 +1,10 @@
-"""Together's batch API, in the shape the rest of `jobs` expects of a batch provider.
+"""Doubleword's batch API, in the shape the rest of `jobs` expects of a batch provider.
 
-`openai_batch_client` speaks to an endpoint that implements OpenAI's own `/v1/batches` contract.
-Together's batch API is close but not identical: the file is uploaded with `purpose="batch-api"`,
-the create call nests the job under `job`, and the finished output is a stream rather than a body.
-This wraps those differences so a stage can submit, poll and download without knowing them.
+Doubleword implements OpenAI's own `/v1/batches` contract, so the OpenAI SDK speaks to it unchanged
+once it is pointed at `https://api.doubleword.ai/v1`. Two things it does differently are worth
+having wrapped: answers are readable while the job is still running, which is what makes a job that
+dies partway still worth collecting, and progress has to be counted off `request_counts` because
+there is no single progress number.
 """
 
 import json
@@ -11,28 +12,31 @@ import os
 from pathlib import Path
 from typing import Any, Dict, Iterator, Optional
 
+BASE_URL = "https://api.doubleword.ai/v1"
 CHAT_ENDPOINT = "/v1/chat/completions"
-UPLOAD_PURPOSE = "batch-api"
-TERMINAL_STATES = ("COMPLETED", "FAILED", "CANCELLED", "EXPIRED")
-API_KEY_ENV = "TOGETHER_API_KEY"
+UPLOAD_PURPOSE = "batch"
+COMPLETION_WINDOW = "24h"
+TERMINAL_STATES = ("completed", "failed", "cancelled", "expired")
+API_KEY_ENV = "DOUBLEWORD_API_KEY"
+PERCENT = 100.0
 
 
 def client():
-    """The Together client, keyed from the environment.
+    """The OpenAI client, pointed at Doubleword and keyed from the environment.
 
     Returns:
-        A `together.Together` instance.
+        An `openai.OpenAI` instance.
 
     Raises:
         RuntimeError: If no API key is set.
     """
-    import together
+    from openai import OpenAI
 
     key = os.environ.get(API_KEY_ENV)
     if not key:
         msg = f"{API_KEY_ENV} is not set"
         raise RuntimeError(msg)
-    return together.Together(api_key=key)
+    return OpenAI(api_key=key, base_url=BASE_URL)
 
 
 def write_input(requests: Iterator[Dict[str, Any]], path: Path, body: Dict[str, Any]) -> int:
@@ -50,7 +54,8 @@ def write_input(requests: Iterator[Dict[str, Any]], path: Path, body: Dict[str, 
     written = 0
     with path.open("w", encoding="utf-8") as handle:
         for request in requests:
-            line = {"custom_id": request["custom_id"], "body": {**body, "messages": request["messages"]}}
+            line = {"custom_id": request["custom_id"], "method": "POST", "url": CHAT_ENDPOINT,
+                    "body": {**body, "messages": request["messages"]}}
             handle.write(json.dumps(line, ensure_ascii=False) + "\n")
             written += 1
     return written
@@ -66,8 +71,18 @@ def submit(path: Path) -> str:
         The batch job id.
     """
     connection = client()
-    uploaded = connection.files.upload(file=path, purpose=UPLOAD_PURPOSE, check=False)
-    return connection.batches.create(endpoint=CHAT_ENDPOINT, input_file_id=uploaded.id).job.id
+    with path.open("rb") as handle:
+        uploaded = connection.files.create(file=handle, purpose=UPLOAD_PURPOSE)
+    started = connection.batches.create(input_file_id=uploaded.id, endpoint=CHAT_ENDPOINT,
+                                        completion_window=COMPLETION_WINDOW)
+    return started.id
+
+
+def _progress(counts: Any) -> float:
+    """How far through a job is, as a percentage of the requests it holds."""
+    total = getattr(counts, "total", 0) or 0
+    done = (getattr(counts, "completed", 0) or 0) + (getattr(counts, "failed", 0) or 0)
+    return round(PERCENT * done / total, 2) if total else 0.0
 
 
 def status(job_id: str) -> Dict[str, Any]:
@@ -80,12 +95,14 @@ def status(job_id: str) -> Dict[str, Any]:
         Its status, progress, output file and any error.
     """
     job = client().batches.retrieve(job_id)
-    return {"status": job.status, "progress": job.progress, "output_file_id": job.output_file_id,
-            "error": job.error, "error_file_id": job.error_file_id, "finished": job.status in TERMINAL_STATES}
+    errors = getattr(job, "errors", None)
+    return {"status": job.status, "progress": _progress(job.request_counts),
+            "output_file_id": job.output_file_id, "error": errors.data if errors else None,
+            "error_file_id": job.error_file_id, "finished": job.status in TERMINAL_STATES}
 
 
 def download(job_id: str, path: Path) -> int:
-    """Fetch a finished job's answers.
+    """Fetch a job's answers, including those of a job still running.
 
     Args:
         job_id: The id `submit` returned.

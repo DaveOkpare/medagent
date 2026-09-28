@@ -20,7 +20,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from batch import DATA_DIR, reasoning, together_api
+from batch import DATA_DIR, doubleword_api, reasoning
 from batch.batch_input import MODEL, build_request_lines, write_input_files
 from batch.response_format import DEFAULT_SCHEMA, strict_schema
 from batch.stage import DEFAULT_STAGE, Stage, load_stage, stage_names
@@ -47,13 +47,13 @@ def build(stage: Stage, response_format: dict, limit: int | None) -> tuple[Path,
 
 def submit(stage: Stage, response_format: dict, limit: int | None) -> None:
     run_dir, input_paths = build(stage, response_format, limit)
-    client = together_api.connect()
+    client = doubleword_api.connect()
     state_path = run_dir / "batch_state.json"
 
     batches = []
     for path in input_paths:
-        uploaded = together_api.upload(client, path)
-        batch_id = together_api.start_batch(client, uploaded.id)
+        uploaded = doubleword_api.upload(client, path)
+        batch_id = doubleword_api.start_batch(client, uploaded.id)
         batches.append({"batch_id": batch_id, "file": path.name})
         # Saved after every batch, so a later failure cannot lose track of a running one.
         state = {"stage": stage.name, "model": MODEL, "batches": batches}
@@ -67,21 +67,21 @@ def submit(stage: Stage, response_format: dict, limit: int | None) -> None:
 def collect(run_dir: Path, wait: bool) -> None:
     state = json.loads((run_dir / "batch_state.json").read_text(encoding="utf-8"))
     stage = load_stage(state.get("stage", DEFAULT_STAGE))
-    client = together_api.connect()
+    client = doubleword_api.connect()
 
     total_merged = 0
     for entry in state["batches"]:
         label, batch_id = entry["file"], entry["batch_id"]
-        batch = (together_api.wait_for_batch(client, batch_id, label) if wait
-                 else together_api.get_batch(client, batch_id))
-        if batch.status != "COMPLETED":
+        batch = (doubleword_api.wait_for_batch(client, batch_id, label) if wait
+                 else doubleword_api.get_batch(client, batch_id))
+        if batch.status != doubleword_api.COMPLETED:
             print(f"[{label}] {batch.status} -- skipped; collect again later, or pass --wait.")
             continue
 
         output_path = run_dir / f"output_{label}"
-        together_api.download(client, batch.output_file_id, output_path)
+        doubleword_api.download(client, batch.output_file_id, output_path)
         if batch.error_file_id:
-            together_api.download(client, batch.error_file_id, run_dir / f"errors_{label}")
+            doubleword_api.download(client, batch.error_file_id, run_dir / f"errors_{label}")
             print(f"[{label}] some requests failed at the API level -- see errors_{label}")
 
         merged, errors = stage.parse_and_merge(output_path)

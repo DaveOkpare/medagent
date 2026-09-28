@@ -10,7 +10,7 @@ from data.emr_refinement_seeds import (
     observation_times,
     stay_nights,
 )
-from jobs.common.together_batch_client import parsed_object, reply_text
+from jobs.common.doubleword_batch_client import parsed_object, reply_text
 from jobs.emr_refinement.build_batch_input import is_admission, request_for
 from jobs.emr_refinement.parse_batch_output import _metric_values, _vitals_out_of_range, rejection
 

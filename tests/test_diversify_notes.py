@@ -9,10 +9,8 @@ from sampling.diversify_notes import (
     SCENARIOS,
     STRUCTURES,
     VOICES,
-    _completion_text,
     _folded,
     _names_for,
-    _parsed,
     _rejection,
     _stored,
     _style_for,
@@ -54,33 +52,6 @@ def test_a_style_names_one_option_from_each_axis():
     structure, scenario, emphasis, voice = _style_for("EV000007", 3)
     assert (structure in STRUCTURES and scenario in SCENARIOS
             and emphasis in EMPHASES and voice in VOICES)
-
-
-# ---- reading the reply ----------------------------------------------------------------------------
-
-
-def test_the_reply_is_read_out_of_the_batch_envelope():
-    answer = {"custom_id": "x", "response": {"body": {"choices": [{"message": {"content": "{\"a\": 1}"}}]}}}
-    assert _completion_text(answer) == '{"a": 1}'
-
-
-def test_a_reply_that_is_all_thinking_and_no_answer_reads_as_empty():
-    answer = {"response": {"body": {"choices": [{"message": {"reasoning_content": "thinking..."}}]}}}
-    assert _completion_text(answer) == ""
-
-
-@pytest.mark.parametrize("text", [
-    '{"a": 1}',
-    '```json\n{"a": 1}\n```',
-    'Here is the note:\n{"a": 1}\nHope that helps.',
-])
-def test_json_is_found_however_it_is_wrapped(text):
-    assert _parsed(text) == {"a": 1}
-
-
-@pytest.mark.parametrize("text", ["", "no braces here", "{not json at all"])
-def test_a_reply_without_usable_json_is_none(text):
-    assert _parsed(text) is None
 
 
 # ---- what is refused into the record --------------------------------------------------------------

@@ -1,8 +1,8 @@
 # batch
 
 The batch package runs any of the generation stages under `jobs/` on
-[Together AI's Batch API](https://docs.together.ai/docs/batch-inference)
-instead of OpenAI's. It reuses the stage's own request builder and result
+[Doubleword's Batch API](https://docs.doubleword.ai/inference-api/batch-inference)
+instead of OpenAI's own. It reuses the stage's own request builder and result
 parser, so the only thing that changes is the provider. The stage decides what
 one request is and where the results go. For `event_timeline`, one request is
 one planned encounter and one result is one `EMRTimelineEvent` merged into
@@ -14,14 +14,14 @@ batch/
   stage.py              # finds a stage's build_requests() and parse_and_merge()
   response_format.py    # turns a Pydantic model into a strict JSON schema
   batch_input.py        # builds the request lines and writes them as JSONL files
-  together_api.py       # every call to the Together SDK
+  doubleword_api.py     # every call to the inference API
   reasoning.py          # saves reasoning traces to data/<stage>_reasoning.json
   send_one_request.py   # sends a single request, without the batch queue
 ```
 
 ## Running it
 
-Set `TOGETHER_API_KEY` in your environment or in the repo root `.env`, then run
+Set `DOUBLEWORD_API_KEY` in your environment or in the repo root `.env`, then run
 from `src/`:
 
 ```sh

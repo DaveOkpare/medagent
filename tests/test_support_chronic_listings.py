@@ -93,7 +93,12 @@ def test_the_review_is_dated_after_everything_already_on_file():
 
 def test_the_review_stays_in_the_past_when_the_record_is_very_recent():
     dated = _review_date([encounter(1, "Hypertension", "-20 days")])
-    assert dated == "-14 days"
+    assert dated == "-6 days"
+
+
+def test_the_review_follows_a_visit_made_this_week():
+    """Being the latest entry comes first: a review dated before the visit it follows unsorts the timeline."""
+    assert _review_date([encounter(1, "Hypertension", "-3 days")]) == "-2 days"
 
 
 def test_an_empty_record_still_gets_a_date():

@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 from typing import Dict, Iterator
 
-from jobs.common.together_batch_client import download, status, submit, write_input
+from jobs.common.doubleword_batch_client import download, status, submit, write_input
 from jobs.emr_refinement.build_batch_input import COHORTS, is_admission, request_for, targets
 from jobs.emr_refinement.parse_batch_output import merge
 

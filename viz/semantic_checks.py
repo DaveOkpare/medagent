@@ -552,7 +552,7 @@ def _distinct_deliveries(deliveries: list[Encounter]) -> list[Encounter]:
     kept: list[Encounter] = []
     for delivery in deliveries:
         if kept and delivery.days - kept[-1].days <= rules.SAME_DELIVERY_DAYS:
-            if rules.GESTATION_WEEKS.search(delivery.note) and not rules.GESTATION_WEEKS.search(kept[-1].note):
+            if _stated_weeks(delivery.note) and not _stated_weeks(kept[-1].note):
                 kept[-1] = delivery
             continue
         kept.append(delivery)
@@ -571,8 +571,7 @@ def _unrecorded_window(delivery: Encounter) -> tuple[float, float]:
     Returns:
         (earliest, latest) day, on the record's own negative-days-ago scale.
     """
-    match = rules.GESTATION_WEEKS.search(delivery.note)
-    weeks = int(next((group for group in match.groups() if group), 0)) if match else 0
+    weeks = _stated_weeks(delivery.note) or 0
     carried = weeks * 7 if 0 < weeks <= rules.MAX_GESTATION_WEEKS else rules.PREGNANCY_DAYS
     return delivery.days - carried + rules.PREGNANCY_KNOWABLE_DAYS, delivery.days - rules.UNRECORDED_PREGNANCY_TAIL_DAYS
 
@@ -601,11 +600,29 @@ def _conceptions(record: PatientRecord) -> list[tuple[Encounter, float]]:
     """(encounter, conception day) for every note that states a plausible gestational age."""
     found = []
     for encounter in sorted(record.encounters, key=lambda e: e.days):
-        match = rules.GESTATION_WEEKS.search(encounter.note)
-        weeks = int(next(g for g in match.groups() if g)) if match else None
+        weeks = _stated_weeks(encounter.note)
         if weeks and weeks <= rules.MAX_GESTATION_WEEKS:
             found.append((encounter, encounter.days - weeks * 7))
     return found
+
+
+def _stated_weeks(note: str) -> int | None:
+    """The gestation a note states for the day of the visit.
+
+    A sentence recalling an earlier visit carries that visit's gestation, so it is not read as this
+    encounter's.
+
+    Args:
+        note: The encounter's note, as one string.
+
+    Returns:
+        Weeks of gestation, or `None` when the note states none for today.
+    """
+    for sentence in rules.NOTE_SENTENCE.finditer(note):
+        match = rules.GESTATION_WEEKS.search(sentence.group(0))
+        if match and not rules.RECALLED_VISIT.search(sentence.group(0)):
+            return int(next(group for group in match.groups() if group))
+    return None
 
 
 def _ended_between(record: PatientRecord, first: Encounter, second: Encounter) -> bool:

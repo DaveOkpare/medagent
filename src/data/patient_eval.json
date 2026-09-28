@@ -2760,7 +2760,7 @@
       },
       {
         "event_index": 8,
-        "planned_date_offset": "-11 months",
+        "planned_date_offset": "-340 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -2792,7 +2792,7 @@
       },
       {
         "event_index": 9,
-        "planned_date_offset": "-11 months",
+        "planned_date_offset": "-335 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -2818,7 +2818,7 @@
       },
       {
         "event_index": 10,
-        "planned_date_offset": "-335 days",
+        "planned_date_offset": "-11 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -2846,7 +2846,7 @@
       },
       {
         "event_index": 11,
-        "planned_date_offset": "-340 days",
+        "planned_date_offset": "-11 months",
         "care_setting": "Inpatient Ward",
         "severity": "Life Threatening",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -2998,7 +2998,7 @@
       },
       {
         "event_index": 16,
-        "planned_date_offset": "-4 months",
+        "planned_date_offset": "-125 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -3055,7 +3055,7 @@
       },
       {
         "event_index": 18,
-        "planned_date_offset": "-125 days",
+        "planned_date_offset": "-4 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -5967,7 +5967,7 @@
       },
       {
         "event_index": 5,
-        "planned_date_offset": "-23 months",
+        "planned_date_offset": "-695 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -6019,7 +6019,7 @@
       },
       {
         "event_index": 7,
-        "planned_date_offset": "-695 days",
+        "planned_date_offset": "-23 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -7986,7 +7986,7 @@
       },
       {
         "event_index": 3,
-        "planned_date_offset": "-12 months",
+        "planned_date_offset": "-571 days",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
@@ -8049,7 +8049,7 @@
       },
       {
         "event_index": 5,
-        "planned_date_offset": "-11 months",
+        "planned_date_offset": "-335 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -8077,7 +8077,7 @@
       },
       {
         "event_index": 6,
-        "planned_date_offset": "-335 days",
+        "planned_date_offset": "-11 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
@@ -8107,7 +8107,7 @@
       },
       {
         "event_index": 7,
-        "planned_date_offset": "-340 days",
+        "planned_date_offset": "-11 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -8162,7 +8162,7 @@
       },
       {
         "event_index": 9,
-        "planned_date_offset": "-7 months",
+        "planned_date_offset": "-215 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -8214,7 +8214,7 @@
       },
       {
         "event_index": 11,
-        "planned_date_offset": "-215 days",
+        "planned_date_offset": "-7 months",
         "care_setting": "Emergency Department",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -8892,7 +8892,7 @@
       },
       {
         "event_index": 9,
-        "planned_date_offset": "-13 months",
+        "planned_date_offset": "-395 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -8950,7 +8950,7 @@
       },
       {
         "event_index": 11,
-        "planned_date_offset": "-395 days",
+        "planned_date_offset": "-13 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -9068,7 +9068,7 @@
       },
       {
         "event_index": 15,
-        "planned_date_offset": "-2 months",
+        "planned_date_offset": "-65 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -9120,7 +9120,7 @@
       },
       {
         "event_index": 17,
-        "planned_date_offset": "-65 days",
+        "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -11027,7 +11027,7 @@
       },
       {
         "event_index": 4,
-        "planned_date_offset": "-3 months",
+        "planned_date_offset": "-95 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -11077,7 +11077,7 @@
       },
       {
         "event_index": 6,
-        "planned_date_offset": "-95 days",
+        "planned_date_offset": "-3 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
@@ -16650,7 +16650,7 @@
       },
       {
         "event_index": 9,
-        "planned_date_offset": "-3 months",
+        "planned_date_offset": "-100 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -16678,7 +16678,7 @@
       },
       {
         "event_index": 10,
-        "planned_date_offset": "-3 months",
+        "planned_date_offset": "-95 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -16706,7 +16706,7 @@
       },
       {
         "event_index": 11,
-        "planned_date_offset": "-95 days",
+        "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -16733,7 +16733,7 @@
       },
       {
         "event_index": 12,
-        "planned_date_offset": "-100 days",
+        "planned_date_offset": "-3 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
@@ -16767,7 +16767,7 @@
       },
       {
         "event_index": 13,
-        "planned_date_offset": "-2 months",
+        "planned_date_offset": "-75 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -16793,7 +16793,7 @@
       },
       {
         "event_index": 14,
-        "planned_date_offset": "-2 months",
+        "planned_date_offset": "-70 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -16847,7 +16847,7 @@
       },
       {
         "event_index": 16,
-        "planned_date_offset": "-70 days",
+        "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -16871,7 +16871,7 @@
       },
       {
         "event_index": 17,
-        "planned_date_offset": "-75 days",
+        "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -22054,7 +22054,7 @@
       },
       {
         "event_index": 8,
-        "planned_date_offset": "-6 days",
+        "planned_date_offset": "-82 days",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
@@ -26786,7 +26786,7 @@
       },
       {
         "event_index": 5,
-        "planned_date_offset": "-9 months",
+        "planned_date_offset": "-275 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -26842,7 +26842,7 @@
       },
       {
         "event_index": 7,
-        "planned_date_offset": "-275 days",
+        "planned_date_offset": "-9 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
@@ -26912,7 +26912,7 @@
       },
       {
         "event_index": 9,
-        "planned_date_offset": "-6 months",
+        "planned_date_offset": "-185 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -26974,7 +26974,7 @@
       },
       {
         "event_index": 11,
-        "planned_date_offset": "-185 days",
+        "planned_date_offset": "-6 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -28643,7 +28643,7 @@
       },
       {
         "event_index": 10,
-        "planned_date_offset": "-5 months",
+        "planned_date_offset": "-165 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -28669,7 +28669,7 @@
       },
       {
         "event_index": 11,
-        "planned_date_offset": "-5 months",
+        "planned_date_offset": "-160 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -28727,7 +28727,7 @@
       },
       {
         "event_index": 13,
-        "planned_date_offset": "-160 days",
+        "planned_date_offset": "-5 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -28759,7 +28759,7 @@
       },
       {
         "event_index": 14,
-        "planned_date_offset": "-165 days",
+        "planned_date_offset": "-5 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -28861,7 +28861,7 @@
       },
       {
         "event_index": 18,
-        "planned_date_offset": "-2 months",
+        "planned_date_offset": "-70 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -28892,7 +28892,7 @@
       },
       {
         "event_index": 19,
-        "planned_date_offset": "-2 months",
+        "planned_date_offset": "-65 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -28918,7 +28918,7 @@
       },
       {
         "event_index": 20,
-        "planned_date_offset": "-65 days",
+        "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -28946,7 +28946,7 @@
       },
       {
         "event_index": 21,
-        "planned_date_offset": "-70 days",
+        "planned_date_offset": "-2 months",
         "care_setting": "Emergency Department",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -29598,7 +29598,7 @@
       },
       {
         "event_index": 3,
-        "planned_date_offset": "-11 months",
+        "planned_date_offset": "-335 days",
         "care_setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Severe",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -29660,7 +29660,7 @@
       },
       {
         "event_index": 5,
-        "planned_date_offset": "-335 days",
+        "planned_date_offset": "-11 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -30789,7 +30789,7 @@
       },
       {
         "event_index": 16,
-        "planned_date_offset": "-15 months",
+        "planned_date_offset": "-455 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -30851,7 +30851,7 @@
       },
       {
         "event_index": 18,
-        "planned_date_offset": "-455 days",
+        "planned_date_offset": "-15 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
@@ -35456,7 +35456,7 @@
       },
       {
         "event_index": 10,
-        "planned_date_offset": "-10 months",
+        "planned_date_offset": "-305 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -35510,7 +35510,7 @@
       },
       {
         "event_index": 12,
-        "planned_date_offset": "-305 days",
+        "planned_date_offset": "-10 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -38049,7 +38049,7 @@
       },
       {
         "event_index": 9,
-        "planned_date_offset": "-13 months",
+        "planned_date_offset": "-395 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -38102,7 +38102,7 @@
       },
       {
         "event_index": 11,
-        "planned_date_offset": "-395 days",
+        "planned_date_offset": "-13 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -38864,7 +38864,7 @@
       },
       {
         "event_index": 12,
-        "planned_date_offset": "-8 months",
+        "planned_date_offset": "-245 days",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -38920,7 +38920,7 @@
       },
       {
         "event_index": 14,
-        "planned_date_offset": "-245 days",
+        "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -38952,7 +38952,7 @@
       },
       {
         "event_index": 15,
-        "planned_date_offset": "-7 months",
+        "planned_date_offset": "-215 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -39009,7 +39009,7 @@
       },
       {
         "event_index": 17,
-        "planned_date_offset": "-215 days",
+        "planned_date_offset": "-7 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -43046,7 +43046,7 @@
       },
       {
         "event_index": 7,
-        "planned_date_offset": "-2 months",
+        "planned_date_offset": "-65 days",
         "care_setting": "Emergency Department",
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
@@ -43109,7 +43109,7 @@
       },
       {
         "event_index": 9,
-        "planned_date_offset": "-65 days",
+        "planned_date_offset": "-2 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
@@ -44851,7 +44851,7 @@
       },
       {
         "event_index": 5,
-        "planned_date_offset": "-15 months",
+        "planned_date_offset": "-455 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -44907,7 +44907,7 @@
       },
       {
         "event_index": 7,
-        "planned_date_offset": "-455 days",
+        "planned_date_offset": "-15 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
@@ -47821,7 +47821,7 @@
       },
       {
         "event_index": 17,
-        "planned_date_offset": "-2 months",
+        "planned_date_offset": "-80 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -47847,7 +47847,7 @@
       },
       {
         "event_index": 18,
-        "planned_date_offset": "-2 months",
+        "planned_date_offset": "-75 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -47873,7 +47873,7 @@
       },
       {
         "event_index": 19,
-        "planned_date_offset": "-65 days",
+        "planned_date_offset": "-70 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -47899,7 +47899,7 @@
       },
       {
         "event_index": 20,
-        "planned_date_offset": "-70 days",
+        "planned_date_offset": "-65 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -47925,7 +47925,7 @@
       },
       {
         "event_index": 21,
-        "planned_date_offset": "-75 days",
+        "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -47953,7 +47953,7 @@
       },
       {
         "event_index": 22,
-        "planned_date_offset": "-80 days",
+        "planned_date_offset": "-2 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -48730,7 +48730,7 @@
       },
       {
         "event_index": 9,
-        "planned_date_offset": "-22 months",
+        "planned_date_offset": "-665 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -48791,7 +48791,7 @@
       },
       {
         "event_index": 11,
-        "planned_date_offset": "-665 days",
+        "planned_date_offset": "-22 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
@@ -49316,7 +49316,7 @@
       },
       {
         "event_index": 2,
-        "planned_date_offset": "-3 months",
+        "planned_date_offset": "-95 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -49372,7 +49372,7 @@
       },
       {
         "event_index": 4,
-        "planned_date_offset": "-95 days",
+        "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -51168,7 +51168,7 @@
       },
       {
         "event_index": 20,
-        "planned_date_offset": "-14 days",
+        "planned_date_offset": "-2 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -53383,7 +53383,7 @@
       },
       {
         "event_index": 8,
-        "planned_date_offset": "-4 months",
+        "planned_date_offset": "-125 days",
         "care_setting": "Emergency Department",
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
@@ -53448,7 +53448,7 @@
       },
       {
         "event_index": 10,
-        "planned_date_offset": "-125 days",
+        "planned_date_offset": "-4 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -54560,7 +54560,7 @@
       },
       {
         "event_index": 12,
-        "planned_date_offset": "-17 months",
+        "planned_date_offset": "-515 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -54616,7 +54616,7 @@
       },
       {
         "event_index": 14,
-        "planned_date_offset": "-515 days",
+        "planned_date_offset": "-17 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -58135,7 +58135,7 @@
       },
       {
         "event_index": 8,
-        "planned_date_offset": "-8 months",
+        "planned_date_offset": "-245 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -58189,7 +58189,7 @@
       },
       {
         "event_index": 10,
-        "planned_date_offset": "-245 days",
+        "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -62684,7 +62684,7 @@
       },
       {
         "event_index": 5,
-        "planned_date_offset": "-15 months",
+        "planned_date_offset": "-455 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -62732,7 +62732,7 @@
       },
       {
         "event_index": 7,
-        "planned_date_offset": "-455 days",
+        "planned_date_offset": "-15 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",

@@ -147,21 +147,41 @@ def test_a_tier_already_recorded_is_left_alone():
 # ---- dates ----------------------------------------------------------------------------------------
 
 
+def _days_before_now(event: dict) -> int:
+    """How many days ago an encounter's own offset puts it."""
+    return int(float(event["metadata"]["date_offset"].split()[0].lstrip("-")) * (30.44 if "month" in
+               event["metadata"]["date_offset"] else 1))
+
+
 def test_a_pile_up_on_one_date_is_spread_backwards_through_that_month():
     events = [encounter(index) for index in range(1, 5)]
     timeline = [{"event_index": index, "planned_date_offset": "-4 months"} for index in range(1, 5)]
     assert spread_same_day_encounters(events, timeline) == 2
     offsets = [event["metadata"]["date_offset"] for event in events]
-    assert offsets[0] == offsets[1] == "-4 months"
-    assert all("days" in offset for offset in offsets[2:])
+    assert offsets[2] == offsets[3] == "-4 months"
+    assert all("days" in offset for offset in offsets[:2])
+
+
+def test_the_earliest_of_a_pile_up_moves_furthest_back():
+    """The dates have to keep running in event_index order, so the leading visits are the ones moved."""
+    events = [encounter(index) for index in range(1, 5)]
+    spread_same_day_encounters(events, [])
+    days = [_days_before_now(event) for event in events]
+    assert days == sorted(days, reverse=True)
 
 
 def test_spreading_moves_a_visit_earlier_never_later():
     """A visit nudged forward can overtake the conversation that refers back to it."""
     events = [encounter(index) for index in range(1, 4)]
     spread_same_day_encounters(events, [])
-    moved = int(events[2]["metadata"]["date_offset"].split()[0].lstrip("-").split(".")[0])
-    assert moved > 120
+    assert all(_days_before_now(event) >= 121 for event in events)
+
+
+def test_the_planned_event_is_moved_with_the_visit():
+    events = [encounter(index) for index in range(1, 4)]
+    timeline = [{"event_index": index, "planned_date_offset": "-4 months"} for index in range(1, 4)]
+    spread_same_day_encounters(events, timeline)
+    assert timeline[0]["planned_date_offset"] == events[0]["metadata"]["date_offset"]
 
 
 def test_two_encounters_on_one_date_are_left_alone():

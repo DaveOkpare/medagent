@@ -16,12 +16,13 @@ import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.emr_refinement_seeds import canonical_panel
+from sampling.fix_pregnancy_timeline import is_postpartum
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 DATA_DIR = ROOT / "data"
@@ -296,10 +297,75 @@ DAYS_PER_MONTH = 30.44
 # Encounters genuinely on one day happen; a pile of them on the same month boundary is the offset
 # vocabulary being coarse, so they are spread across that month instead.
 MAX_ENCOUNTERS_PER_OFFSET = 2
+# Days put between visits pulled off a shared offset. Five reads as separate visits without moving
+# one far enough to belong to a different month.
+SPREAD_DAYS = 5
+# Room inside the month an offset names, so a spread visit still falls within that month.
+MONTH_ROOM = int(DAYS_PER_MONTH) - 2
+
+
+def _index_of(event: Dict[str, Any]) -> int:
+    """An encounter's event index, which is also its place in the patient's story."""
+    return int(event["metadata"].get("event_index") or 0)
+
+
+def _pile_ups(events: List[Dict[str, Any]]) -> Iterator[List[Dict[str, Any]]]:
+    """Groups of encounters sharing one month-granularity offset.
+
+    Args:
+        events: The patient's encounters.
+
+    Yields:
+        Each over-full group, ordered by `event_index`.
+    """
+    grouped: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    for event in sorted(events, key=_index_of):
+        grouped[str(event["metadata"].get("date_offset"))].append(event)
+    for offset, sharing in grouped.items():
+        if len(sharing) > MAX_ENCOUNTERS_PER_OFFSET and "month" in offset:
+            yield sharing
+
+
+def _room_before(events: List[Dict[str, Any]], group: List[Dict[str, Any]]) -> int:
+    """How far a group's leading visits may move earlier without passing the visit before them.
+
+    Args:
+        events: The patient's encounters.
+        group: One pile-up, ordered by `event_index`.
+
+    Returns:
+        Days of room, which is zero when the preceding visit leaves none.
+    """
+    anchor = days_ago(str(group[0]["metadata"].get("date_offset") or "")) or 0.0
+    earlier = [days_ago(str(event["metadata"].get("date_offset") or "")) or 0.0
+               for event in events if _index_of(event) < _index_of(group[0])]
+    if not earlier:
+        return MONTH_ROOM
+    return max(0, min(MONTH_ROOM, int(min(earlier) - anchor) - 1))
+
+
+def _redate(event: Dict[str, Any], timeline: List[Dict[str, Any]], days_before_now: int) -> None:
+    """Move one encounter, and the planned event it realises, to a day offset.
+
+    Args:
+        event: The encounter, corrected in place.
+        timeline: The patient's expected event timeline, corrected in place.
+        days_before_now: How many days ago the visit happened.
+    """
+    written = f"-{days_before_now} days"
+    event["metadata"]["date_offset"] = written
+    for item in timeline:
+        if item.get("event_index") == _index_of(event):
+            item["planned_date_offset"] = written
 
 
 def spread_same_day_encounters(events: List[Dict[str, Any]], timeline: List[Dict[str, Any]]) -> int:
     """Spread a pile-up of encounters sharing one date offset across the month it names.
+
+    The leading visits move earlier and the last ones keep the offset, so the dates still run in
+    `event_index` order. Moving a later visit earlier instead would put it before the visit that
+    preceded it, and moving anything later would risk landing it after a conversation that refers
+    back to it.
 
     Args:
         events: The patient's encounters, corrected in place.
@@ -308,29 +374,70 @@ def spread_same_day_encounters(events: List[Dict[str, Any]], timeline: List[Dict
     Returns:
         How many encounters were given a new date.
     """
-    grouped: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
-    for event in events:
-        grouped[str(event["metadata"].get("date_offset"))].append(event)
     moved = 0
-    for offset, sharing in grouped.items():
-        if len(sharing) <= MAX_ENCOUNTERS_PER_OFFSET or "month" not in offset:
+    for group in _pile_ups(events):
+        movers = group[:len(group) - MAX_ENCOUNTERS_PER_OFFSET]
+        step = min(SPREAD_DAYS, _room_before(events, group) // len(movers))
+        anchor = int(days_ago(str(group[0]["metadata"].get("date_offset") or "")) or 0)
+        if step < 1 or anchor < 1:
             continue
-        anchor = days_ago(offset)
-        if not anchor:
-            continue
-        anchor = int(anchor)
-        for step, event in enumerate(sharing[MAX_ENCOUNTERS_PER_OFFSET:], start=1):
-            # Earlier, not later. A visit nudged forward can end up after the conversation that
-            # refers back to it, which would quietly break the link.
-            shifted = anchor + min(step * 5, int(DAYS_PER_MONTH) - 2)
-            if shifted < 1:
-                continue
-            written = f"-{shifted} days"
-            event["metadata"]["date_offset"] = written
-            for item in timeline:
-                if item.get("event_index") == event["metadata"]["event_index"]:
-                    item["planned_date_offset"] = written
+        for place, event in enumerate(movers):
+            _redate(event, timeline, anchor + (len(movers) - place) * step)
             moved += 1
+    return moved
+
+
+# How far apart two offsets may read and still mean the same day: '-2 years' and '-24 months' differ
+# by hours once converted, and that is not a coherence problem.
+DATE_SLACK_DAYS = 3
+
+
+def _window(before: Dict[str, Any], after: Dict[str, Any]) -> Optional[Tuple[float, float]]:
+    """The days-ago range a visit between these two neighbours belongs in.
+
+    Args:
+        before: The encounter one event index earlier.
+        after: The encounter one event index later.
+
+    Returns:
+        The earlier and later bound, or `None` when the neighbours are themselves out of order.
+    """
+    earlier = days_ago(str(before["metadata"].get("date_offset") or "")) or 0.0
+    later = days_ago(str(after["metadata"].get("date_offset") or "")) or 0.0
+    return (earlier, later) if earlier > later else None
+
+
+def resequence_out_of_order_visits(events: List[Dict[str, Any]], timeline: List[Dict[str, Any]]) -> int:
+    """Move a visit dated outside its neighbours' window back in between them.
+
+    A visit stamped months away from the two it sits between is a misdating in the generated plan,
+    not a story about the patient. It is moved only when the window is earlier than where it stands,
+    because a visit nudged later can end up after the conversation that refers back to it; a visit
+    whose own date is the coherent one and whose index is the odd thing out is left alone. An
+    obstetric visit is left alone too: its date belongs to the pregnancy the record already times,
+    and `fix_pregnancy_timeline` is what settles it.
+
+    Args:
+        events: The patient's encounters, corrected in place.
+        timeline: The patient's expected event timeline, corrected in place.
+
+    Returns:
+        How many visits were redated.
+    """
+    ordered = sorted(events, key=_index_of)
+    moved = 0
+    for before, event, after in zip(ordered, ordered[1:], ordered[2:]):
+        window = _window(before, after)
+        standing = days_ago(str(event["metadata"].get("date_offset") or "")) or 0.0
+        if window is None or window[1] - DATE_SLACK_DAYS <= standing <= window[0] + DATE_SLACK_DAYS:
+            continue
+        if is_postpartum(event):
+            continue
+        settled = int((window[0] + window[1]) / 2)
+        if settled <= standing:
+            continue
+        _redate(event, timeline, settled)
+        moved += 1
     return moved
 
 
@@ -469,7 +576,8 @@ def reclassify_recorded_new_cases(seed: Dict[str, Any], events: List[Dict[str, A
 SWEEPS = ("investigations recorded under one name", "drugs written one way", "'for since' repaired",
           "facility tier filled in", "same-day pile-ups spread", "observations varied between patients",
           "copied laboratory panels given their own values", "conversations grounded in the record",
-          "links to later visits dropped", "recorded problems no longer filed as new cases")
+          "links to later visits dropped", "recorded problems no longer filed as new cases",
+          "visits dated before the visit they follow resequenced")
 
 
 def run_cohort(cohort: str, dry_run: bool) -> Counter:
@@ -496,12 +604,12 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
         counts[SWEEPS[1]] += settle_drug_spelling(events, preferred)
         counts[SWEEPS[2]] += repair_duration_grammar(events)
         counts[SWEEPS[3]] += fill_facility_tier(events)
-
         counts[SWEEPS[6]] += vary_repeated_lab_values(events, mrn)
         seed = seeds.get(mrn)
         if seed:
             counts[SWEEPS[8]] += drop_links_to_later_visits(seed, events)
         counts[SWEEPS[4]] += spread_same_day_encounters(events, timeline)
+        counts[SWEEPS[10]] += resequence_out_of_order_visits(events, timeline)
         if seed:
             counts[SWEEPS[7]] += ground_segments_in_the_record(seed, events)
             counts[SWEEPS[9]] += reclassify_recorded_new_cases(seed, events)

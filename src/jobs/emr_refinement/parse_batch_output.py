@@ -24,7 +24,7 @@ TYPOGRAPHY = str.maketrans({character: "-" for character in "\u2010\u2011\u2012\
 def _folded(text: str) -> str:
     """A name with typographic hyphens and thin spaces folded to their plain forms."""
     return " ".join(text.translate(TYPOGRAPHY).lower().split())
-from jobs.common.together_batch_client import parsed_object, reply_text
+from jobs.common.doubleword_batch_client import parsed_object, reply_text
 from jobs.emr_refinement.build_batch_input import COHORTS, DATA_DIR, DISCHARGE_NOTE, is_admission
 
 # A chart with fewer rounds than this is not a chart.

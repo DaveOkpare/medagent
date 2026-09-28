@@ -16,7 +16,7 @@ import json
 import sys
 import time
 
-from batch import together_api
+from batch import doubleword_api
 from batch.batch_input import build_request_lines
 from batch.response_format import DEFAULT_SCHEMA, PLAIN_JSON, import_model, strict_schema
 from batch.stage import DEFAULT_STAGE, load_stage, stage_names
@@ -44,7 +44,7 @@ def main() -> None:
 
     started = time.time()
     try:
-        response = together_api.connect().chat.completions.create(**body)
+        response = doubleword_api.connect().chat.completions.create(**body)
     except Exception as error:
         print(f"API error after {time.time() - started:.1f}s: {type(error).__name__}: {error}")
         return

@@ -13,16 +13,18 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from jobs.common.date_offsets import parse_date_offset_days_ago
+from schema.conversations import MIN_TOTAL_TURNS
 
 DATA_DIR = ROOT / "data"
-COHORT_FILES: Dict[str, Tuple[str, str]] = {"train": ("emr.json", "patients.json"),
-                                           "eval": ("emr_eval.json", "patient_eval.json")}
+COHORT_FILES: Dict[str, Tuple[str, str, str]] = {
+    "train": ("emr.json", "patients.json", "session_seeds.json"),
+    "eval": ("emr_eval.json", "patient_eval.json", "session_seeds_eval.json")}
 
 DAYS_PER_WEEK = 7
 # A pregnancy stamped at fewer than five weeks predates the missed period that would reveal it, and
@@ -46,6 +48,11 @@ STATED_GESTATION = re.compile(
     r"(\d{1,2})\s*[\s\u2010-\u2015-]*(?:weeks?|wks?)['\u2019]?\s*"
     r"(?:pregnant|pregnancy|gestation|of gestation|of pregnancy)", re.I)
 FUNDAL_HEIGHT = re.compile(r"(?i)(fundal height )(\d+(?:\.\d+)?)( cm)")
+# One clause of a note, so a gestation can be read and rewritten without touching its neighbours.
+SENTENCE = re.compile(r"[^.;\n]+")
+# A sentence looking back at an earlier visit states that visit's gestation, not today's.
+RECALLED_VISIT = re.compile(r"\b(?:was|were|had been)\b[^.;]*\b(?:reviewed|seen|attended|booked|recorded|diagnosed)\b"
+                            r"|\b(?:days?|weeks?|months?|years?) ago\b|\blast (?:visit|review|admission)\b", re.I)
 # A pregnancy that has ended, or a body that has just fed a baby, cannot also be carrying one.
 PREGNANCY_ENDS = re.compile(r"miscarriage|abortion|ectopic|delivery|delivered|stillbirth|obstructed labou?r"
                             r"|(?<!pre-)(?<!pre)eclampsia|puerperal|post-?partum ha?emorrhage", re.I)
@@ -110,12 +117,42 @@ def _stamp_weeks(event: Dict[str, Any]) -> Optional[int]:
 
 
 def _narrated_weeks(event: Dict[str, Any]) -> Optional[int]:
-    """The gestation the encounter's own narrative states, ignoring the incidental stamp's sentence."""
+    """The gestation the encounter's own narrative states for the day of the visit.
+
+    A sentence recalling an earlier visit carries that visit's gestation, and the incidental stamp
+    writes a sentence of its own, so neither is the narrative's own figure.
+
+    Args:
+        event: The encounter.
+
+    Returns:
+        Weeks of gestation, or `None` when the narrative states none.
+    """
     for value in _note_fields(event).values():
-        match = STATED_GESTATION.search(INCIDENTAL_SENTENCE.sub("", value))
-        if match:
-            return int(match.group(1))
+        for sentence in SENTENCE.finditer(INCIDENTAL_SENTENCE.sub("", value)):
+            match = STATED_GESTATION.search(sentence.group(0))
+            if match and not RECALLED_VISIT.search(sentence.group(0)):
+                return int(match.group(1))
     return None
+
+
+def _restate_gestation(text: str, weeks: int) -> str:
+    """Put `weeks` on every gestation this text states for today, leaving recalled ones alone.
+
+    Args:
+        text: One note field.
+        weeks: The gestation the pregnancy the record dates puts this visit at.
+
+    Returns:
+        The field with today's figures corrected and its layout untouched.
+    """
+    def restate(sentence: "re.Match") -> str:
+        body = sentence.group(0)
+        if RECALLED_VISIT.search(body):
+            return body
+        return STATED_GESTATION.sub(lambda hit: hit.group(0).replace(hit.group(1), str(weeks), 1), body)
+
+    return SENTENCE.sub(restate, text)
 
 
 def _conception_days_ago(event: Dict[str, Any], weeks: int) -> float:
@@ -124,10 +161,22 @@ def _conception_days_ago(event: Dict[str, Any], weeks: int) -> float:
 
 
 def _anchors(events: List[Dict[str, Any]]) -> List[float]:
-    """Conception days the record fixes in its own right: a stated gestation, or a pregnancy ending."""
-    narrated = {_conception_days_ago(event, weeks)
-                for event in events for weeks in (_narrated_weeks(event),) if weeks}
-    return sorted(narrated | set(_conceptions_that_ended(events)))
+    """Conception days the record fixes in its own right, the firmest first.
+
+    A pregnancy that ended is dated by an event; a gestation stated in a note is dated by a sentence,
+    so where the two disagree the ending is the one to date the rest from.
+
+    Args:
+        events: The patient's encounters.
+
+    Returns:
+        Conception days before today, endings first.
+    """
+    ended = _conceptions_that_ended(events)
+    narrated = sorted({_conception_days_ago(event, weeks)
+                       for event in events for weeks in (_narrated_weeks(event),) if weeks})
+    return ended + [day for day in narrated
+                    if all(abs(day - fixed) > CONCEPTION_TOLERANCE_DAYS for fixed in ended)]
 
 
 def _weeks_from(conception_days_ago: float, event: Dict[str, Any]) -> Optional[int]:
@@ -153,7 +202,7 @@ def _restamp(event: Dict[str, Any], weeks: Optional[int]) -> None:
         note[key] = INCIDENTAL_SENTENCE.sub(replacement, value)
 
 
-def _is_postpartum(event: Dict[str, Any]) -> bool:
+def is_postpartum(event: Dict[str, Any]) -> bool:
     """Whether the encounter treats a body that has already finished a pregnancy."""
     return any(PREGNANCY_OVER.search(entry.get("name") or "") for entry in event["metadata"].get("diagnoses") or [])
 
@@ -161,12 +210,12 @@ def _is_postpartum(event: Dict[str, Any]) -> bool:
 def _still_carrying_at(conception_days_ago: float, events: List[Dict[str, Any]]) -> bool:
     """Whether a pregnancy conceived then would still be running at a later postpartum visit."""
     return any(conception_days_ago - PREGNANCY_DAYS < _days_ago(event) < conception_days_ago
-               for event in events if _is_postpartum(event))
+               for event in events if is_postpartum(event))
 
 
 def _resolved_weeks(event: Dict[str, Any], anchors: List[float], events: List[Dict[str, Any]]) -> Optional[int]:
     """The gestation this encounter's incidental stamp should carry, `None` when no pregnancy holds it."""
-    if _is_postpartum(event):
+    if is_postpartum(event):
         return None
     narrated = _narrated_weeks(event)
     if narrated:
@@ -200,21 +249,31 @@ def _endings(events: List[Dict[str, Any]], matching: "re.Pattern") -> List[Dict[
                   key=lambda event: -_days_ago(event))
 
 
-def _conceptions(events: List[Dict[str, Any]], matching: "re.Pattern") -> List[float]:
-    """One conception day per pregnancy that ended.
+def _ending_groups(events: List[Dict[str, Any]], matching: "re.Pattern") -> List[List[Dict[str, Any]]]:
+    """The endings grouped into one entry per pregnancy, oldest pregnancy first.
 
     An eclamptic delivery and the haemorrhage that follows it are two records of one ending, so
-    endings within `SAME_DELIVERY_DAYS` are read as one and dated from whichever states a gestation.
+    endings within `SAME_DELIVERY_DAYS` are read as one.
+
+    Args:
+        events: The patient's encounters.
+        matching: The diagnosis names that count as an ending.
+
+    Returns:
+        One list of encounters per pregnancy.
     """
-    conceptions, group = [], []
+    groups: List[List[Dict[str, Any]]] = []
     for event in _endings(events, matching):
-        if group and abs(_days_ago(group[0]) - _days_ago(event)) > SAME_DELIVERY_DAYS:
-            conceptions.append(_conception_of(group))
-            group = []
-        group.append(event)
-    if group:
-        conceptions.append(_conception_of(group))
-    return sorted(conceptions)
+        if groups and abs(_days_ago(groups[-1][0]) - _days_ago(event)) <= SAME_DELIVERY_DAYS:
+            groups[-1].append(event)
+        else:
+            groups.append([event])
+    return groups
+
+
+def _conceptions(events: List[Dict[str, Any]], matching: "re.Pattern") -> List[float]:
+    """One conception day per pregnancy that ended, dated from whichever record states a gestation."""
+    return sorted(_conception_of(group) for group in _ending_groups(events, matching))
 
 
 def _conception_of(group: List[Dict[str, Any]]) -> float:
@@ -226,6 +285,125 @@ def _conception_of(group: List[Dict[str, Any]]) -> float:
 def _conceptions_that_ended(events: List[Dict[str, Any]]) -> List[float]:
     """The conception day of every pregnancy the record shows coming to an end."""
     return sorted(set(_conceptions(events, DELIVERY_ENDS)) | set(_conceptions(events, EARLY_ENDS)))
+
+
+# The shortest interval between one pregnancy ending and the next conception. Ovulation inside the
+# first six weeks after a delivery is essentially unreported, so a record showing one is two
+# pregnancies written without reference to each other rather than one woman's history.
+MIN_INTERPREGNANCY_DAYS = 42
+
+
+def _event_index(event: Dict[str, Any]) -> int:
+    """The event index the encounter was planned as."""
+    return int(event["metadata"].get("event_index") or 0)
+
+
+def _unsupportable_endings(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Endings whose pregnancy would have had to begin before the previous one finished.
+
+    Args:
+        events: The patient's encounters.
+
+    Returns:
+        The encounters recording those endings, oldest first.
+    """
+    unsupportable: List[Dict[str, Any]] = []
+    settled: Optional[float] = None
+    for group in _ending_groups(events, PREGNANCY_ENDS):
+        if settled is not None and settled - _conception_of(group) < MIN_INTERPREGNANCY_DAYS:
+            unsupportable.extend(group)
+            continue
+        settled = min(_days_ago(event) for event in group)
+    return unsupportable
+
+
+def _without_the_visit(segments: List[Dict[str, Any]], dropped: Set[int]) -> List[Dict[str, Any]]:
+    """The segments that survive losing those visits, carrying the citations they have left.
+
+    A segment whose only subject was a dropped visit goes with it; one that cited it alongside others
+    keeps the rest.
+
+    Args:
+        segments: The session's segments.
+        dropped: The event indices that no longer exist.
+
+    Returns:
+        The surviving segments, corrected in place.
+    """
+    kept = []
+    for segment in segments:
+        cited = set(segment.get("linked_emr_event_indices") or [])
+        remaining = sorted(cited - dropped)
+        if cited & dropped and not remaining:
+            continue
+        segment["linked_emr_event_indices"] = remaining
+        kept.append(segment)
+    return kept
+
+
+def _renumbered(segments: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The segments told their new place in the session, which has to stay a run from one."""
+    for position, segment in enumerate(segments, start=1):
+        when = segment.get("when")
+        if isinstance(when, dict):
+            when["segment_position"] = position
+    return segments
+
+
+def _forget_the_visit(seed: Optional[Dict[str, Any]], dropped: Set[int]) -> None:
+    """Take dropped visits out of every conversation that cited them.
+
+    A session whose remaining segments no longer add up to a conversation goes entirely: the corpus
+    holds every session to a turn band, and a two-turn remnant is not a session anyone had.
+
+    Args:
+        seed: The patient's session seed, or `None` when they hold no conversations.
+        dropped: The event indices that no longer exist.
+    """
+    if not seed:
+        return
+    standing = []
+    for session in seed.get("sessions") or []:
+        segments = session.get("segments") or []
+        kept = _without_the_visit(segments, dropped)
+        if len(kept) == len(segments):
+            standing.append(session)
+            continue
+        turns = sum(int(segment.get("estimated_turns") or 0) for segment in kept)
+        if turns < MIN_TOTAL_TURNS:
+            continue
+        session["segments"] = _renumbered(kept)
+        session["total_turns"] = turns
+        standing.append(session)
+    seed["sessions"] = standing
+
+
+def drop_unsupportable_pregnancies(patient: Dict[str, Any], events: List[Dict[str, Any]],
+                                   seed: Optional[Dict[str, Any]]) -> int:
+    """Take out the pregnancies a record could not have held, and the talk that depended on them.
+
+    A miscarriage a month after a delivery is not a history; it is two pregnancies generated without
+    reference to each other. The encounter recording the later ending goes, with its planned event
+    and any conversation segment whose only subject was it, which leaves behind the pregnancies the
+    rest of the record can actually date.
+
+    Args:
+        patient: The patient's biodata entry, whose timeline loses the planned event.
+        events: The patient's encounters, removed from in place.
+        seed: The patient's session seed, or `None` when they hold no conversations.
+
+    Returns:
+        How many encounters were dropped.
+    """
+    dropped = {_event_index(event) for event in _unsupportable_endings(events)}
+    if not dropped:
+        return 0
+    events[:] = [event for event in events if _event_index(event) not in dropped]
+    patient["expected_event_timeline"] = [item for item in patient.get("expected_event_timeline") or []
+                                          if item.get("event_index") not in dropped]
+    patient["expected_num_encounters"] = len(events)
+    _forget_the_visit(seed, dropped)
+    return len(dropped)
 
 
 def _mentions_a_pregnancy(event: Dict[str, Any]) -> bool:
@@ -305,7 +483,7 @@ def record_the_pregnancy(events: List[Dict[str, Any]]) -> int:
             weeks = _weeks_from(conception, event)
             known = conception - PREGNANCY_KNOWABLE_DAYS >= _days_ago(event) >= conception - PREGNANCY_DAYS + DELIVERY_TAIL_DAYS
             if (weeks is None or field is None or not known or _mentions_a_pregnancy(event)
-                    or _is_postpartum(event) or _ends_a_pregnancy(event)):
+                    or is_postpartum(event) or _ends_a_pregnancy(event)):
                 continue
             withdraw_unsafe_orders(event)
             event["metadata"].setdefault("diagnoses", []).append(
@@ -398,14 +576,14 @@ def rehome_postpartum_visits(events: List[Dict[str, Any]], timeline: List[Dict[s
     # The pregnancies are dated once, before anything moves: a move changes what the record dates, and
     # re-reading it mid-pass lets two visits push each other back and forth for ever.
     conceptions, placed = _anchors(events), list(events)
-    # A visit already older than every pregnancy the record dates has nowhere further back to go.
-    # Without this, a record describing more conceptions than a person could have had walks the same
-    # visit further into the past on every run.
     earliest = max(conceptions, default=0.0)
     for event in placed:
-        if not _is_postpartum(event) or _narrated_weeks(event) or _ends_a_pregnancy(event):
+        if not is_postpartum(event) or _narrated_weeks(event) or _ends_a_pregnancy(event):
             continue
         days = _days_ago(event)
+        # A visit already older than every pregnancy the record dates is left where it is. Moving it
+        # forward costs the conversations that cite it, and walking it further back is how a record
+        # describing more conceptions than a person could have had moved the same visit on every run.
         if days >= earliest:
             continue
         carrying = next((conception for conception in conceptions
@@ -453,7 +631,7 @@ def strip_gestation_from_postpartum_visits(events: List[Dict[str, Any]]) -> int:
     """
     corrected = 0
     for event in events:
-        if not _is_postpartum(event) or _ends_a_pregnancy(event):
+        if not is_postpartum(event) or _ends_a_pregnancy(event):
             continue
         note = (event.get("note") or {}).get("note") or {}
         for field, value in _note_fields(event).items():
@@ -477,12 +655,14 @@ def redate_narrated_gestations(events: List[Dict[str, Any]]) -> int:
     Returns:
         How many note fields were corrected.
     """
-    anchors = _anchors(events)
     corrected = 0
     for event in events:
         stated = _narrated_weeks(event)
         if stated is None or _ends_a_pregnancy(event):
             continue
+        # Anchors from every record but this one: a figure that anchors itself can never be wrong,
+        # which is exactly the figure this sweep exists to catch.
+        anchors = _anchors([other for other in events if other is not event])
         implied = _conception_days_ago(event, stated)
         if any(abs(implied - anchor) <= CONCEPTION_TOLERANCE_DAYS for anchor in anchors):
             continue
@@ -491,8 +671,7 @@ def redate_narrated_gestations(events: List[Dict[str, Any]]) -> int:
             continue
         note = (event.get("note") or {}).get("note") or {}
         for field, value in _note_fields(event).items():
-            rewritten = STATED_GESTATION.sub(
-                lambda match: match.group(0).replace(match.group(1), str(fitting), 1), value)
+            rewritten = _restate_gestation(value, fitting)
             if rewritten != value:
                 note[field] = rewritten
                 corrected += 1
@@ -513,7 +692,7 @@ def stop_teratogens_in_pregnancy(events: List[Dict[str, Any]]) -> int:
     """
     stopped = 0
     for event in events:
-        if _recorded_as_pregnant(event) and not _is_postpartum(event):
+        if _recorded_as_pregnant(event) and not is_postpartum(event):
             stopped += withdraw_unsafe_orders(event)
     return stopped
 
@@ -565,15 +744,18 @@ def run_cohort(name: str, dry_run: bool) -> Counter:
     Returns:
         Counts of the corrections made.
     """
-    emr_file, patients_file = COHORT_FILES[name]
+    emr_file, patients_file, seeds_file = COHORT_FILES[name]
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
     patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
     counts: Counter = Counter()
     for patient in patients:
         events = emr.get(patient["mrn_no"]) or []
+        counts["pregnancies the record could not hold dropped"] += drop_unsupportable_pregnancies(
+            patient, events, seeds.get(patient["mrn_no"]))
         counts.update(correct_patient(events, patient.get("expected_event_timeline") or []))
     if not dry_run:
-        for filename, payload in ((emr_file, emr), (patients_file, patients)):
+        for filename, payload in ((emr_file, emr), (patients_file, patients), (seeds_file, seeds)):
             (DATA_DIR / filename).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     return counts
 

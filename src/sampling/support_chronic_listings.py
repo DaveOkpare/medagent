@@ -41,6 +41,10 @@ REVIEW_SEVERITY = "Stable"
 # Where to date the review: recent enough to be the latest entry, far enough back to be a past visit.
 REVIEW_DAYS_AGO = 45
 EARLIEST_GAP_DAYS = 14
+# Being the latest entry comes first: a record that already runs up to this week leaves no room for
+# the usual gap, and a review dated before the visit it follows is worse than a review dated close
+# behind it.
+MIN_DAYS_AGO = 2
 
 
 def _canonical(condition: str) -> Optional[str]:
@@ -95,7 +99,7 @@ def _review_date(events: List[Dict[str, Any]]) -> str:
     """A date for the review: after everything already on file, and still in the past."""
     most_recent = min((days_ago(event["metadata"].get("date_offset") or "") or 0.0 for event in events),
                       default=REVIEW_DAYS_AGO + EARLIEST_GAP_DAYS)
-    return f"-{max(EARLIEST_GAP_DAYS, min(REVIEW_DAYS_AGO, int(most_recent) - EARLIEST_GAP_DAYS))} days"
+    return f"-{max(MIN_DAYS_AGO, min(REVIEW_DAYS_AGO, int(most_recent) - EARLIEST_GAP_DAYS))} days"
 
 
 def add_review(patient: Dict[str, Any], events: List[Dict[str, Any]], condition: str,
