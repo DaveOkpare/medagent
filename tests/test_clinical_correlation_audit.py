@@ -69,7 +69,13 @@ def test_numbers_that_agree_with_each_other_raise_nothing():
 
 def test_a_differential_that_does_not_add_up_is_caught():
     event = encounter(*complete_count(Neutrophils="20 %"))
-    assert any("adds to a hundred" in says for _, says in broken_relationships(event))
+    assert any("adds to the whole" in says for _, says in broken_relationships(event))
+
+
+def test_a_haemoglobin_recorded_in_grams_per_litre_is_not_a_broken_haematocrit():
+    """The rule compares a haematocrit with a haemoglobin in g/dL; the corpus records both units."""
+    event = encounter(*complete_count(Haemoglobin="120 g/L", Haematocrit="36 %"))
+    assert not any("three times the haemoglobin" in says for _, says in broken_relationships(event))
 
 
 def test_a_haematocrit_unrelated_to_the_haemoglobin_is_caught():

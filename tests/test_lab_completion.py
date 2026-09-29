@@ -112,9 +112,9 @@ def test_a_specimen_named_as_a_request_form_names_it_is_settled():
 # ---- what the numbers have to satisfy --------------------------------------------------------------
 
 
-def test_a_differential_that_does_not_add_to_a_hundred_is_refused():
+def test_a_differential_that_adds_up_to_nothing_is_refused():
     reported = settled([complete(Neutrophils="20 %")])
-    assert "adds to a hundred" in str(rejection(reported, short_record(*AS_RECORDED)))
+    assert "adds to the whole" in str(rejection(reported, short_record(*AS_RECORDED)))
 
 
 def test_a_haematocrit_unrelated_to_its_haemoglobin_is_refused():

@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT))
 
 from data.emr_refinement_seeds import canonical_panel
 from data.clinical_text import as_name
-from data.lab_panels import RELATIONSHIPS, missing_from, parameter_named
+from data.lab_panels import RELATIONSHIPS, in_canonical_unit, missing_from, parameter_named
 from data.lab_values import outside_range, reading
 
 DATA_DIR = ROOT / "data"
@@ -121,7 +121,7 @@ def broken_relationships(event: Dict[str, Any]) -> Iterator[Tuple[str, str]]:
             named = parameter_named(metric.get("name"), panel)
             value = reading(metric.get("observed_value"))
             if named is not None and value is not None:
-                held.setdefault(named, value)
+                held.setdefault(named, in_canonical_unit(named, value, metric.get("observed_value")))
         for relationship in RELATIONSHIPS.get(panel, ()):
             values = [held.get(parameter) for parameter in relationship.parameters]
             if any(value is None for value in values):

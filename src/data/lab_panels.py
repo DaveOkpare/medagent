@@ -14,7 +14,7 @@ from one sample, and no reader would believe it.
 from dataclasses import dataclass
 from typing import Dict, Optional, Tuple
 
-from data.clinical_text import as_name, spellings_of
+from data.clinical_text import as_name, folded, spellings_of
 
 # Every parameter a panel reports, under the name the corpus records it by. A panel absent from here
 # measures one thing -- a random glucose, a C-reactive protein, a rapid antigen -- and is complete as
@@ -129,18 +129,69 @@ def _near(value: float, expected: float, tolerance: float) -> bool:
 
 
 DIFFERENTIAL = ("Neutrophils", "Lymphocytes", "Monocytes", "Eosinophils", "Basophils")
-# A differential is read off the same hundred cells, so its parts add to a hundred. Three points of
-# slack covers the rounding a report does to whole per cents.
+# A differential read off a hundred cells adds to a hundred. Three points of slack covers the rounding
+# a report does to whole per cents.
 DIFFERENTIAL_SLACK = 3.0
 # A haematocrit runs about three times the haemoglobin in g/dL. The rule is a rule of thumb, so the
 # tolerance is wide enough not to fault a real pair.
 HAEMATOCRIT_MULTIPLE = 3.0
 INDEX_TOLERANCE = 0.15
+# Absolute counts add to the white cell count rather than to a hundred, and they are each rounded, so
+# the sum is checked less tightly than a percentage is.
+COUNT_TOLERANCE = 0.2
+
+# The unit each parameter's relationships are written in, and the other unit the corpus records it in.
+# A rule comparing a haematocrit with a haemoglobin means nothing until the two agree about units.
+OTHER_UNITS: Dict[str, Tuple[str, float]] = {
+    "Haemoglobin": ("g/l", 0.1),
+    "Haematocrit": ("l/l", 100.0),
+}
+# Where a report gives a bare number, the magnitude says which unit it is: no one has a haemoglobin of
+# 25 g/dL, and no one has a haematocrit of 1 per cent.
+GRAMS_PER_LITRE_FLOOR = 25.0
+FRACTION_CEILING = 1.0
+
+
+def in_canonical_unit(parameter: str, value: float, written: object) -> float:
+    """A value in the unit this parameter's relationships are written in.
+
+    Args:
+        parameter: The canonical parameter name.
+        value: The number as recorded.
+        written: The result as recorded, unit and all.
+
+    Returns:
+        The converted value.
+    """
+    other, factor = OTHER_UNITS.get(parameter, ("", 1.0))
+    if other and other in folded(written).replace(" ", ""):
+        return value * factor
+    if parameter == "Haemoglobin" and value > GRAMS_PER_LITRE_FLOOR:
+        return value * OTHER_UNITS["Haemoglobin"][1]
+    if parameter == "Haematocrit" and value <= FRACTION_CEILING:
+        return value * OTHER_UNITS["Haematocrit"][1]
+    return value
+
+
+def _differential_adds_up(*parts: float) -> bool:
+    """Whether a differential's parts add to the whole it was reported against.
+
+    A differential is reported as a share of the cells counted, adding to a hundred, or as absolute
+    counts, adding to the white cell count. Both are real reports, and neither adds to the other.
+
+    Args:
+        parts: The five differential values, then the white cell count.
+
+    Returns:
+        Whether they add up either way.
+    """
+    *shares, total = parts
+    return abs(sum(shares) - 100.0) <= DIFFERENTIAL_SLACK or _near(sum(shares), total, COUNT_TOLERANCE)
 
 RELATIONSHIPS: Dict[str, Tuple[Relationship, ...]] = {
     "Full Blood Count": (
-        Relationship(DIFFERENTIAL, lambda *parts: abs(sum(parts) - 100.0) <= DIFFERENTIAL_SLACK,
-                     "the white cell differential adds to a hundred per cent"),
+        Relationship((*DIFFERENTIAL, "White Blood Cell Count"), _differential_adds_up,
+                     "the white cell differential adds to the whole it is reported against"),
         Relationship(("Haematocrit", "Haemoglobin"),
                      lambda packed, haemoglobin: _near(packed, HAEMATOCRIT_MULTIPLE * haemoglobin, INDEX_TOLERANCE),
                      "the haematocrit runs about three times the haemoglobin"),

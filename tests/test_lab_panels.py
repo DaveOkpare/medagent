@@ -5,6 +5,7 @@ import pytest
 from data.lab_panels import (
     PANEL_PARAMETERS,
     RELATIONSHIPS,
+    in_canonical_unit,
     missing_from,
     parameter_named,
 )
@@ -75,19 +76,51 @@ def relationship(panel: str, says_contains: str):
     return next(item for item in RELATIONSHIPS[panel] if says_contains in item.says)
 
 
-def test_a_differential_that_adds_to_a_hundred_holds():
-    rule = relationship(FULL_BLOOD_COUNT, "adds to a hundred")
-    assert rule.holds(62.0, 28.0, 6.0, 3.0, 1.0) is True
+def test_a_differential_in_per_cents_that_adds_to_a_hundred_holds():
+    rule = relationship(FULL_BLOOD_COUNT, "adds to the whole")
+    assert rule.holds(62.0, 28.0, 6.0, 3.0, 1.0, 7.0) is True
 
 
-def test_a_differential_that_adds_to_seventy_does_not():
-    rule = relationship(FULL_BLOOD_COUNT, "adds to a hundred")
-    assert rule.holds(40.0, 20.0, 6.0, 3.0, 1.0) is False
+def test_a_differential_that_adds_to_neither_a_hundred_nor_the_white_count_does_not():
+    rule = relationship(FULL_BLOOD_COUNT, "adds to the whole")
+    assert rule.holds(40.0, 20.0, 6.0, 3.0, 1.0, 7.0) is False
 
 
 def test_a_differential_a_point_or_two_out_is_rounding():
-    rule = relationship(FULL_BLOOD_COUNT, "adds to a hundred")
-    assert rule.holds(62.0, 28.0, 6.0, 3.0, 3.0) is True
+    rule = relationship(FULL_BLOOD_COUNT, "adds to the whole")
+    assert rule.holds(62.0, 28.0, 6.0, 3.0, 3.0, 7.0) is True
+
+
+def test_a_differential_in_absolute_counts_adds_to_the_white_cell_count():
+    """A report gives the differential either way, and absolute counts do not add to a hundred."""
+    rule = relationship(FULL_BLOOD_COUNT, "adds to the whole")
+    assert rule.holds(3.8, 13.1, 0.7, 0.4, 0.2, 18.2) is True
+
+
+def test_absolute_counts_that_do_not_add_to_the_white_cell_count_do_not_hold():
+    rule = relationship(FULL_BLOOD_COUNT, "adds to the whole")
+    assert rule.holds(3.8, 2.0, 0.7, 0.4, 0.2, 18.2) is False
+
+
+# ---- the unit a relationship is written in ---------------------------------------------------------
+
+
+@pytest.mark.parametrize(("value", "written", "canonical"), [
+    (124.0, "124 g/L", 12.4), (12.4, "12.4 g/dL", 12.4), (124.0, "124", 12.4), (12.4, "12.4", 12.4),
+])
+def test_a_haemoglobin_is_read_in_grams_per_decilitre(value, written, canonical):
+    assert in_canonical_unit("Haemoglobin", value, written) == pytest.approx(canonical)
+
+
+@pytest.mark.parametrize(("value", "written", "canonical"), [
+    (0.37, "0.37 L/L", 37.0), (37.0, "37 %", 37.0), (0.37, "0.37", 37.0),
+])
+def test_a_haematocrit_is_read_as_a_percentage(value, written, canonical):
+    assert in_canonical_unit("Haematocrit", value, written) == pytest.approx(canonical)
+
+
+def test_a_parameter_with_one_unit_is_left_as_it_is():
+    assert in_canonical_unit("Mean Cell Volume", 90.0, "90 fL") == 90.0
 
 
 def test_a_haematocrit_three_times_the_haemoglobin_holds():
