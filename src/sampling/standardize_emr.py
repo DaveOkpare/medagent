@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.emr_refinement_seeds import canonical_panel, settled_imaging, specimen_for
+from data.lab_values import outside_range
 from sampling.add_segment_details import encounter_clause, opener_for
 from sampling.fix_pregnancy_timeline import is_postpartum
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
@@ -457,6 +458,31 @@ def _settled_studies(event: Dict[str, Any]) -> int:
     return settled
 
 
+def settle_abnormal_flags(events: List[Dict[str, Any]]) -> int:
+    """Make every result's abnormal flag agree with the number and the range beside it.
+
+    The flag is not an independent fact: a sodium of 132 against a range of 135-145 is abnormal, and
+    recording it as normal contradicts the two numbers it sits between. Results that do not compare as
+    plain numbers -- a titre, a viral load, a qualitative `Positive` -- are left as they were recorded.
+
+    Args:
+        events: The patient's encounters, corrected in place.
+
+    Returns:
+        How many flags were put right.
+    """
+    settled = 0
+    for event in events:
+        for panel in event.get("lab_results") or []:
+            for metric in panel.get("metrics") or []:
+                abnormal = outside_range(metric.get("observed_value"), metric.get("reference_range"))
+                if abnormal is None or metric.get("is_abnormal") is abnormal:
+                    continue
+                metric["is_abnormal"] = abnormal
+                settled += 1
+    return settled
+
+
 # ---- dates -------------------------------------------------------------------------------------
 
 DAYS_PER_MONTH = 30.44
@@ -808,7 +834,8 @@ SWEEPS = ("investigations recorded under one name", "drugs written one way", "'f
           "briefs of regrounded segments rewritten", "session themes put back on their segments",
           "laboratory values put under the field name that reads them",
           "samples recorded in a container the schema knows",
-          "reports put into the shape the schema declares")
+          "reports put into the shape the schema declares",
+          "abnormal flags made to agree with the result beside them")
 
 
 def run_cohort(cohort: str, dry_run: bool) -> Counter:
@@ -840,6 +867,7 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
         # has been moved to where laboratory panels live.
         counts[SWEEPS[15]] += settle_report_shapes(events)
         counts[SWEEPS[14]] += settle_specimen_names(events)
+        counts[SWEEPS[16]] += settle_abnormal_flags(events)
         counts[SWEEPS[6]] += vary_repeated_lab_values(events, mrn)
         seed = seeds.get(mrn)
         if seed:

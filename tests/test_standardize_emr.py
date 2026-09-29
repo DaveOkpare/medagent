@@ -20,6 +20,7 @@ from sampling.standardize_emr import (
     reground_recorded_briefs,
     resequence_out_of_order_visits,
     resettle_session_themes,
+    settle_abnormal_flags,
     settle_drug_spelling,
     settle_metric_field_names,
     settle_report_shapes,
@@ -565,3 +566,48 @@ def test_a_container_already_valid_is_left_alone():
     events = with_metrics({"name": "x", "observed_value": "1", "reference_range": "1", "is_abnormal": False})
     events[0]["lab_results"][0]["specimen"] = "Whole Blood / Serum"
     assert settle_specimen_names(events) == 0
+
+
+# ---- the abnormal flag against the result beside it -----------------------------------------------
+
+
+def flagged(value: str, band: str, abnormal) -> list:
+    """One encounter holding one result with that flag."""
+    return with_metrics({"name": "Sodium", "observed_value": value, "reference_range": band,
+                         "is_abnormal": abnormal})
+
+
+def test_an_out_of_range_result_recorded_as_normal_is_flagged():
+    events = flagged("132 mmol/L", "135-145 mmol/L", False)
+    assert settle_abnormal_flags(events) == 1
+    assert only_metric(events)["is_abnormal"] is True
+
+
+def test_an_in_range_result_recorded_as_abnormal_is_unflagged():
+    events = flagged("138 mmol/L", "135-145 mmol/L", True)
+    assert settle_abnormal_flags(events) == 1
+    assert only_metric(events)["is_abnormal"] is False
+
+
+def test_a_flag_that_already_agrees_is_left_alone():
+    assert settle_abnormal_flags(flagged("132 mmol/L", "135-145 mmol/L", True)) == 0
+
+
+def test_a_titre_is_left_as_it_was_recorded():
+    """It reads as a ratio, so unflagging it would call a raised titre normal."""
+    events = with_metrics({"name": "O Antibody Titer", "observed_value": "1:320",
+                           "reference_range": "< 1:80", "is_abnormal": True})
+    assert settle_abnormal_flags(events) == 0
+    assert only_metric(events)["is_abnormal"] is True
+
+
+def test_a_qualitative_result_is_left_as_it_was_recorded():
+    events = with_metrics({"name": "Malaria antigen", "observed_value": "Positive",
+                           "reference_range": "Negative", "is_abnormal": True})
+    assert settle_abnormal_flags(events) == 0
+
+
+def test_settling_the_flags_twice_changes_nothing_more():
+    events = flagged("132 mmol/L", "135-145 mmol/L", False)
+    settle_abnormal_flags(events)
+    assert settle_abnormal_flags(events) == 0
