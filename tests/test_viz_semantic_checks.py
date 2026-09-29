@@ -13,7 +13,15 @@ from semantic_checks import (
     segment_kind,
     semantic_findings,
 )
-from semantic_checks import _stated_weeks
+from semantic_checks import Encounter, _gestation_at_ending, _stated_weeks
+from clinical_rules import folded
+
+BARE_ENCOUNTER = {
+    "node": "PT000001:X1", "index": 1, "days": -120.0, "age": 30.0, "setting": "Inpatient Ward",
+    "acuity": "Acute / New Presentation", "severity": "Severe", "condition": "Delivery",
+    "diagnoses": (), "codes": (), "note": "", "medications": (), "weight_kg": None,
+    "author": "", "specialty": "", "label": "X1 (-4 months)",
+}
 
 NEW_CASE = "New Case Presentation -> Triage -> Recommendation/Booking"
 GROUNDED = "New Presentation Contextually Grounded in a Past EMR Visit/Admission"
@@ -812,3 +820,30 @@ def test_a_note_stating_no_gestation_reads_as_none():
 
 def test_a_gestation_in_a_sentence_recalling_how_long_ago_is_not_todays():
     assert _stated_weeks("She delivered at 38 weeks' gestation two years ago.") is None
+
+
+def test_a_gestation_given_for_a_babys_birth_is_not_a_pregnancy():
+    """A three-week-old born at 33 weeks is a preterm infant, not a pregnant one."""
+    assert _stated_weeks("Mother reports that Neema, born at 33 weeks gestation, is now 3 weeks old.") is None
+
+
+def test_a_birth_weight_line_is_not_a_pregnancy_either():
+    assert _stated_weeks("Preterm low birth weight infant (33 weeks gestation) - moderate presentation.") is None
+
+
+def test_a_narrow_space_between_the_number_and_the_word_is_still_a_gestation():
+    """The corpus writes clinical text with thin spaces; a check that misses them reads a note as silent."""
+    assert _stated_weeks(folded("35-year-old pregnant woman at ~20 weeks gestation")) == 20
+
+
+def test_a_pregnancy_ending_in_eclampsia_is_dated_from_when_it_ended():
+    """It is delivered early to end it, so dating it from nine months puts visits before it began."""
+    assert _gestation_at_ending(Encounter(**{**BARE_ENCOUNTER, "diagnoses": ("Eclampsia",)})) == 34
+
+
+def test_an_ectopic_never_reached_the_second_trimester():
+    assert _gestation_at_ending(Encounter(**{**BARE_ENCOUNTER, "diagnoses": ("Ruptured tubal ectopic pregnancy",)})) == 8
+
+
+def test_a_delivery_that_says_nothing_is_dated_from_full_term():
+    assert _gestation_at_ending(Encounter(**{**BARE_ENCOUNTER, "diagnoses": ("Normal vaginal delivery",)})) == 40

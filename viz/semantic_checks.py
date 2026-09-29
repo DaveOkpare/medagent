@@ -234,7 +234,7 @@ def _encounter(mrn: str, age: float, position: int, raw: dict) -> Encounter:
     # Every written part of the note, whatever shape it takes. Reading only the SOAP fields left
     # intensive-care notes and discharge summaries almost invisible to the checks: a discharge
     # summary keeps its story in a hospital course narrative and has no subjective at all.
-    note_text = " ".join(str(value) for value in body.values() if isinstance(value, str))
+    note_text = rules.folded(" ".join(str(value) for value in body.values() if isinstance(value, str)))
     return Encounter(
         node=f"{mrn}:X{index}", index=index, days=days, age=age + days / rules.DAYS_PER_YEAR,
         setting=str(meta.get("setting") or ""), acuity=str(meta.get("acuity") or ""),
@@ -331,7 +331,28 @@ def _is_pregnant_at(encounter: Encounter) -> bool:
     """
     return (encounter.has_code(rules.PREGNANCY_ICD_PREFIXES)
             or bool(rules.PREGNANCY_TEXT.search(encounter.diagnosis_text))
-            or bool(rules.PREGNANCY_STATED.search(encounter.note)))
+            or _says_pregnant(encounter.note))
+
+
+def _says_pregnant(note: str) -> bool:
+    """Whether the note itself puts the patient in a pregnancy on the day of the visit.
+
+    A sentence recalling an earlier visit, or one giving a baby's gestation at birth, says nothing
+    about today: a three-week-old born at 33 weeks is a preterm infant, not a pregnant one.
+
+    Args:
+        note: The encounter's note, as one string.
+
+    Returns:
+        Whether the note states a pregnancy running at this visit.
+    """
+    for sentence in rules.NOTE_SENTENCE.finditer(note):
+        body = sentence.group(0)
+        if rules.RECALLED_VISIT.search(body) or rules.BIRTH_GESTATION.search(body):
+            continue
+        if rules.PREGNANCY_STATED.search(body):
+            return True
+    return False
 
 
 def _is_delivery(encounter: Encounter) -> bool:
@@ -571,9 +592,23 @@ def _unrecorded_window(delivery: Encounter) -> tuple[float, float]:
     Returns:
         (earliest, latest) day, on the record's own negative-days-ago scale.
     """
-    weeks = _stated_weeks(delivery.note) or 0
+    weeks = _stated_weeks(delivery.note) or _gestation_at_ending(delivery)
     carried = weeks * 7 if 0 < weeks <= rules.MAX_GESTATION_WEEKS else rules.PREGNANCY_DAYS
     return delivery.days - carried + rules.PREGNANCY_KNOWABLE_DAYS, delivery.days - rules.UNRECORDED_PREGNANCY_TAIL_DAYS
+
+
+def _gestation_at_ending(delivery: Encounter) -> int:
+    """How far the pregnancy had run when it ended this way, where the record does not say.
+
+    Args:
+        delivery: The encounter at which the pregnancy ended.
+
+    Returns:
+        Weeks of gestation.
+    """
+    recorded = delivery.diagnosis_text
+    return next((weeks for pattern, weeks in rules.GESTATION_AT_ENDING_WEEKS if pattern.search(recorded)),
+                rules.FULL_TERM_WEEKS)
 
 
 def check_gestation_dates(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
@@ -609,8 +644,8 @@ def _conceptions(record: PatientRecord) -> list[tuple[Encounter, float]]:
 def _stated_weeks(note: str) -> int | None:
     """The gestation a note states for the day of the visit.
 
-    A sentence recalling an earlier visit carries that visit's gestation, so it is not read as this
-    encounter's.
+    A sentence recalling an earlier visit carries that visit's gestation, and one about a birth
+    carries how old the baby was when it arrived, so neither is read as this encounter's.
 
     Args:
         note: The encounter's note, as one string.
@@ -619,8 +654,9 @@ def _stated_weeks(note: str) -> int | None:
         Weeks of gestation, or `None` when the note states none for today.
     """
     for sentence in rules.NOTE_SENTENCE.finditer(note):
-        match = rules.GESTATION_WEEKS.search(sentence.group(0))
-        if match and not rules.RECALLED_VISIT.search(sentence.group(0)):
+        body = sentence.group(0)
+        match = rules.GESTATION_WEEKS.search(body)
+        if match and not rules.RECALLED_VISIT.search(body) and not rules.BIRTH_GESTATION.search(body):
             return int(next(group for group in match.groups() if group))
     return None
 

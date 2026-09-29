@@ -136,6 +136,28 @@ def _narrated_weeks(event: Dict[str, Any]) -> Optional[int]:
     return None
 
 
+def _stated_gestations(event: Dict[str, Any]) -> List[int]:
+    """Every gestation the encounter states for the day of the visit.
+
+    A note can state two, and they can disagree: an assessment carrying the incidental stamp's own
+    figure and a history that says something else entirely. Reading only the first leaves the
+    contradiction in place.
+
+    Args:
+        event: The encounter.
+
+    Returns:
+        The figures stated, in the order they appear.
+    """
+    stated = []
+    for value in _note_fields(event).values():
+        for sentence in SENTENCE.finditer(INCIDENTAL_SENTENCE.sub("", value)):
+            match = STATED_GESTATION.search(sentence.group(0))
+            if match and not RECALLED_VISIT.search(sentence.group(0)):
+                stated.append(int(match.group(1)))
+    return stated
+
+
 def _restate_gestation(text: str, weeks: int) -> str:
     """Put `weeks` on every gestation this text states for today, leaving recalled ones alone.
 
@@ -642,6 +664,44 @@ def strip_gestation_from_postpartum_visits(events: List[Dict[str, Any]]) -> int:
     return corrected
 
 
+def _dating_anchors(events: List[Dict[str, Any]]) -> List[float]:
+    """The conceptions to read every stated gestation against, fixed before anything is rewritten.
+
+    A pregnancy that ended is dated by an event, so it comes first. Where the record only narrates, the
+    median of the conceptions its own figures imply stands for the pregnancy: a median is not moved by
+    the outliers being brought onto it, which is what stops two notes rewriting each other for ever.
+
+    Args:
+        events: The patient's encounters.
+
+    Returns:
+        Conception days before today, the endings first.
+    """
+    ended = _conceptions_that_ended(events)
+    narrated = _clustered([_conception_days_ago(event, weeks)
+                           for event in events for weeks in _stated_gestations(event)])
+    return ended + [day for day in narrated
+                    if all(abs(day - fixed) > CONCEPTION_TOLERANCE_DAYS for fixed in ended)]
+
+
+def _clustered(days: List[float]) -> List[float]:
+    """One conception day per group of figures that could be describing the same pregnancy.
+
+    Args:
+        days: Conception days implied by the record's own figures.
+
+    Returns:
+        The median of each group, oldest group first.
+    """
+    groups: List[List[float]] = []
+    for day in sorted(days):
+        if groups and day - groups[-1][-1] <= PREGNANCY_DAYS:
+            groups[-1].append(day)
+        else:
+            groups.append([day])
+    return [group[len(group) // 2] for group in groups]
+
+
 def redate_narrated_gestations(events: List[Dict[str, Any]]) -> int:
     """Correct a gestation a note states that no pregnancy in the record can hold.
 
@@ -655,20 +715,21 @@ def redate_narrated_gestations(events: List[Dict[str, Any]]) -> int:
     Returns:
         How many note fields were corrected.
     """
+    anchors = _dating_anchors(events)
     corrected = 0
     for event in events:
-        stated = _narrated_weeks(event)
-        if stated is None or _ends_a_pregnancy(event):
+        stated = _stated_gestations(event)
+        if not stated or _ends_a_pregnancy(event):
             continue
-        # Anchors from every record but this one: a figure that anchors itself can never be wrong,
-        # which is exactly the figure this sweep exists to catch.
-        anchors = _anchors([other for other in events if other is not event])
-        implied = _conception_days_ago(event, stated)
-        if any(abs(implied - anchor) <= CONCEPTION_TOLERANCE_DAYS for anchor in anchors):
+        carrying = next((anchor for anchor in anchors if _weeks_from(anchor, event)), None)
+        if carrying is None:
             continue
-        fitting = next((weeks for anchor in anchors for weeks in (_weeks_from(anchor, event),) if weeks), None)
-        if fitting is None or fitting == stated:
+        # A figure within the tolerance is this pregnancy written a few days out, which is how dates
+        # are written; rewriting it would only chase the rounding from one pass to the next.
+        if all(abs(_conception_days_ago(event, weeks) - carrying) <= CONCEPTION_TOLERANCE_DAYS
+               for weeks in stated):
             continue
+        fitting = _weeks_from(carrying, event)
         note = (event.get("note") or {}).get("note") or {}
         for field, value in _note_fields(event).items():
             rewritten = _restate_gestation(value, fitting)

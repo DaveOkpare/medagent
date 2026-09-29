@@ -301,14 +301,45 @@ PREGNANCY_KNOWABLE_DAYS = 35.0
 UNRECORDED_PREGNANCY_TAIL_DAYS = 14.0
 GESTATION_WEEKS = re.compile(r"(\d{1,2}) weeks'? (?:pregnant|gestation|of gestation|of pregnancy)"
                              r"|(\d{1,2})[- ]weeks?'? (?:pregnancy|antenatal|gestation)", re.I)
+# The corpus writes clinical text with typographic hyphens and thin spaces by design: "20<narrow
+# space>weeks gestation" is the same phrase as "20 weeks gestation", and a pattern that only knows
+# the plain forms reads the note as silent. What is stored keeps its own spelling; the checks read a
+# folded copy.
+TYPOGRAPHY = str.maketrans({character: "-" for character in "\u2010\u2011\u2012\u2013\u2014\u2212"}
+                           | {character: " " for character in "\u00a0\u2007\u2009\u202f"})
+
+
+def folded(text: str) -> str:
+    """The text with typographic hyphens and thin spaces folded to their plain forms.
+
+    Args:
+        text: Clinical prose as it is stored.
+
+    Returns:
+        The folded copy, for matching only.
+    """
+    return text.translate(TYPOGRAPHY)
+
+
 # One clause of a note, so a gestation is read against the sentence that states it.
 NOTE_SENTENCE = re.compile(r"[^.;\n]+")
+# A gestation attached to a birth is how old the baby was when it arrived, not a pregnancy anyone is
+# carrying now: a three-week-old born at 33 weeks is a preterm infant, not a pregnant one.
+BIRTH_GESTATION = re.compile(r"\bborn\b|\bbirth weight\b|\bat birth\b|\bdelivered at\b|\bgestation at birth\b", re.I)
 # A sentence looking back at an earlier visit states that visit's gestation, not the one today.
 RECALLED_VISIT = re.compile(r"\b(?:was|were|had been)\b[^.;]*\b(?:reviewed|seen|attended|booked|recorded|diagnosed)\b"
                             r"|\b(?:days?|weeks?|months?|years?) ago\b|\blast (?:visit|review|admission)\b", re.I)
 FUNDAL_HEIGHT_CM = re.compile(r"fundal height (?:of )?(\d+(?:\.\d+)?)", re.I)
 MAX_FUNDAL_HEIGHT_CM = 45.0
 MAX_GESTATION_WEEKS = 44
+# How far a pregnancy had run when it ended this way, for a record that states no gestation. A
+# pregnancy ending in eclampsia is delivered early to end it; an ectopic never reaches the second
+# trimester. Dating every ending from nine months instead puts visits inside a pregnancy that had not
+# begun.
+GESTATION_AT_ENDING_WEEKS = ((re.compile(r"ectopic", re.I), 8),
+                             (re.compile(r"miscarriage|abortion", re.I), 10),
+                             (re.compile(r"(?<!pre-)(?<!pre)eclampsia", re.I), 34))
+FULL_TERM_WEEKS = 40
 # How far two gestational ages may disagree about the conception date before they are two stories.
 CONCEPTION_TOLERANCE_DAYS = 28.0
 PREGNANCY_DAYS = 280.0

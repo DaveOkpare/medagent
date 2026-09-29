@@ -10,8 +10,8 @@ from sampling.fix_note_content import (
 )
 from sampling.fix_pregnancy_timeline import (
     DELIVERY_ENDS, GESTATION_BOUNDS_WEEKS, _anchors, _as_offset, _conceptions_that_ended,
-    _gestation_at_ending, _narrated_weeks, _restate_gestation, _weeks_from,
-    drop_unsupportable_pregnancies, withdraw_unsafe_orders,
+    _gestation_at_ending, _narrated_weeks, _restate_gestation, _stated_gestations, _weeks_from,
+    drop_unsupportable_pregnancies, redate_narrated_gestations, withdraw_unsafe_orders,
 )
 
 CHILD_FALL = "Fall from a height with a supracondylar humerus fracture and head injury"
@@ -518,3 +518,49 @@ def test_a_delivery_dates_the_record_before_a_note_that_disagrees_with_it():
     events = [obstetric(10, "-13 months", "Primary postpartum haemorrhage from uterine atony"),
               stating("She is 22 weeks pregnant.")]
     assert _anchors(events)[0] == pytest.approx(390 + 280, abs=2)
+
+
+# ---- a note that states two gestations -------------------------------------------------------------
+
+
+def dated_note(offset: str, index: int, text: str) -> dict:
+    """An encounter whose subjective says that."""
+    return {"metadata": {"mrn_no": "PT000353", "event_index": index, "date_offset": offset, "diagnoses": []},
+            "note": {"note": {"subjective": text}}}
+
+
+def test_a_note_stating_two_gestations_has_both_read():
+    event = dated_note("-3 weeks", 12, "At 37 weeks gestation. Pregnant state, incidental, 23 weeks' gestation.")
+    assert _stated_gestations(event) == [37, 23]
+
+
+def test_a_recalled_gestation_is_not_one_of_them():
+    event = dated_note("-3 weeks", 12, "Reviewed at 10 weeks' gestation last visit. She is 23 weeks pregnant.")
+    assert _stated_gestations(event) == [23]
+
+
+def test_both_figures_are_brought_onto_the_pregnancy_the_record_dates():
+    """Reading only the first left the contradiction in place, because the first one was right."""
+    events = [dated_note("-1 month", 11, "She is 22 weeks pregnant."),
+              dated_note("-3 weeks", 12, "A 26-year-old at 37 weeks gestation. Incidental, 23 weeks' gestation.")]
+    assert redate_narrated_gestations(events) == 1
+    assert _stated_gestations(events[1]) == [23, 23]
+
+
+def test_a_figure_a_few_days_out_is_how_dates_are_written():
+    """Rewriting it would only chase the rounding from one pass to the next."""
+    events = [dated_note("-30 days", 11, "She is 22 weeks pregnant."),
+              dated_note("-28 days", 12, "She is 22 weeks pregnant.")]
+    assert redate_narrated_gestations(events) == 0
+
+
+def test_redating_twice_changes_nothing_more():
+    events = [dated_note("-1 month", 11, "She is 22 weeks pregnant."),
+              dated_note("-3 weeks", 12, "At 37 weeks gestation.")]
+    redate_narrated_gestations(events)
+    assert redate_narrated_gestations(events) == 0
+
+
+def test_a_lone_figure_with_nothing_to_check_it_against_is_left_alone():
+    events = [dated_note("-3 weeks", 12, "She is 37 weeks pregnant.")]
+    assert redate_narrated_gestations(events) == 0

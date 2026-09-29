@@ -6725,7 +6725,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "He was admitted briefly for intravenous fluids and close monitoring of his renal function during the acute illness. His HIV treatment was continued without interruption throughout the admission. He improved within two days and was discharged with renal function back near his prior baseline.",
+        "encounter_summary": "He was admitted briefly for intravenous fluids and close monitoring of his renal function during the acute illness. His HIV treatment was continued without interruption throughout the admission. He improved within two days and was discharged with renal function back near his prior baseline. Stayed 4 nights; observations moved from BP 162/96, PR 98 to BP 130/76, PR 76 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute Kidney Injury on Chronic Kidney Disease"
@@ -6736,9 +6736,10 @@
             "Possible signs of uremia (fatigue, nausea)"
           ],
           "lab_highlights": [
-            "Serum creatinine/BUN: markedly elevated above baseline, consistent with azotemia",
-            "Serum potassium: may be elevated (hyperkalemia)",
-            "Metabolic acidosis on venous blood gas/bicarbonate"
+            "Full Blood Count: repeated through the stay",
+            "Renal Chemistry Panel: repeated through the stay",
+            "Urinalysis (Dipstick): repeated through the stay",
+            "Venous Blood Gas: repeated through the stay"
           ],
           "imaging_highlights": [
             "Renal ultrasound assessing for obstruction/chronic changes"
@@ -6869,7 +6870,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Sepsis / Septic Shock",
-        "encounter_summary": "Theoneste was admitted to intensive care with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 3 days. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Diagnosed with Septic shock; sepsis bundle within the first hour: cultures, IV broad-spectrum antibiotics, 30 mL/kg crystalloid, vasopressors for persistent hypotension, catheter for urine output.",
+        "encounter_summary": "Theoneste was admitted to intensive care with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 3 days. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Diagnosed with Septic shock; sepsis bundle within the first hour: cultures, IV broad-spectrum antibiotics, 30 mL/kg crystalloid, vasopressors for persistent hypotension, catheter for urine output. Stayed 5 nights; observations moved from BP 76/49, PR 85 to BP 132/88, PR 85 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Septic shock"
@@ -6879,12 +6880,12 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
-            "Blood Culture: Growth at 48 hours Gram-negative bacilli",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Serum Lactate: Lactate 6.8 mmol/L",
-            "C-Reactive Protein: CRP 184 mg/L",
-            "Malaria Rapid Diagnostic Test: within normal limits"
+            "Blood Culture: repeated through the stay",
+            "C‑Reactive Protein: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Malaria Rapid Diagnostic Test: repeated through the stay",
+            "Serum Lactate: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -9028,7 +9029,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Neonatal Fever",
-        "encounter_summary": "Baraka was admitted to the ward with fever without a clear focus, tiredness and body aches for 3 days. Febrile and lethargic, cool peripheries, capillary refill 3 seconds, no localising focus. Diagnosed with Sepsis without an identified source; admitted for blood cultures, empirical IV ceftriaxone after cultures and fluid resuscitation pending results.",
+        "encounter_summary": "Baraka was admitted to the ward with fever without a clear focus, tiredness and body aches for 3 days. Febrile and lethargic, cool peripheries, capillary refill 3 seconds, no localising focus. Diagnosed with Sepsis without an identified source; admitted for blood cultures, empirical IV ceftriaxone after cultures and fluid resuscitation pending results. Stayed 5 nights; observations moved from BP 72/42, PR 157 to BP 94/64, PR 104 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Sepsis without an identified source"
@@ -9037,10 +9038,14 @@
             "Fever"
           ],
           "lab_highlights": [
-            "Malaria Rapid Diagnostic Test: within normal limits",
-            "Full Blood Count: within normal limits",
-            "Urinalysis (Dipstick): within normal limits",
-            "Blood Culture: Growth at 48 hours Gram-negative bacilli"
+            "Blood Culture: repeated through the stay",
+            "Blood Culture – Sensitivities: repeated through the stay",
+            "C‑Reactive Protein: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Malaria Rapid Diagnostic Test: repeated through the stay",
+            "Serum Lactate: repeated through the stay",
+            "Urinalysis (Dipstick): repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -9953,7 +9958,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis)",
-        "encounter_summary": "Claudine was admitted to intensive care with torrential watery diarrhoea and vomiting for since this morning with collapse and no urine since morning. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Diagnosed with Hypovolaemic shock from severe dehydration due to acute watery diarrhoea; two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert, single-dose antibiotic.",
+        "encounter_summary": "Claudine was admitted to intensive care with torrential watery diarrhoea and vomiting for since this morning with collapse and no urine since morning. Drowsy, cold mottled peripheries, capillary refill over 4 seconds, very sunken eyes, skin pinch returns very slowly, impalpable radial pulse. Diagnosed with Hypovolaemic shock from severe dehydration due to acute watery diarrhoea; two large-bore IV lines, Ringer's lactate 30 mL/kg as fast as possible then 70 mL/kg over 2.5 hours, hourly reassessment, potassium replacement, ORS once alert, single-dose antibiotic. Stayed 5 nights; observations moved from BP 53/32, PR 143 to BP 124/86, PR 70 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypovolaemic shock from severe dehydration due to acute watery diarrhoea"
@@ -9962,9 +9967,10 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Stool Cholera Rapid Test and Culture: V. cholerae O1 rapid antigen Positive, Culture Vibrio cholerae O1 Ogawa",
-            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L",
-            "Arterial Blood Gas: pH 7.08, Bicarbonate 6 mmol/L, Lactate 6.4 mmol/L"
+            "Arterial Blood Gas: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Stool Cholera Rapid Test and Culture: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -28192,7 +28198,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Sepsis / Septic Shock",
-        "encounter_summary": "Yeshi was admitted to intensive care with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 3 days. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Diagnosed with Septic shock; sepsis bundle within the first hour: cultures, IV broad-spectrum antibiotics, 30 mL/kg crystalloid, vasopressors for persistent hypotension, catheter for urine output.",
+        "encounter_summary": "Yeshi was admitted to intensive care with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 3 days. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Diagnosed with Septic shock; sepsis bundle within the first hour: cultures, IV broad-spectrum antibiotics, 30 mL/kg crystalloid, vasopressors for persistent hypotension, catheter for urine output. Stayed 5 nights; observations moved from BP 75/49, PR 85 to BP 138/96, PR 66 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Septic shock"
@@ -28202,12 +28208,12 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
-            "Blood Culture: Growth at 48 hours Gram-negative bacilli",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Serum Lactate: Lactate 6.8 mmol/L",
-            "C-Reactive Protein: CRP 184 mg/L",
-            "Malaria Rapid Diagnostic Test: within normal limits"
+            "Blood Culture: repeated through the stay",
+            "C-Reactive Protein: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Malaria Rapid Diagnostic Test: repeated through the stay",
+            "Serum Lactate: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -33676,7 +33682,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Opioid / Tramadol Use Disorder",
-        "encounter_summary": "Khaled was admitted to the ward with seizures after taking large doses of tramadol, the most recent 1 day ago. Two tramadol-induced seizures in the past week, drowsy with small pupils after a large dose. Diagnosed with Tramadol use disorder with drug-induced seizures; admitted for seizure management and supervised detoxification with naloxone available.",
+        "encounter_summary": "Khaled was admitted to the ward with seizures after taking large doses of tramadol, the most recent 1 day ago. Two tramadol-induced seizures in the past week, drowsy with small pupils after a large dose. Diagnosed with Tramadol use disorder with drug-induced seizures; admitted for seizure management and supervised detoxification with naloxone available. Stayed 2 nights; observations moved from BP 136/85, PR 81 to BP 118/70, PR 66 by day 3.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Tramadol use disorder with drug-induced seizures"
@@ -33685,9 +33691,12 @@
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "HIV Rapid Test: within normal limits",
-            "Liver Function Tests: within normal limits",
-            "Urine Drug Screen: Tramadol Positive"
+            "Capillary Blood Glucose: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "HIV Rapid Test: repeated through the stay",
+            "Liver Function Tests: repeated through the stay",
+            "Urine Drug Screen: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -43824,7 +43833,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Sepsis / Septic Shock",
-        "encounter_summary": "Craig was admitted to intensive care with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 2 days. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Diagnosed with Septic shock; sepsis bundle within the first hour: cultures, IV broad-spectrum antibiotics, 30 mL/kg crystalloid, vasopressors for persistent hypotension, catheter for urine output.",
+        "encounter_summary": "Craig was admitted to intensive care with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 2 days. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Diagnosed with Septic shock; sepsis bundle within the first hour: cultures, IV broad-spectrum antibiotics, 30 mL/kg crystalloid, vasopressors for persistent hypotension, catheter for urine output. Stayed 5 nights; observations moved from BP 74/49, PR 85 to BP 144/100, PR 70 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Septic shock"
@@ -43834,12 +43843,12 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
-            "Blood Culture: Growth at 48 hours Gram-negative bacilli",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Serum Lactate: Lactate 6.8 mmol/L",
-            "C-Reactive Protein: CRP 184 mg/L",
-            "Malaria Rapid Diagnostic Test: within normal limits"
+            "Blood Culture: repeated through the stay",
+            "C-Reactive Protein: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Malaria Rapid Diagnostic Test: repeated through the stay",
+            "Serum Lactate: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -66358,7 +66367,7 @@
         "acuity": "Subacute (Days-to-Weeks Evolving)",
         "is_condition_related": true,
         "linked_condition": "New lump or mass, triage",
-        "encounter_summary": "Esperance was admitted to the ward with a lump in the neck noticed 4 weeks ago. 3 cm hard fixed painless cervical node with a supraclavicular node. Diagnosed with Neck lymphadenopathy suspicious for malignancy or tuberculosis; ultrasound-guided fine needle aspiration with GeneXpert, HIV test, and ENT examination for a primary tumour.",
+        "encounter_summary": "Esperance was admitted to the ward with a lump in the neck noticed 4 weeks ago. 3 cm hard fixed painless cervical node with a supraclavicular node. Diagnosed with Neck lymphadenopathy suspicious for malignancy or tuberculosis; ultrasound-guided fine needle aspiration with GeneXpert, HIV test, and ENT examination for a primary tumour. Stayed 5 nights; observations moved from BP 110/68, PR 90 to BP 106/64, PR 82 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Neck lymphadenopathy suspicious for malignancy or tuberculosis"
@@ -66367,8 +66376,9 @@
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "HIV Rapid Test: within normal limits"
+            "Electrolytes & Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "HIV Rapid Test: repeated through the stay"
           ],
           "imaging_highlights": [
             "Neck ultrasound: Reactive lymph node"
@@ -68767,7 +68777,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Somatic symptom disorder",
-        "encounter_summary": "Morenike was admitted to the ward with multiple persistent bodily pains, burning sensations and tiredness with repeated clinic visits and high worry about serious disease for several years. Anxious, examination of all systems normal. Diagnosed with Somatic symptom disorder; validation and explanation, scheduled regular reviews rather than symptom-driven visits, avoid unnecessary investigations, CBT, treat co-existing anxiety or depression.",
+        "encounter_summary": "Morenike was admitted to the ward with multiple persistent bodily pains, burning sensations and tiredness with repeated clinic visits and high worry about serious disease for several years. Anxious, examination of all systems normal. Diagnosed with Somatic symptom disorder; validation and explanation, scheduled regular reviews rather than symptom-driven visits, avoid unnecessary investigations, CBT, treat co-existing anxiety or depression. Stayed 5 nights; observations moved from BP 118/76, PR 76 to BP 122/82, PR 60 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Somatic symptom disorder"
@@ -68776,9 +68786,10 @@
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Thyroid Function Tests: within normal limits",
-            "Random Blood Glucose: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay",
+            "Thyroid Function Tests: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
@@ -73981,7 +73992,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Trigeminal neuralgia",
-        "encounter_summary": "Peter was admitted to the ward with near-constant attacks of facial pain preventing eating and drinking for 4 days. Frequent paroxysms preventing eating and drinking, dehydrated and weight loss. Diagnosed with Trigeminal neuralgia; admitted for rehydration and rapid carbamazepine titration with neurosurgical referral.",
+        "encounter_summary": "Peter was admitted to the ward with near-constant attacks of facial pain preventing eating and drinking for 4 days. Frequent paroxysms preventing eating and drinking, dehydrated and weight loss. Diagnosed with Trigeminal neuralgia; admitted for rehydration and rapid carbamazepine titration with neurosurgical referral. Stayed 5 nights; observations moved from BP 130/83, PR 85 to BP 124/78, PR 78 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Trigeminal neuralgia"
@@ -73990,8 +74001,8 @@
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Serum Electrolytes: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -77572,7 +77583,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Tuberculosis, extrapulmonary",
-        "encounter_summary": "Ryan was admitted to the ward with painless enlarging neck swellings with night sweats and weight loss for 2 months. Matted cervical nodes with a discharging sinus, fever and wasting. Diagnosed with Tuberculous lymphadenitis; start 6-month RHZE/RH regimen with pyridoxine, HIV test, and review nodes monthly; paradoxical enlargement may occur early.",
+        "encounter_summary": "Ryan was admitted to the ward with painless enlarging neck swellings with night sweats and weight loss for 2 months. Matted cervical nodes with a discharging sinus, fever and wasting. Diagnosed with Tuberculous lymphadenitis; start 6-month RHZE/RH regimen with pyridoxine, HIV test, and review nodes monthly; paradoxical enlargement may occur early. Stayed 5 nights; observations moved from BP 117/76, PR 85 to BP 126/82, PR 65 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Tuberculous lymphadenitis"
@@ -77581,9 +77592,10 @@
             "Fever"
           ],
           "lab_highlights": [
-            "HIV Rapid Test: within normal limits",
-            "Full Blood Count: Hemoglobin 9.8 g/dL",
-            "Liver Function Tests: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "HIV Rapid Test: repeated through the stay",
+            "Liver Function Tests: repeated through the stay"
           ],
           "imaging_highlights": [
             "Chest XRAY: No pulmonary involvement"
@@ -102244,7 +102256,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Undifferentiated fever requiring triage",
-        "encounter_summary": "Joel was admitted to the ward with fever without a clear focus, tiredness and body aches for 1 day. Febrile and lethargic, cool peripheries, capillary refill 3 seconds, no localising focus. Diagnosed with Sepsis without an identified source; admitted for blood cultures, empirical IV ceftriaxone after cultures and fluid resuscitation pending results.",
+        "encounter_summary": "Joel was admitted to the ward with fever without a clear focus, tiredness and body aches for 1 day. Febrile and lethargic, cool peripheries, capillary refill 3 seconds, no localising focus. Diagnosed with Sepsis without an identified source; admitted for blood cultures, empirical IV ceftriaxone after cultures and fluid resuscitation pending results. Stayed 5 nights; observations moved from BP 84/50, PR 143 to BP 124/80, PR 76 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Sepsis without an identified source"
@@ -102253,10 +102265,14 @@
             "Fever"
           ],
           "lab_highlights": [
-            "Malaria Rapid Diagnostic Test: within normal limits",
-            "Full Blood Count: within normal limits",
-            "Urinalysis (Dipstick): within normal limits",
-            "Blood Culture: Growth at 48 hours Gram-negative bacilli"
+            "Blood Culture: repeated through the stay",
+            "Blood Culture – Sensitivity: repeated through the stay",
+            "C‑Reactive Protein: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Malaria Rapid Diagnostic Test: repeated through the stay",
+            "Serum Lactate: repeated through the stay",
+            "Urinalysis (Dipstick): repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -117968,7 +117984,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Sepsis / Septic Shock",
-        "encounter_summary": "Fatuma was admitted to intensive care with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 1 day. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Diagnosed with Septic shock; sepsis bundle within the first hour: cultures, IV broad-spectrum antibiotics, 30 mL/kg crystalloid, vasopressors for persistent hypotension, catheter for urine output.",
+        "encounter_summary": "Fatuma was admitted to intensive care with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 1 day. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Diagnosed with Septic shock; sepsis bundle within the first hour: cultures, IV broad-spectrum antibiotics, 30 mL/kg crystalloid, vasopressors for persistent hypotension, catheter for urine output. Stayed 5 nights; observations moved from BP 77/49, PR 85 to BP 124/82, PR 78 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Septic shock"
@@ -117978,12 +117994,12 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
-            "Blood Culture: Growth at 48 hours Gram-negative bacilli",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Serum Lactate: Lactate 6.8 mmol/L",
-            "C-Reactive Protein: CRP 184 mg/L",
-            "Malaria Rapid Diagnostic Test: within normal limits"
+            "Blood Culture: repeated through the stay",
+            "C-Reactive Protein: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Malaria Rapid Diagnostic Test: repeated through the stay",
+            "Serum Lactate: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -128881,7 +128897,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Lymphatic filariasis (elephantiasis)",
-        "encounter_summary": "Dinkinesh was admitted to the ward with a hot, painful, red and swollen leg with fever and chills for 4 days. Massive lymphoedema to the thigh with warty skin changes, deep skin folds, acute dermatolymphangioadenitis with fever. Diagnosed with Acute dermatolymphangioadenitis in lymphatic filariasis; admitted for IV antibiotics for acute attack, rest and elevation, then lymphoedema care training.",
+        "encounter_summary": "Dinkinesh was admitted to the ward with a hot, painful, red and swollen leg with fever and chills for 4 days. Massive lymphoedema to the thigh with warty skin changes, deep skin folds, acute dermatolymphangioadenitis with fever. Diagnosed with Acute dermatolymphangioadenitis in lymphatic filariasis; admitted for IV antibiotics for acute attack, rest and elevation, then lymphoedema care training. Stayed 5 nights; observations moved from BP 113/71, PR 71 to BP 132/86, PR 66 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute dermatolymphangioadenitis in lymphatic filariasis"
@@ -128890,7 +128906,10 @@
             "Fever"
           ],
           "lab_highlights": [
-            "Filarial Antigen Test: W. bancrofti circulating antigen Positive"
+            "Filarial Antigen Test: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Liver Function Tests: repeated through the stay",
+            "Stool Microscopy and Culture: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -168589,7 +168608,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Cholera",
-        "encounter_summary": "Alassane was admitted to the ward with sudden profuse painless rice-water stools, vomiting and leg cramps for about 6 hours, during a local cholera outbreak. Lethargic, very sunken eyes, unable to drink, skin pinch returns very slowly, weak thready pulse, hypotensive. Diagnosed with Cholera with severe dehydration; iV Ringer's lactate 100 mL/kg over 3 hours (30 mL/kg in the first 30 minutes), reassess hourly, ORS once able to drink, single-dose antibiotic.",
+        "encounter_summary": "Alassane was admitted to the ward with sudden profuse painless rice-water stools, vomiting and leg cramps for about 6 hours, during a local cholera outbreak. Lethargic, very sunken eyes, unable to drink, skin pinch returns very slowly, weak thready pulse, hypotensive. Diagnosed with Cholera with severe dehydration; iV Ringer's lactate 100 mL/kg over 3 hours (30 mL/kg in the first 30 minutes), reassess hourly, ORS once able to drink, single-dose antibiotic. Stayed 5 nights; observations moved from BP 74/43, PR 110 to BP 124/84, PR 68 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Cholera with severe dehydration"
@@ -168598,8 +168617,10 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Stool Cholera Rapid Test and Culture: V. cholerae O1 rapid antigen Positive, Culture Vibrio cholerae O1 Ogawa",
-            "Electrolytes and Renal Function: Sodium 129 mmol/L, Potassium 2.8 mmol/L, Urea 15.8 mmol/L, Creatinine 188 umol/L"
+            "Arterial Blood Gas: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Stool Cholera Rapid Test and Culture: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -172270,7 +172291,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Tramadol / opioid misuse",
-        "encounter_summary": "Rania was admitted to the ward with seizures after taking large doses of tramadol, the most recent about 12 hours ago. Two tramadol-induced seizures in the past week, drowsy with small pupils after a large dose. Diagnosed with Tramadol use disorder with drug-induced seizures; admitted for seizure management and supervised detoxification with naloxone available.",
+        "encounter_summary": "Rania was admitted to the ward with seizures after taking large doses of tramadol, the most recent about 12 hours ago. Two tramadol-induced seizures in the past week, drowsy with small pupils after a large dose. Diagnosed with Tramadol use disorder with drug-induced seizures; admitted for seizure management and supervised detoxification with naloxone available. Stayed 3 nights; observations moved from BP 136/85, PR 85 to BP 130/82, PR 78 by day 4.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Tramadol use disorder with drug-induced seizures"
@@ -172279,9 +172300,12 @@
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "HIV Rapid Test: within normal limits",
-            "Liver Function Tests: within normal limits",
-            "Urine Drug Screen: Tramadol Positive"
+            "Capillary Blood Glucose: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "HIV Rapid Test: repeated through the stay",
+            "Liver Function Tests: repeated through the stay",
+            "Urine Drug Screen: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -180104,7 +180128,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Heart Failure",
-        "encounter_summary": "Karim was admitted to the ward with breathlessness now present at rest, inability to lie flat and increasing leg swelling over 3 days. Breathless at rest, sitting upright, hypoxic on air, widespread crackles, gallop rhythm, cool peripheries. Diagnosed with Acute decompensated heart failure; acute decompensated heart failure: sit upright, oxygen, IV furosemide, GTN if BP allows, strict fluid balance and daily renal function.",
+        "encounter_summary": "Karim was admitted to the ward with breathlessness now present at rest, inability to lie flat and increasing leg swelling over 3 days. Breathless at rest, sitting upright, hypoxic on air, widespread crackles, gallop rhythm, cool peripheries. Diagnosed with Acute decompensated heart failure; acute decompensated heart failure: sit upright, oxygen, IV furosemide, GTN if BP allows, strict fluid balance and daily renal function. Stayed 5 nights; observations moved from BP 106/69, PR 85 to BP 108/74, PR 76 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute decompensated heart failure"
@@ -180114,10 +180138,10 @@
             "Hypoxaemia on room air"
           ],
           "lab_highlights": [
-            "NT-proBNP: NT-proBNP 8,420 pg/mL",
-            "Renal Function Panel: within normal limits",
-            "Serum Electrolytes: within normal limits",
-            "Full Blood Count: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "NT-proBNP: repeated through the stay",
+            "Troponin: repeated through the stay"
           ],
           "imaging_highlights": [
             "Heart (echocardiogram) ultrasound: Heart failure with reduced ejection fraction",
@@ -195521,7 +195545,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Severe Sepsis / Septic Shock",
-        "encounter_summary": "Brian was admitted to intensive care with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 2 days. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Diagnosed with Septic shock; sepsis bundle within the first hour: cultures, IV broad-spectrum antibiotics, 30 mL/kg crystalloid, vasopressors for persistent hypotension, catheter for urine output.",
+        "encounter_summary": "Brian was admitted to intensive care with high fever, rigors, confusion, breathlessness and markedly reduced urine output over 2 days. Febrile, confused, cold clammy peripheries, capillary refill 4 seconds, hypotensive despite initial fluids. Diagnosed with Septic shock; sepsis bundle within the first hour: cultures, IV broad-spectrum antibiotics, 30 mL/kg crystalloid, vasopressors for persistent hypotension, catheter for urine output. Stayed 5 nights; observations moved from BP 75/46, PR 90 to BP 138/98, PR 62 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Septic shock"
@@ -195531,12 +195555,12 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
-            "Blood Culture: Growth at 48 hours Gram-negative bacilli",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Serum Lactate: Lactate 6.8 mmol/L",
-            "C-Reactive Protein: CRP 184 mg/L",
-            "Malaria Rapid Diagnostic Test: within normal limits"
+            "Blood Culture: repeated through the stay",
+            "C-Reactive Protein: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Malaria Rapid Diagnostic Test: repeated through the stay",
+            "Serum Lactate: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -198873,7 +198897,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Sporadic (non-epidemic) meningitis",
-        "encounter_summary": "Pieter was admitted to intensive care with fever, headache, neck stiffness and confusion developing over 2 days, preceded by an ear infection. GCS 8, seizures, bilateral sixth nerve palsies, hypotensive. Diagnosed with Pneumococcal meningitis; dexamethasone before or with the first dose of IV ceftriaxone, 10-14 days of therapy, ENT review, HIV test and cryptococcal antigen, hearing assessment.",
+        "encounter_summary": "Pieter was admitted to intensive care with fever, headache, neck stiffness and confusion developing over 2 days, preceded by an ear infection. GCS 8, seizures, bilateral sixth nerve palsies, hypotensive. Diagnosed with Pneumococcal meningitis; dexamethasone before or with the first dose of IV ceftriaxone, 10-14 days of therapy, ENT review, HIV test and cryptococcal antigen, hearing assessment. Stayed 5 nights; observations moved from BP 76/49, PR 85 to BP 128/86, PR 64 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Pneumococcal meningitis"
@@ -198882,9 +198906,13 @@
             "Hypotension"
           ],
           "lab_highlights": [
-            "Cerebrospinal Fluid Analysis: White cells 5,600 cells/uL (neutrophils), Glucose 0.3 mmol/L, Gram stain Gram-positive diplococci",
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L",
-            "HIV Rapid Test: within normal limits"
+            "Blood Culture: repeated through the stay",
+            "Cerebrospinal Fluid Analysis: repeated through the stay",
+            "C‑Reactive Protein: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "HIV Rapid Test: repeated through the stay",
+            "Serum Lactate: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -203968,7 +203996,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Urinary Tract Infection",
-        "encounter_summary": "Bashir was admitted to the ward with burning on urination, frequency, urgency and lower abdominal discomfort for 1 day. Febrile with rigors, vomiting, renal angle tenderness. Diagnosed with Acute pyelonephritis; admitted for IV ceftriaxone for pyelonephritis/urosepsis with renal ultrasound, switch to oral based on culture.",
+        "encounter_summary": "Bashir was admitted to the ward with burning on urination, frequency, urgency and lower abdominal discomfort for 1 day. Febrile with rigors, vomiting, renal angle tenderness. Diagnosed with Acute pyelonephritis; admitted for IV ceftriaxone for pyelonephritis/urosepsis with renal ultrasound, switch to oral based on culture. Stayed 5 nights; observations moved from BP 118/76, PR 85 to BP 144/102, PR 64 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute pyelonephritis"
@@ -203977,8 +204005,13 @@
             "Fever"
           ],
           "lab_highlights": [
-            "Urinalysis (Dipstick and Microscopy): Leukocyte esterase 3+, Nitrites Positive, White cells >100/hpf",
-            "Urine Culture and Sensitivity: Growth E. coli >10^5 CFU/mL"
+            "Blood Culture: repeated through the stay",
+            "C‑Reactive Protein: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Serum Lactate: repeated through the stay",
+            "Urinalysis (Dipstick and Microscopy): repeated through the stay",
+            "Urine Culture and Sensitivity: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -211060,7 +211093,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Heart Failure",
-        "encounter_summary": "Divine was admitted to intensive care with breathlessness now present at rest, inability to lie flat and increasing leg swelling over 3 days. Breathless at rest, sitting upright, hypoxic on air, widespread crackles, gallop rhythm, cool peripheries. Diagnosed with Acute decompensated heart failure; acute decompensated heart failure: sit upright, oxygen, IV furosemide, GTN if BP allows, strict fluid balance and daily renal function.",
+        "encounter_summary": "Divine was admitted to intensive care with breathlessness now present at rest, inability to lie flat and increasing leg swelling over 3 days. Breathless at rest, sitting upright, hypoxic on air, widespread crackles, gallop rhythm, cool peripheries. Diagnosed with Acute decompensated heart failure; acute decompensated heart failure: sit upright, oxygen, IV furosemide, GTN if BP allows, strict fluid balance and daily renal function. Stayed 5 nights; observations moved from BP 101/67, PR 85 to BP 135/87, PR 94 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute decompensated heart failure"
@@ -211070,10 +211103,10 @@
             "Hypoxaemia on room air"
           ],
           "lab_highlights": [
-            "NT-proBNP: NT-proBNP 8,420 pg/mL",
-            "Renal Function Panel: within normal limits",
-            "Serum Electrolytes: within normal limits",
-            "Full Blood Count: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "NT‑proBNP: repeated through the stay",
+            "Troponin I: repeated through the stay"
           ],
           "imaging_highlights": [
             "Heart (echocardiogram) ultrasound: Heart failure with reduced ejection fraction",
@@ -211219,7 +211252,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Heart Failure",
-        "encounter_summary": "Divine was admitted to the ward with breathlessness now present at rest, inability to lie flat and increasing leg swelling over 2 days. Breathless at rest, sitting upright, hypoxic on air, widespread crackles, gallop rhythm, cool peripheries. Diagnosed with Acute decompensated heart failure; acute decompensated heart failure: sit upright, oxygen, IV furosemide, GTN if BP allows, strict fluid balance and daily renal function.",
+        "encounter_summary": "Divine was admitted to the ward with breathlessness now present at rest, inability to lie flat and increasing leg swelling over 2 days. Breathless at rest, sitting upright, hypoxic on air, widespread crackles, gallop rhythm, cool peripheries. Diagnosed with Acute decompensated heart failure; acute decompensated heart failure: sit upright, oxygen, IV furosemide, GTN if BP allows, strict fluid balance and daily renal function. Stayed 5 nights; observations moved from BP 104/69, PR 85 to BP 128/86, PR 92 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute decompensated heart failure"
@@ -211229,10 +211262,10 @@
             "Hypoxaemia on room air"
           ],
           "lab_highlights": [
-            "NT-proBNP: NT-proBNP 8,420 pg/mL",
-            "Renal Function Panel: within normal limits",
-            "Serum Electrolytes: within normal limits",
-            "Full Blood Count: within normal limits"
+            "Cardiac Markers: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "NT-proBNP: repeated through the stay"
           ],
           "imaging_highlights": [
             "Heart (echocardiogram) ultrasound: Heart failure with reduced ejection fraction",
@@ -220571,7 +220604,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Lymphatic filariasis (elephantiasis)",
-        "encounter_summary": "Tobi was admitted to the ward with a hot, painful, red and swollen leg with fever and chills for 4 days. Massive lymphoedema to the thigh with warty skin changes, deep skin folds, acute dermatolymphangioadenitis with fever. Diagnosed with Acute dermatolymphangioadenitis in lymphatic filariasis; admitted for IV antibiotics for acute attack, rest and elevation, then lymphoedema care training.",
+        "encounter_summary": "Tobi was admitted to the ward with a hot, painful, red and swollen leg with fever and chills for 4 days. Massive lymphoedema to the thigh with warty skin changes, deep skin folds, acute dermatolymphangioadenitis with fever. Diagnosed with Acute dermatolymphangioadenitis in lymphatic filariasis; admitted for IV antibiotics for acute attack, rest and elevation, then lymphoedema care training. Stayed 5 nights; observations moved from BP 117/76, PR 75 to BP 126/85, PR 64 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute dermatolymphangioadenitis in lymphatic filariasis"
@@ -220580,7 +220613,10 @@
             "Fever"
           ],
           "lab_highlights": [
-            "Filarial Antigen Test: W. bancrofti circulating antigen Positive"
+            "Filarial Antigen Test: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Liver Function Tests: repeated through the stay",
+            "Stool Microscopy and Culture: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
