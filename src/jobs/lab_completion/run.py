@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Dict, Iterator
 
 from jobs.common.doubleword_batch_client import download, status, submit, write_input
-from jobs.lab_completion.build_batch_input import COHORTS, request_for, targets
+from jobs.lab_completion.build_batch_input import COHORTS, requests_for, targets
 from jobs.lab_completion.parse_batch_output import merge
 
 RUN_DIR = Path(__file__).resolve().parent / "runs"
@@ -36,10 +36,11 @@ def _requests(cohort: str, limit: int) -> Iterator[Dict]:
     made = 0
     for name in (COHORTS if cohort == "both" else (cohort,)):
         for patient, event in targets(name):
-            if limit and made >= limit:
-                return
-            made += 1
-            yield request_for(patient, event, name)
+            for request in requests_for(patient, event, name):
+                if limit and made >= limit:
+                    return
+                made += 1
+                yield request
 
 
 def build(arguments: argparse.Namespace) -> Dict:

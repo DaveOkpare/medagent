@@ -102,32 +102,75 @@ def _shape_complaint(reported: List[Dict[str, Any]]) -> Optional[str]:
     return None
 
 
-def rejection(reported: List[Dict[str, Any]], event: Dict[str, Any]) -> Optional[str]:
-    """Why this completed report cannot go into the record, or `None` when it can.
+def by_report(reported: List[Dict[str, Any]]) -> Dict[int, Dict[str, Any]]:
+    """The returned reports, keyed by the place in the visit each came from.
+
+    A monitored admission holds the same test several times, so a report is identified by where it sits
+    among the visit's reports rather than by its name.
 
     Args:
-        reported: The panels the laboratory handed back, already settled.
+        reported: The reports the laboratory handed back.
+
+    Returns:
+        Place among the visit's reports to the report, with the identifier taken back out.
+    """
+    keyed: Dict[int, Dict[str, Any]] = {}
+    for panel in reported:
+        place = panel.get("report_id")
+        if isinstance(place, int) and not isinstance(place, bool):
+            keyed[place] = {key: value for key, value in panel.items() if key != "report_id"}
+    return keyed
+
+
+def with_reports(event: Dict[str, Any], returned: Dict[int, Dict[str, Any]]) -> Dict[str, Any]:
+    """The visit as it would stand with those reports in place of the ones they replace.
+
+    Args:
+        event: The encounter as it stands.
+        returned: The reports, keyed by place.
+
+    Returns:
+        A copy of the encounter carrying them.
+    """
+    panels = list(event.get("lab_results") or [])
+    for place, panel in returned.items():
+        panels[place] = panel
+    return {**event, "lab_results": panels}
+
+
+def rejection(reported: List[Dict[str, Any]], event: Dict[str, Any]) -> Optional[str]:
+    """Why these completed reports cannot go into the record, or `None` when they can.
+
+    Only the reports handed back are judged. The visit's other reports were asked for in another
+    request, or were complete already, and holding this answer to them would refuse it for something it
+    was never given.
+
+    Args:
+        reported: The reports the laboratory handed back, already settled.
         event: The encounter as it stands.
 
     Returns:
         A short reason, or `None`.
     """
-    if len(reported) != len(event.get("lab_results") or []):
-        return "a different number of panels came back"
-    lost = _lost_results(reported, event)
-    if lost:
-        return f"changed or dropped the recorded result for {lost}"
-    misshapen = _shape_complaint(reported)
+    returned = by_report(reported)
+    standing = event.get("lab_results") or []
+    if not returned or any(place >= len(standing) for place in returned):
+        return "the reports came back without saying which they are"
+    for place, panel in returned.items():
+        lost = _lost_results([panel], {"lab_results": [standing[place]]})
+        if lost:
+            return f"changed or dropped the recorded result for {lost}"
+    misshapen = _shape_complaint(list(returned.values()))
     if misshapen:
         return misshapen
-    candidate = {**event, "lab_results": reported}
-    absent = next(iter(incomplete_panels(candidate)), None)
+    answered = {"metadata": event["metadata"], "lab_results": list(returned.values())}
+    absent = next(iter(incomplete_panels(answered)), None)
     if absent:
         return f"{absent[0]} still reports none of {', '.join(absent[1][:3])}"
-    broken = next(iter(broken_relationships(candidate)), None)
+    broken = next(iter(broken_relationships(answered)), None)
     if broken:
         return f"{broken[0]}: {broken[1]} does not hold"
-    unsupported = next(iter(contradicted_expectations(candidate)), None)
+    unsupported = next(iter(contradicted_expectations(with_reports(event, returned))), None)
     return f"a diagnosis its own numbers do not support: {unsupported}"[:MAX_COMPLAINT_CHARS] \
         if unsupported else None
 
@@ -155,7 +198,7 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
         if reason:
             refused[reason] = refused.get(reason, 0) + 1
             continue
-        event["lab_results"] = reported
+        event["lab_results"] = with_reports(event, by_report(reported))["lab_results"]
         completed += 1
     for cohort, files in COHORTS.items():
         (DATA_DIR / files[1]).write_text(json.dumps(emr[cohort], indent=2, ensure_ascii=False),

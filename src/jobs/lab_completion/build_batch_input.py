@@ -21,6 +21,11 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 COHORTS: Dict[str, Tuple[str, str]] = {"train": ("patients.json", "emr.json"),
                                        "eval": ("patient_eval.json", "emr_eval.json")}
 
+# How many short reports one request asks for. A monitored admission can hold forty, and asking for
+# them all at once makes a reply no model finishes: the answer is truncated and the whole visit is
+# lost. Each report's arithmetic is self-contained, so splitting them costs nothing.
+MAX_REPORTS_PER_REQUEST = 4
+
 SYSTEM_PROMPT = (
     "You are the laboratory reporting a sample that has already been drawn and partly reported. The "
     "results already on the report are final and are not yours to change; what is missing is the rest "
@@ -39,8 +44,10 @@ FIXED_RULES = (
     "Rules that cannot be broken:",
     "1. Every result already on the report comes back exactly as it is -- the same name, the same "
     "value, the same reference range, the same abnormal flag. Add to the report; do not revise it.",
-    "2. Return every panel listed below, and for each one every parameter named under MISSING, each "
-    "with its own observed_value, reference_range and is_abnormal.",
+    "2. Return every report listed below and no others, each carrying back its own report_id, and "
+    "for each one every parameter named under MISSING as well as the ones already reported, each with "
+    "its own observed_value, reference_range and is_abnormal. Reports this visit holds that are not "
+    "listed are already complete and are not your concern.",
     "3. `is_abnormal` is true when and only when the value falls outside the reference range you give.",
     "4. The numbers come from one sample, so they have to agree with each other:",
     *_arithmetic(),
@@ -53,7 +60,7 @@ FIXED_RULES = (
 )
 
 RETURN_SHAPE = (
-    '"lab_results": [{"panel_name": str, "specimen": str, "day": int or omitted, '
+    '"lab_results": [{"report_id": int, "panel_name": str, "specimen": str, "day": int or omitted, '
     '"indication": str or omitted, "metrics": [{"name": str, "observed_value": str, '
     '"reference_range": str, "is_abnormal": bool}]}]'
 )
@@ -86,27 +93,62 @@ def targets(cohort: str) -> Iterator[Tuple[Dict[str, Any], Dict[str, Any]]]:
                 yield patient, event
 
 
-def _panel_block(panel: Dict[str, Any]) -> Dict[str, Any]:
-    """One panel as it stands, with the parameters it does not yet report named."""
+def _panel_block(panel: Dict[str, Any], report_id: int) -> Dict[str, Any]:
+    """One panel as it stands, with the parameters it does not yet report named.
+
+    Args:
+        panel: The laboratory report.
+        report_id: Where it sits among the visit's reports, so the answer can be matched back to it.
+
+    Returns:
+        The block to put in the request.
+    """
     named = canonical_panel(str(panel.get("panel_name") or ""))
     recorded = tuple(str(metric.get("name")) for metric in panel.get("metrics") or [])
-    return {"panel_name": named, "specimen": panel.get("specimen"), "day": panel.get("day"),
-            "indication": panel.get("indication"), "already_reported": panel.get("metrics") or [],
+    return {"report_id": report_id, "panel_name": named, "specimen": panel.get("specimen"),
+            "day": panel.get("day"), "indication": panel.get("indication"),
+            "already_reported": panel.get("metrics") or [],
             "MISSING": list(missing_from(recorded, named)),
             "the whole test reports": list(PANEL_PARAMETERS.get(named, ()))}
 
 
-def request_for(patient: Dict[str, Any], event: Dict[str, Any], cohort: str) -> Dict[str, Any]:
-    """The batch request that completes one visit's panels.
+def short_reports(event: Dict[str, Any]) -> List[Tuple[int, Dict[str, Any]]]:
+    """The visit's reports that carry fewer parameters than their test has, with their places.
+
+    An admission is monitored, so one visit can hold five full blood counts and five electrolyte
+    panels. Asking for the complete ones back as well made a reply no model could finish, and the
+    single-analyte tests among them were complete the moment they were taken.
+
+    Args:
+        event: The encounter.
+
+    Returns:
+        (place among the visit's reports, the report).
+    """
+    return [(place, panel) for place, panel in enumerate(event.get("lab_results") or [])
+            if missing_from(tuple(str(metric.get("name")) for metric in panel.get("metrics") or []),
+                            canonical_panel(str(panel.get("panel_name") or "")))]
+
+
+def requests_for(patient: Dict[str, Any], event: Dict[str, Any], cohort: str) -> Iterator[Dict[str, Any]]:
+    """The batch requests that complete one visit's reports, a few reports at a time.
 
     Args:
         patient: The patient's biodata entry.
-        event: The encounter whose panels are short.
+        event: The encounter whose reports are short.
         cohort: `train` or `eval`, carried in the request id so the answer knows where to go.
 
-    Returns:
-        One request, as `write_input` wants it.
+    Yields:
+        One request per group of reports, as `write_input` wants them.
     """
+    short = short_reports(event)
+    for group in range(0, len(short), MAX_REPORTS_PER_REQUEST):
+        yield _request(patient, event, short[group: group + MAX_REPORTS_PER_REQUEST], cohort)
+
+
+def _request(patient: Dict[str, Any], event: Dict[str, Any],
+             asked: List[Tuple[int, Dict[str, Any]]], cohort: str) -> Dict[str, Any]:
+    """One request for one group of a visit's short reports."""
     meta, note = event["metadata"], event["note"]
     blocks = [
         "PATIENT\n" + json.dumps({"age": patient.get("age"), "sex": patient.get("sex"),
@@ -122,11 +164,11 @@ def request_for(patient: Dict[str, Any], event: Dict[str, Any], cohort: str) -> 
              "medication_orders": event.get("medications")}, ensure_ascii=False, indent=1),
         "THE CLINICIAN'S NOTE (what the results have to be consistent with)\n"
         + json.dumps(note.get("note") or {}, ensure_ascii=False, indent=1),
-        "THE REPORT SO FAR\n" + json.dumps([_panel_block(panel) for panel in event.get("lab_results") or []],
-                                           ensure_ascii=False, indent=1),
+        "THE REPORTS THAT ARE SHORT\n" + json.dumps(
+            [_panel_block(panel, place) for place, panel in asked], ensure_ascii=False, indent=1),
         "RETURN\n- " + RETURN_SHAPE,
         "\n".join(FIXED_RULES),
     ]
-    return {"custom_id": f"{cohort}:{meta['mrn_no']}:{meta['event_index']}",
+    return {"custom_id": f"{cohort}:{meta['mrn_no']}:{meta['event_index']}:{asked[0][0]}",
             "messages": [{"role": "system", "content": SYSTEM_PROMPT},
                          {"role": "user", "content": "\n\n".join(blocks)}]}

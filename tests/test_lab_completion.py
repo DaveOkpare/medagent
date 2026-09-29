@@ -20,14 +20,16 @@ def metric(name, value, band, abnormal=False):
     return {"name": name, "observed_value": value, "reference_range": band, "is_abnormal": abnormal}
 
 
-def panel(*metrics, name="Full Blood Count"):
-    """One laboratory report."""
-    return {"panel_name": name, "specimen": "Whole Blood / Serum", "metrics": list(metrics)}
+def panel(*metrics, name="Full Blood Count", report_id=None):
+    """One laboratory report, carrying the place in the visit it came from when it is an answer."""
+    held = {"panel_name": name, "specimen": "Whole Blood / Serum", "metrics": list(metrics)}
+    return {"report_id": report_id, **held} if report_id is not None else held
 
 
-def complete(**changes):
-    """A complete full blood count, with any parameter overridden."""
-    return panel(*[metric(held, changes.get(held, value), band) for held, value, band in COMPLETE_FBC])
+def complete(report_id=0, **changes):
+    """A complete full blood count as an answer, with any parameter overridden."""
+    return panel(*[metric(held, changes.get(held, value), band) for held, value, band in COMPLETE_FBC],
+                 report_id=report_id)
 
 
 def short_record(*metrics):
@@ -64,12 +66,26 @@ def test_changing_a_recorded_value_is_refused():
 
 def test_dropping_a_recorded_result_is_refused():
     reported = settled([panel(*[metric(held, value, band) for held, value, band in COMPLETE_FBC
-                                if held != "Platelet Count"])])
+                                if held != "Platelet Count"], report_id=0)])
     assert rejection(reported, short_record(*AS_RECORDED)) is not None
 
 
-def test_returning_a_different_number_of_panels_is_refused():
-    assert rejection(settled([complete(), complete()]), short_record(*AS_RECORDED)) is not None
+def test_a_report_that_does_not_say_which_it_is_is_refused():
+    """A monitored admission holds the same test several times, so a report has to name its place."""
+    nameless = settled([panel(*[metric(held, value, band) for held, value, band in COMPLETE_FBC])])
+    assert rejection(nameless, short_record(*AS_RECORDED)) is not None
+
+
+def test_a_report_claiming_a_place_the_visit_does_not_have_is_refused():
+    assert rejection(settled([complete(report_id=7)]), short_record(*AS_RECORDED)) is not None
+
+
+def test_only_the_reports_handed_back_are_judged():
+    """The visit's other reports were asked for in another request; refusing over them would be wrong."""
+    record = short_record(*AS_RECORDED)
+    record["lab_results"].append(panel(metric("Sodium", "138 mmol/L", "135-145 mmol/L"),
+                                       name="Electrolytes and Renal Function"))
+    assert rejection(settled([complete(report_id=0)]), record) is None
 
 
 # ---- what is derived rather than refused ------------------------------------------------------------
@@ -78,7 +94,7 @@ def test_returning_a_different_number_of_panels_is_refused():
 def test_an_abnormal_flag_is_computed_rather_than_taken_on_trust():
     """The flag is whether the value falls outside the range beside it, so it is not a reason to refuse."""
     reported = settled([panel(*[metric(held, value, band, abnormal=True)
-                                for held, value, band in COMPLETE_FBC])])
+                                for held, value, band in COMPLETE_FBC], report_id=0)])
     settled_flags = {held["name"]: held["is_abnormal"] for held in reported[0]["metrics"]}
     assert settled_flags["Haemoglobin"] is False and settled_flags["Neutrophils"] is False
     assert rejection(reported, short_record(*AS_RECORDED)) is None
@@ -87,7 +103,7 @@ def test_an_abnormal_flag_is_computed_rather_than_taken_on_trust():
 def test_a_result_written_as_an_exponent_keeps_the_flag_it_came_with():
     """`4.0 x10^12/L` does not compare as a plain number, so unflagging it would be a guess."""
     reported = settled([panel(*[metric(held, value, band, abnormal=True)
-                                for held, value, band in COMPLETE_FBC])])
+                                for held, value, band in COMPLETE_FBC], report_id=0)])
     settled_flags = {held["name"]: held["is_abnormal"] for held in reported[0]["metrics"]}
     assert settled_flags["Red Blood Cell Count"] is True
 
@@ -100,7 +116,7 @@ def test_a_result_genuinely_outside_its_range_is_flagged():
 
 def test_a_panel_named_another_way_is_settled_to_the_records_name():
     reported = settled([panel(*[metric(held, value, band) for held, value, band in COMPLETE_FBC],
-                              name="Complete Blood Count")])
+                              name="Complete Blood Count", report_id=0)])
     assert reported[0]["panel_name"] == "Full Blood Count"
 
 
@@ -123,11 +139,11 @@ def test_a_haematocrit_unrelated_to_its_haemoglobin_is_refused():
 
 
 def test_a_panel_still_short_of_its_parameters_is_refused():
-    reported = settled([panel(*AS_RECORDED)])
+    reported = settled([panel(*AS_RECORDED, report_id=0)])
     assert "still reports none of" in str(rejection(reported, short_record(*AS_RECORDED)))
 
 
 def test_a_metric_with_no_value_is_refused():
     reported = settled([panel(*[metric(held, value, band) for held, value, band in COMPLETE_FBC],
-                              *[{"name": "Extra"}])])
+                              *[{"name": "Extra"}], report_id=0)])
     assert "would not validate" in str(rejection(reported, short_record(*AS_RECORDED)))
