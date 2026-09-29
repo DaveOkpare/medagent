@@ -20,8 +20,10 @@ from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT.parent / "viz"))
 
 from data.emr_refinement_seeds import canonical_panel, settled_imaging, specimen_for
+from clinical_rules import LONG_TERM_FAMILIES
 from data.lab_values import outside_range
 from sampling.add_segment_details import encounter_clause, opener_for
 from sampling.fix_pregnancy_timeline import is_postpartum
@@ -483,6 +485,56 @@ def settle_abnormal_flags(events: List[Dict[str, Any]]) -> int:
     return settled
 
 
+def preferred_condition_names(patients: List[Dict[str, Any]]) -> Dict[str, str]:
+    """The name this corpus writes for each long-term condition, taken from the lists that carry it.
+
+    A problem list says `Hypertension`, not `Essential (primary) hypertension` -- that is the name a
+    diagnosis carries. Reading the corpus for it keeps one vocabulary rather than introducing a second.
+
+    Args:
+        patients: Every patient in the cohort.
+
+    Returns:
+        Condition family to the name the corpus uses for it.
+    """
+    written: Dict[str, Counter] = defaultdict(Counter)
+    for patient in patients:
+        for condition in patient.get("medical_conditions") or []:
+            for family, pattern in LONG_TERM_FAMILIES.items():
+                if pattern.search(str(condition)):
+                    written[family][str(condition)] += 1
+    return {family: names.most_common(1)[0][0] for family, names in written.items()}
+
+
+def settle_chronic_list(patient: Dict[str, Any], events: List[Dict[str, Any]],
+                        preferred: Dict[str, str]) -> int:
+    """Put a long-term condition the record diagnoses onto the problem list.
+
+    A review recording essential hypertension alongside the chronic kidney disease it caused has made
+    a diagnosis; a problem list that omits it is behind the record rather than shorter than it.
+
+    Args:
+        patient: The patient's biodata entry, corrected in place.
+        events: The patient's encounters, read for the diagnoses recorded.
+        preferred: The name the corpus writes for each family, from `preferred_condition_names`.
+
+    Returns:
+        How many conditions were added to the list.
+    """
+    listed = " ; ".join(str(condition) for condition in patient.get("medical_conditions") or [])
+    recorded = [str(entry.get("name") or "") for event in events
+                for entry in event["metadata"].get("diagnoses") or []]
+    added = 0
+    for family, pattern in LONG_TERM_FAMILIES.items():
+        if family not in preferred or pattern.search(listed):
+            continue
+        if any(pattern.search(name) for name in recorded):
+            patient.setdefault("medical_conditions", []).append(preferred[family])
+            listed += f" ; {preferred[family]}"
+            added += 1
+    return added
+
+
 # ---- dates -------------------------------------------------------------------------------------
 
 DAYS_PER_MONTH = 30.44
@@ -835,7 +887,8 @@ SWEEPS = ("investigations recorded under one name", "drugs written one way", "'f
           "laboratory values put under the field name that reads them",
           "samples recorded in a container the schema knows",
           "reports put into the shape the schema declares",
-          "abnormal flags made to agree with the result beside them")
+          "abnormal flags made to agree with the result beside them",
+          "long-term diagnoses put on the problem list")
 
 
 def run_cohort(cohort: str, dry_run: bool) -> Counter:
@@ -853,6 +906,7 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
     seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
     preferred = preferred_spellings(emr)
+    conditions = preferred_condition_names(patients)
     counts: Counter = Counter()
     for patient in patients:
         mrn = patient["mrn_no"]
@@ -868,6 +922,7 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
         counts[SWEEPS[15]] += settle_report_shapes(events)
         counts[SWEEPS[14]] += settle_specimen_names(events)
         counts[SWEEPS[16]] += settle_abnormal_flags(events)
+        counts[SWEEPS[17]] += settle_chronic_list(patient, events, conditions)
         counts[SWEEPS[6]] += vary_repeated_lab_values(events, mrn)
         seed = seeds.get(mrn)
         if seed:

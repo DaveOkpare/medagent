@@ -21,6 +21,7 @@ from sampling.standardize_emr import (
     resequence_out_of_order_visits,
     resettle_session_themes,
     settle_abnormal_flags,
+    settle_chronic_list,
     settle_drug_spelling,
     settle_metric_field_names,
     settle_report_shapes,
@@ -611,3 +612,71 @@ def test_settling_the_flags_twice_changes_nothing_more():
     events = flagged("132 mmol/L", "135-145 mmol/L", False)
     settle_abnormal_flags(events)
     assert settle_abnormal_flags(events) == 0
+
+
+# ---- the problem list against the diagnoses made ---------------------------------------------------
+
+
+def diagnosed(*names: str) -> list:
+    """One encounter recording those diagnoses."""
+    event = encounter()
+    event["metadata"]["diagnoses"] = [{"name": name} for name in names]
+    return [event]
+
+
+def listing(*conditions: str) -> dict:
+    """A patient whose problem list carries those conditions."""
+    return {"mrn_no": "PT000001", "medical_conditions": list(conditions)}
+
+
+NAMES = {"hypertension": "Hypertension", "chronic kidney disease": "Chronic Kidney Disease",
+         "diabetes": "Type 2 Diabetes Mellitus"}
+
+
+def test_a_long_term_diagnosis_absent_from_the_list_is_added():
+    patient = listing("Chronic Kidney Disease")
+    assert settle_chronic_list(patient, diagnosed("Essential (primary) hypertension"), NAMES) == 1
+    assert patient["medical_conditions"] == ["Chronic Kidney Disease", "Hypertension"]
+
+
+def test_the_name_added_is_the_one_the_corpus_writes():
+    """A problem list says `Hypertension`, not the name a diagnosis carries."""
+    patient = listing()
+    settle_chronic_list(patient, diagnosed("Essential (primary) hypertension"), NAMES)
+    assert patient["medical_conditions"] == ["Hypertension"]
+
+
+def test_a_condition_already_listed_is_not_added_twice():
+    patient = listing("Hypertension")
+    assert settle_chronic_list(patient, diagnosed("Essential (primary) hypertension"), NAMES) == 0
+
+
+def test_a_condition_listed_under_another_wording_is_recognised():
+    patient = listing("Hypertensive heart disease")
+    assert settle_chronic_list(patient, diagnosed("Essential (primary) hypertension"), NAMES) == 0
+
+
+def test_an_acute_diagnosis_does_not_reach_the_problem_list():
+    patient = listing()
+    assert settle_chronic_list(patient, diagnosed("Uncomplicated malaria"), NAMES) == 0
+    assert patient["medical_conditions"] == []
+
+
+def test_two_long_term_diagnoses_are_both_added():
+    patient = listing()
+    added = settle_chronic_list(patient, diagnosed("Essential (primary) hypertension",
+                                                  "Chronic kidney disease, stage 3b"), NAMES)
+    assert added == 2 and len(patient["medical_conditions"]) == 2
+
+
+def test_a_family_the_corpus_has_no_name_for_is_left_alone():
+    """Adding a name the corpus does not use would introduce a second vocabulary."""
+    patient = listing()
+    assert settle_chronic_list(patient, diagnosed("Essential (primary) hypertension"), {}) == 0
+
+
+def test_settling_the_list_twice_changes_nothing_more():
+    patient = listing()
+    events = diagnosed("Essential (primary) hypertension")
+    settle_chronic_list(patient, events, NAMES)
+    assert settle_chronic_list(patient, events, NAMES) == 0

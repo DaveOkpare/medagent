@@ -97,3 +97,25 @@ def test_a_reply_without_usable_json_is_none(text):
 
 def test_a_reply_that_is_a_bare_list_is_not_an_object():
     assert parsed_object("[1, 2, 3]") is None
+
+
+# ---- salvaging a reply that will not decode --------------------------------------------------------
+
+
+def test_a_measurement_written_outside_its_quotes_is_still_read():
+    """`29.3 pg` is the value the model reported; only the quoting is wrong."""
+    reply = '{"metrics": [{"name": "MCH", "observed_value": 29.3 pg, "is_abnormal": false}]}'
+    assert parsed_object(reply)["metrics"][0]["observed_value"] == "29.3 pg"
+
+
+def test_a_reply_that_already_decodes_is_not_touched():
+    assert parsed_object('{"observed_value": "29.3 pg", "count": 5, "ratio": 1.5}') == {
+        "observed_value": "29.3 pg", "count": 5, "ratio": 1.5}
+
+
+def test_a_plain_number_is_left_as_a_number():
+    assert parsed_object('{"day": 3}')["day"] == 3
+
+
+def test_a_reply_broken_some_other_way_is_still_none():
+    assert parsed_object('{"metrics": [{"name": "MCH",,}]}') is None

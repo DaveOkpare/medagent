@@ -17384,7 +17384,8 @@
     "medical_conditions": [
       "Hypertension",
       "HIV/AIDS on antiretroviral therapy",
-      "Ischemic Heart Disease (stable angina)"
+      "Ischemic Heart Disease (stable angina)",
+      "Type 2 Diabetes Mellitus"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -23920,7 +23921,8 @@
     "proxy_details": null,
     "mrn_no": "EV000077",
     "medical_conditions": [
-      "Ischemic Heart Disease"
+      "Ischemic Heart Disease",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",

@@ -29071,7 +29071,8 @@
     "mrn_no": "PT000058",
     "medical_conditions": [
       "Chronic post-stroke care",
-      "Colorectal cancer"
+      "Colorectal cancer",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -68455,7 +68456,8 @@
     "medical_conditions": [
       "Chronic Obstructive Pulmonary Disease (COPD)",
       "Chronic Kidney Disease",
-      "Colorectal cancer symptom/screening query"
+      "Colorectal cancer symptom/screening query",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -71827,7 +71829,8 @@
     "medical_conditions": [
       "Asthma",
       "Cervical cancer",
-      "Chronic Kidney Disease"
+      "Chronic Kidney Disease",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -90780,7 +90783,8 @@
     "mrn_no": "PT000191",
     "medical_conditions": [
       "HIV/AIDS (on Antiretroviral Therapy)",
-      "Chronic Kidney Disease"
+      "Chronic Kidney Disease",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -155478,7 +155482,8 @@
     "medical_conditions": [
       "Type 2 Diabetes Mellitus",
       "Chronic Kidney Disease",
-      "Chronic post-stroke care"
+      "Chronic post-stroke care",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -175746,7 +175751,8 @@
     "proxy_details": null,
     "mrn_no": "PT000372",
     "medical_conditions": [
-      "Chronic Kidney Disease"
+      "Chronic Kidney Disease",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -192487,7 +192493,8 @@
     "mrn_no": "PT000409",
     "medical_conditions": [
       "Chronic Kidney Disease",
-      "Prostate cancer"
+      "Prostate cancer",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",

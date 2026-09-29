@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterator, List, Tuple
 
 from data.lab_panels import PANEL_PARAMETERS, RELATIONSHIPS
+from sampling.audit_clinical_correlation import incomplete_panels
 from jobs.common.patient_fields import flatten_patient_for_prompt
 from jobs.common.prompt_utils import render_json_schema_for_prompt, split_system_user
 from jobs.event_timeline.build_batch_input import build_prior_summary
@@ -60,8 +61,25 @@ def _load(cohort: str) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, List[Dict[s
     return {entry["mrn_no"]: entry for entry in patients}, emr
 
 
+def already_written(events: List[Dict[str, Any]], event_index: int) -> bool:
+    """Whether this visit has been written again already.
+
+    A rewrite is only stored once every panel it reports is complete, and a template-built visit never
+    was, so a complete report is the mark of one that has been through this stage.
+
+    Args:
+        events: The patient's encounters.
+        event_index: The visit in question.
+
+    Returns:
+        Whether the visit's report is complete.
+    """
+    event = next((item for item in events if item["metadata"]["event_index"] == event_index), None)
+    return event is not None and not next(iter(incomplete_panels(event)), None)
+
+
 def targets(cohort: str) -> Iterator[Tuple[Dict[str, Any], Dict[str, Any]]]:
-    """Every template-built visit of one cohort, with the patient it belongs to.
+    """Every template-built visit of one cohort still to be written again.
 
     Args:
         cohort: `train` or `eval`.
@@ -70,10 +88,10 @@ def targets(cohort: str) -> Iterator[Tuple[Dict[str, Any], Dict[str, Any]]]:
         (patient, the plan item for the visit).
     """
     listed = json.loads(LISTED.read_text(encoding="utf-8")).get(cohort) or []
-    patients, _ = _load(cohort)
+    patients, emr = _load(cohort)
     for row in listed:
         patient = patients.get(row["mrn_no"])
-        if patient is None:
+        if patient is None or already_written(emr.get(row["mrn_no"]) or [], row["event_index"]):
             continue
         item = next((entry for entry in patient.get("expected_event_timeline") or []
                      if entry.get("event_index") == row["event_index"]), None)
