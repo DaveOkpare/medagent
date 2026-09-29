@@ -43,6 +43,9 @@ CONVERSIONS: Dict[str, Tuple[str, Dict[str, float]]] = {
     "creatinine": (r"umol|μmol|µmol", {"mg/dl": 88.4}),
     "glucose": (r"mmol", {"mg/dl": 1 / 18.0}),
     "haemoglobin": (r"g/dl", {"g/l": 0.1}),
+    # A differential is reported as a share of the cells counted or as an absolute count, and a
+    # threshold written as a percentage means nothing against a count per litre.
+    "percent": (r"%", {}),
 }
 # (what the visit says, which measurement, which conversion, what the number has to be, how to say it).
 # Only pairings where the diagnosis *is* the number: an anaemia is a low haemoglobin by definition.
@@ -55,6 +58,21 @@ EXPECTATIONS = (
     (r"acute kidney injury", r"creatinine", "creatinine", lambda value: value > 110, "a raised creatinine"),
     (r"diabetic ketoacidosis", r"glucose", "glucose", lambda value: value > 13.9, "a high glucose"),
     (r"thrombocytopenia", r"platelet", None, lambda value: value < 150, "low platelets"),
+    # Now that a panel reports its whole printout, a red-cell index can be read against the kind of
+    # anaemia and a differential against the kind of infection. Each threshold is set where the number
+    # would rule the diagnosis out, not where it becomes typical: an audit for contradictions that
+    # reports atypical-but-possible records is worse than no audit, because the real faults get lost
+    # among them. A neutrophil share of 60 per cent does not rule out sepsis; a lymphocyte-predominant
+    # count does.
+    (r"iron deficiency", r"mean cell volume|^mcv$", None, lambda value: value < 95,
+     "a red cell volume iron deficiency could produce"),
+    (r"(?:b12|b 12|folate|pernicious) ", r"mean cell volume|^mcv$", None, lambda value: value > 80,
+     "a red cell volume a macrocytic anaemia could produce"),
+    (r"bacterial pneumonia|\bsepsis\b|septic shock|cellulitis|pyelonephritis|bacterial meningitis",
+     r"^neutrophils", "percent", lambda value: value > 45, "a neutrophil count not overtaken by "
+     "lymphocytes"),
+    (r"diabetic ketoacidosis", r"bicarbonate", None, lambda value: value < 18,
+     "the acidosis the diagnosis is defined by"),
 )
 COMPILED = tuple((re.compile(said, re.I), re.compile(measure, re.I), conversion, holds, says)
                  for said, measure, conversion, holds, says in EXPECTATIONS)
