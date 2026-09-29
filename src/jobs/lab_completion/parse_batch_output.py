@@ -12,10 +12,11 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from pydantic import ValidationError
 
+from data.clinical_text import as_name, folded
 from data.emr_refinement_seeds import canonical_panel, specimen_for
+from data.lab_panels import parameter_named
 from data.lab_values import outside_range
 from jobs.common.doubleword_batch_client import parsed_object, reply_text
-from jobs.emr_refinement.parse_batch_output import _metric_values
 from jobs.lab_completion.build_batch_input import COHORTS, DATA_DIR
 from sampling.audit_clinical_correlation import (
     broken_relationships,
@@ -33,7 +34,18 @@ def _dicts(value: Any) -> List[Dict[str, Any]]:
 
 
 def settled(panels: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """The reported panels under the names and containers the record keeps them by."""
+    """The reported panels under the names, containers and flags the record keeps them by.
+
+    An abnormal flag is not an independent fact -- it is whether the value falls outside the range
+    beside it -- so it is computed rather than taken on trust, and a report is not turned away over a
+    field that can be derived from the two numbers next to it.
+
+    Args:
+        panels: The panels as the laboratory handed them back, corrected in place.
+
+    Returns:
+        The same panels.
+    """
     for panel in panels:
         panel["panel_name"] = canonical_panel(str(panel.get("panel_name")))
         panel["specimen"] = specimen_for(panel.get("specimen"), panel["panel_name"])
@@ -41,13 +53,39 @@ def settled(panels: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             panel.pop("day", None)
         if not panel.get("indication"):
             panel.pop("indication", None)
+        for metric in _dicts(panel.get("metrics")):
+            abnormal = outside_range(metric.get("observed_value"), metric.get("reference_range"))
+            if abnormal is not None:
+                metric["is_abnormal"] = abnormal
     return panels
+
+
+def _values_by_parameter(panels: List[Dict[str, Any]]) -> Dict[str, set]:
+    """Every recorded value, keyed by the parameter it measures rather than by how it was written.
+
+    The completion is asked to name each parameter as the panel names it, so a result the record kept
+    under `platelets` comes back as `Platelet Count`. Keying on the written name would read that as the
+    result having been dropped.
+
+    Args:
+        panels: An encounter's laboratory reports.
+
+    Returns:
+        The folded values recorded for each parameter.
+    """
+    collected: Dict[str, set] = {}
+    for panel in panels:
+        named = canonical_panel(str(panel.get("panel_name")))
+        for metric in _dicts(panel.get("metrics")):
+            parameter = parameter_named(metric.get("name"), named) or as_name(metric.get("name"))
+            collected.setdefault(parameter, set()).add(folded(str(metric.get("observed_value"))))
+    return collected
 
 
 def _lost_results(reported: List[Dict[str, Any]], event: Dict[str, Any]) -> Optional[str]:
     """A result the report no longer carries, or `None` when every one survived."""
-    established = _metric_values(event.get("lab_results") or [])
-    kept = _metric_values(reported)
+    established = _values_by_parameter(event.get("lab_results") or [])
+    kept = _values_by_parameter(reported)
     lost = [metric for metric, values in established.items() if not values <= kept.get(metric, set())]
     return lost[0] if lost else None
 
@@ -89,11 +127,6 @@ def rejection(reported: List[Dict[str, Any]], event: Dict[str, Any]) -> Optional
     broken = next(iter(broken_relationships(candidate)), None)
     if broken:
         return f"{broken[0]}: {broken[1]} does not hold"
-    disagreeing = [metric.get("name") for panel in reported for metric in panel.get("metrics") or []
-                   if outside_range(metric.get("observed_value"), metric.get("reference_range"))
-                   not in (None, metric.get("is_abnormal"))]
-    if disagreeing:
-        return f"the abnormal flag on {disagreeing[0]} contradicts its own range"
     unsupported = next(iter(contradicted_expectations(candidate)), None)
     return f"a diagnosis its own numbers do not support: {unsupported}"[:MAX_COMPLAINT_CHARS] \
         if unsupported else None
