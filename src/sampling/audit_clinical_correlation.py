@@ -1,0 +1,196 @@
+"""Do a visit's numbers hold together, and do they say what the visit says happened?
+
+Three questions, none of which the other checks ask:
+
+* Is each panel complete? A full blood count reporting three of fourteen parameters is three lines
+  off an analyser printout, not a test a laboratory ran.
+* Do a panel's own numbers agree with each other? A haematocrit that is not about three times the
+  haemoglahin, or a differential that does not add to a hundred, is a panel assembled parameter by
+  parameter rather than measured from one sample.
+* Does the number match the illness? Only where the visit is making the diagnosis, because a treated
+  hypothyroid patient has a normal thyroid result and that is the point of treating them, and only
+  where the unit beside the number can be read, because the corpus records creatinine in both
+  micromoles and milligrams per decilitre.
+
+Usage:
+    python src/sampling/audit_clinical_correlation.py
+    python src/sampling/audit_clinical_correlation.py --examples 6
+"""
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any, Dict, Iterator, List, Optional, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.emr_refinement_seeds import canonical_panel
+from data.lab_panels import RELATIONSHIPS, folded, missing_from, parameter_named
+from data.lab_values import outside_range, reading
+
+DATA_DIR = ROOT / "data"
+COHORTS: Dict[str, Tuple[str, str]] = {"train": ("patients.json", "emr.json"),
+                                       "eval": ("patient_eval.json", "emr_eval.json")}
+MAKING_THE_DIAGNOSIS = re.compile(r"^Acute|^Subacute", re.I)
+# A measurement whose threshold only means something in one unit, and how to reach that unit from the
+# other one the corpus uses.
+CONVERSIONS: Dict[str, Tuple[str, Dict[str, float]]] = {
+    "creatinine": (r"umol|μmol|µmol", {"mg/dl": 88.4}),
+    "glucose": (r"mmol", {"mg/dl": 1 / 18.0}),
+    "haemoglobin": (r"g/dl", {"g/l": 0.1}),
+}
+# (what the visit says, which measurement, which conversion, what the number has to be, how to say it).
+# Only pairings where the diagnosis *is* the number: an anaemia is a low haemoglobin by definition.
+EXPECTATIONS = (
+    (r"\banaemia\b|\banemia\b", r"haemoglobin|hemoglobin|^hb$", "haemoglobin",
+     lambda value: value < 12.0, "a low haemoglobin"),
+    (r"hypokalaemia|hypokalemia", r"potassium", None, lambda value: value < 3.5, "a low potassium"),
+    (r"hyperkalaemia|hyperkalemia", r"potassium", None, lambda value: value > 5.5, "a high potassium"),
+    (r"hyponatraemia|hyponatremia", r"sodium", None, lambda value: value < 135, "a low sodium"),
+    (r"acute kidney injury", r"creatinine", "creatinine", lambda value: value > 110, "a raised creatinine"),
+    (r"diabetic ketoacidosis", r"glucose", "glucose", lambda value: value > 13.9, "a high glucose"),
+    (r"thrombocytopenia", r"platelet", None, lambda value: value < 150, "low platelets"),
+)
+COMPILED = tuple((re.compile(said, re.I), re.compile(measure, re.I), conversion, holds, says)
+                 for said, measure, conversion, holds, says in EXPECTATIONS)
+
+
+def _in_threshold_unit(conversion: Optional[str], value: float, written: str) -> Optional[float]:
+    """The value in the unit its threshold is written in, or `None` when the unit cannot be read.
+
+    Args:
+        conversion: The key in `CONVERSIONS`, or `None` when the measurement has only one unit.
+        value: The number as recorded.
+        written: The result as recorded, unit and all.
+
+    Returns:
+        The converted value.
+    """
+    if conversion is None:
+        return value
+    native, others = CONVERSIONS[conversion]
+    lowered = written.lower().replace(" ", "")
+    for fragment, factor in others.items():
+        if fragment in lowered:
+            return value * factor
+    return value if re.search(native, lowered) else None
+
+
+def _panels(event: Dict[str, Any]) -> Iterator[Tuple[str, List[Dict[str, Any]]]]:
+    """Each of an encounter's laboratory reports, under the name it is recorded by."""
+    for panel in event.get("lab_results") or []:
+        yield canonical_panel(str(panel.get("panel_name") or "")), list(panel.get("metrics") or [])
+
+
+def incomplete_panels(event: Dict[str, Any]) -> Iterator[Tuple[str, Tuple[str, ...]]]:
+    """Every panel of this encounter that reports fewer parameters than the test has."""
+    for panel, metrics in _panels(event):
+        absent = missing_from(tuple(str(metric.get("name")) for metric in metrics), panel)
+        if absent:
+            yield panel, absent
+
+
+def broken_relationships(event: Dict[str, Any]) -> Iterator[Tuple[str, str]]:
+    """Every arithmetic fact that fails between a panel's own numbers."""
+    for panel, metrics in _panels(event):
+        held = {}
+        for metric in metrics:
+            named = parameter_named(metric.get("name"), panel)
+            value = reading(metric.get("observed_value"))
+            if named is not None and value is not None:
+                held.setdefault(named, value)
+        for relationship in RELATIONSHIPS.get(panel, ()):
+            values = [held.get(parameter) for parameter in relationship.parameters]
+            if any(value is None for value in values):
+                continue
+            if not relationship.holds(*values):
+                yield panel, relationship.says
+
+
+def disagreeing_flags(event: Dict[str, Any]) -> Iterator[Tuple[str, str]]:
+    """Every result whose abnormal flag contradicts the number and the range beside it."""
+    for panel, metrics in _panels(event):
+        for metric in metrics:
+            abnormal = outside_range(metric.get("observed_value"), metric.get("reference_range"))
+            if abnormal is not None and metric.get("is_abnormal") is not abnormal:
+                yield panel, f"{metric.get('name')} = {metric.get('observed_value')} " \
+                             f"(ref {metric.get('reference_range')}) flagged {metric.get('is_abnormal')}"
+
+
+def _recorded_illness(event: Dict[str, Any]) -> str:
+    """What this visit says the patient had, as one folded string."""
+    meta = event["metadata"]
+    return " ; ".join([folded(meta.get("linked_condition"))]
+                      + [folded(entry.get("name")) for entry in meta.get("diagnoses") or []])
+
+
+def contradicted_expectations(event: Dict[str, Any]) -> Iterator[str]:
+    """Every diagnosis this visit makes that its own numbers do not support."""
+    if not MAKING_THE_DIAGNOSIS.search(str(event["metadata"].get("acuity") or "")):
+        return
+    said = _recorded_illness(event)
+    readings = [(folded(metric.get("name")), reading(metric.get("observed_value")),
+                 str(metric.get("observed_value") or ""))
+                for _, metrics in _panels(event) for metric in metrics]
+    for diagnosis, measure, conversion, holds, says in COMPILED:
+        if not diagnosis.search(said):
+            continue
+        found = [converted for name, value, written in readings
+                 if measure.search(name) and value is not None
+                 for converted in (_in_threshold_unit(conversion, value, written),) if converted is not None]
+        if found and not any(holds(value) for value in found):
+            yield f"{says} was expected and the record shows {found}"
+
+
+def audit(cohort: str) -> Tuple[Counter, Dict[str, List[str]]]:
+    """Count every finding in one cohort, keeping an example of each.
+
+    Args:
+        cohort: `train` or `eval`.
+
+    Returns:
+        (counts by finding, examples by finding).
+    """
+    _, emr_file = COHORTS[cohort]
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    counts: Counter = Counter()
+    examples: Dict[str, List[str]] = defaultdict(list)
+    for mrn, events in emr.items():
+        for event in events:
+            where = f"{mrn}:X{event['metadata']['event_index']}"
+            for panel, absent in incomplete_panels(event):
+                counts[f"{panel} missing {len(absent)} of its parameters"] += 1
+                examples[f"{panel} missing {len(absent)} of its parameters"].append(
+                    f"{where} has no {', '.join(absent[:4])}")
+            for panel, says in broken_relationships(event):
+                counts[f"{panel}: {says}"] += 1
+                examples[f"{panel}: {says}"].append(where)
+            for panel, says in disagreeing_flags(event):
+                counts["a flag contradicting the result beside it"] += 1
+                examples["a flag contradicting the result beside it"].append(f"{where} {panel} {says}")
+            for says in contradicted_expectations(event):
+                counts["a diagnosis its own numbers do not support"] += 1
+                examples["a diagnosis its own numbers do not support"].append(f"{where} {says}")
+    return counts, examples
+
+
+def main() -> None:
+    """Report every finding in both cohorts."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--examples", type=int, default=2, help="how many examples to print per finding")
+    arguments = parser.parse_args()
+    for cohort in COHORTS:
+        counts, examples = audit(cohort)
+        print(f"\n=== {cohort}: {sum(counts.values())} findings")
+        for finding, count in counts.most_common():
+            print(f"  {count:6d}  {finding}")
+            for example in examples[finding][:arguments.examples]:
+                print(f"            e.g. {example}")
+
+
+if __name__ == "__main__":
+    main()

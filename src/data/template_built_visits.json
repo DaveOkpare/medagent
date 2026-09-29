@@ -1,0 +1,486 @@
+{
+  "train": [
+    {
+      "mrn_no": "PT000009",
+      "event_index": 24,
+      "linked_condition": "Chronic post-stroke care"
+    },
+    {
+      "mrn_no": "PT000029",
+      "event_index": 3,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000042",
+      "event_index": 9,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "PT000043",
+      "event_index": 15,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "PT000058",
+      "event_index": 18,
+      "linked_condition": "Chronic post-stroke care"
+    },
+    {
+      "mrn_no": "PT000059",
+      "event_index": 1,
+      "linked_condition": "Type 1 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000079",
+      "event_index": 1,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000099",
+      "event_index": 3,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000099",
+      "event_index": 4,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000099",
+      "event_index": 5,
+      "linked_condition": "Dyslipidemia"
+    },
+    {
+      "mrn_no": "PT000101",
+      "event_index": 8,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "PT000127",
+      "event_index": 15,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "PT000135",
+      "event_index": 19,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "PT000141",
+      "event_index": 22,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000143",
+      "event_index": 16,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000149",
+      "event_index": 16,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000152",
+      "event_index": 10,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "PT000156",
+      "event_index": 3,
+      "linked_condition": "Alzheimer's Disease"
+    },
+    {
+      "mrn_no": "PT000156",
+      "event_index": 4,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000156",
+      "event_index": 5,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000156",
+      "event_index": 6,
+      "linked_condition": "Urinary incontinence in the elderly"
+    },
+    {
+      "mrn_no": "PT000158",
+      "event_index": 1,
+      "linked_condition": "Type 1 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000166",
+      "event_index": 3,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000166",
+      "event_index": 4,
+      "linked_condition": "Dyslipidemia"
+    },
+    {
+      "mrn_no": "PT000166",
+      "event_index": 5,
+      "linked_condition": "Obesity"
+    },
+    {
+      "mrn_no": "PT000185",
+      "event_index": 16,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000191",
+      "event_index": 1,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "PT000191",
+      "event_index": 2,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000196",
+      "event_index": 17,
+      "linked_condition": "Sickle Cell Disease"
+    },
+    {
+      "mrn_no": "PT000197",
+      "event_index": 21,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "PT000214",
+      "event_index": 1,
+      "linked_condition": "Type 1 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000241",
+      "event_index": 14,
+      "linked_condition": "Liver cirrhosis / chronic liver disease"
+    },
+    {
+      "mrn_no": "PT000285",
+      "event_index": 19,
+      "linked_condition": "Liver cirrhosis / chronic liver disease"
+    },
+    {
+      "mrn_no": "PT000292",
+      "event_index": 11,
+      "linked_condition": "Liver cirrhosis / chronic liver disease"
+    },
+    {
+      "mrn_no": "PT000298",
+      "event_index": 19,
+      "linked_condition": "Liver cirrhosis / chronic liver disease"
+    },
+    {
+      "mrn_no": "PT000325",
+      "event_index": 19,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000328",
+      "event_index": 3,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000343",
+      "event_index": 1,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000357",
+      "event_index": 13,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "PT000372",
+      "event_index": 17,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000401",
+      "event_index": 2,
+      "linked_condition": "Type 1 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000403",
+      "event_index": 15,
+      "linked_condition": "Type 1 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000409",
+      "event_index": 11,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000434",
+      "event_index": 5,
+      "linked_condition": "Chronic Heart Failure"
+    }
+  ],
+  "eval": [
+    {
+      "mrn_no": "EV000008",
+      "event_index": 18,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "EV000016",
+      "event_index": 1,
+      "linked_condition": "Epilepsy"
+    },
+    {
+      "mrn_no": "EV000016",
+      "event_index": 2,
+      "linked_condition": "Cerebral Palsy"
+    },
+    {
+      "mrn_no": "EV000016",
+      "event_index": 3,
+      "linked_condition": "Chronic Otitis Media"
+    },
+    {
+      "mrn_no": "EV000038",
+      "event_index": 1,
+      "linked_condition": "Epilepsy, on treatment"
+    },
+    {
+      "mrn_no": "EV000040",
+      "event_index": 2,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "EV000047",
+      "event_index": 2,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "EV000047",
+      "event_index": 3,
+      "linked_condition": "Diabetic Peripheral Neuropathy"
+    },
+    {
+      "mrn_no": "EV000054",
+      "event_index": 1,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "EV000054",
+      "event_index": 2,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "EV000060",
+      "event_index": 22,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "EV000069",
+      "event_index": 9,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "EV000071",
+      "event_index": 24,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "EV000076",
+      "event_index": 1,
+      "linked_condition": "Alcohol Use Disorder"
+    },
+    {
+      "mrn_no": "EV000077",
+      "event_index": 4,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "EV000084",
+      "event_index": 1,
+      "linked_condition": "Generalized Anxiety Disorder"
+    },
+    {
+      "mrn_no": "EV000084",
+      "event_index": 2,
+      "linked_condition": "Epilepsy, on treatment"
+    },
+    {
+      "mrn_no": "EV000085",
+      "event_index": 1,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "EV000085",
+      "event_index": 2,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "EV000102",
+      "event_index": 2,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "EV000103",
+      "event_index": 11,
+      "linked_condition": "Liver cirrhosis / chronic liver disease"
+    },
+    {
+      "mrn_no": "EV000115",
+      "event_index": 2,
+      "linked_condition": "Chronic Lower Back Pain"
+    },
+    {
+      "mrn_no": "EV000123",
+      "event_index": 8,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "EV000127",
+      "event_index": 23,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "EV000136",
+      "event_index": 1,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "EV000136",
+      "event_index": 2,
+      "linked_condition": "Major depressive disorder"
+    },
+    {
+      "mrn_no": "EV000138",
+      "event_index": 1,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "EV000144",
+      "event_index": 1,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "EV000144",
+      "event_index": 2,
+      "linked_condition": "Atrial Fibrillation"
+    },
+    {
+      "mrn_no": "EV000144",
+      "event_index": 3,
+      "linked_condition": "Bipolar Disorder"
+    },
+    {
+      "mrn_no": "EV000147",
+      "event_index": 3,
+      "linked_condition": "Epilepsy, on treatment"
+    },
+    {
+      "mrn_no": "EV000151",
+      "event_index": 1,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "EV000151",
+      "event_index": 2,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "EV000159",
+      "event_index": 1,
+      "linked_condition": "Epilepsy, on treatment"
+    },
+    {
+      "mrn_no": "EV000159",
+      "event_index": 2,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "EV000161",
+      "event_index": 1,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "EV000166",
+      "event_index": 3,
+      "linked_condition": "Alcohol Use Disorder"
+    },
+    {
+      "mrn_no": "EV000170",
+      "event_index": 1,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "EV000170",
+      "event_index": 2,
+      "linked_condition": "Osteoarthritis"
+    },
+    {
+      "mrn_no": "EV000171",
+      "event_index": 20,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "EV000181",
+      "event_index": 24,
+      "linked_condition": "Ischemic Heart Disease (stable angina)"
+    },
+    {
+      "mrn_no": "EV000198",
+      "event_index": 1,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "EV000201",
+      "event_index": 2,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "EV000211",
+      "event_index": 1,
+      "linked_condition": "Diabetic Peripheral Neuropathy"
+    },
+    {
+      "mrn_no": "EV000211",
+      "event_index": 2,
+      "linked_condition": "Generalized Anxiety Disorder"
+    },
+    {
+      "mrn_no": "EV000220",
+      "event_index": 1,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "EV000220",
+      "event_index": 2,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "EV000220",
+      "event_index": 3,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "EV000225",
+      "event_index": 1,
+      "linked_condition": "Major depressive disorder"
+    },
+    {
+      "mrn_no": "EV000225",
+      "event_index": 2,
+      "linked_condition": "Peptic Ulcer Disease"
+    },
+    {
+      "mrn_no": "EV000237",
+      "event_index": 2,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "EV000237",
+      "event_index": 3,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    }
+  ]
+}
