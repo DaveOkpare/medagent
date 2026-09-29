@@ -29,7 +29,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.emr_refinement_seeds import canonical_panel
-from data.lab_panels import RELATIONSHIPS, folded, missing_from, parameter_named
+from data.clinical_text import as_name
+from data.lab_panels import RELATIONSHIPS, missing_from, parameter_named
 from data.lab_values import outside_range, reading
 
 DATA_DIR = ROOT / "data"
@@ -124,8 +125,8 @@ def disagreeing_flags(event: Dict[str, Any]) -> Iterator[Tuple[str, str]]:
 def _recorded_illness(event: Dict[str, Any]) -> str:
     """What this visit says the patient had, as one folded string."""
     meta = event["metadata"]
-    return " ; ".join([folded(meta.get("linked_condition"))]
-                      + [folded(entry.get("name")) for entry in meta.get("diagnoses") or []])
+    return " ; ".join([as_name(meta.get("linked_condition"))]
+                      + [as_name(entry.get("name")) for entry in meta.get("diagnoses") or []])
 
 
 def contradicted_expectations(event: Dict[str, Any]) -> Iterator[str]:
@@ -133,7 +134,7 @@ def contradicted_expectations(event: Dict[str, Any]) -> Iterator[str]:
     if not MAKING_THE_DIAGNOSIS.search(str(event["metadata"].get("acuity") or "")):
         return
     said = _recorded_illness(event)
-    readings = [(folded(metric.get("name")), reading(metric.get("observed_value")),
+    readings = [(as_name(metric.get("name")), reading(metric.get("observed_value")),
                  str(metric.get("observed_value") or ""))
                 for _, metrics in _panels(event) for metric in metrics]
     for diagnosis, measure, conversion, holds, says in COMPILED:

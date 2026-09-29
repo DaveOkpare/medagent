@@ -9,6 +9,7 @@ there is no single progress number.
 
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any, Dict, Iterator, Optional
 
@@ -144,8 +145,22 @@ def reply_text(answer: Dict[str, Any]) -> str:
     return ""
 
 
+# A measurement written as JSON would write a number, with its unit left outside the quotes:
+# `"observed_value": 29.3 pg,`. The value is what the model reported; only the quoting is wrong.
+UNQUOTED_MEASUREMENT = re.compile(r'(:\s*)(-?\d[\d,]*(?:\.\d+)?\s+[^",}\]\n]+?)(\s*[,}])')
+
+
+def _quoted_measurements(text: str) -> str:
+    """The reply with any unquoted measurement put in quotes, so it can be decoded."""
+    return UNQUOTED_MEASUREMENT.sub(lambda found: f'{found.group(1)}"{found.group(2).strip()}"{found.group(3)}',
+                                    text)
+
+
 def parsed_object(text: str) -> Optional[Dict[str, Any]]:
     """The JSON object in a reply, or `None` when there is not one.
+
+    A reply that fails to decode is tried once more with its unquoted measurements quoted, since a
+    unit written outside the quotes is a syntax slip rather than a different answer.
 
     Args:
         text: The reply text.
@@ -157,8 +172,11 @@ def parsed_object(text: str) -> Optional[Dict[str, Any]]:
     opening = stripped.find("{")
     if opening < 0:
         return None
-    try:
-        decoded = json.loads(stripped[opening: stripped.rfind("}") + 1])
-    except json.JSONDecodeError:
-        return None
-    return decoded if isinstance(decoded, dict) else None
+    body = stripped[opening: stripped.rfind("}") + 1]
+    for candidate in (body, _quoted_measurements(body)):
+        try:
+            decoded = json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+        return decoded if isinstance(decoded, dict) else None
+    return None

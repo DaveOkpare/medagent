@@ -16,38 +16,11 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from pydantic import ValidationError
 
+from data.clinical_text import folded as _folded
 from data.emr_refinement_seeds import NOT_STATED, canonical_panel, settled_imaging, specimen_for
-from schema.EMR import FluidBalance, ImagingInvestigationReport, LabInvestigationReport, ObservationRound
-
-# The corpus writes clinical text with typographic hyphens and thin spaces, so the same panel can be
-# spelled two ways. Comparisons fold them; what is stored keeps the spelling it came with.
-TYPOGRAPHY = str.maketrans({character: "-" for character in "\u2010\u2011\u2012\u2013\u2014\u2212"}
-                           | {character: " " for character in "\u00a0\u2007\u2009\u202f"})
-
-
-# British and American clinical spelling both appear in the corpus by design, and a model told to
-# keep the British forms will hand back `Haemoglobin` for a panel the record calls `Hemoglobin`.
-SPELLINGS = (("haem", "hem"), ("oe", "e"), ("ae", "e"))
-
-
-def _folded(text: str) -> str:
-    """A name reduced to what two spellings of it have in common.
-
-    Typographic hyphens and thin spaces fold to their plain forms, and the British clinical spellings
-    fold to the American ones, so a comparison turns on the value rather than on the orthography.
-
-    Args:
-        text: A panel name, a metric name or a recorded value.
-
-    Returns:
-        The folded form, for comparison only.
-    """
-    folded = " ".join(text.translate(TYPOGRAPHY).lower().split())
-    for british, american in SPELLINGS:
-        folded = folded.replace(british, american)
-    return folded
 from jobs.common.doubleword_batch_client import parsed_object, reply_text
 from jobs.emr_refinement.build_batch_input import COHORTS, DATA_DIR, DISCHARGE_NOTE, is_admission
+from schema.EMR import FluidBalance, ImagingInvestigationReport, LabInvestigationReport, ObservationRound
 
 # A chart with fewer rounds than this is not a chart.
 MIN_ROUNDS_PER_DAY = 2

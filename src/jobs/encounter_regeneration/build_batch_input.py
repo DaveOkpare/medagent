@@ -35,8 +35,12 @@ def _complete_panels_brief() -> str:
              "measures. Order whichever investigations this presentation calls for, and report each "
              "one in full:"]
     lines += [f"- {panel}: {', '.join(parameters)}" for panel, parameters in PANEL_PARAMETERS.items()]
+    lines.append("Name each panel exactly as it is named above. A laboratory handed one serum sample "
+                 "runs the whole panel on it, so ordering `Electrolytes and Renal Function` reports the "
+                 "electrolytes as well as the renal function -- there is no shorter version of it.")
     lines.append("Every parameter carries its own value, its own reference range and its own abnormal "
-                 "flag, and the flag agrees with whether the value falls outside the range.")
+                 "flag, and the flag agrees with whether the value falls outside the range. Every value "
+                 "is a string, with its unit inside the quotes: \"29.3 pg\", not 29.3 pg.")
     lines.append("The numbers are measured from one sample, so they have to agree with each other:")
     lines += [f"- {relationship.says}"
               for relationships in RELATIONSHIPS.values() for relationship in relationships]

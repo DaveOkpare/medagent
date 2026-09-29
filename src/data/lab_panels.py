@@ -11,9 +11,10 @@ them. Numbers that ignore those are a panel assembled parameter by parameter rat
 from one sample, and no reader would believe it.
 """
 
-import re
 from dataclasses import dataclass
 from typing import Dict, Optional, Tuple
+
+from data.clinical_text import as_name, spellings_of
 
 # Every parameter a panel reports, under the name the corpus records it by. A panel absent from here
 # measures one thing -- a random glucose, a C-reactive protein, a rapid antigen -- and is complete as
@@ -162,24 +163,24 @@ RELATIONSHIPS: Dict[str, Tuple[Relationship, ...]] = {
 }
 
 
-def folded(name: object) -> str:
-    """A parameter name reduced to what two spellings of it have in common."""
-    return re.sub(r"[^a-z0-9]+", " ", str(name or "").lower()).strip()
-
-
 def parameter_named(written: object, panel: str) -> Optional[str]:
     """Which of a panel's parameters this recorded name is, or `None` when it is none of them.
 
+    A report names a measurement the way an analyser prints it -- `Hb`, `Mean Cell Hemoglobin`,
+    `Free Thyroxine (Free T4)` -- so every way of writing the name is compared, not just the one the
+    schema happens to use.
+
     Args:
-        written: The name as the report records it, e.g. `'Hb'` or `'WBC'`.
+        written: The name as the report records it.
         panel: The canonical panel name.
 
     Returns:
         The canonical parameter name.
     """
-    wanted = folded(written)
+    meant = spellings_of(written)
     for parameter in PANEL_PARAMETERS.get(panel, ()):
-        if wanted == folded(parameter) or wanted in PARAMETER_ALIASES.get(parameter, ()):
+        known = {as_name(parameter)} | {as_name(alias) for alias in PARAMETER_ALIASES.get(parameter, ())}
+        if meant & known:
             return parameter
     return None
 
