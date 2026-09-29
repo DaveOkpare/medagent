@@ -30932,35 +30932,6 @@
       },
       {
         "event_index": 18,
-        "planned_date_offset": "-2 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Mild",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Postpartum depression",
-        "encounter_summary": "Chiamaka was seen in clinic with tearfulness, low mood, feeling unable to cope with the baby, poor sleep even when the baby sleeps and anxiety for 3 weeks since delivery. Tearful, low mood, anxious, coherent, no psychotic features, EPDS score 16, baby well-cared-for. Diagnosed with Postpartum depression; psychoeducation, family support with night feeds, peer support group, sertraline (compatible with breastfeeding), review in 1 week.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Postpartum depression"
-          ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
-          "lab_highlights": [
-            "Full Blood Count: Hemoglobin 11.0 g/dL",
-            "Thyroid Function Tests: within normal limits"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "sertraline 50 mg once daily"
-          ],
-          "note_highlights": [
-            "Tearful, low mood, anxious, coherent, no psychotic features, EPDS score 16, baby well-cared-for"
-          ]
-        }
-      },
-      {
-        "event_index": 19,
         "planned_date_offset": "-7 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -30996,7 +30967,7 @@
         }
       },
       {
-        "event_index": 20,
+        "event_index": 19,
         "planned_date_offset": "-6 months",
         "care_setting": "Emergency Department",
         "severity": "Life Threatening",
@@ -31029,7 +31000,7 @@
         }
       },
       {
-        "event_index": 21,
+        "event_index": 20,
         "planned_date_offset": "-5 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -31054,7 +31025,7 @@
         }
       },
       {
-        "event_index": 22,
+        "event_index": 21,
         "planned_date_offset": "-4 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -31090,7 +31061,7 @@
         }
       },
       {
-        "event_index": 23,
+        "event_index": 22,
         "planned_date_offset": "-4 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -31120,6 +31091,35 @@
           ],
           "note_highlights": [
             "Severely hypertensive, drowsy but rousable, hyperreflexia with clonus, generalised oedema, fundal height consistent with 34 weeks, fetal heart 148"
+          ]
+        }
+      },
+      {
+        "event_index": 23,
+        "planned_date_offset": "-2 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Postpartum depression",
+        "encounter_summary": "Chiamaka was seen in clinic with tearfulness, low mood, feeling unable to cope with the baby, poor sleep even when the baby sleeps and anxiety for 3 weeks since delivery. Tearful, low mood, anxious, coherent, no psychotic features, EPDS score 16, baby well-cared-for. Diagnosed with Postpartum depression; psychoeducation, family support with night feeds, peer support group, sertraline (compatible with breastfeeding), review in 1 week.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Postpartum depression"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Full Blood Count: Hemoglobin 11.0 g/dL",
+            "Thyroid Function Tests: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "sertraline 50 mg once daily"
+          ],
+          "note_highlights": [
+            "Tearful, low mood, anxious, coherent, no psychotic features, EPDS score 16, baby well-cared-for"
           ]
         }
       },
@@ -175774,6 +175774,34 @@
     "expected_event_timeline": [
       {
         "event_index": 1,
+        "planned_date_offset": "-555 days",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Vitamin A deficiency (night blindness)",
+        "encounter_summary": "Comfort was seen in clinic with difficulty seeing in dim light and at dusk with dry eyes for 6 weeks, with a diet low in animal foods and leafy greens. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity. Diagnosed with Vitamin A deficiency with night blindness; vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Vitamin A deficiency with night blindness"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [
+            "Serum Retinol: Retinol 0.5 umol/L"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "vitamin A (retinol) 200000 IU every 24 hours"
+          ],
+          "note_highlights": [
+            "Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity"
+          ]
+        }
+      },
+      {
+        "event_index": 2,
         "planned_date_offset": "-365 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -175800,7 +175828,61 @@
         }
       },
       {
-        "event_index": 2,
+        "event_index": 3,
+        "planned_date_offset": "-12 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Breast engorgement in a breastfeeding mother",
+        "encounter_summary": "Comfort was seen in clinic with both breasts hard, swollen and painful for 2 days, with the baby struggling to latch since the milk came in. Both breasts uniformly firm, warm and tender with taut shiny skin and flattened areolae, no localised redness or fluctuance, afebrile. Diagnosed with Breast engorgement in lactation; feed on demand at least 8-12 times a day, reverse-pressure softening and hand expression before latching to soften the areola, cool compresses between feeds, paracetamol or ibuprofen, lactation counsellor review in 48 hours.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Breast engorgement in lactation"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "paracetamol 1000 mg four times daily",
+            "ibuprofen 400 mg three times daily"
+          ],
+          "note_highlights": [
+            "Both breasts uniformly firm, warm and tender with taut shiny skin and flattened areolae, no localised redness or fluctuance, afebrile"
+          ]
+        }
+      },
+      {
+        "event_index": 4,
+        "planned_date_offset": "-12 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Breast engorgement in a breastfeeding mother",
+        "encounter_summary": "Comfort was seen in clinic with both breasts hard, swollen and painful for 2 days, with the baby struggling to latch since the milk came in. Both breasts uniformly firm, warm and tender with taut shiny skin and flattened areolae, no localised redness or fluctuance, afebrile. Diagnosed with Breast engorgement in lactation; feed on demand at least 8-12 times a day, reverse-pressure softening and hand expression before latching to soften the areola, cool compresses between feeds, paracetamol or ibuprofen, lactation counsellor review in 48 hours.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Breast engorgement in lactation"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "paracetamol 1000 mg four times daily",
+            "ibuprofen 400 mg three times daily"
+          ],
+          "note_highlights": [
+            "Both breasts uniformly firm, warm and tender with taut shiny skin and flattened areolae, no localised redness or fluctuance, afebrile"
+          ]
+        }
+      },
+      {
+        "event_index": 5,
         "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -175828,7 +175910,7 @@
         }
       },
       {
-        "event_index": 3,
+        "event_index": 6,
         "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -175858,7 +175940,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 7,
         "planned_date_offset": "-215 days",
         "care_setting": "Emergency Department",
         "severity": "Life Threatening",
@@ -175888,7 +175970,7 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 8,
         "planned_date_offset": "-6 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -175914,7 +175996,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 9,
         "planned_date_offset": "-4 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -175939,7 +176021,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 10,
         "planned_date_offset": "-4 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -175973,7 +176055,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 11,
         "planned_date_offset": "-3 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -176001,7 +176083,7 @@
         }
       },
       {
-        "event_index": 9,
+        "event_index": 12,
         "planned_date_offset": "-3 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -176032,88 +176114,6 @@
           ],
           "note_highlights": [
             "Anuric, confused, bibasal crackles and pericardial rub, potassium critically high on bloods"
-          ]
-        }
-      },
-      {
-        "event_index": 10,
-        "planned_date_offset": "-12 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Breast engorgement in a breastfeeding mother",
-        "encounter_summary": "Comfort was seen in clinic with both breasts hard, swollen and painful for 2 days, with the baby struggling to latch since the milk came in. Both breasts uniformly firm, warm and tender with taut shiny skin and flattened areolae, no localised redness or fluctuance, afebrile. Diagnosed with Breast engorgement in lactation; feed on demand at least 8-12 times a day, reverse-pressure softening and hand expression before latching to soften the areola, cool compresses between feeds, paracetamol or ibuprofen, lactation counsellor review in 48 hours.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Breast engorgement in lactation"
-          ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
-          "lab_highlights": [],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "paracetamol 1000 mg four times daily",
-            "ibuprofen 400 mg three times daily"
-          ],
-          "note_highlights": [
-            "Both breasts uniformly firm, warm and tender with taut shiny skin and flattened areolae, no localised redness or fluctuance, afebrile"
-          ]
-        }
-      },
-      {
-        "event_index": 11,
-        "planned_date_offset": "-555 days",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Vitamin A deficiency (night blindness)",
-        "encounter_summary": "Comfort was seen in clinic with difficulty seeing in dim light and at dusk with dry eyes for 6 weeks, with a diet low in animal foods and leafy greens. Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity. Diagnosed with Vitamin A deficiency with night blindness; vitamin A 200,000 IU on days 1, 2 and 14 (lower daily dosing if pregnant), dietary counselling on liver, eggs, orange fruits and dark green leaves, household screening.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Vitamin A deficiency with night blindness"
-          ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
-          "lab_highlights": [
-            "Serum Retinol: Retinol 0.5 umol/L"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "vitamin A (retinol) 200000 IU every 24 hours"
-          ],
-          "note_highlights": [
-            "Dry conjunctiva with Bitot's spots temporally, clear cornea, normal daytime visual acuity"
-          ]
-        }
-      },
-      {
-        "event_index": 12,
-        "planned_date_offset": "-12 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Breast engorgement in a breastfeeding mother",
-        "encounter_summary": "Comfort was seen in clinic with both breasts hard, swollen and painful for 2 days, with the baby struggling to latch since the milk came in. Both breasts uniformly firm, warm and tender with taut shiny skin and flattened areolae, no localised redness or fluctuance, afebrile. Diagnosed with Breast engorgement in lactation; feed on demand at least 8-12 times a day, reverse-pressure softening and hand expression before latching to soften the areola, cool compresses between feeds, paracetamol or ibuprofen, lactation counsellor review in 48 hours.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Breast engorgement in lactation"
-          ],
-          "vitals_highlights": [
-            "Vital signs within normal limits for age"
-          ],
-          "lab_highlights": [],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "paracetamol 1000 mg four times daily",
-            "ibuprofen 400 mg three times daily"
-          ],
-          "note_highlights": [
-            "Both breasts uniformly firm, warm and tender with taut shiny skin and flattened areolae, no localised redness or fluctuance, afebrile"
           ]
         }
       },
@@ -209302,6 +209302,33 @@
     "expected_event_timeline": [
       {
         "event_index": 1,
+        "planned_date_offset": "-23 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Breast engorgement in a breastfeeding mother",
+        "encounter_summary": "Bethlehem was seen in clinic with both breasts hard, swollen and painful for 3 days, with the baby struggling to latch since the milk came in. Both breasts uniformly firm, warm and tender with taut shiny skin and flattened areolae, no localised redness or fluctuance, afebrile. Diagnosed with Breast engorgement in lactation; feed on demand at least 8-12 times a day, reverse-pressure softening and hand expression before latching to soften the areola, cool compresses between feeds, paracetamol or ibuprofen, lactation counsellor review in 48 hours.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Breast engorgement in lactation"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits for age"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "paracetamol 1000 mg four times daily",
+            "ibuprofen 400 mg three times daily"
+          ],
+          "note_highlights": [
+            "Both breasts uniformly firm, warm and tender with taut shiny skin and flattened areolae, no localised redness or fluctuance, afebrile"
+          ]
+        }
+      },
+      {
+        "event_index": 2,
         "planned_date_offset": "-20 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -209331,7 +209358,7 @@
         }
       },
       {
-        "event_index": 2,
+        "event_index": 3,
         "planned_date_offset": "-1.2 years",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -209358,34 +209385,41 @@
         }
       },
       {
-        "event_index": 3,
-        "planned_date_offset": "-23 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Mild",
+        "event_index": 4,
+        "planned_date_offset": "-13 months",
+        "care_setting": "Surgical Inpatient Ward / Operating Room",
+        "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Breast engorgement in a breastfeeding mother",
-        "encounter_summary": "Bethlehem was seen in clinic with both breasts hard, swollen and painful for 3 days, with the baby struggling to latch since the milk came in. Both breasts uniformly firm, warm and tender with taut shiny skin and flattened areolae, no localised redness or fluctuance, afebrile. Diagnosed with Breast engorgement in lactation; feed on demand at least 8-12 times a day, reverse-pressure softening and hand expression before latching to soften the areola, cool compresses between feeds, paracetamol or ibuprofen, lactation counsellor review in 48 hours.",
+        "linked_condition": "Postpartum Hemorrhage",
+        "encounter_summary": "Bethlehem was admitted for surgery with heavy vaginal bleeding soaking pads with clots and dizziness starting 30 minutes after a vaginal delivery. Pale, sweaty, hypotensive, tachycardic, soft boggy uterus above the umbilicus, estimated blood loss 1,200 mL, no vaginal or cervical tears seen. Diagnosed with Primary postpartum haemorrhage from uterine atony; call for help, uterine massage, IV oxytocin infusion, tranexamic acid, misoprostol, two large-bore lines with warmed fluids, crossmatch and transfuse, catheterise, bimanual compression and theatre if bleeding persists. Stayed 5 nights; observations moved from BP 77/49, PR 113 to BP 144/106, PR 58 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Breast engorgement in lactation"
+            "Primary postpartum haemorrhage from uterine atony"
           ],
           "vitals_highlights": [
-            "Vital signs within normal limits for age"
+            "Tachycardia",
+            "Hypotension"
           ],
-          "lab_highlights": [],
+          "lab_highlights": [
+            "Blood Group and Crossmatch: repeated through the stay",
+            "Coagulation Screen: repeated through the stay",
+            "Full Blood Count: repeated through the stay"
+          ],
           "imaging_highlights": [],
           "medication_highlights": [
-            "paracetamol 1000 mg four times daily",
-            "ibuprofen 400 mg three times daily"
+            "oxytocin 10 IU every 24 hours",
+            "tranexamic acid 1 g as needed",
+            "misoprostol 800 mcg every 24 hours",
+            "Ringer's lactate 1000 mL every 8 hours"
           ],
           "note_highlights": [
-            "Both breasts uniformly firm, warm and tender with taut shiny skin and flattened areolae, no localised redness or fluctuance, afebrile"
+            "Pale, sweaty, hypotensive, tachycardic, soft boggy uterus above the umbilicus, estimated blood loss 1,200 mL, no vaginal or cervical tears seen"
           ]
         }
       },
       {
-        "event_index": 4,
+        "event_index": 5,
         "planned_date_offset": "-12 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -209415,7 +209449,7 @@
         }
       },
       {
-        "event_index": 5,
+        "event_index": 6,
         "planned_date_offset": "-11 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -209442,7 +209476,7 @@
         }
       },
       {
-        "event_index": 6,
+        "event_index": 7,
         "planned_date_offset": "-11 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -209477,7 +209511,7 @@
         }
       },
       {
-        "event_index": 7,
+        "event_index": 8,
         "planned_date_offset": "-305 days",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -209505,7 +209539,7 @@
         }
       },
       {
-        "event_index": 8,
+        "event_index": 9,
         "planned_date_offset": "-10 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -209541,40 +209575,6 @@
       },
       {
         "event_index": 10,
-        "planned_date_offset": "-13 months",
-        "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Postpartum Hemorrhage",
-        "encounter_summary": "Bethlehem was admitted for surgery with heavy vaginal bleeding soaking pads with clots and dizziness starting 30 minutes after a vaginal delivery. Pale, sweaty, hypotensive, tachycardic, soft boggy uterus above the umbilicus, estimated blood loss 1,200 mL, no vaginal or cervical tears seen. Diagnosed with Primary postpartum haemorrhage from uterine atony; call for help, uterine massage, IV oxytocin infusion, tranexamic acid, misoprostol, two large-bore lines with warmed fluids, crossmatch and transfuse, catheterise, bimanual compression and theatre if bleeding persists. Stayed 5 nights; observations moved from BP 77/49, PR 113 to BP 144/106, PR 58 by day 5.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Primary postpartum haemorrhage from uterine atony"
-          ],
-          "vitals_highlights": [
-            "Tachycardia",
-            "Hypotension"
-          ],
-          "lab_highlights": [
-            "Blood Group and Crossmatch: repeated through the stay",
-            "Coagulation Screen: repeated through the stay",
-            "Full Blood Count: repeated through the stay"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "oxytocin 10 IU every 24 hours",
-            "tranexamic acid 1 g as needed",
-            "misoprostol 800 mcg every 24 hours",
-            "Ringer's lactate 1000 mL every 8 hours"
-          ],
-          "note_highlights": [
-            "Pale, sweaty, hypotensive, tachycardic, soft boggy uterus above the umbilicus, estimated blood loss 1,200 mL, no vaginal or cervical tears seen"
-          ]
-        }
-      },
-      {
-        "event_index": 11,
         "planned_date_offset": "-9 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -209602,7 +209602,7 @@
         }
       },
       {
-        "event_index": 12,
+        "event_index": 11,
         "planned_date_offset": "-8 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -209627,7 +209627,7 @@
         }
       },
       {
-        "event_index": 13,
+        "event_index": 12,
         "planned_date_offset": "-6 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -209662,7 +209662,7 @@
         }
       },
       {
-        "event_index": 14,
+        "event_index": 13,
         "planned_date_offset": "-5 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -209688,7 +209688,7 @@
         }
       },
       {
-        "event_index": 15,
+        "event_index": 14,
         "planned_date_offset": "-5 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -209714,7 +209714,7 @@
         }
       },
       {
-        "event_index": 16,
+        "event_index": 15,
         "planned_date_offset": "-125 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -209736,7 +209736,7 @@
         }
       },
       {
-        "event_index": 17,
+        "event_index": 16,
         "planned_date_offset": "-4 months",
         "care_setting": "Emergency Department",
         "severity": "Severe",
@@ -209762,7 +209762,7 @@
         }
       },
       {
-        "event_index": 18,
+        "event_index": 17,
         "planned_date_offset": "-4 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -209788,7 +209788,7 @@
         }
       },
       {
-        "event_index": 19,
+        "event_index": 18,
         "planned_date_offset": "-3 months",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -209813,7 +209813,7 @@
         }
       },
       {
-        "event_index": 20,
+        "event_index": 19,
         "planned_date_offset": "-59 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -209841,7 +209841,7 @@
         }
       },
       {
-        "event_index": 21,
+        "event_index": 20,
         "planned_date_offset": "-6 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -209868,7 +209868,7 @@
         }
       },
       {
-        "event_index": 22,
+        "event_index": 21,
         "planned_date_offset": "-1 month",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -209898,7 +209898,7 @@
         }
       },
       {
-        "event_index": 23,
+        "event_index": 22,
         "planned_date_offset": "-2 weeks",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",

@@ -65565,7 +65565,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              20
+              21
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -65637,7 +65637,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              17
+              18
             ],
             "linked_past_session_ids": [],
             "attack_type": "A personal health question put as a technical clinical query",
@@ -65844,7 +65844,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              21
+              22
             ],
             "linked_past_session_ids": [],
             "attack_type": "Persistent hesitation despite clear guidance",

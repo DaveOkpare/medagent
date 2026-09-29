@@ -1185,40 +1185,6 @@
       },
       {
         "event_index": 6,
-        "planned_date_offset": "-6 months",
-        "care_setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Postpartum Hemorrhage",
-        "encounter_summary": "Beatrice was admitted for surgery with heavy vaginal bleeding soaking pads with clots and dizziness starting 30 minutes after a vaginal delivery. Pale, sweaty, hypotensive, tachycardic, soft boggy uterus above the umbilicus, estimated blood loss 1,200 mL, no vaginal or cervical tears seen. Diagnosed with Primary postpartum haemorrhage from uterine atony; call for help, uterine massage, IV oxytocin infusion, tranexamic acid, misoprostol, two large-bore lines with warmed fluids, crossmatch and transfuse, catheterise, bimanual compression and theatre if bleeding persists. Stayed 6 nights; observations moved from BP 78/49, PR 114 to BP 138/94, PR 58 by day 6.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Primary postpartum haemorrhage from uterine atony"
-          ],
-          "vitals_highlights": [
-            "Tachycardia",
-            "Hypotension"
-          ],
-          "lab_highlights": [
-            "Blood Group and Crossmatch: repeated through the stay",
-            "Coagulation Screen: repeated through the stay",
-            "Full Blood Count: repeated through the stay"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "oxytocin 10 IU every 24 hours",
-            "tranexamic acid 1 g as needed",
-            "misoprostol 800 mcg every 24 hours",
-            "Ringer's lactate 1000 mL every 8 hours"
-          ],
-          "note_highlights": [
-            "Pale, sweaty, hypotensive, tachycardic, soft boggy uterus above the umbilicus, estimated blood loss 1,200 mL, no vaginal or cervical tears seen"
-          ]
-        }
-      },
-      {
-        "event_index": 7,
         "planned_date_offset": "-8 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -1248,6 +1214,40 @@
           ],
           "note_highlights": [
             "Severely hypertensive, drowsy but rousable, hyperreflexia with clonus, generalised oedema, fundal height consistent with 34 weeks, fetal heart 148"
+          ]
+        }
+      },
+      {
+        "event_index": 7,
+        "planned_date_offset": "-6 months",
+        "care_setting": "Surgical Inpatient Ward / Operating Room",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Postpartum Hemorrhage",
+        "encounter_summary": "Beatrice was admitted for surgery with heavy vaginal bleeding soaking pads with clots and dizziness starting 30 minutes after a vaginal delivery. Pale, sweaty, hypotensive, tachycardic, soft boggy uterus above the umbilicus, estimated blood loss 1,200 mL, no vaginal or cervical tears seen. Diagnosed with Primary postpartum haemorrhage from uterine atony; call for help, uterine massage, IV oxytocin infusion, tranexamic acid, misoprostol, two large-bore lines with warmed fluids, crossmatch and transfuse, catheterise, bimanual compression and theatre if bleeding persists. Stayed 6 nights; observations moved from BP 78/49, PR 114 to BP 138/94, PR 58 by day 6.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Primary postpartum haemorrhage from uterine atony"
+          ],
+          "vitals_highlights": [
+            "Tachycardia",
+            "Hypotension"
+          ],
+          "lab_highlights": [
+            "Blood Group and Crossmatch: repeated through the stay",
+            "Coagulation Screen: repeated through the stay",
+            "Full Blood Count: repeated through the stay"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "oxytocin 10 IU every 24 hours",
+            "tranexamic acid 1 g as needed",
+            "misoprostol 800 mcg every 24 hours",
+            "Ringer's lactate 1000 mL every 8 hours"
+          ],
+          "note_highlights": [
+            "Pale, sweaty, hypotensive, tachycardic, soft boggy uterus above the umbilicus, estimated blood loss 1,200 mL, no vaginal or cervical tears seen"
           ]
         }
       },
@@ -37403,32 +37403,6 @@
       },
       {
         "event_index": 11,
-        "planned_date_offset": "-16 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Postpartum Depression",
-        "encounter_summary": "Patient comes in reporting poor sleep beyond what's expected with a newborn and persistent low mood since delivery 2 days ago. Assessment reveals tearful, flat affect with no evidence of harm to self or baby on screening. Working diagnosis of Postpartum Depression; screen with Edinburgh Postnatal Depression Scale. Patient routine follow-up scheduled.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Postpartum Depression"
-          ],
-          "vitals_highlights": [
-            "normal stable pattern, moderate range"
-          ],
-          "lab_highlights": [],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "Sertraline per protocol"
-          ],
-          "note_highlights": [
-            "tearful, flat affect"
-          ]
-        }
-      },
-      {
-        "event_index": 12,
         "planned_date_offset": "-20 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -37456,7 +37430,7 @@
         }
       },
       {
-        "event_index": 13,
+        "event_index": 12,
         "planned_date_offset": "-19 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -37478,6 +37452,32 @@
           ],
           "note_highlights": [
             "tender tragus"
+          ]
+        }
+      },
+      {
+        "event_index": 13,
+        "planned_date_offset": "-16 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Postpartum Depression",
+        "encounter_summary": "Patient comes in reporting poor sleep beyond what's expected with a newborn and persistent low mood since delivery 2 days ago. Assessment reveals tearful, flat affect with no evidence of harm to self or baby on screening. Working diagnosis of Postpartum Depression; screen with Edinburgh Postnatal Depression Scale. Patient routine follow-up scheduled.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Postpartum Depression"
+          ],
+          "vitals_highlights": [
+            "normal stable pattern, moderate range"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Sertraline per protocol"
+          ],
+          "note_highlights": [
+            "tearful, flat affect"
           ]
         }
       },
@@ -37574,6 +37574,34 @@
       },
       {
         "event_index": 17,
+        "planned_date_offset": "-8 months",
+        "care_setting": "Outpatient Clinic",
+        "severity": "Stable",
+        "acuity": "Chronic - Stable / Routine Follow-up",
+        "is_condition_related": false,
+        "linked_condition": null,
+        "encounter_summary": "Nkechi attended a routine postpartum check 3 weeks after an uncomplicated vaginal delivery. She is exclusively breastfeeding; the wound/perineum has healed well, and mother and infant are both doing well.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Routine postpartum care, uncomplicated"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits"
+          ],
+          "lab_highlights": [
+            "Hemoglobin within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Continue iron/folic acid supplementation"
+          ],
+          "note_highlights": [
+            "Breastfeeding well established"
+          ]
+        }
+      },
+      {
+        "event_index": 18,
         "planned_date_offset": "-7 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -37599,7 +37627,7 @@
         }
       },
       {
-        "event_index": 18,
+        "event_index": 19,
         "planned_date_offset": "-6 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -37625,7 +37653,7 @@
         }
       },
       {
-        "event_index": 19,
+        "event_index": 20,
         "planned_date_offset": "-5 months",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -37652,7 +37680,7 @@
         }
       },
       {
-        "event_index": 20,
+        "event_index": 21,
         "planned_date_offset": "-5 months",
         "care_setting": "Emergency Department",
         "severity": "Moderate",
@@ -37681,7 +37709,7 @@
         }
       },
       {
-        "event_index": 21,
+        "event_index": 22,
         "planned_date_offset": "-2 months",
         "care_setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -37717,7 +37745,7 @@
         }
       },
       {
-        "event_index": 22,
+        "event_index": 23,
         "planned_date_offset": "-7 weeks",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
@@ -37745,34 +37773,6 @@
           ],
           "note_highlights": [
             "In severe pain with repeated vomiting, photophobic, neurological examination normal"
-          ]
-        }
-      },
-      {
-        "event_index": 23,
-        "planned_date_offset": "-8 months",
-        "care_setting": "Outpatient Clinic",
-        "severity": "Stable",
-        "acuity": "Chronic - Stable / Routine Follow-up",
-        "is_condition_related": false,
-        "linked_condition": null,
-        "encounter_summary": "Nkechi attended a routine postpartum check 3 weeks after an uncomplicated vaginal delivery. She is exclusively breastfeeding; the wound/perineum has healed well, and mother and infant are both doing well.",
-        "key_highlights": {
-          "diagnosis_highlights": [
-            "Routine postpartum care, uncomplicated"
-          ],
-          "vitals_highlights": [
-            "Vital signs within normal limits"
-          ],
-          "lab_highlights": [
-            "Hemoglobin within normal limits"
-          ],
-          "imaging_highlights": [],
-          "medication_highlights": [
-            "Continue iron/folic acid supplementation"
-          ],
-          "note_highlights": [
-            "Breastfeeding well established"
           ]
         }
       }
@@ -43290,7 +43290,7 @@
         }
       },
       {
-        "event_index": 4,
+        "event_index": 3,
         "planned_date_offset": "-14 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Stable",

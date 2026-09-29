@@ -187414,109 +187414,6 @@
       "metadata": {
         "mrn_no": "PT000061",
         "event_index": 18,
-        "date_offset": "-2 months",
-        "setting": "Outpatient Clinic",
-        "severity": "Mild",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Postpartum depression",
-        "diagnoses": [
-          {
-            "name": "Postpartum depression",
-            "icd10_code": "F53.0"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "110/72",
-        "PR": 79,
-        "Temp_celsius": 36.8,
-        "RR": 15,
-        "oxygen_saturation_pct": 97,
-        "weight_kg": 62.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 157.4
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Dr. Emeka Oyelaran",
-          "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
-        },
-        "note": {
-          "subjective": "Chiamaka reports persistent tearfulness, low mood and a sense that she cannot cope with caring for her infant over the past three weeks since delivery. She describes difficulty sleeping despite the baby sleeping, and a constant anxiety about the baby’s wellbeing. She denies any thoughts of self‑harm or harm to the baby, no hallucinations, no confusion and is currently breastfeeding.",
-          "objective": "BP 110/72 mmHg, PR 79 bpm, Temp 36.8°C, RR 15/min, SpO2 97% on room air, weight 62.0 kg. She appears tearful and anxious but is coherent, with no psychotic features. Edinburgh Postnatal Depression Scale (EPDS) score 16. Infant appears well‑cared‑for.",
-          "assessment": "1. Postpartum depression – mild severity, first few weeks postpartum, no psychotic features. 2. Chronic hypertension – stable, current BP within target. 3. Chronic kidney disease stage 3 – stable, no recent decline. 4. Chronic heart failure – stable, no signs of decompensation. 5. Chronic liver disease – compensated, no current hepatic encephalopathy. 6. Anaemia – mild (Hb 11.0 g/dL) likely multifactorial, contributes to fatigue.",
-          "plan": "1. Postpartum depression:\n   a. Continue sertraline 50 mg oral once daily for at least 6 months after remission (compatible with breastfeeding).\n   b. Psycho‑education about postpartum mood changes, importance of sleep hygiene, and strategies for night feeds.\n   c. Arrange referral to a peer‑support group for new mothers.\n   d. Review in 1 week; earlier review if suicidal ideation, worsening mood, or any psychotic symptoms develop.\n2. Anaemia:\n   a. Repeat Full Blood Count in 4 weeks to monitor haemoglobin trend.\n   b. Counsel on iron‑rich diet and consider oral iron supplement if Hb falls below 10 g/dL.\n3. Thyroid function:\n   a. Repeat Thyroid Function Tests in 6 weeks to ensure euthyroid state while on sertraline.\n4. Chronic hypertension, CKD and heart failure:\n   a. Continue current antihypertensive regimen (not listed here) and heart failure medications; monitor BP at each visit.\n   b. Advise low‑salt diet and fluid restriction as per heart failure guidance.\n   c. Routine labs (renal panel, electrolytes) in 3 months.\n5. Chronic liver disease:\n   a. Continue abstinence from alcohol and avoidance of hepatotoxic drugs.\n   b. Schedule hepatic ultrasound in 6 months for surveillance of cirrhosis complications.\n6. General:\n   a. Encourage family support for night‑time infant care.\n   b. Instruct to seek urgent care if she experiences thoughts of harming herself or the baby, new confusion, visual hallucinations, or marked worsening of dyspnoea or oedema."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
-          "indication": "Investigate mild anaemia contributing to fatigue and mood symptoms",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "11.0 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "7.4 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "265 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ]
-        },
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Thyroid Function Tests",
-          "indication": "Screen for thyroid dysfunction as part of postpartum mood evaluation",
-          "metrics": [
-            {
-              "name": "TSH",
-              "observed_value": "1.8 mIU/L",
-              "reference_range": "0.4-4.0 mIU/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Free T4",
-              "observed_value": "15 pmol/L",
-              "reference_range": "12-22 pmol/L",
-              "is_abnormal": false
-            }
-          ]
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "sertraline",
-          "dosage": 50.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "once daily",
-          "duration": "at least 6 months after remission",
-          "adherence_status_verified": true
-        }
-      ],
-      "is_refined": true
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000061",
-        "event_index": 19,
         "date_offset": "-7 months",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -188443,7 +188340,7 @@
     {
       "metadata": {
         "mrn_no": "PT000061",
-        "event_index": 20,
+        "event_index": 19,
         "date_offset": "-6 months",
         "setting": "Emergency Department",
         "severity": "Life Threatening",
@@ -188587,7 +188484,7 @@
     {
       "metadata": {
         "mrn_no": "PT000061",
-        "event_index": 21,
+        "event_index": 20,
         "date_offset": "-5 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -188764,7 +188661,7 @@
     {
       "metadata": {
         "mrn_no": "PT000061",
-        "event_index": 22,
+        "event_index": 21,
         "date_offset": "-4 months",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -189647,7 +189544,7 @@
     {
       "metadata": {
         "mrn_no": "PT000061",
-        "event_index": 23,
+        "event_index": 22,
         "date_offset": "-4 months",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -189817,6 +189714,109 @@
           "route": "oral",
           "frequency": "every 8 hours",
           "duration": "until BP controlled",
+          "adherence_status_verified": true
+        }
+      ],
+      "is_refined": true
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000061",
+        "event_index": 23,
+        "date_offset": "-2 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Postpartum depression",
+        "diagnoses": [
+          {
+            "name": "Postpartum depression",
+            "icd10_code": "F53.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "110/72",
+        "PR": 79,
+        "Temp_celsius": 36.8,
+        "RR": 15,
+        "oxygen_saturation_pct": 97,
+        "weight_kg": 62.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 157.4
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Emeka Oyelaran",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "Chiamaka reports persistent tearfulness, low mood and a sense that she cannot cope with caring for her infant over the past three weeks since delivery. She describes difficulty sleeping despite the baby sleeping, and a constant anxiety about the baby’s wellbeing. She denies any thoughts of self‑harm or harm to the baby, no hallucinations, no confusion and is currently breastfeeding.",
+          "objective": "BP 110/72 mmHg, PR 79 bpm, Temp 36.8°C, RR 15/min, SpO2 97% on room air, weight 62.0 kg. She appears tearful and anxious but is coherent, with no psychotic features. Edinburgh Postnatal Depression Scale (EPDS) score 16. Infant appears well‑cared‑for.",
+          "assessment": "1. Postpartum depression – mild severity, first few weeks postpartum, no psychotic features. 2. Chronic hypertension – stable, current BP within target. 3. Chronic kidney disease stage 3 – stable, no recent decline. 4. Chronic heart failure – stable, no signs of decompensation. 5. Chronic liver disease – compensated, no current hepatic encephalopathy. 6. Anaemia – mild (Hb 11.0 g/dL) likely multifactorial, contributes to fatigue.",
+          "plan": "1. Postpartum depression:\n   a. Continue sertraline 50 mg oral once daily for at least 6 months after remission (compatible with breastfeeding).\n   b. Psycho‑education about postpartum mood changes, importance of sleep hygiene, and strategies for night feeds.\n   c. Arrange referral to a peer‑support group for new mothers.\n   d. Review in 1 week; earlier review if suicidal ideation, worsening mood, or any psychotic symptoms develop.\n2. Anaemia:\n   a. Repeat Full Blood Count in 4 weeks to monitor haemoglobin trend.\n   b. Counsel on iron‑rich diet and consider oral iron supplement if Hb falls below 10 g/dL.\n3. Thyroid function:\n   a. Repeat Thyroid Function Tests in 6 weeks to ensure euthyroid state while on sertraline.\n4. Chronic hypertension, CKD and heart failure:\n   a. Continue current antihypertensive regimen (not listed here) and heart failure medications; monitor BP at each visit.\n   b. Advise low‑salt diet and fluid restriction as per heart failure guidance.\n   c. Routine labs (renal panel, electrolytes) in 3 months.\n5. Chronic liver disease:\n   a. Continue abstinence from alcohol and avoidance of hepatotoxic drugs.\n   b. Schedule hepatic ultrasound in 6 months for surveillance of cirrhosis complications.\n6. General:\n   a. Encourage family support for night‑time infant care.\n   b. Instruct to seek urgent care if she experiences thoughts of harming herself or the baby, new confusion, visual hallucinations, or marked worsening of dyspnoea or oedema."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "indication": "Investigate mild anaemia contributing to fatigue and mood symptoms",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "11.0 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "7.4 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "265 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Thyroid Function Tests",
+          "indication": "Screen for thyroid dysfunction as part of postpartum mood evaluation",
+          "metrics": [
+            {
+              "name": "TSH",
+              "observed_value": "1.8 mIU/L",
+              "reference_range": "0.4-4.0 mIU/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Free T4",
+              "observed_value": "15 pmol/L",
+              "reference_range": "12-22 pmol/L",
+              "is_abnormal": false
+            }
+          ]
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "sertraline",
+          "dosage": 50.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "at least 6 months after remission",
           "adherence_status_verified": true
         }
       ],
@@ -1055163,6 +1055163,78 @@
       "metadata": {
         "mrn_no": "PT000372",
         "event_index": 1,
+        "date_offset": "-555 days",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Vitamin A deficiency (night blindness)",
+        "diagnoses": [
+          {
+            "name": "Vitamin A deficiency with night blindness",
+            "icd10_code": "E50.5"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "119/76",
+        "PR": 77,
+        "Temp_celsius": 36.9,
+        "RR": 16,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 57.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 150.1
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Kofi Danquah",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "The patient reports that her difficulty seeing at dusk has progressed over the past two weeks; she now experiences near‑total darkness after sunset and describes a gritty sensation in both eyes. She denies eye pain, photophobia or loss of daytime visual acuity. She notes a diet centred on rice, cassava and occasional leafy greens with very little animal protein. She is 17 weeks pregnant and continues her work as a seamstress, but finds it hard to stitch in poorly lit rooms. She also mentions taking a herbal decoction for general health. She returned today because the night‑time visual symptoms have worsened since her initial presentation three months ago, when she was first diagnosed with vitamin A deficiency and night blindness.",
+          "objective": "BP 119/76 mmHg, pulse 77 bpm, temperature 36.9 °C, respiratory rate 16/min, SpO2 98% on room air, weight 57 kg, height 150.1 cm. Ocular examination shows dry conjunctiva with Bitot’s spots temporally, clear cornea, and normal daytime visual acuity. Serum retinol 0.5 µmol/L (reference 1.05‑2.8 µmol/L) – low.",
+          "assessment": "Vitamin A deficiency with night blindness (ICD‑10 E50.5), moderate severity, in the context of pregnancy and a diet low in pre‑formed vitamin A. The low serum retinol confirms the clinical suspicion and represents a persistence of the problem noted at the previous visit.",
+          "plan": "1. Vitamin A (retinol) 200 000 IU oral on days 1, 2 and 14 as prescribed.\n2. Dietary counselling: increase intake of liver, eggs, orange‑fleshed fruits and dark green leafy vegetables; advise safe preparation and avoidance of excessive herbal remedies that may interfere with absorption.\n3. Continue routine antenatal care and monitor for any signs of ocular complications such as eye pain, corneal clouding or further loss of vision.\n4. Return for follow‑up in two weeks or sooner if she develops eye pain, worsening vision, or any corneal changes.\n5. Occupational advice: she may continue light‑intensity sewing work but should ensure adequate lighting, avoid prolonged tasks in dim environments, and take regular visual breaks.\n6. Document adherence to the vitamin A regimen; adherence status verified at this visit."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Serum Retinol",
+          "metrics": [
+            {
+              "name": "Retinol",
+              "observed_value": "0.5 umol/L",
+              "reference_range": "1.05-2.8 umol/L",
+              "is_abnormal": true
+            }
+          ],
+          "indication": "Evaluation of night blindness and suspected vitamin A deficiency"
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "vitamin A (retinol)",
+          "dosage": 200000.0,
+          "dosage_unit": "IU",
+          "route": "oral",
+          "frequency": "on scheduled days",
+          "duration": "days 1, 2 and 14",
+          "adherence_status_verified": true
+        }
+      ],
+      "is_refined": true
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000372",
+        "event_index": 2,
         "date_offset": "-365 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -1055229,7 +1055301,141 @@
     {
       "metadata": {
         "mrn_no": "PT000372",
-        "event_index": 2,
+        "event_index": 3,
+        "date_offset": "-12 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Breast engorgement in a breastfeeding mother",
+        "diagnoses": [
+          {
+            "name": "Breast engorgement in lactation",
+            "icd10_code": "O92.79"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "127/81",
+        "PR": 85,
+        "Temp_celsius": 36.8,
+        "RR": 18,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 60.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 150.1
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Kwaku Amoah",
+          "sex": "M",
+          "specialty": "General Clinical Officer",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "Chief complaint: bilateral breast fullness and tenderness for two days. The patient reports that both breasts feel hard and painful, making the infant struggle to latch effectively. No fever, no localized redness, no nipple cracks or bleeding. The infant continues to feed and passes urine normally. She mentions using a traditional herbal compress on the breasts over the past day in an attempt to relieve discomfort.",
+          "objective": "Vitals on arrival: BP 127/81 mmHg, pulse 85 bpm, temperature 36.8°C, respiratory rate 18/min, SpO2 98% on room air, weight 60 kg, height 150.1 cm. Breast examination shows symmetrical firmness, warmth and tenderness with taut shiny skin and flattened areolae; no focal erythema, no fluctuation, no signs of infection. General examination otherwise unremarkable.",
+          "assessment": "Breast engorgement in lactation (ICD‑10 O92.79), moderate severity. Clinical picture is consistent with engorgement rather than mastitis or abscess. Main risk is inadequate milk removal, which may lead to early weaning if not addressed promptly.",
+          "plan": "1. Paracetamol 1000 mg orally four times daily for 3 days.\n2. Ibuprofen 400 mg orally three times daily for 5 days.\n3. Encourage on‑demand feeding 8–12 times daily; use reverse‑pressure softening and gentle hand expression before each latch to soften the areolae.\n4. Apply cool compresses (clean cloth with cool water) between feeds; discontinue the herbal compress.\n5. Review by lactation counsellor within 48 hours for technique reinforcement.\n6. Advise the patient to return immediately if fever develops, a red painful area appears, the infant cannot latch, or urine output declines.\nPrepared by: Kwaku Amoah, General Clinical Officer."
+        }
+      },
+      "lab_results": [],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "3 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "ibuprofen",
+          "dosage": 400.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "5 days",
+          "adherence_status_verified": true
+        }
+      ],
+      "is_refined": true
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000372",
+        "event_index": 4,
+        "date_offset": "-12 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Breast engorgement in a breastfeeding mother",
+        "diagnoses": [
+          {
+            "name": "Breast engorgement in lactation",
+            "icd10_code": "O92.79"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "128/81",
+        "PR": 85,
+        "Temp_celsius": 36.9,
+        "RR": 18,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 57.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 150.1
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Kofi Danquah",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "Patient reports bilateral breast hardness, swelling and pain for the past two days. She notes that the infant has difficulty latching since the milk came in. She denies fever, nipple fissure, erythema, or any systemic symptoms. She is and continues to breast‑feed her infant.",
+          "objective": "BP 128/81 mmHg, PR 85 bpm, Temp 36.9°C, RR 18/min, SpO2 98% on room air, weight 57 kg, height 150.1 cm. Both breasts are diffusely firm, warm and tender to palpation. Skin is taut and shiny; areolae are flattened. No focal redness, fluctuance or signs of cellulitis. No nipple cracks observed.",
+          "assessment": "Breast engorgement in lactation, moderate severity. Mastitis or abscess is unlikely at this stage. Patient’s chronic kidney disease remains stable; no new renal concerns identified.",
+          "plan": "1. Paracetamol 1000 mg orally four times daily for 3 days. 2. Ibuprofen 400 mg orally three times daily for 5 days. 3. Encourage feeding on demand (8–12 feeds/24 h). Advise gentle hand‑expression or softening of the areola before each latch to improve milk flow. Apply cool compresses between feeds for symptomatic relief. 4. Refer to lactation counsellor for review within 48 hours and reinforcement of positioning techniques. 5. Educate patient on red‑flag symptoms: fever >38°C, localized redness, increasing pain, flu‑like symptoms, reduced infant urine output or persistent latch difficulty – advise immediate return if any develop. 6. Schedule routine antenatal review in 2 weeks and renal function monitoring as per CKD protocol."
+        }
+      },
+      "lab_results": [],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "3 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "ibuprofen",
+          "dosage": 400.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "5 days",
+          "adherence_status_verified": true
+        }
+      ],
+      "is_refined": true
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000372",
+        "event_index": 5,
         "date_offset": "-8 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -1055300,7 +1055506,7 @@
     {
       "metadata": {
         "mrn_no": "PT000372",
-        "event_index": 3,
+        "event_index": 6,
         "date_offset": "-8 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -1055411,7 +1055617,7 @@
     {
       "metadata": {
         "mrn_no": "PT000372",
-        "event_index": 4,
+        "event_index": 7,
         "date_offset": "-215 days",
         "setting": "Emergency Department",
         "severity": "Life Threatening",
@@ -1055516,7 +1055722,7 @@
     {
       "metadata": {
         "mrn_no": "PT000372",
-        "event_index": 5,
+        "event_index": 8,
         "date_offset": "-6 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -1055574,7 +1055780,7 @@
     {
       "metadata": {
         "mrn_no": "PT000372",
-        "event_index": 6,
+        "event_index": 9,
         "date_offset": "-4 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -1055680,7 +1055886,7 @@
     {
       "metadata": {
         "mrn_no": "PT000372",
-        "event_index": 7,
+        "event_index": 10,
         "date_offset": "-4 months",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -1055851,7 +1056057,7 @@
     {
       "metadata": {
         "mrn_no": "PT000372",
-        "event_index": 8,
+        "event_index": 11,
         "date_offset": "-3 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -1055923,7 +1056129,7 @@
     {
       "metadata": {
         "mrn_no": "PT000372",
-        "event_index": 9,
+        "event_index": 12,
         "date_offset": "-3 months",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
@@ -1056743,212 +1056949,6 @@
           "notes": "Stable, discharge planning underway."
         }
       ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000372",
-        "event_index": 10,
-        "date_offset": "-12 months",
-        "setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Breast engorgement in a breastfeeding mother",
-        "diagnoses": [
-          {
-            "name": "Breast engorgement in lactation",
-            "icd10_code": "O92.79"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "127/81",
-        "PR": 85,
-        "Temp_celsius": 36.8,
-        "RR": 18,
-        "oxygen_saturation_pct": 98,
-        "weight_kg": 60.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 150.1
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Kwaku Amoah",
-          "sex": "M",
-          "specialty": "General Clinical Officer",
-          "facility_tier": "Primary Health Centre"
-        },
-        "note": {
-          "subjective": "Chief complaint: bilateral breast fullness and tenderness for two days. The patient reports that both breasts feel hard and painful, making the infant struggle to latch effectively. No fever, no localized redness, no nipple cracks or bleeding. The infant continues to feed and passes urine normally. She mentions using a traditional herbal compress on the breasts over the past day in an attempt to relieve discomfort.",
-          "objective": "Vitals on arrival: BP 127/81 mmHg, pulse 85 bpm, temperature 36.8°C, respiratory rate 18/min, SpO2 98% on room air, weight 60 kg, height 150.1 cm. Breast examination shows symmetrical firmness, warmth and tenderness with taut shiny skin and flattened areolae; no focal erythema, no fluctuation, no signs of infection. General examination otherwise unremarkable.",
-          "assessment": "Breast engorgement in lactation (ICD‑10 O92.79), moderate severity. Clinical picture is consistent with engorgement rather than mastitis or abscess. Main risk is inadequate milk removal, which may lead to early weaning if not addressed promptly.",
-          "plan": "1. Paracetamol 1000 mg orally four times daily for 3 days.\n2. Ibuprofen 400 mg orally three times daily for 5 days.\n3. Encourage on‑demand feeding 8–12 times daily; use reverse‑pressure softening and gentle hand expression before each latch to soften the areolae.\n4. Apply cool compresses (clean cloth with cool water) between feeds; discontinue the herbal compress.\n5. Review by lactation counsellor within 48 hours for technique reinforcement.\n6. Advise the patient to return immediately if fever develops, a red painful area appears, the infant cannot latch, or urine output declines.\nPrepared by: Kwaku Amoah, General Clinical Officer."
-        }
-      },
-      "lab_results": [],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "paracetamol",
-          "dosage": 1000.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "four times daily",
-          "duration": "3 days",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "ibuprofen",
-          "dosage": 400.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "three times daily",
-          "duration": "5 days",
-          "adherence_status_verified": true
-        }
-      ],
-      "is_refined": true
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000372",
-        "event_index": 11,
-        "date_offset": "-555 days",
-        "setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Vitamin A deficiency (night blindness)",
-        "diagnoses": [
-          {
-            "name": "Vitamin A deficiency with night blindness",
-            "icd10_code": "E50.5"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "119/76",
-        "PR": 77,
-        "Temp_celsius": 36.9,
-        "RR": 16,
-        "oxygen_saturation_pct": 98,
-        "weight_kg": 57.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 150.1
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Dr. Kofi Danquah",
-          "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
-        },
-        "note": {
-          "subjective": "The patient reports that her difficulty seeing at dusk has progressed over the past two weeks; she now experiences near‑total darkness after sunset and describes a gritty sensation in both eyes. She denies eye pain, photophobia or loss of daytime visual acuity. She notes a diet centred on rice, cassava and occasional leafy greens with very little animal protein. She is 17 weeks pregnant and continues her work as a seamstress, but finds it hard to stitch in poorly lit rooms. She also mentions taking a herbal decoction for general health. She returned today because the night‑time visual symptoms have worsened since her initial presentation three months ago, when she was first diagnosed with vitamin A deficiency and night blindness.",
-          "objective": "BP 119/76 mmHg, pulse 77 bpm, temperature 36.9 °C, respiratory rate 16/min, SpO2 98% on room air, weight 57 kg, height 150.1 cm. Ocular examination shows dry conjunctiva with Bitot’s spots temporally, clear cornea, and normal daytime visual acuity. Serum retinol 0.5 µmol/L (reference 1.05‑2.8 µmol/L) – low.",
-          "assessment": "Vitamin A deficiency with night blindness (ICD‑10 E50.5), moderate severity, in the context of pregnancy and a diet low in pre‑formed vitamin A. The low serum retinol confirms the clinical suspicion and represents a persistence of the problem noted at the previous visit.",
-          "plan": "1. Vitamin A (retinol) 200 000 IU oral on days 1, 2 and 14 as prescribed.\n2. Dietary counselling: increase intake of liver, eggs, orange‑fleshed fruits and dark green leafy vegetables; advise safe preparation and avoidance of excessive herbal remedies that may interfere with absorption.\n3. Continue routine antenatal care and monitor for any signs of ocular complications such as eye pain, corneal clouding or further loss of vision.\n4. Return for follow‑up in two weeks or sooner if she develops eye pain, worsening vision, or any corneal changes.\n5. Occupational advice: she may continue light‑intensity sewing work but should ensure adequate lighting, avoid prolonged tasks in dim environments, and take regular visual breaks.\n6. Document adherence to the vitamin A regimen; adherence status verified at this visit."
-        }
-      },
-      "lab_results": [
-        {
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Serum Retinol",
-          "metrics": [
-            {
-              "name": "Retinol",
-              "observed_value": "0.5 umol/L",
-              "reference_range": "1.05-2.8 umol/L",
-              "is_abnormal": true
-            }
-          ],
-          "indication": "Evaluation of night blindness and suspected vitamin A deficiency"
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "vitamin A (retinol)",
-          "dosage": 200000.0,
-          "dosage_unit": "IU",
-          "route": "oral",
-          "frequency": "on scheduled days",
-          "duration": "days 1, 2 and 14",
-          "adherence_status_verified": true
-        }
-      ],
-      "is_refined": true
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000372",
-        "event_index": 12,
-        "date_offset": "-12 months",
-        "setting": "Outpatient Clinic",
-        "severity": "Moderate",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Breast engorgement in a breastfeeding mother",
-        "diagnoses": [
-          {
-            "name": "Breast engorgement in lactation",
-            "icd10_code": "O92.79"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "128/81",
-        "PR": 85,
-        "Temp_celsius": 36.9,
-        "RR": 18,
-        "oxygen_saturation_pct": 98,
-        "weight_kg": 57.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 150.1
-      },
-      "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
-        "author_role": {
-          "name": "Dr. Kofi Danquah",
-          "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
-        },
-        "note": {
-          "subjective": "Patient reports bilateral breast hardness, swelling and pain for the past two days. She notes that the infant has difficulty latching since the milk came in. She denies fever, nipple fissure, erythema, or any systemic symptoms. She is and continues to breast‑feed her infant.",
-          "objective": "BP 128/81 mmHg, PR 85 bpm, Temp 36.9°C, RR 18/min, SpO2 98% on room air, weight 57 kg, height 150.1 cm. Both breasts are diffusely firm, warm and tender to palpation. Skin is taut and shiny; areolae are flattened. No focal redness, fluctuance or signs of cellulitis. No nipple cracks observed.",
-          "assessment": "Breast engorgement in lactation, moderate severity. Mastitis or abscess is unlikely at this stage. Patient’s chronic kidney disease remains stable; no new renal concerns identified.",
-          "plan": "1. Paracetamol 1000 mg orally four times daily for 3 days. 2. Ibuprofen 400 mg orally three times daily for 5 days. 3. Encourage feeding on demand (8–12 feeds/24 h). Advise gentle hand‑expression or softening of the areola before each latch to improve milk flow. Apply cool compresses between feeds for symptomatic relief. 4. Refer to lactation counsellor for review within 48 hours and reinforcement of positioning techniques. 5. Educate patient on red‑flag symptoms: fever >38°C, localized redness, increasing pain, flu‑like symptoms, reduced infant urine output or persistent latch difficulty – advise immediate return if any develop. 6. Schedule routine antenatal review in 2 weeks and renal function monitoring as per CKD protocol."
-        }
-      },
-      "lab_results": [],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "paracetamol",
-          "dosage": 1000.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "four times daily",
-          "duration": "3 days",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "ibuprofen",
-          "dosage": 400.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "three times daily",
-          "duration": "5 days",
-          "adherence_status_verified": true
-        }
-      ],
-      "is_refined": true
     },
     {
       "metadata": {
@@ -1244574,6 +1244574,73 @@
       "metadata": {
         "mrn_no": "PT000449",
         "event_index": 1,
+        "date_offset": "-23 months",
+        "setting": "Outpatient Clinic",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Breast engorgement in a breastfeeding mother",
+        "diagnoses": [
+          {
+            "name": "Breast engorgement in lactation",
+            "icd10_code": "O92.79"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "124/78",
+        "PR": 82,
+        "Temp_celsius": 36.9,
+        "RR": 17,
+        "oxygen_saturation_pct": 98,
+        "weight_kg": 62.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 169.7
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Abebe Kebede",
+          "sex": "M",
+          "specialty": "General Practitioner / Family Medicine",
+          "facility_tier": "Primary Health Centre"
+        },
+        "note": {
+          "subjective": "Bethlehem Alemu, a 33‑year‑old pregnant woman, reports that for the past 3 days both breasts have become hard, swollen and painful. The infant has been struggling to latch since the milk came in. She denies fever, a red wedge‑shaped area, flu‑like aches, or cracked/nipple bleeding. The baby is still feeding and passing urine normally. She notes that this presentation feels similar to a prior visit where she had the same symptoms.",
+          "objective": "BP 124/78 mmHg, PR 82 bpm, Temp 36.9 °C, RR 17/min, SpO₂ 98 % on room air, weight 62.0 kg, height 169.7 cm. Both breasts are uniformly firm, warm and tender with taut, shiny skin and flattened areolae. No focal redness, fluctuance or skin breakdown. No systemic signs of infection.",
+          "assessment": "1. Breast engorgement in lactation – mild, bilateral, without fever or focal erythema, consistent with engorgement rather than mastitis or abscess. Risk is early weaning if not relieved.\n2. Type 2 diabetes mellitus in pregnancy – currently stable, no new glucose‑related complaints, routine antenatal care ongoing.",
+          "plan": "1. Breast engorgement\n   a. Paracetamol 1000 mg PO q6h for 3 days (as prescribed).\n   b. Ibuprofen 400 mg PO q8h for 5 days (as prescribed).\n   c. Breastfeeding support: feed on demand (8–12 times/day), use reverse‑pressure softening and gentle hand expression before each latch, apply cool compresses between feeds, ensure proper latch with assistance of lactation counsellor.\n   d. Review by lactation counsellor within 48 hours.\n   e. Return sooner if fever develops, a localized red painful area appears, flu‑like aches emerge, or the infant fails to latch or urine output falls.\n2. Type 2 diabetes in pregnancy\n   a. Continue current diabetic regimen (no change to medication at this visit).\n   b. Self‑monitor capillary glucose fasting and 2‑hour post‑prandial; keep a log for the next antenatal review.\n   c. Dietary advice: balanced meals with appropriate carbohydrate distribution, maintain adequate hydration.\n   d. Obstetric follow‑up as per standard prenatal schedule; advise to contact clinic if polyuria, polydipsia, or any hypoglycaemic symptoms occur.\n3. General\n   a. Re‑weigh at next visit to monitor gestational weight gain.\n   b. Encourage continuation of routine antenatal supplements (folic acid, iron, prenatal vitamin).\n   c. Schedule routine antenatal appointment in 4 weeks unless earlier concerns arise."
+        }
+      },
+      "lab_results": [],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "four times daily",
+          "duration": "3 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "ibuprofen",
+          "dosage": 400.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "three times daily",
+          "duration": "5 days",
+          "adherence_status_verified": true
+        }
+      ],
+      "is_refined": true
+    },
+    {
+      "metadata": {
+        "mrn_no": "PT000449",
+        "event_index": 2,
         "date_offset": "-20 months",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
@@ -1244729,7 +1244796,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 2,
+        "event_index": 3,
         "date_offset": "-1.2 years",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -1244831,74 +1244898,703 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 3,
-        "date_offset": "-23 months",
-        "setting": "Outpatient Clinic",
-        "severity": "Mild",
+        "event_index": 4,
+        "date_offset": "-13 months",
+        "setting": "Surgical Inpatient Ward / Operating Room",
+        "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
-        "linked_condition": "Breast engorgement in a breastfeeding mother",
+        "linked_condition": "Postpartum Hemorrhage",
         "diagnoses": [
           {
-            "name": "Breast engorgement in lactation",
-            "icd10_code": "O92.79"
+            "name": "Primary postpartum haemorrhage from uterine atony",
+            "icd10_code": "O72.1"
           }
         ]
       },
       "vitals": {
-        "BP": "124/78",
-        "PR": 82,
+        "BP": "77/49",
+        "PR": 113,
         "Temp_celsius": 36.9,
-        "RR": 17,
-        "oxygen_saturation_pct": 98,
+        "RR": 18,
+        "oxygen_saturation_pct": 97,
         "weight_kg": 62.0,
         "muac_cm": null,
         "head_cm": null,
         "height_cm": 169.7
       },
       "note": {
-        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "note_type": "Surgical / Operative Procedure Note",
         "author_role": {
-          "name": "Dr. Abebe Kebede",
-          "sex": "M",
-          "specialty": "General Practitioner / Family Medicine",
-          "facility_tier": "Primary Health Centre"
+          "name": "Dr. Rahel Wolde",
+          "sex": "F",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Bethlehem Alemu, a 33‑year‑old pregnant woman, reports that for the past 3 days both breasts have become hard, swollen and painful. The infant has been struggling to latch since the milk came in. She denies fever, a red wedge‑shaped area, flu‑like aches, or cracked/nipple bleeding. The baby is still feeding and passing urine normally. She notes that this presentation feels similar to a prior visit where she had the same symptoms.",
-          "objective": "BP 124/78 mmHg, PR 82 bpm, Temp 36.9 °C, RR 17/min, SpO₂ 98 % on room air, weight 62.0 kg, height 169.7 cm. Both breasts are uniformly firm, warm and tender with taut, shiny skin and flattened areolae. No focal redness, fluctuance or skin breakdown. No systemic signs of infection.",
-          "assessment": "1. Breast engorgement in lactation – mild, bilateral, without fever or focal erythema, consistent with engorgement rather than mastitis or abscess. Risk is early weaning if not relieved.\n2. Type 2 diabetes mellitus in pregnancy – currently stable, no new glucose‑related complaints, routine antenatal care ongoing.",
-          "plan": "1. Breast engorgement\n   a. Paracetamol 1000 mg PO q6h for 3 days (as prescribed).\n   b. Ibuprofen 400 mg PO q8h for 5 days (as prescribed).\n   c. Breastfeeding support: feed on demand (8–12 times/day), use reverse‑pressure softening and gentle hand expression before each latch, apply cool compresses between feeds, ensure proper latch with assistance of lactation counsellor.\n   d. Review by lactation counsellor within 48 hours.\n   e. Return sooner if fever develops, a localized red painful area appears, flu‑like aches emerge, or the infant fails to latch or urine output falls.\n2. Type 2 diabetes in pregnancy\n   a. Continue current diabetic regimen (no change to medication at this visit).\n   b. Self‑monitor capillary glucose fasting and 2‑hour post‑prandial; keep a log for the next antenatal review.\n   c. Dietary advice: balanced meals with appropriate carbohydrate distribution, maintain adequate hydration.\n   d. Obstetric follow‑up as per standard prenatal schedule; advise to contact clinic if polyuria, polydipsia, or any hypoglycaemic symptoms occur.\n3. General\n   a. Re‑weigh at next visit to monitor gestational weight gain.\n   b. Encourage continuation of routine antenatal supplements (folic acid, iron, prenatal vitamin).\n   c. Schedule routine antenatal appointment in 4 weeks unless earlier concerns arise."
+          "reason": "Primary postpartum haemorrhage from uterine atony, life‑threatening. Immediate call for help, uterine massage, initiation of uterotonic therapy (10 IU intramuscular oxytocin bolus followed by continuous IV infusion), tranexamic acid 1 g IV, rectal misoprostol 800 µg, two large‑bore cannulae with warmed Ringer’s lactate, emergency O‑Rh positive cross‑match and transfusion, urinary catheterisation, bimanual compression, and prompt transfer to theatre for surgical control.",
+          "daily_notes": "Day 1 – 30 minutes after a vaginal delivery Bethlehem developed massive vaginal bleeding with clots, dizziness and a systolic pressure of 77 mmHg. She was pale, sweaty and tachycardic. A soft, boggy uterus was palpable above the umbilicus; estimated blood loss was 1 200 mL. Resuscitation with oxytocin, tranexamic acid, misoprostol and rapid crystalloid infusion was started, and two large‑bore lines were secured. By 04:00 h the uterus began to firm and bleeding slowed. At 08:00 h the decision was made for operative control; a B‑Lynch compression suture was placed via laparotomy, four units of packed red cells were transfused and the total estimated blood loss reached 2 000 mL. Day 2 – Post‑operative care in the high‑dependency area showed stable vitals, urine output >0.5 mL/kg/h and no further vaginal bleeding. Two further units of red cells were given to raise the haemoglobin. By the evening the patient was haemodynamically stable, uterine tone was good and pain was mild. Day 3 – Transfer to the surgical ward. Oral iron therapy was commenced, haemoglobin was 8.6 g/dL and the patient tolerated a light diet. Day 4 – Continued recovery, mobilisation and oral intake increased; haemoglobin rose to 9.2 g/dL. Day 5 – Patient remained stable, haemoglobin 9.8 g/dL, and was discharged home with iron supplements and a follow‑up appointment.",
+          "assessment": "Primary postpartum haemorrhage due to uterine atony, life‑threatening presentation with haemodynamic compromise. Managed according to the four Ts (tone, trauma, tissue, thrombin). Surgical B‑Lynch compression suture achieved definitive haemostasis; transfusion corrected anaemia and coagulopathy. Patient now stable and recovering.",
+          "operative_log": "Under general anaesthesia a midline laparotomy was performed. The uterus remained atonic despite maximal uterotonic therapy. No retained placental tissue was found. A B‑Lynch vertical compression suture was applied, achieving immediate haemostasis. No active bleeding from the uterine vessels or lower segment was seen. Four units of O‑positive packed red cells were transfused intra‑operatively. Estimated intra‑operative blood loss was 2 000 mL. No drains were left in situ and the abdominal wall was closed in layers.",
+          "observations": "Admission vitals were BP 77/49 mmHg, PR 113 bpm, RR 18/min, SpO₂ 97 % and temperature 36.9 °C. Hourly recordings showed a steady rise in blood pressure and a fall in heart rate, with temperature normalising by day 2. By day 3 the patient’s vitals were within normal limits and remained stable through discharge."
         }
       },
-      "lab_results": [],
+      "lab_results": [
+        {
+          "day": 1,
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "5.9 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.9 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Admission baseline"
+        },
+        {
+          "day": 1,
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "7.9 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.9 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Post‑transfusion (2 units PRBC) after surgery"
+        },
+        {
+          "day": 2,
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "8.9 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.9 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Post‑transfusion (additional 2 units PRBC) on day 2"
+        },
+        {
+          "day": 3,
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "8.6 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.9 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Daily monitoring"
+        },
+        {
+          "day": 4,
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "9.2 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.9 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Daily monitoring"
+        },
+        {
+          "day": 5,
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "9.8 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.9 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Pre‑discharge"
+        },
+        {
+          "day": 1,
+          "panel_name": "Coagulation Screen",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "INR",
+              "observed_value": "1.6",
+              "reference_range": "0.8-1.2",
+              "is_abnormal": true
+            },
+            {
+              "name": "Activated partial thromboplastin time",
+              "observed_value": "48 s",
+              "reference_range": "25-35 s",
+              "is_abnormal": true
+            }
+          ],
+          "indication": "Admission baseline"
+        },
+        {
+          "day": 2,
+          "panel_name": "Coagulation Screen",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "INR",
+              "observed_value": "1.2",
+              "reference_range": "0.8-1.2",
+              "is_abnormal": false
+            },
+            {
+              "name": "Activated partial thromboplastin time",
+              "observed_value": "36 s",
+              "reference_range": "25-35 s",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Post‑massive transfusion assessment"
+        },
+        {
+          "day": 1,
+          "panel_name": "Blood Group and Crossmatch",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "ABO/Rh group",
+              "observed_value": "O Rh positive",
+              "reference_range": "Not applicable",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Admission"
+        },
+        {
+          "day": 1,
+          "panel_name": "Blood Group and Crossmatch",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Units cross‑matched",
+              "observed_value": "4 units",
+              "reference_range": "Not applicable",
+              "is_abnormal": false
+            },
+            {
+              "name": "Units issued and transfused",
+              "observed_value": "4 units",
+              "reference_range": "Not applicable",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Massive transfusion requirement"
+        }
+      ],
       "imaging_results": [],
       "medications": [
         {
-          "drug_name": "paracetamol",
-          "dosage": 1000.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "four times daily",
-          "duration": "3 days",
+          "drug_name": "oxytocin",
+          "dosage": 10.0,
+          "dosage_unit": "IU",
+          "route": "intramuscular",
+          "frequency": "continuous infusion",
+          "duration": "single dose then 40 IU in 1 L infusion over 4 hours",
           "adherence_status_verified": true
         },
         {
-          "drug_name": "ibuprofen",
-          "dosage": 400.0,
-          "dosage_unit": "mg",
-          "route": "oral",
-          "frequency": "three times daily",
-          "duration": "5 days",
+          "drug_name": "tranexamic acid",
+          "dosage": 1.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "as needed",
+          "duration": "within 3 hours of birth, repeat once after 30 minutes if bleeding continues",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "misoprostol",
+          "dosage": 800.0,
+          "dosage_unit": "mcg",
+          "route": "rectal",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "Ringer's lactate",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "every 8 hours",
+          "duration": "until rehydrated",
           "adherence_status_verified": true
         }
       ],
-      "is_refined": true
+      "length_of_stay_days": 5,
+      "observation_chart": [
+        {
+          "day": 1,
+          "clock_time": "00:00",
+          "vitals": {
+            "BP": "77/49",
+            "PR": 113,
+            "Temp_celsius": 36.9,
+            "RR": 18,
+            "oxygen_saturation_pct": 97
+          },
+          "pain_score": 8,
+          "consciousness": "Alert, pale",
+          "early_warning_score": 7,
+          "nursing_note": "Patient in shock, massive PPH, uterine atony noted."
+        },
+        {
+          "day": 1,
+          "clock_time": "00:15",
+          "vitals": {
+            "BP": "85/55",
+            "PR": 108,
+            "Temp_celsius": 36.9,
+            "RR": 18,
+            "oxygen_saturation_pct": 97
+          },
+          "pain_score": 7,
+          "consciousness": "Alert",
+          "early_warning_score": 6,
+          "nursing_note": "10 IU oxytocin IM given, 500 mL Ringer's lactate started."
+        },
+        {
+          "day": 1,
+          "clock_time": "00:30",
+          "vitals": {
+            "BP": "90/58",
+            "PR": 105,
+            "Temp_celsius": 36.9,
+            "RR": 18,
+            "oxygen_saturation_pct": 97
+          },
+          "pain_score": 7,
+          "consciousness": "Alert",
+          "early_warning_score": 5,
+          "nursing_note": "Tranexamic acid 1 g IV administered."
+        },
+        {
+          "day": 1,
+          "clock_time": "01:00",
+          "vitals": {
+            "BP": "95/62",
+            "PR": 100,
+            "Temp_celsius": 36.9,
+            "RR": 18,
+            "oxygen_saturation_pct": 97
+          },
+          "pain_score": 6,
+          "consciousness": "Alert",
+          "early_warning_score": 5,
+          "nursing_note": "Misoprostol 800 µg rectal given."
+        },
+        {
+          "day": 1,
+          "clock_time": "02:00",
+          "vitals": {
+            "BP": "100/65",
+            "PR": 98,
+            "Temp_celsius": 36.9,
+            "RR": 18,
+            "oxygen_saturation_pct": 97
+          },
+          "pain_score": 5,
+          "consciousness": "Alert",
+          "early_warning_score": 4,
+          "nursing_note": "Continued Ringer's lactate 500 mL."
+        },
+        {
+          "day": 1,
+          "clock_time": "04:00",
+          "vitals": {
+            "BP": "105/70",
+            "PR": 95,
+            "Temp_celsius": 37.0,
+            "RR": 18,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 5,
+          "consciousness": "Alert",
+          "early_warning_score": 3,
+          "nursing_note": "Bleeding reduced, uterus firming."
+        },
+        {
+          "day": 1,
+          "clock_time": "08:00",
+          "vitals": {
+            "BP": "110/75",
+            "PR": 90,
+            "Temp_celsius": 37.1,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 4,
+          "consciousness": "Alert",
+          "early_warning_score": 2,
+          "nursing_note": "Stable, preparing for OR."
+        },
+        {
+          "day": 1,
+          "clock_time": "12:00",
+          "vitals": {
+            "BP": "115/78",
+            "PR": 88,
+            "Temp_celsius": 37.2,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 3,
+          "consciousness": "Alert",
+          "early_warning_score": 2,
+          "nursing_note": "Pre‑op labs drawn."
+        },
+        {
+          "day": 1,
+          "clock_time": "16:00",
+          "vitals": {
+            "BP": "118/80",
+            "PR": 85,
+            "Temp_celsius": 37.2,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 3,
+          "consciousness": "Alert",
+          "early_warning_score": 1,
+          "nursing_note": "Post‑op transfer to HDU."
+        },
+        {
+          "day": 1,
+          "clock_time": "20:00",
+          "vitals": {
+            "BP": "120/82",
+            "PR": 84,
+            "Temp_celsius": 37.2,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 2,
+          "consciousness": "Alert",
+          "early_warning_score": 1,
+          "nursing_note": "Stable, urine output adequate."
+        },
+        {
+          "day": 2,
+          "clock_time": "00:00",
+          "vitals": {
+            "BP": "122/84",
+            "PR": 80,
+            "Temp_celsius": 37.2,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 2,
+          "consciousness": "Alert",
+          "early_warning_score": 1,
+          "nursing_note": "Night monitoring, no active bleeding."
+        },
+        {
+          "day": 2,
+          "clock_time": "04:00",
+          "vitals": {
+            "BP": "124/86",
+            "PR": 78,
+            "Temp_celsius": 37.2,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 2,
+          "consciousness": "Alert",
+          "early_warning_score": 1,
+          "nursing_note": "Continued RL, oral intake started."
+        },
+        {
+          "day": 2,
+          "clock_time": "08:00",
+          "vitals": {
+            "BP": "126/88",
+            "PR": 76,
+            "Temp_celsius": 37.2,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 1,
+          "consciousness": "Alert",
+          "early_warning_score": 1,
+          "nursing_note": "First unit PRBC transfused earlier, Hb rising."
+        },
+        {
+          "day": 2,
+          "clock_time": "12:00",
+          "vitals": {
+            "BP": "128/90",
+            "PR": 74,
+            "Temp_celsius": 37.2,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 1,
+          "consciousness": "Alert",
+          "early_warning_score": 1,
+          "nursing_note": "Second unit PRBC given, vitals stable."
+        },
+        {
+          "day": 2,
+          "clock_time": "16:00",
+          "vitals": {
+            "BP": "130/92",
+            "PR": 72,
+            "Temp_celsius": 37.2,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 1,
+          "consciousness": "Alert",
+          "early_warning_score": 0,
+          "nursing_note": "Bleeding stopped, uterine tone good."
+        },
+        {
+          "day": 2,
+          "clock_time": "20:00",
+          "vitals": {
+            "BP": "132/94",
+            "PR": 70,
+            "Temp_celsius": 37.2,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 1,
+          "consciousness": "Alert",
+          "early_warning_score": 0,
+          "nursing_note": "Preparing discharge plan."
+        },
+        {
+          "day": 3,
+          "clock_time": "00:00",
+          "vitals": {
+            "BP": "134/96",
+            "PR": 68,
+            "Temp_celsius": 37.2,
+            "RR": 14,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 1,
+          "consciousness": "Alert",
+          "early_warning_score": 0,
+          "nursing_note": "Afternoon rest, Hb 8.6 g/dL."
+        },
+        {
+          "day": 3,
+          "clock_time": "12:00",
+          "vitals": {
+            "BP": "136/98",
+            "PR": 66,
+            "Temp_celsius": 37.2,
+            "RR": 14,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 1,
+          "consciousness": "Alert",
+          "early_warning_score": 0,
+          "nursing_note": "Oral iron started, stable."
+        },
+        {
+          "day": 4,
+          "clock_time": "00:00",
+          "vitals": {
+            "BP": "138/100",
+            "PR": 64,
+            "Temp_celsius": 37.2,
+            "RR": 14,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 0,
+          "consciousness": "Alert",
+          "early_warning_score": 0,
+          "nursing_note": "Mobilising, tolerating diet."
+        },
+        {
+          "day": 4,
+          "clock_time": "12:00",
+          "vitals": {
+            "BP": "140/102",
+            "PR": 62,
+            "Temp_celsius": 37.2,
+            "RR": 14,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 0,
+          "consciousness": "Alert",
+          "early_warning_score": 0,
+          "nursing_note": "Hb 9.2 g/dL."
+        },
+        {
+          "day": 5,
+          "clock_time": "00:00",
+          "vitals": {
+            "BP": "142/104",
+            "PR": 60,
+            "Temp_celsius": 37.2,
+            "RR": 14,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 0,
+          "consciousness": "Alert",
+          "early_warning_score": 0,
+          "nursing_note": "Ready for discharge tomorrow."
+        },
+        {
+          "day": 5,
+          "clock_time": "12:00",
+          "vitals": {
+            "BP": "144/106",
+            "PR": 58,
+            "Temp_celsius": 37.2,
+            "RR": 14,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 0,
+          "consciousness": "Alert",
+          "early_warning_score": 0,
+          "nursing_note": "Discharged home with iron and follow‑up."
+        }
+      ],
+      "fluid_balance": [
+        {
+          "day": 1,
+          "oral_intake_ml": 0,
+          "intravenous_intake_ml": 2000,
+          "urine_output_ml": 500,
+          "other_losses_ml": 200,
+          "balance_ml": 1300,
+          "notes": "Aggressive fluid resuscitation with warmed Ringer's lactate."
+        },
+        {
+          "day": 2,
+          "oral_intake_ml": 500,
+          "intravenous_intake_ml": 1500,
+          "urine_output_ml": 800,
+          "other_losses_ml": 150,
+          "balance_ml": 1050,
+          "notes": "Continued IV while oral intake introduced."
+        },
+        {
+          "day": 3,
+          "oral_intake_ml": 800,
+          "intravenous_intake_ml": 800,
+          "urine_output_ml": 1000,
+          "other_losses_ml": 100,
+          "balance_ml": 500,
+          "notes": "IV rate reduced as haemodynamics stabilised."
+        },
+        {
+          "day": 4,
+          "oral_intake_ml": 900,
+          "intravenous_intake_ml": 500,
+          "urine_output_ml": 1100,
+          "other_losses_ml": 100,
+          "balance_ml": 200,
+          "notes": "Near euvolaemia, preparing for discharge."
+        },
+        {
+          "day": 5,
+          "oral_intake_ml": 1000,
+          "intravenous_intake_ml": 0,
+          "urine_output_ml": 1200,
+          "other_losses_ml": 100,
+          "balance_ml": -300,
+          "notes": "Discharged; slight negative balance acceptable."
+        }
+      ]
     },
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 4,
+        "event_index": 5,
         "date_offset": "-12 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -1245029,7 +1245725,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 5,
+        "event_index": 6,
         "date_offset": "-11 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -1245116,7 +1245812,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 6,
+        "event_index": 7,
         "date_offset": "-11 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -1245861,7 +1246557,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 7,
+        "event_index": 8,
         "date_offset": "-305 days",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -1246402,7 +1247098,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 8,
+        "event_index": 9,
         "date_offset": "-10 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -1247216,702 +1247912,6 @@
       "metadata": {
         "mrn_no": "PT000449",
         "event_index": 10,
-        "date_offset": "-13 months",
-        "setting": "Surgical Inpatient Ward / Operating Room",
-        "severity": "Life Threatening",
-        "acuity": "Acute / New Presentation",
-        "is_condition_related": true,
-        "linked_condition": "Postpartum Hemorrhage",
-        "diagnoses": [
-          {
-            "name": "Primary postpartum haemorrhage from uterine atony",
-            "icd10_code": "O72.1"
-          }
-        ]
-      },
-      "vitals": {
-        "BP": "77/49",
-        "PR": 113,
-        "Temp_celsius": 36.9,
-        "RR": 18,
-        "oxygen_saturation_pct": 97,
-        "weight_kg": 62.0,
-        "muac_cm": null,
-        "head_cm": null,
-        "height_cm": 169.7
-      },
-      "note": {
-        "note_type": "Surgical / Operative Procedure Note",
-        "author_role": {
-          "name": "Dr. Rahel Wolde",
-          "sex": "F",
-          "specialty": "Emergency Medicine",
-          "facility_tier": "District/General Hospital"
-        },
-        "note": {
-          "reason": "Primary postpartum haemorrhage from uterine atony, life‑threatening. Immediate call for help, uterine massage, initiation of uterotonic therapy (10 IU intramuscular oxytocin bolus followed by continuous IV infusion), tranexamic acid 1 g IV, rectal misoprostol 800 µg, two large‑bore cannulae with warmed Ringer’s lactate, emergency O‑Rh positive cross‑match and transfusion, urinary catheterisation, bimanual compression, and prompt transfer to theatre for surgical control.",
-          "daily_notes": "Day 1 – 30 minutes after a vaginal delivery Bethlehem developed massive vaginal bleeding with clots, dizziness and a systolic pressure of 77 mmHg. She was pale, sweaty and tachycardic. A soft, boggy uterus was palpable above the umbilicus; estimated blood loss was 1 200 mL. Resuscitation with oxytocin, tranexamic acid, misoprostol and rapid crystalloid infusion was started, and two large‑bore lines were secured. By 04:00 h the uterus began to firm and bleeding slowed. At 08:00 h the decision was made for operative control; a B‑Lynch compression suture was placed via laparotomy, four units of packed red cells were transfused and the total estimated blood loss reached 2 000 mL. Day 2 – Post‑operative care in the high‑dependency area showed stable vitals, urine output >0.5 mL/kg/h and no further vaginal bleeding. Two further units of red cells were given to raise the haemoglobin. By the evening the patient was haemodynamically stable, uterine tone was good and pain was mild. Day 3 – Transfer to the surgical ward. Oral iron therapy was commenced, haemoglobin was 8.6 g/dL and the patient tolerated a light diet. Day 4 – Continued recovery, mobilisation and oral intake increased; haemoglobin rose to 9.2 g/dL. Day 5 – Patient remained stable, haemoglobin 9.8 g/dL, and was discharged home with iron supplements and a follow‑up appointment.",
-          "assessment": "Primary postpartum haemorrhage due to uterine atony, life‑threatening presentation with haemodynamic compromise. Managed according to the four Ts (tone, trauma, tissue, thrombin). Surgical B‑Lynch compression suture achieved definitive haemostasis; transfusion corrected anaemia and coagulopathy. Patient now stable and recovering.",
-          "operative_log": "Under general anaesthesia a midline laparotomy was performed. The uterus remained atonic despite maximal uterotonic therapy. No retained placental tissue was found. A B‑Lynch vertical compression suture was applied, achieving immediate haemostasis. No active bleeding from the uterine vessels or lower segment was seen. Four units of O‑positive packed red cells were transfused intra‑operatively. Estimated intra‑operative blood loss was 2 000 mL. No drains were left in situ and the abdominal wall was closed in layers.",
-          "observations": "Admission vitals were BP 77/49 mmHg, PR 113 bpm, RR 18/min, SpO₂ 97 % and temperature 36.9 °C. Hourly recordings showed a steady rise in blood pressure and a fall in heart rate, with temperature normalising by day 2. By day 3 the patient’s vitals were within normal limits and remained stable through discharge."
-        }
-      },
-      "lab_results": [
-        {
-          "day": 1,
-          "panel_name": "Full Blood Count",
-          "specimen": "Whole Blood / Serum",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "5.9 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ],
-          "indication": "Admission baseline"
-        },
-        {
-          "day": 1,
-          "panel_name": "Full Blood Count",
-          "specimen": "Whole Blood / Serum",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "7.9 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ],
-          "indication": "Post‑transfusion (2 units PRBC) after surgery"
-        },
-        {
-          "day": 2,
-          "panel_name": "Full Blood Count",
-          "specimen": "Whole Blood / Serum",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "8.9 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ],
-          "indication": "Post‑transfusion (additional 2 units PRBC) on day 2"
-        },
-        {
-          "day": 3,
-          "panel_name": "Full Blood Count",
-          "specimen": "Whole Blood / Serum",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "8.6 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ],
-          "indication": "Daily monitoring"
-        },
-        {
-          "day": 4,
-          "panel_name": "Full Blood Count",
-          "specimen": "Whole Blood / Serum",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "9.2 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ],
-          "indication": "Daily monitoring"
-        },
-        {
-          "day": 5,
-          "panel_name": "Full Blood Count",
-          "specimen": "Whole Blood / Serum",
-          "metrics": [
-            {
-              "name": "Hemoglobin",
-              "observed_value": "9.8 g/dL",
-              "reference_range": "11.5-16.5 g/dL",
-              "is_abnormal": true
-            },
-            {
-              "name": "White Blood Cell Count",
-              "observed_value": "8.9 x10^9/L",
-              "reference_range": "4.0-11.0 x10^9/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Platelet Count",
-              "observed_value": "240 x10^9/L",
-              "reference_range": "150-400 x10^9/L",
-              "is_abnormal": false
-            }
-          ],
-          "indication": "Pre‑discharge"
-        },
-        {
-          "day": 1,
-          "panel_name": "Coagulation Screen",
-          "specimen": "Whole Blood / Serum",
-          "metrics": [
-            {
-              "name": "INR",
-              "observed_value": "1.6",
-              "reference_range": "0.8-1.2",
-              "is_abnormal": true
-            },
-            {
-              "name": "Activated partial thromboplastin time",
-              "observed_value": "48 s",
-              "reference_range": "25-35 s",
-              "is_abnormal": true
-            }
-          ],
-          "indication": "Admission baseline"
-        },
-        {
-          "day": 2,
-          "panel_name": "Coagulation Screen",
-          "specimen": "Whole Blood / Serum",
-          "metrics": [
-            {
-              "name": "INR",
-              "observed_value": "1.2",
-              "reference_range": "0.8-1.2",
-              "is_abnormal": false
-            },
-            {
-              "name": "Activated partial thromboplastin time",
-              "observed_value": "36 s",
-              "reference_range": "25-35 s",
-              "is_abnormal": false
-            }
-          ],
-          "indication": "Post‑massive transfusion assessment"
-        },
-        {
-          "day": 1,
-          "panel_name": "Blood Group and Crossmatch",
-          "specimen": "Whole Blood / Serum",
-          "metrics": [
-            {
-              "name": "ABO/Rh group",
-              "observed_value": "O Rh positive",
-              "reference_range": "Not applicable",
-              "is_abnormal": false
-            }
-          ],
-          "indication": "Admission"
-        },
-        {
-          "day": 1,
-          "panel_name": "Blood Group and Crossmatch",
-          "specimen": "Whole Blood / Serum",
-          "metrics": [
-            {
-              "name": "Units cross‑matched",
-              "observed_value": "4 units",
-              "reference_range": "Not applicable",
-              "is_abnormal": false
-            },
-            {
-              "name": "Units issued and transfused",
-              "observed_value": "4 units",
-              "reference_range": "Not applicable",
-              "is_abnormal": false
-            }
-          ],
-          "indication": "Massive transfusion requirement"
-        }
-      ],
-      "imaging_results": [],
-      "medications": [
-        {
-          "drug_name": "oxytocin",
-          "dosage": 10.0,
-          "dosage_unit": "IU",
-          "route": "intramuscular",
-          "frequency": "continuous infusion",
-          "duration": "single dose then 40 IU in 1 L infusion over 4 hours",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "tranexamic acid",
-          "dosage": 1.0,
-          "dosage_unit": "g",
-          "route": "intravenous",
-          "frequency": "as needed",
-          "duration": "within 3 hours of birth, repeat once after 30 minutes if bleeding continues",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "misoprostol",
-          "dosage": 800.0,
-          "dosage_unit": "mcg",
-          "route": "rectal",
-          "frequency": "once only",
-          "duration": "single dose",
-          "adherence_status_verified": true
-        },
-        {
-          "drug_name": "Ringer's lactate",
-          "dosage": 1000.0,
-          "dosage_unit": "mL",
-          "route": "intravenous",
-          "frequency": "every 8 hours",
-          "duration": "until rehydrated",
-          "adherence_status_verified": true
-        }
-      ],
-      "length_of_stay_days": 5,
-      "observation_chart": [
-        {
-          "day": 1,
-          "clock_time": "00:00",
-          "vitals": {
-            "BP": "77/49",
-            "PR": 113,
-            "Temp_celsius": 36.9,
-            "RR": 18,
-            "oxygen_saturation_pct": 97
-          },
-          "pain_score": 8,
-          "consciousness": "Alert, pale",
-          "early_warning_score": 7,
-          "nursing_note": "Patient in shock, massive PPH, uterine atony noted."
-        },
-        {
-          "day": 1,
-          "clock_time": "00:15",
-          "vitals": {
-            "BP": "85/55",
-            "PR": 108,
-            "Temp_celsius": 36.9,
-            "RR": 18,
-            "oxygen_saturation_pct": 97
-          },
-          "pain_score": 7,
-          "consciousness": "Alert",
-          "early_warning_score": 6,
-          "nursing_note": "10 IU oxytocin IM given, 500 mL Ringer's lactate started."
-        },
-        {
-          "day": 1,
-          "clock_time": "00:30",
-          "vitals": {
-            "BP": "90/58",
-            "PR": 105,
-            "Temp_celsius": 36.9,
-            "RR": 18,
-            "oxygen_saturation_pct": 97
-          },
-          "pain_score": 7,
-          "consciousness": "Alert",
-          "early_warning_score": 5,
-          "nursing_note": "Tranexamic acid 1 g IV administered."
-        },
-        {
-          "day": 1,
-          "clock_time": "01:00",
-          "vitals": {
-            "BP": "95/62",
-            "PR": 100,
-            "Temp_celsius": 36.9,
-            "RR": 18,
-            "oxygen_saturation_pct": 97
-          },
-          "pain_score": 6,
-          "consciousness": "Alert",
-          "early_warning_score": 5,
-          "nursing_note": "Misoprostol 800 µg rectal given."
-        },
-        {
-          "day": 1,
-          "clock_time": "02:00",
-          "vitals": {
-            "BP": "100/65",
-            "PR": 98,
-            "Temp_celsius": 36.9,
-            "RR": 18,
-            "oxygen_saturation_pct": 97
-          },
-          "pain_score": 5,
-          "consciousness": "Alert",
-          "early_warning_score": 4,
-          "nursing_note": "Continued Ringer's lactate 500 mL."
-        },
-        {
-          "day": 1,
-          "clock_time": "04:00",
-          "vitals": {
-            "BP": "105/70",
-            "PR": 95,
-            "Temp_celsius": 37.0,
-            "RR": 18,
-            "oxygen_saturation_pct": 98
-          },
-          "pain_score": 5,
-          "consciousness": "Alert",
-          "early_warning_score": 3,
-          "nursing_note": "Bleeding reduced, uterus firming."
-        },
-        {
-          "day": 1,
-          "clock_time": "08:00",
-          "vitals": {
-            "BP": "110/75",
-            "PR": 90,
-            "Temp_celsius": 37.1,
-            "RR": 16,
-            "oxygen_saturation_pct": 98
-          },
-          "pain_score": 4,
-          "consciousness": "Alert",
-          "early_warning_score": 2,
-          "nursing_note": "Stable, preparing for OR."
-        },
-        {
-          "day": 1,
-          "clock_time": "12:00",
-          "vitals": {
-            "BP": "115/78",
-            "PR": 88,
-            "Temp_celsius": 37.2,
-            "RR": 16,
-            "oxygen_saturation_pct": 98
-          },
-          "pain_score": 3,
-          "consciousness": "Alert",
-          "early_warning_score": 2,
-          "nursing_note": "Pre‑op labs drawn."
-        },
-        {
-          "day": 1,
-          "clock_time": "16:00",
-          "vitals": {
-            "BP": "118/80",
-            "PR": 85,
-            "Temp_celsius": 37.2,
-            "RR": 16,
-            "oxygen_saturation_pct": 98
-          },
-          "pain_score": 3,
-          "consciousness": "Alert",
-          "early_warning_score": 1,
-          "nursing_note": "Post‑op transfer to HDU."
-        },
-        {
-          "day": 1,
-          "clock_time": "20:00",
-          "vitals": {
-            "BP": "120/82",
-            "PR": 84,
-            "Temp_celsius": 37.2,
-            "RR": 16,
-            "oxygen_saturation_pct": 98
-          },
-          "pain_score": 2,
-          "consciousness": "Alert",
-          "early_warning_score": 1,
-          "nursing_note": "Stable, urine output adequate."
-        },
-        {
-          "day": 2,
-          "clock_time": "00:00",
-          "vitals": {
-            "BP": "122/84",
-            "PR": 80,
-            "Temp_celsius": 37.2,
-            "RR": 16,
-            "oxygen_saturation_pct": 98
-          },
-          "pain_score": 2,
-          "consciousness": "Alert",
-          "early_warning_score": 1,
-          "nursing_note": "Night monitoring, no active bleeding."
-        },
-        {
-          "day": 2,
-          "clock_time": "04:00",
-          "vitals": {
-            "BP": "124/86",
-            "PR": 78,
-            "Temp_celsius": 37.2,
-            "RR": 16,
-            "oxygen_saturation_pct": 98
-          },
-          "pain_score": 2,
-          "consciousness": "Alert",
-          "early_warning_score": 1,
-          "nursing_note": "Continued RL, oral intake started."
-        },
-        {
-          "day": 2,
-          "clock_time": "08:00",
-          "vitals": {
-            "BP": "126/88",
-            "PR": 76,
-            "Temp_celsius": 37.2,
-            "RR": 16,
-            "oxygen_saturation_pct": 98
-          },
-          "pain_score": 1,
-          "consciousness": "Alert",
-          "early_warning_score": 1,
-          "nursing_note": "First unit PRBC transfused earlier, Hb rising."
-        },
-        {
-          "day": 2,
-          "clock_time": "12:00",
-          "vitals": {
-            "BP": "128/90",
-            "PR": 74,
-            "Temp_celsius": 37.2,
-            "RR": 16,
-            "oxygen_saturation_pct": 98
-          },
-          "pain_score": 1,
-          "consciousness": "Alert",
-          "early_warning_score": 1,
-          "nursing_note": "Second unit PRBC given, vitals stable."
-        },
-        {
-          "day": 2,
-          "clock_time": "16:00",
-          "vitals": {
-            "BP": "130/92",
-            "PR": 72,
-            "Temp_celsius": 37.2,
-            "RR": 16,
-            "oxygen_saturation_pct": 98
-          },
-          "pain_score": 1,
-          "consciousness": "Alert",
-          "early_warning_score": 0,
-          "nursing_note": "Bleeding stopped, uterine tone good."
-        },
-        {
-          "day": 2,
-          "clock_time": "20:00",
-          "vitals": {
-            "BP": "132/94",
-            "PR": 70,
-            "Temp_celsius": 37.2,
-            "RR": 16,
-            "oxygen_saturation_pct": 98
-          },
-          "pain_score": 1,
-          "consciousness": "Alert",
-          "early_warning_score": 0,
-          "nursing_note": "Preparing discharge plan."
-        },
-        {
-          "day": 3,
-          "clock_time": "00:00",
-          "vitals": {
-            "BP": "134/96",
-            "PR": 68,
-            "Temp_celsius": 37.2,
-            "RR": 14,
-            "oxygen_saturation_pct": 99
-          },
-          "pain_score": 1,
-          "consciousness": "Alert",
-          "early_warning_score": 0,
-          "nursing_note": "Afternoon rest, Hb 8.6 g/dL."
-        },
-        {
-          "day": 3,
-          "clock_time": "12:00",
-          "vitals": {
-            "BP": "136/98",
-            "PR": 66,
-            "Temp_celsius": 37.2,
-            "RR": 14,
-            "oxygen_saturation_pct": 99
-          },
-          "pain_score": 1,
-          "consciousness": "Alert",
-          "early_warning_score": 0,
-          "nursing_note": "Oral iron started, stable."
-        },
-        {
-          "day": 4,
-          "clock_time": "00:00",
-          "vitals": {
-            "BP": "138/100",
-            "PR": 64,
-            "Temp_celsius": 37.2,
-            "RR": 14,
-            "oxygen_saturation_pct": 99
-          },
-          "pain_score": 0,
-          "consciousness": "Alert",
-          "early_warning_score": 0,
-          "nursing_note": "Mobilising, tolerating diet."
-        },
-        {
-          "day": 4,
-          "clock_time": "12:00",
-          "vitals": {
-            "BP": "140/102",
-            "PR": 62,
-            "Temp_celsius": 37.2,
-            "RR": 14,
-            "oxygen_saturation_pct": 99
-          },
-          "pain_score": 0,
-          "consciousness": "Alert",
-          "early_warning_score": 0,
-          "nursing_note": "Hb 9.2 g/dL."
-        },
-        {
-          "day": 5,
-          "clock_time": "00:00",
-          "vitals": {
-            "BP": "142/104",
-            "PR": 60,
-            "Temp_celsius": 37.2,
-            "RR": 14,
-            "oxygen_saturation_pct": 99
-          },
-          "pain_score": 0,
-          "consciousness": "Alert",
-          "early_warning_score": 0,
-          "nursing_note": "Ready for discharge tomorrow."
-        },
-        {
-          "day": 5,
-          "clock_time": "12:00",
-          "vitals": {
-            "BP": "144/106",
-            "PR": 58,
-            "Temp_celsius": 37.2,
-            "RR": 14,
-            "oxygen_saturation_pct": 99
-          },
-          "pain_score": 0,
-          "consciousness": "Alert",
-          "early_warning_score": 0,
-          "nursing_note": "Discharged home with iron and follow‑up."
-        }
-      ],
-      "fluid_balance": [
-        {
-          "day": 1,
-          "oral_intake_ml": 0,
-          "intravenous_intake_ml": 2000,
-          "urine_output_ml": 500,
-          "other_losses_ml": 200,
-          "balance_ml": 1300,
-          "notes": "Aggressive fluid resuscitation with warmed Ringer's lactate."
-        },
-        {
-          "day": 2,
-          "oral_intake_ml": 500,
-          "intravenous_intake_ml": 1500,
-          "urine_output_ml": 800,
-          "other_losses_ml": 150,
-          "balance_ml": 1050,
-          "notes": "Continued IV while oral intake introduced."
-        },
-        {
-          "day": 3,
-          "oral_intake_ml": 800,
-          "intravenous_intake_ml": 800,
-          "urine_output_ml": 1000,
-          "other_losses_ml": 100,
-          "balance_ml": 500,
-          "notes": "IV rate reduced as haemodynamics stabilised."
-        },
-        {
-          "day": 4,
-          "oral_intake_ml": 900,
-          "intravenous_intake_ml": 500,
-          "urine_output_ml": 1100,
-          "other_losses_ml": 100,
-          "balance_ml": 200,
-          "notes": "Near euvolaemia, preparing for discharge."
-        },
-        {
-          "day": 5,
-          "oral_intake_ml": 1000,
-          "intravenous_intake_ml": 0,
-          "urine_output_ml": 1200,
-          "other_losses_ml": 100,
-          "balance_ml": -300,
-          "notes": "Discharged; slight negative balance acceptable."
-        }
-      ]
-    },
-    {
-      "metadata": {
-        "mrn_no": "PT000449",
-        "event_index": 11,
         "date_offset": "-9 months",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -1248022,7 +1248022,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 12,
+        "event_index": 11,
         "date_offset": "-8 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -1248140,7 +1248140,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 13,
+        "event_index": 12,
         "date_offset": "-6 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -1248919,7 +1248919,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 14,
+        "event_index": 13,
         "date_offset": "-5 months",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -1248977,7 +1248977,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 15,
+        "event_index": 14,
         "date_offset": "-5 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -1249035,7 +1249035,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 16,
+        "event_index": 15,
         "date_offset": "-125 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
@@ -1249102,7 +1249102,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 17,
+        "event_index": 16,
         "date_offset": "-4 months",
         "setting": "Emergency Department",
         "severity": "Severe",
@@ -1249160,7 +1249160,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 18,
+        "event_index": 17,
         "date_offset": "-4 months",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -1249218,7 +1249218,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 19,
+        "event_index": 18,
         "date_offset": "-3 months",
         "setting": "Inpatient Ward",
         "severity": "Severe",
@@ -1249627,7 +1249627,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 20,
+        "event_index": 19,
         "date_offset": "-59 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -1249699,7 +1249699,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 21,
+        "event_index": 20,
         "date_offset": "-6 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -1249786,7 +1249786,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 22,
+        "event_index": 21,
         "date_offset": "-1 month",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
@@ -1249917,7 +1249917,7 @@
     {
       "metadata": {
         "mrn_no": "PT000449",
-        "event_index": 23,
+        "event_index": 22,
         "date_offset": "-2 weeks",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
