@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from pydantic import ValidationError
 
-from data.emr_refinement_seeds import canonical_panel, specimen_for
+from data.emr_refinement_seeds import NOT_STATED, canonical_panel, settled_imaging, specimen_for
 from schema.EMR import FluidBalance, ImagingInvestigationReport, LabInvestigationReport, ObservationRound
 
 # The corpus writes clinical text with typographic hyphens and thin spaces, so the same panel can be
@@ -259,6 +259,11 @@ def _contradiction(refined: Dict[str, Any], event: Dict[str, Any]) -> Optional[s
         return "a laboratory metric carries no observed value"
     if len(_dicts(refined.get("imaging_results"))) < len(event.get("imaging_results") or []):
         return "dropped an imaging study"
+    # The shape of a study is settled from what it says, so a key named differently is no refusal --
+    # but a study that says nothing has nothing to settle from.
+    if any(settled_imaging(study)["description"] == NOT_STATED
+           for study in _dicts(refined.get("imaging_results"))):
+        return "an imaging study describes nothing"
     if not is_admission(event):
         return None
     wrong = _chart_problem(refined, event)
@@ -297,7 +302,8 @@ def _merged(refined: Dict[str, Any], event: Dict[str, Any]) -> None:
         panel["panel_name"] = canonical_panel(str(panel.get("panel_name")))
         panel["specimen"] = specimen_for(panel.get("specimen"), panel["panel_name"])
     event["lab_results"] = panels or event.get("lab_results") or []
-    event["imaging_results"] = _dicts(refined.get("imaging_results")) or event.get("imaging_results") or []
+    studies = [settled_imaging(study) for study in _dicts(refined.get("imaging_results"))]
+    event["imaging_results"] = studies or event.get("imaging_results") or []
     if is_admission(event):
         event["length_of_stay_days"] = refined["length_of_stay_days"]
         event["observation_chart"] = _dicts(refined.get("observation_chart"))

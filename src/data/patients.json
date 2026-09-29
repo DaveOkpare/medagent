@@ -8755,7 +8755,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Neurocysticercosis",
-        "encounter_summary": "Wanjiru was admitted to the ward with a first generalised seizure preceded by recurrent headaches for 3 weeks, in a pig-rearing household. Drowsy with repeated seizures, bilateral papilloedema. Diagnosed with Neurocysticercosis with raised intracranial pressure; admitted for dexamethasone and seizure control; antiparasitic deferred until raised intracranial pressure is controlled.",
+        "encounter_summary": "Wanjiru was admitted to the ward with a first generalised seizure preceded by recurrent headaches for 3 weeks, in a pig-rearing household. Drowsy with repeated seizures, bilateral papilloedema. Diagnosed with Neurocysticercosis with raised intracranial pressure; admitted for dexamethasone and seizure control; antiparasitic deferred until raised intracranial pressure is controlled. Stayed 5 nights; observations moved from BP 136/85, PR 81 to BP 117/68, PR 70 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Neurocysticercosis with raised intracranial pressure"
@@ -8764,8 +8764,10 @@
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Full Blood Count: within normal limits",
-            "Cysticercosis Serology: Taenia solium EITB Positive"
+            "Coagulation Screen: repeated through the stay",
+            "Cysticercosis Serology: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay"
           ],
           "imaging_highlights": [
             "Head CT: Parenchymal neurocysticercosis, vesicular stage"
@@ -19301,7 +19303,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Type 1 Diabetes Mellitus",
-        "encounter_summary": "She was admitted for intravenous fluids and insulin to correct her diabetic ketoacidosis. Her condition improved steadily over two days of close monitoring. She engaged actively with the team's explanations, drawing on her own pharmacy background to understand the physiology of what had happened.",
+        "encounter_summary": "She was admitted for intravenous fluids and insulin to correct her diabetic ketoacidosis. Her condition improved steadily over two days of close monitoring. She engaged actively with the team's explanations, drawing on her own pharmacy background to understand the physiology of what had happened. Stayed 3 nights; observations moved from BP 110/70, PR 120 to BP 132/92, PR 76 by day 3.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Diabetic Ketoacidosis (DKA)"
@@ -19312,10 +19314,11 @@
             "Signs of dehydration"
           ],
           "lab_highlights": [
-            "Blood glucose: severely elevated",
-            "Serum bicarbonate: low with elevated anion gap",
-            "Serum/urine ketones: positive",
-            "Electrolytes monitored closely (particularly potassium)"
+            "Arterial Blood Gas: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Glucose: repeated through the stay",
+            "Serum Potassium: repeated through the stay",
+            "Urine Ketone Test: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -41377,7 +41380,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hyperthyroidism",
-        "encounter_summary": "Bukola was admitted to intensive care with high fever, a racing heartbeat, agitation, vomiting and confusion for 1 day after stopping carbimazole. Febrile, tachycardic in atrial fibrillation, agitated and confused, vomiting. Diagnosed with Thyroid storm (Graves' disease); thyroid storm: propylthiouracil, propranolol, Lugol's iodine after 1 hour, hydrocortisone, cooling and fluids in high dependency care.",
+        "encounter_summary": "Bukola was admitted to intensive care with high fever, a racing heartbeat, agitation, vomiting and confusion for 1 day after stopping carbimazole. Febrile, tachycardic in atrial fibrillation, agitated and confused, vomiting. Diagnosed with Thyroid storm (Graves' disease); thyroid storm: propylthiouracil, propranolol, Lugol's iodine after 1 hour, hydrocortisone, cooling and fluids in high dependency care. Stayed 5 nights; observations moved from BP 102/69, PR 105 to BP 128/84, PR 68 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Thyroid storm (Graves' disease)"
@@ -41387,9 +41390,10 @@
             "Tachycardia"
           ],
           "lab_highlights": [
-            "Thyroid Function Tests: TSH <0.01 mIU/L, Free T4 71 pmol/L",
-            "Full Blood Count: within normal limits",
-            "Liver Function Tests: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Liver Function Tests: repeated through the stay",
+            "Thyroid Function Tests: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -56831,7 +56835,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Heart Failure",
-        "encounter_summary": "Jane was admitted to intensive care with breathlessness now present at rest, inability to lie flat and increasing leg swelling over 3 days. Breathless at rest, sitting upright, hypoxic on air, widespread crackles, gallop rhythm, cool peripheries. Diagnosed with Acute decompensated heart failure; acute decompensated heart failure: sit upright, oxygen, IV furosemide, GTN if BP allows, strict fluid balance and daily renal function.",
+        "encounter_summary": "Jane was admitted to intensive care with breathlessness now present at rest, inability to lie flat and increasing leg swelling over 3 days. Breathless at rest, sitting upright, hypoxic on air, widespread crackles, gallop rhythm, cool peripheries. Diagnosed with Acute decompensated heart failure; acute decompensated heart failure: sit upright, oxygen, IV furosemide, GTN if BP allows, strict fluid balance and daily renal function. Stayed 5 nights; observations moved from BP 102/69, PR 85 to BP 120/75, PR 68 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute decompensated heart failure"
@@ -56841,10 +56845,10 @@
             "Hypoxaemia on room air"
           ],
           "lab_highlights": [
-            "NT-proBNP: NT-proBNP 8,420 pg/mL",
-            "Renal Function Panel: within normal limits",
-            "Serum Electrolytes: within normal limits",
-            "Full Blood Count: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "NT-proBNP: repeated through the stay",
+            "Troponin: repeated through the stay"
           ],
           "imaging_highlights": [
             "Heart (echocardiogram) ultrasound: Heart failure with reduced ejection fraction",
@@ -71398,7 +71402,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Cerebral Malaria",
-        "encounter_summary": "Hamisi was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 2 days. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious.",
+        "encounter_summary": "Hamisi was admitted to intensive care with high fever followed by confusion, generalised convulsions and unresponsiveness over 2 days. Febrile, Blantyre/GCS score markedly reduced, no neck stiffness, pupils equal and reactive, retinal whitening on fundoscopy. Diagnosed with Cerebral malaria; iV artesunate, treat convulsions with benzodiazepine, correct hypoglycaemia, nurse in recovery position, then oral ACT when conscious. Stayed 3 nights; observations moved from BP 136/86, PR 85 to BP 110/64, PR 62 by day 3.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Cerebral malaria"
@@ -71407,11 +71411,11 @@
             "Fever"
           ],
           "lab_highlights": [
-            "Blood Film for Malaria Parasites: Parasite density 260,000 parasites/uL, Species P. falciparum",
-            "Full Blood Count: Hemoglobin 4.6 g/dL, Platelet Count 48 x10^9/L",
-            "Blood Glucose: Glucose 2.1 mmol/L",
-            "Renal Function Panel: Creatinine 486 umol/L, Urea 28.4 mmol/L, Potassium 6.3 mmol/L, eGFR 11 mL/min/1.73m2",
-            "Cerebrospinal Fluid Analysis: within normal limits"
+            "Blood Film for Malaria Parasites: repeated through the stay",
+            "Capillary Blood Glucose: repeated through the stay",
+            "Cerebrospinal Fluid Analysis: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -77650,7 +77654,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Soil-transmitted helminthiasis",
-        "encounter_summary": "Ryan was admitted to the ward with vague abdominal pain, poor appetite, tiredness and passing a worm in stool 3 weeks ago. Marked pallor with koilonychia, pedal oedema and a flow murmur. Diagnosed with Hookworm-related severe iron-deficiency anaemia; albendazole, iron replacement with haemoglobin recheck in 4 weeks, transfusion only if decompensated.",
+        "encounter_summary": "Ryan was admitted to the ward with vague abdominal pain, poor appetite, tiredness and passing a worm in stool 3 weeks ago. Marked pallor with koilonychia, pedal oedema and a flow murmur. Diagnosed with Hookworm-related severe iron-deficiency anaemia; albendazole, iron replacement with haemoglobin recheck in 4 weeks, transfusion only if decompensated. Stayed 5 nights; observations moved from BP 101/64, PR 85 to BP 126/84, PR 64 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hookworm-related severe iron-deficiency anaemia"
@@ -77659,8 +77663,10 @@
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Stool Microscopy: Ova and parasites Heavy load seen",
-            "Full Blood Count: Hemoglobin 6.8 g/dL"
+            "Coagulation Screen: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Group and Crossmatch: repeated through the stay",
+            "Stool Microscopy: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -88435,7 +88441,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic post-stroke sequelae management",
-        "encounter_summary": "Success was admitted to the ward with a post-stroke review 6 months after a left hemisphere stroke, with right-sided weakness and stiffness limiting walking. Bedbound with dense right hemiplegia, contractures, sacral pressure area and poor oral intake. Diagnosed with Hemiparesis as a late effect of ischaemic stroke; home-based nursing care with pressure-relieving mattress, positioning, swallow assessment and caregiver support.",
+        "encounter_summary": "Success was admitted to the ward with a post-stroke review 6 months after a left hemisphere stroke, with right-sided weakness and stiffness limiting walking. Bedbound with dense right hemiplegia, contractures, sacral pressure area and poor oral intake. Diagnosed with Hemiparesis as a late effect of ischaemic stroke; home-based nursing care with pressure-relieving mattress, positioning, swallow assessment and caregiver support. Stayed 5 nights; observations moved from BP 136/86, PR 83 to BP 130/80, PR 76 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hemiparesis as a late effect of ischaemic stroke"
@@ -88444,8 +88450,10 @@
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Fasting Lipid Profile: Total cholesterol 7.6 mmol/L, LDL cholesterol 5.4 mmol/L, HDL cholesterol 0.8 mmol/L, Triglycerides 3.8 mmol/L",
-            "Renal Function Panel: within normal limits"
+            "Capillary Blood Glucose: repeated through the stay",
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Fasting Lipid Profile: repeated through the stay",
+            "Full Blood Count: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -134021,7 +134029,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Heart Failure",
-        "encounter_summary": "Josephine was admitted to the ward with breathlessness now present at rest, inability to lie flat and increasing leg swelling over 4 days. Breathless at rest, sitting upright, hypoxic on air, widespread crackles, gallop rhythm, cool peripheries. Diagnosed with Acute decompensated heart failure; acute decompensated heart failure: sit upright, oxygen, IV furosemide, GTN if BP allows, strict fluid balance and daily renal function.",
+        "encounter_summary": "Josephine was admitted to the ward with breathlessness now present at rest, inability to lie flat and increasing leg swelling over 4 days. Breathless at rest, sitting upright, hypoxic on air, widespread crackles, gallop rhythm, cool peripheries. Diagnosed with Acute decompensated heart failure; acute decompensated heart failure: sit upright, oxygen, IV furosemide, GTN if BP allows, strict fluid balance and daily renal function. Stayed 5 nights; observations moved from BP 105/69, PR 85 to BP 126/82, PR 68 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute decompensated heart failure"
@@ -134031,10 +134039,10 @@
             "Hypoxaemia on room air"
           ],
           "lab_highlights": [
-            "NT-proBNP: NT-proBNP 8,420 pg/mL",
-            "Renal Function Panel: within normal limits",
-            "Serum Electrolytes: within normal limits",
-            "Full Blood Count: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "NT-proBNP: repeated through the stay",
+            "Troponin I: repeated through the stay"
           ],
           "imaging_highlights": [
             "Heart (echocardiogram) ultrasound: Heart failure with reduced ejection fraction",
@@ -217702,7 +217710,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Tonsillitis / pharyngitis",
-        "encounter_summary": "Ifeoma was admitted to the ward with sore throat, pain on swallowing and fever for 2 days. Febrile, trismus, muffled voice, uvula deviated to the left with bulging right peritonsillar swelling, drooling. Diagnosed with Peritonsillar abscess (quinsy); needle aspiration or incision and drainage of the abscess, IV benzylpenicillin with metronidazole, analgesia and fluids.",
+        "encounter_summary": "Ifeoma was admitted to the ward with sore throat, pain on swallowing and fever for 2 days. Febrile, trismus, muffled voice, uvula deviated to the left with bulging right peritonsillar swelling, drooling. Diagnosed with Peritonsillar abscess (quinsy); needle aspiration or incision and drainage of the abscess, IV benzylpenicillin with metronidazole, analgesia and fluids. Stayed 5 nights; observations moved from BP 110/68, PR 99 to BP 100/58, PR 68 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Peritonsillar abscess (quinsy)"
@@ -217711,7 +217719,9 @@
             "Fever"
           ],
           "lab_highlights": [
-            "Full Blood Count: White Blood Cell Count 18.6 x10^9/L"
+            "C‑Reactive Protein: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [

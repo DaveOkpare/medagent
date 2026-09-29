@@ -37688,7 +37688,7 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Chronic Heart Failure",
-        "encounter_summary": "Nkechi was admitted to intensive care with breathlessness now present at rest, inability to lie flat and increasing leg swelling over 2 days. Breathless at rest, sitting upright, hypoxic on air, widespread crackles, gallop rhythm, cool peripheries. Diagnosed with Acute decompensated heart failure; acute decompensated heart failure: sit upright, oxygen, IV furosemide, GTN if BP allows, strict fluid balance and daily renal function.",
+        "encounter_summary": "Nkechi was admitted to intensive care with breathlessness now present at rest, inability to lie flat and increasing leg swelling over 2 days. Breathless at rest, sitting upright, hypoxic on air, widespread crackles, gallop rhythm, cool peripheries. Diagnosed with Acute decompensated heart failure; acute decompensated heart failure: sit upright, oxygen, IV furosemide, GTN if BP allows, strict fluid balance and daily renal function. Stayed 5 nights; observations moved from BP 101/67, PR 85 to BP 111/76, PR 75 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute decompensated heart failure"
@@ -37698,10 +37698,10 @@
             "Hypoxaemia on room air"
           ],
           "lab_highlights": [
-            "NT-proBNP: NT-proBNP 8,420 pg/mL",
-            "Renal Function Panel: within normal limits",
-            "Serum Electrolytes: within normal limits",
-            "Full Blood Count: within normal limits"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "NT-proBNP: repeated through the stay",
+            "Troponin I: repeated through the stay"
           ],
           "imaging_highlights": [
             "Heart (echocardiogram) ultrasound: Heart failure with reduced ejection fraction",
@@ -60694,7 +60694,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Amoebiasis",
-        "encounter_summary": "Emeka was admitted to the ward with loose stools with blood and mucus, lower abdominal cramps and mild fever for 1 week. Tender enlarged liver with intercostal tenderness, febrile. Diagnosed with Amoebic liver abscess; admitted for IV metronidazole and liver ultrasound for amoebic liver abscess.",
+        "encounter_summary": "Emeka was admitted to the ward with loose stools with blood and mucus, lower abdominal cramps and mild fever for 1 week. Tender enlarged liver with intercostal tenderness, febrile. Diagnosed with Amoebic liver abscess; admitted for IV metronidazole and liver ultrasound for amoebic liver abscess. Stayed 5 nights; observations moved from BP 116/76, PR 85 to BP 118/78, PR 78 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Amoebic liver abscess"
@@ -60703,7 +60703,10 @@
             "Fever"
           ],
           "lab_highlights": [
-            "Stool Microscopy: E. histolytica trophozoites Seen with ingested red cells"
+            "C‑Reactive Protein: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay",
+            "Stool Microscopy: repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -71338,17 +71341,19 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "",
+        "encounter_summary": " Stayed 5 nights; observations moved from BP 186/118, PR 85 to BP 122/78, PR 65 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertensive urgency in known hypertension"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
-            "Total cholesterol 7.6 mmol/L",
-            "LDL cholesterol 5.4 mmol/L",
-            "HDL cholesterol 0.8 mmol/L",
-            "Triglycerides 3.8 mmol/L"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Fasting Lipid Profile: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay",
+            "Troponin I: repeated through the stay",
+            "Urinalysis (Dipstick): repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [
@@ -76420,17 +76425,20 @@
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "",
+        "encounter_summary": " Stayed 5 nights; observations moved from BP 186/118, PR 82 to BP 120/76, PR 70 by day 5.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hypertensive urgency in known hypertension"
           ],
           "vitals_highlights": [],
           "lab_highlights": [
-            "Total cholesterol 7.6 mmol/L",
-            "LDL cholesterol 5.4 mmol/L",
-            "HDL cholesterol 0.8 mmol/L",
-            "Triglycerides 3.8 mmol/L"
+            "Electrolytes and Renal Function: repeated through the stay",
+            "Fasting Lipid Profile: repeated through the stay",
+            "Full Blood Count: repeated through the stay",
+            "Random Blood Glucose: repeated through the stay",
+            "Troponin: repeated through the stay",
+            "Troponin (6‑hour repeat): repeated through the stay",
+            "Urinalysis (Dipstick): repeated through the stay"
           ],
           "imaging_highlights": [],
           "medication_highlights": [

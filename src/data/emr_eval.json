@@ -37791,10 +37791,10 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Beatrice returns for an interval review, three years after her initial diagnosis of iron‑deficiency anaemia. She reports that her appetite has improved; she is now able to eat a regular mixed diet including beans, leafy greens and meat when available. She notes that she no longer craves soil or ice and that she feels less light‑headed on standing. She estimates her weight has remained stable around 54–55 kg and denies recent weight loss. Mild fatigue persists after prolonged walking, but she can perform household chores without needing to sit frequently. No new chest pain, palpitations, black stools or overt bleeding are reported.",
-          "objective": "BP 118/76 mmHg, PR 76 bpm, Temp 36.8 °C, RR 16/min, SpO2 98% on room air, weight 54.5 kg, height 157.9 cm. Conjunctival and palmar pallor noted; no jaundice or organomegaly. Full Blood Count: Haemoglobin 9.2 g/dL (low), White Blood Cell Count 7.4 ×10^9/L (normal), Platelet Count 265 ×10^9/L (normal). Iron studies: Ferritin 8 µg/L (low), MCV 68 fL (low). Malaria rapid diagnostic test negative.",
-          "assessment": "1. Iron‑deficiency anaemia, mild, persistent but clinically stable on therapy. 2. Microcytic anaemia likely secondary to iron deficiency; differential includes iron‑deficiency, thalassaemia trait, chronic disease, sideroblastic anaemia – iron studies and response to supplementation support iron deficiency as primary cause. 3. No evidence of acute infection or malaria.",
-          "plan": "1. ferrous sulfate 200 mg oral twice daily, 3 months. 2. albendazole 400 mg oral as a single dose. 3. Continue iron‑rich diet (legumes, red meat, fortified cereals) and co‑administer vitamin C‑rich foods to enhance absorption. 4. Repeat full blood count and iron studies in 4 weeks to assess haemoglobin response; aim for at least a 2 g/dL rise. 5. Advise that stools may appear darkened with iron; counsel to maintain hydration and report any black tarry stools, worsening breathlessness at rest, chest pain or syncope. 6. Schedule return visit for follow‑up of laboratory results and clinical status."
+          "subjective": "Day -1100 (outpatient interval review): Beatrice Munyaneza, 49‑year‑old Rwandan female, returns for review of her known iron‑deficiency anaemia diagnosed three years ago. She reports improvement in appetite and now consumes a mixed diet of beans, leafy greens and occasional meat. She no longer experiences pica for soil or ice and feels less light‑headed on standing. Weight is stable at approximately 54–55 kg; she denies recent loss. Mild fatigue persists after prolonged walking, but she can complete household chores without needing to sit. She denies new chest pain, palpitations, melena, haematemesis or any overt bleeding.",
+          "objective": "Arrival observations: BP 118/76 mmHg, PR 76 bpm, Temp 36.8 °C, RR 16/min, SpO2 98 % on room air, weight 54.5 kg, height 157.9 cm. Physical exam shows conjunctival and palmar pallor; no jaundice, no hepatosplenomegaly, no peripheral oedema. Laboratory results: Full Blood Count – Haemoglobin 9.3 g/dL (low), White Blood Cell Count 7.0 ×10^9/L (normal), Platelet Count 264 ×10^9/L (normal). Iron studies – Ferritin 8 µg/L (low), MCV 69 fL (low). Malaria rapid diagnostic test – P. falciparum HRP2 antigen negative.",
+          "assessment": "1. Iron‑deficiency anaemia, mild, persistent but clinically stable on iron therapy. 2. Microcytic anaemia most consistent with iron deficiency; other differentials (β‑thalassaemia trait, anaemia of chronic disease, sideroblastic anaemia) are less likely given low ferritin and response to supplementation. 3. No evidence of acute infection or malaria at this visit.",
+          "plan": "1. Continue ferrous sulphate 200 mg orally twice daily for a total of 3 months. 2. Albendazole 400 mg orally as a single dose (de‑worming). 3. Reinforce iron‑rich diet (legumes, red meat, fortified cereals) and co‑administration of vitamin C‑rich foods to enhance absorption. 4. Repeat full blood count and iron studies in 4 weeks; target haemoglobin rise ≥2 g/dL. 5. Counsel regarding possible darkened stools from iron, maintain hydration, and advise to report any melena, worsening dyspnoea at rest, chest pain or syncope. 6. Schedule return visit for laboratory review and clinical assessment."
         }
       },
       "lab_results": [
@@ -37820,7 +37820,8 @@
               "reference_range": "150-400 x10^9/L",
               "is_abnormal": false
             }
-          ]
+          ],
+          "indication": "Routine monitoring of known iron‑deficiency anaemia"
         },
         {
           "specimen": "Whole Blood / Serum",
@@ -37838,7 +37839,8 @@
               "reference_range": "80-100 fL",
               "is_abnormal": true
             }
-          ]
+          ],
+          "indication": "Assessment of iron stores and red cell indices in known iron‑deficiency anaemia"
         },
         {
           "specimen": "Whole Blood / Serum",
@@ -37850,7 +37852,8 @@
               "reference_range": "Negative",
               "is_abnormal": false
             }
-          ]
+          ],
+          "indication": "Rule out malaria as a contributing cause of anaemia"
         }
       ],
       "imaging_results": [],
@@ -37873,7 +37876,8 @@
           "duration": "single dose",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -83062,10 +83066,10 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Semere Kidane presents 6 hours after a road‑traffic collision with pain, swelling and obvious deformity of the right forearm. He denies numbness, paraesthesia, open wounds, head injury or loss of consciousness. No prior analgesia taken.",
-          "objective": "Vital signs: BP 129/81 mmHg, HR 85 bpm, Temp 37.0 °C, RR 18/min, SpO₂ 98 % on room air. Weight 43.9 kg, height 164.6 cm. Examination of the right forearm reveals marked swelling, angulation and deformity. Skin is intact, radial pulse palpable, capillary refill <2 s. Sensation to light touch and motor function of fingers are normal bilaterally.",
-          "assessment": "Closed displaced mid‑shaft fractures of the radius and ulna (right forearm) – moderate severity, neurovascular status intact. No evidence of compartment syndrome at this time.",
-          "plan": "1. Imaging: Right forearm AP and lateral X‑ray (already obtained). 2. Analgesia: Morphine 5 mg IV every 6 h for 48 h; Ibuprofen 400 mg PO TID for 5 days. 3. Procedural management: Closed reduction under ketamine procedural sedation, re‑assessment of neurovascular status pre‑ and post‑reduction, application of an above‑elbow cast, limb elevation. 4. Follow‑up: Fracture clinic in 7 days with repeat X‑ray to confirm alignment. 5. Discharge instructions: Keep the cast elevated, monitor for increasing pain, swelling, numbness or colour change in fingers; return urgently if any of these occur."
+          "subjective": "Semere Kidane presents 6 hours after a road‑traffic collision with pain, swelling and obvious deformity of the right forearm. He denies numbness, paraesthesia, open wounds, head injury or loss of consciousness. No prior analgesia taken.",
+          "objective": "Vital signs on arrival: BP 129/81 mmHg, HR 85 bpm, Temp 37.0 °C, RR 18/min, SpO₂ 98 % on room air. Weight 43.9 kg, height 164.6 cm. Right forearm – marked swelling, angulation and deformity. Skin intact, radial pulse palpable, capillary refill <2 s. Sensation to light touch and motor function of fingers normal bilaterally. No distal pallour or increased tension. Neurovascular status intact.",
+          "assessment": "Closed displaced mid‑shaft fractures of the radius and ulna (right forearm) – moderate severity, neurovascular status intact. No clinical evidence of compartment syndrome at this time.",
+          "plan": "1. Imaging: Right forearm AP and lateral X‑ray (already obtained) to confirm fracture pattern.\n2. Analgesia: Morphine 5 mg IV every 6 h for 48 h; Ibuprofen 400 mg PO three times daily for 5 days.\n3. Procedural management: Closed reduction under ketamine procedural sedation, repeat neurovascular assessment pre‑ and post‑reduction, application of an above‑elbow cast, limb elevation and immobilisation.\n4. Disposition: Admit for observation for 24 h to monitor neurovascular status and pain control.\n5. Follow‑up: Outpatient fracture clinic in 7 days with repeat X‑ray to confirm alignment.\n6. Discharge instructions (if discharged): Keep cast elevated, monitor for increasing pain, swelling, numbness or colour change in fingers; return urgently if any of these occur."
         }
       },
       "lab_results": [],
@@ -83098,7 +83102,8 @@
           "duration": "5 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -198590,11 +198595,11 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "reason": "Acute decompensated heart failure, life-threatening: Acute decompensated heart failure: sit upright, oxygen, IV furosemide, GTN if BP allows, strict fluid balance and daily renal function",
-          "daily_notes": "Day 1: Nkechi reports breathlessness now present at rest, inability to lie flat and increasing leg swelling over 2 days. No chest pain. Breathless at rest, sitting upright, hypoxic on air, widespread crackles, gallop rhythm, cool peripheries. Started furosemide 40 mg intravenous twice daily; glyceryl trinitrate infusion 10 mcg intravenous continuous infusion. Day 2-3: diuresed 6 kg with IV furosemide, breathlessness settled and was restarted on oral heart failure medicines.",
-          "assessment": "Acute decompensated heart failure, life-threatening presentation on a background of Sickle Cell Disease, Peptic Ulcer Disease. Heart failure with reduced ejection fraction, likely hypertensive or peripartum-dilated cardiomyopathy; decompensation triggers reviewed.",
-          "operative_log": null,
-          "observations": "Admission vitals BP 101/67 mmHg, PR 85 bpm, RR 26/min, SpO2 88%, Temp 36.7°C; hourly observations and fluid balance charted, trending toward normal by day 3."
+          "reason": "Patient was admitted with an acute decompensated heart‑failure syndrome that was life‑threatening. The initial plan centred on upright positioning, supplemental oxygen, intravenous furosemide and a glyceryl trinitrate infusion titrated to blood‑pressure, strict fluid‑balance monitoring and daily renal‑function checks.",
+          "daily_notes": "Day 1 – Nkechi presented with breathlessness at rest, orthopnoea and rapidly increasing peripheral oedema over the preceding 48 hours. She was unable to lie flat, was hypoxic on room air and had widespread crackles, a gallop rhythm and cool peripheries. Intravenous furosemide 40 mg twice daily and a glyceryl trinitrate infusion at 10 µg/min were commenced. Day 2 – aggressive diuresis resulted in a weight loss of approximately 3 kg; breathlessness settled, SpO₂ rose above 94 % on air and she could sit upright without distress. Oral heart‑failure medications were re‑started. Day 3 – fluid balance approached euvolaemia, urine output remained high, and a repeat chest radiograph showed clearing of pulmonary congestion. Day 4 – the patient remained haemodynamically stable, with no further diuretic requirements and continued improvement in respiratory parameters. Day 5 – she was clinically euvolaemic, ambulating with minimal dyspnoea, and preparations were made for discharge with education on daily weight monitoring and medication adherence.",
+          "assessment": "Acute decompensated heart failure on a background of peptic ulcer disease. The presentation is most consistent with volume overload precipitated by reduced renal perfusion and possible peripartum‑related myocardial stress. Diuretic therapy and afterload reduction have produced rapid decongestion and stabilisation. Ongoing monitoring will focus on renal function, electrolytes and maintenance of euvolaemia.",
+          "operative_log": "None",
+          "observations": "Admission vitals were BP 101/67 mmHg, HR 85 bpm, RR 26/min, SpO₂ 88 % and temperature 36.7 °C. Hourly recordings on days 1 and 2 showed a progressive fall in respiratory rate and rise in oxygen saturation as diuresis took effect. By day 3 the patient’s SpO₂ was consistently ≥ 98 % on room air, RR had settled to 12–14/min and blood pressure stabilised around 111/76 mmHg, marking the turning point in her clinical course."
         }
       },
       "lab_results": [
@@ -198608,7 +198613,51 @@
               "reference_range": "<125 pg/mL",
               "is_abnormal": true
             }
-          ]
+          ],
+          "day": 1,
+          "indication": "baseline severity assessment"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Troponin I",
+          "metrics": [
+            {
+              "name": "Troponin I",
+              "observed_value": "0.04 ng/mL",
+              "reference_range": "<0.04 ng/mL",
+              "is_abnormal": false
+            }
+          ],
+          "day": 1,
+          "indication": "rule out myocardial injury on arrival"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Troponin I",
+          "metrics": [
+            {
+              "name": "Troponin I",
+              "observed_value": "0.06 ng/mL",
+              "reference_range": "<0.04 ng/mL",
+              "is_abnormal": true
+            }
+          ],
+          "day": 1,
+          "indication": "6‑hour repeat to assess trend"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Troponin I",
+          "metrics": [
+            {
+              "name": "Troponin I",
+              "observed_value": "0.05 ng/mL",
+              "reference_range": "<0.04 ng/mL",
+              "is_abnormal": true
+            }
+          ],
+          "day": 2,
+          "indication": "monitoring after initial rise"
         },
         {
           "specimen": "Whole Blood / Serum",
@@ -198638,16 +198687,24 @@
               "reference_range": "135-145 mmol/L",
               "is_abnormal": false
             }
-          ]
+          ],
+          "day": 1,
+          "indication": "baseline renal‑electrolyte profile"
         },
         {
           "specimen": "Whole Blood / Serum",
           "panel_name": "Electrolytes and Renal Function",
           "metrics": [
             {
-              "name": "Sodium",
-              "observed_value": "137 mmol/L",
-              "reference_range": "135-145 mmol/L",
+              "name": "Creatinine",
+              "observed_value": "98 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.3 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
               "is_abnormal": false
             },
             {
@@ -198655,8 +198712,112 @@
               "observed_value": "4.2 mmol/L",
               "reference_range": "3.5-5.1 mmol/L",
               "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "136 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
             }
-          ]
+          ],
+          "day": 2,
+          "indication": "daily monitoring during diuresis"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "100 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.5 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "137 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": 3,
+          "indication": "monitor renal function as diuresis continued"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "101 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.6 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.9 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "137 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": 4,
+          "indication": "continued renal monitoring"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "101 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.6 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.9 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": 5,
+          "indication": "final pre‑discharge check"
         },
         {
           "specimen": "Whole Blood / Serum",
@@ -198680,7 +198841,35 @@
               "reference_range": "150-400 x10^9/L",
               "is_abnormal": false
             }
-          ]
+          ],
+          "day": 1,
+          "indication": "baseline haematology"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "10.8 g/dL",
+              "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "9.0 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "230 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": 3,
+          "indication": "monitor for anaemia contributing to dyspnoea"
         }
       ],
       "imaging_results": [
@@ -198688,15 +198877,28 @@
           "modality": "Computed Tomography (CT)",
           "anatomical_site": "Heart (echocardiogram)",
           "view": "Transthoracic",
+          "description": "Severely dilated left ventricle, ejection fraction 20 %, pericardial effusion absent",
           "clinical_impression": "Heart failure with reduced ejection fraction",
-          "description": "Severely dilated left ventricle, ejection fraction 20%, pericardial effusion absent"
+          "day": 1,
+          "indication": "initial assessment of systolic function"
         },
         {
           "modality": "Digital Radiography (X-Ray)",
           "anatomical_site": "Chest",
           "view": "PA",
           "description": "Cardiomegaly with bilateral alveolar oedema and pleural effusions",
-          "clinical_impression": "Cardiomegaly with pulmonary venous congestion"
+          "clinical_impression": "Cardiomegaly with pulmonary venous congestion",
+          "day": 1,
+          "indication": "baseline chest imaging on admission"
+        },
+        {
+          "modality": "Computed Tomography (CT)",
+          "anatomical_site": "Chest",
+          "view": "PA",
+          "clinical_impression": "Resolution of pulmonary congestion",
+          "day": 3,
+          "indication": "follow‑up after diuresis and improvement in oxygen requirement",
+          "description": "Marked reduction in interstitial infiltrates, pleural effusions decreased, cardiac silhouette unchanged"
         }
       ],
       "medications": [
@@ -198718,7 +198920,328 @@
           "duration": "titrated to BP",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "length_of_stay_days": 5,
+      "observation_chart": [
+        {
+          "day": 1,
+          "clock_time": "02:00",
+          "vitals": {
+            "BP": "101/67",
+            "PR": 85,
+            "Temp_celsius": 36.7,
+            "RR": 26,
+            "oxygen_saturation_pct": 88
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Patient dyspnoeic, placed upright, oxygen 2 L via nasal cannula."
+        },
+        {
+          "day": 1,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "100/66",
+            "PR": 88,
+            "Temp_celsius": 36.8,
+            "RR": 28,
+            "oxygen_saturation_pct": 86
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "SpO₂ falling, increased supplemental O₂ to 3 L."
+        },
+        {
+          "day": 1,
+          "clock_time": "10:00",
+          "vitals": {
+            "BP": "102/68",
+            "PR": 86,
+            "Temp_celsius": 36.8,
+            "RR": 24,
+            "oxygen_saturation_pct": 90
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "First dose of IV furosemide given."
+        },
+        {
+          "day": 1,
+          "clock_time": "14:00",
+          "vitals": {
+            "BP": "103/69",
+            "PR": 84,
+            "Temp_celsius": 36.8,
+            "RR": 22,
+            "oxygen_saturation_pct": 92
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Improving saturation, continue diuresis."
+        },
+        {
+          "day": 1,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "104/70",
+            "PR": 83,
+            "Temp_celsius": 36.8,
+            "RR": 20,
+            "oxygen_saturation_pct": 94
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Urine output 800 ml since last check."
+        },
+        {
+          "day": 1,
+          "clock_time": "22:00",
+          "vitals": {
+            "BP": "105/71",
+            "PR": 82,
+            "Temp_celsius": 36.7,
+            "RR": 18,
+            "oxygen_saturation_pct": 95
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Nighttime monitoring, stable."
+        },
+        {
+          "day": 2,
+          "clock_time": "02:00",
+          "vitals": {
+            "BP": "106/72",
+            "PR": 81,
+            "Temp_celsius": 36.7,
+            "RR": 18,
+            "oxygen_saturation_pct": 96
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Continued diuresis, urine output 900 ml."
+        },
+        {
+          "day": 2,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "106/72",
+            "PR": 80,
+            "Temp_celsius": 36.7,
+            "RR": 18,
+            "oxygen_saturation_pct": 96
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Fluid balance negative 1 L."
+        },
+        {
+          "day": 2,
+          "clock_time": "10:00",
+          "vitals": {
+            "BP": "108/73",
+            "PR": 78,
+            "Temp_celsius": 36.7,
+            "RR": 16,
+            "oxygen_saturation_pct": 97
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Oral heart‑failure meds re‑started."
+        },
+        {
+          "day": 2,
+          "clock_time": "14:00",
+          "vitals": {
+            "BP": "108/73",
+            "PR": 78,
+            "Temp_celsius": 36.7,
+            "RR": 16,
+            "oxygen_saturation_pct": 97
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "SpO₂ stable, consider weaning O₂."
+        },
+        {
+          "day": 2,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "109/74",
+            "PR": 77,
+            "Temp_celsius": 36.7,
+            "RR": 14,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Urine output cumulative 2 L today."
+        },
+        {
+          "day": 2,
+          "clock_time": "22:00",
+          "vitals": {
+            "BP": "110/75",
+            "PR": 76,
+            "Temp_celsius": 36.7,
+            "RR": 14,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Patient comfortable, night O₂ 1 L."
+        },
+        {
+          "day": 3,
+          "clock_time": "02:00",
+          "vitals": {
+            "BP": "110/75",
+            "PR": 76,
+            "Temp_celsius": 36.7,
+            "RR": 14,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Fluid balance approaching euvolaemia."
+        },
+        {
+          "day": 3,
+          "clock_time": "14:00",
+          "vitals": {
+            "BP": "111/76",
+            "PR": 75,
+            "Temp_celsius": 36.7,
+            "RR": 12,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Repeat chest X‑ray ordered; O₂ weaned off."
+        },
+        {
+          "day": 4,
+          "clock_time": "02:00",
+          "vitals": {
+            "BP": "111/76",
+            "PR": 75,
+            "Temp_celsius": 36.7,
+            "RR": 12,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Stable overnight, no IV diuretics needed."
+        },
+        {
+          "day": 4,
+          "clock_time": "14:00",
+          "vitals": {
+            "BP": "111/76",
+            "PR": 75,
+            "Temp_celsius": 36.7,
+            "RR": 12,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Continued oral therapy, preparing discharge plan."
+        },
+        {
+          "day": 5,
+          "clock_time": "02:00",
+          "vitals": {
+            "BP": "111/76",
+            "PR": 75,
+            "Temp_celsius": 36.7,
+            "RR": 12,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Final night observation, patient comfortable."
+        },
+        {
+          "day": 5,
+          "clock_time": "14:00",
+          "vitals": {
+            "BP": "111/76",
+            "PR": 75,
+            "Temp_celsius": 36.7,
+            "RR": 12,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": null,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Discharge criteria met; education provided."
+        }
+      ],
+      "fluid_balance": [
+        {
+          "day": 1,
+          "oral_intake_ml": 200,
+          "intravenous_intake_ml": 1500,
+          "urine_output_ml": 2500,
+          "other_losses_ml": null,
+          "balance_ml": -800,
+          "notes": "Net negative fluid balance after aggressive diuresis."
+        },
+        {
+          "day": 2,
+          "oral_intake_ml": 300,
+          "intravenous_intake_ml": 500,
+          "urine_output_ml": 2000,
+          "other_losses_ml": null,
+          "balance_ml": -1200,
+          "notes": "Continued negative balance, weight loss ~3 kg."
+        },
+        {
+          "day": 3,
+          "oral_intake_ml": 500,
+          "intravenous_intake_ml": 0,
+          "urine_output_ml": 1800,
+          "other_losses_ml": null,
+          "balance_ml": -1300,
+          "notes": "Approaching euvolaemia, O₂ weaned."
+        },
+        {
+          "day": 4,
+          "oral_intake_ml": 600,
+          "intravenous_intake_ml": 0,
+          "urine_output_ml": 1500,
+          "other_losses_ml": null,
+          "balance_ml": -900,
+          "notes": "Stable fluid status, preparing discharge."
+        },
+        {
+          "day": 5,
+          "oral_intake_ml": 800,
+          "intravenous_intake_ml": 0,
+          "urine_output_ml": 800,
+          "other_losses_ml": null,
+          "balance_ml": 0,
+          "notes": "Neutral balance, patient ready for home."
+        }
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -202999,10 +203522,10 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "The patient presents for a routine follow‑up of his chronic kidney disease. He reports ongoing low‑grade fatigue and mild bilateral ankle swelling but denies any shortness of breath, chest pain, changes in urine volume or colour, pruritus, confusion, or recent seizures. He confirms he has been taking his prescribed antihypertensive medication as directed and has not used any non‑prescribed or herbal products.",
-          "objective": "Vital signs: blood pressure 152/93 mmHg, pulse 69/min, temperature 37.1°C, respiratory rate 14/min, oxygen saturation 99% on room air, weight 70.4 kg, height 163.8 cm. General examination shows a mildly pale appearance with mild pitting oedema of both ankles. Cardiovascular exam reveals a sustained systolic murmur consistent with hypertension; lungs are clear to auscultation. No peripheral cyanosis or pericardial rub noted. Laboratory results: serum creatinine 0.9 mg/dL (reference 0.6‑1.2) and estimated glomerular filtration rate 32 mL/min/1.73m2 (reference >90), the latter indicating reduced renal function. Renal ultrasonography demonstrates small, echogenic kidneys (right 8.4 cm, left 8.6 cm) with loss of corticomedullary differentiation, consistent with bilateral chronic parenchymal renal disease.",
-          "assessment": "Chronic kidney disease, stage 4 (eGFR 32 mL/min/1.73m2) in a patient with long‑standing hypertension. The disease is currently clinically stable with mild peripheral oedema and no acute complications. Blood pressure remains above target, contributing to renal progression. No evidence of acute infection, volume overload, or new neurological deficits. The findings support continued conservative management with close monitoring and preparation for eventual renal replacement planning.",
-          "plan": "1. Amlodipine 10 mg oral once daily, indefinite.\n2. Advise a renal‑protective diet low in sodium and potassium, with moderate protein restriction, and reinforce fluid balance monitoring.\n3. Repeat renal function panel (creatinine, eGFR) and full blood count in 3 months; repeat renal ultrasonography if clinically indicated.\n4. Continue blood pressure monitoring; aim for target <130/80 mmHg. If hypertension remains uncontrolled, consider dose adjustment or addition of another antihypertensive.\n5. Arrange referral to nephrology if eGFR falls below 30 mL/min/1.73m2, if there is rapid decline, or if uraemic symptoms develop.\n6. Educate patient on red‑flag symptoms – sudden decrease in urine output, worsening breathlessness, chest pain, new confusion, severe swelling or muscle weakness – and advise immediate return to the clinic or emergency services if any occur.\n7. Schedule next routine follow‑up visit in 3 months."
+          "subjective": "1. CKD follow‑up: The patient attends for routine review of chronic kidney disease. He notes low‑grade fatigue and mild bilateral ankle oedema. No dyspnoea, chest pain, change in urine output or colour, pruritus, confusion or recent seizures. He confirms adherence to his antihypertensive regimen and denies use of any non‑prescribed or herbal products.\n2. Hypertension: He reports no headaches or visual disturbances.\n3. General wellbeing: No new systemic symptoms.",
+          "objective": "Vital signs: BP 152/93 mmHg, PR 69/min, Temp 37.1°C, RR 14/min, SpO₂ 99% RA, weight 70.4 kg, height 163.8 cm.\nExamination: Mild pallor, mild pitting oedema of both ankles. Cardiovascular exam reveals a sustained systolic murmur consistent with long‑standing hypertension; lungs clear. No peripheral cyanosis or pericardial rub.\nLaboratory: Serum creatinine 0.9 mg/dL (ref 0.6‑1.2), eGFR 32 mL/min/1.73m² (ref >90) – reduced renal function.\nImaging: Renal ultrasonography shows small, echogenic kidneys (R 8.4 cm, L 8.6 cm) with loss of corticomedullary differentiation, compatible with bilateral chronic parenchymal renal disease.",
+          "assessment": "1. Chronic kidney disease, stage 4 (eGFR 32 mL/min/1.73m²) – clinically stable, mild peripheral oedema, no acute complications.\n2. Hypertension, uncontrolled (BP 152/93 mmHg) – contributing to CKD progression.\n3. Mild anaemia‑type pallor likely secondary to CKD.\n4. No evidence of infection, volume overload, or new neurological deficit.",
+          "plan": "1. Continue amlodipine 10 mg PO once daily, indefinite.\n2. Optimise blood pressure: target <130/80 mmHg. If BP remains >130/80 mmHg at next visit, consider up‑titration of amlodipine or addition of an ACE inhibitor/ARB, respecting potassium levels.\n3. Renal‑protective diet: low sodium, moderate protein (≈0.8 g/kg/day), restrict high potassium foods; counsel on fluid balance.\n4. Repeat renal function panel (creatinine, eGFR) and full blood count in 3 months; repeat renal ultrasonography only if clinically indicated (e.g., rapid decline or new symptoms).\n5. Monitor weight and ankle oedema weekly; advise low‑salt diet and leg elevation.\n6. Red‑flag education: sudden fall in urine output, worsening breathlessness, chest pain, new confusion, marked swelling or muscle weakness – seek immediate care.\n7. Referral to nephrology if eGFR falls below 30 mL/min/1.73m², if decline >5 mL/min/1.73m² over 3 months, or if uraemic symptoms develop.\n8. Schedule routine follow‑up in 3 months."
         }
       },
       "lab_results": [
@@ -203022,7 +203545,8 @@
               "reference_range": ">90 mL/min/1.73m2",
               "is_abnormal": true
             }
-          ]
+          ],
+          "indication": "Routine monitoring of chronic kidney disease progression"
         }
       ],
       "imaging_results": [
@@ -203030,8 +203554,9 @@
           "modality": "Ultrasonography (US)",
           "anatomical_site": "Kidneys",
           "view": "Transverse and longitudinal",
-          "description": "Small echogenic kidneys (right 8.4 cm, left 8.6 cm) with reduced corticomedullary differentiation",
-          "clinical_impression": "Bilateral chronic parenchymal renal disease"
+          "clinical_impression": "Bilateral chronic parenchymal renal disease",
+          "indication": "Assessment of renal size and parenchymal echogenicity for CKD staging",
+          "description": "Small echogenic kidneys (right 8.4 cm, left 8.6 cm) with reduced corticomedullary differentiation"
         }
       ],
       "medications": [
@@ -203044,7 +203569,8 @@
           "duration": "indefinite",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -319791,13 +320317,15 @@
         "note": {
           "admission_diagnosis": "Amoebic liver abscess (severe)",
           "discharge_diagnosis": "Amoebic liver abscess",
-          "hospital_course_narrative": "Emeka presents with loose stools with blood and mucus, lower abdominal cramps and mild fever for 1 week. No jaundice. On admission: BP 116/76 mmHg, PR 85 bpm, Temp 38.9°C, RR 18/min, SpO2 97% on room air, weight 79.5 kg. Tender enlarged liver with intercostal tenderness, febrile. Tender hepatomegaly with fever after amoebic dysentery indicates amoebic liver abscess; ultrasound confirms. Treated with metronidazole 750 mg, diloxanide furoate 500 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Metronidazole for 7 days followed by a luminal agent, safe water and food hygiene. Return with right upper abdominal pain, high fever or persisting blood in stool."
+          "hospital_course_narrative": "Emeka Musa, a 40‑year‑old electrician, presented with a one‑week history of bloody mucoid diarrhoea, lower abdominal cramping and low‑grade fever. On admission (Day 1, 06:00) his vitals were BP 116/76 mmHg, pulse 85 bpm, temperature 38.9 °C, RR 18 /min, SpO₂ 97 % on room air; he was alert and reported right upper quadrant pain scored 7/10. Examination revealed a tender, enlarged liver with intercostal tenderness but no jaundice. Stool microscopy showed Entamoeba histolytica trophozoites containing ingested red cells. An abdominal ultrasound confirmed a solitary hypoechoic lesion in the right lobe consistent with an amoebic abscess. He was commenced on oral metronidazole 750 mg three times daily and diloxanide furoate 500 mg three times daily as per national protocol. Over the first 48 h his temperature fell to 37.8 °C and pain reduced to 4/10; repeat vitals remained stable. Full blood count on admission showed leukocytosis (WBC 14.2 ×10⁹/L) with neutrophilia, which fell to 9.8 ×10⁹/L by Day 3.indicating response to therapy. Random blood glucose on admission was 5.6 mmol/L, excluding hyperglycaemia as a contributory factor. Fluid balance was closely monitored; the patient received 500 mL of IV crystalloid on Day 1 and 300 mL on Day 2 while oral intake increased from 800 mL to 1200 mL by Day 3. Urine output remained >0.5 mL/kg/h throughout. The skin over the right upper quadrant was inspected each shift; the erythematous margin of the hepatic area reduced from 5 cm on Day 1 to 2 cm by Day 4. By Day 4 the patient was afebrile, pain score 1/10, and able to ambulate unaided. He tolerated a regular diet and his liver size on repeat bedside ultrasound was unchanged but clinically stable. He completed a total of five nights in hospital; on the morning of discharge (Day 5, 06:00) his vitals were BP 118/78 mmHg, pulse 78 bpm, temperature 36.8 °C, RR 16 /min, SpO₂ 98 %. He was alert, pain‑free and able to eat and walk independently. He was discharged on metronidazole to complete a 7‑day course followed by a luminal agent, with advice on safe water and food hygiene. He was instructed to return promptly if right upper quadrant pain recurs, fever rises above 38 °C, or bloody stools persist.",
+          "discharge_condition": "Eating a regular diet, walking independently, pain‑free, vital signs stable",
+          "post_discharge_plan": "Continue metronidazole to complete a 7‑day course, then a luminal agent. Observe strict safe‑water and food‑hygiene measures. Return to the clinic if right upper abdominal pain returns, temperature exceeds 38 °C, or blood persists in stool."
         }
       },
       "lab_results": [
         {
+          "day": 1,
+          "indication": "Confirm amoebic infection",
           "specimen": "Stool Specimen",
           "panel_name": "Stool Microscopy",
           "metrics": [
@@ -319805,6 +320333,112 @@
               "name": "E. histolytica trophozoites",
               "observed_value": "Seen with ingested red cells",
               "reference_range": "None seen",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "indication": "Baseline",
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "14.2 ×10⁹/L",
+              "reference_range": "4.0‑11.0 ×10⁹/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "80 %",
+              "reference_range": "40‑70 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.5 g/dL",
+              "reference_range": "13.0‑17.0 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelets",
+              "observed_value": "250 ×10⁹/L",
+              "reference_range": "150‑400 ×10⁹/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "indication": "Baseline inflammation",
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "C‑Reactive Protein",
+          "metrics": [
+            {
+              "name": "CRP",
+              "observed_value": "112 mg/L",
+              "reference_range": "<5 mg/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "indication": "Exclude hyperglycaemia",
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Random Blood Glucose",
+          "metrics": [
+            {
+              "name": "Glucose",
+              "observed_value": "5.6 mmol/L",
+              "reference_range": "3.9‑7.8 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "indication": "Treatment response",
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "9.8 ×10⁹/L",
+              "reference_range": "4.0‑11.0 ×10⁹/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "65 %",
+              "reference_range": "40‑70 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.2 g/dL",
+              "reference_range": "13.0‑17.0 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelets",
+              "observed_value": "240 ×10⁹/L",
+              "reference_range": "150‑400 ×10⁹/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "indication": "Treatment response",
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "C‑Reactive Protein",
+          "metrics": [
+            {
+              "name": "CRP",
+              "observed_value": "45 mg/L",
+              "reference_range": "<5 mg/L",
               "is_abnormal": true
             }
           ]
@@ -319830,7 +320464,253 @@
           "duration": "10 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "length_of_stay_days": 5,
+      "observation_chart": [
+        {
+          "day": 1,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "116/76",
+            "PR": 85,
+            "Temp_celsius": 38.9,
+            "RR": 18,
+            "oxygen_saturation_pct": 97
+          },
+          "pain_score": 7,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Initial assessment, febrile, moderate pain."
+        },
+        {
+          "day": 1,
+          "clock_time": "12:00",
+          "vitals": {
+            "BP": "118/78",
+            "PR": 88,
+            "Temp_celsius": 38.2,
+            "RR": 18,
+            "oxygen_saturation_pct": 97
+          },
+          "pain_score": 6,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Fever persisting, pain moderate."
+        },
+        {
+          "day": 1,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "119/80",
+            "PR": 90,
+            "Temp_celsius": 37.8,
+            "RR": 18,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 5,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Defervescence noted, pain improving."
+        },
+        {
+          "day": 1,
+          "clock_time": "22:00",
+          "vitals": {
+            "BP": "120/80",
+            "PR": 85,
+            "Temp_celsius": 37.5,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 4,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Stable night, preparing for rest."
+        },
+        {
+          "day": 2,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "118/78",
+            "PR": 84,
+            "Temp_celsius": 37.2,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 3,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Improving, oral fluids 900 ml."
+        },
+        {
+          "day": 2,
+          "clock_time": "12:00",
+          "vitals": {
+            "BP": "117/77",
+            "PR": 82,
+            "Temp_celsius": 37.0,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 3,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Afebrile, tolerating diet."
+        },
+        {
+          "day": 2,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "116/76",
+            "PR": 80,
+            "Temp_celsius": 36.9,
+            "RR": 15,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 2,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Pain decreasing, ambulating."
+        },
+        {
+          "day": 2,
+          "clock_time": "22:00",
+          "vitals": {
+            "BP": "115/75",
+            "PR": 78,
+            "Temp_celsius": 36.8,
+            "RR": 15,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 2,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Stable night."
+        },
+        {
+          "day": 3,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "118/78",
+            "PR": 78,
+            "Temp_celsius": 36.8,
+            "RR": 15,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 1,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Labs drawn, WBC down."
+        },
+        {
+          "day": 3,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "119/79",
+            "PR": 77,
+            "Temp_celsius": 36.7,
+            "RR": 15,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 1,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "IV fluids stopped, continue oral meds."
+        },
+        {
+          "day": 4,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "119/80",
+            "PR": 76,
+            "Temp_celsius": 36.7,
+            "RR": 15,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 0,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Ready for discharge tomorrow."
+        },
+        {
+          "day": 4,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "120/80",
+            "PR": 75,
+            "Temp_celsius": 36.6,
+            "RR": 14,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 0,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Mobilising, tolerating diet."
+        },
+        {
+          "day": 5,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "118/78",
+            "PR": 78,
+            "Temp_celsius": 36.8,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 0,
+          "consciousness": "Alert",
+          "early_warning_score": null,
+          "nursing_note": "Discharge vitals stable."
+        }
+      ],
+      "fluid_balance": [
+        {
+          "day": 1,
+          "oral_intake_ml": 800,
+          "intravenous_intake_ml": 500,
+          "urine_output_ml": 900,
+          "other_losses_ml": null,
+          "balance_ml": 400,
+          "notes": "Fever, mild dehydration."
+        },
+        {
+          "day": 2,
+          "oral_intake_ml": 1000,
+          "intravenous_intake_ml": 300,
+          "urine_output_ml": 1100,
+          "other_losses_ml": null,
+          "balance_ml": 200,
+          "notes": "Improving intake."
+        },
+        {
+          "day": 3,
+          "oral_intake_ml": 1200,
+          "intravenous_intake_ml": 0,
+          "urine_output_ml": 1300,
+          "other_losses_ml": null,
+          "balance_ml": -100,
+          "notes": "Euvolemic."
+        },
+        {
+          "day": 4,
+          "oral_intake_ml": 1300,
+          "intravenous_intake_ml": 0,
+          "urine_output_ml": 1350,
+          "other_losses_ml": null,
+          "balance_ml": -50,
+          "notes": "Stable."
+        },
+        {
+          "day": 5,
+          "oral_intake_ml": 1400,
+          "intravenous_intake_ml": 0,
+          "urine_output_ml": 1450,
+          "other_losses_ml": null,
+          "balance_ml": -50,
+          "notes": "Ready for discharge."
+        }
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -332069,10 +332949,10 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "Zanele reports knee pain that worsens with walking and climbing stairs. The pain has been present for about two years and is associated with morning stiffness lasting less than 30 minutes. She denies any hot, swollen joint, fever, locking of the knee, or recent weight loss. The symptoms are interfering with her ability to walk comfortably.",
-          "objective": "Vitals: BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 77.0 kg, height 152.8 cm, BMI 33.0 kg/m2. Musculoskeletal exam: bilateral bony enlargement of the knees with crepitus, a small effusion (oedema) noted on the right knee, reduced flexion range, and visible quadriceps wasting. No erythema or warmth over the joints.",
-          "assessment": "Stable knee osteoarthritis (M17.9) in an older adult with obesity, set against a background of well‑controlled Type 2 Diabetes Mellitus. Inflammatory arthritis flare or gout is unlikely given the clinical picture.",
-          "plan": "1. Imaging: bilateral weight‑bearing AP knee X‑ray (already obtained) to monitor structural progression of osteoarthritis.\n2. Analgesia: paracetamol 1000 mg orally as needed for pain, up to a maximum of 2 weeks.\n3. Topical therapy: diclofenac 1% gel applied to the affected knees three times daily for 4 weeks.\n4. Non‑pharmacological measures: aim for 5–10% weight loss, engage in a supervised quadriceps strengthening programme, adopt a low‑impact walking regimen, and use a walking stick for support as required. Advise avoidance of chronic oral NSAIDs because of cardiovascular and renal risk in the context of diabetes and ischemic heart disease.\n5. Follow‑up: return sooner if a hot swollen joint develops, fever arises, or she is suddenly unable to bear weight. Routine review in three months to reassess pain control, function, and weight‑loss progress."
+          "subjective": "Zanele reports that her knee pain remains activity‑related, worsening with walking and climbing stairs. The discomfort has been present for about two years with morning stiffness lasting less than 30 minutes. She denies any hot, swollen joint, fever, locking, or recent weight loss. The pain continues to limit her walking distance and she wishes to lose weight to improve function.",
+          "objective": "Vitals: BP 116/76 mmHg, PR 74 bpm, Temp 36.6°C, RR 16/min, SpO2 98% on room air, weight 77.0 kg, height 152.8 cm, BMI 33.0 kg/m2. Musculoskeletal examination shows bilateral bony enlargement of the knees with crepitus, a small right‑knee effusion (oedema), reduced flexion range, and noticeable quadriceps wasting. No erythema or warmth over the joints.",
+          "assessment": "Stable knee osteoarthritis (ICD‑10 M17.9) in a 64‑year‑old woman with obesity (BMI 33) and well‑controlled Type 2 Diabetes Mellitus. Inflammatory arthritis flare or gout is unlikely given the clinical picture. No change in disease severity since the previous visit.",
+          "plan": "1. Imaging: Bilateral weight‑bearing AP knee X‑ray (already obtained) to monitor structural progression.\n2. Analgesia: Paracetamol 1000 mg orally as needed for pain, maximum duration 2 weeks.\n3. Topical therapy: Diclofenac 1% gel applied to the affected knees three times daily for 4 weeks.\n4. Non‑pharmacological measures: Aim for 5–10 % weight loss through a supervised quadriceps strengthening programme and low‑impact walking; use a walking stick for support as required. Advise avoidance of chronic oral NSAIDs because of cardiovascular and renal risk in the context of diabetes and ischaemic heart disease.\n5. Patient agreement: Zanele agrees to the medication plan, to start the strengthening exercises, and to monitor her weight.\n6. Return precautions: Seek earlier review if a hot swollen joint develops, fever arises, or she is suddenly unable to bear weight.\n7. Follow‑up: Routine review in three months to reassess pain control, function, and weight‑loss progress."
         }
       },
       "lab_results": [],
@@ -332081,9 +332961,9 @@
           "modality": "Digital Radiography (X-Ray)",
           "anatomical_site": "Both knees",
           "view": "Weight-bearing AP",
-          "description": "Medial joint space narrowing, osteophytes and subchondral sclerosis bilaterally",
           "clinical_impression": "Medial joint space narrowing, osteophytes and subchondral sclerosis bilaterally",
-          "indication": "Assess structural progression of knee osteoarthritis and correlate with clinical symptoms"
+          "indication": "Assess structural progression of knee osteoarthritis and correlate with clinical symptoms",
+          "description": "Medial joint space narrowing, osteophytes and subchondral sclerosis bilaterally"
         }
       ],
       "medications": [
@@ -332105,7 +332985,8 @@
           "duration": "4 weeks",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -333347,16 +334228,17 @@
           "facility_tier": "Primary Health Centre"
         },
         "note": {
-          "subjective": "The patient reports that two weeks ago she completed an inpatient stay for pulmonary tuberculosis and was discharged on anti‑TB therapy. Since returning home she notes persistent productive cough with occasional blood‑streaked sputum, low‑grade evening fevers and night sweats, and a further loss of appetite resulting in a modest weight drop. She denies new chest pain, shortness of breath at rest, or visual changes. She is able to perform light household chores such as cooking and washing dishes, but finds climbing stairs and prolonged walking tiring. As a retired teacher she no longer works outside the home, but she assists her adult children with occasional errands. She confirms adherence to the prescribed tablets and has taken pyridoxine daily. No new medications or herbal remedies have been started since discharge.",
-          "objective": "BP 119/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 96% on room air, weight 77.0 kg, height 152.8 cm. General: alert, no acute distress. Respiratory: coarse crackles audible in the right upper zone, no wheeze, no clubbing. Cardiovascular: normal S1/S2, no murmurs. Abdomen: soft, non‑tender. No peripheral oedema. Laboratory: Sputum GeneXpert MTB/RIF – M. tuberculosis Detected (abnormal), Rifampicin resistance Not detected (normal); HIV Rapid Test – Non‑reactive (normal); Full Blood Count – Haemoglobin 13.1 g/dL (normal), White Blood Cell Count 7.4 x10^9/L (normal), Platelet Count 265 x10^9/L (normal); Liver Function Tests – ALT 38 U/L (normal), Total bilirubin 14 µmol/L (normal), Albumin 40 g/L (normal). Imaging: Chest X‑ray (PA) – right upper lobe cavitating consolidation with fibronodular opacities, impression consistent with pulmonary tuberculosis.",
-          "assessment": "Bacteriologically confirmed drug‑susceptible pulmonary tuberculosis (ICD‑10 A15.0) in the intensive phase of treatment, on a background of type 2 diabetes mellitus. Differential considerations for persistent symptoms include: (1) incomplete microbiological response or drug resistance (unlikely given GeneXpert result and adherence), (2) superimposed bacterial pneumonia, (3) non‑tuberculous mycobacterial infection, (4) pulmonary malignancy (less likely given age and radiographic pattern). The patient is clinically stable, adherent to therapy, and HIV negative.",
-          "plan": "1. Continue anti‑tubercular therapy: rifampicin/isoniazid/pyrazinamide/ethambutol 600 mg oral once daily, 2 months intensive phase. 2. Continue pyridoxine 25 mg oral once daily, throughout TB treatment. 3. Monitor treatment response: repeat sputum GeneXpert at end of intensive phase, and chest X‑ray at 2 months. 4. Review liver function and complete blood count at 1‑month interval to detect drug toxicity. 5. Provide counselling on infection control, nutrition (high‑protein diet), and importance of completing the full 6‑month regimen (2 months intensive, 4 months continuation). 6. Advise patient to avoid strenuous activities such as heavy lifting or prolonged walking until symptom improvement; light household tasks are permissible. 7. Schedule follow‑up appointment in 4 weeks to assess clinical response and tolerance of medication. 8. Educate patient and family on signs that require urgent review: worsening cough, haemoptysis, jaundice, rash, visual disturbances or vomiting."
+          "subjective": "Zanele reports that two weeks ago she was discharged from an inpatient admission for pulmonary tuberculosis and has been taking the prescribed anti‑TB tablets and pyridoxine daily. Since returning home she continues to have a productive cough, occasionally blood‑streaked, with low‑grade evening fevers, drenching night sweats and a reduced appetite leading to modest weight loss. She denies new chest pain, resting dyspnoea or visual changes. She can manage light household chores (cooking, washing dishes) but finds climbing stairs and prolonged walking tiring. She assists her adult children with occasional errands. No new allopathic medicines or herbal remedies have been started since discharge.",
+          "objective": "BP 119/76 mmHg, PR 85 bpm, Temp 37.2°C, RR 18/min, SpO2 96% on room air, weight 77.0 kg, height 152.8 cm. General: alert, no acute distress. Respiratory: coarse crackles audible in the right upper zone, no wheeze, no digital clubbing. Cardiovascular: normal S1/S2, no murmurs. Abdomen: soft, non‑tender. No peripheral oedema.\n\nLaboratory:\n- Sputum GeneXpert MTB/RIF – Mycobacterium tuberculosis Detected (abnormal); Rifampicin resistance Not detected (normal).\n- HIV Rapid Test – Non‑reactive (normal).\n- Full Blood Count – Haemoglobin 13.1 g/dL (normal), White Blood Cell Count 7.7 x10^9/L (normal), Platelet Count 256 x10^9/L (normal).\n- Liver Function Tests – ALT 37 U/L (normal), Total bilirubin 13 µmol/L (normal), Albumin 40 g/L (normal).\n\nImaging:\n- Chest X‑ray (PA) – right upper lobe cavitating consolidation with fibronodular opacities; impression consistent with pulmonary tuberculosis.",
+          "assessment": "Bacteriologically confirmed drug‑susceptible pulmonary tuberculosis (ICD‑10 A15.0) in the intensive phase of treatment, with type 2 diabetes mellitus as a co‑morbidity. Persistent symptoms are most likely due to incomplete microbiological response, though drug resistance is unlikely given GeneXpert results and good adherence. Differential considerations include superimposed bacterial pneumonia, non‑tuberculous mycobacterial infection, or less likely pulmonary malignancy. Patient remains clinically stable, adherent to therapy and HIV negative.",
+          "plan": "1. Continue anti‑tubercular therapy: rifampicin/isoniazid/pyrazinamide/ethambutol 600 mg orally once daily for the 2‑month intensive phase.\n2. Continue pyridoxine 25 mg orally once daily throughout the full 6‑month TB regimen.\n3. Monitor response: repeat sputum GeneXpert at the end of the intensive phase and obtain a repeat chest X‑ray at 2 months.\n4. Check liver function tests and full blood count at 1‑month to detect any drug‑related toxicity.\n5. Provide counselling on infection control, high‑protein nutrition and the importance of completing the full course of therapy.\n6. Advise avoidance of strenuous activity (heavy lifting, prolonged walking) until symptoms improve; light household tasks are permissible.\n7. Schedule follow‑up in 4 weeks to review clinical response and medication tolerance.\n8. Educate patient and family on red‑flag symptoms requiring urgent review: worsening cough, increased haemoptysis, jaundice, rash, visual disturbances, vomiting or new chest pain.\n9. Return sooner if any of the above red‑flag signs develop or if she feels unwell."
         }
       },
       "lab_results": [
         {
           "specimen": "Sputum Culture",
           "panel_name": "Sputum GeneXpert MTB/RIF",
+          "indication": "Confirm presence of Mycobacterium tuberculosis and assess rifampicin resistance prior to commencing anti‑TB therapy.",
           "metrics": [
             {
               "name": "M. tuberculosis",
@@ -333375,6 +334257,7 @@
         {
           "specimen": "Whole Blood / Serum",
           "panel_name": "HIV Rapid Test",
+          "indication": "Baseline HIV status before initiating anti‑tubercular therapy.",
           "metrics": [
             {
               "name": "HIV-1/2 antibody",
@@ -333387,6 +334270,7 @@
         {
           "specimen": "Whole Blood / Serum",
           "panel_name": "Full Blood Count",
+          "indication": "Baseline haematology prior to starting rifampicin‑containing regimen.",
           "metrics": [
             {
               "name": "Hemoglobin",
@@ -333411,6 +334295,7 @@
         {
           "specimen": "Whole Blood / Serum",
           "panel_name": "Liver Function Tests",
+          "indication": "Baseline liver function assessment before exposure to potentially hepatotoxic anti‑TB drugs.",
           "metrics": [
             {
               "name": "ALT",
@@ -333438,8 +334323,9 @@
           "modality": "Digital Radiography (X-Ray)",
           "anatomical_site": "Chest",
           "view": "PA",
-          "description": "Right upper lobe cavitating consolidation with fibronodular opacities",
-          "clinical_impression": "Findings consistent with pulmonary TB"
+          "clinical_impression": "Findings consistent with pulmonary tuberculosis",
+          "indication": "Baseline radiographic assessment of pulmonary involvement at diagnosis of TB.",
+          "description": "Right upper lobe cavitating consolidation with fibronodular opacities"
         }
       ],
       "medications": [
@@ -333461,7 +334347,8 @@
           "duration": "throughout TB treatment",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -369873,15 +370760,17 @@
         "note": {
           "admission_diagnosis": "Hypertensive urgency in known hypertension (severe)",
           "discharge_diagnosis": "Hypertensive urgency in known hypertension",
-          "hospital_course_narrative": "Wanjiru attended with an adult child, who reports a severe headache and blurred vision for 3 days after running out of blood pressure tablets. No chest pain, no focal weakness. On admission: BP 186/118 mmHg, PR 85 bpm, Temp 37.0°C, RR 17/min, SpO2 97% on room air, weight 60.7 kg. Severely hypertensive with headache and blurred vision, grade III hypertensive retinopathy with flame haemorrhages, no focal weakness. Severely raised BP after running out of medication; target organ damage screened to separate urgency from emergency. Treated with amlodipine 10 mg, losartan 50 mg, hydrochlorothiazide 25 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks. Return urgently with chest pain, severe headache, confusion, weakness or visual loss; never stop medicines abruptly."
+          "hospital_course_narrative": "Wanjiru arrived with her adult child reporting a three‑day history of severe headache and blurred vision after her antihypertensive tablets had run out. On admission at 06:00 she was alert but in considerable discomfort, blood pressure 186/118 mmHg, pulse 85 bpm, temperature 37.0 °C, respiratory rate 17 /min and SpO₂ 97 % on room air. Grade III hypertensive retinopathy with flame haemorrhages was noted, but there was no focal neurological deficit. Initial investigations showed normal electrolytes, renal function and urine dipstick, a markedly dyslipidaemic profile and a random glucose of 5.9 mmol/L. A high‑sensitivity troponin I of 30 ng/L was recorded, and a chest radiograph was clear. Intravenous labetalol was commenced together with her usual oral regimen of amlodipine 10 mg, losartan 50 mg and hydrochlorothiazide 25 mg. Over the first 24 hours the blood pressure fell steadily, reaching 152/100 mmHg by the evening round and the headache intensity decreased from 8/10 to 5/10. By the second day the systolic pressure was consistently below 140 mmHg, the visual symptoms had resolved and the patient was comfortable, allowing us to step down the IV infusion. Daily electrolytes showed a modest fall in potassium to 3.9 mmol/L on day 3, which was corrected with oral potassium supplementation; creatinine rose gradually to a peak of 105 µmol/L on day 4, reflecting the effect of diuresis, but remained within the reference range. A repeat full blood count on day 3 revealed a mild fall in haemoglobin to 11.5 g/dL, consistent with chronic disease anaemia, but no acute bleed. The second troponin drawn at six hours was 45 ng/L, then fell to baseline without further rise, excluding myocardial infarction. A repeat chest radiograph on day 2 showed only mild interstitial fluid which cleared by day 4. Fluid balance was closely monitored; a slight positive balance on day 1 was followed by euvolaemia and a gentle negative balance on day 4. By day 5 the blood pressure was 122/78 mmHg, the patient was pain‑free, eating well and walking independently. She was discharged in stable condition with instructions to continue her three antihypertensives, adhere to a low‑salt diet, perform regular light exercise and keep a home blood‑pressure diary.",
+          "discharge_condition": "Stable, eating and mobilising independently, no headache or visual disturbance, able to walk to the bathroom unaided",
+          "post_discharge_plan": "Continue amlodipine 10 mg, losartan 50 mg and hydrochlorothiazide 25 mg daily; add oral potassium supplement 20 mmol daily for three days; limit dietary salt to less than 5 g per day; perform at least 30 minutes of moderate activity five days per week; record blood pressure twice daily in a home diary and bring the log to the clinic; follow‑up in the hypertension clinic in four weeks; return urgently if chest pain, severe headache, confusion, weakness, visual loss or any new dyspnoea develops."
         }
       },
       "lab_results": [
         {
           "specimen": "Whole Blood / Serum",
           "panel_name": "Electrolytes and Renal Function",
+          "day": 1,
+          "indication": "baseline",
           "metrics": [
             {
               "name": "Creatinine",
@@ -369910,8 +370799,218 @@
           ]
         },
         {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "day": 2,
+          "indication": "monitor diuretic effect",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "99 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.3 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.1 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "135 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "day": 3,
+          "indication": "monitor diuretic effect",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "102 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.5 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.9 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "134 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "day": 4,
+          "indication": "monitor renal function",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "105 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.7 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "135 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "day": 5,
+          "indication": "pre‑discharge check",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "103 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.4 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "136 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "day": 1,
+          "indication": "baseline",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "13.0 g/dL",
+              "reference_range": "12.0-16.0 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "White blood cell count",
+              "observed_value": "7.0 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet count",
+              "observed_value": "250 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "day": 3,
+          "indication": "monitor anaemia",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "11.5 g/dL",
+              "reference_range": "12.0-16.0 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White blood cell count",
+              "observed_value": "7.5 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Troponin I",
+          "day": 1,
+          "indication": "baseline",
+          "metrics": [
+            {
+              "name": "Troponin I",
+              "observed_value": "30 ng/L",
+              "reference_range": "<14 ng/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Troponin I",
+          "day": 1,
+          "indication": "6‑hour repeat",
+          "metrics": [
+            {
+              "name": "Troponin I",
+              "observed_value": "45 ng/L",
+              "reference_range": "<14 ng/L",
+              "is_abnormal": true
+            }
+          ]
+        },
+        {
           "specimen": "Random Urine / 24hr Urine",
           "panel_name": "Urinalysis (Dipstick)",
+          "day": 1,
+          "indication": "baseline",
           "metrics": [
             {
               "name": "Protein",
@@ -369936,6 +371035,8 @@
         {
           "specimen": "Whole Blood / Serum",
           "panel_name": "Fasting Lipid Profile",
+          "day": 1,
+          "indication": "baseline",
           "metrics": [
             {
               "name": "Total cholesterol",
@@ -369966,6 +371067,8 @@
         {
           "specimen": "Whole Blood / Serum",
           "panel_name": "Random Blood Glucose",
+          "day": 1,
+          "indication": "baseline",
           "metrics": [
             {
               "name": "Glucose",
@@ -369976,7 +371079,26 @@
           ]
         }
       ],
-      "imaging_results": [],
+      "imaging_results": [
+        {
+          "day": 1,
+          "indication": "baseline",
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Not stated",
+          "view": "Standard",
+          "description": "Cardiac silhouette normal, no pulmonary congestion, no pleural effusion.",
+          "clinical_impression": "Cardiac silhouette normal, no pulmonary congestion, no pleural effusion."
+        },
+        {
+          "day": 2,
+          "indication": "oxygen requirement change",
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Not stated",
+          "view": "Standard",
+          "description": "Mild interstitial fluid noted in lower zones, consistent with early congestion; otherwise unchanged.",
+          "clinical_impression": "Mild interstitial fluid noted in lower zones, consistent with early congestion;"
+        }
+      ],
       "medications": [
         {
           "drug_name": "amlodipine",
@@ -370038,7 +371160,268 @@
             "Severely hypertensive with headache and blurred vision, grade III hypertensive retinopathy with flame haemorrhages, no focal weakness"
           ]
         }
-      }
+      },
+      "length_of_stay_days": 5,
+      "observation_chart": [
+        {
+          "day": 1,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "186/118",
+            "PR": 85,
+            "Temp_celsius": 37.0,
+            "RR": 17,
+            "oxygen_saturation_pct": 97
+          },
+          "pain_score": 8,
+          "consciousness": "alert",
+          "early_warning_score": 4,
+          "nursing_note": "Severe headache, blurred vision, IV labetalol started"
+        },
+        {
+          "day": 1,
+          "clock_time": "12:00",
+          "vitals": {
+            "BP": "172/110",
+            "PR": 88,
+            "Temp_celsius": 37.1,
+            "RR": 18,
+            "oxygen_saturation_pct": 96
+          },
+          "pain_score": 7,
+          "consciousness": "alert",
+          "early_warning_score": 4,
+          "nursing_note": "BP still high, oral meds continued"
+        },
+        {
+          "day": 1,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "158/105",
+            "PR": 84,
+            "Temp_celsius": 36.9,
+            "RR": 17,
+            "oxygen_saturation_pct": 97
+          },
+          "pain_score": 6,
+          "consciousness": "alert",
+          "early_warning_score": 3,
+          "nursing_note": "Gradual fall in BP, headache improving"
+        },
+        {
+          "day": 1,
+          "clock_time": "22:00",
+          "vitals": {
+            "BP": "152/100",
+            "PR": 80,
+            "Temp_celsius": 36.8,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 5,
+          "consciousness": "alert",
+          "early_warning_score": 3,
+          "nursing_note": "Stable overnight, IV wean planned"
+        },
+        {
+          "day": 2,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "148/98",
+            "PR": 78,
+            "Temp_celsius": 36.8,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 4,
+          "consciousness": "alert",
+          "early_warning_score": 2,
+          "nursing_note": "IV discontinued, oral regimen effective"
+        },
+        {
+          "day": 2,
+          "clock_time": "12:00",
+          "vitals": {
+            "BP": "140/92",
+            "PR": 76,
+            "Temp_celsius": 36.7,
+            "RR": 15,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 3,
+          "consciousness": "alert",
+          "early_warning_score": 2,
+          "nursing_note": "BP under target, headache mild"
+        },
+        {
+          "day": 2,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "135/90",
+            "PR": 74,
+            "Temp_celsius": 36.7,
+            "RR": 15,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 2,
+          "consciousness": "alert",
+          "early_warning_score": 1,
+          "nursing_note": "Comfortable, oral meds continued"
+        },
+        {
+          "day": 2,
+          "clock_time": "22:00",
+          "vitals": {
+            "BP": "132/88",
+            "PR": 72,
+            "Temp_celsius": 36.6,
+            "RR": 14,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 2,
+          "consciousness": "alert",
+          "early_warning_score": 1,
+          "nursing_note": "No new issues"
+        },
+        {
+          "day": 3,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "130/86",
+            "PR": 70,
+            "Temp_celsius": 36.6,
+            "RR": 14,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 1,
+          "consciousness": "alert",
+          "early_warning_score": 1,
+          "nursing_note": "Full blood count drawn"
+        },
+        {
+          "day": 3,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "128/84",
+            "PR": 68,
+            "Temp_celsius": 36.5,
+            "RR": 14,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 0,
+          "consciousness": "alert",
+          "early_warning_score": 0,
+          "nursing_note": "BP stable, electrolytes reviewed"
+        },
+        {
+          "day": 4,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "125/82",
+            "PR": 66,
+            "Temp_celsius": 36.5,
+            "RR": 13,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 0,
+          "consciousness": "alert",
+          "early_warning_score": 0,
+          "nursing_note": "Slight negative fluid balance"
+        },
+        {
+          "day": 4,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "124/80",
+            "PR": 66,
+            "Temp_celsius": 36.5,
+            "RR": 13,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 0,
+          "consciousness": "alert",
+          "early_warning_score": 0,
+          "nursing_note": "Ready for discharge planning"
+        },
+        {
+          "day": 5,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "122/78",
+            "PR": 65,
+            "Temp_celsius": 36.5,
+            "RR": 13,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 0,
+          "consciousness": "alert",
+          "early_warning_score": 0,
+          "nursing_note": "Final vitals stable"
+        },
+        {
+          "day": 5,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "122/78",
+            "PR": 65,
+            "Temp_celsius": 36.5,
+            "RR": 13,
+            "oxygen_saturation_pct": 99
+          },
+          "pain_score": 0,
+          "consciousness": "alert",
+          "early_warning_score": 0,
+          "nursing_note": "Discharged home"
+        }
+      ],
+      "fluid_balance": [
+        {
+          "day": 1,
+          "oral_intake_ml": 800,
+          "intravenous_intake_ml": 500,
+          "urine_output_ml": 700,
+          "other_losses_ml": 0,
+          "balance_ml": 600,
+          "notes": "Net positive; monitor for oedema"
+        },
+        {
+          "day": 2,
+          "oral_intake_ml": 900,
+          "intravenous_intake_ml": 200,
+          "urine_output_ml": 1000,
+          "other_losses_ml": 0,
+          "balance_ml": 100,
+          "notes": "Euvolaemic, BP improving"
+        },
+        {
+          "day": 3,
+          "oral_intake_ml": 1000,
+          "intravenous_intake_ml": 100,
+          "urine_output_ml": 1100,
+          "other_losses_ml": 0,
+          "balance_ml": 0,
+          "notes": "Stable fluid status"
+        },
+        {
+          "day": 4,
+          "oral_intake_ml": 1100,
+          "intravenous_intake_ml": 0,
+          "urine_output_ml": 1150,
+          "other_losses_ml": 0,
+          "balance_ml": -50,
+          "notes": "Slight negative balance, no oedema"
+        },
+        {
+          "day": 5,
+          "oral_intake_ml": 1200,
+          "intravenous_intake_ml": 0,
+          "urine_output_ml": 1200,
+          "other_losses_ml": 0,
+          "balance_ml": 0,
+          "notes": "Ready for discharge"
+        }
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
@@ -372489,10 +373872,10 @@
           "facility_tier": "District/General Hospital"
         },
         "note": {
-          "subjective": "Hadiza reports that since the emergency visit three months ago she has been using a broad arm sling for the recommended 1‑2 weeks and then began gentle range‑of‑motion exercises. She notes mild residual stiffness but no severe pain, numbness, tingling, weakness, or recurrent dislocation. She denies fever, swelling, or new injuries. She has attended the physiotherapy sessions advised and feels the shoulder is gradually improving. She inquired about the earlier medication regimen and confirms she completed the ibuprofen course without adverse effects.",
-          "objective": "Vital signs: BP 128/81 mmHg, PR 85 bpm, Temp 36.9 °C, RR 18/min, SpO₂ 98% on room air, weight 62.0 kg, height 170.7 cm. Inspection shows a well‑aligned shoulder contour; no visible deformity or swelling. Range of motion: forward flexion ~130°, abduction ~120°, external rotation limited by discomfort. Neurovascular: axillary nerve sensation intact; radial pulse palpable and regular. Imaging from the initial visit: Digital Radiography (X‑Ray) of the shoulder, AP and Y‑view, demonstrating anterior dislocation of the humeral head with no fracture and a congruent joint after reduction.",
-          "assessment": "1. Anterior shoulder dislocation (S43.006A) successfully reduced at the initial emergency department visit with no associated fracture. 2. At three‑month review the joint remains congruent, neurovascular status is intact, and the patient is progressing with physiotherapy. 3. No evidence of chronic instability, infection, haemarthrosis or neurovascular compromise.",
-          "plan": "1. Analgesia as previously prescribed:\n   • Ketamine 70 mg IV – single procedural sedation dose.\n   • Morphine 5 mg IV every 6 h for 48 h.\n   • Ibuprofen 400 mg PO three times daily for 5 days.\n2. Immobilisation: Continue the broad arm sling for a few more days if discomfort persists, then wean as tolerated.\n3. Physiotherapy: Initiate a supervised programme focusing on gradual strengthening and proprioception, aiming for full range of motion by six weeks.\n4. Patient education: Advise on red‑flag symptoms (increasing pain, new numbness or weakness, swelling, fever, recurrent dislocation) and to return immediately if they occur.\n5. Follow‑up: Orthopaedic clinic appointment in four weeks to reassess stability and function."
+          "subjective": "Hadiza reports that since the emergency visit three months ago she has been using a broad arm sling for the recommended 1‑2 weeks and then began gentle range‑of‑motion exercises. She notes mild residual stiffness but no severe pain, numbness, tingling, weakness, or recurrent dislocation. She denies fever, swelling or new injuries. She has attended the physiotherapy sessions advised and feels the shoulder is gradually improving. She inquired about the earlier medication regimen and confirms she completed the ibuprofen course without adverse effects.",
+          "objective": "Vital signs: BP 128/81 mmHg, PR 85 bpm, Temp 36.9 °C, RR 18/min, SpO₂ 98% on room air, weight 62.0 kg, height 170.7 cm. Inspection: well‑aligned shoulder contour, no visible deformity or oedema. Range of motion: forward flexion ~130°, abduction ~120°, external rotation limited by discomfort. Neurovascular: axillary nerve sensation intact; radial pulse palpable and regular. Imaging: Computed Tomography (CT) of the shoulder, AP and Y‑view, performed at the initial visit, demonstrates anterior dislocation of the humeral head with no fracture and a congruent joint after reduction.",
+          "assessment": "1. Anterior shoulder dislocation (S43.006A) successfully reduced at the initial emergency department visit with no associated fracture. 2. Three‑month review shows a stable, congruent joint, intact neurovascular status and progressive functional improvement with physiotherapy. 3. No evidence of chronic instability, infection, haemarthrosis or neurovascular compromise.",
+          "plan": "1. Analgesia as previously prescribed:\n   • Ketamine 70 mg IV – single procedural sedation dose.\n   • Morphine 5 mg IV every 6 h for 48 h.\n   • Ibuprofen 400 mg PO three times daily for 5 days.\n2. Immobilisation: Continue the broad arm sling for a few more days if discomfort persists, then wean as tolerated.\n3. Physiotherapy: Continue supervised programme focusing on gradual strengthening and proprioception, aiming for full range of motion by six weeks.\n4. Patient education: Advise on red‑flag symptoms (increasing pain, new numbness or weakness, swelling, fever, recurrent dislocation) and to return immediately if they occur.\n5. Follow‑up: Orthopaedic clinic appointment in four weeks to reassess stability and function."
         }
       },
       "lab_results": [],
@@ -372534,7 +373917,8 @@
           "duration": "5 days",
           "adherence_status_verified": true
         }
-      ]
+      ],
+      "is_refined": true
     }
   ],
   "EV000261": [
@@ -385717,15 +387101,17 @@
         "note": {
           "admission_diagnosis": "Hypertensive urgency in known hypertension (severe)",
           "discharge_diagnosis": "Hypertensive urgency in known hypertension",
-          "hospital_course_narrative": "Ablavi presents with a severe headache and blurred vision for 3 days after running out of blood pressure tablets. No chest pain, no focal weakness. On admission: BP 186/118 mmHg, PR 82 bpm, Temp 36.7°C, RR 17/min, SpO2 97% on room air, weight 55.3 kg. Severely hypertensive with headache and blurred vision, grade III hypertensive retinopathy with flame haemorrhages, no focal weakness. Severely raised BP after running out of medication; target organ damage screened to separate urgency from emergency. Treated with amlodipine 10 mg, losartan 50 mg, hydrochlorothiazide 25 mg; improved steadily with treatment and was clinically stable for discharge.",
-          "discharge_condition": "Stable, eating and mobilising independently",
-          "post_discharge_plan": "Add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks. Return urgently with chest pain, severe headache, confusion, weakness or visual loss; never stop medicines abruptly."
+          "hospital_course_narrative": "Ablavi Amegan, a 71‑year‑old woman with longstanding hypertension and type 2 diabetes, presented after a three‑day history of severe headache and blurred vision when she ran out of her antihypertensive tablets. On arrival (Day 1, 06:00) her BP was 186/118 mmHg, pulse 82 bpm, temperature 36.7 °C, RR 17/min, SpO₂ 97% on room air and she reported a headache pain score of 8/10. Grade III hypertensive retinopathy with flame haemorrhages was documented, but no focal neurological deficit.\n\nDay 1: Immediate oral loading with amlodipine 10 mg, losartan 50 mg and hydrochlorothiazide 25 mg was given. BP fell progressively through the day (160/100 mmHg at 12:00, 150/95 mmHg at 18:00, 148/94 mmHg at 22:00). Early‑warning scores fell from 7 to 4. Fluid balance showed a net negative balance of –400 ml as diuretic‑induced diuresis began. Troponin at presentation was 12 ng/L and fell to 10 ng/L at 6 h, excluding myocardial infarction. Electrolytes were repeated at 12:00 and remained within normal limits; potassium began a modest fall (4.2 mmol/L at 12:00). A chest radiograph showed mild pulmonary congestion.\n\nDay 2: BP continued to improve (140/90 mmHg at 06:00, 130/85 mmHg by 22:00). The patient’s headache resolved (pain score 0) and visual symptoms cleared. Oral intake increased, urine output remained high, giving a cumulative negative fluid balance of –500 ml for the day. Electrolytes were monitored daily; potassium fell to 3.9 mmol/L by evening while creatinine rose to 100 µmol/L, both still within reference ranges. No new chest symptoms; repeat chest X‑ray was not required.\n\nDay 3: BP reached 126/82 mmHg (06:00) and remained stable. Full blood count performed showed a fall in haemoglobin from 12.5 g/dL to 11.8 g/dL, indicating mild anaemia contributing to her fatigue. Electrolytes showed potassium 3.8 mmol/L and creatinine 105 µmol/L. A second chest radiograph demonstrated clearing of the previously noted congestion. Fluid balance remained negative (‑500 ml). The patient was ambulating independently and tolerating a light diet.\n\nDay 4: BP 122/78 mmHg, patient remained asymptomatic. Electrolytes stable (K⁺ 3.9 mmol/L, creatinine 108 µmol/L). Fluid balance negative by –300 ml. No further imaging required.\n\nDay 5 (discharge): Final vitals 120/76 mmHg, pulse 70 bpm, temperature 36.3 °C, RR 15/min, SpO₂ 98% on room air. She was eating well, walking unaided, and able to perform her ADLs. All antihypertensive medicines were continued, and a home BP diary was instituted.\n\nOverall, the patient’s hypertensive urgency resolved with aggressive oral antihypertensive therapy, careful fluid monitoring, and no evidence of end‑organ damage beyond retinal changes. She is discharged in a stable condition with clear follow‑up instructions.",
+          "discharge_condition": "Stable, eating well, walking independently, able to perform activities of daily living",
+          "post_discharge_plan": "Continue amlodipine 10 mg daily, losartan 50 mg daily and hydrochlorothiazide 25 mg daily. Reduce dietary salt to <5 g per day. Aim for at least 30 minutes of moderate exercise 5 days per week. Record blood pressure twice daily in a home diary and bring the log to the clinic. Review in 4 weeks. Return urgently if she develops chest pain, severe headache, confusion, new weakness or visual loss, or if she stops her medicines abruptly."
         }
       },
       "lab_results": [
         {
+          "day": 1,
           "specimen": "Whole Blood / Serum",
           "panel_name": "Electrolytes and Renal Function",
+          "indication": "Baseline on admission",
           "metrics": [
             {
               "name": "Creatinine",
@@ -385754,8 +387140,138 @@
           ]
         },
         {
+          "day": 2,
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "indication": "Monitoring diuretic effect",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "100 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.5 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "137 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "indication": "Continued monitoring",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "105 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "7.0 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.8 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "indication": "Routine daily check",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "108 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "7.2 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.9 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "indication": "Pre‑discharge check",
+          "metrics": [
+            {
+              "name": "Creatinine",
+              "observed_value": "110 umol/L",
+              "reference_range": "53-106 umol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "7.5 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.9 mmol/L",
+              "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Sodium",
+              "observed_value": "139 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "day": 1,
           "specimen": "Random Urine / 24hr Urine",
           "panel_name": "Urinalysis (Dipstick)",
+          "indication": "Baseline screening",
           "metrics": [
             {
               "name": "Protein",
@@ -385778,8 +387294,10 @@
           ]
         },
         {
+          "day": 1,
           "specimen": "Whole Blood / Serum",
           "panel_name": "Fasting Lipid Profile",
+          "indication": "Baseline cardiovascular risk",
           "metrics": [
             {
               "name": "Total cholesterol",
@@ -385808,8 +387326,10 @@
           ]
         },
         {
+          "day": 1,
           "specimen": "Whole Blood / Serum",
           "panel_name": "Random Blood Glucose",
+          "indication": "Baseline glycaemia",
           "metrics": [
             {
               "name": "Glucose",
@@ -385818,9 +387338,109 @@
               "is_abnormal": false
             }
           ]
+        },
+        {
+          "day": 1,
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Troponin",
+          "indication": "Rule out myocardial infarction",
+          "metrics": [
+            {
+              "name": "Troponin I",
+              "observed_value": "12 ng/L",
+              "reference_range": "<14 ng/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "clock_time": "06:00",
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Troponin (6‑hour repeat)",
+          "indication": "Trend after initial result",
+          "metrics": [
+            {
+              "name": "Troponin I",
+              "observed_value": "10 ng/L",
+              "reference_range": "<14 ng/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "indication": "Baseline haematology",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "12.5 g/dL",
+              "reference_range": "12.0-15.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "7.0 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelets",
+              "observed_value": "250 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "indication": "Investigate fatigue",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "11.8 g/dL",
+              "reference_range": "12.0-15.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "6.8 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelets",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ]
         }
       ],
-      "imaging_results": [],
+      "imaging_results": [
+        {
+          "day": 1,
+          "indication": "Baseline chest assessment for pulmonary congestion",
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Chest",
+          "view": "Standard",
+          "description": "Mild pulmonary vascular congestion, no infiltrates.",
+          "clinical_impression": "Mild pulmonary vascular congestion, no infiltrates."
+        },
+        {
+          "day": 3,
+          "indication": "Re‑assessment after diuresis as oxygen requirement stable",
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Chest",
+          "view": "Standard",
+          "description": "Resolution of previous congestion, clear lung fields.",
+          "clinical_impression": "Resolution of previous congestion, clear lung fields."
+        }
+      ],
       "medications": [
         {
           "drug_name": "amlodipine",
@@ -385882,7 +387502,268 @@
             "Severely hypertensive with headache and blurred vision, grade III hypertensive retinopathy with flame haemorrhages, no focal weakness"
           ]
         }
-      }
+      },
+      "length_of_stay_days": 5,
+      "observation_chart": [
+        {
+          "day": 1,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "186/118",
+            "PR": 82,
+            "Temp_celsius": 36.7,
+            "RR": 17,
+            "oxygen_saturation_pct": 97
+          },
+          "pain_score": 8,
+          "consciousness": "alert",
+          "early_warning_score": 7,
+          "nursing_note": "Severe headache, blurred vision, retinopathy noted."
+        },
+        {
+          "day": 1,
+          "clock_time": "12:00",
+          "vitals": {
+            "BP": "160/100",
+            "PR": 80,
+            "Temp_celsius": 36.6,
+            "RR": 16,
+            "oxygen_saturation_pct": 97
+          },
+          "pain_score": 6,
+          "consciousness": "alert",
+          "early_warning_score": 6,
+          "nursing_note": "BP responding to meds, headache improving."
+        },
+        {
+          "day": 1,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "150/95",
+            "PR": 78,
+            "Temp_celsius": 36.6,
+            "RR": 16,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 4,
+          "consciousness": "alert",
+          "early_warning_score": 5,
+          "nursing_note": "Continued diuresis, urine output 800 ml."
+        },
+        {
+          "day": 1,
+          "clock_time": "22:00",
+          "vitals": {
+            "BP": "148/94",
+            "PR": 76,
+            "Temp_celsius": 36.5,
+            "RR": 15,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 3,
+          "consciousness": "alert",
+          "early_warning_score": 4,
+          "nursing_note": "Stable for night, monitoring continues."
+        },
+        {
+          "day": 2,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "140/90",
+            "PR": 75,
+            "Temp_celsius": 36.5,
+            "RR": 15,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 2,
+          "consciousness": "alert",
+          "early_warning_score": 3,
+          "nursing_note": "Headache minimal, urine output 900 ml."
+        },
+        {
+          "day": 2,
+          "clock_time": "12:00",
+          "vitals": {
+            "BP": "135/88",
+            "PR": 74,
+            "Temp_celsius": 36.5,
+            "RR": 15,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 2,
+          "consciousness": "alert",
+          "early_warning_score": 3,
+          "nursing_note": "BP trending down, electrolytes checked."
+        },
+        {
+          "day": 2,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "132/86",
+            "PR": 73,
+            "Temp_celsius": 36.5,
+            "RR": 15,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 1,
+          "consciousness": "alert",
+          "early_warning_score": 3,
+          "nursing_note": "No new symptoms."
+        },
+        {
+          "day": 2,
+          "clock_time": "22:00",
+          "vitals": {
+            "BP": "130/85",
+            "PR": 72,
+            "Temp_celsius": 36.4,
+            "RR": 15,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 0,
+          "consciousness": "alert",
+          "early_warning_score": 2,
+          "nursing_note": "Stable night, continue monitoring."
+        },
+        {
+          "day": 3,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "128/84",
+            "PR": 72,
+            "Temp_celsius": 36.4,
+            "RR": 15,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 0,
+          "consciousness": "alert",
+          "early_warning_score": 2,
+          "nursing_note": "Full blood count drawn."
+        },
+        {
+          "day": 3,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "126/82",
+            "PR": 71,
+            "Temp_celsius": 36.4,
+            "RR": 15,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 0,
+          "consciousness": "alert",
+          "early_warning_score": 2,
+          "nursing_note": "Chest X‑ray shows clearing congestion."
+        },
+        {
+          "day": 4,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "124/80",
+            "PR": 70,
+            "Temp_celsius": 36.4,
+            "RR": 15,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 0,
+          "consciousness": "alert",
+          "early_warning_score": 2,
+          "nursing_note": "Patient ambulating."
+        },
+        {
+          "day": 4,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "122/78",
+            "PR": 70,
+            "Temp_celsius": 36.3,
+            "RR": 15,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 0,
+          "consciousness": "alert",
+          "early_warning_score": 2,
+          "nursing_note": "Continue oral meds only."
+        },
+        {
+          "day": 5,
+          "clock_time": "06:00",
+          "vitals": {
+            "BP": "120/76",
+            "PR": 70,
+            "Temp_celsius": 36.3,
+            "RR": 15,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 0,
+          "consciousness": "alert",
+          "early_warning_score": 2,
+          "nursing_note": "Fit for discharge."
+        },
+        {
+          "day": 5,
+          "clock_time": "18:00",
+          "vitals": {
+            "BP": "120/76",
+            "PR": 70,
+            "Temp_celsius": 36.3,
+            "RR": 15,
+            "oxygen_saturation_pct": 98
+          },
+          "pain_score": 0,
+          "consciousness": "alert",
+          "early_warning_score": 2,
+          "nursing_note": "Final checks completed."
+        }
+      ],
+      "fluid_balance": [
+        {
+          "day": 1,
+          "oral_intake_ml": 800,
+          "intravenous_intake_ml": 300,
+          "urine_output_ml": 1500,
+          "other_losses_ml": 0,
+          "balance_ml": -400,
+          "notes": "Diuretic started, net negative balance."
+        },
+        {
+          "day": 2,
+          "oral_intake_ml": 900,
+          "intravenous_intake_ml": 200,
+          "urine_output_ml": 1600,
+          "other_losses_ml": 0,
+          "balance_ml": -500,
+          "notes": "Continued diuresis."
+        },
+        {
+          "day": 3,
+          "oral_intake_ml": 1000,
+          "intravenous_intake_ml": 0,
+          "urine_output_ml": 1500,
+          "other_losses_ml": 0,
+          "balance_ml": -500,
+          "notes": "Oral fluids only, stable output."
+        },
+        {
+          "day": 4,
+          "oral_intake_ml": 1100,
+          "intravenous_intake_ml": 0,
+          "urine_output_ml": 1400,
+          "other_losses_ml": 0,
+          "balance_ml": -300,
+          "notes": "Improving fluid balance."
+        },
+        {
+          "day": 5,
+          "oral_intake_ml": 1200,
+          "intravenous_intake_ml": 0,
+          "urine_output_ml": 1300,
+          "other_losses_ml": 0,
+          "balance_ml": -100,
+          "notes": "Ready for discharge."
+        }
+      ],
+      "is_refined": true
     },
     {
       "metadata": {
