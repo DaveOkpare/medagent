@@ -8,6 +8,7 @@ from sampling.fix_note_content import (
     NoteContext, align_plan_orders, reconcile_exposure, resolve_pregnancy_branch, restate_background,
     restate_duration,
 )
+from sampling.fix_clinical_fit import restate_diagnosis
 from sampling.fix_pregnancy_timeline import (
     DELIVERY_ENDS, GESTATION_BOUNDS_WEEKS, _anchors, _as_offset, _conceptions_that_ended,
     _gestation_at_ending, _narrated_weeks, _restate_gestation, _stated_gestations, _weeks_from,
@@ -564,3 +565,55 @@ def test_redating_twice_changes_nothing_more():
 def test_a_lone_figure_with_nothing_to_check_it_against_is_left_alone():
     events = [dated_note("-3 weeks", 12, "She is 37 weeks pregnant.")]
     assert redate_narrated_gestations(events) == 0
+
+
+# ---- a summary that names a different diagnosis -----------------------------------------------------
+
+
+def reviewed(diagnosis: str, summarised: str) -> tuple:
+    """A patient and an encounter whose plan summary names `summarised` and whose record names `diagnosis`."""
+    event = {"metadata": {"mrn_no": "PT000001", "event_index": 4, "date_offset": "-45 days",
+                          "linked_condition": "Hypertension", "diagnoses": [{"name": diagnosis}]},
+             "note": {"note": {"subjective": "Attends for review."}}}
+    patient = {"mrn_no": "PT000001", "age": 60, "sex": "F", "expected_event_timeline": [
+        {"event_index": 4, "encounter_summary": f"Seen in clinic. Diagnosed with {summarised}; treatment continued."}]}
+    return patient, event
+
+
+def test_a_summary_naming_another_diagnosis_is_brought_onto_the_record():
+    patient, event = reviewed("Essential (primary) hypertension", "Hypertension")
+    assert restate_diagnosis(patient, event) is True
+    assert "Diagnosed with Essential (primary) hypertension;" in \
+        patient["expected_event_timeline"][0]["encounter_summary"]
+
+
+def test_the_rest_of_the_summary_survives():
+    patient, event = reviewed("Essential (primary) hypertension", "Hypertension")
+    restate_diagnosis(patient, event)
+    summary = patient["expected_event_timeline"][0]["encounter_summary"]
+    assert summary.startswith("Seen in clinic.") and summary.endswith("treatment continued.")
+
+
+def test_a_summary_that_already_agrees_is_left_alone():
+    patient, event = reviewed("Hypertension", "Hypertension")
+    assert restate_diagnosis(patient, event) is False
+
+
+def test_a_diagnosis_name_containing_a_backslash_group_is_written_literally():
+    """A naive substitution would read `\\1` in the replacement as a capture group."""
+    patient, event = reviewed(r"Hypertension \1 stage 2", "Hypertension")
+    restate_diagnosis(patient, event)
+    assert r"Diagnosed with Hypertension \1 stage 2;" in \
+        patient["expected_event_timeline"][0]["encounter_summary"]
+
+
+def test_a_visit_with_no_plan_item_is_no_trouble():
+    patient, event = reviewed("Essential (primary) hypertension", "Hypertension")
+    patient["expected_event_timeline"] = []
+    assert restate_diagnosis(patient, event) is False
+
+
+def test_restating_twice_changes_nothing_more():
+    patient, event = reviewed("Essential (primary) hypertension", "Hypertension")
+    restate_diagnosis(patient, event)
+    assert restate_diagnosis(patient, event) is False

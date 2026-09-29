@@ -5583,7 +5583,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Epilepsy",
-        "encounter_summary": "Emmanuel was seen in clinic with recurrent generalised tonic-clonic seizures, most recently 3 months ago, with tongue biting and post-ictal confusion. Alert and oriented, no focal neurological deficit, healed lateral tongue bite. Diagnosed with Epilepsy; carbamazepine titrated, seizure diary, sleep hygiene, avoid alcohol, water and heights safety advice, no driving until seizure-free per local rules.",
+        "encounter_summary": "Emmanuel was seen in clinic with recurrent generalised tonic-clonic seizures, most recently 3 months ago, with tongue biting and post-ictal confusion. Alert and oriented, no focal neurological deficit, healed lateral tongue bite. Diagnosed with Epilepsy, generalized tonic-clonic seizures; carbamazepine titrated, seizure diary, sleep hygiene, avoid alcohol, water and heights safety advice, no driving until seizure-free per local rules.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Epilepsy"
@@ -5640,7 +5640,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Otitis Media",
-        "encounter_summary": "Emmanuel was seen in clinic with a painless intermittently discharging ear with reduced hearing for several years. Mucopurulent discharge, central perforation of the left tympanic membrane after dry mopping, mastoid non-tender, facial nerve intact. Diagnosed with Chronic suppurative otitis media; daily dry mopping with tissue wicks, topical ciprofloxacin drops, keep water out of the ear, audiometry, ENT referral for tympanoplasty.",
+        "encounter_summary": "Emmanuel was seen in clinic with a painless intermittently discharging ear with reduced hearing for several years. Mucopurulent discharge, central perforation of the left tympanic membrane after dry mopping, mastoid non-tender, facial nerve intact. Diagnosed with Chronic suppurative otitis media, left ear; daily dry mopping with tissue wicks, topical ciprofloxacin drops, keep water out of the ear, audiometry, ENT referral for tympanoplasty.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic suppurative otitis media"
@@ -11685,7 +11685,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Epilepsy, on treatment",
-        "encounter_summary": "Fidele was seen in clinic with an epilepsy clinic review, last seizure 3 months ago, with drowsiness since the last dose increase. Alert, mild nystagmus on lateral gaze, no ataxia, no rash. Diagnosed with Epilepsy on antiseizure medication; carbamazepine dose adjusted to reduce side effects, split dosing, seizure diary, review in 6 weeks.",
+        "encounter_summary": "Fidele was seen in clinic with an epilepsy clinic review, last seizure 3 months ago, with drowsiness since the last dose increase. Alert, mild nystagmus on lateral gaze, no ataxia, no rash. Diagnosed with Epilepsy, controlled on antiseizure medication; carbamazepine dose adjusted to reduce side effects, split dosing, seizure diary, review in 6 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Epilepsy on antiseizure medication"
@@ -12169,7 +12169,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Type 2 Diabetes Mellitus",
-        "encounter_summary": "Eric was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 2 months. BMI 18.5, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 diabetes mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
+        "encounter_summary": "Eric was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 2 months. BMI 18.5, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 Diabetes Mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Type 2 diabetes mellitus"
@@ -15602,7 +15602,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Yaw was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "encounter_summary": "Yaw was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease, stage 3b (moderately decreased GFR); aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic kidney disease"
@@ -15636,7 +15636,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Yaw was seen in clinic with a blood pressure review with occasional morning headaches, last check 6 weeks ago, taking medication most days. Hypertensive on repeated readings, BMI 21.5, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
+        "encounter_summary": "Yaw was seen in clinic with a blood pressure review with occasional morning headaches, last check 6 weeks ago, taking medication most days. Hypertensive on repeated readings, BMI 21.5, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential (Primary) Hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Essential hypertension"
@@ -25538,7 +25538,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Generalized Anxiety Disorder",
-        "encounter_summary": "Furaha was seen in clinic with constant excessive worry about work, finances and family, restlessness, muscle tension, poor concentration and broken sleep for 6 weeks. Tense and fidgety, coherent, no psychotic features, GAD-7 score 13, no tremor or goitre. Diagnosed with Generalised anxiety disorder; psychoeducation, guided self-help and CBT, relaxation and breathing exercises, sleep hygiene, sertraline 50 mg with review at 4 weeks.",
+        "encounter_summary": "Furaha was seen in clinic with constant excessive worry about work, finances and family, restlessness, muscle tension, poor concentration and broken sleep for 6 weeks. Tense and fidgety, coherent, no psychotic features, GAD-7 score 13, no tremor or goitre. Diagnosed with Generalized Anxiety Disorder; psychoeducation, guided self-help and CBT, relaxation and breathing exercises, sleep hygiene, sertraline 50 mg with review at 4 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Generalised anxiety disorder"
@@ -25566,7 +25566,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Epilepsy, on treatment",
-        "encounter_summary": "Furaha was seen in clinic with an epilepsy clinic review, last seizure 6 weeks ago, with drowsiness since the last dose increase. Alert, mild nystagmus on lateral gaze, no ataxia, no rash. Diagnosed with Epilepsy on antiseizure medication; carbamazepine dose adjusted to reduce side effects, split dosing, seizure diary, review in 6 weeks.",
+        "encounter_summary": "Furaha was seen in clinic with an epilepsy clinic review, last seizure 6 weeks ago, with drowsiness since the last dose increase. Alert, mild nystagmus on lateral gaze, no ataxia, no rash. Diagnosed with Epilepsy, on antiseizure medication; carbamazepine dose adjusted to reduce side effects, split dosing, seizure diary, review in 6 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Epilepsy on antiseizure medication"
@@ -25648,7 +25648,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Nafula was seen in clinic with a blood pressure review with occasional morning headaches, last check 1 month ago, taking medication most days. Hypertensive on repeated readings, BMI 23.7, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
+        "encounter_summary": "Nafula was seen in clinic with a blood pressure review with occasional morning headaches, last check 1 month ago, taking medication most days. Hypertensive on repeated readings, BMI 23.7, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential (Primary) Hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Essential hypertension"
@@ -41794,7 +41794,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
-        "encounter_summary": "Wanjiru was seen in clinic with a routine ART clinic review with no new complaints, last reviewed 1 month ago. Well, weight stable, no oral thrush, no lymphadenopathy, no rash. Diagnosed with HIV infection on antiretroviral therapy; continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered.",
+        "encounter_summary": "Wanjiru was seen in clinic with a routine ART clinic review with no new complaints, last reviewed 1 month ago. Well, weight stable, no oral thrush, no lymphadenopathy, no rash. Diagnosed with HIV infection, on antiretroviral therapy, asymptomatic; continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered.",
         "key_highlights": {
           "diagnosis_highlights": [
             "HIV infection on antiretroviral therapy"
@@ -41823,7 +41823,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Major depressive disorder",
-        "encounter_summary": "Wanjiru was seen in clinic with persistent low mood, loss of interest, poor sleep and appetite, tiredness, guilt and poor concentration for 2 weeks. Low mood, reduced eye contact, psychomotor slowing, coherent speech, no psychotic features, PHQ-9 score 16. Diagnosed with Major depressive disorder, single episode; psychoeducation, behavioural activation and problem-solving therapy, fluoxetine 20 mg, safety plan, review in 2 weeks.",
+        "encounter_summary": "Wanjiru was seen in clinic with persistent low mood, loss of interest, poor sleep and appetite, tiredness, guilt and poor concentration for 2 weeks. Low mood, reduced eye contact, psychomotor slowing, coherent speech, no psychotic features, PHQ-9 score 16. Diagnosed with Major depressive disorder, single episode, moderate; psychoeducation, behavioural activation and problem-solving therapy, fluoxetine 20 mg, safety plan, review in 2 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Major depressive disorder, single episode"
@@ -42100,7 +42100,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Type 2 Diabetes Mellitus",
-        "encounter_summary": "Mugisha was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 2 months. BMI 20.1, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 diabetes mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
+        "encounter_summary": "Mugisha was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 2 months. BMI 20.1, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 Diabetes Mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Type 2 diabetes mellitus"
@@ -43266,7 +43266,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Atrial Fibrillation",
-        "encounter_summary": "Hadja was seen in clinic with irregular palpitations, reduced exercise tolerance and mild breathlessness for 2 weeks. Irregularly irregular pulse, no murmurs, chest clear, ECG atrial fibrillation without ST changes. Diagnosed with Atrial fibrillation; rate control with bisoprolol, anticoagulation with rivaroxaban after bleeding risk assessment, echocardiogram and thyroid function.",
+        "encounter_summary": "Hadja was seen in clinic with irregular palpitations, reduced exercise tolerance and mild breathlessness for 2 weeks. Irregularly irregular pulse, no murmurs, chest clear, ECG atrial fibrillation without ST changes. Diagnosed with Atrial fibrillation, persistent; rate control with bisoprolol, anticoagulation with rivaroxaban after bleeding risk assessment, echocardiogram and thyroid function.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Atrial fibrillation"
@@ -43885,7 +43885,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Epilepsy, on treatment",
-        "encounter_summary": "Khadija was seen in clinic with an epilepsy clinic review, last seizure 3 months ago, with drowsiness since the last dose increase. Alert, mild nystagmus on lateral gaze, no ataxia, no rash. Diagnosed with Epilepsy on antiseizure medication; carbamazepine dose adjusted to reduce side effects, split dosing, seizure diary, review in 6 weeks.",
+        "encounter_summary": "Khadija was seen in clinic with an epilepsy clinic review, last seizure 3 months ago, with drowsiness since the last dose increase. Alert, mild nystagmus on lateral gaze, no ataxia, no rash. Diagnosed with Epilepsy, unspecified, not intractable, not in remission; carbamazepine dose adjusted to reduce side effects, split dosing, seizure diary, review in 6 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Epilepsy on antiseizure medication"
@@ -45128,7 +45128,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
-        "encounter_summary": "Namutebi was seen in clinic with a routine ART clinic review with no new complaints, last reviewed 1 month ago. Well, weight stable, no oral thrush, no lymphadenopathy, no rash. Diagnosed with HIV infection on antiretroviral therapy; continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered.",
+        "encounter_summary": "Namutebi was seen in clinic with a routine ART clinic review with no new complaints, last reviewed 1 month ago. Well, weight stable, no oral thrush, no lymphadenopathy, no rash. Diagnosed with HIV infection on antiretroviral therapy, stable; continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered.",
         "key_highlights": {
           "diagnosis_highlights": [
             "HIV infection on antiretroviral therapy"
@@ -47281,7 +47281,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Epilepsy, on treatment",
-        "encounter_summary": "Halima was seen in clinic with an epilepsy clinic review, last seizure 1 month ago, with drowsiness since the last dose increase. Alert, mild nystagmus on lateral gaze, no ataxia, no rash. Diagnosed with Epilepsy on antiseizure medication; carbamazepine dose adjusted to reduce side effects, split dosing, seizure diary, review in 6 weeks.",
+        "encounter_summary": "Halima was seen in clinic with an epilepsy clinic review, last seizure 1 month ago, with drowsiness since the last dose increase. Alert, mild nystagmus on lateral gaze, no ataxia, no rash. Diagnosed with Epilepsy, on antiseizure medication; carbamazepine dose adjusted to reduce side effects, split dosing, seizure diary, review in 6 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Epilepsy on antiseizure medication"
@@ -47310,7 +47310,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Halima was seen in clinic with a blood pressure review with occasional morning headaches, last check 1 month ago, taking medication most days. Hypertensive on repeated readings, BMI 27.4, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
+        "encounter_summary": "Halima was seen in clinic with a blood pressure review with occasional morning headaches, last check 1 month ago, taking medication most days. Hypertensive on repeated readings, BMI 27.4, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential (Primary) Hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Essential hypertension"
@@ -48094,7 +48094,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
-        "encounter_summary": "Sipho was seen in clinic with a routine ART clinic review with no new complaints, last reviewed 3 months ago. Well, weight stable, no oral thrush, no lymphadenopathy, no rash. Diagnosed with HIV infection on antiretroviral therapy; continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered.",
+        "encounter_summary": "Sipho was seen in clinic with a routine ART clinic review with no new complaints, last reviewed 3 months ago. Well, weight stable, no oral thrush, no lymphadenopathy, no rash. Diagnosed with HIV infection, on antiretroviral therapy; continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered.",
         "key_highlights": {
           "diagnosis_highlights": [
             "HIV infection on antiretroviral therapy"
@@ -50517,7 +50517,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Emeka was seen in clinic with a blood pressure review with occasional morning headaches, last check 3 months ago, taking medication most days. Hypertensive on repeated readings, BMI 19.5, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
+        "encounter_summary": "Emeka was seen in clinic with a blood pressure review with occasional morning headaches, last check 3 months ago, taking medication most days. Hypertensive on repeated readings, BMI 19.5, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential (Primary) Hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Essential hypertension"
@@ -50549,7 +50549,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Osteoarthritis",
-        "encounter_summary": "Emeka was seen in clinic with knee pain worse on walking and climbing stairs with morning stiffness lasting under 30 minutes for about 2 years. Bony enlargement and crepitus of both knees, small effusion on the right, reduced flexion, quadriceps wasting, BMI 19.5. Diagnosed with Knee osteoarthritis; weight loss, quadriceps strengthening and walking programme, walking stick, paracetamol and topical diclofenac, avoid long-term oral NSAIDs.",
+        "encounter_summary": "Emeka was seen in clinic with knee pain worse on walking and climbing stairs with morning stiffness lasting under 30 minutes for about 2 years. Bony enlargement and crepitus of both knees, small effusion on the right, reduced flexion, quadriceps wasting, BMI 19.5. Diagnosed with Primary osteoarthritis of knee, bilateral; weight loss, quadriceps strengthening and walking programme, walking stick, paracetamol and topical diclofenac, avoid long-term oral NSAIDs.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Knee osteoarthritis"
@@ -59188,7 +59188,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Type 2 Diabetes Mellitus",
-        "encounter_summary": "Farai was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 3 months. BMI 25.9, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 diabetes mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
+        "encounter_summary": "Farai was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 3 months. BMI 25.9, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 Diabetes Mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Type 2 diabetes mellitus"
@@ -60065,7 +60065,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
-        "encounter_summary": "Tunde was seen in clinic with a routine ART clinic review with no new complaints, last reviewed 3 months ago. Well, weight stable, no oral thrush, no lymphadenopathy, no rash. Diagnosed with HIV infection on antiretroviral therapy; continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered.",
+        "encounter_summary": "Tunde was seen in clinic with a routine ART clinic review with no new complaints, last reviewed 3 months ago. Well, weight stable, no oral thrush, no lymphadenopathy, no rash. Diagnosed with HIV infection on antiretroviral therapy, stable; continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered.",
         "key_highlights": {
           "diagnosis_highlights": [
             "HIV infection on antiretroviral therapy"
@@ -62540,7 +62540,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Generalized Anxiety Disorder",
-        "encounter_summary": "Lerato was seen in clinic with constant excessive worry about work, finances and family, restlessness, muscle tension, poor concentration and broken sleep for 6 weeks. Tense and fidgety, coherent, no psychotic features, GAD-7 score 13, no tremor or goitre. Diagnosed with Generalised anxiety disorder; psychoeducation, guided self-help and CBT, relaxation and breathing exercises, sleep hygiene, sertraline 50 mg with review at 4 weeks.",
+        "encounter_summary": "Lerato was seen in clinic with constant excessive worry about work, finances and family, restlessness, muscle tension, poor concentration and broken sleep for 6 weeks. Tense and fidgety, coherent, no psychotic features, GAD-7 score 13, no tremor or goitre. Diagnosed with Generalized Anxiety Disorder; psychoeducation, guided self-help and CBT, relaxation and breathing exercises, sleep hygiene, sertraline 50 mg with review at 4 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Generalised anxiety disorder"
@@ -65866,7 +65866,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Wambui was seen in clinic with a blood pressure review with occasional morning headaches, last check 1 month ago, taking medication most days. Hypertensive on repeated readings, BMI 28.0, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
+        "encounter_summary": "Wambui was seen in clinic with a blood pressure review with occasional morning headaches, last check 1 month ago, taking medication most days. Hypertensive on repeated readings, BMI 28.0, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential (Primary) Hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Essential hypertension"
@@ -69066,7 +69066,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Hadja was seen in clinic with a blood pressure review with occasional morning headaches, last check 6 weeks ago, taking medication most days. Hypertensive on repeated readings, BMI 19.8, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
+        "encounter_summary": "Hadja was seen in clinic with a blood pressure review with occasional morning headaches, last check 6 weeks ago, taking medication most days. Hypertensive on repeated readings, BMI 19.8, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential (primary) hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Essential hypertension"
@@ -69098,7 +69098,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Type 2 Diabetes Mellitus",
-        "encounter_summary": "Hadja was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 6 weeks. BMI 19.8, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 diabetes mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
+        "encounter_summary": "Hadja was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 6 weeks. BMI 19.8, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 Diabetes Mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Type 2 diabetes mellitus"

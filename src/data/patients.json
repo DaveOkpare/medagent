@@ -4785,7 +4785,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic post-stroke care",
-        "encounter_summary": "Immaculee was seen in clinic with a post-stroke review 2 years after a left hemisphere stroke, with right-sided weakness and stiffness limiting walking. Right hemiparesis power 4/5 with spasticity at the elbow and ankle, walks with a stick, mild expressive dysphasia, hypertensive. Diagnosed with Hemiparesis as a late effect of ischaemic stroke; continue clopidogrel and statin, intensify BP control, baclofen for spasticity, physiotherapy and occupational therapy, depression screening, caregiver training.",
+        "encounter_summary": "Immaculee was seen in clinic with a post-stroke review 2 years after a left hemisphere stroke, with right-sided weakness and stiffness limiting walking. Right hemiparesis power 4/5 with spasticity at the elbow and ankle, walks with a stick, mild expressive dysphasia, hypertensive. Diagnosed with Hemiparesis as a late effect of ischemic stroke, right side; continue clopidogrel and statin, intensify BP control, baclofen for spasticity, physiotherapy and occupational therapy, depression screening, caregiver training.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Hemiparesis as a late effect of ischaemic stroke"
@@ -38425,7 +38425,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Tigist was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "encounter_summary": "Tigist was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease, stage 3b; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic kidney disease"
@@ -48553,7 +48553,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Dikeledi was seen in clinic with a blood pressure review with occasional morning headaches, last check 6 weeks ago, taking medication most days. Hypertensive on repeated readings, BMI 31.2, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
+        "encounter_summary": "Dikeledi was seen in clinic with a blood pressure review with occasional morning headaches, last check 6 weeks ago, taking medication most days. Hypertensive on repeated readings, BMI 31.2, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential (Primary) Hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Essential hypertension"
@@ -48585,7 +48585,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Type 2 Diabetes Mellitus",
-        "encounter_summary": "Dikeledi was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 3 months. BMI 31.2, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 diabetes mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
+        "encounter_summary": "Dikeledi was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 3 months. BMI 31.2, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 Diabetes Mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Type 2 diabetes mellitus"
@@ -68353,7 +68353,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Caroline was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "encounter_summary": "Caroline was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease, stage 3b (moderately decreased GFR); aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic kidney disease"
@@ -68959,7 +68959,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Morenike was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 2 months. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "encounter_summary": "Morenike was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 2 months. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease, stage 3b; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic kidney disease"
@@ -72339,7 +72339,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Prossy was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 2 months. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "encounter_summary": "Prossy was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 2 months. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease, stage 4; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic kidney disease"
@@ -74710,7 +74710,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Blessing was seen in clinic with a blood pressure review with occasional morning headaches, last check 3 months ago, taking medication most days. Hypertensive on repeated readings, BMI 19.2, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
+        "encounter_summary": "Blessing was seen in clinic with a blood pressure review with occasional morning headaches, last check 3 months ago, taking medication most days. Hypertensive on repeated readings, BMI 19.2, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential (primary) hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Essential hypertension"
@@ -75142,7 +75142,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Type 1 Diabetes Mellitus",
-        "encounter_summary": "Success was seen in clinic with a diabetes clinic review with erratic glucose readings and two hypoglycaemic episodes over 6 weeks. Weight stable, lipohypertrophy at abdominal injection sites, feet normal. Diagnosed with Type 1 diabetes mellitus; rotate injection sites, basal-bolus insulin adjusted, carbohydrate counting refresher, hypoglycaemia treatment and glucagon kit for family, annual complication screening.",
+        "encounter_summary": "Success was seen in clinic with a diabetes clinic review with erratic glucose readings and two hypoglycaemic episodes over 6 weeks. Weight stable, lipohypertrophy at abdominal injection sites, feet normal. Diagnosed with Type 1 Diabetes Mellitus; rotate injection sites, basal-bolus insulin adjusted, carbohydrate counting refresher, hypoglycaemia treatment and glucagon kit for family, annual complication screening.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Type 1 diabetes mellitus"
@@ -78408,7 +78408,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Type 2 Diabetes Mellitus",
-        "encounter_summary": "Joseph was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 6 weeks. BMI 35.8, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 diabetes mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
+        "encounter_summary": "Joseph was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 6 weeks. BMI 35.8, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 Diabetes Mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Type 2 diabetes mellitus"
@@ -88358,7 +88358,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Refilwe was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 2 months. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "encounter_summary": "Refilwe was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 2 months. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease, stage 3b; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic kidney disease"
@@ -90818,7 +90818,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
-        "encounter_summary": "Rajabu was seen in clinic with a routine ART clinic review with no new complaints, last reviewed 1 month ago. Well, weight stable, no oral thrush, no lymphadenopathy, no rash. Diagnosed with HIV infection on antiretroviral therapy; continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered.",
+        "encounter_summary": "Rajabu was seen in clinic with a routine ART clinic review with no new complaints, last reviewed 1 month ago. Well, weight stable, no oral thrush, no lymphadenopathy, no rash. Diagnosed with Human Immunodeficiency Virus infection, stable on antiretroviral therapy; continue TLD with 3-month refill, adherence counselling reinforced, annual viral load, cervical cancer screening and partner testing offered.",
         "key_highlights": {
           "diagnosis_highlights": [
             "HIV infection on antiretroviral therapy"
@@ -90847,7 +90847,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Rajabu was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "encounter_summary": "Rajabu was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease, stage 3; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic kidney disease"
@@ -137711,7 +137711,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Liver cirrhosis / chronic liver disease",
-        "encounter_summary": "Emmanuel was seen in clinic with progressive abdominal swelling, leg swelling, yellow eyes and easy bruising for 2 months. Jaundiced, spider naevi, palmar erythema, shifting dullness with moderate ascites, bilateral pitting pedal oedema. Diagnosed with Decompensated liver cirrhosis; salt restriction to 2 g daily, spironolactone with furosemide, propranolol for variceal prophylaxis, alcohol abstinence, daily weights.",
+        "encounter_summary": "Emmanuel was seen in clinic with progressive abdominal swelling, leg swelling, yellow eyes and easy bruising for 2 months. Jaundiced, spider naevi, palmar erythema, shifting dullness with moderate ascites, bilateral pitting pedal oedema. Diagnosed with Decompensated liver cirrhosis with ascites; salt restriction to 2 g daily, spironolactone with furosemide, propranolol for variceal prophylaxis, alcohol abstinence, daily weights.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Decompensated liver cirrhosis"
@@ -156030,7 +156030,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Zanele was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "encounter_summary": "Zanele was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease stage 3b (diabetic nephropathy); aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic kidney disease"
@@ -156447,7 +156447,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Type 2 Diabetes Mellitus",
-        "encounter_summary": "Isaac was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 3 months. BMI 18.0, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 diabetes mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
+        "encounter_summary": "Isaac was seen in clinic with increased thirst, frequent urination, tiredness and blurred vision for 3 months. BMI 18.0, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present. Diagnosed with Type 2 Diabetes Mellitus; metformin titrated to 1 g twice daily, structured diabetes education, dietary advice, annual eye, foot and kidney screening, statin for cardiovascular risk.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Type 2 diabetes mellitus"
@@ -161880,7 +161880,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Hypertension",
-        "encounter_summary": "Moussa was seen in clinic with a blood pressure review with occasional morning headaches, last check 1 month ago, taking medication most days. Hypertensive on repeated readings, BMI 28.0, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
+        "encounter_summary": "Moussa was seen in clinic with a blood pressure review with occasional morning headaches, last check 1 month ago, taking medication most days. Hypertensive on repeated readings, BMI 28.0, no ankle oedema, heart sounds normal, fundi show grade I arteriolar narrowing. Diagnosed with Essential (Primary) Hypertension; add hydrochlorothiazide to amlodipine, salt reduction below 5 g daily, 30 minutes of exercise 5 days a week, home BP diary, recheck in 4 weeks.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Essential hypertension"
@@ -176256,7 +176256,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Comfort was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "encounter_summary": "Comfort was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease, stage 3b; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic kidney disease"
@@ -188829,7 +188829,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Type 1 Diabetes Mellitus",
-        "encounter_summary": "Blessing was seen in clinic with a diabetes clinic review with erratic glucose readings and two hypoglycaemic episodes over 6 weeks. Weight stable, lipohypertrophy at abdominal injection sites, feet normal. Diagnosed with Type 1 diabetes mellitus; rotate injection sites, basal-bolus insulin adjusted, carbohydrate counting refresher, hypoglycaemia treatment and glucagon kit for family, annual complication screening.",
+        "encounter_summary": "Blessing was seen in clinic with a diabetes clinic review with erratic glucose readings and two hypoglycaemic episodes over 6 weeks. Weight stable, lipohypertrophy at abdominal injection sites, feet normal. Diagnosed with Type 1 Diabetes Mellitus; rotate injection sites, basal-bolus insulin adjusted, carbohydrate counting refresher, hypoglycaemia treatment and glucagon kit for family, annual complication screening.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Type 1 diabetes mellitus"
@@ -192838,7 +192838,7 @@
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
         "linked_condition": "Chronic Kidney Disease",
-        "encounter_summary": "Christopher was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
+        "encounter_summary": "Christopher was seen in clinic with a kidney clinic review with tiredness, reduced appetite and ankle swelling over 6 weeks. Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub. Diagnosed with Chronic kidney disease, stage 3b (moderate) ; aCE inhibitor for proteinuria, BP target below 130/80, avoid NSAIDs and herbal remedies, low-salt diet, anaemia and bone mineral monitoring, dialysis education.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Chronic kidney disease"

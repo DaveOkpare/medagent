@@ -112,6 +112,11 @@ def _remembered_as_another_illness(event: Dict[str, Any], patient: Dict[str, Any
 def needs_rebuild(event: Dict[str, Any], patient: Dict[str, Any]) -> bool:
     """Whether this encounter was written for a different kind of patient.
 
+    A summary naming a different diagnosis is not grounds for rebuilding. The summary summarises the
+    visit, so where the two disagree the record is the authority and `restate_diagnosis` brings the
+    summary onto it -- rebuilding from a template would throw away a note written as a clinician
+    writes one to make it agree with its own outline.
+
     Args:
         event: One EMR encounter.
         patient: The patient's biodata entry.
@@ -119,8 +124,26 @@ def needs_rebuild(event: Dict[str, Any], patient: Dict[str, Any]) -> bool:
     Returns:
         `True` when the story or the questions asked belong to someone else.
     """
-    return (_tells_another_patients_story(event, patient) or _asks_an_impossible_question(event, patient)
-            or _remembered_as_another_illness(event, patient))
+    return _tells_another_patients_story(event, patient) or _asks_an_impossible_question(event, patient)
+
+
+def restate_diagnosis(patient: Dict[str, Any], event: Dict[str, Any]) -> bool:
+    """Make the plan item's summary name the diagnosis the encounter actually records.
+
+    Args:
+        patient: The patient's biodata entry, whose timeline is corrected in place.
+        event: The encounter the summary describes.
+
+    Returns:
+        Whether the summary was restated.
+    """
+    item = _timeline_item(patient, event)
+    recorded = _recorded_diagnosis(event)
+    if item is None or not recorded or not _remembered_as_another_illness(event, patient):
+        return False
+    summary = str(item.get("encounter_summary") or "")
+    item["encounter_summary"] = _DIAGNOSED_WITH.sub(lambda _: f"Diagnosed with {recorded};", summary, count=1)
+    return item["encounter_summary"] != summary
 
 
 def rebuild(event: Dict[str, Any], patient: Dict[str, Any], events: List[Dict[str, Any]],
@@ -183,11 +206,12 @@ def run_cohort(name: str, dry_run: bool) -> Counter:
     for patient in patients:
         events = emr.get(patient["mrn_no"]) or []
         for position, event in enumerate(events):
-            if not needs_rebuild(event, patient):
-                continue
-            counts[_recorded_diagnosis(event)] += 1
-            events[position], plan_item = rebuild(event, patient, events, roster)
-            requote(patient, seeds.get(patient["mrn_no"]), plan_item)
+            if needs_rebuild(event, patient):
+                counts[_recorded_diagnosis(event)] += 1
+                events[position], plan_item = rebuild(event, patient, events, roster)
+                requote(patient, seeds.get(patient["mrn_no"]), plan_item)
+            elif restate_diagnosis(patient, event):
+                counts["plan summaries brought onto the diagnosis recorded"] += 1
     if not dry_run:
         for filename, payload in ((patients_file, patients), (emr_file, emr), (seeds_file, seeds)):
             (DATA_DIR / filename).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -202,7 +226,7 @@ def main() -> None:
     args = parser.parse_args()
     for cohort in COHORT_FILES if args.cohort == "both" else (args.cohort,):
         counts = run_cohort(cohort, args.dry_run)
-        print(f"{cohort}: {sum(counts.values())} encounters rebuilt")
+        print(f"{cohort}: {sum(counts.values())} encounters rebuilt or summaries restated")
         for diagnosis, count in counts.most_common():
             print(f"  {count:4d}  {diagnosis}")
 
