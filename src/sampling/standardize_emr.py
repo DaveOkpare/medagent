@@ -460,9 +460,10 @@ def _settled_studies(event: Dict[str, Any]) -> int:
 # ---- dates -------------------------------------------------------------------------------------
 
 DAYS_PER_MONTH = 30.44
-# Encounters genuinely on one day happen; a pile of them on the same month boundary is the offset
-# vocabulary being coarse, so they are spread across that month instead.
+# Encounters genuinely on one day happen; a pile of them on the same month or year boundary is the
+# offset vocabulary being coarse, so they are spread across the month around it instead.
 MAX_ENCOUNTERS_PER_OFFSET = 2
+COARSE_OFFSET = re.compile(r"month|year", re.I)
 # Days put between visits pulled off a shared offset. Five reads as separate visits without moving
 # one far enough to belong to a different month.
 SPREAD_DAYS = 5
@@ -488,7 +489,7 @@ def _pile_ups(events: List[Dict[str, Any]]) -> Iterator[List[Dict[str, Any]]]:
     for event in sorted(events, key=_index_of):
         grouped[str(event["metadata"].get("date_offset"))].append(event)
     for offset, sharing in grouped.items():
-        if len(sharing) > MAX_ENCOUNTERS_PER_OFFSET and "month" in offset:
+        if len(sharing) > MAX_ENCOUNTERS_PER_OFFSET and COARSE_OFFSET.search(offset):
             yield sharing
 
 

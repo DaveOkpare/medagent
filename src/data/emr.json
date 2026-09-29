@@ -275759,7 +275759,7 @@
       "metadata": {
         "mrn_no": "PT000093",
         "event_index": 15,
-        "date_offset": "-1.2 years",
+        "date_offset": "-443 days",
         "setting": "Inpatient Ward",
         "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -571974,7 +571974,7 @@
       "metadata": {
         "mrn_no": "PT000200",
         "event_index": 15,
-        "date_offset": "-1.6 years",
+        "date_offset": "-589 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -777163,7 +777163,7 @@
       "metadata": {
         "mrn_no": "PT000272",
         "event_index": 4,
-        "date_offset": "-1.1 years",
+        "date_offset": "-406 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -979322,7 +979322,7 @@
       "metadata": {
         "mrn_no": "PT000350",
         "event_index": 12,
-        "date_offset": "-1.7 years",
+        "date_offset": "-625 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -1032516,7 +1032516,7 @@
       "metadata": {
         "mrn_no": "PT000367",
         "event_index": 13,
-        "date_offset": "-1.2 years",
+        "date_offset": "-443 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -1084173,7 +1084173,7 @@
       "metadata": {
         "mrn_no": "PT000383",
         "event_index": 5,
-        "date_offset": "-3 years",
+        "date_offset": "-1100 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -1129270,7 +1129270,7 @@
       "metadata": {
         "mrn_no": "PT000404",
         "event_index": 8,
-        "date_offset": "-1.2 years",
+        "date_offset": "-443 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",

@@ -4,7 +4,7 @@
       "metadata": {
         "mrn_no": "EV000001",
         "event_index": 1,
-        "date_offset": "-5 years",
+        "date_offset": "-1830 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -194,7 +194,7 @@
       "metadata": {
         "mrn_no": "EV000001",
         "event_index": 4,
-        "date_offset": "-4 years",
+        "date_offset": "-1465 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -18403,7 +18403,7 @@
       "metadata": {
         "mrn_no": "EV000010",
         "event_index": 3,
-        "date_offset": "-5 years",
+        "date_offset": "-1830 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -22188,7 +22188,7 @@
       "metadata": {
         "mrn_no": "EV000011",
         "event_index": 9,
-        "date_offset": "-2 years",
+        "date_offset": "-745 days",
         "setting": "Inpatient Ward",
         "severity": "Severe",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -22881,7 +22881,7 @@
       "metadata": {
         "mrn_no": "EV000011",
         "event_index": 10,
-        "date_offset": "-2 years",
+        "date_offset": "-740 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -22983,7 +22983,7 @@
       "metadata": {
         "mrn_no": "EV000011",
         "event_index": 11,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -37416,7 +37416,7 @@
       "metadata": {
         "mrn_no": "EV000019",
         "event_index": 3,
-        "date_offset": "-5 years",
+        "date_offset": "-1830 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -37758,7 +37758,7 @@
       "metadata": {
         "mrn_no": "EV000019",
         "event_index": 7,
-        "date_offset": "-3 years",
+        "date_offset": "-1100 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -47876,7 +47876,7 @@
       "metadata": {
         "mrn_no": "EV000026",
         "event_index": 3,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -53304,7 +53304,7 @@
       "metadata": {
         "mrn_no": "EV000029",
         "event_index": 1,
-        "date_offset": "-3 years",
+        "date_offset": "-1100 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -53541,7 +53541,7 @@
       "metadata": {
         "mrn_no": "EV000029",
         "event_index": 4,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -74260,7 +74260,7 @@
       "metadata": {
         "mrn_no": "EV000046",
         "event_index": 2,
-        "date_offset": "-3 years",
+        "date_offset": "-1105 days",
         "setting": "Emergency Department",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -74427,7 +74427,7 @@
       "metadata": {
         "mrn_no": "EV000046",
         "event_index": 3,
-        "date_offset": "-3 years",
+        "date_offset": "-1100 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -74904,7 +74904,7 @@
       "metadata": {
         "mrn_no": "EV000046",
         "event_index": 6,
-        "date_offset": "-2 years",
+        "date_offset": "-740 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -74962,7 +74962,7 @@
       "metadata": {
         "mrn_no": "EV000046",
         "event_index": 7,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -82456,7 +82456,7 @@
       "metadata": {
         "mrn_no": "EV000051",
         "event_index": 1,
-        "date_offset": "-7 years",
+        "date_offset": "-2560 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -83386,7 +83386,7 @@
       "metadata": {
         "mrn_no": "EV000052",
         "event_index": 2,
-        "date_offset": "-4 years",
+        "date_offset": "-1465 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -101515,7 +101515,7 @@
       "metadata": {
         "mrn_no": "EV000062",
         "event_index": 4,
-        "date_offset": "-6 years",
+        "date_offset": "-2195 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -101746,7 +101746,7 @@
       "metadata": {
         "mrn_no": "EV000062",
         "event_index": 7,
-        "date_offset": "-5 years",
+        "date_offset": "-1830 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -102733,7 +102733,7 @@
       "metadata": {
         "mrn_no": "EV000062",
         "event_index": 13,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -108003,7 +108003,7 @@
       "metadata": {
         "mrn_no": "EV000065",
         "event_index": 5,
-        "date_offset": "-5 years",
+        "date_offset": "-1830 days",
         "setting": "Inpatient Ward",
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
@@ -108830,7 +108830,7 @@
       "metadata": {
         "mrn_no": "EV000065",
         "event_index": 10,
-        "date_offset": "-2 years",
+        "date_offset": "-745 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -108902,7 +108902,7 @@
       "metadata": {
         "mrn_no": "EV000065",
         "event_index": 11,
-        "date_offset": "-2 years",
+        "date_offset": "-740 days",
         "setting": "Inpatient Ward",
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
@@ -109542,7 +109542,7 @@
       "metadata": {
         "mrn_no": "EV000065",
         "event_index": 12,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -118808,7 +118808,7 @@
       "metadata": {
         "mrn_no": "EV000071",
         "event_index": 1,
-        "date_offset": "-5 years",
+        "date_offset": "-1835 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -118888,7 +118888,7 @@
       "metadata": {
         "mrn_no": "EV000071",
         "event_index": 2,
-        "date_offset": "-5 years",
+        "date_offset": "-1830 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -119640,7 +119640,7 @@
       "metadata": {
         "mrn_no": "EV000071",
         "event_index": 8,
-        "date_offset": "-2 years",
+        "date_offset": "-740 days",
         "setting": "Emergency Department",
         "severity": "Severe",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -120126,7 +120126,7 @@
       "metadata": {
         "mrn_no": "EV000071",
         "event_index": 9,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -142771,7 +142771,7 @@
       "metadata": {
         "mrn_no": "EV000091",
         "event_index": 4,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -146617,7 +146617,7 @@
       "metadata": {
         "mrn_no": "EV000095",
         "event_index": 3,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Inpatient Ward",
         "severity": "Severe",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -162984,7 +162984,7 @@
       "metadata": {
         "mrn_no": "EV000106",
         "event_index": 6,
-        "date_offset": "-4 years",
+        "date_offset": "-1465 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Acute / New Presentation",
@@ -163307,7 +163307,7 @@
       "metadata": {
         "mrn_no": "EV000106",
         "event_index": 11,
-        "date_offset": "-2 years",
+        "date_offset": "-745 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -163465,7 +163465,7 @@
       "metadata": {
         "mrn_no": "EV000106",
         "event_index": 12,
-        "date_offset": "-2 years",
+        "date_offset": "-740 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -163542,7 +163542,7 @@
       "metadata": {
         "mrn_no": "EV000106",
         "event_index": 13,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -165756,7 +165756,7 @@
       "metadata": {
         "mrn_no": "EV000107",
         "event_index": 2,
-        "date_offset": "-2 years",
+        "date_offset": "-740 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -165804,7 +165804,7 @@
       "metadata": {
         "mrn_no": "EV000107",
         "event_index": 3,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -172428,7 +172428,7 @@
       "metadata": {
         "mrn_no": "EV000110",
         "event_index": 1,
-        "date_offset": "-7 years",
+        "date_offset": "-2565 days",
         "setting": "ICU / Intensive Care",
         "severity": "Life Threatening",
         "acuity": "Acute / New Presentation",
@@ -173194,7 +173194,7 @@
       "metadata": {
         "mrn_no": "EV000110",
         "event_index": 2,
-        "date_offset": "-7 years",
+        "date_offset": "-2560 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -173601,7 +173601,7 @@
       "metadata": {
         "mrn_no": "EV000110",
         "event_index": 7,
-        "date_offset": "-4 years",
+        "date_offset": "-1470 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -173716,7 +173716,7 @@
       "metadata": {
         "mrn_no": "EV000110",
         "event_index": 8,
-        "date_offset": "-4 years",
+        "date_offset": "-1465 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -174237,7 +174237,7 @@
       "metadata": {
         "mrn_no": "EV000110",
         "event_index": 13,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -178256,7 +178256,7 @@
       "metadata": {
         "mrn_no": "EV000114",
         "event_index": 4,
-        "date_offset": "-5 years",
+        "date_offset": "-1845 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -178333,7 +178333,7 @@
       "metadata": {
         "mrn_no": "EV000114",
         "event_index": 5,
-        "date_offset": "-5 years",
+        "date_offset": "-1840 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -178505,7 +178505,7 @@
       "metadata": {
         "mrn_no": "EV000114",
         "event_index": 6,
-        "date_offset": "-5 years",
+        "date_offset": "-1835 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -178572,7 +178572,7 @@
       "metadata": {
         "mrn_no": "EV000114",
         "event_index": 7,
-        "date_offset": "-5 years",
+        "date_offset": "-1830 days",
         "setting": "Emergency Department",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -179362,7 +179362,7 @@
       "metadata": {
         "mrn_no": "EV000114",
         "event_index": 11,
-        "date_offset": "-3 years",
+        "date_offset": "-1100 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -180591,7 +180591,7 @@
       "metadata": {
         "mrn_no": "EV000116",
         "event_index": 2,
-        "date_offset": "-3 years",
+        "date_offset": "-1123 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -180693,7 +180693,7 @@
       "metadata": {
         "mrn_no": "EV000116",
         "event_index": 3,
-        "date_offset": "-3 years",
+        "date_offset": "-1119 days",
         "setting": "Inpatient Ward",
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
@@ -181082,7 +181082,7 @@
       "metadata": {
         "mrn_no": "EV000116",
         "event_index": 4,
-        "date_offset": "-3 years",
+        "date_offset": "-1115 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -181153,7 +181153,7 @@
       "metadata": {
         "mrn_no": "EV000116",
         "event_index": 5,
-        "date_offset": "-3 years",
+        "date_offset": "-1111 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -181234,7 +181234,7 @@
       "metadata": {
         "mrn_no": "EV000116",
         "event_index": 6,
-        "date_offset": "-3 years",
+        "date_offset": "-1107 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -181337,7 +181337,7 @@
       "metadata": {
         "mrn_no": "EV000116",
         "event_index": 7,
-        "date_offset": "-3 years",
+        "date_offset": "-1103 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -181395,7 +181395,7 @@
       "metadata": {
         "mrn_no": "EV000116",
         "event_index": 8,
-        "date_offset": "-3 years",
+        "date_offset": "-1099 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -181628,7 +181628,7 @@
       "metadata": {
         "mrn_no": "EV000116",
         "event_index": 11,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -189820,7 +189820,7 @@
       "metadata": {
         "mrn_no": "EV000123",
         "event_index": 1,
-        "date_offset": "-5 years",
+        "date_offset": "-1830 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -194976,7 +194976,7 @@
       "metadata": {
         "mrn_no": "EV000126",
         "event_index": 1,
-        "date_offset": "-3 years",
+        "date_offset": "-1110 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -195053,7 +195053,7 @@
       "metadata": {
         "mrn_no": "EV000126",
         "event_index": 2,
-        "date_offset": "-3 years",
+        "date_offset": "-1105 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -195124,7 +195124,7 @@
       "metadata": {
         "mrn_no": "EV000126",
         "event_index": 3,
-        "date_offset": "-3 years",
+        "date_offset": "-1100 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -195465,7 +195465,7 @@
       "metadata": {
         "mrn_no": "EV000126",
         "event_index": 6,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Emergency Department",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -211694,7 +211694,7 @@
       "metadata": {
         "mrn_no": "EV000130",
         "event_index": 1,
-        "date_offset": "-5 years",
+        "date_offset": "-1840 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -211840,7 +211840,7 @@
       "metadata": {
         "mrn_no": "EV000130",
         "event_index": 2,
-        "date_offset": "-5 years",
+        "date_offset": "-1835 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -211912,7 +211912,7 @@
       "metadata": {
         "mrn_no": "EV000130",
         "event_index": 3,
-        "date_offset": "-5 years",
+        "date_offset": "-1830 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -212134,7 +212134,7 @@
       "metadata": {
         "mrn_no": "EV000130",
         "event_index": 6,
-        "date_offset": "-4 years",
+        "date_offset": "-1475 days",
         "setting": "Inpatient Ward",
         "severity": "Severe",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -212725,7 +212725,7 @@
       "metadata": {
         "mrn_no": "EV000130",
         "event_index": 7,
-        "date_offset": "-4 years",
+        "date_offset": "-1470 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -212806,7 +212806,7 @@
       "metadata": {
         "mrn_no": "EV000130",
         "event_index": 8,
-        "date_offset": "-4 years",
+        "date_offset": "-1465 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -214961,7 +214961,7 @@
       "metadata": {
         "mrn_no": "EV000131",
         "event_index": 3,
-        "date_offset": "-4 years",
+        "date_offset": "-1470 days",
         "setting": "Inpatient Ward",
         "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -215335,7 +215335,7 @@
       "metadata": {
         "mrn_no": "EV000131",
         "event_index": 4,
-        "date_offset": "-4 years",
+        "date_offset": "-1465 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -215553,7 +215553,7 @@
       "metadata": {
         "mrn_no": "EV000131",
         "event_index": 7,
-        "date_offset": "-2 years",
+        "date_offset": "-745 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -215611,7 +215611,7 @@
       "metadata": {
         "mrn_no": "EV000131",
         "event_index": 8,
-        "date_offset": "-2 years",
+        "date_offset": "-740 days",
         "setting": "Emergency Department",
         "severity": "Severe",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -216001,7 +216001,7 @@
       "metadata": {
         "mrn_no": "EV000131",
         "event_index": 9,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -233038,7 +233038,7 @@
       "metadata": {
         "mrn_no": "EV000148",
         "event_index": 3,
-        "date_offset": "-4 years",
+        "date_offset": "-1485 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -233144,7 +233144,7 @@
       "metadata": {
         "mrn_no": "EV000148",
         "event_index": 4,
-        "date_offset": "-4 years",
+        "date_offset": "-1480 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -233216,7 +233216,7 @@
       "metadata": {
         "mrn_no": "EV000148",
         "event_index": 5,
-        "date_offset": "-4 years",
+        "date_offset": "-1475 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -233274,7 +233274,7 @@
       "metadata": {
         "mrn_no": "EV000148",
         "event_index": 6,
-        "date_offset": "-4 years",
+        "date_offset": "-1470 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -233322,7 +233322,7 @@
       "metadata": {
         "mrn_no": "EV000148",
         "event_index": 7,
-        "date_offset": "-4 years",
+        "date_offset": "-1465 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -233655,7 +233655,7 @@
       "metadata": {
         "mrn_no": "EV000148",
         "event_index": 10,
-        "date_offset": "-3 years",
+        "date_offset": "-1105 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -233761,7 +233761,7 @@
       "metadata": {
         "mrn_no": "EV000148",
         "event_index": 11,
-        "date_offset": "-3 years",
+        "date_offset": "-1100 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -233981,7 +233981,7 @@
       "metadata": {
         "mrn_no": "EV000148",
         "event_index": 14,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -252634,7 +252634,7 @@
       "metadata": {
         "mrn_no": "EV000164",
         "event_index": 1,
-        "date_offset": "-3 years",
+        "date_offset": "-1105 days",
         "setting": "Inpatient Ward",
         "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -253125,7 +253125,7 @@
       "metadata": {
         "mrn_no": "EV000164",
         "event_index": 2,
-        "date_offset": "-3 years",
+        "date_offset": "-1100 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -253350,7 +253350,7 @@
       "metadata": {
         "mrn_no": "EV000164",
         "event_index": 5,
-        "date_offset": "-2 years",
+        "date_offset": "-740 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -253422,7 +253422,7 @@
       "metadata": {
         "mrn_no": "EV000164",
         "event_index": 6,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -259378,7 +259378,7 @@
       "metadata": {
         "mrn_no": "EV000167",
         "event_index": 5,
-        "date_offset": "-3 years",
+        "date_offset": "-1100 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -273628,7 +273628,7 @@
       "metadata": {
         "mrn_no": "EV000173",
         "event_index": 1,
-        "date_offset": "-5 years",
+        "date_offset": "-1830 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -274252,7 +274252,7 @@
       "metadata": {
         "mrn_no": "EV000173",
         "event_index": 7,
-        "date_offset": "-2 years",
+        "date_offset": "-745 days",
         "setting": "Emergency Department",
         "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -274711,7 +274711,7 @@
       "metadata": {
         "mrn_no": "EV000173",
         "event_index": 8,
-        "date_offset": "-2 years",
+        "date_offset": "-740 days",
         "setting": "Emergency Department",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -274878,7 +274878,7 @@
       "metadata": {
         "mrn_no": "EV000173",
         "event_index": 9,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -295639,7 +295639,7 @@
       "metadata": {
         "mrn_no": "EV000185",
         "event_index": 4,
-        "date_offset": "-5 years",
+        "date_offset": "-1840 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -295706,7 +295706,7 @@
       "metadata": {
         "mrn_no": "EV000185",
         "event_index": 5,
-        "date_offset": "-5 years",
+        "date_offset": "-1835 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -295784,7 +295784,7 @@
       "metadata": {
         "mrn_no": "EV000185",
         "event_index": 6,
-        "date_offset": "-5 years",
+        "date_offset": "-1830 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -296094,7 +296094,7 @@
       "metadata": {
         "mrn_no": "EV000185",
         "event_index": 10,
-        "date_offset": "-3 years",
+        "date_offset": "-1105 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -296166,7 +296166,7 @@
       "metadata": {
         "mrn_no": "EV000185",
         "event_index": 11,
-        "date_offset": "-3 years",
+        "date_offset": "-1100 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -312751,7 +312751,7 @@
       "metadata": {
         "mrn_no": "EV000199",
         "event_index": 2,
-        "date_offset": "-4 years",
+        "date_offset": "-1465 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -315820,7 +315820,7 @@
       "metadata": {
         "mrn_no": "EV000202",
         "event_index": 3,
-        "date_offset": "-4 years",
+        "date_offset": "-1470 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -315898,7 +315898,7 @@
       "metadata": {
         "mrn_no": "EV000202",
         "event_index": 4,
-        "date_offset": "-4 years",
+        "date_offset": "-1465 days",
         "setting": "Surgical Inpatient Ward / Operating Room",
         "severity": "Life Threatening",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -320982,7 +320982,7 @@
       "metadata": {
         "mrn_no": "EV000205",
         "event_index": 2,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Emergency Department",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -332413,7 +332413,7 @@
       "metadata": {
         "mrn_no": "EV000215",
         "event_index": 6,
-        "date_offset": "-4 years",
+        "date_offset": "-1465 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -334961,7 +334961,7 @@
       "metadata": {
         "mrn_no": "EV000216",
         "event_index": 2,
-        "date_offset": "-5 years",
+        "date_offset": "-1835 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -335033,7 +335033,7 @@
       "metadata": {
         "mrn_no": "EV000216",
         "event_index": 3,
-        "date_offset": "-5 years",
+        "date_offset": "-1830 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -335235,7 +335235,7 @@
       "metadata": {
         "mrn_no": "EV000216",
         "event_index": 6,
-        "date_offset": "-4 years",
+        "date_offset": "-1465 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -340137,7 +340137,7 @@
       "metadata": {
         "mrn_no": "EV000217",
         "event_index": 4,
-        "date_offset": "-2 years",
+        "date_offset": "-740 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -340195,7 +340195,7 @@
       "metadata": {
         "mrn_no": "EV000217",
         "event_index": 5,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Emergency Department",
         "severity": "Severe",
         "acuity": "Acute / New Presentation",
@@ -343909,7 +343909,7 @@
       "metadata": {
         "mrn_no": "EV000223",
         "event_index": 1,
-        "date_offset": "-3 years",
+        "date_offset": "-1105 days",
         "setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Acute / New Presentation",
@@ -344052,7 +344052,7 @@
       "metadata": {
         "mrn_no": "EV000223",
         "event_index": 2,
-        "date_offset": "-3 years",
+        "date_offset": "-1100 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -344289,7 +344289,7 @@
       "metadata": {
         "mrn_no": "EV000223",
         "event_index": 5,
-        "date_offset": "-2 years",
+        "date_offset": "-745 days",
         "setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -344369,7 +344369,7 @@
       "metadata": {
         "mrn_no": "EV000223",
         "event_index": 6,
-        "date_offset": "-2 years",
+        "date_offset": "-740 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
@@ -344449,7 +344449,7 @@
       "metadata": {
         "mrn_no": "EV000223",
         "event_index": 7,
-        "date_offset": "-2 years",
+        "date_offset": "-735 days",
         "setting": "Outpatient Clinic",
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",

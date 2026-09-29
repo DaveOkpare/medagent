@@ -45350,7 +45350,7 @@
       },
       {
         "event_index": 15,
-        "planned_date_offset": "-1.2 years",
+        "planned_date_offset": "-443 days",
         "care_setting": "Inpatient Ward",
         "severity": "Severe",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -96462,7 +96462,7 @@
       },
       {
         "event_index": 15,
-        "planned_date_offset": "-1.6 years",
+        "planned_date_offset": "-589 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -130944,7 +130944,7 @@
       },
       {
         "event_index": 4,
-        "planned_date_offset": "-1.1 years",
+        "planned_date_offset": "-406 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -164993,7 +164993,7 @@
       },
       {
         "event_index": 12,
-        "planned_date_offset": "-1.7 years",
+        "planned_date_offset": "-625 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Moderate",
         "acuity": "Chronic - Acute Decompensation / Exacerbation",
@@ -172733,7 +172733,7 @@
       },
       {
         "event_index": 13,
-        "planned_date_offset": "-1.2 years",
+        "planned_date_offset": "-443 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
@@ -181074,7 +181074,7 @@
       },
       {
         "event_index": 5,
-        "planned_date_offset": "-3 years",
+        "planned_date_offset": "-1100 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Subacute (Days-to-Weeks Evolving)",
@@ -189685,7 +189685,7 @@
       },
       {
         "event_index": 8,
-        "planned_date_offset": "-1.2 years",
+        "planned_date_offset": "-443 days",
         "care_setting": "Outpatient Clinic",
         "severity": "Mild",
         "acuity": "Acute / New Presentation",
