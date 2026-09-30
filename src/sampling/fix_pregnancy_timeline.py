@@ -50,6 +50,10 @@ STATED_GESTATION = re.compile(
 FUNDAL_HEIGHT = re.compile(r"(?i)(fundal height )(\d+(?:\.\d+)?)( cm)")
 # One clause of a note, so a gestation can be read and rewritten without touching its neighbours.
 SENTENCE = re.compile(r"[^.;\n]+")
+# One sentence of a note with whatever ends it, so a sentence can be dropped and the rest read on.
+SENTENCES_WITH_ENDINGS = re.compile(r"[^.;\n]*[.;\n]|[^.;\n]+")
+# The other way round a gestation is written: the weeks after the word rather than before it.
+PREGNANCY_AT_WEEKS = re.compile(r"pregnan\w*\s+(?:at|of)\s+\d{1,2}\s*[\s\u2010-\u2015-]*(?:weeks?|wks?)", re.I)
 # A sentence looking back at an earlier visit states that visit's gestation, not today's.
 RECALLED_VISIT = re.compile(r"\b(?:was|were|had been)\b[^.;]*\b(?:reviewed|seen|attended|booked|recorded|diagnosed)\b"
                             r"|\b(?:days?|weeks?|months?|years?) ago\b|\blast (?:visit|review|admission)\b", re.I)
@@ -94,6 +98,9 @@ SUBSTITUTED_PLAN = "stopped on confirming the pregnancy, methyldopa 250 mg oral 
 WITHDRAWN_PLAN = "stopped on confirming the pregnancy, to be restarted after delivery"
 # A visit about a body that has already finished a pregnancy, as distinct from the visit at which the
 # pregnancy ended: the first is misplaced inside a pregnancy, the second is what closes it.
+# How far a conception may sit from a pregnancy's ending and still be that same pregnancy, given the
+# ending's own date is the day it was recorded rather than the hour it happened.
+CONCEPTION_SLACK_DAYS = 14.0
 PREGNANCY_OVER = re.compile(r"post-?partum|puerper|engorge|lactation|miscarriage|abortion|delivery|delivered", re.I)
 
 
@@ -483,6 +490,21 @@ def _deliveries(events: List[Dict[str, Any]]) -> List[float]:
     return _conceptions(events, DELIVERY_ENDS)
 
 
+def _ended_at(events: List[Dict[str, Any]], conception: float) -> float:
+    """How many days ago the pregnancy conceived then ended, so no later visit is called pregnant.
+
+    Args:
+        events: The patient's encounters.
+        conception: How many days ago the pregnancy began.
+
+    Returns:
+        The ending's own day, or zero where the record holds none.
+    """
+    within = [_days_ago(event) for event in _endings(events, PREGNANCY_ENDS)
+              if conception >= _days_ago(event) >= conception - PREGNANCY_DAYS]
+    return max(within) if within else 0.0
+
+
 def record_the_pregnancy(events: List[Dict[str, Any]]) -> int:
     """Note the pregnancy on the visits made during it that never mentioned it.
 
@@ -503,7 +525,8 @@ def record_the_pregnancy(events: List[Dict[str, Any]]) -> int:
             note = (event.get("note") or {}).get("note") or {}
             field = next((name for name in NARRATIVE_FIELDS if isinstance(note.get(name), str)), None)
             weeks = _weeks_from(conception, event)
-            known = conception - PREGNANCY_KNOWABLE_DAYS >= _days_ago(event) >= conception - PREGNANCY_DAYS + DELIVERY_TAIL_DAYS
+            known = (conception - PREGNANCY_KNOWABLE_DAYS >= _days_ago(event)
+                     >= max(conception - PREGNANCY_DAYS + DELIVERY_TAIL_DAYS, _ended_at(events, conception)))
             if (weeks is None or field is None or not known or _mentions_a_pregnancy(event)
                     or is_postpartum(event) or _ends_a_pregnancy(event)):
                 continue
@@ -636,6 +659,76 @@ def _recorded_as_pregnant(event: Dict[str, Any]) -> bool:
     if _narrated_weeks(event) is not None:
         return True
     return any(PREGNANCY_IN_PROSE.search(value) for value in _note_fields(event).values())
+
+
+def strip_gestation_after_an_ending(events: List[Dict[str, Any]]) -> int:
+    """Take a current gestation out of a visit that happened after a pregnancy ended.
+
+    A visit five days after a postpartum haemorrhage described the patient as forty-one weeks pregnant,
+    and one twenty-four days after an eclamptic delivery had her at thirty-eight. The visit's own note
+    says nothing about having given birth, so the visit does not read as postpartum on its own -- but
+    the record does, because the ending is right there before it.
+
+    Only a gestation that cannot be a new pregnancy comes out. A woman delivered two years ago and
+    twenty weeks pregnant today is carrying again, which is ordinary; what is impossible is a gestation
+    whose own conception falls before the ending, because that pregnancy is the one that ended.
+
+    Args:
+        events: The patient's encounters, corrected in place.
+
+    Returns:
+        How many visits were corrected.
+    """
+    ended_at = sorted(_days_ago(event) for event in _endings(events, PREGNANCY_ENDS))
+    if not ended_at:
+        return 0
+    corrected = 0
+    for event in events:
+        weeks = _stamp_weeks(event) or _narrated_weeks(event) or _weeks_after_the_word(event)
+        if weeks is None or _ends_a_pregnancy(event):
+            continue
+        conceived = _conception_days_ago(event, weeks)
+        # Days here count backwards from today, so a conception further back than an ending is a
+        # larger number and a visit after it is a smaller one. The slack belongs to the conception,
+        # whose day is the day the ending was recorded rather than the hour it happened; the visit
+        # needs none, because a woman is thirty-four weeks pregnant on the day she delivers at
+        # thirty-four weeks and that visit is the pregnancy's own.
+        if not any(conceived > ending + CONCEPTION_SLACK_DAYS and _days_ago(event) < ending
+                   for ending in ended_at):
+            continue
+        _restamp(event, None)
+        note = (event.get("note") or {}).get("note") or {}
+        for field, value in _note_fields(event).items():
+            without = _without_gestation_sentences(value)
+            if without != value:
+                note[field] = without
+        corrected += 1
+    return corrected
+
+
+def _weeks_after_the_word(event: Dict[str, Any]) -> Optional[int]:
+    """A gestation written the other way round -- "pregnancy at 41 weeks" -- which the stamp misses."""
+    for value in _note_fields(event).values():
+        found = PREGNANCY_AT_WEEKS.search(value)
+        if found:
+            digits = re.search(r"\d{1,2}", found.group(0))
+            return int(digits.group(0)) if digits else None
+    return None
+
+
+def _without_gestation_sentences(text: str) -> str:
+    """The same prose with every sentence that states a gestation taken out.
+
+    Args:
+        text: One note field.
+
+    Returns:
+        The prose, tidied where a sentence was removed.
+    """
+    kept = [sentence for sentence in SENTENCES_WITH_ENDINGS.findall(text)
+            if not STATED_GESTATION.search(sentence) and not PREGNANCY_AT_WEEKS.search(sentence)]
+    settled = "".join(kept)
+    return re.sub(r"\s{2,}", " ", settled).strip() if settled.strip() else ""
 
 
 def strip_gestation_from_postpartum_visits(events: List[Dict[str, Any]]) -> int:
@@ -773,6 +866,7 @@ def correct_patient(events: List[Dict[str, Any]], timeline: List[Dict[str, Any]]
     counts["postpartum visits moved"] += rehome_postpartum_visits(events, timeline)
     counts["teratogens stopped for a recorded pregnancy"] += stop_teratogens_in_pregnancy(events)
     counts["gestations taken out of postpartum visits"] += strip_gestation_from_postpartum_visits(events)
+    counts["gestations taken out of visits after a pregnancy ended"] += strip_gestation_after_an_ending(events)
     counts["gestations brought onto the pregnancy the record dates"] += redate_narrated_gestations(events)
     counts.update(_redate_stamps(events))
     counts["pregnancies noted on the visits during them"] += record_the_pregnancy(events)
