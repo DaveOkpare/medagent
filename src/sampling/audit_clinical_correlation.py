@@ -118,22 +118,36 @@ DIFFERENTIAL_RULE = "differential"
 def broken_relationships(event: Dict[str, Any]) -> Iterator[Tuple[str, str]]:
     """Every arithmetic fact that fails between a panel's own numbers."""
     for panel, metrics in _panels(event):
-        written = " ".join(str(metric.get("observed_value") or "") for metric in metrics)
-        counted_apart = bool(ANOTHER_CELL_LINE.search(written))
-        held = {}
-        for metric in metrics:
-            named = parameter_named(metric.get("name"), panel)
-            value = reading(metric.get("observed_value"))
-            if named is not None and value is not None:
-                held.setdefault(named, in_canonical_unit(named, value, metric.get("observed_value")))
-        for relationship in RELATIONSHIPS.get(panel, ()):
-            values = [held.get(parameter) for parameter in relationship.parameters]
-            if any(value is None for value in values):
-                continue
-            if counted_apart and DIFFERENTIAL_RULE in relationship.says:
-                continue
-            if not relationship.holds(*values):
-                yield panel, relationship.says
+        for says in failing_relationships(panel, metrics):
+            yield panel, says
+
+
+def failing_relationships(panel: str, metrics: List[Dict[str, Any]]) -> Iterator[str]:
+    """Every arithmetic fact one report's own numbers do not satisfy.
+
+    Args:
+        panel: The canonical panel name.
+        metrics: The report's measurements as recorded.
+
+    Yields:
+        What each failing relationship says, in the words the rule states it in.
+    """
+    written = " ".join(str(metric.get("observed_value") or "") for metric in metrics)
+    counted_apart = bool(ANOTHER_CELL_LINE.search(written))
+    held: Dict[str, float] = {}
+    for metric in metrics:
+        named = parameter_named(metric.get("name"), panel)
+        value = reading(metric.get("observed_value"))
+        if named is not None and value is not None:
+            held.setdefault(named, in_canonical_unit(named, value, metric.get("observed_value")))
+    for relationship in RELATIONSHIPS.get(panel, ()):
+        values = [held.get(parameter) for parameter in relationship.parameters]
+        if any(value is None for value in values):
+            continue
+        if counted_apart and DIFFERENTIAL_RULE in relationship.says:
+            continue
+        if not relationship.holds(*values):
+            yield relationship.says
 
 
 def disagreeing_flags(event: Dict[str, Any]) -> Iterator[Tuple[str, str]]:

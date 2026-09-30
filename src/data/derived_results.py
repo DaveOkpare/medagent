@@ -92,6 +92,7 @@ DERIVATIONS: Dict[str, Dict[str, Derivation]] = {
 }
 # A parameter whose derivation needs the patient as well as the report.
 FILTRATION_RATE = "Estimated Glomerular Filtration Rate"
+ELECTROLYTES_PANEL = "Electrolytes and Renal Function"
 FILTRATION_RANGE = ">90 mL/min/1.73m2"
 FILTRATION_UNIT = "mL/min/1.73m2"
 PLACES = {"fL": 0, "pg": 1, "g/dL": 1, "mmol/L": 1, FILTRATION_UNIT: 0}
@@ -147,12 +148,42 @@ def derivable(panel: str, held: Dict[str, float], patient: Dict[str, Any]) -> It
     Yields:
         One metric per derivable parameter, ready to append to the report.
     """
+    for metric in _determined(panel, held, patient):
+        if metric["name"] not in held:
+            yield metric
+
+
+def recomputed(panel: str, held: Dict[str, float], patient: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    """Every derived result this report already carries, computed again from the numbers above it.
+
+    A report whose measured values have been restated carries indices that no longer follow from
+    them, so the ones arithmetic determines are computed afresh rather than left as they were.
+
+    Args:
+        panel: The canonical panel name.
+        held: The parameters the report carries, in their canonical units.
+        patient: The patient, read for the age and sex an estimated filtration rate needs.
+
+    Returns:
+        Canonical parameter name to the metric it should now read as.
+    """
+    return {metric["name"]: metric for metric in _determined(panel, held, patient)
+            if metric["name"] in held}
+
+
+def derived_parameters(panel: str) -> Tuple[str, ...]:
+    """The parameters of a panel that arithmetic determines rather than an analyser measures."""
+    determined = tuple(DERIVATIONS.get(panel, {}))
+    return determined + (FILTRATION_RATE,) if panel == ELECTROLYTES_PANEL else determined
+
+
+def _determined(panel: str, held: Dict[str, float], patient: Dict[str, Any]) -> Iterator[Dict[str, Any]]:
+    """Every result this report's own numbers determine, whether or not it already carries it."""
     for parameter, derivation in DERIVATIONS.get(panel, {}).items():
-        if parameter in held or any(needed not in held for needed in derivation.needs):
-            continue
-        yield _written(parameter, derivation.compute(*(held[needed] for needed in derivation.needs)),
-                       derivation.unit, derivation.reference_range)
-    if panel == "Electrolytes and Renal Function" and FILTRATION_RATE not in held and "Creatinine" in held:
+        if all(needed in held for needed in derivation.needs):
+            yield _written(parameter, derivation.compute(*(held[needed] for needed in derivation.needs)),
+                           derivation.unit, derivation.reference_range)
+    if panel == ELECTROLYTES_PANEL and "Creatinine" in held:
         rate = filtration_rate(held["Creatinine"], patient.get("age") or 0, patient.get("sex") or "")
         if rate is not None:
             yield _written(FILTRATION_RATE, rate, FILTRATION_UNIT, FILTRATION_RANGE)
