@@ -44,6 +44,8 @@ THRESHOLD_UNITS: Dict[str, str] = {"creatinine": "Creatinine", "glucose": "Gluco
 # A differential is reported as a share of the cells counted or as an absolute count, and a threshold
 # written as a percentage means nothing against a count per litre.
 PERCENT = "percent"
+# A conversion standing for "judge this against the range the report prints beside it".
+ABOVE_ITS_OWN_RANGE = "above its own range"
 # (what the visit says, which measurement, which conversion, what the number has to be, how to say it).
 # Only pairings where the diagnosis *is* the number: an anaemia is a low haemoglobin by definition.
 EXPECTATIONS = (
@@ -52,7 +54,10 @@ EXPECTATIONS = (
     (r"hypokalaemia|hypokalemia", r"potassium", None, lambda value: value < 3.5, "a low potassium"),
     (r"hyperkalaemia|hyperkalemia", r"potassium", None, lambda value: value > 5.5, "a high potassium"),
     (r"hyponatraemia|hyponatremia", r"sodium", None, lambda value: value < 135, "a low sodium"),
-    (r"acute kidney injury", r"creatinine", "creatinine", lambda value: value > 110, "a raised creatinine"),
+    # A creatinine is read against the range printed beside it rather than one fixed number, because a
+    # four-year-old's kidneys clear a smaller body: eighty-nine micromoles is a kidney injury in a
+    # child and an ordinary result in an adult, and a threshold cannot be both.
+    (r"acute kidney injury", r"creatinine", ABOVE_ITS_OWN_RANGE, None, "a raised creatinine"),
     (r"diabetic ketoacidosis", r"glucose", "glucose", lambda value: value > 13.9, "a high glucose"),
     (r"thrombocytopenia", r"platelet", None, lambda value: value < 150, "low platelets"),
     # Now that a panel reports its whole printout, a red-cell index can be read against the kind of
@@ -173,12 +178,19 @@ def contradicted_expectations(event: Dict[str, Any]) -> Iterator[str]:
         return
     said = _recorded_illness(event)
     readings = [(as_name(metric.get("name")), reading(metric.get("observed_value")),
-                 str(metric.get("observed_value") or ""))
+                 str(metric.get("observed_value") or ""), metric.get("reference_range"))
                 for _, metrics in _panels(event) for metric in metrics]
     for diagnosis, measure, conversion, holds, says in COMPILED:
         if not diagnosis.search(said):
             continue
-        found = [converted for name, value, written in readings
+        if conversion == ABOVE_ITS_OWN_RANGE:
+            judged = [(written, outside_range(written, printed)) for name, _, written, printed in readings
+                      if measure.search(name)]
+            flagged = [written for written, abnormal in judged if abnormal is not None]
+            if flagged and not any(abnormal for _, abnormal in judged):
+                yield f"{says} was expected and the record shows {flagged}"
+            continue
+        found = [converted for name, value, written, _ in readings
                  if measure.search(name) and value is not None
                  for converted in (_in_threshold_unit(conversion, value, written),) if converted is not None]
         if found and not any(holds(value) for value in found):

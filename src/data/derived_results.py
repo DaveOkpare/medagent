@@ -17,6 +17,8 @@ from dataclasses import dataclass
 from typing import Any, Callable, Dict, Iterator, Optional, Tuple
 
 from data.lab_values import outside_range
+from data.paediatric_reference import ADULT_FROM_AGE
+from data.paediatric_reference import filtration_rate as schwartz_rate
 
 # Henderson-Hasselbalch, with the carbon dioxide in mmHg: HCO3 = 0.0301 x pCO2 x 10^(pH - 6.1).
 CARBONIC_ACID_FACTOR = 0.0301
@@ -210,6 +212,26 @@ def _determined(panel: str, held: Dict[str, float], patient: Dict[str, Any]) -> 
             yield _written(parameter, derivation.compute(*(held[needed] for needed in derivation.needs)),
                            derivation.unit, derivation.reference_range)
     if panel == ELECTROLYTES_PANEL and "Creatinine" in held:
-        rate = filtration_rate(held["Creatinine"], patient.get("age") or 0, patient.get("sex") or "")
+        rate = _filtration_for(held["Creatinine"], patient)
         if rate is not None:
             yield _written(FILTRATION_RATE, rate, FILTRATION_UNIT, FILTRATION_RANGE)
+
+
+def _filtration_for(creatinine: float, patient: Dict[str, Any]) -> Optional[float]:
+    """The filtration rate by the equation this patient's age calls for.
+
+    CKD-EPI is derived in adults and is not used in children, who are estimated by Schwartz's bedside
+    equation from their height. Using the adult equation on a child gives a number no paediatrician
+    would recognise, so the age decides which one answers.
+
+    Args:
+        creatinine: Serum creatinine in micromoles per litre.
+        patient: The patient, read for age, sex and height.
+
+    Returns:
+        The rate in mL/min/1.73m2, or `None` where it cannot be worked out.
+    """
+    age = float(patient.get("age") or 0)
+    if 0 < age < ADULT_FROM_AGE:
+        return schwartz_rate(creatinine, float(patient.get("height_cm") or 0))
+    return filtration_rate(creatinine, age, patient.get("sex") or "")
