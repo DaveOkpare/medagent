@@ -1123,13 +1123,20 @@ def _antiepileptic_after_sjs(record: PatientRecord) -> Iterator[Finding]:
 
 
 def check_stale_emr_links(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
-    """Flag look-back segments citing an old encounter when a newer one for the same problem exists."""
+    """Flag look-back segments citing an old encounter without the newer one for the same problem.
+
+    Citing the older visit is not the fault; citing it *alone* is. A conversation handed both the
+    review from two years ago and the flare that came after it has the whole history of the problem,
+    which is what the assistant needs to answer about it, and the brief quotes them in order.
+    """
     for segment in record.segments:
         if segment.kind not in LOOKBACK_KINDS:
             continue
         for index in segment.linked:
             cited = record.encounter(index)
             newer = _newer_same_condition(record, cited, segment) if cited else None
+            if newer and newer.index in segment.linked:
+                continue
             if newer and segment.days - cited.days > rules.STALE_LINK_MIN_GAP_DAYS:
                 yield _finding("stale_emr_link", Severity.WARN,
                                f"{segment.label} cites {cited.label} although {newer.label} is more recent "
