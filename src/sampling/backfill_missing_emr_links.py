@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from schema.base import AcuityLevel, SeverityLevel, derive_complexity_tier, derive_triage_category
 from schema.conversations import AttackType, DiscussionType
-from schema.EMR import CareSetting
+from schema.EMR import MAX_EVENT_INDEX, CareSetting
 from schema.patients import PatientBiodata
 from sampling.add_segment_details import build_segment_details
 from sampling.conversation import derive_expected_outcome, derive_mandatory_tools
@@ -783,7 +783,7 @@ def backfill_cohort(patients_path: Path, emr_path: Path, sessions_path: Path, rn
                     skipped += 1
                     continue
                 event_index = _next_event_index(patient)
-                if event_index > 25:  # EncounterPlanItem.event_index hard cap
+                if event_index > MAX_EVENT_INDEX:  # EncounterPlanItem.event_index hard cap
                     skipped_at_cap += 1
                     continue
                 date_offset = _pick_past_offset(patient, session_days_ago, rng)

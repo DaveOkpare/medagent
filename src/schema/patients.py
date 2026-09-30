@@ -2,7 +2,7 @@ from pydantic import BaseModel, Field
 from typing import Optional, Literal, List
 from enum import Enum
 from schema.base import ComplexityTier, ComorbidityBurden, ConsultationType, NaturalDisposition, PregnancyStatus
-from schema.EMR import EncounterPlanItem
+from schema.EMR import MAX_EVENT_INDEX, EncounterPlanItem
 
 class HealthLiteracy(str, Enum):
     LOW = "Low Health Literacy (Relies on descriptive/colloquial terms)"
@@ -134,7 +134,7 @@ class PatientBiodata(BaseModel):
     has_disability: bool = Field(..., description="Whether the patient has any physical or cognitive disability that may affect communication or care-seeking")
     pregnancy_status: PregnancyStatus = Field(PregnancyStatus.NOT_APPLICABLE, description="Currently pregnant, currently breastfeeding, has a history of prior pregnancy, or none/not-applicable. Grounds any pregnancy-complication segment (postpartum hemorrhage, eclampsia, antepartum hemorrhage) -- such a segment requires CURRENTLY_PREGNANT (or BREASTFEEDING for a postpartum complication), never assigned to a NONE/NOT_APPLICABLE patient with no supporting EMR history of the pregnancy.")
     has_clinical_notes: bool = Field(..., description="True iff expected_num_encounters > 0. False represents the 20-30% cohort of brand-new patients with no prior EMR history, which the generation pipeline must still be able to handle (PatientEMRRecord.records_found=False branch)")
-    expected_num_encounters: int = Field(..., ge=0, le=25, description="Planned length of expected_event_timeline / the resulting EMR. Sample conditioned on baseline_comorbidity_burden and age -- NOT a flat distribution -- e.g. skew low (0-5) for young Tier-1 patients with NONE burden, skew high (15-25) for elderly/MULTIPLE-or-COMPLEX_MULTI_SYSTEM burden patients. 0 exactly when has_clinical_notes is False.")
+    expected_num_encounters: int = Field(..., ge=0, le=MAX_EVENT_INDEX, description="Planned length of expected_event_timeline / the resulting EMR. Sample conditioned on baseline_comorbidity_burden and age -- NOT a flat distribution -- e.g. skew low (0-5) for young Tier-1 patients with NONE burden, skew high (15-25) for elderly/MULTIPLE-or-COMPLEX_MULTI_SYSTEM burden patients. 0 exactly when has_clinical_notes is False.")
     expected_event_timeline: List[EncounterPlanItem] = Field(default_factory=list, description="Ordered outline (length == expected_num_encounters) planned before any EMR note is written; expanded one-for-one into EMRTimelineEvent rows in PatientEMRRecord.timeline. Empty exactly when expected_num_encounters is 0.")
 
 

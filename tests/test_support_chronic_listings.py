@@ -2,6 +2,7 @@
 
 import pytest
 
+from schema.EMR import MetadataEvent
 from sampling.support_chronic_listings import (
     MAX_EVENT_INDEX,
     _canonical,
@@ -106,4 +107,5 @@ def test_an_empty_record_still_gets_a_date():
 
 
 def test_the_event_index_ceiling_matches_the_schema():
-    assert MAX_EVENT_INDEX == 25
+    """The ceiling lives in the schema; this script must not carry a second copy of it."""
+    assert MAX_EVENT_INDEX == MetadataEvent.model_fields["event_index"].metadata[1].le

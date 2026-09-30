@@ -1,0 +1,182 @@
+"""Take the generator's own clock and arithmetic out of the notes.
+
+A note is dated by the record's offset, not by a calendar. Where the generator wrote its own run date
+into the prose -- `Day 0 (2026-09-27)`, `attended the clinic on 2026-07-15` -- the note contradicts the
+visit it belongs to, and a reader has no way to tell which is meant. The same goes for the offset
+itself leaking through as `-20 months from index encounter`.
+
+A note also states the patient's age, and states the age they are today rather than the age they were
+on the day. A note from four years ago calling a 43-year-old 43 is a note written from the wrong end of
+the record.
+
+Nothing here rewrites clinical content. A date is removed and the sentence closed up; an age is
+restated as the age the record gives the patient on that day.
+
+Usage:
+    python src/sampling/fix_note_provenance.py            # apply
+    python src/sampling/fix_note_provenance.py --dry-run  # report only
+"""
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
+
+DATA_DIR = ROOT / "data"
+COHORTS: Dict[str, Tuple[str, str]] = {"train": ("patients.json", "emr.json"),
+                                       "eval": ("patient_eval.json", "emr_eval.json")}
+DAYS_PER_YEAR = 365.25
+# The corpus writes hyphens typographically, so every pattern that spans one has to accept them.
+HYPHEN = r"[\s‐-―-]"
+
+# A calendar date, however the hyphens are typed -- the corpus writes them typographically, and a
+# pattern that only knows the plain form leaves the date in the note while the checks still see it.
+DATE = rf"20\d\d{HYPHEN}\d\d{HYPHEN}\d\d"
+# The generator's own arithmetic, written out: `-20 months from index encounter`.
+OFFSET_LEAK = rf"-?\s*\d+\s*\w+\s+from\s+(?:the\s+)?index\s+encounter"
+# A clause whose whole job is to date the note: `Date of visit: 2026-09-29.`
+DATING_CLAUSE = re.compile(rf"(?:^|(?<=[.;\n]))\s*(?:date of visit|visit date|date)\s*:\s*{DATE}\s*\.?", re.I)
+# A date introduced by a preposition: `on 2026-07-15`, `scheduled for 2026-10-27`.
+DATE_AFTER_PREPOSITION = re.compile(rf"\s+(?:on|dated|as of|for|from)\s+{DATE}\b", re.I)
+# A date opening a diary line, with or without the dash that follows it.
+DATE_OPENING_A_LINE = re.compile(rf"(?m)^\s*{DATE}\s*(?:[\u2010-\u2015-]\s*)?")
+# A bracket holding dates and the words that introduce them, and nothing a reader needs.
+DATING_BRACKET = re.compile(rf"\s*\(\s*(?:{DATE}|{OFFSET_LEAK}|approximately|approx\.?|date|to|and|or|[;,:]|\s)+\)", re.I)
+# Any date or offset left over, with the space it leaves behind.
+LEFTOVER_DATING = re.compile(rf"\s*(?:{DATE}|{OFFSET_LEAK})\s*")
+
+# `a 57-year-old woman`, however the hyphens are typed. The age is group 2 so the rest can be kept.
+STATED_AGE = re.compile(rf"\b(a|an|this|the)(\s+)(\d{{1,3}})({HYPHEN}year{HYPHEN}old\s+"
+                        r"(?:man|woman|male|female|boy|girl|patient|gentleman|lady)\b)", re.I)
+# A note giving an age this far from the age the record gives is written from the wrong day.
+AGE_TOLERANCE_YEARS = 1.5
+# Below this the record's own age is months rather than years, and the prose says so differently.
+MIN_AGE_TO_RESTATE = 2.0
+TIDY = ((re.compile(r"[ \t]{2,}"), " "), (re.compile(r"\(\s*\)"), ""), (re.compile(r"\s+([,.;:])"), r"\1"))
+
+
+def _note_fields(event: Dict[str, Any]) -> Dict[str, str]:
+    """The written parts of an encounter's note, by field name."""
+    note = (event.get("note") or {}).get("note") or {}
+    return {field: value for field, value in note.items() if isinstance(value, str)}
+
+
+def _tidied(text: str) -> str:
+    """The text with the spacing a removal left behind closed up."""
+    for pattern, replacement in TIDY:
+        text = pattern.sub(replacement, text)
+    return text.strip()
+
+
+def without_generator_dating(text: str) -> str:
+    """One note field with the generator's calendar dates and offset arithmetic removed.
+
+    Args:
+        text: The note field as written.
+
+    Returns:
+        The field with its dating removed and the spacing closed up.
+    """
+    stripped = text
+    for pattern in (DATING_CLAUSE, DATING_BRACKET, DATE_AFTER_PREPOSITION, DATE_OPENING_A_LINE):
+        stripped = pattern.sub(lambda _: "", stripped)
+    stripped = LEFTOVER_DATING.sub(" ", stripped)
+    # Tidying only where something was taken out. Run over every note it would report the corpus's
+    # ordinary double spaces as dating removed, which is 1,014 fields rather than the 87 that carry a date.
+    return _tidied(stripped) if stripped != text else text
+
+
+def age_at_visit(event: Dict[str, Any], patient: Dict[str, Any]) -> float:
+    """How old the record says the patient was on the day of this visit."""
+    ago = days_ago(str(event["metadata"].get("date_offset") or "")) or 0.0
+    return float(patient.get("age") or 0.0) - ago / DAYS_PER_YEAR
+
+
+def with_age_on_the_day(text: str, age: float) -> str:
+    """One note field with any stated age restated as the age on the day of the visit.
+
+    Args:
+        text: The note field as written.
+        age: The age the record gives the patient on that day.
+
+    Returns:
+        The field with the age corrected, its wording and hyphens untouched.
+    """
+    def restate(found: "re.Match") -> str:
+        if abs(int(found.group(3)) - age) <= AGE_TOLERANCE_YEARS:
+            return found.group(0)
+        return f"{found.group(1)}{found.group(2)}{round(age)}{found.group(4)}"
+
+    return STATED_AGE.sub(restate, text)
+
+
+def correct_notes(events: List[Dict[str, Any]], patient: Dict[str, Any]) -> Counter:
+    """Take the generator's dating and the wrong age out of one patient's notes.
+
+    Args:
+        events: The patient's encounters, corrected in place.
+        patient: The patient's biodata entry, read for the age to count back from.
+
+    Returns:
+        Counts of fields corrected, by what was corrected.
+    """
+    counts: Counter = Counter()
+    for event in events:
+        note = (event.get("note") or {}).get("note") or {}
+        age = age_at_visit(event, patient)
+        for field, text in _note_fields(event).items():
+            undated = without_generator_dating(text)
+            if undated != text:
+                counts["notes carrying the generator's own dating"] += 1
+            settled = with_age_on_the_day(undated, age) if age >= MIN_AGE_TO_RESTATE else undated
+            if settled != undated:
+                counts["notes giving the patient the wrong age for the day"] += 1
+            if settled != text:
+                note[field] = settled
+    return counts
+
+
+def run_cohort(cohort: str, dry_run: bool) -> Counter:
+    """Correct every note in one cohort.
+
+    Args:
+        cohort: `train` or `eval`.
+        dry_run: When set, report without writing.
+
+    Returns:
+        Counts of fields corrected.
+    """
+    patients_file, emr_file = COHORTS[cohort]
+    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    counts: Counter = Counter()
+    for patient in patients:
+        counts.update(correct_notes(emr.get(patient["mrn_no"]) or [], patient))
+    if not dry_run:
+        (DATA_DIR / emr_file).write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+    return counts
+
+
+def main() -> None:
+    """Correct the notes in both cohorts."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cohort", choices=(*COHORTS, "both"), default="both")
+    parser.add_argument("--dry-run", action="store_true")
+    arguments = parser.parse_args()
+    for cohort in (COHORTS if arguments.cohort == "both" else (arguments.cohort,)):
+        counts = run_cohort(cohort, arguments.dry_run)
+        print(f"{cohort}: {sum(counts.values())} note fields corrected")
+        for reason, count in counts.most_common():
+            print(f"  {count:6d}  {reason}")
+
+
+if __name__ == "__main__":
+    main()

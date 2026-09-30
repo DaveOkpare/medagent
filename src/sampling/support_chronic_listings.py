@@ -34,8 +34,7 @@ from sampling.emr_encounter_builder import ClinicianRoster, PatientRecord, build
 DATA_DIR = ROOT / "data"
 COHORTS: Dict[str, Tuple[str, str]] = {"train": ("patients.json", "emr.json"),
                                        "eval": ("patient_eval.json", "emr_eval.json")}
-# `MetadataEvent.event_index` is bounded at 25, so a full record gets no more.
-MAX_EVENT_INDEX = 25
+from schema.EMR import MAX_EVENT_INDEX
 # A routine review of a long-term condition, which is what this visit is.
 REVIEW_SEVERITY = "Stable"
 # Where to date the review: recent enough to be the latest entry, far enough back to be a past visit.
