@@ -34,6 +34,7 @@ from clinical_rules import DOSES_PER_DAY
 
 from sampling.paediatric_prescribing import with_dose_restated
 from schema.EMR import DosageUnit, Frequency
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 EMR_FILES = {"train": DATA_DIR / "emr.json", "eval": DATA_DIR / "emr_eval.json"}
@@ -450,7 +451,7 @@ def fix_cohort(name: str, dry_run: bool) -> Counter:
     for mrn, events in emr.items():
         correct_orders(events, weights.get(mrn), tally)
     if not dry_run:
-        EMR_FILES[name].write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(EMR_FILES[name], emr)
     return tally
 
 

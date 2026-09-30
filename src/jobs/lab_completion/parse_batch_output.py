@@ -24,6 +24,7 @@ from sampling.audit_clinical_correlation import (
     incomplete_panels,
 )
 from schema.EMR import LabInvestigationReport
+from data.corpus_files import write
 
 MAX_COMPLAINT_CHARS = 90
 
@@ -201,6 +202,5 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
         event["lab_results"] = with_reports(event, by_report(reported))["lab_results"]
         completed += 1
     for cohort, files in COHORTS.items():
-        (DATA_DIR / files[1]).write_text(json.dumps(emr[cohort], indent=2, ensure_ascii=False),
-                                         encoding="utf-8")
+        write(DATA_DIR / files[1], emr[cohort])
     return completed, refused

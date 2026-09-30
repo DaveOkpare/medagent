@@ -30,6 +30,7 @@ from data.lab_values import outside_range, reading
 from sampling.add_segment_details import encounter_clause, opener_for
 from sampling.fix_pregnancy_timeline import is_postpartum
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
+from data.corpus_files import write
 
 DATA_DIR = ROOT / "data"
 COHORTS: Dict[str, Tuple[str, str, str]] = {
@@ -977,7 +978,7 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
     counts[SWEEPS[5]] += vary_shared_vitals(emr)
     if not dry_run:
         for filename, payload in ((patients_file, patients), (emr_file, emr), (seeds_file, seeds)):
-            (DATA_DIR / filename).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+            write(DATA_DIR / filename, payload)
     return counts
 
 

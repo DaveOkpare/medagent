@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
+from data.corpus_files import write
 
 DATA_DIR = ROOT / "data"
 COHORTS: Dict[str, Tuple[str, str]] = {"train": ("patients.json", "emr.json"),
@@ -161,7 +162,7 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
     for patient in patients:
         counts.update(correct_notes(emr.get(patient["mrn_no"]) or [], patient))
     if not dry_run:
-        (DATA_DIR / emr_file).write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(DATA_DIR / emr_file, emr)
     return counts
 
 

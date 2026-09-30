@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
 
 import semantic_checks as checks
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
@@ -148,7 +149,7 @@ def note_cohort(cohort: str, dry_run: bool) -> Counter:
         record = checks.build_record(patient, events, {})
         note_pregnancies(events, unrecorded_pregnancies(record), tally)
     if not dry_run:
-        (DATA_DIR / emr_file).write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(DATA_DIR / emr_file, emr)
     return tally
 
 

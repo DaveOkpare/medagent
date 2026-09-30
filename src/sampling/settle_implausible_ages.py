@@ -28,6 +28,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
+from data.corpus_files import write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -139,8 +140,8 @@ def settle_cohort(dry_run: bool) -> Counter:
         if changed:
             tally[f"{correction.mrn} to {correction.age}, for {correction.reason}"] = changed
     if not dry_run and tally:
-        PATIENT_FILE.write_text(json.dumps(patients, indent=2, ensure_ascii=False), encoding="utf-8")
-        EMR_FILE.write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(PATIENT_FILE, patients)
+        write(EMR_FILE, emr)
     return tally
 
 

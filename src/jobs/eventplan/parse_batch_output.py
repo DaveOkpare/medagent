@@ -13,6 +13,7 @@ from jobs.common.io_utils import read_jsonl
 from jobs.common.prompt_utils import ARRAY_WRAP_KEY
 from schema.base import SeverityLevel
 from schema.EMR import CareSetting, EncounterPlanItem
+from data.corpus_files import write
 
 _PlanListAdapter = TypeAdapter(List[EncounterPlanItem])
 
@@ -166,5 +167,5 @@ def parse_and_merge(path: Path) -> Tuple[int, List[Tuple[str, str]]]:
         p["expected_event_timeline"] = full_plan
         merged += 1
 
-    DATA_PATH.write_text(json.dumps(patients, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_PATH, patients)
     return merged, errors

@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.clinical_text import as_name
 from data.lab_panels import PANEL_PARAMETERS, parameter_named
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 EMR_FILES = {"train": DATA_DIR / "emr.json", "eval": DATA_DIR / "emr_eval.json"}
@@ -275,7 +276,7 @@ def normalize_cohort(name: str, dry_run: bool) -> Counter:
     for events in emr.values():
         normalize_reports(events, tally)
     if not dry_run:
-        path.write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(path, emr)
     return tally
 
 

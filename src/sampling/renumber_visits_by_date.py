@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
+from data.corpus_files import write
 
 DATA_DIR = ROOT / "data"
 COHORTS: Dict[str, Tuple[str, str, str]] = {
@@ -220,7 +221,7 @@ def _recite_pilot_extract(settled_by_patient: Dict[str, Dict[int, int]]) -> None
 
 def _write(filename: str, payload: Any) -> None:
     """Write one data file back."""
-    (DATA_DIR / filename).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_DIR / filename, payload)
 
 
 def main() -> None:

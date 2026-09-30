@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
 import semantic_checks as checks
 
 from jobs.common.date_offsets import parse_date_offset_days_ago
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 LISTED = DATA_DIR / "encounters_to_write.json"
@@ -90,7 +91,7 @@ def _remember_the_segments(cohort: str, listed: List[Dict[str, Any]]) -> None:
         return
     whole = json.loads(LISTED.read_text(encoding="utf-8"))
     whole[cohort] = listed
-    LISTED.write_text(json.dumps(whole, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(LISTED, whole)
 
 
 def _segments_for(row: Dict[str, Any], patient: Dict[str, Any],
@@ -154,7 +155,7 @@ def _read(name: str) -> Any:
 
 
 def _write(name: str, payload: Any) -> None:
-    (DATA_DIR / name).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_DIR / name, payload)
 
 
 def main() -> None:

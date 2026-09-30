@@ -32,6 +32,7 @@ from typing import Any, Dict, List, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.clinical_text import in_plain_characters
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 PATIENT_FILE = DATA_DIR / "patients.json"
@@ -261,8 +262,8 @@ def recast_cohort(dry_run: bool) -> Counter:
         tally[f"{mrn}:X{event_index} recast as an accidental ingestion"] = recast_visit(
             event, plan_item, edits)
     if not dry_run and tally:
-        PATIENT_FILE.write_text(json.dumps(patients, indent=2, ensure_ascii=False), encoding="utf-8")
-        EMR_FILE.write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(PATIENT_FILE, patients)
+        write(EMR_FILE, emr)
     return tally
 
 

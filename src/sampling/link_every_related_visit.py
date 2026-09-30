@@ -53,8 +53,9 @@ RECOGNISABLE = 60
 def newer_visits(record: checks.PatientRecord) -> Dict[str, List[int]]:
     """The visits each conversation should cite alongside the one it already does.
 
-    What the viewer flags as a stale citation is what is added: a later visit for the same problem,
-    recorded before the conversation happened.
+    What the viewer flags is what is added: a later visit for the same problem, recorded before the
+    conversation happened. Both rules that flag one are read -- the look-back citing an old review, and
+    the severe presentation resting on a stable visit -- because the answer to each is the same visit.
 
     Args:
         record: The patient as the viewer reads them.
@@ -63,7 +64,9 @@ def newer_visits(record: checks.PatientRecord) -> Dict[str, List[int]]:
         Segment node to the event indices to add.
     """
     wanted: Dict[str, List[int]] = {}
-    for finding in checks.check_stale_emr_links(record, checks.CohortContext()):
+    findings = list(checks.check_stale_emr_links(record, checks.CohortContext()))
+    findings += list(checks.check_emergency_links(record, checks.CohortContext()))
+    for finding in findings:
         segment_node, _, newer_node = (list(finding.nodes) + ["", "", ""])[:3]
         newer = next((visit for visit in record.encounters if visit.node == newer_node), None)
         segment = next((item for item in record.segments if item.node == segment_node), None)

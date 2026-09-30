@@ -541,12 +541,18 @@ def check_before_birth(record: PatientRecord, context: CohortContext) -> Iterato
 
 
 def check_sequela_without_cause(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
-    """Flag late effects (amputation, post-polio, post-TB, post-stroke) with no recorded cause."""
+    """Flag late effects (amputation, post-polio, post-TB, post-stroke) with no recorded cause.
+
+    The cause is looked for up to and including the day of the mention, because a traumatic amputation
+    is the same event as the injury that caused it: the blast and the operation are one admission, and
+    there is no earlier visit to hold the cause. Post-polio and post-TB are the other shape, and a visit
+    that names only the late effect still has nothing behind it.
+    """
     for sequela in rules.SEQUELAE:
         if sequela.pattern.search(record.conditions_text):
             continue
         for date, label, node, text in _mentions(record):
-            if sequela.pattern.search(text) and not sequela.cause.search(_history_text(record, date)):
+            if sequela.pattern.search(text) and not sequela.cause.search(_history_text(record, date + 1)):
                 yield _finding("sequela_without_cause", Severity.WARN,
                                f"{label}: {sequela.label} with no earlier cause in the record", node)
                 break

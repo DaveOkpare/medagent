@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
 
 import clinical_rules as rules
 import semantic_checks as checks
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
@@ -131,7 +132,7 @@ def tidy_cohort(cohort: str, dry_run: bool) -> Counter:
         events = emr.get(patient["mrn_no"]) or []
         tidy_notes(checks.build_record(patient, events, {}), events, tally)
     if not dry_run:
-        (DATA_DIR / emr_file).write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(DATA_DIR / emr_file, emr)
     return tally
 
 
