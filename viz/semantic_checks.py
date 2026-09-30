@@ -251,13 +251,31 @@ def _encounter(mrn: str, age: float, position: int, raw: dict) -> Encounter:
     )
 
 
+def segment_node(mrn: str, session_id: str, segment_id: str) -> str:
+    """How a segment is addressed across the viewer and the sweeps that read its findings.
+
+    The session's own id already begins with an S, and the node carries a second one, so a caller
+    spelling this by hand builds `PT1:S-003:SEG-02` where the viewer builds `PT1:SS-003:SEG-02` and
+    the two never match.
+
+    Args:
+        mrn: The patient's record number.
+        session_id: The session's id as the seed records it.
+        segment_id: The segment's id as the seed records it.
+
+    Returns:
+        The node.
+    """
+    return f"{mrn}:S{session_id}:{segment_id}"
+
+
 def _segments(mrn: str, age: float, session: dict) -> Iterator[Segment]:
     session_id = session.get("session_id")
     days = parse_offset(session.get("date_offset")) or 0.0
     for raw in session.get("segments") or ():
         segment_id = raw.get("segment_id")
         yield Segment(
-            node=f"{mrn}:S{session_id}:{segment_id}", session_id=session_id,
+            node=segment_node(mrn, session_id, segment_id), session_id=session_id,
             label=f"{session_id}/{segment_id} ({session.get('date_offset')})", days=days,
             age=age + days / rules.DAYS_PER_YEAR, kind=segment_kind(str(raw.get("discussion_type") or "")),
             condition=str(raw.get("specific_condition_name") or ""), severity=str(raw.get("severity") or ""),

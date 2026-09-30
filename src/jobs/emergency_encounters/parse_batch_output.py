@@ -12,6 +12,8 @@ from typing import Any, Dict, List, Optional, Tuple
 from pydantic import ValidationError
 
 from jobs.common.doubleword_batch_client import parsed_list, parsed_object, reply_text
+import semantic_checks as checks
+
 from jobs.emergency_encounters.build_batch_input import COHORTS, DATA_DIR, targets
 from schema.EMR import EncounterPlanItem
 
@@ -89,7 +91,8 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
             patient.setdefault("expected_event_timeline", []).append(item)
             _cite_the_new_visit(seeds.get(mrn) or {}, episode)
             to_write[cohort].append({"mrn_no": mrn, "event_index": episode.event_index,
-                                     "linked_condition": item.get("linked_condition") or episode.condition})
+                                     "linked_condition": item.get("linked_condition") or episode.condition,
+                                     "segment_node": episode.segment_node})
             planned += 1
     _store(held, to_write)
     return planned, refused
@@ -104,7 +107,7 @@ def _cite_the_new_visit(seed: Dict[str, Any], episode: Any) -> None:
     """
     for session in seed.get("sessions") or []:
         for segment in session.get("segments") or []:
-            node = f"{episode.mrn}:{session.get('session_id')}:{segment.get('segment_id')}"
+            node = checks.segment_node(episode.mrn, session.get("session_id"), segment.get("segment_id"))
             if node == episode.segment_node:
                 linked = list(segment.get("linked_emr_event_indices") or [])
                 segment["linked_emr_event_indices"] = list(dict.fromkeys([episode.event_index] + linked))
