@@ -69,12 +69,13 @@ def _planned(patient: Dict[str, Any], event_index: int) -> Optional[Dict[str, An
                  if item.get("event_index") == event_index), None)
 
 
-def _replaced(events: List[Dict[str, Any]], event: Dict[str, Any]) -> None:
-    """Put the rewritten encounter where the old one stood, in place."""
+def _stored(events: List[Dict[str, Any]], event: Dict[str, Any]) -> None:
+    """Put the written encounter where the old one stood, or add it where the record held none."""
     for place, standing in enumerate(events):
         if standing["metadata"]["event_index"] == event["metadata"]["event_index"]:
             events[place] = event
             return
+    events.append(event)
 
 
 def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
@@ -106,7 +107,7 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
         if reason:
             refused[reason] = refused.get(reason, 0) + 1
             continue
-        _replaced(held[cohort][1].setdefault(mrn, []), event)
+        _stored(held[cohort][1].setdefault(mrn, []), event)
         written += 1
     for cohort, files in COHORTS.items():
         (DATA_DIR / files[1]).write_text(json.dumps(held[cohort][1], indent=2, ensure_ascii=False),

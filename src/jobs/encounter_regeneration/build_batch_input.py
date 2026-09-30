@@ -26,7 +26,9 @@ from schema.EMR import GeneratedEncounterNote
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 COHORTS: Dict[str, Tuple[str, str]] = {"train": ("patients.json", "emr.json"),
                                        "eval": ("patient_eval.json", "emr_eval.json")}
-LISTED = DATA_DIR / "template_built_visits.json"
+# The visits whose content was drawn from the template library, and the ones planned for an
+# emergency the record never held. Both need the same thing: the encounter written in full.
+LISTINGS = (DATA_DIR / "template_built_visits.json", DATA_DIR / "encounters_to_write.json")
 GENERATED_NOTE_SCHEMA = render_json_schema_for_prompt(GeneratedEncounterNote)
 
 
@@ -87,7 +89,8 @@ def targets(cohort: str) -> Iterator[Tuple[Dict[str, Any], Dict[str, Any]]]:
     Yields:
         (patient, the plan item for the visit).
     """
-    listed = json.loads(LISTED.read_text(encoding="utf-8")).get(cohort) or []
+    listed = [row for path in LISTINGS if path.exists()
+              for row in json.loads(path.read_text(encoding="utf-8")).get(cohort) or []]
     patients, emr = _load(cohort)
     for row in listed:
         patient = patients.get(row["mrn_no"])

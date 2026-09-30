@@ -1,0 +1,128 @@
+"""
+Finds the emergency visits a conversation implies and the record never held.
+
+Two rules in the viewer point at the same missing thing. One flags a segment that sends the patient to
+hospital as a life-threatening emergency with no visit in the record within a fortnight. The other
+flags a severe presentation whose only cited visit is a routine review years earlier. In both cases an
+episode happened and nothing was written down, and the answer is the same: write the visit.
+
+This module decides which episodes those are, what event index and date each new visit takes, and
+which segment should cite it. It writes nothing clinical -- the plan and the note are asked for from
+the model, so no encounter content is drawn from a template.
+"""
+
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Dict, List
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
+
+import clinical_rules as rules
+import semantic_checks as checks
+
+from schema.EMR import MAX_EVENT_INDEX
+
+# A hospital visit happens the day the ambulance is called, or the next day where the account has the
+# person set off in the evening.
+DAYS_AFTER_THE_CALL = (0, 1)
+# A missing interim visit for a severe presentation sits a season before it, not on the day: the point
+# is that the record has nothing recent, and a visit some weeks earlier is what it should hold.
+DAYS_BEFORE_A_PRESENTATION = 45
+
+
+@dataclass(frozen=True)
+class Episode:
+    """One emergency the record has no visit for, and the visit that will answer it."""
+
+    mrn: str
+    segment_node: str
+    condition: str
+    severity: str
+    account: str
+    event_index: int
+    date_offset: str
+
+    def as_brief(self) -> Dict[str, Any]:
+        """The episode as the plan prompt is told about it."""
+        return {"event_index": self.event_index, "planned_date_offset": self.date_offset,
+                "condition": self.condition, "severity": self.severity,
+                "what_the_conversation_says": self.account}
+
+
+def episodes_by_patient(patients: Dict[str, Dict[str, Any]], emr: Dict[str, Any],
+                        seeds: Dict[str, Any]) -> Dict[str, List[Episode]]:
+    """Every patient's missing emergency visits, keyed by record number.
+
+    A patient whose plan has no room left under the event-index ceiling gets the episodes that fit and
+    no more; the rest are left for the pass that scales a patient's burden back.
+
+    Args:
+        patients: The cohort's patients, keyed by record number.
+        emr: The cohort's encounters, keyed by record number.
+        seeds: The cohort's session seeds, keyed by record number.
+
+    Returns:
+        Record number to the episodes needing a visit, oldest first.
+    """
+    found: Dict[str, List[Episode]] = {}
+    for mrn, patient in patients.items():
+        record = checks.build_record(patient, emr.get(mrn) or [], seeds.get(mrn) or {})
+        wanted = sorted(_unrecorded(record), key=lambda segment: segment.days)
+        if wanted:
+            episodes = list(_planned(mrn, patient, wanted))
+            if episodes:
+                found[mrn] = episodes
+    return found
+
+
+def _unrecorded(record: checks.PatientRecord) -> List[checks.Segment]:
+    """The segments of one patient whose episode the record does not hold a visit for."""
+    dispatched = [segment for segment in record.segments if _dispatched_without_a_visit(record, segment)]
+    stale = [segment for segment in record.segments if _rests_on_a_stale_baseline(record, segment)]
+    return list({segment.node: segment for segment in dispatched + stale}.values())
+
+
+def _dispatched_without_a_visit(record: checks.PatientRecord, segment: checks.Segment) -> bool:
+    """Whether an ambulance was called for this segment and nothing was written down."""
+    window = rules.EMERGENCY_RECORD_WINDOW_DAYS
+    if segment.kind not in checks.PRESENTING_KINDS or segment.days > -window:
+        return False
+    if not (segment.severity == checks.LIFE_THREATENING and segment.outcome == checks.EMERGENCY_DISPATCH):
+        return False
+    return not any(0 <= visit.days - segment.days <= window for visit in record.encounters)
+
+
+def _rests_on_a_stale_baseline(record: checks.PatientRecord, segment: checks.Segment) -> bool:
+    """Whether every visit this severe presentation cites is a stable one years old."""
+    if segment.kind not in checks.PRESENTING_KINDS or segment.severity not in checks.EMERGENCY_SEVERITIES:
+        return False
+    cited = [visit for visit in map(record.encounter, segment.linked) if visit]
+    return bool(cited) and all(visit.acuity.startswith(checks.STABLE_ACUITY_PREFIX)
+                               and segment.days - visit.days > rules.STALE_BASELINE_DAYS
+                               for visit in cited)
+
+
+def _planned(mrn: str, patient: Dict[str, Any], segments: List[checks.Segment]):
+    """One episode per segment that fits under the event-index ceiling, oldest first."""
+    planned = patient.get("expected_event_timeline") or []
+    next_index = max((item.get("event_index") or 0 for item in planned), default=0) + 1
+    for segment in segments:
+        if next_index > MAX_EVENT_INDEX:
+            return
+        yield Episode(mrn=mrn, segment_node=segment.node, condition=segment.condition,
+                      severity=segment.severity, account=segment.details or segment.condition,
+                      event_index=next_index, date_offset=_offset_for(segment))
+        next_index += 1
+
+
+def _offset_for(segment: checks.Segment) -> str:
+    """When the missing visit happened, on the corpus's negative-days-ago scale.
+
+    An ambulance call is answered the same day. A severe presentation with nothing recent behind it
+    needs a visit some weeks earlier, which is what the record should have held.
+    """
+    dispatched = segment.severity == checks.LIFE_THREATENING and segment.outcome == checks.EMERGENCY_DISPATCH
+    days = segment.days + DAYS_AFTER_THE_CALL[0] if dispatched else segment.days - DAYS_BEFORE_A_PRESENTATION
+    return f"-{abs(int(round(days)))} days"

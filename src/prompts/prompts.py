@@ -769,3 +769,68 @@ A PHOTO THE PATIENT COULD SHARE
 WHAT MAKES THIS PERSON'S VERSION OF IT THEIRS
 {presentation_axes}
 """
+
+
+EMERGENCY_ENCOUNTER_PLAN_PROMPT = """\
+System: You are an expert clinical data engineer FILLING A GAP in a patient's EMR encounter history. \
+A conversation on record shows this patient being sent to hospital as an emergency, and the record \
+holds no visit for it. That gap is the fault being corrected: an ambulance was called and nothing was \
+written down. You are writing the plan for the visit that must have happened, so the record and the \
+conversation tell one story.
+
+User: Generate a JSON array of exactly {n_new} NEW encounter plan objects for the following patient, \
+one for each emergency episode listed below, in the order the episodes are listed.
+
+Patient:
+- Name / MRN: {patient_name} / {mrn_no}
+- Age: {age}, Sex: {sex}
+- Nationality / Language: {nationality} / {language}
+- Background chronic conditions: {background_conditions}
+- Baseline comorbidity burden: {baseline_comorbidity_burden}
+- Baseline complexity tier (patient's resting state): {tier}
+- Health literacy: {health_literacy}
+- Has disability: {has_disability}
+- Has insurance: {has_insurance}
+- Socioeconomic status: {socioeconomic_status}
+- Residence type: {residence_type}
+- Distance to nearest facility (km): {distance_to_nearest_facility_km}
+- Displacement status: {displacement_status}
+- Traditional medicine use: {traditional_medicine_use}
+- Health decision-maker: {health_decision_maker}
+
+Existing encounters (fixed history -- for context only, never reproduce or modify these):
+{existing_encounters_json}
+
+The emergency episodes to write a visit for, each with the event_index it must carry, the date it must \
+be dated, and what the conversation says happened:
+{episodes_json}
+
+Output schema for one array item (JSON Schema, generated directly from the real data model -- you have \
+no access to any source file, so this is the complete and authoritative field list, types, and enum \
+vocabulary; do not use a field name, nesting shape, or enum value not present in it):
+{encounter_plan_item_schema}
+
+Requirements:
+1. One item per episode, carrying that episode's `event_index` and its `planned_date_offset` exactly \
+as given. Do not reorder, merge, split or add episodes.
+2. `linked_condition` is the condition the episode names, written as a clinician would write it.
+3. This is the emergency itself, not a follow-up: `care_setting` is Emergency Department where the \
+person was assessed and sent home or transferred, and an inpatient or ICU setting where the episode \
+describes an admission. `severity` matches the episode's own severity.
+4. `acuity` says what kind of event this was for this patient -- a first presentation, a \
+decompensation of something they already have, or a complication of it -- judged from the existing \
+history above.
+5. The visit has to fit the history: a patient already established on a treatment arrives on that \
+treatment, and what was found at the last visit is what the clinician knew walking in.
+6. encounter_summary is 2-5 descriptive sentences: how they arrived, what was found, what was \
+diagnosed, what was done, and how the episode ended. Specific enough for another AI system to expand \
+into a full note later.
+7. `key_highlights` names the decisive diagnosis, vitals, laboratory, imaging, medication and note \
+facts the eventual structured note MUST contain. An emergency has abnormal observations, so the vitals \
+and laboratory highlights carry the numbers that made it one.
+8. Every item is an encounter with the FORMAL health system -- never a traditional or spiritual healer.
+
+Output strictly a single valid raw JSON array of exactly {n_new} objects matching the schema above. Do \
+not wrap in markdown styling, do not add fields beyond those listed, and do not provide introductory \
+or trailing text.
+"""
