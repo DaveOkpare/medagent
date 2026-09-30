@@ -14013,6 +14013,39 @@
             "BMI 25.8, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present"
           ]
         }
+      },
+      {
+        "event_index": 4,
+        "planned_date_offset": "-248 days",
+        "care_setting": "Emergency Department",
+        "severity": "Mild",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Neema presented to the Emergency Department complaining of increasing discomfort in her residual limb and difficulty using her prosthetic arm, which has gradually worsened over the past two weeks. Triage confirmed stable vital signs and a focused examination showed mild tenderness over the stump without signs of infection or ulceration. The clinician diagnosed a prosthetic fit issue with residual limb pain and recommended referral to the prosthetic rehabilitation clinic for socket assessment and adjustment, along with a trial of acetaminophen for pain control. Neema expressed skepticism about the need for further care and voiced concern about cost, but agreed to consider the referral and to return if symptoms escalated. The encounter concluded with discharge instructions and a pending outpatient appointment pending her ability to arrange transport and payment.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Prosthetic fit issue with residual limb pain"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits"
+          ],
+          "lab_highlights": [
+            "Basic metabolic panel: within normal limits"
+          ],
+          "imaging_highlights": [
+            "Limb X-ray: No acute bone pathology"
+          ],
+          "medication_highlights": [
+            "Acetaminophen 500 mg orally as needed for pain"
+          ],
+          "note_highlights": [
+            "Patient reports intermittent pain and difficulty gripping tools",
+            "Episodes of well periods between discomfort",
+            "Relative provided over‑the‑counter tablets previously",
+            "Patient skeptical about recommendations and concerned about cost"
+          ]
+        }
       }
     ],
     "weight_kg": 65.1,
@@ -21379,6 +21412,36 @@
           ],
           "note_highlights": [
             "Heart sounds normal, no murmurs, chest clear, no oedema, BMI 21.2"
+          ]
+        }
+      },
+      {
+        "event_index": 16,
+        "planned_date_offset": "-510 days",
+        "care_setting": "Emergency Department",
+        "severity": "Moderate",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Innocent arrived at the emergency department reporting increasing pain and swelling around his lower‑leg prosthetic stump that has worsened over the past two weeks. He states he has been using a hot ginger‑lemon infusion and was taking prescribed analgesic tablets, but ran out of them yesterday. Examination showed a clean stump with mild erythema, tenderness, and a pain score of 7/10; vital signs were stable. The clinician diagnosed residual limb pain likely due to prosthetic fit and prescribed oral tramadol while arranging a follow‑up appointment at the prosthetics clinic for socket adjustment and discussing low‑cost options.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Residual limb pain related to prosthetic fit"
+          ],
+          "vitals_highlights": [
+            "Pain score 7/10",
+            "BP 120/80 mmHg",
+            "HR 78 bpm"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Tramadol oral tablet prescribed",
+            "Continue ginger‑lemon infusion as supportive care"
+          ],
+          "note_highlights": [
+            "Patient reports progressive stump discomfort over 2 weeks, has missed two market days, ran out of analgesic tablets",
+            "Stump examination: mild erythema, tenderness, no drainage"
           ]
         }
       }
@@ -51771,6 +51834,41 @@
             "Raised JVP, bibasal crackles, displaced apex beat, pitting oedema to mid-shins"
           ]
         }
+      },
+      {
+        "event_index": 9,
+        "planned_date_offset": "-296 days",
+        "care_setting": "Emergency Department",
+        "severity": "Mild",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Willem arrived by ambulance to the Emergency Department reporting increasing discomfort and pain in his residual limb that has been building over the past week and becomes unbearable by evening, especially after a day of weeding. On examination his vitals were stable (BP 124/78 mmHg, HR 78 bpm, Temp 37.2 °C, RR 16/min, SpO2 98% on room air) and the residual limb showed mild erythema, a grade‑1 pressure ulcer at the socket interface, and edema. The clinician diagnosed prosthetic‑related skin irritation with a low‑grade risk of infection given his diabetes, and prescribed topical mupirocin, acetaminophen for pain, and ordered a CBC and blood glucose. He was discharged with instructions to keep the limb clean, avoid tight socket use, and to follow up at the prosthetics clinic within one week; he was advised to return urgently if redness spreads, drainage appears, or fever develops.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Prosthetic-related residual limb skin irritation"
+          ],
+          "vitals_highlights": [
+            "BP 124/78 mmHg",
+            "HR 78 bpm",
+            "Temp 37.2°C",
+            "RR 16/min",
+            "SpO2 98% on room air"
+          ],
+          "lab_highlights": [
+            "CBC: within normal limits",
+            "Blood glucose: 9.0 mmol/L"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Topical mupirocin ointment",
+            "Acetaminophen for pain"
+          ],
+          "note_highlights": [
+            "Residual limb with mild erythema and grade‑1 pressure ulcer at socket interface",
+            "Patient reports inability to complete a day's weeding without stopping due to pain"
+          ]
+        }
       }
     ],
     "weight_kg": 52.3,
@@ -68671,6 +68769,37 @@
             "Heart sounds normal, no murmurs, chest clear, no oedema, BMI 28.0"
           ]
         }
+      },
+      {
+        "event_index": 20,
+        "planned_date_offset": "-243 days",
+        "care_setting": "Emergency Department",
+        "severity": "Moderate",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Victor arrived by ambulance to the Emergency Department reporting progressive pain and skin irritation around his lower‑limb prosthetic stump that has worsened over the past two weeks. On examination the stump showed mild erythema without purulent drainage, vital signs were stable (BP 132/86 mmHg, HR 96 bpm, Temp 37.2 °C). A CBC revealed mild leukocytosis, and he was diagnosed with a prosthetic‑related soft‑tissue irritation. He was given paracetamol for pain, advised on wound care, and a follow‑up appointment was booked at the prosthetic rehabilitation clinic for 2024‑02‑15 at 10:00 am. He was discharged with instructions to monitor for increasing redness or drainage and to return to the ED if symptoms worsen.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Prosthetic limb discomfort with possible skin irritation"
+          ],
+          "vitals_highlights": [
+            "BP 132/86 mmHg",
+            "Heart rate 96 bpm",
+            "Temperature 37.2°C"
+          ],
+          "lab_highlights": [
+            "CBC: mild leukocytosis"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Paracetamol 500 mg oral every 6 hours as needed"
+          ],
+          "note_highlights": [
+            "Progressive stump pain over 2 weeks, over‑the‑counter analgesic used",
+            "Household member assisting with daily activities"
+          ]
+        }
       }
     ],
     "weight_kg": 78.0,
@@ -78325,6 +78454,32 @@
             "Complete right facial paralysis with exposure keratitis"
           ]
         }
+      },
+      {
+        "event_index": 10,
+        "planned_date_offset": "-261 days",
+        "care_setting": "Emergency Department",
+        "severity": "Mild",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Ahmed presented to the emergency department reporting gradual discomfort and functional difficulty with his lower‑limb prosthesis that has been building over the past few weeks, now slightly improved but still limiting housework. He mentions using leftover tablets from a previous illness and that a household member has taken over his usual tasks. Physical exam showed a well‑healed stump, prosthetic socket fit mildly loose, vital signs stable, and no signs of infection. He was diagnosed with mild prosthetic discomfort related to amputee rehabilitation and provided education on socket adjustment, a short course of analgesic, and nutrition counseling. He was advised to follow up at the outpatient prosthetic rehabilitation clinic for definitive fitting and cost‑effective options, with a pending appointment to be arranged.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Mild prosthetic discomfort (amputee rehabilitation)"
+          ],
+          "vitals_highlights": [
+            "Stable vital signs"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Ibuprofen 400 mg oral as needed for pain"
+          ],
+          "note_highlights": [
+            "Gradual discomfort over weeks, slightly improved; using leftover tablets; stump healed, socket fit loose; no infection; housework difficulty"
+          ]
+        }
       }
     ],
     "weight_kg": 75.7,
@@ -79589,6 +79744,42 @@
           "note_highlights": [
             "Patient reports herbal hibiscus‑ginger preparation for spasticity",
             "Cost concern for medication refill"
+          ]
+        }
+      },
+      {
+        "event_index": 19,
+        "planned_date_offset": "-375 days",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Chronic post-stroke care",
+        "encounter_summary": "Chantal arrived by ambulance to the Emergency Department reporting worsening right‑sided weakness and increased spasticity, especially when the weather is hot. She says she has been using a herbal hibiscus‑ginger preparation at home and that the recent refill of her baclofen and amlodipine was more expensive than expected. Triage vitals show BP 165/100 mmHg, HR 88 bpm, temperature 36.8°C, SpO2 98% on room air. Examination reveals right hemiparesis now 3/5 at the elbow and ankle with heightened tone compared with prior 4/5, and mild expressive dysphasia. Non‑contrast CT head shows no new infarct or hemorrhage; she receives IV labetalol, her baclofen dose is increased, and a prompt outpatient neurology and physiotherapy follow‑up is arranged with instructions to return sooner if symptoms worsen.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Exacerbation of chronic post‑stroke hemiparesis"
+          ],
+          "vitals_highlights": [
+            "BP 165/100 mmHg",
+            "HR 88 bpm",
+            "Temp 36.8°C",
+            "SpO2 98% on room air"
+          ],
+          "lab_highlights": [
+            "Basic metabolic panel: within normal limits"
+          ],
+          "imaging_highlights": [
+            "CT head: no acute hemorrhage or new infarct"
+          ],
+          "medication_highlights": [
+            "IV labetalol administered",
+            "Increase baclofen dose"
+          ],
+          "note_highlights": [
+            "Patient reports herbal hibiscus‑ginger preparation for spasticity",
+            "Cost concern for medication refill",
+            "Worsening spasticity in heat"
           ]
         }
       }
@@ -108362,6 +108553,30 @@
             "Family reports similar symptoms in another household member"
           ]
         }
+      },
+      {
+        "event_index": 3,
+        "planned_date_offset": "-282 days",
+        "care_setting": "Emergency Department",
+        "severity": "Stable",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Sanele was brought to the Emergency Department by his parent after noticing increasing discomfort in his residual limb during activity, which improves with rest. In the ED, vital signs were stable and a focused musculoskeletal exam revealed mild swelling and tenderness around the prosthetic socket. The clinician diagnosed a need for prosthetic assessment and rehabilitation, and discussed the option of a new prosthetic socket fitting. A referral to the regional prosthetic clinic was placed, and the family was counseled on home care, including safe use of herbal preparations. Sanele was discharged home with instructions to follow up in the outpatient prosthetic clinic within two weeks.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amputee rehabilitation / prosthetic care"
+          ],
+          "vitals_highlights": [],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [],
+          "note_highlights": [
+            "Limb discomfort worsens with exertion, improves with rest",
+            "Uses herbal preparation at home",
+            "Parent expressed cost concerns and skepticism"
+          ]
+        }
       }
     ],
     "weight_kg": 20.2,
@@ -112156,6 +112371,35 @@
           "note_highlights": [
             "Severe body aches, vomiting, confusion, recent use of herbal preparation",
             "Parent initially expressed belief that illness was not severe due to faith, but agreed to admission after counseling"
+          ]
+        }
+      },
+      {
+        "event_index": 27,
+        "planned_date_offset": "-450 days",
+        "care_setting": "Emergency Department",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Ruth was brought to the emergency department by her parent after noticing increasing difficulty walking and pain in the residual limb that worsens with exertion over the past two weeks. On examination the residual limb showed mild erythema, swelling, and limited range of motion, while vital signs were stable. The clinician performed a focused assessment for prosthetic fit issues and possible skin breakdown, ordered a CBC to screen for infection, and provided analgesia. A referral to the prosthetics clinic was made and a follow‑up appointment was booked for 2025-07-15 at 10:00 AM. The family was counseled about the plan and agreed to attend the scheduled visit.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amputee rehabilitation / prosthetic care"
+          ],
+          "vitals_highlights": [
+            "Stable vital signs"
+          ],
+          "lab_highlights": [
+            "CBC: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Ibuprofen as needed for pain"
+          ],
+          "note_highlights": [
+            "Residual limb erythema and swelling with pain on exertion",
+            "Parent reports use of herbal preparation at home"
           ]
         }
       }
@@ -126774,6 +127018,41 @@
             "Stopped attending weekly prayer gatherings due to symptoms"
           ]
         }
+      },
+      {
+        "event_index": 28,
+        "planned_date_offset": "-150 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Hypertensive emergency",
+        "encounter_summary": "Victoria arrived by ambulance after a rapid onset of severe headache, nausea, and visual disturbances. She reported that she had first taken a shot of ogogoro bitters and later bought over‑the‑counter antihypertensives, but symptoms persisted, and she stopped her small side‑job due to financial stress and an upcoming fast. On exam her blood pressure was 220/130 mmHg with a heart rate of 115 bpm, papilledema was noted on fundoscopic exam, and labs showed acute kidney injury. She was diagnosed with hypertensive emergency with end‑organ damage, started on IV nicardipine and IV analgesia, and was admitted for close monitoring and blood‑pressure titration.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hypertensive emergency"
+          ],
+          "vitals_highlights": [
+            "Blood pressure: 220/130 mmHg",
+            "Heart rate: 115 bpm"
+          ],
+          "lab_highlights": [
+            "Serum creatinine: 180 µmol/L (elevated)",
+            "Potassium: 3.2 mmol/L (low)"
+          ],
+          "imaging_highlights": [
+            "Fundoscopic exam: papilledema"
+          ],
+          "medication_highlights": [
+            "IV nicardipine infusion",
+            "Analgesic: paracetamol 1 g IV"
+          ],
+          "note_highlights": [
+            "Patient used ogogoro bitters home remedy without relief",
+            "Severe financial anxiety, has given up small work, concerns about upcoming fast",
+            "Arrived by ambulance"
+          ]
+        }
       }
     ],
     "weight_kg": 92.0,
@@ -133120,6 +133399,35 @@
           ],
           "note_highlights": [
             "Hydration status assessment"
+          ]
+        }
+      },
+      {
+        "event_index": 12,
+        "planned_date_offset": "-510 days",
+        "care_setting": "Emergency Department",
+        "severity": "Moderate",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Agnes arrived at the emergency department after a week of increasing difficulty using her remaining limb for daily weeding, reporting that she can no longer finish a day's work without stopping. She described gradual swelling and pain around the residual limb, which she has been treating with a locally prepared herbal paste in addition to the analgesic prescribed at her last clinic visit. Physical exam showed a well-healed stump with mild erythema and reduced range of motion but no signs of infection; vital signs were stable. After discussing her concerns and cultural beliefs, the clinician recommended a formal prosthetic assessment and scheduled a follow‑up appointment at the outpatient prosthetics clinic, while providing a low‑cost analgesic and wound‑care instructions. Agnes expressed hesitation about the recommendation but agreed to consider the follow‑up when feasible.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amputee rehabilitation need; prosthetic fitting assessment"
+          ],
+          "vitals_highlights": [
+            "Vitals stable; BP 110/70 mmHg, HR 78 bpm, Temp 36.9°C"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Paracetamol 500 mg orally every 6 hours as needed for pain",
+            "Topical antiseptic wound care (e.g., povidone‑iodine) for stump"
+          ],
+          "note_highlights": [
+            "Patient reports progressive difficulty performing daily tasks, uses herbal preparation on stump",
+            "Patient expressed belief that condition is spiritually related and declined immediate prosthetic fitting",
+            "Provided education on wound care, analgesia, and scheduled prosthetic clinic follow‑up"
           ]
         }
       }
@@ -163618,6 +163926,36 @@
             "Pale, hypertensive, mild pitting ankle oedema, chest clear, no pericardial rub"
           ]
         }
+      },
+      {
+        "event_index": 20,
+        "planned_date_offset": "-390 days",
+        "care_setting": "Emergency Department",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Zanele was brought by ambulance to the Emergency Department after two weeks of worsening pain, swelling, and skin irritation around her lower‑leg prosthetic socket, which she reports worsens in hot weather and improves when cooler. On exam the prosthetic fit was loose with erythema and mild edema over the residual limb; gait was limited and she required assistance with household tasks. A diagnosis of prosthetic‑related residual‑limb skin breakdown with functional impairment was made. She was given wound‑care instructions, prescribed topical antiseptic and oral analgesia, and a referral was placed for urgent prosthetic reassessment and rehabilitation at the outpatient prosthetics clinic. She was discharged home with advice to keep the limb clean, avoid heat exposure, and follow up within one week.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Prosthetic‑related residual‑limb skin breakdown",
+            "Functional impairment due to prosthetic fit"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Topical antiseptic (e.g., chlorhexidine) applied to residual limb",
+            "Oral analgesic (e.g., ibuprofen 400 mg three times daily)"
+          ],
+          "note_highlights": [
+            "Skin erythema and mild edema around prosthetic socket",
+            "Pain worsens in heat, improves in cooler conditions",
+            "Requires assistance with household tasks"
+          ]
+        }
       }
     ],
     "weight_kg": 68.0,
@@ -164064,6 +164402,40 @@
           ],
           "note_highlights": [
             "BMI 18.0, acanthosis nigricans, foot sensation intact to monofilament, pedal pulses present"
+          ]
+        }
+      },
+      {
+        "event_index": 4,
+        "planned_date_offset": "-300 days",
+        "care_setting": "Emergency Department",
+        "severity": "Stable",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Isaac was brought by ambulance to the Emergency Department after a workplace medical screening flagged concerns with his lower‑leg prosthetic stump. In the ED he was examined, vital signs were stable (BP 118/76 mmHg, HR 78 bpm, afebrile) and the residual limb was assessed, revealing intermittent pain (5/10) and mild skin irritation but no infection. A bedside X‑ray of the stump showed satisfactory bone healing and appropriate prosthetic alignment. He was diagnosed with a need for prosthetic evaluation and rehabilitation, prescribed acetaminophen for pain, and given a referral to the outpatient prosthetic clinic with instructions to schedule a follow‑up within two weeks; the appointment will be arranged pending availability and cost considerations.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amputee rehabilitation – prosthetic assessment needed"
+          ],
+          "vitals_highlights": [
+            "Blood pressure 118/76 mmHg",
+            "Heart rate 78 bpm",
+            "Afebrile",
+            "Pain score 5/10"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [
+            "Stump X-ray: satisfactory bone healing, prosthetic alignment adequate"
+          ],
+          "medication_highlights": [
+            "Acetaminophen 500 mg orally every 6 hours as needed for pain"
+          ],
+          "note_highlights": [
+            "Intermittent stump pain and mild skin irritation",
+            "Patient uses over‑the‑counter ointment, can work but concentration limited",
+            "Workplace medical flagged issue",
+            "Patient expresses concern about cost of prosthetic services"
           ]
         }
       }
@@ -165291,6 +165663,37 @@
           "note_highlights": [
             "Patient reports headaches worsen in heat, using traditional herbal bitter remedy in addition to prescribed meds",
             "Adult child observed blood pressure rise this week and sought care"
+          ]
+        }
+      },
+      {
+        "event_index": 24,
+        "planned_date_offset": "-330 days",
+        "care_setting": "Emergency Department",
+        "severity": "Mild",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Okon's adult child brought him to the emergency department, reporting a gradual increase in discomfort and swelling around his residual limb over the past two weeks. The child explained that they have tried a traditional ogogoro bitters remedy and over‑the‑counter ointments without relief, and a relative urged them to seek care. On examination the limb showed mild edema and erythema but no purulent discharge, and vital signs were within normal limits. The clinician diagnosed a mild prosthetic fit problem with irritation, provided wound care instructions and prescribed a topical antiseptic and oral analgesic, and arranged a follow‑up appointment at the prosthetic rehabilitation clinic. Okon was discharged home with advice to monitor for increasing pain, redness, or fever and to return if such signs develop.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Mild prosthetic fit irritation (amputee rehabilitation)"
+          ],
+          "vitals_highlights": [
+            "BP 130/80 mmHg",
+            "HR 78 bpm",
+            "Temp 36.9°C"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Topical antiseptic (e.g., chlorhexidine)",
+            "Oral ibuprofen for pain"
+          ],
+          "note_highlights": [
+            "Patient uses traditional ogogoro bitters for limb discomfort",
+            "Adult child reports gradual worsening over weeks",
+            "No signs of infection on exam"
           ]
         }
       }
@@ -173758,6 +174161,34 @@
             "Hydration status assessment"
           ]
         }
+      },
+      {
+        "event_index": 8,
+        "planned_date_offset": "-240 days",
+        "care_setting": "Emergency Department",
+        "severity": "Mild",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Yaw arrived by ambulance to the Emergency Department after calling emergency services for increasing discomfort in his residual limb related to his prosthetic. Triage noted stable vital signs and no signs of infection, skin breakdown, or acute vascular compromise. The ED team performed a brief prosthetic assessment, provided temporary padding and a dose of paracetamol for pain, and determined that the problem could be managed outpatient. A follow‑up appointment in the prosthetic rehabilitation clinic was booked for 10 February 2026 at 10:00 AM, and a graduated physical‑activity plan was discussed. The patient was discharged home with instructions to monitor for swelling, pain, or skin changes and to seek care if any red‑flag symptoms develop.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amputee rehabilitation / prosthetic care"
+          ],
+          "vitals_highlights": [
+            "BP 118/76 mmHg, HR 78 bpm, Temp 36.8°C, RR 16/min, SpO2 99% on room air"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Paracetamol (analgesic) as needed"
+          ],
+          "note_highlights": [
+            "Patient reports discomfort worsened by heat, using relative's tablets without improvement; cost concerns noted",
+            "Temporary prosthetic padding applied; exercise plan discussed",
+            "Follow‑up prosthetic clinic appointment booked for 10 February 2026 at 10:00 AM"
+          ]
+        }
       }
     ],
     "weight_kg": 72.0,
@@ -175058,6 +175489,37 @@
           "note_highlights": [
             "Family reports use of herbal bitters alongside insulin",
             "Expressed fear about hospital costs"
+          ]
+        }
+      },
+      {
+        "event_index": 30,
+        "planned_date_offset": "-315 days",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Hypertension",
+        "encounter_summary": "Gabriel arrived with his adult child after several days of worsening headache, dizziness, and a marked rise in blood pressure that peaked a few days ago and has now slightly improved. The family reports they first tried a traditional ogogoro bitters remedy and later purchased an over‑the‑counter antihypertensive at a local chemist, but symptoms persisted. On examination his blood pressure was markedly elevated, and he appeared anxious about the cost of further testing. After confirming a hypertensive emergency, the clinician initiated IV labetalol, provided oral antihypertensive adjustments, and arranged urgent follow‑up in the outpatient clinic with a low‑cost medication plan. The family was counseled on danger signs, the importance of medication adherence, and the need to return promptly if symptoms recur.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hypertensive emergency"
+          ],
+          "vitals_highlights": [
+            "Blood pressure >180/120 mmHg",
+            "Tachycardia"
+          ],
+          "lab_highlights": [
+            "Serum creatinine mildly elevated indicating early renal involvement"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "IV labetalol initiation",
+            "Oral antihypertensive uptitration (e.g., amlodipine or ACE inhibitor)"
+          ],
+          "note_highlights": [
+            "Patient used ogogoro bitters and over‑the‑counter antihypertensive before presentation",
+            "Family expressed strong cost concerns and stopped walking to church due to symptoms"
           ]
         }
       }
@@ -192513,6 +192975,48 @@
             "Relative caring for her stall while she is ill"
           ]
         }
+      },
+      {
+        "event_index": 23,
+        "planned_date_offset": "-0 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Hyperglycemic crisis (possible hyperosmolar hyperglycemic state)",
+        "encounter_summary": "Amaretch arrived by ambulance after her relative found her confused, with severe blurred vision, excessive thirst and constant water drinking. She reported having run out of her metformin tablets and was using a traditional tsebel remedy at home. In triage she was hypotensive (BP 90/60 mmHg), tachycardic (HR 115 bpm), tachypneic (RR 28/min) and had a random plasma glucose >30 mmol/L. A hyperglycemic crisis (possible HHS) was diagnosed; she received an IV isotonic saline bolus, started on an insulin infusion, and potassium chloride supplementation as needed, with urgent laboratory work and admission to ICU for close monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Hyperglycemic crisis (possible hyperosmolar hyperglycemic state)"
+          ],
+          "vitals_highlights": [
+            "Hypotension (BP 90/60 mmHg)",
+            "Tachycardia (HR 115 bpm)",
+            "Tachypnea (RR 28/min)",
+            "Random plasma glucose >30 mmol/L",
+            "Altered mental status (confusion)"
+          ],
+          "lab_highlights": [
+            "Serum glucose >30 mmol/L",
+            "Serum osmolality >320 mOsm/kg",
+            "Serum bicarbonate 18 mmol/L (low)",
+            "Elevated anion gap",
+            "Serum ketones negative"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "IV isotonic saline bolus",
+            "IV insulin infusion",
+            "Potassium chloride supplementation as needed"
+          ],
+          "note_highlights": [
+            "Patient ran out of metformin tablets",
+            "Using traditional tsebel remedy at home",
+            "Relative covering her stall while she is ill",
+            "Blurred vision worsening over past week",
+            "Polyuria and polydipsia for several days"
+          ]
+        }
       }
     ],
     "weight_kg": 62.8,
@@ -197611,6 +198115,40 @@
             "Weight stable, lipohypertrophy at abdominal injection sites, feet normal"
           ]
         }
+      },
+      {
+        "event_index": 3,
+        "planned_date_offset": "-300 days",
+        "care_setting": "Emergency Department",
+        "severity": "Mild",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Blessing arrived by ambulance to the Emergency Department after a relative urged her to seek care for ongoing stump discomfort that has been present for several weeks. On examination the lower‑limb amputation stump was well granulated with mild tenderness, no signs of infection, and vital signs were stable. The clinician diagnosed a need for formal prosthetic evaluation and prescribed acetaminophen for pain while arranging a referral to the prosthetics clinic. The family was counseled on wound care, including safe use of their herbal preparation, and discharged with instructions to follow up within two weeks.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Post‑amputation prosthetic rehabilitation needed"
+          ],
+          "vitals_highlights": [
+            "Heart rate 92 bpm",
+            "Blood pressure 110/70 mmHg",
+            "Temperature 37.0°C"
+          ],
+          "lab_highlights": [
+            "CBC within normal limits",
+            "Random blood glucose 8.2 mmol/L"
+          ],
+          "imaging_highlights": [
+            "Plain X‑ray of residual limb shows well‑healed stump without bony abnormalities"
+          ],
+          "medication_highlights": [
+            "Acetaminophen 500 mg PO every 6 hours as needed for pain"
+          ],
+          "note_highlights": [
+            "Mild stump tenderness, no erythema or drainage",
+            "Patient reports use of traditional herbal poultice for comfort"
+          ]
+        }
       }
     ],
     "weight_kg": 26.4,
@@ -199182,6 +199720,37 @@
           ],
           "note_highlights": [
             "Proxy reports suicidal thoughts since this morning, plan to ingest relative's tablets, worst in the morning, eases later, financial concern about medication cost, no recent medication changes"
+          ]
+        }
+      },
+      {
+        "event_index": 13,
+        "planned_date_offset": "-240 days",
+        "care_setting": "Emergency Department",
+        "severity": "Stable",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Salma's neighbor presented on her behalf reporting that Salma has been experiencing progressively worsening pain and swelling in her residual limb over the past week, becoming unbearable by evening despite using tablets given by a relative. She is preparing for an upcoming community event that requires functional prosthetic use and is concerned about the cost of care. The clinician performed a focused exam, noted mild erythema, intact distal pulses, and vital signs showing mild tachycardia (HR 92) with normal blood pressure. A decision was made to provide short‑term analgesia, arrange wound inspection, and book a prosthetic rehabilitation appointment within the next three days, with a temporary socket provided at discharge. The patient (via proxy) was instructed on limb hygiene, pain monitoring, and to return to the ED if signs of infection develop.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Residual limb pain requiring prosthetic rehabilitation"
+          ],
+          "vitals_highlights": [
+            "HR 92 bpm (mild tachycardia)",
+            "BP 138/84 mmHg (stable)"
+          ],
+          "lab_highlights": [
+            "Basic metabolic panel: within normal limits"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Acetaminophen 500 mg PO q6h PRN"
+          ],
+          "note_highlights": [
+            "Progressive residual limb pain over 7 days, unbearable by evening",
+            "Relative's tablets used temporarily, cost concerns expressed",
+            "Upcoming community event requiring prosthetic use"
           ]
         }
       }
@@ -208021,6 +208590,33 @@
             "Lightheadedness within minutes of exposure"
           ]
         }
+      },
+      {
+        "event_index": 10,
+        "planned_date_offset": "-510 days",
+        "care_setting": "Emergency Department",
+        "severity": "Moderate",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Patient was presented by his neighbor, who reported that the prosthetic socket had begun to loosen and the prosthetic foot was slipping off the residual limb over the past week, reaching its worst three days ago and now slightly improved. On examination the residual limb showed mild erythema, skin irritation and mild edema, and the prosthetic alignment was off. The clinician diagnosed a prosthetic fit problem with early soft‑tissue irritation and provided wound cleaning, a short course of topical antibiotic, analgesia, and education on socket hygiene; a prosthetist evaluation was recommended but the patient declined immediate referral due to cost concerns. The patient was discharged home with instructions to monitor the limb, use the prescribed medication, and schedule an outpatient follow‑up at the prosthetic clinic when feasible.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Prosthetic fit problem with soft‑tissue irritation"
+          ],
+          "vitals_highlights": [],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Topical antibiotic (e.g., mupirocin) to residual limb",
+            "Analgesic (paracetamol) as needed"
+          ],
+          "note_highlights": [
+            "Prosthetic socket loosening with foot slipping",
+            "Mild erythema and edema of residual limb",
+            "Patient expressed belief that condition is not serious and declined immediate prosthetist referral due to cost"
+          ]
+        }
       }
     ],
     "weight_kg": 78.0,
@@ -213210,6 +213806,32 @@
             "Topical corticosteroid and/or antihistamine; identification and avoidance of causative agent"
           ],
           "note_highlights": []
+        }
+      },
+      {
+        "event_index": 17,
+        "planned_date_offset": "-390 days",
+        "care_setting": "Emergency Department",
+        "severity": "Stable",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Bashir presented to the emergency department reporting increasing stump pain and difficulty concentrating after a gradual worsening over the past week. He described the pain as unbearable by evening and noted he has been using leftover analgesics from a previous illness. Physical examination showed a well‑healed amputation stump with intact sensation and good perfusion, without signs of infection or acute vascular compromise. He was advised to obtain a prosthetic evaluation and a follow‑up appointment at the prosthetics clinic was arranged within two weeks.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amputee rehabilitation – prosthetic care needed"
+          ],
+          "vitals_highlights": [
+            "BP 120/78 mmHg, HR 78 bpm, Temp 36.8°C, RR 16/min, SpO2 98% on room air"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Paracetamol 500 mg oral as needed for stump pain"
+          ],
+          "note_highlights": [
+            "Progressive stump pain over days to weeks, unbearable by evening; using leftover analgesics; stump well healed, no infection, neurovascular intact; patient able to work but concentration impaired"
+          ]
         }
       }
     ],
@@ -218625,6 +219247,32 @@
           ],
           "note_highlights": []
         }
+      },
+      {
+        "event_index": 17,
+        "planned_date_offset": "-600 days",
+        "care_setting": "Emergency Department",
+        "severity": "Moderate",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Obinna arrived by ambulance to the Emergency Department complaining of worsening residual‑limb pain and difficulty using his prosthesis over the past week, noting that the pain increases with exertion and eases with rest. He reports having taken a relative's analgesic tablets, which he has now run out of. Vital signs were stable; examination showed localized tenderness over the residual limb without erythema, swelling, or ulceration. He was diagnosed with prosthetic‑related residual limb pain, provided with oral analgesia, educated on limb care, and given a referral to the prosthetic rehabilitation clinic for a fitting and follow‑up appointment.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Prosthetic-related residual limb pain"
+          ],
+          "vitals_highlights": [],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Analgesic (e.g., acetaminophen or NSAID)"
+          ],
+          "note_highlights": [
+            "Pain worsens with exertion, improves with rest",
+            "Patient ran out of borrowed analgesic tablets",
+            "No signs of infection, ulceration, or swelling of residual limb"
+          ]
+        }
       }
     ],
     "weight_kg": 78.0,
@@ -219304,6 +219952,38 @@
             "Iron and folic acid supplementation"
           ],
           "note_highlights": []
+        }
+      },
+      {
+        "event_index": 23,
+        "planned_date_offset": "-480 days",
+        "care_setting": "Emergency Department",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Bethlehem arrived by ambulance after a workplace medical alert flagged worsening stump pain and difficulty using her prosthesis. She reports a gradual increase in swelling and discomfort over the past two weeks, despite using a herbal preparation at home and the prosthetic adjustments prescribed at her last visit. Examination revealed mild erythema, edema of the residual limb, and limited prosthetic socket fit, but vital signs were stable with mild tachycardia (~105 bpm) and a low‑grade fever (38.2°C). The emergency clinician diagnosed prosthetic‑related stump irritation with possible early infection, performed a wound swab, provided analgesia and a topical antibiotic, and arranged a follow‑up appointment at the prosthetic clinic for socket refitting and wound care. The patient was discharged with instructions to monitor for increased pain, swelling, or fever and to avoid further herbal applications until reviewed.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Prosthetic‑related stump irritation"
+          ],
+          "vitals_highlights": [
+            "Mild tachycardia (~105 bpm)",
+            "Low‑grade fever (38.2°C)"
+          ],
+          "lab_highlights": [
+            "Wound swab culture pending"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Ibuprofen (analgesic)",
+            "Topical antibiotic ointment"
+          ],
+          "note_highlights": [
+            "Residual limb erythema and edema",
+            "Prosthetic socket discomfort",
+            "Patient reports concurrent use of herbal preparation"
+          ]
         }
       }
     ],
@@ -234534,6 +235214,32 @@
             "Patient expressed belief that the condition is not medical and is reluctant to incur costs"
           ]
         }
+      },
+      {
+        "event_index": 20,
+        "planned_date_offset": "-360 days",
+        "care_setting": "Emergency Department",
+        "severity": "Mild",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Victor presented to the Emergency Department reporting a gradually worsening discomfort in his residual limb over the past two weeks, worse in hot weather and limiting his ability to walk home from school. Examination showed a well‑healed amputation stump with no signs of infection, mild edema, and pain on palpation; vital signs were stable. He was diagnosed with a need for prosthetic evaluation and rehabilitation. The clinician provided education on stump care, recommended a scheduled prosthetic clinic appointment for fitting and gait training, prescribed acetaminophen for pain, and advised follow‑up within two weeks; the patient was reminded of cost‑free services and agreed to arrange the appointment.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amputee rehabilitation / prosthetic care need"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Acetaminophen as needed for stump pain"
+          ],
+          "note_highlights": [
+            "Residual limb pain worsens with heat, improves with rest; no infection; mild edema; patient cooperative and cost‑conscious"
+          ]
+        }
       }
     ],
     "weight_kg": 70.0,
@@ -238021,6 +238727,35 @@
           ],
           "note_highlights": [
             "Hydration status assessment"
+          ]
+        }
+      },
+      {
+        "event_index": 26,
+        "planned_date_offset": "-330 days",
+        "care_setting": "Emergency Department",
+        "severity": "Moderate",
+        "acuity": "Subacute (Days-to-Weeks Evolving)",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Blessing arrived at the emergency department after her relative urged her to seek care for increasing discomfort around her lower‑limb prosthetic. She reports that the prosthetic socket has become tight over the past two weeks, causing burning pain that wakes her at night, and she has been drinking a bitter herbal decoction (agbo) in an attempt to relieve it. Physical examination shows erythema and mild skin irritation over the residual limb but no open ulcer. The clinician diagnoses a prosthetic fit problem with secondary skin irritation and advises a timely prosthetic clinic review for socket adjustment, wound care, and possible replacement, prescribing paracetamol for pain while the patient expresses reluctance to pursue immediate adjustment. The visit ends with the plan to arrange a follow‑up appointment at the prosthetic service, pending availability and cost considerations.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Prosthetic fit problem with residual limb skin irritation"
+          ],
+          "vitals_highlights": [
+            "Vital signs within normal limits"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Paracetamol (acetaminophen) as needed for pain"
+          ],
+          "note_highlights": [
+            "Patient reports nightly use of agbo herbal decoction for pain",
+            "Patient reluctant to stop home remedy and expresses belief that condition is not medical",
+            "Relative prompted visit",
+            "Mild erythema over residual limb without ulcer"
           ]
         }
       }

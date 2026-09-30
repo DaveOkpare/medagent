@@ -49,6 +49,12 @@ class SpecimenType(str, Enum):
     SPUTUM = "Sputum Culture"
     STOOL = "Stool Specimen"
     CSF = "Cerebrospinal Fluid"
+    # A gas is drawn from an artery, and a tap takes fluid from a cavity; neither is serum.
+    ARTERIAL_BLOOD = "Arterial Blood"
+    ASCITIC_FLUID = "Ascitic Fluid"
+    PLEURAL_FLUID = "Pleural Fluid"
+    SYNOVIAL_FLUID = "Synovial Fluid"
+    SWAB = "Swab"
 
 class ImagingModality(str, Enum):
     XRAY = "Digital Radiography (X-Ray)"
@@ -113,7 +119,8 @@ class LabInvestigationReport(BaseModel):
     metrics: List[LabMetric] = Field(default_factory=list)
     # Without this, the same panel drawn on day 1 and day 3 is two indistinguishable entries and the
     # trend the clinician acted on cannot be read back.
-    day: Optional[int] = Field(None, ge=1, description="Day of admission the specimen was taken, where this is an inpatient stay")
+    # Day zero is the day of arrival, which is where a resuscitation's first samples are drawn.
+    day: Optional[int] = Field(None, ge=0, description="Day of admission the specimen was taken, where this is an inpatient stay")
     clock_time: Optional[str] = Field(None, description="24-hour time of the draw, where the day alone is not enough")
     indication: Optional[str] = Field(None, description="Why this was repeated, e.g. 'recheck after 2 units transfused'")
 
@@ -123,7 +130,7 @@ class ImagingInvestigationReport(BaseModel):
     view: str = Field(..., description= "e.g AP, PA")
     description: str = Field(..., description="Narrative structural assessment text")
     clinical_impression: str = Field(..., description="Final radiologic interpretive conclusion")
-    day: Optional[int] = Field(None, ge=1, description="Day of admission the study was done, where this is an inpatient stay")
+    day: Optional[int] = Field(None, ge=0, description="Day of admission the study was done, where this is an inpatient stay")
     indication: Optional[str] = Field(None, description="Why this study was requested, or repeated")
 
 class Route(str, Enum):
@@ -146,6 +153,14 @@ class Frequency(str, Enum):
     TWICE_DAILY = "twice daily"
     THREE_TIMES_DAILY = "three times daily"
     FOUR_TIMES_DAILY = "four times daily"
+    # An emergency titrates on the clock rather than round the day: nebulised salbutamol every twenty
+    # minutes, a pressure rechecked every fifteen, an infusion stepped hourly.
+    EVERY_15_MINUTES = "every 15 minutes"
+    EVERY_20_MINUTES = "every 20 minutes"
+    EVERY_30_MINUTES = "every 30 minutes"
+    EVERY_HOUR = "every hour"
+    EVERY_2_HOURS = "every 2 hours"
+    EVERY_4_HOURS = "every 4 hours"
     EVERY_6_HOURS = "every 6 hours"
     EVERY_8_HOURS = "every 8 hours"
     EVERY_12_HOURS = "every 12 hours"
@@ -169,9 +184,22 @@ class DosageUnit(str, Enum):
     UNITS = "units"
     # An infusion is prescribed as a rate; charting it as a plain dose leaves "over what period?" unanswered.
     UNITS_PER_HOUR = "units/hour"
+    UNITS_PER_KG_PER_HOUR = "units/kg/hour"
+    MG_PER_HOUR = "mg/hour"
+    MG_PER_MIN = "mg/min"
+    MCG_PER_MIN = "mcg/min"
+    # A dose worked out from the patient's weight, charted as the figure it was worked out from.
+    MG_PER_KG = "mg/kg"
+    ML_PER_KG = "mL/kg"
+    # Electrolyte replacement is ordered by the amount of substance, not its mass.
+    MMOL = "mmol"
+    MEQ = "mEq"
+    # Oxygen is prescribed as a flow.
+    LITRES_PER_MIN = "L/min"
     IU = "IU"
     PERCENT = "%"
     GRAIN = "grain"
+    TABLET = "tablet"
 
 class MedicationRecord(BaseModel):
     drug_name: str = Field(..., description="RxNorm standardized drug name e.g omeprazole, lisinopril, amoxicillin")

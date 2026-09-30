@@ -67,7 +67,8 @@ def already_written(events: List[Dict[str, Any]], event_index: int) -> bool:
     """Whether this visit has been written again already.
 
     A rewrite is only stored once every panel it reports is complete, and a template-built visit never
-    was, so a complete report is the mark of one that has been through this stage.
+    was, so a complete report is the mark of one that has been through this stage. A visit written for
+    an emergency gap is taken off its own list once stored, so it is not asked for twice either.
 
     Args:
         events: The patient's encounters.

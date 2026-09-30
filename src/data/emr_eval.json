@@ -44484,6 +44484,234 @@
       "observation_chart": [],
       "fluid_balance": [],
       "is_refined": false
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000016",
+        "event_index": 4,
+        "date_offset": "-14 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe thermal burn (>20% total body surface area)",
+        "diagnoses": [
+          {
+            "name": "Severe thermal burn >20% total body surface area (partial‑thickness)",
+            "icd10_code": "T31.0"
+          },
+          {
+            "name": "Hypovolemic shock, early",
+            "icd10_code": "R57.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "90/60",
+        "PR": 120,
+        "Temp_celsius": 38.5,
+        "RR": 24,
+        "oxygen_saturation_pct": 92,
+        "weight_kg": 57.7,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 172.0
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Jean Mukamana",
+          "sex": "M",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Patient Emmanuel Bizimana, 70‑year‑old male, was brought by ambulance after a scald injury at home. The patient reports severe burning pain, describes the water spill as hot and notes that the burn involves his torso, both arms and legs. He denies any loss of consciousness, but feels dizzy and weak. No prior similar injuries. Family reports that he has a history of epilepsy, cerebral palsy, and chronic otitis media. He has no known drug allergies.",
+          "objective": "Alert, oriented to person and place, but appears distressed due to pain. Vitals: BP 90/60 mmHg, HR 120 bpm, RR 24/min, Temp 38.5 °C, SpO₂ 92% on room air. Weight 57.7 kg, height 172 cm. Examination reveals extensive partial‑thickness (second‑degree) burns covering >20% TBSA: circumferential burns of both forearms and lower legs, anterior chest and abdomen with facial edema. Skin appears pink‑maroon with blistering, blanching on pressure. No obvious full‑thickness areas. No signs of inhalation injury. Peripheral pulses palpable but weak. Capillary refill ~3 seconds. No other traumatic injuries.",
+          "assessment": "1. Severe thermal burn >20% TBSA with partial‑thickness depth.\n2. Early hypovolemic shock secondary to fluid loss from burns.\n3. Pain uncontrolled, risk of infection.\n4. Tetanus prophylaxis indicated.\nThe burn severity and early shock mandate aggressive fluid resuscitation and ICU level monitoring.",
+          "plan": "• Initiate fluid resuscitation using Ringer's lactate per Parkland formula (4 mL × %TBSA × body weight ≈ 4 × 20 × 57.7 ≈ 4600 mL over first 24 h). Give half the calculated volume in the first 8 h; start continuous infusion of 3000 mL IV now.\n• Provide IV morphine 5 mg bolus for analgesia, repeat 5 mg IV PRN for severe pain.\n• Administer tetanus toxoid vaccine 0.5 mL IM today (plus tetanus immune globulin if indicated per protocol).\n• Obtain baseline labs: Full Blood Count, Arterial Blood Gas (including lactate), Electrolytes and Renal Function, Liver Function Tests.\n• Monitor urine output, vital signs, and lactate q2h.\n• Elevate burned limbs, apply sterile non‑adherent dressings, and keep patient in a warm environment.\n• Admit to ICU for continued burn care and arrange transfer to regional burn centre within 24 h.\n• Educate family on signs of worsening shock, infection, and the importance of fluid monitoring.\n• Continue baseline medications for epilepsy (carbamazepine) and cerebral palsy as per prior records."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "13.5 g/dL",
+              "reference_range": "12.0-16.0 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "40 %",
+              "reference_range": "36-48 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.8 x10^12/L",
+              "reference_range": "4.5-5.9 x10^12/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "83 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "28 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "34 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13 %",
+              "reference_range": "11-15 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "14 x10^9/L",
+              "reference_range": "4-11 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "80 %",
+              "reference_range": "40-70 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "15 %",
+              "reference_range": "20-40 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "4 %",
+              "reference_range": "2-8 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "1 %",
+              "reference_range": "0-5 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "0 %",
+              "reference_range": "0-1 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10^9/L",
+              "reference_range": "150-450 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Arterial Blood Gas",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.32",
+              "reference_range": "7.35-7.45",
+              "is_abnormal": true
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "45 mmHg",
+              "reference_range": "35-45 mmHg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "70 mmHg",
+              "reference_range": "80-100 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "22 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-2 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "4.5 mmol/L",
+              "reference_range": "0.5-2.2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "92 %",
+              "reference_range": "95-100 %",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Ringer's lactate",
+          "dosage": 3000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "continuous infusion",
+          "duration": "24 hours",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "morphine",
+          "dosage": 5.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "as needed",
+          "duration": "as needed",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "tetanus toxoid vaccine",
+          "dosage": 0.5,
+          "dosage_unit": "mL",
+          "route": "intramuscular",
+          "frequency": "once only",
+          "duration": "once",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
     }
   ],
   "EV000017": [
@@ -179147,6 +179375,322 @@
       "observation_chart": [],
       "fluid_balance": [],
       "is_refined": false
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000071",
+        "event_index": 25,
+        "date_offset": "-180 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Road traffic accident injury (polytrauma)",
+        "diagnoses": [
+          {
+            "name": "Femoral shaft fracture, left",
+            "icd10_code": "S72.30"
+          },
+          {
+            "name": "Polytrauma, multiple injuries",
+            "icd10_code": "T07"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "86/54",
+        "PR": 132,
+        "Temp_celsius": 36.8,
+        "RR": 24,
+        "oxygen_saturation_pct": 87,
+        "weight_kg": 59.2,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 163.2
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Amina Nguema",
+          "sex": "F",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Serge Fotso, 42-year-old male, arrived by ambulance after a high‑speed road‑traffic collision. He reports severe left thigh pain that worsens with heat and improves when cooled. He notes an obvious deformity of the left thigh and an open wound over the area. He also tells that he took an unknown relative’s tablets for pain before arrival. No loss of consciousness, chest pain, or abdominal pain reported.",
+          "objective": "Alert, oriented, in severe distress. Vitals: BP 86/54 mmHg, HR 132 bpm, RR 24 breaths/min, Temp 36.8°C, SpO2 87% on room air. Physical exam: left thigh grossly deformed with palpable discontinuity, open wound ~3 cm, distal pulses present, neurovascular status intact. No obvious chest wall injury. Portable chest X‑ray: clear lung fields, no pneumothorax. FAST ultrasound: no intra‑abdominal free fluid. Portable left femur X‑ray: displaced mid‑shaft fracture of the left femur. Point‑of‑care arterial blood gas: pH 7.30, pCO2 35 mmHg, pO2 55 mmHg, HCO3‑ 18 mEq/L, Base excess –5, Lactate 2.5 mmol/L, O2 sat 87%. Full blood count shows mild anemia of acute blood loss.",
+          "assessment": "1. Polytrauma secondary to high‑speed road‑traffic accident with left femoral shaft fracture (open wound). 2. Hemodynamic compromise consistent with early hypovolemic shock (hypotension, tachycardia). 3. Hypoxemia likely secondary to pain‑induced hypoventilation and possible pulmonary contusion (though CXR negative). 4. Metabolic acidosis from tissue hypoperfusion. 5. Possible infection risk from open wound – prophylactic antibiotics indicated.",
+          "plan": "1. Immediate resuscitation: 1 L IV normal saline bolus (started in ambulance) and repeat crystalloid as needed to maintain MAP >65 mmHg. 2. Analgesia: IV morphine 4 mg now; repeat dosing titrated to pain control. 3. Antibiotic prophylaxis: Cefazolin 1 g IV every 8 hours until definitive surgical care. 4. Tetanus prophylaxis: Tetanus toxoid 0.5 mL IM (if immunization status unknown). 5. Orthopedic immobilization: Apply traction splint to left femur, cover open wound with sterile dressing. 6. Transfer: Arrange emergent transfer to regional trauma center for definitive orthopedic surgery. 7. Monitoring: Continuous cardiac monitor, pulse oximetry, repeat vitals q15 min, repeat ABG after fluid resuscitation. 8. Counseling: Discuss risks of self‑medicating with unknown tablets; advise against future use without medical advice. 9. Documentation: Record injury mechanism, vital signs, interventions, and transfer details for receiving facility."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Arterial Blood Gas",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.30",
+              "reference_range": "7.35-7.45",
+              "is_abnormal": true
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide (pCO2)",
+              "observed_value": "35 mmHg",
+              "reference_range": "35-45 mmHg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen (pO2)",
+              "observed_value": "55 mmHg",
+              "reference_range": "80-100 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Bicarbonate (HCO3‑)",
+              "observed_value": "18 mEq/L",
+              "reference_range": "22-26 mEq/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-5 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "2.5 mmol/L",
+              "reference_range": "0.5-2.2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "87 %",
+              "reference_range": "95-100 %",
+              "is_abnormal": true
+            }
+          ],
+          "day": 1,
+          "clock_time": "09:15",
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "12.5 g/dL",
+              "reference_range": "13.5-17.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "37.5 %",
+              "reference_range": "41-53 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.8 x10^6/µL",
+              "reference_range": "4.5-5.9 x10^6/µL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "78.1 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "26.0 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "33.3 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13 %",
+              "reference_range": "11-15 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "12.0 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "9.6 x10^9/L",
+              "reference_range": "2.0-7.5 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "1.8 x10^9/L",
+              "reference_range": "1.0-3.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "0.48 x10^9/L",
+              "reference_range": "0.2-0.8 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "0.06 x10^9/L",
+              "reference_range": "0.0-0.5 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "0.06 x10^9/L",
+              "reference_range": "0.0-0.2 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": 1,
+          "clock_time": "09:20",
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "3.5-5.0 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "98-106 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "22 mmol/L",
+              "reference_range": "22-28 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.0 mmol/L",
+              "reference_range": "2.5-7.5 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "1.0 mg/dL",
+              "reference_range": "0.6-1.3 mg/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "90 mL/min/1.73m2",
+              "reference_range": ">60 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
+          "day": 1,
+          "clock_time": "09:25",
+          "indication": null
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Chest",
+          "view": "PA",
+          "description": "Portable chest radiograph performed at bedside. No pneumothorax, no hemothorax, lung fields clear.",
+          "clinical_impression": "No thoracic injury identified.",
+          "day": 1,
+          "indication": "Rule out thoracic injury after high‑speed RTA"
+        },
+        {
+          "modality": "Ultrasonography (US)",
+          "anatomical_site": "Abdomen",
+          "view": "FAST",
+          "description": "Focused Assessment with Sonography for Trauma (FAST) exam shows no free intraperitoneal fluid in Morison's pouch, splenorenal recess, pelvis, or pericardial view.",
+          "clinical_impression": "No intra‑abdominal hemorrhage detected.",
+          "day": 1,
+          "indication": "Evaluation for intra‑abdominal injury in polytrauma"
+        },
+        {
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Left Femur",
+          "view": "AP",
+          "description": "Portable AP radiograph of the left femur demonstrates a displaced mid‑shaft fracture with cortical discontinuity and angular deformity. No obvious intra‑medullary foreign body.",
+          "clinical_impression": "Displaced femoral shaft fracture (open wound present).",
+          "day": 1,
+          "indication": "Confirm suspected femur fracture after physical exam"
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "normal saline",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "single bolus",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "morphine",
+          "dosage": 4.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "cefazolin",
+          "dosage": 1.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "every 8 hours",
+          "duration": "until transfer",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "tetanus toxoid",
+          "dosage": 0.5,
+          "dosage_unit": "mL",
+          "route": "intramuscular",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
     }
   ],
   "EV000072": [
@@ -254930,6 +255474,337 @@
       "observation_chart": [],
       "fluid_balance": [],
       "is_refined": false
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000110",
+        "event_index": 23,
+        "date_offset": "-510 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Typhoid Fever",
+        "diagnoses": [
+          {
+            "name": "Typhoid fever with intestinal perforation",
+            "icd10_code": "A01.0"
+          },
+          {
+            "name": "Severe dehydration",
+            "icd10_code": "E86.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "100/60",
+        "PR": 110,
+        "Temp_celsius": 39.2,
+        "RR": 22,
+        "oxygen_saturation_pct": 94,
+        "weight_kg": 95.5,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 179.8
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Alemayehu Kebede",
+          "sex": "M",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Abebe Bekele, a 29‑year‑old male, was brought by ambulance in severe distress. He reports a step‑wise rising fever over the past week, abdominal pain that worsens with exertion and improves with rest, constipation, and loss of appetite. He has been taking unknown tablets given by a relative and drinking borehole water without relief. He cannot produce the private‑lab Widal test result. No known drug allergies. He lives in Addis Ababa and has no health insurance.",
+          "objective": "Alert but mildly confused. Temp 39.2 °C, HR 110 bpm, BP 100/60 mmHg, RR 22/min, SpO2 94% on room air. Skin: dry mucous membranes, decreased skin turgor indicating dehydration. Abdomen: markedly distended, guarding with generalized tenderness, no rebound. No hepatosplenomegaly. No rash. Neurologic exam: oriented to person, not fully to time. IV line in place with 1 L normal saline bolus administered.",
+          "assessment": "Complicated typhoid fever with suspected intestinal perforation leading to peritonitis and sepsis. Dehydration secondary to fever and reduced oral intake. Differential includes other causes of acute abdomen (e.g., perforated peptic ulcer) but prior history of peptic ulcer disease is stable and current findings are more consistent with typhoid perforation.",
+          "plan": "1. Continue IV ceftriaxone 2 g once daily for at least 14 days pending blood culture results.\n2. Give additional IV crystalloid (0.9% normal saline) 1 L bolus now and repeat as needed to maintain MAP >65 mmHg.\n3. Administer IV paracetamol 1 g every 6 hours PRN for fever/pain.\n4. Obtain urgent abdominal ultrasound (already performed) – shows free fluid suggestive of perforation.\n5. Send blood for culture and complete full blood count, electrolytes, renal function, and liver function tests.\n6. Surgical team consulted for possible exploratory laparotomy; patient to be transferred to inpatient ward for ongoing management.\n7. Counsel patient on cost‑free emergency services; arrange social support for medication costs.\n8. Monitor vitals q2 hours, urine output, and mental status.\n9. Encourage oral fluids as tolerated once hemodynamically stable.\n10. Follow‑up labs in 48 hours and adjust antibiotics based on sensitivities."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Widal Test",
+          "metrics": [
+            {
+              "name": "O Antibody Titer",
+              "observed_value": "1:160 (Positive)",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            },
+            {
+              "name": "H Antibody Titer",
+              "observed_value": "1:320 (Positive)",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Blood Culture",
+          "metrics": [
+            {
+              "name": "Salmonella Typhi",
+              "observed_value": "Pending",
+              "reference_range": "Negative",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "12.5 g/dL",
+              "reference_range": "13.0-17.0 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "37.5 %",
+              "reference_range": "39-49 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.5 x10^12/L",
+              "reference_range": "4.7-6.1 x10^12/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "83.3 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "27.8 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "33.3 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13.5 %",
+              "reference_range": "11-15 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "3.5 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "55 %",
+              "reference_range": "40-70 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "35 %",
+              "reference_range": "20-40 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "8 %",
+              "reference_range": "2-8 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "1 %",
+              "reference_range": "1-4 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "1 %",
+              "reference_range": "0-1 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10^9/L",
+              "reference_range": "150-450 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "145 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.4 mmol/L",
+              "reference_range": "3.5-5.0 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "105 mmol/L",
+              "reference_range": "98-106 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "22 mmol/L",
+              "reference_range": "22-28 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "8 mmol/L",
+              "reference_range": "2.5-7.1 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "110 µmol/L",
+              "reference_range": "70-110 µmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "85 mL/min/1.73m2",
+              "reference_range": "≥90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Liver Function Tests",
+          "metrics": [
+            {
+              "name": "Total Bilirubin",
+              "observed_value": "0.8 mg/dL",
+              "reference_range": "0.3-1.2 mg/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Direct Bilirubin",
+              "observed_value": "0.2 mg/dL",
+              "reference_range": "0.0-0.3 mg/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Alanine Aminotransferase",
+              "observed_value": "32 U/L",
+              "reference_range": "7-56 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Aspartate Aminotransferase",
+              "observed_value": "35 U/L",
+              "reference_range": "14-36 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Alkaline Phosphatase",
+              "observed_value": "85 U/L",
+              "reference_range": "40-129 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Gamma-Glutamyl Transferase",
+              "observed_value": "30 U/L",
+              "reference_range": "8-61 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Total Protein",
+              "observed_value": "6.8 g/dL",
+              "reference_range": "6.0-8.3 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Albumin",
+              "observed_value": "3.9 g/dL",
+              "reference_range": "3.5-5.0 g/dL",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Ultrasonography (US)",
+          "anatomical_site": "Abdomen",
+          "view": "Transabdominal",
+          "description": "Supine abdominal ultrasound performed; moderate amount of free intra‑peritoneal fluid noted, especially in the right lower quadrant, with focal thickening of the terminal ileum wall.",
+          "clinical_impression": "Findings suggest intestinal perforation secondary to typhoid ulceration; surgical evaluation recommended.",
+          "day": null,
+          "indication": "Evaluation of acute abdomen with suspected perforation"
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "14 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "normal saline",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "bolus",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "every 6 hours",
+          "duration": "as needed for fever/pain",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
     }
   ],
   "EV000111": [
@@ -266658,7 +267533,242 @@
       "is_refined": true
     }
   ],
-  "EV000117": [],
+  "EV000117": [
+    {
+      "metadata": {
+        "mrn_no": "EV000117",
+        "event_index": 1,
+        "date_offset": "-60 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)",
+        "diagnoses": [
+          {
+            "name": "Acute watery diarrhoea due to Vibrio cholerae infection",
+            "icd10_code": "A00.0"
+          },
+          {
+            "name": "Hypovolemic shock",
+            "icd10_code": "R57.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "80/50 mmHg",
+        "PR": 130,
+        "Temp_celsius": 37.2,
+        "RR": 28,
+        "oxygen_saturation_pct": 94,
+        "weight_kg": 63.6,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 170.6
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Asha Mwinyi",
+          "sex": "F",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Neema was brought by ambulance after her sister insisted on urgent care. She reports nonstop watery diarrhoea for more than 12 hours. Initially she said she felt \"just a bit sick,\" but now complains of extreme weakness, dizziness, and has not been able to pass urine in the past 4 hours. No vomiting, fever, or abdominal pain reported.",
+          "objective": "Patient appears ill, lying flat, with cool extremities. Blood pressure 80/50 mmHg, pulse 130 bpm, respiratory rate 28 breaths/min, temperature 37.2°C, oxygen saturation 94% on room air. Dry mucous membranes, skin tenting, delayed capillary refill >3 seconds, decreased skin turgor. Abdomen soft, non‑tender, no guarding. No rash. Weight 63.6 kg, height 170.6 cm.",
+          "assessment": "Severe dehydration with hypovolemic shock secondary to acute gastroenteritis likely due to cholera (Vibrio cholerae). The clinical picture of torrential watery diarrhoea, profound volume depletion, and hypotension fits this diagnosis.",
+          "plan": "1. Aggressive isotonic IV crystalloid bolus: normal saline 1000 mL over 1 hour, repeat as needed to target MAP >65 mmHg.\n2. Start oral doxycycline 300 mg PO single dose (per national cholera protocol). \n3. Begin oral rehydration solution (ORS) every 200 mL after each diarrhoeal episode; consider nasogastric tube if oral intake not tolerated.\n4. Monitor urine output hourly, repeat vital signs q30min, and send electrolytes, renal function, and stool rapid test for Vibrio cholerae.\n5. Admit to inpatient ward for continued IV fluid replacement, electrolyte monitoring, and supportive care.\n6. Provide zinc 20 mg PO daily for 10 days and vitamin B complex as adjunct.\n7. Educate family on signs of worsening shock, importance of completing doxycycline, and strict hand‑washing.\n8. Arrange follow‑up labs in 6 hours and daily until stable."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Stool Specimen",
+          "panel_name": "Vibrio cholerae Rapid Test",
+          "metrics": [
+            {
+              "name": "Vibrio cholerae antigen",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": "Confirm cholera etiology"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "122 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "5.8 mmol/L",
+              "reference_range": "3.5-5.0 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "98 mmol/L",
+              "reference_range": "98-106 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "18 mmol/L",
+              "reference_range": "22-29 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "30 mg/dL",
+              "reference_range": "7-20 mg/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "1.8 mg/dL",
+              "reference_range": "0.6-1.2 mg/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "45 mL/min/1.73m2",
+              "reference_range": ">=90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": "Assess dehydration severity and renal perfusion"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "16.5 g/dL",
+              "reference_range": "12.0-15.0 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "49 %",
+              "reference_range": "36-46 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "5.8 x10^12/L",
+              "reference_range": "4.2-5.4 x10^12/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "84.5 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "28.4 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "33.7 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13 %",
+              "reference_range": "11-15 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "12,000 /µL",
+              "reference_range": "4,000-11,000 /µL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "70 %",
+              "reference_range": "40-60 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "25 %",
+              "reference_range": "20-40 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "4 %",
+              "reference_range": "2-8 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "0.5 %",
+              "reference_range": "1-4 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "0.5 %",
+              "reference_range": "0-1 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "180 x10^9/L",
+              "reference_range": "150-450 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": "Baseline hematology and assessment of hemoconcentration"
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "normal saline",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "1 hour",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "doxycycline",
+          "dosage": 300.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "1 day",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
+    }
+  ],
   "EV000118": [
     {
       "metadata": {
@@ -274710,6 +275820,337 @@
         }
       ],
       "is_refined": true
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000122",
+        "event_index": 7,
+        "date_offset": "-300 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Polytrauma due to road traffic accident",
+        "diagnoses": [
+          {
+            "name": "Polytrauma secondary to road traffic accident",
+            "icd10_code": "T07"
+          },
+          {
+            "name": "Closed displaced femoral shaft fracture, left",
+            "icd10_code": "S72.301A"
+          },
+          {
+            "name": "Superficial injury of scalp (minor head injury)",
+            "icd10_code": "S00.90"
+          },
+          {
+            "name": "Contusion of abdomen",
+            "icd10_code": "S30.0"
+          },
+          {
+            "name": "Hypovolemic shock, class II",
+            "icd10_code": "R57.1"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "90/60 mmHg",
+        "PR": 120,
+        "Temp_celsius": 36.7,
+        "RR": 24,
+        "oxygen_saturation_pct": 92,
+        "weight_kg": 50.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 162.4
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Kwame Mensah",
+          "sex": "M",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Patient Kofi Asante, 39 y/o male, was brought by ambulance after being struck by a vehicle earlier today. He reports severe pain in the left thigh, describes a self‑applied herbal poultice that has not relieved pain, and expresses skepticism about hospital care and concern about cost. No loss of consciousness. He denies chest pain, shortness of breath, nausea, or vomiting. Reports mild headache but no visual changes. No known drug allergies. Uninsured.",
+          "objective": "General: Alert, oriented, appears distressed due to pain. Vitals: BP 90/60 mmHg, HR 120 bpm, RR 24/min, SpO2 92% RA, Temp 36.7°C. Weight 50 kg, Height 162.4 cm. HEENT: Scalp abrasion ~3 cm over parietal region, no active bleeding, GCS 15. Neck: supple, no JVD. Chest: clear to auscultation, no deformity, no subcutaneous emphysema. Cardiovascular: tachycardic, regular rhythm, no murmurs. Abdomen: bruising over lower quadrants, soft, mildly tender, no guarding. Musculoskeletal: Left thigh markedly deformed, palpable discontinuity of femur, distal pulses palpable, foot warm. No open wound. No other limb injuries. Neurologic: grossly intact, sensation preserved. Skin: multiple superficial abrasions on arms. Labs drawn. Imaging pending.",
+          "assessment": "1. Polytrauma from road traffic accident with multiple injuries:\n   a. Closed displaced transverse femoral shaft fracture left (highly unstable, severe pain).\n   b. Minor scalp abrasion, no intracranial bleed on CT.\n   c. Abdominal contusion, no intra‑abdominal injury on exam.\n   d. Class II hypovolemic shock (BP 90/60, HR 120, Hb 9.5 g/dL).\n   The patient is hemodynamically unstable but responsive to fluids. Immediate resuscitation, analgesia, and tetanus prophylaxis required. Orthopedic and trauma surgery consults placed. Transfer to regional trauma centre for definitive fixation is indicated.",
+          "plan": "1. Resuscitation: 1 L Normal saline IV bolus (rapid infusion), repeat vitals after bolus; maintain MAP >65 mmHg.\n2. Analgesia: Morphine 5 mg IV q4h PRN for severe pain; reassess pain score q1h.\n3. Antifibrinolysis: Tranexamic acid 1 g IV over 10 minutes (single dose).\n4. Tetanus prophylaxis: Tetanus‑diphtheria toxoid 0.5 mL IM.\n5. Blood products: Type & crossmatch O negative, keep 2 units PRBC ready.\n6. Imaging: Portable chest X‑ray (AP) – rule out pneumothorax; Left femur X‑ray (AP & lateral) – confirm fracture pattern; CT head non‑contrast – exclude intracranial hemorrhage.\n7. Laboratory investigations: CBC, ABG, type & screen, coagulation profile.\n8. Orthopedic consult: urgent external fixation or temporary splinting; arrange transfer to regional trauma centre for definitive intramedullary nailing.\n9. Monitoring: Continuous cardiac monitor, non‑invasive blood pressure q15 min, urine output chart.\n10. Patient education: Explain nature of injuries, need for transfer, discuss cost concerns; social worker to assist with transport logistics and possible financial aid.\n11. Disposition: Stabilized and prepared for transfer after completion of above interventions."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "9.5 g/dL",
+              "reference_range": "13.0-17.0 g/dL (male)",
+              "is_abnormal": true
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "28.5 %",
+              "reference_range": "39-49 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.0 x10^12/L",
+              "reference_range": "4.5-5.9 x10^12/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "71.3 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "23.8 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "33.3 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "15.0 %",
+              "reference_range": "11.5-14.5 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "12.4 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "9.9 x10^9/L (80%)",
+              "reference_range": "2.0-7.5 x10^9/L (40-70%)",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "2.0 x10^9/L (16%)",
+              "reference_range": "1.0-3.0 x10^9/L (20-40%)",
+              "is_abnormal": true
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "0.3 x10^9/L (2%)",
+              "reference_range": "0.2-0.8 x10^9/L (2-8%)",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "0.2 x10^9/L (2%)",
+              "reference_range": "0.0-0.5 x10^9/L (1-4%)",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "0.0 x10^9/L (0%)",
+              "reference_range": "0.0-0.2 x10^9/L (0-1%)",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "180 x10^9/L",
+              "reference_range": "150-450 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Arterial Blood Gas",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.30",
+              "reference_range": "7.35-7.45",
+              "is_abnormal": true
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "30 mmHg",
+              "reference_range": "35-45 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "70 mmHg",
+              "reference_range": "80-100 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "15 mEq/L",
+              "reference_range": "22-26 mEq/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-8 mEq/L",
+              "reference_range": "-2 to +2 mEq/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "2.5 mmol/L",
+              "reference_range": "0.5-2.2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "92 %",
+              "reference_range": "95-100 %",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Coagulation Screen",
+          "metrics": [
+            {
+              "name": "Prothrombin Time",
+              "observed_value": "13.5 sec",
+              "reference_range": "11.0-13.5 sec",
+              "is_abnormal": false
+            },
+            {
+              "name": "International Normalised Ratio",
+              "observed_value": "1.0",
+              "reference_range": "0.8-1.2",
+              "is_abnormal": false
+            },
+            {
+              "name": "Activated Partial Thromboplastin Time",
+              "observed_value": "32 sec",
+              "reference_range": "25-35 sec",
+              "is_abnormal": false
+            },
+            {
+              "name": "Fibrinogen",
+              "observed_value": "3.0 g/L",
+              "reference_range": "2.0-4.0 g/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Type & Crossmatch",
+          "metrics": [
+            {
+              "name": "Blood Group",
+              "observed_value": "O negative",
+              "reference_range": "Any",
+              "is_abnormal": false
+            },
+            {
+              "name": "Crossmatch",
+              "observed_value": "Compatible",
+              "reference_range": "Compatible",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Chest",
+          "view": "AP",
+          "description": "Portable chest X‑ray performed bedside.",
+          "clinical_impression": "No pneumothorax, no hemothorax, lungs clear, no rib fractures.",
+          "day": null,
+          "indication": null
+        },
+        {
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Left Femur",
+          "view": "AP and Lateral",
+          "description": "Left femur X‑ray shows a transverse displaced shaft fracture at mid‑femur with significant angulation, no intra‑medullary bone fragments crossing the joint.",
+          "clinical_impression": "Closed displaced transverse femoral shaft fracture, left, likely requiring surgical fixation.",
+          "day": null,
+          "indication": null
+        },
+        {
+          "modality": "Computed Tomography (CT)",
+          "anatomical_site": "Head",
+          "view": "Non‑contrast axial",
+          "description": "CT head performed to rule out intracranial bleed.",
+          "clinical_impression": "No intracranial hemorrhage, contusion, or skull fracture. Minimal soft‑tissue scalp abrasion noted.",
+          "day": null,
+          "indication": null
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "Normal saline",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "single bolus",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "Morphine",
+          "dosage": 5.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "as needed",
+          "duration": "until adequate pain control",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "Tranexamic acid",
+          "dosage": 1.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "Tetanus‑diphtheria toxoid",
+          "dosage": 0.5,
+          "dosage_unit": "mL",
+          "route": "intramuscular",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
     }
   ],
   "EV000123": [
@@ -322242,6 +323683,352 @@
           "adherence_status_verified": true
         }
       ]
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000135",
+        "event_index": 8,
+        "date_offset": "-270 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Near-drowning",
+        "diagnoses": [
+          {
+            "name": "Near-drowning syndrome with aspiration pneumonitis",
+            "icd10_code": "T75.1"
+          },
+          {
+            "name": "Acute respiratory failure",
+            "icd10_code": "J96.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "110/70",
+        "PR": 115,
+        "Temp_celsius": 38.5,
+        "RR": 38,
+        "oxygen_saturation_pct": 84,
+        "weight_kg": 48.9,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 154.8
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Chinedu Okonkwo",
+          "sex": "M",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Caretaker reports that Folake was playing near a local pond earlier today when she slipped and was submerged for approximately 2 minutes. She was rescued promptly and brought by ambulance to the Emergency Department. Since the incident she has been coughing progressively worsening throughout the day, appears somnolent, and has difficulty breathing. Caretaker mentions she took a traditional herbal mixture (herbal tea) prior to the incident. No known allergies. No prior respiratory disease.",
+          "objective": "Alert but somnolent adolescent female. Vitals: BP 110/70 mmHg, HR 115 bpm, RR 38 breaths/min, Temp 38.5°C, SpO2 84% on room air. Weight 48.9 kg, Height 154.8 cm. General: cyanotic lips, moderate respiratory distress, use of accessory muscles. HEENT: no nasal flaring. Chest: diffuse crackles bilaterally, decreased breath sounds at bases, no wheezes. Cardiovascular: tachycardic, regular rhythm, no murmurs. Abdomen: soft, non-tender. Neurologic: somnolent but arousable to voice, pupils equal, reactive. Labs: ABG shows pH 7.20, PaCO2 55 mmHg, PaO2 55 mmHg, HCO3- 30 mmol/L, Base Excess -5 mmol/L, Lactate 4.5 mmol/L, O2 sat 84%. CBC reveals leukocytosis 15.0 x10^9/L with neutrophilia. Electrolytes, renal and liver panels within normal limits. Chest X-ray (PA) demonstrates bilateral patchy infiltrates consistent with aspiration pneumonitis.",
+          "assessment": "1. Near-drowning syndrome with aspiration pneumonitis (T75.1) causing acute respiratory failure (J96.0). 2. Early sepsis secondary to aspiration. 3. Fluid-responsive hypotension risk. 4. Potential toxic exposure from traditional herbal mixture (low suspicion).",
+          "plan": "1. Initiate high-flow nasal cannula oxygen targeting SpO2 >94%.\n2. Start empiric ceftriaxone 2 g IV once daily for 7 days.\n3. Begin isotonic crystalloid (0.9% normal saline) 20 mL/kg bolus (approx 1000 mL) given as continuous infusion for the first 24 hours.\n4. Provide paracetamol 650 mg PO q6h PRN for fever/pain.\n5. Admit to Pediatric ICU for close monitoring, repeat ABG after 2 hours of oxygen therapy, and continuous cardiac and pulse oximetry.\n6. Order repeat CBC, electrolytes, renal function, and lactate q12h while in ICU.\n7. Consider bronchoscopy if respiratory status does not improve.\n8. Counsel family on signs of worsening (increasing work of breathing, decreasing consciousness) and importance of continued supportive care.\n9. Document traditional herbal exposure; monitor liver function during stay.\n10. Arrange follow‑up with pediatric pulmonology after discharge."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Arterial Blood Gas",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.20",
+              "reference_range": "7.35-7.45",
+              "is_abnormal": true
+            },
+            {
+              "name": "PaCO2",
+              "observed_value": "55 mmHg",
+              "reference_range": "35-45 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "PaO2",
+              "observed_value": "55 mmHg",
+              "reference_range": "80-100 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "30 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-5 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "4.5 mmol/L",
+              "reference_range": "0.5-2.2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "84 %",
+              "reference_range": "95-100 %",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "13.5 g/dL",
+              "reference_range": "12.0-15.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "40.5 %",
+              "reference_range": "36-45 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.8 x10^12/L",
+              "reference_range": "4.2-5.4 x10^12/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "84.4 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "28.1 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "33.3 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13.5 %",
+              "reference_range": "11-15 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "15.0 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "12.0 x10^9/L",
+              "reference_range": "2.0-7.5 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "2.25 x10^9/L",
+              "reference_range": "1.0-3.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "0.60 x10^9/L",
+              "reference_range": "0.2-0.8 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "0.075 x10^9/L",
+              "reference_range": "0.04-0.5 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "0.075 x10^9/L",
+              "reference_range": "0.01-0.1 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10^9/L",
+              "reference_range": "150-450 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "3.5-5.0 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "98-106 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5 mmol/L",
+              "reference_range": "2.5-7.5 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.8 mg/dL",
+              "reference_range": "0.5-1.0 mg/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "110 mL/min/1.73m2",
+              "reference_range": "90-120 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Liver Function Tests",
+          "metrics": [
+            {
+              "name": "Total Bilirubin",
+              "observed_value": "0.8 mg/dL",
+              "reference_range": "0.2-1.2 mg/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Direct Bilirubin",
+              "observed_value": "0.2 mg/dL",
+              "reference_range": "0.0-0.3 mg/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Alanine Aminotransferase",
+              "observed_value": "25 U/L",
+              "reference_range": "7-56 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Aspartate Aminotransferase",
+              "observed_value": "30 U/L",
+              "reference_range": "10-40 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Alkaline Phosphatase",
+              "observed_value": "90 U/L",
+              "reference_range": "44-147 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Gamma-Glutamyl Transferase",
+              "observed_value": "20 U/L",
+              "reference_range": "9-48 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Total Protein",
+              "observed_value": "7.0 g/dL",
+              "reference_range": "6.0-8.3 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Albumin",
+              "observed_value": "4.2 g/dL",
+              "reference_range": "3.5-5.0 g/dL",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Chest",
+          "view": "PA",
+          "description": "Posterior-anterior chest radiograph demonstrates bilateral patchy infiltrates predominantly in the lower lobes, consistent with aspiration pneumonitis.",
+          "clinical_impression": "Bilateral aspiration pneumonitis",
+          "day": null,
+          "indication": "Evaluation of respiratory distress after near-drowning"
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "normal saline",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "continuous infusion",
+          "duration": "24 hours",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 650.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "as needed",
+          "duration": "as needed",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
     }
   ],
   "EV000136": [
@@ -324475,7 +326262,312 @@
       "is_refined": false
     }
   ],
-  "EV000139": [],
+  "EV000139": [
+    {
+      "metadata": {
+        "mrn_no": "EV000139",
+        "event_index": 1,
+        "date_offset": "-35 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Malaria with Complications (severe anemia, hypoglycemia)",
+        "diagnoses": [
+          {
+            "name": "Severe Malaria with Complications (severe anemia, hypoglycemia)",
+            "icd10_code": "B50.0"
+          },
+          {
+            "name": "Severe anemia",
+            "icd10_code": "D50.9"
+          },
+          {
+            "name": "Hypoglycemia",
+            "icd10_code": "E16.2"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "100/60",
+        "PR": 110,
+        "Temp_celsius": 39.2,
+        "RR": 24,
+        "oxygen_saturation_pct": 94,
+        "weight_kg": 52.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 152.3
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Kwame Mensah",
+          "sex": "M",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Patient was brought by ambulance after an abrupt onset of severe breathlessness and high fever. Mother reports 2 days of fever, chills, decreased appetite, and recent heavy water labor leading to dehydration. Relative gave oral antimalarial tablets at home without medical supervision. Mother notes that episodes of breathlessness alternate with brief periods of relative comfort. No vomiting, diarrhea, or focal neurological symptoms reported.",
+          "objective": "Alert but visibly distressed adult female. Temp 39.2 °C, HR 110 bpm, RR 24/min, BP 100/60 mmHg, SpO₂ 94% on room air. Marked conjunctival pallor, dry mucous membranes, capillary refill >3 seconds. Tachypneic with mild use of accessory muscles, but no wheezes or crackles. Abdomen soft, non‑tender. No hepatosplenomegaly. No jaundice or edema.",
+          "assessment": "1. Severe malaria (Plasmodium falciparum) confirmed by positive rapid diagnostic test. 2. Severe anemia (Hb < 7 g/dL) contributing to tissue hypoxia. 3. Hypoglycemia (blood glucose < 50 mg/dL) likely precipitated by infection and recent dehydration. 4. Acute respiratory distress secondary to anemia and metabolic acidosis.",
+          "plan": "• Initiate IV artesunate 120 mg (≈2.4 mg/kg) now, repeat in 12 h, then at 24 h (total 3 doses). • Give 100 mL of 50% dextrose IV bolus immediately to correct hypoglycemia. • Prepare for packed red blood cell transfusion (2 units) pending repeat CBC. • Start IV paracetamol 1 g every 6 h PRN for fever/comfort. • Continuous vital sign monitoring, urine output charting, and repeat CBC, blood glucose, lactate, and ABG in 6 h. • Admit to inpatient ward for intensive monitoring and supportive care. • Counsel patient and family on importance of completing antimalarial therapy under supervision and signs that require immediate return (worsening breathlessness, persistent fever, reduced consciousness)."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Malaria Rapid Diagnostic Test",
+          "metrics": [
+            {
+              "name": "P. falciparum HRP2 Antigen",
+              "observed_value": "Positive",
+              "reference_range": "Negative",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": "Initial evaluation of febrile illness"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "6.5 g/dL",
+              "reference_range": "12.0-16.0 g/dL (adult female)",
+              "is_abnormal": true
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "20 %",
+              "reference_range": "36-46 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "2.0 x10^12/L",
+              "reference_range": "4.2-5.4 x10^12/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "100 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "32.5 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "32.5 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "15 %",
+              "reference_range": "11-15 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.0 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "60 %",
+              "reference_range": "40-60 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "30 %",
+              "reference_range": "20-40 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "6 %",
+              "reference_range": "2-8 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "4 %",
+              "reference_range": "1-4 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "0 %",
+              "reference_range": "0-1 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "80 x10^9/L",
+              "reference_range": "150-450 x10^9/L",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": "Baseline evaluation for severe malaria"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "3.5-5.0 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "100 mmol/L",
+              "reference_range": "98-106 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "22-28 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5 mmol/L",
+              "reference_range": "2.5-7.5 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.8 mg/dL",
+              "reference_range": "0.5-1.2 mg/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "110 mL/min/1.73m2",
+              "reference_range": "≥90 mL/min/1.73m2",
+              "is_abnormal": false
+            },
+            {
+              "name": "Glucose",
+              "observed_value": "45 mg/dL",
+              "reference_range": "70-99 mg/dL (fasting)",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": "Assess metabolic status and hypoglycemia"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Arterial Blood Gas",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.35",
+              "reference_range": "7.35-7.45",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "40 mmHg",
+              "reference_range": "35-45 mmHg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "80 mmHg",
+              "reference_range": "80-100 mmHg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "22-28 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "0 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "4.5 mmol/L",
+              "reference_range": "0.5-2.2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "94 %",
+              "reference_range": "95-100 %",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": "Evaluate respiratory/metabolic status"
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "artesunate",
+          "dosage": 120.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "every 12 hours",
+          "duration": "3 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "dextrose 50% solution",
+          "dosage": 100.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 1000.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "every 6 hours",
+          "duration": "24 hours, as needed",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
+    }
+  ],
   "EV000140": [
     {
       "metadata": {
@@ -328258,6 +330350,367 @@
           "route": "intravenous",
           "frequency": "once only",
           "duration": "single dose",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000141",
+        "event_index": 12,
+        "date_offset": "-210 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Near-Drowning",
+        "diagnoses": [
+          {
+            "name": "Near-drowning (non-fatal submersion) with secondary aspiration pneumonitis",
+            "icd10_code": "T75.1"
+          },
+          {
+            "name": "Aspiration pneumonitis due to water inhalation",
+            "icd10_code": "J69.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "110/70",
+        "PR": 120,
+        "Temp_celsius": 37.2,
+        "RR": 30,
+        "oxygen_saturation_pct": 84,
+        "weight_kg": 67.5,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 167.3
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Amina N'Diaye",
+          "sex": "F",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Joseph Kabeya, 26‑year‑old male, was rescued from a bathtub after an episode of near‑drowning. He reports coughing up water, vomiting shortly after immersion, and severe shortness of breath. He says he awoke at night with coughing and tried to rest and drink fluids at home before being brought in by family. No chest pain, no prior respiratory disease. He has a history of Major Depressive Disorder, otherwise well. No known drug allergies.",
+          "objective": "Patient appears anxious, cyanotic around lips, GCS 13 (E4 V4 M5). Vitals: BP 110/70 mmHg, HR 120 bpm, RR 30 breaths/min, Temp 37.2°C, SpO2 84% on room air. Weight 67.5 kg, height 167.3 cm. Physical exam: decreased breath sounds bilaterally, diffuse crackles throughout both lung fields, no wheezes. Cardiovascular exam normal, no JVD. Abdomen soft, non‑tender. No extremity injuries. Pupils equal, reactive. Neurologic exam otherwise unremarkable.",
+          "assessment": "1. Near‑drowning with secondary aspiration pneumonitis (ICD‑10 T75.1, J69.0). 2. Acute respiratory acidosis with hypoxemia (ABG: pH 7.25, PaCO2 55 mmHg, PaO2 55 mmHg). 3. Early pulmonary edema likely secondary to aspiration. 4. Mild lactic acidosis (lactate 3.2 mmol/L) indicating tissue hypoperfusion. 5. No evidence of traumatic injury beyond water inhalation.",
+          "plan": "• Initiate high‑flow nasal oxygen (FiO2 100%) pending intubation.\n• Rapid sequence intubation performed; mechanical ventilation initiated with lung‑protective strategy.\n• Administer IV normal saline 500 mL bolus (over 30 min).\n• Start albuterol nebulizer 2.5 mg every 6 h via inhalation.\n• Begin empiric ceftriaxone 1 g IV every 24 h for aspiration pneumonia; plan to reassess cultures.\n• Obtain repeat arterial blood gas after stabilization and then q6 h.\n• Order repeat chest X‑ray in 2 h post‑intubation to evaluate infiltrates.\n• Monitor urine output, lactate trend, and electrolytes q12 h.\n• Admit to ICU for continued ventilatory support, hemodynamic monitoring, and aggressive pulmonary care.\n• Discuss with family the expected course, need for possible sedation, and criteria for extubation.\n• Continue current antidepressant regimen (sertraline 100 mg PO daily) – no changes needed.\n• Provide analgesia with fentanyl infusion as needed for comfort.\n• Document advance directives; no insurance coverage – use hospital’s essential medicines formulary.\n• Follow‑up with psychiatry outpatient clinic after ICU discharge."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Arterial Blood Gas",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.25",
+              "reference_range": "7.35‑7.45",
+              "is_abnormal": true
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide (PaCO2)",
+              "observed_value": "55 mmHg",
+              "reference_range": "35‑45 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Partial Pressure of Oxygen (PaO2)",
+              "observed_value": "55 mmHg",
+              "reference_range": "80‑100 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Bicarbonate (HCO3-)",
+              "observed_value": "22 mmol/L",
+              "reference_range": "22‑28 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-5 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "3.2 mmol/L",
+              "reference_range": "0.5‑2.2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "84 %",
+              "reference_range": "95‑100 %",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "14.2 g/dL",
+              "reference_range": "13.5‑17.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "42.6 %",
+              "reference_range": "41‑53 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.73 million/µL",
+              "reference_range": "4.5‑5.9 million/µL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "90 fL",
+              "reference_range": "80‑100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "30.0 pg",
+              "reference_range": "27‑33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "33.3 g/dL",
+              "reference_range": "32‑36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13.0 %",
+              "reference_range": "11.5‑14.5 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "15.0 x10^9/L",
+              "reference_range": "4.0‑11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "80 %",
+              "reference_range": "40‑70 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "15 %",
+              "reference_range": "20‑40 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "4 %",
+              "reference_range": "2‑8 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "0.5 %",
+              "reference_range": "1‑4 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "0.5 %",
+              "reference_range": "0‑1 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10^9/L",
+              "reference_range": "150‑450 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135‑145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "3.5‑5.0 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "98‑106 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "22 mmol/L",
+              "reference_range": "22‑28 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6 mg/dL",
+              "reference_range": "7‑20 mg/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.9 mg/dL",
+              "reference_range": "0.6‑1.2 mg/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "100 mL/min/1.73m2",
+              "reference_range": "≥90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Liver Function Tests",
+          "metrics": [
+            {
+              "name": "Total Bilirubin",
+              "observed_value": "0.8 mg/dL",
+              "reference_range": "0.3‑1.2 mg/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Direct Bilirubin",
+              "observed_value": "0.2 mg/dL",
+              "reference_range": "0.0‑0.3 mg/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Alanine Aminotransferase (ALT)",
+              "observed_value": "28 U/L",
+              "reference_range": "7‑56 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Aspartate Aminotransferase (AST)",
+              "observed_value": "30 U/L",
+              "reference_range": "10‑40 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Alkaline Phosphatase",
+              "observed_value": "85 U/L",
+              "reference_range": "44‑147 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Gamma-Glutamyl Transferase",
+              "observed_value": "22 U/L",
+              "reference_range": "0‑65 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Total Protein",
+              "observed_value": "7.0 g/dL",
+              "reference_range": "6.0‑8.3 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Albumin",
+              "observed_value": "4.2 g/dL",
+              "reference_range": "3.5‑5.0 g/dL",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Chest X‑ray",
+          "metrics": [
+            {
+              "name": "Imaging Finding",
+              "observed_value": "Bilateral alveolar infiltrates consistent with pulmonary edema/aspiration pneumonitis",
+              "reference_range": "Clear lung fields",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Chest",
+          "view": "PA",
+          "description": "PA chest radiograph demonstrates diffuse bilateral alveolar infiltrates consistent with pulmonary edema/aspiration pneumonitis.",
+          "clinical_impression": "Bilateral infiltrates compatible with aspiration pneumonitis following near‑drowning.",
+          "day": null,
+          "indication": null
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "normal saline",
+          "dosage": 500.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "albuterol",
+          "dosage": 2.5,
+          "dosage_unit": "mg",
+          "route": "inhalation",
+          "frequency": "every 6 hours",
+          "duration": "as needed",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "ceftriaxone",
+          "dosage": 1.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
           "adherence_status_verified": true
         }
       ],
@@ -365136,6 +367589,291 @@
       "observation_chart": [],
       "fluid_balance": [],
       "is_refined": false
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000160",
+        "event_index": 25,
+        "date_offset": "-56 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Cardiac Arrest",
+        "diagnoses": [
+          {
+            "name": "Cardiac Arrest",
+            "icd10_code": "I46.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": null,
+        "PR": null,
+        "Temp_celsius": null,
+        "RR": null,
+        "oxygen_saturation_pct": null,
+        "weight_kg": 70.7,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 180.3
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Adewale Oladipo",
+          "sex": "M",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Adult child found patient unresponsive at home. Reported that he was not breathing and had no palpable pulse. Bystander CPR was initiated immediately by family member until EMS arrival.",
+          "objective": "Patient arrived pulseless and apneic. No measurable blood pressure, heart rate, or respiratory effort. Unresponsive to painful stimuli. ECG showed ventricular fibrillation. Arterial blood gas demonstrated metabolic acidosis. Endotracheal tube placed, airway secured. Return of spontaneous circulation (ROSC) achieved after approximately 8 minutes of CPR and one 200 J shock.",
+          "assessment": "Cardiac arrest secondary to ventricular fibrillation, likely primary cardiac etiology pending further work‑up. Immediate post‑ROSC metabolic acidosis noted. No obvious reversible cause identified on scene.",
+          "plan": "1. Transfer to ICU for post‑resuscitation care including targeted temperature management, invasive hemodynamic monitoring, and repeat ECG/echocardiography.\n2. Continue IV epinephrine infusion if hypotensive, and consider vasopressor support.\n3. Laboratory investigations: Full Blood Count, Electrolytes & Renal Function, Arterial Blood Gas, cardiac enzymes, coagulation screen.\n4. Imaging: Portable chest X‑ray to assess pulmonary status and possible infiltrates.\n5. Medications administered in ED: IV epinephrine 1 mg bolus, IV amiodarone 300 mg bolus, 1 L normal saline bolus.\n6. Monitor for recurrent arrhythmias, neurologic status, and initiate therapeutic hypothermia per protocol.\n7. Discuss goals of care with family and arrange follow‑up after ICU course."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "13.2 g/dL",
+              "reference_range": "13.0-17.0 g/dL (adult male)",
+              "is_abnormal": false
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "39 %",
+              "reference_range": "39-49 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.5 x10^12/L",
+              "reference_range": "4.5-5.9 x10^12/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "86.7 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "29.3 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "33.8 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13.5 %",
+              "reference_range": "11.5-14.5 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "12.0 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "9.6 x10^9/L",
+              "reference_range": "2.0-7.5 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "1.8 x10^9/L",
+              "reference_range": "1.0-3.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "0.48 x10^9/L",
+              "reference_range": "0.2-0.8 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "0.06 x10^9/L",
+              "reference_range": "0.04-0.44 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "0.06 x10^9/L",
+              "reference_range": "0.02-0.10 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "220 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": 0,
+          "clock_time": null,
+          "indication": "Post‑cardiac arrest baseline evaluation"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.5 mmol/L",
+              "reference_range": "3.5-5.0 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "98-107 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "20 mmol/L",
+              "reference_range": "22-28 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6 mmol/L",
+              "reference_range": "2.5-7.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "80 µmol/L",
+              "reference_range": "60-110 µmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "90 mL/min/1.73m2",
+              "reference_range": "≥90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
+          "day": 0,
+          "clock_time": null,
+          "indication": "Post‑cardiac arrest metabolic assessment"
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Arterial Blood Gas",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.28",
+              "reference_range": "7.35-7.45",
+              "is_abnormal": true
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "30 mmHg",
+              "reference_range": "35-45 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "60 mmHg",
+              "reference_range": "80-100 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "14 mmol/L",
+              "reference_range": "22-28 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-10 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "4 mmol/L",
+              "reference_range": "0.5-2.2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "90 %",
+              "reference_range": "94-100 %",
+              "is_abnormal": true
+            }
+          ],
+          "day": 0,
+          "clock_time": null,
+          "indication": "Metabolic status after ROSC"
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Chest",
+          "view": "PA",
+          "description": "Portable chest radiograph performed in the emergency department after ROSC.",
+          "clinical_impression": "No acute infiltrates; mild cardiomegaly noted, consistent with chronic cardiac remodeling.",
+          "day": 0,
+          "indication": "Post‑resuscitation evaluation"
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "epinephrine",
+          "dosage": 1.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "amiodarone",
+          "dosage": 300.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "normal saline",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "single bolus",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
     }
   ],
   "EV000161": [
@@ -366705,6 +369443,364 @@
         }
       ],
       "is_refined": true
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000162",
+        "event_index": 5,
+        "date_offset": "-60 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Traditional herbal concoction toxicity",
+        "diagnoses": [
+          {
+            "name": "Herbal and medication poisoning (traditional herbal concoction toxicity)",
+            "icd10_code": "T65.0"
+          },
+          {
+            "name": "Toxic liver disease (acute hepatic injury)",
+            "icd10_code": "K71.0"
+          },
+          {
+            "name": "Acute kidney injury, unspecified",
+            "icd10_code": "N17.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "78/48",
+        "PR": 132,
+        "Temp_celsius": 37.2,
+        "RR": 22,
+        "oxygen_saturation_pct": 94,
+        "weight_kg": 53.4,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 159.8
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Thabo Mokoena",
+          "sex": "M",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Patient Mpho Sekoati, a 36-year-old female with known hypertension, was brought by ambulance after ingesting a traditional herbal concoction mixed with leftover tablets approximately 72 hours ago. She reports persistent vomiting, dizziness, and a period of confusion that peaked 48 hours ago but has slightly improved. She denies chest pain, dyspnea, or focal neurological deficits. She is concerned about the cost of treatment and mentions a household member who experienced similar mild nausea after consuming the same preparation.",
+          "objective": "General: Alert but confused, GCS 13 (E4 V4 M5). Vitals: BP 78/48 mmHg, HR 132 bpm, RR 22/min, Temp 37.2°C, SpO₂ 94% on room air. Weight 53.4 kg, Height 159.8 cm. HEENT: Mucous membranes slightly dry, no icterus. Cardiovascular: Tachycardic, weak peripheral pulses, no murmurs. Respiratory: Clear breath sounds bilaterally. Abdomen: Soft, mild epigastric tenderness, no guarding. Neurologic: No focal deficits. Skin: No rash or burns. Labs: Markedly elevated AST 420 U/L, ALT 380 U/L, total bilirubin 2.5 mg/dL, direct bilirubin 0.8 mg/dL, low bicarbonate 16 mmol/L, creatinine 180 µmol/L, urea 12 mmol/L, metabolic acidosis on ABG (pH 7.30, pCO₂ 30 mmHg, lactate 2.5 mmol/L). Full blood count shows mild anemia (Hb 11.5 g/dL) with leukocytosis (WBC 12.0 ×10⁹/L) and neutrophil predominance.",
+          "assessment": "Acute toxicity from traditional herbal concoction with concomitant ingestion of unknown tablets leading to severe hepatic injury, acute kidney injury, and metabolic acidosis. Hemodynamic instability secondary to vasodilatory shock is evident. Altered mental status likely multifactorial (toxicity, hypotension, metabolic derangement). Underlying hypertension likely contributes to baseline cardiovascular risk but is not the primary driver of current presentation.",
+          "plan": "1. Resuscitation: 1 L normal saline IV bolus administered in the ED, repeat as needed to maintain MAP >65 mmHg.\n2. Decontamination: Single dose of activated charcoal 50 g via nasogastric tube administered.\n3. Antidote: Initiate N‑acetylcysteine protocol – loading dose 8 g IV over 1 hour, followed by 4 g over 4 hours, then 8 g over 16 hours.\n4. Supportive care: Ondansetron 4 mg IV q6h PRN for nausea, Paracetamol 1 g IV q8h PRN for pain/fever.\n5. Monitoring: Admit to inpatient ward for continuous vitals, urine output, serial LFTs, renal panel, and ABG every 6 hours.\n6. Consultations: Toxicology (for possible additional antidotes), Nephrology (for AKI management), Social Worker for financial counseling given lack of insurance.\n7. Education: Discuss the risks of unregulated herbal products, importance of avoiding further ingestion, and provide written instructions in Southern Sotho.\n8. Follow‑up: Review labs in 12 hours, adjust fluids and NAC dosing as needed; re‑evaluate mental status daily.\n9. Continue chronic antihypertensive regimen (amlodipine 10 mg PO daily, hydrochlorothiazide 25 mg PO daily) unless contraindicated by renal function.\n"
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Liver Function Tests",
+          "metrics": [
+            {
+              "name": "Alanine Aminotransferase",
+              "observed_value": "380 U/L",
+              "reference_range": "7-56 U/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Aspartate Aminotransferase",
+              "observed_value": "420 U/L",
+              "reference_range": "10-40 U/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Total Bilirubin",
+              "observed_value": "2.5 mg/dL",
+              "reference_range": "0.2-1.2 mg/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Direct Bilirubin",
+              "observed_value": "0.8 mg/dL",
+              "reference_range": "0.0-0.3 mg/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Alkaline Phosphatase",
+              "observed_value": "150 U/L",
+              "reference_range": "44-147 U/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Gamma-Glutamyl Transferase",
+              "observed_value": "70 U/L",
+              "reference_range": "9-48 U/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Total Protein",
+              "observed_value": "6.8 g/dL",
+              "reference_range": "6.0-8.3 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Albumin",
+              "observed_value": "3.2 g/dL",
+              "reference_range": "3.5-5.0 g/dL",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.8 mmol/L",
+              "reference_range": "3.5-5.0 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "98-106 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "16 mmol/L",
+              "reference_range": "22-28 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "12 mmol/L",
+              "reference_range": "2.5-7.5 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "180 µmol/L",
+              "reference_range": "45-90 µmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "35 mL/min/1.73m²",
+              "reference_range": "≥90 mL/min/1.73m²",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Arterial Blood Gas",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.30",
+              "reference_range": "7.35-7.45",
+              "is_abnormal": true
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "30 mmHg",
+              "reference_range": "35-45 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "80 mmHg",
+              "reference_range": "80-100 mmHg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "16 mmol/L",
+              "reference_range": "22-28 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-6 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "2.5 mmol/L",
+              "reference_range": "<2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "94%",
+              "reference_range": "95-100%",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "11.5 g/dL",
+              "reference_range": "12.0-15.0 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "35 %",
+              "reference_range": "36-46 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.0 x10^12/L",
+              "reference_range": "4.2-5.4 x10^12/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "88 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "29 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "33 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13 %",
+              "reference_range": "11-15 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "12.0 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "70 %",
+              "reference_range": "40-60 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "20 %",
+              "reference_range": "20-40 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "7 %",
+              "reference_range": "2-8 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "2 %",
+              "reference_range": "1-4 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "1 %",
+              "reference_range": "<1 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "210 x10^9/L",
+              "reference_range": "150-450 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        }
+      ],
+      "imaging_results": [],
+      "medications": [
+        {
+          "drug_name": "Normal saline",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "1 hour",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "Activated charcoal",
+          "dosage": 50.0,
+          "dosage_unit": "g",
+          "route": "oral",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "N-acetylcysteine",
+          "dosage": 8000.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "continuous infusion",
+          "duration": "1 hour",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "Ondansetron",
+          "dosage": 4.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "Paracetamol",
+          "dosage": 1.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "every 8 hours",
+          "duration": "24 hours",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
     }
   ],
   "EV000163": [
@@ -420590,7 +423686,242 @@
       "is_refined": true
     }
   ],
-  "EV000180": [],
+  "EV000180": [
+    {
+      "metadata": {
+        "mrn_no": "EV000180",
+        "event_index": 1,
+        "date_offset": "-49 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Pneumonia with Respiratory Distress",
+        "diagnoses": [
+          {
+            "name": "Severe community-acquired pneumonia with respiratory distress",
+            "icd10_code": "J18.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "112/70",
+        "PR": 115,
+        "Temp_celsius": 38.9,
+        "RR": 34,
+        "oxygen_saturation_pct": 82,
+        "weight_kg": 52.0,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 156.2
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Asha Mkwawa",
+          "sex": "F",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Neema Salum, 38 y/o female, presents by ambulance in severe respiratory distress. She reports a 3‑day history of productive cough with greenish sputum, fever, pleuritic chest pain, and increasing shortness of breath. She denies chest trauma, recent travel, or known TB exposure. She is anxious about the cost of care and asks if there are cheaper options.",
+          "objective": "General: Alert, visibly distressed, using accessory muscles of respiration. Vitals: Temp 38.9 °C, HR 115 bpm, RR 34 /min, BP 112/70 mmHg, SpO2 82 % on room air. Oxygen via nasal cannula 6 L/min improves SpO2 to 94 %. HEENT: No nasal flaring, mucous membranes moist. Lungs: Right lower‑lobe crackles and bronchial breath sounds, scattered bilateral inspiratory crackles. No wheezes. Cardiovascular: Regular rhythm, no murmurs. Abdomen: Soft, non‑tender. No peripheral edema.",
+          "assessment": "Severe community‑acquired pneumonia, most likely bacterial, complicated by acute hypoxemic respiratory failure (PaO2 55 mmHg). The elevated white blood cell count (16.2 ×10⁹/L) with neutrophilic predominance supports a bacterial etiology. No evidence of pleural effusion or pneumothorax on exam. The patient’s hemodynamics are stable but she remains at risk for rapid deterioration, warranting admission for close monitoring and IV therapy.",
+          "plan": "1. Start empiric IV ceftriaxone 1 g every 24 h (7 days) and IV azithromycin 500 mg daily (5 days).\n2. Continue supplemental oxygen via nasal cannula 6 L/min, titrate to maintain SpO2 ≥92 %.\n3. Obtain baseline labs: Full Blood Count, Electrolytes & Renal Function, Liver Function Tests, and Arterial Blood Gas.\n4. Chest X‑ray (PA view) performed – results documented below.\n5. Monitor vitals q1 hour, repeat ABG in 4 hours.\n6. Counsel patient on the importance of completing antibiotics, signs of worsening (increasing breathlessness, chest pain, confusion), and return precautions.\n7. Discuss cost: Offer generic ceftriaxone and azithromycin, arrange pharmacy discount program; assure that care will not be withheld due to inability to pay.\n8. Admit to inpatient ward for observation and continued IV therapy."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "12.5 g/dL",
+              "reference_range": "12.0-15.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "37.5 %",
+              "reference_range": "36-45 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.30 x10^12/L",
+              "reference_range": "4.2-5.4 x10^12/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "87 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "29 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "33 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13.5 %",
+              "reference_range": "11.5-14.5 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "16.2 x10^9/L",
+              "reference_range": "4.0-10.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "12.6 x10^9/L (78 %)",
+              "reference_range": "2.0-7.5 x10^9/L (40-70 %)",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "2.4 x10^9/L (15 %)",
+              "reference_range": "1.0-3.0 x10^9/L (20-40 %)",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "0.8 x10^9/L (5 %)",
+              "reference_range": "0.2-0.8 x10^9/L (2-8 %)",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "0.2 x10^9/L (1 %)",
+              "reference_range": "0.0-0.5 x10^9/L (1-4 %)",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "0.0 x10^9/L (0 %)",
+              "reference_range": "0.0-0.2 x10^9/L (0-1 %)",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Arterial Blood Gas",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.45",
+              "reference_range": "7.35-7.45",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide (PaCO2)",
+              "observed_value": "30 mmHg",
+              "reference_range": "35-45 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Partial Pressure of Oxygen (PaO2)",
+              "observed_value": "55 mmHg",
+              "reference_range": "80-100 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-2 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "1.5 mmol/L",
+              "reference_range": "0.5-2.2 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "82 %",
+              "reference_range": "95-100 %",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Chest",
+          "view": "PA",
+          "description": "PA chest radiograph demonstrates consolidation of the right lower lobe with air‑bronchograms and adjacent bilateral interstitial infiltrates.",
+          "clinical_impression": "Right lower‑lobe pneumonia, likely bacterial, with early bilateral infiltrates.",
+          "day": 0,
+          "indication": "Acute dyspnea and fever"
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "ceftriaxone",
+          "dosage": 1.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "azithromycin",
+          "dosage": 500.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "5 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "oxygen",
+          "dosage": 6.0,
+          "dosage_unit": "units/hour",
+          "route": "inhalation",
+          "frequency": "continuous infusion",
+          "duration": "until SpO2 ≥92%",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
+    }
+  ],
   "EV000181": [
     {
       "metadata": {
@@ -426325,6 +429656,342 @@
         }
       ],
       "is_refined": true
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000181",
+        "event_index": 25,
+        "date_offset": "-270 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Massive Gastrointestinal Hemorrhage",
+        "diagnoses": [
+          {
+            "name": "Massive Gastrointestinal Hemorrhage",
+            "icd10_code": "K92.2"
+          },
+          {
+            "name": "Severe Anemia due to Acute Blood Loss",
+            "icd10_code": "D50.9"
+          },
+          {
+            "name": "Coagulopathy",
+            "icd10_code": "D68.4"
+          },
+          {
+            "name": "Acute on Chronic Kidney Injury",
+            "icd10_code": "N17.9"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "88/54 mmHg",
+        "PR": 118,
+        "Temp_celsius": 36.5,
+        "RR": 22,
+        "oxygen_saturation_pct": 96,
+        "weight_kg": 48.3,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 168.2
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Aisha Bello",
+          "sex": "F",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Uche Chukwu, 57-year-old male, was brought by ambulance after his relative called emergency services for sudden massive rectal bleeding and two episodes of bright red vomiting. He reports feeling dizzy, weak, and nauseated. He initially told his family that the bleeding was not severe. Past history includes chronic liver disease with cirrhosis, chronic kidney disease, ischemic heart disease (stable angina), and epilepsy. No recent NSAID use reported.",
+          "objective": "General: diaphoretic, pale, appears tachypneic but alert. Vitals: BP 88/54 mmHg, HR 118 bpm, RR 22/min, Temp 36.5°C, SpO2 96% on room air. Abdomen: soft, mildly tender, no guarding; rectal exam: bright red blood. No melena noted. Laboratory: Hemoglobin 6.8 g/dL, Hematocrit 20.5%, Platelets 90 x10^9/L, INR 1.9, PT 22 sec, aPTT 38 sec. Electrolytes: Na 138 mmol/L, K 4.8 mmol/L, Cl 102 mmol/L, HCO3- 22 mmol/L, BUN 45 mg/dL, Creatinine 2.5 mg/dL, eGFR 30 mL/min/1.73m2. Liver panel: Total bilirubin 45 µmol/L, Direct bilirubin 20 µmol/L, AST 80 U/L, ALT 45 U/L, GGT 150 U/L, Albumin 28 g/L. Full blood count shows WBC 12.0 x10^9/L with neutrophils 70%, lymphocytes 20%, monocytes 7%, eosinophils 2%, basophils 1%; RBC 2.5 x10^12/L, MCV 82 fL, MCH 27.2 pg, MCHC 33.2 g/dL, RDW 14.0%. Bedside abdominal ultrasound demonstrates free intraperitoneal fluid in Morrison's pouch and perihepatic spaces and enlarged portal vein with collaterals consistent with portal hypertension.",
+          "assessment": "The patient is experiencing a massive gastrointestinal hemorrhage, most likely secondary to ruptured esophageal or gastric varices given underlying portal hypertension from cirrhosis. He is hemodynamically unstable with hypotension, tachycardia, and severe anemia. Coagulopathy (INR 1.9) further worsens bleeding risk. Acute kidney injury is evident on elevated BUN/creatinine in the context of chronic kidney disease. Immediate resuscitation and blood product support are required, with urgent transfer for definitive endoscopic hemostasis.",
+          "plan": "1. Resuscitation: two rapid 1 L boluses of normal saline IV, followed by titrated crystalloid as needed.\n2. Pharmacologic: start IV omeprazole 40 mg bolus then continuous infusion 8 mg/hr.\n3. Blood products: transfuse 2 units of type‑specific packed red blood cells; give 2 units of fresh frozen plasma if available to address coagulopathy.\n4. Consider tranexamic acid 1 g IV over 10 minutes (once only) if no contraindication.\n5. Monitor vitals continuously; repeat CBC, coagulation profile, and renal panel in 6 hours.\n6. Hold oral anticoagulants and NSAIDs.\n7. Arrange immediate transfer to the regional referral hospital for emergent endoscopic control of bleeding (band ligation or sclerotherapy).\n8. Provide counseling to family in Hausa regarding the seriousness of the condition, need for rapid transfer, and expected interventions.\n9. Document consent for blood products and transfer; ensure availability of emergency contact.\n10. Post‑transfer plan: continue proton‑pump inhibitor infusion, monitor for re‑bleeding, and manage underlying cirrhosis and CKD per existing regimens (continue propranolol 20 mg BID, spironolactone 100 mg daily, furosemide 40 mg daily)."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "6.8 g/dL",
+              "reference_range": "13.0-17.0 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "20.5 %",
+              "reference_range": "39-50 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "2.5 x10^12/L",
+              "reference_range": "4.5-5.9 x10^12/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "82 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "27.2 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "33.2 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "14.0 %",
+              "reference_range": "11.5-14.5 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "12.0 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "70 %",
+              "reference_range": "40-70 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "20 %",
+              "reference_range": "20-40 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "7 %",
+              "reference_range": "2-8 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "2 %",
+              "reference_range": "1-4 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "1 %",
+              "reference_range": "0-1 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "90 x10^9/L",
+              "reference_range": "150-450 x10^9/L",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.8 mmol/L",
+              "reference_range": "3.5-5.0 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "98-106 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "22 mmol/L",
+              "reference_range": "22-28 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "45 mg/dL",
+              "reference_range": "7-20 mg/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "2.5 mg/dL",
+              "reference_range": "0.6-1.2 mg/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "30 mL/min/1.73m2",
+              "reference_range": ">=90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Coagulation Screen",
+          "metrics": [
+            {
+              "name": "Prothrombin Time",
+              "observed_value": "22 sec",
+              "reference_range": "11-13 sec",
+              "is_abnormal": true
+            },
+            {
+              "name": "International Normalised Ratio",
+              "observed_value": "1.9",
+              "reference_range": "0.8-1.2",
+              "is_abnormal": true
+            },
+            {
+              "name": "Activated Partial Thromboplastin Time",
+              "observed_value": "38 sec",
+              "reference_range": "25-35 sec",
+              "is_abnormal": true
+            },
+            {
+              "name": "Fibrinogen",
+              "observed_value": "2.0 g/L",
+              "reference_range": "2-4 g/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Liver Function Tests",
+          "metrics": [
+            {
+              "name": "Total Bilirubin",
+              "observed_value": "45 µmol/L",
+              "reference_range": "3-20 µmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Direct Bilirubin",
+              "observed_value": "20 µmol/L",
+              "reference_range": "<5 µmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Alanine Aminotransferase",
+              "observed_value": "45 U/L",
+              "reference_range": "0-40 U/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Aspartate Aminotransferase",
+              "observed_value": "80 U/L",
+              "reference_range": "0-40 U/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Alkaline Phosphatase",
+              "observed_value": "110 U/L",
+              "reference_range": "30-120 U/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Gamma-Glutamyl Transferase",
+              "observed_value": "150 U/L",
+              "reference_range": "0-55 U/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Total Protein",
+              "observed_value": "60 g/L",
+              "reference_range": "60-80 g/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Albumin",
+              "observed_value": "28 g/L",
+              "reference_range": "35-50 g/L",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Ultrasonography (US)",
+          "anatomical_site": "Abdomen",
+          "view": "Transabdominal",
+          "description": "Bedside point‑of‑care ultrasound performed with curvilinear probe showing moderate free fluid in Morrison's pouch and perihepatic spaces; portal vein diameter enlarged with collateral flow.",
+          "clinical_impression": "Free intraperitoneal fluid suggestive of hemoperitoneum; evidence of portal hypertension consistent with chronic liver disease.",
+          "day": null,
+          "indication": null
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "Normal saline",
+          "dosage": 1000.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "1 hour",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "Omeprazole",
+          "dosage": 40.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "30 minutes infusion",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "Packed red blood cells",
+          "dosage": 2.0,
+          "dosage_unit": "units",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "as needed",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
     }
   ],
   "EV000182": [
@@ -458721,6 +462388,255 @@
         }
       ],
       "is_refined": true
+    },
+    {
+      "metadata": {
+        "mrn_no": "EV000200",
+        "event_index": 7,
+        "date_offset": "-330 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Typhoid Fever (suspected recurrence)",
+        "diagnoses": [
+          {
+            "name": "Typhoid Fever (suspected recurrence)",
+            "icd10_code": "A01.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "100/60",
+        "PR": 115,
+        "Temp_celsius": 39.2,
+        "RR": 22,
+        "oxygen_saturation_pct": 96,
+        "weight_kg": 87.3,
+        "muac_cm": null,
+        "head_cm": null,
+        "height_cm": 184.8
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Alemayehu Bekele",
+          "sex": "M",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Dawit arrived by ambulance after his spouse called for transport. He is terrified of the cost of care but reports worsening abdominal pain over the past week, now constant and diffuse. He has been taking a herbal decoction at home and presents a positive Typhoid test from a private laboratory, which he believes confirms the diagnosis. He denies vomiting, but reports decreased appetite and mild nausea. He expresses fear about admission and the associated costs.",
+          "objective": "The patient appears uncomfortable, febrile and tachycardic. Vitals: Temp 39.2°C, HR 115 bpm, BP 100/60 mmHg, RR 22/min, SpO2 96% on room air. Physical exam reveals mild generalized abdominal tenderness with guarding, especially in the right lower quadrant. Hepatosplenomegaly is noted (liver edge palpable 3 cm below costal margin, spleen tip palpable). No rebound tenderness. No rash. Skin warm and dry. No signs of overt shock.",
+          "assessment": "1. Suspected recurrent Typhoid Fever with risk of intestinal perforation. 2. Possible early sepsis secondary to typhoid. 3. Dehydration (mild) secondary to fever and reduced oral intake. Differential includes other intra‑abdominal infections (e.g., enteric fever, gastroenteritis).",
+          "plan": "1. Obtain blood cultures and repeat Typhoid serology (Widal) to confirm diagnosis.\n2. Full Blood Count, Electrolytes & Renal Function, Liver Function Tests, and Urinalysis to assess for complications.\n3. Abdominal ultrasound to evaluate hepatosplenomegaly and rule out free fluid or perforation.\n4. Initiate intravenous ceftriaxone 2 g once daily (planned for 7 days) and start IV normal saline 500 mL bolus followed by maintenance fluids to address dehydration.\n5. Give paracetamol 1 g orally every 6 hours for fever and discomfort.\n6. Admit to the inpatient ward for close monitoring of vitals, fluid balance, and potential surgical complications.\n7. Counsel patient and spouse on the importance of completing antibiotics, signs of perforation (sudden severe abdominal pain, guarding, fever spikes), and arrange social support for cost concerns.\n8. Arrange follow‑up labs after 48 hours and daily clinical assessment while inpatient."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Typhoid Serology",
+          "metrics": [
+            {
+              "name": "Widal test (O and H titers)",
+              "observed_value": "O titer 1:160, H titer 1:320 (positive)",
+              "reference_range": "Negative or low titer (<1:80)",
+              "is_abnormal": true
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "12.5 g/dL",
+              "reference_range": "13.8-17.2 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "38 %",
+              "reference_range": "41-53 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.5 x10^12/L",
+              "reference_range": "4.7-6.1 x10^12/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "85 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "27 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "33 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13 %",
+              "reference_range": "11.5-14.5 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "14.0 x10^9/L",
+              "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "80 %",
+              "reference_range": "40-74 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "12 %",
+              "reference_range": "20-40 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "6 %",
+              "reference_range": "2-8 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "1 %",
+              "reference_range": "1-4 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "1 %",
+              "reference_range": "0.5-1 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10^9/L",
+              "reference_range": "150-450 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Electrolytes and Renal Function",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135-145 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "3.5-5.0 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "98-106 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "22 mmol/L",
+              "reference_range": "22-28 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.0 mmol/L",
+              "reference_range": "2.5-7.5 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.9 mg/dL",
+              "reference_range": "0.7-1.3 mg/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "110 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Ultrasonography (US)",
+          "anatomical_site": "Abdomen",
+          "view": "Standard",
+          "description": "Abdominal ultrasound shows mild hepatosplenomegaly with liver span 17 cm and spleen length 13 cm. No free intra‑abdominal fluid, no abscess formation, and no signs of perforation.",
+          "clinical_impression": "Mild hepatosplenomegaly consistent with typhoid infection; no evidence of perforation or free fluid.",
+          "day": null,
+          "indication": null
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "Ceftriaxone",
+          "dosage": 2.0,
+          "dosage_unit": "g",
+          "route": "intravenous",
+          "frequency": "once daily",
+          "duration": "7 days",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "Normal Saline",
+          "dosage": 500.0,
+          "dosage_unit": "mL",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "Paracetamol",
+          "dosage": 1.0,
+          "dosage_unit": "g",
+          "route": "oral",
+          "frequency": "every 6 hours",
+          "duration": "5 days",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
     }
   ],
   "EV000201": [
@@ -499346,7 +503262,239 @@
       "is_refined": true
     }
   ],
-  "EV000222": [],
+  "EV000222": [
+    {
+      "metadata": {
+        "mrn_no": "EV000222",
+        "event_index": 1,
+        "date_offset": "-60 days",
+        "setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Foreign Body Airway Obstruction",
+        "diagnoses": [
+          {
+            "name": "Foreign body airway obstruction",
+            "icd10_code": "T17.0"
+          }
+        ]
+      },
+      "vitals": {
+        "BP": "95/60",
+        "PR": 165,
+        "Temp_celsius": 37.2,
+        "RR": 48,
+        "oxygen_saturation_pct": 80,
+        "weight_kg": 11.0,
+        "muac_cm": 14.0,
+        "head_cm": null,
+        "height_cm": 93.3
+      },
+      "note": {
+        "note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+        "author_role": {
+          "name": "Dr. Thabo Mokoena",
+          "sex": "M",
+          "specialty": "Emergency Medicine",
+          "facility_tier": "District/General Hospital"
+        },
+        "note": {
+          "subjective": "Parent reports that while the child was eating a small piece of unknown food about 30 minutes ago, he suddenly began choking, became cyanotic and started gasping. The mother noted a high-pitched noisy breathing (stridor) and that the child was unable to speak. She also mentioned that over the past day the child had been feeding poorly, sleeping less, and had been given a traditional herbal preparation (muthi) for a mild cough. No prior similar episodes.",
+          "objective": "A 2‑year‑old male, appears distressed, cyanotic lips, audible inspiratory stridor, diminished bilateral air entry, especially on the right. Vitals: BP 95/60 mmHg, PR 165 bpm, RR 48 breaths/min, Temp 37.2°C, SpO2 80% on room air. Rapid sequence intubation performed; end‑tidal CO2 waveform present. ABG (arterial) shows pH 7.28, PaCO2 55 mmHg, PaO2 55 mmHg, HCO3‑ 24 mmol/L, lactate 2.0 mmol/L. Chest X‑ray (PA) shows no radiopaque foreign body but hyperinflation of the right lung with mild mediastinal shift. Post‑procedure exam: airway patent, endotracheal tube correctly placed, bilateral breath sounds equal with occasional wheeze.",
+          "assessment": "1. Foreign body airway obstruction – successfully removed via direct laryngoscopy; now post‑obstructive respiratory compromise. 2. Acute hypoxemic respiratory failure secondary to airway obstruction (pH low, PaCO2 elevated). 3. Possible mild upper airway edema post‑intubation. 4. History of traditional herbal preparation – counsel on potential interactions.",
+          "plan": "• Transfer to pediatric ICU for continued ventilation, continuous pulse oximetry, and serial ABG monitoring.\n• Nebulized epinephrine 0.5 mg (inhalation) q15min x 2 doses for airway edema.\n• Maintain sedation with IV ketamine infusion as needed; analgesia with IV paracetamol 150 mg q6h PRN.\n• Continue mechanical ventilation with FiO2 titrated to keep SpO2 > 94%.\n• Obtain repeat chest X‑ray in 12 hrs to assess lung re‑expansion.\n• ENT follow‑up within 1 week for airway inspection.\n• Counsel caregivers on safe feeding practices, avoidance of small hard foods, and to discontinue traditional muthi.\n• Educate on signs of respiratory distress that require immediate return to the hospital.\n• Document and monitor for possible aspiration; consider antibiotics if fever develops."
+        }
+      },
+      "lab_results": [
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Arterial Blood Gas",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.28",
+              "reference_range": "7.35-7.45",
+              "is_abnormal": true
+            },
+            {
+              "name": "PaCO2",
+              "observed_value": "55 mmHg",
+              "reference_range": "35-45 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "PaO2",
+              "observed_value": "55 mmHg",
+              "reference_range": "80-100 mmHg",
+              "is_abnormal": true
+            },
+            {
+              "name": "HCO3-",
+              "observed_value": "24 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "2.0 mmol/L",
+              "reference_range": "0.5-2.2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        },
+        {
+          "specimen": "Whole Blood / Serum",
+          "panel_name": "Full Blood Count",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "11.5 g/dL",
+              "reference_range": "11.0-13.5 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Hematocrit",
+              "observed_value": "35 %",
+              "reference_range": "33-40 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.2 x10^12/L",
+              "reference_range": "4.0-5.5 x10^12/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "83 fL",
+              "reference_range": "70-86 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin",
+              "observed_value": "27 pg",
+              "reference_range": "24-30 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Hemoglobin Concentration",
+              "observed_value": "33 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13 %",
+              "reference_range": "11-15 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "12 x10^9/L",
+              "reference_range": "5-15 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "70 %",
+              "reference_range": "40-70 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "25 %",
+              "reference_range": "20-45 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "4 %",
+              "reference_range": "2-8 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "1 %",
+              "reference_range": "1-4 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "0 %",
+              "reference_range": "0-1 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "300 x10^9/L",
+              "reference_range": "150-450 x10^9/L",
+              "is_abnormal": false
+            }
+          ],
+          "day": null,
+          "clock_time": null,
+          "indication": null
+        }
+      ],
+      "imaging_results": [
+        {
+          "modality": "Digital Radiography (X-Ray)",
+          "anatomical_site": "Chest",
+          "view": "PA",
+          "description": "Chest X‑ray performed post‑procedure shows no radiopaque foreign body. Right lung appears hyperinflated with mild mediastinal shift to the left, consistent with recent airway obstruction and partial air trapping.",
+          "clinical_impression": "Findings compatible with resolved foreign body airway obstruction; no pneumothorax or infiltrate.",
+          "day": null,
+          "indication": "Evaluate for residual foreign body and assess lung expansion after removal."
+        }
+      ],
+      "medications": [
+        {
+          "drug_name": "ketamine",
+          "dosage": 11.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "succinylcholine",
+          "dosage": 16.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "epinephrine",
+          "dosage": 0.5,
+          "dosage_unit": "mg",
+          "route": "inhalation",
+          "frequency": "once only",
+          "duration": "single dose",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "paracetamol",
+          "dosage": 150.0,
+          "dosage_unit": "mg",
+          "route": "intravenous",
+          "frequency": "as needed",
+          "duration": "3 days",
+          "adherence_status_verified": true
+        }
+      ],
+      "length_of_stay_days": null,
+      "observation_chart": [],
+      "fluid_balance": [],
+      "is_refined": false
+    }
+  ],
   "EV000223": [
     {
       "metadata": {

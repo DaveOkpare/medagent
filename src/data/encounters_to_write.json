@@ -1,24 +1,6 @@
 {
   "train": [
     {
-      "mrn_no": "PT000005",
-      "event_index": 26,
-      "linked_condition": "Diabetic ketoacidosis (DKA)",
-      "segment_node": "PT000005:SS-009:SEG-03"
-    },
-    {
-      "mrn_no": "PT000005",
-      "event_index": 27,
-      "linked_condition": "Shortness of breath",
-      "segment_node": "PT000005:SS-021:SEG-04"
-    },
-    {
-      "mrn_no": "PT000006",
-      "event_index": 26,
-      "linked_condition": "COVID-19 pneumonia with hypoxaemia",
-      "segment_node": "PT000006:SS-001:SEG-02"
-    },
-    {
       "mrn_no": "PT000006",
       "event_index": 27,
       "linked_condition": "Acute decompensated cirrhosis with suspected spontaneous bacterial peritonitis",
@@ -31,52 +13,10 @@
       "segment_node": "PT000013:SS-003:SEG-02"
     },
     {
-      "mrn_no": "PT000013",
-      "event_index": 27,
-      "linked_condition": "Chronic Kidney Disease",
-      "segment_node": "PT000013:SS-004:SEG-01"
-    },
-    {
-      "mrn_no": "PT000013",
-      "event_index": 28,
-      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
-      "segment_node": "PT000013:SS-007:SEG-03"
-    },
-    {
-      "mrn_no": "PT000013",
-      "event_index": 29,
-      "linked_condition": "Hyperthyroidism",
-      "segment_node": "PT000013:SS-015:SEG-03"
-    },
-    {
-      "mrn_no": "PT000014",
-      "event_index": 1,
-      "linked_condition": "Hyperthyroidism",
-      "segment_node": "PT000014:SS-004:SEG-01"
-    },
-    {
       "mrn_no": "PT000014",
       "event_index": 2,
       "linked_condition": "Acute abdominal pain",
       "segment_node": "PT000014:SS-008:SEG-01"
-    },
-    {
-      "mrn_no": "PT000018",
-      "event_index": 26,
-      "linked_condition": "Peptic ulcer disease with suspected upper gastrointestinal hemorrhage",
-      "segment_node": "PT000018:SS-004:SEG-01"
-    },
-    {
-      "mrn_no": "PT000018",
-      "event_index": 27,
-      "linked_condition": "Alcohol use disorder with acute intoxication and early withdrawal",
-      "segment_node": "PT000018:SS-014:SEG-04"
-    },
-    {
-      "mrn_no": "PT000020",
-      "event_index": 26,
-      "linked_condition": "Chronic Liver Disease / Cirrhosis",
-      "segment_node": "PT000020:SS-003:SEG-04"
     },
     {
       "mrn_no": "PT000020",
@@ -85,9 +25,12 @@
       "segment_node": "PT000020:SS-017:SEG-04"
     },
     {
-      "mrn_no": "PT000031",
-      "event_index": 26,
-      "linked_condition": "Hypertensive Emergency"
+      "mrn_no": "PT000029",
+      "event_index": 4,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000029:SS-013:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000031",
@@ -115,12 +58,6 @@
     },
     {
       "mrn_no": "PT000034",
-      "event_index": 28,
-      "linked_condition": "Acute on Chronic Kidney Disease",
-      "segment_node": "PT000034:SS-004:SEG-03"
-    },
-    {
-      "mrn_no": "PT000034",
       "event_index": 29,
       "linked_condition": "Acute Decompensated Chronic Heart Failure",
       "segment_node": "PT000034:SS-008:SEG-04"
@@ -132,28 +69,18 @@
       "segment_node": "PT000034:SS-010:SEG-03"
     },
     {
-      "mrn_no": "PT000035",
-      "event_index": 25,
-      "linked_condition": "Type 2 Diabetes Mellitus",
-      "segment_node": "PT000035:SS-010:SEG-01"
-    },
-    {
-      "mrn_no": "PT000037",
-      "event_index": 5,
-      "linked_condition": "Asthma",
-      "segment_node": "PT000037:SS-006:SEG-02"
-    },
-    {
-      "mrn_no": "PT000038",
-      "event_index": 6,
-      "linked_condition": "Severe headache with red‑flag features (possible intracranial pathology)",
-      "segment_node": "PT000038:SS-008:SEG-01"
-    },
-    {
       "mrn_no": "PT000042",
       "event_index": 10,
       "linked_condition": "Decompensated liver cirrhosis",
       "segment_node": "PT000042:SS-001:SEG-01"
+    },
+    {
+      "mrn_no": "PT000043",
+      "event_index": 16,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000043:SS-002:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000045",
@@ -192,35 +119,6 @@
       "segment_node": "PT000051:SS-005:SEG-02"
     },
     {
-      "mrn_no": "PT000052",
-      "event_index": 20,
-      "linked_condition": "Thyroid storm (Graves' disease)"
-    },
-    {
-      "mrn_no": "PT000054",
-      "event_index": 26,
-      "linked_condition": "Hyperthyroidism (thyroid storm)",
-      "segment_node": "PT000054:SS-002:SEG-02"
-    },
-    {
-      "mrn_no": "PT000054",
-      "event_index": 27,
-      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy) – suspected acute opportunistic infection",
-      "segment_node": "PT000054:SS-004:SEG-03"
-    },
-    {
-      "mrn_no": "PT000054",
-      "event_index": 28,
-      "linked_condition": "Decompensated liver cirrhosis",
-      "segment_node": "PT000054:SS-015:SEG-02"
-    },
-    {
-      "mrn_no": "PT000054",
-      "event_index": 29,
-      "linked_condition": "Acute abdominal pain – suspected perforated viscus",
-      "segment_node": "PT000054:SS-020:SEG-01"
-    },
-    {
       "mrn_no": "PT000056",
       "event_index": 26,
       "linked_condition": "Toxic mushroom poisoning",
@@ -233,34 +131,10 @@
       "segment_node": "PT000056:SS-006:SEG-02"
     },
     {
-      "mrn_no": "PT000056",
-      "event_index": 28,
-      "linked_condition": "Severe acute COPD exacerbation",
-      "segment_node": "PT000056:SS-009:SEG-02"
-    },
-    {
-      "mrn_no": "PT000056",
-      "event_index": 29,
-      "linked_condition": "Acute on chronic COPD respiratory failure",
-      "segment_node": "PT000056:SS-012:SEG-02"
-    },
-    {
-      "mrn_no": "PT000056",
-      "event_index": 30,
-      "linked_condition": "Rapid ventricular response atrial fibrillation",
-      "segment_node": "PT000056:SS-013:SEG-01"
-    },
-    {
       "mrn_no": "PT000057",
       "event_index": 26,
       "linked_condition": "Type 2 Diabetes Mellitus",
       "segment_node": "PT000057:SS-003:SEG-04"
-    },
-    {
-      "mrn_no": "PT000057",
-      "event_index": 27,
-      "linked_condition": "Acute watery diarrhea",
-      "segment_node": "PT000057:SS-004:SEG-03"
     },
     {
       "mrn_no": "PT000057",
@@ -281,22 +155,10 @@
       "segment_node": "PT000059:SS-002:SEG-02"
     },
     {
-      "mrn_no": "PT000059",
-      "event_index": 3,
-      "linked_condition": "Cholera",
-      "segment_node": "PT000059:SS-003:SEG-02"
-    },
-    {
       "mrn_no": "PT000061",
       "event_index": 26,
       "linked_condition": "Avian influenza (H5N1) infection",
       "segment_node": "PT000061:SS-008:SEG-03"
-    },
-    {
-      "mrn_no": "PT000061",
-      "event_index": 27,
-      "linked_condition": "Acute on chronic kidney disease with hyperkalaemia",
-      "segment_node": "PT000061:SS-009:SEG-03"
     },
     {
       "mrn_no": "PT000061",
@@ -305,28 +167,10 @@
       "segment_node": "PT000061:SS-018:SEG-02"
     },
     {
-      "mrn_no": "PT000064",
-      "event_index": 6,
-      "linked_condition": "Pediatric fever with IMCI danger-sign screening",
-      "segment_node": "PT000064:SS-001:SEG-02"
-    },
-    {
       "mrn_no": "PT000069",
       "event_index": 26,
       "linked_condition": "Encephalitis",
       "segment_node": "PT000069:SS-002:SEG-01"
-    },
-    {
-      "mrn_no": "PT000069",
-      "event_index": 27,
-      "linked_condition": "Type 2 Diabetes Mellitus",
-      "segment_node": "PT000069:SS-005:SEG-03"
-    },
-    {
-      "mrn_no": "PT000069",
-      "event_index": 28,
-      "linked_condition": "Shortness of breath",
-      "segment_node": "PT000069:SS-014:SEG-03"
     },
     {
       "mrn_no": "PT000072",
@@ -335,40 +179,10 @@
       "segment_node": "PT000072:SS-007:SEG-01"
     },
     {
-      "mrn_no": "PT000073",
-      "event_index": 20,
-      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
-      "segment_node": "PT000073:SS-010:SEG-02"
-    },
-    {
       "mrn_no": "PT000082",
       "event_index": 26,
       "linked_condition": "Acute pyelonephritis",
       "segment_node": "PT000082:SS-020:SEG-03"
-    },
-    {
-      "mrn_no": "PT000082",
-      "event_index": 27,
-      "linked_condition": "Decompensated liver cirrhosis",
-      "segment_node": "PT000082:SS-021:SEG-02"
-    },
-    {
-      "mrn_no": "PT000086",
-      "event_index": 25,
-      "linked_condition": "Near-drowning",
-      "segment_node": "PT000086:SS-004:SEG-03"
-    },
-    {
-      "mrn_no": "PT000087",
-      "event_index": 11,
-      "linked_condition": "Rift Valley fever",
-      "segment_node": "PT000087:SS-002:SEG-02"
-    },
-    {
-      "mrn_no": "PT000088",
-      "event_index": 24,
-      "linked_condition": "Hypertension",
-      "segment_node": "PT000088:SS-009:SEG-01"
     },
     {
       "mrn_no": "PT000089",
@@ -380,23 +194,6 @@
       "mrn_no": "PT000093",
       "event_index": 26,
       "linked_condition": "Hypertensive emergency"
-    },
-    {
-      "mrn_no": "PT000093",
-      "event_index": 27,
-      "linked_condition": "Severe dehydration with hypovolemic shock (acute gastroenteritis)",
-      "segment_node": "PT000093:SS-007:SEG-02"
-    },
-    {
-      "mrn_no": "PT000093",
-      "event_index": 28,
-      "linked_condition": "Acute pyelonephritis",
-      "segment_node": "PT000093:SS-009:SEG-04"
-    },
-    {
-      "mrn_no": "PT000093",
-      "event_index": 29,
-      "linked_condition": "Hypertensive crisis"
     },
     {
       "mrn_no": "PT000096",
@@ -411,22 +208,18 @@
       "segment_node": "PT000098:SS-012:SEG-01"
     },
     {
-      "mrn_no": "PT000100",
+      "mrn_no": "PT000101",
       "event_index": 9,
-      "linked_condition": "Severe Pneumonia with Respiratory Distress",
-      "segment_node": "PT000100:SS-004:SEG-01"
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000101:SS-005:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000103",
       "event_index": 20,
       "linked_condition": "Hypertension",
       "segment_node": "PT000103:SS-009:SEG-02"
-    },
-    {
-      "mrn_no": "PT000106",
-      "event_index": 12,
-      "linked_condition": "Systemic Lupus Erythematosus",
-      "segment_node": "PT000106:SS-013:SEG-03"
     },
     {
       "mrn_no": "PT000114",
@@ -436,26 +229,9 @@
     },
     {
       "mrn_no": "PT000117",
-      "event_index": 26,
-      "linked_condition": "Hypertensive crisis (urgency/emergency)",
-      "segment_node": "PT000117:SS-005:SEG-04"
-    },
-    {
-      "mrn_no": "PT000117",
-      "event_index": 27,
-      "linked_condition": "Severe hypertension",
-      "segment_node": "PT000117:SS-010:SEG-03"
-    },
-    {
-      "mrn_no": "PT000117",
       "event_index": 28,
       "linked_condition": "Acute on chronic kidney injury",
       "segment_node": "PT000117:SS-013:SEG-03"
-    },
-    {
-      "mrn_no": "PT000117",
-      "event_index": 29,
-      "linked_condition": "Hypertensive emergency"
     },
     {
       "mrn_no": "PT000117",
@@ -465,45 +241,9 @@
     },
     {
       "mrn_no": "PT000118",
-      "event_index": 26,
-      "linked_condition": "Chronic Obstructive Pulmonary Disease (COPD)",
-      "segment_node": "PT000118:SS-001:SEG-02"
-    },
-    {
-      "mrn_no": "PT000118",
-      "event_index": 27,
-      "linked_condition": "Chronic Heart Failure",
-      "segment_node": "PT000118:SS-003:SEG-04"
-    },
-    {
-      "mrn_no": "PT000118",
       "event_index": 28,
       "linked_condition": "Peptic ulcer disease",
       "segment_node": "PT000118:SS-004:SEG-04"
-    },
-    {
-      "mrn_no": "PT000118",
-      "event_index": 29,
-      "linked_condition": "Alcohol Use Disorder",
-      "segment_node": "PT000118:SS-005:SEG-01"
-    },
-    {
-      "mrn_no": "PT000118",
-      "event_index": 30,
-      "linked_condition": "Chronic Heart Failure",
-      "segment_node": "PT000118:SS-006:SEG-01"
-    },
-    {
-      "mrn_no": "PT000124",
-      "event_index": 26,
-      "linked_condition": "Type 1 Diabetes Mellitus",
-      "segment_node": "PT000124:SS-001:SEG-02"
-    },
-    {
-      "mrn_no": "PT000124",
-      "event_index": 27,
-      "linked_condition": "Chronic Heart Failure",
-      "segment_node": "PT000124:SS-003:SEG-02"
     },
     {
       "mrn_no": "PT000124",
@@ -513,32 +253,9 @@
     },
     {
       "mrn_no": "PT000124",
-      "event_index": 29,
-      "linked_condition": "Cardiomyopathy",
-      "segment_node": "PT000124:SS-012:SEG-04"
-    },
-    {
-      "mrn_no": "PT000124",
       "event_index": 30,
       "linked_condition": "Acute kidney injury",
       "segment_node": "PT000124:SS-015:SEG-02"
-    },
-    {
-      "mrn_no": "PT000126",
-      "event_index": 26,
-      "linked_condition": "Hypertensive emergency"
-    },
-    {
-      "mrn_no": "PT000132",
-      "event_index": 25,
-      "linked_condition": "Hyperthyroidism",
-      "segment_node": "PT000132:SS-001:SEG-02"
-    },
-    {
-      "mrn_no": "PT000132",
-      "event_index": 26,
-      "linked_condition": "Hyperthyroidism",
-      "segment_node": "PT000132:SS-002:SEG-01"
     },
     {
       "mrn_no": "PT000132",
@@ -553,16 +270,18 @@
       "segment_node": "PT000133:SS-012:SEG-01"
     },
     {
+      "mrn_no": "PT000135",
+      "event_index": 20,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000135:SS-013:SEG-02"
+      ]
+    },
+    {
       "mrn_no": "PT000136",
       "event_index": 26,
       "linked_condition": "Alcohol Use Disorder",
       "segment_node": "PT000136:SS-003:SEG-04"
-    },
-    {
-      "mrn_no": "PT000136",
-      "event_index": 27,
-      "linked_condition": "Cholera outbreak",
-      "segment_node": "PT000136:SS-005:SEG-03"
     },
     {
       "mrn_no": "PT000136",
@@ -575,12 +294,6 @@
       "event_index": 29,
       "linked_condition": "Chronic Liver Disease / Cirrhosis",
       "segment_node": "PT000136:SS-009:SEG-02"
-    },
-    {
-      "mrn_no": "PT000136",
-      "event_index": 30,
-      "linked_condition": "Alcohol Use Disorder",
-      "segment_node": "PT000136:SS-010:SEG-03"
     },
     {
       "mrn_no": "PT000142",
@@ -601,33 +314,12 @@
       "segment_node": "PT000143:SS-003:SEG-01"
     },
     {
-      "mrn_no": "PT000146",
-      "event_index": 26,
-      "linked_condition": "Hypertensive emergency"
-    },
-    {
-      "mrn_no": "PT000146",
-      "event_index": 27,
-      "linked_condition": "Anthrax",
-      "segment_node": "PT000146:SS-015:SEG-02"
-    },
-    {
-      "mrn_no": "PT000150",
-      "event_index": 20,
-      "linked_condition": "Acute Myocardial Infarction",
-      "segment_node": "PT000150:SS-005:SEG-01"
-    },
-    {
-      "mrn_no": "PT000150",
-      "event_index": 21,
-      "linked_condition": "Type 2 Diabetes Mellitus",
-      "segment_node": "PT000150:SS-016:SEG-02"
-    },
-    {
-      "mrn_no": "PT000158",
-      "event_index": 2,
-      "linked_condition": "Typhoid fever",
-      "segment_node": "PT000158:SS-005:SEG-01"
+      "mrn_no": "PT000155",
+      "event_index": 10,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000155:SS-027:SEG-02"
+      ]
     },
     {
       "mrn_no": "PT000159",
@@ -640,6 +332,14 @@
       "event_index": 18,
       "linked_condition": "Chronic post-stroke care",
       "segment_node": "PT000159:SS-003:SEG-01"
+    },
+    {
+      "mrn_no": "PT000159",
+      "event_index": 19,
+      "linked_condition": "Chronic post-stroke care",
+      "segment_nodes": [
+        "PT000159:SS-006:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000163",
@@ -655,18 +355,6 @@
     },
     {
       "mrn_no": "PT000167",
-      "event_index": 27,
-      "linked_condition": "Systemic Lupus Erythematosus",
-      "segment_node": "PT000167:SS-004:SEG-04"
-    },
-    {
-      "mrn_no": "PT000167",
-      "event_index": 28,
-      "linked_condition": "Chronic Kidney Disease",
-      "segment_node": "PT000167:SS-005:SEG-03"
-    },
-    {
-      "mrn_no": "PT000167",
       "event_index": 29,
       "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
       "segment_node": "PT000167:SS-009:SEG-04"
@@ -676,12 +364,6 @@
       "event_index": 30,
       "linked_condition": "Altered mental status or confusion triage",
       "segment_node": "PT000167:SS-009:SEG-01"
-    },
-    {
-      "mrn_no": "PT000169",
-      "event_index": 24,
-      "linked_condition": "Latent Autoimmune Diabetes in Adults (LADA)",
-      "segment_node": "PT000169:SS-001:SEG-02"
     },
     {
       "mrn_no": "PT000169",
@@ -696,46 +378,10 @@
       "segment_node": "PT000169:SS-007:SEG-02"
     },
     {
-      "mrn_no": "PT000169",
-      "event_index": 27,
-      "linked_condition": "Hashimoto's thyroiditis with hypothyroidism",
-      "segment_node": "PT000169:SS-009:SEG-01"
-    },
-    {
-      "mrn_no": "PT000169",
-      "event_index": 28,
-      "linked_condition": "Choking / Foreign Body Airway Obstruction",
-      "segment_node": "PT000169:SS-017:SEG-01"
-    },
-    {
-      "mrn_no": "PT000173",
-      "event_index": 26,
-      "linked_condition": "Chronic Kidney Disease",
-      "segment_node": "PT000173:SS-001:SEG-02"
-    },
-    {
       "mrn_no": "PT000173",
       "event_index": 27,
       "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
       "segment_node": "PT000173:SS-004:SEG-03"
-    },
-    {
-      "mrn_no": "PT000173",
-      "event_index": 28,
-      "linked_condition": "Hyperthyroidism",
-      "segment_node": "PT000173:SS-007:SEG-03"
-    },
-    {
-      "mrn_no": "PT000173",
-      "event_index": 29,
-      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)",
-      "segment_node": "PT000173:SS-014:SEG-03"
-    },
-    {
-      "mrn_no": "PT000173",
-      "event_index": 30,
-      "linked_condition": "Hyperthyroidism",
-      "segment_node": "PT000173:SS-017:SEG-02"
     },
     {
       "mrn_no": "PT000178",
@@ -748,18 +394,6 @@
       "event_index": 11,
       "linked_condition": "Massive Gastrointestinal Hemorrhage",
       "segment_node": "PT000180:SS-002:SEG-02"
-    },
-    {
-      "mrn_no": "PT000180",
-      "event_index": 12,
-      "linked_condition": "Acute Appendicitis with possible perforation",
-      "segment_node": "PT000180:SS-004:SEG-01"
-    },
-    {
-      "mrn_no": "PT000182",
-      "event_index": 26,
-      "linked_condition": "Type 2 Diabetes Mellitus",
-      "segment_node": "PT000182:SS-003:SEG-03"
     },
     {
       "mrn_no": "PT000182",
@@ -778,12 +412,6 @@
       "event_index": 29,
       "linked_condition": "Stroke / Cerebrovascular Accident (FAST criteria)",
       "segment_node": "PT000182:SS-022:SEG-01"
-    },
-    {
-      "mrn_no": "PT000183",
-      "event_index": 26,
-      "linked_condition": "Cerebral Palsy",
-      "segment_node": "PT000183:SS-002:SEG-04"
     },
     {
       "mrn_no": "PT000183",
@@ -810,12 +438,6 @@
       "segment_node": "PT000188:SS-001:SEG-01"
     },
     {
-      "mrn_no": "PT000188",
-      "event_index": 2,
-      "linked_condition": "Acute pyelonephritis",
-      "segment_node": "PT000188:SS-004:SEG-01"
-    },
-    {
       "mrn_no": "PT000189",
       "event_index": 18,
       "linked_condition": "Scorpion envenomation",
@@ -827,33 +449,6 @@
       "linked_condition": "Hypertensive Emergency"
     },
     {
-      "mrn_no": "PT000190",
-      "event_index": 27,
-      "linked_condition": "Diabetic Ketoacidosis"
-    },
-    {
-      "mrn_no": "PT000190",
-      "event_index": 28,
-      "linked_condition": "African Trypanosomiasis (Stage 2)",
-      "segment_node": "PT000190:SS-006:SEG-01"
-    },
-    {
-      "mrn_no": "PT000190",
-      "event_index": 29,
-      "linked_condition": "Hyperosmolar Hyperglycemic State"
-    },
-    {
-      "mrn_no": "PT000190",
-      "event_index": 30,
-      "linked_condition": "Hypertensive Emergency with Pulmonary Edema"
-    },
-    {
-      "mrn_no": "PT000191",
-      "event_index": 3,
-      "linked_condition": "COVID-19",
-      "segment_node": "PT000191:SS-002:SEG-02"
-    },
-    {
       "mrn_no": "PT000195",
       "event_index": 26,
       "linked_condition": "Cholera",
@@ -863,23 +458,6 @@
       "mrn_no": "PT000195",
       "event_index": 27,
       "linked_condition": "Hypertensive emergency"
-    },
-    {
-      "mrn_no": "PT000195",
-      "event_index": 28,
-      "linked_condition": "Stevens-Johnson Syndrome",
-      "segment_node": "PT000195:SS-008:SEG-03"
-    },
-    {
-      "mrn_no": "PT000195",
-      "event_index": 29,
-      "linked_condition": "Anaphylaxis",
-      "segment_node": "PT000195:SS-009:SEG-03"
-    },
-    {
-      "mrn_no": "PT000195",
-      "event_index": 30,
-      "linked_condition": "Diabetic ketoacidosis"
     },
     {
       "mrn_no": "PT000199",
@@ -895,11 +473,6 @@
     },
     {
       "mrn_no": "PT000199",
-      "event_index": 28,
-      "linked_condition": "Diabetic ketoacidosis"
-    },
-    {
-      "mrn_no": "PT000199",
       "event_index": 29,
       "linked_condition": "Acute severe asthma exacerbation",
       "segment_node": "PT000199:SS-008:SEG-02"
@@ -911,22 +484,10 @@
       "segment_node": "PT000200:SS-001:SEG-02"
     },
     {
-      "mrn_no": "PT000200",
-      "event_index": 27,
-      "linked_condition": "Asthma",
-      "segment_node": "PT000200:SS-009:SEG-03"
-    },
-    {
       "mrn_no": "PT000203",
       "event_index": 17,
       "linked_condition": "Falciparum malaria (recurrent)",
       "segment_node": "PT000203:SS-013:SEG-02"
-    },
-    {
-      "mrn_no": "PT000206",
-      "event_index": 1,
-      "linked_condition": "Typhoid fever",
-      "segment_node": "PT000206:SS-002:SEG-01"
     },
     {
       "mrn_no": "PT000206",
@@ -936,27 +497,9 @@
     },
     {
       "mrn_no": "PT000209",
-      "event_index": 26,
-      "linked_condition": "Acute decompensated heart failure",
-      "segment_node": "PT000209:SS-004:SEG-02"
-    },
-    {
-      "mrn_no": "PT000209",
       "event_index": 27,
       "linked_condition": "Extrapulmonary tuberculosis",
       "segment_node": "PT000209:SS-016:SEG-03"
-    },
-    {
-      "mrn_no": "PT000210",
-      "event_index": 26,
-      "linked_condition": "Type 2 Diabetes Mellitus",
-      "segment_node": "PT000210:SS-004:SEG-02"
-    },
-    {
-      "mrn_no": "PT000211",
-      "event_index": 25,
-      "linked_condition": "Hypertension",
-      "segment_node": "PT000211:SS-002:SEG-03"
     },
     {
       "mrn_no": "PT000213",
@@ -971,6 +514,14 @@
       "segment_node": "PT000214:SS-009:SEG-01"
     },
     {
+      "mrn_no": "PT000214",
+      "event_index": 3,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000214:SS-007:SEG-01"
+      ]
+    },
+    {
       "mrn_no": "PT000218",
       "event_index": 15,
       "linked_condition": "Acute pancreatitis",
@@ -978,21 +529,11 @@
     },
     {
       "mrn_no": "PT000221",
-      "event_index": 26,
-      "linked_condition": "Severe Plasmodium falciparum malaria",
-      "segment_node": "PT000221:SS-038:SEG-02"
-    },
-    {
-      "mrn_no": "PT000222",
-      "event_index": 26,
-      "linked_condition": "Hypertension",
-      "segment_node": "PT000222:SS-006:SEG-01"
-    },
-    {
-      "mrn_no": "PT000222",
       "event_index": 27,
-      "linked_condition": "Hypertension",
-      "segment_node": "PT000222:SS-011:SEG-03"
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000221:SS-022:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000227",
@@ -1008,12 +549,6 @@
     },
     {
       "mrn_no": "PT000227",
-      "event_index": 28,
-      "linked_condition": "Hypertension",
-      "segment_node": "PT000227:SS-014:SEG-03"
-    },
-    {
-      "mrn_no": "PT000227",
       "event_index": 29,
       "linked_condition": "Acute asthma exacerbation",
       "segment_node": "PT000227:SS-016:SEG-04"
@@ -1023,23 +558,6 @@
       "event_index": 30,
       "linked_condition": "Acute kidney injury",
       "segment_node": "PT000227:SS-017:SEG-03"
-    },
-    {
-      "mrn_no": "PT000239",
-      "event_index": 21,
-      "linked_condition": "Road traffic accident injury (polytrauma)",
-      "segment_node": "PT000239:SS-005:SEG-01"
-    },
-    {
-      "mrn_no": "PT000240",
-      "event_index": 26,
-      "linked_condition": "Scorpion envenomation",
-      "segment_node": "PT000240:SS-012:SEG-03"
-    },
-    {
-      "mrn_no": "PT000240",
-      "event_index": 27,
-      "linked_condition": "Hypertensive emergency"
     },
     {
       "mrn_no": "PT000240",
@@ -1073,8 +591,11 @@
     },
     {
       "mrn_no": "PT000250",
-      "event_index": 27,
-      "linked_condition": "Hypertensive emergency"
+      "event_index": 28,
+      "linked_condition": "Hypertensive emergency",
+      "segment_nodes": [
+        "PT000250:SS-019:SEG-03"
+      ]
     },
     {
       "mrn_no": "PT000260",
@@ -1083,22 +604,12 @@
       "segment_node": "PT000260:SS-007:SEG-04"
     },
     {
-      "mrn_no": "PT000273",
+      "mrn_no": "PT000263",
       "event_index": 12,
-      "linked_condition": "Cerebral Malaria",
-      "segment_node": "PT000273:SS-009:SEG-01"
-    },
-    {
-      "mrn_no": "PT000273",
-      "event_index": 13,
-      "linked_condition": "Cerebral Malaria",
-      "segment_node": "PT000273:SS-016:SEG-01"
-    },
-    {
-      "mrn_no": "PT000279",
-      "event_index": 1,
-      "linked_condition": "Cardiac Arrest",
-      "segment_node": "PT000279:SS-006:SEG-01"
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000263:SS-004:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000279",
@@ -1113,12 +624,6 @@
       "segment_node": "PT000283:SS-004:SEG-01"
     },
     {
-      "mrn_no": "PT000294",
-      "event_index": 16,
-      "linked_condition": "Asthma",
-      "segment_node": "PT000294:SS-008:SEG-01"
-    },
-    {
       "mrn_no": "PT000296",
       "event_index": 26,
       "linked_condition": "Meningococcal Meningitis",
@@ -1129,24 +634,6 @@
       "event_index": 27,
       "linked_condition": "Extrapulmonary Tuberculosis",
       "segment_node": "PT000296:SS-010:SEG-02"
-    },
-    {
-      "mrn_no": "PT000296",
-      "event_index": 28,
-      "linked_condition": "Acute Kidney Injury",
-      "segment_node": "PT000296:SS-011:SEG-03"
-    },
-    {
-      "mrn_no": "PT000301",
-      "event_index": 26,
-      "linked_condition": "Snake Envenomation with Systemic Toxicity",
-      "segment_node": "PT000301:SS-005:SEG-01"
-    },
-    {
-      "mrn_no": "PT000301",
-      "event_index": 27,
-      "linked_condition": "COPD exacerbation",
-      "segment_node": "PT000301:SS-008:SEG-02"
     },
     {
       "mrn_no": "PT000301",
@@ -1162,27 +649,9 @@
     },
     {
       "mrn_no": "PT000313",
-      "event_index": 26,
-      "linked_condition": "Chronic Liver Disease / Cirrhosis",
-      "segment_node": "PT000313:SS-010:SEG-01"
-    },
-    {
-      "mrn_no": "PT000313",
       "event_index": 27,
       "linked_condition": "Chest pain - cardiac vs non-cardiac evaluation",
       "segment_node": "PT000313:SS-018:SEG-02"
-    },
-    {
-      "mrn_no": "PT000314",
-      "event_index": 26,
-      "linked_condition": "Acute altered mental status (confusion)",
-      "segment_node": "PT000314:SS-006:SEG-03"
-    },
-    {
-      "mrn_no": "PT000314",
-      "event_index": 27,
-      "linked_condition": "Severe asthma exacerbation (status asthmaticus)",
-      "segment_node": "PT000314:SS-006:SEG-03"
     },
     {
       "mrn_no": "PT000314",
@@ -1197,44 +666,15 @@
     },
     {
       "mrn_no": "PT000316",
-      "event_index": 26,
-      "linked_condition": "Chronic Kidney Disease",
-      "segment_node": "PT000316:SS-003:SEG-04"
-    },
-    {
-      "mrn_no": "PT000316",
       "event_index": 27,
       "linked_condition": "Stevens-Johnson Syndrome",
       "segment_node": "PT000316:SS-007:SEG-02"
-    },
-    {
-      "mrn_no": "PT000320",
-      "event_index": 9,
-      "linked_condition": "Pediatric diarrhea with dehydration",
-      "segment_node": "PT000320:SS-003:SEG-02"
     },
     {
       "mrn_no": "PT000321",
       "event_index": 26,
       "linked_condition": "Type 2 Diabetes Mellitus",
       "segment_node": "PT000321:SS-006:SEG-01"
-    },
-    {
-      "mrn_no": "PT000321",
-      "event_index": 27,
-      "linked_condition": "Severe malaria (Plasmodium falciparum)",
-      "segment_node": "PT000321:SS-009:SEG-03"
-    },
-    {
-      "mrn_no": "PT000321",
-      "event_index": 28,
-      "linked_condition": "Typhoid fever",
-      "segment_node": "PT000321:SS-011:SEG-03"
-    },
-    {
-      "mrn_no": "PT000322",
-      "event_index": 26,
-      "linked_condition": "Acute confusional state (delirium)"
     },
     {
       "mrn_no": "PT000324",
@@ -1249,22 +689,40 @@
       "segment_node": "PT000324:SS-039:SEG-01"
     },
     {
+      "mrn_no": "PT000325",
+      "event_index": 20,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000325:SS-007:SEG-01"
+      ]
+    },
+    {
       "mrn_no": "PT000327",
       "event_index": 2,
       "linked_condition": "Rodenticide (rat poison) ingestion",
       "segment_node": "PT000327:SS-001:SEG-03"
     },
     {
-      "mrn_no": "PT000330",
-      "event_index": 22,
-      "linked_condition": "Type 2 Diabetes Mellitus",
-      "segment_node": "PT000330:SS-015:SEG-01"
+      "mrn_no": "PT000328",
+      "event_index": 4,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000328:SS-002:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000330",
       "event_index": 23,
       "linked_condition": "Hypertension",
       "segment_node": "PT000330:SS-017:SEG-02"
+    },
+    {
+      "mrn_no": "PT000330",
+      "event_index": 24,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000330:SS-013:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000342",
@@ -1285,33 +743,23 @@
       "segment_node": "PT000345:SS-003:SEG-02"
     },
     {
-      "mrn_no": "PT000348",
-      "event_index": 26,
-      "linked_condition": "COVID-19 infection",
-      "segment_node": "PT000348:SS-016:SEG-03"
-    },
-    {
-      "mrn_no": "PT000350",
-      "event_index": 26,
-      "linked_condition": "Pulmonary Tuberculosis",
-      "segment_node": "PT000350:SS-001:SEG-03"
-    },
-    {
       "mrn_no": "PT000350",
       "event_index": 27,
       "linked_condition": "Acute confusional state (delirium)"
     },
     {
       "mrn_no": "PT000350",
-      "event_index": 28,
-      "linked_condition": "Pulmonary Tuberculosis",
-      "segment_node": "PT000350:SS-007:SEG-03"
-    },
-    {
-      "mrn_no": "PT000350",
       "event_index": 29,
       "linked_condition": "Late-onset systemic lupus erythematosus flare",
       "segment_node": "PT000350:SS-012:SEG-03"
+    },
+    {
+      "mrn_no": "PT000352",
+      "event_index": 8,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000352:SS-013:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000354",
@@ -1321,67 +769,17 @@
     },
     {
       "mrn_no": "PT000354",
-      "event_index": 27,
-      "linked_condition": "Hypertensive Emergency"
-    },
-    {
-      "mrn_no": "PT000354",
-      "event_index": 28,
-      "linked_condition": "Schizophrenia Exacerbation",
-      "segment_node": "PT000354:SS-017:SEG-01"
-    },
-    {
-      "mrn_no": "PT000354",
-      "event_index": 29,
-      "linked_condition": "Diabetic Ketoacidosis"
+      "event_index": 30,
+      "linked_condition": "Hypertension",
+      "segment_nodes": [
+        "PT000354:SS-011:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000356",
       "event_index": 1,
       "linked_condition": "Acute Myocardial Infarction",
       "segment_node": "PT000356:SS-009:SEG-02"
-    },
-    {
-      "mrn_no": "PT000362",
-      "event_index": 16,
-      "linked_condition": "Accidental pediatric drug overdose",
-      "segment_node": "PT000362:SS-008:SEG-01"
-    },
-    {
-      "mrn_no": "PT000364",
-      "event_index": 26,
-      "linked_condition": "Suicidal Ideation with Active Plan",
-      "segment_node": "PT000364:SS-010:SEG-02"
-    },
-    {
-      "mrn_no": "PT000367",
-      "event_index": 26,
-      "linked_condition": "Epilepsy - status epilepticus",
-      "segment_node": "PT000367:SS-005:SEG-03"
-    },
-    {
-      "mrn_no": "PT000367",
-      "event_index": 27,
-      "linked_condition": "Extrapulmonary tuberculosis",
-      "segment_node": "PT000367:SS-011:SEG-03"
-    },
-    {
-      "mrn_no": "PT000367",
-      "event_index": 28,
-      "linked_condition": "Stevens‑Johnson syndrome",
-      "segment_node": "PT000367:SS-017:SEG-01"
-    },
-    {
-      "mrn_no": "PT000368",
-      "event_index": 14,
-      "linked_condition": "Severe malaria (Plasmodium falciparum)",
-      "segment_node": "PT000368:SS-001:SEG-03"
-    },
-    {
-      "mrn_no": "PT000369",
-      "event_index": 25,
-      "linked_condition": "Type 2 Diabetes Mellitus",
-      "segment_node": "PT000369:SS-015:SEG-02"
     },
     {
       "mrn_no": "PT000371",
@@ -1402,45 +800,26 @@
       "segment_node": "PT000376:SS-005:SEG-03"
     },
     {
-      "mrn_no": "PT000377",
-      "event_index": 26,
-      "linked_condition": "Acute severe asthma exacerbation",
-      "segment_node": "PT000377:SS-008:SEG-02"
-    },
-    {
       "mrn_no": "PT000383",
       "event_index": 26,
       "linked_condition": "Chronic Heart Failure",
       "segment_node": "PT000383:SS-004:SEG-04"
     },
     {
-      "mrn_no": "PT000383",
-      "event_index": 27,
-      "linked_condition": "Alcohol Use Disorder",
-      "segment_node": "PT000383:SS-009:SEG-02"
-    },
-    {
-      "mrn_no": "PT000383",
-      "event_index": 28,
-      "linked_condition": "Chronic Heart Failure",
-      "segment_node": "PT000383:SS-010:SEG-03"
-    },
-    {
       "mrn_no": "PT000387",
-      "event_index": 22,
-      "linked_condition": "Hyperglycemic crisis (possible hyperosmolar hyperglycemic state)"
+      "event_index": 23,
+      "linked_condition": "Hyperglycemic crisis (possible hyperosmolar hyperglycemic state)",
+      "segment_nodes": [
+        "PT000387:SS-018:SEG-02"
+      ]
     },
     {
-      "mrn_no": "PT000394",
-      "event_index": 26,
-      "linked_condition": "Severe Sepsis / Septic Shock",
-      "segment_node": "PT000394:SS-013:SEG-01"
-    },
-    {
-      "mrn_no": "PT000398",
-      "event_index": 2,
-      "linked_condition": "Life‑threatening asthma exacerbation",
-      "segment_node": "PT000398:SS-006:SEG-02"
+      "mrn_no": "PT000401",
+      "event_index": 3,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000401:SS-004:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000405",
@@ -1449,22 +828,12 @@
       "segment_node": "PT000405:SS-001:SEG-02"
     },
     {
-      "mrn_no": "PT000406",
-      "event_index": 26,
-      "linked_condition": "Type 2 Diabetes Mellitus",
-      "segment_node": "PT000406:SS-005:SEG-02"
-    },
-    {
-      "mrn_no": "PT000409",
-      "event_index": 12,
-      "linked_condition": "Traditional herbal concoction toxicity",
-      "segment_node": "PT000409:SS-009:SEG-01"
-    },
-    {
-      "mrn_no": "PT000419",
-      "event_index": 11,
-      "linked_condition": "Type 1 Diabetes Mellitus",
-      "segment_node": "PT000419:SS-017:SEG-01"
+      "mrn_no": "PT000405",
+      "event_index": 13,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000405:SS-015:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000422",
@@ -1473,28 +842,26 @@
       "segment_node": "PT000422:SS-001:SEG-02"
     },
     {
-      "mrn_no": "PT000424",
-      "event_index": 19,
-      "linked_condition": "Acute alcohol intoxication",
-      "segment_node": "PT000424:SS-011:SEG-01"
-    },
-    {
-      "mrn_no": "PT000428",
-      "event_index": 26,
-      "linked_condition": "Type 2 Diabetes Mellitus – Diabetic Ketoacidosis",
-      "segment_node": "PT000428:SS-001:SEG-01"
-    },
-    {
-      "mrn_no": "PT000428",
-      "event_index": 27,
-      "linked_condition": "Chronic Liver Disease / Cirrhosis – Acute Decompensation with Spontaneous Bacterial Peritonitis",
-      "segment_node": "PT000428:SS-027:SEG-03"
+      "mrn_no": "PT000422",
+      "event_index": 10,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000422:SS-005:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000428",
       "event_index": 28,
       "linked_condition": "Altered Mental Status – Acute Hepatic Encephalopathy",
       "segment_node": "PT000428:SS-028:SEG-02"
+    },
+    {
+      "mrn_no": "PT000435",
+      "event_index": 17,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000435:SS-009:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000436",
@@ -1509,22 +876,10 @@
       "segment_node": "PT000437:SS-012:SEG-02"
     },
     {
-      "mrn_no": "PT000438",
-      "event_index": 13,
-      "linked_condition": "Mushroom/plant poisoning",
-      "segment_node": "PT000438:SS-011:SEG-02"
-    },
-    {
       "mrn_no": "PT000440",
       "event_index": 17,
       "linked_condition": "Type 2 Diabetes Mellitus (acute decompensation)",
       "segment_node": "PT000440:SS-012:SEG-03"
-    },
-    {
-      "mrn_no": "PT000441",
-      "event_index": 26,
-      "linked_condition": "Type 2 Diabetes Mellitus",
-      "segment_node": "PT000441:SS-001:SEG-02"
     },
     {
       "mrn_no": "PT000441",
@@ -1545,6 +900,22 @@
       "segment_node": "PT000441:SS-010:SEG-02"
     },
     {
+      "mrn_no": "PT000448",
+      "event_index": 17,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000448:SS-001:SEG-04"
+      ]
+    },
+    {
+      "mrn_no": "PT000449",
+      "event_index": 23,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000449:SS-013:SEG-02"
+      ]
+    },
+    {
       "mrn_no": "PT000455",
       "event_index": 20,
       "linked_condition": "Scorpion sting",
@@ -1561,18 +932,6 @@
       "event_index": 7,
       "linked_condition": "Alcohol poisoning / intoxication",
       "segment_node": "PT000462:SS-001:SEG-03"
-    },
-    {
-      "mrn_no": "PT000465",
-      "event_index": 18,
-      "linked_condition": "Massive Gastrointestinal Hemorrhage",
-      "segment_node": "PT000465:SS-016:SEG-02"
-    },
-    {
-      "mrn_no": "PT000467",
-      "event_index": 26,
-      "linked_condition": "Sickle Cell Disease",
-      "segment_node": "PT000467:SS-005:SEG-03"
     },
     {
       "mrn_no": "PT000467",
@@ -1611,16 +970,18 @@
       "segment_node": "PT000475:SS-010:SEG-01"
     },
     {
-      "mrn_no": "PT000475",
-      "event_index": 30,
-      "linked_condition": "Hypertension",
-      "segment_node": "PT000475:SS-013:SEG-04"
-    },
-    {
       "mrn_no": "PT000485",
       "event_index": 19,
       "linked_condition": "Stroke / Cerebrovascular Accident (FAST criteria)",
       "segment_node": "PT000485:SS-002:SEG-01"
+    },
+    {
+      "mrn_no": "PT000485",
+      "event_index": 20,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000485:SS-008:SEG-01"
+      ]
     },
     {
       "mrn_no": "PT000490",
@@ -1635,25 +996,15 @@
       "segment_node": "PT000490:SS-018:SEG-01"
     },
     {
-      "mrn_no": "PT000495",
+      "mrn_no": "PT000492",
       "event_index": 26,
-      "linked_condition": "Chronic Liver Disease / Cirrhosis",
-      "segment_node": "PT000495:SS-017:SEG-01"
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "PT000492:SS-028:SEG-01"
+      ]
     }
   ],
   "eval": [
-    {
-      "mrn_no": "EV000016",
-      "event_index": 4,
-      "linked_condition": "Severe thermal burn (>20% total body surface area)",
-      "segment_node": "EV000016:SS-002:SEG-01"
-    },
-    {
-      "mrn_no": "EV000071",
-      "event_index": 25,
-      "linked_condition": "Road traffic accident injury (polytrauma)",
-      "segment_node": "EV000071:SS-007:SEG-01"
-    },
     {
       "mrn_no": "EV000100",
       "event_index": 1,
@@ -1662,51 +1013,15 @@
     },
     {
       "mrn_no": "EV000110",
-      "event_index": 23,
-      "linked_condition": "Typhoid Fever",
-      "segment_node": "EV000110:SS-002:SEG-02"
-    },
-    {
-      "mrn_no": "EV000110",
       "event_index": 24,
       "linked_condition": "Cardiac Arrest",
       "segment_node": "EV000110:SS-004:SEG-01"
-    },
-    {
-      "mrn_no": "EV000117",
-      "event_index": 1,
-      "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)",
-      "segment_node": "EV000117:SS-001:SEG-01"
-    },
-    {
-      "mrn_no": "EV000122",
-      "event_index": 7,
-      "linked_condition": "Polytrauma due to road traffic accident",
-      "segment_node": "EV000122:SS-001:SEG-03"
-    },
-    {
-      "mrn_no": "EV000135",
-      "event_index": 8,
-      "linked_condition": "Near-drowning",
-      "segment_node": "EV000135:SS-001:SEG-02"
-    },
-    {
-      "mrn_no": "EV000139",
-      "event_index": 1,
-      "linked_condition": "Severe Malaria with Complications (severe anemia, hypoglycemia)",
-      "segment_node": "EV000139:SS-001:SEG-01"
     },
     {
       "mrn_no": "EV000141",
       "event_index": 11,
       "linked_condition": "Severe Traumatic Brain Injury",
       "segment_node": "EV000141:SS-002:SEG-01"
-    },
-    {
-      "mrn_no": "EV000141",
-      "event_index": 12,
-      "linked_condition": "Near-Drowning",
-      "segment_node": "EV000141:SS-004:SEG-01"
     },
     {
       "mrn_no": "EV000148",
@@ -1727,46 +1042,24 @@
       "segment_node": "EV000160:SS-004:SEG-04"
     },
     {
-      "mrn_no": "EV000160",
-      "event_index": 25,
-      "linked_condition": "Cardiac Arrest",
-      "segment_node": "EV000160:SS-005:SEG-03"
-    },
-    {
-      "mrn_no": "EV000162",
-      "event_index": 5,
-      "linked_condition": "Traditional herbal concoction toxicity",
-      "segment_node": "EV000162:SS-002:SEG-02"
-    },
-    {
       "mrn_no": "EV000167",
       "event_index": 12,
       "linked_condition": "Migraine without aura",
       "segment_node": "EV000167:SS-003:SEG-01"
     },
     {
-      "mrn_no": "EV000180",
-      "event_index": 1,
-      "linked_condition": "Severe Pneumonia with Respiratory Distress",
-      "segment_node": "EV000180:SS-001:SEG-02"
-    },
-    {
-      "mrn_no": "EV000181",
-      "event_index": 25,
-      "linked_condition": "Massive Gastrointestinal Hemorrhage",
-      "segment_node": "EV000181:SS-005:SEG-03"
+      "mrn_no": "EV000178",
+      "event_index": 16,
+      "linked_condition": "Amputee rehabilitation / prosthetic care",
+      "segment_nodes": [
+        "EV000178:SS-004:SEG-03"
+      ]
     },
     {
       "mrn_no": "EV000188",
       "event_index": 8,
       "linked_condition": "Severe Burns (>20% total body surface area)",
       "segment_node": "EV000188:SS-005:SEG-01"
-    },
-    {
-      "mrn_no": "EV000200",
-      "event_index": 7,
-      "linked_condition": "Typhoid Fever (suspected recurrence)",
-      "segment_node": "EV000200:SS-001:SEG-02"
     },
     {
       "mrn_no": "EV000212",
@@ -1779,12 +1072,6 @@
       "event_index": 4,
       "linked_condition": "Meningococcal meningitis",
       "segment_node": "EV000214:SS-001:SEG-01"
-    },
-    {
-      "mrn_no": "EV000222",
-      "event_index": 1,
-      "linked_condition": "Foreign Body Airway Obstruction",
-      "segment_node": "EV000222:SS-001:SEG-02"
     }
   ]
 }

@@ -54678,6 +54678,37 @@
             "Tired-appearing, normal examination, ISI score 17, BMI 21.4"
           ]
         }
+      },
+      {
+        "event_index": 16,
+        "planned_date_offset": "-480 days",
+        "care_setting": "Emergency Department",
+        "severity": "Moderate",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Amputee rehabilitation / prosthetic care",
+        "encounter_summary": "Nyasha arrived at the emergency department by ambulance after calling for help due to increasing pain and swelling in her left below‑knee stump that has been worsening over the past two weeks. She reports that the discomfort seems related to meals, has been resting and drinking fluids, and is anxious about the cost of prosthetic fitting. Examination shows a clean, well‑healed stump with mild erythema and a heart rate of 108 bpm, blood pressure 110/70 mmHg, temperature 36.8 °C; a plain X‑ray of the residual limb shows no new fracture or infection. The clinician advises that home care with wound cleaning and analgesia can be continued, but that definitive prosthetic evaluation is needed, and a follow‑up appointment at the prosthetics clinic is arranged, pending the patient’s ability to attend. The patient declines immediate referral, opting to monitor at home and will contact the clinic if pain worsens or signs of infection appear.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Amputee rehabilitation / prosthetic care need"
+          ],
+          "vitals_highlights": [
+            "Tachycardia ~108 bpm",
+            "BP 110/70 mmHg",
+            "Temp 36.8°C"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [
+            "Limb X‑ray: no acute fracture"
+          ],
+          "medication_highlights": [
+            "Paracetamol 1 g orally as needed for pain"
+          ],
+          "note_highlights": [
+            "Patient reports stump pain worsens after meals, fears prosthetic cost, prefers home management",
+            "Stump clean, mild erythema, no infection signs"
+          ]
+        }
       }
     ],
     "pregnancy_status": "No current or prior pregnancy",
