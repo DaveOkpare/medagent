@@ -105392,7 +105392,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 192.2,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -114379,7 +114379,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 112.6,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -126822,7 +126822,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 119.3,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -127167,7 +127167,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 119.3,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -127406,7 +127406,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 119.3,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -150774,7 +150774,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 215.3,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -151595,7 +151595,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 215.3,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -151835,7 +151835,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 215.3,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -167346,7 +167346,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 106.6,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -168494,7 +168494,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 106.6,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -247454,7 +247454,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 229.2,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -324503,7 +324503,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 277.7,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -370824,7 +370824,7 @@
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "four times daily",
-          "duration": "indefinite",
+          "duration": "7 days, reducing",
           "adherence_status_verified": true
         },
         {
@@ -450241,7 +450241,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 92.4,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",

@@ -68,6 +68,35 @@ UNITS_PER_HOUR = DosageUnit.UNITS_PER_HOUR.value
 
 ARTESUNATE_MG_PER_KG = 2.4
 ARTESUNATE_MIN_WEIGHT_KG = 5.0
+TREATMENT_DOSE_ENOXAPARIN_MG_PER_KG = 1.0
+# Drugs dosed by body weight. A fixed total for every patient is the commonest way these go wrong:
+# 144 mg of artesunate is right for a sixty-kilogram adult and a third of the dose for a
+# hundred-and-ten-kilogram one. `at_frequency` names the schedule that makes the order a weight-based
+# one at all: enoxaparin twelve-hourly is a treatment dose and follows the weight, while enoxaparin
+# once daily is the fixed 40 mg prophylactic dose and must be left alone.
+WEIGHT_BASED_DOSES = {
+    "artesunate": {"mg_per_kg": ARTESUNATE_MG_PER_KG, "at_frequency": None},
+    "enoxaparin": {"mg_per_kg": TREATMENT_DOSE_ENOXAPARIN_MG_PER_KG,
+                   "at_frequency": Frequency.EVERY_12_HOURS.value},
+}
+# How far a total may sit from the weight-based figure before it is the wrong dose rather than rounding
+# to a vial or a syringe size.
+WEIGHT_DOSE_TOLERANCE = 0.2
+MIN_DOSING_WEIGHT_KG = ARTESUNATE_MIN_WEIGHT_KG
+# Multibacillary leprosy is treated with three drugs; two of them is a regimen that breeds resistance.
+MULTIBACILLARY_LEPROSY = re.compile(r"multibacillary|lepromatous|borderline leproma", re.I)
+CLOFAZIMINE = {"drug_name": "clofazimine", "dosage": 50.0, "dosage_unit": "mg", "route": "oral",
+               "frequency": ONCE_DAILY, "duration": "12 months", "adherence_status_verified": True}
+# The regimen as the note writes it, so the third drug can be added to the prose and the orders together.
+DAPSONE_DOSE = re.compile(r"dapsone\s+\d+(?:\.\d+)?\s*mg(?:\s+oral)?(?:\s+daily)?", re.I)
+CLOFAZIMINE_IN_PROSE = ", clofazimine 50 mg daily"
+# Chlordiazepoxide covers the days of alcohol withdrawal and is not a maintenance drug.
+CHLORDIAZEPOXIDE = re.compile(r"chlordiazepoxide", re.I)
+LONG_TERM = re.compile(r"long.term|indefinite|ongoing|continuous|maintenance", re.I)
+WITHDRAWAL_COURSE = "7 days, reducing"
+# The smallest capsule the drug is made in; anything below it is a dose nobody could dispense.
+SMALLEST_CHLORDIAZEPOXIDE_CAPSULE_MG = 5.0
+WITHDRAWAL_CHLORDIAZEPOXIDE_MG = 10.0
 # Maximum licensed daily dose, above which the number belongs to another drug.
 DAILY_MAXIMUM_MG = {"atorvastatin": 80.0, "hydrochlorothiazide": 50.0, "simvastatin": 80.0}
 # Levetiracetam charted in micrograms by a subcutaneous or intramuscular route is an
@@ -117,8 +146,123 @@ def correct_orders(events: List[Dict[str, Any]], weight_kg: Optional[float], tal
         for order in orders:
             changed += 1 if _correct_order(order, weight_kg, tally) else 0
             changed += 1 if _cap_retinol_in_pregnancy(order, event, tally) else 0
+            changed += 1 if _dose_by_weight(order, weight_kg, tally) else 0
+            changed += 1 if _correct_withdrawal_course(order, tally) else 0
         changed += _complete_regimen(event, orders, tally)
+        changed += _complete_leprosy_regimen(event, orders, tally)
     return changed
+
+
+def _dose_by_weight(order: Dict[str, Any], weight_kg: Optional[float], tally: Counter) -> bool:
+    """Put a weight-based drug on this patient's weight.
+
+    Args:
+        order: One medication order, corrected in place.
+        weight_kg: The patient's weight.
+        tally: Counter of what was corrected, updated in place.
+
+    Returns:
+        Whether the order changed.
+    """
+    rule = _weight_rule(order)
+    if rule is None or not weight_kg:
+        return False
+    wanted = round(rule["mg_per_kg"] * max(weight_kg, MIN_DOSING_WEIGHT_KG), 1)
+    charted = order.get("dosage") or 0.0
+    if abs(charted - wanted) / wanted <= WEIGHT_DOSE_TOLERANCE:
+        return False
+    order["dosage"] = wanted
+    tally["a weight-based dose charted as a fixed amount"] += 1
+    return True
+
+
+def _weight_rule(order: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The weight-based dosing rule this order falls under, or `None` if it is not one."""
+    if order.get("dosage_unit") != DosageUnit.MG.value:
+        return None
+    drug = (order.get("drug_name") or "").lower()
+    rule = next((rule for name, rule in WEIGHT_BASED_DOSES.items() if name in drug), None)
+    if rule is None:
+        return None
+    at_frequency = rule["at_frequency"]
+    if at_frequency is not None and order.get("frequency") != at_frequency:
+        return None
+    return rule
+
+
+def _correct_withdrawal_course(order: Dict[str, Any], tally: Counter) -> bool:
+    """Hold chlordiazepoxide to a withdrawal course at a dose that can be dispensed.
+
+    Args:
+        order: One medication order, corrected in place.
+        tally: Counter of what was corrected, updated in place.
+
+    Returns:
+        Whether the order changed.
+    """
+    if not CHLORDIAZEPOXIDE.search(order.get("drug_name") or ""):
+        return False
+    changed = False
+    if LONG_TERM.search(str(order.get("duration") or "")):
+        order["duration"] = WITHDRAWAL_COURSE
+        tally["a withdrawal drug charted as maintenance"] += 1
+        changed = True
+    below_capsule = (order.get("dosage") or 0.0) < SMALLEST_CHLORDIAZEPOXIDE_CAPSULE_MG
+    if below_capsule and order.get("dosage_unit") == DosageUnit.MG.value:
+        order["dosage"] = WITHDRAWAL_CHLORDIAZEPOXIDE_MG
+        tally["a dose below the smallest capsule of the drug"] += 1
+        changed = True
+    return changed
+
+
+def _complete_leprosy_regimen(event: Dict[str, Any], orders: List[Dict[str, Any]], tally: Counter) -> int:
+    """Give multibacillary leprosy the third drug of its regimen, in the orders and in the note.
+
+    Only a note that writes the regimen out is corrected, so that the orders and the prose always
+    name the same three drugs.
+
+    Args:
+        event: One EMR event, read for what was diagnosed and corrected in place.
+        orders: Its medication orders, appended to in place.
+        tally: Counter of what was corrected, updated in place.
+
+    Returns:
+        How many orders were added.
+    """
+    named = " ".join(str(order.get("drug_name") or "") for order in orders).lower()
+    if not MULTIBACILLARY_LEPROSY.search(_recorded(event)) or "clofazimine" in named:
+        return 0
+    if "rifampicin" not in named or not _name_the_third_drug(event):
+        return 0
+    orders.append(dict(CLOFAZIMINE))
+    tally["multibacillary leprosy treated without clofazimine"] += 1
+    return 1
+
+
+def _name_the_third_drug(event: Dict[str, Any]) -> bool:
+    """Add clofazimine to the regimen wherever the note writes a dapsone dose.
+
+    Args:
+        event: One EMR event, whose note is corrected in place.
+
+    Returns:
+        Whether the note names the regimen, and so was corrected.
+    """
+    note = (event.get("note") or {}).get("note") or {}
+    written = {field: value for field, value in note.items()
+               if isinstance(value, str) and DAPSONE_DOSE.search(value)}
+    for field, value in written.items():
+        note[field] = DAPSONE_DOSE.sub(lambda found: found.group(0) + CLOFAZIMINE_IN_PROSE, value, count=1)
+    return bool(written)
+
+
+def _recorded(event: Dict[str, Any]) -> str:
+    """What this visit says was wrong, as one string: the condition, the diagnoses and the note."""
+    meta = event.get("metadata") or {}
+    note = (event.get("note") or {}).get("note") or {}
+    return " ; ".join([str(meta.get("linked_condition") or "")]
+                      + [str(entry.get("name") or "") for entry in meta.get("diagnoses") or []]
+                      + [str(value) for value in note.values() if isinstance(value, str)])
 
 
 def _correct_order(order: Dict[str, Any], weight_kg: Optional[float], tally: Counter) -> bool:

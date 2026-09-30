@@ -70976,7 +70976,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 187.2,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -366679,9 +366679,9 @@
         "note": {
           "admission_diagnosis": "Multibacillary leprosy with type 1 reaction and neuritis (severe)",
           "discharge_diagnosis": "Multibacillary leprosy with type 1 reaction and neuritis",
-          "hospital_course_narrative": "Adama Koroma was admitted with painful, swollen peripheral nerves and new intrinsic hand weakness of three weeks' duration. On arrival (Day 1, 06:00) her vitals were BP 112/78 mmHg, PR 73 bpm, Temp 36.5 °C, RR 18/min, SpO2 98% on room air and she weighed 68 kg. She had thickened, tender nerves over the ulnar and median distributions, anaesthetic skin patches and more than five lesions, fulfilling WHO criteria for multibacillary disease. She was started on supervised monthly rifampicin 600 mg, daily dapsone 100 mg and oral prednisolone 40 mg with a planned taper over 20 weeks. \nDay 1 was marked by severe neuritic pain (pain score 7 at 12:00) and a modest inflammatory response (WCC 16.8 ×10⁹/L, CRP not recorded). Fluid replacement was initiated (800 ml oral, 500 ml IV) and electrolytes were corrected. By the evening her pain had fallen to 5 and vitals were stabilising (BP 106/72 mmHg, PR 75 bpm). \nOn Day 2 the prednisolone dose was continued and pain further improved to a score of 2‑3. Serial full blood counts showed falling leukocytosis (WCC 12.0 ×10⁹/L) and a modest rise in haemoglobin (10.0 g/dL). Sodium and potassium remained low but were trending upward with daily electrolyte replacement; creatinine fell from 162 to 150 µmol/L. Oral intake increased to 1 000 ml and IV fluids were weaned. \nDay 3 marked the start of clinical stability. Pain was nil (pain score 0), hand grip was returning and the patient was able to ambulate with a cane. Full blood count repeated on this day showed haemoglobin 10.0 g/dL, WCC 12.0 ×10⁹/L, electrolytes approaching normal (Na⁺ 134 mmol/L, K⁺ 3.5 mmol/L) and creatinine 130 µmol/L. No further IV fluids were required. \nDays 4 and 5 were essentially a convalescent phase. Haemoglobin rose to 11.0 g/dL, WCC normalised (8.0 ×10⁹/L), sodium and potassium were within reference ranges and creatinine reached 100 µmol/L. The patient ate a regular diet, walked independently and demonstrated no new skin breakdown. She was discharged on Day 5 in a stable condition with the full 12‑month multidrug regimen, instructions for daily nerve function monitoring, self‑care of hands and feet, and contact screening with single‑dose rifampicin for close household members.",
+          "hospital_course_narrative": "Adama Koroma was admitted with painful, swollen peripheral nerves and new intrinsic hand weakness of three weeks' duration. On arrival (Day 1, 06:00) her vitals were BP 112/78 mmHg, PR 73 bpm, Temp 36.5 °C, RR 18/min, SpO2 98% on room air and she weighed 68 kg. She had thickened, tender nerves over the ulnar and median distributions, anaesthetic skin patches and more than five lesions, fulfilling WHO criteria for multibacillary disease. She was started on supervised monthly rifampicin 600 mg, daily dapsone 100 mg, clofazimine 50 mg daily and oral prednisolone 40 mg with a planned taper over 20 weeks. \nDay 1 was marked by severe neuritic pain (pain score 7 at 12:00) and a modest inflammatory response (WCC 16.8 ×10⁹/L, CRP not recorded). Fluid replacement was initiated (800 ml oral, 500 ml IV) and electrolytes were corrected. By the evening her pain had fallen to 5 and vitals were stabilising (BP 106/72 mmHg, PR 75 bpm). \nOn Day 2 the prednisolone dose was continued and pain further improved to a score of 2‑3. Serial full blood counts showed falling leukocytosis (WCC 12.0 ×10⁹/L) and a modest rise in haemoglobin (10.0 g/dL). Sodium and potassium remained low but were trending upward with daily electrolyte replacement; creatinine fell from 162 to 150 µmol/L. Oral intake increased to 1 000 ml and IV fluids were weaned. \nDay 3 marked the start of clinical stability. Pain was nil (pain score 0), hand grip was returning and the patient was able to ambulate with a cane. Full blood count repeated on this day showed haemoglobin 10.0 g/dL, WCC 12.0 ×10⁹/L, electrolytes approaching normal (Na⁺ 134 mmol/L, K⁺ 3.5 mmol/L) and creatinine 130 µmol/L. No further IV fluids were required. \nDays 4 and 5 were essentially a convalescent phase. Haemoglobin rose to 11.0 g/dL, WCC normalised (8.0 ×10⁹/L), sodium and potassium were within reference ranges and creatinine reached 100 µmol/L. The patient ate a regular diet, walked independently and demonstrated no new skin breakdown. She was discharged on Day 5 in a stable condition with the full 12‑month multidrug regimen, instructions for daily nerve function monitoring, self‑care of hands and feet, and contact screening with single‑dose rifampicin for close household members.",
           "discharge_condition": "Alert, eating a regular diet, ambulating independently, pain‑free, hand grip improving, no new skin ulceration, able to perform self‑care.",
-          "post_discharge_plan": "Continue WHO multidrug therapy (rifampicin 600 mg monthly, dapsone 100 mg daily) for 12 months; continue prednisolone taper as prescribed; monitor nerve function daily for the first two weeks and then weekly; practice hand and foot self‑care, keep lesions clean and covered; arrange household contact screening with single‑dose rifampicin prophylaxis; return urgently if painful nerves recur, new weakness, eye redness, visual changes, or any skin ulceration."
+          "post_discharge_plan": "Continue WHO multidrug therapy (rifampicin 600 mg monthly, dapsone 100 mg daily, clofazimine 50 mg daily) for 12 months; continue prednisolone taper as prescribed; monitor nerve function daily for the first two weeks and then weekly; practice hand and foot self‑care, keep lesions clean and covered; arrange household contact screening with single‑dose rifampicin prophylaxis; return urgently if painful nerves recur, new weakness, eye redness, visual changes, or any skin ulceration."
         }
       },
       "lab_results": [
@@ -367093,6 +367093,15 @@
           "route": "oral",
           "frequency": "once daily",
           "duration": "tapered over 20 weeks",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "clofazimine",
+          "dosage": 50.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "12 months",
           "adherence_status_verified": true
         }
       ],
@@ -368177,9 +368186,9 @@
         "note": {
           "admission_diagnosis": "Multibacillary leprosy with type‑1 reaction and neuritis – severe presentation",
           "discharge_diagnosis": "Multibacillary leprosy with type‑1 reaction and neuritis",
-          "hospital_course_narrative": "Adama presented with three weeks of painful, swollen hands, new weakness in grip and incomplete eye closure. She had been applying a locally prepared herbal leaf paste to the affected nerves, but symptoms worsened, prompting admission. On arrival (Day 1, 06:00) vital signs were BP 120/76 mmHg, pulse 78 bpm, temperature 37.0 °C, respiratory rate 16 /min and SpO₂ 98 % on room air; weight 68 kg. Physical examination showed thickened, tender peripheral nerves, loss of sensation over anaesthetic patches and more than five hypopigmented lesions, fulfilling WHO criteria for multibacillary disease. No foot ulcers were present. Baseline laboratory screening (Admission Screen) demonstrated anaemia (Hb 9.4 g/dL), leukocytosis (WCC 16.8 ×10⁹/L), hyponatraemia (Na 131 mmol/L), hypokalaemia (K 3.2 mmol/L), impaired renal function (creatinine 162 µmol/L) and hypoglycaemia (RBG 3.1 mmol/L). She was started on the WHO‑recommended multidrug regimen: rifampicin 600 mg oral once monthly (supervised), dapsone 100 mg oral daily and prednisolone 40 mg oral daily with a planned taper over 20 weeks.\n\nDuring the first two days the patient’s nerve pain fell from a reported 7/10 to 2/10, hand strength improved and the eye‑closure deficit resolved. Serial full‑blood counts showed a progressive fall in WCC and a rise in haemoglobin, while daily electrolytes and renal function normalised with fluid replacement and steroid therapy. By Day 3 the pain score was 0, temperature had settled to 36.7 °C and blood pressure had stabilised in the range 112‑120/68‑76 mmHg; pulse ranged 68‑80 bpm. The patient remained haemodynamically stable, ate unaided and ambulated independently. She was discharged on Day 6 (after five nights in‑hospital) in a stable condition.\n\nObservations over the stay ranged as follows: systolic BP 112‑120 mmHg, diastolic BP 68‑76 mmHg, pulse 68‑80 bpm, temperature 36.7‑37.2 °C, respiratory rate 14‑16 /min, SpO₂ 98‑99 %. The clinical turn‑point occurred on the morning of Day 2 when pain fell below 5/10 and hand grip began to improve, coinciding with the first fall in inflammatory markers on the repeat full‑blood count.",
+          "hospital_course_narrative": "Adama presented with three weeks of painful, swollen hands, new weakness in grip and incomplete eye closure. She had been applying a locally prepared herbal leaf paste to the affected nerves, but symptoms worsened, prompting admission. On arrival (Day 1, 06:00) vital signs were BP 120/76 mmHg, pulse 78 bpm, temperature 37.0 °C, respiratory rate 16 /min and SpO₂ 98 % on room air; weight 68 kg. Physical examination showed thickened, tender peripheral nerves, loss of sensation over anaesthetic patches and more than five hypopigmented lesions, fulfilling WHO criteria for multibacillary disease. No foot ulcers were present. Baseline laboratory screening (Admission Screen) demonstrated anaemia (Hb 9.4 g/dL), leukocytosis (WCC 16.8 ×10⁹/L), hyponatraemia (Na 131 mmol/L), hypokalaemia (K 3.2 mmol/L), impaired renal function (creatinine 162 µmol/L) and hypoglycaemia (RBG 3.1 mmol/L). She was started on the WHO‑recommended multidrug regimen: rifampicin 600 mg oral once monthly (supervised), dapsone 100 mg oral daily, clofazimine 50 mg daily and prednisolone 40 mg oral daily with a planned taper over 20 weeks.\n\nDuring the first two days the patient’s nerve pain fell from a reported 7/10 to 2/10, hand strength improved and the eye‑closure deficit resolved. Serial full‑blood counts showed a progressive fall in WCC and a rise in haemoglobin, while daily electrolytes and renal function normalised with fluid replacement and steroid therapy. By Day 3 the pain score was 0, temperature had settled to 36.7 °C and blood pressure had stabilised in the range 112‑120/68‑76 mmHg; pulse ranged 68‑80 bpm. The patient remained haemodynamically stable, ate unaided and ambulated independently. She was discharged on Day 6 (after five nights in‑hospital) in a stable condition.\n\nObservations over the stay ranged as follows: systolic BP 112‑120 mmHg, diastolic BP 68‑76 mmHg, pulse 68‑80 bpm, temperature 36.7‑37.2 °C, respiratory rate 14‑16 /min, SpO₂ 98‑99 %. The clinical turn‑point occurred on the morning of Day 2 when pain fell below 5/10 and hand grip began to improve, coinciding with the first fall in inflammatory markers on the repeat full‑blood count.",
           "discharge_condition": "Patient was eating unaided, walking independently, pain‑free, with stable skin lesions and no new nerve deficits.",
-          "post_discharge_plan": "Adama will continue the WHO‑recommended multidrug therapy for leprosy for a total of twelve months and will be monitored regularly for nerve function changes. She is advised to keep the affected limbs clean, inspect daily for new skin lesions, and protect her hands and feet from injury. Household contacts should be screened and offered a single dose of rifampicin prophylaxis. She should return promptly if she experiences renewed nerve pain, fresh weakness, eye redness, or any painful nodules. Follow‑up appointments at the leprosy clinic are scheduled at two‑weekly intervals for the first two months, then monthly thereafter.\n\n1. rifampicin 600 mg oral once monthly, 12 months (supervised)\n2. dapsone 100 mg oral once daily, 12 months\n3. prednisolone 40 mg oral once daily, tapered over 20 weeks"
+          "post_discharge_plan": "Adama will continue the WHO‑recommended multidrug therapy for leprosy for a total of twelve months and will be monitored regularly for nerve function changes. She is advised to keep the affected limbs clean, inspect daily for new skin lesions, and protect her hands and feet from injury. Household contacts should be screened and offered a single dose of rifampicin prophylaxis. She should return promptly if she experiences renewed nerve pain, fresh weakness, eye redness, or any painful nodules. Follow‑up appointments at the leprosy clinic are scheduled at two‑weekly intervals for the first two months, then monthly thereafter.\n\n1. rifampicin 600 mg oral once monthly, 12 months (supervised)\n2. dapsone 100 mg oral, clofazimine 50 mg daily once daily, 12 months\n3. prednisolone 40 mg oral once daily, tapered over 20 weeks"
         }
       },
       "lab_results": [
@@ -368599,6 +368608,15 @@
           "route": "oral",
           "frequency": "once daily",
           "duration": "tapered over 20 weeks",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "clofazimine",
+          "dosage": 50.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "12 months",
           "adherence_status_verified": true
         }
       ],
@@ -417333,7 +417351,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 68.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -419451,7 +419469,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 68.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -420717,7 +420735,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 68.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -476410,7 +476428,7 @@
         },
         {
           "drug_name": "chlordiazepoxide",
-          "dosage": 0.5,
+          "dosage": 10.0,
           "dosage_unit": "mg",
           "route": "oral",
           "frequency": "twice daily",
@@ -601806,7 +601824,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 252.0,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -651481,7 +651499,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 264.0,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -714103,7 +714121,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 90.0,
+          "dosage": 73.9,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -752942,7 +752960,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 36.0,
+          "dosage": 27.4,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -764196,7 +764214,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 78.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -767032,7 +767050,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 78.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -798292,7 +798310,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 63.2,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -800871,7 +800889,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 63.2,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -892399,7 +892417,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 78.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -893486,7 +893504,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 78.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -895081,7 +895099,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 78.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -896172,7 +896190,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 78.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -897158,7 +897176,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 78.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -974303,7 +974321,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 187.2,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -975692,7 +975710,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 187.2,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -1038266,7 +1038284,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 187.2,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -1056929,7 +1056947,7 @@
           "discharge_diagnosis": "Multibacillary leprosy with type 1 reaction and neuritis",
           "hospital_course_narrative": "Agnes was admitted with painful swollen peripheral nerves, new hand weakness and anaesthetic skin patches. Day 1 observations (06:00‑22:00) showed stable vitals but high pain (7/10) and a raised inflammatory picture (WCC 16.8 ×10⁹/L, CRP not shown). Prednisolone 40 mg PO was started and IV fluids commenced. By Day 2 the fever had settled, pain fell to 3/10 and the early warning score fell to 1; oral intake increased and IV fluids were tapered. Full blood count repeated on Day 3 demonstrated falling leukocytosis (13.0 ×10⁹/L) and a modest rise in haemoglobin (10.2 g/dL). Electrolytes and renal function were monitored daily – sodium rose from 131 mmol/L to 135 mmol/L by Day 3, potassium corrected to 3.5 mmol/L and creatinine fell from 162 µmol/L to 130 µmol/L. By Day 4 the patient was ambulating independently, nerve pain was minimal (pain score 1) and IV fluids were stopped. Day 5 vitals were BP 118/74 mmHg, PR 72 bpm, Temp 36.6 °C, RR 14 /min, SpO₂ 99 % on room air; haemoglobin 11.0 g/dL, WCC 9.5 ×10⁹/L, electrolytes normalising. She remained able to eat, walk unaided and perform self‑care of her hands and feet. She was discharged in a stable condition with a full course of WHO multidrug therapy and instructions for nerve‑function monitoring.",
           "discharge_condition": "Eating, walking independently, able to perform self‑care of hands and feet, no new skin lesions, pain score 0, able to close eyes fully.",
-          "post_discharge_plan": "Continue WHO multidrug therapy for 12 months (rifampicin 600 mg monthly supervised, dapsone 100 mg daily). Monitor nerve function weekly for the first month, then monthly. Practice hand and foot self‑care, keep lesions clean and protected. Household contacts screened and offered single‑dose rifampicin prophylaxis. Return promptly if painful nerves recur, new weakness, eye redness, or red painful nodules appear."
+          "post_discharge_plan": "Continue WHO multidrug therapy for 12 months (rifampicin 600 mg monthly supervised, dapsone 100 mg daily, clofazimine 50 mg daily). Monitor nerve function weekly for the first month, then monthly. Practice hand and foot self‑care, keep lesions clean and protected. Household contacts screened and offered single‑dose rifampicin prophylaxis. Return promptly if painful nerves recur, new weakness, eye redness, or red painful nodules appear."
         }
       },
       "lab_results": [
@@ -1057531,6 +1057549,15 @@
           "route": "oral",
           "frequency": "once daily",
           "duration": "tapered over 20 weeks",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "clofazimine",
+          "dosage": 50.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "12 months",
           "adherence_status_verified": true
         }
       ],
@@ -1096512,7 +1096539,7 @@
         "note": {
           "admission_diagnosis": "Multibacillary leprosy with type 1 reaction and neuritis (severe)",
           "discharge_diagnosis": "Multibacillary leprosy with type 1 reaction and neuritis",
-          "hospital_course_narrative": "Day 1 – Patient presented with painful swollen peripheral nerves, new hand weakness and incomplete eye closure. Vital signs on arrival were BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 67 kg. Treated with supervised rifampicin 600 mg once monthly, daily dapsone 100 mg and prednisolone 40 mg once daily. Initial labs showed anaemia, leucocytosis, hyponatraemia, hypokalaemia, elevated creatinine and low random glucose. Fluid replacement was started. \nDay 2 – Nerve pain reduced, hand strength improved. Vitals remained stable; prednisolone continued with taper plan. Electrolytes began to normalise and creatinine fell. \nDay 3 – Pain score fell to 2/10, no new skin lesions. Oral intake adequate, intravenous fluids reduced. Laboratory monitoring showed further correction of sodium, potassium and renal function. \nDay 4 – Patient ambulated independently, able to perform self‑care of hands and feet. No eye irritation. Vitals stable, labs within near‑normal range. \nDay 5 – Discharged in stable condition, eating, walking unaided, no active nerve pain, able to close eyes fully. Continued MDT for 12 months, weekly nerve function monitoring and self‑care education were reinforced. Contact screening with single‑dose rifampicin prophylaxis arranged.",
+          "hospital_course_narrative": "Day 1 – Patient presented with painful swollen peripheral nerves, new hand weakness and incomplete eye closure. Vital signs on arrival were BP 117/76 mmHg, PR 75 bpm, Temp 36.7°C, RR 16/min, SpO2 98% on room air, weight 67 kg. Treated with supervised rifampicin 600 mg once monthly, daily dapsone 100 mg, clofazimine 50 mg daily and prednisolone 40 mg once daily. Initial labs showed anaemia, leucocytosis, hyponatraemia, hypokalaemia, elevated creatinine and low random glucose. Fluid replacement was started. \nDay 2 – Nerve pain reduced, hand strength improved. Vitals remained stable; prednisolone continued with taper plan. Electrolytes began to normalise and creatinine fell. \nDay 3 – Pain score fell to 2/10, no new skin lesions. Oral intake adequate, intravenous fluids reduced. Laboratory monitoring showed further correction of sodium, potassium and renal function. \nDay 4 – Patient ambulated independently, able to perform self‑care of hands and feet. No eye irritation. Vitals stable, labs within near‑normal range. \nDay 5 – Discharged in stable condition, eating, walking unaided, no active nerve pain, able to close eyes fully. Continued MDT for 12 months, weekly nerve function monitoring and self‑care education were reinforced. Contact screening with single‑dose rifampicin prophylaxis arranged.",
           "discharge_condition": "Stable, eating, walking independently, able to perform self‑care of hands and feet, no active nerve pain, eye closure normal",
           "post_discharge_plan": "WHO multidrug therapy for 12 months, nerve function monitoring, self‑care for hands and feet, contact screening with single‑dose rifampicin prophylaxis. Leprosy is curable and not spread once treated; return with painful nerves, new weakness, eye redness or red painful lumps."
         }
@@ -1097054,6 +1097081,15 @@
           "route": "oral",
           "frequency": "once daily",
           "duration": "tapered over 20 weeks",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "clofazimine",
+          "dosage": 50.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "12 months",
           "adherence_status_verified": true
         }
       ],
@@ -1138568,7 +1138604,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 64.1,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -1178672,7 +1178708,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 60.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -1240905,9 +1240941,9 @@
         "note": {
           "admission_diagnosis": "Multibacillary leprosy with type 1 reaction and neuritis (severe)",
           "discharge_diagnosis": "Multibacillary leprosy with type 1 reaction and neuritis",
-          "hospital_course_narrative": "Day 1 (06:00) – Salma arrived with painful swollen peripheral nerves, hand weakness and incomplete eye closure. Vitals were BP 107/68 mmHg, PR 87 bpm, Temp 36.7 °C, RR 20/min, SpO₂ 98 % on room air, pain score 8/10. Prednisolone 40 mg was started together with the WHO MDT (rifampicin 450 mg once monthly, dapsone 50 mg daily). \nDay 1 (12:00‑22:00) – Vitals gradually improved; pain fell to 6/10, early‑warning score fell from 2 to 1. Nursing noted reduced nerve tenderness and the patient tolerated oral fluids. \nDay 2 – By the morning (06:00) BP 114/74 mmHg, PR 76 bpm, pain 5/10; laboratory review showed sodium rising to 133 mmol/L, potassium 3.4 mmol/L and creatinine falling to 140 µmol/L. Intravenous fluids were weaned. Hand strength improved and eye closure became full. \nDay 2 (12:00‑22:00) – Vitals stable, pain 3‑4/10, early‑warning score 0‑1. Full blood count repeated on day 3 showed falling white cell count and a modest rise in haemoglobin. \nDay 3 – At 06:00 BP 120/80 mmHg, PR 70 bpm, pain 3/10, sodium 135 mmol/L, potassium 3.6 mmol/L, creatinine 115 µmol/L. By 18:00 pain was 2/10 and the patient was ambulating with a normal gait. \nDay 4 – Vitals continued to normalise (BP 124/84 mmHg, PR 66 bpm, sodium 136 mmol/L, potassium 3.8 mmol/L, creatinine 95 µmol/L). Pain score 1/10, hand grip strength near baseline. Oral intake increased to 1000 ml/day, IV fluids stopped. \nDay 5 – Final assessment (06:00) BP 128/88 mmHg, PR 64 bpm, Temp 36.8 °C, RR 14/min, SpO₂ 99 %, pain 0/10. Haemoglobin 11.0 g/dL, white cell count 8.5 ×10⁹/L, electrolytes normalised (Na 138 mmol/L, K 4.0 mmol/L, creatinine 78 µmol/L, glucose 5.5 mmol/L). The patient was eating well, walking independently, able to close both eyes fully and perform basic hand‑care. She was discharged in stable condition after a 5‑night stay.",
+          "hospital_course_narrative": "Day 1 (06:00) – Salma arrived with painful swollen peripheral nerves, hand weakness and incomplete eye closure. Vitals were BP 107/68 mmHg, PR 87 bpm, Temp 36.7 °C, RR 20/min, SpO₂ 98 % on room air, pain score 8/10. Prednisolone 40 mg was started together with the WHO MDT (rifampicin 450 mg once monthly, dapsone 50 mg daily, clofazimine 50 mg daily). \nDay 1 (12:00‑22:00) – Vitals gradually improved; pain fell to 6/10, early‑warning score fell from 2 to 1. Nursing noted reduced nerve tenderness and the patient tolerated oral fluids. \nDay 2 – By the morning (06:00) BP 114/74 mmHg, PR 76 bpm, pain 5/10; laboratory review showed sodium rising to 133 mmol/L, potassium 3.4 mmol/L and creatinine falling to 140 µmol/L. Intravenous fluids were weaned. Hand strength improved and eye closure became full. \nDay 2 (12:00‑22:00) – Vitals stable, pain 3‑4/10, early‑warning score 0‑1. Full blood count repeated on day 3 showed falling white cell count and a modest rise in haemoglobin. \nDay 3 – At 06:00 BP 120/80 mmHg, PR 70 bpm, pain 3/10, sodium 135 mmol/L, potassium 3.6 mmol/L, creatinine 115 µmol/L. By 18:00 pain was 2/10 and the patient was ambulating with a normal gait. \nDay 4 – Vitals continued to normalise (BP 124/84 mmHg, PR 66 bpm, sodium 136 mmol/L, potassium 3.8 mmol/L, creatinine 95 µmol/L). Pain score 1/10, hand grip strength near baseline. Oral intake increased to 1000 ml/day, IV fluids stopped. \nDay 5 – Final assessment (06:00) BP 128/88 mmHg, PR 64 bpm, Temp 36.8 °C, RR 14/min, SpO₂ 99 %, pain 0/10. Haemoglobin 11.0 g/dL, white cell count 8.5 ×10⁹/L, electrolytes normalised (Na 138 mmol/L, K 4.0 mmol/L, creatinine 78 µmol/L, glucose 5.5 mmol/L). The patient was eating well, walking independently, able to close both eyes fully and perform basic hand‑care. She was discharged in stable condition after a 5‑night stay.",
           "discharge_condition": "Eating, walking independently, full eye closure, pain‑free hands, skin lesions dry, able to perform self‑care of hands and feet.",
-          "post_discharge_plan": "Continue WHO multidrug therapy (rifampicin 450 mg monthly, dapsone 50 mg daily) for 12 months. Prednisolone taper completed. Monitor nerve function weekly for the first month, then monthly. Teach self‑care of hands and feet, protect eyes with sunglasses. Screen household contacts and give single‑dose rifampicin prophylaxis where indicated. Return urgently if new painful nerves, worsening weakness, eye redness, or skin ulceration develop."
+          "post_discharge_plan": "Continue WHO multidrug therapy (rifampicin 450 mg monthly, dapsone 50 mg daily, clofazimine 50 mg daily) for 12 months. Prednisolone taper completed. Monitor nerve function weekly for the first month, then monthly. Teach self‑care of hands and feet, protect eyes with sunglasses. Screen household contacts and give single‑dose rifampicin prophylaxis where indicated. Return urgently if new painful nerves, worsening weakness, eye redness, or skin ulceration develop."
         }
       },
       "lab_results": [
@@ -1241539,6 +1241575,15 @@
           "route": "oral",
           "frequency": "once daily",
           "duration": "tapered over 20 weeks",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "clofazimine",
+          "dosage": 50.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "12 months",
           "adherence_status_verified": true
         }
       ],
@@ -1420480,7 +1420525,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 68.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -1421375,7 +1421420,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 68.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -1424475,7 +1424520,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 68.0,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -1699234,7 +1699279,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 120.0,
+          "dosage": 96.7,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -1787864,7 +1787909,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 71.4,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -1790151,7 +1790196,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 71.4,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -1853440,9 +1853485,9 @@
         "note": {
           "admission_diagnosis": "Multibacillary leprosy with type 1 reaction and neuritis (severe)",
           "discharge_diagnosis": "Multibacillary leprosy with type 1 reaction and neuritis",
-          "hospital_course_narrative": "Tafara presented with a one‑week history of painful, swollen peripheral nerves and new intrinsic hand weakness. On arrival (Day 1, 06:00) his vitals were BP 120/76 mmHg, PR 78 bpm, Temp 37.0 °C, RR 16/min, SpO₂ 98% on room air and a pain score of 8/10. Physical examination confirmed thickened, tender ulnar and common peroneal nerves, anaesthetic skin patches and more than five lesions, satisfying WHO criteria for multibacillary disease. He was started on supervised monthly rifampicin 600 mg, daily dapsone 100 mg and oral prednisolone 40 mg once daily with a planned taper over 20 weeks. \n\nDay 1 showed a gradual fall in pain (7 → 6 → 5) and stable haemodynamics. Laboratory monitoring revealed a baseline anaemia (Hb 9.4 g/dL), leukocytosis (WCC 16.8 ×10⁹/L), hyponatraemia (Na 131 mmol/L), hypokalaemia (K 3.2 mmol/L), raised creatinine (162 µmol/L) and low random glucose (3.1 mmol/L). Intravenous fluids and electrolyte supplementation were initiated. \n\nOn Day 2 the steroid dose began to blunt the type 1 reaction; pain dropped to 4 → 2, and neurological examination showed improving hand grip. Repeat vitals remained within normal limits and early warning scores were low. Electrolytes normalised (Na 135 mmol/L, K 3.6 mmol/L) and creatinine fell to 140 µmol/L. \n\nDay 3 the patient was afebrile, pain score 1, and hand strength continued to improve. Full blood count repeated on this day showed a falling white cell count (12.0 ×10⁹/L) and a rising haemoglobin (10.5 g/dL). Renal function further improved (creatinine 120 µmol/L) and electrolytes were stable. The nursing team documented that the patient was eating well, ambulating with a single stick and had no new skin breakdown. \n\nDay 4 the steroid taper was continued; pain resolved completely (score 0) and no new neuritis was evident. Haemoglobin rose to 11.2 g/dL, WCC 9.5 ×10⁹/L, and creatinine reached 110 µmol/L, within the target range for his chronic kidney disease. \n\nDay 5 (discharge) the patient was alert, able to eat independently, walk unaided, and perform basic self‑care of his hands and feet. Vitals were BP 118/72 mmHg, PR 72 bpm, Temp 36.5 °C, RR 14/min, SpO₂ 99%. Laboratory values were stable (Hb 11.8 g/dL, WCC 7.8 ×10⁹/L, Na 140 mmol/L, K 4.0 mmol/L, creatinine 105 µmol/L, glucose 5.2 mmol/L). He was discharged on the full 12‑month multidrug regimen, with instructions for weekly nerve function monitoring and self‑care of skin lesions.",
+          "hospital_course_narrative": "Tafara presented with a one‑week history of painful, swollen peripheral nerves and new intrinsic hand weakness. On arrival (Day 1, 06:00) his vitals were BP 120/76 mmHg, PR 78 bpm, Temp 37.0 °C, RR 16/min, SpO₂ 98% on room air and a pain score of 8/10. Physical examination confirmed thickened, tender ulnar and common peroneal nerves, anaesthetic skin patches and more than five lesions, satisfying WHO criteria for multibacillary disease. He was started on supervised monthly rifampicin 600 mg, daily dapsone 100 mg, clofazimine 50 mg daily and oral prednisolone 40 mg once daily with a planned taper over 20 weeks. \n\nDay 1 showed a gradual fall in pain (7 → 6 → 5) and stable haemodynamics. Laboratory monitoring revealed a baseline anaemia (Hb 9.4 g/dL), leukocytosis (WCC 16.8 ×10⁹/L), hyponatraemia (Na 131 mmol/L), hypokalaemia (K 3.2 mmol/L), raised creatinine (162 µmol/L) and low random glucose (3.1 mmol/L). Intravenous fluids and electrolyte supplementation were initiated. \n\nOn Day 2 the steroid dose began to blunt the type 1 reaction; pain dropped to 4 → 2, and neurological examination showed improving hand grip. Repeat vitals remained within normal limits and early warning scores were low. Electrolytes normalised (Na 135 mmol/L, K 3.6 mmol/L) and creatinine fell to 140 µmol/L. \n\nDay 3 the patient was afebrile, pain score 1, and hand strength continued to improve. Full blood count repeated on this day showed a falling white cell count (12.0 ×10⁹/L) and a rising haemoglobin (10.5 g/dL). Renal function further improved (creatinine 120 µmol/L) and electrolytes were stable. The nursing team documented that the patient was eating well, ambulating with a single stick and had no new skin breakdown. \n\nDay 4 the steroid taper was continued; pain resolved completely (score 0) and no new neuritis was evident. Haemoglobin rose to 11.2 g/dL, WCC 9.5 ×10⁹/L, and creatinine reached 110 µmol/L, within the target range for his chronic kidney disease. \n\nDay 5 (discharge) the patient was alert, able to eat independently, walk unaided, and perform basic self‑care of his hands and feet. Vitals were BP 118/72 mmHg, PR 72 bpm, Temp 36.5 °C, RR 14/min, SpO₂ 99%. Laboratory values were stable (Hb 11.8 g/dL, WCC 7.8 ×10⁹/L, Na 140 mmol/L, K 4.0 mmol/L, creatinine 105 µmol/L, glucose 5.2 mmol/L). He was discharged on the full 12‑month multidrug regimen, with instructions for weekly nerve function monitoring and self‑care of skin lesions.",
           "discharge_condition": "Alert, eating independently, walking unaided, pain‑free, no new skin lesions, able to perform self‑care of hands and feet",
-          "post_discharge_plan": "Continue WHO multidrug therapy (rifampicin 600 mg monthly, dapsone 100 mg daily, prednisolone taper as prescribed) for a total of 12 months. Perform daily self‑examination of nerves and skin; record any new pain, loss of sensation or swelling. Attend the clinic fortnightly for nerve function assessment and medication refills. Household contacts should receive single‑dose rifampicin prophylaxis. Return immediately if painful nerves recur, new weakness, eye redness, or red painful nodules develop."
+          "post_discharge_plan": "Continue WHO multidrug therapy (rifampicin 600 mg monthly, dapsone 100 mg daily, clofazimine 50 mg daily, prednisolone taper as prescribed) for a total of 12 months. Perform daily self‑examination of nerves and skin; record any new pain, loss of sensation or swelling. Attend the clinic fortnightly for nerve function assessment and medication refills. Household contacts should receive single‑dose rifampicin prophylaxis. Return immediately if painful nerves recur, new weakness, eye redness, or red painful nodules develop."
         }
       },
       "lab_results": [
@@ -1853862,6 +1853907,15 @@
           "route": "oral",
           "frequency": "once daily",
           "duration": "tapered over 20 weeks",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "clofazimine",
+          "dosage": 50.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "12 months",
           "adherence_status_verified": true
         }
       ],
@@ -1900527,7 +1900581,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 187.2,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -1918433,7 +1918487,7 @@
         "note": {
           "admission_diagnosis": "Multibacillary leprosy with type 1 reaction and neuritis (severe)",
           "discharge_diagnosis": "Multibacillary leprosy with type 1 reaction and neuritis",
-          "hospital_course_narrative": "Blessing Amadi presented to the primary health centre with a one‑week history of painful, swollen peripheral nerves and new weakness of the intrinsic hand muscles. On arrival she was afebrile, haemodynamically stable but in severe neuritic pain (pain score 8/10) and unable to close both eyes fully. Examination demonstrated multiple anaesthetic skin patches, thickened ulnar and peroneal nerves and weakness of hand grip, fulfilling the WHO cardinal signs for multibacillary leprosy. She was started on supervised monthly rifampicin 600 mg, daily dapsone 100 mg and a tapering course of prednisolone 40 mg once daily. Initial bloods showed anaemia, leukocytosis, hyponatraemia, hypokalaemia, acute kidney injury and low random glucose, all of which were monitored closely. Over the first 48 hours the prednisolone reduced the inflammatory response; temperature fell from a peak of 37.5 °C to 36.9 °C, pain decreased to 5/10 and the nerve tenderness softened. Daily electrolyte panels showed gradual correction of sodium (131 → 138 mmol/L), potassium (3.2 → 4.0 mmol/L) and creatinine (162 → 80 µmol/L). Full blood counts repeated on day 3 and day 5 demonstrated a rise in haemoglobin from 9.4 g/dL to 11.0 g/dL and a fall in white cell count from 16.8 ×10⁹/L to 9.5 ×10⁹/L, reflecting resolution of the acute reaction. Intravenous fluids were given on days 1‑2 to support renal recovery and correct electrolyte deficits; by day 3 oral intake alone maintained fluid balance. Hand strength continued to improve and the patient was able to dress herself, walk unaided and perform basic hand care by day 5. She remained clinically stable, pain‑free and was discharged with education on self‑monitoring of nerve function, continuation of the 12‑month multidrug therapy, and referral for contact screening with single‑dose rifampicin prophylaxis.",
+          "hospital_course_narrative": "Blessing Amadi presented to the primary health centre with a one‑week history of painful, swollen peripheral nerves and new weakness of the intrinsic hand muscles. On arrival she was afebrile, haemodynamically stable but in severe neuritic pain (pain score 8/10) and unable to close both eyes fully. Examination demonstrated multiple anaesthetic skin patches, thickened ulnar and peroneal nerves and weakness of hand grip, fulfilling the WHO cardinal signs for multibacillary leprosy. She was started on supervised monthly rifampicin 600 mg, daily dapsone 100 mg, clofazimine 50 mg daily and a tapering course of prednisolone 40 mg once daily. Initial bloods showed anaemia, leukocytosis, hyponatraemia, hypokalaemia, acute kidney injury and low random glucose, all of which were monitored closely. Over the first 48 hours the prednisolone reduced the inflammatory response; temperature fell from a peak of 37.5 °C to 36.9 °C, pain decreased to 5/10 and the nerve tenderness softened. Daily electrolyte panels showed gradual correction of sodium (131 → 138 mmol/L), potassium (3.2 → 4.0 mmol/L) and creatinine (162 → 80 µmol/L). Full blood counts repeated on day 3 and day 5 demonstrated a rise in haemoglobin from 9.4 g/dL to 11.0 g/dL and a fall in white cell count from 16.8 ×10⁹/L to 9.5 ×10⁹/L, reflecting resolution of the acute reaction. Intravenous fluids were given on days 1‑2 to support renal recovery and correct electrolyte deficits; by day 3 oral intake alone maintained fluid balance. Hand strength continued to improve and the patient was able to dress herself, walk unaided and perform basic hand care by day 5. She remained clinically stable, pain‑free and was discharged with education on self‑monitoring of nerve function, continuation of the 12‑month multidrug therapy, and referral for contact screening with single‑dose rifampicin prophylaxis.",
           "discharge_condition": "Eating regular meals, walking independently, dressing herself and performing hand self‑care; no new skin ulceration, pain score 0/10, able to close eyes fully, stable vital signs.",
           "post_discharge_plan": "Complete the 12‑month WHO multidrug therapy (rifampicin, dapsone, prednisolone taper), monitor nerve function daily for the first month and then weekly, practice daily hand and foot care, attend the clinic in two weeks for repeat bloods and again at month 1, month 3 and month 6 for MDT review. Immediate return if painful nerves recur, new weakness, eye redness, or any skin breakdown."
         }
@@ -1918823,6 +1918877,15 @@
           "route": "oral",
           "frequency": "once daily",
           "duration": "tapered over 20 weeks",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "clofazimine",
+          "dosage": 50.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "12 months",
           "adherence_status_verified": true
         }
       ],
@@ -1986092,7 +1986155,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 132.0,
+          "dosage": 109.0,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -1988633,7 +1988696,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 138.0,
+          "dosage": 109.0,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -2015501,7 +2015564,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 52.3,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -2016419,7 +2016482,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 52.3,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -2031594,7 +2031657,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 51.7,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -2033279,7 +2033342,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 51.7,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -2055085,7 +2055148,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 42.0,
+          "dosage": 32.9,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -2084635,9 +2084698,9 @@
         "note": {
           "admission_diagnosis": "Multibacillary leprosy with type 1 reaction and neuritis (severe)",
           "discharge_diagnosis": "Multibacillary leprosy with type 1 reaction and neuritis",
-          "hospital_course_narrative": "Anika was admitted with painful swollen peripheral nerves and new intrinsic hand weakness of three weeks' duration. On arrival (Day 1, 06:00) vitals were BP 110/68 mmHg, PR 90 bpm, Temp 37.0 °C, RR 20/min, SpO₂ 98% on room air; pain score 7/10. She had multiple anaesthetic skin patches, thickened nerves and inability to fully close her eyes – classic WHO cardinal signs of multibacillary leprosy with a type 1 reaction. \n\nDay 1 – intensive monitoring (four 6‑hourly observations) showed a gradual fall in pain (7→5) and stabilising vitals. Laboratory screen revealed anaemia (Hb 9.4 g/dL), leukocytosis (WCC 16.8 ×10⁹/L), hyponatraemia, mild hypokalaemia, impaired renal function (creatinine 162 µmol/L) and low random glucose (3.1 mmol/L). Prednisolone 15 mg daily was started, with supervised monthly rifampicin 450 mg and daily dapsone 50 mg. \n\nDay 2 – repeat electrolytes and renal function showed improving sodium (133 mmol/L), potassium (3.4 mmol/L) and creatinine (140 µmol/L). Pain fell to 4/10 and hand power began to return. Vitals remained within normal paediatric limits. \n\nDay 3 – full blood count repeated (Hb 9.8 g/dL, WCC 14.0 ×10⁹/L) showed modest haematologic recovery; electrolytes normalised (Na 134 mmol/L, K 3.5 mmol/L, creatinine 120 µmol/L). Pain score 2/10, hand grip improved. This was the turning point; the patient was clinically stable and able to feed herself. \n\nDay 4 – electrolytes fully corrected (Na 135 mmol/L, K 3.7 mmol/L, creatinine 100 µmol/L). No further pain (score 0). She ambulated independently and performed basic self‑care. \n\nDay 5 – final labs showed Hb 10.4 g/dL, WCC 9.5 ×10⁹/L, electrolytes and renal indices within reference ranges. Vitals stable (BP 115/75 mmHg, PR 70 bpm, Temp 36.6 °C, RR 18/min, SpO₂ 99%). She was discharged home in good condition. \n\nOverall, 5 nights in‑hospital were required for stabilisation of the type 1 reaction, optimisation of steroid therapy and monitoring of renal/electrolyte disturbances.",
+          "hospital_course_narrative": "Anika was admitted with painful swollen peripheral nerves and new intrinsic hand weakness of three weeks' duration. On arrival (Day 1, 06:00) vitals were BP 110/68 mmHg, PR 90 bpm, Temp 37.0 °C, RR 20/min, SpO₂ 98% on room air; pain score 7/10. She had multiple anaesthetic skin patches, thickened nerves and inability to fully close her eyes – classic WHO cardinal signs of multibacillary leprosy with a type 1 reaction. \n\nDay 1 – intensive monitoring (four 6‑hourly observations) showed a gradual fall in pain (7→5) and stabilising vitals. Laboratory screen revealed anaemia (Hb 9.4 g/dL), leukocytosis (WCC 16.8 ×10⁹/L), hyponatraemia, mild hypokalaemia, impaired renal function (creatinine 162 µmol/L) and low random glucose (3.1 mmol/L). Prednisolone 15 mg daily was started, with supervised monthly rifampicin 450 mg and daily dapsone 50 mg, clofazimine 50 mg daily. \n\nDay 2 – repeat electrolytes and renal function showed improving sodium (133 mmol/L), potassium (3.4 mmol/L) and creatinine (140 µmol/L). Pain fell to 4/10 and hand power began to return. Vitals remained within normal paediatric limits. \n\nDay 3 – full blood count repeated (Hb 9.8 g/dL, WCC 14.0 ×10⁹/L) showed modest haematologic recovery; electrolytes normalised (Na 134 mmol/L, K 3.5 mmol/L, creatinine 120 µmol/L). Pain score 2/10, hand grip improved. This was the turning point; the patient was clinically stable and able to feed herself. \n\nDay 4 – electrolytes fully corrected (Na 135 mmol/L, K 3.7 mmol/L, creatinine 100 µmol/L). No further pain (score 0). She ambulated independently and performed basic self‑care. \n\nDay 5 – final labs showed Hb 10.4 g/dL, WCC 9.5 ×10⁹/L, electrolytes and renal indices within reference ranges. Vitals stable (BP 115/75 mmHg, PR 70 bpm, Temp 36.6 °C, RR 18/min, SpO₂ 99%). She was discharged home in good condition. \n\nOverall, 5 nights in‑hospital were required for stabilisation of the type 1 reaction, optimisation of steroid therapy and monitoring of renal/electrolyte disturbances.",
           "discharge_condition": "Eating normally, walking independently, hand strength near baseline, no ulceration, able to perform self‑care for hands and feet.",
-          "post_discharge_plan": "Continue WHO multidrug therapy (rifampicin 450 mg monthly supervised, dapsone 50 mg daily) for 12 months. Prednisolone tapered as per protocol (completed 20‑week taper). Perform weekly nerve‑function monitoring at the clinic for the first month, then monthly. Educate family on hand/foot hygiene and eye protection. Screen household contacts; give single‑dose rifampicin prophylaxis to eligible contacts. Return urgently if painful nerves recur, new weakness, eye redness, or skin nodules develop."
+          "post_discharge_plan": "Continue WHO multidrug therapy (rifampicin 450 mg monthly supervised, dapsone 50 mg daily, clofazimine 50 mg daily) for 12 months. Prednisolone tapered as per protocol (completed 20‑week taper). Perform weekly nerve‑function monitoring at the clinic for the first month, then monthly. Educate family on hand/foot hygiene and eye protection. Screen household contacts; give single‑dose rifampicin prophylaxis to eligible contacts. Return urgently if painful nerves recur, new weakness, eye redness, or skin nodules develop."
         }
       },
       "lab_results": [
@@ -2085025,6 +2085088,15 @@
           "route": "oral",
           "frequency": "once daily",
           "duration": "tapered over 20 weeks",
+          "adherence_status_verified": true
+        },
+        {
+          "drug_name": "clofazimine",
+          "dosage": 50.0,
+          "dosage_unit": "mg",
+          "route": "oral",
+          "frequency": "once daily",
+          "duration": "12 months",
           "adherence_status_verified": true
         }
       ],
@@ -2090586,7 +2090658,7 @@
       "medications": [
         {
           "drug_name": "artesunate",
-          "dosage": 144.0,
+          "dosage": 241.4,
           "dosage_unit": "mg",
           "route": "intravenous",
           "frequency": "every 12 hours",
@@ -2136079,7 +2136151,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 57.2,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
@@ -2137194,7 +2137266,7 @@
         },
         {
           "drug_name": "enoxaparin",
-          "dosage": 1.0,
+          "dosage": 57.2,
           "dosage_unit": "mg",
           "route": "subcutaneous",
           "frequency": "every 12 hours",
