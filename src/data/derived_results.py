@@ -1,0 +1,158 @@
+"""The results a laboratory report's own numbers determine.
+
+Most of a panel is independent measurement. A red cell distribution width, a chloride, a lactate is
+what the analyser read, and no arithmetic gives it -- filling one in would mean choosing a plausible
+number, which is the same thing as drawing it from a template.
+
+A few parameters are not measured at all. The red cell indices are ratios of the values above them, a
+bicarbonate follows from the pH and the carbon dioxide, an estimated filtration rate follows from the
+creatinine by a published equation. Those can be completed without choosing anything, and this is
+where that is done.
+
+Reference ranges are the ones this corpus already writes for each parameter, so a derived result reads
+like the measured ones beside it.
+"""
+
+from dataclasses import dataclass
+from typing import Any, Callable, Dict, Iterator, Optional, Tuple
+
+from data.lab_values import outside_range
+
+# Henderson-Hasselbalch, with the carbon dioxide in mmHg: HCO3 = 0.0301 x pCO2 x 10^(pH - 6.1).
+CARBONIC_ACID_FACTOR = 0.0301
+CARBONIC_ACID_PKA = 6.1
+# Van Slyke, as the base excess is usually written: 0.9287 x (HCO3 - 24.4 + 14.83 x (pH - 7.4)).
+VAN_SLYKE_SCALE = 0.9287
+NORMAL_BICARBONATE = 24.4
+VAN_SLYKE_PH_WEIGHT = 14.83
+NORMAL_PH = 7.4
+# CKD-EPI 2021, the race-free equation, with the creatinine in mg/dL.
+CKD_EPI_SCALE = 142.0
+CKD_EPI_AGE_FACTOR = 0.9938
+CKD_EPI_FEMALE_FACTOR = 1.012
+CKD_EPI_UPPER_EXPONENT = -1.200
+CKD_EPI_BY_SEX = {"F": (0.7, -0.241), "M": (0.9, -0.302)}
+MICROMOLES_PER_MG_PER_DL = 88.4
+# A ratio of two values in different scales: a haematocrit in per cent over a red cell count per litre.
+INDEX_SCALE = 10.0
+CONCENTRATION_SCALE = 100.0
+
+
+@dataclass(frozen=True)
+class Derivation:
+    """One result that a report's other numbers determine.
+
+    Args:
+        needs: The parameters it is computed from, in the order `compute` reads them.
+        compute: The computation, in the canonical units of the parameters it needs.
+        unit: The unit the result is written in.
+        reference_range: The range this corpus writes for the parameter.
+    """
+
+    needs: Tuple[str, ...]
+    compute: Callable[..., float]
+    unit: str
+    reference_range: str
+
+
+def _bicarbonate(acidity: float, carbon_dioxide: float) -> float:
+    """The bicarbonate a pH and a carbon dioxide tension imply, in mmol/L."""
+    return CARBONIC_ACID_FACTOR * carbon_dioxide * 10 ** (acidity - CARBONIC_ACID_PKA)
+
+
+def _base_excess(acidity: float, carbon_dioxide: float) -> float:
+    """The base excess a pH and a carbon dioxide tension imply, in mmol/L."""
+    return VAN_SLYKE_SCALE * (_bicarbonate(acidity, carbon_dioxide) - NORMAL_BICARBONATE
+                              + VAN_SLYKE_PH_WEIGHT * (acidity - NORMAL_PH))
+
+
+DERIVATIONS: Dict[str, Dict[str, Derivation]] = {
+    "Full Blood Count": {
+        "Mean Cell Volume": Derivation(
+            ("Haematocrit", "Red Blood Cell Count"),
+            lambda packed, cells: INDEX_SCALE * packed / cells, "fL", "80-100 fL"),
+        "Mean Cell Haemoglobin": Derivation(
+            ("Haemoglobin", "Red Blood Cell Count"),
+            lambda haemoglobin, cells: INDEX_SCALE * haemoglobin / cells, "pg", "27-33 pg"),
+        "Mean Cell Haemoglobin Concentration": Derivation(
+            ("Haemoglobin", "Haematocrit"),
+            lambda haemoglobin, packed: CONCENTRATION_SCALE * haemoglobin / packed, "g/dL", "32-36 g/dL"),
+    },
+    "Fasting Lipid Profile": {
+        "Non-HDL Cholesterol": Derivation(
+            ("Total Cholesterol", "High-Density Lipoprotein Cholesterol"),
+            lambda total, good: total - good, "mmol/L", "<3.4 mmol/L"),
+    },
+    "Arterial Blood Gas": {
+        "Bicarbonate": Derivation(("pH", "Partial Pressure of Carbon Dioxide"), _bicarbonate,
+                                  "mmol/L", "22-26 mmol/L"),
+        "Base Excess": Derivation(("pH", "Partial Pressure of Carbon Dioxide"), _base_excess,
+                                  "mmol/L", "-2 to +2 mmol/L"),
+    },
+}
+# A parameter whose derivation needs the patient as well as the report.
+FILTRATION_RATE = "Estimated Glomerular Filtration Rate"
+FILTRATION_RANGE = ">90 mL/min/1.73m2"
+FILTRATION_UNIT = "mL/min/1.73m2"
+PLACES = {"fL": 0, "pg": 1, "g/dL": 1, "mmol/L": 1, FILTRATION_UNIT: 0}
+
+
+def filtration_rate(creatinine: float, age: float, sex: str) -> Optional[float]:
+    """The estimated glomerular filtration rate CKD-EPI 2021 gives, or `None` when it cannot be read.
+
+    Args:
+        creatinine: Serum creatinine in micromoles per litre.
+        age: The patient's age in years on the day of the visit.
+        sex: `F` or `M`.
+
+    Returns:
+        The rate in mL/min/1.73m2.
+    """
+    constants = CKD_EPI_BY_SEX.get(str(sex or "").upper()[:1])
+    if constants is None or creatinine <= 0 or age <= 0:
+        return None
+    limit, exponent = constants
+    ratio = (creatinine / MICROMOLES_PER_MG_PER_DL) / limit
+    rate = (CKD_EPI_SCALE * min(ratio, 1.0) ** exponent * max(ratio, 1.0) ** CKD_EPI_UPPER_EXPONENT
+            * CKD_EPI_AGE_FACTOR ** age)
+    return rate * CKD_EPI_FEMALE_FACTOR if str(sex).upper().startswith("F") else rate
+
+
+def _written(parameter: str, value: float, unit: str, reference_range: str) -> Dict[str, Any]:
+    """One derived result, written the way the measured ones beside it are.
+
+    Args:
+        parameter: The canonical parameter name.
+        value: The computed value, in `unit`.
+        unit: The unit to write it in.
+        reference_range: The range this corpus writes for the parameter.
+
+    Returns:
+        The metric, flagged against its own range like every other result.
+    """
+    places = PLACES.get(unit, 1)
+    written = f"{round(value):d} {unit}" if places == 0 else f"{round(value, places)} {unit}"
+    return {"name": parameter, "observed_value": written, "reference_range": reference_range,
+            "is_abnormal": bool(outside_range(written, reference_range))}
+
+
+def derivable(panel: str, held: Dict[str, float], patient: Dict[str, Any]) -> Iterator[Dict[str, Any]]:
+    """Every result this report's own numbers determine that it does not already carry.
+
+    Args:
+        panel: The canonical panel name.
+        held: The parameters the report carries, in their canonical units.
+        patient: The patient, read for the age and sex an estimated filtration rate needs.
+
+    Yields:
+        One metric per derivable parameter, ready to append to the report.
+    """
+    for parameter, derivation in DERIVATIONS.get(panel, {}).items():
+        if parameter in held or any(needed not in held for needed in derivation.needs):
+            continue
+        yield _written(parameter, derivation.compute(*(held[needed] for needed in derivation.needs)),
+                       derivation.unit, derivation.reference_range)
+    if panel == "Electrolytes and Renal Function" and FILTRATION_RATE not in held and "Creatinine" in held:
+        rate = filtration_rate(held["Creatinine"], patient.get("age") or 0, patient.get("sex") or "")
+        if rate is not None:
+            yield _written(FILTRATION_RATE, rate, FILTRATION_UNIT, FILTRATION_RANGE)

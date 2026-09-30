@@ -37,16 +37,13 @@ DATA_DIR = ROOT / "data"
 COHORTS: Dict[str, Tuple[str, str]] = {"train": ("patients.json", "emr.json"),
                                        "eval": ("patient_eval.json", "emr_eval.json")}
 MAKING_THE_DIAGNOSIS = re.compile(r"^Acute|^Subacute", re.I)
-# A measurement whose threshold only means something in one unit, and how to reach that unit from the
-# other one the corpus uses.
-CONVERSIONS: Dict[str, Tuple[str, Dict[str, float]]] = {
-    "creatinine": (r"umol|μmol|µmol", {"mg/dl": 88.4}),
-    "glucose": (r"mmol", {"mg/dl": 1 / 18.0}),
-    "haemoglobin": (r"g/dl", {"g/l": 0.1}),
-    # A differential is reported as a share of the cells counted or as an absolute count, and a
-    # threshold written as a percentage means nothing against a count per litre.
-    "percent": (r"%", {}),
-}
+# The parameter whose canonical unit a threshold is written in, so the conversions live in one place --
+# `data.lab_panels.OTHER_UNITS` -- rather than once here and once there.
+THRESHOLD_UNITS: Dict[str, str] = {"creatinine": "Creatinine", "glucose": "Glucose",
+                                   "haemoglobin": "Haemoglobin"}
+# A differential is reported as a share of the cells counted or as an absolute count, and a threshold
+# written as a percentage means nothing against a count per litre.
+PERCENT = "percent"
 # (what the visit says, which measurement, which conversion, what the number has to be, how to say it).
 # Only pairings where the diagnosis *is* the number: an anaemia is a low haemoglobin by definition.
 EXPECTATIONS = (
@@ -69,7 +66,7 @@ EXPECTATIONS = (
     (r"(?:b12|b 12|folate|pernicious) ", r"mean cell volume|^mcv$", None, lambda value: value > 80,
      "a red cell volume a macrocytic anaemia could produce"),
     (r"bacterial pneumonia|\bsepsis\b|septic shock|cellulitis|pyelonephritis|bacterial meningitis",
-     r"^neutrophils", "percent", lambda value: value > 45, "a neutrophil count not overtaken by "
+     r"^neutrophils", PERCENT, lambda value: value > 45, "a neutrophil count not overtaken by "
      "lymphocytes"),
     (r"diabetic ketoacidosis", r"bicarbonate", None, lambda value: value < 18,
      "the acidosis the diagnosis is defined by"),
@@ -82,7 +79,7 @@ def _in_threshold_unit(conversion: Optional[str], value: float, written: str) ->
     """The value in the unit its threshold is written in, or `None` when the unit cannot be read.
 
     Args:
-        conversion: The key in `CONVERSIONS`, or `None` when the measurement has only one unit.
+        conversion: A key in `THRESHOLD_UNITS`, `PERCENT`, or `None` when the measurement has one unit.
         value: The number as recorded.
         written: The result as recorded, unit and all.
 
@@ -91,12 +88,9 @@ def _in_threshold_unit(conversion: Optional[str], value: float, written: str) ->
     """
     if conversion is None:
         return value
-    native, others = CONVERSIONS[conversion]
-    lowered = written.lower().replace(" ", "")
-    for fragment, factor in others.items():
-        if fragment in lowered:
-            return value * factor
-    return value if re.search(native, lowered) else None
+    if conversion == PERCENT:
+        return value if "%" in written else None
+    return in_canonical_unit(THRESHOLD_UNITS[conversion], value, written)
 
 
 def _panels(event: Dict[str, Any]) -> Iterator[Tuple[str, List[Dict[str, Any]]]]:

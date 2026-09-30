@@ -89,17 +89,40 @@ def _progress(counts: Any) -> float:
 def status(job_id: str) -> Dict[str, Any]:
     """Where a batch job has got to.
 
+    A poll that fails is a poll, not a job: a handshake timing out says nothing about the work, so the
+    request is retried before the failure is allowed to end a watch that may have hours left to run.
+
     Args:
         job_id: The id `submit` returned.
 
     Returns:
         Its status, progress, output file and any error.
+
+    Raises:
+        Exception: Whatever the last attempt raised, once the retries are spent.
     """
-    job = client().batches.retrieve(job_id)
+    job = _retrieved(job_id)
     errors = getattr(job, "errors", None)
     return {"status": job.status, "progress": _progress(job.request_counts),
             "output_file_id": job.output_file_id, "error": errors.data if errors else None,
             "error_file_id": job.error_file_id, "finished": job.status in TERMINAL_STATES}
+
+
+STATUS_ATTEMPTS = 3
+SECONDS_BETWEEN_ATTEMPTS = 5
+
+
+def _retrieved(job_id: str) -> Any:
+    """The batch as the API reports it, retrying a request that fails in transit."""
+    import time
+
+    for attempt in range(1, STATUS_ATTEMPTS + 1):
+        try:
+            return client().batches.retrieve(job_id)
+        except Exception:
+            if attempt == STATUS_ATTEMPTS:
+                raise
+            time.sleep(SECONDS_BETWEEN_ATTEMPTS * attempt)
 
 
 def download(job_id: str, path: Path) -> int:

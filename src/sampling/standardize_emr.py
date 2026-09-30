@@ -24,7 +24,9 @@ sys.path.insert(0, str(ROOT.parent / "viz"))
 
 from data.emr_refinement_seeds import canonical_panel, settled_imaging, specimen_for
 from clinical_rules import LONG_TERM_FAMILIES
-from data.lab_values import outside_range
+from data.derived_results import derivable
+from data.lab_panels import in_canonical_unit, parameter_named
+from data.lab_values import outside_range, reading
 from sampling.add_segment_details import encounter_clause, opener_for
 from sampling.fix_pregnancy_timeline import is_postpartum
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
@@ -535,6 +537,39 @@ def settle_chronic_list(patient: Dict[str, Any], events: List[Dict[str, Any]],
     return added
 
 
+def derive_dependent_results(patient: Dict[str, Any], events: List[Dict[str, Any]]) -> int:
+    """Fill in the results a report's own numbers determine.
+
+    Most of a panel is independent measurement and none of it is guessed at here. What is filled in are
+    the parameters that are not measured at all: the red cell indices are ratios of the values above
+    them, a bicarbonate follows from the pH and the carbon dioxide, an estimated filtration rate follows
+    from the creatinine. A report that carries the inputs already answers for them.
+
+    Args:
+        patient: The patient's biodata entry, read for the age and sex a filtration rate needs.
+        events: The patient's encounters, corrected in place.
+
+    Returns:
+        How many results were filled in.
+    """
+    filled = 0
+    for event in events:
+        for panel in event.get("lab_results") or []:
+            named = canonical_panel(str(panel.get("panel_name") or ""))
+            held: Dict[str, float] = {}
+            for metric in panel.get("metrics") or []:
+                parameter = parameter_named(metric.get("name"), named)
+                value = reading(metric.get("observed_value"))
+                if parameter and value is not None:
+                    held.setdefault(parameter,
+                                    in_canonical_unit(parameter, value, metric.get("observed_value")))
+            added = list(derivable(named, held, patient))
+            if added:
+                panel.setdefault("metrics", []).extend(added)
+                filled += len(added)
+    return filled
+
+
 # ---- dates -------------------------------------------------------------------------------------
 
 DAYS_PER_MONTH = 30.44
@@ -888,7 +923,8 @@ SWEEPS = ("investigations recorded under one name", "drugs written one way", "'f
           "samples recorded in a container the schema knows",
           "reports put into the shape the schema declares",
           "abnormal flags made to agree with the result beside them",
-          "long-term diagnoses put on the problem list")
+          "long-term diagnoses put on the problem list",
+          "results a report's own numbers determine filled in")
 
 
 def run_cohort(cohort: str, dry_run: bool) -> Counter:
@@ -923,6 +959,7 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
         counts[SWEEPS[14]] += settle_specimen_names(events)
         counts[SWEEPS[16]] += settle_abnormal_flags(events)
         counts[SWEEPS[17]] += settle_chronic_list(patient, events, conditions)
+        counts[SWEEPS[18]] += derive_dependent_results(patient, events)
         counts[SWEEPS[6]] += vary_repeated_lab_values(events, mrn)
         seed = seeds.get(mrn)
         if seed:

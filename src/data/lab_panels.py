@@ -145,6 +145,9 @@ COUNT_TOLERANCE = 0.2
 OTHER_UNITS: Dict[str, Tuple[str, float]] = {
     "Haemoglobin": ("g/l", 0.1),
     "Haematocrit": ("l/l", 100.0),
+    "Creatinine": ("mg/dl", 88.4),
+    "Glucose": ("mg/dl", 1 / 18.0),
+    "Partial Pressure of Carbon Dioxide": ("kpa", 7.50062),
 }
 # Where a report gives a bare number, the magnitude says which unit it is: no one has a haemoglobin of
 # 25 g/dL, and no one has a haematocrit of 1 per cent.
