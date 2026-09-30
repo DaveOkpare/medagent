@@ -5659,6 +5659,40 @@
             "Mucopurulent discharge, central perforation of the left tympanic membrane after dry mopping, mastoid non-tender, facial nerve intact"
           ]
         }
+      },
+      {
+        "event_index": 4,
+        "planned_date_offset": "-14 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe thermal burn (>20% total body surface area)",
+        "encounter_summary": "Emmanuel was brought by ambulance to the Emergency Department after a scald injury that now involves over 20% of his total body surface area. On arrival he was in severe pain, with extensive partial‑thickness burns on both upper and lower extremities, facial edema, and early signs of hypovolemic shock. Vital signs showed tachycardia (~120 bpm), hypotension (90/60 mmHg), and SpO₂ 92% on room air. He was diagnosed with severe thermal burn >20% TBSA with early shock, received immediate IV crystalloid resuscitation per Parkland formula, analgesia, tetanus prophylaxis, and was admitted to the ICU for specialized burn care. Emergency dispatch was activated for transfer to the regional burn center.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe thermal burn >20% TBSA"
+          ],
+          "vitals_highlights": [
+            "Tachycardia ~120 bpm",
+            "Hypotension 90/60 mmHg",
+            "SpO₂ 92% on room air"
+          ],
+          "lab_highlights": [
+            "Serum lactate elevated",
+            "CBC: leukocytosis"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "IV crystalloid fluid resuscitation (Ringer's lactate) per Parkland formula",
+            "IV morphine analgesia",
+            "Tetanus toxoid vaccine"
+          ],
+          "note_highlights": [
+            "Extensive partial‑thickness burns covering >20% TBSA involving torso, upper and lower limbs",
+            "Early hypovolemic shock signs"
+          ]
+        }
       }
     ],
     "pregnancy_status": "Not applicable",
@@ -22958,6 +22992,43 @@
             "Heart sounds normal, no murmurs, chest clear, no oedema, BMI 22.2"
           ]
         }
+      },
+      {
+        "event_index": 25,
+        "planned_date_offset": "-180 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Road traffic accident injury (polytrauma)",
+        "encounter_summary": "Serge arrived by ambulance after a high‑speed road‑traffic collision, reporting a visibly deformed left thigh and severe pain worsened by heat. On primary assessment he was tachycardic (HR 132), hypotensive (BP 86/54), with oxygen saturation 87% on room air and labored breathing. Physical exam revealed an obvious femoral fracture, multiple abrasions, and the patient disclosed he had taken a relative’s unknown tablets for pain. The trauma team activated emergency protocols, administered IV crystalloid, gave IV morphine, performed FAST exam (negative), and obtained portable radiographs confirming a displaced femoral shaft fracture. He was stabilized and transferred emergently to the regional trauma center for definitive orthopedic surgery.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Polytrauma with femoral shaft fracture (road traffic accident)"
+          ],
+          "vitals_highlights": [
+            "Hypotension (BP 86/54)",
+            "Tachycardia (HR 132)",
+            "Hypoxemia (SpO2 87% on room air)"
+          ],
+          "lab_highlights": [
+            "Point‑of‑care arterial blood gas: metabolic acidosis (pH 7.30, HCO3‑ 18)"
+          ],
+          "imaging_highlights": [
+            "Portable chest X‑ray: no pneumothorax",
+            "FAST ultrasound: no intra‑abdominal free fluid",
+            "Femur X‑ray: displaced shaft fracture of left femur"
+          ],
+          "medication_highlights": [
+            "IV normal saline bolus 1 L",
+            "IV morphine 4 mg"
+          ],
+          "note_highlights": [
+            "Deformed left thigh with open wound",
+            "Patient reports self‑medicating with relative’s tablets for pain",
+            "Pain worsens in heat, improves when cooled"
+          ]
+        }
       }
     ],
     "pregnancy_status": "Not applicable",
@@ -29152,7 +29223,44 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-60 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Asthma Exacerbation",
+        "encounter_summary": "Themba was brought by ambulance after a night of rapidly worsening breathlessness, with the child unusually quiet and clinging to his mother. In the ED, triage identified severe respiratory distress with accessory muscle use, SpO2 ~85% on room air and a respiratory rate >40/min, prompting immediate emergency management. He received high‑flow oxygen, nebulized albuterol, and systemic corticosteroids, and an arterial blood gas confirmed respiratory acidosis. After stabilization, the decision was made to admit him for further monitoring and intensive asthma therapy.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe Asthma Exacerbation (life‑threatening)"
+          ],
+          "vitals_highlights": [
+            "Respiratory rate > 40 breaths/min",
+            "SpO2 ~85% on room air",
+            "Heart rate 130 bpm (tachycardia)",
+            "Use of accessory muscles of respiration"
+          ],
+          "lab_highlights": [
+            "Arterial blood gas: pH 7.25, PaCO2 55 mmHg (respiratory acidosis)"
+          ],
+          "imaging_highlights": [
+            "Chest X‑ray: hyperinflated lungs, no focal infiltrate"
+          ],
+          "medication_highlights": [
+            "Nebulized short‑acting beta‑agonist (albuterol) administered",
+            "Systemic corticosteroid (prednisone) initiated",
+            "High‑flow oxygen therapy"
+          ],
+          "note_highlights": [
+            "Parent reports use of Buchu drops and inhaled tablets at home, not previously disclosed",
+            "Symptoms began after dinner, with sudden escalation during the night"
+          ]
+        }
+      }
+    ],
     "pregnancy_status": "Not applicable",
     "coordinates": {
       "lat": -23.9045,
@@ -32628,6 +32736,74 @@
             "mildly ill-looking but alert"
           ]
         }
+      },
+      {
+        "event_index": 23,
+        "planned_date_offset": "-510 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Typhoid Fever",
+        "encounter_summary": "Abebe arrived by ambulance in severe distress with a step‑wise rising fever, abdominal pain, constipation and loss of appetite that worsen with exertion and improve with rest. He reports taking tablets from a relative and drinking borehole water without relief, and a private‑lab Widal test returned positive though he cannot produce the result. On exam he is febrile, tachycardic, hypotensive, dehydrated, with a distended abdomen, guarding and mild confusion. He was immediately started on IV fluid resuscitation and broad‑spectrum IV ceftriaxone and transferred to the inpatient ward for surgical review for possible perforation, with counseling about cost‑free emergency services.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Complicated Typhoid fever with suspected intestinal perforation"
+          ],
+          "vitals_highlights": [
+            "Fever ~39.2°C",
+            "Heart rate 110 bpm (tachycardia)",
+            "Blood pressure 100/60 mmHg (borderline hypotension)",
+            "Signs of dehydration"
+          ],
+          "lab_highlights": [
+            "Widal test positive (O and H antibodies)",
+            "Blood culture pending for Salmonella Typhi",
+            "CBC: leukopenia"
+          ],
+          "imaging_highlights": [
+            "Abdominal ultrasound: free fluid suggestive of perforation"
+          ],
+          "medication_highlights": [
+            "IV ceftriaxone 2 g every 24 h",
+            "IV crystalloid bolus 1 L"
+          ],
+          "note_highlights": [
+            "Step‑wise rising fever, pain worsens with exertion, improves with rest",
+            "Relative’s tablets already taken",
+            "Positive Widal test reported",
+            "No insurance, cost concerns expressed"
+          ]
+        }
+      },
+      {
+        "event_index": 24,
+        "planned_date_offset": "-300 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Cardiac Arrest",
+        "encounter_summary": "Abebe was found unresponsive at home with no pulse or breathing; family had tried giving fluids and rest but the condition persisted and he could not finish a day’s weeding. In the ED he remained pulseless and apneic, prompting immediate initiation of ACLS, advanced airway placement, and IV epinephrine while arranging rapid transfer to a tertiary center. The team emphasized that without urgent resuscitation he is at imminent risk of death and that transport will be provided at no cost.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Cardiac arrest (pulseless electrical activity)"
+          ],
+          "vitals_highlights": [
+            "Unresponsive, absent pulse, apnea"
+          ],
+          "lab_highlights": [],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "IV epinephrine bolus per ACLS protocol",
+            "IV fluids as needed"
+          ],
+          "note_highlights": [
+            "Family reported ongoing unresponsiveness, attempted fluids",
+            "No recent medical care, transport delayed",
+            "Cost concerns noted"
+          ]
+        }
       }
     ],
     "pregnancy_status": "Not applicable",
@@ -34764,7 +34940,44 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-60 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)",
+        "encounter_summary": "Neema arrived by ambulance after a relative insisted on urgent care for her nonstop watery diarrhoea. In triage she was found to be hypotensive, tachycardic and profoundly dehydrated with dry mucous membranes and delayed capillary refill. The emergency team diagnosed severe dehydration with hypovolemic shock secondary to acute gastroenteritis/cholera and initiated rapid isotonic IV fluid resuscitation, ordered electrolyte panel, renal function tests and a stool rapid test for Vibrio cholerae. After stabilizing her blood pressure, she was admitted for continued IV rehydration and oral cholera antibiotic therapy. The visit concluded with transfer to the inpatient ward for ongoing monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe Dehydration with Hypovolemic Shock secondary to acute gastroenteritis/cholera"
+          ],
+          "vitals_highlights": [
+            "Blood pressure 80/50 mmHg (hypotension)",
+            "Heart rate 130 bpm (tachycardia)",
+            "Respiratory rate 28 breaths/min (tachypnea)",
+            "Cool extremities with delayed capillary refill"
+          ],
+          "lab_highlights": [
+            "Serum electrolytes: severe hyponatremia and hyperkalemia",
+            "BUN/Creatinine: elevated, consistent with pre‑renal azotemia",
+            "Stool rapid test: positive for Vibrio cholerae"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Aggressive isotonic IV crystalloid bolus (normal saline) for shock reversal",
+            "IV doxycycline for cholera treatment"
+          ],
+          "note_highlights": [
+            "Torrential watery diarrhoea ongoing for >12 hours",
+            "Patient initially downplayed severity and reported feeling \"just a bit sick\"",
+            "Dry mucous membranes, skin tenting, and reduced urine output"
+          ]
+        }
+      }
+    ],
     "pregnancy_status": "Not applicable",
     "coordinates": {
       "lat": -6.1659,
@@ -36216,6 +36429,52 @@
           ],
           "note_highlights": [
             "Well-demarcated erythematous, vesicular and scaly plaques confined to the area of contact, no secondary infection"
+          ]
+        }
+      },
+      {
+        "event_index": 7,
+        "planned_date_offset": "-300 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Polytrauma due to road traffic accident",
+        "encounter_summary": "Kofi was brought by ambulance to the emergency department after being struck by a vehicle earlier that day, presenting with a markedly deformed left thigh, severe pain, and worsening discomfort by evening despite self‑applied herbal poultice. On arrival his vitals showed hypotension and tachycardia, and exam revealed a displaced femoral shaft fracture, abdominal bruising, and a minor scalp abrasion. Immediate resuscitation with IV fluids, analgesia, and tetanus prophylaxis was initiated; portable imaging confirmed a transverse femur fracture with displacement and no pneumothorax or intracranial bleed. Orthopedic and trauma surgery teams were consulted, blood was cross‑matched, and the patient was stabilized for urgent transfer to the regional trauma center for definitive fixation.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Polytrauma secondary to road traffic accident",
+            "Closed displaced femoral shaft fracture",
+            "Minor head injury (scalp abrasion)",
+            "Abdominal contusion"
+          ],
+          "vitals_highlights": [
+            "Hypotension (BP 90/60 mmHg)",
+            "Tachycardia (HR 120 bpm)",
+            "Respiratory rate 24 breaths/min",
+            "Oxygen saturation 92% on room air"
+          ],
+          "lab_highlights": [
+            "Complete blood count: hemoglobin 9.5 g/dL",
+            "Type & crossmatch: O negative, crossmatched",
+            "Arterial blood gas: metabolic acidosis"
+          ],
+          "imaging_highlights": [
+            "Portable chest X-ray: no pneumothorax",
+            "Left femur X-ray: transverse displaced femoral shaft fracture",
+            "CT head: no intracranial hemorrhage"
+          ],
+          "medication_highlights": [
+            "IV crystalloid bolus (Normal saline 1 L)",
+            "Morphine 5 mg IV q4h PRN",
+            "Tranexamic acid 1 g IV",
+            "Tetanus‑diphtheria toxoid 0.5 mL IM"
+          ],
+          "note_highlights": [
+            "Deformed left thigh with palpable femur fracture",
+            "Bruising and lacerations on abdomen",
+            "Patient reports using herbal poultice on thigh",
+            "Patient expresses skepticism about hospital care and concerns about cost"
           ]
         }
       }
@@ -41732,6 +41991,43 @@
             "Regular tachycardia, lightheaded, ECG narrow complex tachycardia"
           ]
         }
+      },
+      {
+        "event_index": 8,
+        "planned_date_offset": "-270 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Near-drowning",
+        "encounter_summary": "Folake was brought by ambulance to the Emergency Department after a near-drowning event in a local pond earlier today. On arrival she was in severe respiratory distress with coughing, tachypnea, and SpO2 84% on room air, and was somnolent. Physical exam revealed diffuse crackles and decreased breath sounds bilaterally. She was diagnosed with near-drowning syndrome with aspiration pneumonitis, received high-flow oxygen, IV fluids, and empiric ceftriaxone, and was admitted to the pediatric ICU for further monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Near-drowning syndrome with aspiration pneumonitis"
+          ],
+          "vitals_highlights": [
+            "SpO2 84% on room air",
+            "Respiratory rate 38 breaths/min",
+            "Altered mental status (somnolent)"
+          ],
+          "lab_highlights": [
+            "Arterial blood gas: pH 7.20, PaCO2 55 mmHg, lactate 4.5 mmol/L",
+            "CBC: leukocytosis 15,000/µL"
+          ],
+          "imaging_highlights": [
+            "Chest X-ray: bilateral infiltrates consistent with aspiration pneumonitis"
+          ],
+          "medication_highlights": [
+            "High-flow oxygen therapy",
+            "IV isotonic crystalloid fluids",
+            "Ceftriaxone IV 2 g daily"
+          ],
+          "note_highlights": [
+            "Coughing progressively worsening through the day",
+            "Patient had taken a traditional herbal mixture before arrival",
+            "Submersion for approximately 2 minutes in pond water"
+          ]
+        }
       }
     ],
     "pregnancy_status": "Not applicable",
@@ -42173,7 +42469,46 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-35 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Malaria with Complications (severe anemia, hypoglycemia)",
+        "encounter_summary": "Abena was brought to the Emergency Department by ambulance after acute onset of severe breathlessness and fever. On arrival she was found to be tachypneic, febrile, profoundly anemic and hypoglycemic. Rapid malaria testing was positive, confirming severe malaria with complications of anemia and hypoglycemia. She received immediate IV artesunate, a dextrose bolus, and preparations for blood transfusion before being admitted for intensive monitoring. The team emphasized that she requires urgent hospital-level care and arranged transfer to the inpatient ward.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe Malaria with Complications (severe anemia, hypoglycemia)"
+          ],
+          "vitals_highlights": [
+            "Tachypnea with respiratory distress",
+            "Fever ~39°C",
+            "Severe anemia (estimated Hb <7 g/dL)",
+            "Hypoglycemia (blood glucose <50 mg/dL)"
+          ],
+          "lab_highlights": [
+            "Malaria rapid diagnostic test: positive",
+            "Complete blood count: Hb <7 g/dL",
+            "Blood glucose: <50 mg/dL",
+            "Serum lactate: elevated"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "IV artesunate (first-line for severe malaria)",
+            "IV dextrose bolus for hypoglycemia",
+            "Preparation for packed red blood cell transfusion"
+          ],
+          "note_highlights": [
+            "Episodes of breathlessness interspersed with well periods",
+            "Relative gave oral antimalarial tablets without medical supervision",
+            "Recent heavy water labor leading to dehydration"
+          ]
+        }
+      }
+    ],
     "pregnancy_status": "No current or prior pregnancy",
     "coordinates": {
       "lat": 5.6698,
@@ -42799,6 +43134,81 @@
           ],
           "note_highlights": [
             "Toxic, board-like rigidity of the whole abdomen, absent bowel sounds, hypotensive"
+          ]
+        }
+      },
+      {
+        "event_index": 11,
+        "planned_date_offset": "-420 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Traumatic Brain Injury",
+        "encounter_summary": "Joseph was brought by ambulance to the emergency department after a household member noticed his worsening confusion and severe headache that had escalated over the past week. On arrival he was somnolent with a Glasgow Coma Scale of 8, blood pressure 150/90 mmHg, heart rate 110 bpm, and pupils unequal. Emergent non‑contrast CT of the head showed an acute subdural hematoma with midline shift. He received intravenous mannitol, analgesia, and anti‑seizure prophylaxis and was admitted to the neurosurgical intensive care unit for close monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe Traumatic Brain Injury (acute subdural hematoma)"
+          ],
+          "vitals_highlights": [
+            "BP 150/90 mmHg",
+            "HR 110 bpm",
+            "GCS 8"
+          ],
+          "lab_highlights": [
+            "Serum electrolytes within normal limits",
+            "Blood glucose 110 mg/dL"
+          ],
+          "imaging_highlights": [
+            "CT head: acute subdural hematoma with 6 mm midline shift"
+          ],
+          "medication_highlights": [
+            "Mannitol 0.5 g/kg IV bolus",
+            "Fentanyl IV for analgesia",
+            "Levetiracetam 500 mg IV for seizure prophylaxis"
+          ],
+          "note_highlights": [
+            "Progressive worsening headache over 7 days",
+            "Vomiting episodes",
+            "Family reports similar headache in another household member"
+          ]
+        }
+      },
+      {
+        "event_index": 12,
+        "planned_date_offset": "-210 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Near-Drowning",
+        "encounter_summary": "Joseph arrived at the emergency department after being rescued from a near‑drowning incident in a bathtub, presenting with coughing, vomiting water, and severe dyspnea. Initial assessment showed respiratory rate 30 breaths/min, oxygen saturation 84% on room air, and bilateral crackles on auscultation. A chest X‑ray demonstrated diffuse bilateral infiltrates consistent with pulmonary edema, and arterial blood gas revealed acute respiratory acidosis. He was placed on high‑flow oxygen, given IV fluids, and started on bronchodilator therapy before being intubated and transferred to the ICU for mechanical ventilation.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Near‑Drowning with secondary aspiration pneumonitis"
+          ],
+          "vitals_highlights": [
+            "RR 30 breaths/min",
+            "SpO2 84% on room air",
+            "HR 120 bpm"
+          ],
+          "lab_highlights": [
+            "ABG: pH 7.25, PaO2 55 mmHg, PaCO2 55 mmHg",
+            "Serum lactate 3.2 mmol/L"
+          ],
+          "imaging_highlights": [
+            "Chest X‑ray: bilateral alveolar infiltrates consistent with pulmonary edema"
+          ],
+          "medication_highlights": [
+            "High‑flow oxygen therapy",
+            "IV normal saline bolus",
+            "Albuterol nebulizer",
+            "Empiric ceftriaxone 1 g IV q24h"
+          ],
+          "note_highlights": [
+            "Vomiting water after immersion",
+            "Awakening at night with coughing",
+            "Self‑managed with rest and fluids prior to presentation"
           ]
         }
       }
@@ -44658,6 +45068,81 @@
           ],
           "note_highlights": [
             "Low-grade fever, nasal congestion with clear discharge, mildly injected pharynx without exudate, chest clear, no fast breathing"
+          ]
+        }
+      },
+      {
+        "event_index": 26,
+        "planned_date_offset": "-600 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)",
+        "encounter_summary": "Kyomuhendo arrived by ambulance after several hours of profuse watery diarrhea and persistent vomiting that woke her in the early morning. In triage she was found to be hypotensive, tachycardic, with dry mucous membranes and poor skin turgor. The emergency team diagnosed severe dehydration with hypovolemic shock secondary to acute gastroenteritis (possible cholera) and initiated rapid IV crystalloid resuscitation, anti‑emetics, and ordered urgent electrolytes and renal labs. She was counseled that immediate hospital admission for continued fluid replacement and monitoring is required despite her desire to continue home herbal remedies.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)"
+          ],
+          "vitals_highlights": [
+            "Blood pressure 80/50 mmHg (hypotension)",
+            "Heart rate 130 bpm (tachycardia)",
+            "Dry oral mucosa, decreased skin turgor"
+          ],
+          "lab_highlights": [
+            "Serum electrolytes: Na 128 mmol/L, K 5.8 mmol/L, Cl 95 mmol/L",
+            "Blood urea nitrogen 28 mg/dL, Creatinine 2.1 mg/dL (azotemia)",
+            "Serum lactate 4.2 mmol/L (elevated)",
+            "Stool rapid test for Vibrio cholerae pending"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "IV isotonic crystalloid bolus (Normal Saline 1 L)",
+            "IV ondansetron 4 mg q8h",
+            "IV pantoprazole 40 mg once (stress ulcer prophylaxis)"
+          ],
+          "note_highlights": [
+            "Profuse watery diarrhea for >48 hours",
+            "Multiple episodes of non‑bloody vomiting",
+            "Patient reports using traditional bitter‑leaf decoction and continuing oral diabetes tablets",
+            "Patient expresses distrust of hospital care but agrees to admission for fluid resuscitation"
+          ]
+        }
+      },
+      {
+        "event_index": 27,
+        "planned_date_offset": "-645 days",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Peptic Ulcer Disease (exacerbation)",
+        "encounter_summary": "Kyomuhendo presented to the emergency department with a 3‑day history of burning epigastric pain that is now constant, radiates to the back, and is accompanied by melena and vomiting. Examination showed epigastric tenderness without guarding, and she appeared pale and diaphoretic. Labs revealed a drop in hemoglobin and elevated BUN/creatinine, prompting a diagnosis of severe peptic ulcer disease with possible upper GI bleed. She received IV pantoprazole, fluid resuscitation, and was admitted for endoscopic evaluation, with instructions to stop all NSAIDs, herbal decoctions, and to continue her prescribed PPI on discharge.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Peptic Ulcer Disease (exacerbation) with possible upper GI bleed"
+          ],
+          "vitals_highlights": [
+            "Blood pressure 95/60 mmHg (borderline hypotension)",
+            "Heart rate 115 bpm (tachycardia)",
+            "Pale conjunctivae"
+          ],
+          "lab_highlights": [
+            "CBC: Hemoglobin 9.0 g/dL (decreased)",
+            "BUN 32 mg/dL, Creatinine 1.4 mg/dL (elevated)",
+            "H. pylori stool antigen positive"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "IV pantoprazole 80 mg bolus then 8 mg/hr infusion",
+            "IV normal saline 500 mL bolus",
+            "Oral omeprazole 20 mg twice daily (to continue after admission)"
+          ],
+          "note_highlights": [
+            "Epigastric pain worsens after meals, partially relieved by food",
+            "Melena reported for 1 day",
+            "Patient continues traditional herbal root decoction and prescribed ulcer tablets",
+            "Patient skeptical about need for endoscopy but agrees to admission"
           ]
         }
       }
@@ -48033,6 +48518,75 @@
             "Febrile, tachypnoeic, dull percussion note with bronchial breathing and crackles over the right lower zone"
           ]
         }
+      },
+      {
+        "event_index": 24,
+        "planned_date_offset": "-540 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Cerebral Malaria",
+        "encounter_summary": "Segun was brought by ambulance after his adult child found him unresponsive and unable to awaken during the night. In the Emergency Department he was noted to be febrile, with a Glasgow Coma Scale of 6, generalized tonic‑clonic seizures, and no neck stiffness. Rapid malaria testing was positive for Plasmodium falciparum and bedside glucose was 2.4 mmol/L. He was started on intravenous artesunate, IV diazepam for seizure control, and a dextrose bolus, then transferred to the ICU for continued management.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Cerebral Malaria (recurrent)"
+          ],
+          "vitals_highlights": [
+            "Fever ~39.5°C",
+            "GCS 6 (severe altered mental status)",
+            "Tachycardia 110 bpm"
+          ],
+          "lab_highlights": [
+            "Malaria rapid diagnostic test: positive for Plasmodium falciparum",
+            "Blood glucose: 2.4 mmol/L (hypoglycemia)",
+            "Full blood count: anemia (Hb 9 g/dL)"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "IV artesunate",
+            "IV diazepam",
+            "IV dextrose bolus"
+          ],
+          "note_highlights": [
+            "Unresponsive, generalized convulsions, no neck stiffness",
+            "Pupils equal and reactive"
+          ]
+        }
+      },
+      {
+        "event_index": 25,
+        "planned_date_offset": "-56 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Cardiac Arrest",
+        "encounter_summary": "Segun was found collapsed at home by his adult child, who reported he was not breathing and had no pulse. Emergency services arrived, confirmed cardiac arrest, initiated immediate CPR and applied a defibrillator delivering one shock. Advanced cardiac life support was continued with epinephrine boluses, amiodarone, and endotracheal intubation, and he was rapidly transferred to the ICU for post‑resuscitation care.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Cardiac Arrest"
+          ],
+          "vitals_highlights": [
+            "No pulse",
+            "Apnea",
+            "Unresponsive"
+          ],
+          "lab_highlights": [
+            "ECG: ventricular fibrillation",
+            "Arterial blood gas: metabolic acidosis"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "IV epinephrine bolus",
+            "IV amiodarone",
+            "IV fluids"
+          ],
+          "note_highlights": [
+            "Witnessed collapse, bystander CPR performed",
+            "Return of spontaneous circulation achieved after 8 minutes"
+          ]
+        }
       }
     ],
     "pregnancy_status": "Not applicable",
@@ -48287,6 +48841,42 @@
           ],
           "note_highlights": [
             "Sudden thunderclap onset reaching maximum within a minute, vomiting, neck stiffness, GCS 14"
+          ]
+        }
+      },
+      {
+        "event_index": 5,
+        "planned_date_offset": "-60 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Traditional herbal concoction toxicity",
+        "encounter_summary": "Patient arrived by ambulance to the Emergency Department after reporting recent ingestion of a traditional herbal concoction and leftover tablets, with acute onset of vomiting, dizziness, and confusion that peaked a few days ago and has slightly improved. On examination she was markedly hypotensive (BP 78/48 mmHg), tachycardic (HR 132 bpm), and had an altered mental status (GCS 13). Laboratory testing showed markedly elevated transaminases, rising creatinine, and metabolic acidosis suggestive of toxic hepatic and renal injury. She was emergently treated with IV crystalloid bolus, activated charcoal, and N‑acetylcysteine, and given the life‑threatening nature of the toxicity she was transferred to the inpatient ward for continued monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Traditional herbal concoction toxicity"
+          ],
+          "vitals_highlights": [
+            "Severe hypotension (BP 78/48 mmHg)",
+            "Tachycardia (HR 132 bpm)",
+            "Altered mental status (GCS 13)"
+          ],
+          "lab_highlights": [
+            "Elevated AST/ALT >5x ULN",
+            "Elevated serum creatinine indicating acute kidney injury",
+            "Metabolic acidosis (low bicarbonate)"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "IV crystalloid bolus",
+            "Activated charcoal",
+            "N‑acetylcysteine infusion"
+          ],
+          "note_highlights": [
+            "Ingestion of traditional herbal concoction and leftover tablets",
+            "Household member with similar symptoms",
+            "Patient expressed urgent demand for care and concern about cost"
           ]
         }
       }
@@ -49952,6 +50542,40 @@
           ],
           "note_highlights": [
             "Marked pallor with koilonychia, pedal oedema and a flow murmur"
+          ]
+        }
+      },
+      {
+        "event_index": 12,
+        "planned_date_offset": "-225 days",
+        "care_setting": "Emergency Department",
+        "severity": "Severe",
+        "acuity": "Chronic - Acute Decompensation / Exacerbation",
+        "is_condition_related": true,
+        "linked_condition": "Migraine without aura",
+        "encounter_summary": "Emmanuel arrived at the Emergency Department by ambulance reporting a sudden worsening of his usual unilateral throbbing headache, now accompanied by intense nausea, vomiting, photophobia and inability to work. Vital signs showed elevated blood pressure (150/95 mmHg) and tachycardia (HR 105 bpm). Examination was otherwise normal with no focal neurological deficits. A diagnosis of severe migraine exacerbation was made; IV metoclopramide and ketorolac were administered, and oral sumatriptan was prescribed for discharge with strict return precautions. The patient was counseled on cost‑effective self‑care, given a written plan, and scheduled for an urgent outpatient follow‑up within two weeks.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe migraine exacerbation"
+          ],
+          "vitals_highlights": [
+            "BP 150/95 mmHg",
+            "HR 105 bpm"
+          ],
+          "lab_highlights": [
+            "CBC: normal",
+            "Electrolytes: normal"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "IV metoclopramide",
+            "IV ketorolac",
+            "Oral sumatriptan (prescribed for home use)"
+          ],
+          "note_highlights": [
+            "Patient reports migraine triggered by meals",
+            "Patient has been self‑medicating nightly with over‑the‑counter ibuprofen due to cost concerns",
+            "Patient expresses desire to manage at home but acknowledges need for prompt medical follow‑up"
           ]
         }
       }
@@ -54216,7 +54840,45 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-49 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Pneumonia with Respiratory Distress",
+        "encounter_summary": "Neema arrived by ambulance in severe respiratory distress with rapid breathing and profound shortness of breath. Triage noted hypoxia, tachypnea, fever and use of accessory muscles, and an immediate chest X‑ray was performed showing right lower‑lobe consolidation. She was diagnosed with severe community‑acquired pneumonia, placed on supplemental oxygen, started on empiric IV ceftriaxone and azithromycin, and admitted to the inpatient ward for further monitoring. The emergency team emphasized the life‑threatening nature of her illness and arranged prompt admission despite her concerns about cost.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe Community-Acquired Pneumonia with Respiratory Distress"
+          ],
+          "vitals_highlights": [
+            "SpO2 82% on room air",
+            "Respiratory rate >30 breaths/min",
+            "Heart rate 115 bpm",
+            "Temperature 38.9°C"
+          ],
+          "lab_highlights": [
+            "WBC 16,200 /µL",
+            "Arterial blood gas: PaO2 55 mmHg, PaCO2 30 mmHg"
+          ],
+          "imaging_highlights": [
+            "Chest X-ray: right lower‑lobe consolidation with bilateral infiltrates"
+          ],
+          "medication_highlights": [
+            "IV ceftriaxone (empiric broad‑spectrum antibiotic)",
+            "IV azithromycin (coverage for atypical pathogens)",
+            "Supplemental oxygen via nasal cannula 6 L/min"
+          ],
+          "note_highlights": [
+            "Severe work of breathing with use of accessory muscles",
+            "Patient anxious, expressed worry about cost of care"
+          ]
+        }
+      }
+    ],
     "pregnancy_status": "History of prior pregnancy (not currently pregnant or breastfeeding)",
     "coordinates": {
       "lat": -3.3869,
@@ -54953,6 +55615,45 @@
           ],
           "note_highlights": [
             "Heart sounds normal, no murmurs, chest clear, no oedema, BMI 17.1"
+          ]
+        }
+      },
+      {
+        "event_index": 25,
+        "planned_date_offset": "-270 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Massive Gastrointestinal Hemorrhage",
+        "encounter_summary": "Uche arrived by ambulance after a relative called emergency services for sudden massive rectal bleeding and episodes of vomiting bright red blood. In the Emergency Department he was found hypotensive (BP 88/54 mmHg), tachycardic (HR 118 bpm) and diaphoretic, with a hemoglobin of 6.8 g/dL, INR 1.9, and markedly elevated BUN/creatinine consistent with his chronic kidney disease and cirrhosis. An emergent bedside abdominal ultrasound showed free intraperitoneal fluid and portal hypertension; urgent labs confirmed severe anemia. The team administered two large‑bore IV crystalloid boluses, a proton‑pump inhibitor infusion, and began type‑specific packed red blood cell transfusion while arranging immediate transfer to the regional referral hospital for endoscopic control of bleeding.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Massive Gastrointestinal Hemorrhage"
+          ],
+          "vitals_highlights": [
+            "Hypotension BP 88/54 mmHg",
+            "Tachycardia HR 118 bpm",
+            "Diaphoresis"
+          ],
+          "lab_highlights": [
+            "Hemoglobin 6.8 g/dL (severe anemia)",
+            "INR 1.9 (coagulopathy)",
+            "Elevated BUN/Creatinine consistent with CKD/Cirrhosis"
+          ],
+          "imaging_highlights": [
+            "Bedside abdominal ultrasound: free intraperitoneal fluid, portal hypertension"
+          ],
+          "medication_highlights": [
+            "IV crystalloid bolus",
+            "IV proton pump inhibitor infusion",
+            "Packed red blood cell transfusion"
+          ],
+          "note_highlights": [
+            "Patient reports melena and hematemesis",
+            "History of chronic liver disease and CKD increases bleeding risk",
+            "Patient initially downplayed severity",
+            "Urgent transfer arranged for endoscopic hemostasis"
           ]
         }
       }
@@ -56946,6 +57647,43 @@
           ],
           "note_highlights": [
             "Distressed with pain, mild jaundice, pallor, tender long bones without swelling, chest clear"
+          ]
+        }
+      },
+      {
+        "event_index": 8,
+        "planned_date_offset": "-240 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Burns (>20% total body surface area)",
+        "encounter_summary": "Kofi was brought by ambulance to the emergency department after a fire caused flame burns to his trunk and upper limbs covering >20% of his total body surface area. On arrival he was in severe pain, tachycardic, and hypotensive consistent with early burn shock. He was diagnosed with severe burns (>20% TBSA) with concern for inhalation injury. Immediate management included large‑volume crystalloid resuscitation, IV analgesia, tetanus prophylaxis, and activation of the burn‑team transfer protocol for admission to the regional burn ICU.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe burns >20% total body surface area"
+          ],
+          "vitals_highlights": [
+            "Hypotension (BP ~90/60 mmHg)",
+            "Tachycardia (HR ~120 bpm)",
+            "Elevated temperature ~38.5°C"
+          ],
+          "lab_highlights": [
+            "CBC: leukocytosis",
+            "Serum lactate elevated",
+            "Electrolytes: hyponatremia consistent with fluid loss"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "IV crystalloid bolus 20 mL/kg isotonic saline",
+            "IV morphine for analgesia",
+            "Tetanus toxoid vaccine",
+            "Empiric broad‑spectrum antibiotics (e.g., piperacillin‑tazobactam)"
+          ],
+          "note_highlights": [
+            "Flame burns involving trunk and upper limbs >20% TBSA",
+            "Pain severe, skin charred with blistering",
+            "No obvious inhalation injury on exam but airway monitored"
           ]
         }
       }
@@ -59970,6 +60708,43 @@
           ],
           "note_highlights": [
             "Grouped vesicles on an erythematous base in a single left thoracic dermatome, not crossing the midline"
+          ]
+        }
+      },
+      {
+        "event_index": 7,
+        "planned_date_offset": "-330 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Typhoid Fever (suspected recurrence)",
+        "encounter_summary": "Dawit arrived by ambulance after his spouse called for transport, terrified of the cost of care but concerned about worsening abdominal pain that has escalated over the past week. He reports using a herbal decoction at home and shows a positive Typhoid test from a private laboratory, which he believes confirms the diagnosis. On exam he is febrile, tachycardic, and mildly hypotensive with tender hepatosplenomegaly. The emergency team diagnoses a suspected recurrent Typhoid Fever with possible intestinal perforation risk and initiates IV ceftriaxone, fluid resuscitation, and arranges immediate admission to the inpatient ward for close monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Typhoid Fever (suspected recurrence)"
+          ],
+          "vitals_highlights": [
+            "Fever 39.2°C",
+            "Tachycardia 115 bpm",
+            "Blood pressure 100/60 mmHg"
+          ],
+          "lab_highlights": [
+            "Typhoid serology (Widal) positive",
+            "CBC: leukocytosis with neutrophilia"
+          ],
+          "imaging_highlights": [
+            "Abdominal ultrasound: mild hepatosplenomegaly, no free fluid"
+          ],
+          "medication_highlights": [
+            "IV Ceftriaxone",
+            "IV crystalloid fluid resuscitation"
+          ],
+          "note_highlights": [
+            "Progressive abdominal discomfort over 1 week",
+            "Patient using herbal preparation at home",
+            "Expresses fear of cost and reluctance to admit",
+            "Positive private‑lab Typhoid test"
           ]
         }
       }
@@ -63207,6 +63982,44 @@
             "paraspinal tenderness"
           ]
         }
+      },
+      {
+        "event_index": 23,
+        "planned_date_offset": "-270 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)",
+        "encounter_summary": "Njoroge was brought by ambulance to the Emergency Department after several episodes of vomiting and watery diarrhea, reporting that symptoms peaked three days ago and have slightly improved but he has run out of his oral rehydration tablets. On arrival he appeared apathetic, with dry mucous membranes, sunken eyes, and a thready pulse; vital signs showed hypotension (BP 78/48 mmHg) and tachycardia (HR 124 bpm). Laboratory testing demonstrated marked electrolyte abnormalities and a positive stool rapid test for Vibrio cholerae, confirming acute cholera‑related gastroenteritis. He was diagnosed with severe dehydration with hypovolemic shock on top of chronic kidney disease and hypertension, and received immediate aggressive fluid resuscitation with Ringer's Lactate bolus followed by continuous infusion, plus a single dose of doxycycline and anti‑emetic. After stabilization he was transferred to the inpatient ward for continued monitoring and management.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)"
+          ],
+          "vitals_highlights": [
+            "Hypotension (BP 78/48 mmHg)",
+            "Tachycardia (HR 124 bpm)",
+            "Dry mucous membranes",
+            "Sunken eyes",
+            "Thready pulse"
+          ],
+          "lab_highlights": [
+            "Serum electrolytes: hyponatremia, hypokalemia, elevated BUN/Creatinine consistent with CKD",
+            "Stool rapid test: Vibrio cholerae positive",
+            "CBC: hemoconcentration (elevated hematocrit)"
+          ],
+          "imaging_highlights": [],
+          "medication_highlights": [
+            "Ringer's Lactate IV bolus 30 mL/kg then infusion",
+            "Doxycycline 300 mg PO single dose",
+            "Ondansetron 4 mg IV as needed"
+          ],
+          "note_highlights": [
+            "Patient reports vomiting onset 3 days ago, now decreased, ran out of oral rehydration tablets",
+            "Apathetic demeanor with brief answers",
+            "Unable to maintain oral intake, stopped small work for pocket money"
+          ]
+        }
       }
     ],
     "pregnancy_status": "Not applicable",
@@ -63538,6 +64351,45 @@
           ],
           "note_highlights": [
             "GCS 9, agitated then unresponsive to voice, febrile, no focal signs"
+          ]
+        }
+      },
+      {
+        "event_index": 4,
+        "planned_date_offset": "-150 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Meningococcal meningitis",
+        "encounter_summary": "Nakato was brought by ambulance to the Emergency Department after her parent reported a rapidly worsening severe headache, fever, and crying spells throughout the night. On arrival she was febrile, tachycardic, and had a low blood pressure with neck stiffness and photophobia. The team initiated emergent sepsis protocol, obtained blood cultures, performed a head CT, and did a lumbar puncture revealing findings consistent with bacterial meningitis; empiric IV ceftriaxone and dexamethasone were started. She was admitted to the inpatient ward for continued IV antibiotics and close monitoring.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Meningococcal meningitis (suspected)"
+          ],
+          "vitals_highlights": [
+            "Fever ~39.5°C",
+            "Tachycardia 140 bpm",
+            "Hypotension 85/50 mmHg"
+          ],
+          "lab_highlights": [
+            "Blood culture: pending",
+            "CSF analysis: elevated WBC count with neutrophil predominance, low glucose, high protein",
+            "Complete blood count: leukocytosis with neutrophil predominance",
+            "Serum lactate: elevated"
+          ],
+          "imaging_highlights": [
+            "Head CT: no mass effect, no intracranial hemorrhage"
+          ],
+          "medication_highlights": [
+            "IV ceftriaxone 100 mg/kg every 12 hours",
+            "IV dexamethasone 0.15 mg/kg every 6 hours",
+            "IV crystalloid bolus 20 mL/kg"
+          ],
+          "note_highlights": [
+            "Severe headache, neck stiffness, photophobia, irritability, child cries through night",
+            "Parent reports use of herbal decoction and incomplete antibiotic course",
+            "Aggressive demand for immediate care"
           ]
         }
       }
@@ -66084,7 +66936,44 @@
     "has_disability": false,
     "has_clinical_notes": false,
     "expected_num_encounters": 0,
-    "expected_event_timeline": [],
+    "expected_event_timeline": [
+      {
+        "event_index": 1,
+        "planned_date_offset": "-60 days",
+        "care_setting": "Emergency Department",
+        "severity": "Life Threatening",
+        "acuity": "Acute / New Presentation",
+        "is_condition_related": true,
+        "linked_condition": "Foreign Body Airway Obstruction",
+        "encounter_summary": "Bongani was brought to the Emergency Department by ambulance after his parent reported sudden choking with an unknown object in his mouth. On arrival he was cyanotic, gasping and had stridor with markedly decreased air entry, a rapid heart rate and very low oxygen saturation. Emergency staff performed immediate back blows and a Heimlich maneuver, followed by rapid sequence intubation and direct laryngoscopy to remove the foreign body. The object was extracted, airway patency restored, and the child was transferred to the pediatric ICU for observation due to ongoing respiratory compromise. The episode concluded with a discharge plan for follow‑up ENT evaluation and counseling on safe feeding practices.",
+        "key_highlights": {
+          "diagnosis_highlights": [
+            "Foreign Body Airway Obstruction"
+          ],
+          "vitals_highlights": [
+            "Cyanosis",
+            "Severe hypoxia (SpO2 < 85%)",
+            "Tachypnea > 40 breaths/min",
+            "Tachycardia > 150 bpm",
+            "Stridor"
+          ],
+          "lab_highlights": [
+            "Arterial blood gas: PaCO2 elevated, pH low"
+          ],
+          "imaging_highlights": [
+            "Chest X‑ray: no radiopaque foreign body, hyperinflation of right lung"
+          ],
+          "medication_highlights": [
+            "Rapid sequence induction agents (e.g., ketamine, succinylcholine)",
+            "Nebulized epinephrine"
+          ],
+          "note_highlights": [
+            "Parent reported prior use of traditional herbal preparation (muthi) for cough",
+            "Decreased feeding and poor sleep noted over past day"
+          ]
+        }
+      }
+    ],
     "pregnancy_status": "Not applicable",
     "coordinates": {
       "lat": -26.2678,

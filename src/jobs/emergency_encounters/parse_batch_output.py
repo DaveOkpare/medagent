@@ -11,7 +11,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from pydantic import ValidationError
 
-from jobs.common.doubleword_batch_client import parsed_object, reply_text
+from jobs.common.doubleword_batch_client import parsed_list, parsed_object, reply_text
 from jobs.emergency_encounters.build_batch_input import COHORTS, DATA_DIR, targets
 from schema.EMR import EncounterPlanItem
 
@@ -76,7 +76,8 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
             continue
         patients, _, seeds = held[cohort]
         patient = next((row for row in patients if row["mrn_no"] == mrn), None)
-        items = _plan_items(parsed_object(reply_text(answer)) or [])
+        reply = reply_text(answer)
+        items = _plan_items(parsed_list(reply) or parsed_object(reply) or [])
         by_index = {item.get("event_index"): item for item in items}
         for episode in episodes:
             item = by_index.get(episode.event_index)

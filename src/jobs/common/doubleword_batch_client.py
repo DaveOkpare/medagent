@@ -11,7 +11,7 @@ import json
 import os
 import re
 from pathlib import Path
-from typing import Any, Dict, Iterator, Optional
+from typing import Any, Dict, Iterator, List, Optional
 
 BASE_URL = "https://api.doubleword.ai/v1"
 CHAT_ENDPOINT = "/v1/chat/completions"
@@ -182,24 +182,54 @@ def _quoted_measurements(text: str) -> str:
 def parsed_object(text: str) -> Optional[Dict[str, Any]]:
     """The JSON object in a reply, or `None` when there is not one.
 
-    A reply that fails to decode is tried once more with its unquoted measurements quoted, since a
-    unit written outside the quotes is a syntax slip rather than a different answer.
-
     Args:
         text: The reply text.
 
     Returns:
         The decoded object, or `None`.
     """
+    decoded = _decoded(text, "{", "}")
+    return decoded if isinstance(decoded, dict) else None
+
+
+def parsed_list(text: str) -> Optional[List[Any]]:
+    """The JSON array in a reply, or `None` when there is not one.
+
+    A reply asked for several objects answers with an array, which the object reader cannot slice: the
+    first brace and the last one span the whole array rather than one item of it.
+
+    Args:
+        text: The reply text.
+
+    Returns:
+        The decoded array, or `None`.
+    """
+    decoded = _decoded(text, "[", "]")
+    return decoded if isinstance(decoded, list) else None
+
+
+def _decoded(text: str, opens: str, closes: str) -> Optional[Any]:
+    """The JSON value a reply carries between its outermost brackets of one kind.
+
+    A reply that fails to decode is tried once more with its unquoted measurements quoted, since a unit
+    written outside the quotes is a syntax slip rather than a different answer.
+
+    Args:
+        text: The reply text, with or without a markdown fence around it.
+        opens: The bracket the value starts with.
+        closes: The bracket it ends with.
+
+    Returns:
+        The decoded value, or `None`.
+    """
     stripped = text.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-    opening = stripped.find("{")
+    opening = stripped.find(opens)
     if opening < 0:
         return None
-    body = stripped[opening: stripped.rfind("}") + 1]
+    body = stripped[opening: stripped.rfind(closes) + 1]
     for candidate in (body, _quoted_measurements(body)):
         try:
-            decoded = json.loads(candidate)
+            return json.loads(candidate)
         except json.JSONDecodeError:
             continue
-        return decoded if isinstance(decoded, dict) else None
     return None

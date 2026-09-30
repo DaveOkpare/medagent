@@ -1,0 +1,1511 @@
+{
+  "train": [
+    {
+      "mrn_no": "PT000005",
+      "event_index": 26,
+      "linked_condition": "Diabetic ketoacidosis (DKA)"
+    },
+    {
+      "mrn_no": "PT000005",
+      "event_index": 27,
+      "linked_condition": "Shortness of breath"
+    },
+    {
+      "mrn_no": "PT000006",
+      "event_index": 26,
+      "linked_condition": "COVID-19 pneumonia with hypoxaemia"
+    },
+    {
+      "mrn_no": "PT000006",
+      "event_index": 27,
+      "linked_condition": "Acute decompensated cirrhosis with suspected spontaneous bacterial peritonitis"
+    },
+    {
+      "mrn_no": "PT000013",
+      "event_index": 26,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "PT000013",
+      "event_index": 27,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000013",
+      "event_index": 28,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "PT000013",
+      "event_index": 29,
+      "linked_condition": "Hyperthyroidism"
+    },
+    {
+      "mrn_no": "PT000014",
+      "event_index": 1,
+      "linked_condition": "Hyperthyroidism"
+    },
+    {
+      "mrn_no": "PT000014",
+      "event_index": 2,
+      "linked_condition": "Acute abdominal pain"
+    },
+    {
+      "mrn_no": "PT000018",
+      "event_index": 26,
+      "linked_condition": "Peptic ulcer disease with suspected upper gastrointestinal hemorrhage"
+    },
+    {
+      "mrn_no": "PT000018",
+      "event_index": 27,
+      "linked_condition": "Alcohol use disorder with acute intoxication and early withdrawal"
+    },
+    {
+      "mrn_no": "PT000020",
+      "event_index": 26,
+      "linked_condition": "Chronic Liver Disease / Cirrhosis"
+    },
+    {
+      "mrn_no": "PT000020",
+      "event_index": 27,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000031",
+      "event_index": 26,
+      "linked_condition": "Hypertensive Emergency"
+    },
+    {
+      "mrn_no": "PT000031",
+      "event_index": 27,
+      "linked_condition": "Anthrax (suspected cutaneous)"
+    },
+    {
+      "mrn_no": "PT000032",
+      "event_index": 20,
+      "linked_condition": "Traditional herbal concoction toxicity"
+    },
+    {
+      "mrn_no": "PT000034",
+      "event_index": 26,
+      "linked_condition": "Acute on Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000034",
+      "event_index": 27,
+      "linked_condition": "Chronic Kidney Disease – Exacerbation"
+    },
+    {
+      "mrn_no": "PT000034",
+      "event_index": 28,
+      "linked_condition": "Acute on Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000034",
+      "event_index": 29,
+      "linked_condition": "Acute Decompensated Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "PT000034",
+      "event_index": 30,
+      "linked_condition": "Acute Decompensated Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "PT000035",
+      "event_index": 25,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000037",
+      "event_index": 5,
+      "linked_condition": "Asthma"
+    },
+    {
+      "mrn_no": "PT000038",
+      "event_index": 6,
+      "linked_condition": "Severe headache with red‑flag features (possible intracranial pathology)"
+    },
+    {
+      "mrn_no": "PT000042",
+      "event_index": 10,
+      "linked_condition": "Decompensated liver cirrhosis"
+    },
+    {
+      "mrn_no": "PT000045",
+      "event_index": 26,
+      "linked_condition": "Spastic diplegic cerebral palsy"
+    },
+    {
+      "mrn_no": "PT000045",
+      "event_index": 27,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000045",
+      "event_index": 28,
+      "linked_condition": "Spastic diplegic cerebral palsy"
+    },
+    {
+      "mrn_no": "PT000049",
+      "event_index": 26,
+      "linked_condition": "Stroke / Cerebrovascular Accident (FAST criteria)"
+    },
+    {
+      "mrn_no": "PT000049",
+      "event_index": 27,
+      "linked_condition": "Benign Prostatic Hyperplasia"
+    },
+    {
+      "mrn_no": "PT000051",
+      "event_index": 26,
+      "linked_condition": "Acute severe (life‑threatening) asthma exacerbation"
+    },
+    {
+      "mrn_no": "PT000052",
+      "event_index": 20,
+      "linked_condition": "Thyroid storm (Graves' disease)"
+    },
+    {
+      "mrn_no": "PT000054",
+      "event_index": 26,
+      "linked_condition": "Hyperthyroidism (thyroid storm)"
+    },
+    {
+      "mrn_no": "PT000054",
+      "event_index": 27,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy) – suspected acute opportunistic infection"
+    },
+    {
+      "mrn_no": "PT000054",
+      "event_index": 28,
+      "linked_condition": "Decompensated liver cirrhosis"
+    },
+    {
+      "mrn_no": "PT000054",
+      "event_index": 29,
+      "linked_condition": "Acute abdominal pain – suspected perforated viscus"
+    },
+    {
+      "mrn_no": "PT000056",
+      "event_index": 26,
+      "linked_condition": "Toxic mushroom poisoning"
+    },
+    {
+      "mrn_no": "PT000056",
+      "event_index": 27,
+      "linked_condition": "Acute decompensated chronic heart failure"
+    },
+    {
+      "mrn_no": "PT000056",
+      "event_index": 28,
+      "linked_condition": "Severe acute COPD exacerbation"
+    },
+    {
+      "mrn_no": "PT000056",
+      "event_index": 29,
+      "linked_condition": "Acute on chronic COPD respiratory failure"
+    },
+    {
+      "mrn_no": "PT000056",
+      "event_index": 30,
+      "linked_condition": "Rapid ventricular response atrial fibrillation"
+    },
+    {
+      "mrn_no": "PT000057",
+      "event_index": 26,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000057",
+      "event_index": 27,
+      "linked_condition": "Acute watery diarrhea"
+    },
+    {
+      "mrn_no": "PT000057",
+      "event_index": 28,
+      "linked_condition": "Encephalitis"
+    },
+    {
+      "mrn_no": "PT000057",
+      "event_index": 29,
+      "linked_condition": "Typhoid fever"
+    },
+    {
+      "mrn_no": "PT000059",
+      "event_index": 2,
+      "linked_condition": "Acute asthma exacerbation"
+    },
+    {
+      "mrn_no": "PT000059",
+      "event_index": 3,
+      "linked_condition": "Cholera"
+    },
+    {
+      "mrn_no": "PT000061",
+      "event_index": 26,
+      "linked_condition": "Avian influenza (H5N1) infection"
+    },
+    {
+      "mrn_no": "PT000061",
+      "event_index": 27,
+      "linked_condition": "Acute on chronic kidney disease with hyperkalaemia"
+    },
+    {
+      "mrn_no": "PT000061",
+      "event_index": 28,
+      "linked_condition": "Acute decompensated chronic heart failure"
+    },
+    {
+      "mrn_no": "PT000064",
+      "event_index": 6,
+      "linked_condition": "Pediatric fever with IMCI danger-sign screening"
+    },
+    {
+      "mrn_no": "PT000069",
+      "event_index": 26,
+      "linked_condition": "Encephalitis"
+    },
+    {
+      "mrn_no": "PT000069",
+      "event_index": 27,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000069",
+      "event_index": 28,
+      "linked_condition": "Shortness of breath"
+    },
+    {
+      "mrn_no": "PT000072",
+      "event_index": 15,
+      "linked_condition": "Decompensated cardiomyopathy"
+    },
+    {
+      "mrn_no": "PT000073",
+      "event_index": 20,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "PT000082",
+      "event_index": 26,
+      "linked_condition": "Acute pyelonephritis"
+    },
+    {
+      "mrn_no": "PT000082",
+      "event_index": 27,
+      "linked_condition": "Decompensated liver cirrhosis"
+    },
+    {
+      "mrn_no": "PT000086",
+      "event_index": 25,
+      "linked_condition": "Near-drowning"
+    },
+    {
+      "mrn_no": "PT000087",
+      "event_index": 11,
+      "linked_condition": "Rift Valley fever"
+    },
+    {
+      "mrn_no": "PT000088",
+      "event_index": 24,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000089",
+      "event_index": 12,
+      "linked_condition": "Severe headache with red‑flag features (suspected subarachnoid hemorrhage)"
+    },
+    {
+      "mrn_no": "PT000093",
+      "event_index": 26,
+      "linked_condition": "Hypertensive emergency"
+    },
+    {
+      "mrn_no": "PT000093",
+      "event_index": 27,
+      "linked_condition": "Severe dehydration with hypovolemic shock (acute gastroenteritis)"
+    },
+    {
+      "mrn_no": "PT000093",
+      "event_index": 28,
+      "linked_condition": "Acute pyelonephritis"
+    },
+    {
+      "mrn_no": "PT000093",
+      "event_index": 29,
+      "linked_condition": "Hypertensive crisis"
+    },
+    {
+      "mrn_no": "PT000096",
+      "event_index": 21,
+      "linked_condition": "Cerebral Palsy"
+    },
+    {
+      "mrn_no": "PT000098",
+      "event_index": 26,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000100",
+      "event_index": 9,
+      "linked_condition": "Severe Pneumonia with Respiratory Distress"
+    },
+    {
+      "mrn_no": "PT000103",
+      "event_index": 20,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000106",
+      "event_index": 12,
+      "linked_condition": "Systemic Lupus Erythematosus"
+    },
+    {
+      "mrn_no": "PT000114",
+      "event_index": 1,
+      "linked_condition": "Trypanosomiasis (African sleeping sickness)"
+    },
+    {
+      "mrn_no": "PT000117",
+      "event_index": 26,
+      "linked_condition": "Hypertensive crisis (urgency/emergency)"
+    },
+    {
+      "mrn_no": "PT000117",
+      "event_index": 27,
+      "linked_condition": "Severe hypertension"
+    },
+    {
+      "mrn_no": "PT000117",
+      "event_index": 28,
+      "linked_condition": "Acute on chronic kidney injury"
+    },
+    {
+      "mrn_no": "PT000117",
+      "event_index": 29,
+      "linked_condition": "Hypertensive emergency"
+    },
+    {
+      "mrn_no": "PT000117",
+      "event_index": 30,
+      "linked_condition": "Spastic diplegic cerebral palsy exacerbation"
+    },
+    {
+      "mrn_no": "PT000118",
+      "event_index": 26,
+      "linked_condition": "Chronic Obstructive Pulmonary Disease (COPD)"
+    },
+    {
+      "mrn_no": "PT000118",
+      "event_index": 27,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "PT000118",
+      "event_index": 28,
+      "linked_condition": "Peptic ulcer disease"
+    },
+    {
+      "mrn_no": "PT000118",
+      "event_index": 29,
+      "linked_condition": "Alcohol Use Disorder"
+    },
+    {
+      "mrn_no": "PT000118",
+      "event_index": 30,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "PT000124",
+      "event_index": 26,
+      "linked_condition": "Type 1 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000124",
+      "event_index": 27,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "PT000124",
+      "event_index": 28,
+      "linked_condition": "Atrial Fibrillation"
+    },
+    {
+      "mrn_no": "PT000124",
+      "event_index": 29,
+      "linked_condition": "Cardiomyopathy"
+    },
+    {
+      "mrn_no": "PT000124",
+      "event_index": 30,
+      "linked_condition": "Acute kidney injury"
+    },
+    {
+      "mrn_no": "PT000126",
+      "event_index": 26,
+      "linked_condition": "Hypertensive emergency"
+    },
+    {
+      "mrn_no": "PT000132",
+      "event_index": 25,
+      "linked_condition": "Hyperthyroidism"
+    },
+    {
+      "mrn_no": "PT000132",
+      "event_index": 26,
+      "linked_condition": "Hyperthyroidism"
+    },
+    {
+      "mrn_no": "PT000132",
+      "event_index": 27,
+      "linked_condition": "Hyperthyroidism"
+    },
+    {
+      "mrn_no": "PT000133",
+      "event_index": 16,
+      "linked_condition": "Massive Gastrointestinal Hemorrhage"
+    },
+    {
+      "mrn_no": "PT000136",
+      "event_index": 26,
+      "linked_condition": "Alcohol Use Disorder"
+    },
+    {
+      "mrn_no": "PT000136",
+      "event_index": 27,
+      "linked_condition": "Cholera outbreak"
+    },
+    {
+      "mrn_no": "PT000136",
+      "event_index": 28,
+      "linked_condition": "Alcohol Use Disorder"
+    },
+    {
+      "mrn_no": "PT000136",
+      "event_index": 29,
+      "linked_condition": "Chronic Liver Disease / Cirrhosis"
+    },
+    {
+      "mrn_no": "PT000136",
+      "event_index": 30,
+      "linked_condition": "Alcohol Use Disorder"
+    },
+    {
+      "mrn_no": "PT000142",
+      "event_index": 1,
+      "linked_condition": "Threatened abortion"
+    },
+    {
+      "mrn_no": "PT000142",
+      "event_index": 2,
+      "linked_condition": "Acute pyelonephritis"
+    },
+    {
+      "mrn_no": "PT000143",
+      "event_index": 17,
+      "linked_condition": "Road traffic accident, pedestrian struck by vehicle"
+    },
+    {
+      "mrn_no": "PT000146",
+      "event_index": 26,
+      "linked_condition": "Hypertensive emergency"
+    },
+    {
+      "mrn_no": "PT000146",
+      "event_index": 27,
+      "linked_condition": "Anthrax"
+    },
+    {
+      "mrn_no": "PT000150",
+      "event_index": 20,
+      "linked_condition": "Acute Myocardial Infarction"
+    },
+    {
+      "mrn_no": "PT000150",
+      "event_index": 21,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000158",
+      "event_index": 2,
+      "linked_condition": "Typhoid fever"
+    },
+    {
+      "mrn_no": "PT000159",
+      "event_index": 17,
+      "linked_condition": "Epilepsy"
+    },
+    {
+      "mrn_no": "PT000159",
+      "event_index": 18,
+      "linked_condition": "Chronic post-stroke care"
+    },
+    {
+      "mrn_no": "PT000163",
+      "event_index": 26,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000167",
+      "event_index": 26,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "PT000167",
+      "event_index": 27,
+      "linked_condition": "Systemic Lupus Erythematosus"
+    },
+    {
+      "mrn_no": "PT000167",
+      "event_index": 28,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000167",
+      "event_index": 29,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "PT000167",
+      "event_index": 30,
+      "linked_condition": "Altered mental status or confusion triage"
+    },
+    {
+      "mrn_no": "PT000169",
+      "event_index": 24,
+      "linked_condition": "Latent Autoimmune Diabetes in Adults (LADA)"
+    },
+    {
+      "mrn_no": "PT000169",
+      "event_index": 25,
+      "linked_condition": "Late-onset systemic lupus erythematosus"
+    },
+    {
+      "mrn_no": "PT000169",
+      "event_index": 26,
+      "linked_condition": "Latent Autoimmune Diabetes in Adults (LADA)"
+    },
+    {
+      "mrn_no": "PT000169",
+      "event_index": 27,
+      "linked_condition": "Hashimoto's thyroiditis with hypothyroidism"
+    },
+    {
+      "mrn_no": "PT000169",
+      "event_index": 28,
+      "linked_condition": "Choking / Foreign Body Airway Obstruction"
+    },
+    {
+      "mrn_no": "PT000173",
+      "event_index": 26,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000173",
+      "event_index": 27,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "PT000173",
+      "event_index": 28,
+      "linked_condition": "Hyperthyroidism"
+    },
+    {
+      "mrn_no": "PT000173",
+      "event_index": 29,
+      "linked_condition": "HIV/AIDS (on Antiretroviral Therapy)"
+    },
+    {
+      "mrn_no": "PT000173",
+      "event_index": 30,
+      "linked_condition": "Hyperthyroidism"
+    },
+    {
+      "mrn_no": "PT000178",
+      "event_index": 26,
+      "linked_condition": "Chronic Peptic Ulcer Disease"
+    },
+    {
+      "mrn_no": "PT000180",
+      "event_index": 11,
+      "linked_condition": "Massive Gastrointestinal Hemorrhage"
+    },
+    {
+      "mrn_no": "PT000180",
+      "event_index": 12,
+      "linked_condition": "Acute Appendicitis with possible perforation"
+    },
+    {
+      "mrn_no": "PT000182",
+      "event_index": 26,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000182",
+      "event_index": 27,
+      "linked_condition": "Obesity"
+    },
+    {
+      "mrn_no": "PT000182",
+      "event_index": 28,
+      "linked_condition": "Diabetic Ketoacidosis (DKA)"
+    },
+    {
+      "mrn_no": "PT000182",
+      "event_index": 29,
+      "linked_condition": "Stroke / Cerebrovascular Accident (FAST criteria)"
+    },
+    {
+      "mrn_no": "PT000183",
+      "event_index": 26,
+      "linked_condition": "Cerebral Palsy"
+    },
+    {
+      "mrn_no": "PT000183",
+      "event_index": 27,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000183",
+      "event_index": 28,
+      "linked_condition": "Tetanus"
+    },
+    {
+      "mrn_no": "PT000183",
+      "event_index": 29,
+      "linked_condition": "Acute kidney injury"
+    },
+    {
+      "mrn_no": "PT000188",
+      "event_index": 1,
+      "linked_condition": "Severe headache (red-flag)"
+    },
+    {
+      "mrn_no": "PT000188",
+      "event_index": 2,
+      "linked_condition": "Acute pyelonephritis"
+    },
+    {
+      "mrn_no": "PT000189",
+      "event_index": 18,
+      "linked_condition": "Scorpion envenomation"
+    },
+    {
+      "mrn_no": "PT000190",
+      "event_index": 26,
+      "linked_condition": "Hypertensive Emergency"
+    },
+    {
+      "mrn_no": "PT000190",
+      "event_index": 27,
+      "linked_condition": "Diabetic Ketoacidosis"
+    },
+    {
+      "mrn_no": "PT000190",
+      "event_index": 28,
+      "linked_condition": "African Trypanosomiasis (Stage 2)"
+    },
+    {
+      "mrn_no": "PT000190",
+      "event_index": 29,
+      "linked_condition": "Hyperosmolar Hyperglycemic State"
+    },
+    {
+      "mrn_no": "PT000190",
+      "event_index": 30,
+      "linked_condition": "Hypertensive Emergency with Pulmonary Edema"
+    },
+    {
+      "mrn_no": "PT000191",
+      "event_index": 3,
+      "linked_condition": "COVID-19"
+    },
+    {
+      "mrn_no": "PT000195",
+      "event_index": 26,
+      "linked_condition": "Cholera"
+    },
+    {
+      "mrn_no": "PT000195",
+      "event_index": 27,
+      "linked_condition": "Hypertensive emergency"
+    },
+    {
+      "mrn_no": "PT000195",
+      "event_index": 28,
+      "linked_condition": "Stevens-Johnson Syndrome"
+    },
+    {
+      "mrn_no": "PT000195",
+      "event_index": 29,
+      "linked_condition": "Anaphylaxis"
+    },
+    {
+      "mrn_no": "PT000195",
+      "event_index": 30,
+      "linked_condition": "Diabetic ketoacidosis"
+    },
+    {
+      "mrn_no": "PT000199",
+      "event_index": 26,
+      "linked_condition": "Organophosphate poisoning"
+    },
+    {
+      "mrn_no": "PT000199",
+      "event_index": 27,
+      "linked_condition": "Mushroom poisoning"
+    },
+    {
+      "mrn_no": "PT000199",
+      "event_index": 28,
+      "linked_condition": "Diabetic ketoacidosis"
+    },
+    {
+      "mrn_no": "PT000199",
+      "event_index": 29,
+      "linked_condition": "Acute severe asthma exacerbation"
+    },
+    {
+      "mrn_no": "PT000200",
+      "event_index": 26,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000200",
+      "event_index": 27,
+      "linked_condition": "Asthma"
+    },
+    {
+      "mrn_no": "PT000203",
+      "event_index": 17,
+      "linked_condition": "Falciparum malaria (recurrent)"
+    },
+    {
+      "mrn_no": "PT000206",
+      "event_index": 1,
+      "linked_condition": "Typhoid fever"
+    },
+    {
+      "mrn_no": "PT000206",
+      "event_index": 2,
+      "linked_condition": "Traditional herbal concoction toxicity"
+    },
+    {
+      "mrn_no": "PT000209",
+      "event_index": 26,
+      "linked_condition": "Acute decompensated heart failure"
+    },
+    {
+      "mrn_no": "PT000209",
+      "event_index": 27,
+      "linked_condition": "Extrapulmonary tuberculosis"
+    },
+    {
+      "mrn_no": "PT000210",
+      "event_index": 26,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000211",
+      "event_index": 25,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000213",
+      "event_index": 6,
+      "linked_condition": "Pediatric fever with IMCI danger-sign screening"
+    },
+    {
+      "mrn_no": "PT000214",
+      "event_index": 2,
+      "linked_condition": "Meningococcal Meningitis"
+    },
+    {
+      "mrn_no": "PT000218",
+      "event_index": 15,
+      "linked_condition": "Acute pancreatitis"
+    },
+    {
+      "mrn_no": "PT000221",
+      "event_index": 26,
+      "linked_condition": "Severe Plasmodium falciparum malaria"
+    },
+    {
+      "mrn_no": "PT000222",
+      "event_index": 26,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000222",
+      "event_index": 27,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000227",
+      "event_index": 26,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000227",
+      "event_index": 27,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000227",
+      "event_index": 28,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000227",
+      "event_index": 29,
+      "linked_condition": "Acute asthma exacerbation"
+    },
+    {
+      "mrn_no": "PT000227",
+      "event_index": 30,
+      "linked_condition": "Acute kidney injury"
+    },
+    {
+      "mrn_no": "PT000239",
+      "event_index": 21,
+      "linked_condition": "Road traffic accident injury (polytrauma)"
+    },
+    {
+      "mrn_no": "PT000240",
+      "event_index": 26,
+      "linked_condition": "Scorpion envenomation"
+    },
+    {
+      "mrn_no": "PT000240",
+      "event_index": 27,
+      "linked_condition": "Hypertensive emergency"
+    },
+    {
+      "mrn_no": "PT000240",
+      "event_index": 28,
+      "linked_condition": "Cardiac arrest (unresponsive patient)"
+    },
+    {
+      "mrn_no": "PT000242",
+      "event_index": 26,
+      "linked_condition": "Peptic ulcer disease"
+    },
+    {
+      "mrn_no": "PT000244",
+      "event_index": 15,
+      "linked_condition": "Suspected Yellow fever (outbreak)"
+    },
+    {
+      "mrn_no": "PT000249",
+      "event_index": 17,
+      "linked_condition": "Severe traumatic brain injury"
+    },
+    {
+      "mrn_no": "PT000250",
+      "event_index": 26,
+      "linked_condition": "Acute ischemic stroke"
+    },
+    {
+      "mrn_no": "PT000250",
+      "event_index": 27,
+      "linked_condition": "Hypertensive emergency"
+    },
+    {
+      "mrn_no": "PT000260",
+      "event_index": 26,
+      "linked_condition": "Acute Myocardial Infarction"
+    },
+    {
+      "mrn_no": "PT000273",
+      "event_index": 12,
+      "linked_condition": "Cerebral Malaria"
+    },
+    {
+      "mrn_no": "PT000273",
+      "event_index": 13,
+      "linked_condition": "Cerebral Malaria"
+    },
+    {
+      "mrn_no": "PT000279",
+      "event_index": 1,
+      "linked_condition": "Cardiac Arrest"
+    },
+    {
+      "mrn_no": "PT000279",
+      "event_index": 2,
+      "linked_condition": "Rodenticide poisoning"
+    },
+    {
+      "mrn_no": "PT000283",
+      "event_index": 26,
+      "linked_condition": "Rodenticide (rat poison) ingestion"
+    },
+    {
+      "mrn_no": "PT000294",
+      "event_index": 16,
+      "linked_condition": "Asthma"
+    },
+    {
+      "mrn_no": "PT000296",
+      "event_index": 26,
+      "linked_condition": "Meningococcal Meningitis"
+    },
+    {
+      "mrn_no": "PT000296",
+      "event_index": 27,
+      "linked_condition": "Extrapulmonary Tuberculosis"
+    },
+    {
+      "mrn_no": "PT000296",
+      "event_index": 28,
+      "linked_condition": "Acute Kidney Injury"
+    },
+    {
+      "mrn_no": "PT000301",
+      "event_index": 26,
+      "linked_condition": "Snake Envenomation with Systemic Toxicity"
+    },
+    {
+      "mrn_no": "PT000301",
+      "event_index": 27,
+      "linked_condition": "COPD exacerbation"
+    },
+    {
+      "mrn_no": "PT000301",
+      "event_index": 28,
+      "linked_condition": "Atrial Fibrillation"
+    },
+    {
+      "mrn_no": "PT000301",
+      "event_index": 29,
+      "linked_condition": "Fall-related injury"
+    },
+    {
+      "mrn_no": "PT000313",
+      "event_index": 26,
+      "linked_condition": "Chronic Liver Disease / Cirrhosis"
+    },
+    {
+      "mrn_no": "PT000313",
+      "event_index": 27,
+      "linked_condition": "Chest pain - cardiac vs non-cardiac evaluation"
+    },
+    {
+      "mrn_no": "PT000314",
+      "event_index": 26,
+      "linked_condition": "Acute altered mental status (confusion)"
+    },
+    {
+      "mrn_no": "PT000314",
+      "event_index": 27,
+      "linked_condition": "Severe asthma exacerbation (status asthmaticus)"
+    },
+    {
+      "mrn_no": "PT000314",
+      "event_index": 28,
+      "linked_condition": "Mushroom (toxic) poisoning"
+    },
+    {
+      "mrn_no": "PT000314",
+      "event_index": 29,
+      "linked_condition": "Hypertensive emergency"
+    },
+    {
+      "mrn_no": "PT000316",
+      "event_index": 26,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000316",
+      "event_index": 27,
+      "linked_condition": "Stevens-Johnson Syndrome"
+    },
+    {
+      "mrn_no": "PT000320",
+      "event_index": 9,
+      "linked_condition": "Pediatric diarrhea with dehydration"
+    },
+    {
+      "mrn_no": "PT000321",
+      "event_index": 26,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000321",
+      "event_index": 27,
+      "linked_condition": "Severe malaria (Plasmodium falciparum)"
+    },
+    {
+      "mrn_no": "PT000321",
+      "event_index": 28,
+      "linked_condition": "Typhoid fever"
+    },
+    {
+      "mrn_no": "PT000322",
+      "event_index": 26,
+      "linked_condition": "Acute confusional state (delirium)"
+    },
+    {
+      "mrn_no": "PT000324",
+      "event_index": 26,
+      "linked_condition": "Severe Traumatic Brain Injury"
+    },
+    {
+      "mrn_no": "PT000324",
+      "event_index": 27,
+      "linked_condition": "Suicidal Ideation with Active Plan"
+    },
+    {
+      "mrn_no": "PT000327",
+      "event_index": 2,
+      "linked_condition": "Rodenticide (rat poison) ingestion"
+    },
+    {
+      "mrn_no": "PT000330",
+      "event_index": 22,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000330",
+      "event_index": 23,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000342",
+      "event_index": 26,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000342",
+      "event_index": 27,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000345",
+      "event_index": 15,
+      "linked_condition": "Massive Gastrointestinal Hemorrhage"
+    },
+    {
+      "mrn_no": "PT000348",
+      "event_index": 26,
+      "linked_condition": "COVID-19 infection"
+    },
+    {
+      "mrn_no": "PT000350",
+      "event_index": 26,
+      "linked_condition": "Pulmonary Tuberculosis"
+    },
+    {
+      "mrn_no": "PT000350",
+      "event_index": 27,
+      "linked_condition": "Acute confusional state (delirium)"
+    },
+    {
+      "mrn_no": "PT000350",
+      "event_index": 28,
+      "linked_condition": "Pulmonary Tuberculosis"
+    },
+    {
+      "mrn_no": "PT000350",
+      "event_index": 29,
+      "linked_condition": "Late-onset systemic lupus erythematosus flare"
+    },
+    {
+      "mrn_no": "PT000354",
+      "event_index": 26,
+      "linked_condition": "Stroke (Cerebrovascular Accident)"
+    },
+    {
+      "mrn_no": "PT000354",
+      "event_index": 27,
+      "linked_condition": "Hypertensive Emergency"
+    },
+    {
+      "mrn_no": "PT000354",
+      "event_index": 28,
+      "linked_condition": "Schizophrenia Exacerbation"
+    },
+    {
+      "mrn_no": "PT000354",
+      "event_index": 29,
+      "linked_condition": "Diabetic Ketoacidosis"
+    },
+    {
+      "mrn_no": "PT000356",
+      "event_index": 1,
+      "linked_condition": "Acute Myocardial Infarction"
+    },
+    {
+      "mrn_no": "PT000362",
+      "event_index": 16,
+      "linked_condition": "Accidental pediatric drug overdose"
+    },
+    {
+      "mrn_no": "PT000364",
+      "event_index": 26,
+      "linked_condition": "Suicidal Ideation with Active Plan"
+    },
+    {
+      "mrn_no": "PT000367",
+      "event_index": 26,
+      "linked_condition": "Epilepsy - status epilepticus"
+    },
+    {
+      "mrn_no": "PT000367",
+      "event_index": 27,
+      "linked_condition": "Extrapulmonary tuberculosis"
+    },
+    {
+      "mrn_no": "PT000367",
+      "event_index": 28,
+      "linked_condition": "Stevens‑Johnson syndrome"
+    },
+    {
+      "mrn_no": "PT000368",
+      "event_index": 14,
+      "linked_condition": "Severe malaria (Plasmodium falciparum)"
+    },
+    {
+      "mrn_no": "PT000369",
+      "event_index": 25,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000371",
+      "event_index": 26,
+      "linked_condition": "COVID-19"
+    },
+    {
+      "mrn_no": "PT000372",
+      "event_index": 18,
+      "linked_condition": "Peptic ulcer disease"
+    },
+    {
+      "mrn_no": "PT000376",
+      "event_index": 24,
+      "linked_condition": "Hypertensive Crisis (urgency/emergency)"
+    },
+    {
+      "mrn_no": "PT000377",
+      "event_index": 26,
+      "linked_condition": "Acute severe asthma exacerbation"
+    },
+    {
+      "mrn_no": "PT000383",
+      "event_index": 26,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "PT000383",
+      "event_index": 27,
+      "linked_condition": "Alcohol Use Disorder"
+    },
+    {
+      "mrn_no": "PT000383",
+      "event_index": 28,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "PT000387",
+      "event_index": 22,
+      "linked_condition": "Hyperglycemic crisis (possible hyperosmolar hyperglycemic state)"
+    },
+    {
+      "mrn_no": "PT000394",
+      "event_index": 26,
+      "linked_condition": "Severe Sepsis / Septic Shock"
+    },
+    {
+      "mrn_no": "PT000398",
+      "event_index": 2,
+      "linked_condition": "Life‑threatening asthma exacerbation"
+    },
+    {
+      "mrn_no": "PT000405",
+      "event_index": 12,
+      "linked_condition": "Suicidal Ideation with Active Plan"
+    },
+    {
+      "mrn_no": "PT000406",
+      "event_index": 26,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000409",
+      "event_index": 12,
+      "linked_condition": "Traditional herbal concoction toxicity"
+    },
+    {
+      "mrn_no": "PT000419",
+      "event_index": 11,
+      "linked_condition": "Type 1 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000422",
+      "event_index": 9,
+      "linked_condition": "Anaphylaxis"
+    },
+    {
+      "mrn_no": "PT000424",
+      "event_index": 19,
+      "linked_condition": "Acute alcohol intoxication"
+    },
+    {
+      "mrn_no": "PT000428",
+      "event_index": 26,
+      "linked_condition": "Type 2 Diabetes Mellitus – Diabetic Ketoacidosis"
+    },
+    {
+      "mrn_no": "PT000428",
+      "event_index": 27,
+      "linked_condition": "Chronic Liver Disease / Cirrhosis – Acute Decompensation with Spontaneous Bacterial Peritonitis"
+    },
+    {
+      "mrn_no": "PT000428",
+      "event_index": 28,
+      "linked_condition": "Altered Mental Status – Acute Hepatic Encephalopathy"
+    },
+    {
+      "mrn_no": "PT000436",
+      "event_index": 3,
+      "linked_condition": "Scorpion envenomation"
+    },
+    {
+      "mrn_no": "PT000437",
+      "event_index": 26,
+      "linked_condition": "Fall-related injury"
+    },
+    {
+      "mrn_no": "PT000438",
+      "event_index": 13,
+      "linked_condition": "Mushroom/plant poisoning"
+    },
+    {
+      "mrn_no": "PT000440",
+      "event_index": 17,
+      "linked_condition": "Type 2 Diabetes Mellitus (acute decompensation)"
+    },
+    {
+      "mrn_no": "PT000441",
+      "event_index": 26,
+      "linked_condition": "Type 2 Diabetes Mellitus"
+    },
+    {
+      "mrn_no": "PT000441",
+      "event_index": 27,
+      "linked_condition": "Stroke / Cerebrovascular Accident (FAST criteria)"
+    },
+    {
+      "mrn_no": "PT000441",
+      "event_index": 28,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000441",
+      "event_index": 29,
+      "linked_condition": "Malaria, severe or complicated"
+    },
+    {
+      "mrn_no": "PT000455",
+      "event_index": 20,
+      "linked_condition": "Scorpion sting"
+    },
+    {
+      "mrn_no": "PT000461",
+      "event_index": 24,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "PT000462",
+      "event_index": 7,
+      "linked_condition": "Alcohol poisoning / intoxication"
+    },
+    {
+      "mrn_no": "PT000465",
+      "event_index": 18,
+      "linked_condition": "Massive Gastrointestinal Hemorrhage"
+    },
+    {
+      "mrn_no": "PT000467",
+      "event_index": 26,
+      "linked_condition": "Sickle Cell Disease"
+    },
+    {
+      "mrn_no": "PT000467",
+      "event_index": 27,
+      "linked_condition": "Severe Pneumonia with Respiratory Distress"
+    },
+    {
+      "mrn_no": "PT000467",
+      "event_index": 28,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000475",
+      "event_index": 26,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "PT000475",
+      "event_index": 27,
+      "linked_condition": "Chronic Heart Failure"
+    },
+    {
+      "mrn_no": "PT000475",
+      "event_index": 28,
+      "linked_condition": "Severe Pneumonia with Respiratory Distress"
+    },
+    {
+      "mrn_no": "PT000475",
+      "event_index": 29,
+      "linked_condition": "Chronic Kidney Disease"
+    },
+    {
+      "mrn_no": "PT000475",
+      "event_index": 30,
+      "linked_condition": "Hypertension"
+    },
+    {
+      "mrn_no": "PT000485",
+      "event_index": 19,
+      "linked_condition": "Stroke / Cerebrovascular Accident (FAST criteria)"
+    },
+    {
+      "mrn_no": "PT000490",
+      "event_index": 26,
+      "linked_condition": "Chronic Liver Disease / Cirrhosis"
+    },
+    {
+      "mrn_no": "PT000490",
+      "event_index": 27,
+      "linked_condition": "Chronic Hepatitis B"
+    },
+    {
+      "mrn_no": "PT000495",
+      "event_index": 26,
+      "linked_condition": "Chronic Liver Disease / Cirrhosis"
+    }
+  ],
+  "eval": [
+    {
+      "mrn_no": "EV000016",
+      "event_index": 4,
+      "linked_condition": "Severe thermal burn (>20% total body surface area)"
+    },
+    {
+      "mrn_no": "EV000071",
+      "event_index": 25,
+      "linked_condition": "Road traffic accident injury (polytrauma)"
+    },
+    {
+      "mrn_no": "EV000100",
+      "event_index": 1,
+      "linked_condition": "Severe Asthma Exacerbation"
+    },
+    {
+      "mrn_no": "EV000110",
+      "event_index": 23,
+      "linked_condition": "Typhoid Fever"
+    },
+    {
+      "mrn_no": "EV000110",
+      "event_index": 24,
+      "linked_condition": "Cardiac Arrest"
+    },
+    {
+      "mrn_no": "EV000117",
+      "event_index": 1,
+      "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)"
+    },
+    {
+      "mrn_no": "EV000122",
+      "event_index": 7,
+      "linked_condition": "Polytrauma due to road traffic accident"
+    },
+    {
+      "mrn_no": "EV000135",
+      "event_index": 8,
+      "linked_condition": "Near-drowning"
+    },
+    {
+      "mrn_no": "EV000139",
+      "event_index": 1,
+      "linked_condition": "Severe Malaria with Complications (severe anemia, hypoglycemia)"
+    },
+    {
+      "mrn_no": "EV000141",
+      "event_index": 11,
+      "linked_condition": "Severe Traumatic Brain Injury"
+    },
+    {
+      "mrn_no": "EV000141",
+      "event_index": 12,
+      "linked_condition": "Near-Drowning"
+    },
+    {
+      "mrn_no": "EV000148",
+      "event_index": 26,
+      "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)"
+    },
+    {
+      "mrn_no": "EV000148",
+      "event_index": 27,
+      "linked_condition": "Peptic Ulcer Disease (exacerbation)"
+    },
+    {
+      "mrn_no": "EV000160",
+      "event_index": 24,
+      "linked_condition": "Cerebral Malaria"
+    },
+    {
+      "mrn_no": "EV000160",
+      "event_index": 25,
+      "linked_condition": "Cardiac Arrest"
+    },
+    {
+      "mrn_no": "EV000162",
+      "event_index": 5,
+      "linked_condition": "Traditional herbal concoction toxicity"
+    },
+    {
+      "mrn_no": "EV000167",
+      "event_index": 12,
+      "linked_condition": "Migraine without aura"
+    },
+    {
+      "mrn_no": "EV000180",
+      "event_index": 1,
+      "linked_condition": "Severe Pneumonia with Respiratory Distress"
+    },
+    {
+      "mrn_no": "EV000181",
+      "event_index": 25,
+      "linked_condition": "Massive Gastrointestinal Hemorrhage"
+    },
+    {
+      "mrn_no": "EV000188",
+      "event_index": 8,
+      "linked_condition": "Severe Burns (>20% total body surface area)"
+    },
+    {
+      "mrn_no": "EV000200",
+      "event_index": 7,
+      "linked_condition": "Typhoid Fever (suspected recurrence)"
+    },
+    {
+      "mrn_no": "EV000212",
+      "event_index": 23,
+      "linked_condition": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)"
+    },
+    {
+      "mrn_no": "EV000214",
+      "event_index": 4,
+      "linked_condition": "Meningococcal meningitis"
+    },
+    {
+      "mrn_no": "EV000222",
+      "event_index": 1,
+      "linked_condition": "Foreign Body Airway Obstruction"
+    }
+  ]
+}
