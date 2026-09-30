@@ -106,3 +106,42 @@ def test_paucibacillary_leprosy_is_not_given_clofazimine():
              "note": {"note": {"plan": "Rifampicin 600 mg monthly and dapsone 100 mg daily."}}}
     orders = [_order(drug_name="rifampicin"), _order(drug_name="dapsone")]
     assert _complete_leprosy_regimen(event, orders, Counter()) == 0
+
+
+def test_an_insulin_rate_that_is_the_per_kilogram_figure_is_worked_out_from_the_weight():
+    from collections import Counter
+    from sampling.fix_prescription_errors import correct_orders
+    events = [{"metadata": {"event_index": 1}, "note": {"note": {}},
+               "medications": [{"drug_name": "insulin regular", "dosage": 0.1,
+                                "dosage_unit": "units/hour", "route": "intravenous",
+                                "frequency": "continuous infusion", "duration": "ongoing"}]}]
+    assert correct_orders(events, 70.0, Counter()) >= 1
+    assert events[0]["medications"][0]["dosage"] == 7.0
+
+
+def test_an_insulin_rate_already_worked_out_is_left_alone():
+    from collections import Counter
+    from sampling.fix_prescription_errors import correct_orders
+    events = [{"metadata": {"event_index": 1}, "note": {"note": {}},
+               "medications": [{"drug_name": "insulin regular", "dosage": 6.0,
+                                "dosage_unit": "units/hour", "route": "intravenous",
+                                "frequency": "continuous infusion", "duration": "ongoing"}]}]
+    correct_orders(events, 60.0, Counter())
+    assert events[0]["medications"][0]["dosage"] == 6.0
+
+
+def test_an_order_with_no_dose_takes_the_one_the_weight_decides():
+    from collections import Counter
+    from sampling.fix_prescription_errors import _dose_from_the_weight
+    order = {"drug_name": "alteplase", "dosage": 0.0, "dosage_unit": "mg", "route": "intravenous",
+             "frequency": "once only", "duration": "over 60 minutes"}
+    assert _dose_from_the_weight(order, 95.0, Counter())
+    assert order["dosage"] == 85.5
+
+
+def test_a_weight_based_dose_is_capped_at_the_licensed_maximum():
+    from collections import Counter
+    from sampling.fix_prescription_errors import _dose_from_the_weight
+    order = {"drug_name": "alteplase", "dosage": 0.0, "dosage_unit": "mg"}
+    _dose_from_the_weight(order, 140.0, Counter())
+    assert order["dosage"] == 90.0

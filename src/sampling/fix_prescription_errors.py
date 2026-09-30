@@ -122,6 +122,9 @@ INTERFERON_UNIT = "mcg"
 # The brand the leaked order came from, still carried in the drug name.
 INTERFERON_BRAND = re.compile(r"\s*\((?:Avonex|Rebif|Betaferon|Plegridy)\)", re.I)
 
+# Drugs whose whole dose is worked out from the weight, and the milligrams per kilogram each takes,
+# for an order that carries no dose at all. Alteplase for a stroke is capped at ninety milligrams.
+WEIGHT_IS_THE_DOSE = {"alteplase": (0.9, 90.0)}
 # Doses recorded below any real dose of the drug, with the adult dose each is written as.
 STANDARD_ADULT_DOSE_MG = {"spironolactone": 25.0}
 IMPLAUSIBLY_SMALL_DOSE_MG = 5.0
@@ -154,7 +157,8 @@ def correct_orders(events: List[Dict[str, Any]], weight_kg: Optional[float], tal
             corrections = (_correct_order(order, weight_kg, tally),
                            _cap_retinol_in_pregnancy(order, event, tally),
                            _dose_by_weight(order, weight_kg, tally),
-                           _correct_withdrawal_course(order, tally))
+                           _correct_withdrawal_course(order, tally),
+                           _dose_from_the_weight(order, weight_kg, tally))
             if any(corrections) or _weight_rule(order) is not None:
                 _restate_dose_in_note(event, order)
             changed += sum(1 for corrected in corrections if corrected)
@@ -201,6 +205,30 @@ def _restate_dose_in_note(event: Dict[str, Any], order: Dict[str, Any]) -> None:
         if isinstance(written, str):
             note[field] = with_dose_restated(written, order["drug_name"], order["dosage"],
                                              order["dosage_unit"])
+
+
+def _dose_from_the_weight(order: Dict[str, Any], weight_kg: Optional[float], tally: Counter) -> bool:
+    """Give an order with no dose at all the dose the patient's weight decides.
+
+    Args:
+        order: One medication order, corrected in place.
+        weight_kg: The patient's weight.
+        tally: Counter of what was corrected, updated in place.
+
+    Returns:
+        Whether the order changed.
+    """
+    if (order.get("dosage") or 0.0) > 0 or not weight_kg:
+        return False
+    drug = (order.get("drug_name") or "").lower()
+    rule = next((figures for name, figures in WEIGHT_IS_THE_DOSE.items() if name in drug), None)
+    if rule is None:
+        return False
+    per_kg, ceiling = rule
+    order["dosage"] = round(min(per_kg * weight_kg, ceiling), 1)
+    order["dosage_unit"] = DosageUnit.MG.value
+    tally["an order charted with no dose at all"] += 1
+    return True
 
 
 def _weight_rule(order: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -334,10 +362,30 @@ def _correct_order(order: Dict[str, Any], weight_kg: Optional[float], tally: Cou
 
 
 def _is_insulin_infusion(drug: str, order: Dict[str, Any], duration: str) -> bool:
-    """An intravenous insulin infusion whose dose is not already written as a rate."""
-    return ("insulin" in drug and order.get("route") == "intravenous"
-            and RUNS_AT_A_RATE.search(f"{drug} {duration}") is not None
-            and order.get("dosage_unit") != UNITS_PER_HOUR)
+    """An insulin infusion whose rate is not a rate: either written as a plain dose, or written as the
+    per-kilogram figure.
+
+    An infusion runs at a tenth of a unit per kilogram per hour. Charted as a plain number of units it
+    reads as a whole day's dose; charted as "0.1 units/hour" it reads as a tenth of a unit an hour,
+    which is a twentieth of what a seventy-kilogram adult is actually receiving. The figure is the
+    same either way: what is missing is the kilogram.
+
+    Args:
+        drug: The drug name, lower-cased.
+        order: The order as recorded.
+        duration: The order's duration.
+
+    Returns:
+        Whether the rate has to be worked out from the weight.
+    """
+    if "insulin" not in drug or order.get("route") != "intravenous":
+        return False
+    # The order says it runs at a rate in the drug name, the duration or the frequency column.
+    if RUNS_AT_A_RATE.search(f"{drug} {duration} {order.get('frequency') or ''}") is None:
+        return False
+    if order.get("dosage_unit") != UNITS_PER_HOUR:
+        return True
+    return (order.get("dosage") or 0.0) <= INSULIN_UNITS_PER_KG_PER_HOUR
 
 
 def _insulin_rate(weight_kg: Optional[float]) -> Dict[str, Any]:

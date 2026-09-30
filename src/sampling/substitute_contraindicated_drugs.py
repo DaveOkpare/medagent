@@ -1,12 +1,14 @@
 """
 Swaps a drug the patient's own record rules out for the one that would be given instead.
 
-Four combinations in this corpus are ones no prescriber would write. A non-selective beta-blocker in a
+Five things in this corpus are ones no prescriber would write. A non-selective beta-blocker in a
 patient with asthma can close the airway it is not meant to touch. Tenofovir disoproxil in chronic
 kidney disease of stage 3b or worse is the drug that takes the remaining function away. An aromatic
 anti-epileptic given to somebody who has already had Stevens-Johnson syndrome invites it back. And
 metformin in decompensated liver disease or end-stage kidney disease is the classic lactic acidosis.
-All of them appear in visits written for an emergency, where the history sat outside the request.
+And one record established on the kidney-sparing salt of tenofovir changed to the other at an
+admission for worsening kidney function. All of them appear in visits written for an emergency, where
+the history sat outside the request.
 
 The substitute is the drug the same visit would actually have used: hydralazine where the beta-blocker
 was given intravenously to bring a pressure down, a cardioselective beta-blocker where it was an oral
@@ -24,6 +26,7 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -35,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
 import clinical_rules as rules
 import semantic_checks as checks
 
-from sampling.paediatric_prescribing import Order, rewritten_plan
+from sampling.paediatric_prescribing import Order, rewritten_plan, with_dose_restated
 from schema.EMR import DosageUnit, Frequency
 from data.corpus_files import write
 
@@ -51,11 +54,74 @@ INSTEAD_OF_A_BETA_BLOCKER_BY_VEIN = ("hydralazine", 10.0)
 INSTEAD_OF_A_BETA_BLOCKER_BY_MOUTH = ("bisoprolol", 5.0)
 # The backbone that leaves the kidney alone, in place of tenofovir disoproxil.
 INSTEAD_OF_TENOFOVIR = ("abacavir/lamivudine/dolutegravir", 600.0)
+# The two salts of tenofovir: one spares the kidney and one does not, and a record established on the
+# safer salt does not change to the other at an admission for worsening kidney function.
+KIDNEY_SPARING_SALT = re.compile(r"tenofovir\s+alafenamide|\bTAF\b", re.I)
+KIDNEY_HARMING_SALT = re.compile(r"tenofovir\s+disoproxil(?:\s+fumarate)?|\bTDF\b", re.I)
+SPARING_SALT_ORDER = {"drug_name": "tenofovir alafenamide", "dosage": 25.0, "dosage_unit": "mg",
+                      "route": "oral", "frequency": Frequency.ONCE_DAILY.value}
 # The anti-epileptic with no benzene ring, which is why it does not cross-react after Stevens-Johnson.
 INSTEAD_OF_AN_AROMATIC_ANTIEPILEPTIC = ("levetiracetam", 500.0)
 # Glucose control where an oral agent cannot be used at all.
 INSTEAD_OF_METFORMIN = ("insulin isophane", 10.0)
 TWICE_DAILY = Frequency.TWICE_DAILY.value
+# A drug taken by mouth cannot be given by a vein, and the prose that named the withdrawn drug often
+# named its route in the same breath: "IV labetalol" became "IV bisoprolol", which has no IV form.
+ONLY_BY_MOUTH = ("bisoprolol", "abacavir/lamivudine/dolutegravir", "levetiracetam")
+# A visit about a drug is not a visit that should have been given another one: an admission for
+# carbamazepine toxicity is about carbamazepine, and swapping it leaves the diagnosis naming a drug
+# the chart no longer holds.
+ABOUT_THE_DRUG = re.compile(r"toxicity|overdose|poisoning|adverse (?:drug )?(?:effect|reaction)|"
+                            r"hypersensitivity|withdrawal|non.?adherence", re.I)
+
+
+def salt_regressions(record: checks.PatientRecord) -> Dict[int, Dict[str, Order]]:
+    """Every visit that changed a patient off the salt their record is established on.
+
+    One record holds tenofovir alafenamide at twenty visits and tenofovir disoproxil at one -- an
+    admission for worsening kidney function, which is the visit where the change does most harm and
+    the salt the kidney cannot take. What the rest of the record is on is what that visit should hold.
+
+    Args:
+        record: The patient as the viewer reads them.
+
+    Returns:
+        Event index to {drug name as ordered: the order that replaces it}.
+    """
+    named = " ; ".join(str(order.get("drug_name") or "")
+                       for visit in record.encounters for order in visit.medications)
+    if not KIDNEY_SPARING_SALT.search(named):
+        return {}
+    wanted: Dict[int, Dict[str, Order]] = {}
+    for visit in record.encounters:
+        for order in visit.medications:
+            written = str(order.get("drug_name") or "")
+            if KIDNEY_HARMING_SALT.search(written):
+                wanted.setdefault(visit.index, {})[written] = _on_the_sparing_salt(order, written)
+    return wanted
+
+
+def _on_the_sparing_salt(order: Dict[str, Any], written: str) -> Order:
+    """The same order on the salt that spares the kidney.
+
+    A combination tablet keeps its other two drugs -- only the tenofovir in it changes salt -- and
+    keeps its own strength, because the figure belongs to the tablet rather than to one component.
+
+    Args:
+        order: The order as recorded.
+        written: The drug name as recorded.
+
+    Returns:
+        The order to put in its place.
+    """
+    renamed = KIDNEY_HARMING_SALT.sub(SPARING_SALT_ORDER["drug_name"], written)
+    alone = renamed.strip().lower() == SPARING_SALT_ORDER["drug_name"]
+    return Order(drug_name=renamed,
+                 dosage=SPARING_SALT_ORDER["dosage"] if alone else float(order.get("dosage") or 0),
+                 dosage_unit=str(order.get("dosage_unit") or SPARING_SALT_ORDER["dosage_unit"]),
+                 route=str(order.get("route") or SPARING_SALT_ORDER["route"]),
+                 frequency=str(order.get("frequency") or SPARING_SALT_ORDER["frequency"]),
+                 duration=str(order.get("duration") or ""))
 
 
 def substitutions(record: checks.PatientRecord) -> Dict[int, Dict[str, Order]]:
@@ -77,6 +143,23 @@ def substitutions(record: checks.PatientRecord) -> Dict[int, Dict[str, Order]]:
             if replacement is not None:
                 wanted.setdefault(encounter.index, {})[str(order.get("drug_name"))] = replacement
     return wanted
+
+
+def _the_visit_is_about_the_drug(event: Dict[str, Any], drug: str) -> bool:
+    """Whether this visit is about the drug itself, which is a reason not to swap it.
+
+    Args:
+        event: The visit in question.
+        drug: The drug the swap would withdraw.
+
+    Returns:
+        Whether a recorded diagnosis names the drug and what it did.
+    """
+    recorded = " ; ".join([str(event["metadata"].get("linked_condition") or "")]
+                          + [str(entry.get("name") or "")
+                             for entry in event["metadata"].get("diagnoses") or []])
+    stem = drug.split("/")[0].split()[0].lower()
+    return stem in recorded.lower() and bool(ABOUT_THE_DRUG.search(recorded))
 
 
 def _instead_of(order: Dict[str, Any], problem: str) -> Optional[Order]:
@@ -133,7 +216,7 @@ def apply_substitutions(events: List[Dict[str, Any]], wanted: Dict[int, Dict[str
             continue
         for order in event.get("medications") or []:
             replacement = replacements.get(str(order.get("drug_name")))
-            if replacement is None:
+            if replacement is None or _the_visit_is_about_the_drug(event, str(order.get("drug_name"))):
                 continue
             withdrawn = Order(str(order.get("drug_name")), float(order.get("dosage") or 0),
                               str(order.get("dosage_unit") or ""), str(order.get("route") or ""),
@@ -148,11 +231,39 @@ def apply_substitutions(events: List[Dict[str, Any]], wanted: Dict[int, Dict[str
 
 
 def _rewrite_the_plan(event: Dict[str, Any], withdrawn: Order, replacement: Order) -> None:
-    """Rewrite every sentence of the note that names the withdrawn drug."""
+    """Rewrite every sentence of the note that names the withdrawn drug.
+
+    The prose often named the withdrawn drug's route in the same breath, so a sentence reading "IV
+    labetalol to target systolic BP" would come out as "IV bisoprolol", which has no intravenous form.
+    Where the drug taking its place is only made for the mouth, that route comes out with the name.
+    The figure follows the order too, including where the prose names the drug by one word and the
+    order names its salt as well.
+
+    Args:
+        event: The encounter whose note is corrected in place.
+        withdrawn: The order being replaced.
+        replacement: The order taking its place.
+    """
     note = (event.get("note") or {}).get("note") or {}
+    stem = replacement.drug_name.split("/")[0].split()[0]
     for field, written in note.items():
-        if isinstance(written, str):
-            note[field] = rewritten_plan(written, withdrawn, replacement)
+        if not isinstance(written, str):
+            continue
+        settled = _without_an_impossible_route(rewritten_plan(written, withdrawn, replacement),
+                                               replacement.drug_name)
+        # The prose often names a drug by one word where the order names the salt as well, so the
+        # figure is restated against that word too or it keeps the withdrawn drug's dose.
+        settled = with_dose_restated(settled, replacement.drug_name, replacement.dosage,
+                                     replacement.dosage_unit)
+        note[field] = with_dose_restated(settled, stem, replacement.dosage, replacement.dosage_unit)
+
+
+def _without_an_impossible_route(text: str, drug: str) -> str:
+    """Prose with no route in front of a drug that is only made for the mouth."""
+    if drug not in ONLY_BY_MOUTH:
+        return text
+    named = re.compile(rf"\b(?:IV|I\.V\.|intravenous(?:ly)?)\s+(?={re.escape(drug)}\b)", re.I)
+    return named.sub("", text)
 
 
 def substitute_cohort(cohort: str, dry_run: bool) -> Counter:
@@ -173,7 +284,10 @@ def substitute_cohort(cohort: str, dry_run: bool) -> Counter:
         mrn = patient["mrn_no"]
         events = emr.get(mrn) or []
         record = checks.build_record(patient, events, {})
-        apply_substitutions(events, substitutions(record), tally)
+        wanted = substitutions(record)
+        for index, orders in salt_regressions(record).items():
+            wanted.setdefault(index, {}).update(orders)
+        apply_substitutions(events, wanted, tally)
     if not dry_run:
         write(DATA_DIR / emr_file, emr)
     return tally

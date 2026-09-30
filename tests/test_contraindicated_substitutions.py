@@ -68,3 +68,41 @@ def test_a_patient_without_asthma_keeps_the_beta_blocker():
     record = checks.build_record(_patient([]), [event], {})
     assert apply_substitutions([event], substitutions(record), Counter()) == 0
     assert orders[0]["drug_name"] == "labetalol"
+
+
+def test_a_route_the_replacement_has_no_form_for_comes_out_of_the_prose():
+    from sampling.substitute_contraindicated_drugs import _without_an_impossible_route
+    assert _without_an_impossible_route("airway protection, IV bisoprolol to target 140", "bisoprolol") \
+        == "airway protection, bisoprolol to target 140"
+
+
+def test_a_visit_about_the_drug_itself_keeps_it():
+    from sampling.substitute_contraindicated_drugs import _the_visit_is_about_the_drug
+    event = {"metadata": {"linked_condition": "Epilepsy",
+                          "diagnoses": [{"name": "Carbamazepine toxicity in treated epilepsy"}]}}
+    assert _the_visit_is_about_the_drug(event, "carbamazepine")
+
+
+def test_an_ordinary_visit_on_the_drug_does_not_count_as_being_about_it():
+    from sampling.substitute_contraindicated_drugs import _the_visit_is_about_the_drug
+    event = {"metadata": {"linked_condition": "Epilepsy",
+                          "diagnoses": [{"name": "Epilepsy, on treatment"}]}}
+    assert not _the_visit_is_about_the_drug(event, "carbamazepine")
+
+
+def test_a_combination_tablet_keeps_its_other_drugs_when_the_salt_changes():
+    from sampling.substitute_contraindicated_drugs import _on_the_sparing_salt
+    order = {"drug_name": "tenofovir disoproxil fumarate/emtricitabine/efavirenz", "dosage": 600.0,
+             "dosage_unit": "mg", "route": "oral", "frequency": "once daily", "duration": "long-term"}
+    settled = _on_the_sparing_salt(order, order["drug_name"])
+    assert settled.drug_name == "tenofovir alafenamide/emtricitabine/efavirenz"
+    assert settled.dosage == 600.0
+
+
+def test_the_salt_on_its_own_takes_its_own_strength():
+    from sampling.substitute_contraindicated_drugs import _on_the_sparing_salt
+    order = {"drug_name": "Tenofovir disoproxil fumarate", "dosage": 300.0, "dosage_unit": "mg",
+             "route": "oral", "frequency": "once daily", "duration": "long-term"}
+    settled = _on_the_sparing_salt(order, order["drug_name"])
+    assert settled.drug_name == "tenofovir alafenamide"
+    assert settled.dosage == 25.0
