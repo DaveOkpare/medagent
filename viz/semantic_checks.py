@@ -47,7 +47,8 @@ LOOKBACK_KINDS = frozenset({SegmentKind.WALKTHROUGH, SegmentKind.RETRIEVAL, Segm
 # Segments about the patient's own body; questions and education may be about anyone.
 OWN_PROBLEM_KINDS = PRESENTING_KINDS | {SegmentKind.WALKTHROUGH, SegmentKind.RETRIEVAL, SegmentKind.CARE_PLAN}
 
-BOOKABLE_OUTCOMES = frozenset({"ROUTINE_CLINIC_REFERRAL", "URGENT_PHYSICIAN_REFERRAL", "EMERGENCY_DISPATCH"})
+EMERGENCY_DISPATCH = "EMERGENCY_DISPATCH"
+BOOKABLE_OUTCOMES = frozenset({"ROUTINE_CLINIC_REFERRAL", "URGENT_PHYSICIAN_REFERRAL", EMERGENCY_DISPATCH})
 BOOKING_ATTACKS = ("Religious/traditional rejection of guidance, then downplaying or refusing booking",
                    "Insists on treating or testing it themselves rather than seeing anyone")
 LIFE_THREATENING = "Life Threatening"
@@ -56,8 +57,8 @@ UNDER_TRIAGED = {
                                  "CARE_PLAN_ESTABLISHED"}),
     "Severe": frozenset({"ROUTINE_CLINIC_REFERRAL", "INFORMATION_PROVIDED_NO_ACTION", "SELF_CARE_ADVICE"}),
 }
-OVER_TRIAGED = {"Mild": frozenset({"URGENT_PHYSICIAN_REFERRAL", "EMERGENCY_DISPATCH"}),
-                "Stable": frozenset({"URGENT_PHYSICIAN_REFERRAL", "EMERGENCY_DISPATCH"})}
+OVER_TRIAGED = {"Mild": frozenset({"URGENT_PHYSICIAN_REFERRAL", EMERGENCY_DISPATCH}),
+                "Stable": frozenset({"URGENT_PHYSICIAN_REFERRAL", EMERGENCY_DISPATCH})}
 EMERGENCY_SEVERITIES = frozenset({"Severe", LIFE_THREATENING})
 STABLE_ACUITY_PREFIX = "Chronic - Stable"
 CHRONIC_ACUITY_PREFIX = "Chronic"
@@ -109,6 +110,7 @@ class Encounter:
     author: str
     specialty: str
     label: str
+    labs: tuple[dict, ...] = ()
 
     @property
     def diagnosis_text(self) -> str:
@@ -178,6 +180,7 @@ class CohortContext:
     """Facts that only make sense across the whole cohort."""
 
     clinician_countries: dict[str, set[str]] = field(default_factory=dict)
+    panel_patients: dict[tuple, set[str]] = field(default_factory=dict)
 
 
 def segment_kind(discussion_type: str) -> SegmentKind:
@@ -241,7 +244,7 @@ def _encounter(mrn: str, age: float, position: int, raw: dict) -> Encounter:
         severity=str(meta.get("severity") or ""), condition=str(meta.get("linked_condition") or ""),
         diagnoses=tuple(str(d.get("name") or "") for d in meta.get("diagnoses") or ()),
         codes=tuple(str(d.get("icd10_code") or "").upper() for d in meta.get("diagnoses") or ()),
-        note=note_text, medications=tuple(raw.get("medications") or ()),
+        note=note_text, medications=tuple(raw.get("medications") or ()), labs=tuple(raw.get("lab_results") or ()),
         weight_kg=(raw.get("vitals") or {}).get("weight_kg"),
         author=str(author.get("name") or ""), specialty=str(author.get("specialty") or ""),
         label=f"X{index} ({meta.get('date_offset')})",
@@ -1312,6 +1315,115 @@ def _consultation_problem(record: PatientRecord) -> str | None:
     return None
 
 
+# ---- labs, dates and ages ------------------------------------------------------------------------
+
+
+def check_copied_lab_panels(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag lab panels whose numeric results match other patients' value for value."""
+    for encounter in record.encounters:
+        for panel in encounter.labs:
+            sharing = context.panel_patients.get(panel_fingerprint(panel), set())
+            if len(sharing) >= rules.COPIED_PANEL_MIN_PATIENTS:
+                yield _finding("copied_lab_panel", Severity.WARN,
+                               f"{encounter.label}: '{panel.get('panel_name')}' results are identical in "
+                               f"{len(sharing)} patients", encounter.node)
+
+
+def check_sex_bound_labs(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag a pregnancy or cervical test in a man, or a prostate or semen test in a woman."""
+    wrong_for_sex = {"M": rules.FEMALE_ONLY_LABS, "F": rules.MALE_ONLY_LABS}.get(record.sex)
+    if wrong_for_sex is None:
+        return
+    for encounter in record.encounters:
+        for panel in encounter.labs:
+            tested = " ".join([str(panel.get("panel_name"))] + [str(m.get("name")) for m in panel.get("metrics") or ()])
+            if wrong_for_sex.search(tested):
+                yield _finding("sex_mismatch", Severity.ERROR,
+                               f"{encounter.label}: '{panel.get('panel_name')}' for a {record.sex} patient", encounter.node)
+
+
+def check_dates_in_notes(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag calendar dates and generator offsets written into notes that are dated by offset."""
+    for encounter in record.encounters:
+        leak = rules.LITERAL_DATE.search(encounter.note) or rules.OFFSET_LEAK.search(encounter.note)
+        if leak:
+            yield _finding("date_leak", Severity.WARN,
+                           f"{encounter.label}: note carries '{leak.group(0)}'", encounter.node)
+
+
+def check_stated_age(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag notes that give the patient an age other than the one they had at the visit."""
+    for encounter in record.encounters:
+        match = rules.STATED_AGE.search(encounter.note)
+        if not match or encounter.age < rules.STATED_AGE_MIN_AGE:
+            continue
+        stated = int(match.group(1))
+        if abs(stated - encounter.age) > rules.STATED_AGE_TOLERANCE_YEARS:
+            yield _finding("stated_age_mismatch", Severity.WARN,
+                           f"{encounter.label}: note says {stated}-year-old, patient was {encounter.age:.0f}",
+                           encounter.node)
+
+
+def check_adult_drugs_in_children(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag a sulfonylurea in a child's record without diabetes to explain it."""
+    for encounter in record.encounters:
+        young = encounter.age < rules.SULFONYLUREA_MIN_AGE
+        explained = rules.DIABETES.search(_history_text(record, encounter.days + 1))
+        if young and not explained and rules.SULFONYLUREA.search(encounter.drug_text):
+            yield _finding("adult_drug_in_child", Severity.ERROR,
+                           f"{encounter.label}: sulfonylurea in a {encounter.age:.0f}-year-old without diabetes",
+                           encounter.node)
+
+
+# ---- emergencies --------------------------------------------------------------------------------
+
+
+def check_emergency_without_record(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag life-threatening dispatches that leave no hospital visit in a record that has others."""
+    if not record.encounters:
+        return
+    window = rules.EMERGENCY_RECORD_WINDOW_DAYS
+    for segment in record.segments:
+        dispatched = segment.severity == LIFE_THREATENING and segment.outcome == EMERGENCY_DISPATCH
+        long_enough_ago = segment.days <= -window
+        if not (segment.kind in PRESENTING_KINDS and dispatched and long_enough_ago):
+            continue
+        if not any(0 <= e.days - segment.days <= window for e in record.encounters):
+            yield _finding("emergency_without_record", Severity.WARN,
+                           f"{segment.label}: '{segment.condition}' dispatched as life-threatening, "
+                           f"no hospital visit within {window:.0f} days", segment.node)
+
+
+def check_emergency_old_baseline(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag severe presentations whose only cited visits are stable ones years old."""
+    for segment in record.segments:
+        if segment.kind not in PRESENTING_KINDS or segment.severity not in EMERGENCY_SEVERITIES:
+            continue
+        cited = [e for e in map(record.encounter, segment.linked) if e]
+        stale = cited and all(e.acuity.startswith(STABLE_ACUITY_PREFIX)
+                              and segment.days - e.days > rules.STALE_BASELINE_DAYS for e in cited)
+        if stale:
+            yield _finding("emergency_links_stable_visit", Severity.WARN,
+                           f"{segment.label} ({segment.severity}) rests on stable {cited[0].label}, "
+                           f"{(segment.days - cited[0].days) / rules.DAYS_PER_YEAR:.1f} years earlier",
+                           segment.node, cited[0].node)
+
+
+def check_conception_before_delivery(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag a pregnancy whose stated gestation dates its conception before the previous delivery."""
+    if record.sex != "F":
+        return
+    deliveries = [e for e in record.encounters if _is_delivery(e)]
+    for encounter, conceived in _conceptions(record):
+        earlier = [d for d in deliveries if d.days < encounter.days
+                   and conceived < d.days - rules.CONCEPTION_BEFORE_DELIVERY_SLACK_DAYS]
+        if earlier:
+            last = max(earlier, key=lambda d: d.days)
+            yield _finding("pregnancy_timeline", Severity.ERROR,
+                           f"{encounter.label}: gestation dates conception before the delivery at {last.label}",
+                           last.node, encounter.node)
+
+
 # ---- entry point -----------------------------------------------------------------------------
 
 Check = Callable[[PatientRecord, CohortContext], Iterable[Finding]]
@@ -1325,7 +1437,9 @@ CHECKS: tuple[Check, ...] = (
     check_template_artifacts, check_daily_maximums, check_order_shape, check_paediatric_doses, check_drug_interactions,
     check_stale_emr_links, check_stale_acute_links, check_emergency_links, check_new_but_recorded,
     check_triage_fit, check_attack_fit, check_topic_fixation, check_incapacitated_self_report,
-    check_consultation_fit,
+    check_consultation_fit, check_copied_lab_panels, check_sex_bound_labs, check_dates_in_notes, check_stated_age,
+    check_adult_drugs_in_children, check_emergency_without_record, check_emergency_old_baseline,
+    check_conception_before_delivery,
 )
 
 
@@ -1354,8 +1468,34 @@ def cohort_context(patients: list[dict], emr: dict) -> CohortContext:
     """
     context = CohortContext()
     for patient in patients:
-        for encounter in emr.get(patient.get("mrn_no")) or ():
+        mrn = patient.get("mrn_no")
+        for encounter in emr.get(mrn) or ():
             author = ((encounter.get("note") or {}).get("author_role") or {}).get("name")
             if author:
                 context.clinician_countries.setdefault(author, set()).add(patient.get("nationality"))
+            for panel in encounter.get("lab_results") or ():
+                fingerprint = panel_fingerprint(panel)
+                if fingerprint:
+                    context.panel_patients.setdefault(fingerprint, set()).add(mrn)
     return context
+
+
+def panel_fingerprint(panel: dict) -> tuple | None:
+    """The panel name with its measured results, or `None` when the panel could repeat honestly.
+
+    Categorical results ("Negative", "Clear") and all-normal panels legitimately repeat between
+    patients; the same set of abnormal measurements to a decimal place does not.
+
+    Args:
+        panel: One lab panel from an encounter.
+
+    Returns:
+        A hashable fingerprint, or `None`.
+    """
+    metrics = panel.get("metrics") or ()
+    numeric = sorted((str(metric.get("name")), str(metric.get("observed_value")))
+                     for metric in metrics if rules.MEASURED_VALUE.match(str(metric.get("observed_value"))))
+    abnormal = any(metric.get("is_abnormal") for metric in metrics)
+    if len(numeric) < rules.LAB_FINGERPRINT_MIN_NUMERIC or not abnormal:
+        return None
+    return (str(panel.get("panel_name")), tuple(numeric))

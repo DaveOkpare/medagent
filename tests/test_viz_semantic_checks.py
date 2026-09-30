@@ -2,6 +2,7 @@ import pytest
 
 from dates import parse_offset
 from semantic_checks import (
+    panel_fingerprint,
     CohortContext,
     SegmentKind,
     build_record,
@@ -51,6 +52,7 @@ def _encounter(index: int, when: str, condition: str, **overrides) -> dict:
         "note": {"author_role": {"name": overrides.pop("author", "Dr. A"), "specialty": overrides.pop("specialty", "GP")},
                  "note": {"subjective": note}},
         "medications": overrides.pop("medications", []),
+        "lab_results": overrides.pop("labs", []),
     }
     return encounter
 
@@ -847,3 +849,143 @@ def test_an_ectopic_never_reached_the_second_trimester():
 
 def test_a_delivery_that_says_nothing_is_dated_from_full_term():
     assert _gestation_at_ending(Encounter(**{**BARE_ENCOUNTER, "diagnoses": ("Normal vaginal delivery",)})) == 40
+
+
+# ---- copied labs, sex-bound labs, dates, stated ages ------------------------------------------------
+
+
+def _panel(name: str, *values: tuple[str, str, bool]) -> dict:
+    return {"panel_name": name, "metrics": [{"name": metric, "observed_value": value, "is_abnormal": abnormal}
+                                            for metric, value, abnormal in values]}
+
+
+ADMISSION_SCREEN = _panel("Admission Screen", ("Haemoglobin", "9.4 g/dL", True), ("WBC", "16.8 x10^9/L", True),
+                          ("Creatinine", "162 umol/L", True), ("Glucose", "3.1 mmol/L", True))
+
+
+def _cohort_with(panel: dict, patients: int) -> CohortContext:
+    people = [_patient(mrn_no=f"P{n}") for n in range(patients)]
+    return cohort_context(people, {p["mrn_no"]: [_encounter(1, "-1 month", "Asthma", labs=[panel])] for p in people})
+
+
+def test_abnormal_panel_copied_across_patients_is_flagged():
+    patient = _patient(mrn_no="P0")
+    codes = _codes(patient, [_encounter(1, "-1 month", "Asthma", labs=[ADMISSION_SCREEN])],
+                   context=_cohort_with(ADMISSION_SCREEN, 3))
+    assert "copied_lab_panel" in codes
+
+
+def test_abnormal_panel_shared_by_two_patients_is_allowed():
+    patient = _patient(mrn_no="P0")
+    codes = _codes(patient, [_encounter(1, "-1 month", "Asthma", labs=[ADMISSION_SCREEN])],
+                   context=_cohort_with(ADMISSION_SCREEN, 2))
+    assert "copied_lab_panel" not in codes
+
+
+def test_all_normal_panel_has_no_fingerprint():
+    normal = _panel("Full Blood Count", ("Haemoglobin", "13.1 g/dL", False), ("WBC", "6.2", False),
+                    ("Platelets", "250", False))
+    assert panel_fingerprint(normal) is None
+
+
+def test_dipstick_grades_are_not_measurements():
+    dipstick = _panel("Urinalysis (Dipstick)", ("Protein", "2+", True), ("Glucose", "1+", True),
+                      ("Blood", "3+", True), ("pH", "6.0", False))
+    assert panel_fingerprint(dipstick) is None
+
+
+def test_pregnancy_test_in_a_man_is_flagged():
+    encounter = _encounter(1, "-1 month", "Family planning",
+                           labs=[_panel("Urine Pregnancy Test", ("beta-hCG", "Negative", False))])
+    assert "sex_mismatch" in _codes(_patient(sex="M"), [encounter])
+
+
+def test_psa_in_a_woman_is_flagged():
+    encounter = _encounter(1, "-1 month", "Check-up", labs=[_panel("PSA", ("PSA", "1.2 ng/mL", False))])
+    assert "sex_mismatch" in _codes(_patient(), [encounter])
+
+
+def test_calendar_date_in_a_note_is_flagged():
+    encounter = _encounter(1, "-4 years", "Cough", note="Seen on 2026-09-27 for cough.")
+    assert "date_leak" in _codes(_patient(), [encounter])
+
+
+def test_generator_offset_in_a_note_is_flagged():
+    encounter = _encounter(1, "-2 years", "Cough", note="Seen -20 months from index encounter for cough.")
+    assert "date_leak" in _codes(_patient(), [encounter])
+
+
+def test_todays_age_in_an_old_note_is_flagged():
+    encounter = _encounter(1, "-4 years", "Hypertension", note="A 40-year-old man with raised blood pressure.")
+    assert "stated_age_mismatch" in _codes(_patient(age=40, sex="M"), [encounter])
+
+
+def test_age_at_the_visit_is_allowed():
+    encounter = _encounter(1, "-4 years", "Hypertension", note="A 36-year-old man with raised blood pressure.")
+    assert "stated_age_mismatch" not in _codes(_patient(age=40, sex="M"), [encounter])
+
+
+def test_a_relatives_age_is_not_the_patients():
+    encounter = _encounter(1, "-4 years", "Hypertension", note="Her 12-year-old son brought her in.")
+    assert "stated_age_mismatch" not in _codes(_patient(age=40), [encounter])
+
+
+# ---- adult drugs in children --------------------------------------------------------------------
+
+
+def test_sulfonylurea_in_a_toddler_without_diabetes_is_flagged():
+    encounter = _encounter(1, "-1 month", "Hypoglycaemia", note="Took his usual glibenclamide and became drowsy.")
+    assert "adult_drug_in_child" in _codes(_patient(age=3, sex="M"), [encounter])
+
+
+def test_sulfonylurea_ingestion_from_a_relative_with_diabetes_history_is_allowed():
+    encounter = _encounter(1, "-1 month", "Diabetes mellitus", note="Maturity-onset diabetes on glibenclamide.")
+    assert "adult_drug_in_child" not in _codes(_patient(age=11), [encounter])
+
+
+# ---- emergencies ----------------------------------------------------------------------------------
+
+
+def _dispatch(when: str, linked: list[int] | None = None) -> dict:
+    return _seed((when, [_segment("Status asthmaticus", severity="Life Threatening", outcome="EMERGENCY_DISPATCH",
+                                  linked=linked or [])]))
+
+
+def test_dispatch_without_a_hospital_visit_is_flagged():
+    assert "emergency_without_record" in _codes(_patient(), [_encounter(1, "-1 year", "Asthma")], _dispatch("-2 months"))
+
+
+def test_dispatch_followed_by_an_admission_is_allowed():
+    encounters = [_encounter(1, "-1 year", "Asthma"), _encounter(2, "-8 weeks", "Status asthmaticus")]
+    assert "emergency_without_record" not in _codes(_patient(), encounters, _dispatch("-2 months"))
+
+
+def test_dispatch_in_the_last_fortnight_is_not_judged_yet():
+    assert "emergency_without_record" not in _codes(_patient(), [_encounter(1, "-1 year", "Asthma")], _dispatch("-3 days"))
+
+
+def test_emergency_resting_on_a_years_old_stable_visit_is_flagged():
+    encounters = [_encounter(1, "-4 years", "Asthma", acuity="Chronic - Stable / Routine Follow-up")]
+    seed = _seed(("-1 month", [_segment("Asthma", GROUNDED, severity="Severe", linked=[1])]))
+    assert "emergency_links_stable_visit" in _codes(_patient(medical_conditions=["Asthma"]), encounters, seed)
+
+
+def test_emergency_resting_on_a_recent_stable_visit_is_allowed():
+    encounters = [_encounter(1, "-6 months", "Asthma", acuity="Chronic - Stable / Routine Follow-up")]
+    seed = _seed(("-1 month", [_segment("Asthma", GROUNDED, severity="Severe", linked=[1])]))
+    assert "emergency_links_stable_visit" not in _codes(_patient(medical_conditions=["Asthma"]), encounters, seed)
+
+
+# ---- conception before delivery -------------------------------------------------------------------
+
+
+def test_pregnancy_dated_before_the_previous_delivery_is_flagged():
+    encounters = [_encounter(1, "-15 months", "Eclampsia", code="O15.0"),
+                  _encounter(2, "-14 months", "Antenatal care", note="She is 38 weeks pregnant.")]
+    assert "pregnancy_timeline" in _codes(_patient(), encounters)
+
+
+def test_pregnancy_conceived_after_the_delivery_is_allowed():
+    encounters = [_encounter(1, "-15 months", "Eclampsia", code="O15.0"),
+                  _encounter(2, "-2 months", "Antenatal care", note="She is 20 weeks pregnant.")]
+    assert "pregnancy_timeline" not in _codes(_patient(), encounters)

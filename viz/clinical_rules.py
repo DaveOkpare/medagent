@@ -447,3 +447,40 @@ SURGERY_WITH_SYMPTOM = re.compile(
     re.I,
 )
 STUTTERED_WORD = re.compile(r"\b(\w+)(?: \1\b){2,}", re.I)
+
+# ---- labs ------------------------------------------------------------------------------------
+
+# A panel whose numeric results match another patient's value for value was pasted, not measured.
+LAB_FINGERPRINT_MIN_NUMERIC = 3
+# A result that starts with a number, whatever unit follows it ("9.4 g/dL", "<0.5 mIU/L"), but not a
+# dipstick grade ("2+"), which repeats between patients honestly.
+MEASURED_VALUE = re.compile(r"\s*[<>]?\s*-?\d+(?:\.\d+)?(?![\d.]|\s*\+)")
+COPIED_PANEL_MIN_PATIENTS = 3
+FEMALE_ONLY_LABS = re.compile(r"hcg|pregnancy test|pap smear|cervical cytology|ca-?125", re.I)
+MALE_ONLY_LABS = re.compile(r"\bpsa\b|prostate.specific|semen", re.I)
+
+# ---- dates and ages written into notes -----------------------------------------------------------
+
+# Notes are dated by offset; a calendar date inside one was written by the generator's clock.
+LITERAL_DATE = re.compile(r"\b20\d\d-\d\d-\d\d\b")
+OFFSET_LEAK = re.compile(r"from (the )?index encounter", re.I)
+# "a 55-year-old man": the age the note gives the patient on the day of the visit.
+STATED_AGE = re.compile(r"\b(?:a|an|this|the)\s+(\d{1,3})[- ]year[- ]old\s+(?:man|woman|male|female|boy|girl"
+                        r"|patient|gentleman|lady)\b", re.I)
+STATED_AGE_TOLERANCE_YEARS = 1.5
+STATED_AGE_MIN_AGE = 2.0
+
+# ---- drugs a child should not be given -----------------------------------------------------------
+
+SULFONYLUREA = re.compile(r"glibenclamide|glimepiride|gliclazide|glipizide|glyburide", re.I)
+DIABETES = re.compile(r"diabet", re.I)
+SULFONYLUREA_MIN_AGE = 12.0
+
+# ---- emergencies and their records -----------------------------------------------------------------
+
+# An ambulance sent for a life-threatening problem leaves a hospital record within this window.
+EMERGENCY_RECORD_WINDOW_DAYS = 14.0
+# A stable visit this old is no baseline for today's emergency.
+STALE_BASELINE_DAYS = 730.0
+# A new pregnancy dated to before the previous delivery, beyond rounding.
+CONCEPTION_BEFORE_DELIVERY_SLACK_DAYS = 14.0
