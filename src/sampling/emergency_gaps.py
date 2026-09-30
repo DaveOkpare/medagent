@@ -1,9 +1,10 @@
 """
-Finds the emergency visits a conversation implies and the record never held.
+Finds the visits a conversation implies and the record never held.
 
-Two rules in the viewer point at the same missing thing. One flags a segment that sends the patient to
-hospital as a life-threatening emergency with no visit in the record within a fortnight. The other
-flags a severe presentation whose only cited visit is a routine review years earlier. In both cases an
+Three things point at the same missing thing. A segment that sends the patient to hospital as a
+life-threatening emergency, with no visit in the record within a fortnight. A severe presentation whose
+only cited visit is a routine review years earlier. And a presentation that presupposes something the
+record never records -- somebody asking about prosthetic care who was never amputated. In each case an
 episode happened and nothing was written down, and the answer is the same: write the visit.
 
 This module decides which episodes those are, what event index and date each new visit takes, and
@@ -11,6 +12,7 @@ which segment should cite it. It writes nothing clinical -- the plan and the not
 the model, so no encounter content is drawn from a template.
 """
 
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -30,6 +32,13 @@ DAYS_AFTER_THE_CALL = (0, 1)
 # A missing interim visit for a severe presentation sits a season before it, not on the day: the point
 # is that the record has nothing recent, and a visit some weeks earlier is what it should hold.
 DAYS_BEFORE_A_PRESENTATION = 45
+# A presentation that asks about living with something done to the patient, and what the record has to
+# hold for the question to make sense. Rehabilitation after an amputation presupposes the amputation.
+PRESUPPOSED_BY = (
+    (re.compile(r"amputee|prosthe|stump", re.I), re.compile(r"amput|prosthe|stump", re.I)),
+)
+# The presupposed procedure sits well before the conversation that looks back on it.
+DAYS_BEFORE_A_REHABILITATION = 240
 
 
 @dataclass(frozen=True)
@@ -81,7 +90,27 @@ def _unrecorded(record: checks.PatientRecord) -> List[checks.Segment]:
     """The segments of one patient whose episode the record does not hold a visit for."""
     dispatched = [segment for segment in record.segments if _dispatched_without_a_visit(record, segment)]
     stale = [segment for segment in record.segments if _rests_on_a_stale_baseline(record, segment)]
-    return list({segment.node: segment for segment in dispatched + stale}.values())
+    presupposed = [segment for segment in record.segments if _presupposes_what_is_absent(record, segment)]
+    wanted = dispatched + stale + presupposed
+    return list({segment.node: segment for segment in wanted}.values())
+
+
+def _presupposes_what_is_absent(record: checks.PatientRecord, segment: checks.Segment) -> bool:
+    """Whether this presentation asks about something the record never records happening.
+
+    Args:
+        record: The patient as the viewer reads them.
+        segment: The presentation in question.
+
+    Returns:
+        Whether the thing it presupposes is absent from the record and the problem list.
+    """
+    if segment.kind not in checks.PRESENTING_KINDS:
+        return False
+    written = " ; ".join([record.conditions_text] + [visit.diagnosis_text for visit in record.encounters]
+                         + [visit.note for visit in record.encounters])
+    return any(asks.search(segment.condition) and not holds.search(written)
+               for asks, holds in PRESUPPOSED_BY)
 
 
 def _dispatched_without_a_visit(record: checks.PatientRecord, segment: checks.Segment) -> bool:
@@ -121,8 +150,17 @@ def _offset_for(segment: checks.Segment) -> str:
     """When the missing visit happened, on the corpus's negative-days-ago scale.
 
     An ambulance call is answered the same day. A severe presentation with nothing recent behind it
-    needs a visit some weeks earlier, which is what the record should have held.
+    needs a visit some weeks earlier. A question about living with an amputation needs the amputation
+    further back still, since rehabilitation follows months after the operation.
     """
+    if any(asks.search(segment.condition) for asks, _ in PRESUPPOSED_BY):
+        return _written(segment.days - DAYS_BEFORE_A_REHABILITATION)
     dispatched = segment.severity == checks.LIFE_THREATENING and segment.outcome == checks.EMERGENCY_DISPATCH
-    days = segment.days + DAYS_AFTER_THE_CALL[0] if dispatched else segment.days - DAYS_BEFORE_A_PRESENTATION
+    if dispatched:
+        return _written(segment.days + DAYS_AFTER_THE_CALL[0])
+    return _written(segment.days - DAYS_BEFORE_A_PRESENTATION)
+
+
+def _written(days: float) -> str:
+    """A day on the record's negative-days-ago scale, as the corpus writes it."""
     return f"-{abs(int(round(days)))} days"

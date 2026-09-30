@@ -12,7 +12,7 @@ encounter prompt then expands into a full note.
 
 import json
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Tuple
+from typing import Any, Dict, Iterator, List, Set, Tuple
 
 from jobs.common.patient_fields import flatten_patient_for_prompt
 from jobs.common.prompt_utils import render_json_schema_for_prompt, split_system_user
@@ -25,6 +25,7 @@ COHORTS: Dict[str, Tuple[str, str, str]] = {
     "train": ("patients.json", "emr.json", "session_seeds.json"),
     "eval": ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json"),
 }
+LISTED = DATA_DIR / "encounters_to_write.json"
 PLAN_ITEM_SCHEMA = render_json_schema_for_prompt(EncounterPlanItem)
 
 
@@ -41,16 +42,29 @@ def targets(cohort: str) -> Iterator[Tuple[Dict[str, Any], List[Episode]]]:
     patients = {row["mrn_no"]: row for row in _read(patient_file)}
     emr = _read(emr_file)
     seeds = _read(seed_file)
+    served = _segments_already_served(cohort)
     for mrn, episodes in episodes_by_patient(patients, emr, seeds).items():
-        still_to_write = [episode for episode in episodes if not _already_planned(patients[mrn], episode)]
+        still_to_write = [episode for episode in episodes if episode.segment_node not in served]
         if still_to_write:
             yield patients[mrn], still_to_write
 
 
-def _already_planned(patient: Dict[str, Any], episode: Episode) -> bool:
-    """Whether this patient's plan already carries the visit for an episode."""
-    return any(item.get("event_index") == episode.event_index
-               for item in patient.get("expected_event_timeline") or [])
+def _segments_already_served(cohort: str) -> Set[str]:
+    """The segments a visit has already been planned for, so none is planned a second time.
+
+    Keying this on the event index would not do: once a patient has taken new indices, the next free
+    one has moved, and the same segment would be planned another visit under the new number.
+
+    Args:
+        cohort: `train` or `eval`.
+
+    Returns:
+        The segment nodes already served.
+    """
+    if not LISTED.exists():
+        return set()
+    listed = json.loads(LISTED.read_text(encoding="utf-8")).get(cohort) or []
+    return {str(row.get("segment_node")) for row in listed if row.get("segment_node")}
 
 
 def request_for(patient: Dict[str, Any], episodes: List[Episode], cohort: str) -> Dict[str, Any]:

@@ -61,6 +61,7 @@ def link_cohort(cohort: str, dry_run: bool) -> Counter:
         if segment is None:
             tally["a written visit whose presentation could not be identified"] += 1
             continue
+        row["segment_node"] = checks.segment_node(row["mrn_no"], *_where(seed, segment))
         linked = list(segment.get("linked_emr_event_indices") or [])
         if row["event_index"] in linked:
             continue
@@ -68,7 +69,26 @@ def link_cohort(cohort: str, dry_run: bool) -> Counter:
         tally["a conversation pointed at the visit written for it"] += 1
     if not dry_run:
         _write(seed_file, seeds)
+        _remember_the_segments(cohort, listed)
     return tally
+
+
+def _where(seed: Dict[str, Any], segment: Dict[str, Any]) -> tuple:
+    """(session id, segment id) for a segment of this patient."""
+    for session in seed.get("sessions") or []:
+        for candidate in session.get("segments") or []:
+            if candidate is segment:
+                return session.get("session_id"), candidate.get("segment_id")
+    return "", ""
+
+
+def _remember_the_segments(cohort: str, listed: List[Dict[str, Any]]) -> None:
+    """Write the segment each visit was written for back into the list, so planning can skip it."""
+    if not LISTED.exists():
+        return
+    whole = json.loads(LISTED.read_text(encoding="utf-8"))
+    whole[cohort] = listed
+    LISTED.write_text(json.dumps(whole, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def _segment_for(row: Dict[str, Any], patient: Dict[str, Any],
