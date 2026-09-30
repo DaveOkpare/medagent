@@ -10,6 +10,7 @@ import pathlib
 from typing import Any, Dict, List
 
 from schema.patients import PatientBiodata
+from data.corpus_files import write
 
 DATA_PATH = pathlib.Path(__file__).parent / "patients.json"
 
@@ -55,7 +56,7 @@ def append_patients(new_patients: List[Dict[str, Any]]) -> int:
         raise ValueError(f"Collision(s) detected, refusing to append: {collisions}")
 
     existing.extend(new_patients)
-    DATA_PATH.write_text(json.dumps(existing, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_PATH, existing)
     return len(existing)
 
 

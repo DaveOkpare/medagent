@@ -9,6 +9,7 @@ import json
 import pathlib
 from typing import Any, Dict, List
 
+from data.corpus_files import write
 from schema.EMR import EMRTimelineEvent
 
 DATA_PATH = pathlib.Path(__file__).parent / "emr.json"
@@ -21,7 +22,7 @@ def load_emr() -> Dict[str, List[Dict[str, Any]]]:
 
 
 def save_emr(data: Dict[str, List[Dict[str, Any]]]) -> None:
-    DATA_PATH.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_PATH, data)
 
 
 def validate_timeline(events: List[Dict[str, Any]]) -> None:
