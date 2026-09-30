@@ -44,7 +44,8 @@ def targets(cohort: str) -> Iterator[Tuple[Dict[str, Any], List[Episode]]]:
     seeds = _read(seed_file)
     served = _segments_already_served(cohort)
     for mrn, episodes in episodes_by_patient(patients, emr, seeds).items():
-        still_to_write = [episode for episode in episodes if episode.segment_node not in served]
+        still_to_write = [episode for episode in episodes
+                          if not served.intersection(episode.segment_nodes)]
         if still_to_write:
             yield patients[mrn], still_to_write
 
@@ -64,7 +65,15 @@ def _segments_already_served(cohort: str) -> Set[str]:
     if not LISTED.exists():
         return set()
     listed = json.loads(LISTED.read_text(encoding="utf-8")).get(cohort) or []
-    return {str(row.get("segment_node")) for row in listed if row.get("segment_node")}
+    return {str(node) for row in listed for node in _nodes_of(row)}
+
+
+def _nodes_of(row: Dict[str, Any]) -> List[str]:
+    """The segments one row of the list was written for, however the row spells them."""
+    listed = row.get("segment_nodes")
+    if isinstance(listed, list):
+        return [str(node) for node in listed]
+    return [str(row["segment_node"])] if row.get("segment_node") else []
 
 
 def request_for(patient: Dict[str, Any], episodes: List[Episode], cohort: str) -> Dict[str, Any]:

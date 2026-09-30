@@ -92,26 +92,26 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
             _cite_the_new_visit(seeds.get(mrn) or {}, episode)
             to_write[cohort].append({"mrn_no": mrn, "event_index": episode.event_index,
                                      "linked_condition": item.get("linked_condition") or episode.condition,
-                                     "segment_node": episode.segment_node})
+                                     "segment_nodes": list(episode.segment_nodes)})
             planned += 1
     _store(held, to_write)
     return planned, refused
 
 
 def _cite_the_new_visit(seed: Dict[str, Any], episode: Any) -> None:
-    """Point the segment that reported the episode at the visit now written for it.
+    """Point every segment that reported the episode at the visit now written for it.
 
     Args:
         seed: The patient's session-seed entry, corrected in place.
-        episode: The episode, which knows which segment reported it.
+        episode: The episode, which knows which segments reported it.
     """
+    wanted = set(episode.segment_nodes)
     for session in seed.get("sessions") or []:
         for segment in session.get("segments") or []:
             node = checks.segment_node(episode.mrn, session.get("session_id"), segment.get("segment_id"))
-            if node == episode.segment_node:
+            if node in wanted:
                 linked = list(segment.get("linked_emr_event_indices") or [])
                 segment["linked_emr_event_indices"] = list(dict.fromkeys([episode.event_index] + linked))
-                return
 
 
 def _store(held: Dict[str, List[Any]], to_write: Dict[str, List[Dict[str, Any]]]) -> None:

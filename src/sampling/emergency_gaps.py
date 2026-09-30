@@ -16,7 +16,7 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
@@ -35,7 +35,8 @@ DAYS_BEFORE_A_PRESENTATION = 45
 # A presentation that asks about living with something done to the patient, and what the record has to
 # hold for the question to make sense. Rehabilitation after an amputation presupposes the amputation.
 PRESUPPOSED_BY = (
-    (re.compile(r"amputee|prosthe|stump", re.I), re.compile(r"amput|prosthe|stump", re.I)),
+    (re.compile(r"amputee|prosthe|stump|limb loss|landmine|blast injury", re.I),
+     re.compile(r"amput|prosthe|stump|limb loss", re.I)),
 )
 # The presupposed procedure sits well before the conversation that looks back on it.
 DAYS_BEFORE_A_REHABILITATION = 240
@@ -46,7 +47,7 @@ class Episode:
     """One emergency the record has no visit for, and the visit that will answer it."""
 
     mrn: str
-    segment_node: str
+    segment_nodes: Tuple[str, ...]
     condition: str
     severity: str
     account: str
@@ -98,14 +99,18 @@ def _unrecorded(record: checks.PatientRecord) -> List[checks.Segment]:
 def _presupposes_what_is_absent(record: checks.PatientRecord, segment: checks.Segment) -> bool:
     """Whether this presentation asks about something the record never records happening.
 
+    A care plan for living with an amputation presupposes it exactly as a first presentation does, and
+    so does a conversation looking back on the operation, so every segment about the patient's own
+    problem counts here rather than presentations alone.
+
     Args:
         record: The patient as the viewer reads them.
-        segment: The presentation in question.
+        segment: The segment in question.
 
     Returns:
         Whether the thing it presupposes is absent from the record and the problem list.
     """
-    if segment.kind not in checks.PRESENTING_KINDS:
+    if segment.kind not in checks.OWN_PROBLEM_KINDS:
         return False
     written = " ; ".join([record.conditions_text] + [visit.diagnosis_text for visit in record.encounters]
                          + [visit.note for visit in record.encounters])
@@ -134,16 +139,38 @@ def _rests_on_a_stale_baseline(record: checks.PatientRecord, segment: checks.Seg
 
 
 def _planned(mrn: str, patient: Dict[str, Any], segments: List[checks.Segment]):
-    """One episode per segment that fits under the event-index ceiling, oldest first."""
+    """One episode per event that fits under the event-index ceiling, oldest first.
+
+    Several conversations about living with the same operation are one operation, so segments that
+    presuppose the same thing share a visit and all of them cite it.
+    """
     planned = patient.get("expected_event_timeline") or []
     next_index = max((item.get("event_index") or 0 for item in planned), default=0) + 1
-    for segment in segments:
+    for together in _one_per_event(segments):
         if next_index > MAX_EVENT_INDEX:
             return
-        yield Episode(mrn=mrn, segment_node=segment.node, condition=segment.condition,
-                      severity=segment.severity, account=segment.details or segment.condition,
-                      event_index=next_index, date_offset=_offset_for(segment))
+        earliest = together[0]
+        yield Episode(mrn=mrn, segment_nodes=tuple(segment.node for segment in together),
+                      condition=earliest.condition, severity=earliest.severity,
+                      account=" | ".join(segment.details or segment.condition for segment in together),
+                      event_index=next_index, date_offset=_offset_for(earliest))
         next_index += 1
+
+
+def _one_per_event(segments: List[checks.Segment]) -> List[List[checks.Segment]]:
+    """The segments grouped so that those presupposing one event share a visit.
+
+    Args:
+        segments: The patient's segments needing a visit, oldest first.
+
+    Returns:
+        One list per visit to write, each oldest first.
+    """
+    grouped: Dict[str, List[checks.Segment]] = {}
+    for segment in segments:
+        presupposed = next((asks.pattern for asks, _ in PRESUPPOSED_BY if asks.search(segment.condition)), None)
+        grouped.setdefault(presupposed or segment.node, []).append(segment)
+    return list(grouped.values())
 
 
 def _offset_for(segment: checks.Segment) -> str:

@@ -57,16 +57,18 @@ def link_cohort(cohort: str, dry_run: bool) -> Counter:
         patient, seed = patients.get(row["mrn_no"]), seeds.get(row["mrn_no"])
         if patient is None or seed is None:
             continue
-        segment = _segment_for(row, patient, seed)
-        if segment is None:
+        segments = _segments_for(row, patient, seed)
+        if not segments:
             tally["a written visit whose presentation could not be identified"] += 1
             continue
-        row["segment_node"] = checks.segment_node(row["mrn_no"], *_where(seed, segment))
-        linked = list(segment.get("linked_emr_event_indices") or [])
-        if row["event_index"] in linked:
-            continue
-        segment["linked_emr_event_indices"] = list(dict.fromkeys([row["event_index"]] + linked))
-        tally["a conversation pointed at the visit written for it"] += 1
+        row["segment_nodes"] = [checks.segment_node(row["mrn_no"], *_where(seed, segment))
+                                for segment in segments]
+        for segment in segments:
+            linked = list(segment.get("linked_emr_event_indices") or [])
+            if row["event_index"] in linked:
+                continue
+            segment["linked_emr_event_indices"] = list(dict.fromkeys([row["event_index"]] + linked))
+            tally["a conversation pointed at the visit written for it"] += 1
     if not dry_run:
         _write(seed_file, seeds)
         _remember_the_segments(cohort, listed)
@@ -91,9 +93,9 @@ def _remember_the_segments(cohort: str, listed: List[Dict[str, Any]]) -> None:
     LISTED.write_text(json.dumps(whole, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def _segment_for(row: Dict[str, Any], patient: Dict[str, Any],
-                 seed: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """The segment a written visit answers, by the node it recorded or by condition and date.
+def _segments_for(row: Dict[str, Any], patient: Dict[str, Any],
+                  seed: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The segments a written visit answers, by the nodes it recorded or by condition and date.
 
     Args:
         row: One row of the written-visit list.
@@ -101,19 +103,20 @@ def _segment_for(row: Dict[str, Any], patient: Dict[str, Any],
         seed: The patient's session-seed entry.
 
     Returns:
-        The segment to point at the visit, or `None` when none can be identified.
+        The segments to point at the visit, empty when none can be identified.
     """
-    node = row.get("segment_node")
-    if node:
-        return _segment_at(seed, row["mrn_no"], node)
+    recorded = row.get("segment_nodes") or ([row["segment_node"]] if row.get("segment_node") else [])
+    if recorded:
+        found = [_segment_at(seed, row["mrn_no"], str(node)) for node in recorded]
+        return [segment for segment in found if segment]
     when = _visit_days(patient, row["event_index"])
     if when is None:
-        return None
+        return []
     candidates = [(abs(days - when), segment) for days, segment in _presentations(seed)
                   if checks.same_condition(row.get("linked_condition") or "",
                                            str(segment.get("specific_condition_name") or ""))
                   and abs(days - when) <= NEAREST_WITHIN_DAYS]
-    return min(candidates, key=lambda pair: pair[0])[1] if candidates else None
+    return [min(candidates, key=lambda pair: pair[0])[1]] if candidates else []
 
 
 def _segment_at(seed: Dict[str, Any], mrn: str, node: str) -> Optional[Dict[str, Any]]:
