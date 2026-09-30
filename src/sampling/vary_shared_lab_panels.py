@@ -48,6 +48,10 @@ WRITTEN_NUMBER = re.compile(r"^(\s*)(-?\d[\d,]*(?:\.\d+)?)(.*)$", re.S)
 # How far a value may move: enough that two records no longer read as one, not enough to change what
 # the result means. Anything that would cross its reference range is left where it is.
 VALUE_SPREAD = 0.05
+# A panel that is not a byte-for-byte copy but sits within a tenth of a dozen other patients' is still
+# one panel. Moving it by the ordinary band leaves it inside that tenth, so a near copy is moved
+# further -- far enough to leave the neighbourhood, and still not across its own reference range.
+NEAR_COPY_SPREAD = 0.22
 # Steps the spread is quantized into, so the offset is reproducible from the key alone.
 SPREAD_STEPS = 20
 # How far after an analyte's name a quoted figure may sit and still be that analyte's.
@@ -74,7 +78,8 @@ def shared_fingerprints(patients: List[Dict[str, Any]], emr: Dict[str, Any]) -> 
 
 
 def vary_panels(patient: Dict[str, Any], events: List[Dict[str, Any]], copied: Dict[Tuple, List[str]],
-                tally: Counter, round_number: int = 1) -> int:
+                tally: Counter, round_number: int = 1,
+                near: Optional[Dict[Tuple[str, int, int], int]] = None) -> int:
     """Move one patient's copied panels onto their own numbers, prose included.
 
     A panel whose restated numbers no longer satisfy the arithmetic between them is put back as it
@@ -95,12 +100,15 @@ def vary_panels(patient: Dict[str, Any], events: List[Dict[str, Any]], copied: D
     mrn = patient["mrn_no"]
     changed = 0
     for event in events:
-        for panel in event.get("lab_results") or []:
+        for place, panel in enumerate(event.get("lab_results") or []):
             holders = copied.get(checks.panel_fingerprint(panel))
-            if not holders or holders[0] == mrn:
+            shared_loosely = (near or {}).get((mrn, event["metadata"]["event_index"], place), 0)
+            loose = shared_loosely >= rules.NEAR_COPY_MIN_PATIENTS
+            if (not holders or holders[0] == mrn) and not loose:
                 continue
             as_recorded = copy.deepcopy(panel.get("metrics") or [])
-            restated = _restated_values(panel, f"{mrn}|{round_number}")
+            restated = _restated_values(panel, f"{mrn}|{round_number}",
+                                        NEAR_COPY_SPREAD if loose else VALUE_SPREAD)
             if not restated:
                 continue
             restated.update(_recompute_derived_results(panel, patient))
@@ -153,7 +161,7 @@ def _recompute_derived_results(panel: Dict[str, Any], patient: Dict[str, Any]) -
     return changed
 
 
-def _restated_values(panel: Dict[str, Any], mrn: str) -> Dict[str, Tuple[str, str]]:
+def _restated_values(panel: Dict[str, Any], mrn: str, spread: float) -> Dict[str, Tuple[str, str]]:
     """Move every movable value of one panel, and report what each was and became.
 
     Args:
@@ -173,7 +181,7 @@ def _restated_values(panel: Dict[str, Any], mrn: str) -> Dict[str, Tuple[str, st
         if parameter_named(metric.get("name"), name) in determined:
             continue
         written = str(metric.get("observed_value") or "")
-        restated = _moved_value(written, f"{mrn}|{name}|{metric.get('name')}")
+        restated = _moved_value(written, f"{mrn}|{name}|{metric.get('name')}", spread)
         if restated in (None, written) or _crosses_its_range(written, restated, metric.get("reference_range")):
             continue
         metric["observed_value"] = restated
@@ -181,7 +189,7 @@ def _restated_values(panel: Dict[str, Any], mrn: str) -> Dict[str, Tuple[str, st
     return moved
 
 
-def _moved_value(written: str, key: str) -> Optional[str]:
+def _moved_value(written: str, key: str, spread: float = VALUE_SPREAD) -> Optional[str]:
     """One value nudged, keeping its units, its precision and its thousands separators.
 
     Args:
@@ -196,7 +204,7 @@ def _moved_value(written: str, key: str) -> Optional[str]:
         return None
     lead, number, tail = found.group(1), found.group(2), found.group(3)
     places = len(number.split(".")[1]) if "." in number else 0
-    moved = round(float(number.replace(",", "")) * (1 + VALUE_SPREAD * _offset(key)), places)
+    moved = round(float(number.replace(",", "")) * (1 + spread * _offset(key)), places)
     if moved <= 0:
         return None
     figure = f"{moved:.{places}f}" if places else f"{int(moved):,}" if "," in number else str(int(moved))
@@ -288,13 +296,14 @@ def vary_cohorts(dry_run: bool) -> Counter:
     tally: Counter = Counter()
     for round_number in range(1, MAX_ROUNDS + 1):
         copied = shared_fingerprints(patients, pooled)
-        if not copied:
+        near = checks.near_copied_panels(patients, pooled)
+        if not copied and not any(count >= rules.NEAR_COPY_MIN_PATIENTS for count in near.values()):
             break
         moved = 0
         for emr in stores.values():
             for mrn, events in emr.items():
                 if mrn in by_mrn:
-                    moved += vary_panels(by_mrn[mrn], events, copied, tally, round_number)
+                    moved += vary_panels(by_mrn[mrn], events, copied, tally, round_number, near)
         if not moved:
             break
     if not dry_run:

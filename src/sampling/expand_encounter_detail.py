@@ -43,6 +43,7 @@ from sampling.emr_encounter_builder import (
     medication_records,
     visit_patient,
 )
+from data.screening_bloods import screen_for
 from schema.base import SeverityLevel
 from schema.EMR import EMRTimelineEvent
 
@@ -57,16 +58,10 @@ COHORTS: Tuple[Tuple[str, str, str], ...] = (
 THIN_NOTE_CHARACTERS = 900
 _ADMISSION_SETTINGS = frozenset({"Inpatient Ward", "ICU / Intensive Care", "Surgical Inpatient Ward / Operating Room"})
 
-# What any ward sends on arrival, for an admission whose condition has no panel of its own.
-ADMISSION_PANEL = lab(
-    "Admission Screen", "blood",
-    ("Haemoglobin", "11.8 g/dL", "9.4 g/dL*", "12.0-16.0 g/dL"),
-    ("White cell count", "9.1 x10^9/L", "16.8 x10^9/L*", "4.0-11.0 x10^9/L"),
-    ("Sodium", "138 mmol/L", "131 mmol/L*", "135-145 mmol/L"),
-    ("Potassium", "4.1 mmol/L", "3.2 mmol/L*", "3.5-5.1 mmol/L"),
-    ("Creatinine", "84 umol/L", "162 umol/L*", "60-110 umol/L"),
-    ("Random blood glucose", "5.6 mmol/L", "3.1 mmol/L*", "3.9-7.8 mmol/L"),
-)
+# What any ward sends on arrival, for an admission whose condition has no panel of its own. This had
+# been two fixed columns -- one normal, one septic-looking -- chosen on the severity flag, which gave a
+# hundred and fifty-two admissions one screen between them. `data/screening_bloods` draws it from the
+# patient's own bands instead, so the ward's arrival bloods belong to whoever arrived.
 
 # Which note field each missing piece of clinical content belongs in, per note type.
 _NOTE_FIELDS: Dict[str, Dict[str, str]] = {
@@ -147,7 +142,7 @@ def missing_investigations(event: Dict[str, Any], template: Optional[ClinicalTem
         if template and template.labs:
             filled["lab_results"] = lab_reports(template.labs, severe)
         elif event["metadata"]["setting"] in _ADMISSION_SETTINGS:
-            filled["lab_results"] = [ADMISSION_PANEL.report(severe)]
+            filled["lab_results"] = [screen_for(record.patient, event)]
     if not event.get("imaging_results") and template and template.imaging:
         studies = [study for study in template.imaging if severe or not study.only_when_severe]
         if studies:
