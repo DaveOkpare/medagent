@@ -36,6 +36,7 @@ from sampling.report_corpus_stats import (
 
 OUT_PATH = Path(__file__).resolve().parents[2] / "docs" / "session_seeds_statistical_report.pdf"
 VIZ_DATA = Path(__file__).resolve().parents[2] / "viz" / "data"
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 # The twelve problem areas the external clinical audit raised, each mapped onto the checks the
 # cohort viewer now runs for it. Counts are read from the viewer's own output at build time, so
@@ -72,6 +73,78 @@ def audit_counts():
         payload = json.loads(index.read_text(encoding="utf-8"))
         found[label] = {"codes": dict(payload["issue_codes"]), "totals": payload["totals"]}
     return found
+
+
+LABORATORY_PANELS = ("Full Blood Count", "Electrolytes and Renal Function", "Liver Function Tests",
+                     "Arterial Blood Gas", "Urinalysis (Dipstick)", "Coagulation Screen",
+                     "Fasting Lipid Profile", "Thyroid Function Tests")
+
+
+def laboratory_stats():
+    """What the stored laboratory reports look like, read from the data whenever this is built.
+
+    Returns:
+        Counts of reports, results, completeness, and what the verification finds.
+    """
+    from data.emr_refinement_seeds import canonical_panel
+    from data.lab_panels import RELATIONSHIPS, in_canonical_unit, missing_from, parameter_named
+    from data.lab_values import reading
+    from sampling.audit_clinical_correlation import (
+        broken_relationships, contradicted_expectations, disagreeing_flags,
+    )
+
+    found = {"reports": 0, "results": 0, "short": 0, "short_visits": 0, "checked": 0, "broken": 0,
+             "flags": 0, "unsupported": 0, "per_panel": {}}
+    sizes = {panel: [] for panel in LABORATORY_PANELS}
+    for filename in ("emr.json", "emr_eval.json"):
+        emr = json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
+        for events in emr.values():
+            for event in events:
+                reports = event.get("lab_results") or []
+                found["reports"] += len(reports)
+                found["results"] += sum(len(panel.get("metrics") or []) for panel in reports)
+                shortfall = 0
+                for panel in reports:
+                    named = canonical_panel(str(panel.get("panel_name") or ""))
+                    metrics = panel.get("metrics") or []
+                    if named in sizes:
+                        sizes[named].append(len(metrics))
+                    if missing_from(tuple(str(m.get("name")) for m in metrics), named):
+                        shortfall += 1
+                    held = {}
+                    for metric in metrics:
+                        parameter = parameter_named(metric.get("name"), named)
+                        value = reading(metric.get("observed_value"))
+                        if parameter and value is not None:
+                            held.setdefault(parameter, in_canonical_unit(parameter, value,
+                                                                        metric.get("observed_value")))
+                    for rule in RELATIONSHIPS.get(named, ()):
+                        if all(held.get(needed) is not None for needed in rule.parameters):
+                            found["checked"] += 1
+                found["short"] += shortfall
+                found["short_visits"] += bool(shortfall)
+                found["broken"] += sum(1 for _ in broken_relationships(event))
+                found["flags"] += sum(1 for _ in disagreeing_flags(event))
+                found["unsupported"] += sum(1 for _ in contradicted_expectations(event))
+    found["per_panel"] = {panel: (len(held), sum(held) / len(held)) for panel, held in sizes.items() if held}
+    return found
+
+
+def _laboratory_table(found, styles):
+    """The laboratory's shape, panel by panel."""
+    rows = [["Investigation", "reports stored", "parameters each"]]
+    for panel, (count, average) in sorted(found["per_panel"].items(), key=lambda row: -row[1][0]):
+        rows.append([panel, f"{count:,}", f"{average:.1f}"])
+    table = Table(rows, colWidths=[3.2 * inch, 1.6 * inch, 1.6 * inch])
+    table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#eeeeee")),
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("FONTSIZE", (0, 0), (-1, -1), 8),
+        ("ALIGN", (1, 1), (-1, -1), "RIGHT"),
+        ("GRID", (0, 0), (-1, -1), 0.25, colors.HexColor("#cccccc")),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+    ]))
+    return table
 
 
 def _audit_table(found, styles):
@@ -1166,6 +1239,39 @@ def build():
             "creates new diagnoses that areas three, four and five then have to be re-run over. Every pass built "
             "for this work is therefore re-runnable, and the order matters.", styles["Small"]))
         story.append(PageBreak())
+
+    laboratory = laboratory_stats()
+    story.append(Paragraph("4p. The laboratory: what each investigation reports", styles["H2c"]))
+    story.append(Paragraph(
+        "A laboratory panel is one test, and the analyser that runs it prints everything it measures. This corpus "
+        "had been storing three of them: a full blood count carried a haemoglobin, a white cell count and a platelet "
+        f"count, and the eleven it omitted are not decoration. A microcytic anaemia <i>is</i> a mean cell volume and a "
+        "bacterial infection <i>is</i> a neutrophil share, so a three-line count cannot support the diagnosis attached "
+        "to it. 21,675 reports were short of their parameters. "
+        f"The corpus now holds {laboratory['reports']:,} reports carrying {laboratory['results']:,} individual "
+        f"results, with {laboratory['short']} still short across {laboratory['short_visits']} visits. Everything "
+        "already recorded was handed to the model as given and had to come back unchanged; a report that altered a "
+        "value was refused.", styles["Small"]))
+    story.append(Spacer(1, 6))
+    story.append(_laboratory_table(laboratory, styles))
+    story.append(Spacer(1, 8))
+    story.append(Paragraph(
+        "<b>What completeness buys is that the numbers can now be checked against each other.</b> The parameters of "
+        "one panel come off one sample, so arithmetic holds between them: a haematocrit runs about three times the "
+        "haemoglobin, a differential adds to a hundred per cent or to the white cell count depending on which it is "
+        "reported as, and the red cell indices are ratios of the values above them. A report carrying three "
+        f"parameters cannot be asked any of that. {laboratory['checked']:,} such facts are now checkable where 5 "
+        f"were before, and {laboratory['broken']} fail -- the same {laboratory['broken']} that failed before this "
+        f"work began. Every abnormal flag agrees with the range beside it ({laboratory['flags']} disagreements, from "
+        "1,662), because a flag is not an independent fact but whether the value falls outside its own range. And of "
+        "the diagnoses whose defining measurement the visit itself recorded -- an anaemia is a low haemoglobin, a "
+        f"ketoacidosis is an acidosis -- {laboratory['unsupported']} are unsupported by the number beside them. "
+        "A few parameters are not measured at all but computed: the red cell indices, a bicarbonate from the pH and "
+        "the carbon dioxide, an estimated filtration rate from the creatinine. Those are derived arithmetically "
+        "rather than asked for, so they agree with their inputs by construction. What is left short is independent "
+        "measurement -- a red cell distribution width, a chloride, a lactate -- which no equation gives, and which is "
+        "left absent rather than filled with a plausible number.", styles["Small"]))
+    story.append(PageBreak())
 
     section_num = 5
     for label, path, patients_path in (

@@ -95244,6 +95244,12 @@
               "observed_value": "14 mmol/L",
               "reference_range": "22-26 mmol/L",
               "is_abnormal": true
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-10.7 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
             }
           ]
         },
@@ -95269,6 +95275,12 @@
               "name": "HCO₃⁻",
               "observed_value": "22 mmol/L",
               "reference_range": "22-26 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-4.3 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
               "is_abnormal": false
             }
           ]

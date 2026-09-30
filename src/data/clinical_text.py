@@ -11,12 +11,23 @@ they were typed.
 
 import re
 
-TYPOGRAPHY = str.maketrans({character: "-" for character in "‐‑‒–—−"}
-                           | {character: " " for character in "    "})
+# A report writes a gas as pCO₂ and a bicarbonate as HCO₃⁻, with the digits set as subscripts. Those
+# are the same names as pCO2 and HCO3-, and a fold that drops them reads a complete blood gas as missing
+# every parameter it reports.
+SUBSCRIPT_DIGITS = "₀₁₂₃₄₅₆₇₈₉"
+SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+HYPHENS = "‐‑‒–—−⁻₋"
+THIN_SPACES = "    "
+TYPOGRAPHY = str.maketrans(
+    {character: "-" for character in HYPHENS}
+    | {character: " " for character in THIN_SPACES}
+    | {character: str(digit) for digit, character in enumerate(SUBSCRIPT_DIGITS)}
+    | {character: str(digit) for digit, character in enumerate(SUPERSCRIPT_DIGITS)})
 # British clinical spelling to American, since both appear and the corpus asks notes for the British
 # forms while the schema's own field names use the American ones.
 SPELLINGS = (("haem", "hem"), ("oe", "e"), ("ae", "e"))
 BRACKETED = re.compile(r"\(([^)]*)\)")
+QUALIFIED = re.compile(r"\s[-\u2010-\u2015]\s|:")
 
 
 def folded(text: object) -> str:
@@ -63,4 +74,8 @@ def spellings_of(name: object) -> frozenset:
     """
     written = str(name or "")
     inside = [as_name(match.group(1)) for match in BRACKETED.finditer(written)]
-    return frozenset({as_name(written), as_name(BRACKETED.sub(" ", written)), *inside} - {""})
+    # A report can put a heading in front of the measurement -- `Electrolytes - Sodium` -- and the
+    # measurement is what it names, so the part after the last separator counts as well. The raw text is
+    # split, since folding turns the separator into a space first.
+    tail = as_name(QUALIFIED.split(BRACKETED.sub(" ", written))[-1])
+    return frozenset({as_name(written), as_name(BRACKETED.sub(" ", written)), tail, *inside} - {""})

@@ -61,3 +61,32 @@ def test_a_name_with_the_abbreviation_in_the_middle_still_reads_whole():
 
 def test_an_empty_name_means_nothing():
     assert spellings_of("") == frozenset()
+
+
+# ---- digits set as subscripts and superscripts -----------------------------------------------------
+
+
+@pytest.mark.parametrize(("written", "plain"), [
+    ("pCO₂", "pco2"), ("HCO₃⁻", "hco3"), ("SaO₂", "sao2"),
+    ("x10⁹/L", "x109 l"), ("PaO₂", "pao2"),
+])
+def test_a_digit_set_as_a_subscript_reads_as_a_digit(written, plain):
+    """A blood gas writes pCO2 with the two set low; dropping it reads the report as empty."""
+    assert as_name(written) == plain
+
+
+def test_a_superscript_minus_folds_to_a_hyphen():
+    assert folded("HCO₃⁻") == "hco3-"
+
+
+# ---- a measurement behind a heading ----------------------------------------------------------------
+
+
+@pytest.mark.parametrize("written", ["Electrolytes – Sodium", "Serum: Sodium", "Chemistry - Sodium"])
+def test_a_measurement_behind_a_heading_is_still_that_measurement(written):
+    assert "sodium" in spellings_of(written)
+
+
+def test_a_name_that_merely_contains_a_hyphen_is_not_split():
+    """`Gamma-Glutamyl Transferase` is one name, not a heading and a measurement."""
+    assert "gamma glutamyl transferase" in spellings_of("Gamma-Glutamyl Transferase")
