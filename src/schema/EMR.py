@@ -217,10 +217,11 @@ class DiagnosisEntry(BaseModel):
     icd10_code: str = Field(..., description="Corresponding standardized ICD-10 code, e.g. 'B50.9', 'I10', 'E11.9'. Use the category-level code rather than fabricating a plausible-looking but wrong specific one if genuinely uncertain.")
 
 
-# How many visits one patient's record can hold. Raised from 25 because a monitored patient with several
-# long-term conditions and the emergencies to match runs past it, and a record that cannot record an
-# admission is worse than a long one.
-MAX_EVENT_INDEX = 30
+# How many visits one patient's record can hold. Raised from 25, and then to 32, because a monitored
+# patient with several long-term conditions and the emergencies to match runs past it, and a record
+# that cannot record an admission is worse than a long one. An ambulance called between two recorded
+# visits should leave a visit behind even in the fullest record.
+MAX_EVENT_INDEX = 32
 
 
 class MetadataEvent(BaseModel):

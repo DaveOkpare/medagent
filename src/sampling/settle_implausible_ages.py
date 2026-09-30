@@ -7,7 +7,8 @@ exactly what sickle cell does over a lifetime: avascular necrosis of both hips, 
 severe anaemia.
 
 She keeps her illness and her whole history; only the age moves, and the few phrases that call her
-elderly move with it. The alternative -- taking the condition off the problem list -- would leave a
+elderly move with it. Her consultation type does not: that field is a fixed vocabulary the generators
+read, and rewording it would put a value in the record that no enum carries. The alternative -- taking the condition off the problem list -- would leave a
 record whose complications have nothing behind them.
 
 Two Down syndrome personas are deliberately left alone. At 54 and 60 they sit inside the documented
@@ -78,7 +79,8 @@ def settle_age(patient: Dict[str, Any], events: List[Dict[str, Any]], correction
         return 0
     changed = 1
     patient["age"] = correction.age
-    for field in ("proxy_details", "consultation_type"):
+    # `consultation_type` is a fixed vocabulary the generators read, so only the free text moves.
+    for field in ("proxy_details",):
         written = patient.get(field)
         if isinstance(written, str):
             settled = _restated(written, correction.age)

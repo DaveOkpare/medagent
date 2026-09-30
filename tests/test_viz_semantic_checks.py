@@ -951,8 +951,15 @@ def _dispatch(when: str, linked: list[int] | None = None) -> dict:
                                   linked=linked or [])]))
 
 
-def test_dispatch_without_a_hospital_visit_is_flagged():
-    assert "emergency_without_record" in _codes(_patient(), [_encounter(1, "-1 year", "Asthma")], _dispatch("-2 months"))
+def test_dispatch_between_recorded_visits_without_a_hospital_visit_is_flagged():
+    encounters = [_encounter(1, "-1 year", "Asthma"), _encounter(2, "-3 weeks", "Asthma")]
+    assert "emergency_without_record" in _codes(_patient(), encounters, _dispatch("-2 months"))
+
+
+def test_dispatch_after_every_recorded_visit_is_not_a_gap():
+    """The record stops before it: the ambulance went to whichever hospital was nearest."""
+    assert "emergency_without_record" not in _codes(
+        _patient(), [_encounter(1, "-1 year", "Asthma")], _dispatch("-2 months"))
 
 
 def test_dispatch_followed_by_an_admission_is_allowed():

@@ -1426,14 +1426,23 @@ def _given(encounter: Encounter, drug: re.Pattern[str]) -> bool:
 
 
 def check_emergency_without_record(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
-    """Flag life-threatening dispatches that leave no hospital visit in a record that has others."""
+    """Flag life-threatening dispatches between recorded visits that left no hospital visit behind.
+
+    A dispatch later than every visit on file is not a gap. The record simply stops before it -- the
+    ambulance took them to whichever hospital was nearest, which is not the one that keeps this chart,
+    and nothing has been filed here since. Only a dispatch that falls between two recorded visits
+    should have left a visit of its own.
+    """
     if not record.encounters:
         return
     window = rules.EMERGENCY_RECORD_WINDOW_DAYS
+    last_on_file = max(visit.days for visit in record.encounters)
     for segment in record.segments:
         dispatched = segment.severity == LIFE_THREATENING and segment.outcome == EMERGENCY_DISPATCH
         long_enough_ago = segment.days <= -window
         if not (segment.kind in PRESENTING_KINDS and dispatched and long_enough_ago):
+            continue
+        if segment.days > last_on_file:
             continue
         if not any(0 <= e.days - segment.days <= window for e in record.encounters):
             yield _finding("emergency_without_record", Severity.WARN,

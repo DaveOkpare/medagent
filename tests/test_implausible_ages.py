@@ -27,10 +27,18 @@ def test_the_age_the_persona_repeats_in_prose_follows():
     assert "61-year-old" in patient["proxy_details"]
 
 
-def test_the_framing_that_calls_her_elderly_follows():
+def test_the_consultation_type_is_left_alone_because_it_is_a_fixed_vocabulary():
     patient = _patient(77)
     settle_age(patient, [], SICKLE_CELL)
-    assert patient["consultation_type"] == "Younger sibling querying for an older sibling"
+    assert patient["consultation_type"] == "Younger sibling querying for an elderly sibling"
+
+
+def test_the_framing_that_calls_her_elderly_follows_in_the_free_text():
+    patient = _patient(77)
+    patient["proxy_details"] = "Younger sibling presenting for an elderly sibling, 77-year-old"
+    settle_age(patient, [], SICKLE_CELL)
+    assert "elderly" not in patient["proxy_details"]
+    assert "61-year-old" in patient["proxy_details"]
 
 
 def test_a_visit_titled_for_an_elderly_patient_is_retitled():
