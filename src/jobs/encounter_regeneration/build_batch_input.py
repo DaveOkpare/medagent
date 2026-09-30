@@ -82,7 +82,13 @@ def already_written(events: List[Dict[str, Any]], event_index: int) -> bool:
 
 
 def targets(cohort: str) -> Iterator[Tuple[Dict[str, Any], Dict[str, Any]]]:
-    """Every template-built visit of one cohort still to be written again.
+    """Every visit of one cohort still to be written again.
+
+    The two listings mean different things. `template_built_visits.json` is a standing list of visits
+    whose numbers came from the template library, so whether one still needs writing has to be tested
+    -- a complete report is the mark of one that has been through this stage. `encounters_to_write.json`
+    is a work queue: a row in it says write this visit, and a written visit is taken off it, so asking
+    whether it is already done would refuse the one job it was put there for.
 
     Args:
         cohort: `train` or `eval`.
@@ -90,17 +96,27 @@ def targets(cohort: str) -> Iterator[Tuple[Dict[str, Any], Dict[str, Any]]]:
     Yields:
         (patient, the plan item for the visit).
     """
-    listed = [row for path in LISTINGS if path.exists()
-              for row in json.loads(path.read_text(encoding="utf-8")).get(cohort) or []]
     patients, emr = _load(cohort)
-    for row in listed:
+    for row, queued in _listed(cohort):
         patient = patients.get(row["mrn_no"])
-        if patient is None or already_written(emr.get(row["mrn_no"]) or [], row["event_index"]):
+        if patient is None:
+            continue
+        if not queued and already_written(emr.get(row["mrn_no"]) or [], row["event_index"]):
             continue
         item = next((entry for entry in patient.get("expected_event_timeline") or []
                      if entry.get("event_index") == row["event_index"]), None)
         if item is not None:
             yield patient, item
+
+
+def _listed(cohort: str) -> Iterator[Tuple[Dict[str, Any], bool]]:
+    """Every listed visit of one cohort, and whether it came off the work queue."""
+    for path in LISTINGS:
+        if not path.exists():
+            continue
+        queued = path == LISTINGS[1]
+        for row in json.loads(path.read_text(encoding="utf-8")).get(cohort) or []:
+            yield row, queued
 
 
 def request_for(patient: Dict[str, Any], item: Dict[str, Any], cohort: str) -> Dict[str, Any]:

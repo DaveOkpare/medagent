@@ -43,6 +43,10 @@ COHORT_FILES = {
 
 # Where a brief already quotes the visit it was built from: `Back then: "..."`.
 QUOTED_VISIT = re.compile(r'"[^"]{40,}?"')
+# What a brief says when it was built for a conversation that cited no visit. Once the conversation
+# cites one, the sentence is untrue and the visit's own words go in its place.
+NO_RECORD = re.compile(r"that visit isn't tied to one single logged record here, so ground it in the "
+                       r"patient's own recollection instead\.")
 # How the later visits are named, after the one the brief already quotes. The brief this follows ends
 # its own quotation inside the quotes, so this one does too rather than adding a stop after them.
 LATER_VISITS = " The record also holds later visits for this, in order: {summaries}"
@@ -53,9 +57,10 @@ RECOGNISABLE = 60
 def newer_visits(record: checks.PatientRecord) -> Dict[str, List[int]]:
     """The visits each conversation should cite alongside the one it already does.
 
-    What the viewer flags is what is added: a later visit for the same problem, recorded before the
-    conversation happened. Both rules that flag one are read -- the look-back citing an old review, and
-    the severe presentation resting on a stable visit -- because the answer to each is the same visit.
+    What the viewer flags is what is added: the visit the conversation is about, recorded before or
+    within a fortnight of it. All three rules that flag a missing citation are read -- the look-back
+    citing an old review, the severe presentation resting on a stable visit, and the dispatch citing
+    nothing at all though its own admission is on file -- because the answer to each is the same visit.
 
     Args:
         record: The patient as the viewer reads them.
@@ -66,14 +71,34 @@ def newer_visits(record: checks.PatientRecord) -> Dict[str, List[int]]:
     wanted: Dict[str, List[int]] = {}
     findings = list(checks.check_stale_emr_links(record, checks.CohortContext()))
     findings += list(checks.check_emergency_links(record, checks.CohortContext()))
+    findings += list(checks.check_emergency_visit_unlinked(record, checks.CohortContext()))
     for finding in findings:
-        segment_node, _, newer_node = (list(finding.nodes) + ["", "", ""])[:3]
-        newer = next((visit for visit in record.encounters if visit.node == newer_node), None)
+        nodes = list(finding.nodes) + ["", "", ""]
+        # A stale citation names the segment, the visit it cites and the one it should; an unlinked
+        # dispatch names only the segment and its visit, so the visit is whichever node is a visit.
+        segment_node = nodes[0]
+        # Each of these findings names the visit the conversation should cite last, so the last node
+        # that resolves to a visit is the one to add.
+        by_node = {visit.node: visit for visit in record.encounters}
+        newer = next((by_node[node] for node in reversed(nodes) if node in by_node), None)
         segment = next((item for item in record.segments if item.node == segment_node), None)
         if newer is None or segment is None or newer.index in segment.linked:
             continue
         wanted.setdefault(segment_node, []).append(newer.index)
     return wanted
+
+
+def with_the_visit_quoted(details: str, summary: str) -> str:
+    """A brief that quotes the visit, where it used to say the conversation had no visit to quote.
+
+    Args:
+        details: The brief as written.
+        summary: What the visit now cited recorded.
+
+    Returns:
+        The brief with the visit's own words in place of the sentence saying there were none.
+    """
+    return NO_RECORD.sub(lambda _: f'"{summary}"', details, count=1)
 
 
 def with_later_visits_named(details: str, summaries: List[str]) -> str:
@@ -137,12 +162,24 @@ def reground_segments(record: checks.PatientRecord, patient: Dict[str, Any], see
                 segment["linked_emr_event_indices"] = linked
                 tally["a conversation given the later visits for the same problem"] += len(added)
             if len(linked) < 2:
+                changed += 1 if _quoted_at_last(segment, linked, recorded) else 0
                 continue
-            settled = _renamed(segment, linked, recorded, dated)
+            settled = _quoted_at_last(segment, linked, recorded) or False
+            settled = _renamed(segment, linked, recorded, dated) or settled
             if settled:
                 tally["a brief that named one visit of several"] += 1
             changed += 1 if added or settled else 0
     return changed
+
+
+def _quoted_at_last(segment: Dict[str, Any], linked: List[int], recorded: Dict[int, str]) -> bool:
+    """Put the visit's own words into a brief that says the conversation has no visit to quote."""
+    summary = next((recorded[index] for index in linked if recorded.get(index)), "")
+    written = str(segment.get("details") or "")
+    if not summary or not NO_RECORD.search(written):
+        return False
+    segment["details"] = with_the_visit_quoted(written, summary)
+    return True
 
 
 def _renamed(segment: Dict[str, Any], linked: List[int], recorded: Dict[int, str],
