@@ -31,9 +31,13 @@ def test_the_first_record_holding_a_panel_keeps_its_values():
 
 
 def test_a_later_record_is_moved_onto_its_own_values():
-    event = _event("Coagulation Screen", [_metric("INR", "1.4")])
-    assert vary_panels(PATIENT, [event], _copied(event), Counter()) == 1
-    assert event["lab_results"][0]["metrics"][0]["observed_value"] != "1.4"
+    """Most records move; an offset of zero is a real outcome for a few of them."""
+    moved = 0
+    for number in range(1, 9):
+        event = _event("Coagulation Screen", [_metric("INR", "1.4"), _metric("Prothrombin Time", "13.2 s")])
+        patient = {"mrn_no": f"PT{number}", "age": 50, "sex": "F"}
+        moved += vary_panels(patient, [event], _copied(event), Counter())
+    assert moved >= 6
 
 
 def test_a_qualitative_result_reads_the_same_in_every_record():

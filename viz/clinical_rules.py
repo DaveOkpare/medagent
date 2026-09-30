@@ -218,6 +218,11 @@ PAEDIATRIC_MG_PER_KG_DOSE: dict[str, tuple[float, float]] = {
     "metronidazole": (3.0, 15.0),
     "nitrofurantoin": (0.5, 2.7),
 }
+# How a note says a child came by a drug nobody prescribed them: the commonest paediatric poisoning
+# there is, and not a prescribing error.
+SWALLOWED_BY_ACCIDENT = re.compile(r"swallow|ingest|accidental|found (?:an? )?(?:open )?strip|"
+                                   r"tablets? (?:are |is )?missing|playing near|out of (?:his|her|their) reach"
+                                   r"|locked away|grandmother's|grandfather's|relative's", re.I)
 PAEDIATRIC_DOSING_MAX_AGE = 12.0
 ADULT_WEIGHT_KG = 40.0
 

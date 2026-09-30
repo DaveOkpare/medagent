@@ -52,6 +52,10 @@ VALUE_SPREAD = 0.05
 SPREAD_STEPS = 20
 # How far after an analyte's name a quoted figure may sit and still be that analyte's.
 QUOTED_WITHIN_CHARACTERS = 60
+# Moving one group of copies apart can leave a new group holding the same values, because a value the
+# range guard refuses to move stays where it was. Rounds run until no group is left, or until this many
+# have run, which is enough for the groups this corpus holds.
+MAX_ROUNDS = 6
 
 
 def shared_fingerprints(patients: List[Dict[str, Any]], emr: Dict[str, Any]) -> Dict[Tuple, List[str]]:
@@ -70,7 +74,7 @@ def shared_fingerprints(patients: List[Dict[str, Any]], emr: Dict[str, Any]) -> 
 
 
 def vary_panels(patient: Dict[str, Any], events: List[Dict[str, Any]], copied: Dict[Tuple, List[str]],
-                tally: Counter) -> int:
+                tally: Counter, round_number: int = 1) -> int:
     """Move one patient's copied panels onto their own numbers, prose included.
 
     A panel whose restated numbers no longer satisfy the arithmetic between them is put back as it
@@ -83,6 +87,7 @@ def vary_panels(patient: Dict[str, Any], events: List[Dict[str, Any]], copied: D
         events: The patient's encounters, corrected in place.
         copied: Panel fingerprint to the record numbers holding it.
         tally: Counter of what was corrected, updated in place.
+        round_number: Which round this is, so a panel moved again moves somewhere new.
 
     Returns:
         How many panels were given their own values.
@@ -95,7 +100,7 @@ def vary_panels(patient: Dict[str, Any], events: List[Dict[str, Any]], copied: D
             if not holders or holders[0] == mrn:
                 continue
             as_recorded = copy.deepcopy(panel.get("metrics") or [])
-            restated = _restated_values(panel, mrn)
+            restated = _restated_values(panel, f"{mrn}|{round_number}")
             if not restated:
                 continue
             restated.update(_recompute_derived_results(panel, patient))
@@ -111,6 +116,10 @@ def vary_panels(patient: Dict[str, Any], events: List[Dict[str, Any]], copied: D
 
 def _recompute_derived_results(panel: Dict[str, Any], patient: Dict[str, Any]) -> Dict[str, Tuple[str, str]]:
     """Compute a report's indices again from the measured values they follow from.
+
+    A recomputed index is flagged against the range the report records beside it, not against the one
+    the derivation carries: a filtration rate written against ">=60" is normal at 74, whatever a
+    reference range of ">90" would have said about it.
 
     Args:
         panel: One laboratory report, corrected in place.
@@ -135,7 +144,10 @@ def _recompute_derived_results(panel: Dict[str, Any], patient: Dict[str, Any]) -
             continue
         written = str(metric.get("observed_value") or "")
         metric["observed_value"] = settled["observed_value"]
-        metric["is_abnormal"] = settled["is_abnormal"]
+        recorded_range = metric.get("reference_range")
+        against_its_own_range = outside_range(settled["observed_value"], recorded_range)
+        metric["is_abnormal"] = (settled["is_abnormal"] if against_its_own_range is None
+                                 else against_its_own_range)
         if settled["observed_value"] != written:
             changed[str(metric.get("name"))] = (written, settled["observed_value"])
     return changed
@@ -162,7 +174,7 @@ def _restated_values(panel: Dict[str, Any], mrn: str) -> Dict[str, Tuple[str, st
             continue
         written = str(metric.get("observed_value") or "")
         restated = _moved_value(written, f"{mrn}|{name}|{metric.get('name')}")
-        if restated is None or _crosses_its_range(written, restated, metric.get("reference_range")):
+        if restated in (None, written) or _crosses_its_range(written, restated, metric.get("reference_range")):
             continue
         metric["observed_value"] = restated
         moved[str(metric.get("name"))] = (written, restated)
@@ -256,6 +268,9 @@ def _shortest_word(name: str) -> str:
 def vary_cohorts(dry_run: bool) -> Counter:
     """Give every copied panel in both cohorts its own values.
 
+    Rounds run until no group of records is left sharing a panel, since moving one group apart can leave
+    a new one: a value the range guard refuses to move stays where it was in every record that held it.
+
     Args:
         dry_run: Report without writing.
 
@@ -269,14 +284,21 @@ def vary_cohorts(dry_run: bool) -> Counter:
         patients += json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
         stores[emr_file] = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
         pooled.update(stores[emr_file])
-    copied = shared_fingerprints(patients, pooled)
     by_mrn = {row["mrn_no"]: row for row in patients}
     tally: Counter = Counter()
-    for emr_file, emr in stores.items():
-        for mrn, events in emr.items():
-            if mrn in by_mrn:
-                vary_panels(by_mrn[mrn], events, copied, tally)
-        if not dry_run:
+    for round_number in range(1, MAX_ROUNDS + 1):
+        copied = shared_fingerprints(patients, pooled)
+        if not copied:
+            break
+        moved = 0
+        for emr in stores.values():
+            for mrn, events in emr.items():
+                if mrn in by_mrn:
+                    moved += vary_panels(by_mrn[mrn], events, copied, tally, round_number)
+        if not moved:
+            break
+    if not dry_run:
+        for emr_file, emr in stores.items():
             (DATA_DIR / emr_file).write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
     return tally
 

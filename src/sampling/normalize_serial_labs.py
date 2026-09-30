@@ -173,17 +173,21 @@ def _already_carries_a_unit(value: Any) -> bool:
 def _name_and_unit(key: str) -> Tuple[str, str]:
     """The analyte and the unit a report's key spells out together.
 
+    A key spells the division in its unit either way -- `WBC_x10^9_L` and `WBC_x10^9/L` are one key
+    written twice -- so a slash reads as the underscore it stands in for.
+
     Args:
         key: The key as written, such as `creatinine_umol_L` or `Neutrophils_percent`.
 
     Returns:
         (analyte name, unit), with an empty unit where the key names none.
     """
-    for length in range(len(key), 0, -1):
-        tail = key[-length:].lstrip("_")
+    spelled = key.replace("/", "_")
+    for length in range(len(spelled), 0, -1):
+        tail = spelled[-length:].lstrip("_")
         if tail.lower() in UNIT_SUFFIXES and len(tail) < len(key):
-            return key[: len(key) - length].rstrip("_").replace("_", " "), UNIT_SUFFIXES[tail.lower()]
-    return key.replace("_", " "), ""
+            return key[: len(key) - length].rstrip("_").replace("_", " ").strip(), UNIT_SUFFIXES[tail.lower()]
+    return key.replace("_", " ").strip(), ""
 
 
 def _reference_ranges(report: Dict[str, Any]) -> Dict[str, str]:
@@ -195,6 +199,28 @@ def _reference_ranges(report: Dict[str, Any]) -> Dict[str, str]:
         return {as_name(found.group("name")): found.group("range").strip()
                 for found in RANGE_IN_PROSE.finditer(written)}
     return {}
+
+
+def unit_moved_out_of_the_name(metric: Dict[str, Any], panel: str) -> bool:
+    """Move a unit written into an analyte's name onto the value it belongs to.
+
+    A key that spelled its unit with a slash left the unit in the name and the value bare, so the
+    report reads "WBC x10^9/L: 13.5" where every other report reads "White Blood Cell Count:
+    13.5 x10^9/L".
+
+    Args:
+        metric: One measurement, corrected in place.
+        panel: The canonical panel name, which says what the analyte is called.
+
+    Returns:
+        Whether the measurement changed.
+    """
+    name, unit = _name_and_unit(str(metric.get("name") or ""))
+    if not unit or _already_carries_a_unit(metric.get("observed_value")):
+        return False
+    metric["name"] = parameter_named(name, panel) or name.strip()
+    metric["observed_value"] = f"{metric.get('observed_value')} {unit}".strip()
+    return True
 
 
 def normalize_reports(events: List[Dict[str, Any]], tally: Counter) -> int:
@@ -213,6 +239,10 @@ def normalize_reports(events: List[Dict[str, Any]], tally: Counter) -> int:
         settled, imaging = [], []
         for report in reports:
             if "metrics" in report:
+                for metric in report.get("metrics") or []:
+                    if unit_moved_out_of_the_name(metric, str(report.get("panel_name"))):
+                        tally["a unit written into the analyte's name"] += 1
+                        changed += 1
                 settled.append(report)
                 continue
             restated = normalized(report)

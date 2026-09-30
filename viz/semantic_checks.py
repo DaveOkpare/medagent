@@ -1365,14 +1365,35 @@ def check_stated_age(record: PatientRecord, context: CohortContext) -> Iterator[
 
 
 def check_adult_drugs_in_children(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
-    """Flag a sulfonylurea in a child's record without diabetes to explain it."""
+    """Flag a sulfonylurea given to a child with no diabetes to explain it.
+
+    A drug the note says the child swallowed is not a drug anyone gave them, so an accidental ingestion
+    -- the commonest paediatric poisoning there is -- is left alone unless the drug is also on the
+    child's own prescription list.
+    """
     for encounter in record.encounters:
         young = encounter.age < rules.SULFONYLUREA_MIN_AGE
         explained = rules.DIABETES.search(_history_text(record, encounter.days + 1))
-        if young and not explained and rules.SULFONYLUREA.search(encounter.drug_text):
+        if young and not explained and _given(encounter, rules.SULFONYLUREA):
             yield _finding("adult_drug_in_child", Severity.ERROR,
                            f"{encounter.label}: sulfonylurea in a {encounter.age:.0f}-year-old without diabetes",
                            encounter.node)
+
+
+def _given(encounter: Encounter, drug: re.Pattern[str]) -> bool:
+    """Whether a drug was prescribed at this visit, as opposed to swallowed by accident.
+
+    Args:
+        encounter: The visit in question.
+        drug: The drug names to look for.
+
+    Returns:
+        Whether the visit prescribed it.
+    """
+    ordered = " ; ".join(str(order.get("drug_name") or "") for order in encounter.medications)
+    if drug.search(ordered):
+        return True
+    return bool(drug.search(encounter.note)) and not rules.SWALLOWED_BY_ACCIDENT.search(encounter.note)
 
 
 # ---- emergencies --------------------------------------------------------------------------------
