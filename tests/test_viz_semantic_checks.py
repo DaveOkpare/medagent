@@ -981,8 +981,14 @@ def test_emergency_resting_on_a_recent_stable_visit_is_allowed():
 
 def test_pregnancy_dated_before_the_previous_delivery_is_flagged():
     encounters = [_encounter(1, "-15 months", "Eclampsia", code="O15.0"),
-                  _encounter(2, "-14 months", "Antenatal care", note="She is 38 weeks pregnant.")]
+                  _encounter(2, "-9 months", "Antenatal care", note="She is 38 weeks pregnant.")]
     assert "pregnancy_timeline" in _codes(_patient(), encounters)
+
+
+def test_a_gestation_stated_weeks_after_the_delivery_is_the_same_pregnancy():
+    encounters = [_encounter(1, "-15 months", "Eclampsia", code="O15.0"),
+                  _encounter(2, "-14 months", "Antenatal care", note="She is 38 weeks pregnant.")]
+    assert "pregnancy_timeline" not in _codes(_patient(), encounters)
 
 
 def test_pregnancy_conceived_after_the_delivery_is_allowed():

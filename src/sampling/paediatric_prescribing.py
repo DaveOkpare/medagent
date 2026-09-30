@@ -148,12 +148,29 @@ def _matching_case(original: str, replacement: str) -> str:
     return replacement.capitalize() if original[:1].isupper() else replacement
 
 
-def aligned_doses(text: str, orders: Sequence[Order]) -> str:
-    """Prose in which a substituted drug carries the dose its prescription records.
+def with_dose_restated(text: str, drug_name: str, dosage: float, dosage_unit: str) -> str:
+    """Prose in which one drug carries the dose its prescription now records.
 
-    A narrative that repeats the regimen ("Treated with co-trimoxazole 40 mg, streptomycin
-    0.3 g") keeps the withdrawn drug's dose when only the name is swapped, so the dose of every
-    drug this module introduces is rewritten from the order itself.
+    A narrative that repeats the regimen ("Treated with co-trimoxazole 40 mg, streptomycin 0.3 g")
+    keeps the old figure when the order alone is corrected, so the figure is rewritten from the
+    order itself wherever the drug is named with a dose in the same unit.
+
+    Args:
+        text: The plan, post-discharge plan or course narrative.
+        drug_name: The drug whose figure is being restated.
+        dosage: The dose the order now records.
+        dosage_unit: The unit that dose is recorded in.
+
+    Returns:
+        The realigned prose.
+    """
+    figure = int(dosage) if float(dosage).is_integer() else dosage
+    named_with_a_dose = re.compile(rf"\b({re.escape(drug_name)})\s+[\d.]+\s*{re.escape(dosage_unit)}\b", re.I)
+    return named_with_a_dose.sub(rf"\g<1> {figure} {dosage_unit}", text)
+
+
+def aligned_doses(text: str, orders: Sequence[Order]) -> str:
+    """Prose in which every substituted drug carries the dose its prescription records.
 
     Args:
         text: The plan, post-discharge plan or course narrative.
@@ -163,9 +180,6 @@ def aligned_doses(text: str, orders: Sequence[Order]) -> str:
         The realigned prose.
     """
     for order in orders:
-        if order.drug_name not in SUBSTITUTE_DRUG_NAMES:
-            continue
-        dose = int(order.dosage) if float(order.dosage).is_integer() else order.dosage
-        pattern = re.compile(rf"\b({re.escape(order.drug_name)})\s+[\d.]+\s*{re.escape(order.dosage_unit)}\b", re.I)
-        text = pattern.sub(rf"\g<1> {dose} {order.dosage_unit}", text)
+        if order.drug_name in SUBSTITUTE_DRUG_NAMES:
+            text = with_dose_restated(text, order.drug_name, order.dosage, order.dosage_unit)
     return text

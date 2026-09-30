@@ -29,6 +29,7 @@ from typing import Any, Dict, List, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
+from sampling.paediatric_prescribing import with_dose_restated
 from schema.EMR import DosageUnit, Frequency
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
@@ -144,10 +145,13 @@ def correct_orders(events: List[Dict[str, Any]], weight_kg: Optional[float], tal
     for event in events:
         orders = event.get("medications") or []
         for order in orders:
-            changed += 1 if _correct_order(order, weight_kg, tally) else 0
-            changed += 1 if _cap_retinol_in_pregnancy(order, event, tally) else 0
-            changed += 1 if _dose_by_weight(order, weight_kg, tally) else 0
-            changed += 1 if _correct_withdrawal_course(order, tally) else 0
+            corrections = (_correct_order(order, weight_kg, tally),
+                           _cap_retinol_in_pregnancy(order, event, tally),
+                           _dose_by_weight(order, weight_kg, tally),
+                           _correct_withdrawal_course(order, tally))
+            if any(corrections) or _weight_rule(order) is not None:
+                _restate_dose_in_note(event, order)
+            changed += sum(1 for corrected in corrections if corrected)
         changed += _complete_regimen(event, orders, tally)
         changed += _complete_leprosy_regimen(event, orders, tally)
     return changed
@@ -174,6 +178,23 @@ def _dose_by_weight(order: Dict[str, Any], weight_kg: Optional[float], tally: Co
     order["dosage"] = wanted
     tally["a weight-based dose charted as a fixed amount"] += 1
     return True
+
+
+def _restate_dose_in_note(event: Dict[str, Any], order: Dict[str, Any]) -> None:
+    """Rewrite the figure the note gives this drug, so the prose and the order agree.
+
+    A weight-based order is realigned whether or not this run changed it, since a note that
+    quotes a figure the chart does not hold is the same fault either way.
+
+    Args:
+        event: The EMR event whose note is corrected in place.
+        order: The order whose dose has just been corrected.
+    """
+    note = (event.get("note") or {}).get("note") or {}
+    for field, written in note.items():
+        if isinstance(written, str):
+            note[field] = with_dose_restated(written, order["drug_name"], order["dosage"],
+                                             order["dosage_unit"])
 
 
 def _weight_rule(order: Dict[str, Any]) -> Optional[Dict[str, Any]]:

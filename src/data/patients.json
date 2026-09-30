@@ -21072,17 +21072,17 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Family planning / contraceptive counseling",
-        "encounter_summary": "Emmanuel was seen in clinic with a request for contraceptive advice to space or limit births, with the last pregnancy a year ago. BMI 39.5, well. Diagnosed with Contraceptive counselling; counselled on implants, IUD, injectables, pills, condoms and vasectomy or tubal ligation; chosen method provided or referral arranged, dual protection with condoms encouraged, HIV testing offered.",
+        "linked_condition": "Family planning counselling for men",
+        "encounter_summary": "Emmanuel was seen in clinic with a request for contraceptive advice to space or limit births, with his partner's last delivery a year ago. BMI 39.5, well. Diagnosed with Family planning counselling for a male partner; Counselled on condoms and vasectomy, and on the methods available to his partner; chosen method provided or referral arranged, dual protection with condoms encouraged, HIV testing offered.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Contraceptive counselling"
+            "Family planning counselling for a male partner"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urine Pregnancy Test: within normal limits"
+            "HIV Rapid Test: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
@@ -29518,17 +29518,17 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Family planning / contraceptive counseling",
-        "encounter_summary": "Ibrahim was seen in clinic with a request for contraceptive advice to space or limit births, with the last pregnancy 2 years ago. BMI 29.8, well. Diagnosed with Contraceptive counselling; counselled on implants, IUD, injectables, pills, condoms and vasectomy or tubal ligation; chosen method provided or referral arranged, dual protection with condoms encouraged, HIV testing offered.",
+        "linked_condition": "Family planning counselling for men",
+        "encounter_summary": "Ibrahim was seen in clinic with a request for contraceptive advice to space or limit births, with his partner's last delivery 2 years ago. BMI 29.8, well. Diagnosed with Family planning counselling for a male partner; Counselled on condoms and vasectomy, and on the methods available to his partner; chosen method provided or referral arranged, dual protection with condoms encouraged, HIV testing offered.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Contraceptive counselling"
+            "Family planning counselling for a male partner"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urine Pregnancy Test: within normal limits"
+            "HIV Rapid Test: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
@@ -43716,17 +43716,17 @@
         "severity": "Stable",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Family planning / contraceptive counseling",
-        "encounter_summary": "Craig was seen in clinic with a request for contraceptive advice to space or limit births, with the last pregnancy a year ago. BMI 22.1, well. Diagnosed with Contraceptive counselling; counselled on implants, IUD, injectables, pills, condoms and vasectomy or tubal ligation; chosen method provided or referral arranged, dual protection with condoms encouraged, HIV testing offered.",
+        "linked_condition": "Family planning counselling for men",
+        "encounter_summary": "Craig was seen in clinic with a request for contraceptive advice to space or limit births, with his partner's last delivery a year ago. BMI 22.1, well. Diagnosed with Family planning counselling for a male partner; Counselled on condoms and vasectomy, and on the methods available to his partner; chosen method provided or referral arranged, dual protection with condoms encouraged, HIV testing offered.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Contraceptive counselling"
+            "Family planning counselling for a male partner"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urine Pregnancy Test: within normal limits"
+            "HIV Rapid Test: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
@@ -69345,7 +69345,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Oral thrush (candidiasis)",
-        "encounter_summary": "Dennis was seen in clinic with white patches in the mouth with soreness and reduced feeding for 4 days. Creamy white plaques on the tongue and buccal mucosa that scrape off to leave an erythematous base, no oesophageal symptoms. Diagnosed with Oropharyngeal candidiasis; nystatin suspension after feeds for 7 days, sterilise feeding bottles and treat maternal nipple thrush if breastfeeding, HIV test offered.",
+        "encounter_summary": "Dennis was seen in clinic with white patches in the mouth with soreness and reduced feeding for 4 days. Creamy white plaques on the tongue and buccal mucosa that scrape off to leave an erythematous base, no oesophageal symptoms. Diagnosed with Oropharyngeal candidiasis; nystatin suspension after feeds for 7 days, sterilise feeding bottles, HIV test offered.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Oropharyngeal candidiasis"
@@ -153299,7 +153299,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute Gastroenteritis",
-        "encounter_summary": "Palesa was brought in by a parent, who reports watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 1 day. No blood in stool, no severe abdominal pain, passing urine. BP 103/65 mmHg, PR 97 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 37.9 kg. Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds. Acute infectious gastroenteritis, mild presentation on a background of Schizophrenia. Acute diarrhoea and vomiting with no dysentery or surgical signs, most likely viral; hydration status dictates management. 1. Investigations: Electrolytes and Renal Function. 2. oral rehydration salts 100 mL oral as needed, until diarrhoea stops. 3. zinc sulfate 20 mg oral once daily for 10 days. 4. ORS after every loose stool, continue normal diet and breastfeeding, zinc for 10 days in children, hand washing. 5. Return with blood in stool, persistent vomiting, reduced urine, drowsiness or fever beyond 3 days.",
+        "encounter_summary": "Palesa was brought in by a parent, who reports watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 1 day. No blood in stool, no severe abdominal pain, passing urine. BP 103/65 mmHg, PR 97 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 37.9 kg. Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds. Acute infectious gastroenteritis, mild presentation on a background of Schizophrenia. Acute diarrhoea and vomiting with no dysentery or surgical signs, most likely viral; hydration status dictates management. 1. Investigations: Electrolytes and Renal Function. 2. oral rehydration salts 100 mL oral as needed, until diarrhoea stops. 3. zinc sulfate 20 mg oral once daily for 10 days. 4. ORS after every loose stool, continue a normal diet, hand washing. 5. Return with blood in stool, persistent vomiting, reduced urine, drowsiness or fever beyond 3 days.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute infectious gastroenteritis"
@@ -153415,7 +153415,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Acute Gastroenteritis",
-        "encounter_summary": "Palesa was brought in by a parent, who reports watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 3 days. No blood in stool, no severe abdominal pain, passing urine. BP 105/65 mmHg, PR 99 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 39.5 kg. Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds. Acute infectious gastroenteritis, mild presentation on a background of Schizophrenia. Acute diarrhoea and vomiting with no dysentery or surgical signs, most likely viral; hydration status dictates management. 1. Investigations: Electrolytes and Renal Function. 2. oral rehydration salts 100 mL oral as needed, until diarrhoea stops. 3. zinc sulfate 20 mg oral once daily for 10 days. 4. ORS after every loose stool, continue normal diet and breastfeeding, zinc for 10 days in children, hand washing. 5. Return with blood in stool, persistent vomiting, reduced urine, drowsiness or fever beyond 3 days.",
+        "encounter_summary": "Palesa was brought in by a parent, who reports watery diarrhoea several times a day, vomiting, crampy abdominal pain and low-grade fever for 3 days. No blood in stool, no severe abdominal pain, passing urine. BP 105/65 mmHg, PR 99 bpm, Temp 38.4°C, RR 21/min, SpO2 98% on room air, weight 39.5 kg. Mild fever, moist mucous membranes, normal skin pinch, soft abdomen with mild diffuse tenderness and active bowel sounds. Acute infectious gastroenteritis, mild presentation on a background of Schizophrenia. Acute diarrhoea and vomiting with no dysentery or surgical signs, most likely viral; hydration status dictates management. 1. Investigations: Electrolytes and Renal Function. 2. oral rehydration salts 100 mL oral as needed, until diarrhoea stops. 3. zinc sulfate 20 mg oral once daily for 10 days. 4. ORS after every loose stool, continue a normal diet, hand washing. 5. Return with blood in stool, persistent vomiting, reduced urine, drowsiness or fever beyond 3 days.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Acute infectious gastroenteritis"
@@ -161672,17 +161672,17 @@
         "severity": "Moderate",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Family planning / contraceptive counseling",
-        "encounter_summary": "Patrick was seen in clinic with a request for contraceptive advice to space or limit births, with the last pregnancy a year ago. BMI 39.5, well. Diagnosed with Contraceptive counselling; counselled on implants, IUD, injectables, pills, condoms and vasectomy or tubal ligation; chosen method provided or referral arranged, dual protection with condoms encouraged, HIV testing offered.",
+        "linked_condition": "Family planning counselling for men",
+        "encounter_summary": "Patrick was seen in clinic with a request for contraceptive advice to space or limit births, with his partner's last delivery a year ago. BMI 39.5, well. Diagnosed with Family planning counselling for a male partner; Counselled on condoms and vasectomy, and on the methods available to his partner; chosen method provided or referral arranged, dual protection with condoms encouraged, HIV testing offered.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Contraceptive counselling"
+            "Family planning counselling for a male partner"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urine Pregnancy Test: within normal limits"
+            "HIV Rapid Test: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
@@ -172890,10 +172890,10 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Gonorrhea",
-        "encounter_summary": "Tolosa was seen in clinic with thick purulent genital discharge and burning on urination for 3 days, after unprotected sex with a new partner. Purulent discharge at the urethral meatus or cervical os, no adnexal or testicular tenderness. Diagnosed with Uncomplicated gonococcal urethritis or cervicitis; ceftriaxone 500 mg IM single dose with doxycycline for 7 days, partner notification and treatment, HIV and syphilis testing, condoms.",
+        "encounter_summary": "Tolosa was seen in clinic with thick purulent genital discharge and burning on urination for 3 days, after unprotected sex with a new partner. Purulent discharge at the urethral meatus, no testicular tenderness. Diagnosed with Uncomplicated gonococcal urethritis; ceftriaxone 500 mg IM single dose with doxycycline for 7 days, partner notification and treatment, HIV and syphilis testing, condoms.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Uncomplicated gonococcal urethritis or cervicitis"
+            "Uncomplicated gonococcal urethritis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
@@ -172907,7 +172907,7 @@
             "doxycycline 100 mg twice daily"
           ],
           "note_highlights": [
-            "Purulent discharge at the urethral meatus or cervical os, no adnexal or testicular tenderness"
+            "Purulent discharge at the urethral meatus, no testicular tenderness"
           ]
         }
       },
@@ -178239,17 +178239,17 @@
         "severity": "Moderate",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Family planning / contraceptive counseling",
-        "encounter_summary": "Kwame was seen in clinic with a request for contraceptive advice to space or limit births, with the last pregnancy a year ago. BMI 26.1, well. Diagnosed with Contraceptive counselling; counselled on implants, IUD, injectables, pills, condoms and vasectomy or tubal ligation; chosen method provided or referral arranged, dual protection with condoms encouraged, HIV testing offered.",
+        "linked_condition": "Family planning counselling for men",
+        "encounter_summary": "Kwame was seen in clinic with a request for contraceptive advice to space or limit births, with his partner's last delivery a year ago. BMI 26.1, well. Diagnosed with Family planning counselling for a male partner; Counselled on condoms and vasectomy, and on the methods available to his partner; chosen method provided or referral arranged, dual protection with condoms encouraged, HIV testing offered.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Contraceptive counselling"
+            "Family planning counselling for a male partner"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urine Pregnancy Test: within normal limits"
+            "HIV Rapid Test: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
@@ -225392,17 +225392,17 @@
         "severity": "Moderate",
         "acuity": "Chronic - Stable / Routine Follow-up",
         "is_condition_related": true,
-        "linked_condition": "Family planning / contraceptive counseling",
-        "encounter_summary": "Etienne was seen in clinic with a request for contraceptive advice to space or limit births, with the last pregnancy 2 years ago. BMI 29.1, well. Diagnosed with Contraceptive counselling; counselled on implants, IUD, injectables, pills, condoms and vasectomy or tubal ligation; chosen method provided or referral arranged, dual protection with condoms encouraged, HIV testing offered.",
+        "linked_condition": "Family planning counselling for men",
+        "encounter_summary": "Etienne was seen in clinic with a request for contraceptive advice to space or limit births, with his partner's last delivery 2 years ago. BMI 29.1, well. Diagnosed with Family planning counselling for a male partner; Counselled on condoms and vasectomy, and on the methods available to his partner; chosen method provided or referral arranged, dual protection with condoms encouraged, HIV testing offered.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Contraceptive counselling"
+            "Family planning counselling for a male partner"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
           ],
           "lab_highlights": [
-            "Urine Pregnancy Test: within normal limits"
+            "HIV Rapid Test: within normal limits"
           ],
           "imaging_highlights": [],
           "medication_highlights": [],
@@ -227991,10 +227991,10 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Gonorrhea",
-        "encounter_summary": "Blessing was seen in clinic with thick purulent genital discharge and burning on urination for 2 days, after unprotected sex with a new partner. Purulent discharge at the urethral meatus or cervical os, no adnexal or testicular tenderness. Diagnosed with Uncomplicated gonococcal urethritis or cervicitis; ceftriaxone 500 mg IM single dose with doxycycline for 7 days, partner notification and treatment, HIV and syphilis testing, condoms.",
+        "encounter_summary": "Blessing was seen in clinic with thick purulent genital discharge and burning on urination for 2 days, after unprotected sex with a new partner. Purulent discharge at the cervical os, no adnexal tenderness. Diagnosed with Uncomplicated gonococcal cervicitis; ceftriaxone 500 mg IM single dose with doxycycline for 7 days, partner notification and treatment, HIV and syphilis testing, condoms.",
         "key_highlights": {
           "diagnosis_highlights": [
-            "Uncomplicated gonococcal urethritis or cervicitis"
+            "Uncomplicated gonococcal cervicitis"
           ],
           "vitals_highlights": [
             "Vital signs within normal limits for age"
@@ -228008,7 +228008,7 @@
             "doxycycline 100 mg twice daily"
           ],
           "note_highlights": [
-            "Purulent discharge at the urethral meatus or cervical os, no adnexal or testicular tenderness"
+            "Purulent discharge at the cervical os, no adnexal tenderness"
           ]
         }
       },

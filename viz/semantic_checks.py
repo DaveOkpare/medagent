@@ -1410,12 +1410,18 @@ def check_emergency_old_baseline(record: PatientRecord, context: CohortContext) 
 
 
 def check_conception_before_delivery(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
-    """Flag a pregnancy whose stated gestation dates its conception before the previous delivery."""
+    """Flag a pregnancy whose stated gestation dates its conception before the previous delivery.
+
+    A delivery within weeks of the encounter is the ending of the very pregnancy the note states a
+    gestation for -- the eclamptic admission, the birth and the bleed after it are one episode -- so
+    only a delivery further back can be an earlier pregnancy.
+    """
     if record.sex != "F":
         return
     deliveries = [e for e in record.encounters if _is_delivery(e)]
     for encounter, conceived in _conceptions(record):
-        earlier = [d for d in deliveries if d.days < encounter.days
+        earlier = [d for d in deliveries
+                   if d.days < encounter.days - rules.SAME_DELIVERY_DAYS
                    and conceived < d.days - rules.CONCEPTION_BEFORE_DELIVERY_SLACK_DAYS]
         if earlier:
             last = max(earlier, key=lambda d: d.days)
