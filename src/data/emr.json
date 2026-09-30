@@ -155954,48 +155954,98 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "14.2 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "80 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "12.5 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "Full Blood Count",
-          "WBC_x10^9_per_L": 14.2,
-          "Neutrophils_percent": 80,
-          "Hemoglobin_g_per_dL": 12.5,
-          "indication": "baseline",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "9.0 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "60 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "12.8 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test_name": "Full Blood Count",
-          "WBC_x10^9_per_L": 9.0,
-          "Neutrophils_percent": 60,
-          "Hemoglobin_g_per_dL": 12.8,
-          "indication": "monitor response",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "monitor response"
         },
         {
+          "panel_name": "C‑Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP",
+              "observed_value": "85 mg/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "C‑Reactive Protein",
-          "CRP_mg_per_L": 85,
-          "indication": "baseline",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         },
         {
+          "panel_name": "C‑Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP",
+              "observed_value": "30 mg/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test_name": "C‑Reactive Protein",
-          "CRP_mg_per_L": 30,
-          "indication": "monitor response",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "monitor response"
         },
         {
+          "panel_name": "Random Blood Glucose",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "RBG",
+              "observed_value": "9.5 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "Random Blood Glucose",
-          "RBG_mmol_per_L": 9.5,
-          "indication": "screen for hyperglycaemia",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "screen for hyperglycaemia"
         }
       ],
       "imaging_results": [],
@@ -471664,116 +471714,308 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "11.5 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "12.0 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "8.0 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "3.0 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test": "Full Blood Count",
-          "results": {
-            "Hemoglobin_g_dL": 11.5,
-            "WBC_x10^9_per_L": 12.0,
-            "Neutrophils_x10^9_per_L": 8.0,
-            "Lymphocytes_x10^9_per_L": 3.0,
-            "Platelets_x10^9_per_L": 250
-          },
-          "indication": "Baseline assessment",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline assessment"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "11.7 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "9.5 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "5.5 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "3.2 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "260 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test": "Full Blood Count",
-          "results": {
-            "Hemoglobin_g_dL": 11.7,
-            "WBC_x10^9_per_L": 9.5,
-            "Neutrophils_x10^9_per_L": 5.5,
-            "Lymphocytes_x10^9_per_L": 3.2,
-            "Platelets_x10^9_per_L": 260
-          },
-          "indication": "Monitor infection trend",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Monitor infection trend"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "12.0 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "7.8 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "4.5 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "2.8 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "270 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 5,
-          "test": "Full Blood Count",
-          "results": {
-            "Hemoglobin_g_dL": 12.0,
-            "WBC_x10^9_per_L": 7.8,
-            "Neutrophils_x10^9_per_L": 4.5,
-            "Lymphocytes_x10^9_per_L": 2.8,
-            "Platelets_x10^9_per_L": 270
-          },
-          "indication": "Discharge labs",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Discharge labs"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "1.2 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "6.0 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "80 mL/min/1.73 m²",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test": "Electrolytes & Renal Function",
-          "results": {
-            "Sodium_mmol_L": 138,
-            "Potassium_mmol_L": 4.2,
-            "Creatinine_mg_dL": 1.2,
-            "Urea_mg_dL": 6.0,
-            "eGFR_mL_min_1_73m2": 80
-          },
-          "indication": "Baseline",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "139 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.1 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "1.1 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5.5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "85 mL/min/1.73 m²",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "test": "Electrolytes & Renal Function",
-          "results": {
-            "Sodium_mmol_L": 139,
-            "Potassium_mmol_L": 4.1,
-            "Creatinine_mg_dL": 1.1,
-            "Urea_mg_dL": 5.5,
-            "eGFR_mL_min_1_73m2": 85
-          },
-          "indication": "Daily monitoring",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "1.0 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5.0 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "90 mL/min/1.73 m²",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test": "Electrolytes & Renal Function",
-          "results": {
-            "Sodium_mmol_L": 140,
-            "Potassium_mmol_L": 4.0,
-            "Creatinine_mg_dL": 1.0,
-            "Urea_mg_dL": 5.0,
-            "eGFR_mL_min_1_73m2": 90
-          },
-          "indication": "Daily monitoring",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.9 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.8 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "95 mL/min/1.73 m²",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 4,
-          "test": "Electrolytes & Renal Function",
-          "results": {
-            "Sodium_mmol_L": 140,
-            "Potassium_mmol_L": 4.0,
-            "Creatinine_mg_dL": 0.9,
-            "Urea_mg_dL": 4.8,
-            "eGFR_mL_min_1_73m2": 95
-          },
-          "indication": "Daily monitoring",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.9 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "100 mL/min/1.73 m²",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 5,
-          "test": "Electrolytes & Renal Function",
-          "results": {
-            "Sodium_mmol_L": 140,
-            "Potassium_mmol_L": 4.0,
-            "Creatinine_mg_dL": 0.9,
-            "Urea_mg_dL": 4.5,
-            "eGFR_mL_min_1_73m2": 100
-          },
-          "indication": "Pre‑discharge check",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Pre‑discharge check"
         }
       ],
       "imaging_results": [],
@@ -479041,133 +479283,348 @@
       },
       "lab_results": [
         {
-          "name": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.3",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "55 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "55 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "88 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "0.3 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "Baseline severity on arrival",
-          "results": {
-            "pH": 7.3,
-            "PaCO2_mmHg": 55,
-            "PaO2_mmHg": 55,
-            "HCO3_mmol_L": 24,
-            "SaO2_pct": 88
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline severity on arrival"
         },
         {
-          "name": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.32",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "50 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "70 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "92 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-0.6 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "6‑hour repeat on O2",
-          "results": {
-            "pH": 7.32,
-            "PaCO2_mmHg": 50,
-            "PaO2_mmHg": 70,
-            "HCO3_mmol_L": 24,
-            "SaO2_pct": 92
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "6‑hour repeat on O2"
         },
         {
-          "name": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.35",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "45 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "80 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "95 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-1.0 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "12‑hour repeat",
-          "results": {
-            "pH": 7.35,
-            "PaCO2_mmHg": 45,
-            "PaO2_mmHg": 80,
-            "HCO3_mmol_L": 24,
-            "SaO2_pct": 95
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "12‑hour repeat"
         },
         {
-          "name": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.38",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "40 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "85 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "96 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-1.6 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "18‑hour repeat",
-          "results": {
-            "pH": 7.38,
-            "PaCO2_mmHg": 40,
-            "PaO2_mmHg": 85,
-            "HCO3_mmol_L": 24,
-            "SaO2_pct": 96
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "18‑hour repeat"
         },
         {
-          "name": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.4",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "38 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "90 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "98 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-1.5 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "indication": "24‑hour repeat (off O2)",
-          "results": {
-            "pH": 7.4,
-            "PaCO2_mmHg": 38,
-            "PaO2_mmHg": 90,
-            "HCO3_mmol_L": 24,
-            "SaO2_pct": 98
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "24‑hour repeat (off O2)"
         },
         {
-          "name": "Full Blood Count",
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "14 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "80 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.5 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "Admission screen",
-          "results": {
-            "WBC_x10^9_L": 14,
-            "Neutrophils_pct": 80,
-            "Hb_g_dL": 13.5,
-            "Platelets_x10^9_L": 250
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Admission screen"
         },
         {
-          "name": "Full Blood Count",
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "12 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "70 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.4 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "255 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "indication": "Daily monitoring",
-          "results": {
-            "WBC_x10^9_L": 12,
-            "Neutrophils_pct": 70,
-            "Hb_g_dL": 13.4,
-            "Platelets_x10^9_L": 255
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily monitoring"
         },
         {
-          "name": "Full Blood Count",
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "10 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "60 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.3 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "260 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "indication": "Pre‑discharge check",
-          "results": {
-            "WBC_x10^9_L": 10,
-            "Neutrophils_pct": 60,
-            "Hb_g_dL": 13.3,
-            "Platelets_x10^9_L": 260
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Pre‑discharge check"
         },
         {
-          "name": "C‑Reactive Protein",
+          "panel_name": "C‑Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP",
+              "observed_value": "45 mg/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "Inflammatory marker on admission",
-          "results": {
-            "CRP_mg_L": 45
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Inflammatory marker on admission"
         },
         {
-          "name": "C‑Reactive Protein",
+          "panel_name": "C‑Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP",
+              "observed_value": "15 mg/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "indication": "Trend monitoring",
-          "results": {
-            "CRP_mg_L": 15
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Trend monitoring"
         }
       ],
       "imaging_results": [],
@@ -499615,105 +500072,272 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "12.5 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "7.2 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "Full Blood Count",
-          "indication": "baseline",
-          "results": {
-            "Hb_g_dL": 12.5,
-            "WBC_10e9_L": 7.2,
-            "Platelets_10e9_L": 250
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "12.4 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "6.8 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "255 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test_name": "Full Blood Count",
-          "indication": "monitor trend",
-          "results": {
-            "Hb_g_dL": 12.4,
-            "WBC_10e9_L": 6.8,
-            "Platelets_10e9_L": 255
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "monitor trend"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "12.6 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "6.5 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "260 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 5,
-          "test_name": "Full Blood Count",
-          "indication": "pre-discharge",
-          "results": {
-            "Hb_g_dL": 12.6,
-            "WBC_10e9_L": 6.5,
-            "Platelets_10e9_L": 260
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "pre-discharge"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.9 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "15 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "87 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ],
           "day": 1,
-          "test_name": "Electrolytes and Renal Function",
-          "indication": "baseline",
-          "results": {
-            "Na_mmol_L": 138,
-            "K_mmol_L": 4.2,
-            "Creatinine_mg_dL": 0.9,
-            "Urea_mg_dL": 15
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "139 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.1 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.88 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "14 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "89 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ],
           "day": 2,
-          "test_name": "Electrolytes and Renal Function",
-          "indication": "daily monitoring",
-          "results": {
-            "Na_mmol_L": 139,
-            "K_mmol_L": 4.1,
-            "Creatinine_mg_dL": 0.88,
-            "Urea_mg_dL": 14
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.85 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "13 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "93 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test_name": "Electrolytes and Renal Function",
-          "indication": "daily monitoring",
-          "results": {
-            "Na_mmol_L": 140,
-            "K_mmol_L": 4.0,
-            "Creatinine_mg_dL": 0.85,
-            "Urea_mg_dL": 13
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.84 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "12 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "94 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 4,
-          "test_name": "Electrolytes and Renal Function",
-          "indication": "daily monitoring",
-          "results": {
-            "Na_mmol_L": 140,
-            "K_mmol_L": 4.0,
-            "Creatinine_mg_dL": 0.84,
-            "Urea_mg_dL": 12
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "141 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.9 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.82 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "12 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "97 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 5,
-          "test_name": "Electrolytes and Renal Function",
-          "indication": "pre-discharge",
-          "results": {
-            "Na_mmol_L": 141,
-            "K_mmol_L": 3.9,
-            "Creatinine_mg_dL": 0.82,
-            "Urea_mg_dL": 12
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "pre-discharge"
         }
       ],
       "imaging_results": [],
@@ -500044,130 +500668,382 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.0 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "7.0 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "Full Blood Count",
-          "values": {
-            "Hb_g_dL": 13.0,
-            "WBC_x10^9_per_L": 7.0,
-            "Platelets_x10^9_per_L": 250
-          },
-          "indication": "baseline",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "12.8 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "6.8 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "255 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test_name": "Full Blood Count",
-          "values": {
-            "Hb_g_dL": 12.8,
-            "WBC_x10^9_per_L": 6.8,
-            "Platelets_x10^9_per_L": 255
-          },
-          "indication": "monitoring",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "monitoring"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "12.6 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "6.5 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "260 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 5,
-          "test_name": "Full Blood Count",
-          "values": {
-            "Hb_g_dL": 12.6,
-            "WBC_x10^9_per_L": 6.5,
-            "Platelets_x10^9_per_L": 260
-          },
-          "indication": "monitoring",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.9 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "87 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ],
           "day": 1,
-          "test_name": "Electrolytes and Renal Function",
-          "values": {
-            "Na_mmol_per_L": 138,
-            "K_mmol_per_L": 4.2,
-            "Cl_mmol_per_L": 102,
-            "HCO3_mmol_per_L": 24,
-            "Creatinine_mg_per_dL": 0.9,
-            "Urea_mg_per_dL": 5
-          },
-          "indication": "baseline",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "139 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.1 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.88 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.8 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "89 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ],
           "day": 2,
-          "test_name": "Electrolytes and Renal Function",
-          "values": {
-            "Na_mmol_per_L": 139,
-            "K_mmol_per_L": 4.1,
-            "Cl_mmol_per_L": 102,
-            "HCO3_mmol_per_L": 24,
-            "Creatinine_mg_per_dL": 0.88,
-            "Urea_mg_per_dL": 4.8
-          },
-          "indication": "daily monitoring",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "103 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.86 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.6 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "91 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test_name": "Electrolytes and Renal Function",
-          "values": {
-            "Na_mmol_per_L": 140,
-            "K_mmol_per_L": 4.0,
-            "Cl_mmol_per_L": 103,
-            "HCO3_mmol_per_L": 24,
-            "Creatinine_mg_per_dL": 0.86,
-            "Urea_mg_per_dL": 4.6
-          },
-          "indication": "daily monitoring",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.9 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "103 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "25 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.85 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "93 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 4,
-          "test_name": "Electrolytes and Renal Function",
-          "values": {
-            "Na_mmol_per_L": 140,
-            "K_mmol_per_L": 3.9,
-            "Cl_mmol_per_L": 103,
-            "HCO3_mmol_per_L": 25,
-            "Creatinine_mg_per_dL": 0.85,
-            "Urea_mg_per_dL": 4.5
-          },
-          "indication": "daily monitoring",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.8 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "103 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "25 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.84 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.4 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "94 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 5,
-          "test_name": "Electrolytes and Renal Function",
-          "values": {
-            "Na_mmol_per_L": 140,
-            "K_mmol_per_L": 3.8,
-            "Cl_mmol_per_L": 103,
-            "HCO3_mmol_per_L": 25,
-            "Creatinine_mg_per_dL": 0.84,
-            "Urea_mg_per_dL": 4.4
-          },
-          "indication": "daily monitoring",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.8 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "103 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "25 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.84 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.3 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "94 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 6,
-          "test_name": "Electrolytes and Renal Function",
-          "values": {
-            "Na_mmol_per_L": 140,
-            "K_mmol_per_L": 3.8,
-            "Cl_mmol_per_L": 103,
-            "HCO3_mmol_per_L": 25,
-            "Creatinine_mg_per_dL": 0.84,
-            "Urea_mg_per_dL": 4.3
-          },
-          "indication": "pre‑discharge",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "pre‑discharge"
         }
       ],
       "imaging_results": [],
@@ -852829,110 +853705,272 @@
       },
       "lab_results": [
         {
-          "test": "Full Blood Count",
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.5 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "9.0 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "baseline",
-          "results": {
-            "Hb_g_dl": 13.5,
-            "WBC_x10^9_L": 9.0,
-            "Platelets_x10^9_L": 250
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         },
         {
-          "test": "Full Blood Count",
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.4 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "7.8 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "260 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "indication": "monitoring response to treatment",
-          "results": {
-            "Hb_g_dl": 13.4,
-            "WBC_x10^9_L": 7.8,
-            "Platelets_x10^9_L": 260
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "monitoring response to treatment"
         },
         {
-          "test": "Full Blood Count",
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.3 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "6.5 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "270 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 5,
-          "indication": "pre‑discharge assessment",
-          "results": {
-            "Hb_g_dl": 13.3,
-            "WBC_x10^9_L": 6.5,
-            "Platelets_x10^9_L": 270
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "pre‑discharge assessment"
         },
         {
-          "test": "Electrolytes and Renal Function",
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creat",
+              "observed_value": "1.0 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "80 mL/min/1.73 m²",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "baseline",
-          "results": {
-            "Na_mmol_L": 138,
-            "K_mmol_L": 4.2,
-            "Creat_mg_dl": 1.0,
-            "eGFR_ml_min_1_73m2": 80,
-            "Urea_mmol_L": 5.0
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         },
         {
-          "test": "Electrolytes and Renal Function",
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.1 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creat",
+              "observed_value": "0.9 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "85 mL/min/1.73 m²",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.8 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "indication": "daily monitoring",
-          "results": {
-            "Na_mmol_L": 138,
-            "K_mmol_L": 4.1,
-            "Creat_mg_dl": 0.9,
-            "eGFR_ml_min_1_73m2": 85,
-            "Urea_mmol_L": 4.8
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "daily monitoring"
         },
         {
-          "test": "Electrolytes and Renal Function",
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "139 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creat",
+              "observed_value": "0.9 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "86 mL/min/1.73 m²",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.6 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "indication": "daily monitoring",
-          "results": {
-            "Na_mmol_L": 139,
-            "K_mmol_L": 4.0,
-            "Creat_mg_dl": 0.9,
-            "eGFR_ml_min_1_73m2": 86,
-            "Urea_mmol_L": 4.6
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "daily monitoring"
         },
         {
-          "test": "Electrolytes and Renal Function",
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "139 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.9 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creat",
+              "observed_value": "0.8 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "90 mL/min/1.73 m²",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.4 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 4,
-          "indication": "daily monitoring",
-          "results": {
-            "Na_mmol_L": 139,
-            "K_mmol_L": 3.9,
-            "Creat_mg_dl": 0.8,
-            "eGFR_ml_min_1_73m2": 90,
-            "Urea_mmol_L": 4.4
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "daily monitoring"
         },
         {
-          "test": "Electrolytes and Renal Function",
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.9 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creat",
+              "observed_value": "0.8 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "92 mL/min/1.73 m²",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 5,
-          "indication": "pre‑discharge assessment",
-          "results": {
-            "Na_mmol_L": 140,
-            "K_mmol_L": 3.9,
-            "Creat_mg_dl": 0.8,
-            "eGFR_ml_min_1_73m2": 92,
-            "Urea_mmol_L": 4.2
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "pre‑discharge assessment"
         }
       ],
       "imaging_results": [],
@@ -991876,136 +992914,390 @@
       },
       "lab_results": [
         {
-          "panel": "Electrolytes and Renal Function",
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "130 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.2 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "1.5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "30 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "47 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ],
           "day": 1,
-          "indication": "Admission baseline",
-          "results": {
-            "Na_mEq_L": 130,
-            "K_mEq_L": 3.2,
-            "Creatinine_mg_dL": 1.5,
-            "Urea_mg_dL": 30
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Admission baseline"
         },
         {
-          "panel": "Electrolytes and Renal Function",
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "134 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.4 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "1.3 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "28 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "55 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ],
           "day": 1,
-          "indication": "6‑hour repeat",
-          "results": {
-            "Na_mEq_L": 134,
-            "K_mEq_L": 3.4,
-            "Creatinine_mg_dL": 1.3,
-            "Urea_mg_dL": 28
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "6‑hour repeat"
         },
         {
-          "panel": "Electrolytes and Renal Function",
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "136 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.5 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "1.2 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "26 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "61 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ],
           "day": 1,
-          "indication": "12‑hour repeat",
-          "results": {
-            "Na_mEq_L": 136,
-            "K_mEq_L": 3.5,
-            "Creatinine_mg_dL": 1.2,
-            "Urea_mg_dL": 26
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "12‑hour repeat"
         },
         {
-          "panel": "Electrolytes and Renal Function",
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "137 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.7 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "1.0 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "22 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "76 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ],
           "day": 2,
-          "indication": "24‑hour repeat",
-          "results": {
-            "Na_mEq_L": 137,
-            "K_mEq_L": 3.7,
-            "Creatinine_mg_dL": 1.0,
-            "Urea_mg_dL": 22
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "24‑hour repeat"
         },
         {
-          "panel": "Electrolytes and Renal Function",
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.9 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "20 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "86 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": true
+            }
+          ],
           "day": 3,
-          "indication": "48‑hour repeat",
-          "results": {
-            "Na_mEq_L": 138,
-            "K_mEq_L": 4.0,
-            "Creatinine_mg_dL": 0.9,
-            "Urea_mg_dL": 20
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "48‑hour repeat"
         },
         {
-          "panel": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.3",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "30 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "18 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "BaseExcess",
+              "observed_value": "-6 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-10.7 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "Admission",
-          "results": {
-            "pH": 7.3,
-            "pCO2_mmHg": 30,
-            "HCO3_mEq_L": 18,
-            "BaseExcess_mEq_L": -6
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Admission"
         },
         {
-          "panel": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.36",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "33 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "22 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "BaseExcess",
+              "observed_value": "-2 mEq/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-6.4 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "6‑hour repeat",
-          "results": {
-            "pH": 7.36,
-            "pCO2_mmHg": 33,
-            "HCO3_mEq_L": 22,
-            "BaseExcess_mEq_L": -2
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "6‑hour repeat"
         },
         {
-          "panel": "Stool Microscopy and Culture",
+          "panel_name": "Stool Microscopy and Culture",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Microscopy",
+              "observed_value": "No ova or parasites seen",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Culture",
+              "observed_value": "No bacterial growth",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "Identify pathogen",
-          "results": {
-            "Microscopy": "No ova or parasites seen",
-            "Culture": "No bacterial growth"
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Identify pathogen"
         },
         {
-          "panel": "Full Blood Count",
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.0 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haematocrit",
+              "observed_value": "38 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "12.0 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "80 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "15 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Haemoglobin Concentration",
+              "observed_value": "34.2 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "Baseline",
-          "results": {
-            "Hb_g_dL": 13.0,
-            "Hct_%": 38,
-            "WBC_10e9_L": 12.0,
-            "Neutrophils_%": 80,
-            "Lymphocytes_%": 15,
-            "Platelets_10e9_L": 250
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline"
         },
         {
-          "panel": "Full Blood Count",
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "12.8 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haematocrit",
+              "observed_value": "37 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "9.0 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "65 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "30 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "260 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Haemoglobin Concentration",
+              "observed_value": "34.6 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "indication": "Trend",
-          "results": {
-            "Hb_g_dL": 12.8,
-            "Hct_%": 37,
-            "WBC_10e9_L": 9.0,
-            "Neutrophils_%": 65,
-            "Lymphocytes_%": 30,
-            "Platelets_10e9_L": 260
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Trend"
         }
       ],
       "imaging_results": [],
@@ -1189001,157 +1190293,454 @@
       },
       "lab_results": [
         {
-          "test_name": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.32",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "45 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "55 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "88 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "22.5 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-2.9 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "Baseline severity on arrival",
-          "values": {
-            "pH": 7.32,
-            "pCO2_mmHg": 45,
-            "pO2_mmHg": 55,
-            "SaO2_%": 88
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline severity on arrival"
         },
         {
-          "test_name": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.35",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "44 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "68 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "92 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "23.6 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-1.5 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "6‑hour check while on oxygen",
-          "values": {
-            "pH": 7.35,
-            "pCO2_mmHg": 44,
-            "pO2_mmHg": 68,
-            "SaO2_%": 92
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "6‑hour check while on oxygen"
         },
         {
-          "test_name": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.36",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "42 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "80 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "95 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "23.0 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-1.8 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "12‑hour check while on oxygen",
-          "values": {
-            "pH": 7.36,
-            "pCO2_mmHg": 42,
-            "pO2_mmHg": 80,
-            "SaO2_%": 95
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "12‑hour check while on oxygen"
         },
         {
-          "test_name": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.38",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "40 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "95 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "97 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "22.9 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-1.6 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "18‑hour check while on oxygen",
-          "values": {
-            "pH": 7.38,
-            "pCO2_mmHg": 40,
-            "pO2_mmHg": 95,
-            "SaO2_%": 97
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "18‑hour check while on oxygen"
         },
         {
-          "test_name": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.4",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "38 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "100 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "98 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "22.8 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-1.5 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "indication": "Midnight check as oxygen weaned",
-          "values": {
-            "pH": 7.4,
-            "pCO2_mmHg": 38,
-            "pO2_mmHg": 100,
-            "SaO2_%": 98
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Midnight check as oxygen weaned"
         },
         {
-          "test_name": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.41",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "37 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "110 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "99 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "22.7 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-1.4 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "indication": "Morning check on room air",
-          "values": {
-            "pH": 7.41,
-            "pCO2_mmHg": 37,
-            "pO2_mmHg": 110,
-            "SaO2_%": 99
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Morning check on room air"
         },
         {
-          "test_name": "Arterial Blood Gas",
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "pH",
+              "observed_value": "7.42",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Carbon Dioxide",
+              "observed_value": "36 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "115 mmHg",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "99 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "22.6 mmol/L",
+              "reference_range": "22-26 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Base Excess",
+              "observed_value": "-1.4 mmol/L",
+              "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "indication": "Midday check on room air",
-          "values": {
-            "pH": 7.42,
-            "pCO2_mmHg": 36,
-            "pO2_mmHg": 115,
-            "SaO2_%": 99
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Midday check on room air"
         },
         {
-          "test_name": "Full Blood Count",
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "WBC x10^9/L",
+              "observed_value": "12.0",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils x10^9/L",
+              "observed_value": "8.5",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes x10^9/L",
+              "observed_value": "2.5",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Hb g/dL",
+              "observed_value": "13.0",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelets x10^9/L",
+              "observed_value": "250",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "Baseline inflammatory response",
-          "values": {
-            "WBC_x10^9/L": 12.0,
-            "Neutrophils_x10^9/L": 8.5,
-            "Lymphocytes_x10^9/L": 2.5,
-            "Hb_g/dL": 13.0,
-            "Platelets_x10^9/L": 250
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline inflammatory response"
         },
         {
-          "test_name": "Full Blood Count",
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "WBC x10^9/L",
+              "observed_value": "9.5",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils x10^9/L",
+              "observed_value": "6.5",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes x10^9/L",
+              "observed_value": "2.8",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Hb g/dL",
+              "observed_value": "13.0",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelets x10^9/L",
+              "observed_value": "260",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "indication": "Trend of leukocytosis",
-          "values": {
-            "WBC_x10^9/L": 9.5,
-            "Neutrophils_x10^9/L": 6.5,
-            "Lymphocytes_x10^9/L": 2.8,
-            "Hb_g/dL": 13.0,
-            "Platelets_x10^9/L": 260
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Trend of leukocytosis"
         },
         {
-          "test_name": "Full Blood Count",
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "WBC x10^9/L",
+              "observed_value": "7.8",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils x10^9/L",
+              "observed_value": "5.0",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes x10^9/L",
+              "observed_value": "2.5",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Hb g/dL",
+              "observed_value": "13.2",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelets x10^9/L",
+              "observed_value": "265",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "indication": "Pre‑discharge review",
-          "values": {
-            "WBC_x10^9/L": 7.8,
-            "Neutrophils_x10^9/L": 5.0,
-            "Lymphocytes_x10^9/L": 2.5,
-            "Hb_g/dL": 13.2,
-            "Platelets_x10^9/L": 265
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Pre‑discharge review"
         },
         {
-          "test_name": "C‑Reactive Protein",
+          "panel_name": "C‑Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP mg/L",
+              "observed_value": "45",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "indication": "Inflammatory marker on admission",
-          "values": {
-            "CRP_mg/L": 45
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Inflammatory marker on admission"
         },
         {
-          "test_name": "C‑Reactive Protein",
+          "panel_name": "C‑Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP mg/L",
+              "observed_value": "12",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "indication": "Trend towards resolution",
-          "values": {
-            "CRP_mg/L": 12
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Trend towards resolution"
         }
       ],
       "imaging_results": [],
@@ -1249913,90 +1251502,280 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "14.0 x10^9/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.5 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haematocrit",
+              "observed_value": "40%",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10^9/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Haemoglobin Concentration",
+              "observed_value": "33.8 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "panel": "Full Blood Count",
-          "results": {
-            "WBC": "14.0 x10^9/L",
-            "Hb": "13.5 g/dL",
-            "Hct": "40%",
-            "Platelets": "250 x10^9/L"
-          },
-          "indication": "Baseline on admission",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline on admission"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "10.5 x10^9/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.2 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haematocrit",
+              "observed_value": "39%",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Haemoglobin Concentration",
+              "observed_value": "33.8 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "panel": "Full Blood Count",
-          "results": {
-            "WBC": "10.5 x10^9/L",
-            "Hb": "13.2 g/dL",
-            "Hct": "39%",
-            "Platelets": "240 x10^9/L"
-          },
-          "indication": "Monitoring inflammatory response",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Monitoring inflammatory response"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "85 µmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "110 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "panel": "Electrolytes & Renal Function",
-          "results": {
-            "Na": "138 mmol/L",
-            "K": "4.2 mmol/L",
-            "Cl": "102 mmol/L",
-            "HCO3": "24 mmol/L",
-            "Urea": "5.0 mmol/L",
-            "Creatinine": "85 µmol/L"
-          },
-          "indication": "Baseline on admission",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline on admission"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "139 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "101 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.8 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "80 µmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "119 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "panel": "Electrolytes & Renal Function",
-          "results": {
-            "Na": "139 mmol/L",
-            "K": "4.0 mmol/L",
-            "Cl": "101 mmol/L",
-            "HCO3": "24 mmol/L",
-            "Urea": "4.8 mmol/L",
-            "Creatinine": "80 µmol/L"
-          },
-          "indication": "Daily electrolyte monitoring",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily electrolyte monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.9 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "100 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "25 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.5 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "78 µmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "120 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "panel": "Electrolytes & Renal Function",
-          "results": {
-            "Na": "140 mmol/L",
-            "K": "3.9 mmol/L",
-            "Cl": "100 mmol/L",
-            "HCO3": "25 mmol/L",
-            "Urea": "4.5 mmol/L",
-            "Creatinine": "78 µmol/L"
-          },
-          "indication": "Daily electrolyte monitoring",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily electrolyte monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "3.8 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "100 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "25 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "75 µmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "121 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 4,
-          "panel": "Electrolytes & Renal Function",
-          "results": {
-            "Na": "140 mmol/L",
-            "K": "3.8 mmol/L",
-            "Cl": "100 mmol/L",
-            "HCO3": "25 mmol/L",
-            "Urea": "4.2 mmol/L",
-            "Creatinine": "75 µmol/L"
-          },
-          "indication": "Daily electrolyte monitoring",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily electrolyte monitoring"
         }
       ],
       "imaging_results": [
@@ -1518149,42 +1519928,106 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "14.0",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "14.5",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "Full Blood Count",
-          "results": {
-            "WBC": 14.0,
-            "Hb": 14.5,
-            "Platelets": 250
-          },
-          "indication": "baseline",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.9",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5.0",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "383 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "Electrolytes and Renal Function",
-          "results": {
-            "Na": 138,
-            "K": 4.2,
-            "Creatinine": 0.9,
-            "Urea": 5.0
-          },
-          "indication": "baseline",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "139",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.1",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.8",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.8",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "397 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "test_name": "Electrolytes and Renal Function",
-          "results": {
-            "Na": 139,
-            "K": 4.1,
-            "Creatinine": 0.8,
-            "Urea": 4.8
-          },
-          "indication": "monitoring",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "monitoring"
         }
       ],
       "imaging_results": [],
@@ -1526841,84 +1528684,232 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "12.0 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.5 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "panel": "Full Blood Count",
-          "indication": "Baseline on admission",
-          "results": {
-            "WBC_x10^9_per_L": 12.0,
-            "Hb_g_per_dL": 13.5,
-            "Platelets_x10^9_per_L": 250
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline on admission"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "9.5 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.4 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "260 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "panel": "Full Blood Count",
-          "indication": "Monitoring response to treatment",
-          "results": {
-            "WBC_x10^9_per_L": 9.5,
-            "Hb_g_per_dL": 13.4,
-            "Platelets_x10^9_per_L": 260
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Monitoring response to treatment"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.9 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "121 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "panel": "Electrolytes and Renal Function",
-          "indication": "Baseline on admission",
-          "results": {
-            "Na_mmol_per_L": 138,
-            "K_mmol_per_L": 4.2,
-            "Cl_mmol_per_L": 102,
-            "Creatinine_mg_per_dL": 0.9,
-            "Urea_mg_per_dL": 5
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline on admission"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "139 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.1 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.85 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "123 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "panel": "Electrolytes and Renal Function",
-          "indication": "Daily monitoring",
-          "results": {
-            "Na_mmol_per_L": 139,
-            "K_mmol_per_L": 4.1,
-            "Cl_mmol_per_L": 102,
-            "Creatinine_mg_per_dL": 0.85,
-            "Urea_mg_per_dL": 5
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.8 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "125 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "panel": "Electrolytes and Renal Function",
-          "indication": "Daily monitoring",
-          "results": {
-            "Na_mmol_per_L": 140,
-            "K_mmol_per_L": 4.0,
-            "Cl_mmol_per_L": 102,
-            "Creatinine_mg_per_dL": 0.8,
-            "Urea_mg_per_dL": 5
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.8 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "125 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 4,
-          "panel": "Electrolytes and Renal Function",
-          "indication": "Pre‑discharge check",
-          "results": {
-            "Na_mmol_per_L": 140,
-            "K_mmol_per_L": 4.0,
-            "Cl_mmol_per_L": 102,
-            "Creatinine_mg_per_dL": 0.8,
-            "Urea_mg_per_dL": 5
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Pre‑discharge check"
         }
       ],
       "imaging_results": [],
@@ -1769178,58 +1771169,98 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "13.5 x10^9/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "9.2 x10^9/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "12.6 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "Full Blood Count",
-          "result": {
-            "WBC": "13.5 x10^9/L",
-            "Neutrophils": "9.2 x10^9/L",
-            "Hemoglobin": "12.6 g/dL"
-          },
-          "indication": "baseline",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.2 x10^9/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "4.5 x10^9/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "12.5 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test_name": "Full Blood Count",
-          "result": {
-            "WBC": "8.2 x10^9/L",
-            "Neutrophils": "4.5 x10^9/L",
-            "Hemoglobin": "12.5 g/dL"
-          },
-          "indication": "monitor response to antibiotics",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "monitor response to antibiotics"
         },
         {
+          "panel_name": "C‑Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP",
+              "observed_value": "60 mg/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "C‑Reactive Protein",
-          "result": {
-            "CRP": "60 mg/L"
-          },
-          "indication": "baseline inflammatory marker",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline inflammatory marker"
         },
         {
+          "panel_name": "C‑Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP",
+              "observed_value": "15 mg/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test_name": "C‑Reactive Protein",
-          "result": {
-            "CRP": "15 mg/L"
-          },
-          "indication": "monitor response to treatment",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "monitor response to treatment"
         },
         {
+          "panel_name": "Random Blood Glucose",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Glucose",
+              "observed_value": "8.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "Random Blood Glucose",
-          "result": {
-            "Glucose": "8.2 mmol/L"
-          },
-          "indication": "screen for hyperglycaemia in known diabetic",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "screen for hyperglycaemia in known diabetic"
         }
       ],
       "imaging_results": [],
@@ -1862818,81 +1864849,110 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "WBC x10^9/L",
+              "observed_value": "13.5",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "78 %",
+              "reference_range": "40‑70",
+              "is_abnormal": false
+            },
+            {
+              "name": "Hemoglobin g/dL",
+              "observed_value": "13.2",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelets x10^9/L",
+              "observed_value": "250",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test": "Full Blood Count",
-          "indication": "Baseline on admission",
-          "results": {
-            "WBC_x10^9/L": 13.5,
-            "Neutrophils_%": 78,
-            "Hemoglobin_g/dL": 13.2,
-            "Platelets_x10^9/L": 250
-          },
-          "reference": {
-            "WBC": "4.0‑11.0",
-            "Neutrophils": "40‑70",
-            "Hemoglobin": "13‑17",
-            "Platelets": "150‑400"
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline on admission"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "WBC x10^9/L",
+              "observed_value": "8.2",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "62 %",
+              "reference_range": "40‑70",
+              "is_abnormal": false
+            },
+            {
+              "name": "Hemoglobin g/dL",
+              "observed_value": "13.5",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelets x10^9/L",
+              "observed_value": "260",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test": "Full Blood Count",
-          "indication": "Monitor response to antibiotics",
-          "results": {
-            "WBC_x10^9/L": 8.2,
-            "Neutrophils_%": 62,
-            "Hemoglobin_g/dL": 13.5,
-            "Platelets_x10^9/L": 260
-          },
-          "reference": {
-            "WBC": "4.0‑11.0",
-            "Neutrophils": "40‑70",
-            "Hemoglobin": "13‑17",
-            "Platelets": "150‑400"
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Monitor response to antibiotics"
         },
         {
+          "panel_name": "C‑Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP mg/L",
+              "observed_value": "85",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test": "C‑Reactive Protein",
-          "indication": "Baseline inflammation",
-          "results": {
-            "CRP_mg/L": 85
-          },
-          "reference": {
-            "CRP": "<5"
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline inflammation"
         },
         {
+          "panel_name": "C‑Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP mg/L",
+              "observed_value": "25",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test": "C‑Reactive Protein",
-          "indication": "Assess treatment response",
-          "results": {
-            "CRP_mg/L": 25
-          },
-          "reference": {
-            "CRP": "<5"
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Assess treatment response"
         },
         {
+          "panel_name": "Random Blood Glucose",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Glucose mmol/L",
+              "observed_value": "5.8",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test": "Random Blood Glucose",
-          "indication": "Screen for hyperglycaemia as possible factor in infection spread",
-          "results": {
-            "Glucose_mmol/L": 5.8
-          },
-          "reference": {
-            "Glucose": "3.9‑7.8"
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Screen for hyperglycaemia as possible factor in infection spread"
         }
       ],
       "imaging_results": [],
@@ -1885976,44 +1888036,98 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "14.2 x10^9/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.0 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10^9/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "Full Blood Count",
-          "results": "WBC 14.2 x10^9/L, Hb 13.0 g/dL, Platelets 250 x10^9/L",
-          "indication": "baseline",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.5 x10^9/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Haemoglobin",
+              "observed_value": "12.8 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10^9/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test_name": "Full Blood Count",
-          "results": "WBC 8.5 x10^9/L, Hb 12.8 g/dL, Platelets 240 x10^9/L",
-          "indication": "monitoring response",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "monitoring response"
         },
         {
+          "panel_name": "C-Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP",
+              "observed_value": "82 mg/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "C-Reactive Protein",
-          "results": "CRP 82 mg/L",
-          "indication": "baseline",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         },
         {
+          "panel_name": "C-Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP",
+              "observed_value": "22 mg/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test_name": "C-Reactive Protein",
-          "results": "CRP 22 mg/L",
-          "indication": "monitoring response",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "monitoring response"
         },
         {
+          "panel_name": "Random Blood Glucose",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Random Blood Glucose",
+              "observed_value": "5.8 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "Random Blood Glucose",
-          "results": "5.8 mmol/L",
-          "indication": "baseline",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "baseline"
         }
       ],
       "imaging_results": [],
@@ -1898914,28 +1901028,6 @@
               "is_abnormal": true
             }
           ]
-        },
-        {
-          "day": 1,
-          "modality": "Digital Radiography (X‑Ray)",
-          "anatomical_site": "Chest",
-          "view": "PA",
-          "description": "Hyperinflated lungs, no pneumothorax or consolidation",
-          "clinical_impression": "Hyperinflation consistent with acute asthma",
-          "indication": "Initial assessment",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
-        },
-        {
-          "day": 2,
-          "modality": "Digital Radiography (X‑Ray)",
-          "anatomical_site": "Chest",
-          "view": "PA",
-          "description": "Persisting hyperinflation, no new infiltrates or pneumothorax",
-          "clinical_impression": "Stable, no complications",
-          "indication": "Re‑assessment after 24 h",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
         }
       ],
       "imaging_results": [
@@ -1898954,6 +1901046,24 @@
           "anatomical_site": "Chest",
           "view": "PA",
           "clinical_impression": "Stable, no complications",
+          "indication": "Re‑assessment after 24 h",
+          "description": "Persisting hyperinflation, no new infiltrates or pneumothorax"
+        },
+        {
+          "clinical_impression": "Hyperinflation consistent with acute asthma",
+          "anatomical_site": "Chest",
+          "view": "PA",
+          "modality": "Digital Radiography (X-Ray)",
+          "day": 1,
+          "indication": "Initial assessment",
+          "description": "Hyperinflated lungs, no pneumothorax or consolidation"
+        },
+        {
+          "clinical_impression": "Stable, no complications",
+          "anatomical_site": "Chest",
+          "view": "PA",
+          "modality": "Digital Radiography (X-Ray)",
+          "day": 2,
           "indication": "Re‑assessment after 24 h",
           "description": "Persisting hyperinflation, no new infiltrates or pneumothorax"
         }
@@ -1938729,62 +1940839,122 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "WBC x10^9/L",
+              "observed_value": "12.5",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils x10^9/L",
+              "observed_value": "9.0",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes x10^9/L",
+              "observed_value": "2.5",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Hemoglobin g/dL",
+              "observed_value": "12.5",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelets x10^9/L",
+              "observed_value": "250",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "Full Blood Count",
-          "results": {
-            "WBC_x10^9/L": 12.5,
-            "Neutrophils_x10^9/L": 9.0,
-            "Lymphocytes_x10^9/L": 2.5,
-            "Hemoglobin_g/dL": 12.5,
-            "Platelets_x10^9/L": 250
-          },
-          "indication": "Baseline infection assessment",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline infection assessment"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "WBC x10^9/L",
+              "observed_value": "7.8",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils x10^9/L",
+              "observed_value": "4.5",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes x10^9/L",
+              "observed_value": "2.5",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Hemoglobin g/dL",
+              "observed_value": "12.8",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelets x10^9/L",
+              "observed_value": "260",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test_name": "Full Blood Count",
-          "results": {
-            "WBC_x10^9/L": 7.8,
-            "Neutrophils_x10^9/L": 4.5,
-            "Lymphocytes_x10^9/L": 2.5,
-            "Hemoglobin_g/dL": 12.8,
-            "Platelets_x10^9/L": 260
-          },
-          "indication": "Monitor response to antibiotics",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Monitor response to antibiotics"
         },
         {
+          "panel_name": "C-Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP mg/L",
+              "observed_value": "85",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "C-Reactive Protein",
-          "results": {
-            "CRP_mg/L": 85
-          },
-          "indication": "Assess severity of bacterial infection",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Assess severity of bacterial infection"
         },
         {
+          "panel_name": "C-Reactive Protein",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "CRP mg/L",
+              "observed_value": "25",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test_name": "C-Reactive Protein",
-          "results": {
-            "CRP_mg/L": 25
-          },
-          "indication": "Trend of inflammatory marker",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Trend of inflammatory marker"
         },
         {
+          "panel_name": "Random Blood Glucose",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Glucose mmol/L",
+              "observed_value": "5.4",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test_name": "Random Blood Glucose",
-          "results": {
-            "Glucose_mmol/L": 5.4
-          },
-          "indication": "Rule out hyperglycaemia as a factor in infection spread",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Rule out hyperglycaemia as a factor in infection spread"
         }
       ],
       "imaging_results": [],
@@ -1999390,105 +2001560,242 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "11.5 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "9.0 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "300 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "panel": "Full Blood Count",
-          "indication": "Baseline assessment",
-          "results": {
-            "Hb_g_dL": 11.5,
-            "WBC_x10^9_L": 9.0,
-            "Platelets_x10^9_L": 300
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline assessment"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "11.8 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.5 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "310 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "panel": "Full Blood Count",
-          "indication": "Monitoring response to treatment",
-          "results": {
-            "Hb_g_dL": 11.8,
-            "WBC_x10^9_L": 8.5,
-            "Platelets_x10^9_L": 310
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Monitoring response to treatment"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "12.0 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "8.0 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "315 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 5,
-          "panel": "Full Blood Count",
-          "indication": "Pre‑discharge check",
-          "results": {
-            "Hb_g_dL": 12.0,
-            "WBC_x10^9_L": 8.0,
-            "Platelets_x10^9_L": 315
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Pre‑discharge check"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creat",
+              "observed_value": "0.7 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "panel": "Electrolytes and Renal Function",
-          "indication": "Baseline hydration and renal status",
-          "results": {
-            "Na_mmol_L": 138,
-            "K_mmol_L": 4.2,
-            "Creat_mg_dL": 0.7,
-            "BUN_mg_dL": 5
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline hydration and renal status"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "139 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.1 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creat",
+              "observed_value": "0.68 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "panel": "Electrolytes and Renal Function",
-          "indication": "Daily monitoring",
-          "results": {
-            "Na_mmol_L": 139,
-            "K_mmol_L": 4.1,
-            "Creat_mg_dL": 0.68,
-            "BUN_mg_dL": 5
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creat",
+              "observed_value": "0.66 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "panel": "Electrolytes and Renal Function",
-          "indication": "Daily monitoring",
-          "results": {
-            "Na_mmol_L": 140,
-            "K_mmol_L": 4.0,
-            "Creat_mg_dL": 0.66,
-            "BUN_mg_dL": 5
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creat",
+              "observed_value": "0.66 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 4,
-          "panel": "Electrolytes and Renal Function",
-          "indication": "Daily monitoring",
-          "results": {
-            "Na_mmol_L": 140,
-            "K_mmol_L": 4.0,
-            "Creat_mg_dL": 0.66,
-            "BUN_mg_dL": 5
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "140 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creat",
+              "observed_value": "0.66 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 5,
-          "panel": "Electrolytes and Renal Function",
-          "indication": "Pre‑discharge check",
-          "results": {
-            "Na_mmol_L": 140,
-            "K_mmol_L": 4.0,
-            "Creat_mg_dL": 0.66,
-            "BUN_mg_dL": 5
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Pre‑discharge check"
         }
       ],
       "imaging_results": [],
@@ -2114555,80 +2116862,208 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.2 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "7.0 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "panel": "Full Blood Count",
-          "indication": "Baseline pre‑op",
-          "values": {
-            "Hemoglobin_g_dL": 13.2,
-            "WBC_x10^9_per_L": 7.0,
-            "Platelets_x10^9_per_L": 250
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline pre‑op"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.0 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "7.5 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "255 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "panel": "Full Blood Count",
-          "indication": "Post‑op monitoring",
-          "values": {
-            "Hemoglobin_g_dL": 13.0,
-            "WBC_x10^9_per_L": 7.5,
-            "Platelets_x10^9_per_L": 255
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Post‑op monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.9 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5.0 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "104 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "panel": "Electrolytes & Renal Function",
-          "indication": "Baseline pre‑op",
-          "values": {
-            "Na_mmol_L": 138,
-            "K_mmol_L": 4.2,
-            "Creatinine_mg_dL": 0.9,
-            "Urea_mg_dL": 5.0
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline pre‑op"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.1 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.88 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.8 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "105 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "panel": "Electrolytes & Renal Function",
-          "indication": "Daily monitoring",
-          "values": {
-            "Na_mmol_L": 138,
-            "K_mmol_L": 4.1,
-            "Creatinine_mg_dL": 0.88,
-            "Urea_mg_dL": 4.8
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "137 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.85 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "106 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "panel": "Electrolytes & Renal Function",
-          "indication": "Daily monitoring",
-          "values": {
-            "Na_mmol_L": 137,
-            "K_mmol_L": 4.0,
-            "Creatinine_mg_dL": 0.85,
-            "Urea_mg_dL": 4.5
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "137 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.84 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.4 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "106 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 4,
-          "panel": "Electrolytes & Renal Function",
-          "indication": "Daily monitoring",
-          "values": {
-            "Na_mmol_L": 137,
-            "K_mmol_L": 4.0,
-            "Creatinine_mg_dL": 0.84,
-            "Urea_mg_dL": 4.4
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily monitoring"
         }
       ],
       "imaging_results": [],
@@ -2115038,105 +2117473,272 @@
       },
       "lab_results": [
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.5 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "7.2 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test": "Full Blood Count",
-          "indication": "Baseline pre‑operative",
-          "values": {
-            "Hb_g_dL": 13.5,
-            "WBC_x10^9_L": 7.2,
-            "Platelets_x10^9_L": 250
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline pre‑operative"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.2 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "6.8 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "245 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test": "Full Blood Count",
-          "indication": "Post‑operative trend",
-          "values": {
-            "Hb_g_dL": 13.2,
-            "WBC_x10^9_L": 6.8,
-            "Platelets_x10^9_L": 245
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Post‑operative trend"
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.0 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "6.5 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "240 x10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
           "day": 5,
-          "test": "Full Blood Count",
-          "indication": "Pre‑discharge assessment",
-          "values": {
-            "Hb_g_dL": 13.0,
-            "WBC_x10^9_L": 6.5,
-            "Platelets_x10^9_L": 240
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Pre‑discharge assessment"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "1.0 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "5.0 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "92 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 1,
-          "test": "Electrolytes and Renal Function",
-          "indication": "Baseline",
-          "values": {
-            "Na_mmol_L": 138,
-            "K_mmol_L": 4.2,
-            "Creatinine_mg_dL": 1.0,
-            "Urea_mg_dL": 5.0
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Baseline"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "137 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.1 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.9 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.8 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "104 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 2,
-          "test": "Electrolytes and Renal Function",
-          "indication": "Daily post‑op monitoring",
-          "values": {
-            "Na_mmol_L": 137,
-            "K_mmol_L": 4.1,
-            "Creatinine_mg_dL": 0.9,
-            "Urea_mg_dL": 4.8
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily post‑op monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "136 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.9 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.6 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "104 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 3,
-          "test": "Electrolytes and Renal Function",
-          "indication": "Daily post‑op monitoring",
-          "values": {
-            "Na_mmol_L": 136,
-            "K_mmol_L": 4.0,
-            "Creatinine_mg_dL": 0.9,
-            "Urea_mg_dL": 4.6
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily post‑op monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "136 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.8 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.5 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "108 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 4,
-          "test": "Electrolytes and Renal Function",
-          "indication": "Daily post‑op monitoring",
-          "values": {
-            "Na_mmol_L": 136,
-            "K_mmol_L": 4.0,
-            "Creatinine_mg_dL": 0.8,
-            "Urea_mg_dL": 4.5
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Daily post‑op monitoring"
         },
         {
+          "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Sodium",
+              "observed_value": "135 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Potassium",
+              "observed_value": "4.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "0.8 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.4 mg/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Estimated Glomerular Filtration Rate",
+              "observed_value": "108 mL/min/1.73m2",
+              "reference_range": ">90 mL/min/1.73m2",
+              "is_abnormal": false
+            }
+          ],
           "day": 5,
-          "test": "Electrolytes and Renal Function",
-          "indication": "Pre‑discharge check",
-          "values": {
-            "Na_mmol_L": 135,
-            "K_mmol_L": 4.0,
-            "Creatinine_mg_dL": 0.8,
-            "Urea_mg_dL": 4.4
-          },
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "indication": "Pre‑discharge check"
         }
       ],
       "imaging_results": [],
@@ -2165904,18 +2168506,78 @@
       },
       "lab_results": [
         {
-          "test": "Serum electrolytes, renal function and glucose",
-          "result": "Na 138 mmol/L, K 4.2 mmol/L, Cl 102 mmol/L, HCO₃⁻ 22 mmol/L, BUN 6.0 mmol/L, Creatinine 78 µmol/L, Glucose 13.2 mmol/L",
-          "indication": "Assess severity of dehydration, electrolyte balance and glycaemic status in the context of severe diarrhoea and type 1 diabetes",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "panel_name": "Serum electrolytes, renal function and glucose",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Na",
+              "observed_value": "138 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "K",
+              "observed_value": "4.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Cl",
+              "observed_value": "102 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "HCO₃⁻",
+              "observed_value": "22 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "BUN",
+              "observed_value": "6.0 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "78 µmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Glucose",
+              "observed_value": "13.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Assess severity of dehydration, electrolyte balance and glycaemic status in the context of severe diarrhoea and type 1 diabetes"
         },
         {
-          "test": "Full blood count",
-          "result": "Hb 13.1 g/dL, WBC 7.8 ×10⁹/L (neutrophils 65 %), Platelets 250 ×10⁹/L",
-          "indication": "Rule out infection or haemorrhage as contributory factors to the acute presentation",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Haemoglobin",
+              "observed_value": "13.1 g/dL",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "7.8 ×10⁹/L (neutrophils 65 %)",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 ×10⁹/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Rule out infection or haemorrhage as contributory factors to the acute presentation"
         }
       ],
       "imaging_results": [],
@@ -2167773,40 +2170435,68 @@
       },
       "lab_results": [
         {
-          "test": "Fasting plasma glucose",
-          "result": "5.2",
-          "units": "mmol/L",
-          "reference_range": "3.9-5.5",
-          "indication": "Screen for hypoglycaemia given fatigue and diabetes",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "panel_name": "Fasting plasma glucose",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Fasting plasma glucose",
+              "observed_value": "5.2 mmol/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Screen for hypoglycaemia given fatigue and diabetes"
         },
         {
-          "test": "HbA1c",
-          "result": "6.8",
-          "units": "%",
-          "reference_range": "<7.0 (for non‑pregnant adults)",
-          "indication": "Assess diabetes control; baseline for follow‑up",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "panel_name": "HbA1c",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "HbA1c",
+              "observed_value": "6.8 %",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Assess diabetes control; baseline for follow‑up"
         },
         {
-          "test": "Complete blood count (CBC)",
-          "result": "Hemoglobin 14.2; White blood cells 6.1; Platelets 240",
-          "units": "g/dL; x10^9/L; x10^9/L",
-          "reference_range": "Hemoglobin 13.5-17.5; WBC 4.0-11.0; Platelets 150-400",
-          "indication": "Exclude anaemia or infection as contributors to fatigue",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "panel_name": "Complete blood count (CBC)",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Hemoglobin",
+              "observed_value": "14.2",
+              "reference_range": "13.5-17.5",
+              "is_abnormal": false
+            },
+            {
+              "name": "White blood cells",
+              "observed_value": "6.1",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            },
+            {
+              "name": "Platelets",
+              "observed_value": "240",
+              "reference_range": "150-400",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Exclude anaemia or infection as contributors to fatigue"
         },
         {
-          "test": "Thyroid‑stimulating hormone (TSH)",
-          "result": "2.1",
-          "units": "mIU/L",
-          "reference_range": "0.4-4.0",
-          "indication": "Rule out thyroid dysfunction mimicking burnout symptoms",
-          "panel_name": "None",
-          "specimen": "Whole Blood / Serum"
+          "panel_name": "Thyroid‑stimulating hormone (TSH)",
+          "specimen": "Whole Blood / Serum",
+          "metrics": [
+            {
+              "name": "Thyroid‑stimulating hormone (TSH)",
+              "observed_value": "2.1 mIU/L",
+              "reference_range": "Not stated",
+              "is_abnormal": false
+            }
+          ],
+          "indication": "Rule out thyroid dysfunction mimicking burnout symptoms"
         }
       ],
       "imaging_results": [],
