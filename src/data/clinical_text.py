@@ -18,6 +18,9 @@ SUBSCRIPT_DIGITS = "₀₁₂₃₄₅₆₇₈₉"
 SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 HYPHENS = "‐‑‒–—−⁻₋"
 THIN_SPACES = "    "
+# A power of ten is written with an x, a multiplication sign or a dot, and sometimes with a caret in
+# front of the exponent. They are one unit.
+MULTIPLICATION = str.maketrans({"\u00d7": "x", "\u22c5": "x", "\u00b7": "x", "*": "x"})
 TYPOGRAPHY = str.maketrans(
     {character: "-" for character in HYPHENS}
     | {character: " " for character in THIN_SPACES}
@@ -46,6 +49,23 @@ def folded(text: object) -> str:
     for british, american in SPELLINGS:
         settled = settled.replace(british, american)
     return settled
+
+
+def as_value(text: object) -> str:
+    """The text reduced to what two writings of one measurement have in common.
+
+    Whitespace goes entirely, because `32%` and `32 %` are one result and a comparison that reads them
+    as two refuses a report for spacing. So does the way a power of ten is written: `x10^9/L`, `x10⁹/L`
+    and `×10⁹/L` are one unit, and the superscript has already folded to a digit by this point.
+
+    Args:
+        text: A recorded value, as it is written.
+
+    Returns:
+        The folded form reduced to what two writings of one measurement share, for comparison only.
+    """
+    settled = folded(text).translate(MULTIPLICATION).replace("^", "")
+    return "".join(settled.split())
 
 
 def as_name(text: object) -> str:

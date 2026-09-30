@@ -130,6 +130,25 @@ def laboratory_stats():
     return found
 
 
+def _shortfall(found):
+    """How the section says what is left short, so it reads properly when nothing is."""
+    if not found["short"]:
+        return "every one of them reports every parameter its test reports"
+    return (f"{found['short']} report{'' if found['short'] == 1 else 's'} remain short across "
+            f"{found['short_visits']} visit{'' if found['short_visits'] == 1 else 's'}")
+
+
+def _failures(count):
+    """How the section says how many arithmetic facts fail."""
+    return "none fail" if not count else f"{count} fail"
+
+
+def _unsupported(count):
+    """How the section says how many diagnoses their own numbers do not support."""
+    return "none is unsupported by the number beside it" if not count else \
+        f"{count} are unsupported by the number beside them"
+
+
 def _laboratory_table(found, styles):
     """The laboratory's shape, panel by panel."""
     rows = [["Investigation", "reports stored", "parameters each"]]
@@ -1249,9 +1268,8 @@ def build():
         "bacterial infection <i>is</i> a neutrophil share, so a three-line count cannot support the diagnosis attached "
         "to it. 21,675 reports were short of their parameters. "
         f"The corpus now holds {laboratory['reports']:,} reports carrying {laboratory['results']:,} individual "
-        f"results, with {laboratory['short']} still short across {laboratory['short_visits']} visits. Everything "
-        "already recorded was handed to the model as given and had to come back unchanged; a report that altered a "
-        "value was refused.", styles["Small"]))
+        f"results, and {_shortfall(laboratory)}. Everything already recorded was handed to the model as given and had "
+        "to come back unchanged; a report that altered a value was refused.", styles["Small"]))
     story.append(Spacer(1, 6))
     story.append(_laboratory_table(laboratory, styles))
     story.append(Spacer(1, 8))
@@ -1261,16 +1279,17 @@ def build():
         "haemoglobin, a differential adds to a hundred per cent or to the white cell count depending on which it is "
         "reported as, and the red cell indices are ratios of the values above them. A report carrying three "
         f"parameters cannot be asked any of that. {laboratory['checked']:,} such facts are now checkable where 5 "
-        f"were before, and {laboratory['broken']} fail -- the same {laboratory['broken']} that failed before this "
-        f"work began. Every abnormal flag agrees with the range beside it ({laboratory['flags']} disagreements, from "
-        "1,662), because a flag is not an independent fact but whether the value falls outside its own range. And of "
-        "the diagnoses whose defining measurement the visit itself recorded -- an anaemia is a low haemoglobin, a "
-        f"ketoacidosis is an acidosis -- {laboratory['unsupported']} are unsupported by the number beside them. "
+        f"were before, and {_failures(laboratory['broken'])}. Every abnormal flag agrees with the range beside it "
+        f"({laboratory['flags']} disagreements, from 1,662), because a flag is not an independent fact but whether "
+        "the value falls outside its own range. And of the diagnoses whose defining measurement the visit itself "
+        "recorded -- an anaemia is a low haemoglobin, a ketoacidosis is an acidosis -- "
+        f"{_unsupported(laboratory['unsupported'])}. "
         "A few parameters are not measured at all but computed: the red cell indices, a bicarbonate from the pH and "
-        "the carbon dioxide, an estimated filtration rate from the creatinine. Those are derived arithmetically "
-        "rather than asked for, so they agree with their inputs by construction. What is left short is independent "
-        "measurement -- a red cell distribution width, a chloride, a lactate -- which no equation gives, and which is "
-        "left absent rather than filled with a plausible number.", styles["Small"]))
+        "the carbon dioxide, an estimated filtration rate from the creatinine by CKD-EPI 2021. Those are derived "
+        "arithmetically rather than asked for, so they agree with their inputs by construction. Everything else is "
+        "independent measurement, which no equation gives -- a red cell distribution width, a chloride, a lactate -- "
+        "and was asked of the model rather than chosen, because a plausible number picked to fill a gap is a template "
+        "value under another name.", styles["Small"]))
     story.append(PageBreak())
 
     section_num = 5

@@ -59,15 +59,16 @@ EXPECTATIONS = (
     # anaemia and a differential against the kind of infection. Each threshold is set where the number
     # would rule the diagnosis out, not where it becomes typical: an audit for contradictions that
     # reports atypical-but-possible records is worse than no audit, because the real faults get lost
-    # among them. A neutrophil share of 60 per cent does not rule out sepsis; a lymphocyte-predominant
-    # count does.
+    # among them. A neutrophil share of 45 per cent does not rule out a bacterial infection either --
+    # a neutropenic sepsis, an early presentation and a viral co-infection all produce one -- so the
+    # line sits below that, where the count stops being compatible with the diagnosis at all.
     (r"iron deficiency", r"mean cell volume|^mcv$", None, lambda value: value < 95,
      "a red cell volume iron deficiency could produce"),
     (r"(?:b12|b 12|folate|pernicious) ", r"mean cell volume|^mcv$", None, lambda value: value > 80,
      "a red cell volume a macrocytic anaemia could produce"),
     (r"bacterial pneumonia|\bsepsis\b|septic shock|cellulitis|pyelonephritis|bacterial meningitis",
-     r"^neutrophils", PERCENT, lambda value: value > 45, "a neutrophil count not overtaken by "
-     "lymphocytes"),
+     r"^neutrophils", PERCENT, lambda value: value > 35, "a neutrophil share a bacterial infection "
+     "could produce"),
     (r"diabetic ketoacidosis", r"bicarbonate", None, lambda value: value < 18,
      "the acidosis the diagnosis is defined by"),
 )
@@ -107,9 +108,18 @@ def incomplete_panels(event: Dict[str, Any]) -> Iterator[Tuple[str, Tuple[str, .
             yield panel, absent
 
 
+# A count with blasts or band forms in it has a population the five mature lines do not cover, so they
+# do not add to the whole on their own: a leukaemic count of 48 with 62 per cent blasts leaves 18 for
+# the rest, and that is the report being right. A report naming one is left to a reader.
+ANOTHER_CELL_LINE = re.compile(r"blast|band form|promyelo|metamyelo|myelocyte|atypical lymph", re.I)
+DIFFERENTIAL_RULE = "differential"
+
+
 def broken_relationships(event: Dict[str, Any]) -> Iterator[Tuple[str, str]]:
     """Every arithmetic fact that fails between a panel's own numbers."""
     for panel, metrics in _panels(event):
+        written = " ".join(str(metric.get("observed_value") or "") for metric in metrics)
+        counted_apart = bool(ANOTHER_CELL_LINE.search(written))
         held = {}
         for metric in metrics:
             named = parameter_named(metric.get("name"), panel)
@@ -119,6 +129,8 @@ def broken_relationships(event: Dict[str, Any]) -> Iterator[Tuple[str, str]]:
         for relationship in RELATIONSHIPS.get(panel, ()):
             values = [held.get(parameter) for parameter in relationship.parameters]
             if any(value is None for value in values):
+                continue
+            if counted_apart and DIFFERENTIAL_RULE in relationship.says:
                 continue
             if not relationship.holds(*values):
                 yield panel, relationship.says

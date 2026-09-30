@@ -95184,9 +95184,9 @@
           ]
         },
         {
-          "day": 3,
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "day": 3,
           "indication": "48‑hour re‑check",
           "metrics": [
             {
@@ -95199,6 +95199,18 @@
               "name": "Potassium",
               "observed_value": "4.2 mmol/L",
               "reference_range": "3.5-5.1 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "101 mmol/L",
+              "reference_range": "98-107 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "22-26 mmol/L",
               "is_abnormal": false
             },
             {
@@ -95222,9 +95234,9 @@
           ]
         },
         {
-          "day": 1,
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "day": 1,
           "indication": "Baseline acid‑base status",
           "metrics": [
             {
@@ -95250,13 +95262,31 @@
               "observed_value": "-10.7 mmol/L",
               "reference_range": "-2 to +2 mmol/L",
               "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "85 mmHg",
+              "reference_range": "80-100 mmHg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "3.5 mmol/L",
+              "reference_range": "0.5-2.2 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "97 %",
+              "reference_range": "95-100 %",
+              "is_abnormal": false
             }
           ]
         },
         {
-          "day": 1,
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "day": 1,
           "indication": "6‑hour re‑check after fluids",
           "metrics": [
             {
@@ -95282,6 +95312,24 @@
               "observed_value": "-4.3 mmol/L",
               "reference_range": "-2 to +2 mmol/L",
               "is_abnormal": false
+            },
+            {
+              "name": "Partial Pressure of Oxygen",
+              "observed_value": "90 mmHg",
+              "reference_range": "80-100 mmHg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "1.2 mmol/L",
+              "reference_range": "0.5-2.2 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "98 %",
+              "reference_range": "95-100 %",
+              "is_abnormal": false
             }
           ]
         },
@@ -95300,9 +95348,9 @@
           ]
         },
         {
-          "day": 1,
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "day": 1,
           "indication": "Baseline haematology",
           "metrics": [
             {
@@ -95313,26 +95361,80 @@
             },
             {
               "name": "Hematocrit",
-              "observed_value": "32%",
-              "reference_range": "33-40%",
+              "observed_value": "32 %",
+              "reference_range": "33-40 %",
               "is_abnormal": true
             },
             {
-              "name": "WBC",
-              "observed_value": "18 ×10⁹/L",
-              "reference_range": "5-15 ×10⁹/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Platelets",
-              "observed_value": "350 ×10⁹/L",
-              "reference_range": "150-400 ×10⁹/L",
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.0 x10^12/L",
+              "reference_range": "4.0-5.5 x10^12/L",
               "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "80 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Haemoglobin",
+              "observed_value": "26.2 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": true
             },
             {
               "name": "Mean Cell Haemoglobin Concentration",
               "observed_value": "32.8 g/dL",
               "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13 %",
+              "reference_range": "11.5-14.5 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "18 ×10⁹/L",
+              "reference_range": "5-15 ×10⁹/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "68 %",
+              "reference_range": "40-70 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "22 %",
+              "reference_range": "20-40 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "5 %",
+              "reference_range": "2-8 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "3 %",
+              "reference_range": "1-4 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "2 %",
+              "reference_range": "0-1 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "350 ×10⁹/L",
+              "reference_range": "150-400 ×10⁹/L",
               "is_abnormal": false
             }
           ]
@@ -664337,8 +664439,9 @@
           "indication": "Baseline fasting glucose for diabetes management"
         },
         {
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "indication": "Assess renal function and electrolytes prior to insulin therapy",
           "metrics": [
             {
               "name": "Creatinine",
@@ -664369,9 +664472,20 @@
               "observed_value": "98 mL/min/1.73m2",
               "reference_range": ">90 mL/min/1.73m2",
               "is_abnormal": false
+            },
+            {
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "98-106 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "22-29 mmol/L",
+              "is_abnormal": false
             }
-          ],
-          "indication": "Assess renal function and electrolytes prior to insulin therapy"
+          ]
         }
       ],
       "imaging_results": [],
@@ -900901,10 +901015,10 @@
           ]
         },
         {
+          "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
           "day": 4,
           "indication": "Daily monitoring",
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Full Blood Count",
           "metrics": [
             {
               "name": "Hemoglobin",
@@ -900913,9 +901027,75 @@
               "is_abnormal": false
             },
             {
+              "name": "Haematocrit",
+              "observed_value": "36.5 %",
+              "reference_range": "35-45 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.3 x10^12/L",
+              "reference_range": "4.0-5.5 x10^12/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "85 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Haemoglobin",
+              "observed_value": "28.4 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Haemoglobin Concentration",
+              "observed_value": "33.4 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13.0 %",
+              "reference_range": "11.5-14.5 %",
+              "is_abnormal": false
+            },
+            {
               "name": "White Blood Cell Count",
               "observed_value": "6.2 x10^9/L",
               "reference_range": "4.0-11.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "3.4 x10^9/L",
+              "reference_range": "1.5-7.5 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "2.1 x10^9/L",
+              "reference_range": "1.0-4.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "0.4 x10^9/L",
+              "reference_range": "0.2-1.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "0.2 x10^9/L",
+              "reference_range": "0.0-0.5 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "0.1 x10^9/L",
+              "reference_range": "0.0-0.2 x10^9/L",
               "is_abnormal": false
             },
             {
@@ -900927,10 +901107,10 @@
           ]
         },
         {
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
           "day": 1,
           "indication": "Admission baseline",
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Arterial Blood Gas",
           "metrics": [
             {
               "name": "pH",
@@ -900967,14 +901147,20 @@
               "observed_value": "-0.1 mmol/L",
               "reference_range": "-2 to +2 mmol/L",
               "is_abnormal": false
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "2.2 mmol/L",
+              "reference_range": "0.5-2.2 mmol/L",
+              "is_abnormal": false
             }
           ]
         },
         {
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
           "day": 1,
           "indication": "6‑hourly monitoring while on oxygen",
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Arterial Blood Gas",
           "metrics": [
             {
               "name": "pH",
@@ -901011,14 +901197,20 @@
               "observed_value": "-0.1 mmol/L",
               "reference_range": "-2 to +2 mmol/L",
               "is_abnormal": false
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "1.0 mmol/L",
+              "reference_range": "0.5-2.2 mmol/L",
+              "is_abnormal": false
             }
           ]
         },
         {
+          "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
           "day": 1,
           "indication": "6‑hourly monitoring while on oxygen",
-          "specimen": "Whole Blood / Serum",
-          "panel_name": "Arterial Blood Gas",
           "metrics": [
             {
               "name": "pH",
@@ -901054,6 +901246,12 @@
               "name": "Base Excess",
               "observed_value": "-1.3 mmol/L",
               "reference_range": "-2 to +2 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lactate",
+              "observed_value": "0.8 mmol/L",
+              "reference_range": "0.5-2.2 mmol/L",
               "is_abnormal": false
             }
           ]
@@ -1300219,9 +1300417,9 @@
           ]
         },
         {
-          "day": 1,
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Arterial Blood Gas",
+          "specimen": "Whole Blood / Serum",
+          "day": 1,
           "indication": "6‑hour reassessment after rehydration",
           "metrics": [
             {
@@ -1300235,6 +1300433,12 @@
               "observed_value": "33 mmHg",
               "reference_range": "35-45 mmHg",
               "is_abnormal": true
+            },
+            {
+              "name": "pO₂",
+              "observed_value": "95 mmHg",
+              "reference_range": "80-100 mmHg",
+              "is_abnormal": false
             },
             {
               "name": "HCO₃⁻",
@@ -1300253,13 +1300457,19 @@
               "observed_value": "1.5 mmol/L",
               "reference_range": "0.5-2.2 mmol/L",
               "is_abnormal": false
+            },
+            {
+              "name": "Oxygen Saturation",
+              "observed_value": "97 %",
+              "reference_range": "95-100 %",
+              "is_abnormal": false
             }
           ]
         },
         {
-          "day": 1,
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "day": 1,
           "indication": "Baseline haematology",
           "metrics": [
             {
@@ -1300269,27 +1300479,27 @@
               "is_abnormal": false
             },
             {
-              "name": "Hematocrit",
-              "observed_value": "36%",
-              "reference_range": "36-45%",
+              "name": "Haematocrit",
+              "observed_value": "36 %",
+              "reference_range": "36-45 %",
               "is_abnormal": false
             },
             {
-              "name": "WBC",
-              "observed_value": "15 x10⁹/L",
-              "reference_range": "4-11 x10⁹/L",
-              "is_abnormal": true
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.4 x10^12/L",
+              "reference_range": "4.0-5.2 x10^12/L",
+              "is_abnormal": false
             },
             {
-              "name": "Neutrophils",
-              "observed_value": "80%",
-              "reference_range": "40-70%",
-              "is_abnormal": true
+              "name": "Mean Cell Volume",
+              "observed_value": "81.8 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
             },
             {
-              "name": "Platelets",
-              "observed_value": "250 x10⁹/L",
-              "reference_range": "150-400 x10⁹/L",
+              "name": "Mean Cell Haemoglobin",
+              "observed_value": "27.3 pg",
+              "reference_range": "27-33 pg",
               "is_abnormal": false
             },
             {
@@ -1300297,13 +1300507,61 @@
               "observed_value": "33.3 g/dL",
               "reference_range": "32-36 g/dL",
               "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13 %",
+              "reference_range": "11.5-14.5 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "15 x10^9/L",
+              "reference_range": "4-11 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "80 %",
+              "reference_range": "40-70 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "12 %",
+              "reference_range": "20-40 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "4 %",
+              "reference_range": "2-8 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "2 %",
+              "reference_range": "1-4 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "2 %",
+              "reference_range": "0-1 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "250 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
+              "is_abnormal": false
             }
           ]
         },
         {
-          "day": 3,
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "day": 3,
           "indication": "Monitor haemoconcentration after rehydration",
           "metrics": [
             {
@@ -1300313,33 +1300571,81 @@
               "is_abnormal": false
             },
             {
-              "name": "Hematocrit",
-              "observed_value": "38%",
-              "reference_range": "36-45%",
+              "name": "Haematocrit",
+              "observed_value": "38 %",
+              "reference_range": "36-45 %",
               "is_abnormal": false
             },
             {
-              "name": "WBC",
-              "observed_value": "12 x10⁹/L",
-              "reference_range": "4-11 x10⁹/L",
-              "is_abnormal": true
-            },
-            {
-              "name": "Neutrophils",
-              "observed_value": "70%",
-              "reference_range": "40-70%",
+              "name": "Red Blood Cell Count",
+              "observed_value": "4.5 x10^12/L",
+              "reference_range": "4.0-5.2 x10^12/L",
               "is_abnormal": false
             },
             {
-              "name": "Platelets",
-              "observed_value": "260 x10⁹/L",
-              "reference_range": "150-400 x10⁹/L",
+              "name": "Mean Cell Volume",
+              "observed_value": "85 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Haemoglobin",
+              "observed_value": "27.8 pg",
+              "reference_range": "27-33 pg",
               "is_abnormal": false
             },
             {
               "name": "Mean Cell Haemoglobin Concentration",
               "observed_value": "32.9 g/dL",
               "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "13 %",
+              "reference_range": "11.5-14.5 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "White Blood Cell Count",
+              "observed_value": "12 x10^9/L",
+              "reference_range": "4-11 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Neutrophils",
+              "observed_value": "70 %",
+              "reference_range": "40-70 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "20 %",
+              "reference_range": "20-40 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "5 %",
+              "reference_range": "2-8 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "3 %",
+              "reference_range": "1-4 %",
+              "is_abnormal": false
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "2 %",
+              "reference_range": "0-1 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Platelet Count",
+              "observed_value": "260 x10^9/L",
+              "reference_range": "150-400 x10^9/L",
               "is_abnormal": false
             }
           ]
@@ -1589516,13 +1589822,50 @@
       },
       "lab_results": [
         {
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
+          "indication": "Baseline evaluation of cytopenias and detection of circulating blasts in the setting of suspected acute leukaemia.",
           "metrics": [
             {
               "name": "Hemoglobin",
               "observed_value": "6.8 g/dL",
               "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Haematocrit",
+              "observed_value": "20.4 %",
+              "reference_range": "38-50 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "2.5 x10^12/L",
+              "reference_range": "4.5-5.9 x10^12/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "81.6 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Haemoglobin",
+              "observed_value": "27.2 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Haemoglobin Concentration",
+              "observed_value": "33.3 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "16 %",
+              "reference_range": "11.5-14.5 %",
               "is_abnormal": true
             },
             {
@@ -1589532,28 +1589875,52 @@
               "is_abnormal": true
             },
             {
+              "name": "Neutrophils",
+              "observed_value": "4.8 x10^9/L",
+              "reference_range": "1.5-8.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "7.2 x10^9/L",
+              "reference_range": "1.0-4.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "2.4 x10^9/L",
+              "reference_range": "0.2-1.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "1.92 x10^9/L",
+              "reference_range": "0.0-0.5 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "1.92 x10^9/L",
+              "reference_range": "0.0-0.2 x10^9/L",
+              "is_abnormal": true
+            },
+            {
               "name": "Platelet Count",
               "observed_value": "22 x10^9/L",
               "reference_range": "150-400 x10^9/L",
               "is_abnormal": true
             }
-          ],
-          "indication": "Baseline evaluation of cytopenias and detection of circulating blasts in the setting of suspected acute leukaemia."
+          ]
         },
         {
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
+          "indication": "Assessment of renal function and electrolyte status prior to initiation of tumour‑lysis prophylaxis.",
           "metrics": [
             {
-              "name": "Creatinine",
-              "observed_value": "82 umol/L",
-              "reference_range": "53-106 umol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Urea",
-              "observed_value": "4.6 mmol/L",
-              "reference_range": "2.5-7.8 mmol/L",
+              "name": "Sodium",
+              "observed_value": "138 mmol/L",
+              "reference_range": "135-145 mmol/L",
               "is_abnormal": false
             },
             {
@@ -1589563,9 +1589930,27 @@
               "is_abnormal": false
             },
             {
-              "name": "Sodium",
-              "observed_value": "138 mmol/L",
-              "reference_range": "135-145 mmol/L",
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "98-106 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "20 mmol/L",
+              "reference_range": "22-29 mmol/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.6 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "82 umol/L",
+              "reference_range": "53-106 umol/L",
               "is_abnormal": false
             },
             {
@@ -1589574,8 +1589959,7 @@
               "reference_range": ">90 mL/min/1.73m2",
               "is_abnormal": false
             }
-          ],
-          "indication": "Assessment of renal function and electrolyte status prior to initiation of tumour‑lysis prophylaxis."
+          ]
         },
         {
           "specimen": "Whole Blood / Serum",
@@ -1847703,13 +1848087,49 @@
       },
       "lab_results": [
         {
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Full Blood Count",
+          "specimen": "Whole Blood / Serum",
           "metrics": [
             {
               "name": "Hemoglobin",
               "observed_value": "6.8 g/dL",
               "reference_range": "11.5-16.5 g/dL",
+              "is_abnormal": true
+            },
+            {
+              "name": "Haematocrit",
+              "observed_value": "20 %",
+              "reference_range": "35-45 %",
+              "is_abnormal": true
+            },
+            {
+              "name": "Red Blood Cell Count",
+              "observed_value": "2.35 x10^12/L",
+              "reference_range": "4.5-5.5 x10^12/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Mean Cell Volume",
+              "observed_value": "85 fL",
+              "reference_range": "80-100 fL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Haemoglobin",
+              "observed_value": "28.9 pg",
+              "reference_range": "27-33 pg",
+              "is_abnormal": false
+            },
+            {
+              "name": "Mean Cell Haemoglobin Concentration",
+              "observed_value": "34 g/dL",
+              "reference_range": "32-36 g/dL",
+              "is_abnormal": false
+            },
+            {
+              "name": "Red Cell Distribution Width",
+              "observed_value": "15 %",
+              "reference_range": "11.5-14.5 %",
               "is_abnormal": true
             },
             {
@@ -1847719,28 +1848139,51 @@
               "is_abnormal": true
             },
             {
+              "name": "Neutrophils",
+              "observed_value": "4.8 x10^9/L",
+              "reference_range": "1.5-8.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Lymphocytes",
+              "observed_value": "7.2 x10^9/L",
+              "reference_range": "2.0-8.0 x10^9/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Monocytes",
+              "observed_value": "2.4 x10^9/L",
+              "reference_range": "0.2-1.0 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Eosinophils",
+              "observed_value": "2.4 x10^9/L",
+              "reference_range": "0.0-0.5 x10^9/L",
+              "is_abnormal": true
+            },
+            {
+              "name": "Basophils",
+              "observed_value": "1.44 x10^9/L",
+              "reference_range": "0.0-0.2 x10^9/L",
+              "is_abnormal": true
+            },
+            {
               "name": "Platelet Count",
               "observed_value": "22 x10^9/L",
               "reference_range": "150-400 x10^9/L",
               "is_abnormal": true
             }
-          ],
-          "indication": "Baseline haematological assessment for newly diagnosed acute lymphoblastic leukaemia."
+          ]
         },
         {
-          "specimen": "Whole Blood / Serum",
           "panel_name": "Electrolytes and Renal Function",
+          "specimen": "Whole Blood / Serum",
           "metrics": [
             {
-              "name": "Creatinine",
-              "observed_value": "83 umol/L",
-              "reference_range": "53-106 umol/L",
-              "is_abnormal": false
-            },
-            {
-              "name": "Urea",
-              "observed_value": "4.9 mmol/L",
-              "reference_range": "2.5-7.8 mmol/L",
+              "name": "Sodium",
+              "observed_value": "141 mmol/L",
+              "reference_range": "135-145 mmol/L",
               "is_abnormal": false
             },
             {
@@ -1847750,9 +1848193,27 @@
               "is_abnormal": false
             },
             {
-              "name": "Sodium",
-              "observed_value": "141 mmol/L",
-              "reference_range": "135-145 mmol/L",
+              "name": "Chloride",
+              "observed_value": "102 mmol/L",
+              "reference_range": "98-106 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Bicarbonate",
+              "observed_value": "24 mmol/L",
+              "reference_range": "22-29 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Urea",
+              "observed_value": "4.9 mmol/L",
+              "reference_range": "2.5-7.8 mmol/L",
+              "is_abnormal": false
+            },
+            {
+              "name": "Creatinine",
+              "observed_value": "83 umol/L",
+              "reference_range": "53-106 umol/L",
               "is_abnormal": false
             },
             {
@@ -1847761,8 +1848222,7 @@
               "reference_range": ">90 mL/min/1.73m2",
               "is_abnormal": false
             }
-          ],
-          "indication": "Baseline renal function and electrolyte status prior to chemotherapy and tumour‑lysis prophylaxis."
+          ]
         },
         {
           "specimen": "Whole Blood / Serum",

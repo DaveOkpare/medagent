@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from pydantic import ValidationError
 
-from data.clinical_text import as_name, folded
+from data.clinical_text import as_name, as_value
 from data.emr_refinement_seeds import canonical_panel, specimen_for
 from data.lab_panels import parameter_named
 from data.lab_values import outside_range
@@ -78,7 +78,7 @@ def _values_by_parameter(panels: List[Dict[str, Any]]) -> Dict[str, set]:
         named = canonical_panel(str(panel.get("panel_name")))
         for metric in _dicts(panel.get("metrics")):
             parameter = parameter_named(metric.get("name"), named) or as_name(metric.get("name"))
-            collected.setdefault(parameter, set()).add(folded(str(metric.get("observed_value"))))
+            collected.setdefault(parameter, set()).add(as_value(metric.get("observed_value")))
     return collected
 
 

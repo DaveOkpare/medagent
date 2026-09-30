@@ -167,7 +167,12 @@ def in_canonical_unit(parameter: str, value: float, written: object) -> float:
         The converted value.
     """
     other, factor = OTHER_UNITS.get(parameter, ("", 1.0))
-    if other and other in folded(written).replace(" ", ""):
+    # The unit belongs to the number that was read, which is the one before any parenthesis. A report
+    # can restate a result in the other unit -- `37 % (0.37 L/L)` -- and reading the unit from the
+    # restatement while reading the value from the original converts a percentage that was never a
+    # fraction.
+    beside = folded(str(written or "").split("(")[0]).replace(" ", "")
+    if other and other in beside:
         return value * factor
     if parameter == "Haemoglobin" and value > GRAMS_PER_LITRE_FLOOR:
         return value * OTHER_UNITS["Haemoglobin"][1]

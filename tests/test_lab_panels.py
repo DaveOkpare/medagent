@@ -143,3 +143,9 @@ def test_the_non_hdl_cholesterol_is_the_total_less_the_hdl():
     rule = relationship("Fasting Lipid Profile", "non-HDL")
     assert rule.holds(4.0, 5.2, 1.2) is True
     assert rule.holds(2.0, 5.2, 1.2) is False
+
+
+def test_a_unit_restated_in_brackets_does_not_convert_the_value():
+    """`37 % (0.37 L/L)` is one result written twice; reading the unit from the restatement gives 3700."""
+    assert in_canonical_unit("Haematocrit", 37.0, "37 % (0.37 L/L)") == 37.0
+    assert in_canonical_unit("Haemoglobin", 12.0, "12 g/dL (120 g/L)") == 12.0

@@ -2,7 +2,7 @@
 
 import pytest
 
-from data.clinical_text import as_name, folded, spellings_of
+from data.clinical_text import as_name, as_value, folded, spellings_of
 
 
 # ---- folding a value ------------------------------------------------------------------------------
@@ -90,3 +90,22 @@ def test_a_measurement_behind_a_heading_is_still_that_measurement(written):
 def test_a_name_that_merely_contains_a_hyphen_is_not_split():
     """`Gamma-Glutamyl Transferase` is one name, not a heading and a measurement."""
     assert "gamma glutamyl transferase" in spellings_of("Gamma-Glutamyl Transferase")
+
+
+# ---- comparing one result against another ----------------------------------------------------------
+
+
+@pytest.mark.parametrize(("one", "other"), [
+    ("32%", "32 %"), ("48 x10^9/L", "48 ×10⁹/L"), ("48 x10⁹/L", "48x10^9/l"),
+    ("9.1 g/dL", "9.1  g/dL"), ("Gram-negative bacilli", "Gram‑negative bacilli"),
+])
+def test_two_writings_of_one_result_compare_equal(one, other):
+    """A report refused for spacing or for how it writes a power of ten is refused for nothing."""
+    assert as_value(one) == as_value(other)
+
+
+@pytest.mark.parametrize(("one", "other"), [
+    ("32 %", "23 %"), ("48 x10^9/L", "4.8 x10^9/L"), ("Positive", "Negative"),
+])
+def test_two_different_results_do_not(one, other):
+    assert as_value(one) != as_value(other)
