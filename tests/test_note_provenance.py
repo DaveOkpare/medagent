@@ -73,6 +73,46 @@ def test_another_person_s_age_is_not_touched():
     assert with_age_on_the_day(written, 40.0) == written
 
 
+@pytest.mark.parametrize("written", [
+    "Rachelle Dossou, a 64-year-old retired seamstress, presents for review.",
+    "Isata Kamara, 55-year-old female, presents to the outpatient clinic.",
+    "A 64-year-old with known hypertension attends.",
+    "Gabriel (64-year-old male) attended with his son.",
+])
+def test_the_patient_is_found_however_the_note_introduces_them(written):
+    """The occupation is not enumerated, so the article and the noun are both optional."""
+    assert "61-year-old" in with_age_on_the_day(written, 61.0)
+
+
+def test_a_relative_named_without_a_possessive_is_describing_the_patient():
+    """`a 20-year-old breastfeeding mother` is the patient herself, not her mother."""
+    written = "Kyomuhendo Ssekandi, a 20-year-old breastfeeding mother, reports tiredness."
+    assert with_age_on_the_day(written, 16.0) == (
+        "Kyomuhendo Ssekandi, a 16-year-old breastfeeding mother, reports tiredness.")
+
+
+def test_a_relative_mentioned_later_in_the_sentence_does_not_claim_the_age():
+    written = "Patient Yeshi Alemu, 39-year-old female, arrives with husband after a fall."
+    assert with_age_on_the_day(written, 36.4) == (
+        "Patient Yeshi Alemu, 36-year-old female, arrives with husband after a fall.")
+
+
+def test_an_age_introduced_by_a_possessive_relative_is_theirs():
+    written = "Her daughter, a 12-year-old girl, was also seen."
+    assert with_age_on_the_day(written, 40.0) == written
+
+
+def test_an_age_threshold_in_advice_is_not_an_age():
+    """`honey for cough if >1 year old` is guidance, and it is written without hyphens."""
+    written = "Supportive care: warm fluids, honey for cough (if >1 year old)."
+    assert with_age_on_the_day(written, 57.0) == written
+
+
+def test_a_span_of_years_that_is_not_a_person_is_left_alone():
+    written = "Compared with his baseline 8-year-old dermatology review, control has worsened."
+    assert with_age_on_the_day(written, 57.0) == written
+
+
 def test_a_note_stating_no_age_is_left_alone():
     assert with_age_on_the_day("She reports three days of cough.", 40.0) == "She reports three days of cough."
 

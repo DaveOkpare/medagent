@@ -37,6 +37,8 @@ COHORTS: Dict[str, Tuple[str, str]] = {"train": ("patients.json", "emr.json"),
 DAYS_PER_YEAR = 365.25
 # The corpus writes hyphens typographically, so every pattern that spans one has to accept them.
 HYPHEN = r"[\s‐-―-]"
+# Inside a word there is no space to allow: `55-year-old`, never `55 year old`.
+HYPHEN_IN_A_WORD = r"[‐-―-]"
 
 # A calendar date, however the hyphens are typed -- the corpus writes them typographically, and a
 # pattern that only knows the plain form leaves the date in the note while the checks still see it.
@@ -54,9 +56,32 @@ DATING_BRACKET = re.compile(rf"\s*\(\s*(?:{DATE}|{OFFSET_LEAK}|approximately|app
 # Any date or offset left over, with the space it leaves behind.
 LEFTOVER_DATING = re.compile(rf"\s*(?:{DATE}|{OFFSET_LEAK})\s*")
 
-# `a 57-year-old woman`, however the hyphens are typed. The age is group 2 so the rest can be kept.
-STATED_AGE = re.compile(rf"\b(a|an|this|the)(\s+)(\d{{1,3}})({HYPHEN}year{HYPHEN}old\s+"
-                        r"(?:man|woman|male|female|boy|girl|patient|gentleman|lady)\b)", re.I)
+# A note introduces the patient every way a person can be described -- "a 64-year-old woman", "a
+# 64-year-old Beninese market trader", "Isata Kamara, 55-year-old female" -- so the occupation is not
+# enumerated. The age is its own group so the article and the wording around it survive untouched.
+# Only the hyphenated form is an age: "honey for cough if >1 year old" is advice, not a patient.
+STATED_AGE = re.compile(rf"\b((?:a|an|this|the)\s+)?(\d{{1,3}})({HYPHEN_IN_A_WORD}year{HYPHEN_IN_A_WORD}old)", re.I)
+# What follows an age when the age belongs to a person: the person, or what the person did. Without
+# this, "his baseline 8-year-old dermatology review" reads as somebody aged eight.
+IS_SOMEBODY = r"man|woman|male|female|boy|girl|patient|gentleman|lady|adult|child|infant|" \
+              r"primigravida|multigravida|pregnant|G\dP\d"
+DID_SOMETHING = r"presents?|presented|presenting|attends?|attended|attending|was|is|reports?|" \
+                r"reported|brought|came|complains?|complained|arrives?|arrived|known|with|who|" \
+                r"referred|admitted|seen|returns?|returned|underwent|re\u2011?attended"
+# The person may be described first -- "a 64-year-old retired seamstress, presents" -- so a few
+# describing words are allowed before the person or the verb appears.
+DESCRIBING_WORDS = 3
+BELONGS_TO_A_PERSON = re.compile(rf"^[\s,;(]*(?:[A-Za-z\u2019'\u2010-\u2015-]+[\s,]+){{0,{DESCRIBING_WORDS}}}?"
+                                 rf"(?:{IS_SOMEBODY}|{DID_SOMETHING})\b", re.I)
+# Somebody else's age is theirs, not the patient's, and what marks it as theirs is a possessive:
+# "her 12-year-old daughter", "her daughter, a 12-year-old girl". Without the possessive the relative
+# word is describing the patient -- "a 20-year-old breastfeeding mother" is the patient herself.
+A_RELATIVE = r"daughter|son|mother|father|brother|sister|husband|wife|grand\w+|niece|nephew|aunt|" \
+             r"uncle|cousin|neighbour|neighbor|friend|carer|caregiver|sibling|twin|child"
+BELONGS_TO_SOMEBODY_ELSE = re.compile(rf"\b(?:her|his|their|my|our|\w+[\u2019']s)\s+"
+                                      rf"(?:(?:{A_RELATIVE})\b[,\s]*(?:is\s+)?(?:a|an|the)?[,\s]*)?$", re.I)
+# How far back a possessive may stand and still own the age that follows.
+POSSESSIVE_REACH = 40
 # A note giving an age this far from the age the record gives is written from the wrong day.
 AGE_TOLERANCE_YEARS = 1.5
 # Below this the record's own age is months rather than years, and the prose says so differently.
@@ -112,9 +137,13 @@ def with_age_on_the_day(text: str, age: float) -> str:
         The field with the age corrected, its wording and hyphens untouched.
     """
     def restate(found: "re.Match") -> str:
-        if abs(int(found.group(3)) - age) <= AGE_TOLERANCE_YEARS:
+        if abs(int(found.group(2)) - age) <= AGE_TOLERANCE_YEARS:
             return found.group(0)
-        return f"{found.group(1)}{found.group(2)}{round(age)}{found.group(4)}"
+        if not BELONGS_TO_A_PERSON.match(text[found.end():found.end() + POSSESSIVE_REACH]):
+            return found.group(0)
+        if BELONGS_TO_SOMEBODY_ELSE.search(text[max(0, found.start() - POSSESSIVE_REACH):found.start()]):
+            return found.group(0)
+        return f"{found.group(1) or ''}{round(age)}{found.group(3)}"
 
     return STATED_AGE.sub(restate, text)
 
