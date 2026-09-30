@@ -1,11 +1,13 @@
 """
 Finds the visits a conversation implies and the record never held.
 
-Three things point at the same missing thing. A segment that sends the patient to hospital as a
+Four things point at the same missing thing. A segment that sends the patient to hospital as a
 life-threatening emergency, with no visit in the record within a fortnight. A severe presentation whose
-only cited visit is a routine review years earlier. And a presentation that presupposes something the
-record never records -- somebody asking about prosthetic care who was never amputated. In each case an
-episode happened and nothing was written down, and the answer is the same: write the visit.
+only cited visit is a routine review years earlier. A presentation that presupposes something the
+record never records -- somebody asking about prosthetic care who was never amputated. And a long-term
+condition on the problem list that no visit ever records, which leaves a woman whose record holds every
+complication of sickle cell disease and never once names it as the diagnosis. In each case something
+happened and nothing was written down, and the answer is the same: write the visit.
 
 This module decides which episodes those are, what event index and date each new visit takes, and
 which segment should cite it. It writes nothing clinical -- the plan and the note are asked for from
@@ -16,7 +18,7 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, Iterator, List, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
@@ -40,6 +42,11 @@ PRESUPPOSED_BY = (
 )
 # The presupposed procedure sits well before the conversation that looks back on it.
 DAYS_BEFORE_A_REHABILITATION = 240
+# A condition the record has managed for years was diagnosed before the visits that manage it, so the
+# visit that names it sits before the earliest one on file.
+DAYS_BEFORE_THE_EARLIEST_VISIT = 120
+# A visit that exists to record a long-term condition is a review of it, not an emergency.
+A_REVIEW = "Moderate"
 
 
 @dataclass(frozen=True)
@@ -80,11 +87,46 @@ def episodes_by_patient(patients: Dict[str, Dict[str, Any]], emr: Dict[str, Any]
     for mrn, patient in patients.items():
         record = checks.build_record(patient, emr.get(mrn) or [], seeds.get(mrn) or {})
         wanted = sorted(_unrecorded(record), key=lambda segment: segment.days)
-        if wanted:
-            episodes = list(_planned(mrn, patient, wanted))
-            if episodes:
-                found[mrn] = episodes
+        episodes = list(_planned(mrn, patient, wanted))
+        episodes += list(_for_unrecorded_conditions(mrn, patient, record, episodes))
+        if episodes:
+            found[mrn] = episodes
     return found
+
+
+def _for_unrecorded_conditions(mrn: str, patient: Dict[str, Any], record: checks.PatientRecord,
+                               already: List[Episode]) -> Iterator[Episode]:
+    """An episode for each long-term condition the problem list holds and no visit records.
+
+    Args:
+        mrn: The patient's record number.
+        patient: The patient's biodata entry, read for the visits already planned.
+        record: The patient as the viewer reads them.
+        already: The episodes planned for this patient already, so the numbering continues.
+
+    Yields:
+        One episode per unrecorded condition, dated before the earliest visit on file.
+    """
+    planned = patient.get("expected_event_timeline") or []
+    taken = max([item.get("event_index") or 0 for item in planned]
+                + [episode.event_index for episode in already], default=0)
+    earliest = min((visit.days for visit in record.encounters), default=0.0)
+    for finding in checks.check_listed_conditions_unseen(record, checks.CohortContext()):
+        taken += 1
+        if taken > MAX_EVENT_INDEX:
+            return
+        condition = _condition_named(finding.message, record)
+        yield Episode(mrn=mrn, segment_nodes=(), condition=condition, severity=A_REVIEW,
+                      account=f"The problem list has carried {condition} for years and no visit on file "
+                              f"ever records it, though the record holds its complications.",
+                      event_index=taken,
+                      date_offset=_written(earliest - DAYS_BEFORE_THE_EARLIEST_VISIT))
+
+
+def _condition_named(message: str, record: checks.PatientRecord) -> str:
+    """Which of the patient's listed conditions a finding is about."""
+    return next((condition for condition in record.conditions if f"'{condition}'" in message),
+                record.conditions[0] if record.conditions else "")
 
 
 def _unrecorded(record: checks.PatientRecord) -> List[checks.Segment]:

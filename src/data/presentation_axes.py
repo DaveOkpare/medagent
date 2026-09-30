@@ -657,6 +657,40 @@ def _joined(parts: Sequence[str]) -> str:
     return "; ".join(part for part in parts if part)
 
 
+# What one conversation wants to know about a visit, as against the next one. Several conversations
+# about a single recorded visit otherwise circle the same ground: eight ask the same question of the
+# diabetes review, where the first should be about what the tablets are for, the second about the sugars
+# staying high anyway, the third about a side effect, the fourth about the feet.
+FACETS: Tuple[str, ...] = (
+    "what the medicines started at that visit are for, and how they are meant to be taken",
+    "why the problem is no better despite what was started then",
+    "a side effect they have decided the treatment is causing",
+    "something appearing elsewhere in the body that may be a complication of it",
+    "what the numbers recorded at that visit mean, and when the next check is due",
+    "what they should be eating, drinking or doing differently since that visit",
+    "what staying on the treatment is costing them, and what happens if they stop",
+    "which warning signs should bring them straight back rather than waiting",
+)
+
+
+def facet_of(position: int, *keys: str) -> str:
+    """What this conversation wants to know about a visit, given its place among the others about it.
+
+    The facets are handed out in order so that consecutive conversations about one visit move through
+    the condition rather than circling it, and the starting point is stable for the visit, so
+    regenerating a brief asks the same question again.
+
+    Args:
+        position: Where this conversation falls among those citing the visit, counting from zero.
+        keys: What identifies the visit, so the run starts in the same place each time.
+
+    Returns:
+        The facet, as a clause a brief can carry.
+    """
+    start = _percent("facet", *keys) * len(FACETS) // 100
+    return FACETS[(start + position) % len(FACETS)]
+
+
 def presentation_note(patient: Dict[str, Any], history: Optional[str], *keys: str,
                       condition: str = "") -> str:
     """How one patient's account of their own complaint differs from everybody else's.
