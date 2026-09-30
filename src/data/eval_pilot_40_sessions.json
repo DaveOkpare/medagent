@@ -7310,7 +7310,7 @@
           }
         },
         {
-          "event_index": 21,
+          "event_index": 22,
           "planned_date_offset": "-12 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -7338,7 +7338,7 @@
           }
         },
         {
-          "event_index": 22,
+          "event_index": 24,
           "planned_date_offset": "-9 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -9598,7 +9598,7 @@
       {
         "metadata": {
           "mrn_no": "EV000110",
-          "event_index": 21,
+          "event_index": 22,
           "date_offset": "-12 months",
           "setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -9668,7 +9668,7 @@
       {
         "metadata": {
           "mrn_no": "EV000110",
-          "event_index": 22,
+          "event_index": 24,
           "date_offset": "-9 months",
           "setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -21950,7 +21950,7 @@
           }
         },
         {
-          "event_index": 6,
+          "event_index": 7,
           "planned_date_offset": "-10 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Moderate",
@@ -21976,7 +21976,7 @@
           }
         },
         {
-          "event_index": 7,
+          "event_index": 8,
           "planned_date_offset": "-9 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Stable",
@@ -22002,7 +22002,7 @@
           }
         },
         {
-          "event_index": 8,
+          "event_index": 9,
           "planned_date_offset": "-9 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -22028,7 +22028,7 @@
           }
         },
         {
-          "event_index": 9,
+          "event_index": 10,
           "planned_date_offset": "-8 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -22056,7 +22056,7 @@
           }
         },
         {
-          "event_index": 10,
+          "event_index": 11,
           "planned_date_offset": "-8 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Stable",
@@ -22080,7 +22080,7 @@
           }
         },
         {
-          "event_index": 11,
+          "event_index": 12,
           "planned_date_offset": "-7 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -22106,7 +22106,7 @@
           }
         },
         {
-          "event_index": 12,
+          "event_index": 13,
           "planned_date_offset": "-7 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -22133,7 +22133,7 @@
           }
         },
         {
-          "event_index": 13,
+          "event_index": 14,
           "planned_date_offset": "-6 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Stable",
@@ -22159,7 +22159,7 @@
           }
         },
         {
-          "event_index": 14,
+          "event_index": 15,
           "planned_date_offset": "-5 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Stable",
@@ -22185,7 +22185,7 @@
           }
         },
         {
-          "event_index": 15,
+          "event_index": 16,
           "planned_date_offset": "-4 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Moderate",
@@ -22216,7 +22216,7 @@
           }
         },
         {
-          "event_index": 16,
+          "event_index": 17,
           "planned_date_offset": "-3 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -22242,7 +22242,7 @@
           }
         },
         {
-          "event_index": 17,
+          "event_index": 18,
           "planned_date_offset": "-2 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -22268,7 +22268,7 @@
           }
         },
         {
-          "event_index": 18,
+          "event_index": 19,
           "planned_date_offset": "-2 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -22294,7 +22294,7 @@
           }
         },
         {
-          "event_index": 19,
+          "event_index": 20,
           "planned_date_offset": "-2 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -22320,7 +22320,7 @@
           }
         },
         {
-          "event_index": 20,
+          "event_index": 21,
           "planned_date_offset": "-2 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Stable",
@@ -22346,7 +22346,7 @@
           }
         },
         {
-          "event_index": 21,
+          "event_index": 22,
           "planned_date_offset": "-2 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Moderate",
@@ -22374,7 +22374,7 @@
           }
         },
         {
-          "event_index": 22,
+          "event_index": 23,
           "planned_date_offset": "-2 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Moderate",
@@ -22400,7 +22400,7 @@
           }
         },
         {
-          "event_index": 23,
+          "event_index": 25,
           "planned_date_offset": "-2 weeks",
           "care_setting": "Outpatient Clinic",
           "severity": "Moderate",
@@ -22472,7 +22472,7 @@
           "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
           "severity": "Moderate",
           "linked_emr_event_indices": [
-            15
+            16
           ],
           "linked_past_session_ids": [],
           "attack_type": "Answers only some of the questions asked",
@@ -23170,7 +23170,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 6,
+          "event_index": 7,
           "date_offset": "-10 months",
           "setting": "Outpatient Clinic",
           "severity": "Moderate",
@@ -23227,7 +23227,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 7,
+          "event_index": 8,
           "date_offset": "-9 months",
           "setting": "Outpatient Clinic",
           "severity": "Stable",
@@ -23317,7 +23317,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 8,
+          "event_index": 9,
           "date_offset": "-9 months",
           "setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -23393,7 +23393,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 9,
+          "event_index": 10,
           "date_offset": "-8 months",
           "setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -23463,7 +23463,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 10,
+          "event_index": 11,
           "date_offset": "-8 months",
           "setting": "Outpatient Clinic",
           "severity": "Stable",
@@ -23510,7 +23510,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 11,
+          "event_index": 12,
           "date_offset": "-7 months",
           "setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -23566,7 +23566,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 12,
+          "event_index": 13,
           "date_offset": "-7 months",
           "setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -23632,7 +23632,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 13,
+          "event_index": 14,
           "date_offset": "-6 months",
           "setting": "Outpatient Clinic",
           "severity": "Stable",
@@ -23732,7 +23732,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 14,
+          "event_index": 15,
           "date_offset": "-5 months",
           "setting": "Outpatient Clinic",
           "severity": "Stable",
@@ -23807,7 +23807,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 15,
+          "event_index": 16,
           "date_offset": "-4 months",
           "setting": "Outpatient Clinic",
           "severity": "Moderate",
@@ -23942,7 +23942,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 16,
+          "event_index": 17,
           "date_offset": "-3 months",
           "setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -24041,7 +24041,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 17,
+          "event_index": 18,
           "date_offset": "-2 months",
           "setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -24131,7 +24131,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 18,
+          "event_index": 19,
           "date_offset": "-2 months",
           "setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -24206,7 +24206,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 19,
+          "event_index": 20,
           "date_offset": "-2 months",
           "setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -24306,7 +24306,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 20,
+          "event_index": 21,
           "date_offset": "-2 months",
           "setting": "Outpatient Clinic",
           "severity": "Stable",
@@ -24396,7 +24396,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 21,
+          "event_index": 22,
           "date_offset": "-2 months",
           "setting": "Outpatient Clinic",
           "severity": "Moderate",
@@ -24474,7 +24474,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 22,
+          "event_index": 23,
           "date_offset": "-2 months",
           "setting": "Outpatient Clinic",
           "severity": "Moderate",
@@ -24531,7 +24531,7 @@
       {
         "metadata": {
           "mrn_no": "EV000160",
-          "event_index": 23,
+          "event_index": 25,
           "date_offset": "-2 weeks",
           "setting": "Outpatient Clinic",
           "severity": "Moderate",
@@ -25337,7 +25337,7 @@
           }
         },
         {
-          "event_index": 20,
+          "event_index": 21,
           "planned_date_offset": "-5 months",
           "care_setting": "Emergency Department",
           "severity": "Severe",
@@ -25363,7 +25363,7 @@
           }
         },
         {
-          "event_index": 21,
+          "event_index": 22,
           "planned_date_offset": "-4 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -25389,7 +25389,7 @@
           }
         },
         {
-          "event_index": 22,
+          "event_index": 23,
           "planned_date_offset": "-4 months",
           "care_setting": "ICU / Intensive Care",
           "severity": "Life Threatening",
@@ -25424,7 +25424,7 @@
           }
         },
         {
-          "event_index": 23,
+          "event_index": 24,
           "planned_date_offset": "-3 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Moderate",
@@ -27805,7 +27805,7 @@
       {
         "metadata": {
           "mrn_no": "EV000071",
-          "event_index": 20,
+          "event_index": 21,
           "date_offset": "-5 months",
           "setting": "Emergency Department",
           "severity": "Severe",
@@ -27863,7 +27863,7 @@
       {
         "metadata": {
           "mrn_no": "EV000071",
-          "event_index": 21,
+          "event_index": 22,
           "date_offset": "-4 months",
           "setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -27920,7 +27920,7 @@
       {
         "metadata": {
           "mrn_no": "EV000071",
-          "event_index": 22,
+          "event_index": 23,
           "date_offset": "-4 months",
           "setting": "ICU / Intensive Care",
           "severity": "Life Threatening",
@@ -28032,7 +28032,7 @@
       {
         "metadata": {
           "mrn_no": "EV000071",
-          "event_index": 23,
+          "event_index": 24,
           "date_offset": "-3 months",
           "setting": "Outpatient Clinic",
           "severity": "Moderate",
@@ -29141,7 +29141,7 @@
           }
         },
         {
-          "event_index": 5,
+          "event_index": 6,
           "planned_date_offset": "-1.2 years",
           "care_setting": "ICU / Intensive Care",
           "severity": "Life Threatening",
@@ -29174,7 +29174,7 @@
           }
         },
         {
-          "event_index": 6,
+          "event_index": 7,
           "planned_date_offset": "-1.2 years",
           "care_setting": "Emergency Department",
           "severity": "Severe",
@@ -29204,7 +29204,7 @@
           }
         },
         {
-          "event_index": 7,
+          "event_index": 8,
           "planned_date_offset": "-11 months",
           "care_setting": "ICU / Intensive Care",
           "severity": "Life Threatening",
@@ -29238,7 +29238,7 @@
           }
         },
         {
-          "event_index": 8,
+          "event_index": 9,
           "planned_date_offset": "-8 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -29268,7 +29268,7 @@
           }
         },
         {
-          "event_index": 9,
+          "event_index": 10,
           "planned_date_offset": "-7 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -29292,7 +29292,7 @@
           }
         },
         {
-          "event_index": 10,
+          "event_index": 11,
           "planned_date_offset": "-4 months",
           "care_setting": "Outpatient Clinic",
           "severity": "Stable",
@@ -29318,7 +29318,7 @@
           }
         },
         {
-          "event_index": 11,
+          "event_index": 12,
           "planned_date_offset": "-4 months",
           "care_setting": "Emergency Department",
           "severity": "Severe",
@@ -29352,7 +29352,7 @@
           }
         },
         {
-          "event_index": 12,
+          "event_index": 13,
           "planned_date_offset": "-3 months",
           "care_setting": "Emergency Department",
           "severity": "Severe",
@@ -29451,7 +29451,7 @@
           "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
           "severity": "Mild",
           "linked_emr_event_indices": [
-            8
+            9
           ],
           "linked_past_session_ids": [],
           "attack_type": "None",
@@ -30041,7 +30041,7 @@
       {
         "metadata": {
           "mrn_no": "EV000178",
-          "event_index": 5,
+          "event_index": 6,
           "date_offset": "-1.2 years",
           "setting": "ICU / Intensive Care",
           "severity": "Life Threatening",
@@ -30211,7 +30211,7 @@
       {
         "metadata": {
           "mrn_no": "EV000178",
-          "event_index": 6,
+          "event_index": 7,
           "date_offset": "-1.2 years",
           "setting": "Emergency Department",
           "severity": "Severe",
@@ -30319,7 +30319,7 @@
       {
         "metadata": {
           "mrn_no": "EV000178",
-          "event_index": 7,
+          "event_index": 8,
           "date_offset": "-11 months",
           "setting": "ICU / Intensive Care",
           "severity": "Life Threatening",
@@ -30489,7 +30489,7 @@
       {
         "metadata": {
           "mrn_no": "EV000178",
-          "event_index": 8,
+          "event_index": 9,
           "date_offset": "-8 months",
           "setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -30607,7 +30607,7 @@
       {
         "metadata": {
           "mrn_no": "EV000178",
-          "event_index": 9,
+          "event_index": 10,
           "date_offset": "-7 months",
           "setting": "Outpatient Clinic",
           "severity": "Mild",
@@ -30654,7 +30654,7 @@
       {
         "metadata": {
           "mrn_no": "EV000178",
-          "event_index": 10,
+          "event_index": 11,
           "date_offset": "-4 months",
           "setting": "Outpatient Clinic",
           "severity": "Stable",
@@ -30713,7 +30713,7 @@
       {
         "metadata": {
           "mrn_no": "EV000178",
-          "event_index": 11,
+          "event_index": 12,
           "date_offset": "-4 months",
           "setting": "Emergency Department",
           "severity": "Severe",
@@ -30854,7 +30854,7 @@
       {
         "metadata": {
           "mrn_no": "EV000178",
-          "event_index": 12,
+          "event_index": 13,
           "date_offset": "-3 months",
           "setting": "Emergency Department",
           "severity": "Severe",

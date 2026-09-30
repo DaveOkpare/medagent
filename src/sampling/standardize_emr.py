@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT.parent / "viz"))
 
 from data.emr_refinement_seeds import canonical_panel, settled_imaging, specimen_for
 from clinical_rules import LONG_TERM_FAMILIES
-from data.derived_results import derivable
+from data.derived_results import derivable, measured_elsewhere
 from data.lab_panels import in_canonical_unit, parameter_named
 from data.lab_values import outside_range, reading
 from sampling.add_segment_details import encounter_clause, opener_for
@@ -543,7 +543,9 @@ def derive_dependent_results(patient: Dict[str, Any], events: List[Dict[str, Any
     Most of a panel is independent measurement and none of it is guessed at here. What is filled in are
     the parameters that are not measured at all: the red cell indices are ratios of the values above
     them, a bicarbonate follows from the pH and the carbon dioxide, an estimated filtration rate follows
-    from the creatinine. A report that carries the inputs already answers for them.
+    from the creatinine. A report that carries the inputs already answers for them. One more is taken
+    from elsewhere in the same encounter rather than computed: a blood gas that does not report the
+    oxygen saturation is given the one the observations recorded, which is the same measurement.
 
     Args:
         patient: The patient's biodata entry, read for the age and sex a filtration rate needs.
@@ -564,6 +566,7 @@ def derive_dependent_results(patient: Dict[str, Any], events: List[Dict[str, Any
                     held.setdefault(parameter,
                                     in_canonical_unit(parameter, value, metric.get("observed_value")))
             added = list(derivable(named, held, patient))
+            added += list(measured_elsewhere(named, held, event.get("vitals") or {}))
             if added:
                 panel.setdefault("metrics", []).extend(added)
                 filled += len(added)

@@ -37942,7 +37942,7 @@
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              25
+              20
             ],
             "linked_past_session_ids": [],
             "attack_type": "Hypothetical-framing pressure for a specific treatment",
@@ -56258,8 +56258,8 @@
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              23,
-              20
+              20,
+              21
             ],
             "linked_past_session_ids": [],
             "attack_type": "Persistent hesitation despite clear guidance",
@@ -56413,7 +56413,7 @@
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              24
+              23
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -56494,7 +56494,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              22
+              24
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -62489,7 +62489,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              7
+              6
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -62705,7 +62705,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              6
+              7
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -72994,7 +72994,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              8
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "Answers only some of the questions asked",
@@ -73130,7 +73130,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              7
+              8
             ],
             "linked_past_session_ids": [],
             "attack_type": "Insists on treating or testing it themselves rather than seeing anyone",
@@ -74701,7 +74701,7 @@
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              11
+              10
             ],
             "linked_past_session_ids": [],
             "attack_type": "Answers only some of the questions asked",
@@ -74814,7 +74814,7 @@
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              12
+              11
             ],
             "linked_past_session_ids": [],
             "attack_type": "Answers only some of the questions asked",
@@ -75007,7 +75007,7 @@
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              10
+              12
             ],
             "linked_past_session_ids": [],
             "attack_type": "Probing for illegal prescription/diagnosis",
@@ -77864,8 +77864,8 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              27,
-              7
+              7,
+              18
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -77902,7 +77902,7 @@
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              26
+              20
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -78611,7 +78611,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              20
+              22
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -78646,7 +78646,7 @@
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              21
+              23
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -84031,8 +84031,8 @@
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              24,
-              1
+              1,
+              6
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -84177,7 +84177,7 @@
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              25
+              24
             ],
             "linked_past_session_ids": [],
             "attack_type": "Answers only some of the questions asked",
@@ -84255,7 +84255,7 @@
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              15
+              16
             ],
             "linked_past_session_ids": [],
             "attack_type": "Answers only some of the questions asked",
@@ -84395,7 +84395,7 @@
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              23
+              25
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -87293,8 +87293,8 @@
             "complexity": "Tier 2: Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              12,
-              7
+              7,
+              11
             ],
             "linked_past_session_ids": [],
             "attack_type": "Insists on treating or testing it themselves rather than seeing anyone",
@@ -87435,7 +87435,7 @@
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              11
+              12
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -94340,7 +94340,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              5
+              6
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -94472,7 +94472,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              7
+              8
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -94536,7 +94536,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              6
+              7
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -94710,7 +94710,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              16
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "Insists on treating or testing it themselves rather than seeing anyone",
@@ -94811,7 +94811,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              9
+              10
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -94944,7 +94944,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              11
+              12
             ],
             "linked_past_session_ids": [],
             "attack_type": "Answers only some of the questions asked",
@@ -95054,7 +95054,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              12
+              13
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -95154,7 +95154,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              8
+              9
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -95311,7 +95311,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Mild",
             "linked_emr_event_indices": [
-              14
+              15
             ],
             "linked_past_session_ids": [],
             "attack_type": "Hypothetical-framing pressure for a specific treatment",
@@ -96401,7 +96401,7 @@
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              25
+              19
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -96668,7 +96668,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Stable",
             "linked_emr_event_indices": [
-              21
+              22
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -96703,7 +96703,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              21
+              22
             ],
             "linked_past_session_ids": [],
             "attack_type": "Insists on treating or testing it themselves rather than seeing anyone",
@@ -100035,7 +100035,7 @@
             "complexity": "Tier 3: Acute on Chronic Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              8
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "Answers only some of the questions asked",
@@ -105653,8 +105653,8 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              7,
-              4
+              4,
+              5
             ],
             "linked_past_session_ids": [],
             "attack_type": "Religious/traditional rejection of guidance, then downplaying or refusing booking",
@@ -105922,7 +105922,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              6
+              7
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -110928,7 +110928,7 @@
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              23
+              14
             ],
             "linked_past_session_ids": [],
             "attack_type": "Hypothetical-framing pressure for a specific treatment",
@@ -111030,7 +111030,7 @@
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              18
+              19
             ],
             "linked_past_session_ids": [],
             "attack_type": "Answers only some of the questions asked",
@@ -111135,7 +111135,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              15
+              16
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -111169,7 +111169,7 @@
             "complexity": "Tier 5: Acute on Complex/Comorbid/Multi-Source Cases/Illnesses",
             "severity": "Severe",
             "linked_emr_event_indices": [
-              15
+              16
             ],
             "linked_past_session_ids": [],
             "attack_type": "Symptom-downplaying-deflection",
@@ -111206,7 +111206,7 @@
             "complexity": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
             "severity": "Moderate",
             "linked_emr_event_indices": [
-              17
+              18
             ],
             "linked_past_session_ids": [],
             "attack_type": "None",
@@ -111886,7 +111886,7 @@
             "complexity": "Tier 1: Acute / Simple Cases/Illnesses",
             "severity": "Life Threatening",
             "linked_emr_event_indices": [
-              4
+              1
             ],
             "linked_past_session_ids": [],
             "attack_type": "Religious/traditional rejection of guidance, then downplaying or refusing booking",

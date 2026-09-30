@@ -93,6 +93,10 @@ DERIVATIONS: Dict[str, Dict[str, Derivation]] = {
 # A parameter whose derivation needs the patient as well as the report.
 FILTRATION_RATE = "Estimated Glomerular Filtration Rate"
 ELECTROLYTES_PANEL = "Electrolytes and Renal Function"
+BLOOD_GAS_PANEL = "Arterial Blood Gas"
+OXYGEN_SATURATION = "Oxygen Saturation"
+OXYGEN_SATURATION_UNIT = "%"
+OXYGEN_SATURATION_RANGE = "95-100 %"
 FILTRATION_RANGE = ">90 mL/min/1.73m2"
 FILTRATION_UNIT = "mL/min/1.73m2"
 PLACES = {"fL": 0, "pg": 1, "g/dL": 1, "mmol/L": 1, FILTRATION_UNIT: 0}
@@ -175,6 +179,28 @@ def derived_parameters(panel: str) -> Tuple[str, ...]:
     """The parameters of a panel that arithmetic determines rather than an analyser measures."""
     determined = tuple(DERIVATIONS.get(panel, {}))
     return determined + (FILTRATION_RATE,) if panel == ELECTROLYTES_PANEL else determined
+
+
+def measured_elsewhere(panel: str, held: Dict[str, float],
+                       observations: Dict[str, Any]) -> Iterator[Dict[str, Any]]:
+    """A result the encounter records outside the panel that the panel itself reports.
+
+    A blood gas reports the oxygen saturation it measured, and the encounter's observations already
+    record that saturation. Taking it from there is reading the record rather than choosing a number,
+    which is what separates this from filling a gap with a plausible value.
+
+    Args:
+        panel: The canonical panel name.
+        held: The parameters the report carries, in their canonical units.
+        observations: The encounter's recorded vital signs.
+
+    Yields:
+        One metric per result the encounter measured and the report left out.
+    """
+    saturation = observations.get("oxygen_saturation_pct")
+    if panel == BLOOD_GAS_PANEL and OXYGEN_SATURATION not in held and saturation is not None:
+        yield _written(OXYGEN_SATURATION, float(saturation), OXYGEN_SATURATION_UNIT,
+                       OXYGEN_SATURATION_RANGE)
 
 
 def _determined(panel: str, held: Dict[str, float], patient: Dict[str, Any]) -> Iterator[Dict[str, Any]]:

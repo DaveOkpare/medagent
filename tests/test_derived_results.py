@@ -128,3 +128,27 @@ def test_the_non_hdl_cholesterol_is_the_total_less_the_hdl():
 
 def test_a_panel_this_module_knows_nothing_about_derives_nothing():
     assert list(derivable("Malaria Rapid Diagnostic Test", {"Anything": 1.0}, {})) == []
+
+
+def test_a_blood_gas_takes_the_saturation_the_observations_recorded():
+    from data.derived_results import measured_elsewhere
+    found = list(measured_elsewhere("Arterial Blood Gas", {"pH": 7.3}, {"oxygen_saturation_pct": 94}))
+    assert found[0]["name"] == "Oxygen Saturation"
+    assert found[0]["observed_value"].startswith("94")
+    assert found[0]["is_abnormal"] is True
+
+
+def test_a_gas_that_already_reports_the_saturation_is_left_alone():
+    from data.derived_results import measured_elsewhere
+    held = {"pH": 7.3, "Oxygen Saturation": 97.0}
+    assert list(measured_elsewhere("Arterial Blood Gas", held, {"oxygen_saturation_pct": 94})) == []
+
+
+def test_a_panel_that_does_not_report_a_saturation_is_left_alone():
+    from data.derived_results import measured_elsewhere
+    assert list(measured_elsewhere("Full Blood Count", {}, {"oxygen_saturation_pct": 94})) == []
+
+
+def test_an_encounter_with_no_recorded_saturation_fills_nothing():
+    from data.derived_results import measured_elsewhere
+    assert list(measured_elsewhere("Arterial Blood Gas", {"pH": 7.3}, {})) == []

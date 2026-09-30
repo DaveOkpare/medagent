@@ -8,6 +8,10 @@ numbering is what moves, and every reference to a visit moves with it.
 A visit's content is untouched: the same encounter simply carries a different number, and a
 conversation that was about that encounter is still about it.
 
+Everything that cites a visit by number moves with it: the encounters, the planned timeline, the
+conversations, the working lists of visits still to write, and the evaluation pilot's own extract of
+forty sessions, which embeds a copy of the timeline it was taken from.
+
 Usage:
     python src/sampling/renumber_visits_by_date.py            # apply
     python src/sampling/renumber_visits_by_date.py --dry-run  # report only
@@ -33,6 +37,10 @@ COHORTS: Dict[str, Tuple[str, str, str]] = {
 # How far apart two offsets may read and still mean the same day: '-2 years' and '-24 months' differ
 # by hours once converted, and that is not a story told out of sequence.
 DATE_SLACK_DAYS = 3
+# Lists of visits, keyed by the number the visit carries, which the renumbering has to carry too.
+VISIT_LISTS = ("template_built_visits.json", "encounters_to_write.json")
+# The evaluation pilot embeds a copy of each patient's timeline, so its copy is renumbered as well.
+PILOT_EXTRACT = "eval_pilot_40_sessions.json"
 
 
 def _index_of(event: Dict[str, Any]) -> int:
@@ -145,18 +153,74 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
     seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
     moved: Counter = Counter()
+    settled_by_patient: Dict[str, Dict[int, int]] = {}
     for patient in patients:
         mrn = patient["mrn_no"]
         events = emr.get(mrn) or []
         if not events:
             continue
+        settled = settled_order(events)
         changed = renumber(patient, events, seeds.get(mrn))
         if changed:
             moved[mrn] += changed
+            settled_by_patient[mrn] = settled
     if not dry_run:
         for filename, payload in ((patients_file, patients), (emr_file, emr), (seeds_file, seeds)):
-            (DATA_DIR / filename).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+            _write(filename, payload)
+        _recite_visit_lists(cohort, settled_by_patient)
+        _recite_pilot_extract(settled_by_patient)
     return moved
+
+
+def _recite_visit_lists(cohort: str, settled_by_patient: Dict[str, Dict[int, int]]) -> None:
+    """Point every working list of visits at the numbers those visits now carry.
+
+    Args:
+        cohort: `train` or `eval`.
+        settled_by_patient: Record number to {old visit number: new visit number}.
+    """
+    for filename in VISIT_LISTS:
+        path = DATA_DIR / filename
+        if not path.exists():
+            continue
+        listed = json.loads(path.read_text(encoding="utf-8"))
+        for row in listed.get(cohort) or []:
+            settled = settled_by_patient.get(row.get("mrn_no")) or {}
+            row["event_index"] = settled.get(row.get("event_index"), row.get("event_index"))
+        _write(filename, listed)
+
+
+def _recite_pilot_extract(settled_by_patient: Dict[str, Dict[int, int]]) -> None:
+    """Renumber the pilot's own copy of the timelines it was taken from.
+
+    Args:
+        settled_by_patient: Record number to {old visit number: new visit number}.
+    """
+    path = DATA_DIR / PILOT_EXTRACT
+    if not path.exists():
+        return
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    for row in rows:
+        settled = settled_by_patient.get(row.get("mrn_no"))
+        if not settled:
+            continue
+        for item in row.get("patient", {}).get("expected_event_timeline") or []:
+            item["event_index"] = settled.get(item.get("event_index"), item.get("event_index"))
+        row["patient"]["expected_event_timeline"] = sorted(
+            row["patient"].get("expected_event_timeline") or [],
+            key=lambda item: item.get("event_index") or 0)
+        for event in row.get("emr_timeline") or []:
+            event["metadata"]["event_index"] = settled.get(event["metadata"].get("event_index"),
+                                                           event["metadata"].get("event_index"))
+        row["emr_timeline"] = sorted(row.get("emr_timeline") or [],
+                                     key=lambda event: event["metadata"].get("event_index") or 0)
+        _recite_links(row.get("session") and {"sessions": [row["session"]]}, settled)
+    _write(PILOT_EXTRACT, rows)
+
+
+def _write(filename: str, payload: Any) -> None:
+    """Write one data file back."""
+    (DATA_DIR / filename).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def main() -> None:
