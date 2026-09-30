@@ -33,6 +33,23 @@ BRACKETED = re.compile(r"\(([^)]*)\)")
 QUALIFIED = re.compile(r"\s[-\u2010-\u2015]\s|:")
 
 
+def in_plain_characters(text: object) -> str:
+    """The same text with its typographic characters written plainly, character for character.
+
+    The corpus writes non-breaking hyphens, narrow spaces and subscript digits, so a sentence quoted
+    anywhere else will not match it byte for byte. This folds only those characters, leaving the length
+    of the text and every position in it exactly as they were, which is what lets a caller find a
+    sentence here and splice into the original there.
+
+    Args:
+        text: Clinical prose.
+
+    Returns:
+        The text with each typographic character replaced by its plain equivalent.
+    """
+    return str(text or "").translate(TYPOGRAPHY)
+
+
 def folded(text: object) -> str:
     """The text reduced to what two spellings of it have in common.
 
@@ -45,7 +62,7 @@ def folded(text: object) -> str:
         Lower-cased, with typographic characters and British spellings folded and runs of whitespace
         collapsed.
     """
-    settled = " ".join(str(text or "").translate(TYPOGRAPHY).lower().split())
+    settled = " ".join(in_plain_characters(text).lower().split())
     for british, american in SPELLINGS:
         settled = settled.replace(british, american)
     return settled

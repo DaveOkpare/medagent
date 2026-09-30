@@ -94055,7 +94055,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypoglycemic Coma",
-        "encounter_summary": "Kwabena was brought to the emergency department with unresponsiveness with sweating, found at home 2 hours before arrival after skipping dinner while taking glibenclamide. GCS 8/15, sweaty, tachycardic, capillary glucose 1.6 mmol/L, pupils equal and reactive, no focal signs. Diagnosed with Severe hypoglycaemia with coma (sulfonylurea-related); iV 10% dextrose bolus with maintenance infusion, hourly glucose for at least 24 hours, stop glibenclamide and switch to a safer agent, renal function check.",
+        "encounter_summary": "Kwabena was brought to the emergency department with unresponsiveness with sweating, found at home 2 hours before arrival after swallowing his grandmother's glibenclamide tablets, having skipped dinner. GCS 8/15, sweaty, tachycardic, capillary glucose 1.6 mmol/L, pupils equal and reactive, no focal signs. Diagnosed with Severe hypoglycaemia with coma (sulfonylurea-related); iV 10% dextrose bolus with maintenance infusion, hourly glucose for at least 24 hours, no glucose-lowering drug of his own to stop, renal function check.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Severe hypoglycaemia with coma (sulfonylurea-related)"
@@ -118110,7 +118110,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypoglycemic Coma",
-        "encounter_summary": "Thabang was brought to the emergency department with unresponsiveness with sweating, found at home about 30 minutes before arrival after skipping dinner while taking glibenclamide. GCS 8/15, sweaty, tachycardic, capillary glucose 1.6 mmol/L, pupils equal and reactive, no focal signs. Diagnosed with Severe hypoglycaemia with coma (sulfonylurea-related); iV 10% dextrose bolus with maintenance infusion, hourly glucose for at least 24 hours, stop glibenclamide and switch to a safer agent, renal function check.",
+        "encounter_summary": "Thabang was brought to the emergency department with unresponsiveness with sweating, found at home about 30 minutes before arrival after swallowing his grandmother's glibenclamide tablets, having skipped dinner. GCS 8/15, sweaty, tachycardic, capillary glucose 1.6 mmol/L, pupils equal and reactive, no focal signs. Diagnosed with Severe hypoglycaemia with coma (sulfonylurea-related); iV 10% dextrose bolus with maintenance infusion, hourly glucose for at least 24 hours, no glucose-lowering drug of his own to stop, renal function check.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Severe hypoglycaemia with coma (sulfonylurea-related)"
@@ -118257,7 +118257,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypoglycemic Coma",
-        "encounter_summary": "Thabang was brought to the emergency department with unresponsiveness with sweating, found at home an hour before arrival after skipping dinner while taking glibenclamide. GCS 8/15, sweaty, tachycardic, capillary glucose 1.6 mmol/L, pupils equal and reactive, no focal signs. Diagnosed with Severe hypoglycaemia with coma (sulfonylurea-related); iV 10% dextrose bolus with maintenance infusion, hourly glucose for at least 24 hours, stop glibenclamide and switch to a safer agent, renal function check.",
+        "encounter_summary": "Thabang was brought to the emergency department with unresponsiveness with sweating, found at home an hour before arrival after swallowing his grandmother's glibenclamide tablets, having skipped dinner. GCS 8/15, sweaty, tachycardic, capillary glucose 1.6 mmol/L, pupils equal and reactive, no focal signs. Diagnosed with Severe hypoglycaemia with coma (sulfonylurea-related); iV 10% dextrose bolus with maintenance infusion, hourly glucose for at least 24 hours, no glucose-lowering drug of his own to stop, renal function check.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Severe hypoglycaemia with coma (sulfonylurea-related)"
@@ -159437,7 +159437,7 @@
         "acuity": "Acute / New Presentation",
         "is_condition_related": true,
         "linked_condition": "Hypoglycemic Coma",
-        "encounter_summary": "Juma was brought to the emergency department with unresponsiveness with sweating, found at home 2 hours before arrival after skipping dinner while taking glibenclamide. GCS 8/15, sweaty, tachycardic, capillary glucose 1.6 mmol/L, pupils equal and reactive, no focal signs. Diagnosed with Severe hypoglycaemia with coma (sulfonylurea-related); iV 10% dextrose bolus with maintenance infusion, hourly glucose for at least 24 hours, stop glibenclamide and switch to a safer agent, renal function check.",
+        "encounter_summary": "Juma was brought to the emergency department with unresponsiveness with sweating, found at home 2 hours before arrival after swallowing his grandmother's glibenclamide tablets, having skipped dinner. GCS 8/15, sweaty, tachycardic, capillary glucose 1.6 mmol/L, pupils equal and reactive, no focal signs. Diagnosed with Severe hypoglycaemia with coma (sulfonylurea-related); iV 10% dextrose bolus with maintenance infusion, hourly glucose for at least 24 hours, no glucose-lowering drug of his own to stop, renal function check.",
         "key_highlights": {
           "diagnosis_highlights": [
             "Severe hypoglycaemia with coma (sulfonylurea-related)"
