@@ -1010,7 +1010,8 @@ def _order_shape_problem(order: dict) -> tuple[str | None, Severity]:
         return f"an infusion rate charted as {order.get('dosage')} {unit or 'units'} {frequency}", Severity.WARN
     if repeating and rules.LOADING_DOSE.search(duration):
         return f"a loading dose charted as a repeating '{frequency}' order", Severity.WARN
-    if repeating and rules.SINGLE_DOSE_DRUGS.search(name):
+    if repeating and rules.SINGLE_DOSE_DRUGS.search(name) \
+            and not rules.INTRAVENOUS_IMMUNOGLOBULIN.search(name):
         if rules.SINGLE_DOSE_DURATION.search(duration):
             return f"a single dose charted with frequency '{frequency}'", Severity.INFO
         return f"a once-only drug given '{frequency}' for {duration or 'no stated duration'}", Severity.WARN

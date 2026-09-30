@@ -1,16 +1,19 @@
 """
 Swaps a drug the patient's own record rules out for the one that would be given instead.
 
-Two combinations in this corpus are ones no prescriber would write. A non-selective beta-blocker in a
-patient with asthma can close the airway it is not meant to touch, and tenofovir disoproxil in chronic
-kidney disease of stage 3b or worse is the drug that takes the remaining function away. Both appear in
-visits written for an emergency, where the history sat outside the request.
+Four combinations in this corpus are ones no prescriber would write. A non-selective beta-blocker in a
+patient with asthma can close the airway it is not meant to touch. Tenofovir disoproxil in chronic
+kidney disease of stage 3b or worse is the drug that takes the remaining function away. An aromatic
+anti-epileptic given to somebody who has already had Stevens-Johnson syndrome invites it back. And
+metformin in decompensated liver disease or end-stage kidney disease is the classic lactic acidosis.
+All of them appear in visits written for an emergency, where the history sat outside the request.
 
 The substitute is the drug the same visit would actually have used: hydralazine where the beta-blocker
 was given intravenously to bring a pressure down, a cardioselective beta-blocker where it was an oral
-maintenance order, and abacavir with dolutegravir where the antiretroviral backbone has to leave the
-kidney alone. The note's own prose is rewritten with the order, so the plan names the drug the chart
-holds.
+maintenance order, abacavir with dolutegravir where the antiretroviral backbone has to leave the kidney
+alone, levetiracetam where the anti-epileptic cannot have a benzene ring in it, and insulin where the
+liver and the kidney rule out an oral agent. The note's own prose is rewritten with the order, so the
+plan names the drug the chart holds.
 
 Detection is the viewer's own rule rather than a second copy of it: what the checks flag is what this
 corrects.
@@ -47,6 +50,11 @@ INSTEAD_OF_A_BETA_BLOCKER_BY_VEIN = ("hydralazine", 10.0)
 INSTEAD_OF_A_BETA_BLOCKER_BY_MOUTH = ("bisoprolol", 5.0)
 # The backbone that leaves the kidney alone, in place of tenofovir disoproxil.
 INSTEAD_OF_TENOFOVIR = ("abacavir/lamivudine/dolutegravir", 600.0)
+# The anti-epileptic with no benzene ring, which is why it does not cross-react after Stevens-Johnson.
+INSTEAD_OF_AN_AROMATIC_ANTIEPILEPTIC = ("levetiracetam", 500.0)
+# Glucose control where an oral agent cannot be used at all.
+INSTEAD_OF_METFORMIN = ("insulin isophane", 10.0)
+TWICE_DAILY = Frequency.TWICE_DAILY.value
 
 
 def substitutions(record: checks.PatientRecord) -> Dict[int, Dict[str, Order]]:
@@ -88,6 +96,12 @@ def _instead_of(order: Dict[str, Any], problem: str) -> Optional[Order]:
     if "tenofovir" in problem and rules.TENOFOVIR_DISOPROXIL.search(named):
         drug, dose = INSTEAD_OF_TENOFOVIR
         return _like(order, drug, dose, ORAL, frequency=Frequency.ONCE_DAILY.value)
+    if "aromatic antiepileptic" in problem and rules.AROMATIC_ANTIEPILEPTICS.search(named):
+        drug, dose = INSTEAD_OF_AN_AROMATIC_ANTIEPILEPTIC
+        return _like(order, drug, dose, ORAL, frequency=TWICE_DAILY)
+    if "metformin" in problem and rules.METFORMIN.search(named):
+        drug, dose = INSTEAD_OF_METFORMIN
+        return _like(order, drug, dose, "subcutaneous", frequency=TWICE_DAILY)
     return None
 
 

@@ -1499,7 +1499,8 @@
       "Type 2 Diabetes Mellitus",
       "Dyslipidemia",
       "Obesity",
-      "End-stage renal disease palliative care"
+      "End-stage renal disease palliative care",
+      "Chronic Heart Failure"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -18811,7 +18812,8 @@
     "medical_conditions": [
       "HIV/AIDS (on Antiretroviral Therapy)",
       "Chronic Kidney Disease",
-      "Parkinson's Disease"
+      "Parkinson's Disease",
+      "Asthma"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -20539,7 +20541,8 @@
     "proxy_details": null,
     "mrn_no": "PT000042",
     "medical_conditions": [
-      "Ischemic Heart Disease"
+      "Ischemic Heart Disease",
+      "Chronic Liver Disease / Cirrhosis"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -24111,7 +24114,8 @@
       "Type 2 Diabetes Mellitus",
       "Obesity",
       "Benign Prostatic Hyperplasia",
-      "Chronic post-stroke care"
+      "Chronic post-stroke care",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -31395,7 +31399,8 @@
     "proxy_details": null,
     "mrn_no": "PT000059",
     "medical_conditions": [
-      "Type 1 Diabetes Mellitus"
+      "Type 1 Diabetes Mellitus",
+      "Asthma"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -35889,7 +35894,8 @@
       "Type 2 Diabetes Mellitus",
       "Dyslipidemia",
       "Obesity",
-      "Chronic post-stroke care"
+      "Chronic post-stroke care",
+      "Chronic Heart Failure"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -37199,7 +37205,8 @@
     "proxy_details": null,
     "mrn_no": "PT000072",
     "medical_conditions": [
-      "Oral cancer, tobacco-related"
+      "Oral cancer, tobacco-related",
+      "Chronic Heart Failure"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
@@ -45993,7 +46000,9 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "PT000089",
-    "medical_conditions": [],
+    "medical_conditions": [
+      "Hypertension"
+    ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
@@ -57895,7 +57904,8 @@
       "Obesity",
       "Hypertension",
       "Cerebral Palsy",
-      "Colorectal cancer"
+      "Colorectal cancer",
+      "Chronic Kidney Disease"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -79150,7 +79160,8 @@
       "Epilepsy",
       "Post-polio syndrome / residual paralysis",
       "Peripheral neuropathy, non-diabetic",
-      "Chronic post-stroke care"
+      "Chronic post-stroke care",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "Single Background Chronic Condition",
     "tier": "Tier 2: Chronic Cases/Illnesses",
@@ -94490,7 +94501,9 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "PT000188",
-    "medical_conditions": [],
+    "medical_conditions": [
+      "Hypertension"
+    ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
@@ -100839,7 +100852,8 @@
       "Obesity",
       "Chronic Kidney Disease",
       "Cerebral Palsy",
-      "Chronic post-stroke care"
+      "Chronic post-stroke care",
+      "Asthma"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -174628,7 +174642,8 @@
       "Type 2 Diabetes Mellitus",
       "Dyslipidemia",
       "Obesity",
-      "Nasopharyngeal carcinoma"
+      "Nasopharyngeal carcinoma",
+      "Chronic post-stroke care"
     ],
     "baseline_comorbidity_burden": "Multiple Background Chronic Conditions (Multimorbidity)",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",
@@ -196942,7 +196957,9 @@
     "consultation_type": "Patient querying for self",
     "proxy_details": null,
     "mrn_no": "PT000398",
-    "medical_conditions": [],
+    "medical_conditions": [
+      "Asthma"
+    ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
@@ -234624,7 +234641,8 @@
     "medical_conditions": [
       "Type 2 Diabetes Mellitus",
       "Asthma, chronic management and follow-up",
-      "Chronic post-stroke care"
+      "Chronic post-stroke care",
+      "Hypertension"
     ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",

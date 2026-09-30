@@ -245,7 +245,11 @@ MIN_SINGLE_DOSE_MG: dict[str, float] = {
     "spironolactone": 12.5, "atorvastatin": 5, "amoxicillin": 50,
 }
 # Drugs given once, whatever the frequency field says.
-SINGLE_DOSE_DRUGS = re.compile(r"antitoxin|immunoglobulin(?!.*ivig)|toxoid|tetanus-diphtheria|benzathine"
+# Intravenous immunoglobulin is deliberately spread over two to five days -- a gram per kilogram a day
+# -- so it is the one immunoglobulin a daily schedule is right for. An anti-D or a rabies
+# immunoglobulin is the single dose this pattern is looking for.
+INTRAVENOUS_IMMUNOGLOBULIN = re.compile(r"\bivig\b|intravenous immunoglobulin|immunoglobulin \(ivig\)", re.I)
+SINGLE_DOSE_DRUGS = re.compile(r"antitoxin|immunoglobulin|toxoid|tetanus-diphtheria|benzathine"
                                r"|tenecteplase|alteplase|streptokinase", re.I)
 SINGLE_DOSE_DURATION = re.compile(r"single|once|\bstat\b|1 dose|one dose|^\s*1 day", re.I)
 REPEATING_FREQUENCIES = frozenset({"once daily", "every 24 hours", "twice daily", "every 12 hours",

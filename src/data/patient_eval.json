@@ -29199,7 +29199,9 @@
     "consultation_type": "Mother / Father querying for her child",
     "proxy_details": "Parent presenting concerns for their 4-year-old son",
     "mrn_no": "EV000100",
-    "medical_conditions": [],
+    "medical_conditions": [
+      "Asthma"
+    ],
     "baseline_comorbidity_burden": "No Known Background Chronic Conditions",
     "tier": "Tier 1: Acute / Simple Cases/Illnesses",
     "sociocultural": {
@@ -47847,7 +47849,8 @@
     "medical_conditions": [
       "Chronic Obstructive Pulmonary Disease",
       "Major Depressive Disorder",
-      "Vitiligo"
+      "Vitiligo",
+      "Epilepsy, on treatment"
     ],
     "baseline_comorbidity_burden": "Complex Multi-System / High-Acuity Comorbidity Cluster",
     "tier": "Tier 4: Complex / Comorbid / Multi-Source Cases/Illnesses",

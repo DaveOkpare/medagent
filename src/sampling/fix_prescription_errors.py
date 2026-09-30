@@ -28,6 +28,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
+
+from clinical_rules import DOSES_PER_DAY
 
 from sampling.paediatric_prescribing import with_dose_restated
 from schema.EMR import DosageUnit, Frequency
@@ -98,8 +101,10 @@ WITHDRAWAL_COURSE = "7 days, reducing"
 # The smallest capsule the drug is made in; anything below it is a dose nobody could dispense.
 SMALLEST_CHLORDIAZEPOXIDE_CAPSULE_MG = 5.0
 WITHDRAWAL_CHLORDIAZEPOXIDE_MG = 10.0
-# Maximum licensed daily dose, above which the number belongs to another drug.
-DAILY_MAXIMUM_MG = {"atorvastatin": 80.0, "hydrochlorothiazide": 50.0, "simvastatin": 80.0}
+# Maximum licensed daily dose, above which the number belongs to another drug. A schedule is part of
+# the dose: ten milligrams of amlodipine twice a day is twice its maximum, written as if it were not.
+DAILY_MAXIMUM_MG = {"atorvastatin": 80.0, "hydrochlorothiazide": 50.0, "simvastatin": 80.0,
+                    "amlodipine": 10.0}
 # Levetiracetam charted in micrograms by a subcutaneous or intramuscular route is an
 # interferon beta order under the wrong name; the real drug is an oral tablet.
 # An interferon beta order (30 mcg intramuscular once weekly, for multiple sclerosis) was filled with
@@ -304,8 +309,8 @@ def _correct_order(order: Dict[str, Any], weight_kg: Optional[float], tally: Cou
         order["dosage"] = round(ARTESUNATE_MG_PER_KG * max(weight_kg or 0.0, ARTESUNATE_MIN_WEIGHT_KG), 1)
         tally["artesunate charted at its per-kilogram figure"] += 1
     elif _above_daily_maximum(drug, order):
-        order["dosage"] = DAILY_MAXIMUM_MG[_maximum_key(drug)] / 2
-        tally["dose several times the licensed maximum"] += 1
+        order["dosage"] = DAILY_MAXIMUM_MG[_maximum_key(drug)] / _doses_a_day(order)
+        tally["more of the drug in a day than it is licensed for"] += 1
     if _is_insulin_infusion(drug, order, duration):
         order.update(_insulin_rate(weight_kg))
         tally["an insulin infusion rate charted as a plain dose"] += 1
@@ -354,10 +359,17 @@ def _maximum_key(drug: str) -> str:
 
 
 def _above_daily_maximum(drug: str, order: Dict[str, Any]) -> bool:
+    """Whether the order gives more of the drug in a day than the drug is licensed for."""
     dosage = order.get("dosage")
-    if order.get("dosage_unit") != "mg" or not isinstance(dosage, (int, float)):
+    if order.get("dosage_unit") != DosageUnit.MG.value or not isinstance(dosage, (int, float)):
         return False
-    return any(name in drug and dosage > maximum for name, maximum in DAILY_MAXIMUM_MG.items())
+    a_day = dosage * _doses_a_day(order)
+    return any(name in drug and a_day > maximum for name, maximum in DAILY_MAXIMUM_MG.items())
+
+
+def _doses_a_day(order: Dict[str, Any]) -> int:
+    """How many times a day the order is given, counting an unrecognised schedule as once."""
+    return DOSES_PER_DAY.get(str(order.get("frequency") or ""), 1)
 
 
 RETINOL = re.compile(r"vitamin a|retinol", re.I)
