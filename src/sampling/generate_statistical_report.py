@@ -130,6 +130,38 @@ def laboratory_stats():
     return found
 
 
+def cohort_sizes():
+    """How big each cohort is, read from the data rather than recorded in the prose.
+
+    Returns:
+        Cohort name to (patients, encounters).
+    """
+    sizes = {}
+    for label, patients_file, emr_file in (("train", "patients.json", "emr.json"),
+                                           ("eval", "patient_eval.json", "emr_eval.json")):
+        patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+        emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+        sizes[label] = (len(patients), sum(len(events) for events in emr.values()))
+    return sizes
+
+
+def conversation_grounding():
+    """How the conversations sit against the record, read from the data.
+
+    Returns:
+        How many conversations end in an ambulance, and how many cite more than one visit.
+    """
+    dispatches = citations = 0
+    for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
+        seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        for seed in seeds.values():
+            for session in seed.get("sessions") or []:
+                for segment in session.get("segments") or []:
+                    dispatches += str(segment.get("expected_outcome")) == "EMERGENCY_DISPATCH"
+                    citations += len(segment.get("linked_emr_event_indices") or []) > 1
+    return {"dispatches": dispatches, "multi_cited": citations}
+
+
 def _shortfall(found):
     """How the section says what is left short, so it reads properly when nothing is."""
     if not found["short"]:
@@ -237,10 +269,19 @@ def build():
     story.append(Paragraph(f"Generated {date.today().isoformat()} &mdash; medagent repository", styles["Bodyc"]))
     story.append(Spacer(1, 12))
 
+    sizes = cohort_sizes()
     story.append(Paragraph("1. Scope of this pass", styles["H2c"]))
     story.append(Paragraph(
-        "This report covers two rounds of work against <b>data/session_seeds.json</b> (train, 500 patients) "
-        "and <b>data/session_seeds_eval.json</b> (eval, 229 patients): (1) a statistical rebalance against "
+        f"The corpus holds <b>{sizes['train'][0]:,} train patients</b> across "
+        f"{sizes['train'][1]:,} recorded encounters and <b>{sizes['eval'][0]:,} eval patients</b> across "
+        f"{sizes['eval'][1]:,}, and the sections below record every pass made against it in the order they "
+        "were made. Sections 5 and 6 are computed from the data each time this is built; the passes are the "
+        "history of how it got there, and the counts in them are what that pass moved at the time.",
+        styles["Bodyc"]))
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(
+        "The first two rounds worked against <b>data/session_seeds.json</b> and "
+        "<b>data/session_seeds_eval.json</b> when they held 500 and 229 patients: (1) a statistical rebalance against "
         "explicit numeric targets for discussion_type/category/expected_outcome distribution, condition "
         "removal/reduction, health-belief coverage, and eval cohort growth; and (2) a targeted persona-"
         "consistency sweep checking every segment against its own patient's age, sex, preset "
@@ -1290,6 +1331,68 @@ def build():
         "independent measurement, which no equation gives -- a red cell distribution width, a chloride, a lactate -- "
         "and was asked of the model rather than chosen, because a plausible number picked to fill a gap is a template "
         "value under another name.", styles["Small"]))
+    story.append(PageBreak())
+
+    grounding = conversation_grounding()
+    story.append(Paragraph("4q. Seventeenth pass: the visits nobody wrote down", styles["H2c"]))
+    story.append(Paragraph(
+        "A conversation can describe an ambulance being called and the record hold no visit for it. 268 segments "
+        "did: the person was dispatched as life-threatening and nothing was filed. Another 54 severe presentations "
+        "cited nothing but a routine review years old, and 30 more asked about living with an amputation in patients "
+        "whose records held no amputation anywhere. Each is the same gap from a different side, and the answer is "
+        "the same: write the visit. 326 were planned and written in full through stage two's own encounter prompt "
+        "&mdash; no encounter content on that path is drawn from a template &mdash; and each conversation was then "
+        "pointed at its own visit. "
+        f"The corpus now ends {grounding['dispatches']:,} conversations in an ambulance, and "
+        f"{grounding['multi_cited']:,} cite more than one visit, because a conversation looking back on a long-term "
+        "problem is given every visit the record holds for it rather than the oldest one alone.", styles["Small"]))
+    story.append(Spacer(1, 6))
+    pass17_rows = [
+        ["What was wrong", "Was", "Now", "What was done"],
+        ["A dispatch with no hospital visit", "268", "2",
+         "326 visits planned and written; the two left are patients whose records hold 32 visits, the ceiling"],
+        ["A severe presentation resting on a stable visit years old", "54", "0",
+         "Given the nearer visit as well, rather than moved off the old one"],
+        ["A look-back citing an old visit while a newer one exists", "77", "0",
+         "Given both, and every brief rewritten to name each visit in the order it happened"],
+        ["Laboratory panels identical across three or more patients", "1,144", "0",
+         "Each record moved onto its own numbers within a band that cannot change an abnormal flag, prose included"],
+        ["Serial reports whose results never reached the record", "272", "0",
+         "Restated as the panel they are; two imaging studies moved to the imaging list"],
+        ["One patient's ambulance dispatches", "19", "4",
+         "The rest are urgent referrals, with severity, triage, tools, escalation and briefs all rebuilt"],
+        ["Runs of unrelated catastrophes in one life", "2 patients", "0",
+         "Nine moved to nine new patients of the same country and household, with their conversations"],
+        ["A visit cited by several conversations asking the same thing", "503 groups", "0",
+         "Each conversation given its own facet of the condition, handed out in date order"],
+        ["A listed condition no visit ever recorded", "1", "0",
+         "A vaso-occlusive crisis written for the sickle cell disease her record was already about"],
+        ["A drug the patient's own record rules out", "14", "0",
+         "Beta-blockers in asthma, tenofovir in advanced kidney disease, aromatic anti-epileptics after "
+         "Stevens-Johnson, metformin in decompensated cirrhosis"],
+    ]
+    t17 = Table(pass17_rows, colWidths=[2.1 * inch, 0.6 * inch, 0.5 * inch, 3.3 * inch])
+    t17.setStyle(TableStyle([
+        ("FONTSIZE", (0, 0), (-1, -1), 7),
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#2c3e50")),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.25, colors.HexColor("#cccccc")),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f5f5f5")]),
+    ]))
+    story.append(t17)
+    story.append(Spacer(1, 8))
+    story.append(Paragraph(
+        "<b>Four rules were corrected rather than the data</b>, because each was asking for something that cannot "
+        "be true. A dispatch later than every visit on file is not a gap &mdash; the record stops before it, and the "
+        "ambulance went to whichever hospital was nearest. A traumatic amputation is the same event as the blast "
+        "that caused it, so looking for the cause in strictly earlier visits could never find it. Intravenous "
+        "immunoglobulin given daily over two to five days is how it is given, not a once-only drug repeated. And a "
+        "look-back citing the older visit is only wrong when it cites it <i>alone</i>. Two more were measured and "
+        "dropped: a nitrofurantoin swap that would have touched 84 visits which each say in so many words that there "
+        "is no upper-tract involvement, and a re-pointing of 77 citations whose briefs quote the cited visit word "
+        "for word.", styles["Small"]))
     story.append(PageBreak())
 
     section_num = 5
