@@ -493,3 +493,45 @@ EMERGENCY_RECORD_WINDOW_DAYS = 14.0
 STALE_BASELINE_DAYS = 730.0
 # A new pregnancy dated to before the previous delivery, beyond rounding.
 CONCEPTION_BEFORE_DELIVERY_SLACK_DAYS = 14.0
+# Notes of one episode can be dated a day or two apart; a gestation stated later than this after a
+# delivery belongs to a new pregnancy and must date its conception after the delivery.
+SAME_DELIVERY_EPISODE_DAYS = 3.0
+
+# A panel whose abnormal results all sit within this fraction of another patient's was copied and
+# jittered, not measured. Needs more results than an exact match to rule out coincidence.
+NEAR_COPY_TOLERANCE = 0.10
+NEAR_COPY_MIN_NUMERIC = 4
+
+
+# How a note or a chat names the person it is about: "Rose, a 53-year-old seamstress" and
+# "Ifrah opens this segment" / "Ifrah's mother wants".
+NOTE_SUBJECT = re.compile(r"\b([A-Z][a-z]{2,})(?: [A-Z][a-z]{2,})?,? (?:a |an )?(\d{1,3})[- ]year[- ]old\b")
+CHAT_SUBJECT = re.compile(r"^\s*([A-Z][a-z]{2,})(?:'s)?\b")
+NOT_A_NAME = frozenset({"The", "This", "That", "Patient", "Caregiver", "Proxy", "User", "Their", "His", "Her",
+                        "She", "Day", "Visit", "Chief", "Management", "History", "Known", "Severe", "Acute",
+                        "Mother", "Father", "Adult", "Younger", "Friend", "Parent"})
+# A named person introduced right after one of these words is a relative, not the patient.
+RELATIVE_WORDS = re.compile(r"\b(daughter|son|mother|father|brother|sister|husband|wife|child|grand\w*|niece"
+                            r"|nephew|aunt|uncle|cousin|neighbou?r|friend|colleague|relative)\b\W*$", re.I)
+RELATIVE_LOOKBEHIND_CHARS = 30
+# How much of a name has to match for two spellings to be one person: enough that Rodrigue and
+# Rodrigues are the same man, not so little that Ann and Anthony are.
+NAME_STEM_CHARS = 4
+TITLES = frozenset({"Mr", "Mrs", "Ms", "Miss", "Dr", "Mama", "Baba", "Mzee", "Alhaji", "Hajia", "Madam", "Pastor"})
+# Close copies shared by only three patients can be coincidence; exact copies cannot.
+NEAR_COPY_MIN_PATIENTS = 5
+# Where the name ends in "Rose Namusoke, a 53-year-old" or "Mrs Nwankwo an 81-year-old".
+NAME_BEFORE_AGE = re.compile(r",|\s(?:a|an)\s|\s?\d")
+# Results within one family move together (haemoglobin with haematocrit, LDL with total cholesterol),
+# so similar patients land close by nature. A near copy has to agree across unrelated families.
+ANALYTE_FAMILIES: dict[str, re.Pattern] = {
+    "blood count": re.compile(r"h(a)?emoglobin|h(a)?ematocrit|red (blood )?cell|\brbc\b|mcv|mch|mean cell|platelet"
+                              r"|white|\bwbc\b|\bwcc\b|neutro|lympho", re.I),
+    "electrolytes": re.compile(r"sodium|potassium|chloride|bicarbonate|\bna\b|\bk\b", re.I),
+    "renal": re.compile(r"creatinine|urea|egfr", re.I),
+    "glucose": re.compile(r"glucose|hba1c", re.I),
+    "lipids": re.compile(r"cholesterol|triglyceride|\bhdl\b|\bldl\b", re.I),
+    "liver": re.compile(r"\balt\b|\bast\b|alkaline phosphatase|\balp\b|bilirubin|albumin|\bggt\b", re.I),
+    "coagulation": re.compile(r"\binr\b|prothrombin|\baptt\b", re.I),
+}
+NEAR_COPY_MIN_FAMILIES = 3

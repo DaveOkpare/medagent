@@ -120,14 +120,16 @@ reads live in `clinical_rules.py`, so a false positive is fixed by editing a tab
 | `topic_fixation` | info | one topic in ≥6 segments, or one encounter cited by ≥6 |
 | `self_report_while_incapacitated` / `self_consult_with_dementia` | warn/info | patient types through their own coma or seizure; self-consult with dementia on record |
 | `consultation_mismatch` / `household_mismatch` | warn | proxy type that does not fit the age; elder living with own parents |
-| `copied_lab_panel` | warn | a panel with abnormal results identical, value for value, in 3+ patients |
+| `copied_lab_panel` | warn | a panel with abnormal results identical, value for value, in 3+ patients, or within 10% in 5+ patients when its abnormal results span 3+ analyte families |
+| `emergency_visit_unlinked` | warn | life-threatening dispatch chat citing nothing although its visit (same condition, within 14 days) is on file |
+| `identity_mismatch` | error | note ("Rose, a 53-year-old…") or chat ("Ifrah asks…") names someone other than the patient |
 | `sex_mismatch` (labs) | error | pregnancy or cervical test in a man; PSA or semen test in a woman |
 | `date_leak` | warn | calendar date or generator offset ("from index encounter") written into a note |
 | `stated_age_mismatch` | warn | note gives an age more than 1.5 years off the patient's age at the visit |
 | `adult_drug_in_child` | error | sulfonylurea in a child's record with no diabetes to explain it |
 | `emergency_without_record` | warn | life-threatening dispatch with no hospital visit within 14 days |
 | `emergency_links_stable_visit` | warn | also: severe presentation resting only on stable visits over 2 years old |
-| `pregnancy_timeline` | error | also: gestation dates a conception before the previous delivery |
+| `pregnancy_timeline` | error | also: gestation dates a conception before a delivery or eclampsia more than 3 days earlier |
 
 Date comparisons allow 3 days of slack so that equivalent spellings (`-2 years`
 vs `-24 months`) do not register as regressions.

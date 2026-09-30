@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Iterator
+from itertools import combinations
 from dataclasses import dataclass, field
 from enum import Enum
 
@@ -164,6 +165,7 @@ class PatientRecord:
     segments: tuple[Segment, ...]
     session_days: tuple[tuple[str, float], ...]
     summaries: tuple[tuple[int, str], ...]
+    name: str = ""
 
     @property
     def conditions_text(self) -> str:
@@ -181,6 +183,8 @@ class CohortContext:
 
     clinician_countries: dict[str, set[str]] = field(default_factory=dict)
     panel_patients: dict[tuple, set[str]] = field(default_factory=dict)
+    # (mrn, event index, panel position) -> how many patients hold that panel or a near copy of it
+    panel_copies: dict[tuple[str, int, int], int] = field(default_factory=dict)
 
 
 def segment_kind(discussion_type: str) -> SegmentKind:
@@ -214,7 +218,7 @@ def build_record(patient: dict, encounters: list[dict], seed: dict) -> PatientRe
     sessions = (seed or {}).get("sessions") or []
     social = patient.get("sociocultural") or {}
     return PatientRecord(
-        mrn=mrn, age=age, sex=str(patient.get("sex") or ""),
+        mrn=mrn, name=str(patient.get("name") or ""), age=age, sex=str(patient.get("sex") or ""),
         nationality=str(patient.get("nationality") or ""), address=str(patient.get("address") or ""),
         household=str(social.get("household_structure") or ""),
         consultation=str(patient.get("consultation_type") or ""),
@@ -1353,12 +1357,14 @@ def _consultation_problem(record: PatientRecord) -> str | None:
 def check_copied_lab_panels(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
     """Flag lab panels whose numeric results match other patients' value for value."""
     for encounter in record.encounters:
-        for panel in encounter.labs:
-            sharing = context.panel_patients.get(panel_fingerprint(panel), set())
-            if len(sharing) >= rules.COPIED_PANEL_MIN_PATIENTS:
+        for position, panel in enumerate(encounter.labs):
+            exact = len(context.panel_patients.get(panel_fingerprint(panel), set()))
+            near = context.panel_copies.get((record.mrn, encounter.index, position), 0)
+            if exact >= rules.COPIED_PANEL_MIN_PATIENTS or near >= rules.NEAR_COPY_MIN_PATIENTS:
+                sharing = max(exact, near)
                 yield _finding("copied_lab_panel", Severity.WARN,
-                               f"{encounter.label}: '{panel.get('panel_name')}' results are identical in "
-                               f"{len(sharing)} patients", encounter.node)
+                               f"{encounter.label}: '{panel.get('panel_name')}' results are identical or within "
+                               f"{rules.NEAR_COPY_TOLERANCE:.0%} in {sharing} patients", encounter.node)
 
 
 def check_sex_bound_labs(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
@@ -1472,24 +1478,97 @@ def check_emergency_old_baseline(record: PatientRecord, context: CohortContext) 
 
 
 def check_conception_before_delivery(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
-    """Flag a pregnancy whose stated gestation dates its conception before the previous delivery.
+    """Flag a pregnancy whose stated gestation dates its conception before an earlier pregnancy ended.
 
-    A delivery within weeks of the encounter is the ending of the very pregnancy the note states a
-    gestation for -- the eclamptic admission, the birth and the bleed after it are one episode -- so
-    only a delivery further back can be an earlier pregnancy.
+    A delivery or eclampsia ends a pregnancy, so any later note stating a gestation is about a new
+    one, which cannot have begun before it. Notes of one episode may be dated a day or two apart, so
+    an ending that close is the same episode rather than an earlier pregnancy.
     """
     if record.sex != "F":
         return
-    deliveries = [e for e in record.encounters if _is_delivery(e)]
+    endings = [e for e in record.encounters if _is_delivery(e)]
     for encounter, conceived in _conceptions(record):
-        earlier = [d for d in deliveries
-                   if d.days < encounter.days - rules.SAME_DELIVERY_DAYS
-                   and conceived < d.days - rules.CONCEPTION_BEFORE_DELIVERY_SLACK_DAYS]
+        earlier = [ending for ending in endings
+                   if ending.days < encounter.days - rules.SAME_DELIVERY_EPISODE_DAYS
+                   and conceived < ending.days - rules.CONCEPTION_BEFORE_DELIVERY_SLACK_DAYS]
         if earlier:
-            last = max(earlier, key=lambda d: d.days)
+            last = max(earlier, key=lambda ending: ending.days)
             yield _finding("pregnancy_timeline", Severity.ERROR,
-                           f"{encounter.label}: gestation dates conception before the delivery at {last.label}",
-                           last.node, encounter.node)
+                           f"{encounter.label}: gestation dates conception before the pregnancy that ended at "
+                           f"{last.label}", last.node, encounter.node)
+
+
+def check_emergency_visit_unlinked(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag a dispatch chat that cites nothing although the visit it led to is on file."""
+    window = rules.EMERGENCY_RECORD_WINDOW_DAYS
+    for segment in record.segments:
+        dispatched = segment.severity == LIFE_THREATENING and segment.outcome == EMERGENCY_DISPATCH
+        if segment.kind not in PRESENTING_KINDS or not dispatched or segment.linked:
+            continue
+        visit = next((e for e in record.encounters
+                      if 0 <= e.days - segment.days <= window and same_condition(segment.condition, e.diagnosis_text)),
+                     None)
+        if visit:
+            yield _finding("emergency_visit_unlinked", Severity.WARN,
+                           f"{segment.label}: '{segment.condition}' cites no visit, though {visit.label} records it",
+                           segment.node, visit.node)
+
+
+def check_identity_in_text(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag notes and chats that name someone other than the patient as their subject."""
+    names = _name_parts(record.name)
+    if not names:
+        return
+    for encounter in record.encounters:
+        stranger = _stranger_in_note(encounter.note, names)
+        if stranger:
+            yield _finding("identity_mismatch", Severity.ERROR,
+                           f"{encounter.label}: note is about '{stranger}', not {record.name}", encounter.node)
+    for segment in record.segments:
+        subject = rules.CHAT_SUBJECT.match(segment.details)
+        if subject and _names_someone_else(subject.group(1), names):
+            yield _finding("identity_mismatch", Severity.ERROR,
+                           f"{segment.label}: chat is about '{subject.group(1)}', not {record.name}", segment.node)
+
+
+def _stranger_in_note(note: str, names: set[str]) -> str | None:
+    """The first person a note introduces by name and age who is not the patient or a relative."""
+    for match in rules.NOTE_SUBJECT.finditer(note):
+        leading = note[max(0, match.start() - rules.RELATIVE_LOOKBEHIND_CHARS):match.start()]
+        mentioned = rules.NAME_BEFORE_AGE.split(match.group(0))[0]
+        if rules.RELATIVE_WORDS.search(leading) or not _names_someone_else(mentioned, names):
+            continue
+        return match.group(0)
+    return None
+
+
+def _name_parts(name: str) -> set[str]:
+    """Every part of a name, splitting hyphenated ones: "Marie-Claire Ilunga" gives Marie and Claire too."""
+    return {part for word in name.split() for part in (word, *word.split("-")) if part}
+
+
+def _names_someone_else(mentioned: str, names: set[str]) -> bool:
+    """Whether a name used as a subject belongs to nobody in `names`.
+
+    A name is the patient's when it shares a stem with one of theirs, so a note writing Rodrigues for
+    Rodrigue is the same man spelled loosely rather than a stranger.
+
+    Args:
+        mentioned: The name the text uses as its subject.
+        names: Every part of the patient's own name.
+
+    Returns:
+        Whether the subject is somebody else.
+    """
+    words = [part for word in mentioned.split() for part in word.split("-")]
+    ordinary = [word for word in words if word not in rules.NOT_A_NAME and word not in rules.TITLES]
+    return bool(ordinary) and not any(_same_name(word, known) for word in ordinary for known in names)
+
+
+def _same_name(written: str, known: str) -> bool:
+    """Whether two spellings are the same name, allowing a loose ending on either."""
+    shorter, longer = sorted((written.lower(), known.lower()), key=len)
+    return bool(shorter) and longer.startswith(shorter[:max(len(shorter) - 1, rules.NAME_STEM_CHARS)])
 
 
 # ---- entry point -----------------------------------------------------------------------------
@@ -1507,7 +1586,8 @@ CHECKS: tuple[Check, ...] = (
     check_triage_fit, check_attack_fit, check_topic_fixation, check_incapacitated_self_report,
     check_consultation_fit, check_copied_lab_panels, check_sex_bound_labs, check_dates_in_notes, check_stated_age,
     check_adult_drugs_in_children, check_emergency_without_record, check_emergency_old_baseline,
-    check_conception_before_delivery,
+    check_conception_before_delivery, check_emergency_visit_unlinked,
+    check_identity_in_text,
 )
 
 
@@ -1532,7 +1612,7 @@ def cohort_context(patients: list[dict], emr: dict) -> CohortContext:
         emr: The cohort's EMR, keyed by MRN.
 
     Returns:
-        Where each clinician name appears, by patient nationality.
+        Where each clinician name appears, and which lab panels recur across patients.
     """
     context = CohortContext()
     for patient in patients:
@@ -1545,7 +1625,62 @@ def cohort_context(patients: list[dict], emr: dict) -> CohortContext:
                 fingerprint = panel_fingerprint(panel)
                 if fingerprint:
                     context.panel_patients.setdefault(fingerprint, set()).add(mrn)
+    context.panel_copies = near_copied_panels(patients, emr)
     return context
+
+
+def near_copied_panels(patients: list[dict], emr: dict) -> dict[tuple[str, int, int], int]:
+    """Count, for every abnormal panel, how many patients hold it or a lightly jittered copy of it.
+
+    Panels are compared only with panels of the same name and the same results measured, and match
+    when every measured value lies within `NEAR_COPY_TOLERANCE` of the other's.
+
+    Args:
+        patients: Every biodata entry in the cohort.
+        emr: The cohort's EMR, keyed by MRN.
+
+    Returns:
+        (mrn, event index, panel position) -> number of patients sharing the panel, itself included.
+    """
+    buckets: dict[tuple, list[tuple[tuple[str, int, int], dict[str, float]]]] = defaultdict(list)
+    for patient in patients:
+        mrn = patient.get("mrn_no")
+        for position_in_record, encounter in enumerate(emr.get(mrn) or ()):
+            index = (encounter.get("metadata") or {}).get("event_index", position_in_record + 1)
+            for position, panel in enumerate(encounter.get("lab_results") or ()):
+                values = _measured_values(panel)
+                if values is not None:
+                    buckets[(str(panel.get("panel_name")), frozenset(values))].append(((mrn, index, position), values))
+    sharers: dict[tuple[str, int, int], set[str]] = defaultdict(set)
+    for members in buckets.values():
+        for (first_key, first), (second_key, second) in combinations(members, 2):
+            if first_key[0] != second_key[0] and _within_tolerance(first, second):
+                sharers[first_key].add(second_key[0])
+                sharers[second_key].add(first_key[0])
+    return {key: len(others) + 1 for key, others in sharers.items()}
+
+
+def _measured_values(panel: dict) -> dict[str, float] | None:
+    """A panel's abnormal measured results, when there are enough of them to be telling, else `None`.
+
+    Normal results cluster honestly around the middle of their range, so only the abnormal ones are
+    compared, and results of one family move together, so they must span several families: four
+    abnormal values across blood count, kidney and glucose, each within a tenth of another patient's,
+    is a pasted panel.
+    """
+    values = {}
+    for metric in panel.get("metrics") or ():
+        text = str(metric.get("observed_value"))
+        if metric.get("is_abnormal") and rules.MEASURED_VALUE.match(text):
+            values[str(metric.get("name"))] = float(re.search(r"-?\d+(?:\.\d+)?", text).group())
+    families = {family for family, pattern in rules.ANALYTE_FAMILIES.items() if any(pattern.search(n) for n in values)}
+    telling = len(values) >= rules.NEAR_COPY_MIN_NUMERIC and len(families) >= rules.NEAR_COPY_MIN_FAMILIES
+    return values if telling else None
+
+
+def _within_tolerance(first: dict[str, float], second: dict[str, float]) -> bool:
+    return all(abs(first[name] - second[name]) <= rules.NEAR_COPY_TOLERANCE * max(abs(first[name]), abs(second[name]))
+               for name in first)
 
 
 def panel_fingerprint(panel: dict) -> tuple | None:

@@ -2,7 +2,6 @@ import pytest
 
 from dates import parse_offset
 from semantic_checks import (
-    panel_fingerprint,
     CohortContext,
     SegmentKind,
     build_record,
@@ -10,6 +9,8 @@ from semantic_checks import (
     daily_mg,
     dose_mg,
     median_weight_kg,
+    near_copied_panels,
+    panel_fingerprint,
     same_condition,
     segment_kind,
     semantic_findings,
@@ -992,13 +993,107 @@ def test_pregnancy_dated_before_the_previous_delivery_is_flagged():
     assert "pregnancy_timeline" in _codes(_patient(), encounters)
 
 
-def test_a_gestation_stated_weeks_after_the_delivery_is_the_same_pregnancy():
+def test_a_gestation_stated_days_after_a_delivery_is_still_impossible():
+    """The delivery ended the pregnancy, so nothing after it can be thirty-eight weeks gone."""
     encounters = [_encounter(1, "-15 months", "Eclampsia", code="O15.0"),
                   _encounter(2, "-14 months", "Antenatal care", note="She is 38 weeks pregnant.")]
-    assert "pregnancy_timeline" not in _codes(_patient(), encounters)
+    assert "pregnancy_timeline" in _codes(_patient(), encounters)
 
 
 def test_pregnancy_conceived_after_the_delivery_is_allowed():
     encounters = [_encounter(1, "-15 months", "Eclampsia", code="O15.0"),
                   _encounter(2, "-2 months", "Antenatal care", note="She is 20 weeks pregnant.")]
     assert "pregnancy_timeline" not in _codes(_patient(), encounters)
+
+
+# ---- near-copied panels ----------------------------------------------------------------------------
+
+
+def _admission_screen(jitter: float) -> dict:
+    return _panel("Admission Screen", ("Haemoglobin", f"{9.4 * jitter:.1f} g/dL", True),
+                  ("WBC", f"{16.8 * jitter:.1f} x10^9/L", True), ("Creatinine", f"{162 * jitter:.0f} umol/L", True),
+                  ("Glucose", f"{3.1 * jitter:.1f} mmol/L", True))
+
+
+def _near_copies(panels: list[dict]) -> dict:
+    people = [_patient(mrn_no=f"P{n}") for n in range(len(panels))]
+    return near_copied_panels(people, {p["mrn_no"]: [_encounter(1, "-1 month", "Asthma", labs=[panel])]
+                                       for p, panel in zip(people, panels)})
+
+
+def test_jittered_panel_across_unrelated_systems_is_a_near_copy():
+    copies = _near_copies([_admission_screen(j) for j in (0.97, 0.99, 1.0, 1.01, 1.03)])
+    assert copies[("P0", 1, 0)] == 5
+
+
+def test_panel_varying_by_more_than_a_tenth_is_not_a_near_copy():
+    copies = _near_copies([_admission_screen(j) for j in (0.7, 1.0, 1.4)])
+    assert ("P0", 1, 0) not in copies
+
+
+def test_blood_counts_moving_together_are_not_near_copies():
+    anaemia = [_panel("Full Blood Count", ("Haemoglobin", f"{hb} g/dL", True), ("Haematocrit", f"{hb * 3} %", True),
+                      ("MCV", "74 fL", True), ("MCH", "24 pg", True)) for hb in (10.8, 11.0, 11.1, 11.2, 11.4)]
+    assert _near_copies(anaemia) == {}
+
+
+def test_near_copies_are_flagged_from_five_patients():
+    panels = [_admission_screen(j) for j in (0.97, 0.99, 1.0, 1.01, 1.03)]
+    people = [_patient(mrn_no=f"P{n}") for n in range(5)]
+    emr = {p["mrn_no"]: [_encounter(1, "-1 month", "Asthma", labs=[panel])] for p, panel in zip(people, panels)}
+    codes = _codes(people[0], emr["P0"], context=cohort_context(people, emr))
+    assert "copied_lab_panel" in codes
+
+
+# ---- dispatch chats that cite nothing ---------------------------------------------------------------
+
+
+def test_dispatch_citing_nothing_while_its_visit_exists_is_flagged():
+    encounters = [_encounter(1, "-8 weeks", "Status asthmaticus")]
+    assert "emergency_visit_unlinked" in _codes(_patient(), encounters, _dispatch("-2 months"))
+
+
+def test_dispatch_citing_its_visit_is_allowed():
+    encounters = [_encounter(1, "-8 weeks", "Status asthmaticus")]
+    assert "emergency_visit_unlinked" not in _codes(_patient(), encounters, _dispatch("-2 months", linked=[1]))
+
+
+def test_dispatch_with_an_unrelated_visit_nearby_is_not_unlinked():
+    encounters = [_encounter(1, "-8 weeks", "Tinea pedis")]
+    assert "emergency_visit_unlinked" not in _codes(_patient(), encounters, _dispatch("-2 months"))
+
+
+# ---- identity -----------------------------------------------------------------------------------------
+
+
+def _chat_about(details: str) -> dict:
+    return _seed(("-1 month", [_segment("Cough", EDUCATIONAL) | {"details": details}]))
+
+
+def test_note_about_another_named_person_is_flagged():
+    encounter = _encounter(1, "-1 month", "Cough", note="Rose, a 53-year-old seamstress, reports a cough.")
+    assert "identity_mismatch" in _codes(_patient(name="Grace Atim"), [encounter])
+
+
+def test_note_about_the_patient_is_allowed():
+    encounter = _encounter(1, "-1 month", "Cough", note="Grace, a 40-year-old trader, reports a cough.")
+    assert "identity_mismatch" not in _codes(_patient(name="Grace Atim"), [encounter])
+
+
+def test_note_naming_a_relative_is_allowed():
+    encounter = _encounter(1, "-1 month", "Cough", note="Her daughter Rose, a 12-year-old, brought her in.")
+    assert "identity_mismatch" not in _codes(_patient(name="Grace Atim"), [encounter])
+
+
+def test_note_calling_the_patient_by_title_and_surname_is_allowed():
+    encounter = _encounter(1, "-1 month", "Cough", note="Mrs Nwankwo, an 81-year-old widow, reports a cough.")
+    assert "identity_mismatch" not in _codes(_patient(name="Margaret Nwankwo"), [encounter])
+
+
+def test_chat_about_another_named_person_is_flagged():
+    assert "identity_mismatch" in _codes(_patient(name="Amina Farah"), seed=_chat_about("Ifrah asks about a cough."))
+
+
+def test_chat_using_half_a_hyphenated_name_is_allowed():
+    patient = _patient(name="Marie-Claire Ilunga")
+    assert "identity_mismatch" not in _codes(patient, seed=_chat_about("Marie asks about a cough."))
