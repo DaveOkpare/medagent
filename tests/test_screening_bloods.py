@@ -63,3 +63,50 @@ def test_every_result_carries_a_range_and_a_unit():
     for metric in screen_for(_patient(), _event(1, "Scabies"))["metrics"]:
         assert metric["reference_range"]
         assert metric["observed_value"].split()[-1]
+
+
+# ---- one blood draw, one number ------------------------------------------------------------------
+
+
+def test_the_screen_takes_an_analyte_the_admission_day_already_reports():
+    """The screen and the day-one count are one draw, so two haemoglobins would be two draws."""
+    event = {"metadata": {"mrn_no": "PT1", "event_index": 2, "linked_condition": "Migraine",
+                          "diagnoses": []},
+             "lab_results": [{"panel_name": "Full Blood Count", "day": 1,
+                              "metrics": [{"name": "Hb", "observed_value": "9.4 g/dL",
+                                           "reference_range": "12.0-16.0 g/dL"}]}]}
+    screen = screen_for({"mrn_no": "PT1", "age": 52, "sex": "M"}, event)
+    haemoglobin = next(m for m in screen["metrics"] if m["name"] == "Haemoglobin")
+    assert haemoglobin["observed_value"] == "9.4 g/dL"
+    assert haemoglobin["reference_range"] == "12.0-16.0 g/dL"
+
+
+def test_an_analyte_nothing_else_reports_is_still_drawn():
+    event = {"metadata": {"mrn_no": "PT1", "event_index": 2, "linked_condition": "Migraine",
+                          "diagnoses": []},
+             "lab_results": [{"panel_name": "Full Blood Count", "day": 1,
+                              "metrics": [{"name": "Hb", "observed_value": "9.4 g/dL"}]}]}
+    screen = screen_for({"mrn_no": "PT1", "age": 52, "sex": "M"}, event)
+    sodium = next(m for m in screen["metrics"] if m["name"] == "Sodium")
+    assert sodium["observed_value"].endswith(" mmol/L")
+
+
+def test_a_later_day_is_a_second_draw_and_is_not_taken():
+    event = {"metadata": {"mrn_no": "PT1", "event_index": 2, "linked_condition": "Migraine",
+                          "diagnoses": []},
+             "lab_results": [{"panel_name": "Full Blood Count", "day": 4,
+                              "metrics": [{"name": "Hb", "observed_value": "9.4 g/dL"}]}]}
+    screen = screen_for({"mrn_no": "PT1", "age": 52, "sex": "M"}, event)
+    haemoglobin = next(m for m in screen["metrics"] if m["name"] == "Haemoglobin")
+    assert haemoglobin["observed_value"] != "9.4 g/dL"
+
+
+def test_the_flag_reads_the_number_the_report_prints():
+    """A potassium drawn at 3.4999 prints as 3.5, which is inside a 3.5-5.1 range."""
+    for index in range(1, 40):
+        screen = screen_for(_patient(), _event(index, "Migraine"))
+        for result in screen["metrics"]:
+            value = float(result["observed_value"].split()[0])
+            low, high = (float(bound) for bound in
+                         result["reference_range"].split()[0].replace("–", "-").split("-"))
+            assert result["is_abnormal"] == (value < low or value > high), result

@@ -51,6 +51,20 @@ SYSTEMICALLY_UNWELL = re.compile(
     re.I)
 # How finely a value is drawn from its band.
 STEPS = 40
+# The screen and the other panels of the admission day are one blood draw, so an analyte another of
+# them already reports is the same number in both. Drawing it twice gave one admission a haemoglobin
+# of 14.5 on its screen and 9.4 on its full blood count, from blood taken the same morning.
+ADMISSION_DAY = 1
+ALSO_WRITTEN = {
+    "Haemoglobin": ("haemoglobin", "hemoglobin", "hb"),
+    "White cell count": ("white cell count", "white blood cell count", "total white cell count",
+                         "wbc", "wcc", "leucocyte count", "leukocyte count"),
+    "Sodium": ("sodium", "serum sodium", "na", "na+"),
+    "Potassium": ("potassium", "serum potassium", "k", "k+"),
+    "Creatinine": ("creatinine", "serum creatinine", "cr"),
+    "Random blood glucose": ("random blood glucose", "random glucose", "blood glucose",
+                             "plasma glucose", "glucose", "rbg"),
+}
 
 
 def screen_for(patient: Dict[str, Any], event: Dict[str, Any]) -> Dict[str, Any]:
@@ -66,9 +80,39 @@ def screen_for(patient: Dict[str, Any], event: Dict[str, Any]) -> Dict[str, Any]
     age = float(patient.get("age") or 40.0)
     unwell = bool(SYSTEMICALLY_UNWELL.search(_what_it_is_about(event)))
     key = f"{patient.get('mrn_no')}|{event['metadata'].get('event_index')}"
-    metrics = [_metric(parameter, unit, places, age, patient.get("sex"), unwell, key)
+    drawn_already = reported_on_the_admission_day(event)
+    metrics = [drawn_already.get(parameter)
+               or _metric(parameter, unit, places, age, patient.get("sex"), unwell, key)
                for parameter, unit, _, places in SCREEN]
     return {"panel_name": PANEL_NAME, "specimen": SPECIMEN, "metrics": metrics}
+
+
+def reported_on_the_admission_day(event: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    """The screen's own analytes that another panel of the admission day already reports.
+
+    Args:
+        event: The visit, read for the panels it holds.
+
+    Returns:
+        Screen parameter name to the result that panel records, named as the screen names it.
+    """
+    found: Dict[str, Dict[str, Any]] = {}
+    for panel in event.get("lab_results") or []:
+        if PANEL_NAME in str(panel.get("panel_name") or ""):
+            continue
+        if panel.get("day") not in (None, ADMISSION_DAY):
+            continue
+        for metric in panel.get("metrics") or []:
+            parameter = _screen_parameter_for(str(metric.get("name") or ""))
+            if parameter and parameter not in found:
+                found[parameter] = {**metric, "name": parameter}
+    return found
+
+
+def _screen_parameter_for(written: str) -> Optional[str]:
+    """Which of the screen's analytes a panel's own name for a result is, if any."""
+    folded = written.strip().lower()
+    return next((parameter for parameter, aliases in ALSO_WRITTEN.items() if folded in aliases), None)
 
 
 def _what_it_is_about(event: Dict[str, Any]) -> str:
@@ -81,14 +125,18 @@ def _what_it_is_about(event: Dict[str, Any]) -> str:
 def _metric(parameter: str, unit: str, places: int, age: float, sex: Optional[str], unwell: bool,
             key: str) -> Dict[str, Any]:
     """One result of the screen, drawn from this patient's own band."""
-    low, high = band_for(parameter, age, sex)
+    band = band_for(parameter, age, sex)
+    low, high = band
     value = low + (high - low) * _within_the_band(f"{key}|{parameter}")
     if unwell:
         value *= WHEN_SYSTEMICALLY_UNWELL.get(parameter, 1.0)
-    written = f"{round(value, places):g} {unit}" if places else f"{round(value):g} {unit}"
-    reference = reference_for(parameter, unit, age, sex)
-    return {"name": parameter, "observed_value": written, "reference_range": reference,
-            "is_abnormal": not _inside(value, band_for(parameter, age, sex))}
+    # The flag reads the number the report prints, not the draw behind it. A potassium drawn at 3.4999
+    # prints as 3.5, which is inside a 3.5-5.1 range, and a flag that disagreed with the number beside
+    # it was set abnormal here and normal again by the pass that reconciles the two, every run.
+    rounded = round(value, places) if places else round(value)
+    return {"name": parameter, "observed_value": f"{rounded:g} {unit}",
+            "reference_range": reference_for(parameter, unit, age, sex),
+            "is_abnormal": not _inside(rounded, band)}
 
 
 def band_for(parameter: str, age: float, sex: Optional[str]) -> Tuple[float, float]:
