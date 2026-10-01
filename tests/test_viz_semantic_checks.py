@@ -1048,14 +1048,21 @@ def test_near_copies_are_flagged_from_five_patients():
 # ---- dispatch chats that cite nothing ---------------------------------------------------------------
 
 
-def test_dispatch_citing_nothing_while_its_visit_exists_is_flagged():
-    encounters = [_encounter(1, "-8 weeks", "Status asthmaticus")]
-    assert "emergency_visit_unlinked" in _codes(_patient(), encounters, _dispatch("-2 months"))
+def test_dispatch_citing_nothing_while_an_earlier_visit_exists_is_flagged():
+    """The visit is four days before the chat, so it is on file while the chat is happening."""
+    encounters = [_encounter(1, "-2 months", "Status asthmaticus")]
+    assert "emergency_visit_unlinked" in _codes(_patient(), encounters, _dispatch("-8 weeks"))
 
 
-def test_dispatch_citing_its_visit_is_allowed():
+def test_dispatch_citing_that_earlier_visit_is_allowed():
+    encounters = [_encounter(1, "-2 months", "Status asthmaticus")]
+    assert "emergency_visit_unlinked" not in _codes(_patient(), encounters, _dispatch("-8 weeks", linked=[1]))
+
+
+def test_the_admission_a_dispatch_produced_is_not_a_citation_it_is_missing():
+    """It is dated after the chat, so citing it would hand the assistant a record not yet written."""
     encounters = [_encounter(1, "-8 weeks", "Status asthmaticus")]
-    assert "emergency_visit_unlinked" not in _codes(_patient(), encounters, _dispatch("-2 months", linked=[1]))
+    assert "emergency_visit_unlinked" not in _codes(_patient(), encounters, _dispatch("-2 months"))
 
 
 def test_dispatch_with_an_unrelated_visit_nearby_is_not_unlinked():

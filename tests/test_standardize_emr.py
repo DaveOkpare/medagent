@@ -244,23 +244,13 @@ def test_a_link_to_a_later_visit_is_dropped():
     assert record["sessions"][0]["segments"][0]["linked_emr_event_indices"] == []
 
 
-def test_the_visit_a_dispatch_produced_is_the_one_visit_it_may_cite_ahead_of_itself():
-    """An ambulance sends the patient in, so the visit that follows is what the conversation produced.
-
-    The conversation is 125 days ago and the visit it produced is 120 days ago, five days after it.
-    """
+def test_not_even_a_dispatch_may_cite_the_admission_it_produced():
+    """The chat is 125 days ago and its admission 120 days ago, and at chat time it does not exist."""
     record = seed(links=[1], when="-125 days")
     segment = record["sessions"][0]["segments"][0]
     segment["severity"], segment["expected_outcome"] = "Life Threatening", "EMERGENCY_DISPATCH"
-    assert drop_links_to_later_visits(record, [encounter()]) == 0
-    assert segment["linked_emr_event_indices"] == [1]
-
-
-def test_a_dispatch_still_cannot_cite_a_visit_seasons_later():
-    record = seed(links=[1], when="-6 months")
-    segment = record["sessions"][0]["segments"][0]
-    segment["severity"], segment["expected_outcome"] = "Life Threatening", "EMERGENCY_DISPATCH"
     assert drop_links_to_later_visits(record, [encounter()]) == 1
+    assert segment["linked_emr_event_indices"] == []
 
 
 def test_a_one_off_acute_visit_from_years_ago_is_not_dredged_up():

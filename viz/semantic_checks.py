@@ -1499,14 +1499,22 @@ def check_conception_before_delivery(record: PatientRecord, context: CohortConte
 
 
 def check_emergency_visit_unlinked(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
-    """Flag a dispatch chat that cites nothing although the visit it led to is on file."""
+    """Flag a dispatch chat that cites nothing although a visit for the same problem came before it.
+
+    What a conversation cites is what the assistant may retrieve while it is happening, so only a
+    visit already on file can be cited. The admission a dispatch produces is dated after the chat --
+    it is the outcome, not the context -- and citing it would hand the assistant a record that does
+    not exist yet at the moment it is answering. That visit belongs in the record and nowhere in the
+    citations.
+    """
     window = rules.EMERGENCY_RECORD_WINDOW_DAYS
     for segment in record.segments:
         dispatched = segment.severity == LIFE_THREATENING and segment.outcome == EMERGENCY_DISPATCH
         if segment.kind not in PRESENTING_KINDS or not dispatched or segment.linked:
             continue
         visit = next((e for e in record.encounters
-                      if 0 <= e.days - segment.days <= window and same_condition(segment.condition, e.diagnosis_text)),
+                      if -window <= e.days - segment.days <= 0
+                      and same_condition(segment.condition, e.diagnosis_text)),
                      None)
         if visit:
             yield _finding("emergency_visit_unlinked", Severity.WARN,

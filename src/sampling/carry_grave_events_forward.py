@@ -23,7 +23,8 @@ import argparse
 import json
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -43,6 +44,7 @@ INTENSIVE_CARE = "ICU"
 # How long after a catastrophe a visit is still the visit that follows it.
 CARRIES_FORWARD_DAYS = 90
 DAYS_PER_WEEK = 7
+DAYS_PER_MONTH = 30.44
 # Where the sentence goes, in the order the fields are tried. An interval history is where a
 # consultation says what has happened since the last one, which is exactly what this is.
 INTERVAL_FIELDS = ("interval_history", "subjective", "reason_for_visit", "hospital_course_narrative",
@@ -50,6 +52,13 @@ INTERVAL_FIELDS = ("interval_history", "subjective", "reason_for_visit", "hospit
 # How the sentence reads. The gap is given in the unit that reads naturally at that distance.
 CARRIED_FORWARD = ("{gap} {patient} was {where} with {condition}{outcome}, and that admission is the "
                    "background to this consultation.")
+# The sentence this pass writes, whatever interval and illness it named. A note that carries one is
+# rewritten rather than given a second: the gap is measured from the visit, so a visit that moves or a
+# discharge that is reworded changes the sentence, and recognising only the exact text left the old one
+# in place and prepended the new.
+CARRIED_FORWARD_ALREADY = re.compile(
+    r"\d+\s+(?:days?|weeks?|months?) ago .{0,400}?, and that admission is the background to this "
+    r"consultation\.\s*")
 DISCHARGED_AS = " and was discharged {condition}"
 WHERE = {INTENSIVE_CARE: "in intensive care", "Emergency Department": "brought in as an emergency",
          "Inpatient Ward": "on the ward", "Surgical Inpatient Ward / Operating Room": "in theatre"}
@@ -65,34 +74,52 @@ TOO_ORDINARY_TO_COUNT = frozenset({
 })
 
 
+def _counted(count: int, unit: str) -> str:
+    """A count and its unit, written so one week is not `1 weeks`."""
+    return f"{count} {unit} ago" if count == 1 else f"{count} {unit}s ago"
+
+
 def gap_in_words(days: float) -> str:
-    """How long ago something was, in the unit that reads naturally at that distance."""
+    """How long before something was, in the unit that reads naturally at that distance."""
     weeks = round(days / DAYS_PER_WEEK)
     if days < 10:
-        return f"{round(days)} days ago"
+        return _counted(max(1, round(days)), "day")
     if weeks < 9:
-        return f"{weeks} weeks ago"
-    return f"{round(days / 30.44)} months ago"
+        return _counted(weeks, "week")
+    return _counted(round(days / DAYS_PER_MONTH), "month")
 
 
-def sentence_for(grave: checks.Encounter, event: Dict[str, Any], first_name: str) -> str:
+@dataclass(frozen=True)
+class Catastrophe:
+    """A catastrophe as the visit that follows it has to describe it."""
+
+    grave: "checks.Encounter"
+    record: Dict[str, Any]
+    days_before: float
+    patient_name: str
+
+
+def sentence_for(catastrophe: Catastrophe) -> str:
     """The sentence a later visit carries about the catastrophe behind it.
 
+    The interval is measured from the visit carrying the sentence, not from today. A note dated three
+    weeks ago that says "six weeks ago" about an admission three weeks before it is dating the
+    admission from the reader's calendar rather than from its own.
+
     Args:
-        grave: The catastrophe, as the viewer reads it.
-        event: The catastrophe's own record, for what the patient was discharged in.
-        first_name: What the note calls the patient.
+        catastrophe: The catastrophe, its own record, how long before this visit it was, and the name
+            the note calls the patient.
 
     Returns:
         The sentence.
     """
-    note = (event.get("note") or {}).get("note") or {}
+    note = (catastrophe.record.get("note") or {}).get("note") or {}
     discharged = str(note.get("discharge_condition") or "").strip().rstrip(".")
     return CARRIED_FORWARD.format(
-        gap=gap_in_words(abs(grave.days)).capitalize(),
-        patient=first_name,
-        where=WHERE.get(_setting_of(grave), WHERE_OTHERWISE),
-        condition=_what_it_was(grave, event),
+        gap=gap_in_words(catastrophe.days_before).capitalize(),
+        patient=catastrophe.patient_name,
+        where=WHERE.get(_setting_of(catastrophe.grave), WHERE_OTHERWISE),
+        condition=_what_it_was(catastrophe.grave, catastrophe.record),
         outcome=DISCHARGED_AS.format(condition=_lowered(discharged)) if discharged else "")
 
 
@@ -157,17 +184,48 @@ def _mentions(after: checks.Encounter, grave: checks.Encounter) -> bool:
     Only a distinctive word counts. A visit filed under "Chest pain" shares "chest" with half the
     notes in the corpus, so matching on it would call every later consultation an acknowledgement.
 
+    A sentence an earlier run of this pass wrote does not count either. It names the catastrophe, so
+    reading it as the note's own acknowledgement would leave whatever interval that run measured
+    standing, and the first runs measured from today rather than from the visit.
+
     Args:
         after: The later visit.
         grave: The catastrophe.
 
     Returns:
-        Whether the later note names the catastrophe.
+        Whether the later note names the catastrophe in words of its own.
     """
     named = " ".join([grave.condition] + list(grave.diagnoses))
     words = [word for word in folded(named).split()
              if len(word) > MIN_DISTINCTIVE_LETTERS and word not in TOO_ORDINARY_TO_COUNT]
-    return any(word in folded(after.note) for word in words)
+    written = folded(without_an_earlier_attempt(after.note))
+    return any(word in written for word in words)
+
+
+def sentences_wanted(patient: Dict[str, Any], events: List[Dict[str, Any]]) -> Dict[int, List[str]]:
+    """The carried-forward sentences each of one patient's visits should hold.
+
+    A visit can follow two catastrophes -- a cardiac arrest and then a haemorrhage in the same season
+    -- and it has to acknowledge both, so this is a list per visit rather than one sentence.
+
+    Args:
+        patient: The patient, read for the name the sentences use.
+        events: The patient's encounters.
+
+    Returns:
+        Event index to the sentences that visit should carry, oldest catastrophe first.
+    """
+    record = checks.build_record(patient, events, {})
+    by_index = {event["metadata"]["event_index"]: event for event in events}
+    first_name = str(patient.get("name") or "").split()[0] or "The patient"
+    wanted: Dict[int, List[str]] = defaultdict(list)
+    for grave, after in unacknowledged(record):
+        source = by_index.get(grave.index)
+        if source is None or after.index not in by_index:
+            continue
+        wanted[after.index].append(
+            sentence_for(Catastrophe(grave, source, after.days - grave.days, first_name)))
+    return wanted
 
 
 def carry_forward(patient: Dict[str, Any], events: List[Dict[str, Any]], tally: Counter) -> int:
@@ -179,53 +237,77 @@ def carry_forward(patient: Dict[str, Any], events: List[Dict[str, Any]], tally: 
         tally: Counter of what was carried forward, updated in place.
 
     Returns:
-        How many visits gained the sentence.
+        How many visits gained the sentences.
     """
-    record = checks.build_record(patient, events, {})
-    by_index = {event["metadata"]["event_index"]: event for event in events}
-    first_name = str(patient.get("name") or "").split()[0] or "The patient"
+    wanted = sentences_wanted(patient, events)
     carried = 0
-    for grave, after in unacknowledged(record):
-        target, source = by_index.get(after.index), by_index.get(grave.index)
-        if target is None or source is None:
+    for event in events:
+        sentences = wanted.get(event["metadata"]["event_index"], [])
+        if _already_carries(event, sentences):
             continue
-        sentence = sentence_for(grave, source, first_name)
-        if _already_says_it(target, sentence):
+        if not _restated(event, sentences):
             continue
-        if _add_sentence(target, sentence):
-            tally[f"a {grave.severity.lower()} visit the next consultation did not know about"] += 1
-            carried += 1
+        carried += 1
+        if sentences:
+            tally["a life-threatening visit the next consultation did not know about"] += len(sentences)
+        else:
+            tally["a visit that says it in its own words and carried the sentence too"] += 1
     return carried
 
 
-def _already_says_it(event: Dict[str, Any], sentence: str) -> bool:
-    """Whether this visit already carries the sentence.
+def _carried_sentences(event: Dict[str, Any]) -> List[str]:
+    """Every sentence this pass has written into one visit's note, as they stand."""
+    note = (event.get("note") or {}).get("note") or {}
+    return [found.group(0).strip() for written in note.values() if isinstance(written, str)
+            for found in CARRIED_FORWARD_ALREADY.finditer(written)]
 
-    Some catastrophes are filed under names whose every word is too ordinary to search for -- "acute
-    abdominal pain under evaluation" -- so the note can never prove it mentions them. Recognising the
-    sentence itself is what keeps the pass from writing it again on every run.
+
+def _already_carries(event: Dict[str, Any], sentences: List[str]) -> bool:
+    """Whether a visit already carries exactly the sentences it should, and no others."""
+    return sorted(_carried_sentences(event)) == sorted(sentence.strip() for sentence in sentences)
+
+
+def without_an_earlier_attempt(text: str) -> str:
+    """One note field with any sentence an earlier run of this pass left in it removed.
 
     Args:
-        event: The visit in question.
-        sentence: The sentence this pass would add.
+        text: The field as written.
 
     Returns:
-        Whether the visit says it already.
+        The field without the carried-forward sentence, or unchanged when it carries none.
+    """
+    return CARRIED_FORWARD_ALREADY.sub("", text).lstrip() if CARRIED_FORWARD_ALREADY.search(text) else text
+
+
+def _restated(event: Dict[str, Any], sentences: List[str]) -> bool:
+    """Put the sentences at the front of the field that carries what has happened since last time.
+
+    Anything an earlier run wrote comes out of every field first, so a note ends up carrying exactly
+    the sentences this run measured rather than a pile of them with the intervals of older runs. Where
+    this run wants none -- the note names the catastrophe in its own words -- the field keeps those
+    words and loses the sentence, which was only ever standing in for them.
+
+    Args:
+        event: The visit to restate, corrected in place.
+        sentences: What it should carry, empty when it should carry none.
+
+    Returns:
+        Whether the note changed.
     """
     note = (event.get("note") or {}).get("note") or {}
-    return any(isinstance(written, str) and folded(sentence) in folded(written)
-               for written in note.values())
-
-
-def _add_sentence(event: Dict[str, Any], sentence: str) -> bool:
-    """Put the sentence at the front of the field that carries what has happened since last time."""
-    note = (event.get("note") or {}).get("note") or {}
+    stripped = False
+    for field, written in note.items():
+        if isinstance(written, str) and written != without_an_earlier_attempt(written):
+            note[field] = without_an_earlier_attempt(written)
+            stripped = True
+    if not sentences:
+        return stripped
     for field in INTERVAL_FIELDS:
         written = note.get(field)
         if isinstance(written, str) and written.strip():
-            note[field] = f"{sentence} {written.lstrip()}"
+            note[field] = f"{' '.join(sentences)} {written.lstrip()}"
             return True
-    return False
+    return stripped
 
 
 def carry_cohort(cohort: str, dry_run: bool) -> Counter:

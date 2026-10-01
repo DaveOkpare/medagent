@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT.parent / "viz"))
 
 from data.emr_refinement_seeds import canonical_panel, settled_imaging, specimen_for
-from clinical_rules import EMERGENCY_RECORD_WINDOW_DAYS, LONG_TERM_FAMILIES
+from clinical_rules import LONG_TERM_FAMILIES
 from data.derived_results import derivable, measured_elsewhere
 from data.lab_panels import in_canonical_unit, parameter_named
 from data.lab_values import outside_range, reading
@@ -805,43 +805,21 @@ def ground_segments_in_the_record(seed: Dict[str, Any], events: List[Dict[str, A
     return linked
 
 
-LIFE_THREATENING = "Life Threatening"
-EMERGENCY_DISPATCH = "EMERGENCY_DISPATCH"
-
-
-def _sent_the_patient_in(segment: Dict[str, Any]) -> bool:
-    """Whether this conversation ended with an ambulance, so the visit it cites is its own outcome."""
-    return (segment.get("severity") == LIFE_THREATENING
-            and segment.get("expected_outcome") == EMERGENCY_DISPATCH)
-
-
-def _reach_of(segment: Dict[str, Any]) -> float:
-    """How far after a conversation a visit may fall and still be a visit it can cite.
-
-    A conversation cannot cite a visit it could not yet know about, with one exception: a dispatch
-    sends the patient to hospital, so the visit that follows it is what the conversation produced and
-    citing it is what ties the two together.
-
-    Args:
-        segment: The conversation in question.
-
-    Returns:
-        The number of days after the conversation a citable visit may fall.
-    """
-    return EMERGENCY_RECORD_WINDOW_DAYS if _sent_the_patient_in(segment) else SAME_DAY_SLACK
-
-
 def drop_links_to_later_visits(seed: Dict[str, Any], events: List[Dict[str, Any]]) -> int:
-    """Remove a link that points at a visit the conversation could not yet know about."""
+    """Remove a link that points at a visit the conversation could not yet know about.
+
+    No conversation is exempt, not even a dispatch whose own admission follows it: what a segment
+    cites is what the assistant may retrieve while the conversation is running, and the admission does
+    not exist yet. It stays in the record as the outcome and is cited by nothing.
+    """
     when = {event["metadata"]["event_index"]: days_ago(event["metadata"].get("date_offset") or "") or 0.0
             for event in events}
     dropped = 0
     for session in seed.get("sessions") or []:
         session_day = days_ago(session.get("date_offset") or "") or 0.0
         for segment in session.get("segments") or []:
-            reach = _reach_of(segment)
             kept = [index for index in segment.get("linked_emr_event_indices") or []
-                    if when.get(index, session_day) >= session_day - reach]
+                    if when.get(index, session_day) >= session_day - SAME_DAY_SLACK]
             dropped += len(segment.get("linked_emr_event_indices") or []) - len(kept)
             if kept != (segment.get("linked_emr_event_indices") or []):
                 segment["linked_emr_event_indices"] = kept

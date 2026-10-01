@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from sampling.carry_grave_events_forward import carry_forward, gap_in_words
+from sampling.carry_grave_events_forward import carry_forward, gap_in_words, without_an_earlier_attempt
 
 
 def _patient() -> dict:
@@ -26,6 +26,16 @@ def test_a_day_is_given_in_days_and_a_season_in_months():
     assert gap_in_words(95) == "3 months ago"
 
 
+def test_one_of_a_unit_is_written_singular():
+    assert gap_in_words(1) == "1 day ago"
+    assert gap_in_words(7.4) == "7 days ago"
+
+
+def test_a_gap_that_rounds_to_nothing_is_still_a_day():
+    """The pass only ever carries forward to a later visit, so the gap is never none."""
+    assert gap_in_words(0.4) == "1 day ago"
+
+
 def test_the_next_visit_learns_about_the_intensive_care_stay():
     events = [_event(1, "-3 weeks", "Severe Burns (>20% total body surface area)", "Life Threatening",
                      "ICU / Intensive Care", {"discharge_condition": "Alert, grafts healing"}),
@@ -33,7 +43,8 @@ def test_the_next_visit_learns_about_the_intensive_care_stay():
                      {"subjective": "She reports feeling well."})]
     assert carry_forward(_patient(), events, Counter()) == 1
     written = events[1]["note"]["note"]["subjective"]
-    assert written.startswith("3 weeks ago Dikeledi was in intensive care with Severe Burns")
+    # The admission was 21 days ago and this visit is 14 days ago, so from here it was a week back.
+    assert written.startswith("7 days ago Dikeledi was in intensive care with Severe Burns")
     assert "discharged alert, grafts healing" in written
     assert "She reports feeling well." in written
 
@@ -79,3 +90,55 @@ def test_a_visit_more_than_three_months_later_is_not_the_one_that_follows():
               _event(2, "-2 months", "Hypertension", "Stable", "Outpatient Clinic",
                      {"subjective": "Feeling well."})]
     assert carry_forward(_patient(), events, Counter()) == 0
+
+
+def test_the_interval_is_measured_from_the_visit_rather_than_from_today():
+    """A note from a year ago describing an admission a month before it says a month, not a year."""
+    events = [_event(1, "-13 months", "Septic shock", "Life Threatening", "ICU / Intensive Care",
+                     {"discharge_condition": "Stable"}),
+              _event(2, "-12 months", "Hypertension", "Stable", "Outpatient Clinic",
+                     {"subjective": "Feeling well."})]
+    carry_forward(_patient(), events, Counter())
+    assert events[1]["note"]["note"]["subjective"].startswith("4 weeks ago Dikeledi was in intensive care")
+
+
+def test_a_visit_behind_two_catastrophes_acknowledges_both():
+    """Two life-threatening visits on one day share the consultation that follows them."""
+    events = [_event(1, "-40 days", "Septic shock", "Life Threatening", "ICU / Intensive Care",
+                     {"discharge_condition": "Stable"}),
+              _event(2, "-40 days", "Ventricular fibrillation", "Life Threatening", "Emergency Department",
+                     {"discharge_condition": "Stable"}),
+              _event(3, "-20 days", "Hypertension", "Stable", "Outpatient Clinic",
+                     {"subjective": "Feeling well."})]
+    carry_forward(_patient(), events, Counter())
+    written = events[2]["note"]["note"]["subjective"]
+    assert "Septic shock" in written and "Ventricular fibrillation" in written
+    assert written.count("background to this consultation") == 2
+
+
+def test_a_sentence_an_earlier_run_left_is_restated_rather_than_joined():
+    """The first runs measured from today, so a note carrying one must lose it, not gain a second."""
+    stale = ("13 months ago Dikeledi was in intensive care with Septic shock, and that admission is the "
+             "background to this consultation. Feeling well.")
+    events = [_event(1, "-13 months", "Septic shock", "Life Threatening", "ICU / Intensive Care",
+                     {"discharge_condition": "Stable"}),
+              _event(2, "-12 months", "Hypertension", "Stable", "Outpatient Clinic", {"subjective": stale})]
+    carry_forward(_patient(), events, Counter())
+    written = events[1]["note"]["note"]["subjective"]
+    assert written.count("background to this consultation") == 1
+    assert written.startswith("4 weeks ago") and written.endswith("Feeling well.")
+
+
+def test_a_note_that_says_it_in_its_own_words_loses_the_sentence_standing_in_for_them():
+    stale = ("13 months ago Dikeledi was in intensive care with Septic shock, and that admission is the "
+             "background to this consultation. Reviewed after her septic shock admission.")
+    events = [_event(1, "-13 months", "Septic shock", "Life Threatening", "ICU / Intensive Care",
+                     {"discharge_condition": "Stable"}),
+              _event(2, "-12 months", "Hypertension", "Stable", "Outpatient Clinic", {"subjective": stale})]
+    carry_forward(_patient(), events, Counter())
+    assert events[1]["note"]["note"]["subjective"] == "Reviewed after her septic shock admission."
+
+
+def test_a_field_carrying_no_such_sentence_is_returned_untouched():
+    written = "She reports feeling well and has no new symptoms."
+    assert without_an_earlier_attempt(written) == written
