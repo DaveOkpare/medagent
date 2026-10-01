@@ -2,7 +2,9 @@
 
 import pytest
 
-from sampling.settle_wheelchair_mobility import cannot_walk, seated, settle_notes
+from collections import Counter
+
+from sampling.settle_wheelchair_mobility import cannot_walk, seated, settled_throughout
 
 NBH = "‑"  # the non-breaking hyphen the corpus writes ages and ranges with
 
@@ -115,14 +117,36 @@ def test_freezing_of_gait_becomes_the_slowness_behind_it():
 # ---- settling a whole record ----------------------------------------------------------------------
 
 
-def test_a_record_is_settled_field_by_field():
+def test_a_record_is_settled_string_by_string():
     events = [{"note": {"note": {"assessment": "Complete T10 paraplegia, stable",
                                  "discharge_condition": "Stable, ambulatory without assistance"}}}]
-    assert settle_notes(events) == 1
-    assert events[0]["note"]["note"]["discharge_condition"] == "Stable, independent in transfers"
+    tally: Counter = Counter()
+    settled = settled_throughout(events, tally)
+    assert sum(tally.values()) == 1
+    assert settled[0]["note"]["note"]["discharge_condition"] == "Stable, independent in transfers"
+
+
+def test_the_walking_is_reached_wherever_it_is_written():
+    """It turns up in a planned summary and in a nursing note, not only in the note body."""
+    records = {"expected_event_timeline": [{"encounter_summary": "Discharged ambulatory with assistance."}],
+               "observation_chart": [{"nursing_note": "Ambulating to bedside chair with assistance."}]}
+    tally: Counter = Counter()
+    settled = settled_throughout(records, tally)
+    assert sum(tally.values()) == 2
+    assert settled["expected_event_timeline"][0]["encounter_summary"] == (
+        "Discharged mobilising with assistance.")
+    assert settled["observation_chart"][0]["nursing_note"] == (
+        "Transferring to the bedside chair with assistance.")
+
+
+def test_a_number_beside_the_prose_is_left_as_a_number():
+    records = {"length_of_stay_days": 5, "vitals": {"weight_kg": 70.0, "muac_cm": None}}
+    assert settled_throughout(records, Counter()) == records
 
 
 def test_settling_twice_changes_nothing_more():
     events = [{"note": {"note": {"objective": "Complete T10 paraplegia; gait normal."}}}]
-    settle_notes(events)
-    assert settle_notes(events) == 0
+    once = settled_throughout(events, Counter())
+    tally: Counter = Counter()
+    settled_throughout(once, tally)
+    assert sum(tally.values()) == 0

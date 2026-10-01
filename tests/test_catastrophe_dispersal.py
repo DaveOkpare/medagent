@@ -43,9 +43,11 @@ def _seed() -> dict:
 
 
 def test_the_new_patient_lives_where_the_illness_was():
+    """The town follows the illness; the household is their own, as every other patient's is."""
     patient = biodata(RECIPIENT, _source())
     assert patient["nationality"] == "Somali"
-    assert patient["address"] == "Mogadishu, Somalia"
+    assert patient["address"].endswith("Mogadishu")
+    assert patient["address"] != _source()["address"]
     assert patient["sociocultural"]["ethnicity"] == "Somali"
 
 

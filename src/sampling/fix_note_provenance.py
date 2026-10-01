@@ -23,7 +23,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -42,7 +42,8 @@ HYPHEN_IN_A_WORD = r"[‐-―-]"
 
 # A calendar date, however the hyphens are typed -- the corpus writes them typographically, and a
 # pattern that only knows the plain form leaves the date in the note while the checks still see it.
-DATE = rf"20\d\d{HYPHEN}\d\d{HYPHEN}\d\d"
+# The generator also writes the day first and separates with slashes, which is the same leak.
+DATE = rf"(?:20\d\d{HYPHEN}\d\d{HYPHEN}\d\d|[0-3]?\d/[01]?\d/20\d\d)"
 # The generator's own arithmetic, written out: `-20 months from index encounter`.
 OFFSET_LEAK = rf"-?\s*\d+\s*\w+\s+from\s+(?:the\s+)?index\s+encounter"
 # A clause whose whole job is to date the note: `Date of visit: 2026-09-29.`
@@ -84,8 +85,34 @@ BELONGS_TO_SOMEBODY_ELSE = re.compile(rf"\b(?:her|his|their|my|our|\w+[\u2019']s
 POSSESSIVE_REACH = 40
 # A note giving an age this far from the age the record gives is written from the wrong day.
 AGE_TOLERANCE_YEARS = 1.5
-# Below this the record's own age is months rather than years, and the prose says so differently.
+# Below this the record's own age is months rather than years, and the prose says so too.
 MIN_AGE_TO_RESTATE = 2.0
+MONTHS_PER_YEAR = 12
+# `an 18-month-old boy`, which is how a note gives an infant's age. Restating it in years would be a
+# note no clinician writes, so the months are restated as months.
+STATED_MONTHS = re.compile(rf"\b((?:a|an|this|the)\s+)?(\d{{1,2}})({HYPHEN_IN_A_WORD}month{HYPHEN_IN_A_WORD}old)", re.I)
+# A note giving an infant's age this far from the record's is written from the wrong day.
+AGE_TOLERANCE_MONTHS = 1.5
+# The numbers that are read aloud starting with a vowel, so `a 64-year-old` becomes `an 80-year-old`
+# rather than `a 80-year-old` when the age is restated.
+SPOKEN_WITH_AN = re.compile(r"^(?:8|11|18|8\d)$")
+
+
+def _article_before(count: int, written: Optional[str]) -> str:
+    """The article the note used, agreeing with the number that now follows it.
+
+    Args:
+        count: The number being written.
+        written: The article as the note had it, or `None` where it had none.
+
+    Returns:
+        The article, with the note's own capitalisation kept.
+    """
+    if not written or written.strip().lower() not in ("a", "an"):
+        return written or ""
+    article = "an" if SPOKEN_WITH_AN.match(str(count)) else "a"
+    spaced = written[len(written.rstrip()):] or " "
+    return (article.capitalize() if written[:1].isupper() else article) + spaced
 TIDY = ((re.compile(r"[ \t]{2,}"), " "), (re.compile(r"\(\s*\)"), ""), (re.compile(r"\s+([,.;:])"), r"\1"))
 
 
@@ -143,9 +170,97 @@ def with_age_on_the_day(text: str, age: float) -> str:
             return found.group(0)
         if BELONGS_TO_SOMEBODY_ELSE.search(text[max(0, found.start() - POSSESSIVE_REACH):found.start()]):
             return found.group(0)
-        return f"{found.group(1) or ''}{round(age)}{found.group(3)}"
+        restated = round(age)
+        return f"{_article_before(restated, found.group(1))}{restated}{found.group(3)}"
 
     return STATED_AGE.sub(restate, text)
+
+
+def with_months_on_the_day(text: str, age: float) -> str:
+    """One note field with any age in months restated as the months the patient had lived.
+
+    Args:
+        text: The note field as written.
+        age: The age in years the record gives the patient on that day.
+
+    Returns:
+        The field with the months corrected, its wording and hyphens untouched.
+    """
+    months = age * MONTHS_PER_YEAR
+
+    def restate(found: "re.Match") -> str:
+        if abs(int(found.group(2)) - months) <= AGE_TOLERANCE_MONTHS:
+            return found.group(0)
+        if not BELONGS_TO_A_PERSON.match(text[found.end():found.end() + POSSESSIVE_REACH]):
+            return found.group(0)
+        if BELONGS_TO_SOMEBODY_ELSE.search(text[max(0, found.start() - POSSESSIVE_REACH):found.start()]):
+            return found.group(0)
+        restated = max(1, round(months))
+        return f"{_article_before(restated, found.group(1))}{restated}{found.group(3)}"
+
+    return STATED_MONTHS.sub(restate, text)
+
+
+def settled_age(text: str, age: float) -> str:
+    """One note field with the patient's age restated in the unit the record counts it in.
+
+    Args:
+        text: The note field as written.
+        age: The age the record gives the patient on that day.
+
+    Returns:
+        The field with the age corrected.
+    """
+    if age < MIN_AGE_TO_RESTATE:
+        return with_months_on_the_day(text, age)
+    return with_age_on_the_day(text, age)
+
+
+def _settled_text(payload: Any, age: float, counts: Counter) -> Any:
+    """Any part of a record with its dating removed and its stated age put on the day.
+
+    Args:
+        payload: A mapping, a list or a string from the record.
+        age: The age the record gives the patient on the day it is dated.
+        counts: Counts of what was corrected, updated in place.
+
+    Returns:
+        The same structure with every string settled.
+    """
+    if isinstance(payload, str):
+        undated = without_generator_dating(payload)
+        if undated != payload:
+            counts["notes carrying the generator's own dating"] += 1
+        settled = settled_age(undated, age)
+        if settled != undated:
+            counts["notes giving the patient the wrong age for the day"] += 1
+        return settled
+    if isinstance(payload, dict):
+        return {key: _settled_text(value, age, counts) for key, value in payload.items()}
+    if isinstance(payload, list):
+        return [_settled_text(entry, age, counts) for entry in payload]
+    return payload
+
+
+def correct_planned_timeline(patient: Dict[str, Any]) -> Counter:
+    """Take the generator's dating and the wrong age out of a patient's planned visits.
+
+    The plan carries a written summary of each visit, so it leaks the run date and the age the patient
+    is today exactly as a note does, and the brief of any conversation citing that visit quotes it.
+
+    Args:
+        patient: The patient's biodata entry, corrected in place.
+
+    Returns:
+        Counts of fields corrected.
+    """
+    counts: Counter = Counter()
+    today = float(patient.get("age") or 0.0)
+    for position, item in enumerate(patient.get("expected_event_timeline") or []):
+        ago = days_ago(str(item.get("planned_date_offset") or "")) or 0.0
+        patient["expected_event_timeline"][position] = _settled_text(
+            item, today - ago / DAYS_PER_YEAR, counts)
+    return counts
 
 
 def correct_notes(events: List[Dict[str, Any]], patient: Dict[str, Any]) -> Counter:
@@ -166,7 +281,7 @@ def correct_notes(events: List[Dict[str, Any]], patient: Dict[str, Any]) -> Coun
             undated = without_generator_dating(text)
             if undated != text:
                 counts["notes carrying the generator's own dating"] += 1
-            settled = with_age_on_the_day(undated, age) if age >= MIN_AGE_TO_RESTATE else undated
+            settled = settled_age(undated, age)
             if settled != undated:
                 counts["notes giving the patient the wrong age for the day"] += 1
             if settled != text:
@@ -190,8 +305,10 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
     counts: Counter = Counter()
     for patient in patients:
         counts.update(correct_notes(emr.get(patient["mrn_no"]) or [], patient))
+        counts.update(correct_planned_timeline(patient))
     if not dry_run:
         write(DATA_DIR / emr_file, emr)
+        write(DATA_DIR / patients_file, patients)
     return counts
 
 

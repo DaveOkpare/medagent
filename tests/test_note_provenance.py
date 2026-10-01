@@ -5,6 +5,8 @@ import pytest
 from sampling.fix_note_provenance import (
     age_at_visit,
     correct_notes,
+    correct_planned_timeline,
+    settled_age,
     with_age_on_the_day,
     without_generator_dating,
 )
@@ -152,3 +154,44 @@ def test_correcting_twice_changes_nothing_more():
     events = [encounter("-4 years", "Day 0 (2026-09-27): a 40-year-old woman attends.")]
     correct_notes(events, {"age": 40.0})
     assert sum(correct_notes(events, {"age": 40.0}).values()) == 0
+
+
+# ---- an infant's age, which the record counts in months -------------------------------------------
+
+
+def test_an_infant_s_age_is_restated_in_months():
+    """Below two the record's age is months, and restating it in years is a note nobody writes."""
+    assert settled_age("an 18-month-old boy presents with fever", 0.25) == (
+        "a 3-month-old boy presents with fever")
+
+
+def test_the_article_agrees_with_the_number_that_replaces_it():
+    assert settled_age("a 3-month-old girl presents", 1.5) == "an 18-month-old girl presents"
+    assert settled_age("A 64-year-old woman attends", 80.0) == "An 80-year-old woman attends"
+    assert settled_age("an 80-year-old man attends", 64.0) == "a 64-year-old man attends"
+
+
+def test_an_article_that_is_not_a_or_an_is_left_as_it_is():
+    assert settled_age("this 64-year-old woman attends", 80.0) == "this 80-year-old woman attends"
+
+
+def test_another_person_s_age_in_months_is_not_touched():
+    written = "Seen with her 18-month-old brother, who is well."
+    assert settled_age(written, 0.25) == written
+
+
+def test_a_date_written_day_first_with_slashes_is_still_dating():
+    """The generator writes both `2026-09-27` and `07/09/2026`, and both contradict the offset."""
+    assert without_generator_dating("07/09/2026 – Mrs Wambui attends for review.") == (
+        "Mrs Wambui attends for review.")
+
+
+def test_a_planned_visit_loses_its_dating_too():
+    """A conversation's brief quotes the planned summary, so the leak travels with it."""
+    patient = {"age": 40.0, "expected_event_timeline": [
+        {"event_index": 1, "planned_date_offset": "-4 years",
+         "encounter_summary": "07/09/2026 – A 40-year-old woman attended for review."}]}
+    counts = correct_planned_timeline(patient)
+    assert sum(counts.values()) == 2
+    assert patient["expected_event_timeline"][0]["encounter_summary"] == (
+        "A 36-year-old woman attended for review.")

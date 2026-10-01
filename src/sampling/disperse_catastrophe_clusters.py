@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
 import semantic_checks as checks
 
 from data.corpus_files import write
-from data.geography import coordinates_for, phone_number
+from data.geography import coordinates_for, locality_in, phone_number, street_address
 from sampling.apply_conversation_length import normalised, raw_multiplier, rescale_session
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 
@@ -90,6 +90,11 @@ TRANSFERS: Tuple[Transfer, ...] = (
                                        "Basoga", "Lives with her sister")),
 )
 
+# What each of the nine gives as their own first language. The corpus's language list has no Acholi and
+# no Lusoga, so a northern Ugandan is recorded as speaking English, which is what the corpus's other
+# Acholi patients give, and the Basoga patient keeps the regional language she would use in a clinic.
+LANGUAGE_BY_ETHNICITY = {"Somali": "Somali", "Acholi": "English", "Baganda": "Luganda", "Basoga": "Luganda"}
+
 # What the new patient's record holds: the one visit that moved to them.
 FIRST_VISIT_INDEX = 1
 NEW_SESSION_ID = "S-001"
@@ -101,8 +106,10 @@ SEGMENT_ID = "SEG-{position:02d}"
 def biodata(recipient: Recipient, source: Dict[str, Any]) -> Dict[str, Any]:
     """A patient record for somebody created to carry one illness.
 
-    Everything about where they live comes from the patient the illness is leaving, so an anthrax
-    cluster stays where the cattle are and a cholera outbreak stays where the outbreak was.
+    The town, the country and the kind of place come from the patient the illness is leaving, so an
+    anthrax cluster stays where the cattle are and a cholera outbreak stays where the outbreak was.
+    Everything that identifies one person rather than a region -- the household address, the first
+    language -- is their own.
 
     Args:
         recipient: Who they are.
@@ -113,10 +120,12 @@ def biodata(recipient: Recipient, source: Dict[str, Any]) -> Dict[str, Any]:
     """
     sociocultural = dict(source.get("sociocultural") or {})
     sociocultural.update({"ethnicity": recipient.ethnicity, "household_structure": recipient.household})
+    address = address_in_the_same_town(source, recipient.mrn)
     return {
-        "nationality": source.get("nationality"), "language": source.get("language"),
+        "nationality": source.get("nationality"),
+        "language": LANGUAGE_BY_ETHNICITY.get(recipient.ethnicity, source.get("language")),
         "name": recipient.name, "age": recipient.age, "sex": recipient.sex,
-        "occupation": recipient.occupation, "address": source.get("address"),
+        "occupation": recipient.occupation, "address": address,
         "marital_status": source.get("marital_status"), "has_insurance": source.get("has_insurance"),
         "health_literacy": source.get("health_literacy"), "disposition": source.get("disposition"),
         "consultation_type": "Patient querying for self", "proxy_details": None,
@@ -128,8 +137,27 @@ def biodata(recipient: Recipient, source: Dict[str, Any]) -> Dict[str, Any]:
         "height_cm": source.get("height_cm"),
         # A number of their own on their own country's network, and the town their address names.
         "phone_number": phone_number(source.get("nationality"), recipient.mrn),
-        "coordinates": _at(str(source.get("address") or ""), str(source.get("nationality") or "")),
+        "coordinates": _at(address, str(source.get("nationality") or "")),
     }
+
+
+def address_in_the_same_town(source: Dict[str, Any], mrn: str) -> str:
+    """A household address of their own, in the town the illness is staying in.
+
+    Where somebody lives follows the illness -- an anthrax cluster stays where the cattle are -- but a
+    household is one family's, and the corpus gives every other patient an address nobody shares.
+
+    Args:
+        source: The patient the illness is leaving, read for their town, country and residence type.
+        mrn: The new patient's record number, which is what the address is drawn from.
+
+    Returns:
+        The address.
+    """
+    sociocultural = source.get("sociocultural") or {}
+    return street_address(str(source.get("nationality") or ""),
+                          str(sociocultural.get("residence_type") or ""),
+                          locality_in(str(source.get("address") or "")), mrn)
 
 
 def _at(address: str, nationality: str) -> Dict[str, float]:

@@ -26,6 +26,7 @@ from typing import Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
+from data.corpus_files import write
 from sampling.segment_clock import clock_record, segment_end_points
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
@@ -53,7 +54,7 @@ def run_cohort(seeds_file: str, dry_run: bool) -> Counter:
                 segment["when"] = stamped
                 counts[point.weekday] += 1
     if not dry_run:
-        (DATA_DIR / seeds_file).write_text(json.dumps(seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(DATA_DIR / seeds_file, seeds)
     return counts
 
 

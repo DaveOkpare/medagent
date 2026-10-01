@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from data.corpus_files import write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from schema.conversations import MIN_TOTAL_TURNS
 
@@ -312,8 +313,14 @@ def _conception_of(group: List[Dict[str, Any]]) -> float:
 
 
 def _conceptions_that_ended(events: List[Dict[str, Any]]) -> List[float]:
-    """The conception day of every pregnancy the record shows coming to an end."""
-    return sorted(set(_conceptions(events, DELIVERY_ENDS)) | set(_conceptions(events, EARLY_ENDS)))
+    """The conception day of every pregnancy the record shows coming to an end.
+
+    A pregnancy dated from the review after the birth counts here with the rest. It is the one
+    authoritative list, so a stamp this module writes from such a pregnancy is not then judged
+    unsupportable by the sweep that checks the stamps against it.
+    """
+    return sorted(set(_conceptions(events, DELIVERY_ENDS)) | set(_conceptions(events, EARLY_ENDS))
+                  | set(_reviews_after_a_birth(events)))
 
 
 # The shortest interval between one pregnancy ending and the next conception. Ovulation inside the
@@ -490,6 +497,86 @@ def _deliveries(events: List[Dict[str, Any]]) -> List[float]:
     return _conceptions(events, DELIVERY_ENDS)
 
 
+# A postpartum review is the record of a pregnancy that ended, and it says how long ago -- "a routine
+# 3-week follow-up after an uncomplicated vaginal delivery", "postpartum recovery at three weeks". A
+# record whose only trace of the birth is that review names no delivery in any diagnosis, so without
+# reading it no pregnancy is dated and the nine months of visits before it read as though the patient
+# had never been pregnant.
+IN_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+            "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12}
+WEEKS_SINCE = re.compile(rf"(\d{{1,2}}|{'|'.join(IN_WORDS)})\s*[\s\u2010-\u2015-]*weeks?", re.I)
+# The weeks only count when the same sentence is about the birth. A review's history mentions plenty of
+# other intervals -- "a 2-week history of cough" -- and reading one of those dates the wrong month.
+ABOUT_THE_BIRTH = re.compile(r"post-?partum|puerper|since (?:the )?deliver"
+                             r"|after\b[^.;]{0,40}deliver|newborn", re.I)
+WEEKS_POSTPARTUM_FIELDS = ("subjective", "assessment", "history_of_presenting_illness")
+# Where the review states no interval: the routine postnatal check is at six weeks.
+DEFAULT_WEEKS_POSTPARTUM = 6
+# A visit that calls the patient a breastfeeding mother is describing somebody who already has the
+# baby. Several records carry that as a standing descriptor across years, which cannot all be true of
+# one infant, so such a visit is left exactly as written rather than being called pregnant on top.
+DESCRIBES_NURSING = re.compile(r"breastfeed\w*|breast[\s\u2010-\u2015-]?feeding|lactating"
+                               r"|nursing her|her infant|her baby", re.I)
+# A visit that has already asked and answered the question settles it for itself.
+DENIES_A_PREGNANCY = re.compile(r"not pregnant|pregnancy test (?:was |is )?negative"
+                                r"|denies (?:being |any )?pregnan|no evidence of pregnancy", re.I)
+
+
+def _weeks_postpartum(event: Dict[str, Any]) -> int:
+    """How long after the birth a postpartum review was, from the words the review uses.
+
+    Args:
+        event: The postpartum visit.
+
+    Returns:
+        The number of weeks, defaulting to the routine check where the review states none.
+    """
+    note = (event.get("note") or {}).get("note") or {}
+    for field in WEEKS_POSTPARTUM_FIELDS:
+        for sentence in SENTENCE.findall(str(note.get(field) or "")):
+            found = WEEKS_SINCE.search(sentence) if ABOUT_THE_BIRTH.search(sentence) else None
+            if found:
+                written = found.group(1).lower()
+                return IN_WORDS.get(written, 0) or int(written)
+    return DEFAULT_WEEKS_POSTPARTUM
+
+
+def _describes_nursing(event: Dict[str, Any]) -> bool:
+    """Whether the visit describes the patient as already feeding her baby."""
+    return bool(DESCRIBES_NURSING.search(_written(event)))
+
+
+def _denies_a_pregnancy(event: Dict[str, Any]) -> bool:
+    """Whether the visit records that the patient is not pregnant."""
+    return bool(DENIES_A_PREGNANCY.search(_written(event)))
+
+
+def _written(event: Dict[str, Any]) -> str:
+    """Everything one visit's note says, as one string."""
+    return json.dumps((event.get("note") or {}).get("note") or {}, ensure_ascii=False)
+
+
+def _reviews_after_a_birth(events: List[Dict[str, Any]]) -> List[float]:
+    """The conception day of every pregnancy whose only record is the review after the birth.
+
+    Args:
+        events: The patient's encounters.
+
+    Returns:
+        One conception day per such pregnancy, those already dated by a delivery left out.
+    """
+    dated = _deliveries(events)
+    found: List[float] = []
+    for event in events:
+        if not is_postpartum(event) or _ends_a_pregnancy(event):
+            continue
+        conception = _days_ago(event) + _weeks_postpartum(event) * DAYS_PER_WEEK + PREGNANCY_DAYS
+        if any(abs(conception - other) <= PREGNANCY_DAYS for other in dated + found):
+            continue
+        found.append(conception)
+    return found
+
+
 def _ended_at(events: List[Dict[str, Any]], conception: float) -> float:
     """How many days ago the pregnancy conceived then ended, so no later visit is called pregnant.
 
@@ -518,7 +605,7 @@ def record_the_pregnancy(events: List[Dict[str, Any]]) -> int:
         How many encounters gained the pregnancy.
     """
     recorded = 0
-    for conception in _deliveries(events):
+    for conception in _deliveries(events) + _reviews_after_a_birth(events):
         if _still_carrying_at(conception, events):
             continue
         for event in events:
@@ -528,7 +615,8 @@ def record_the_pregnancy(events: List[Dict[str, Any]]) -> int:
             known = (conception - PREGNANCY_KNOWABLE_DAYS >= _days_ago(event)
                      >= max(conception - PREGNANCY_DAYS + DELIVERY_TAIL_DAYS, _ended_at(events, conception)))
             if (weeks is None or field is None or not known or _mentions_a_pregnancy(event)
-                    or is_postpartum(event) or _ends_a_pregnancy(event)):
+                    or is_postpartum(event) or _ends_a_pregnancy(event) or _describes_nursing(event)
+                    or _denies_a_pregnancy(event)):
                 continue
             withdraw_unsafe_orders(event)
             event["metadata"].setdefault("diagnoses", []).append(
@@ -911,7 +999,7 @@ def run_cohort(name: str, dry_run: bool) -> Counter:
         counts.update(correct_patient(events, patient.get("expected_event_timeline") or []))
     if not dry_run:
         for filename, payload in ((emr_file, emr), (patients_file, patients), (seeds_file, seeds)):
-            (DATA_DIR / filename).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+            write(DATA_DIR / filename, payload)
     return counts
 
 
