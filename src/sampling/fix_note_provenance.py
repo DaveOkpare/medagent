@@ -37,15 +37,43 @@ COHORTS: Dict[str, Tuple[str, str]] = {"train": ("patients.json", "emr.json"),
 DAYS_PER_YEAR = 365.25
 # The corpus writes hyphens typographically, so every pattern that spans one has to accept them.
 HYPHEN = r"[\s‐-―-]"
+# It writes spaces typographically too, and a narrow space between a number and its unit.
+SPACE = r"[\s\u202f\u00a0]"
 # Inside a word there is no space to allow: `55-year-old`, never `55 year old`.
 HYPHEN_IN_A_WORD = r"[‐-―-]"
 
 # A calendar date, however the hyphens are typed -- the corpus writes them typographically, and a
 # pattern that only knows the plain form leaves the date in the note while the checks still see it.
-# The generator also writes the day first and separates with slashes, which is the same leak.
-DATE = rf"(?:20\d\d{HYPHEN}\d\d{HYPHEN}\d\d|[0-3]?\d/[01]?\d/20\d\d)"
-# The generator's own arithmetic, written out: `-20 months from index encounter`.
-OFFSET_LEAK = rf"-?\s*\d+\s*\w+\s+from\s+(?:the\s+)?index\s+encounter"
+# The generator writes the day first with slashes and spells the month out as well, and all three say
+# the same contradicting thing: `2026-09-27`, `07/09/2026`, `27 September 2026`, `10 Nov 2025`.
+MONTH = r"Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec"
+SPELLED_DATE = rf"(?:\d{{1,2}}\s*{SPACE}*(?:{MONTH})[a-z]*\.?\s*{SPACE}*20\d\d"
+SPELLED_DATE += rf"|(?:{MONTH})[a-z]*\.?\s*{SPACE}*\d{{1,2}},?\s*{SPACE}*20\d\d)"
+# With slashes the generator writes the day first and the month first both, so either order counts.
+SLASHED_DATE = r"[0-3]?\d/[0-3]?\d/20\d\d"
+DATE = rf"(?:20\d\d{HYPHEN}\d\d{HYPHEN}\d\d|{SLASHED_DATE}|{SPELLED_DATE})"
+# The generator's own arithmetic, written out. It reaches the note three ways: as a clause of its own
+# (`-20 months from index encounter`), as a diary marker opening a line (`Day -22 months:`), and after
+# a preposition (`presented on day -9 months`).
+AN_INTERVAL = rf"-\s*\d+\s*{SPACE}*(?:days?|weeks?|months?|years?)"
+# As a diary marker the unit is often left off altogether -- `Day -95:` -- and the minus sign is what
+# marks it as the generator's offset rather than a day of the stay.
+A_DAY_OFFSET = rf"-\s*\d+\s*{SPACE}*(?:days?|weeks?|months?|years?)?"
+OFFSET_LEAK = rf",?\s*{AN_INTERVAL}\s+from\s+(?:the\s+)?(?:index\s+\w+|today|admission|presentation)"
+# A diary marker that is the offset rather than a day of the stay. Whatever follows it in brackets is
+# left alone: `Day -180 (6 months ago):` keeps the part a reader can use.
+OFFSET_AS_A_MARKER = re.compile(rf"(?:^|(?<=[.;\n]))\s*[-\u2010-\u2015]?\s*Day\s*{A_DAY_OFFSET}\s*:?\s*", re.I)
+# A bracket that holds nothing but the offset: `(Day -56)`, `(visit -2 months)`, `(-11 months)`.
+OFFSET_IN_A_BRACKET = re.compile(rf"\s*\(\s*(?:day|visit|presentation|dated)?\s*{A_DAY_OFFSET}\s*\)", re.I)
+# The offset tucked into the end of a longer bracket: `(presentation, -9 months)`, `(visit at -8 years)`.
+OFFSET_ENDING_A_BRACKET = re.compile(rf"[,;]?\s*(?:at|dated|on)?\s*{AN_INTERVAL}(?=\s*\))", re.I)
+# The offset opening a bracket that goes on to say something a reader wants: `(Day -13, 08:15)`.
+OFFSET_STARTING_A_BRACKET = re.compile(rf"(\()\s*Day\s*{A_DAY_OFFSET}\s*,\s*", re.I)
+# A span written in offsets: `(day -2 to day 0)`.
+OFFSET_SPAN = re.compile(rf"\s*\(\s*day\s*{A_DAY_OFFSET}\s*(?:to|-|\u2013)\s*day\s*-?\s*\d+\s*\)", re.I)
+# The same offset where a sentence says when the patient was seen.
+OFFSET_AFTER_A_PREPOSITION = re.compile(
+    rf"\s+(?:on|at|from|by|until|since|through)\s+day\s*{A_DAY_OFFSET}", re.I)
 # A clause whose whole job is to date the note: `Date of visit: 2026-09-29.`
 DATING_CLAUSE = re.compile(rf"(?:^|(?<=[.;\n]))\s*(?:date of visit|visit date|date)\s*:\s*{DATE}\s*\.?", re.I)
 # A date introduced by a preposition: `on 2026-07-15`, `scheduled for 2026-10-27`.
@@ -113,7 +141,13 @@ def _article_before(count: int, written: Optional[str]) -> str:
     article = "an" if SPOKEN_WITH_AN.match(str(count)) else "a"
     spaced = written[len(written.rstrip()):] or " "
     return (article.capitalize() if written[:1].isupper() else article) + spaced
-TIDY = ((re.compile(r"[ \t]{2,}"), " "), (re.compile(r"\(\s*\)"), ""), (re.compile(r"\s+([,.;:])"), r"\1"))
+# Closing up after a removal: the doubled space it leaves, the empty bracket, the space before a
+# punctuation mark or a closing bracket, and a day marker left in brackets of its own at the start of
+# a line, which is a day of the stay rather than an aside.
+TIDY = ((re.compile(r"[ \t]{2,}"), " "), (re.compile(r"\(\s*\)"), ""),
+        (re.compile(r"\s+([,.;:])"), r"\1"), (re.compile(r"\(\s+"), "("), (re.compile(r"\s+\)"), ")"),
+        (re.compile(r"(?m)^\s*\(([^)]{1,30})\)"), r"\1"),
+        (re.compile(r"\s*\((?:visit|day|presentation|dated)\)", re.I), ""))
 
 
 def _note_fields(event: Dict[str, Any]) -> Dict[str, str]:
@@ -139,8 +173,11 @@ def without_generator_dating(text: str) -> str:
         The field with its dating removed and the spacing closed up.
     """
     stripped = text
-    for pattern in (DATING_CLAUSE, DATING_BRACKET, DATE_AFTER_PREPOSITION, DATE_OPENING_A_LINE):
+    for pattern in (DATING_CLAUSE, DATING_BRACKET, OFFSET_SPAN, OFFSET_IN_A_BRACKET,
+                    OFFSET_ENDING_A_BRACKET, OFFSET_AS_A_MARKER, OFFSET_AFTER_A_PREPOSITION,
+                    DATE_AFTER_PREPOSITION, DATE_OPENING_A_LINE):
         stripped = pattern.sub(lambda _: "", stripped)
+    stripped = OFFSET_STARTING_A_BRACKET.sub(r"\1", stripped)
     stripped = LEFTOVER_DATING.sub(" ", stripped)
     # Tidying only where something was taken out. Run over every note it would report the corpus's
     # ordinary double spaces as dating removed, which is 1,014 fields rather than the 87 that carry a date.

@@ -732,9 +732,11 @@ def resequence_out_of_order_visits(events: List[Dict[str, Any]], timeline: List[
 GROUNDABLE_DISCUSSIONS = re.compile(
     r"Requires Consulting|New Case Presentation|Collaborative Care|Lifestyle-Change|Educational Inquiry"
     r"|Administrative|Grounded in a Past EMR|Past EMR Visit|Retrieval/Clarification", re.I)
-# A conversation cannot refer to a visit that has not happened yet; one day's slack covers a visit
-# and a call about it on the same day.
-SAME_DAY_SLACK = 1
+# A conversation cannot refer to a visit that has not happened yet. The day's slack was meant to cover
+# a visit and a call about it on the same day, but offsets written in days and weeks are exact, so it
+# let seventeen chats cite the visit that followed them the next morning. A visit on the chat's own day
+# is still citable; one a day later is not.
+SAME_DAY_SLACK = 0
 # A one-off acute visit this long ago is not what a conversation today is about; a long-term problem
 # can be cited at any age, because it is still the patient's problem.
 STALE_ACUTE_DAYS = 365

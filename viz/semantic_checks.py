@@ -1090,6 +1090,8 @@ def check_drug_interactions(record: PatientRecord, context: CohortContext) -> It
             yield _drug_finding(encounter, "nimodipine without a subarachnoid haemorrhage diagnosis")
         if _on_tenofovir_disoproxil(drugs) and _advanced_ckd(record, encounter):
             yield _drug_finding(encounter, "tenofovir disoproxil with CKD stage 3b or worse")
+        if rules.HORMONE_REPLACEMENT.search(drugs) and rules.BREAST_CANCER.search(history):
+            yield _drug_finding(encounter, "hormone replacement in a patient with breast cancer")
         if rules.METFORMIN.search(drugs) and rules.METFORMIN_BARRIERS.search(encounter.diagnosis_text):
             yield _drug_finding(encounter, "metformin with ESKD, decompensated liver disease or type 1 diabetes")
         if len({ssri for ssri in rules.SSRIS if ssri in drugs}) > 1:

@@ -273,6 +273,13 @@ TENOFOVIR_ALAFENAMIDE = re.compile(r"alafenamide|\btaf\b", re.I)
 ADVANCED_CKD = re.compile(r"stage (3b|4|5)|end.stage (renal|kidney)|\beskd\b|\besrd\b|dialysis", re.I)
 ADVANCED_CKD_ICD_PREFIXES = ("N18.4", "N18.5", "N18.6")
 METFORMIN = re.compile(r"metformin", re.I)
+# Oestrogen drives a hormone-receptor-positive breast cancer, so replacing it in a woman who has one
+# is giving the tumour what it grows on. The menopausal symptoms it was prescribed for are treated
+# without hormones instead.
+HORMONE_REPLACEMENT = re.compile(r"estradiol|oestradiol|conjugated (?:o?estrogen)|"
+                                 r"hormone replacement|\bHRT\b|tibolone|premarin", re.I)
+BREAST_CANCER = re.compile(r"breast cancer|breast carcinoma|carcinoma of the breast|"
+                           r"(?:ductal|lobular) carcinoma", re.I)
 METFORMIN_BARRIERS = re.compile(r"end.stage (renal|kidney)|dialysis|stage [45]\b|decompensated cirrhosis"
                                 r"|hepatic encephalopathy|type 1 diabetes", re.I)
 PREGNANCY_UNSAFE_DRUGS = re.compile(

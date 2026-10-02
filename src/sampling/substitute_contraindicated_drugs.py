@@ -64,10 +64,27 @@ SPARING_SALT_ORDER = {"drug_name": "tenofovir alafenamide", "dosage": 25.0, "dos
 INSTEAD_OF_AN_AROMATIC_ANTIEPILEPTIC = ("levetiracetam", 500.0)
 # Glucose control where an oral agent cannot be used at all.
 INSTEAD_OF_METFORMIN = ("insulin isophane", 10.0)
+# Menopausal flushing treated without the hormone that feeds the tumour.
+INSTEAD_OF_HORMONE_REPLACEMENT = ("venlafaxine", 37.5)
+# A progestogen in a hormone replacement regimen is there to protect the womb lining from the
+# oestrogen beside it. Once the oestrogen has gone it has nothing to protect against, so it goes too
+# rather than being left standing on its own.
+ONLY_WITH_AN_OESTROGEN = re.compile(r"progesterone|progestogen|medroxyprogesterone|norethisterone"
+                                    r"|dydrogesterone", re.I)
+# Once the hormones have gone, a plan still naming them as the reason for a baseline test is naming a
+# treatment nobody is starting.
+NAMED_AS_THE_REASON = ((re.compile(r"prior to (?:starting )?hormone replacement therapy", re.I),
+                        "prior to starting treatment"),
+                       (re.compile(r"[Nn]o contraindications? to hormone (?:replacement )?therapy "
+                                   r"(?:were )?identified", re.I),
+                        "Hormone therapy is contraindicated by her breast cancer, so a non-hormonal "
+                        "option is used"),
+                       (re.compile(r"hormone replacement therapy", re.I),
+                        "treatment of menopausal symptoms"))
 TWICE_DAILY = Frequency.TWICE_DAILY.value
 # A drug taken by mouth cannot be given by a vein, and the prose that named the withdrawn drug often
 # named its route in the same breath: "IV labetalol" became "IV bisoprolol", which has no IV form.
-ONLY_BY_MOUTH = ("bisoprolol", "abacavir/lamivudine/dolutegravir", "levetiracetam")
+ONLY_BY_MOUTH = ("bisoprolol", "abacavir/lamivudine/dolutegravir", "levetiracetam", "venlafaxine")
 # A visit about a drug is not a visit that should have been given another one: an admission for
 # carbamazepine toxicity is about carbamazepine, and swapping it leaves the diagnosis naming a drug
 # the chart no longer holds.
@@ -183,6 +200,9 @@ def _instead_of(order: Dict[str, Any], problem: str) -> Optional[Order]:
     if "aromatic antiepileptic" in problem and rules.AROMATIC_ANTIEPILEPTICS.search(named):
         drug, dose = INSTEAD_OF_AN_AROMATIC_ANTIEPILEPTIC
         return _like(order, drug, dose, ORAL, frequency=TWICE_DAILY)
+    if "hormone replacement" in problem and rules.HORMONE_REPLACEMENT.search(named):
+        drug, dose = INSTEAD_OF_HORMONE_REPLACEMENT
+        return _like(order, drug, dose, ORAL, frequency=Frequency.ONCE_DAILY.value)
     if "metformin" in problem and rules.METFORMIN.search(named):
         drug, dose = INSTEAD_OF_METFORMIN
         return _like(order, drug, dose, "subcutaneous", frequency=TWICE_DAILY)
@@ -227,7 +247,42 @@ def apply_substitutions(events: List[Dict[str, Any]], wanted: Dict[int, Dict[str
             _rewrite_the_plan(event, withdrawn, replacement)
             tally[f"{withdrawn.drug_name} replaced by {replacement.drug_name}"] += 1
             changed += 1
+            if replacement.drug_name == INSTEAD_OF_HORMONE_REPLACEMENT[0]:
+                changed += _withdraw_the_progestogen(event, tally)
     return changed
+
+
+def _withdraw_the_progestogen(event: Dict[str, Any], tally: Counter) -> int:
+    """Stop the progestogen that was only there to go with the oestrogen just withdrawn.
+
+    Args:
+        event: The encounter, corrected in place.
+        tally: Counter of what was withdrawn, updated in place.
+
+    Returns:
+        How many orders were stopped.
+    """
+    orders = event.get("medications") or []
+    standing = [order for order in orders
+                if not ONLY_WITH_AN_OESTROGEN.search(str(order.get("drug_name") or ""))]
+    stopped = [order for order in orders if order not in standing]
+    event["medications"] = standing
+    note = (event.get("note") or {}).get("note") or {}
+    for field, written in note.items():
+        if not isinstance(written, str):
+            continue
+        for pattern, instead in NAMED_AS_THE_REASON:
+            written = pattern.sub(instead, written)
+        note[field] = written
+    if not stopped:
+        return 0
+    for order in stopped:
+        named = re.compile(rf"[^.;\n]*\b{re.escape(str(order.get('drug_name')))}[^.;\n]*[.;]?", re.I)
+        for field, written in note.items():
+            if isinstance(written, str):
+                note[field] = re.sub(r"[ \t]{2,}", " ", named.sub("", written)).strip()
+        tally[f"{order.get('drug_name')} stopped with the oestrogen it accompanied"] += 1
+    return len(stopped)
 
 
 def _rewrite_the_plan(event: Dict[str, Any], withdrawn: Order, replacement: Order) -> None:
@@ -255,7 +310,35 @@ def _rewrite_the_plan(event: Dict[str, Any], withdrawn: Order, replacement: Orde
         # figure is restated against that word too or it keeps the withdrawn drug's dose.
         settled = with_dose_restated(settled, replacement.drug_name, replacement.dosage,
                                      replacement.dosage_unit)
-        note[field] = with_dose_restated(settled, stem, replacement.dosage, replacement.dosage_unit)
+        settled = with_dose_restated(settled, stem, replacement.dosage, replacement.dosage_unit)
+        note[field] = _with_the_regimen_restated(settled, replacement)
+
+
+# The prose repeats the regimen, and a swap that changes the form changes the schedule with it: a
+# weekly patch becomes a daily tablet, so a plan still reading `50 ug once weekly` under the new name
+# is the withdrawn drug's schedule. `with_dose_restated` only reaches a figure already written in the
+# replacement's own unit, which a patch never is.
+# Bounded to the schedule itself, so `twice weekly and review` keeps the words after the schedule.
+HOW_OFTEN = (r"(?:once|twice|thrice|three times|four times)\s+(?:a\s+)?(?:daily|weekly|monthly|nightly|"
+             r"day|week|month|night)|every\s+\d+\s*(?:hours?|days?|weeks?|h)\b|on alternate days|"
+             r"daily|nightly|weekly|monthly")
+
+
+def _with_the_regimen_restated(text: str, replacement: Order) -> str:
+    """Prose in which the replacement carries its own dose, unit and schedule.
+
+    Args:
+        text: The plan or narrative, with the replacement's name already in place.
+        replacement: The order now standing.
+
+    Returns:
+        The prose, reading the regimen the order records.
+    """
+    figure = int(replacement.dosage) if float(replacement.dosage).is_integer() else replacement.dosage
+    written = f"{figure} {replacement.dosage_unit} {replacement.frequency}"
+    regimen = re.compile(rf"\b({re.escape(replacement.drug_name)})\s+[\d.]+\s*[^\s,;.]+"
+                         rf"(?:\s+(?:{HOW_OFTEN}))?", re.I)
+    return regimen.sub(rf"\g<1> {written}", text)
 
 
 def _without_an_impossible_route(text: str, drug: str) -> str:
