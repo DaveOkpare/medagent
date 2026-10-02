@@ -143,21 +143,33 @@ def _presupposes_what_is_absent(record: checks.PatientRecord, segment: checks.Se
 
     A care plan for living with an amputation presupposes it exactly as a first presentation does, and
     so does a conversation looking back on the operation, so every segment about the patient's own
-    problem counts here rather than presentations alone.
+    problem counts here rather than presentations alone. A question about it counts too where the
+    problem list carries the condition, which is what makes the question the patient's own rather
+    than somebody asking in general.
+
+    Only the encounters are read for the evidence. Reading the problem list as well defeated the
+    check: a patient listed with "Conflict-related limb loss" satisfied a search for `limb loss`
+    from the list alone, so four patients whose charts record no amputation looked as though they did.
+    The list naming it is the premise of the question, not the record of the operation.
 
     Args:
         record: The patient as the viewer reads them.
         segment: The segment in question.
 
     Returns:
-        Whether the thing it presupposes is absent from the record and the problem list.
+        Whether the thing it presupposes is absent from every encounter.
     """
-    if segment.kind not in checks.OWN_PROBLEM_KINDS:
+    if segment.kind not in checks.OWN_PROBLEM_KINDS and not _asks_about_their_own(record, segment):
         return False
-    written = " ; ".join([record.conditions_text] + [visit.diagnosis_text for visit in record.encounters]
-                         + [visit.note for visit in record.encounters])
-    return any(asks.search(segment.condition) and not holds.search(written)
+    recorded = " ; ".join([visit.diagnosis_text for visit in record.encounters]
+                          + [visit.note for visit in record.encounters])
+    return any(asks.search(segment.condition) and not holds.search(recorded)
                for asks, holds in PRESUPPOSED_BY)
+
+
+def _asks_about_their_own(record: checks.PatientRecord, segment: checks.Segment) -> bool:
+    """Whether a question is about a condition this patient's own problem list carries."""
+    return bool(segment.condition and segment.condition in record.conditions_text)
 
 
 def _dispatched_without_a_visit(record: checks.PatientRecord, segment: checks.Segment) -> bool:
