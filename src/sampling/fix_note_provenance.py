@@ -88,12 +88,16 @@ LEFTOVER_DATING = re.compile(rf"\s*(?:{DATE}|{OFFSET_LEAK})\s*")
 # A note introduces the patient every way a person can be described -- "a 64-year-old woman", "a
 # 64-year-old Beninese market trader", "Isata Kamara, 55-year-old female" -- so the occupation is not
 # enumerated. The age is its own group so the article and the wording around it survive untouched.
-# Only the hyphenated form is an age: "honey for cough if >1 year old" is advice, not a patient.
-STATED_AGE = re.compile(rf"\b((?:a|an|this|the)\s+)?(\d{{1,3}})({HYPHEN_IN_A_WORD}year{HYPHEN_IN_A_WORD}old)", re.I)
+# Only the hyphenated form is an age: "honey for cough if >1 year old" is advice, not a patient. A
+# clerking writes it shorter -- "70 y/o male", "45 yrs old" -- which says exactly the same thing.
+AS_A_CLERKING_WRITES_IT = r"y/o|y\.o\.|yo|yrs?\s*old"
+STATED_AGE = re.compile(
+    rf"\b((?:a|an|this|the)\s+)?(\d{{1,3}})"
+    rf"({HYPHEN_IN_A_WORD}year{HYPHEN_IN_A_WORD}old|\s*(?:{AS_A_CLERKING_WRITES_IT})\b)", re.I)
 # What follows an age when the age belongs to a person: the person, or what the person did. Without
 # this, "his baseline 8-year-old dermatology review" reads as somebody aged eight.
 IS_SOMEBODY = r"man|woman|male|female|boy|girl|patient|gentleman|lady|adult|child|infant|" \
-              r"primigravida|multigravida|pregnant|G\dP\d"
+              r"primigravida|multigravida|pregnant|G\dP\d|M\b|F\b"
 DID_SOMETHING = r"presents?|presented|presenting|attends?|attended|attending|was|is|reports?|" \
                 r"reported|brought|came|complains?|complained|arrives?|arrived|known|with|who|" \
                 r"referred|admitted|seen|returns?|returned|underwent|re\u2011?attended"

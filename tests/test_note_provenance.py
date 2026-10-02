@@ -195,3 +195,14 @@ def test_a_planned_visit_loses_its_dating_too():
     assert sum(counts.values()) == 2
     assert patient["expected_event_timeline"][0]["encounter_summary"] == (
         "A 36-year-old woman attended for review.")
+
+
+def test_an_age_written_the_way_a_clerking_writes_it_is_still_an_age():
+    assert settled_age("Seen today: 79 y/o female with chest pain", 71.0) == (
+        "Seen today: 71 y/o female with chest pain")
+    assert settled_age("45 yrs old man attends", 38.0) == "38 yrs old man attends"
+
+
+def test_a_number_before_an_unrelated_word_is_not_an_age():
+    written = "Review in 2 yo cohort data"
+    assert settled_age(written, 57.0) == written
