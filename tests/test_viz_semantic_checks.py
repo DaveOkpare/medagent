@@ -9,6 +9,7 @@ from semantic_checks import (
     daily_mg,
     dose_mg,
     median_weight_kg,
+    abnormal_fingerprint,
     near_copied_panels,
     panel_fingerprint,
     same_condition,
@@ -1104,3 +1105,93 @@ def test_chat_about_another_named_person_is_flagged():
 def test_chat_using_half_a_hyphenated_name_is_allowed():
     patient = _patient(name="Marie-Claire Ilunga")
     assert "identity_mismatch" not in _codes(patient, seed=_chat_about("Marie asks about a cough."))
+
+
+# ---- day-precise future citations -----------------------------------------------------------------
+
+
+def test_chat_citing_a_visit_the_next_day_is_flagged():
+    seed = _seed(("-3 days", [_segment("Fracture", WALKTHROUGH, linked=[1])]))
+    assert "future_citation" in _codes(_patient(), [_encounter(1, "-2 days", "Fracture")], seed)
+
+
+def test_chat_citing_a_visit_the_same_day_is_allowed():
+    seed = _seed(("-3 days", [_segment("Fracture", WALKTHROUGH, linked=[1])]))
+    assert "future_citation" not in _codes(_patient(), [_encounter(1, "-3 days", "Fracture")], seed)
+
+
+def test_rounded_month_offsets_are_not_held_to_the_day():
+    seed = _seed(("-1 month", [_segment("Fracture", WALKTHROUGH, linked=[1])]))
+    assert "future_citation" not in _codes(_patient(), [_encounter(1, "-29 days", "Fracture")], seed)
+
+
+# ---- written dates ----------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("written", ["28 Sep 2026", "27 Sept 2026", "September 28, 2026", "09/27/2024"])
+def test_calendar_dates_in_any_form_are_flagged(written):
+    encounter = _encounter(1, "-1 year", "Cough", note=f"Seen on {written} for cough.")
+    assert "date_leak" in _codes(_patient(), [encounter])
+
+
+def test_a_dose_with_a_slash_is_not_a_date():
+    encounter = _encounter(1, "-1 year", "Hypertension", note="BP 140/90, amlodipine 5 mg.")
+    assert "date_leak" not in _codes(_patient(), [encounter])
+
+
+# ---- blood count consistency ----------------------------------------------------------------------
+
+
+def test_haematocrit_far_from_three_times_haemoglobin_is_flagged():
+    panel = _panel("Full Blood Count", ("Haemoglobin", "17 g/dL", False), ("Haematocrit", "28 %", True))
+    assert "lab_contradiction" in _codes(_patient(), [_encounter(1, "-1 month", "Sepsis", labs=[panel])])
+
+
+def test_matching_haemoglobin_and_haematocrit_are_allowed():
+    panel = _panel("Full Blood Count", ("Haemoglobin", "9.4 g/dL", True), ("Haematocrit", "28 %", True))
+    assert "lab_contradiction" not in _codes(_patient(), [_encounter(1, "-1 month", "Sepsis", labs=[panel])])
+
+
+def _two_haemoglobins(note: str) -> dict:
+    return _encounter(1, "-1 month", "Sepsis", note=note,
+                      labs=[_panel("Admission Screen", ("Haemoglobin", "15.6 g/dL", False)),
+                            _panel("Full Blood Count", ("Haemoglobin", "9.4 g/dL", True))])
+
+
+def test_haemoglobins_far_apart_in_one_visit_are_flagged():
+    assert "lab_contradiction" in _codes(_patient(), [_two_haemoglobins("Admitted with fever.")])
+
+
+def test_haemoglobin_change_after_transfusion_is_allowed():
+    encounter = _two_haemoglobins("Admitted with fever; transfused two units.")
+    assert "lab_contradiction" not in _codes(_patient(), [encounter])
+
+
+# ---- abnormal values copied across patients ---------------------------------------------------------
+
+
+LEUKOCYTOSIS = (("White Blood Cell Count", "18.6 x10^9/L", True), ("Neutrophils", "80 %", True),
+                ("Lymphocytes", "12 %", True))
+
+
+def _cohort_sharing_abnormal_values(patients: int) -> tuple[list[dict], dict]:
+    people = [_patient(mrn_no=f"P{n}") for n in range(patients)]
+    emr = {p["mrn_no"]: [_encounter(1, "-1 month", "Cellulitis", labs=[
+        _panel("Full Blood Count", *LEUKOCYTOSIS, ("Haemoglobin", f"{12 + n * 0.3:.1f} g/dL", False))])]
+           for n, p in enumerate(people)}
+    return people, emr
+
+
+def test_abnormal_values_copied_into_five_patients_are_flagged():
+    people, emr = _cohort_sharing_abnormal_values(5)
+    assert "copied_lab_panel" in _codes(people[0], emr["P0"], context=cohort_context(people, emr))
+
+
+def test_abnormal_values_shared_by_three_patients_are_allowed():
+    people, emr = _cohort_sharing_abnormal_values(3)
+    assert "copied_lab_panel" not in _codes(people[0], emr["P0"], context=cohort_context(people, emr))
+
+
+def test_abnormal_fingerprint_ignores_normal_results():
+    panel = _panel("Full Blood Count", *LEUKOCYTOSIS, ("Haemoglobin", "13.0 g/dL", False))
+    assert abnormal_fingerprint(panel) == tuple(sorted((name, value) for name, value, _ in LEUKOCYTOSIS))

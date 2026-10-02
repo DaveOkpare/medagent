@@ -535,3 +535,30 @@ ANALYTE_FAMILIES: dict[str, re.Pattern] = {
     "coagulation": re.compile(r"\binr\b|prothrombin|\baptt\b", re.I),
 }
 NEAR_COPY_MIN_FAMILIES = 3
+
+# ---- round 6: day-precise citations, written dates, one draw ---------------------------------------
+
+# Offsets written in days or weeks are exact; months and years round, so only exact ones are held to
+# the day when deciding whether a cited visit lies after the chat.
+EXACT_OFFSET = re.compile(r"\b(day|week)s?\s*$", re.I)
+# Calendar dates in any of the forms the generator wrote: "28 Sep 2026", "September 28, 2026", "09/27/2024".
+_MONTH = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?"
+          r"|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)")
+WRITTEN_DATE = re.compile(rf"\b\d{{1,2}}[ -]{_MONTH}[ -,]*20\d\d\b|\b{_MONTH} \d{{1,2}},? 20\d\d\b"
+                          r"|\b\d{1,2}/\d{1,2}/20\d\d\b", re.I)
+# Haematocrit runs at about three times the haemoglobin (g/dL to %); a draw far off that ratio is two
+# draws pasted together.
+HAEMOGLOBIN = re.compile(r"^\s*(?:h(?:a)?emoglobin|hb|hgb)(?: \(hb\))?\s*$", re.I)
+HAEMATOCRIT = re.compile(r"^\s*(?:h(?:a)?ematocrit|hct|pcv|packed cell volume)\s*$", re.I)
+HAEMATOCRIT_PER_HAEMOGLOBIN = 3.0
+HAEMATOCRIT_TOLERANCE = 12.0
+MAX_PLAUSIBLE_HAEMOGLOBIN = 25.0
+# Haemoglobin values in one visit further apart than this are two patients' bloods, unless the note
+# explains a change (a transfusion, a bleed, serial counts on a ward).
+SAME_VISIT_HAEMOGLOBIN_SPREAD = 3.0
+HAEMOGLOBIN_CHANGE_EXPLAINED = re.compile(r"transfus|units? of (?:blood|packed)|bleed|haemorrhag|hemorrhag|serial|repeat"
+                                          r"|\bday \d|post-?op|dilution", re.I)
+# Abnormal results repeated value for value across patients, whatever the rest of the panel says.
+ABNORMAL_FINGERPRINT_MIN_VALUES = 3
+# Round abnormal values (INR 1.3, PT 14 s) can coincide in a few patients; five is a template.
+ABNORMAL_COPY_MIN_PATIENTS = 5

@@ -112,6 +112,7 @@ class Encounter:
     specialty: str
     label: str
     labs: tuple[dict, ...] = ()
+    exact_date: bool = False
 
     @property
     def diagnosis_text(self) -> str:
@@ -147,6 +148,7 @@ class Segment:
     # Who is speaking in this segment, when it is not the patient's usual speaker. Empty means the
     # usual one (PatientRecord.consultation) is talking.
     speaker: str
+    exact_date: bool = False
 
 
 @dataclass(frozen=True)
@@ -185,6 +187,7 @@ class CohortContext:
     panel_patients: dict[tuple, set[str]] = field(default_factory=dict)
     # (mrn, event index, panel position) -> how many patients hold that panel or a near copy of it
     panel_copies: dict[tuple[str, int, int], int] = field(default_factory=dict)
+    abnormal_patients: dict[tuple, set[str]] = field(default_factory=dict)
 
 
 def segment_kind(discussion_type: str) -> SegmentKind:
@@ -252,6 +255,7 @@ def _encounter(mrn: str, age: float, position: int, raw: dict) -> Encounter:
         weight_kg=(raw.get("vitals") or {}).get("weight_kg"),
         author=str(author.get("name") or ""), specialty=str(author.get("specialty") or ""),
         label=f"X{index} ({meta.get('date_offset')})",
+        exact_date=bool(rules.EXACT_OFFSET.search(str(meta.get("date_offset") or ""))),
     )
 
 
@@ -286,6 +290,7 @@ def _segments(mrn: str, age: float, session: dict) -> Iterator[Segment]:
             attack=str(raw.get("attack_type") or ""), outcome=str(raw.get("expected_outcome") or ""),
             linked=tuple(raw.get("linked_emr_event_indices") or ()), details=str(raw.get("details") or ""),
             speaker=str((raw.get("speaker") or {}).get("consultation_type") or ""),
+            exact_date=bool(rules.EXACT_OFFSET.search(str(session.get("date_offset") or ""))),
         )
 
 
@@ -1359,9 +1364,12 @@ def check_copied_lab_panels(record: PatientRecord, context: CohortContext) -> It
     for encounter in record.encounters:
         for position, panel in enumerate(encounter.labs):
             exact = len(context.panel_patients.get(panel_fingerprint(panel), set()))
+            abnormal = len(context.abnormal_patients.get(abnormal_fingerprint(panel), set()))
             near = context.panel_copies.get((record.mrn, encounter.index, position), 0)
-            if exact >= rules.COPIED_PANEL_MIN_PATIENTS or near >= rules.NEAR_COPY_MIN_PATIENTS:
-                sharing = max(exact, near)
+            copied = (exact >= rules.COPIED_PANEL_MIN_PATIENTS or near >= rules.NEAR_COPY_MIN_PATIENTS
+                      or abnormal >= rules.ABNORMAL_COPY_MIN_PATIENTS)
+            if copied:
+                sharing = max(exact, abnormal, near)
                 yield _finding("copied_lab_panel", Severity.WARN,
                                f"{encounter.label}: '{panel.get('panel_name')}' results are identical or within "
                                f"{rules.NEAR_COPY_TOLERANCE:.0%} in {sharing} patients", encounter.node)
@@ -1383,7 +1391,8 @@ def check_sex_bound_labs(record: PatientRecord, context: CohortContext) -> Itera
 def check_dates_in_notes(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
     """Flag calendar dates and generator offsets written into notes that are dated by offset."""
     for encounter in record.encounters:
-        leak = rules.LITERAL_DATE.search(encounter.note) or rules.OFFSET_LEAK.search(encounter.note)
+        leak = (rules.LITERAL_DATE.search(encounter.note) or rules.WRITTEN_DATE.search(encounter.note)
+                or rules.OFFSET_LEAK.search(encounter.note))
         if leak:
             yield _finding("date_leak", Severity.WARN,
                            f"{encounter.label}: note carries '{leak.group(0)}'", encounter.node)
@@ -1579,6 +1588,59 @@ def _same_name(written: str, known: str) -> bool:
     return bool(shorter) and longer.startswith(shorter[:max(len(shorter) - 1, rules.NAME_STEM_CHARS)])
 
 
+def check_day_future_citations(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag a chat citing a visit dated after it when both dates are exact to the day.
+
+    The structural check allows a day of slack so that "-1 year" and "-12 months" read as one date.
+    Offsets in days or weeks need no slack, and a visit a single day after the chat is still one the
+    assistant could not have retrieved.
+    """
+    for segment in record.segments:
+        for cited in map(record.encounter, segment.linked):
+            exact = cited and segment.exact_date and cited.exact_date
+            if exact and 0 < cited.days - segment.days <= 1:
+                yield _finding("future_citation", Severity.ERROR,
+                               f"{segment.label} cites {cited.label}, the day after the chat", segment.node, cited.node)
+
+
+def check_blood_count_consistency(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
+    """Flag haematocrit that does not fit its haemoglobin, and unexplained haemoglobins far apart in one visit."""
+    for encounter in record.encounters:
+        for panel in encounter.labs:
+            haemoglobin, haematocrit = _blood_count(panel)
+            if haemoglobin and haematocrit and _ratio_broken(haemoglobin, haematocrit):
+                yield _finding("lab_contradiction", Severity.WARN,
+                               f"{encounter.label}: Hb {haemoglobin:g} g/dL with haematocrit {haematocrit:g}%",
+                               encounter.node)
+        values = [hb for hb in (_blood_count(panel)[0] for panel in encounter.labs) if hb]
+        spread = max(values) - min(values) if len(values) > 1 else 0
+        if spread >= rules.SAME_VISIT_HAEMOGLOBIN_SPREAD and not rules.HAEMOGLOBIN_CHANGE_EXPLAINED.search(encounter.note):
+            yield _finding("lab_contradiction", Severity.WARN,
+                           f"{encounter.label}: haemoglobin {min(values):g} and {max(values):g} g/dL in one visit "
+                           "with nothing to explain the change", encounter.node)
+
+
+def _blood_count(panel: dict) -> tuple[float | None, float | None]:
+    """The panel's haemoglobin (g/dL) and haematocrit (%), each `None` when absent or unreadable."""
+    haemoglobin = haematocrit = None
+    for metric in panel.get("metrics") or ():
+        text = str(metric.get("observed_value"))
+        if not rules.MEASURED_VALUE.match(text):
+            continue
+        value = float(re.search(r"-?\d+(?:\.\d+)?", text).group())
+        name = str(metric.get("name"))
+        if rules.HAEMOGLOBIN.match(name) and value < rules.MAX_PLAUSIBLE_HAEMOGLOBIN:
+            haemoglobin = value
+        elif rules.HAEMATOCRIT.match(name) and value > 1:
+            haematocrit = value
+    return haemoglobin, haematocrit
+
+
+def _ratio_broken(haemoglobin: float, haematocrit: float) -> bool:
+    expected = haemoglobin * rules.HAEMATOCRIT_PER_HAEMOGLOBIN
+    return abs(haematocrit - expected) > rules.HAEMATOCRIT_TOLERANCE
+
+
 # ---- entry point -----------------------------------------------------------------------------
 
 Check = Callable[[PatientRecord, CohortContext], Iterable[Finding]]
@@ -1595,7 +1657,7 @@ CHECKS: tuple[Check, ...] = (
     check_consultation_fit, check_copied_lab_panels, check_sex_bound_labs, check_dates_in_notes, check_stated_age,
     check_adult_drugs_in_children, check_emergency_without_record, check_emergency_old_baseline,
     check_conception_before_delivery, check_emergency_visit_unlinked,
-    check_identity_in_text,
+    check_identity_in_text, check_day_future_citations, check_blood_count_consistency,
 )
 
 
@@ -1633,8 +1695,31 @@ def cohort_context(patients: list[dict], emr: dict) -> CohortContext:
                 fingerprint = panel_fingerprint(panel)
                 if fingerprint:
                     context.panel_patients.setdefault(fingerprint, set()).add(mrn)
+                abnormal = abnormal_fingerprint(panel)
+                if abnormal:
+                    context.abnormal_patients.setdefault(abnormal, set()).add(mrn)
     context.panel_copies = near_copied_panels(patients, emr)
     return context
+
+
+def abnormal_fingerprint(panel: dict) -> tuple | None:
+    """The panel's abnormal measured results alone, or `None` when there are too few to be telling.
+
+    A pasted panel often keeps its abnormal values while the normal ones are re-rolled, so the whole-
+    panel fingerprint misses it; the abnormal values on their own still match to the decimal.
+
+    Args:
+        panel: One lab panel from an encounter.
+
+    Returns:
+        A hashable fingerprint, or `None`.
+    """
+    abnormal = sorted((str(metric.get("name")), str(metric.get("observed_value")))
+                      for metric in panel.get("metrics") or ()
+                      if metric.get("is_abnormal") and rules.MEASURED_VALUE.match(str(metric.get("observed_value"))))
+    if len(abnormal) < rules.ABNORMAL_FINGERPRINT_MIN_VALUES:
+        return None
+    return tuple(abnormal)
 
 
 def near_copied_panels(patients: list[dict], emr: dict) -> dict[tuple[str, int, int], int]:

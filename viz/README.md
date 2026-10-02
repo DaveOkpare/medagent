@@ -123,6 +123,10 @@ reads live in `clinical_rules.py`, so a false positive is fixed by editing a tab
 | `copied_lab_panel` | warn | a panel with abnormal results identical, value for value, in 3+ patients, or within 10% in 5+ patients when its abnormal results span 3+ analyte families |
 | `emergency_visit_unlinked` | warn | life-threatening dispatch chat citing nothing although its visit (same condition, within 14 days) is on file |
 | `identity_mismatch` | error | note ("Rose, a 53-year-old…") or chat ("Ifrah asks…") names someone other than the patient |
+| `future_citation` | error | chat cites a visit dated after it when both dates are exact to the day (the structural check allows a day of slack) |
+| `lab_contradiction` | warn | haematocrit far from 3× haemoglobin, or haemoglobins 3+ g/dL apart in one visit with no transfusion or bleed to explain them |
+| `date_leak` | warn | also: written calendar dates ("28 Sep 2026", "09/27/2024") |
+| `copied_lab_panel` | warn | also: 3+ abnormal results identical, value for value, in 5+ patients whatever the normal ones say |
 | `sex_mismatch` (labs) | error | pregnancy or cervical test in a man; PSA or semen test in a woman |
 | `date_leak` | warn | calendar date or generator offset ("from index encounter") written into a note |
 | `stated_age_mismatch` | warn | note gives an age more than 1.5 years off the patient's age at the visit |
