@@ -149,18 +149,27 @@ def hold(patient: Dict[str, Any], events: List[Dict[str, Any]]) -> int:
     low, high = STAYS_WITHIN
     lifted = 0
     for (when, index), group in _by_visit(readings(events)).items():
-        if when >= failed_when or group[0][1] > NORMAL_CEILING_UMOL:
+        if when >= failed_when:
             continue
         key = f"{patient.get('mrn_no')}|{index}|{when}"
         held = level * (low + (high - low) * _within_the_band(key))
-        # One multiplier for the whole visit, so a creatinine falling across an admission still falls
-        # by the same steps from the level the failed kidney sits at.
-        climb = held / group[0][1] if group[0][1] else 1.0
+        floor = level * low
+        moved = False
+        # Where the visit opens below normal the whole series is carried up together, so a creatinine
+        # falling across an admission still falls by the same steps. Where it opens in failure and
+        # falls to normal inside the visit, only the readings that reach normal are floored, because
+        # the fall itself is what cannot happen.
+        climb = held / group[0][1] if group[0][1] and group[0][1] <= NORMAL_CEILING_UMOL else None
         for _, value, event, metric in group:
-            metric["observed_value"] = _as_written(str(metric.get("observed_value") or ""), value * climb)
+            settled = value * climb if climb else (floor if value <= NORMAL_CEILING_UMOL else None)
+            if settled is None:
+                continue
+            metric["observed_value"] = _as_written(str(metric.get("observed_value") or ""), settled)
             metric["is_abnormal"] = True
             lifted += 1
-        _restate_what_follows(patient, group)
+            moved = True
+        if moved:
+            _restate_what_follows(patient, group)
     return lifted
 
 
