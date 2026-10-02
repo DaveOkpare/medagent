@@ -221,8 +221,10 @@ class DiagnosisEntry(BaseModel):
 # monitored patient with several long-term conditions and the emergencies to match runs past it, and a
 # record that cannot record an admission is worse than a long one. An ambulance called between two
 # recorded visits should leave a visit behind even in the fullest record, and two patients whose
-# records were already full had exactly that gap.
-MAX_EVENT_INDEX = 33
+# records were already full had exactly that gap. Raised again, to 34, for a patient who brings
+# Parkinson's disease as a new problem in four separate conversations and has no visit diagnosing it:
+# the diagnosis has to live somewhere, and his record was full.
+MAX_EVENT_INDEX = 34
 
 
 class MetadataEvent(BaseModel):

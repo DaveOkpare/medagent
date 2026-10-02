@@ -45,6 +45,10 @@ DAYS_BEFORE_A_REHABILITATION = 240
 # A condition the record has managed for years was diagnosed before the visits that manage it, so the
 # visit that names it sits before the earliest one on file.
 DAYS_BEFORE_THE_EARLIEST_VISIT = 120
+# Unless the conversations are what raised it. A patient who brings a condition to the assistant has
+# been diagnosed shortly before, not years earlier: dating it from the earliest visit instead put one
+# first diagnosis eight years before the chart opened, which is outside the record it has to sit in.
+DAYS_BEFORE_THE_FIRST_CHAT_ABOUT_IT = 30
 # A visit that exists to record a long-term condition is a review of it, not an emergency.
 A_REVIEW = "Moderate"
 
@@ -105,7 +109,7 @@ def _for_unrecorded_conditions(mrn: str, patient: Dict[str, Any], record: checks
         already: The episodes planned for this patient already, so the numbering continues.
 
     Yields:
-        One episode per unrecorded condition, dated before the earliest visit on file.
+        One episode per unrecorded condition, dated before whatever first raised it.
     """
     planned = patient.get("expected_event_timeline") or []
     taken = max([item.get("event_index") or 0 for item in planned]
@@ -120,7 +124,31 @@ def _for_unrecorded_conditions(mrn: str, patient: Dict[str, Any], record: checks
                       account=f"The problem list has carried {condition} for years and no visit on file "
                               f"ever records it, though the record holds its complications.",
                       event_index=taken,
-                      date_offset=_written(earliest - DAYS_BEFORE_THE_EARLIEST_VISIT))
+                      date_offset=_written(_diagnosed_before(condition, record, earliest)))
+
+
+def _diagnosed_before(condition: str, record: checks.PatientRecord, earliest: float) -> float:
+    """The day the visit recording a long-term condition belongs on.
+
+    A condition the visits manage without ever naming was diagnosed before the chart opens. One the
+    conversations keep raising was diagnosed shortly before the first of them, which is inside the
+    record rather than years in front of it.
+
+    Args:
+        condition: The condition the visit will record.
+        record: The patient as the viewer reads them.
+        earliest: How many days ago the earliest visit on file was.
+
+    Returns:
+        How many days ago the new visit should be dated.
+    """
+    raised = [segment.days for segment in record.segments
+              if checks.same_condition(condition, segment.condition or "")]
+    # The viewer counts days backwards, so the earliest conversation is the smallest number and the
+    # visit sits further back still.
+    if raised:
+        return min(raised) - DAYS_BEFORE_THE_FIRST_CHAT_ABOUT_IT
+    return earliest - DAYS_BEFORE_THE_EARLIEST_VISIT
 
 
 def _condition_named(message: str, record: checks.PatientRecord) -> str:

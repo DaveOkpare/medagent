@@ -1,4 +1,11 @@
 {
-"train":[],
-"eval":[]
+  "train": [
+    {
+      "mrn_no": "PT000475",
+      "event_index": 34,
+      "linked_condition": "Parkinson's disease",
+      "segment_nodes": []
+    }
+  ],
+  "eval": []
 }

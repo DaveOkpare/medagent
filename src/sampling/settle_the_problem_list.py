@@ -32,7 +32,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
-COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
+COHORT_FILES = {"train": ("patients.json", "emr.json", "session_seeds.json"),
+                "eval": ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")}
 
 # The long-term conditions a visit can diagnose that `settle_chronic_list` has no name for, so its
 # own table leaves them off the list for ever.
@@ -49,6 +50,14 @@ HEDGED = re.compile(r"screen|exclude|rule out|differential|no evidence|unlikely|
 # Only a diagnosis a visit recorded puts a condition on the list. A note saying "in a patient with
 # known dementia" and no visit recording it is the template's own background rather than this
 # patient's, and adding it to the list leaves a chronic condition no encounter ever shows.
+#
+# The conversations are the other way round. A patient who brings a once-for-life condition as their
+# own new problem again and again is telling us they have it: PT000475 presents Parkinson's disease
+# as a brand-new case four times, which cannot be four first presentations of one illness. Putting it
+# on the list is what asks the encounter pipeline to write the visit that diagnoses it, which is the
+# answer -- not a pattern's to invent.
+BROUGHT_AS_THEIR_OWN = "New Case Presentation -> Triage -> Recommendation/Booking"
+FROM_THIS_MANY_CHATS = 3
 
 
 def recorded_diagnoses(events: List[Dict[str, Any]]) -> List[str]:
@@ -71,12 +80,36 @@ def name_for(family: re.Pattern[str], recorded: List[str]) -> Optional[str]:
     return named.most_common(1)[0][0] if named else None
 
 
-def settle(patient: Dict[str, Any], events: List[Dict[str, Any]]) -> List[str]:
-    """Add to one patient's problem list the long-term diagnoses their visits made.
+def brought_again_and_again(family: re.Pattern[str], seed: Dict[str, Any]) -> Optional[str]:
+    """The name the conversations use for a condition the patient keeps bringing as a new problem.
+
+    Args:
+        family: The condition family to look for.
+        seed: The patient's session seed.
+
+    Returns:
+        The name, or `None` where no condition of that family is brought that often.
+    """
+    brought: Counter = Counter()
+    for session in seed.get("sessions") or []:
+        for segment in session.get("segments") or []:
+            topic = str(segment.get("specific_condition_name") or "")
+            if str(segment.get("discussion_type")) == BROUGHT_AS_THEIR_OWN and family.search(topic):
+                brought[topic] += 1
+    for topic, times in brought.most_common(1):
+        if times >= FROM_THIS_MANY_CHATS:
+            return topic
+    return None
+
+
+def settle(patient: Dict[str, Any], events: List[Dict[str, Any]],
+           seed: Optional[Dict[str, Any]] = None) -> List[str]:
+    """Add to one patient's problem list the long-term conditions their record shows they have.
 
     Args:
         patient: The patient's biodata entry, corrected in place.
         events: The patient's encounters, read for the diagnoses recorded.
+        seed: The patient's conversations, read for a condition they keep bringing as their own.
 
     Returns:
         The names added.
@@ -88,7 +121,7 @@ def settle(patient: Dict[str, Any], events: List[Dict[str, Any]]) -> List[str]:
         family = WRITTEN_AS[label]
         if family.search(listed):
             continue
-        name = name_for(family, recorded)
+        name = name_for(family, recorded) or brought_again_and_again(family, seed or {})
         if not name:
             continue
         patient.setdefault("medical_conditions", []).append(name)
@@ -107,12 +140,15 @@ def settle_cohort(cohort: str, dry_run: bool) -> Counter:
     Returns:
         Counts of what was added, by condition.
     """
-    patients_file, emr_file = COHORT_FILES[cohort]
+    patients_file, emr_file, seeds_file = COHORT_FILES[cohort]
     patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    by_mrn = {seed["mrn_no"]: seed for seed in seeds} if isinstance(seeds, list) else seeds
     tally: Counter = Counter()
     for patient in patients:
-        for name in settle(patient, emr.get(patient["mrn_no"]) or []):
+        mrn = patient["mrn_no"]
+        for name in settle(patient, emr.get(mrn) or [], by_mrn.get(mrn)):
             tally[name] += 1
     if not dry_run:
         write(DATA_DIR / patients_file, patients)
