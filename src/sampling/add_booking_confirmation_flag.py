@@ -24,6 +24,7 @@ from typing import Any, Dict
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from sampling.add_segment_details import build_segment_details
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_SEED = 20260920
@@ -60,7 +61,7 @@ def run_cohort(patients_path: Path, sessions_path: Path, rng: random.Random, dry
     if dry_run:
         print("  --dry-run: not writing.")
         return
-    sessions_path.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(sessions_path, session_seeds)
     print(f"  Wrote {sessions_path}")
 
 

@@ -34,6 +34,7 @@ from typing import Any, Dict, List, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from schema.base import ComorbidityBurden, AcuityLevel, derive_complexity_tier
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -119,7 +120,7 @@ def fix_patients(path: Path, cohort_cfg: Dict[str, Any], mrns: set) -> Tuple[int
 
         if p["medical_conditions"] != before:
             fixed += 1
-    path.write_text(json.dumps(patients, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(path, patients)
     return fixed, current_burden
 
 
@@ -138,7 +139,7 @@ def fix_emr(path: Path, mrns: set) -> int:
             if events[i]["metadata"].get("linked_condition"):
                 events[i]["metadata"]["linked_condition"] = _apply(events[i]["metadata"]["linked_condition"])
             fixed += 1
-    path.write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(path, emr)
     return fixed
 
 
@@ -169,7 +170,7 @@ def fix_sessions(path: Path, mrns: set, current_burden: Dict[str, str]) -> Tuple
                     if correct_complexity != seg["complexity"]:
                         seg["complexity"] = correct_complexity
                         complexity_fixed += 1
-    path.write_text(json.dumps(sessions, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(path, sessions)
     return fixed, complexity_fixed
 
 

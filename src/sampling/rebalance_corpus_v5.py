@@ -45,6 +45,7 @@ from sampling.harden_eval_corpus import boost_attack_type
 from sampling.rebalance_corpus_v4 import redistribute_condition
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 from schema.patients import PatientBiodata
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_SEED = 20260916
@@ -217,7 +218,7 @@ def main() -> None:
         if arguments.dry_run:
             print("  --dry-run: not writing.")
             continue
-        sessions_path.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(sessions_path, session_seeds)
         print(f"  Wrote {sessions_path}")
 
 

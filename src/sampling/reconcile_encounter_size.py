@@ -36,6 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.body_weight_coherence import body_mass_index, median_size, recorded_weights, size_on
 from schema.EMR import EMRTimelineEvent
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORTS: Tuple[Tuple[str, str, str], ...] = (
@@ -236,7 +237,7 @@ def run_cohort(patients_file: str, emr_file: str, dry_run: bool) -> Counter:
         for event in events:
             EMRTimelineEvent.model_validate(event)
     if not dry_run:
-        (DATA_DIR / emr_file).write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(DATA_DIR / emr_file, emr)
     return counts
 
 

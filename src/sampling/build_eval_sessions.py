@@ -39,6 +39,7 @@ from schema.patients import PatientBiodata
 from sampling.add_segment_details import build_segment_details
 from sampling.conversation import eligible_discussion_types, new_coverage_state, plan_session, sample_linguistic_profile
 from sampling.select_benchmark_sessions import build_corpus_frequencies, score_session
+from data.corpus_files import write
 
 DEFAULT_SEED = 20260812
 PATIENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
@@ -223,7 +224,7 @@ def main(seed: int = DEFAULT_SEED, dry_run: bool = False) -> None:
         print("\n--dry-run: not writing session_seeds_eval.json.")
         return
 
-    OUT_PATH.write_text(json.dumps(all_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(OUT_PATH, all_seeds)
     print(f"\nWrote {OUT_PATH}")
 
 

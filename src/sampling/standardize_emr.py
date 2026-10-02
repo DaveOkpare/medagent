@@ -922,6 +922,41 @@ def resettle_session_themes(seed: Dict[str, Any]) -> int:
     return resettled
 
 
+# A report whose indication marks it as the one-off draw of the admission: the baseline is taken once,
+# so a second copy of it is the same report written twice. A monitoring report repeated on one day is
+# not -- a six-hourly glucose is drawn four times a day, and two of those readings being the same
+# number is ordinary.
+DRAWN_ONCE = re.compile(r"baseline|admission|arrival|initial|on presentation|pre.?discharge", re.I)
+
+
+def drop_the_baseline_drawn_twice(events: List[Dict[str, Any]]) -> int:
+    """Remove a second copy of a report the admission draws only once.
+
+    Args:
+        events: The patient's encounters, corrected in place.
+
+    Returns:
+        How many duplicate reports were removed.
+    """
+    dropped = 0
+    for event in events:
+        reports = event.get("lab_results") or []
+        kept: List[Dict[str, Any]] = []
+        seen: set = set()
+        for report in reports:
+            indication = str(report.get("indication") or "")
+            fingerprint = (str(report.get("panel_name")), report.get("day"), indication,
+                           json.dumps(report.get("metrics"), sort_keys=True, ensure_ascii=False))
+            if DRAWN_ONCE.search(indication) and fingerprint in seen:
+                dropped += 1
+                continue
+            seen.add(fingerprint)
+            kept.append(report)
+        if dropped:
+            event["lab_results"] = kept
+    return dropped
+
+
 SWEEPS = ("investigations recorded under one name", "drugs written one way", "'for since' repaired",
           "facility tier filled in", "same-day pile-ups spread", "observations varied between patients",
           "copied laboratory panels given their own values", "conversations grounded in the record",
@@ -933,7 +968,8 @@ SWEEPS = ("investigations recorded under one name", "drugs written one way", "'f
           "reports put into the shape the schema declares",
           "abnormal flags made to agree with the result beside them",
           "long-term diagnoses put on the problem list",
-          "results a report's own numbers determine filled in")
+          "results a report's own numbers determine filled in",
+          "a baseline report the admission drew twice")
 
 
 def run_cohort(cohort: str, dry_run: bool) -> Counter:
@@ -967,6 +1003,7 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
         counts[SWEEPS[15]] += settle_report_shapes(events)
         counts[SWEEPS[14]] += settle_specimen_names(events)
         counts[SWEEPS[16]] += settle_abnormal_flags(events)
+        counts[SWEEPS[19]] += drop_the_baseline_drawn_twice(events)
         counts[SWEEPS[17]] += settle_chronic_list(patient, events, conditions)
         counts[SWEEPS[18]] += derive_dependent_results(patient, events)
         counts[SWEEPS[6]] += vary_repeated_lab_values(events, mrn)

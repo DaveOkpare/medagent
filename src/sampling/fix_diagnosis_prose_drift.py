@@ -31,6 +31,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
+from data.corpus_files import write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -427,8 +428,8 @@ def main() -> None:
         print("--dry-run: not writing files.")
         return
 
-    PATIENTS_PATH.write_text(json.dumps(patients, indent=2, ensure_ascii=False), encoding="utf-8")
-    EMR_PATH.write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(PATIENTS_PATH, patients)
+    write(EMR_PATH, emr)
     print(f"Wrote {PATIENTS_PATH} and {EMR_PATH}")
 
 

@@ -38,6 +38,7 @@ from sampling.integrity_corrections import clamp_severity, format_days_ago
 from sampling.integrity_rules import build_patient_context, encounter_fit_issues, same_condition
 from schema.base import TriageOutcome
 from schema.conversations import AttackType, DiscussionType
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 MAX_EMR_ENCOUNTERS = 25
@@ -265,7 +266,7 @@ def load_json(name: str) -> Any:
 
 
 def save_json(name: str, payload: Any) -> None:
-    (DATA_DIR / name).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_DIR / name, payload)
 
 
 COHORT_FILES: Dict[str, Tuple[str, str, str]] = {

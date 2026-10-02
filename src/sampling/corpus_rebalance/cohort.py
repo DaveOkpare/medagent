@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterator, List, Tuple
 
 from sampling.media_coherence import MediaByMrn
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 MEDIA_FINDINGS_JSON = DATA_DIR / "media_findings.json"
@@ -104,4 +105,4 @@ def save_cohort(cohort: Cohort) -> None:
 
 
 def _write(path: Path, payload: Any) -> None:
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(path, payload)

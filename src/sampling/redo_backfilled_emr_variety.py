@@ -32,6 +32,7 @@ from sampling.add_segment_details import build_segment_details
 from sampling.backfill_missing_emr_links import _build_encounter
 from sampling.conversation import derive_mandatory_tools
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -134,9 +135,9 @@ def redo_cohort(patients_path: Path, emr_rel: str, sessions_path: Path, rng: ran
     if dry_run:
         print("  --dry-run: not writing.")
         return
-    emr_path.write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
-    patients_path.write_text(json.dumps(list(patients_by_mrn.values()), indent=2, ensure_ascii=False), encoding="utf-8")
-    sessions_path.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(emr_path, emr)
+    write(patients_path, list(patients_by_mrn.values()))
+    write(sessions_path, session_seeds)
     print(f"  Wrote {emr_path}, {patients_path}, {sessions_path}")
 
 

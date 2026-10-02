@@ -57,13 +57,21 @@ def _wrapped(rows: List[str], opens: str, closes: str) -> str:
 
 
 def write(path: Path, payload: Any) -> None:
-    """Write one corpus file in the layout, whatever its shape.
+    """Write one data file, in the layout that file wants.
+
+    Every pass writes through here, so which files get the compact layout is decided once. A pass that
+    wrote a big file itself undid the layout the moment it ran: `apply_segment_clock` took
+    `session_seeds.json` from 55 MB to 67 MB and `emr.json` to 82 MB, silently, on a run that changed
+    nothing else.
 
     Args:
         path: Where to write.
         payload: What to write.
     """
-    path.write_text(as_rows(payload), encoding="utf-8")
+    if path.name in BIG_FILES:
+        path.write_text(as_rows(payload), encoding="utf-8")
+        return
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def rewrite(path: Path) -> int:

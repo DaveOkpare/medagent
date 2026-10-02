@@ -18,6 +18,7 @@ import json
 import sys
 from pathlib import Path
 from typing import Any, Dict
+from data.corpus_files import write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -47,7 +48,7 @@ def apply_cohort(sessions_path: Path, generated: Dict[str, str], dry_run: bool) 
                     seg["details"] = generated[key]
                     applied += 1
     if not dry_run and applied:
-        sessions_path.write_text(json.dumps(sessions, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(sessions_path, sessions)
     return applied
 
 

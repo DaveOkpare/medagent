@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 from data.cultural_health_context import cultural_context_for
 from data.patients_store import load_patients
 from data.session_seeds_store import load_session_seeds
+from data.corpus_files import write
 
 _EVAL_PATIENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
 _EVAL_SEEDS_PATH = Path(__file__).resolve().parents[1] / "data" / "session_seeds_eval.json"
@@ -189,7 +190,7 @@ def main():
         n_segs = sum(_segment_count(seeds[mrn]) for mrn in chunk_mrns)
         total_segments += n_segs
         path = out_dir / f"{args.source}_chunk_{i:02d}.json"
-        path.write_text(json.dumps(bundle, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(path, bundle)
         print(f"chunk {i:02d}: {len(chunk_mrns)} patients, {n_segs} segments -> {path}")
 
     print(f"\nTotal: {len(mrns)} patients, {total_segments} segments across {args.chunks} chunks.")

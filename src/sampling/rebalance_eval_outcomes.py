@@ -58,6 +58,7 @@ from sampling.rebalance_train_corpus_v2 import (
     REMOVED_CONDITIONS,
     _sample_condition_in_category,
 )
+from data.corpus_files import write
 
 DEFAULT_SEED = 20260909
 PATIENTS_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
@@ -73,7 +74,7 @@ def load_session_seeds_eval() -> Dict[str, Any]:
 
 
 def save_session_seeds_eval(data: Dict[str, Any]) -> None:
-    SESSIONS_PATH.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(SESSIONS_PATH, data)
 
 # Liver disease/depression targets scaled down from train's (45/5 out of 14481)
 # proportionally for eval's much smaller corpus -- kept nonzero (a floor of 1)

@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from schema.tools import AbstractTask
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -62,7 +63,7 @@ def backfill(sessions_path: Path, dry_run: bool) -> int:
         session["tool_list"] = rebuild_session_tool_list(session)
 
     if not dry_run:
-        sessions_path.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(sessions_path, session_seeds)
     return backfilled
 
 

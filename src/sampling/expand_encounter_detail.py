@@ -46,6 +46,7 @@ from sampling.emr_encounter_builder import (
 from data.screening_bloods import screen_for
 from schema.base import SeverityLevel
 from schema.EMR import EMRTimelineEvent
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORTS: Tuple[Tuple[str, str, str], ...] = (
@@ -258,7 +259,7 @@ def run_cohort(patients_file: str, emr_file: str, dry_run: bool) -> Counter:
             counts.update(expand_encounter(event, record))
             EMRTimelineEvent.model_validate(event)
     if not dry_run:
-        (DATA_DIR / emr_file).write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(DATA_DIR / emr_file, emr)
     return counts
 
 

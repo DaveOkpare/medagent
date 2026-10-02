@@ -23,6 +23,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Dict, List, Tuple
+from data.corpus_files import write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -309,7 +310,7 @@ def main() -> None:
     worklist, attached = curated_worklist(worklist, broken)
     still_open = [entry for entry in worklist if not entry["url"]]
     if not arguments.dry_run:
-        KB_TOPICS_PATH.write_text(json.dumps(worklist, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        write(KB_TOPICS_PATH, worklist)
     print(f"attached a document to {attached} topics; {len(still_open)} of {len(worklist)} still need one")
     for entry in still_open:
         print(f"  [{entry['category']}] {entry['topic']}")

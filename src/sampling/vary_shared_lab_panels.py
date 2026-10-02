@@ -39,6 +39,7 @@ from data.derived_results import derived_parameters, recomputed
 from data.lab_panels import in_canonical_unit, parameter_named
 from data.lab_values import outside_range, reading
 from sampling.audit_clinical_correlation import failing_relationships
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
@@ -308,7 +309,7 @@ def vary_cohorts(dry_run: bool) -> Counter:
             break
     if not dry_run:
         for emr_file, emr in stores.items():
-            (DATA_DIR / emr_file).write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+            write(DATA_DIR / emr_file, emr)
     return tally
 
 

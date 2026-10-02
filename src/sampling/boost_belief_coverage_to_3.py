@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from schema.base import ClinicalCategory, DISEASES_PER_CLINICAL_CATEGORY
 from sampling.ensure_belief_coverage_v2 import ensure_coverage
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_SEED = 20260917
@@ -61,7 +62,7 @@ def main() -> None:
     if arguments.dry_run:
         print("  --dry-run: not writing.")
         return
-    sessions_path.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(sessions_path, session_seeds)
     print(f"  Wrote {sessions_path}")
 
 

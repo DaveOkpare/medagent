@@ -34,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz"))
 import semantic_checks as checks
 
 from data.clinical_text import folded
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES = {
@@ -215,7 +216,6 @@ def reground_cohort(cohort: str, dry_run: bool) -> Counter:
         record = checks.build_record(patient, emr.get(patient["mrn_no"]) or [], seed)
         reground_segments(record, patient, seed, tally)
     if not dry_run:
-        from data.corpus_files import write
         write(DATA_DIR / seed_file, seeds)
     return tally
 

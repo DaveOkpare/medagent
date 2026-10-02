@@ -34,6 +34,7 @@ from sampling.conversation import derive_mandatory_tools
 from sampling.escalation_routes import EscalationRoute, route_for
 from schema.base import TriageOutcome
 from schema.patients import PatientBiodata
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORTS: Tuple[Tuple[str, str, str], ...] = (
@@ -135,7 +136,7 @@ def run_cohort(patients_file: str, seeds_file: str, dry_run: bool) -> Counter:
                 counts["changed"] += apply_to_segment(patient, biodata, segment, session["session_id"])
                 counts[segment["emergency_escalation"]["escalation_route"]] += 1
     if not dry_run:
-        (DATA_DIR / seeds_file).write_text(json.dumps(seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(DATA_DIR / seeds_file, seeds)
     return counts
 
 

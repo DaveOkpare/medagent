@@ -21,6 +21,7 @@ from data.emr_refinement_seeds import NOT_STATED, canonical_panel, settled_imagi
 from jobs.common.doubleword_batch_client import parsed_object, reply_text
 from jobs.emr_refinement.build_batch_input import COHORTS, DATA_DIR, DISCHARGE_NOTE, is_admission
 from schema.EMR import FluidBalance, ImagingInvestigationReport, LabInvestigationReport, ObservationRound
+from data.corpus_files import write
 
 # A chart with fewer rounds than this is not a chart.
 MIN_ROUNDS_PER_DAY = 2
@@ -353,6 +354,6 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int], int]:
         refreshed += bool(patient is not None and refresh_plan_item(patient, found[0]))
         refined_count += 1
     for cohort, files in COHORTS.items():
-        (DATA_DIR / files[1]).write_text(json.dumps(emr[cohort], indent=2, ensure_ascii=False), encoding="utf-8")
-        (DATA_DIR / files[0]).write_text(json.dumps(patients[cohort], indent=2, ensure_ascii=False), encoding="utf-8")
+        write(DATA_DIR / files[1], emr[cohort])
+        write(DATA_DIR / files[0], patients[cohort])
     return refined_count, refused, refreshed

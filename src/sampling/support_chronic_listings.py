@@ -35,6 +35,7 @@ DATA_DIR = ROOT / "data"
 COHORTS: Dict[str, Tuple[str, str]] = {"train": ("patients.json", "emr.json"),
                                        "eval": ("patient_eval.json", "emr_eval.json")}
 from schema.EMR import MAX_EVENT_INDEX
+from data.corpus_files import write
 # A routine review of a long-term condition, which is what this visit is.
 REVIEW_SEVERITY = "Stable"
 # Where to date the review: recent enough to be the latest entry, far enough back to be a past visit.
@@ -150,7 +151,7 @@ def run_cohort(cohort: str, dry_run: bool) -> Counter:
                 counts[listed] += 1
     if not dry_run:
         for filename, payload in ((patients_file, patients), (emr_file, emr)):
-            (DATA_DIR / filename).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+            write(DATA_DIR / filename, payload)
     return counts
 
 

@@ -24,6 +24,7 @@ from typing import Any, Dict, Iterable, List, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.belief_topics import LOCALISABLE_BELIEF_TOPICS, canonical_belief_topic, localised_belief_topic
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES: Tuple[Tuple[str, str, str], ...] = (
@@ -94,7 +95,7 @@ def _load(name: str) -> Any:
 
 
 def _save(name: str, payload: Any) -> None:
-    (DATA_DIR / name).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_DIR / name, payload)
 
 
 def main(argv: Iterable[str] | None = None) -> int:

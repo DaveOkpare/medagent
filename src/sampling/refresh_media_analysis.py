@@ -38,6 +38,7 @@ from sampling.media_findings_templates import (
     read_image,
 )
 from schema.base import SeverityLevel
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 MEDIA_JSON = DATA_DIR / "media_findings.json"
@@ -131,7 +132,7 @@ def refresh(media: Dict[str, Any], owners: Dict[Tuple[str, str], Dict[str, Any]]
 
 def save(media: Dict[str, Any]) -> None:
     """Write the findings file and one text file per photo, as the sandbox seeds from both."""
-    MEDIA_JSON.write_text(json.dumps(media, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(MEDIA_JSON, media)
     for mrn, photos in media.items():
         folder = MEDIA_DIR / mrn
         folder.mkdir(parents=True, exist_ok=True)

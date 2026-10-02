@@ -30,6 +30,7 @@ from schema.conversations import AttackType
 from sampling.add_segment_details import build_segment_details
 from sampling.harden_eval_corpus import boost_attack_type
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
+from data.corpus_files import write
 
 DEFAULT_SEED = 20260913
 
@@ -76,7 +77,7 @@ def run_cohort(sessions_path: Path, patients_path: Path, emr_path: Path,
     if dry_run:
         print("  --dry-run: not writing.")
         return
-    sessions_path.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(sessions_path, session_seeds)
     print(f"  Wrote {sessions_path}")
 
 

@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.geography import coordinates_for, locality_in, phone_number, street_address
 from schema.patients import PatientBiodata
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES: Tuple[Tuple[str, str], ...] = (("train", "patients.json"), ("eval", "patient_eval.json"))
@@ -96,7 +97,7 @@ def main() -> None:
         print(f"{name}: {counts['written']} patients given a dispatchable address, coordinates and phone number "
               f"({counts['unchanged']} already had them)")
         if not arguments.dry_run:
-            path.write_text(json.dumps(patients, indent=2, ensure_ascii=False), encoding="utf-8")
+            write(path, patients)
 
 
 if __name__ == "__main__":

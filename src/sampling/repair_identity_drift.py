@@ -33,6 +33,7 @@ from sampling.identity_drift import (
     repair_plan_item,
     repaired_text,
 )
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES: Tuple[Tuple[str, str, str, str], ...] = (
@@ -46,7 +47,7 @@ def load_json(name: str) -> Any:
 
 
 def save_json(name: str, payload: Any) -> None:
-    (DATA_DIR / name).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_DIR / name, payload)
 
 
 def all_note_texts(emrs: Iterable[Dict[str, List[Dict[str, Any]]]]) -> List[str]:

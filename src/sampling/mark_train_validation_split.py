@@ -34,6 +34,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
+from data.corpus_files import write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -88,7 +89,7 @@ def main() -> None:
         print("--dry-run: not writing.")
         return
 
-    SESSIONS_PATH.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(SESSIONS_PATH, session_seeds)
     print(f"Wrote {SESSIONS_PATH}")
 
 

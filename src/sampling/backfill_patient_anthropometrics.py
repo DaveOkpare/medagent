@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.patients_store import DATA_PATH, load_patients, validate_patients
 from sampling.patient import sample_anthropometrics
+from data.corpus_files import write
 
 DEFAULT_SEED = 20260807
 
@@ -75,7 +76,7 @@ def main():
         print("\n--dry-run: not writing patients.json.")
         return
 
-    DATA_PATH.write_text(json.dumps(patients, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_PATH, patients)
     print("\nWrote weight_kg/height_cm to src/data/patients.json.")
 
 

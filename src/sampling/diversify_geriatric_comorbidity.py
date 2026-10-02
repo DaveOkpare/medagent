@@ -30,6 +30,7 @@ from sampling.add_segment_details import build_segment_details
 from sampling.conversation import derive_mandatory_tools
 from sampling.patient import sample_background_conditions
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_SEED = 20260923
@@ -89,8 +90,8 @@ def run_cohort(patients_path: Path, sessions_path: Path, rng: random.Random, dry
     if dry_run:
         print("  --dry-run: not writing.")
         return
-    patients_path.write_text(json.dumps(patients, indent=2, ensure_ascii=False), encoding="utf-8")
-    sessions_path.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(patients_path, patients)
+    write(sessions_path, session_seeds)
     print(f"  Wrote {patients_path}, {sessions_path}")
 
 

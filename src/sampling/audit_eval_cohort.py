@@ -28,6 +28,7 @@ from data.patients_store import load_patients as load_main_patients
 from schema.EMR import EMRTimelineEvent
 from schema.patients import PatientBiodata
 from sampling.audit_session_seeds import audit_and_fix
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 PATIENTS_PATH = DATA_DIR / "patient_eval.json"
@@ -116,7 +117,7 @@ def main(dry_run: bool = False) -> None:
         return
 
     if report["counts"]:
-        SESSIONS_PATH.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(SESSIONS_PATH, session_seeds)
         print(f"\nWrote fixes back to {SESSIONS_PATH}")
     else:
         print("\nNo fixes needed -- session_seeds_eval.json unchanged.")

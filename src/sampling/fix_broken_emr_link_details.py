@@ -29,6 +29,7 @@ from typing import Any, Dict
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from sampling.add_segment_details import build_segment_details
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 BROKEN_PHRASE = "isn't tied to one single logged record here"
@@ -55,7 +56,7 @@ def run_cohort(sessions_path: Path, patients_path: Path, dry_run: bool) -> int:
     if dry_run:
         print("  --dry-run: not writing.")
         return fixed
-    sessions_path.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(sessions_path, session_seeds)
     print(f"  Wrote {sessions_path}")
     return fixed
 

@@ -43,6 +43,7 @@ from sampling.conversation import (
     derive_expected_outcome,
     derive_mandatory_tools,
 )
+from data.corpus_files import write
 
 DEFAULT_SEED = 20260910
 PATIENTS_EVAL_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
@@ -170,7 +171,7 @@ def main():
     n = ensure_coverage(session_seeds_eval, patients_eval_by_mrn, rng)
     print(f"  added {n} checklist items that were missing")
     if not args.dry_run:
-        SESSIONS_EVAL_PATH.write_text(json.dumps(session_seeds_eval, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(SESSIONS_EVAL_PATH, session_seeds_eval)
         print("  wrote session_seeds_eval.json")
 
 

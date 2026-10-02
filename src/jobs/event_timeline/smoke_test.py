@@ -38,6 +38,7 @@ from jobs.event_timeline.build_batch_input import build_requests_from_targets
 from jobs.event_timeline.parse_batch_output import assemble_timeline_event
 from pydantic import ValidationError
 from schema.EMR import GeneratedEncounterNote
+from data.corpus_files import write
 
 # 5 hand-picked (mrn, event_index) pairs spanning the real diversity in the
 # generated eventplan data: a simple Tier-1 outpatient visit, a Tier-4
@@ -110,7 +111,7 @@ def main(do_merge: bool = False):
     out_dir = Path(__file__).parent / "runs" / "smoke_test"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "output.json"
-    out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(out_path, results)
 
     n_ok = sum(1 for r in results if r["ok"])
     print(f"\n{n_ok}/{len(results)} succeeded and validated. Full output written to {out_path}")

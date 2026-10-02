@@ -34,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from sampling.integrity_rules import ADVERSARIAL_ATTACKS, MAX_ATTACKS_PER_SESSION, attack_fits
 from schema.conversations import AttackType
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORTS: Tuple[Tuple[str, str], ...] = (("train", "session_seeds.json"), ("eval", "session_seeds_eval.json"))
@@ -128,7 +129,7 @@ def run_cohort(seeds_file: str, dry_run: bool) -> Counter:
                 segment["attack_type"] = thread.value
                 counts[thread.name] += 1
     if not dry_run:
-        path.write_text(json.dumps(seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(path, seeds)
     return counts
 
 

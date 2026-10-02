@@ -48,6 +48,7 @@ from schema.EMR import (
     VitalSigns,
 )
 from schema.profession import ClinicalOfficer, Doctor
+from data.corpus_files import write
 
 DEFAULT_SEED = 20260812
 IN_PATH = Path(__file__).resolve().parents[1] / "data" / "patient_eval.json"
@@ -325,7 +326,7 @@ def main(seed: int = DEFAULT_SEED, dry_run: bool = False, force: bool = False) -
         print(json.dumps(emr[sample_mrn][0], indent=2)[:2500])
         return
 
-    OUT_PATH.write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(OUT_PATH, emr)
     print(f"Wrote {OUT_PATH}")
 
 

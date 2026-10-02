@@ -14,6 +14,7 @@ from sampling.standardize_emr import (
     _record_index,
     _requote_vitals,
     drop_links_to_later_visits,
+    drop_the_baseline_drawn_twice,
     fill_facility_tier,
     ground_segments_in_the_record,
     reclassify_recorded_new_cases,
@@ -689,3 +690,32 @@ def test_settling_the_list_twice_changes_nothing_more():
     events = diagnosed("Essential (primary) hypertension")
     settle_chronic_list(patient, events, NAMES)
     assert settle_chronic_list(patient, events, NAMES) == 0
+
+
+def report(name="Full Blood Count", day=1, indication="Admission baseline", value="7.2 g/dL"):
+    return {"panel_name": name, "specimen": "blood", "day": day, "indication": indication,
+            "metrics": [{"name": "Haemoglobin", "observed_value": value}]}
+
+
+def test_a_baseline_the_admission_drew_twice_is_drawn_once():
+    event = encounter(lab_results=[report(), report()])
+    assert drop_the_baseline_drawn_twice([event]) == 1
+    assert len(event["lab_results"]) == 1
+
+
+def test_a_baseline_repeated_with_a_different_result_is_two_draws():
+    event = encounter(lab_results=[report(), report(value="8.5 g/dL")])
+    assert drop_the_baseline_drawn_twice([event]) == 0
+
+
+def test_a_monitoring_report_repeated_on_one_day_is_left_alone():
+    """A six-hourly glucose is drawn four times a day, and two readings alike is ordinary."""
+    event = encounter(lab_results=[report(indication="6-hourly monitoring", value="5.5 mmol/L"),
+                                   report(indication="6-hourly monitoring", value="5.5 mmol/L")])
+    assert drop_the_baseline_drawn_twice([event]) == 0
+    assert len(event["lab_results"]) == 2
+
+
+def test_a_baseline_and_a_later_day_are_not_the_same_draw():
+    event = encounter(lab_results=[report(day=1), report(day=3, indication="Pre-discharge check")])
+    assert drop_the_baseline_drawn_twice([event]) == 0

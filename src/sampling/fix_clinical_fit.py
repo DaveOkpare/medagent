@@ -26,6 +26,7 @@ from sampling.emr_encounter_builder import (
     DAYS_PER_YEAR, MENARCHE_AGE, MENOPAUSE_AGE, ClinicianRoster, PatientRecord, build_encounter,
     parse_date_offset_days_ago, recorded_weights,
 )
+from data.corpus_files import write
 
 DATA_DIR = ROOT / "data"
 
@@ -214,7 +215,7 @@ def run_cohort(name: str, dry_run: bool) -> Counter:
                 counts["plan summaries brought onto the diagnosis recorded"] += 1
     if not dry_run:
         for filename, payload in ((patients_file, patients), (emr_file, emr), (seeds_file, seeds)):
-            (DATA_DIR / filename).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+            write(DATA_DIR / filename, payload)
     return counts
 
 

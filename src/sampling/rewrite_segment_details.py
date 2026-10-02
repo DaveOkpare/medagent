@@ -34,6 +34,7 @@ from typing import Any, Dict
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.session_seeds_store import load_session_seeds, save_session_seeds
+from data.corpus_files import write
 
 _ADDENDUM_MARKERS = (
     "Cultural grounding for this segment:",
@@ -123,7 +124,7 @@ def main():
     if args.source == "main":
         save_session_seeds(session_seeds)
     else:
-        _EVAL_SEEDS_PATH.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(_EVAL_SEEDS_PATH, session_seeds)
     print(f"Wrote updated details back to data/session_seeds{'_eval' if args.source == 'eval' else ''}.json")
 
 

@@ -20,6 +20,7 @@ import json
 import sys
 from pathlib import Path
 from typing import Any, Dict, List
+from data.corpus_files import write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -70,7 +71,7 @@ def main() -> None:
         return
 
     out_path = DATA_DIR / "past_session_summaries.json"
-    out_path.write_text(json.dumps(summaries, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(out_path, summaries)
     print(f"Wrote {out_path}")
 
 

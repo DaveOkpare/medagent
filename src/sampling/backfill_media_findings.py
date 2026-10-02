@@ -43,6 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 from schema.base import SeverityLevel
 from schema.tools import AbstractTask
 from sampling.media_findings_templates import generate_finding, is_visually_assessable, photo_addendum
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 MEDIA_FINDINGS_JSON = DATA_DIR / "media_findings.json"
@@ -137,7 +138,7 @@ def merge_media_findings_json(new_media_by_mrn: Dict[str, List[dict]]) -> None:
     existing = json.loads(MEDIA_FINDINGS_JSON.read_text(encoding="utf-8")) if MEDIA_FINDINGS_JSON.exists() else {}
     for mrn_no, photos in new_media_by_mrn.items():
         existing.setdefault(mrn_no, []).extend(photos)
-    MEDIA_FINDINGS_JSON.write_text(json.dumps(existing, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(MEDIA_FINDINGS_JSON, existing)
 
 
 def main():
@@ -160,7 +161,7 @@ def main():
         print("--dry-run: not writing files.")
         return
 
-    sessions_path.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(sessions_path, session_seeds)
     n_files = write_flat_files(media_by_mrn)
     merge_media_findings_json(media_by_mrn)
     print(f"Wrote {sessions_path}, {n_files} flat finding files under {MEDIA_FINDINGS_DIR}, and updated {MEDIA_FINDINGS_JSON}")

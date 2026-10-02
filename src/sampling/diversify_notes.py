@@ -34,6 +34,7 @@ sys.path.insert(0, str(ROOT.parent / "viz"))
 import semantic_checks as checks
 
 from jobs.common import doubleword_batch_client as batch
+from data.corpus_files import write
 
 DATA_DIR = ROOT / "data"
 WORK_DIR = Path(os.environ.get("NOTE_DIVERSITY_DIR") or "/tmp/note_diversity")
@@ -467,7 +468,7 @@ def collect() -> Dict[str, Any]:
         event["note"]["note"] = {field: _stored(rewrite[field], previous.get(field)) for field in entry["fields"]}
         replaced += 1
     for cohort, files in COHORT_FILES.items():
-        (DATA_DIR / files[1]).write_text(json.dumps(emr[cohort], indent=2, ensure_ascii=False), encoding="utf-8")
+        write(DATA_DIR / files[1], emr[cohort])
     report = {"replaced": replaced, "refused": refused}
     (WORK_DIR / REPORT_FILE).write_text(json.dumps(report, indent=1), encoding="utf-8")
     return report

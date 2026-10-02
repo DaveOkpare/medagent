@@ -8,6 +8,7 @@ load/save conventions. Assumes `src` is already on sys.path.
 import json
 import pathlib
 from typing import Any, Dict, List
+from data.corpus_files import write
 
 DATA_PATH = pathlib.Path(__file__).parent / "assistant_identities.json"
 
@@ -19,4 +20,4 @@ def load_assistant_identities() -> List[Dict[str, Any]]:
 
 
 def save_assistant_identities(data: List[Dict[str, Any]]) -> None:
-    DATA_PATH.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_PATH, data)

@@ -22,6 +22,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any, Callable, Dict, Tuple
+from data.corpus_files import write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -434,7 +435,7 @@ def fix_cohort(name: str, dry_run: bool) -> Counter:
         for event in events:
             correct_note(event, patient, tally)
     if not dry_run:
-        emr_path.write_text(json.dumps(emr, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(emr_path, emr)
     return tally
 
 

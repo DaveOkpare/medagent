@@ -24,6 +24,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Tuple
+from data.corpus_files import write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -166,7 +167,7 @@ def _load(name: str) -> Any:
 
 
 def _save(name: str, payload: Any) -> None:
-    (DATA_DIR / name).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_DIR / name, payload)
 
 
 def main(argv: Iterable[str] | None = None) -> int:

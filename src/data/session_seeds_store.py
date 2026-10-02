@@ -31,6 +31,7 @@ sampling/add_segment_details.py for how it's built and regenerated.
 import json
 import pathlib
 from typing import Any, Dict, List
+from data.corpus_files import write
 
 DATA_PATH = pathlib.Path(__file__).parent / "session_seeds.json"
 EVAL_DATA_PATH = pathlib.Path(__file__).parent / "session_seeds_eval.json"
@@ -50,4 +51,4 @@ def load_session_seeds_eval() -> Dict[str, List[Dict[str, Any]]]:
 
 
 def save_session_seeds(data: Dict[str, List[Dict[str, Any]]]) -> None:
-    DATA_PATH.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_PATH, data)

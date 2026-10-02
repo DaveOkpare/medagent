@@ -67,6 +67,7 @@ from sampling.conversation import (
     estimate_segment_turns,
 )
 from sampling.rebalance_train_corpus_v2 import _sample_condition_in_category
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -379,7 +380,7 @@ def main():
         print("--dry-run: not writing changes.")
         return
 
-    sessions_path.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(sessions_path, session_seeds)
     print(f"Wrote {sessions_path}")
 
 

@@ -26,6 +26,7 @@ from data.session_seeds_store import DATA_PATH, EVAL_DATA_PATH, load_session_see
 from jobs.common.io_utils import read_jsonl
 from jobs.segment_details.build_batch_input import parse_custom_id
 from sampling.segment_addenda import details_with_addenda
+from data.corpus_files import write
 
 # Stamped on a brief this stage wrote, so the template-based regeneration in
 # sampling/fix_session_integrity.py leaves it alone instead of overwriting it.
@@ -156,7 +157,7 @@ def parse_and_merge(output_path: Path) -> Tuple[int, List[str]]:
         segment["details_source"] = GENERATED_DETAILS
         written += 1
     for _cohort, (seeds, path) in cohorts.items():
-        path.write_text(json.dumps(seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(path, seeds)
     return written, errors
 
 

@@ -42,6 +42,7 @@ from sampling.attack_fit import (
     fit,
 )
 from sampling.integrity_rules import attack_fits
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 EVAL_PATIENTS, EVAL_SEEDS = "patient_eval.json", "session_seeds_eval.json"
@@ -264,7 +265,7 @@ def _load(name: str) -> Any:
 
 
 def _save(name: str, payload: Any) -> None:
-    (DATA_DIR / name).write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_DIR / name, payload)
 
 
 def main(argv: Iterable[str] | None = None) -> int:

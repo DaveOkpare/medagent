@@ -59,6 +59,7 @@ from sampling.conversation import (
     derive_mandatory_tools,
 )
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DEFAULT_SEED = 20260913
@@ -269,7 +270,7 @@ def main() -> None:
         if dry_run:
             print("  --dry-run: not writing.")
             continue
-        sessions_path.write_text(json.dumps(session_seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(sessions_path, session_seeds)
         print(f"  Wrote {sessions_path}")
 
 

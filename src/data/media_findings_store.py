@@ -18,6 +18,7 @@ sandbox's own PatientMedia table's seed source.
 import json
 import pathlib
 from typing import Any, Dict, List
+from data.corpus_files import write
 
 DATA_PATH = pathlib.Path(__file__).parent / "media_findings.json"
 
@@ -29,4 +30,4 @@ def load_media_findings() -> Dict[str, List[Dict[str, Any]]]:
 
 
 def save_media_findings(data: Dict[str, List[Dict[str, Any]]]) -> None:
-    DATA_PATH.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(DATA_PATH, data)

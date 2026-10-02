@@ -62,6 +62,7 @@ from schema.base import AcuityLevel, ComorbidityBurden, NaturalDisposition, Seve
 from schema.patients import HealthLiteracy, PatientBiodata
 from schema.EMR import CareSetting, EncounterKeyHighlights, EncounterPlanItem
 from sampling.patient import sample_patient_skeletons
+from data.corpus_files import write
 
 DEFAULT_SEED = 20260812
 EVAL_MRN_PREFIX = "EV"
@@ -390,7 +391,7 @@ def main(n: int = 80, seed: int = DEFAULT_SEED, dry_run: bool = False) -> None:
         print(json.dumps(patients[0], indent=2)[:2000])
         return
 
-    OUT_PATH.write_text(json.dumps(patients, indent=2, ensure_ascii=False), encoding="utf-8")
+    write(OUT_PATH, patients)
     print(f"Wrote {OUT_PATH}")
 
 

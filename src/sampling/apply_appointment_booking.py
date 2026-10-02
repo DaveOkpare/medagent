@@ -39,6 +39,7 @@ from sampling.appointment_negotiation import (
     plan_booking,
 )
 from sampling.conversation import estimate_segment_turns, negotiation_turns, session_total_turns
+from data.corpus_files import write
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORTS: Tuple[Tuple[str, str, str, str], ...] = (
@@ -171,7 +172,7 @@ def run_cohort(patients_file: str, emr_file: str, seeds_file: str, share_percent
         for session in record["sessions"]:
             counts.update(apply_to_session(BookingSite(patient, session, facility_tier), share_percent))
     if not dry_run:
-        (DATA_DIR / seeds_file).write_text(json.dumps(seeds, indent=2, ensure_ascii=False), encoding="utf-8")
+        write(DATA_DIR / seeds_file, seeds)
     return counts
 
 
