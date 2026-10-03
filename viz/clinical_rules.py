@@ -569,3 +569,36 @@ HAEMOGLOBIN_CHANGE_EXPLAINED = re.compile(r"transfus|units? of (?:blood|packed)|
 ABNORMAL_FINGERPRINT_MIN_VALUES = 3
 # Round abnormal values (INR 1.3, PT 14 s) can coincide in a few patients; five is a template.
 ABNORMAL_COPY_MIN_PATIENTS = 5
+
+# ---- how fast a weight can believably change ------------------------------------------------------
+
+# A flat bound on how many kilograms a weight may move between neighbouring visits asks the wrong
+# question. A patient admitted in decompensated heart failure with gross oedema and diuresed hard
+# over a fortnight genuinely leaves fifteen kilograms lighter, and the note says so; nobody sheds
+# twenty in five days. What makes a change believable is the rate, and the mechanism the visit
+# records. These limits are stated here rather than imported from the sweep that corrects the data,
+# so that the check can still disagree with it.
+WEIGHT_MOVED_BY_FLUID = re.compile(r"ascites|paracentesis|o?edema|anasarca|diures|furosemide"
+                                   r"|frusemide|dialysis|ultrafiltrat|fluid overload|decompensat"
+                                   r"|effusion|fluid (?:removal|balance)|dry weight", re.I)
+# Aggressive diuresis in decompensated failure, or a dialysis session, shifts a kilogram or two a day.
+WEIGHT_FLUID_KG_PER_DAY = 1.5
+# Tissue does not. Cancer cachexia and refeeding both run at a few kilograms a week at the extreme.
+WEIGHT_TISSUE_KG_PER_DAY = 0.3
+# Two visits on one day still differ by this much: a clinic scale against a ward scale, a patient
+# weighed dressed and then in a gown, the day's own fluid. None of it is the weight changing.
+WEIGHT_BETWEEN_TWO_SCALES_KG = 4.0
+
+
+def believable_weight_change(gap_days: float, moved_by_fluid: bool) -> float:
+    """The largest believable weight change across one interval, in kilograms.
+
+    Args:
+        gap_days: How many days separate the two visits.
+        moved_by_fluid: Whether the later visit records fluid being gained or lost.
+
+    Returns:
+        The largest change that fits the mechanism.
+    """
+    rate = WEIGHT_FLUID_KG_PER_DAY if moved_by_fluid else WEIGHT_TISSUE_KG_PER_DAY
+    return max(rate * max(gap_days, 0.0), WEIGHT_BETWEEN_TWO_SCALES_KG)

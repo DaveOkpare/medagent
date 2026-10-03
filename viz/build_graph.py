@@ -20,6 +20,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import clinical_rules as rules
 from dates import parse_offset
 from semantic_checks import CohortContext, build_record, cohort_context, semantic_findings
 
@@ -388,11 +389,16 @@ def build_patient(sources: PatientSources) -> dict:
         gap = curr["t"] - prev["t"]
         a = (prev["raw"].get("vitals") or {}).get("weight_kg")
         b = (curr["raw"].get("vitals") or {}).get("weight_kg")
-        if gap <= 90 and isinstance(a, (int, float)) and isinstance(b, (int, float)) and abs(b - a) > 10:
+        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+            continue
+        by_fluid = bool(rules.WEIGHT_MOVED_BY_FLUID.search(json.dumps(curr["raw"], ensure_ascii=False)))
+        believable = rules.believable_weight_change(gap, by_fluid)
+        if abs(b - a) > believable:
             g.issue(
                 "vitals_jump",
                 "warn",
-                f"weight moves {a}kg → {b}kg in {gap / 30.44:.1f} months "
+                f"weight moves {a}kg → {b}kg in {gap / 30.44:.1f} months, more than the "
+                f"{believable:.1f}kg that {'fluid' if by_fluid else 'tissue'} explains "
                 f"({prev['raw']['metadata'].get('date_offset')} → "
                 f"{curr['raw']['metadata'].get('date_offset')})",
                 [prev["nid"], curr["nid"]],

@@ -27,7 +27,7 @@ import sys
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List
 from data.corpus_files import write
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
@@ -76,9 +76,14 @@ def settle_age(patient: Dict[str, Any], events: List[Dict[str, Any]], correction
     Returns:
         How many fields changed.
     """
+    # The planned timeline is restated whatever the age already reads, because a rename of the
+    # framing has to reach it even on a record whose age was settled on an earlier run. Only the
+    # framing is applied there: the age a note states is the age the patient was at that visit, and
+    # stamping today's age onto a visit from seven years ago is what `fix_note_provenance` undoes.
+    changed = _restate_the_plan(patient)
     if patient.get("age") == correction.age:
-        return 0
-    changed = 1
+        return changed
+    changed += 1
     patient["age"] = correction.age
     # `consultation_type` is a fixed vocabulary the generators read, so only the free text moves.
     for field in ("proxy_details",):
@@ -90,6 +95,36 @@ def settle_age(patient: Dict[str, Any], events: List[Dict[str, Any]], correction
     for event in events:
         changed += _restate_framing(event, correction.age)
     return changed
+
+
+def _restate_the_plan(patient: Dict[str, Any]) -> int:
+    """Restate the elderly framing the planned timeline carries.
+
+    The plan names the condition each visit is for and the encounter names it too, so a rename that
+    reaches only the encounter leaves the two disagreeing about the same visit.
+
+    Args:
+        patient: The patient, whose planned timeline is corrected in place.
+
+    Returns:
+        How many entries changed.
+    """
+    changed = 0
+    for planned in patient.get("expected_event_timeline") or []:
+        written = planned.get("linked_condition")
+        if isinstance(written, str):
+            settled = _as_framed(written)
+            changed += settled != written
+            planned["linked_condition"] = settled
+    return changed
+
+
+def _as_framed(text: str) -> str:
+    """Prose with the elderly framing brought into line, leaving any age it states alone."""
+    for pattern, replacement in ELDERLY_FRAMING:
+        if replacement is not None:
+            text = pattern.sub(replacement, text)
+    return text
 
 
 def _restate_framing(event: Dict[str, Any], age: int) -> int:
@@ -113,10 +148,7 @@ def _restate_framing(event: Dict[str, Any], age: int) -> int:
 
 def _restated(text: str, age: int) -> str:
     """Prose with the age it states, and any elderly framing, brought to this age."""
-    for pattern, replacement in ELDERLY_FRAMING:
-        if replacement is not None:
-            text = pattern.sub(replacement, text)
-    return AGE_IN_PROSE.sub(lambda found: f"{age}{found.group(2)}", text)
+    return AGE_IN_PROSE.sub(lambda found: f"{age}{found.group(2)}", _as_framed(text))
 
 
 def settle_cohort(dry_run: bool) -> Counter:
