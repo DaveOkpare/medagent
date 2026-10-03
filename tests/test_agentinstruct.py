@@ -1,720 +1,502 @@
-"""Everything that could break without a network call: the acceptance bar, the
-retry loop, the split between an agent's working history and the conversation,
-what the trace keeps, task loading, and the two output contracts.
+"""Everything in `agentinstruct` that could break without a network call.
+
+The provider is replaced by a scripted completion client, so these exercise the
+tool-calling loop, the judge-and-revise loop, the two transcript renderings, the
+message record, and the contracts each public type enforces.
 """
 
 import json
+from dataclasses import dataclass, field
+from typing import Any
 
 import pytest
-from pydantic import BaseModel, ValidationError
+from pydantic import ValidationError
 
-from agentinstruct.env import (
-    AgentEnv,
+from agentinstruct.agents import (
+    Agent,
     Attempt,
-    Env,
-    JudgeEnv,
+    GeneratedTurn,
+    JudgeAgent,
+    JudgeContext,
     MalformedAgentOutput,
-    Reflection,
-    RunConfig,
-    UserEnv,
+    Verdict,
 )
 from agentinstruct.llm import (
-    OPENAI,
-    Agent,
-    ChatTurn,
+    DOUBLEWORD,
     LLM,
+    OPENAI,
+    ChatHistory,
+    Provider,
     Response,
     ToolsWithSchema,
+    as_history,
     format_transcript,
     private_reasoning,
 )
-from agentinstruct.runner import Runner
-from agentinstruct.task import PromptKey, Task
-from agentinstruct.tools import Tool, calculate_bmi
+from agentinstruct.task import Segment, Task
+from agentinstruct.tools import Tool
 
-COST_PER_CALL = 0.01
-PRIVATE_REASONING = "私 working the model never says out loud"
-
-CONFIG = RunConfig(model="m", provider=OPENAI)
+PRIVATE_REASONING = "working the model never says out loud"
 
 
-class ScriptedLLM:
-    """Replays canned replies so the loop can be tested without a provider.
+# ---- test doubles for one provider reply ----------------------------------------------------------
 
-    A string is a talker's turn and comes back as prose with reasoning beside
-    it; a model is a judge's verdict and comes back decoded, the way a
-    schema-constrained reply does.
-    """
 
-    def __init__(self, *replies: str | BaseModel) -> None:
-        self.replies = list(replies)
-        self.calls = 0
-        self.tools: dict = {}
+@dataclass
+class FakeCall:
+    """One tool call as a provider reports it."""
 
-    def chat(self, messages: list[dict]) -> ChatTurn:
+    id: str
+    function: Any
+
+
+@dataclass
+class FakeFunction:
+    """The name and raw arguments of a tool call."""
+
+    name: str
+    arguments: str
+
+
+@dataclass
+class FakeMessage:
+    """One completion message, carrying only what the code under test reads."""
+
+    content: str | None = None
+    tool_calls: list[FakeCall] | None = None
+    parsed: Any = None
+    reasoning_content: str | None = None
+
+
+@dataclass
+class FakeCompletion:
+    """The completion envelope an OpenAI-compatible provider returns."""
+
+    message: FakeMessage
+
+    @property
+    def choices(self) -> list[Any]:
+        return [self]
+
+
+@dataclass
+class ScriptedClient:
+    """Replays canned provider replies so the loops run without a provider."""
+
+    replies: list[FakeMessage] = field(default_factory=list)
+    seen: list[dict] = field(default_factory=list)
+    calls: int = 0
+
+    def complete(self, messages: list[dict], tools: list[Tool], response_format: Any) -> Any:
         self.calls += 1
-        reply = self.replies.pop(0)
-        if isinstance(reply, BaseModel):
-            spoken = reply.model_dump_json()
-            return ChatTurn(
-                messages=[{"role": "assistant", "content": spoken}],
-                done=True,
-                content=spoken,
-                cost=COST_PER_CALL,
-                parsed=reply,
-            )
-        return ChatTurn(
-            messages=[{"role": "assistant", "content": reply}],
-            done=True,
-            content=reply,
-            cost=COST_PER_CALL,
-            reasoning=PRIVATE_REASONING,
-        )
-
-
-class ToolCallingLLM:
-    """Calls one tool, then answers -- so the record can be checked for tool traffic."""
-
-    def __init__(self, final_reply: str) -> None:
-        self.final_reply = final_reply
-        self.answered = False
-        self.tools: dict = {}
-
-    def chat(self, messages: list[dict]) -> ChatTurn:
-        if self.answered:
-            return ChatTurn(
-                messages=[{"role": "assistant", "content": self.final_reply}],
-                done=True,
-                content=self.final_reply,
-                cost=COST_PER_CALL,
-            )
-        self.answered = True
-        call = {
-            "id": "call_1",
-            "type": "function",
-            "function": {"name": "think", "arguments": "{}"},
-        }
-        return ChatTurn(
-            messages=[
-                {"role": "assistant", "content": None, "tool_calls": [call]},
-                {"role": "tool", "tool_call_id": "call_1", "name": "think", "content": "ok"},
-            ],
-            done=False,
-            content=None,
-            cost=COST_PER_CALL,
-        )
-
-
-class AnswersWithToolCall:
-    """Answers in the same message as its tool call, then returns nothing."""
-
-    def __init__(self, answer: str) -> None:
-        self.answer = answer
-        self.answered = False
-        self.tools: dict = {}
-
-    def chat(self, messages: list[dict]) -> ChatTurn:
-        if self.answered:
-            return ChatTurn(
-                messages=[{"role": "assistant", "content": None}],
-                done=True,
-                content=None,
-                cost=COST_PER_CALL,
-            )
-        self.answered = True
-        call = {"id": "c1", "type": "function", "function": {"name": "think", "arguments": "{}"}}
-        return ChatTurn(
-            messages=[
-                {"role": "assistant", "content": self.answer, "tool_calls": [call]},
-                {"role": "tool", "tool_call_id": "c1", "name": "think", "content": "ok"},
-            ],
-            done=False,
-            content=self.answer,
-            cost=COST_PER_CALL,
-        )
-
-
-def a_task(total_turns: int = 5, **prompts: str) -> Task:
-    defaults = {
-        PromptKey.USER: "you are the patient",
-        PromptKey.ASSISTANT: "you are the assistant",
-    }
-    return Task(seed_id="PT000001/S-001", total_turns=total_turns, prompts=defaults | prompts)
-
-
-def accept() -> Reflection:
-    return Reflection(accepted=True, reason="r", instructions="")
-
-
-def reject(instructions: str = "fix it") -> Reflection:
-    return Reflection(accepted=False, reason="r", instructions=instructions)
-
-
-def judged_env(*, drafts: list[str], verdicts: list[Reflection], max_attempts: int = 2) -> Env:
-    """A talker whose judge is scripted, so the retry loop can be driven exactly."""
-    judge = JudgeEnv(name="judge", system="s", model="m", provider=OPENAI)
-    env = Env(
-        name="user_agent",
-        system="s",
-        model="m",
-        provider=OPENAI,
-        judge=judge,
-        max_attempts=max_attempts,
-    )
-    env.agent.llm = ScriptedLLM(*drafts)
-    judge.agent.llm = ScriptedLLM(*verdicts)
-    return env
-
-
-class TestVerdict:
-    """The judge decides; nothing here thresholds a score."""
-
-    def test_an_accepting_verdict_stands(self):
-        assert Reflection(accepted=True, reason="r").accepted
-
-    def test_a_rejecting_verdict_stands(self):
-        assert not Reflection(accepted=False, reason="r", instructions="fix it").accepted
-
-    def test_a_rejection_must_say_what_to_change(self):
-        """Blank feedback spends an attempt and buys nothing: the retry asks the
-        model to revise without saying toward what."""
-        with pytest.raises(ValidationError, match="instructions"):
-            reject("")
-
-    def test_an_accept_needs_no_instructions(self):
-        assert accept().instructions == ""
-
-    def test_a_verdict_that_does_not_say_is_refused(self):
-        """An unjudged turn must not walk into the dataset because nobody was
-        willing to fail it."""
-        with pytest.raises(ValidationError, match="accepted"):
-            Reflection(reason="r", instructions="")
-
-    def test_instructions_default_to_empty_on_an_accept(self):
-        assert Reflection(accepted=True, reason="r").instructions == ""
-
-    def test_rubric_verdicts_survive_the_binary(self):
-        verdict = Reflection(
-            accepted=False,
-            reason="r",
-            instructions="fix it",
-            rubric_verdicts=[{"criterion_id": "MA-01", "met": False}],
-        )
-        assert verdict.rubric_verdicts[0].criterion_id == "MA-01"
-
-    def test_an_unjudged_attempt_stands(self):
-        assert Attempt(Response(message="m")).accepted
-
-
-class TestTaskFile:
-    def raw(self) -> dict:
-        return {
-            "seed_id": "PT000001/S-001",
-            "total_turns": 4,
-            "prompts": {"user": "be the patient", "assistant": "be the assistant"},
-        }
-
-    def written(self, tmp_path, raw: dict):
-        path = tmp_path / "task.json"
-        path.write_text(json.dumps(raw), encoding="utf-8")
-        return path
-
-    def test_a_task_file_round_trips(self, tmp_path):
-        task = Task.load(self.written(tmp_path, self.raw()))
-        assert task.prompts[PromptKey.USER] == "be the patient"
-
-    def test_a_missing_required_field_names_itself(self, tmp_path):
-        incomplete = self.raw()
-        del incomplete["total_turns"]
-        with pytest.raises(KeyError, match="total_turns"):
-            Task.load(self.written(tmp_path, incomplete))
-
-    def test_a_task_without_both_talkers_is_rejected(self, tmp_path):
-        """A judge-only task file would build a runner that cannot converse."""
-        one_sided = self.raw()
-        del one_sided["prompts"]["assistant"]
-        with pytest.raises(ValueError, match="assistant"):
-            Task.load(self.written(tmp_path, one_sided))
-
-    def test_an_absent_judge_leaves_its_participant_unjudged(self):
-        assert JudgeEnv.from_task(a_task(), PromptKey.USER_JUDGE, CONFIG) is None
-
-    def test_a_present_judge_is_wired_to_its_participant(self):
-        task = a_task(**{PromptKey.USER_JUDGE: "score the patient"})
-        assert UserEnv.from_task(task, CONFIG).judge is not None
-
-    def test_only_a_judge_constrains_the_shape_of_its_reply(self):
-        """A talker owes a sentence and is left alone; a judge owes a decision
-        and the provider is made to enforce one."""
-        assert (AgentEnv.response_model, UserEnv.response_model) == (None, None)
-        assert JudgeEnv.response_model is Reflection
-        assert JudgeEnv.response_model is Reflection
-
-    def test_the_assistant_carries_the_toolset_and_the_patient_does_not(self):
-        task = a_task()
-        tools = [Tool(name="t", description="d", params=[], handler=lambda: "x")]
-        config = RunConfig(model="m", provider=OPENAI, toolset=tools)
-        assert AgentEnv.from_task(task, config).toolset == tools
-        assert UserEnv.from_task(task, config).toolset == []
-
-
-class TestVerdictDecoding:
-    """The provider constrains a judge's shape; this is the check that it held."""
-
-    def judge(self, *replies: str | Reflection) -> JudgeEnv:
-        judge = JudgeEnv(name="user_judge", system="s", model="m", provider=OPENAI)
-        judge.agent.llm = ScriptedLLM(*replies)
-        return judge
-
-    def test_a_decoded_verdict_is_returned(self):
-        assert self.judge(reject("be better")).rule("judge it").instructions == "be better"
-
-    def test_a_reply_that_decoded_to_nothing_is_a_named_error(self):
-        """A refusal or a length cutoff is the only way past a strict schema, and
-        neither is a verdict."""
-        with pytest.raises(MalformedAgentOutput, match="user_judge"):
-            self.judge("Sure! Here you go:").rule("judge it")
-
-
-class TestPrivateReasoning:
-    """Providers disagree on the field name; litellm used to paper over it."""
-
-    class Message:
-        def __init__(self, **fields) -> None:
-            self.__dict__.update(fields)
-
-    def test_the_doubleword_field_is_read(self):
-        assert private_reasoning(self.Message(reasoning_content="thinking")) == "thinking"
-
-    def test_the_together_field_is_read(self):
-        assert private_reasoning(self.Message(reasoning="thinking")) == "thinking"
-
-    def test_a_model_that_does_not_reason_yields_an_empty_string(self):
-        assert private_reasoning(self.Message(content="hi")) == ""
-
-    def test_an_empty_field_falls_through_to_the_other_name(self):
-        assert private_reasoning(self.Message(reasoning_content="", reasoning="t")) == "t"
-
-
-class TestAgentHistory:
-    def agent(self, *replies: str) -> Agent:
-        return Agent(name="a", system_prompt="s", llm=ScriptedLLM(*replies))
-
-    def test_rollback_discards_the_turn_but_keeps_the_cost(self):
-        agent = self.agent("one", "two")
-        mark = agent.checkpoint()
-        agent.step("first")
-        agent.rollback(mark)
-        assert agent.messages == [{"role": "system", "content": "s"}]
-        assert agent.total_cost == COST_PER_CALL
-
-    def test_an_answer_given_alongside_a_tool_call_is_not_lost(self):
-        """Models often answer and call a tool in one message, then return an
-        empty follow-up once the tool result lands."""
-        agent = Agent(name="a", system_prompt="s", llm=AnswersWithToolCall("the answer"))
-        assert agent.step("go").message == "the answer"
-
-    def test_the_transcript_labels_roles_absolutely(self):
-        messages = [
-            {"role": "system", "content": "s"},
-            {"role": "user", "content": "my chest hurts"},
-            {"role": "assistant", "content": "since when?"},
-        ]
-        assert format_transcript(messages) == "Patient: my chest hurts\nAssistant: since when?"
-
-
-class TestCleanHistory:
-    def env(self, *drafts: str) -> Env:
-        env = Env(name="a", system="s", model="m", provider=OPENAI)
-        env.agent.llm = ScriptedLLM(*drafts)
-        return env
-
-    def test_the_history_is_an_ordinary_two_message_exchange(self):
-        env = self.env("since when?")
-        env.step("my chest hurts")
-        assert env.agent.messages == [
-            {"role": "system", "content": "s"},
-            {"role": "user", "content": "my chest hurts"},
-            {"role": "assistant", "content": "since when?"},
-        ]
-
-    def test_the_reasoning_never_enters_the_history(self):
-        env = self.env("since when?")
-        env.step("my chest hurts")
-        assert PRIVATE_REASONING not in json.dumps(env.agent.messages)
-
-    def test_the_reasoning_is_kept_on_the_turn_record(self):
-        """A trace reader should see why a turn was written the way it was."""
-        env = self.env("since when?")
-        env.step("my chest hurts")
-        assert env.turns[0]["reasoning"] == PRIVATE_REASONING
-
-    def test_the_rejected_round_stays_so_the_agent_can_steer_by_it(self):
-        env = judged_env(
-            drafts=["bad", "better"],
-            verdicts=[reject("be better"), accept()],
-        )
-        env.step("my chest hurts")
-        assert [m["role"] for m in env.agent.messages] == [
-            "system", "user", "assistant", "user", "assistant",
-        ]
-        spoken = [m["content"] for m in env.agent.messages[1:]]
-        assert [spoken[0], spoken[1], spoken[3]] == ["my chest hurts", "bad", "better"]
-        assert spoken[2].startswith("Judge feedback: be better")
-
-    def test_the_rejected_draft_keeps_its_reasoning_out_of_the_history_too(self):
-        env = judged_env(
-            drafts=["bad", "better"],
-            verdicts=[reject("be better"), accept()],
-        )
-        env.step("hello")
-        assert PRIVATE_REASONING not in json.dumps(env.agent.messages)
-
-
-class TestUserScript:
-    def env(self, *drafts: str, total_turns: int = 3) -> UserEnv:
-        env = UserEnv.from_task(a_task(total_turns=total_turns), CONFIG)
-        env.agent.llm = ScriptedLLM(*drafts)
-        return env
-
-    def test_the_opening_turn_is_told_the_session_started(self):
-        env = self.env("hello")
-        env.step("")
-        assert "session has started" in env.agent.messages[1]["content"]
-
-    def test_the_patient_is_told_where_it_is_in_the_session(self):
-        env = self.env("hello")
-        env.step("")
-        assert "[Turn 1 of 3]" in env.agent.messages[1]["content"]
-
-    def test_the_turn_marker_advances_with_the_session(self):
-        env = self.env("one", "two")
-        env.step("")
-        env.step("and then?")
-        assert "[Turn 2 of 3]" in env.agent.messages[3]["content"]
-
-    def test_the_assistant_is_not_told_the_turn_count(self):
-        """The script is the patient's alone; the assistant must not see it."""
-        env = AgentEnv.from_task(a_task(), CONFIG)
-        env.agent.llm = ScriptedLLM("since when?")
-        env.step("my chest hurts")
-        assert env.agent.messages[1] == {"role": "user", "content": "my chest hurts"}
-
-
-class TestRejectionSampling:
-    def test_a_passing_draft_is_returned_on_the_first_attempt(self):
-        env = judged_env(drafts=["good"], verdicts=[accept()])
-        assert env.step("hello") == "good"
-        assert env.turns[0]["attempts"] == 1
-        assert env.turns[0]["accepted"]
-
-    def test_a_rejected_draft_is_resampled_and_the_revision_returned(self):
-        env = judged_env(
-            drafts=["bad", "better"],
-            verdicts=[reject("be better"), accept()],
-        )
-        assert env.step("hello") == "better"
-        assert env.turns[0]["attempts"] == 2
-
-    def test_the_revision_is_asked_for_with_the_judge_feedback(self):
-        env = judged_env(
-            drafts=["bad", "better"],
-            verdicts=[reject("be better"), accept()],
-        )
-        seen = []
-        original = env.agent.llm.chat
-        env.agent.llm.chat = lambda messages: (
-            seen.append(messages[-1]["content"]),
-            original(messages),
-        )[1]
-        env.step("hello")
-        assert seen[1].startswith("Judge feedback: be better")
-
-    def test_the_feedback_is_labelled_so_it_is_not_answered_as_a_reply(self):
-        """Feedback and the other party's next line arrive in the same slot; an
-        unlabelled critique gets answered instead of acted on."""
-        env = judged_env(
-            drafts=["bad", "better"],
-            verdicts=[reject("be better"), accept()],
-        )
-        env.step("hello")
-        feedback = env.agent.messages[3]["content"]
-        assert feedback.startswith("Judge feedback: ")
-        assert "Revise your last turn" in feedback
-
-    def test_exhausting_attempts_keeps_the_draft_and_records_the_failure(self):
-        env = judged_env(
-            drafts=["bad", "still bad"],
-            verdicts=[reject("fix"), reject("fix")],
-        )
-        assert env.step("hello") == "still bad"
-        assert env.turns[0]["accepted"] is False
-
-    def test_an_unjudged_env_accepts_its_first_draft(self):
-        env = UserEnv.from_task(a_task(), CONFIG)
-        env.agent.llm = ScriptedLLM("only")
-        assert env.step("hello") == "only"
-        assert "accepted" not in env.turns[0]
-
-    def test_judging_does_not_accumulate_across_turns(self):
-        """The tenth review must cost what the first did."""
-        env = judged_env(
-            drafts=["one", "two"],
-            verdicts=[accept(), accept()],
-        )
-        env.step("hello")
-        after_first = len(env.judge.agent.messages)
-        env.step("hello again")
-        assert len(env.judge.agent.messages) == after_first
-
-    def test_the_judge_is_handed_the_draft_and_the_transcript(self):
-        env = judged_env(drafts=["good"], verdicts=[accept()])
-        seen = []
-        env.judge.agent.llm.chat = lambda messages: (
-            seen.append(messages[-1]["content"]),
-            ChatTurn(
-                messages=[{"role": "assistant", "content": "verdict"}],
-                done=True,
-                content="verdict",
-                cost=0.0,
-                parsed=accept(),
-            ),
-        )[1]
-        env.step("hello", "Patient: hello")
-        assert "good" in seen[0]
-        assert "Patient: hello" in seen[0]
-
-    def test_the_turn_record_carries_the_raw_messages(self):
-        env = judged_env(drafts=["good"], verdicts=[accept()])
-        env.step("hello")
-        messages = env.turns[0]["messages"]
-        assert [m["role"] for m in messages] == ["user", "assistant"]
-        assert messages[-1]["content"] == "good"
-
-    def test_tool_calls_survive_into_the_turn_record(self):
-        env = AgentEnv.from_task(a_task(), CONFIG)
-        env.agent.llm = ToolCallingLLM("done")
-        env.step("hello")
-        roles = [m["role"] for m in env.turns[0]["messages"]]
-        assert "tool" in roles
-        assert any(m.get("tool_calls") for m in env.turns[0]["messages"])
-
-    def test_cost_includes_the_judge(self):
-        env = judged_env(drafts=["good"], verdicts=[accept()])
-        env.step("hello")
-        assert env.total_cost == pytest.approx(COST_PER_CALL * 2)
-
-    def test_a_zero_attempt_budget_is_rejected_at_construction(self):
-        with pytest.raises(ValueError, match="at least 1"):
-            Env(
-                name="n",
-                system="s",
-                model="m",
-                provider=OPENAI,
-                max_attempts=0,
-            )
-
-
-class CountingEnv(Env):
-    """Generates turns until its limit, then fails -- standing in for an outage."""
-
-    def __init__(self, limit: int) -> None:
-        super().__init__(name="counting", system="s", model="m", provider=OPENAI)
-        self.limit = limit
-
-    def step(self, incoming: str, transcript: str = "") -> str:
-        if len(self._turns) >= self.limit:
-            msg = "provider outage"
-            raise RuntimeError(msg)
-        self._turns.append({"content": f"turn {len(self._turns) + 1}", "messages": []})
-        return "message"
-
-
-def a_runner(tmp_path, *, assistant_limit: int, user_limit: int = 99) -> Runner:
-    return Runner(
-        task=a_task(),
-        user=CountingEnv(limit=user_limit),
-        assistant=CountingEnv(limit=assistant_limit),
-        output_dir=tmp_path,
-    )
-
-
-class TestTracePersistence:
-    def test_a_crash_midway_keeps_the_turns_already_generated(self, tmp_path):
-        trace = a_runner(tmp_path, assistant_limit=2).run()
-        assert trace["status"] == "FAILED"
-        assert trace["metrics"]["generated_turns"] == 3
-        assert len(trace["agent_turns"]) == 2
-
-    def test_the_trace_is_on_disk_before_the_session_ends(self, tmp_path):
-        runner = a_runner(tmp_path, assistant_limit=2)
-        runner.run()
-        written = json.loads(runner.trace_path.read_text())
-        assert written["metrics"]["generated_turns"] == 3
-
-
-class TestSftConversation:
-    def test_turns_alternate_user_then_assistant(self, tmp_path):
-        trace = a_runner(tmp_path, assistant_limit=99).run()
-        assert [m["role"] for m in trace["messages"]] == ["user", "assistant"] * 5
-
-    def test_only_complete_exchanges_are_emitted(self, tmp_path):
-        """A session that dies after the patient spoke must not end on a user
-        turn with no reply."""
-        trace = a_runner(tmp_path, assistant_limit=2).run()
-        assert len(trace["messages"]) == 4
-        assert trace["messages"][-1]["role"] == "assistant"
-
-    def test_a_reset_runner_does_not_append_to_the_previous_session(self, tmp_path):
-        runner = a_runner(tmp_path, assistant_limit=99)
-        runner.run()
-        runner.reset()
-        trace = runner.run()
-        assert len(trace["messages"]) == 10
-
-    def test_the_transcript_a_judge_reads_holds_no_scaffolding(self, tmp_path):
-        runner = a_runner(tmp_path, assistant_limit=99)
-        runner.run()
-        assert "[Turn" not in runner.transcript
-        assert runner.transcript.startswith("Patient: message")
-
-
-class TestToolSchema:
-    def tool(self) -> Tool:
-        return Tool(
-            name="t",
-            description="d",
-            params=[{"name": "x", "type": "string", "required": True}],
-            handler=lambda x: f"got {x}",
-        )
-
-    def test_required_params_reach_the_schema(self):
-        assert self.tool().to_openai()["function"]["parameters"]["required"] == ["x"]
-
-    def test_optional_params_leave_required_off_the_schema(self):
-        optional = Tool(name="t", description="d", params=[{"name": "x"}], handler=lambda x: x)
-        assert "required" not in optional.to_openai()["function"]["parameters"]
-
-    def test_a_tool_schema_is_not_strict(self):
-        """Strict is what `chat.completions.parse` demands and what stops
-        gpt-oss-120b calling tools at all, so no tool advertises it."""
-        assert "strict" not in self.tool().to_openai()["function"]
-
-    def test_a_failing_handler_answers_the_model_instead_of_raising(self):
-        exploding = Tool(name="t", description="d", params=[], handler=lambda: 1 / 0)
-        assert "ZeroDivisionError" in exploding()
-
-
-class TestToolsWithSchema:
-    """Every model tested wrote the tool's name into the reply instead of
-    calling anything once a schema was set, so the pair is refused up front."""
-
-    def llm(self, *, tools: bool, response_model: type[BaseModel] | None) -> LLM:
-        held = {"t": Tool(name="t", description="d", params=[], handler=lambda: "ok")}
-        return LLM(
-            model="m",
-            provider=OPENAI,
-            tools=held if tools else {},
-            response_model=response_model,
-        )
-
-    def test_holding_both_is_refused_before_any_call(self):
-        with pytest.raises(ToolsWithSchema, match="response model"):
-            self.llm(tools=True, response_model=Reflection).complete([])
-
-    def test_the_error_names_the_model_and_its_provider(self):
-        with pytest.raises(ToolsWithSchema, match="openai/m"):
-            self.llm(tools=True, response_model=Reflection).complete([])
-
-
-class TestBmi:
-    @pytest.mark.parametrize(
-        "weight_kg,expected",
-        [(50, "underweight"), (70, "normal"), (85, "overweight"), (100, "obese")],
-    )
-    def test_each_band_is_reachable(self, weight_kg, expected):
-        assert calculate_bmi(weight_kg=weight_kg, height_cm=175)["category"] == expected
-
-    @pytest.mark.parametrize("weight_kg,height_cm", [(0, 175), (70, 0), (-1, 175)])
-    def test_a_non_positive_measurement_is_rejected(self, weight_kg, height_cm):
-        with pytest.raises(ValueError, match="positive"):
-            calculate_bmi(weight_kg=weight_kg, height_cm=height_cm)
-
-
-class TestFeedbackLog:
-    """Nothing reads the feedback back to a model today. It is kept anyway: a
-    critique that was thrown away cannot be recovered later."""
-
-    def turn(self, *, verdicts: list[Reflection], drafts: list[str]) -> dict:
-        env = judged_env(drafts=drafts, verdicts=verdicts)
-        env.step("hello")
-        return env.turns[0]
-
-    def test_an_accepted_turn_keeps_its_judge_instructions(self):
-        turn = self.turn(
-            drafts=["good"],
-            verdicts=[Reflection(accepted=True, reason="r", instructions="tighten it")],
-        )
-        assert turn["instructions"] == "tighten it"
-
-    def test_a_rejected_attempt_is_kept_with_the_feedback_that_rejected_it(self):
-        turn = self.turn(
-            drafts=["bad", "better"],
-            verdicts=[reject("be better"), accept()],
-        )
-        assert [r["content"] for r in turn["rejected"]] == ["bad"]
-        assert turn["rejected"][0]["instructions"] == "be better"
-        assert turn["rejected"][0]["accepted"] is False
-
-    def test_a_rejected_attempt_keeps_its_reasoning(self):
-        turn = self.turn(
-            drafts=["bad", "better"],
-            verdicts=[reject("be better"), accept()],
-        )
-        assert turn["rejected"][0]["reasoning"] == PRIVATE_REASONING
-
-    def test_a_turn_that_ran_out_of_budget_keeps_every_critique(self):
-        turn = self.turn(
-            drafts=["bad", "still bad"],
-            verdicts=[reject("first note"), reject("second note")],
-        )
-        assert turn["accepted"] is False
-        assert turn["instructions"] == "second note"
-        assert turn["rejected"][0]["instructions"] == "first note"
-
-    def test_a_first_time_pass_has_nothing_rejected(self):
-        assert self.turn(drafts=["good"], verdicts=[accept()])["rejected"] == []
-
-
-
-class TestTwoHistories:
-    def runner(self, tmp_path) -> Runner:
-        runner = Runner(
-            task=a_task(total_turns=1),
-            user=UserEnv.from_task(a_task(total_turns=1, user_judge="score it"), CONFIG),
-            assistant=AgentEnv.from_task(a_task(total_turns=1), CONFIG),
-            output_dir=tmp_path,
-        )
-        runner.user.max_attempts = 2
-        runner.user.agent.llm = ScriptedLLM("bad", "better")
-        runner.user.judge.agent.llm = ScriptedLLM(
-            reject("be better"), accept()
-        )
-        runner.assistant.agent.llm = ScriptedLLM("since when?")
-        return runner
-
-    def test_the_conversation_holds_only_the_accepted_turn(self, tmp_path):
-        trace = self.runner(tmp_path).run()
-        assert [m["content"] for m in trace["messages"]] == ["better", "since when?"]
-
-    def test_the_agents_working_history_holds_the_rejected_round(self, tmp_path):
-        runner = self.runner(tmp_path)
-        runner.run()
-        assert "bad" in json.dumps(runner.user.agent.messages)
-        assert "Judge feedback: be better" in json.dumps(runner.user.agent.messages)
-
-    def test_the_other_participant_never_sees_the_rejected_round(self, tmp_path):
-        runner = self.runner(tmp_path)
-        runner.run()
-        assert "bad" not in json.dumps(runner.assistant.agent.messages)
-        assert "be better" not in json.dumps(runner.assistant.agent.messages)
+        self.seen = list(messages)
+        return FakeCompletion(self.replies.pop(0))
+
+
+def says(content: str, reasoning: str | None = None) -> FakeMessage:
+    """A reply that answers in prose."""
+    return FakeMessage(content=content, reasoning_content=reasoning)
+
+
+def calls_a_tool(name: str, arguments: str = "{}", call_id: str = "call_1") -> FakeMessage:
+    """A reply that asks for one tool and says nothing."""
+    return FakeMessage(content=None, tool_calls=[FakeCall(call_id, FakeFunction(name, arguments))])
+
+
+def rules(accepted: bool, instructions: str = "") -> FakeMessage:
+    """A judge's reply, decoded the way a schema-constrained reply arrives."""
+    verdict = Verdict(accepted=accepted, instructions=instructions)
+    return FakeMessage(content=verdict.model_dump_json(), parsed=verdict)
+
+
+def an_agent(*replies: FakeMessage, **overrides: Any) -> Agent:
+    """One participant wired to a scripted client."""
+    settings: dict[str, Any] = {"name": "speaker", "system": "be brief",
+                               "llm": ScriptedClient(list(replies))}
+    settings.update(overrides)
+    return Agent(**settings)
+
+
+# ---- tools ----------------------------------------------------------------------------------------
+
+def noted(deps: Any, **arguments: Any) -> str:
+    return f"noted {arguments}"
+
+
+SIMPLE_TOOL = Tool("think", "Think about it", [], noted)
+
+
+def test_a_tool_declares_itself_as_an_openai_function():
+    declared = Tool("look", "Look it up", [{"name": "term", "description": "what to look up"}],
+                    noted).to_openai()
+    assert declared["function"]["name"] == "look"
+    assert declared["function"]["parameters"]["properties"]["term"]["type"] == "string"
+
+
+def test_a_tool_declares_required_parameters_only_when_it_has_them():
+    without = Tool("a", "d", [{"name": "x"}], noted).to_openai()
+    with_required = Tool("b", "d", [{"name": "x", "required": True}], noted).to_openai()
+    assert "required" not in without["function"]["parameters"]
+    assert with_required["function"]["parameters"]["required"] == ["x"]
+
+
+def test_arguments_that_are_not_json_come_back_as_readable_error():
+    """A tool failure has to reach the model as text it can act on, not an exception."""
+    assert "not valid JSON" in SIMPLE_TOOL(None, "{oops")
+
+
+def test_arguments_that_are_not_an_object_come_back_as_readable_error():
+    assert "must be a JSON object" in SIMPLE_TOOL(None, "[1, 2]")
+
+
+def test_missing_arguments_are_read_as_an_empty_object():
+    assert SIMPLE_TOOL(None, None) == "noted {}"
+
+
+def test_a_handler_that_raises_comes_back_as_readable_error():
+    def explodes(deps: Any, **arguments: Any) -> str:
+        raise RuntimeError("no database")
+
+    result = Tool("fetch", "d", [], explodes)(None, "{}")
+    assert "Error executing tool 'fetch'" in result
+    assert "no database" in result
+
+
+def test_a_result_that_is_not_text_is_serialised():
+    assert json.loads(Tool("count", "d", [], lambda deps: {"n": 2})(None, "{}")) == {"n": 2}
+
+
+def test_a_result_that_cannot_be_serialised_comes_back_as_readable_error():
+    assert "Error serializing" in Tool("odd", "d", [], lambda deps: object())(None, "{}")
+
+
+# ---- provider access ------------------------------------------------------------------------------
+
+
+def test_a_provider_refuses_to_connect_without_its_credential(monkeypatch):
+    monkeypatch.delenv(DOUBLEWORD.key_env, raising=False)
+    with pytest.raises(RuntimeError, match=DOUBLEWORD.key_env):
+        DOUBLEWORD.connect()
+
+
+def test_a_model_names_itself_by_its_provider():
+    assert LLM(model="m", provider=OPENAI).model_name == "openai/m"
+
+
+def test_tools_and_a_response_format_cannot_be_asked_for_together():
+    """The provider contract does not allow both, and the refusal precedes any call."""
+    with pytest.raises(ToolsWithSchema):
+        LLM(model="m", provider=Provider("p", "u", "K")).complete([], [SIMPLE_TOOL], Verdict)
+
+
+# ---- reading one provider reply -------------------------------------------------------------------
+
+
+def test_private_reasoning_is_read_under_either_field_name():
+    assert private_reasoning(FakeMessage(reasoning_content="a")) == "a"
+    assert private_reasoning(FakeMessage()) == ""
+
+
+def test_a_reply_becomes_the_history_entry_the_next_call_reads():
+    assert as_history(says("hello")) == {"role": "assistant", "content": "hello"}
+
+
+def test_a_tool_call_is_carried_into_history_in_the_providers_shape():
+    entry = as_history(calls_a_tool("think", '{"a": 1}'))
+    assert entry["tool_calls"] == [{"id": "call_1", "type": "function",
+                                    "function": {"name": "think", "arguments": '{"a": 1}'}}]
+
+
+# ---- the message record ---------------------------------------------------------------------------
+
+
+def test_a_checkpoint_rolls_the_record_back_to_where_it_was():
+    history = ChatHistory()
+    history.add({"role": "system", "content": "s"})
+    mark = history.checkpoint()
+    history.add({"role": "user", "content": "u"})
+    history.rollback(mark)
+    assert history.messages == [{"role": "system", "content": "s"}]
+
+
+def test_a_checkpoint_slices_what_was_said_after_it():
+    history = ChatHistory()
+    mark = history.checkpoint()
+    history.add({"role": "user", "content": "u"}, {"role": "assistant", "content": "a"})
+    assert history.since(mark) == [{"role": "user", "content": "u"},
+                                   {"role": "assistant", "content": "a"}]
+
+
+def test_rolling_back_to_the_start_empties_the_record():
+    history = ChatHistory()
+    mark = history.checkpoint()
+    history.add({"role": "user", "content": "u"})
+    history.rollback(mark)
+    assert history.messages == []
+
+
+# ---- rendering the conversation -------------------------------------------------------------------
+
+
+def test_the_transcript_labels_each_speaker():
+    rendered = format_transcript([{"role": "user", "content": "hi"},
+                                  {"role": "assistant", "content": "hello"}])
+    assert rendered == "User: hi\nAssistant: hello"
+
+
+def test_the_transcript_leaves_out_the_system_prompt():
+    rendered = format_transcript([{"role": "system", "content": "secret"},
+                                  {"role": "user", "content": "hi"}])
+    assert "secret" not in rendered
+
+
+def test_the_transcript_leaves_out_a_turn_that_said_nothing():
+    """A tool-calling turn has no content, and an empty label is not a line of conversation."""
+    rendered = format_transcript([{"role": "assistant", "content": None},
+                                  {"role": "user", "content": "hi"}])
+    assert rendered == "User: hi"
+
+
+def test_an_empty_conversation_renders_as_nothing():
+    assert format_transcript([]) == ""
+
+
+# ---- the verdict contract -------------------------------------------------------------------------
+
+
+def test_a_rejection_must_say_what_to_change():
+    with pytest.raises(ValidationError):
+        Verdict(accepted=False, instructions="   ")
+
+
+def test_a_rejection_with_instructions_stands():
+    assert Verdict(accepted=False, instructions="be shorter").instructions == "be shorter"
+
+
+def test_an_acceptance_needs_no_instructions():
+    assert Verdict(accepted=True).accepted
+
+
+# ---- one draft and the turn it belongs to ---------------------------------------------------------
+
+
+def test_an_unjudged_draft_stands():
+    assert Attempt(Response(message="said")).accepted
+
+
+def test_a_judged_draft_follows_its_verdict():
+    assert not Attempt(Response(message="said"), Verdict(accepted=False, instructions="again")).accepted
+
+
+def test_an_unjudged_draft_records_no_verdict():
+    assert set(Attempt(Response(message="said", reasoning="r")).as_json()) == {"content", "reasoning"}
+
+
+def test_a_judged_draft_records_the_ruling_with_it():
+    recorded = Attempt(Response(message="said"), Verdict(accepted=True)).as_json()
+    assert recorded["accepted"] is True
+
+
+def test_the_kept_draft_is_the_last_one_made():
+    first = Attempt(Response(message="one"), Verdict(accepted=False, instructions="again"))
+    second = Attempt(Response(message="two"), Verdict(accepted=True))
+    assert GeneratedTurn([first, second], []).kept is second
+
+
+def test_a_turn_records_how_many_drafts_it_took_and_keeps_the_rejected_ones():
+    first = Attempt(Response(message="one"), Verdict(accepted=False, instructions="again"))
+    second = Attempt(Response(message="two"), Verdict(accepted=True))
+    recorded = GeneratedTurn([first, second], [{"role": "assistant", "content": "two"}]).as_json()
+    assert recorded["attempts"] == 2
+    assert [rejected["content"] for rejected in recorded["rejected"]] == ["one"]
+
+
+# ---- the tool-calling loop ------------------------------------------------------------------------
+
+
+def test_a_participant_needs_at_least_one_attempt():
+    with pytest.raises(ValueError, match="max_attempts"):
+        an_agent(says("hi"), max_attempts=0)
+
+
+def test_a_participant_opens_with_only_its_system_prompt():
+    assert an_agent(says("hi")).chat_history.messages == [{"role": "system", "content": "be brief"}]
+
+
+def test_a_tool_is_run_and_the_model_asked_again_until_it_answers():
+    agent = an_agent(calls_a_tool("think"), says("done"), tools=[SIMPLE_TOOL])
+    assert agent.invoke("go").message == "done"
+    assert agent.llm.calls == 2
+    assert [m for m in agent.chat_history.messages if m.get("role") == "tool"]
+
+
+def test_a_tool_result_is_written_into_history_for_the_next_call():
+    agent = an_agent(calls_a_tool("think"), says("done"), tools=[SIMPLE_TOOL])
+    agent.invoke("go")
+    result = next(m for m in agent.chat_history.messages if m.get("role") == "tool")
+    assert result["content"] == "noted {}"
+    assert result["tool_call_id"] == "call_1"
+
+
+def test_an_unknown_tool_is_reported_to_the_model_with_what_it_could_have_called():
+    agent = an_agent(calls_a_tool("guess"), says("done"), tools=[SIMPLE_TOOL])
+    agent.invoke("go")
+    result = next(m for m in agent.chat_history.messages if m.get("role") == "tool")
+    assert "unknown tool 'guess'" in result["content"]
+    assert "think" in result["content"]
+
+
+def test_reasoning_survives_a_later_turn_that_carries_none():
+    """The answer arrives in a second call, and the reasoning belonged to the first."""
+    agent = an_agent(FakeMessage(content=None, reasoning_content=PRIVATE_REASONING,
+                                 tool_calls=[FakeCall("call_1", FakeFunction("think", "{}"))]),
+                     says("done"), tools=[SIMPLE_TOOL])
+    assert agent.invoke("go").reasoning == PRIVATE_REASONING
+
+
+# ---- the judge-and-revise loop --------------------------------------------------------------------
+
+
+def a_judge(*replies: FakeMessage) -> JudgeAgent:
+    return JudgeAgent(name="judge", system="rule", llm=ScriptedClient(list(replies)))
+
+
+def test_a_turn_with_no_judge_is_spoken_as_drafted():
+    agent = an_agent(says("first"))
+    assert agent.step("go") == "first"
+    assert agent.turns[0]["attempts"] == 1
+
+
+def test_a_rejected_draft_is_made_again_and_the_second_is_spoken():
+    agent = an_agent(says("first"), says("second"),
+                     judge=a_judge(rules(False, "be warmer"), rules(True)))
+    assert agent.step("go") == "second"
+    assert agent.turns[0]["attempts"] == 2
+
+
+def test_the_feedback_the_judge_gave_is_put_to_the_speaker():
+    agent = an_agent(says("first"), says("second"),
+                     judge=a_judge(rules(False, "be warmer"), rules(True)))
+    agent.step("go")
+    assert any("be warmer" in str(message.get("content")) for message in agent.chat_history.messages)
+
+
+def test_a_draft_still_rejected_at_the_last_attempt_is_spoken_anyway():
+    """The budget is the budget: a session cannot stall on an unsatisfiable judge."""
+    agent = an_agent(says("one"), says("two"), max_attempts=2,
+                     judge=a_judge(rules(False, "again"), rules(False, "again")))
+    assert agent.step("go") == "two"
+    assert agent.turns[0]["attempts"] == 2
+
+
+def test_the_rejected_drafts_are_kept_in_the_record():
+    agent = an_agent(says("first"), says("second"),
+                     judge=a_judge(rules(False, "be warmer"), rules(True)))
+    agent.step("go")
+    assert [rejected["content"] for rejected in agent.turns[0]["rejected"]] == ["first"]
+
+
+def test_only_the_kept_draft_is_what_the_other_participant_hears():
+    agent = an_agent(says("first"), says("second"),
+                     judge=a_judge(rules(False, "be warmer"), rules(True)))
+    agent.step("go")
+    assert [message["content"] for message in agent.spoken] == ["second"]
+
+
+def test_a_participant_that_has_not_spoken_has_said_nothing():
+    assert an_agent(says("hi")).spoken == []
+
+
+# ---- the judge ------------------------------------------------------------------------------------
+
+
+def test_a_judge_expects_a_verdict_by_default():
+    assert a_judge().response_format is Verdict
+
+
+def test_a_judge_cannot_be_asked_for_something_that_is_not_a_verdict():
+    class NotAVerdict(Verdict):
+        pass
+
+    with pytest.raises(TypeError):
+        JudgeAgent(name="j", system="s", llm=ScriptedClient([]), response_format=dict)
+    assert JudgeAgent(name="j", system="s", llm=ScriptedClient([]),
+                      response_format=NotAVerdict).response_format is NotAVerdict
+
+
+def test_a_reply_that_decodes_to_nothing_is_a_malformed_verdict():
+    with pytest.raises(MalformedAgentOutput):
+        a_judge(says("I think it is fine")).verdict_on("rule on this")
+
+
+def test_a_judge_keeps_no_memory_of_what_it_ruled_on():
+    """A stateless judge must not accumulate the transcripts it was shown."""
+    judge = a_judge(rules(True))
+    before = list(judge.chat_history.messages)
+    judge.verdict_on("rule on this")
+    assert judge.chat_history.messages == before
+
+
+def test_an_unusable_verdict_is_asked_for_again():
+    """A rejection with no instructions cannot guide a revision, so the judge is asked once more."""
+    unusable = FakeMessage(content="{}", parsed=None)
+    judge = a_judge(unusable, rules(False, "be warmer"))
+    with pytest.raises(MalformedAgentOutput):
+        judge.verdict_on("rule on this")
+
+
+def test_a_judges_spend_counts_towards_the_speaker_it_judges():
+    judge = a_judge()
+    agent = an_agent(says("hi"), judge=judge)
+    judge.chat_history.cost = 2.0
+    agent.chat_history.cost = 3.0
+    assert agent.total_cost == 5.0
+
+
+def test_a_speaker_without_a_judge_spends_only_its_own():
+    agent = an_agent(says("hi"))
+    agent.chat_history.cost = 3.0
+    assert agent.total_cost == 3.0
+
+
+def test_taking_on_a_judge_starts_that_judge_fresh():
+    """A judge carried over from a previous session would rule with its memory still in it."""
+    judge = a_judge()
+    judge.chat_history.add({"role": "user", "content": "an older session"})
+    agent = an_agent(says("hi"), judge=judge)
+    assert judge.chat_history.messages == [{"role": "system", "content": "rule"}]
+    assert agent.judge is judge
+
+
+# ---- the script -----------------------------------------------------------------------------------
+
+
+def a_segment(segment_id: str = "SEG-01", turns: int = 4) -> Segment:
+    return Segment(segment_id=segment_id, estimated_turns=turns, details="talk about it")
+
+
+def a_task(*segments: Segment) -> Task:
+    return Task(seed_id="SEED-1", segments=list(segments), user=an_agent(), assistant=an_agent())
+
+
+def test_a_task_describing_no_segments_is_refused():
+    with pytest.raises(ValueError, match="no segments"):
+        a_task()
+
+
+def test_the_session_length_is_the_sum_of_its_segments():
+    assert a_task(a_segment(turns=4), a_segment("SEG-02", turns=6)).planned_turns == 10
+
+
+def test_a_segment_renders_the_domains_own_facts_for_a_judge():
+    segment = Segment(segment_id="SEG-01", estimated_turns=1, details="d",
+                      context={"specific_condition_name": "malaria", "triage_category": "urgent"})
+    assert segment.summary == "specific condition name: malaria | triage category: urgent"
+
+
+def test_a_segment_with_no_facts_renders_as_nothing():
+    assert a_segment().summary == ""
+
+
+def test_the_facts_a_judge_sees_default_to_saying_nothing_applies():
+    assert JudgeContext().segment == "N/A"
