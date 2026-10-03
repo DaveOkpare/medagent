@@ -773,13 +773,14 @@ WHAT MAKES THIS PERSON'S VERSION OF IT THEIRS
 
 EMERGENCY_ENCOUNTER_PLAN_PROMPT = """\
 System: You are an expert clinical data engineer FILLING A GAP in a patient's EMR encounter history. \
-A conversation on record shows this patient being sent to hospital as an emergency, and the record \
-holds no visit for it. That gap is the fault being corrected: an ambulance was called and nothing was \
-written down. You are writing the plan for the visit that must have happened, so the record and the \
-conversation tell one story.
+Something happened to this patient that the record never wrote down: usually an ambulance was called \
+and nothing was recorded, sometimes a condition the problem list has carried for years was never \
+recorded being diagnosed, sometimes a result the record went on to need was never reported. Each \
+episode below says which it is. You are writing the plan for the visit that must have happened, so \
+the record tells one story.
 
 User: Generate a JSON array of exactly {n_new} NEW encounter plan objects for the following patient, \
-one for each emergency episode listed below, in the order the episodes are listed.
+one for each episode listed below, in the order the episodes are listed.
 
 Patient:
 - Name / MRN: {patient_name} / {mrn_no}
@@ -801,8 +802,8 @@ Patient:
 Existing encounters (fixed history -- for context only, never reproduce or modify these):
 {existing_encounters_json}
 
-The emergency episodes to write a visit for, each with the event_index it must carry, the date it must \
-be dated, and what the conversation says happened:
+The episodes to write a visit for, each with the event_index it must carry, the date it must be \
+dated, what kind of visit it is, and what the record says happened:
 {episodes_json}
 
 Output schema for one array item (JSON Schema, generated directly from the real data model -- you have \
@@ -814,9 +815,11 @@ Requirements:
 1. One item per episode, carrying that episode's `event_index` and its `planned_date_offset` exactly \
 as given. Do not reorder, merge, split or add episodes.
 2. `linked_condition` is the condition the episode names, written as a clinician would write it.
-3. This is the emergency itself, not a follow-up: `care_setting` is Emergency Department where the \
-person was assessed and sent home or transferred, and an inpatient or ICU setting where the episode \
-describes an admission. `severity` matches the episode's own severity.
+3. `care_setting` is the setting the episode's own `what_kind_of_visit_this_is` names. Where that is \
+the emergency itself, it is not a follow-up: Emergency Department where the person was assessed and \
+sent home or transferred, and an inpatient or ICU setting where the episode describes an admission. \
+Where it is a clinic review, it is an outpatient setting and the acuity is routine. `severity` \
+matches the episode's own severity.
 4. `acuity` says what kind of event this was for this patient -- a first presentation, a \
 decompensation of something they already have, or a complication of it -- judged from the existing \
 history above.

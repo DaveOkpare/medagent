@@ -89,7 +89,10 @@ def merge(output_path: Path) -> Tuple[int, Dict[str, int]]:
                 refused[reason or "no such patient"] = refused.get(reason or "no such patient", 0) + 1
                 continue
             item["planned_date_offset"] = episode.date_offset
-            patient.setdefault("expected_event_timeline", []).append(item)
+            planned_visits = patient.setdefault("expected_event_timeline", [])
+            planned_visits.append(item)
+            # The count of visits is part of the plan, so a visit added to the plan is counted in it.
+            patient["expected_num_encounters"] = len(planned_visits)
             _cite_the_new_visit(seeds.get(mrn) or {}, episode)
             to_write[cohort].append({"mrn_no": mrn, "event_index": episode.event_index,
                                      "linked_condition": item.get("linked_condition") or episode.condition,

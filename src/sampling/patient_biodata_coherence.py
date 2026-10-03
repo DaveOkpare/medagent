@@ -9,6 +9,7 @@ as one of several co-wives, a two-year-old "primary school pupil", a university 
 for an infant), and always to the nearest coherent value rather than a fresh draw.
 """
 
+import re
 from typing import Any, Dict, List, Optional, Tuple
 
 INFANT_MAX_AGE = 2
@@ -221,6 +222,70 @@ def _child_age_phrase(age: float) -> str:
 # WHOLE RECORDS
 # ==========================================================================
 
+# A church founded by and for one people, recorded for a patient of another. The Celestial Church of
+# Christ and the other Aladura churches are Yoruba foundations with a southern Nigerian membership,
+# and the names these records carry are Igbo and Yoruba. Four fields describe one person; where three
+# of them agree it is the fourth that was drawn independently of the rest.
+_A_SOUTHERN_NIGERIAN_CHURCH = re.compile(r"celestial church of christ|cherubim and seraphim"
+                                         r"|christ apostolic church|aladura", re.I)
+_A_NORTHERN_NIGERIAN_PEOPLE = re.compile(r"^(?:hausa|kanuri|fulani|fulbe)$", re.I)
+# Family names place a person, which is what the ethnicity should have said.
+_SURNAMES: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
+    ("Igbo", ("okonkwo", "nnamdi", "okeke", "nwosu", "okafor", "chukwu", "nnaji", "obiora",
+              "ibe", "eze", "anyanwu", "udo")),
+    ("Yoruba", ("adewale", "adebayo", "adeyemi", "ogunleye", "babatunde", "olawale", "afolabi",
+                "oyelaran", "balogun", "adeniyi")),
+)
+# The language each people speaks, for a record that took its language from the ethnicity it had.
+_LANGUAGE_OF = {"Igbo": "Igbo", "Yoruba": "Yoruba"}
+
+
+def coherent_ethnicity(name: str, ethnicity: str, religion: str) -> str:
+    """The people a patient's own name and faith place them among, keeping the stored one when it fits.
+
+    Args:
+        name: The patient's full name.
+        ethnicity: The stored ethnicity.
+        religion: The stored religion.
+
+    Returns:
+        A coherent ethnicity.
+    """
+    if not _A_NORTHERN_NIGERIAN_PEOPLE.match(ethnicity.strip()):
+        return ethnicity
+    if not _A_SOUTHERN_NIGERIAN_CHURCH.search(religion):
+        return ethnicity
+    return _placed_by_surname(name) or ethnicity
+
+
+def _placed_by_surname(name: str) -> Optional[str]:
+    """The people a family name belongs to, or `None` where this list does not know it."""
+    surname = name.strip().split()[-1].lower() if name.strip() else ""
+    for people, names in _SURNAMES:
+        if surname in names:
+            return people
+    return None
+
+
+def coherent_language(language: str, was: str, now: str) -> str:
+    """The language a patient speaks once their ethnicity has been corrected.
+
+    A record whose language was taken from the ethnicity it had carries that language still, so it
+    moves with the ethnicity; a language chosen independently of it, like English or Pidgin, stays.
+
+    Args:
+        language: The stored language.
+        was: The ethnicity before correction.
+        now: The ethnicity after correction.
+
+    Returns:
+        A coherent language.
+    """
+    if now == was or language.strip().lower() != was.strip().lower():
+        return language
+    return _LANGUAGE_OF.get(now, language)
+
+
 def coherent_sociocultural(patient: Dict[str, Any]) -> Dict[str, Any]:
     """A copy of a patient with occupation, marital status, household, decision maker, education, and proxy text made coherent.
 
@@ -238,6 +303,11 @@ def coherent_sociocultural(patient: Dict[str, Any]) -> Dict[str, Any]:
     sociocultural["household_structure"] = coherent_household(age, sex, corrected["marital_status"], sociocultural["household_structure"])
     sociocultural["health_decision_maker"] = coherent_decision_maker(age, corrected["marital_status"], sociocultural["health_decision_maker"])
     sociocultural["education_level"] = coherent_education(age, corrected["occupation"], sociocultural["education_level"])
+    was = str(sociocultural.get("ethnicity") or "")
+    sociocultural["ethnicity"] = coherent_ethnicity(str(patient.get("name") or ""), was,
+                                                    str(sociocultural.get("religion") or ""))
+    corrected["language"] = coherent_language(str(patient.get("language") or ""), was,
+                                              sociocultural["ethnicity"])
     corrected["proxy_details"] = proxy_description(corrected)
     return corrected
 

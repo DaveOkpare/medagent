@@ -51,6 +51,32 @@ DAYS_BEFORE_THE_EARLIEST_VISIT = 120
 DAYS_BEFORE_THE_FIRST_CHAT_ABOUT_IT = 30
 # A visit that exists to record a long-term condition is a review of it, not an emergency.
 A_REVIEW = "Moderate"
+# What kind of visit a gap calls for. Most of these gaps are an ambulance nobody wrote down, and that
+# visit happened in an emergency department or on a ward. Some are not: a long-term condition the
+# problem list has carried for years, or a biopsy result nobody reported, was seen in a clinic. The
+# episode says which, because the plan cannot tell from the condition alone.
+AN_EMERGENCY = "the emergency itself, seen in an emergency department or admitted to a ward"
+A_CLINIC_REVIEW = "a scheduled review in an outpatient clinic, not an emergency"
+# A visit that raises the question of cancer and is never answered. Somebody is told their neck node
+# might be a lymphoma, or their breast lump a carcinoma, and the record simply carries on: the biopsy
+# is never reported, the diagnosis never made, the suspicion never withdrawn. The visit that answers
+# it is the one missing, and until it is written the patient has been abandoned mid-workup.
+A_SUSPICION_OF_CANCER = re.compile(
+    r"suspicious for (?:carcinoma|malignan\w+|cancer)|suspected (?:carcinoma|malignan\w+|cancer)"
+    r"|rule out (?:carcinoma|malignan\w+|cancer)|possible (?:carcinoma|malignan\w+)", re.I)
+# What answering it looks like: tissue was taken and reported, the thing it turned out to be was
+# named, or the suspicion was withdrawn. A named lymphadenitis answers a suspicious node as squarely
+# as a carcinoma does, and the test that named it counts whether the note mentions it or the report
+# simply appears among the panels.
+AN_ANSWER_TO_IT = re.compile(
+    r"biops\w+|histolog\w+|histopatholog\w+|cytolog\w+|\bFNAC\b|fine.needle|acid.fast|\bAFB\b"
+    r"|GeneXpert|MTB/RIF|no (?:evidence of )?malignan|\bbenign\b"
+    r"|reactive (?:lymphadenopathy|lymphadenitis|hyperplasia)|lymphadenitis|granulomat"
+    r"|carcinoma|adenocarcinoma|lymphoma|fibroadenoma|oncolog", re.I)
+# A suspicion raised this recently is still being worked up rather than abandoned.
+STILL_BEING_WORKED_UP_WITHIN = 45
+# The visit that answers a suspicion follows it by about the time a biopsy takes to come back.
+DAYS_AFTER_THE_SUSPICION = 21
 
 
 @dataclass(frozen=True)
@@ -64,11 +90,13 @@ class Episode:
     account: str
     event_index: int
     date_offset: str
+    setting: str = AN_EMERGENCY
 
     def as_brief(self) -> Dict[str, Any]:
         """The episode as the plan prompt is told about it."""
         return {"event_index": self.event_index, "planned_date_offset": self.date_offset,
                 "condition": self.condition, "severity": self.severity,
+                "what_kind_of_visit_this_is": self.setting,
                 "what_the_conversation_says": self.account}
 
 
@@ -93,6 +121,7 @@ def episodes_by_patient(patients: Dict[str, Dict[str, Any]], emr: Dict[str, Any]
         wanted = sorted(_unrecorded(record), key=lambda segment: segment.days)
         episodes = list(_planned(mrn, patient, wanted))
         episodes += list(_for_unrecorded_conditions(mrn, patient, record, episodes))
+        episodes += list(_for_unresolved_suspicions(mrn, patient, record, episodes))
         if episodes:
             found[mrn] = episodes
     return found
@@ -124,7 +153,81 @@ def _for_unrecorded_conditions(mrn: str, patient: Dict[str, Any], record: checks
                       account=f"The problem list has carried {condition} for years and no visit on file "
                               f"ever records it, though the record holds its complications.",
                       event_index=taken,
-                      date_offset=_written(_diagnosed_before(condition, record, earliest)))
+                      date_offset=_written(_diagnosed_before(condition, record, earliest)),
+                      setting=A_CLINIC_REVIEW)
+
+
+def _for_unresolved_suspicions(mrn: str, patient: Dict[str, Any], record: checks.PatientRecord,
+                               already: List[Episode]) -> Iterator[Episode]:
+    """An episode for each suspicion of cancer the record raises and never answers.
+
+    Args:
+        mrn: The patient's record number.
+        patient: The patient's biodata entry, read for the visits already planned.
+        record: The patient as the viewer reads them.
+        already: The episodes planned for this patient already, so the numbering continues.
+
+    Yields:
+        One episode per unanswered suspicion, dated about as long after it as a biopsy takes.
+    """
+    planned = patient.get("expected_event_timeline") or []
+    taken = max([item.get("event_index") or 0 for item in planned]
+                + [episode.event_index for episode in already], default=0)
+    for visit in _suspicions_left_open(record):
+        taken += 1
+        if taken > MAX_EVENT_INDEX:
+            return
+        yield Episode(mrn=mrn, segment_nodes=(), condition=visit.condition, severity=A_REVIEW,
+                      account=f"Visit {visit.index} recorded \"{_the_suspicion_in(visit)}\" and nothing "
+                              f"on file ever answers it: no tissue result is reported, no diagnosis is "
+                              f"made, and the suspicion is never withdrawn. This visit reports the "
+                              f"result and says what it turned out to be.",
+                      event_index=taken,
+                      date_offset=_written(visit.days + DAYS_AFTER_THE_SUSPICION),
+                      setting=A_CLINIC_REVIEW)
+
+
+def _the_suspicion_in(visit: "checks.Encounter") -> str:
+    """The diagnosis that raised the question of cancer, as the visit worded it."""
+    for diagnosis in (visit.condition, *visit.diagnoses):
+        if A_SUSPICION_OF_CANCER.search(diagnosis):
+            return diagnosis
+    return visit.condition
+
+
+def _everything_recorded_at(visit: "checks.Encounter") -> str:
+    """One visit's diagnoses, note and the names of the reports it ordered."""
+    panels = " ".join(str(panel.get("panel_name") or "") for panel in visit.labs)
+    return f"{visit.diagnosis_text} {visit.note} {panels}"
+
+
+def _suspicions_left_open(record: checks.PatientRecord) -> List["checks.Encounter"]:
+    """Every visit raising a suspicion of cancer that no later visit answers.
+
+    Args:
+        record: The patient as the viewer reads them.
+
+    Returns:
+        The visits whose suspicion is still open, oldest first.
+    """
+    # A suspicion raised again at the next visit is the same suspicion, and one result answers both,
+    # so only the last time it was raised is kept.
+    latest: Dict[str, "checks.Encounter"] = {}
+    for visit in sorted(record.encounters, key=lambda encounter: encounter.days):
+        if not A_SUSPICION_OF_CANCER.search(visit.diagnosis_text):
+            continue
+        # The record counts days backwards, so a recent visit is the one closest to zero and a later
+        # visit is the one whose count is greater, not smaller.
+        if -visit.days <= STILL_BEING_WORKED_UP_WITHIN:
+            continue
+        # A later visit that raises the same suspicion again is not an answer to it, whatever else
+        # it says, and a visit's answer may appear only as the report it ordered.
+        later = [after for after in record.encounters
+                 if after.days > visit.days and not A_SUSPICION_OF_CANCER.search(after.diagnosis_text)]
+        if any(AN_ANSWER_TO_IT.search(_everything_recorded_at(after)) for after in later):
+            continue
+        latest[visit.condition] = visit
+    return sorted(latest.values(), key=lambda encounter: encounter.days)
 
 
 def _diagnosed_before(condition: str, record: checks.PatientRecord, earliest: float) -> float:
