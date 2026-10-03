@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Optional, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.corpus_files import write
-from data.derived_results import recomputed
+from data.derived_results import filtration_rate, recomputed
 from data.lab_panels import in_canonical_unit, parameter_named
 from data.lab_values import reading
 from data.emr_refinement_seeds import canonical_panel
@@ -41,22 +41,43 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
 
 CREATININE = re.compile(r"creatinine", re.I)
+A_FILTRATION_RATE = re.compile(r"^(?:egfr|estimated glomerular filtration rate)$", re.I)
 LEADING_NUMBER = re.compile(r"^\s*(\d+(?:[.,]\d+)?)")
 # Chronic, irreversible kidney failure. A transplant is left out: that is the one thing which does
 # bring a creatinine back.
 # Being on dialysis, not discussing it: a plan that says the patient "may need dialysis" or that
 # dialysis "was explained" is a conversation about the future, not a failed kidney today.
-FAILED_FOR_GOOD = re.compile(r"end.stage (?:renal|kidney)|\bESRD\b|\bESKD\b|CKD stage 5|stage 5 chronic"
-                             r"|(?:on|established on|receiving|maintenance|thrice[\s\u2010-\u2015-]weekly)"
-                             r"\s+(?:h(?:a)?emo)?dialysis|dialysis[\s\u2010-\u2015-]dependent"
+FAILED_FOR_GOOD = re.compile(r"end.stage (?:renal|kidney)|\bESRD\b|\bESKD\b"
+                             r"|CKD stage\s*5|stage\s*5 chronic"
+                             # A note that spells the disease out instead of abbreviating it says the
+                             # same thing, and uraemia is what stage 5 is called when it is felt.
+                             r"|chronic kidney disease[^.]{0,30}stage\s*5"
+                             r"|stage\s*5[^.]{0,30}chronic kidney"
+                             r"|chronic kidney disease[^.]{0,40}(?:uraemia|uremia)"
+                             r"|(?:on|established on|receiving|maintenance|thrice[\s\u2010-\u2015-]weekly"
+                             r"|sessions? of)\s+(?:h(?:a)?emo)?dialysis"
+                             r"|dialysis[\s\u2010-\u2015-]dependent"
                              r"|dialysis (?:three times|twice) (?:a |per )?week", re.I)
 TRANSPLANTED = re.compile(r"transplant", re.I)
-# A creatinine this high is failure rather than a bad day, and this low is normal.
+# A creatinine this high is failure rather than a bad day.
 IN_FAILURE_UMOL = 400.0
-NORMAL_CEILING_UMOL = 150.0
+# And this low is better than a failed kidney can manage. It is not the top of the normal range: a
+# creatinine of 159 umol/L reads as a filtration rate around 45, which is moderate disease, and a
+# kidney that has reached stage 5 cannot climb back to moderate any more than it can to normal. The
+# figure is roughly where an adult's filtration rate crosses out of stage 5.
+BETTER_THAN_FAILURE_ALLOWS_UMOL = 300.0
 # How far a chronic creatinine moves between visits, as a share of the patient's own level.
 STAYS_WITHIN = (0.80, 1.10)
 STEPS = 24
+# No equation turns a failure-level creatinine into a working kidney, or a normal one into a failed
+# kidney. Where the two contradict each other in kind the disagreement is not a choice of equation --
+# the corpus and this repository do not use the same one, and two equations differ by a third at the
+# top of the range -- so only a contradiction of kind is corrected, and the rate is what moves,
+# because the creatinine is measured and the rate is arithmetic on it.
+A_WORKING_RATE = 30.0
+A_NORMAL_CREATININE_UMOL = 120.0
+# A filtration rate is reported no higher than this; above it a laboratory says ">90".
+THE_HIGHEST_RATE_REPORTED = 120.0
 # A micromole per litre is 1/88.4 of a milligram per decilitre.
 UMOL_PER_MG = 88.4
 # Some reports give the figure with no unit at all. A creatinine under this can only be milligrams per
@@ -159,9 +180,9 @@ def hold(patient: Dict[str, Any], events: List[Dict[str, Any]]) -> int:
         # falling across an admission still falls by the same steps. Where it opens in failure and
         # falls to normal inside the visit, only the readings that reach normal are floored, because
         # the fall itself is what cannot happen.
-        climb = held / group[0][1] if group[0][1] and group[0][1] <= NORMAL_CEILING_UMOL else None
+        climb = held / group[0][1] if group[0][1] and group[0][1] <= BETTER_THAN_FAILURE_ALLOWS_UMOL else None
         for _, value, event, metric in group:
-            settled = value * climb if climb else (floor if value <= NORMAL_CEILING_UMOL else None)
+            settled = value * climb if climb else (floor if value <= BETTER_THAN_FAILURE_ALLOWS_UMOL else None)
             if settled is None:
                 continue
             metric["observed_value"] = _as_written(str(metric.get("observed_value") or ""), settled)
@@ -215,6 +236,78 @@ def _by_visit(found: List[Tuple[float, float, Dict[str, Any], Dict[str, Any]]]
     return grouped
 
 
+def contradicts_in_kind(creatinine: float, rate: float) -> bool:
+    """Whether a creatinine and the filtration rate beside it describe different kidneys.
+
+    Args:
+        creatinine: The creatinine in micromoles per litre.
+        rate: The filtration rate as the report states it.
+
+    Returns:
+        Whether no choice of equation reconciles the two.
+    """
+    if creatinine >= IN_FAILURE_UMOL and rate > A_WORKING_RATE:
+        return True
+    return creatinine < A_NORMAL_CREATININE_UMOL and rate < A_WORKING_RATE
+
+
+def settle_the_rate_against_its_creatinine(patient: Dict[str, Any],
+                                           events: List[Dict[str, Any]]) -> int:
+    """Recompute a filtration rate that describes a different kidney from its own creatinine.
+
+    This runs after the lifting, so a creatinine already held at a failed level is the one the rate
+    is taken from.
+
+    Args:
+        patient: The patient, read for the age and sex the rate needs.
+        events: The patient's encounters, corrected in place.
+
+    Returns:
+        How many rates were recomputed.
+    """
+    settled = 0
+    for event in events:
+        for panel in event.get("lab_results") or []:
+            creatinine = _the_creatinine_in(panel)
+            metric = _the_rate_in(panel)
+            if creatinine is None or metric is None:
+                continue
+            stated = _value_of(metric)
+            if stated is None or not contradicts_in_kind(creatinine, stated):
+                continue
+            wanted = filtration_rate(creatinine, float(patient.get("age") or 0.0),
+                                     str(patient.get("sex") or "F"))
+            if wanted is None:
+                continue
+            written = str(metric.get("observed_value") or "")
+            unit = LEADING_NUMBER.sub("", written, count=1).strip()
+            metric["observed_value"] = f"{min(wanted, THE_HIGHEST_RATE_REPORTED):.0f} {unit}".strip()
+            settled += 1
+    return settled
+
+
+def _value_of(metric: Dict[str, Any]) -> Optional[float]:
+    """The number a result opens with, or `None` when it records none."""
+    found = LEADING_NUMBER.match(str(metric.get("observed_value") or ""))
+    return float(found.group(1).replace(",", "")) if found else None
+
+
+def _the_creatinine_in(panel: Dict[str, Any]) -> Optional[float]:
+    """The panel's creatinine in micromoles per litre, or `None` when it reports none."""
+    for metric in panel.get("metrics") or []:
+        if CREATININE.search(str(metric.get("name") or "")) and _value_of(metric) is not None:
+            written = str(metric.get("observed_value") or "")
+            return _as_umol(written, _value_of(metric))
+    return None
+
+
+def _the_rate_in(panel: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The panel's filtration rate result, or `None` when it reports none."""
+    return next((metric for metric in panel.get("metrics") or []
+                 if A_FILTRATION_RATE.match(str(metric.get("name") or "").strip())
+                 and _value_of(metric) is not None), None)
+
+
 def hold_cohort(cohort: str, dry_run: bool) -> Counter:
     """Hold every chronically failed kidney in one cohort on its own level.
 
@@ -230,7 +323,9 @@ def hold_cohort(cohort: str, dry_run: bool) -> Counter:
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
     tally: Counter = Counter()
     for patient in patients:
-        lifted = hold(patient, emr.get(patient["mrn_no"]) or [])
+        events = emr.get(patient["mrn_no"]) or []
+        lifted = hold(patient, events)
+        lifted += settle_the_rate_against_its_creatinine(patient, events)
         if lifted:
             tally[patient["mrn_no"]] = lifted
     if not dry_run:

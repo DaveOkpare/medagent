@@ -2,7 +2,7 @@
 
 import pytest
 
-from sampling.hold_the_kidney_on_its_level import hold, readings, the_failed_level
+from sampling.hold_the_kidney_on_its_level import contradicts_in_kind, settle_the_rate_against_its_creatinine, hold, readings, the_failed_level
 
 
 def visit(index: int, offset: str, creatinines: list[str], note: str = "", day: int = 1) -> dict:
@@ -79,6 +79,22 @@ def test_the_unit_the_report_used_is_the_unit_it_keeps():
 def test_a_figure_with_no_unit_is_read_by_its_size():
     """A creatinine written bare as `1.9` can only be milligrams per decilitre."""
     events = [visit(1, "-2 years", ["486 umol/L"], FAILED), visit(2, "-1 year", ["1.9"])]
+    assert hold(PATIENT, events) == 1
+    held = float(events[1]["lab_results"][0]["metrics"][0]["observed_value"].split()[0])
+    # Read as milligrams it is lifted to about five of them, not to five hundred of something else.
+    assert 3.0 < held < 8.0
+
+
+def test_a_creatinine_better_than_a_failed_kidney_allows_is_lifted_even_when_not_normal():
+    """1.9 mg/dL reads as a filtration rate near 35, and stage 5 does not climb back to stage 3."""
+    events = [visit(1, "-2 years", ["486 umol/L"], FAILED), visit(2, "-1 year", ["200 umol/L"])]
+    assert hold(PATIENT, events) == 1
+    held = float(events[1]["lab_results"][0]["metrics"][0]["observed_value"].split()[0])
+    assert held > 300
+
+
+def test_a_creatinine_already_at_the_failed_level_is_left_alone():
+    events = [visit(1, "-2 years", ["486 umol/L"], FAILED), visit(2, "-1 year", ["470 umol/L"])]
     assert hold(PATIENT, events) == 0
 
 
@@ -95,3 +111,72 @@ def test_holding_twice_changes_nothing_more():
     events = [visit(1, "-2 years", ["486 umol/L"], FAILED), visit(2, "-1 year", ["96 umol/L"])]
     hold(PATIENT, events)
     assert hold(PATIENT, events) == 0
+
+
+# ---- the rate follows the creatinine it is arithmetic on ------------------------------------------
+
+
+def with_a_rate(event: dict, rate: str) -> dict:
+    """One visit whose panel also reports a filtration rate."""
+    event["lab_results"][0]["metrics"].append(
+        {"name": "Estimated Glomerular Filtration Rate", "observed_value": rate})
+    return event
+
+
+def rate_of(event: dict) -> float:
+    return float(event["lab_results"][0]["metrics"][-1]["observed_value"].split()[0])
+
+
+def test_a_failed_creatinine_beside_a_working_rate_contradicts_in_kind():
+    assert contradicts_in_kind(486.0, 45.0)
+
+
+def test_a_normal_creatinine_beside_a_failure_rate_contradicts_in_kind():
+    assert contradicts_in_kind(82.0, 12.0)
+
+
+def test_a_disagreement_an_equation_could_explain_is_left_alone():
+    """Two equations differ by a third at the top of the range, which is not a contradiction."""
+    assert not contradicts_in_kind(115.0, 50.0)
+    assert not contradicts_in_kind(250.0, 35.0)
+
+
+def test_a_normal_creatinine_beside_a_failure_rate_has_the_rate_recomputed():
+    events = [with_a_rate(visit(1, "-1 year", ["82 umol/L"]), "12 mL/min/1.73m2")]
+    assert settle_the_rate_against_its_creatinine(PATIENT, events) == 1
+    assert rate_of(events[0]) > 60
+
+
+def test_a_failed_creatinine_beside_a_working_rate_has_the_rate_recomputed():
+    events = [with_a_rate(visit(1, "-1 year", ["486 umol/L"]), "45 mL/min/1.73m2")]
+    assert settle_the_rate_against_its_creatinine(PATIENT, events) == 1
+    assert rate_of(events[0]) < 30
+
+
+def test_a_rate_that_already_follows_its_creatinine_is_left_alone():
+    events = [with_a_rate(visit(1, "-1 year", ["486 umol/L"]), "11 mL/min/1.73m2")]
+    assert settle_the_rate_against_its_creatinine(PATIENT, events) == 0
+    assert rate_of(events[0]) == 11
+
+
+def test_a_recomputed_rate_is_never_written_above_what_a_laboratory_reports():
+    events = [with_a_rate(visit(1, "-1 year", ["50 umol/L"]), "12 mL/min/1.73m2")]
+    settle_the_rate_against_its_creatinine(PATIENT, events)
+    assert rate_of(events[0]) <= 120
+
+
+def test_a_recomputed_rate_keeps_the_unit_the_report_used():
+    events = [with_a_rate(visit(1, "-1 year", ["82 umol/L"]), "12 mL/min/1.73m2")]
+    settle_the_rate_against_its_creatinine(PATIENT, events)
+    assert events[0]["lab_results"][0]["metrics"][-1]["observed_value"].endswith("mL/min/1.73m2")
+
+
+def test_a_panel_without_a_rate_has_nothing_to_settle():
+    assert settle_the_rate_against_its_creatinine(PATIENT, [visit(1, "-1 year", ["82 umol/L"])]) == 0
+
+
+def test_a_creatinine_in_milligrams_is_read_before_the_rate_is_judged():
+    """5.4 mg/dL is 477 umol/L, a failed kidney, whatever rate the panel put beside it."""
+    events = [with_a_rate(visit(1, "-1 year", ["5.4 mg/dL"]), "35 mL/min/1.73m2")]
+    assert settle_the_rate_against_its_creatinine(PATIENT, events) == 1
+    assert rate_of(events[0]) < 30

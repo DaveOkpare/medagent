@@ -150,9 +150,10 @@ OTHER_UNITS: Dict[str, Tuple[str, float]] = {
     "Partial Pressure of Carbon Dioxide": ("kpa", 7.50062),
 }
 # Where a report gives a bare number, the magnitude says which unit it is: no one has a haemoglobin of
-# 25 g/dL, and no one has a haematocrit of 1 per cent.
+# 25 g/dL, no one has a haematocrit of 1 per cent, and no one alive has a creatinine of 20 umol/L.
 GRAMS_PER_LITRE_FLOOR = 25.0
 FRACTION_CEILING = 1.0
+MILLIGRAMS_PER_DECILITRE_CEILING = 20.0
 
 
 def in_canonical_unit(parameter: str, value: float, written: object) -> float:
@@ -178,6 +179,10 @@ def in_canonical_unit(parameter: str, value: float, written: object) -> float:
         return value * OTHER_UNITS["Haemoglobin"][1]
     if parameter == "Haematocrit" and value <= FRACTION_CEILING:
         return value * OTHER_UNITS["Haematocrit"][1]
+    # A bare creatinine is the one that reads as a working kidney when it is read in the wrong unit:
+    # taken for micromoles, 4.3 mg/dL becomes a filtration rate of three hundred.
+    if parameter == "Creatinine" and value <= MILLIGRAMS_PER_DECILITRE_CEILING:
+        return value * OTHER_UNITS["Creatinine"][1]
     return value
 
 
