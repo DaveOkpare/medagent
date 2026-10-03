@@ -149,7 +149,7 @@ def _reference_bounds(metric: Dict[str, Any]) -> Optional[Tuple[Optional[float],
 
 
 def _kept_abnormal(metric: Dict[str, Any], value: float, original: float) -> float:
-    """One value held on the side of normal that the result it replaces sat on.
+    """One value held on the side of normal that the result it replaces sat on, whichever side.
 
     A band's edge can meet a reference range's edge: a hypokalaemia drawn at 3.5 mmol/L lands inside
     a range that opens at 3.5, and a result the note calls deranged must not come back reading
@@ -172,7 +172,13 @@ def _kept_abnormal(metric: Dict[str, Any], value: float, original: float) -> flo
         return min(value, low - step)
     if original > high:
         return max(value, high + step)
-    return value
+    # And the other way about. A result the report called normal must not come back deranged: the
+    # ranges are the report's own, and a man's haemoglobin range opens where a woman's is comfortably
+    # inside it, so a figure moved without regard to the range beside it changes what it says.
+    settled = value
+    if low is not None:
+        settled = max(settled, low)
+    return min(settled, high)
 
 
 def _value_of(metric: Dict[str, Any]) -> Optional[float]:
