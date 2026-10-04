@@ -39,8 +39,9 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import write
 
 DATA_DIR = ROOT / "data"
-# Every file that states a diagnosis by name, for one cohort.
-COHORT_FILES = ("patients.json", "emr.json", "session_seeds.json")
+# Every file that states a diagnosis by name, in both cohorts.
+COHORT_FILES = ("patients.json", "emr.json", "session_seeds.json",
+                "patient_eval.json", "emr_eval.json", "session_seeds_eval.json")
 # The corpus writes both the ordinary hyphen and the non-breaking one.
 HYPHEN = r"[-‐‑‒–—]"
 
@@ -93,6 +94,29 @@ AS_AN_INJURY = (
     (re.compile(r"\bN18\.6\b"), "N17.9"),
 )
 
+# Chronic kidney disease is irreversible, and "end-stage renal disease" adds nothing to the stage
+# except an implication of dialysis that most of these records do not carry. Stage 5 is the diagnosis;
+# what each record says it is doing about it -- maintenance haemodialysis, conservative management --
+# is kept exactly as it was written.
+AS_STAGE_FIVE = (
+    (_end_stage(r"\s+palliative care"), "stage 5 chronic kidney disease under conservative care"),
+    (_end_stage(r"\s+managed conservatively without dialysis"),
+     "stage 5 chronic kidney disease managed conservatively without dialysis"),
+    (_end_stage(r"\s+receiving conservative management"),
+     "stage 5 chronic kidney disease receiving conservative management"),
+    (_end_stage(r"\s+under conservative management"),
+     "stage 5 chronic kidney disease under conservative management"),
+    (_end_stage(r"\s*\(palliative\)"), "stage 5 chronic kidney disease (conservative care)"),
+    (_end_stage(rf"\s*{HYPHEN}\s*palliative care focus"),
+     "stage 5 chronic kidney disease \u2013 conservative care focus"),
+    (_end_stage(r"\s+(?:in|on|under)\s+palliative care"),
+     "stage 5 chronic kidney disease under conservative care"),
+    (_end_stage(), "stage 5 chronic kidney disease"),
+)
+
+# How the general rename is reported, since it is not one patient's.
+EVERY_OTHER_RECORD = "every other record"
+
 CORRECTIONS: Tuple[Correction, ...] = (
     Correction("PT000005", "a filtration rate falling to 25 over eight years, which is stage 4",
                AS_STAGE_FOUR),
@@ -105,19 +129,26 @@ CORRECTIONS: Tuple[Correction, ...] = (
 OPENS_A_SENTENCE = re.compile(r"(?:^|[.;:!?]\s|\n|\A)\s*$")
 
 
-def _as_it_was_capitalised(found: "re.Match", replacement: str) -> str:
-    """The replacement capitalised only where the phrase it replaces opened a sentence.
+def _as_it_was_written(found: "re.Match", replacement: str) -> str:
+    """The replacement in the case the phrase it replaces was written in.
 
-    The capital cannot be read off the phrase itself: an acronym is upper case wherever it stands, so
-    taking the case from the match turned "a background of ESRD" into "a background of Stage 4".
+    Three cases, and none of them can be read off the phrase alone. An acronym is upper case wherever
+    it stands, so taking the case from the match turned "a background of ESRD" into "a background of
+    Stage 4"; the capital is read from what stands before the phrase instead. And some records write
+    the diagnosis as a heading, in which case the replacement is a heading too.
 
     Args:
         found: The match being replaced.
         replacement: What it becomes, written in lower case.
 
     Returns:
-        The replacement, capitalised where it now opens a sentence.
+        The replacement, cased as the phrase it replaces was.
     """
+    words = [word for word in found.group(0).split() if word[:1].isalpha()]
+    titled = len(words) > 1 and all(word[:1].isupper() for word in words)
+    if titled:
+        return " ".join(word if word.isupper() else word.capitalize()
+                        for word in replacement.split())
     before = found.string[:found.start()]
     if not before or OPENS_A_SENTENCE.search(before):
         return replacement[0].upper() + replacement[1:]
@@ -135,8 +166,33 @@ def restated(text: str, rewrites: Tuple[Tuple[re.Pattern, str], ...]) -> str:
         The passage, restated.
     """
     for pattern, replacement in rewrites:
-        text = pattern.sub(lambda found: _as_it_was_capitalised(found, replacement), text)
-    return text
+        text = pattern.sub(lambda found: _as_it_was_written(found, replacement), text)
+    return _with_the_article_agreeing(text)
+
+
+# The words a replacement can begin with, so an article before one of them can be put right without
+# touching an article anywhere else. "An ESRD patient" becomes "an stage 5 patient" otherwise.
+INTRODUCED = ("stage", "acute", "resolved", "chronic")
+AN_ARTICLE = re.compile(rf"\b(a|an)(\s+)({'|'.join(INTRODUCED)})\b", re.I)
+SOUNDS_LIKE_A_VOWEL = "aeiou"
+
+
+def _with_the_article_agreeing(text: str) -> str:
+    """One passage with any article before a replaced phrase agreeing with it again.
+
+    Args:
+        text: The passage, already rewritten.
+
+    Returns:
+        The passage, with `a` and `an` put right.
+    """
+    def settled(found: "re.Match") -> str:
+        article = "an" if found.group(3)[0].lower() in SOUNDS_LIKE_A_VOWEL else "a"
+        if found.group(1)[0].isupper():
+            article = article.capitalize()
+        return f"{article}{found.group(2)}{found.group(3)}"
+
+    return AN_ARTICLE.sub(settled, text)
 
 
 def restate_throughout(holder: Any, rewrites: Tuple[Tuple[re.Pattern, str], ...]) -> int:
@@ -168,28 +224,39 @@ def restate_throughout(holder: Any, rewrites: Tuple[Tuple[re.Pattern, str], ...]
 
 
 def settle_file(name: str, dry_run: bool) -> Dict[str, int]:
-    """Rewrite both diagnoses wherever one file states them.
+    """Rewrite every kidney diagnosis one file states, in place.
+
+    The two individually reviewed records are corrected first, each to the severity its own figures
+    show. Every other record using the end-stage label is then renamed to stage 5, which is the same
+    disease said without implying a dialysis dependence most of them do not carry.
 
     Args:
         name: The data file to correct.
         dry_run: When set, report without writing.
 
     Returns:
-        Record number to how many passages changed.
+        What changed, by record number or by `every other record`.
     """
     held = json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
     changed: Dict[str, int] = {}
     for correction in CORRECTIONS:
-        if isinstance(held, list):
-            theirs: List[Any] = [row for row in held if row.get("mrn_no") == correction.mrn]
-        else:
-            theirs = [held[correction.mrn]] if correction.mrn in held else []
-        count = sum(restate_throughout(row, correction.rewrites) for row in theirs)
+        count = sum(restate_throughout(row, correction.rewrites)
+                    for row in _theirs(held, correction.mrn))
         if count:
             changed[correction.mrn] = count
+    renamed = restate_throughout(held, AS_STAGE_FIVE)
+    if renamed:
+        changed[EVERY_OTHER_RECORD] = renamed
     if not dry_run and changed:
         write(DATA_DIR / name, held)
     return changed
+
+
+def _theirs(held: Any, mrn: str) -> List[Any]:
+    """One patient's part of a file, however that file is keyed."""
+    if isinstance(held, list):
+        return [row for row in held if row.get("mrn_no") == mrn]
+    return [held[mrn]] if mrn in held else []
 
 
 def main() -> None:
