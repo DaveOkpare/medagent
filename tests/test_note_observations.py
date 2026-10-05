@@ -134,3 +134,55 @@ def test_an_observation_the_record_does_not_hold_is_not_invented():
     encounter = visit(agreeing(pr="35"), vitals={**STORED, "PR": None})
     held_to_its_observations(encounter)
     assert pulse_in(encounter) == "35"
+
+
+# ---- a ward note, which charts a stay rather than a visit --------------------------------------------
+
+ON_ARRIVAL = ("Admission vitals showed profound shock (BP 90/57 mmHg, PR {pr} bpm, RR 26/min, "
+              "SpO2 97 %, Temp 37.2 °C).")
+A_WARD_ROUND = " Day 3 ward round: PR 96 bpm, afebrile, mobilising."
+
+
+def ward(observations: str, daily: str = "") -> dict:
+    return {"metadata": {"mrn_no": "PT1", "event_index": 1, "date_offset": "-3 months"},
+            "vitals": dict(STORED),
+            "note": {"note": {"reason": "Shock.", "daily_notes": daily,
+                              "assessment": "Hypovolaemic shock.", "operative_log": "None",
+                              "observations": observations}}}
+
+
+def test_a_pulse_the_arrival_reading_gets_wrong_is_found():
+    assert contradicted(ward(ON_ARRIVAL.format(pr=56))) == ["PR"]
+
+
+def test_a_pulse_charted_later_in_the_stay_is_not_the_arrival_reading():
+    assert contradicted(ward(ON_ARRIVAL.format(pr=110), A_WARD_ROUND)) == []
+
+
+def test_a_ward_note_that_names_no_arrival_reading_is_not_judged():
+    assert contradicted(ward("Hourly monitoring through the night.", A_WARD_ROUND)) == []
+
+
+def test_a_range_across_the_stay_is_not_the_arrival_reading():
+    """"ranged from a peak of 150/100 to a nadir of 113/63" gives the ends, not the arrival."""
+    summary = "Admission vitals ranged from a peak PR of 150 bpm to a nadir of 58 bpm by day 4."
+    assert contradicted(ward(summary)) == []
+
+
+def test_the_arrival_reading_is_put_back_where_it_is_written():
+    encounter = ward(ON_ARRIVAL.format(pr=56))
+    assert held_to_its_observations(encounter) == 1
+    assert "PR 110 bpm" in encounter["note"]["note"]["observations"]
+
+
+def test_the_rest_of_a_ward_note_survives_the_restatement():
+    encounter = ward(ON_ARRIVAL.format(pr=56), A_WARD_ROUND)
+    held_to_its_observations(encounter)
+    assert encounter["note"]["note"]["daily_notes"] == A_WARD_ROUND
+    assert "SpO2 97 %" in encounter["note"]["note"]["observations"]
+
+
+def test_a_typographic_space_beside_the_figure_is_left_as_written():
+    encounter = ward("Admission vitals: PR 56 bpm, Temp 37.2 °C on arrival.")
+    held_to_its_observations(encounter)
+    assert " °C" in encounter["note"]["note"]["observations"]

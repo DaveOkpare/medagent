@@ -716,10 +716,24 @@ AN_OBSERVATION_AS_A_NOTE_WRITES_IT = {
     "RR": re.compile(r"(?:respiratory rate|RR)\s*(?:was |is |of )?(\d{1,2})", re.I),
     "oxygen_saturation_pct": re.compile(r"(?:SpO.|oxygen saturation|sats?)\s*(?:was |is |of |at )?(\d{2,3})\s*(?=%)", re.I),
 }
-# Where a note states the observations of the visit itself. A ward round's daily notes and an
-# operative log carry a time series -- a pulse of 96 on day three against 112 on arrival is the
-# patient getting better, not the record contradicting itself -- so they are not read here.
+# An outpatient note states one set of observations and they are the visit's, so the whole note is
+# read. A ward note is a stay rather than a visit: it charts a pulse falling over days, and only the
+# reading it names as the one taken on arrival answers to what the record stores.
 WHERE_A_NOTE_STATES_THE_VISITS_OBSERVATIONS = ("subjective", "objective", "assessment", "plan")
+NAMES_THE_ARRIVAL_READING = re.compile(
+    r"admission vitals|vitals on admission|vitals on presentation|arrival vitals|presenting vitals"
+    r"|on arrival|at admission|on presentation", re.I)
+# "ranged from a peak of 150/100 to a nadir of 113/63 by day 4" summarises a stay. The figures in it
+# are its ends, not the reading taken on arrival, and the record's own sits between them.
+SUMMARISES_A_RANGE = re.compile(
+    r"\brange[ds]?\b|\bnadir\b|\bpeak\b|rose from|fell from|improved from|varied|\bbetween\b"
+    r"|\bto a\b|\d+\s*-\s*\d+\s*(?:/min|bpm|%)", re.I)
+SENTENCE_END = re.compile(r"(?<=[.;])\s+")
+# The corpus writes "SpO2 96 %" with a thin space and "37.2 C" with a non-breaking one. Folding is
+# one character for one, so a match found in the folded copy sits at the same place in the original.
+TYPOGRAPHY = str.maketrans({character: "-" for character in "\u2010\u2011\u2012\u2013\u2014\u2212"}
+                           | {character: " " for character in "\u00a0\u2007\u2009\u202f"})
+
 # Somebody else's observation, written in the same sentence as the patient's.
 NOT_THE_PATIENT_S_OBSERVATION = re.compile(r"(?:fetal|foetal|baby'?s|infant'?s)\s*$", re.I)
 NOT_THE_PATIENT_REACHES = 14

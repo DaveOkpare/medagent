@@ -30,7 +30,23 @@ from data.corpus_files import write
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
-NOTE_SECTIONS = ("subjective", "objective", "assessment", "plan")
+# An outpatient note states one set of observations and they are the visit's, so the whole note is
+# read. A ward note is a stay rather than a visit: it charts a pulse falling over days, and only the
+# reading it names as the one taken on arrival answers to what the record stores.
+WHOLE_NOTE_SECTIONS = ("subjective", "objective", "assessment", "plan")
+NAMES_THE_ARRIVAL_READING = re.compile(
+    r"admission vitals|vitals on admission|vitals on presentation|arrival vitals|presenting vitals"
+    r"|on arrival|at admission|on presentation", re.I)
+# "ranged from a peak of 150/100 to a nadir of 113/63 by day 4" summarises a stay. The figures in it
+# are its ends, not the reading taken on arrival, and the record's own sits between them.
+SUMMARISES_A_RANGE = re.compile(
+    r"\brange[ds]?\b|\bnadir\b|\bpeak\b|rose from|fell from|improved from|varied|\bbetween\b"
+    r"|\bto a\b|\d+\s*-\s*\d+\s*(?:/min|bpm|%)", re.I)
+SENTENCE_END = re.compile(r"(?<=[.;])\s+")
+# The corpus writes "SpO2 96 %" with a thin space and "37.2 C" with a non-breaking one. Folding is
+# one character for one, so a match found in the folded copy sits at the same place in the original.
+TYPOGRAPHY = str.maketrans({character: "-" for character in "\u2010\u2011\u2012\u2013\u2014\u2212"}
+                           | {character: " " for character in "\u00a0\u2007\u2009\u202f"})
 
 # How a note writes each observation. The label carries the match, so a bare number elsewhere in the
 # sentence is never mistaken for one.
@@ -46,6 +62,25 @@ NOT_THE_PATIENT = re.compile(r"(?:fetal|foetal|baby'?s|infant'?s)\s*$", re.I)
 NOT_THE_PATIENT_REACHES = 14
 # A temperature is written to one decimal, so two readings this close are the same reading.
 THE_SAME_TEMPERATURE = 0.05
+
+
+def states_the_visits_own_observations(section: str, written: str) -> str:
+    """The part of one note section that answers to the observations the record stores.
+
+    Args:
+        section: Which part of the note this is.
+        written: What it says.
+
+    Returns:
+        The whole section for a note that states one set of observations, or just the sentences a
+        ward note names as the reading taken on arrival. Empty when it states none.
+    """
+    folded = written.translate(TYPOGRAPHY)
+    if section in WHOLE_NOTE_SECTIONS:
+        return folded
+    return " ".join(sentence for sentence in SENTENCE_END.split(folded)
+                    if NAMES_THE_ARRIVAL_READING.search(sentence)
+                    and not SUMMARISES_A_RANGE.search(sentence))
 
 
 def _written_in(prose: str, field: str) -> List[str]:
@@ -90,9 +125,10 @@ def agrees(field: str, stored: Any, written: List[str]) -> Optional[bool]:
 
 
 def _prose_of(encounter: Dict[str, Any]) -> str:
-    """Everything a visit's note says."""
+    """Everything a visit's note says about the observations the record stores for it."""
     note = (encounter.get("note") or {}).get("note") or {}
-    return " ".join(str(note.get(section) or "") for section in NOTE_SECTIONS)
+    return " ".join(states_the_visits_own_observations(section, str(value))
+                    for section, value in note.items() if isinstance(value, str))
 
 
 def _verdicts(encounter: Dict[str, Any]) -> Dict[str, Optional[bool]]:
@@ -112,17 +148,24 @@ def corroborated(encounter: Dict[str, Any]) -> bool:
     return any(verdict for verdict in _verdicts(encounter).values())
 
 
-def _restated(prose: str, field: str, stored: Any) -> str:
-    """One passage with the first figure it quotes for an observation put back to the record's."""
-    wanted = _as_held(stored, field)
+def _restated(prose: str, section: str, field: str, stored: Any) -> str:
+    """One section with the first figure it quotes for an observation put back to the record's.
 
-    def put_back(match: re.Match) -> str:
-        before = prose[max(0, match.start() - NOT_THE_PATIENT_REACHES):match.start()]
-        if NOT_THE_PATIENT.search(before):
-            return match.group(0)
-        return match.group(0).replace(match.group(1), wanted, 1)
-
-    return HOW_A_NOTE_WRITES_IT[field].sub(put_back, prose, count=1)
+    The figure is looked for only where this section states the visit's own observations, but it is
+    put back into the section as written, so a thin space or a typographic hyphen elsewhere in it
+    survives untouched.
+    """
+    readable = states_the_visits_own_observations(section, prose)
+    if not readable:
+        return prose
+    folded = prose.translate(TYPOGRAPHY)
+    for match in HOW_A_NOTE_WRITES_IT[field].finditer(folded):
+        before = folded[max(0, match.start() - NOT_THE_PATIENT_REACHES):match.start()]
+        if NOT_THE_PATIENT.search(before) or match.group(1) not in readable:
+            continue
+        start, end = match.span(1)
+        return prose[:start] + _as_held(stored, field) + prose[end:]
+    return prose
 
 
 def held_to_its_observations(encounter: Dict[str, Any]) -> int:
@@ -140,11 +183,13 @@ def held_to_its_observations(encounter: Dict[str, Any]) -> int:
     note = encounter["note"]["note"]
     restated = 0
     for field in wrong:
-        for section in NOTE_SECTIONS:
-            passage = str(note.get(section) or "")
-            if not _written_in(passage, field):
+        for section, value in note.items():
+            if not isinstance(value, str):
                 continue
-            note[section] = _restated(passage, field, encounter["vitals"][field])
+            readable = states_the_visits_own_observations(section, value)
+            if not _written_in(readable, field):
+                continue
+            note[section] = _restated(value, section, field, encounter["vitals"][field])
             restated += 1
             break
     return restated

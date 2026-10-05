@@ -118,10 +118,22 @@ class Encounter:
 
     @property
     def arrival_note(self) -> str:
-        """The parts of the note that state the visit's own observations, folded for matching."""
-        return rules.folded(" ".join(
-            str(self.sections.get(name) or "")
-            for name in rules.WHERE_A_NOTE_STATES_THE_VISITS_OBSERVATIONS))
+        """What this note says about the observations the record stores for the visit.
+
+        An outpatient note states one set and they are the visit's, so it is read whole. A ward note
+        charts a stay, so only the reading it names as the one taken on arrival is read -- and not a
+        sentence summarising the range the stay covered, whose figures are its ends.
+        """
+        readable = []
+        for name, written in self.sections.items():
+            folded = rules.folded(str(written or ""))
+            if name in rules.WHERE_A_NOTE_STATES_THE_VISITS_OBSERVATIONS:
+                readable.append(folded)
+                continue
+            readable += [sentence for sentence in rules.SENTENCE_END.split(folded)
+                         if rules.NAMES_THE_ARRIVAL_READING.search(sentence)
+                         and not rules.SUMMARISES_A_RANGE.search(sentence)]
+        return " ".join(readable)
 
     @property
     def diagnosis_text(self) -> str:
@@ -1803,10 +1815,10 @@ def check_note_against_its_observations(record: PatientRecord,
                                         context: CohortContext) -> Iterator[Finding]:
     """Flag a note quoting an observation the record contradicts.
 
-    Only the parts of a note that state the visit's own observations are read: a ward round's daily
-    notes chart a pulse falling across an admission, which is the patient getting better. Within
-    those parts a note may still report a change, so only a figure the note never once writes the
-    record's way counts. A three-year-old whose record holds a pulse of 110 and whose note says 35
+    Only what a note says about the visit's own observations is read: a ward round charts a pulse
+    falling across an admission, which is the patient getting better, so a ward note answers for the
+    reading it names as the one taken on arrival and nothing else. Within that, a note may still
+    report a change, so only a figure the note never once writes the record's way counts. A three-year-old whose record holds a pulse of 110 and whose note says 35
     is not reporting a change; it is reporting a pulse nobody took.
     """
     for encounter in record.encounters:
