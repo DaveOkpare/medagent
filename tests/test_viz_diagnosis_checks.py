@@ -253,9 +253,9 @@ A_CHILD_S_VITALS = {"BP": "90/57", "PR": 110, "Temp_celsius": 37.2, "RR": 26,
                     "oxygen_saturation_pct": 97}
 
 
-def observed(note: str, vitals: dict | None = None) -> checks.Encounter:
+def observed(note: str, vitals: dict | None = None, section: str = "objective") -> checks.Encounter:
     standing = encounter(diagnoses=("Persistent vomiting under evaluation",))
-    return checks.Encounter(**{**standing.__dict__, "note": note,
+    return checks.Encounter(**{**standing.__dict__, "note": note, "sections": {section: note},
                                "vitals": dict(A_CHILD_S_VITALS if vitals is None else vitals)})
 
 
@@ -290,6 +290,21 @@ def test_an_observation_the_note_never_quotes_is_not_flagged():
     assert not contradictions(observed("Child alert, mildly dry mucous membranes."))
 
 
+def test_a_ward_round_charting_a_falling_pulse_is_not_flagged():
+    """Daily notes chart an admission; a pulse of 96 against 112 on arrival is the patient improving."""
+    note = "Day 3 ward round: PR 96 bpm, afebrile, mobilising."
+    assert not contradictions(observed(note, section="daily_notes"))
+
+
 def test_an_observation_the_record_does_not_hold_is_not_flagged():
     note = A_VITALS_LINE.format(pr=35, temp=37.2)
     assert not contradictions(observed(note, vitals={**A_CHILD_S_VITALS, "PR": None}))
+
+
+def test_a_differential_in_the_plan_s_label_is_not_a_diagnosis():
+    """A plan headed "acute gastroenteritis/cholera" names a differential, not a recorded episode."""
+    watery = ("Hypovolaemic shock from severe dehydration due to acute watery diarrhoea",)
+    first, second = visit(SAYS_NOTHING, -270.0, 1, watery), visit(SAYS_NOTHING, -240.0, 2, watery)
+    labelled = [checks.Encounter(**{**e.__dict__, "condition": "Acute gastroenteritis/cholera"})
+                for e in (first, second)]
+    assert not repeats(*labelled)

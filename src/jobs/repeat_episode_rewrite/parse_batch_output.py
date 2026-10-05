@@ -11,17 +11,27 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from pydantic import ValidationError
+
 from data.corpus_files import write
+from jobs.common.answer_vocabulary import in_schema_vocabulary
 from jobs.common.doubleword_batch_client import parsed_object, reply_text
 from jobs.repeat_episode_rewrite.build_batch_input import COHORTS, DATA_DIR, LISTING
+from sampling.hold_the_note_to_its_observations import contradicted
 from sampling.list_the_repeated_first_episodes import acknowledges_the_earlier_episode
+from schema.EMR import EMRTimelineEvent
 
 NOTE_SECTIONS = ("subjective", "objective", "assessment", "plan")
-# What a visit is once its note has been put right. A review belongs to the course already running,
-# a decompensation to the long-term illness that slipped; the rest are acute episodes in their own
-# right and keep the acuity they have.
-THE_ACUITY_AFTER = {"same_course_review": "Chronic - Stable / Routine Follow-up",
-                    "decompensation": "Chronic - Acute Decompensation / Exacerbation"}
+# What a visit is once its note has been put right. A relapse, a reinfection and a recurrence are
+# acute episodes in their own right and keep the acuity they have. The other two become part of the
+# illness the patient already carries.
+A_DECOMPENSATION = "Chronic - Acute Decompensation / Exacerbation"
+A_ROUTINE_REVIEW = "Chronic - Stable / Routine Follow-up"
+THE_ACUITY_AFTER = {"same_course_review": A_ROUTINE_REVIEW, "decompensation": A_DECOMPENSATION}
+# A visit during a course that is running is only routine if the patient is doing well in it. A
+# thyroid storm still raging on the third day of treatment is a decompensation, whatever else it is,
+# and labelling it a routine follow-up is how a life-threatening visit comes to read as a quiet one.
+STILL_AN_EMERGENCY = ("Severe", "Life Threatening")
 A_CALENDAR_DATE = re.compile(
     r"\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b"
     r"|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s*(?:19|20)\d{2}\b"
@@ -59,6 +69,17 @@ def rejection(rewritten: Dict[str, Any], encounter: Dict[str, Any], family: str)
         return f"a calendar date written into the note: {leaked.group(0)!r}"
     if not acknowledges_the_earlier_episode(encounter, family):
         return "still says nothing about the earlier episode"
+    # The observations were never asked for again, so a rewrite that states different ones is
+    # reporting a visit that did not happen.
+    invented = contradicted(encounter)
+    if invented:
+        return f"states observations the visit does not hold: {', '.join(invented)}"
+    try:
+        EMRTimelineEvent.model_validate(encounter)
+    except ValidationError as refused:
+        first = refused.errors()[0]
+        where = ".".join(str(part) for part in first["loc"] if not isinstance(part, int))
+        return f"not an encounter the record can hold: {where}"
     return None
 
 
@@ -67,12 +88,32 @@ def _as_stored(rewritten: Dict[str, Any], encounter: Dict[str, Any], repair: str
     stored = json.loads(json.dumps(encounter))
     stored["metadata"]["diagnoses"] = [{"name": item.get("name"), "icd10_code": item.get("icd10_code")}
                                        for item in rewritten["diagnoses"] if (item or {}).get("name")]
-    stored["metadata"]["acuity"] = THE_ACUITY_AFTER.get(repair, stored["metadata"].get("acuity"))
+    stored["metadata"]["acuity"] = _the_acuity_after(repair, stored["metadata"])
     stored["note"]["note"] = {section: rewritten["note"][section] for section in NOTE_SECTIONS}
-    medications = [item for item in rewritten.get("medications") or [] if (item or {}).get("drug_name")]
+    # A schedule answered as a clinician writes it -- "once" for "once only", "every 6 hours as
+    # needed" for an interval plus a condition -- is the same order spelled another way.
+    spoken = in_schema_vocabulary({"medications": rewritten.get("medications") or []})
+    medications = [item for item in spoken["medications"] if (item or {}).get("drug_name")]
     if medications:
         stored["medications"] = medications
     return stored
+
+
+def _the_acuity_after(repair: str, metadata: Dict[str, Any]) -> str:
+    """What kind of visit this is once its note says what it really is.
+
+    Args:
+        repair: What the listing stage said this visit should have been.
+        metadata: The visit's own metadata, read for the severity it records.
+
+    Returns:
+        The acuity to store.
+    """
+    standing = str(metadata.get("acuity") or "")
+    wanted = THE_ACUITY_AFTER.get(repair, standing)
+    if wanted == A_ROUTINE_REVIEW and str(metadata.get("severity") or "") in STILL_AN_EMERGENCY:
+        return A_DECOMPENSATION
+    return wanted
 
 
 def _rows() -> Dict[Tuple[str, str, int], Dict[str, Any]]:

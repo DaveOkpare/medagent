@@ -61,29 +61,51 @@ SAME_COURSE = "same_course_review"
 
 # How a note names each illness when it looks back at one.
 NAMED_IN_A_NOTE = {
-    "tuberculosis": re.compile(r"tuberculos|\bTB\b|anti-?TB|\bDOTS?\b", re.I),
+    "tuberculosis": re.compile(r"tubercul|\bTB\b|anti-?TB|\bDOTS?\b", re.I),
     "meningitis": re.compile(r"meningit|meningococc", re.I),
     "cholera": re.compile(r"choler|rice-?water", re.I),
     "enteric fever": re.compile(r"enteric|typhoid", re.I),
     "thyroid storm": re.compile(r"thyroid|thyrotox|graves", re.I),
     "animal bite": re.compile(r"bite|rabies|prophylaxis|vaccine", re.I),
 }
-# A note looks back when one sentence both names the illness and reaches into the past. Either on
-# its own says nothing: a note names the illness in every paragraph, and "previous" turns up against
-# a previous pregnancy as readily as a previous episode.
-REACHES_BACK = re.compile(r"previous|prior|past|earlier|last year|months ago|years ago|recurren|relapse"
-                          r"|re-?infect|second episode|third episode|already (?:had|been)|history of"
-                          r"|known case|treated before|completed treatment", re.I)
+# A note looks back in one of two ways. Some phrases assert a history on their own -- a relapse is a
+# relapse, "day 5 of" counts days from a start the record already holds -- and need no illness named
+# beside them.
+HOW_MANY = (r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+            r"eighteen|twenty|several|a few|a|an)")
+SAYS_THERE_WAS_ONE_BEFORE = re.compile(
+    r"relapse|recurren|re-?infect|retreatment|second episode|third episode|previously diagnosed"
+    r"|completed treatment|already (?:on|receiving) treatment|continuation of|day \d+ of"
+    rf"|{HOW_MANY}\s+(?:days?|weeks?|months?)\s+into|treated before|known case of|follow-?up of"
+    r"|initiated (?:at|after|during)|since (?:the |his |her )?(?:admission|visit|episode)"
+    r"|(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+day of"
+    rf"|after {HOW_MANY}\s+(?:days?|weeks?|months?)\s+of|therapy was initiated|treatment initiation"
+    r"|continuation phase|intensive phase completed|remainder of treatment"
+    r"|currently (?:taking|on|receiving)", re.I)
+# The rest need the illness named in the same sentence, because "previous" attaches to a previous
+# pregnancy as readily as to a previous episode.
+REACHES_BACK = re.compile(
+    r"previous|prior|past|earlier|history of|last (?:year|month|week|visit|encounter)"
+    rf"|{HOW_MANY}\s+(?:days?|weeks?|months?|years?)\s+ago", re.I)
 SENTENCE_END = re.compile(r"(?<=[.;])\s+")
-# A sentence that reaches into the past only to deny it -- "denies any previous treatment", "no prior
-# episode" -- is the very thing this stage exists to find, so it is not a look-back.
-DENIES_IT = re.compile(r"\b(?:denies|denied|no|never|without|negative for|not)\b", re.I)
+# The corpus writes "follow-up" with a non-breaking hyphen and "37.2 C" with a thin space. A pattern
+# spelled in the plain forms reads such a note as silent, so matching is done on a folded copy.
+TYPOGRAPHY = str.maketrans({character: "-" for character in "\u2010\u2011\u2012\u2013\u2014\u2212"}
+                           | {character: " " for character in "\u00a0\u2007\u2009\u202f"})
+# A sentence that reaches into the past only to deny there is one -- "denies any previous treatment",
+# "no prior episode" -- is the very thing this stage exists to find, so it is not a look-back. The
+# test is narrow on purpose: "not a new episode" affirms the history, and an unrelated "denies fever"
+# in the same sentence says nothing about it either way.
+DENIES_THERE_WAS_ONE = re.compile(
+    r"\b(?:denies|denied|no|never|without|negative for)\b[^.;]{0,40}?"
+    r"\b(?:previous|prior|past|history|episode|treatment|treated|diagnosed|contact)\b", re.I)
 
 
 def _prose_of(encounter: Dict[str, Any]) -> str:
     """Everything a visit's note says, as one string."""
     note = (encounter.get("note") or {}).get("note") or {}
-    return " ".join(str(section) for section in note.values())
+    written = " ".join(str(section) for section in note.values() if isinstance(section, str))
+    return written.translate(TYPOGRAPHY)
 
 
 def acknowledges_the_earlier_episode(encounter: Dict[str, Any], family: str) -> bool:
@@ -94,12 +116,14 @@ def acknowledges_the_earlier_episode(encounter: Dict[str, Any], family: str) -> 
         family: The illness, keyed into `FAMILIES`.
 
     Returns:
-        Whether one sentence of the note both names the illness and looks back at it, without that
+        Whether one sentence of the note says there was an earlier episode -- either in words that
+        say so on their own, or by naming the illness and reaching into the past -- without that
         sentence being a denial that there is anything to look back at.
     """
     named = NAMED_IN_A_NOTE[family]
-    return any(named.search(sentence) and REACHES_BACK.search(sentence)
-               and not DENIES_IT.search(sentence)
+    return any(not DENIES_THERE_WAS_ONE.search(sentence)
+               and (SAYS_THERE_WAS_ONE_BEFORE.search(sentence)
+                    or (named.search(sentence) and REACHES_BACK.search(sentence)))
                for sentence in SENTENCE_END.split(_prose_of(encounter)))
 
 

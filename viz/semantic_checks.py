@@ -114,6 +114,14 @@ class Encounter:
     labs: tuple[dict, ...] = ()
     exact_date: bool = False
     vitals: dict = field(default_factory=dict)
+    sections: dict = field(default_factory=dict)
+
+    @property
+    def arrival_note(self) -> str:
+        """The parts of the note that state the visit's own observations, folded for matching."""
+        return rules.folded(" ".join(
+            str(self.sections.get(name) or "")
+            for name in rules.WHERE_A_NOTE_STATES_THE_VISITS_OBSERVATIONS))
 
     @property
     def diagnosis_text(self) -> str:
@@ -254,6 +262,7 @@ def _encounter(mrn: str, age: float, position: int, raw: dict) -> Encounter:
         codes=tuple(str(d.get("icd10_code") or "").upper() for d in meta.get("diagnoses") or ()),
         note=note_text, medications=tuple(raw.get("medications") or ()), labs=tuple(raw.get("lab_results") or ()),
         weight_kg=(raw.get("vitals") or {}).get("weight_kg"), vitals=dict(raw.get("vitals") or {}),
+        sections={name: value for name, value in body.items() if isinstance(value, str)},
         author=str(author.get("name") or ""), specialty=str(author.get("specialty") or ""),
         label=f"X{index} ({meta.get('date_offset')})",
         exact_date=bool(rules.EXACT_OFFSET.search(str(meta.get("date_offset") or ""))),
@@ -1729,14 +1738,16 @@ def check_filtration_rate_reported(record: PatientRecord,
 def _looks_back_at(encounter: Encounter, family: str) -> bool:
     """Whether this note admits the patient has had this illness before.
 
-    One sentence has to both name the illness and reach into the past, and not be a denial that
-    there is anything to reach back to -- "denies any previous treatment for tuberculosis" is the
-    defect, not a look-back.
+    One sentence has to say there was an earlier episode -- either in words that say so on their
+    own, or by naming the illness and reaching into the past -- and not be a denial that there is
+    anything to reach back to. "Denies any previous treatment for tuberculosis" is the defect, not a
+    look-back.
     """
     named = rules.THE_ILLNESS_AS_A_NOTE_NAMES_IT[family]
-    return any(named.search(sentence) and rules.REACHES_BACK.search(sentence)
-               and not rules.DENIES_WHAT_CAME_BEFORE.search(sentence)
-               for sentence in rules.A_SENTENCE_END.split(encounter.note))
+    return any(not rules.DENIES_THERE_WAS_ONE.search(sentence)
+               and (rules.SAYS_THERE_WAS_ONE_BEFORE.search(sentence)
+                    or (named.search(sentence) and rules.REACHES_BACK.search(sentence)))
+               for sentence in rules.SENTENCE_END.split(encounter.note))
 
 
 def check_repeated_first_episode(record: PatientRecord,
@@ -1746,10 +1757,14 @@ def check_repeated_first_episode(record: PatientRecord,
     The illness coming back is not the complaint. Tuberculosis relapses, an outbreak reinfects, a
     thyrotoxic patient who stops her tablets decompensates again. The complaint is a later visit
     that denies the earlier one, or simply never mentions it while diagnosing the illness afresh.
+
+    Only the diagnoses recorded at the visit are read, never the plan's own label for it: a plan
+    headed "acute gastroenteritis/cholera" names a differential, and the visit beneath it may have
+    diagnosed watery diarrhoea and nothing more.
     """
     for family, named in rules.AN_ILLNESS_THAT_DOES_NOT_START_TWICE.items():
         visits = sorted((encounter for encounter in record.encounters
-                         if named.search(encounter.diagnosis_text)),
+                         if named.search(" ; ".join(encounter.diagnoses))),
                         key=lambda encounter: encounter.days)
         for position, encounter in enumerate(visits[1:], start=1):
             if _looks_back_at(encounter, family):
@@ -1788,15 +1803,17 @@ def check_note_against_its_observations(record: PatientRecord,
                                         context: CohortContext) -> Iterator[Finding]:
     """Flag a note quoting an observation the record contradicts.
 
-    A note may report how a reading changed during the visit, so only a figure the note never once
-    writes the record's way counts. A three-year-old whose record holds a pulse of 110 and whose note
-    says 35 is not reporting a change; it is reporting a pulse nobody took.
+    Only the parts of a note that state the visit's own observations are read: a ward round's daily
+    notes chart a pulse falling across an admission, which is the patient getting better. Within
+    those parts a note may still report a change, so only a figure the note never once writes the
+    record's way counts. A three-year-old whose record holds a pulse of 110 and whose note says 35
+    is not reporting a change; it is reporting a pulse nobody took.
     """
     for encounter in record.encounters:
         for field, stored in (encounter.vitals or {}).items():
             if stored is None or field not in rules.AN_OBSERVATION_AS_A_NOTE_WRITES_IT:
                 continue
-            written = _figures_written_for(encounter.note, field)
+            written = _figures_written_for(encounter.arrival_note, field)
             if written and not _quotes_the_record(field, stored, written):
                 yield _finding("note_contradicts_observation", Severity.WARN,
                                f"{encounter.label}: the note writes {field} as "

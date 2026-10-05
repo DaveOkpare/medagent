@@ -2,6 +2,7 @@
 
 from jobs.repeat_episode_rewrite.build_batch_input import THE_BRIEF, earlier_episodes
 from jobs.repeat_episode_rewrite.parse_batch_output import (
+    A_DECOMPENSATION,
     NOTE_SECTIONS,
     THE_ACUITY_AFTER,
     _as_stored,
@@ -23,12 +24,22 @@ A_LOOK_BACK = "She completed a full course of tuberculosis treatment two years a
 
 def visit(index: int, offset: str, diagnosis: str, prose: str = A_FIRST_COURSE,
           acuity: str = "Acute / New Presentation") -> dict:
+    """One stored encounter, complete enough to validate against the record's own schema."""
     return {"metadata": {"mrn_no": "PT1", "event_index": index, "date_offset": offset,
-                         "setting": "Outpatient Clinic", "acuity": acuity,
+                         "setting": "Outpatient Clinic", "severity": "Moderate", "acuity": acuity,
+                         "is_condition_related": True, "linked_condition": diagnosis,
                          "diagnoses": [{"name": diagnosis, "icd10_code": "A15.0"}]},
-            "vitals": {"PR": 88}, "lab_results": [{"panel_name": "Full Blood Count"}],
-            "imaging_results": [], "medications": [{"drug_name": "rifampicin", "duration": "2 months"}],
-            "note": {"note_type": "Outpatient SOAP Note", "author_role": {"name": "Dr. A"},
+            "vitals": {"BP": "120/76", "PR": 88, "Temp_celsius": 37.2, "RR": 18,
+                       "oxygen_saturation_pct": 97, "weight_kg": 60.0, "muac_cm": None,
+                       "head_cm": None, "height_cm": 170.0},
+            "lab_results": [], "imaging_results": [],
+            "medications": [{"drug_name": "rifampicin", "dosage": 600.0, "dosage_unit": "mg",
+                             "route": "oral", "frequency": "once daily", "duration": "2 months",
+                             "adherence_status_verified": True}],
+            "note": {"note_type": "Outpatient SOAP Note (Fresh/Outpatient visits)",
+                     "author_role": {"name": "Dr. A", "sex": "F",
+                                     "specialty": "General Practitioner / Family Medicine",
+                                     "facility_tier": "Primary Health Centre"},
                      "note": {"subjective": prose, "objective": "Thin.", "assessment": "TB.",
                               "plan": "Treat."}}}
 
@@ -37,7 +48,9 @@ def rewrite(**changed) -> dict:
     written = {"diagnoses": [{"name": "Pulmonary tuberculosis, relapse", "icd10_code": "A15.0"}],
                "note": {section: "A sentence long enough to be a real note section, and then some."
                         for section in NOTE_SECTIONS},
-               "medications": [{"drug_name": "rifampicin"}]}
+               "medications": [{"drug_name": "rifampicin", "dosage": 600.0, "dosage_unit": "mg",
+                                "route": "oral", "frequency": "once daily", "duration": "2 months",
+                                "adherence_status_verified": True}]}
     written.update(changed)
     return written
 
@@ -211,3 +224,107 @@ def test_a_rewrite_that_prescribes_nothing_keeps_what_was_prescribed():
 def test_the_note_s_author_and_kind_survive_the_rewrite():
     stored = _as_stored(rewrite(), visit(2, "-1 year", "TB"), "relapse")
     assert stored["note"]["author_role"]["name"] == "Dr. A" and stored["note"]["note_type"]
+
+
+# ---- the ways a note says there was an earlier episode ---------------------------------------------
+# Each of these phrasings was written by the rewriting stage and wrongly refused, so each is pinned.
+
+def looks_back(prose: str, family: str = "tuberculosis") -> bool:
+    return acknowledges_the_earlier_episode(visit(2, "-1 year", "TB", prose), family)
+
+
+def test_a_course_counted_in_months_ago_looks_back():
+    assert looks_back("She completed a six months ago course for tuberculosis and returns now.")
+
+
+def test_a_course_counted_in_weeks_into_looks_back():
+    assert looks_back("The patient is approximately nine weeks into anti-tuberculosis therapy.")
+
+
+def test_a_day_of_a_course_counted_as_an_ordinal_looks_back():
+    assert looks_back("Meningococcal meningitis, now in the fifth day of a seven-day course.",
+                      "meningitis")
+
+
+def test_a_course_counted_from_its_start_looks_back():
+    assert looks_back("Improvement after 1 month of standard four-drug therapy.")
+
+
+def test_tubercular_is_the_illness_as_much_as_tuberculosis():
+    assert looks_back("He returns 5 months after his anti-tubercular therapy was initiated 11 months ago.")
+
+
+def test_a_follow_up_of_the_illness_looks_back():
+    assert looks_back("James presents for follow-up of cholera diagnosed eight months ago.", "cholera")
+
+
+def test_continuing_rather_than_starting_looks_back_even_while_denying_something_else():
+    assert looks_back("This is continuation of the previously diagnosed tuberculosis, not a new episode.")
+
+
+def test_an_episode_since_an_admission_looks_back():
+    assert looks_back("Jean reports that since his admission for cholera his condition improved.", "cholera")
+
+
+# ---- and the ways it does not ----------------------------------------------------------------------
+
+
+def test_a_first_episode_arranging_a_follow_up_is_still_a_first_episode():
+    assert not looks_back("Start the intensive phase. A follow-up appointment is scheduled in two weeks.")
+
+
+def test_a_first_episode_denying_prior_treatment_is_still_a_first_episode():
+    assert not looks_back("She denies any previous treatment for tuberculosis. Start the regimen.")
+
+
+def test_a_first_episode_denying_a_prior_contact_is_still_a_first_episode():
+    assert not looks_back("Sputum is positive. She reports no prior contact with a tuberculosis case.")
+
+
+def test_denying_an_unrelated_symptom_does_not_hide_a_real_look_back():
+    assert looks_back("She completed tuberculosis treatment two years ago. She denies fever today.")
+
+
+# ---- what a visit becomes once its note says what it really is -------------------------------------
+
+def stored_acuity(repair: str, severity: str) -> str:
+    encounter = visit(2, "-1 year", "TB")
+    encounter["metadata"]["severity"] = severity
+    return _as_stored(rewrite(), encounter, repair)["metadata"]["acuity"]
+
+
+def test_a_quiet_review_during_a_course_is_a_routine_follow_up():
+    assert stored_acuity("same_course_review", "Mild") == "Chronic - Stable / Routine Follow-up"
+
+
+def test_a_life_threatening_visit_during_a_course_is_not_routine():
+    """A thyroid storm still raging on day three is a decompensation, not a routine follow-up."""
+    assert stored_acuity("same_course_review", "Life Threatening") == A_DECOMPENSATION
+
+
+def test_a_severe_visit_during_a_course_is_not_routine_either():
+    assert stored_acuity("same_course_review", "Severe") == A_DECOMPENSATION
+
+
+def test_a_relapse_keeps_the_acuity_it_has_whatever_its_severity():
+    assert stored_acuity("relapse", "Life Threatening") == "Acute / New Presentation"
+
+
+def test_a_rewrite_the_record_s_schema_cannot_hold_is_refused():
+    """A frequency outside the schema's vocabulary is not an order the record can store."""
+    written = rewrite(note={**rewrite()["note"], "subjective": A_LOOK_BACK},
+                      medications=[{"drug_name": "oral rehydration salts", "dosage": 75,
+                                    "dosage_unit": "mL/kg", "route": "oral",
+                                    "frequency": "over 4 hours then after each stool",
+                                    "duration": "until it stops", "adherence_status_verified": True}])
+    encounter = visit(2, "-1 year", "TB")
+    refused = rejection(written, _as_stored(written, encounter, "relapse"), "tuberculosis")
+    assert refused is not None and "medications.frequency" in refused
+
+
+def test_a_route_written_as_a_chart_writes_it_is_stored_as_the_schema_writes_it():
+    written = rewrite(medications=[{"drug_name": "ceftriaxone", "dosage": 2.0, "dosage_unit": "g",
+                                    "route": "IV", "frequency": "once daily", "duration": "5 days",
+                                    "adherence_status_verified": True}])
+    stored = _as_stored(written, visit(2, "-1 year", "TB"), "relapse")
+    assert stored["medications"][0]["route"] == "intravenous"

@@ -15,7 +15,7 @@ carry is still refused rather than quietly bent into one that it does.
 import re
 from typing import Any, Dict, List
 
-from schema.EMR import DosageUnit, Frequency
+from schema.EMR import DosageUnit, Frequency, Route
 
 # The same schedule or unit, spelled the way a clinician writes it rather than the way the schema does.
 SAME_FREQUENCY = {
@@ -29,15 +29,26 @@ SAME_FREQUENCY = {
     "monthly": Frequency.ONCE_MONTHLY.value,
     "prn": Frequency.AS_NEEDED.value,
 }
+# A route written as every prescription chart writes it.
+# Keyed without stops, so "IV", "I.V." and "i.v." are all the one route.
+SAME_ROUTE = {"iv": Route.IV.value, "im": Route.IM.value,
+              "po": Route.ORAL.value, "by mouth": Route.ORAL.value,
+              "sc": Route.SC.value, "sq": Route.SC.value, "subcut": Route.SC.value,
+              "sl": Route.SUBLINGUAL.value, "pr": Route.RECTAL.value,
+              "neb": Route.INHALED.value, "nebulised": Route.INHALED.value,
+              "nebulized": Route.INHALED.value}
 SAME_UNIT = {"µg": DosageUnit.MCG.value, "ug": DosageUnit.MCG.value,
              "mcg/kg": DosageUnit.MCG.value, "millimol": DosageUnit.MMOL.value,
              "meq/l": DosageUnit.MEQ.value, "l": DosageUnit.ML.value}
-AS_NEEDED = re.compile(r"\s+(?:as needed|prn)\b.*$", re.I)
+# "every 6 hours as needed for fever" states two facts: the interval, and the terms it runs on. So
+# does "as needed for fever", where the interval is the terms themselves.
+AS_NEEDED = re.compile(r"\s*\b(?:as needed|prn)\b.*$", re.I)
 # Where the medication orders sit, which differs between the stage that writes an encounter and the
 # stage that refines one.
 ORDER_FIELDS = ("medications", "medication_orders")
 KNOWN_FREQUENCIES = frozenset(member.value for member in Frequency)
 KNOWN_UNITS = frozenset(member.value for member in DosageUnit)
+KNOWN_ROUTES = frozenset(member.value for member in Route)
 
 
 def in_schema_vocabulary(answered: Dict[str, Any]) -> Dict[str, Any]:
@@ -62,6 +73,7 @@ def _settled(order: Dict[str, Any]) -> Dict[str, Any]:
     if as_needed and "as needed" not in str(order.get("duration") or "").lower():
         order["duration"] = f"{order.get('duration') or ''}, as needed".lstrip(", ")
     order["dosage_unit"] = _unit(str(order.get("dosage_unit") or ""))
+    order["route"] = _route(str(order.get("route") or ""))
     return order
 
 
@@ -74,7 +86,7 @@ def _frequency_and_terms(answered: str) -> tuple:
     as_needed = without_terms != written
     settled = SAME_FREQUENCY.get(without_terms.lower(), without_terms)
     if settled not in KNOWN_FREQUENCIES and as_needed:
-        return Frequency.AS_NEEDED.value, False
+        return Frequency.AS_NEEDED.value, bool(without_terms)
     return settled, as_needed
 
 
@@ -82,6 +94,12 @@ def _unit(answered: str) -> str:
     """A dosage unit as the schema writes it, or as answered when it is not a known synonym."""
     written = answered.strip()
     return written if written in KNOWN_UNITS else SAME_UNIT.get(written.lower(), written)
+
+
+def _route(answered: str) -> str:
+    """A route as the schema writes it, or as answered when it is not a known abbreviation."""
+    written = answered.strip()
+    return written if written in KNOWN_ROUTES else SAME_ROUTE.get(written.lower().replace(".", ""), written)
 
 
 def every_unit_and_frequency() -> List[str]:

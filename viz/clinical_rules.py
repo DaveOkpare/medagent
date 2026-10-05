@@ -125,7 +125,9 @@ FATAL_NOTE_SIGNS = re.compile(r"hydrophobia|fear of water|aerophobia|spasms? (on
 # Sentences that advise, test for or deny something rather than record that it happened:
 # "return with tingling at the bite site", "sickle cell status to be checked".
 NOTE_HEDGE = re.compile(r"\breturn|\bif\b|watch for|warn|advis|should|\bno\b|\bnot\b|denies|without|exclud"
-                        r"|status|screen|\btest|check|rule out|risk", re.I)
+                        r"|status|screen|\btest|check|rule out|risk"
+                        # A sentence that orders a search for something is not a sentence recording it.
+                        r"|assess|evaluat|investigat|work-?up|differential|\bsuch as\b", re.I)
 # Slack for "-2 years" versus an age of 1.99, so rounding never reads as a record before birth.
 BIRTH_SLACK_DAYS = 14.0
 
@@ -668,22 +670,40 @@ AN_ILLNESS_THAT_DOES_NOT_START_TWICE = {
 }
 # How a note names each of them when it looks back at one.
 THE_ILLNESS_AS_A_NOTE_NAMES_IT = {
-    "tuberculosis": re.compile(r"tuberculos|\bTB\b|anti-?TB|\bDOTS?\b", re.I),
+    "tuberculosis": re.compile(r"tubercul|\bTB\b|anti-?TB|\bDOTS?\b", re.I),
     "meningitis": re.compile(r"meningit|meningococc", re.I),
     "cholera": re.compile(r"choler|rice-?water", re.I),
     "enteric fever": re.compile(r"enteric|typhoid", re.I),
     "thyroid storm": re.compile(r"thyroid|thyrotox|graves", re.I),
     "rabies prophylaxis": re.compile(r"bite|rabies|prophylaxis|vaccine", re.I),
 }
-# A note looks back when one sentence both names the illness and reaches into the past. Either on its
-# own says nothing: a note names the illness in every paragraph, and "previous" turns up against a
-# previous pregnancy as readily as a previous episode.
-REACHES_BACK = re.compile(r"previous|prior|past|earlier|last year|months ago|years ago|recurren|relapse"
-                          r"|re-?infect|second episode|third episode|already (?:had|been)|history of"
-                          r"|known case|treated before|completed treatment", re.I)
-# A sentence that reaches into the past only to deny it is the defect itself, not a look-back.
-DENIES_WHAT_CAME_BEFORE = re.compile(r"\b(?:denies|denied|no|never|without|negative for|not)\b", re.I)
-A_SENTENCE_END = re.compile(r"(?<=[.;])\s+")
+# A note looks back in one of two ways. Some phrases assert a history on their own -- a relapse is a
+# relapse, "day 5 of" counts days from a start the record already holds -- and need no illness named
+# beside them.
+HOW_MANY = (r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+            r"eighteen|twenty|several|a few|a|an)")
+SAYS_THERE_WAS_ONE_BEFORE = re.compile(
+    r"relapse|recurren|re-?infect|retreatment|second episode|third episode|previously diagnosed"
+    r"|completed treatment|already (?:on|receiving) treatment|continuation of|day \d+ of"
+    rf"|{HOW_MANY}\s+(?:days?|weeks?|months?)\s+into|treated before|known case of|follow-?up of"
+    r"|initiated (?:at|after|during)|since (?:the |his |her )?(?:admission|visit|episode)"
+    r"|(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+day of"
+    rf"|after {HOW_MANY}\s+(?:days?|weeks?|months?)\s+of|therapy was initiated|treatment initiation"
+    r"|continuation phase|intensive phase completed|remainder of treatment"
+    r"|currently (?:taking|on|receiving)", re.I)
+# The rest need the illness named in the same sentence, because "previous" attaches to a previous
+# pregnancy as readily as to a previous episode.
+REACHES_BACK = re.compile(
+    r"previous|prior|past|earlier|history of|last (?:year|month|week|visit|encounter)"
+    rf"|{HOW_MANY}\s+(?:days?|weeks?|months?|years?)\s+ago", re.I)
+SENTENCE_END = re.compile(r"(?<=[.;])\s+")
+# A sentence that reaches into the past only to deny there is one -- "denies any previous treatment",
+# "no prior episode" -- is the very thing this stage exists to find, so it is not a look-back. The
+# test is narrow on purpose: "not a new episode" affirms the history, and an unrelated "denies fever"
+# in the same sentence says nothing about it either way.
+DENIES_THERE_WAS_ONE = re.compile(
+    r"\b(?:denies|denied|no|never|without|negative for)\b[^.;]{0,40}?"
+    r"\b(?:previous|prior|past|history|episode|treatment|treated|diagnosed|contact)\b", re.I)
 
 
 # --- a note quoting an observation the record contradicts -----------------------------------------
@@ -696,6 +716,10 @@ AN_OBSERVATION_AS_A_NOTE_WRITES_IT = {
     "RR": re.compile(r"(?:respiratory rate|RR)\s*(?:was |is |of )?(\d{1,2})", re.I),
     "oxygen_saturation_pct": re.compile(r"(?:SpO.|oxygen saturation|sats?)\s*(?:was |is |of |at )?(\d{2,3})\s*(?=%)", re.I),
 }
+# Where a note states the observations of the visit itself. A ward round's daily notes and an
+# operative log carry a time series -- a pulse of 96 on day three against 112 on arrival is the
+# patient getting better, not the record contradicting itself -- so they are not read here.
+WHERE_A_NOTE_STATES_THE_VISITS_OBSERVATIONS = ("subjective", "objective", "assessment", "plan")
 # Somebody else's observation, written in the same sentence as the patient's.
 NOT_THE_PATIENT_S_OBSERVATION = re.compile(r"(?:fetal|foetal|baby'?s|infant'?s)\s*$", re.I)
 NOT_THE_PATIENT_REACHES = 14

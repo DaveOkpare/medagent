@@ -894,7 +894,13 @@ were given. Keep the patient referred to exactly as the existing note refers to 
 where the correction above requires it, and keep any other diagnosis at this visit untouched.
 6. `medications` carries what is prescribed at this visit, in the same field shape as the \
 medications above. It follows from the correction: a course already running is continued rather than \
-restarted, and a course that failed or relapsed is not simply repeated without comment.
+restarted, and a course that failed or relapsed is not simply repeated without comment. `frequency`, \
+`route` and `dosage_unit` are closed lists, and a value outside them cannot be stored at all:
+- frequency: {known_frequencies}
+- route: {known_routes}
+Where a real schedule does not fit -- rehydration given over four hours and again after each stool -- \
+put the nearest schedule in `frequency`, say the rest in `duration`, and write the full instruction \
+in the plan.
 7. Write nothing that the patient's own background contradicts.
 
 Output strictly a single valid raw JSON object of this shape, with no markdown styling and no text \

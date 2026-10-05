@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Tuple
 
+from jobs.common.answer_vocabulary import KNOWN_FREQUENCIES, KNOWN_ROUTES
 from jobs.common.patient_fields import flatten_patient_for_prompt
 from jobs.common.prompt_utils import split_system_user
 from prompts.prompts import REPEAT_EPISODE_REWRITE_PROMPT
@@ -166,7 +167,9 @@ def request_for(patient: Dict[str, Any], encounter: Dict[str, Any], row: Dict[st
                                                ensure_ascii=False),
                   current_diagnoses_json=json.dumps(metadata.get("diagnoses") or [], ensure_ascii=False),
                   current_medications_json=json.dumps(encounter.get("medications") or [],
-                                                      ensure_ascii=False))
+                                                      ensure_ascii=False),
+                  known_frequencies=", ".join(sorted(KNOWN_FREQUENCIES)),
+                  known_routes=", ".join(sorted(KNOWN_ROUTES)))
     return {"custom_id": f"{cohort}:{patient['mrn_no']}:{row['event_index']}",
             "messages": [{"role": "system", "content": system_prompt},
                          {"role": "user", "content": user_template.format(**fields)}]}
