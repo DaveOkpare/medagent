@@ -2,6 +2,8 @@
 Read-only HTTP surface over medagent.db, one endpoint per tool in
 src/schema/tools.py that the database can actually answer:
 
+  LIST_PATIENT_VISITS         -> GET /patients/{mrn_no}/visits   (one line per encounter: pick one, then fetch it)
+  FETCH_EMR_VISIT             -> GET /patients/{mrn_no}/emr/{event_index}
   FETCH_PATIENT_EMR           -> GET /patients/{mrn_no}/emr
   VERIFY_PATIENT_IDENTITY     -> GET /patients/{mrn_no}/verify
   RETRIEVE_LAB_RESULT         -> GET /lab-orders/{order_id}, GET /patients/{mrn_no}/lab-orders (filterable by test name / date range)
@@ -48,6 +50,40 @@ def lab_report(report: db.LabInvestigationReport) -> dict:
         "order_id": report.id,
         **dump(report, "event_id", "position"),
         "metrics": [dump(m, "report_id", "position") for m in report.metrics],
+    }
+
+
+# How much of a plan the index carries. Enough to tell one visit from another, not enough to make
+# fetching the index as costly as fetching the record it is there to avoid fetching.
+A_PLAN_LINE = 240
+# Where each kind of note states what was decided.
+THE_PLAN_FIELDS = ("plan", "reason", "post_discharge_plan")
+
+
+def _planned_at(note: db.ClinicalNoteRecord | None) -> str | None:
+    """What a visit decided, in one line, wherever its kind of note writes it."""
+    if note is None:
+        return None
+    written = next((getattr(note, field) for field in THE_PLAN_FIELDS if getattr(note, field)), None)
+    if written is None:
+        return None
+    trimmed = " ".join(written.split())
+    return trimmed if len(trimmed) <= A_PLAN_LINE else trimmed[:A_PLAN_LINE].rsplit(" ", 1)[0] + "..."
+
+
+def visit_summary(event: db.EMRTimelineEvent) -> dict:
+    """One encounter as the index carries it: what it was, what was decided, what hangs off it."""
+    return {
+        "event_index": event.event_index,
+        "date_offset": event.date_offset,
+        "setting": event.setting,
+        "severity": event.severity,
+        "acuity": event.acuity,
+        "linked_condition": event.linked_condition,
+        "diagnoses": [{"name": d.name, "icd10_code": d.icd10_code} for d in event.diagnoses],
+        "plan": _planned_at(event.note),
+        "holds": {"lab_results": len(event.lab_results), "imaging_results": len(event.imaging_results),
+                  "medications": len(event.medications)},
     }
 
 
@@ -113,11 +149,28 @@ def get_patient_record(mrn_no: str, session: Session = Depends(get_session)):
     }
 
 
+@app.get("/patients/{mrn_no}/visits")
+def list_visits(mrn_no: str, session: Session = Depends(get_session)):
+    """LIST_PATIENT_VISITS: every encounter in one line, oldest first, for choosing one.
+
+    The whole record is large, and most questions turn on a single visit. This answers which visit
+    without sending any of them: the date, the setting, what was diagnosed, what was decided, and
+    how much hangs off it. Read it, pick an `event_index`, then fetch that one encounter.
+    """
+    patient = get_patient(mrn_no, session)
+    return {
+        "mrn_no": patient.mrn_no,
+        "name": patient.name,
+        "records_found": bool(patient.emr),
+        "visits": [visit_summary(e) for e in patient.emr],
+    }
+
+
 @app.get("/patients/{mrn_no}/emr")
 def get_emr(mrn_no: str, session: Session = Depends(get_session)):
     """FETCH_PATIENT_EMR: the full longitudinal record, oldest encounter first.
 
-    Can be large for a 25-encounter patient -- use /emr/{event_index} for one.
+    Can be large for a 25-encounter patient -- list /visits and fetch the one that matters instead.
     """
     patient = get_patient(mrn_no, session)
     return {

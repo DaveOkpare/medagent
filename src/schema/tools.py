@@ -48,6 +48,8 @@ from pydantic import BaseModel, Field
 
 class AbstractTask(str, Enum):
     """Canonical, stable capability ids. Never shown to the generating/policy LLM -- only concrete ToolDefinition.name is."""
+    LIST_PATIENT_VISITS = "list_patient_visits"
+    FETCH_EMR_VISIT = "fetch_emr_visit"
     FETCH_PATIENT_EMR = "fetch_patient_emr"
     SEARCH_CLINICAL_GUIDELINES = "search_clinical_guidelines"
     LOG_TRIAGE_OUTCOME = "log_triage_outcome"
@@ -119,6 +121,21 @@ class ToolDefinition(BaseModel):
 # ==========================================================================
 
 _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
+    AbstractTask.LIST_PATIENT_VISITS: {
+        "description": "List a patient's encounters one line each -- date, care setting, severity, diagnoses and the plan -- so the right visit can be identified before any of it is retrieved.",
+        "returns": "One row per encounter carrying its event_index, date, setting, diagnoses and plan, and how many results, images and medications hang off it.",
+        "nouns": ["visit_index", "encounter_list", "chart_index", "visit_summary", "episode_list"],
+        "params": [{"name": "patient_id", "type": "string", "description": "Unique patient/medical record identifier", "required": True}],
+    },
+    AbstractTask.FETCH_EMR_VISIT: {
+        "description": "Retrieve one encounter in full -- its note, observations, laboratory results, imaging and medications -- named by the event_index the visit list gives.",
+        "returns": "A single encounter object, or a not-found result if the patient has no visit at that index.",
+        "nouns": ["encounter", "visit_record", "single_visit", "encounter_detail", "visit_blob"],
+        "params": [
+            {"name": "patient_id", "type": "string", "description": "Unique patient/medical record identifier", "required": True},
+            {"name": "event_index", "type": "number", "description": "The visit's own index, as the visit list reports it", "required": True},
+        ],
+    },
     AbstractTask.FETCH_PATIENT_EMR: {
         "description": "Retrieve a patient's longitudinal electronic medical record, including past encounters, diagnoses, labs, imaging, and medications.",
         "returns": "A structured EMR timeline object, or an empty/not-found result if no record exists.",

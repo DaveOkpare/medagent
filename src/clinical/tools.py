@@ -50,6 +50,38 @@ def stored_emr(patient_id: str) -> Any:
     return response.json()
 
 
+def list_patient_visits(_store: SessionStore, patient_id: str) -> dict:
+    """Return one line per encounter -- date, setting, diagnoses, plan -- for choosing one.
+
+    The whole record is large and most questions turn on a single visit, so this answers which
+    visit without sending any of them. Read it, pick an `event_index`, then fetch that encounter.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        patient_id: Patient medical-record identifier.
+    """
+    response = requests.get(f"{BASE_URL}/patients/{patient_id}/visits")
+    if response.status_code == HTTPStatus.NOT_FOUND:
+        return {"patient_id": patient_id, "records_found": False, "visits": []}
+    response.raise_for_status()
+    return response.json()
+
+
+def fetch_emr_visit(_store: SessionStore, patient_id: str, event_index: int) -> dict:
+    """Return one encounter in full, chosen from the visit index.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        patient_id: Patient medical-record identifier.
+        event_index: The visit's own index, as `list_patient_visits` reports it.
+    """
+    response = requests.get(f"{BASE_URL}/patients/{patient_id}/emr/{event_index}")
+    if response.status_code == HTTPStatus.NOT_FOUND:
+        return {"patient_id": patient_id, "event_index": event_index, "found": False}
+    response.raise_for_status()
+    return response.json()
+
+
 def fetch_patient_emr(store: SessionStore, patient_id: str) -> dict:
     """Return the sandbox record together with facts recorded this session.
 
@@ -304,7 +336,14 @@ CLINICAL_TOOLSET = [
     _tool("think", "Reason through a complex clinical scenario.", [
         {"name": "scenario", "type": "string", "description": "Clinical scenario", "required": True},
     ], think),
-    _tool("fetch_patient_emr", "Retrieve a patient's longitudinal record and session notes.", [
+    _tool("list_patient_visits", "List every encounter in one line -- date, setting, diagnoses, plan -- to find the visit that matters before fetching it.", [
+        {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+    ], list_patient_visits),
+    _tool("fetch_emr_visit", "Retrieve one encounter in full, by the event_index the visit list gives.", [
+        {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+        {"name": "event_index", "type": "number", "description": "The visit's index from list_patient_visits", "required": True},
+    ], fetch_emr_visit),
+    _tool("fetch_patient_emr", "Retrieve a patient's whole longitudinal record. Prefer list_patient_visits then fetch_emr_visit unless the question really needs every visit.", [
         {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
     ], fetch_patient_emr),
     _tool("recall_past_conversations", "Look back at this patient's own prior chat sessions with the assistant.", [
