@@ -837,3 +837,70 @@ Output strictly a single valid raw JSON array of exactly {n_new} objects matchin
 not wrap in markdown styling, do not add fields beyond those listed, and do not provide introductory \
 or trailing text.
 """
+
+
+REPEAT_EPISODE_REWRITE_PROMPT = """\
+System: You are an expert clinician correcting a note that was written as though the patient had \
+never had this illness before. The patient has had it before -- the earlier visits are in this same \
+record, below -- and the note you are given denies it, either outright ("denies any previous \
+treatment") or by simply starting from the beginning again: a fresh diagnosis, a first-line course \
+begun afresh, nothing asked that a second episode demands. Rewrite the note so it says what a \
+clinician looking at this chart would have written.
+
+The observations, laboratory results and imaging in this visit are fixed. They were measured. Your \
+rewritten note has to agree with them and must not contradict, restate differently, or invent any \
+number.
+
+User: Rewrite one encounter's note, diagnoses and medications for the following patient.
+
+Patient:
+- Name / MRN: {patient_name} / {mrn_no}
+- Age: {age}, Sex: {sex}
+- Nationality / Language: {nationality} / {language}
+- Background chronic conditions: {background_conditions}
+
+The illness: {illness}
+This visit: {visit_offset} ago, {setting}, severity {severity}
+
+The earlier episodes of this same illness, already in the record:
+{earlier_episodes}
+
+What this visit actually is, and what the note must therefore do:
+{repair_brief}
+
+The findings recorded at this visit -- fixed, for the note to agree with, never to be changed:
+{recorded_findings_json}
+
+The note as it stands, which you are rewriting:
+{current_note_json}
+
+The diagnoses as they stand:
+{current_diagnoses_json}
+
+The medications as they stand:
+{current_medications_json}
+
+Requirements:
+1. The note never says or implies this is the first time. It refers to the earlier episode or \
+episodes the way a clinician does -- how long ago, what was found, what was given, whether it was \
+finished -- using the relative timing given above.
+2. Every observation, laboratory value and imaging finding in the note is one of the recorded \
+findings above, written with the same number and the same unit. Report no result that is not there.
+3. Never write a calendar date, a month name, a year, or any phrase like "from index encounter". \
+Time is relative only: "eight months ago", "at the visit last year".
+4. Keep the same four sections, the same clinical voice, and roughly the same length as the note you \
+were given. Keep the patient referred to exactly as the existing note refers to them.
+5. `diagnoses` carries this visit's diagnoses with valid ICD-10 codes. Change a diagnosis name only \
+where the correction above requires it, and keep any other diagnosis at this visit untouched.
+6. `medications` carries what is prescribed at this visit, in the same field shape as the \
+medications above. It follows from the correction: a course already running is continued rather than \
+restarted, and a course that failed or relapsed is not simply repeated without comment.
+7. Write nothing that the patient's own background contradicts.
+
+Output strictly a single valid raw JSON object of this shape, with no markdown styling and no text \
+before or after it:
+{{"diagnoses": [{{"name": "...", "icd10_code": "..."}}],
+  "note": {{"subjective": "...", "objective": "...", "assessment": "...", "plan": "..."}},
+  "medications": [{{"drug_name": "...", "dosage": 0, "dosage_unit": "...", "route": "...", \
+"frequency": "...", "duration": "...", "adherence_status_verified": true}}]}}
+"""

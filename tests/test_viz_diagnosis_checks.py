@@ -189,3 +189,107 @@ def test_a_rate_a_report_could_state_is_left_alone():
 def test_a_visit_reporting_no_rate_has_nothing_to_check():
     assert not findings(checks.check_filtration_rate_reported,
                         encounter(panel(metric("Creatinine", "96 umol/L"))))
+
+
+# ---- an illness recorded as though the patient had never had it -----------------------------------
+
+TB = ("Bacteriologically confirmed drug-susceptible pulmonary tuberculosis",)
+DENIES_IT = "She denies any previous treatment for tuberculosis. Start the intensive phase today."
+LOOKS_BACK = "She completed a full course of tuberculosis treatment two years ago and is back now."
+SAYS_NOTHING = "Sputum GeneXpert is positive. Start the four-drug regimen."
+
+
+def visit(note: str, days: float, index: int, diagnoses: tuple = TB) -> checks.Encounter:
+    standing = encounter(diagnoses=diagnoses, days=days, index=index)
+    return checks.Encounter(**{**standing.__dict__, "note": note})
+
+
+def repeats(*encounters: checks.Encounter) -> list:
+    return findings(checks.check_repeated_first_episode, *encounters)
+
+
+def test_a_second_course_denying_the_first_is_flagged():
+    assert len(repeats(visit(DENIES_IT, -900.0, 1), visit(DENIES_IT, -300.0, 2))) == 1
+
+
+def test_a_second_episode_silent_about_the_first_is_flagged():
+    assert len(repeats(visit(SAYS_NOTHING, -900.0, 1), visit(SAYS_NOTHING, -300.0, 2))) == 1
+
+
+def test_a_second_episode_that_looks_back_is_left_alone():
+    assert not repeats(visit(SAYS_NOTHING, -900.0, 1), visit(LOOKS_BACK, -300.0, 2))
+
+
+def test_the_first_episode_is_never_flagged():
+    assert not repeats(visit(DENIES_IT, -900.0, 1))
+
+
+def test_the_oldest_visit_is_the_one_left_alone_whatever_order_they_arrive_in():
+    found = repeats(visit(SAYS_NOTHING, -300.0, 2), visit(SAYS_NOTHING, -900.0, 1))
+    assert len(found) == 1 and "X2" in found[0].message
+
+
+def test_a_third_silent_episode_counts_the_two_before_it():
+    found = repeats(visit(SAYS_NOTHING, -900.0, 1), visit(SAYS_NOTHING, -600.0, 2),
+                    visit(SAYS_NOTHING, -300.0, 3))
+    assert len(found) == 2 and "2 earlier episodes" in found[-1].message
+
+
+def test_a_different_illness_is_not_a_second_episode():
+    assert not repeats(visit(SAYS_NOTHING, -900.0, 1),
+                       visit(SAYS_NOTHING, -300.0, 2, diagnoses=("Severe malaria",)))
+
+
+def test_a_second_dog_bite_silent_about_the_first_is_flagged():
+    bite = ("Category III dog bite requiring rabies post-exposure prophylaxis",)
+    assert len(repeats(visit("Bitten yesterday. Give immunoglobulin.", -56.0, 1, diagnoses=bite),
+                       visit("Bitten yesterday. Give immunoglobulin.", -42.0, 2, diagnoses=bite))) == 1
+
+
+# ---- a note quoting an observation the record contradicts -------------------------------------------
+
+A_VITALS_LINE = "BP 90/57 mmHg, PR {pr} bpm, Temp {temp} °C, RR 26/min, SpO2 97% on room air."
+A_CHILD_S_VITALS = {"BP": "90/57", "PR": 110, "Temp_celsius": 37.2, "RR": 26,
+                    "oxygen_saturation_pct": 97}
+
+
+def observed(note: str, vitals: dict | None = None) -> checks.Encounter:
+    standing = encounter(diagnoses=("Persistent vomiting under evaluation",))
+    return checks.Encounter(**{**standing.__dict__, "note": note,
+                               "vitals": dict(A_CHILD_S_VITALS if vitals is None else vitals)})
+
+
+def contradictions(*encounters: checks.Encounter) -> list:
+    return findings(checks.check_note_against_its_observations, *encounters)
+
+
+def test_a_note_quoting_a_pulse_nobody_took_is_flagged():
+    found = contradictions(observed(A_VITALS_LINE.format(pr=35, temp=37.2)))
+    assert len(found) == 1 and "110" in found[0].message
+
+
+def test_a_note_quoting_the_record_is_left_alone():
+    assert not contradictions(observed(A_VITALS_LINE.format(pr=110, temp=37.2)))
+
+
+def test_a_second_reading_during_the_visit_is_left_alone():
+    note = A_VITALS_LINE.format(pr=110, temp=37.2) + " Pulse 148 bpm after the fluid bolus."
+    assert not contradictions(observed(note))
+
+
+def test_a_fetal_heart_rate_is_not_the_patient_s_pulse():
+    note = A_VITALS_LINE.format(pr=110, temp=37.2) + " Fetal heart rate 148 bpm, reassuring."
+    assert not contradictions(observed(note))
+
+
+def test_a_temperature_a_tenth_out_is_flagged():
+    assert len(contradictions(observed(A_VITALS_LINE.format(pr=110, temp=37.6)))) == 1
+
+
+def test_an_observation_the_note_never_quotes_is_not_flagged():
+    assert not contradictions(observed("Child alert, mildly dry mucous membranes."))
+
+
+def test_an_observation_the_record_does_not_hold_is_not_flagged():
+    note = A_VITALS_LINE.format(pr=35, temp=37.2)
+    assert not contradictions(observed(note, vitals={**A_CHILD_S_VITALS, "PR": None}))

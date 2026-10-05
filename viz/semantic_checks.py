@@ -113,6 +113,7 @@ class Encounter:
     label: str
     labs: tuple[dict, ...] = ()
     exact_date: bool = False
+    vitals: dict = field(default_factory=dict)
 
     @property
     def diagnosis_text(self) -> str:
@@ -252,7 +253,7 @@ def _encounter(mrn: str, age: float, position: int, raw: dict) -> Encounter:
         diagnoses=tuple(str(d.get("name") or "") for d in meta.get("diagnoses") or ()),
         codes=tuple(str(d.get("icd10_code") or "").upper() for d in meta.get("diagnoses") or ()),
         note=note_text, medications=tuple(raw.get("medications") or ()), labs=tuple(raw.get("lab_results") or ()),
-        weight_kg=(raw.get("vitals") or {}).get("weight_kg"),
+        weight_kg=(raw.get("vitals") or {}).get("weight_kg"), vitals=dict(raw.get("vitals") or {}),
         author=str(author.get("name") or ""), specialty=str(author.get("specialty") or ""),
         label=f"X{index} ({meta.get('date_offset')})",
         exact_date=bool(rules.EXACT_OFFSET.search(str(meta.get("date_offset") or ""))),
@@ -1725,6 +1726,83 @@ def check_filtration_rate_reported(record: PatientRecord,
                                f"{rules.THE_HIGHEST_RATE_REPORTED:g} a report states", encounter.node)
 
 
+def _looks_back_at(encounter: Encounter, family: str) -> bool:
+    """Whether this note admits the patient has had this illness before.
+
+    One sentence has to both name the illness and reach into the past, and not be a denial that
+    there is anything to reach back to -- "denies any previous treatment for tuberculosis" is the
+    defect, not a look-back.
+    """
+    named = rules.THE_ILLNESS_AS_A_NOTE_NAMES_IT[family]
+    return any(named.search(sentence) and rules.REACHES_BACK.search(sentence)
+               and not rules.DENIES_WHAT_CAME_BEFORE.search(sentence)
+               for sentence in rules.A_SENTENCE_END.split(encounter.note))
+
+
+def check_repeated_first_episode(record: PatientRecord,
+                                 context: CohortContext) -> Iterator[Finding]:
+    """Flag an illness the patient has already had, written as though it never happened.
+
+    The illness coming back is not the complaint. Tuberculosis relapses, an outbreak reinfects, a
+    thyrotoxic patient who stops her tablets decompensates again. The complaint is a later visit
+    that denies the earlier one, or simply never mentions it while diagnosing the illness afresh.
+    """
+    for family, named in rules.AN_ILLNESS_THAT_DOES_NOT_START_TWICE.items():
+        visits = sorted((encounter for encounter in record.encounters
+                         if named.search(encounter.diagnosis_text)),
+                        key=lambda encounter: encounter.days)
+        for position, encounter in enumerate(visits[1:], start=1):
+            if _looks_back_at(encounter, family):
+                continue
+            earlier = "an earlier episode" if position == 1 else f"{position} earlier episodes"
+            yield _finding("repeat_first_episode", Severity.WARN,
+                           f"{encounter.label}: {family} recorded as a first episode, with "
+                           f"{earlier} already in the record and no mention of {'it' if position == 1 else 'them'}",
+                           encounter.node)
+
+
+def _figures_written_for(prose: str, field: str) -> list[str]:
+    """Every figure a note quotes for one observation, the patient's own only."""
+    pattern = rules.AN_OBSERVATION_AS_A_NOTE_WRITES_IT[field]
+    found = []
+    for match in pattern.finditer(prose):
+        before = prose[max(0, match.start() - rules.NOT_THE_PATIENT_REACHES):match.start()]
+        if not rules.NOT_THE_PATIENT_S_OBSERVATION.search(before):
+            found.append(match.group(1))
+    return found
+
+
+def _quotes_the_record(field: str, stored, written: list[str]) -> bool:
+    """Whether any figure the note quotes is the one the record holds."""
+    if field == "BP":
+        return re.sub(r"[^\d/]", "", str(stored)) in [re.sub(r"[^\d/]", "", item) for item in written]
+    try:
+        held = float(stored)
+    except (TypeError, ValueError):
+        return True
+    allowed = rules.THE_SAME_TEMPERATURE if field == "Temp_celsius" else 0.0
+    return any(abs(float(item) - held) <= allowed for item in written)
+
+
+def check_note_against_its_observations(record: PatientRecord,
+                                        context: CohortContext) -> Iterator[Finding]:
+    """Flag a note quoting an observation the record contradicts.
+
+    A note may report how a reading changed during the visit, so only a figure the note never once
+    writes the record's way counts. A three-year-old whose record holds a pulse of 110 and whose note
+    says 35 is not reporting a change; it is reporting a pulse nobody took.
+    """
+    for encounter in record.encounters:
+        for field, stored in (encounter.vitals or {}).items():
+            if stored is None or field not in rules.AN_OBSERVATION_AS_A_NOTE_WRITES_IT:
+                continue
+            written = _figures_written_for(encounter.note, field)
+            if written and not _quotes_the_record(field, stored, written):
+                yield _finding("note_contradicts_observation", Severity.WARN,
+                               f"{encounter.label}: the note writes {field} as "
+                               f"{', '.join(written)} where the record holds {stored}", encounter.node)
+
+
 def _transplanted(record: PatientRecord) -> bool:
     """Whether the record anywhere holds a kidney transplant, which does bring a kidney back."""
     return any(rules.A_TRANSPLANT.search(f"{encounter.diagnosis_text} {encounter.note}")
@@ -1816,6 +1894,8 @@ CHECKS: tuple[Check, ...] = (
     check_identity_in_text, check_day_future_citations, check_blood_count_consistency,
     check_presenting_count_against_diagnosis, check_kidney_against_its_stage,
     check_filtration_rate_reported,
+    check_repeated_first_episode,
+    check_note_against_its_observations,
 )
 
 

@@ -134,6 +134,8 @@ reads live in `clinical_rules.py`, so a false positive is fixed by editing a tab
 | `emergency_without_record` | warn | life-threatening dispatch with no hospital visit within 14 days |
 | `emergency_links_stable_visit` | warn | also: severe presentation resting only on stable visits over 2 years old |
 | `pregnancy_timeline` | error | also: gestation dates a conception before a delivery or eclampsia more than 3 days earlier |
+| `repeat_first_episode` | warn | an illness the patient has already had, written as a first episode: the earlier one denied or never mentioned |
+| `note_contradicts_observation` | warn | the note writes a pulse, pressure, temperature, breathing rate or saturation the record does not hold |
 
 Date comparisons allow 3 days of slack so that equivalent spellings (`-2 years`
 vs `-24 months`) do not register as regressions.

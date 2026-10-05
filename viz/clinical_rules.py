@@ -652,3 +652,52 @@ ANOTHER_FLUID = re.compile(r"cerebrospinal|\bCSF\b|urinalysis|urine|pleural|asci
 A_MICROSCOPY_COUNT = re.compile(r"cells?\s*/\s*[uµ]l|/\s*hpf|per high power", re.I)
 # A haemoglobin above this is written in grams per litre.
 HAEMOGLOBIN_PER_LITRE_ABOVE = 25.0
+
+
+# --- an illness recorded as though the patient had never had it -----------------------------------
+# Illnesses a record cannot credibly meet for the first time twice. Each may come back -- that is not
+# what is being checked -- but a second episode written as a first one, with the history denied and
+# the first-line course begun again, is the record contradicting itself.
+AN_ILLNESS_THAT_DOES_NOT_START_TWICE = {
+    "tuberculosis": re.compile(r"tuberculos|pott's disease|scrofuloderma", re.I),
+    "meningitis": re.compile(r"meningitis", re.I),
+    "cholera": re.compile(r"cholera", re.I),
+    "enteric fever": re.compile(r"enteric fever|typhoid", re.I),
+    "thyroid storm": re.compile(r"thyroid storm", re.I),
+    "rabies prophylaxis": re.compile(r"(?:dog|animal) bite|post-exposure prophylaxis", re.I),
+}
+# How a note names each of them when it looks back at one.
+THE_ILLNESS_AS_A_NOTE_NAMES_IT = {
+    "tuberculosis": re.compile(r"tuberculos|\bTB\b|anti-?TB|\bDOTS?\b", re.I),
+    "meningitis": re.compile(r"meningit|meningococc", re.I),
+    "cholera": re.compile(r"choler|rice-?water", re.I),
+    "enteric fever": re.compile(r"enteric|typhoid", re.I),
+    "thyroid storm": re.compile(r"thyroid|thyrotox|graves", re.I),
+    "rabies prophylaxis": re.compile(r"bite|rabies|prophylaxis|vaccine", re.I),
+}
+# A note looks back when one sentence both names the illness and reaches into the past. Either on its
+# own says nothing: a note names the illness in every paragraph, and "previous" turns up against a
+# previous pregnancy as readily as a previous episode.
+REACHES_BACK = re.compile(r"previous|prior|past|earlier|last year|months ago|years ago|recurren|relapse"
+                          r"|re-?infect|second episode|third episode|already (?:had|been)|history of"
+                          r"|known case|treated before|completed treatment", re.I)
+# A sentence that reaches into the past only to deny it is the defect itself, not a look-back.
+DENIES_WHAT_CAME_BEFORE = re.compile(r"\b(?:denies|denied|no|never|without|negative for|not)\b", re.I)
+A_SENTENCE_END = re.compile(r"(?<=[.;])\s+")
+
+
+# --- a note quoting an observation the record contradicts -----------------------------------------
+# How a note writes each observation. The label carries the match, so a bare number elsewhere in the
+# sentence is never mistaken for one.
+AN_OBSERVATION_AS_A_NOTE_WRITES_IT = {
+    "BP": re.compile(r"(?:blood pressure|BP)\s*(?:was |is |of |fell to |rose to )?(\d{2,3}\s*/\s*\d{2,3})", re.I),
+    "PR": re.compile(r"(?:pulse|heart rate|PR)(?: rate)?\s*(?:was |is |of |fell to |rose to )?(\d{2,3})\s*(?=bpm|beats)", re.I),
+    "Temp_celsius": re.compile(r"(?:temperature|Temp)\s*(?:was |is |of )?(\d{2}(?:\.\d)?)", re.I),
+    "RR": re.compile(r"(?:respiratory rate|RR)\s*(?:was |is |of )?(\d{1,2})", re.I),
+    "oxygen_saturation_pct": re.compile(r"(?:SpO.|oxygen saturation|sats?)\s*(?:was |is |of |at )?(\d{2,3})\s*(?=%)", re.I),
+}
+# Somebody else's observation, written in the same sentence as the patient's.
+NOT_THE_PATIENT_S_OBSERVATION = re.compile(r"(?:fetal|foetal|baby'?s|infant'?s)\s*$", re.I)
+NOT_THE_PATIENT_REACHES = 14
+# A temperature is written to one decimal, so two readings this close are the same reading.
+THE_SAME_TEMPERATURE = 0.05
