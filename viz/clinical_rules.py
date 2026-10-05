@@ -602,3 +602,53 @@ def believable_weight_change(gap_days: float, moved_by_fluid: bool) -> float:
     """
     rate = WEIGHT_FLUID_KG_PER_DAY if moved_by_fluid else WEIGHT_TISSUE_KG_PER_DAY
     return max(rate * max(gap_days, 0.0), WEIGHT_BETWEEN_TWO_SCALES_KG)
+
+
+# ---- what a diagnosis commits its own figures to --------------------------------------------------
+
+# A diagnosis is a claim, and the figures beside it have to be able to hold it. These check the claims
+# the data passes were built to settle, so none of them can drift back unnoticed: a bleed or a sepsis
+# presenting with a normal count, a kidney recovering from a staged chronic disease, a filtration rate
+# no analyser reports.
+
+# A diagnosis that is itself a bleed, as opposed to a note that merely mentions bleeding. ICD-10 codes
+# peptic ulcer both ways and the negated form is the commoner one, so that is excluded.
+A_BLEED_DIAGNOSIS = re.compile(r"h(?:a)?emorrhage|bleeding (?:peptic )?ulcer|variceal bleed"
+                               r"|gastrointestinal bleed|h(?:a)?ematemesis|melaena", re.I)
+NOT_BLEEDING = re.compile(r"without h(?:a)?emorrhage", re.I)
+# The cranium is a closed space: a bleed into it kills without touching the haemoglobin.
+A_BLEED_INSIDE_THE_SKULL = re.compile(r"intracranial|subarachnoid|intracerebral|subdural|extradural"
+                                      r"|h(?:a)?emorrhagic stroke", re.I)
+A_SEPSIS_DIAGNOSIS = re.compile(r"septic shock|severe sepsis|\bsepsis\b|septic(?:aemia|emia)", re.I)
+# A bleed big enough to bring somebody in does not leave a normal haemoglobin.
+NORMAL_HAEMOGLOBIN_FROM = 11.0
+# A sepsis presenting inside the normal white count contradicts itself. Below it the patient is
+# leucopenic, which severe sepsis genuinely causes, so that is the finding and not an error.
+NORMAL_WHITE_COUNT = (4.0, 11.0)
+# The draw a patient arrives with. A single-draw visit records no day at all.
+ON_ARRIVAL = (None, 1)
+
+# A coded chronic stage, however a record words it. Only 3, 4 and 5 say anything about the filtration
+# rate; stages 1 and 2 are damage with a rate that is still normal.
+A_CODED_KIDNEY_STAGE = re.compile(r"(?:CKD|chronic kidney disease)[^.;]{0,40}stage\s*([345])"
+                                  r"|stage\s*([345])[^.;]{0,40}chronic kidney", re.I)
+# The best rate each stage allows. A record coding the stage is asserting this ceiling.
+THE_BEST_RATE_EACH_STAGE_ALLOWS = {3: 59.0, 4: 29.0, 5: 14.0}
+# A transplant is the one thing that does bring a kidney back.
+A_TRANSPLANT = re.compile(r"transplant|allograft", re.I)
+# No analyser reports a filtration rate above this; above it a report reads ">90".
+THE_HIGHEST_RATE_REPORTED = 120.0
+# How a report names the white cell count, and the magnitude above which it is written per microlitre.
+WHITE_CELL_COUNT = re.compile(r"^(?:wbc|white (?:blood )?cells?(?: count)?|total wbc"
+                              r"|leu[ck]ocyte count|white cell count)$", re.I)
+WHITE_CELLS_PER_MICROLITRE_ABOVE = 200.0
+A_FILTRATION_RATE = re.compile(r"^(?:egfr|estimated glomerular filtration rate)$", re.I)
+# A panel of another fluid entirely. A cerebrospinal or urinary white cell count is a microscopy
+# finding and says nothing about the blood.
+ANOTHER_FLUID = re.compile(r"cerebrospinal|\bCSF\b|urinalysis|urine|pleural|ascitic|peritoneal"
+                           r"|synovial|stool|sputum", re.I)
+# And the units microscopy counts are reported in, for a count sitting in a panel not named for its
+# fluid.
+A_MICROSCOPY_COUNT = re.compile(r"cells?\s*/\s*[uµ]l|/\s*hpf|per high power", re.I)
+# A haemoglobin above this is written in grams per litre.
+HAEMOGLOBIN_PER_LITRE_ABOVE = 25.0

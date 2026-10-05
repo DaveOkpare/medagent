@@ -1605,6 +1605,161 @@ def check_day_future_citations(record: PatientRecord, context: CohortContext) ->
                                f"{segment.label} cites {cited.label}, the day after the chat", segment.node, cited.node)
 
 
+def check_presenting_count_against_diagnosis(record: PatientRecord,
+                                             context: CohortContext) -> Iterator[Finding]:
+    """Flag a coded bleed or sepsis whose presenting blood count contradicts it.
+
+    Only the draw the patient arrived with is held to this, and only the first of them. Where an
+    admission reports a series the later days fall the way treatment makes them fall, and a count
+    rechecked after a transfusion on the same day is not what the patient arrived with either.
+    """
+    for encounter in record.encounters:
+        yield from _bleed_presenting_normally(encounter)
+        yield from _sepsis_presenting_normally(encounter)
+
+
+def _bleed_presenting_normally(encounter: Encounter) -> Iterator[Finding]:
+    """Flag a bleed outside the skull arriving with a normal haemoglobin."""
+    bleeding = any(rules.A_BLEED_DIAGNOSIS.search(name) and not rules.NOT_BLEEDING.search(name)
+                   and not rules.A_BLEED_INSIDE_THE_SKULL.search(name)
+                   for name in encounter.diagnoses)
+    haemoglobin = _on_arrival(encounter, rules.HAEMOGLOBIN, _haemoglobin_of)
+    if bleeding and haemoglobin and haemoglobin >= rules.NORMAL_HAEMOGLOBIN_FROM:
+        yield _finding("diagnosis_contradiction", Severity.WARN,
+                       f"{encounter.label}: a coded bleed presenting with haemoglobin "
+                       f"{haemoglobin:g} g/dL", encounter.node)
+
+
+def _sepsis_presenting_normally(encounter: Encounter) -> Iterator[Finding]:
+    """Flag a sepsis arriving with a white count inside the normal range."""
+    if not any(rules.A_SEPSIS_DIAGNOSIS.search(name) for name in encounter.diagnoses):
+        return
+    count = _on_arrival(encounter, rules.WHITE_CELL_COUNT, _white_cells_of)
+    lowest, highest = rules.NORMAL_WHITE_COUNT
+    if count is not None and lowest < count <= highest:
+        yield _finding("diagnosis_contradiction", Severity.WARN,
+                       f"{encounter.label}: a coded sepsis presenting with a white count of "
+                       f"{count:g}", encounter.node)
+
+
+def _on_arrival(encounter: Encounter, named: re.Pattern,
+                read: Callable[[dict], float | None]) -> float | None:
+    """The first reading of one measurement the patient arrived with, in blood.
+
+    A panel naming another fluid is skipped: a cerebrospinal or urinary white cell count of 8 is a
+    microscopy finding and says nothing about the blood, and reading it as the blood count called
+    six septic neonates normal when their own blood counts were 18 to 24.
+    """
+    for panel in encounter.labs:
+        if panel.get("day") not in rules.ON_ARRIVAL:
+            continue
+        if rules.ANOTHER_FLUID.search(str(panel.get("panel_name") or "")):
+            continue
+        for metric in panel.get("metrics") or ():
+            if not named.match(str(metric.get("name") or "").strip()):
+                continue
+            if rules.A_MICROSCOPY_COUNT.search(str(metric.get("unit") or "")
+                                               + str(metric.get("observed_value") or "")):
+                continue
+            value = read(metric)
+            if value is not None:
+                return value
+    return None
+
+
+def _haemoglobin_of(metric: dict) -> float | None:
+    """One haemoglobin in g/dL, whichever unit the report wrote it in."""
+    value = _measured(metric)
+    if value is None:
+        return None
+    return value / 10.0 if value > rules.HAEMOGLOBIN_PER_LITRE_ABOVE else value
+
+
+def _white_cells_of(metric: dict) -> float | None:
+    """One white cell count in x10^9/L, whichever unit the report wrote it in."""
+    value = _measured(metric)
+    if value is None:
+        return None
+    return value / 1000.0 if value > rules.WHITE_CELLS_PER_MICROLITRE_ABOVE else value
+
+
+def _measured(metric: dict) -> float | None:
+    """The number a result opens with, or `None` when it records none."""
+    text = str(metric.get("observed_value") or "").replace(",", "")
+    if not rules.MEASURED_VALUE.match(text):
+        return None
+    return float(re.search(r"-?\d+(?:\.\d+)?", text).group())
+
+
+def check_kidney_against_its_stage(record: PatientRecord,
+                                   context: CohortContext) -> Iterator[Finding]:
+    """Flag a kidney reading better than the stage the record codes for it.
+
+    Chronic kidney disease is months of reduced filtration by definition, so it does not reverse. A
+    dip before the staging visit is left alone: an acute injury on top of chronic disease does fall
+    and recover, and a transplant is the one thing that brings a kidney back for good.
+    """
+    staged = _staged_from(record)
+    if staged is None or _transplanted(record):
+        return
+    staged_days, stage = staged
+    allowed = rules.THE_BEST_RATE_EACH_STAGE_ALLOWS[stage]
+    for encounter in record.encounters:
+        if encounter.days < staged_days:
+            continue
+        for rate in _filtration_rates(encounter):
+            if rate > allowed:
+                yield _finding("diagnosis_contradiction", Severity.WARN,
+                               f"{encounter.label}: filtration rate {rate:g} after the record codes "
+                               f"stage {stage}, which allows {allowed:g}", encounter.node)
+
+
+def check_filtration_rate_reported(record: PatientRecord,
+                                   context: CohortContext) -> Iterator[Finding]:
+    """Flag a filtration rate higher than any analyser reports."""
+    for encounter in record.encounters:
+        for rate in _filtration_rates(encounter):
+            if rate > rules.THE_HIGHEST_RATE_REPORTED:
+                yield _finding("lab_contradiction", Severity.WARN,
+                               f"{encounter.label}: filtration rate {rate:g}, above the "
+                               f"{rules.THE_HIGHEST_RATE_REPORTED:g} a report states", encounter.node)
+
+
+def _transplanted(record: PatientRecord) -> bool:
+    """Whether the record anywhere holds a kidney transplant, which does bring a kidney back."""
+    return any(rules.A_TRANSPLANT.search(f"{encounter.diagnosis_text} {encounter.note}")
+               for encounter in record.encounters)
+
+
+def _staged_from(record: PatientRecord) -> tuple[float, int] | None:
+    """When the record first codes a chronic stage, and the worst stage it ever codes.
+
+    Days are counted backwards, so the first staging visit is the one with the smallest count and an
+    encounter before it has a smaller one still.
+    """
+    staged = []
+    for encounter in record.encounters:
+        found = rules.A_CODED_KIDNEY_STAGE.search(" ; ".join(encounter.diagnoses))
+        if found:
+            staged.append((encounter.days, int(found.group(1) or found.group(2))))
+    if not staged:
+        return None
+    return min(days for days, _ in staged), max(stage for _, stage in staged)
+
+
+def _filtration_rates(encounter: Encounter) -> list[float]:
+    """Every estimated filtration rate one encounter reports."""
+    found = []
+    for panel in encounter.labs:
+        for metric in panel.get("metrics") or ():
+            if not rules.A_FILTRATION_RATE.match(str(metric.get("name") or "").strip()):
+                continue
+            text = str(metric.get("observed_value") or "")
+            if rules.MEASURED_VALUE.match(text):
+                found.append(float(re.search(r"-?\d+(?:\.\d+)?", text).group()))
+    return found
+
+
 def check_blood_count_consistency(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
     """Flag haematocrit that does not fit its haemoglobin, and unexplained haemoglobins far apart in one visit."""
     for encounter in record.encounters:
@@ -1626,10 +1781,9 @@ def _blood_count(panel: dict) -> tuple[float | None, float | None]:
     """The panel's haemoglobin (g/dL) and haematocrit (%), each `None` when absent or unreadable."""
     haemoglobin = haematocrit = None
     for metric in panel.get("metrics") or ():
-        text = str(metric.get("observed_value"))
-        if not rules.MEASURED_VALUE.match(text):
+        value = _measured(metric)
+        if value is None:
             continue
-        value = float(re.search(r"-?\d+(?:\.\d+)?", text).group())
         name = str(metric.get("name"))
         if rules.HAEMOGLOBIN.match(name) and value < rules.MAX_PLAUSIBLE_HAEMOGLOBIN:
             haemoglobin = value
@@ -1660,6 +1814,8 @@ CHECKS: tuple[Check, ...] = (
     check_adult_drugs_in_children, check_emergency_without_record, check_emergency_old_baseline,
     check_conception_before_delivery, check_emergency_visit_unlinked,
     check_identity_in_text, check_day_future_citations, check_blood_count_consistency,
+    check_presenting_count_against_diagnosis, check_kidney_against_its_stage,
+    check_filtration_rate_reported,
 )
 
 
