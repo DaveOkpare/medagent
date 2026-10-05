@@ -308,3 +308,12 @@ def test_a_differential_in_the_plan_s_label_is_not_a_diagnosis():
     labelled = [checks.Encounter(**{**e.__dict__, "condition": "Acute gastroenteritis/cholera"})
                 for e in (first, second)]
     assert not repeats(*labelled)
+
+
+def test_a_ward_note_s_assessment_speaks_of_the_day_the_patient_left():
+    """A ward note has an `assessment` too; its figures are not the arrival reading."""
+    ward = checks.Encounter(**{**observed("").__dict__, "sections": {
+        "daily_notes": "Day 1 - admitted.",
+        "observations": "Admission vitals: BP 90/57 mmHg, PR 110 bpm.",
+        "assessment": "Vitals have stabilised (PR 78 bpm, BP 138/84 mmHg)."}})
+    assert not contradictions(ward)

@@ -122,12 +122,15 @@ class Encounter:
 
         An outpatient note states one set and they are the visit's, so it is read whole. A ward note
         charts a stay, so only the reading it names as the one taken on arrival is read -- and not a
-        sentence summarising the range the stay covered, whose figures are its ends.
+        sentence summarising the range the stay covered, whose figures are its ends. Which it is
+        turns on the note's shape: a ward note has an `assessment` too, and that one speaks of the
+        day the patient left.
         """
+        over_a_stay = any(name in self.sections for name in rules.SECTIONS_THAT_CHART_A_STAY)
         readable = []
-        for name, written in self.sections.items():
+        for written in self.sections.values():
             folded = rules.folded(str(written or ""))
-            if name in rules.WHERE_A_NOTE_STATES_THE_VISITS_OBSERVATIONS:
+            if not over_a_stay:
                 readable.append(folded)
                 continue
             readable += [sentence for sentence in rules.SENTENCE_END.split(folded)

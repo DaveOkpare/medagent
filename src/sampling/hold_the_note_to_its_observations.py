@@ -32,8 +32,11 @@ DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
 # An outpatient note states one set of observations and they are the visit's, so the whole note is
 # read. A ward note is a stay rather than a visit: it charts a pulse falling over days, and only the
-# reading it names as the one taken on arrival answers to what the record stores.
-WHOLE_NOTE_SECTIONS = ("subjective", "objective", "assessment", "plan")
+# reading it names as the one taken on arrival answers to what the record stores. Which it is turns
+# on the note's shape, not on a section's name -- a ward note has an `assessment` too, and that one
+# says "vitals have stabilised" about the day the patient left.
+SECTIONS_THAT_CHART_A_STAY = ("daily_notes", "hospital_course_narrative", "observations",
+                              "operative_log")
 NAMES_THE_ARRIVAL_READING = re.compile(
     r"admission vitals|vitals on admission|vitals on presentation|arrival vitals|presenting vitals"
     r"|on arrival|at admission|on presentation", re.I)
@@ -64,19 +67,24 @@ NOT_THE_PATIENT_REACHES = 14
 THE_SAME_TEMPERATURE = 0.05
 
 
-def states_the_visits_own_observations(section: str, written: str) -> str:
+def charts_a_stay(note: Dict[str, Any]) -> bool:
+    """Whether this note records days in hospital rather than one visit's observations."""
+    return any(section in note for section in SECTIONS_THAT_CHART_A_STAY)
+
+
+def states_the_visits_own_observations(written: str, over_a_stay: bool) -> str:
     """The part of one note section that answers to the observations the record stores.
 
     Args:
-        section: Which part of the note this is.
-        written: What it says.
+        written: What the section says.
+        over_a_stay: Whether this note charts days in hospital.
 
     Returns:
         The whole section for a note that states one set of observations, or just the sentences a
         ward note names as the reading taken on arrival. Empty when it states none.
     """
     folded = written.translate(TYPOGRAPHY)
-    if section in WHOLE_NOTE_SECTIONS:
+    if not over_a_stay:
         return folded
     return " ".join(sentence for sentence in SENTENCE_END.split(folded)
                     if NAMES_THE_ARRIVAL_READING.search(sentence)
@@ -127,8 +135,9 @@ def agrees(field: str, stored: Any, written: List[str]) -> Optional[bool]:
 def _prose_of(encounter: Dict[str, Any]) -> str:
     """Everything a visit's note says about the observations the record stores for it."""
     note = (encounter.get("note") or {}).get("note") or {}
-    return " ".join(states_the_visits_own_observations(section, str(value))
-                    for section, value in note.items() if isinstance(value, str))
+    over_a_stay = charts_a_stay(note)
+    return " ".join(states_the_visits_own_observations(str(value), over_a_stay)
+                    for value in note.values() if isinstance(value, str))
 
 
 def _verdicts(encounter: Dict[str, Any]) -> Dict[str, Optional[bool]]:
@@ -148,14 +157,14 @@ def corroborated(encounter: Dict[str, Any]) -> bool:
     return any(verdict for verdict in _verdicts(encounter).values())
 
 
-def _restated(prose: str, section: str, field: str, stored: Any) -> str:
+def _restated(prose: str, over_a_stay: bool, field: str, stored: Any) -> str:
     """One section with the first figure it quotes for an observation put back to the record's.
 
     The figure is looked for only where this section states the visit's own observations, but it is
     put back into the section as written, so a thin space or a typographic hyphen elsewhere in it
     survives untouched.
     """
-    readable = states_the_visits_own_observations(section, prose)
+    readable = states_the_visits_own_observations(prose, over_a_stay)
     if not readable:
         return prose
     folded = prose.translate(TYPOGRAPHY)
@@ -171,6 +180,24 @@ def _restated(prose: str, section: str, field: str, stored: Any) -> str:
 def held_to_its_observations(encounter: Dict[str, Any]) -> int:
     """Put every figure this note quotes wrongly back to the observation beside it.
 
+    Only a note the rest of whose observations agree with the record is corrected here. Where none of
+    them agree the whole line drifted, which is no longer one figure slipping, and deciding it needs
+    a reader -- `settle_the_contradicted_observations.py` carries those judgements.
+
+    Args:
+        encounter: The visit, rewritten in place.
+
+    Returns:
+        How many figures were restated.
+    """
+    if not corroborated(encounter):
+        return 0
+    return restate_every_contradicted_figure(encounter)
+
+
+def restate_every_contradicted_figure(encounter: Dict[str, Any]) -> int:
+    """Put every figure this note quotes wrongly back to the observation beside it, unconditionally.
+
     Args:
         encounter: The visit, rewritten in place.
 
@@ -178,18 +205,17 @@ def held_to_its_observations(encounter: Dict[str, Any]) -> int:
         How many figures were restated.
     """
     wrong = contradicted(encounter)
-    if not wrong or not corroborated(encounter):
+    if not wrong:
         return 0
     note = encounter["note"]["note"]
-    restated = 0
+    over_a_stay, restated = charts_a_stay(note), 0
     for field in wrong:
         for section, value in note.items():
             if not isinstance(value, str):
                 continue
-            readable = states_the_visits_own_observations(section, value)
-            if not _written_in(readable, field):
+            if not _written_in(states_the_visits_own_observations(value, over_a_stay), field):
                 continue
-            note[section] = _restated(value, section, field, encounter["vitals"][field])
+            note[section] = _restated(value, over_a_stay, field, encounter["vitals"][field])
             restated += 1
             break
     return restated

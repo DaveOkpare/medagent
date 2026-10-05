@@ -186,3 +186,16 @@ def test_a_typographic_space_beside_the_figure_is_left_as_written():
     encounter = ward("Admission vitals: PR 56 bpm, Temp 37.2 °C on arrival.")
     held_to_its_observations(encounter)
     assert " °C" in encounter["note"]["note"]["observations"]
+
+
+def test_a_ward_note_s_assessment_is_not_read_whole():
+    """A ward note has an `assessment` too, and it speaks of the day the patient left."""
+    encounter = ward(ON_ARRIVAL.format(pr=110))
+    encounter["note"]["note"]["assessment"] = "Vitals have stabilised (PR 78 bpm, BP 138/84 mmHg)."
+    assert contradicted(encounter) == []
+
+
+def test_an_outpatient_note_s_assessment_is_still_read_whole():
+    """No ward sections, so the whole note states this visit's observations."""
+    encounter = visit("Afebrile, chest clear.", assessment="Reviewed; pulse 35 bpm throughout.")
+    assert contradicted(encounter) == ["PR"]

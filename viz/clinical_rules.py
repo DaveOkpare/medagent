@@ -718,8 +718,11 @@ AN_OBSERVATION_AS_A_NOTE_WRITES_IT = {
 }
 # An outpatient note states one set of observations and they are the visit's, so the whole note is
 # read. A ward note is a stay rather than a visit: it charts a pulse falling over days, and only the
-# reading it names as the one taken on arrival answers to what the record stores.
-WHERE_A_NOTE_STATES_THE_VISITS_OBSERVATIONS = ("subjective", "objective", "assessment", "plan")
+# reading it names as the one taken on arrival answers to what the record stores. Which it is turns
+# on the note's shape, not on a section's name -- a ward note has an `assessment` too, and that one
+# says "vitals have stabilised" about the day the patient left.
+SECTIONS_THAT_CHART_A_STAY = ("daily_notes", "hospital_course_narrative", "observations",
+                              "operative_log")
 NAMES_THE_ARRIVAL_READING = re.compile(
     r"admission vitals|vitals on admission|vitals on presentation|arrival vitals|presenting vitals"
     r"|on arrival|at admission|on presentation", re.I)
