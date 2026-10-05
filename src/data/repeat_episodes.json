@@ -1,15 +1,4 @@
 {
-  "train": [
-    {
-      "mrn_no": "PT000270",
-      "event_index": 17,
-      "family": "cholera",
-      "visit_number": 2,
-      "visits_in_all": 2,
-      "follows_event_index": 6,
-      "days_since_previous": 180.0,
-      "repair": "reinfection"
-    }
-  ],
+  "train": [],
   "eval": []
 }
