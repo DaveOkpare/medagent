@@ -26,7 +26,7 @@ SUPERSCRIPTS = str.maketrans("\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u
                              "0123456789")
 
 
-def _the_scale_of(written: str) -> Optional[str]:
+def the_scale_of(written: str) -> Optional[str]:
     """The exponent a result is written on, or `None` when it is written on none."""
     found = AN_EXPONENT.search(written)
     return found.group(1).translate(SUPERSCRIPTS) if found else None
@@ -36,7 +36,7 @@ def on_the_same_scale(value: str, limits: str) -> bool:
     """Whether a result and its range are two numbers that compare as they look."""
     if A_RATIO.search(value) or A_RATIO.search(limits):
         return False
-    return _the_scale_of(value) == _the_scale_of(limits)
+    return the_scale_of(value) == the_scale_of(limits)
 
 
 def reading(written: object) -> Optional[float]:

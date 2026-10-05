@@ -86,7 +86,12 @@ WIDE_RANGED: Tuple[Tuple[str, re.Pattern, Tuple[str, ...]], ...] = (
     ("INR", re.compile(r"^(?:inr|international normali[sz]ed ratio)$", re.I),
      ("inr", "international normalised ratio")),
     ("lactate", re.compile(r"^(?:serum |blood )?lactate$", re.I), ("lactate",)),
+    ("pH", re.compile(r"^ph$", re.I), ("ph", "acidosis", "acidaemia", "acidemia")),
 )
+# A measurement whose name appears on more than one kind of report, and the report this one is on. A
+# urine pH and a blood pH share a name and nothing else: one runs 5 to 7.5 by design and is never
+# abnormal, the other is the patient's acid-base balance.
+ONLY_ON = {"pH": re.compile(r"blood gas|\babg\b", re.I)}
 # How many patients must hold the identical figure before it reads as one figure written for everybody.
 # Five, which is where the viewer's own rule on copied reports fires: acting only at six left five
 # patients sharing a whole blood count, which that rule then flagged and this sweep had passed over.
@@ -130,6 +135,8 @@ BANDS: Dict[str, Tuple[Tuple[float, float], ...]] = {
     "INR": ((0.8, 1.1), (1.2, 1.9), (2.0, 3.0), (3.1, 5.0), (5.1, 12.0)),
     # Lactate in mmol/L, by what each level means for perfusion.
     "lactate": ((0.5, 1.9), (2.0, 3.9), (4.0, 10.0), (10.1, 20.0)),
+    # Arterial pH, by the degrees of acidaemia and alkalaemia either side of the normal range.
+    "pH": ((6.70, 7.24), (7.25, 7.34), (7.35, 7.45), (7.46, 7.55), (7.56, 7.80)),
 }
 # Which panel parameter each measurement is, for reading it in the unit the bands are written in.
 AS_A_PARAMETER = {"haemoglobin": "Haemoglobin", "creatinine": "Creatinine",
@@ -137,7 +144,7 @@ AS_A_PARAMETER = {"haemoglobin": "Haemoglobin", "creatinine": "Creatinine",
                   "HDL cholesterol": "High-Density Lipoprotein Cholesterol",
                   "triglycerides": "Triglycerides", "fibrinogen": "Fibrinogen",
                   "HbA1c": "HbA1c", "random glucose": "Glucose", "INR": "INR",
-                  "lactate": "Lactate"}
+                  "lactate": "Lactate", "pH": "pH"}
 CONCENTRATION = re.compile(r"^(?:mean cell h(?:a)?emoglobin concentration|mchc)$", re.I)
 MEAN_CELL_HAEMOGLOBIN = re.compile(r"^(?:mean cell h(?:a)?emoglobin|mch)$", re.I)
 # A concentration is a percentage of a percentage; a cell haemoglobin is picograms against cells.
@@ -159,11 +166,24 @@ STEPS = 97
 STEPPED_BY_AT_MOST = 4
 
 
-def analyte_of(name: str) -> Optional[Tuple[str, Tuple[str, ...]]]:
-    """Which wide-ranged measurement a result is, and how a note refers to it."""
+def analyte_of(name: str, panel: Optional[Dict[str, Any]] = None
+               ) -> Optional[Tuple[str, Tuple[str, ...]]]:
+    """Which wide-ranged measurement a result is, and how a note refers to it.
+
+    Args:
+        name: The result's own name.
+        panel: The report it sits on, where the name alone does not say which measurement it is.
+
+    Returns:
+        (the measurement, the words a note uses for it), or `None`.
+    """
     for label, pattern, aliases in WIDE_RANGED:
-        if pattern.match(name.strip()):
-            return label, aliases
+        if not pattern.match(name.strip()):
+            continue
+        only_on = ONLY_ON.get(label)
+        if only_on and not only_on.search(str((panel or {}).get("panel_name") or "")):
+            return None
+        return label, aliases
     return None
 
 
@@ -225,7 +245,7 @@ def shared_figures(emr: Dict[str, Any]) -> Dict[Tuple[str, str], int]:
         for event in events:
             for panel in event.get("lab_results") or []:
                 for metric in panel.get("metrics") or []:
-                    found = analyte_of(str(metric.get("name") or ""))
+                    found = analyte_of(str(metric.get("name") or ""), panel)
                     written = str(metric.get("observed_value") or "")
                     if found is None or not metric.get("is_abnormal") or not MEASURED.match(written):
                         continue
@@ -238,7 +258,7 @@ def _readings_of(events: List[Dict[str, Any]], label: str) -> Iterator[Tuple[Dic
     for event in events:
         for panel in event.get("lab_results") or []:
             for metric in panel.get("metrics") or []:
-                found = analyte_of(str(metric.get("name") or ""))
+                found = analyte_of(str(metric.get("name") or ""), panel)
                 if found and found[0] == label and _value_of(metric) is not None:
                     yield panel, metric
 

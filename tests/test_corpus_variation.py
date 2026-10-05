@@ -145,3 +145,29 @@ def test_a_replacement_name_comes_from_the_patients_own_culture():
 
 def test_a_culture_with_no_spare_vocabulary_keeps_its_name():
     assert replacement_for({"nationality": "Fictitious", "sex": "F"}, taken=set()) is None
+
+
+# ---- a measurement whose name appears on more than one report ----------------------------------
+
+from sampling.vary_the_shared_reading import analyte_of  # noqa: E402
+
+
+def test_a_blood_gas_ph_is_the_measurement_this_sweep_moves():
+    assert analyte_of("pH", {"panel_name": "Arterial Blood Gas"})[0] == "pH"
+
+
+def test_an_abg_is_a_blood_gas_however_it_is_titled():
+    assert analyte_of("pH", {"panel_name": "ABG 02:00"})[0] == "pH"
+
+
+def test_a_urine_ph_is_not():
+    """Urine pH runs 5 to 7.5 by design and is never the patient's acid-base balance."""
+    assert analyte_of("pH", {"panel_name": "Urinalysis (Dipstick)"}) is None
+
+
+def test_a_ph_with_no_report_named_is_not_moved():
+    assert analyte_of("pH") is None
+
+
+def test_a_measurement_named_on_one_report_only_needs_no_panel():
+    assert analyte_of("Haemoglobin")[0] == "haemoglobin"
