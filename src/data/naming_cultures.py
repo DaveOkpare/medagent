@@ -52,9 +52,18 @@ NAMES_OF_A_PEOPLE: Dict[str, Tuple[str, ...]] = {
     "Ewe": ("ablavi", "afiwa", "agbeko", "akouvi", "amegan", "kodjo", "komi", "komla", "yawo"),
 }
 
-# The language each people speaks, where the corpus writes one, for a record whose language was taken
-# from the ethnicity it had.
-THE_LANGUAGE_OF = {"Igbo": "Igbo", "Yoruba": "Yoruba", "Akan": "Twi", "Ewe": "Ewe", "Ga": "Ga"}
+# What each people's own tongue is called, where the corpus can write it. Only a people whose
+# language the record has a word for is listed: Ewe, Ga, Kikuyu and Luo have none, and their
+# speakers write in the lingua franca of the place they live, which is what the record already says.
+# Akan is listed twice over because Twi is its main dialect and the corpus writes both.
+THE_TONGUE_OF: Dict[str, Tuple[str, ...]] = {"Igbo": ("Igbo",), "Yoruba": ("Yoruba",),
+                                             "Akan": ("Akan", "Twi")}
+# A language belonging to a people rather than to a region. English, Pidgin, Swahili, French and
+# Arabic belong to nobody in particular, so speaking one says nothing about who a person is; one of
+# these does, which is why carrying another people's is worth a second look.
+A_PEOPLES_OWN_TONGUE = frozenset({"Igbo", "Yoruba", "Hausa", "Twi", "Akan", "Fon", "Zulu", "Somali",
+                                  "Shona", "Amharic", "Oromo", "Luganda", "Lingala", "Kinyarwanda",
+                                  "Tigrinya", "Afrikaans", "Southern Sotho", "Northern Sotho"})
 
 # Peoples whose names are the same names. Efik and Ibibio are neighbours sharing a naming pool, so a
 # name cannot tell one from the other and the recorded label stands.

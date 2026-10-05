@@ -147,6 +147,10 @@ OTHER_UNITS: Dict[str, Tuple[str, float]] = {
     "Haematocrit": ("l/l", 100.0),
     "Creatinine": ("mg/dl", 88.4),
     "Glucose": ("mg/dl", 1 / 18.0),
+    # Cholesterols and triglycerides are reported either way; the factors are the molar masses.
+    "High-Density Lipoprotein Cholesterol": ("mg/dl", 1 / 38.67),
+    "Triglycerides": ("mg/dl", 1 / 88.57),
+    "Fibrinogen": ("mg/dl", 1 / 100.0),
     "Partial Pressure of Carbon Dioxide": ("kpa", 7.50062),
 }
 # Where a report gives a bare number, the magnitude says which unit it is: no one has a haemoglobin of

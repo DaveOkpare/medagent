@@ -111,6 +111,7 @@ class GeoCoordinates(BaseModel):
 class PatientBiodata(BaseModel):
     nationality: str = Field(..., description="Country of citizenship/residence, e.g., 'Nigerian', 'Kenyan'")
     language: Optional[Language] = Field(None, description="Primary language the patient communicates in during the conversation, e.g., 'Yoruba', 'Pidgin'")
+    second_language: Optional[Language] = Field(None, description="Another language the patient also speaks, where the record knows of one -- a regional lingua franca, or the tongue of the place they live rather than the one they came from. None when the record knows of only one.")
     name: str = Field(..., description='Name of the patient')
     age: float = Field(..., ge=0, le=120, description="Age in years, always -- fractional for infants/neonates (e.g. 0.08 ~= 1 month, 0.5 = 6 months) rather than a separate months unit, so age-band eligibility checks (sampling/patient.py) have one consistent scale")
     sex: Literal['M', 'F']

@@ -10,10 +10,9 @@ country.
 A name is the person. An ethnicity sampled beside it is a field, so where the two disagree the field
 moves, exactly as `settle_the_ethnicity_to_the_person.py` decided for the four records it read.
 
-What stops this being a rule about names alone is the rest of the record. Where the language the
-patient speaks is the recorded ethnicity's own, three fields agree and only a given name differs --
-Uche Yusuf, recorded Hausa, speaking Hausa, is a northern family who gave a child an Igbo name, and
-nothing about that needs correcting. Those are left alone.
+The language the patient speaks does not overrule the name. Uche is an Igbo name, and a record that
+gives it a Hausa ethnicity and a Hausa tongue has drawn two fields away from the person rather than
+one; `settle_the_language_to_the_name.py` brings the tongue back afterwards.
 
 Usage:
     python src/sampling/settle_the_ethnicity_to_the_name.py [--dry-run]
@@ -29,25 +28,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
-from data.naming_cultures import THE_LANGUAGE_OF, places_the_person, the_same_people
+from data.naming_cultures import places_the_person, the_same_people
 
 DATA_DIR = ROOT / "data"
 PATIENT_FILES = ("patients.json", "patient_eval.json")
-
-
-def corroborated_by_the_language(patient: Dict[str, Any]) -> bool:
-    """Whether the language the patient speaks is the recorded ethnicity's own.
-
-    Args:
-        patient: The patient's biodata entry.
-
-    Returns:
-        Whether a second field already supports the ethnicity, so the name is the odd one out.
-    """
-    ethnicity = str(patient.get("sociocultural", {}).get("ethnicity") or "").strip()
-    language = str(patient.get("language") or "").strip()
-    return bool(language) and language.lower() in {ethnicity.lower(),
-                                                   THE_LANGUAGE_OF.get(ethnicity, "").lower()}
 
 
 def the_people_the_name_places(patient: Dict[str, Any]) -> Optional[str]:
@@ -57,15 +41,12 @@ def the_people_the_name_places(patient: Dict[str, Any]) -> Optional[str]:
         patient: The patient's biodata entry.
 
     Returns:
-        The people to record, or `None` when the name says nothing, when the record already says it
-        -- including more precisely, as "Akan (Ashanti)" does -- or when the language the patient
-        speaks overrules the name.
+        The people to record, or `None` when the name says nothing, or when the record already says
+        it -- including more precisely, as "Akan (Ashanti)" does.
     """
     placed = places_the_person(str(patient.get("name") or ""))
     recorded = str(patient.get("sociocultural", {}).get("ethnicity") or "").strip()
-    if placed is None or the_same_people(recorded, placed):
-        return None
-    return None if corroborated_by_the_language(patient) else placed
+    return None if placed is None or the_same_people(recorded, placed) else placed
 
 
 def settled(patient: Dict[str, Any]) -> Optional[Tuple[str, str, str]]:

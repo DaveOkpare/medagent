@@ -74,6 +74,18 @@ WIDE_RANGED: Tuple[Tuple[str, re.Pattern, Tuple[str, ...]], ...] = (
      ("wbc", "wcc", "white cell count", "white blood cell count", "white cell",
       "leucocyte count", "leukocyte count", "leucocytosis", "leukocytosis")),
     ("CRP", re.compile(r"^(?:crp|c.reactive protein)$", re.I), ("crp", "c-reactive protein")),
+    ("HDL cholesterol", re.compile(r"^(?:hdl(?: cholesterol| c)?"
+                                   r"|high.density lipoprotein(?: cholesterol)?)$", re.I),
+     ("hdl", "hdl cholesterol", "high-density lipoprotein")),
+    ("triglycerides", re.compile(r"^(?:triglycerides?|tg)$", re.I), ("triglycerides", "triglyceride")),
+    ("fibrinogen", re.compile(r"^fibrinogen$", re.I), ("fibrinogen",)),
+    ("HbA1c", re.compile(r"^(?:hba1c|glycated h(?:a)?emoglobin)$", re.I),
+     ("hba1c", "glycated haemoglobin", "glycated hemoglobin")),
+    ("random glucose", re.compile(r"^(?:random|rbs|random blood sugar)(?: glucose)?$"
+                                  r"|^random glucose$", re.I), ("random glucose", "blood sugar")),
+    ("INR", re.compile(r"^(?:inr|international normali[sz]ed ratio)$", re.I),
+     ("inr", "international normalised ratio")),
+    ("lactate", re.compile(r"^(?:serum |blood )?lactate$", re.I), ("lactate",)),
 )
 # How many patients must hold the identical figure before it reads as one figure written for everybody.
 # Five, which is where the viewer's own rule on copied reports fires: acting only at six left five
@@ -103,10 +115,29 @@ BANDS: Dict[str, Tuple[Tuple[float, float], ...]] = {
     "urea": ((1.5, 7.8), (7.9, 15.0), (15.1, 30.0), (30.1, 70.0)),
     # C-reactive protein in mg/L.
     "CRP": ((0.0, 5.0), (5.1, 40.0), (40.1, 100.0), (100.1, 400.0)),
+    # HDL cholesterol in mmol/L: the level that counts as a risk factor, the borderline, and above.
+    "HDL cholesterol": ((0.30, 0.99), (1.00, 1.29), (1.30, 2.50), (2.51, 4.00)),
+    # Triglycerides in mmol/L, by the thresholds that change what is done about them.
+    "triglycerides": ((0.30, 1.69), (1.70, 2.25), (2.26, 5.64), (5.65, 11.00), (11.01, 30.00)),
+    # Fibrinogen in g/L: consumed, low, normal, and the acute-phase rise.
+    "fibrinogen": ((0.30, 1.49), (1.50, 1.99), (2.00, 4.00), (4.01, 7.00), (7.01, 12.00)),
+    # HbA1c as a percentage, by the diagnostic thresholds and the degrees of control above them.
+    "HbA1c": ((4.0, 5.6), (5.7, 6.4), (6.5, 8.0), (8.1, 10.0), (10.1, 15.0)),
+    # Random glucose in mmol/L: severe hypoglycaemia, hypoglycaemia, normal, impaired, diabetic, and
+    # the levels a hyperosmolar state reaches.
+    "random glucose": ((1.0, 2.7), (2.8, 3.9), (4.0, 7.7), (7.8, 11.0), (11.1, 20.0), (20.1, 50.0)),
+    # INR, which is a ratio and has no unit: normal, raised, the anticoagulation range, and beyond.
+    "INR": ((0.8, 1.1), (1.2, 1.9), (2.0, 3.0), (3.1, 5.0), (5.1, 12.0)),
+    # Lactate in mmol/L, by what each level means for perfusion.
+    "lactate": ((0.5, 1.9), (2.0, 3.9), (4.0, 10.0), (10.1, 20.0)),
 }
 # Which panel parameter each measurement is, for reading it in the unit the bands are written in.
 AS_A_PARAMETER = {"haemoglobin": "Haemoglobin", "creatinine": "Creatinine",
-                  "white cell count": "White Cell Count", "urea": "Urea", "CRP": "CRP"}
+                  "white cell count": "White Cell Count", "urea": "Urea", "CRP": "CRP",
+                  "HDL cholesterol": "High-Density Lipoprotein Cholesterol",
+                  "triglycerides": "Triglycerides", "fibrinogen": "Fibrinogen",
+                  "HbA1c": "HbA1c", "random glucose": "Glucose", "INR": "INR",
+                  "lactate": "Lactate"}
 CONCENTRATION = re.compile(r"^(?:mean cell h(?:a)?emoglobin concentration|mchc)$", re.I)
 MEAN_CELL_HAEMOGLOBIN = re.compile(r"^(?:mean cell h(?:a)?emoglobin|mch)$", re.I)
 # A concentration is a percentage of a percentage; a cell haemoglobin is picograms against cells.

@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from data.naming_cultures import THE_LANGUAGE_OF
+from data.naming_cultures import THE_TONGUE_OF
 
 INFANT_MAX_AGE = 2
 PRESCHOOL_MAX_AGE = 5
@@ -289,7 +289,8 @@ def coherent_language(language: str, was: str, now: str) -> str:
     """
     if now == was or language.strip().lower() != was.strip().lower():
         return language
-    return THE_LANGUAGE_OF.get(now, language)
+    spoken = THE_TONGUE_OF.get(now)
+    return spoken[0] if spoken else language
 
 
 def coherent_sociocultural(patient: Dict[str, Any]) -> Dict[str, Any]:

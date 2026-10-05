@@ -17,6 +17,7 @@ def flatten_patient_for_prompt(patient: Dict[str, Any]) -> Dict[str, Any]:
         "height_cm": patient.get("height_cm") if patient.get("height_cm") is not None else "Not recorded",
         "nationality": patient["nationality"],
         "language": patient["language"],
+        "second_language": patient.get("second_language") or "None recorded",
         "background_conditions": ", ".join(patient["medical_conditions"]) or "None",
         "baseline_comorbidity_burden": patient["baseline_comorbidity_burden"],
         "tier": patient["tier"],

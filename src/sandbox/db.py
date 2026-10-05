@@ -187,6 +187,7 @@ class Patient(SQLModel, table=True):
     sex: Sex
     nationality: str
     language: Optional[Language] = None
+    second_language: Optional[Language] = None
     name: str = Field(index=True)
     age: float
     occupation: str
