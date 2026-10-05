@@ -10,7 +10,13 @@ for an infant), and always to the nearest coherent value rather than a fresh dra
 """
 
 import re
+import sys
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from data.naming_cultures import THE_LANGUAGE_OF
 
 INFANT_MAX_AGE = 2
 PRESCHOOL_MAX_AGE = 5
@@ -236,8 +242,8 @@ _SURNAMES: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
     ("Yoruba", ("adewale", "adebayo", "adeyemi", "ogunleye", "babatunde", "olawale", "afolabi",
                 "oyelaran", "balogun", "adeniyi")),
 )
-# The language each people speaks, for a record that took its language from the ethnicity it had.
-_LANGUAGE_OF = {"Igbo": "Igbo", "Yoruba": "Yoruba"}
+# The language each people speaks lives with the naming cultures it belongs to, so a record that
+# took its language from the ethnicity it had moves with the same table everywhere.
 
 
 def coherent_ethnicity(name: str, ethnicity: str, religion: str) -> str:
@@ -283,7 +289,7 @@ def coherent_language(language: str, was: str, now: str) -> str:
     """
     if now == was or language.strip().lower() != was.strip().lower():
         return language
-    return _LANGUAGE_OF.get(now, language)
+    return THE_LANGUAGE_OF.get(now, language)
 
 
 def coherent_sociocultural(patient: Dict[str, Any]) -> Dict[str, Any]:
