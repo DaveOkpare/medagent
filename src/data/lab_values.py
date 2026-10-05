@@ -16,9 +16,27 @@ BAND = re.compile(r"^\s*(-?\d[\d,]*(?:\.\d+)?)\s*(?:[-–—]|to)\s*(-?\d[\d,]*(
 ONE_SIDED = re.compile(r"^\s*(<=|>=|[<>≤≥])\s*(-?\d[\d,]*(?:\.\d+)?)")
 # An upper limit, as against a lower one: `< 5` means anything at or above five is abnormal.
 UPPER_LIMITS = ("<", "<=", "≤")
-# A ratio or an exponent does not compare as a plain number: `1:320` is a higher titre than `1:80`,
-# and `2.5 x10^5` is larger than `2,000`, but neither reads that way digit by digit.
-NOT_A_PLAIN_NUMBER = re.compile(r":|\^|x\s*10")
+# A titre is a ratio, and `1:320` is a higher one than `1:80` without reading that way digit by digit.
+A_RATIO = re.compile(r":")
+# An exponent is only a problem when the two sides carry different ones: `2.5 x10^5` is larger than
+# `2,000` and does not read that way, but `5.8 x10^12/L` against `4.5-5.5 x10^12/L` is two numbers on
+# the same scale and compares exactly as it looks.
+AN_EXPONENT = re.compile(r"x\s*10\s*\^?\s*([0-9\u2070-\u2079]+)", re.I)
+SUPERSCRIPTS = str.maketrans("\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079",
+                             "0123456789")
+
+
+def _the_scale_of(written: str) -> Optional[str]:
+    """The exponent a result is written on, or `None` when it is written on none."""
+    found = AN_EXPONENT.search(written)
+    return found.group(1).translate(SUPERSCRIPTS) if found else None
+
+
+def on_the_same_scale(value: str, limits: str) -> bool:
+    """Whether a result and its range are two numbers that compare as they look."""
+    if A_RATIO.search(value) or A_RATIO.search(limits):
+        return False
+    return _the_scale_of(value) == _the_scale_of(limits)
 
 
 def reading(written: object) -> Optional[float]:
@@ -45,7 +63,7 @@ def outside_range(written_value: object, written_range: object) -> Optional[bool
         Whether the result is abnormal, or `None` when the two cannot be compared as numbers.
     """
     value, limits = str(written_value or ""), str(written_range or "")
-    if NOT_A_PLAIN_NUMBER.search(value) or NOT_A_PLAIN_NUMBER.search(limits):
+    if not on_the_same_scale(value, limits):
         return None
     measured = reading(value)
     if measured is None:

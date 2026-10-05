@@ -100,12 +100,19 @@ def test_an_abnormal_flag_is_computed_rather_than_taken_on_trust():
     assert rejection(reported, short_record(*AS_RECORDED)) is None
 
 
-def test_a_result_written_as_an_exponent_keeps_the_flag_it_came_with():
-    """`4.0 x10^12/L` does not compare as a plain number, so unflagging it would be a guess."""
+def test_a_result_written_on_its_range_s_own_scale_is_judged():
+    """`4.0 x10^12/L` against `3.8-4.8 x10^12/L` is two numbers on one scale: it reads as it looks."""
     reported = settled([panel(*[metric(held, value, band, abnormal=True)
                                 for held, value, band in COMPLETE_FBC], report_id=0)])
     settled_flags = {held["name"]: held["is_abnormal"] for held in reported[0]["metrics"]}
-    assert settled_flags["Red Blood Cell Count"] is True
+    assert settled_flags["Red Blood Cell Count"] is False
+
+
+def test_a_result_on_another_scale_than_its_range_keeps_the_flag_it_came_with():
+    """`2.5 x10^5` is larger than `2,000` and does not read that way, so unflagging it would guess."""
+    reported = settled([panel(metric("Viral Load", "2.5 x10^5 copies/mL", "< 2,000 copies/mL",
+                                     abnormal=True), report_id=0)])
+    assert reported[0]["metrics"][0]["is_abnormal"] is True
 
 
 def test_a_result_genuinely_outside_its_range_is_flagged():

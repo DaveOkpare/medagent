@@ -63,3 +63,25 @@ def test_a_range_written_with_an_en_dash_is_still_a_range():
 
 def test_a_range_written_in_words_between_the_numbers_is_still_a_range():
     assert outside_range("132 mmol/L", "135 to 145 mmol/L") is True
+
+
+# ---- a result and its range on the same scale ---------------------------------------------------
+
+def test_a_count_against_a_range_on_the_same_exponent_is_judged():
+    assert outside_range("5.8 x10^12/L", "4.5-5.5 x10^12/L") is True
+
+
+def test_a_count_inside_a_range_on_the_same_exponent_is_normal():
+    assert outside_range("4.7 x10^12/L", "4.7-6.1 x10^12/L") is False
+
+
+def test_a_superscript_exponent_reads_the_same_as_a_caret_one():
+    assert outside_range("11.7 x10⁹/L", "4.0-11.0 x10⁹/L") is True
+
+
+def test_two_different_exponents_are_not_compared():
+    assert outside_range("2.5 x10^5", "2000") is None
+
+
+def test_a_titre_is_never_compared():
+    assert outside_range("1:320", "1:80") is None

@@ -32,7 +32,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional, Tuple
+from typing import Any, Dict, FrozenSet, Iterator, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -506,12 +506,28 @@ def _stepped(label: str, aliases: Tuple[str, ...], metric: Dict[str, Any],
     return [Restated(aliases + named, unit, was, now)]
 
 
-def vary_cohort(cohort: str, dry_run: bool) -> Dict[Tuple[str, int], List[Restated]]:
-    """Move every shared figure of the five wide-ranged measurements in one cohort.
+def _only_the_wanted(shared: Dict[Tuple[str, str], int],
+                     wanted: Optional[FrozenSet[str]]) -> Dict[Tuple[str, str], int]:
+    """The shared figures of the measurements this run is for."""
+    if wanted is None:
+        return shared
+    return {key: held for key, held in shared.items() if key[0] in wanted}
+
+
+def vary_cohort(cohort: str, dry_run: bool,
+                wanted: Optional[FrozenSet[str]] = None) -> Dict[Tuple[str, int], List[Restated]]:
+    """Move every shared figure of the wide-ranged measurements in one cohort.
+
+    A measurement already settled is not moved again. One run spreads a record's readings across the
+    band its first reading sits in, and a second run has nothing to add -- but the haematocrit and
+    red cell count carried along with a haemoglobin are recomputed from where it lands, and running
+    twice walked 754 of them across their own reference ranges. So a later pass names the
+    measurements it is for, and leaves the rest exactly as the earlier pass left them.
 
     Args:
         cohort: `train` or `eval`.
         dry_run: When set, report without writing.
+        wanted: The measurements to move, or `None` for all of them.
 
     Returns:
         Visit to the figures that changed in it.
@@ -519,7 +535,7 @@ def vary_cohort(cohort: str, dry_run: bool) -> Dict[Tuple[str, int], List[Restat
     patients_file, emr_file = COHORT_FILES[cohort]
     patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    shared = shared_figures(emr)
+    shared = _only_the_wanted(shared_figures(emr), wanted)
     changed: Dict[Tuple[str, int], List[Restated]] = {}
     for patient in patients:
         mrn = patient["mrn_no"]
@@ -529,7 +545,7 @@ def vary_cohort(cohort: str, dry_run: bool) -> Dict[Tuple[str, int], List[Restat
             _restate_throughout(event, restatements)
             _restate_the_timeline(patient, event, restatements)
     # A second pass, after every record has been moved, for the readings the factors left behind.
-    still = shared_figures(emr)
+    still = _only_the_wanted(shared_figures(emr), wanted)
     for patient in patients:
         mrn = patient["mrn_no"]
         for event, restatements in stepped_off_shared_figures(mrn, emr.get(mrn) or [], still):
@@ -547,9 +563,15 @@ def main() -> None:
     """Stops one patient's laboratory figure from being hundreds of other patients' figure."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--only", default="", help="comma-separated measurements to move; all by default")
     arguments = parser.parse_args()
+    named = frozenset(name.strip() for name in arguments.only.split(",") if name.strip()) or None
+    unknown = sorted(named - set(BANDS)) if named else []
+    if unknown:
+        msg = f"no such measurement: {', '.join(unknown)}"
+        raise SystemExit(msg)
     for cohort in COHORT_FILES:
-        changed = vary_cohort(cohort, arguments.dry_run)
+        changed = vary_cohort(cohort, arguments.dry_run, named)
         figures = sum(len(restatements) for restatements in changed.values())
         patients = {mrn for mrn, _ in changed}
         print(f"{cohort}: {figures} figures moved across {len(changed)} visits, {len(patients)} patients")
