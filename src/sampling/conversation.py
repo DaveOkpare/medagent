@@ -1646,6 +1646,15 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
     if segment.get("available_media") and AbstractTask.ANALYZE_IMAGE not in tools:
         tools.append(AbstractTask.ANALYZE_IMAGE)
 
+    # A segment grounded in a named visit does not need the whole record, and sending it is what
+    # the visit index exists to avoid: list the visits, read the line that matches, fetch that one
+    # encounter. Only a segment that names no visit still has to pull everything.
+    if segment.get("linked_emr_event_indices") and AbstractTask.FETCH_PATIENT_EMR in tools:
+        tools = [AbstractTask.LIST_PATIENT_VISITS if task is AbstractTask.FETCH_PATIENT_EMR else task
+                 for task in tools]
+        if AbstractTask.FETCH_EMR_VISIT not in tools:
+            tools.insert(tools.index(AbstractTask.LIST_PATIENT_VISITS) + 1, AbstractTask.FETCH_EMR_VISIT)
+
     # This segment is explicitly grounded in a specific PAST conversation (not just the
     # clinical record) -- ground truth expects the assistant to actually recall it, the
     # same way an EMR-grounded segment expects FETCH_PATIENT_EMR above.
@@ -1656,7 +1665,8 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
     # recall already fired), ground truth also expects the assistant to consolidate it via
     # GET_USER_DATA before answering -- the holistic-reasoning pattern _RULE_8 (ai_agent_
     # system_prompt_templates.py) instructs it to follow, not just react to isolated fetches.
-    if ((AbstractTask.FETCH_PATIENT_EMR in tools or AbstractTask.RECALL_PAST_CONVERSATIONS in tools)
+    if ((AbstractTask.FETCH_PATIENT_EMR in tools or AbstractTask.FETCH_EMR_VISIT in tools
+         or AbstractTask.RECALL_PAST_CONVERSATIONS in tools)
             and AbstractTask.GET_USER_DATA not in tools):
         tools.append(AbstractTask.GET_USER_DATA)
 
