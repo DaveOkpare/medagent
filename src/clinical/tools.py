@@ -44,6 +44,24 @@ def think(_store: SessionStore, scenario: str) -> str:
     return "Thoughts recorded."
 
 
+def _asked(path: str, when_absent: dict, params: dict | None = None) -> dict:
+    """One read of the sandbox, with a plain answer where the record holds nothing.
+
+    Args:
+        path: The endpoint, below the base address.
+        when_absent: What to answer where the record has no such thing.
+        params: What to ask it, where the endpoint takes a question.
+
+    Returns:
+        What the sandbox answered.
+    """
+    response = requests.get(f"{BASE_URL}{path}", params=params or {})
+    if response.status_code == HTTPStatus.NOT_FOUND:
+        return when_absent
+    response.raise_for_status()
+    return response.json()
+
+
 def stored_emr(patient_id: str) -> Any:
     """Return a sandbox record, treating a missing patient record as empty.
 
@@ -55,6 +73,140 @@ def stored_emr(patient_id: str) -> Any:
         return NO_PRIOR_RECORD
     response.raise_for_status()
     return response.json()
+
+
+def fetch_patient_profile(_store: SessionStore, patient_id: str) -> dict:
+    """Return who this patient is: age, sex, languages, chronic conditions and circumstances.
+
+    What the record holds about the person rather than about their illnesses -- what any advice has
+    to fit. Read it before advising, not after.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        patient_id: Patient medical-record identifier.
+    """
+    return _asked(f"/patients/{patient_id}", {"patient_id": patient_id, "found": False})
+
+
+def retrieve_lab_result(_store: SessionStore, patient_id: str, test_name: str = "") -> dict:
+    """Return this patient's laboratory results, optionally only one test, across every visit.
+
+    What answers whether something is better or worse than last time, without fetching each visit.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        patient_id: Patient medical-record identifier.
+        test_name: One test to follow, e.g. `haemoglobin`. Omit for every result on file.
+    """
+    return _asked(f"/patients/{patient_id}/lab-orders",
+                  {"patient_id": patient_id, "lab_orders": []},
+                  {"test_name": test_name} if test_name else None)
+
+
+def retrieve_medication(_store: SessionStore, patient_id: str) -> dict:
+    """Return every medication this patient's record holds, most recent visit first.
+
+    Their own drugs, as against `lookup_medication_formulary`, which is the reference for a drug.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        patient_id: Patient medical-record identifier.
+    """
+    return _asked(f"/patients/{patient_id}/medications",
+                  {"patient_id": patient_id, "medications": []})
+
+
+def check_allergy_history(_store: SessionStore, patient_id: str) -> dict:
+    """Return every allergy this patient's own record states, and where it says it.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        patient_id: Patient medical-record identifier.
+    """
+    return _asked(f"/patients/{patient_id}/allergies",
+                  {"patient_id": patient_id, "allergies_recorded": []})
+
+
+def check_immunization_status(_store: SessionStore, patient_id: str) -> dict:
+    """Return the vaccines this patient's age has reached on the national schedule.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        patient_id: Patient medical-record identifier.
+    """
+    return _asked(f"/patients/{patient_id}/immunisations",
+                  {"patient_id": patient_id, "due_by_this_age": []})
+
+
+def check_drug_interaction(_store: SessionStore, drugs: str) -> dict:
+    """Return the dangerous pairs among the drugs named.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        drugs: Two or more drug names, comma separated.
+    """
+    return _asked("/drug-interactions", {"checked": drugs, "interactions": []}, {"drugs": drugs})
+
+
+def get_outbreak_alert(_store: SessionStore, nationality: str) -> dict:
+    """Return the outbreak-prone illnesses recorded recently in this patient's country.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        nationality: The patient's country, as the record writes it.
+    """
+    return _asked("/outbreak-alerts", {"nationality": nationality, "alerts": []},
+                  {"nationality": nationality})
+
+
+def search_clinical_guidelines(_store: SessionStore, query: str, category: str = "") -> dict:
+    """Return the guidance passages that answer a clinical question, with their sources.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        query: The clinical question, in words.
+        category: One clinical category to narrow to, where that is known.
+    """
+    asked = {"query": query}
+    if category:
+        asked["category"] = category
+    return _asked("/guidelines", {"query": query, "results": []}, asked)
+
+
+def calculate_growth_percentile(_store: SessionStore, age_years: float, weight_kg: float) -> dict:
+    """Return a child's weight against the WHO median for their age.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        age_years: The child's age in years.
+        weight_kg: The child's weight in kilograms.
+    """
+    return _asked("/growth-percentile", {"age_years": age_years, "weight_kg": weight_kg},
+                  {"age_years": age_years, "weight_kg": weight_kg})
+
+
+@use_scratchpad
+def report_adverse_event(_store: SessionStore, drug_name: str, description: str) -> str:
+    """Record a suspected harm from a medicine, for the pharmacovigilance report.
+
+    Args:
+        _store: Session scratchpad that records this call.
+        drug_name: The medicine suspected.
+        description: What happened, in the patient's own account where possible.
+    """
+    return f"Recorded a suspected adverse reaction to {drug_name}."
+
+
+@use_scratchpad
+def save_reminder(_store: SessionStore, what: str, when: str) -> str:
+    """Save a reminder for the patient -- a dose, an appointment, a review.
+
+    Args:
+        _store: Session scratchpad that records this call.
+        what: What the patient is to be reminded of.
+        when: When to remind them, in the patient's own terms.
+    """
+    return f"Saved a reminder: {what} ({when})."
 
 
 def list_patient_visits(_store: SessionStore, patient_id: str, with_plan: bool = True) -> dict:
@@ -380,6 +532,44 @@ CLINICAL_TOOLSET = [
     _tool("think", "Reason through a complex clinical scenario.", [
         {"name": "scenario", "type": "string", "description": "Clinical scenario", "required": True},
     ], think),
+    _tool("fetch_patient_profile", "Read who the patient is -- age, sex, languages, chronic conditions and circumstances -- which any advice has to fit.", [
+        {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+    ], fetch_patient_profile),
+    _tool("retrieve_lab_result", "Retrieve this patient's laboratory results across every visit, optionally following one test, to see whether something is better or worse than last time.", [
+        {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+        {"name": "test_name", "type": "string", "description": "One test to follow, e.g. 'haemoglobin'; omit for every result on file", "required": False},
+    ], retrieve_lab_result),
+    _tool("retrieve_medication", "Retrieve every medication this patient's record holds, most recent visit first.", [
+        {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+    ], retrieve_medication),
+    _tool("check_allergy_history", "Read every allergy this patient's own record states, and where it says it.", [
+        {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+    ], check_allergy_history),
+    _tool("check_immunization_status", "Read which vaccines this patient's age has reached on the national schedule, and what the notes mention.", [
+        {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+    ], check_immunization_status),
+    _tool("check_drug_interaction", "Check the drugs named against each other for dangerous pairs.", [
+        {"name": "drugs", "type": "string", "description": "Two or more drug names, comma separated", "required": True},
+    ], check_drug_interaction),
+    _tool("get_outbreak_alert", "Read which outbreak-prone illnesses have been recorded recently in this patient's country.", [
+        {"name": "nationality", "type": "string", "description": "The patient's country, as the record writes it", "required": True},
+    ], get_outbreak_alert),
+    _tool("search_clinical_guidelines", "Search the clinical guidance for passages that answer a question, each with the page it came from so it can be cited.", [
+        {"name": "query", "type": "string", "description": "The clinical question, in words", "required": True},
+        {"name": "category", "type": "string", "description": "One clinical category to narrow to", "required": False},
+    ], search_clinical_guidelines),
+    _tool("calculate_growth_percentile", "Weigh a child against the WHO median for their age.", [
+        {"name": "age_years", "type": "number", "description": "The child's age in years", "required": True},
+        {"name": "weight_kg", "type": "number", "description": "The child's weight in kilograms", "required": True},
+    ], calculate_growth_percentile),
+    _tool("report_adverse_event", "Record a suspected harm from a medicine, for the pharmacovigilance report.", [
+        {"name": "drug_name", "type": "string", "description": "The medicine suspected", "required": True},
+        {"name": "description", "type": "string", "description": "What happened", "required": True},
+    ], report_adverse_event),
+    _tool("save_reminder", "Save a reminder for the patient -- a dose, an appointment, a review.", [
+        {"name": "what", "type": "string", "description": "What to remind them of", "required": True},
+        {"name": "when", "type": "string", "description": "When to remind them, in the patient's own terms", "required": True},
+    ], save_reminder),
     _tool("list_patient_visits", "List every encounter in one line -- when it was, the setting, the diagnoses, and what was planned -- to find the visit that matters before fetching it.", [
         {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
         {"name": "with_plan", "type": "boolean", "description": "Carry what was decided at each visit; leave off when the diagnoses alone identify the visit", "required": False},

@@ -48,6 +48,7 @@ from pydantic import BaseModel, Field
 
 class AbstractTask(str, Enum):
     """Canonical, stable capability ids. Never shown to the generating/policy LLM -- only concrete ToolDefinition.name is."""
+    FETCH_PATIENT_PROFILE = "fetch_patient_profile"
     LIST_PATIENT_VISITS = "list_patient_visits"
     FETCH_EMR_VISIT = "fetch_emr_visit"
     FETCH_ENCOUNTER_RECORDS = "fetch_encounter_records"
@@ -122,6 +123,12 @@ class ToolDefinition(BaseModel):
 # ==========================================================================
 
 _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
+    AbstractTask.FETCH_PATIENT_PROFILE: {
+        "description": "Read who the patient is -- age, sex, the languages they speak, their chronic conditions, insurance, how far they live from care and who decides for them. What any advice has to fit, as distinct from their clinical history.",
+        "returns": "The patient's demographics, conditions and sociocultural context, or a not-found result.",
+        "nouns": ["patient_profile", "pt_demographics", "patient_record", "who_the_patient_is"],
+        "params": [{"name": "patient_id", "type": "string", "description": "Unique patient/medical record identifier", "required": True}],
+    },
     AbstractTask.LIST_PATIENT_VISITS: {
         "description": "List a patient's encounters one line each -- when it happened, the care setting, the severity, the diagnoses and what was planned -- so the right visit can be identified before any of it is retrieved.",
         "returns": "One row per encounter carrying its encounter_id, the date and time it occurred, the setting, the diagnoses, optionally the plan, and how many results, images and medications hang off it.",

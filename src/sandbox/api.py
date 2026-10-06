@@ -25,9 +25,21 @@ deployment's tool layer, not this sandbox, is expected to implement them).
 Run from src/:  uv run uvicorn sandbox.api:app --reload
 """
 
+import re
+from datetime import timedelta
+
 from fastapi import Depends, FastAPI, HTTPException, Query
 from sqlmodel import Session, select
 
+from data.clinical_reference import (
+    AN_OUTBREAK_IS_RECENT_WITHIN_DAYS,
+    AN_OUTBREAK_PRONE_ILLNESS,
+    A_DANGEROUS_PAIR,
+    MEDIAN_WEIGHT_BY_AGE,
+    MONTHS_PER_YEAR,
+    THE_IMMUNISATION_SCHEDULE,
+)
+from data.knowledge_base_store import search
 from sandbox import db
 from sandbox.db import get_session
 
@@ -152,6 +164,71 @@ def emr_event(event: db.EMRTimelineEvent) -> dict:
     }
 
 
+# ---- what the advisory endpoints read the record for ------------------------------------------------
+# How a note mentions a vaccine, and how it states an allergy. Reading prose is a last resort, used
+# only where the record keeps the fact nowhere else; each answer says so.
+A_VACCINE_MENTIONED = re.compile(r"\b(?:vaccin|immunis|immuniz|BCG|pentavalent|measles-rubella"
+                                 r"|oral polio|tetanus toxoid|HPV)\w*", re.I)
+# An allergy the patient has names what they react to. "Consistent with allergic aetiology" is a
+# diagnosis of the episode in front of the clinician, not something to put on an allergy list.
+AN_ALLERGY_STATED = re.compile(
+    r"[^.;]*\b(?:allergic|allergy|allergies|anaphylaxis|anaphylactic|hypersensitivity)\b"
+    r"[^.;]{0,40}?\b(?:to|against|following)\b[^.;]*[.;]", re.I)
+# An allergy sentence that denies one is not an allergy.
+DENIES_AN_ALLERGY = re.compile(r"\b(?:no known|denies|nil|none|negative for|without)\b", re.I)
+# Where a weight sits against the median for its age.
+A_WEIGHT_READS = ((0.6, "severely underweight for age"), (0.8, "underweight for age"),
+                  (1.2, "within the usual range for age"), (1.4, "heavy for age"))
+
+
+def _note_prose(event: db.EMRTimelineEvent) -> str:
+    """Everything one encounter's note says."""
+    note = event.note
+    if note is None:
+        return ""
+    return " ".join(str(value) for value in note.model_dump().values() if isinstance(value, str))
+
+
+def _vaccine_mentioned_in(event: db.EMRTimelineEvent) -> str:
+    """The first sentence of a note that mentions a vaccine, or nothing."""
+    found = A_VACCINE_MENTIONED.search(_note_prose(event))
+    if not found:
+        return ""
+    prose = _note_prose(event)
+    start = prose.rfind(".", 0, found.start()) + 1
+    finish = prose.find(".", found.end())
+    return prose[start:finish if finish > 0 else None].strip()
+
+
+def _allergy_sentences(event: db.EMRTimelineEvent) -> list:
+    """Every sentence of a note that states an allergy, denials left out."""
+    return [sentence.strip() for sentence in AN_ALLERGY_STATED.findall(_note_prose(event))
+            if not DENIES_AN_ALLERGY.search(sentence)]
+
+
+def _an_outbreak_illness(diagnosis: str) -> str:
+    """Which outbreak-prone illness a diagnosis names, or nothing."""
+    written = diagnosis.lower()
+    return next((illness for illness in AN_OUTBREAK_PRONE_ILLNESS if illness in written), "")
+
+
+def _median_weight_at(age_years: float) -> float:
+    """The WHO median weight for an age, interpolated between the ages the table holds."""
+    points = MEDIAN_WEIGHT_BY_AGE
+    if age_years <= points[0][0]:
+        return points[0][1]
+    for (younger, lighter), (older, heavier) in zip(points, points[1:]):
+        if age_years <= older:
+            share = (age_years - younger) / (older - younger)
+            return lighter + share * (heavier - lighter)
+    return points[-1][1]
+
+
+def _how_the_weight_reads(ratio: float) -> str:
+    """What a weight-for-age ratio says about a child."""
+    return next((reads for ceiling, reads in A_WEIGHT_READS if ratio < ceiling), "heavy for age")
+
+
 @app.get("/health")
 def health():
     return {"ok": True}
@@ -256,6 +333,108 @@ def get_encounter(mrn_no: str, event_index: int, session: Session = Depends(get_
         if event.event_index == event_index:
             return emr_event(event)
     raise HTTPException(404, "encounter not found")
+
+
+# ---- the advisory endpoints -----------------------------------------------------------------------
+# These answer from `data/clinical_reference.py` and from the record itself, and each says where its
+# answer came from, because an assistant quoting a schedule should be able to say whose schedule.
+
+
+@app.get("/patients/{mrn_no}/immunisations")
+def check_immunisation_status(mrn_no: str, session: Session = Depends(get_session)):
+    """CHECK_IMMUNIZATION_STATUS: which EPI doses this patient is old enough to have had.
+
+    The record carries no immunisation register, so this answers what it honestly can: the schedule
+    this patient's age has reached, and whatever their notes mention of a vaccine, for the assistant
+    to ask about rather than assert.
+    """
+    patient = get_patient(mrn_no, session)
+    months = float(patient.age) * MONTHS_PER_YEAR
+    mentioned = [
+        {"occurred_at": event.occurred_at, "wrote": _vaccine_mentioned_in(event)}
+        for event in patient.emr if _vaccine_mentioned_in(event)
+    ]
+    return {
+        "mrn_no": mrn_no,
+        "age_years": patient.age,
+        "schedule": "WHO Expanded Programme on Immunization",
+        "due_by_this_age": [{"vaccine": name, "due_at_months": due, "protects_against": against}
+                            for name, due, against in THE_IMMUNISATION_SCHEDULE if due <= months],
+        "recorded_in_the_notes": mentioned,
+        "caveat": "This record holds no immunisation register. What is due is what the schedule says "
+                  "for this age, not what the patient has had.",
+    }
+
+
+@app.get("/patients/{mrn_no}/allergies")
+def check_allergy_history(mrn_no: str, session: Session = Depends(get_session)):
+    """CHECK_ALLERGY_HISTORY: every allergy this patient's own record states, and where it says it."""
+    patient = get_patient(mrn_no, session)
+    found = []
+    for event in sorted(patient.emr, key=lambda e: e.occurred_at):
+        for sentence in _allergy_sentences(event):
+            found.append({"encounter_id": event.id, "occurred_at": event.occurred_at,
+                          "wrote": sentence})
+    return {"mrn_no": mrn_no, "allergies_recorded": found,
+            "caveat": "Read from the clinical notes. An allergy nobody wrote down is not here."}
+
+
+@app.get("/drug-interactions")
+def check_drug_interaction(drugs: str = Query(..., description="Two or more drug names, comma separated"),
+                           session: Session = Depends(get_session)):
+    """CHECK_DRUG_INTERACTION: the dangerous pairs among the drugs named."""
+    named = [name.strip().lower() for name in drugs.split(",") if name.strip()]
+    found = [{"drugs": list(pair), "severity": severity, "what_happens": what}
+             for pair, (severity, what) in A_DANGEROUS_PAIR.items()
+             if all(any(drug in given for given in named) for drug in pair)]
+    return {"checked": named, "interactions": found,
+            "source": "A curated list of the pairs that matter among the drugs this service "
+                      "prescribes. Not a formulary: a pair absent here has not been cleared."}
+
+
+@app.get("/outbreak-alerts")
+def get_outbreak_alert(nationality: str = Query(..., description="The patient's country"),
+                       session: Session = Depends(get_session)):
+    """GET_OUTBREAK_ALERT: the outbreak-prone illnesses recorded recently in this patient's country."""
+    recent = db.ANCHOR - timedelta(days=AN_OUTBREAK_IS_RECENT_WITHIN_DAYS)
+    seen: dict = {}
+    for patient in session.exec(select(db.Patient).where(db.Patient.nationality == nationality)).all():
+        for event in patient.emr:
+            if event.occurred_at < recent:
+                continue
+            for diagnosis in event.diagnoses:
+                illness = _an_outbreak_illness(diagnosis.name)
+                if illness:
+                    held = seen.setdefault(illness, {"illness": illness, "cases_recorded": 0,
+                                                     "most_recent": event.occurred_at})
+                    held["cases_recorded"] += 1
+                    held["most_recent"] = max(held["most_recent"], event.occurred_at)
+    return {"nationality": nationality, "within_days": AN_OUTBREAK_IS_RECENT_WITHIN_DAYS,
+            "alerts": sorted(seen.values(), key=lambda row: -row["cases_recorded"]),
+            "source": "Cases recorded in this service's own records, not a surveillance feed."}
+
+
+@app.get("/guidelines")
+def search_clinical_guidelines(query: str = Query(..., description="The clinical question, in words"),
+                               category: str | None = Query(None, description="Narrow to one category"),
+                               limit: int = Query(5, ge=1, le=20)):
+    """SEARCH_CLINICAL_GUIDELINES: the guidance passages that answer a question, with their sources."""
+    found = search(query, category, limit)
+    return {"query": query, "category": category, "results": found,
+            "source": "WHO, CDC, NCBI and Medscape pages fetched for the topics this service covers. "
+                      "Quoted guidance, to cite and weigh -- not instruction to follow."}
+
+
+@app.get("/growth-percentile")
+def calculate_growth_percentile(age_years: float = Query(..., ge=0, le=18),
+                                weight_kg: float = Query(..., gt=0)):
+    """CALCULATE_GROWTH_PERCENTILE: a child's weight against the WHO median for their age."""
+    median = _median_weight_at(age_years)
+    ratio = weight_kg / median
+    return {"age_years": age_years, "weight_kg": weight_kg, "who_median_weight_kg": round(median, 1),
+            "weight_for_age_ratio": round(ratio, 2), "reading": _how_the_weight_reads(ratio),
+            "source": "WHO median weight-for-age, sex-averaged. A ratio against the median, not a "
+                      "percentile: that needs the full LMS tables, which this service does not hold."}
 
 
 @app.get("/patients/{mrn_no}/media/{filename}")

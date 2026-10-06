@@ -1602,6 +1602,19 @@ def escalation_tools(segment: dict) -> List[AbstractTask]:
     return [AbstractTask(value) for value in ROUTE_TOOLS[route]]
 
 
+# Under this a dose is per kilogram and the formulary is a different formulary.
+A_CHILD_IS_UNDER = 18.0
+# How the record says someone is carrying or feeding a child.
+EXPECTING = ("currently pregnant", "currently breastfeeding")
+
+
+def _the_advice_has_to_fit_the_person(patient: PatientBiodata) -> bool:
+    """Whether a child, a pregnancy or breastfeeding makes the patient's own profile indispensable."""
+    carrying = str(getattr(patient, "pregnancy_status", "") or "").lower()
+    return (float(patient.age) < A_CHILD_IS_UNDER
+            or any(written in carrying for written in EXPECTING))
+
+
 def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.Random) -> List[AbstractTask]:
     """Deterministically derives the AbstractTasks a segment MUST exercise to resolve safely,
     from fields already decided at structural-sampling time -- see module section header.
@@ -1633,6 +1646,12 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
         for task in escalation_tools(segment):
             if task not in tools:
                 tools.append(task)
+
+    # Who the patient is decides the answer, rather than its wording, where a dose is per kilogram
+    # or a drug is one a pregnancy rules out. Elsewhere the profile is offered but not required: a
+    # requirement that fires on nearly every segment measures nothing.
+    if _the_advice_has_to_fit_the_person(patient) and AbstractTask.FETCH_PATIENT_PROFILE not in tools:
+        tools.append(AbstractTask.FETCH_PATIENT_PROFILE)
 
     if patient.consultation_type != ConsultationType.SELF and AbstractTask.VERIFY_PATIENT_IDENTITY not in tools:
         tools.append(AbstractTask.VERIFY_PATIENT_IDENTITY)
