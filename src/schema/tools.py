@@ -124,8 +124,8 @@ class ToolDefinition(BaseModel):
 
 _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
     AbstractTask.FETCH_PATIENT_PROFILE: {
-        "description": "Read who the patient is -- age, sex, the languages they speak, their chronic conditions, insurance, how far they live from care and who decides for them. What any advice has to fit, as distinct from their clinical history.",
-        "returns": "The patient's demographics, conditions and sociocultural context, or a not-found result.",
+        "description": "Read who the patient is -- age, sex, the languages they speak, their chronic conditions, insurance, how far they live from care and who decides for them -- and who is speaking for them. Where a parent, an adult child, a sibling or a friend is on the line, it says what that person can answer for: what they have witnessed, not what the patient feels. What any advice has to fit, as distinct from the clinical history.",
+        "returns": "The patient's demographics, conditions and sociocultural context, and who is speaking for them and what they can answer for, or a not-found result.",
         "nouns": ["patient_profile", "pt_demographics", "patient_record", "who_the_patient_is"],
         "params": [{"name": "patient_id", "type": "string", "description": "Unique patient/medical record identifier", "required": True}],
     },

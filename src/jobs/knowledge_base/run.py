@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
-from jobs.knowledge_base.page_text import sections_of
+from jobs.knowledge_base.page_text import is_a_web_page, is_the_guidance, sections_of, tidied
 
 DATA_DIR = ROOT / "data"
 TOPICS_LISTED = DATA_DIR / "kb_topics_needed.json"
@@ -128,11 +128,14 @@ def page_record(url: str, html: str, topics: List[Dict[str, Any]]) -> Dict[str, 
     """
     title, sections = sections_of(html)
     document_id = _slug(url)
-    worth_indexing = [entry for entry in sections
-                      if len(entry["text"].split()) >= A_SECTION_IS_AT_LEAST]
+    cleaned = [{"heading": tidied(entry["heading"]),
+                "text": tidied(entry["text"]).replace(A_SKIP_LINK, "").strip()}
+               for entry in sections]
+    worth_indexing = [entry for entry in cleaned
+                      if len(entry["text"].split()) >= A_SECTION_IS_AT_LEAST
+                      and is_the_guidance(entry["heading"], entry["text"])]
     passages = [{"section_id": f"{document_id}#{at}", "heading": entry["heading"],
-                 "text": entry["text"].replace(A_SKIP_LINK, "").strip(),
-                 "word_count": len(entry["text"].split())}
+                 "text": entry["text"], "word_count": len(entry["text"].split())}
                 for at, entry in enumerate(worth_indexing)]
     prose = " ".join(entry["text"] for entry in passages)
     return {
@@ -187,6 +190,11 @@ def gather(listed: List[Dict[str, Any]], already: Dict[str, Any], limit: int,
         time.sleep(REST_BETWEEN_REQUESTS_SECONDS)
         if html is None:
             failures[url] = {"url": url, "reason": refused, "http_status": status, "topics": topics}
+            continue
+        if not is_a_web_page(html):
+            failures[url] = {"url": url, "reason": "not a web page -- a PDF or an image, which needs "
+                                                   "a reader this stage does not have",
+                             "http_status": status, "topics": topics}
             continue
         record = page_record(url, html, topics)
         if record["word_count"] < TOO_SHORT_TO_BE_A_PAGE:

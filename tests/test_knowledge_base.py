@@ -99,3 +99,65 @@ def test_a_search_returns_no_more_than_it_was_asked_for():
 def test_every_hit_can_be_cited():
     found = search("cholera treatment", limit=3)
     assert all(hit["url"] and hit["section_id"] for hit in found)
+
+
+# ---- what is cleaned out of a stored page -------------------------------------------------------
+
+from jobs.knowledge_base.page_text import is_a_web_page, is_the_guidance, tidied  # noqa: E402
+from jobs.knowledge_base.tidy import tidied_sections, was_never_a_web_page  # noqa: E402
+
+
+def document(*texts: str) -> dict:
+    return {"document_id": "x", "url": "https://x/y",
+            "sections": [{"section_id": f"x#{at}", "heading": "Heading", "text": text}
+                         for at, text in enumerate(texts)]}
+
+
+def test_a_pdf_is_not_a_web_page():
+    assert not is_a_web_page("%PDF-1.5 %\xd0\xd4\xc5\xd8 1 0 obj <> endobj")
+
+
+def test_html_is():
+    assert is_a_web_page("<!DOCTYPE html><html><body>")
+
+
+def test_a_surviving_tag_is_taken_out():
+    assert tidied("Stanley Wang, <br/> MD") == "Stanley Wang, MD"
+
+
+def test_an_entity_becomes_the_punctuation_it_stands_for():
+    assert tidied("salt &amp; sugar") == "salt & sugar"
+
+
+def test_an_entity_nothing_stands_for_is_taken_out():
+    assert "&xq;" not in tidied("a &xq; b")
+
+
+def test_a_cookie_banner_is_not_guidance():
+    assert not is_the_guidance("We Use Cookies", "ACOG uses cookies and pixels to personalise")
+
+
+def test_an_author_disclosure_is_not_guidance():
+    assert not is_the_guidance("Contributor Information and Disclosures", "Stanley Wang, MD, FACC")
+
+
+def test_leaked_script_is_not_guidance():
+    assert not is_the_guidance("Types", "function (a) { return a; } var x = 1;")
+
+
+def test_real_guidance_survives_all_of_it():
+    assert is_the_guidance("Treatment", "Oral rehydration salts for most cases of cholera")
+
+
+def test_a_document_that_was_a_pdf_is_recognised_in_what_was_stored():
+    assert was_never_a_web_page(document("%PDF-1.5 %oooo 1 0 obj <> endobj 2 0 obj"))
+
+
+def test_cleaning_renumbers_the_sections_it_keeps():
+    held = document("function (x) { return 1; }" , " ".join(["treatment"] * 30))
+    kept = tidied_sections(held)
+    assert [section["section_id"] for section in kept] == ["x#0"]
+
+
+def test_a_section_too_short_to_answer_anything_is_dropped():
+    assert tidied_sections(document("Updated 1 September 2025")) == []

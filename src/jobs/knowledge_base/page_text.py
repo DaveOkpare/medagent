@@ -116,3 +116,43 @@ def prose_of(html: str) -> str:
     """Everything a page says, in the order it says it."""
     _, sections = sections_of(html)
     return "\n\n".join(f"{entry['heading']}\n{entry['text']}".strip() for entry in sections)
+
+
+# ---- what is not guidance even when it parses -------------------------------------------------------
+# A document that is not a web page at all. A PDF fed to an HTML parser comes out as the bytes it is.
+NOT_A_WEB_PAGE = re.compile(r"^\s*%PDF-|^\s*\x89PNG|^\s*GIF8|^\s*\xff\xd8\xff")
+# A tag or an entity that survived the parse, and the scripts and styles that leaked with them.
+A_SURVIVING_TAG = re.compile(r"<[a-zA-Z/!][^>]{0,200}>")
+A_SURVIVING_ENTITY = re.compile(r"&(?:[a-zA-Z]{2,10}|#\d{2,5});")
+LEAKED_CODE = re.compile(r"function\s*\(|var\s+\w+\s*=|\bdocument\.(?:getElement|write)|@media\b"
+                         r"|\{[^{}]{0,200}\}\s*[.#@a-zA-Z]")
+# The page's own apparatus: what it says about cookies, about itself, and about who wrote it.
+NOT_THE_GUIDANCE = re.compile(
+    r"\b(?:we use cookies|uses cookies|cookie (?:policy|settings|preferences)|privacy policy"
+    r"|accept all cookies|contributor information and disclosures|disclosure: nothing to disclose"
+    r"|terms of use|all rights reserved|sign in to continue|subscribe to continue)\b", re.I)
+# Entities a page writes for punctuation, which do have a plain form worth keeping.
+PUNCTUATION_ENTITIES = {"&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&apos;": "'",
+                        "&nbsp;": " ", "&ndash;": "-", "&mdash;": "--", "&rsquo;": "'",
+                        "&lsquo;": "'", "&ldquo;": '"', "&rdquo;": '"', "&hellip;": "...",
+                        "&deg;": " degrees ", "&times;": "x", "&micro;": "u"}
+
+
+def is_a_web_page(text: str) -> bool:
+    """Whether what came back is a page to read, rather than a file wearing a page's address."""
+    return not NOT_A_WEB_PAGE.match(text[:64])
+
+
+def tidied(text: str) -> str:
+    """One passage with whatever survived the parse taken out of it."""
+    for entity, plain in PUNCTUATION_ENTITIES.items():
+        text = text.replace(entity, plain)
+    text = A_SURVIVING_TAG.sub(" ", text)
+    text = A_SURVIVING_ENTITY.sub(" ", text)
+    return _tidied(text)
+
+
+def is_the_guidance(heading: str, text: str) -> bool:
+    """Whether a passage is what the page is for, rather than what it says about itself."""
+    written = f"{heading} {text}"
+    return not (NOT_THE_GUIDANCE.search(written) or LEAKED_CODE.search(written))

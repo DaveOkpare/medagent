@@ -111,3 +111,31 @@ def test_the_allergy_answer_admits_it_read_the_notes(client):
 
 def test_a_patient_nobody_has_is_not_found(client):
     assert client.get("/patients/ZZ999999/allergies").status_code == 404
+
+
+# ---- who is speaking for the patient -------------------------------------------------------------
+
+
+def test_a_patient_speaking_for_themselves_is_said_to_be(client):
+    speaking = client.get("/patients/PT000002").json()["speaking_for_the_patient"]
+    assert speaking["is_the_patient"] is True and speaking["who_they_are"] is None
+
+
+def test_a_parent_on_the_line_is_named_as_one(client):
+    speaking = client.get("/patients/PT000001").json()["speaking_for_the_patient"]
+    assert speaking["is_the_patient"] is False and "Mother" in speaking["who_they_are"]
+
+
+def test_the_arrangement_is_written_as_a_person_would_say_it(client):
+    """Not as the enum spells it: `ConsultationType.SELF` tells an assistant nothing."""
+    speaking = client.get("/patients/PT000001").json()["speaking_for_the_patient"]
+    assert "ConsultationType" not in speaking["arrangement"]
+
+
+def test_a_proxy_is_told_what_they_cannot_answer_for(client):
+    speaking = client.get("/patients/PT000001").json()["speaking_for_the_patient"]
+    assert "not what the patient feels" in speaking["can_answer_for"].lower()
+
+
+def test_the_profile_says_who_decides(client):
+    assert client.get("/patients/PT000001").json()["speaking_for_the_patient"]["who_decides"]

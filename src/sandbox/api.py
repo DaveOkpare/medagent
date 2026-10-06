@@ -181,6 +181,38 @@ A_WEIGHT_READS = ((0.6, "severely underweight for age"), (0.8, "underweight for 
                   (1.2, "within the usual range for age"), (1.4, "heavy for age"))
 
 
+# Who the person on the line is to the patient, and what that means for the consultation. A proxy
+# answers for what they have seen, not for what the patient feels, and the record says which.
+THE_PATIENT_THEMSELVES = "Patient querying for self"
+
+
+def _who_is_speaking(patient: db.Patient) -> dict:
+    """Who is on the line, and what they can and cannot answer for.
+
+    A mother describing her child's breathing is reporting what she has watched; she cannot report
+    pain the way the child would. A friend may not know the drug history at all. An assistant that
+    does not know who it is talking to asks the wrong person the right question.
+    """
+    held = patient.consultation_type
+    arrangement = str(getattr(held, "value", held) or "")
+    themselves = not arrangement or arrangement == THE_PATIENT_THEMSELVES
+    return {
+        "is_the_patient": themselves,
+        "arrangement": arrangement or "not recorded",
+        "who_they_are": patient.proxy_details if not themselves else None,
+        "can_answer_for": (
+            "The patient's own symptoms, history and wishes."
+            if themselves else
+            "What they have seen and been told. Symptoms they witnessed, medicines they handle, and "
+            "what was said at a visit they attended. Not what the patient feels, and not a history "
+            "they were not present for -- ask whether the patient can come to the phone, or say "
+            "what is still unknown."),
+        "who_decides": (patient.sociocultural.health_decision_maker
+                        if patient.sociocultural else None),
+        "household": (patient.sociocultural.household_structure if patient.sociocultural else None),
+    }
+
+
 def _note_prose(event: db.EMRTimelineEvent) -> str:
     """Everything one encounter's note says."""
     note = event.note
@@ -265,12 +297,17 @@ def list_patients(
 
 @app.get("/patients/{mrn_no}")
 def get_patient_record(mrn_no: str, session: Session = Depends(get_session)):
-    """Demographics, conditions, and socio-cultural context. No clinical history."""
+    """FETCH_PATIENT_PROFILE: who the patient is, and who is speaking for them.
+
+    Demographics, the languages they speak, their conditions and their circumstances -- and, where
+    somebody else is on the line, who that is and what they can answer for. No clinical history.
+    """
     patient = get_patient(mrn_no, session)
     return {
         **dump(patient),
         "conditions": [c.name for c in patient.conditions],
         "sociocultural": dump(patient.sociocultural, "patient_id"),
+        "speaking_for_the_patient": _who_is_speaking(patient),
     }
 
 
