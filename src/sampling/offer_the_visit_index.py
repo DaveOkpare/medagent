@@ -11,8 +11,8 @@ ask for. Not the whole chart, and not the route: requiring the index as well wou
 assistant on following a sequence rather than on reaching the encounter the segment turns on.
 
 The offered namespace is where the route lives. A session that could reach for the record can reach
-for the index and for one visit too, so all three are offered wherever the record was, and choosing
-the cheap path is the behaviour worth measuring.
+for the index, for one visit, and for what was recorded alongside that visit, so all of them are
+offered wherever the record was, and choosing the cheap path is the behaviour worth measuring.
 
 Usage:
     python src/sampling/offer_the_visit_index.py [--dry-run]
@@ -35,7 +35,10 @@ COHORT_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"
 WHOLE_RECORD = "fetch_patient_emr"
 THE_VISIT_INDEX = "list_patient_visits"
 ONE_VISIT = "fetch_emr_visit"
-THE_PAIR = (THE_VISIT_INDEX, ONE_VISIT)
+ITS_RECORDS = "fetch_encounter_records"
+# The route a session may take instead of pulling the chart: find the visit, read it, and read what
+# was recorded alongside it where the note alone does not settle the question.
+THE_ROUTE = (THE_VISIT_INDEX, ONE_VISIT, ITS_RECORDS)
 
 
 def asking_for_the_visit(tools: List[str]) -> List[str]:
@@ -60,7 +63,7 @@ def asking_for_the_visit(tools: List[str]) -> List[str]:
 
 
 def offering_the_index(tools: List[str]) -> List[str]:
-    """What a session may reach for: the index and one visit, beside the whole record it had.
+    """What a session may reach for: the index, one visit and its records, beside the whole record.
 
     Args:
         tools: The namespace as it stands.
@@ -71,7 +74,7 @@ def offering_the_index(tools: List[str]) -> List[str]:
     settled: List[str] = []
     for tool in tools:
         if tool == WHOLE_RECORD:
-            settled.extend(name for name in THE_PAIR if name not in settled)
+            settled.extend(name for name in THE_ROUTE if name not in settled)
         if tool not in settled:
             settled.append(tool)
     return settled

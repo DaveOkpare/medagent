@@ -1,6 +1,7 @@
 """Putting the visit index in front of the whole record, where a segment knows its visit."""
 
 from sampling.offer_the_visit_index import (
+    ITS_RECORDS,
     ONE_VISIT,
     THE_VISIT_INDEX,
     WHOLE_RECORD,
@@ -82,13 +83,19 @@ def test_the_namespace_gains_the_index_and_the_visit_without_losing_the_record()
     """All three are offered: choosing the cheap path is the behaviour worth measuring."""
     one = session(segment())
     offered_the_index(one)
-    assert one["tool_list"] == [THE_VISIT_INDEX, ONE_VISIT, WHOLE_RECORD, "get_user_data"]
+    assert one["tool_list"] == [THE_VISIT_INDEX, ONE_VISIT, ITS_RECORDS, WHOLE_RECORD, "get_user_data"]
 
 
 def test_a_namespace_without_the_record_is_not_given_the_index():
     one = session(segment(), offered=("get_user_data", "log_triage_outcome"))
     offered_the_index(one)
     assert one["tool_list"] == ["get_user_data", "log_triage_outcome"]
+
+
+def test_the_records_fetch_is_offered_too():
+    one = session(segment())
+    offered_the_index(one)
+    assert ITS_RECORDS in one["tool_list"] and ITS_RECORDS not in one["segments"][0]["mandatory_tools"]
 
 
 def test_nothing_is_listed_twice():
