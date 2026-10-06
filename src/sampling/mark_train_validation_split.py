@@ -1,27 +1,21 @@
 """
-Marks a stratified 10% of data/session_seeds.json's sessions is_eval=True, for
-use as a held-out validation split during training.
+Holds a tenth of the patients out of training, whole, as the validation split.
 
-NOTE on repurposing `is_eval`: this field already existed, previously written
-by select_benchmark_sessions.py to flag a ~150-250-session *hardest-difficulty*
-benchmark subset (a different concept -- adversarial stress-testing, not a
-representative validation split; the real benchmark/eval cohort for that
-purpose is the separate data/session_seeds_eval.json file, 229 patients, built
-after select_benchmark_sessions.py was written). Per explicit request this
-field is repurposed here to mean "held-out training validation sample" going
-forward; running this script overwrites whatever select_benchmark_sessions.py
-last wrote to it. If both purposes are ever needed simultaneously, they should
-get distinct field names -- flagged, not resolved, by this script.
+The split used to be drawn session by session, and a patient's other sessions stayed in training.
+That leaks: all 392 patients with a validation session also had a training one, 279 of the 620
+validation citations pointed at a visit training had already seen, and 30 validation segments looked
+back at a conversation training held. A model measured on that is being asked about people it has
+already met.
 
-Stratifies proportionally across (discussion_type, expected_outcome) jointly
-(the two fields most predictive of what a session is actually testing) so the
-validation sample's own distribution mirrors the full corpus's, rather than
-either a hardest-only or a uniformly-random sample that could over/under-
-represent a rare combination. Within each stratum, sessions are chosen by
-weighted-without-replacement (Efraimidis-Spirakis, rng.random() ** (1/1) here
-since within a stratum every session is equally likely -- i.e. plain random
-sampling) so a rerun with a different --seed reshuffles which sessions land in
-validation without changing the per-stratum proportions.
+So the unit is the patient. Every session a held-out patient has is held out with them, and nothing
+in validation -- not a visit, not an earlier conversation, not a clinician, not a household -- is
+anything training was shown.
+
+The sample is stratified so what validation tests still mirrors the corpus. A patient is filed by
+their complexity tier and by whether they have a clinical record at all, because those two decide
+what their sessions can be about: a Tier 1 patient with no record cannot carry a chart-grounded
+conversation, and holding out too many of either would leave validation measuring something the
+training distribution does not contain.
 
 Usage:
     python src/sampling/mark_train_validation_split.py [--fraction 0.1] [--seed N] [--dry-run]
@@ -33,64 +27,83 @@ import random
 import sys
 from collections import defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
-from data.corpus_files import write
+from typing import Any, Dict, List, Set, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
-SESSIONS_PATH = Path(__file__).resolve().parents[1] / "data" / "session_seeds.json"
+from data.corpus_files import write
+
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+SESSIONS_PATH = DATA_DIR / "session_seeds.json"
+PATIENTS_PATH = DATA_DIR / "patients.json"
 
 
-def _session_stratum(session: Dict[str, Any]) -> Tuple[str, str]:
-    """The joint (discussion_type, expected_outcome) of a session's FIRST
-    segment -- a session can carry up to 4 segments of different types, but its
-    first segment sets the scenario a reviewer would file it under."""
-    first_seg = session["segments"][0]
-    return first_seg["discussion_type"], first_seg["expected_outcome"]
+def patient_stratum(patient: Dict[str, Any]) -> Tuple[str, bool]:
+    """What kind of patient this is, for keeping validation's mix like the corpus's.
+
+    Args:
+        patient: The patient's biodata entry.
+
+    Returns:
+        Their complexity tier, and whether they have a clinical record to ground a conversation in.
+    """
+    return str(patient.get("tier") or "unknown"), bool(patient.get("has_clinical_notes"))
 
 
-def stratified_validation_keys(session_seeds: Dict[str, Any], fraction: float,
-                                rng: random.Random) -> set:
-    by_stratum: Dict[Tuple[str, str], List[Tuple[str, str]]] = defaultdict(list)
+def held_out_patients(patients: List[Dict[str, Any]], fraction: float,
+                      rng: random.Random) -> Set[str]:
+    """Which patients are kept out of training entirely.
+
+    Args:
+        patients: The cohort's biodata entries.
+        fraction: What share of each stratum to hold out.
+        rng: The source of the draw, seeded by the caller so a run repeats.
+
+    Returns:
+        The record numbers held out.
+    """
+    by_stratum: Dict[Tuple[str, bool], List[str]] = defaultdict(list)
+    for patient in patients:
+        by_stratum[patient_stratum(patient)].append(patient["mrn_no"])
+    held: Set[str] = set()
+    for stratum in sorted(by_stratum):
+        members = sorted(by_stratum[stratum])
+        rng.shuffle(members)
+        held.update(members[:round(len(members) * fraction)])
+    return held
+
+
+def _marked(session_seeds: Dict[str, Any], held: Set[str]) -> Tuple[int, int]:
+    """Mark every session of a held-out patient, and clear the rest. Returns (held, in all)."""
+    sessions = marked = 0
     for mrn_no, record in session_seeds.items():
-        for session in record["sessions"]:
-            by_stratum[_session_stratum(session)].append((mrn_no, session["session_id"]))
-
-    selected = set()
-    for stratum_sessions in by_stratum.values():
-        rng.shuffle(stratum_sessions)
-        n_take = round(len(stratum_sessions) * fraction)
-        selected.update(stratum_sessions[:n_take])
-    return selected
+        for session in record.get("sessions") or []:
+            sessions += 1
+            session["is_eval"] = mrn_no in held
+            marked += session["is_eval"]
+    return marked, sessions
 
 
 def main() -> None:
+    """Hold a tenth of the patients out of training."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fraction", type=float, default=0.10)
     parser.add_argument("--seed", type=int, default=20260912)
-    parser.add_argument("--dry-run", action="store_true")
-    args = parser.parse_args()
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
 
+    patients = json.loads(PATIENTS_PATH.read_text(encoding="utf-8"))
     session_seeds = json.loads(SESSIONS_PATH.read_text(encoding="utf-8"))
-    rng = random.Random(args.seed)
-    selected_keys = stratified_validation_keys(session_seeds, args.fraction, rng)
+    held = held_out_patients(patients, arguments.fraction, random.Random(arguments.seed))
+    marked, sessions = _marked(session_seeds, held)
 
-    n_total = n_true = 0
-    for mrn_no, record in session_seeds.items():
-        for session in record["sessions"]:
-            n_total += 1
-            session["is_eval"] = (mrn_no, session["session_id"]) in selected_keys
-            n_true += session["is_eval"]
-
-    print(f"Marked {n_true}/{n_total} sessions ({100 * n_true / n_total:.1f}%) is_eval=True "
-          f"(target {100 * args.fraction:.0f}%), stratified by (discussion_type, expected_outcome).")
-
-    if args.dry_run:
+    print(json.dumps({"patients_held_out": len(held), "patients": len(patients),
+                      "sessions_held_out": marked, "sessions": sessions,
+                      "share_of_sessions": round(100 * marked / max(1, sessions), 1)}, indent=1))
+    if arguments.dry_run:
         print("--dry-run: not writing.")
         return
-
     write(SESSIONS_PATH, session_seeds)
-    print(f"Wrote {SESSIONS_PATH}")
 
 
 if __name__ == "__main__":

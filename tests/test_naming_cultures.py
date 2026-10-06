@@ -193,3 +193,50 @@ def test_a_list_in_the_wrong_order_is_put_right():
 
 def test_a_patient_with_no_language_recorded_speaks_none():
     assert spoken_by(speaking("Grace Daniel", None)) == []
+
+
+# ---- the language a patient speaks at home ---------------------------------------------------
+
+from data.naming_cultures import THE_MOTHER_TONGUE_OF  # noqa: E402
+from sampling.give_the_patient_their_own_language import (  # noqa: E402
+    mother_tongue_of,
+    spoken_by as spoken_at_home,
+)
+
+
+def person(ethnicity: str, language) -> dict:
+    return {"sociocultural": {"ethnicity": ethnicity}, "language": language}
+
+
+def test_every_mother_tongue_is_one_the_corpus_can_write():
+    from schema.patients import Language
+    assert not {tongue for tongue in THE_MOTHER_TONGUE_OF.values()} - {m.value for m in Language}
+
+
+def test_a_rwandan_speaks_kinyarwanda_before_french():
+    assert spoken_at_home(person("Banyarwanda", ["French"])) == ["Kinyarwanda", "French"]
+
+
+def test_the_language_of_the_street_is_kept_not_replaced():
+    assert spoken_at_home(person("Kikuyu", ["Swahili"])) == ["Gikuyu", "Swahili"]
+
+
+def test_an_ewe_patient_is_not_an_akan_speaker():
+    assert spoken_at_home(person("Ewe", ["Akan"])) == ["Ewe", "Akan"]
+
+
+def test_a_patient_already_speaking_their_own_tongue_is_unchanged():
+    assert spoken_at_home(person("Igbo", ["Igbo", "English"])) == ["Igbo", "English"]
+
+
+def test_a_people_this_corpus_cannot_name_keeps_what_it_had():
+    """Adding a language nobody can spell helps nobody."""
+    assert spoken_at_home(person("South African Coloured", ["Afrikaans"])) == ["Afrikaans"]
+
+
+def test_a_language_is_never_listed_twice():
+    assert spoken_at_home(person("Igbo", ["Igbo", "Igbo"])) == ["Igbo"]
+
+
+def test_a_people_with_no_tongue_on_file_reports_none():
+    assert mother_tongue_of(person("Nyakyusa", ["Swahili"])) == ""

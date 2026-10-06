@@ -110,3 +110,50 @@ def places_the_person(name: str) -> Optional[str]:
     placed = {_PEOPLE_BY_NAME[part.lower()] for part in name.split()
               if len(part) >= A_NAME_IS_AT_LEAST and part.lower() in _PEOPLE_BY_NAME}
     return placed.pop() if len(placed) == 1 else None
+
+
+# ---- what a people speaks at home ------------------------------------------------------------------
+# The language a people's own name for itself goes with. A record that gives a Rwandan French and no
+# Kinyarwanda, or an Ibibio patient Pidgin and nothing else, has recorded the language of the street
+# and left out the language of the house -- and the house is where a patient describes a symptom.
+#
+# Only peoples whose language is not in doubt are listed. A people whose tongue this table does not
+# know keeps whatever the record already gave it, which is the regional lingua franca and is not
+# wrong, only incomplete.
+THE_MOTHER_TONGUE_OF: Dict[str, str] = {
+    # Nigeria
+    "Igbo": "Igbo", "Yoruba": "Yoruba", "Yoruba (Nagot)": "Yoruba", "Hausa": "Hausa",
+    "Efik": "Efik", "Ibibio": "Ibibio", "Tiv": "Tiv", "Ijaw": "Izon", "Kalabari (Ijaw)": "Izon",
+    "Edo": "Edo", "Urhobo": "Urhobo", "Kanuri": "Kanuri", "Nupe": "Nupe",
+    # Rwanda, Burundi and the Great Lakes
+    "Banyarwanda": "Kinyarwanda", "Barundi": "Kirundi",
+    "Muganda": "Luganda", "Musoga": "Lusoga", "Munyankole": "Runyankole", "Acholi": "Acholi",
+    "Langi": "Lango", "Iteso": "Ateso",
+    # Kenya and Tanzania
+    "Kikuyu": "Gikuyu", "Luo": "Dholuo", "Kalenjin": "Kalenjin", "Kamba": "Kikamba",
+    "Luhya": "Luhya", "Meru": "Kimeru", "Chagga": "Kichagga", "Nyamwezi": "Nyamwezi",
+    "Sukuma": "Sukuma", "Swahili (Zanzibari)": "Swahili", "Maasai": "Maa",
+    # Ghana, Togo, Benin and Ivory Coast
+    "Akan": "Akan", "Akan (Ashanti)": "Akan", "Akan (Fante)": "Akan", "Akan (Baoule)": "Baoule",
+    "Ewe": "Ewe", "Ga": "Ga", "Dagomba": "Dagbani", "Kabye": "Kabiye", "Fon": "Fon",
+    "Bariba": "Bariba", "Dioula": "Dioula", "Senufo": "Senufo",
+    # Southern Africa
+    "Zulu": "Zulu", "Xhosa": "Xhosa", "Tswana": "Setswana", "Sotho": "Southern Sotho",
+    "Basotho": "Southern Sotho", "Basotho (South Africa)": "Southern Sotho",
+    "Basotho (Lesotho)": "Southern Sotho", "Afrikaner": "Afrikaans", "Shona": "Shona",
+    "Ndebele": "Ndebele", "Bemba": "Bemba", "Tonga": "Tonga", "Nyanja": "Nyanja",
+    "Lozi": "Lozi", "Tumbuka": "Tumbuka", "Herero": "Herero", "Ovambo": "Oshiwambo",
+    # Central Africa
+    "Luba": "Tshiluba", "Kongo": "Kikongo", "Congolese (Bangala)": "Lingala", "Mbochi": "Mbochi",
+    "Beti-Pahuin": "Ewondo", "Bamileke": "Bamileke",
+    # West Africa, Sahel and the Horn
+    "Wolof": "Wolof", "Serer": "Serer", "Bambara": "Bambara", "Malinke": "Maninka",
+    "Susu": "Susu", "Temne": "Temne", "Limba": "Limba", "Mende": "Mende", "Krio": "Krio",
+    "Fulani (Peul)": "Fula", "Songhai": "Songhai", "Zarma-Songhai": "Zarma", "Tuareg": "Tamasheq",
+    "Somali": "Somali", "Amhara": "Amharic", "Oromo": "Oromo", "Tigrinya": "Tigrinya",
+    "Tigre": "Tigre", "Afar": "Afar", "Sidama": "Sidamo",
+    # North Africa and the Arab-speaking Sahel
+    "Egyptian": "Arabic", "Egyptian Arab": "Arabic", "Arab-Moroccan": "Arabic",
+    "Sudanese Arab": "Arabic", "Arab Chadian": "Arabic", "Amazigh (Berber)": "Tamazight",
+    "Beja": "Beja", "Fur": "Fur", "Sara": "Sara", "Toubou": "Tedaga", "Saho": "Saho",
+}
