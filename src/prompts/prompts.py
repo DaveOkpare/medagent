@@ -746,6 +746,21 @@ THIS SEGMENT, AS DECIDED
 THE TOOLS THIS SEGMENT MUST EXERCISE
 {tools_block}
 
+THE TOOLS IT MAY ALSO REACH FOR
+{available_tools_block}
+
+WHAT THE ASSISTANT IS BUILDING UP ABOUT THIS PATIENT
+{patient_state_block}
+
+WHAT THE GUIDANCE SAYS ABOUT THIS CONDITION
+These are the passages the assistant's own guideline search returns for this topic. Write the brief
+against them: what a safe answer has to contain here, and what it must not leave out.
+{guidance_block}
+
+THE OTHER SEGMENTS OF THIS SAME CHAT, AS THEY ARE WRITTEN NOW
+Yours must not read like these. Do not open the way they open, and do not reuse their phrasing.
+{sibling_briefs_block}
+
 THE BRIEF THIS SEGMENT CARRIES NOW, WHICH YOURS REPLACES
 Keep anything in it that is still true -- particularly any note appended at the end about a
 photo, a cultural detail or a hard-case design, which carries facts nothing else here states.

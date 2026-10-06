@@ -161,3 +161,23 @@ def test_cleaning_renumbers_the_sections_it_keeps():
 
 def test_a_section_too_short_to_answer_anything_is_dropped():
     assert tidied_sections(document("Updated 1 September 2025")) == []
+
+
+# ---- what a page is about, against what it mentions ------------------------------------------------
+
+
+def test_a_page_about_the_thing_asked_about_wins():
+    """A passage inside a page titled for the condition beats a passing mention elsewhere."""
+    found = search("Influenza", limit=1)
+    assert found and "Influenza" in str(found[0]["title"])
+
+
+def test_a_numeral_is_a_word_worth_matching():
+    """Without it, "type 2 diabetes" and "type 1 diabetes" are the same question."""
+    from data.knowledge_base_store import _words
+    assert "2" in _words("type 2 diabetes mellitus")
+
+
+def test_a_category_alongside_the_condition_does_not_drown_it():
+    found = search("Influenza Respiratory Health (Acute & Chronic)", limit=1)
+    assert found and "Influenza" in str(found[0]["title"])

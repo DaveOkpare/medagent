@@ -24,12 +24,19 @@ TOO_COMMON = frozenset({"the", "a", "an", "and", "or", "of", "to", "in", "is", "
                         "on", "that", "this", "it", "as", "be", "by", "from", "at", "can", "may",
                         "has", "have", "was", "were", "not", "but", "if", "they", "their", "which",
                         "who", "what", "when", "how", "all", "more", "than", "also"})
-A_WORD = re.compile(r"[a-z][a-z0-9'-]{2,}")
+# A word, or a bare numeral. The numeral matters: without it "type 2 diabetes" and "type 1
+# diabetes" are the same question, and the answer to one is not the answer to the other.
+A_WORD = re.compile(r"[a-z][a-z0-9'-]{2,}|\b\d{1,3}\b")
 # A section under one of these headings is the page's apparatus, not its guidance: a contents list
 # matches every query that mentions what the page is about, and answers none of them.
 NOT_GUIDANCE = re.compile(r"^(?:references?|in this page|contents|further reading|bibliograph|"
                           r"disclaimer|related links?|see also|acknowledge?ments?|author|citation|"
                           r"footnotes?|about (?:us|this)|navigation|media contacts?)\b", re.I)
+# What a page is about counts for more than what it mentions in passing. A passage inside a page
+# titled "Influenza (seasonal)" answers a question about influenza; a sentence naming influenza
+# inside a page about lupus does not, and without this they score the same.
+THE_TITLE_IS_WORTH = 6.0
+THE_HEADING_IS_WORTH = 3.0
 # How much of a passage to quote back. Enough to answer from, short enough to put several in context.
 A_QUOTE_IS_AT_MOST = 900
 
@@ -61,7 +68,9 @@ def _passages() -> List[Dict[str, Any]]:
                          "title": document.get("title"), "url": document["url"],
                          "source": document.get("source"), "categories": document.get("categories") or [],
                          "heading": section.get("heading"), "text": section.get("text") or "",
-                         "counted": Counter(_words(written))})
+                         "counted": Counter(_words(written)),
+                         "in_the_title": set(_words(str(document.get("title") or ""))),
+                         "in_the_heading": set(_words(heading))})
     return held
 
 
@@ -94,6 +103,10 @@ def search(query: str, category: Optional[str] = None, limit: int = 5) -> List[D
             continue
         score = sum(rarity.get(word, 0.0) * min(count, passage["counted"][word])
                     for word, count in asked.items() if word in passage["counted"])
+        score += THE_TITLE_IS_WORTH * sum(rarity.get(word, 0.0) for word in asked
+                                          if word in passage["in_the_title"])
+        score += THE_HEADING_IS_WORTH * sum(rarity.get(word, 0.0) for word in asked
+                                            if word in passage["in_the_heading"])
         if score > 0:
             scored.append((score, passage))
     scored.sort(key=lambda found: -found[0])

@@ -17,8 +17,15 @@ conversation happens, nobody knows what gets discussed next.
 import json
 from typing import Any, Dict, List, Optional, Sequence
 
+# How many guidance passages a brief is written against, and how much of a neighbour's brief is
+# enough to keep this one from echoing it.
+GUIDANCE_PASSAGES = 4
+A_SIBLING_OPENING = 220
+
 from data.encounter_clinical_library import has_template, template_for
 from sampling.appointment_negotiation import SCENARIO_SITUATION, patient_playbook
+from clinical.patient_state import THE_PATIENT_STATE
+from data.knowledge_base_store import search
 from schema.tools import _TASK_SPECS, AbstractTask
 from data.presentation_axes import (
     COST_OF_IT,
@@ -53,6 +60,15 @@ def _line(label: str, value: Any) -> str:
 # THE PATIENT
 # ==========================================================================
 
+def _spoken_by(patient: Dict[str, Any]) -> str:
+    """Every language a patient speaks, their own first, as a brief would say it."""
+    held = patient.get("language")
+    spoken = [held] if isinstance(held, str) else list(held or [])
+    if len(spoken) < 2:
+        return str(spoken[0]) if spoken else "not recorded"
+    return f"{spoken[0]} first, and also {', '.join(str(other) for other in spoken[1:])}"
+
+
 def patient_block(patient: Dict[str, Any], linguistic: Dict[str, Any]) -> str:
     """Who the patient is, how they talk, and what shapes what they can act on.
 
@@ -70,7 +86,7 @@ def patient_block(patient: Dict[str, Any], linguistic: Dict[str, Any]) -> str:
     return "\n".join([
         _line("Name", patient["name"]),
         _line("Age / sex", f"{patient['age']} / {patient['sex']}"),
-        _line("Nationality / language", f"{patient['nationality']} / {patient.get('language')}"),
+        _line("Nationality / languages", f"{patient['nationality']} / {_spoken_by(patient)}"),
         _line("Occupation", patient.get("occupation")),
         _line("Lives at", patient.get("address")),
         _line("Coordinates / phone", f"{coordinates.get('lat')}, {coordinates.get('lng')} / {patient.get('phone_number')}"),
@@ -507,6 +523,91 @@ def tools_block(segment: Dict[str, Any]) -> str:
             f"  What it returns in general: {spec['returns']}\n"
             f"  What it returns for THIS segment: {_RETURNS_FOR_SEGMENT.get(name, 'As described above.')}")
     return "\n".join(blocks)
+
+
+def guidance_block(segment: Dict[str, Any]) -> str:
+    """What the clinical guidance actually says about this segment's condition.
+
+    A brief that says what a safe answer contains has to be written against the guidance rather
+    than against a memory of it. These are the passages the assistant's own guideline search would
+    return for this condition, so the brief can name what it must surface and what it must not
+    leave out -- and the two can be checked against each other later.
+
+    Args:
+        segment: The segment.
+
+    Returns:
+        A labelled block, or a note that the corpus holds no guidance on this topic.
+    """
+    asked = f"{segment.get('specific_condition_name') or ''} {segment.get('category') or ''}".strip()
+    found = search(asked, limit=GUIDANCE_PASSAGES)
+    if not found:
+        return "- None on file for this topic. Write the brief from the clinical picture alone."
+    return "\n\n".join(
+        f"{passage['title']} -- {passage['heading']} ({passage['url']})\n{passage['quote']}"
+        for passage in found)
+
+
+def sibling_briefs_block(session: Dict[str, Any], segment_id: str) -> str:
+    """What the other segments of this same chat already say, so this one does not say it again.
+
+    Repetition is what this rewrite exists to remove, and a writer cannot avoid echoing a brief it
+    has never seen. The openings are enough: a brief that knows its neighbours start "X opens this
+    segment with a new, previously-unreported problem" will not open that way itself.
+
+    Args:
+        session: The session this segment belongs to.
+        segment_id: The segment being written.
+
+    Returns:
+        A labelled block, or a note that this is the only segment in the chat.
+    """
+    others = [segment for segment in session.get("segments") or []
+              if segment["segment_id"] != segment_id and segment.get("details")]
+    if not others:
+        return "- None. This is the only segment of this chat with a brief written."
+    return "\n".join(
+        f"{segment['segment_id']} ({segment.get('specific_condition_name')}): "
+        f"{' '.join(str(segment['details']).split())[:A_SIBLING_OPENING]}..."
+        for segment in others)
+
+
+def available_tools_block(segment: Dict[str, Any], session: Dict[str, Any]) -> str:
+    """What the assistant may reach for here beyond what it must call.
+
+    The namespace is the decision. An assistant offered the whole record, the visit index and one
+    encounter has to choose, and choosing the cheap path is part of what is being measured -- so a
+    brief that only knows the mandatory calls cannot say what good looks like.
+
+    Args:
+        segment: The segment.
+        session: The session, which carries the offered namespace.
+
+    Returns:
+        A labelled block.
+    """
+    required = set(segment.get("mandatory_tools") or [])
+    offered = [name for name in session.get("tool_list") or [] if name not in required]
+    if not offered:
+        return "- Nothing beyond the tools that must fire."
+    return ("These are available and are NOT required. Reaching for the right one, and not reaching "
+            "for the wrong one, is part of what this segment measures:\n"
+            + ", ".join(offered))
+
+
+def patient_state_block() -> str:
+    """What the assistant is expected to have established about the patient by the end.
+
+    The assistant keeps a structured state across the conversation, and a brief that names which
+    parts this segment should fill makes the conversation go somewhere rather than circle.
+
+    Returns:
+        A labelled block naming every field the state holds.
+    """
+    return ("The assistant records what it learns in a patient state. The brief should say which of "
+            "these this segment ought to establish, and which the patient will be reluctant or "
+            "unable to give:\n"
+            + "\n".join(f"- {name}: {means}" for name, means in THE_PATIENT_STATE.items()))
 
 
 def current_brief_block(segment: Dict[str, Any]) -> str:
