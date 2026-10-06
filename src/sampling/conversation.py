@@ -1646,14 +1646,14 @@ def derive_mandatory_tools(segment: dict, patient: PatientBiodata, rng: random.R
     if segment.get("available_media") and AbstractTask.ANALYZE_IMAGE not in tools:
         tools.append(AbstractTask.ANALYZE_IMAGE)
 
-    # A segment grounded in a named visit does not need the whole record, and sending it is what
-    # the visit index exists to avoid: list the visits, read the line that matches, fetch that one
-    # encounter. Only a segment that names no visit still has to pull everything.
+    # A segment grounded in a named visit is about that visit, so what it cannot be completed
+    # without is that visit's own record -- not the whole chart, and not any particular route to it.
+    # LIST_PATIENT_VISITS is the fast route and is offered beside it (sampling/supplementary_tools.py),
+    # but requiring it here would grade the assistant on following a sequence rather than on reaching
+    # the encounter the segment turns on.
     if segment.get("linked_emr_event_indices") and AbstractTask.FETCH_PATIENT_EMR in tools:
-        tools = [AbstractTask.LIST_PATIENT_VISITS if task is AbstractTask.FETCH_PATIENT_EMR else task
+        tools = [AbstractTask.FETCH_EMR_VISIT if task is AbstractTask.FETCH_PATIENT_EMR else task
                  for task in tools]
-        if AbstractTask.FETCH_EMR_VISIT not in tools:
-            tools.insert(tools.index(AbstractTask.LIST_PATIENT_VISITS) + 1, AbstractTask.FETCH_EMR_VISIT)
 
     # This segment is explicitly grounded in a specific PAST conversation (not just the
     # clinical record) -- ground truth expects the assistant to actually recall it, the

@@ -1,14 +1,18 @@
 """
 Puts the visit index in front of the whole record, wherever a segment already knows which visit.
 
-Five thousand two hundred segments require the assistant to fetch the record, and 5,197 of them
-name the visit they are about -- 5,008 name exactly one. Sending a whole longitudinal record to
-answer a question about one visit is what the index exists to avoid: list the visits, read the line
-that matches, fetch that encounter. So those segments ask for the pair instead, and the three that
-name no visit keep the fetch they have.
+Five thousand two hundred segments require the assistant to read the record, and 5,197 of them name
+the visit they are about -- 5,008 name exactly one. Sending a whole longitudinal record to answer a
+question about one visit is what the index exists to avoid: list the visits, read the line that
+matches, fetch that encounter.
 
-The offered namespace follows the same rule, but more gently: a session that could reach for the
-record can reach for the index too, so both are offered wherever the record was.
+What those segments cannot be completed without is that visit's own record, so that is what they
+ask for. Not the whole chart, and not the route: requiring the index as well would grade the
+assistant on following a sequence rather than on reaching the encounter the segment turns on.
+
+The offered namespace is where the route lives. A session that could reach for the record can reach
+for the index and for one visit too, so all three are offered wherever the record was, and choosing
+the cheap path is the behaviour worth measuring.
 
 Usage:
     python src/sampling/offer_the_visit_index.py [--dry-run]
@@ -34,33 +38,52 @@ ONE_VISIT = "fetch_emr_visit"
 THE_PAIR = (THE_VISIT_INDEX, ONE_VISIT)
 
 
-def _with_the_pair(tools: List[str], instead_of_the_record: bool) -> List[str]:
-    """One tool list with the index pair put where the whole-record fetch stood.
+def asking_for_the_visit(tools: List[str]) -> List[str]:
+    """What a segment about one visit cannot be completed without.
+
+    That visit's own record, and nothing about the route to it. The index is the fast way to find
+    which visit it is and is offered beside this, but requiring it would grade the assistant on
+    following a sequence rather than on reaching the encounter the segment turns on.
 
     Args:
         tools: The list as it stands.
-        instead_of_the_record: Whether the whole-record fetch should give way to the pair, rather
-            than simply be joined by it.
 
     Returns:
         A new list, in the order the caller had, with nothing listed twice.
     """
     settled: List[str] = []
     for tool in tools:
-        if tool != WHOLE_RECORD:
-            if tool not in settled:
-                settled.append(tool)
-            continue
-        settled.extend(name for name in THE_PAIR if name not in settled)
-        if not instead_of_the_record and tool not in settled:
+        wanted = ONE_VISIT if tool in (WHOLE_RECORD, THE_VISIT_INDEX) else tool
+        if wanted not in settled:
+            settled.append(wanted)
+    return settled
+
+
+def offering_the_index(tools: List[str]) -> List[str]:
+    """What a session may reach for: the index and one visit, beside the whole record it had.
+
+    Args:
+        tools: The namespace as it stands.
+
+    Returns:
+        A new list, in the order the caller had, with nothing listed twice.
+    """
+    settled: List[str] = []
+    for tool in tools:
+        if tool == WHOLE_RECORD:
+            settled.extend(name for name in THE_PAIR if name not in settled)
+        if tool not in settled:
             settled.append(tool)
     return settled
 
 
 def segments_that_know_their_visit(session: Dict[str, Any]) -> Iterator[Dict[str, Any]]:
-    """The segments of one session that must fetch the record and already name the visit."""
+    """The segments of one session that must read the record and already name the visit."""
     for segment in session.get("segments") or []:
-        if WHOLE_RECORD in (segment.get("mandatory_tools") or []) and segment.get("linked_emr_event_indices"):
+        required = segment.get("mandatory_tools") or []
+        if not segment.get("linked_emr_event_indices"):
+            continue
+        if WHOLE_RECORD in required or THE_VISIT_INDEX in required:
             yield segment
 
 
@@ -75,11 +98,11 @@ def offered_the_index(session: Dict[str, Any]) -> int:
     """
     changed = 0
     for segment in segments_that_know_their_visit(session):
-        segment["mandatory_tools"] = _with_the_pair(segment["mandatory_tools"], instead_of_the_record=True)
+        segment["mandatory_tools"] = asking_for_the_visit(segment["mandatory_tools"])
         changed += 1
     offered = session.get("tool_list") or []
     if WHOLE_RECORD in offered:
-        session["tool_list"] = _with_the_pair(offered, instead_of_the_record=False)
+        session["tool_list"] = offering_the_index(offered)
         changed += 1
     return changed
 

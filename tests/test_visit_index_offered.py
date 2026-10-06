@@ -36,17 +36,31 @@ def test_a_segment_that_never_fetches_the_record_is_left_alone():
 # ---- what the segment asks for afterwards -------------------------------------------------------------
 
 
-def test_the_pair_replaces_the_whole_record_fetch():
+def test_the_visit_replaces_the_whole_record_fetch():
+    """What the segment cannot be done without is that visit, not the route to it."""
     one = session(segment())
     offered_the_index(one)
-    assert one["segments"][0]["mandatory_tools"] == [THE_VISIT_INDEX, ONE_VISIT, "get_user_data"]
+    assert one["segments"][0]["mandatory_tools"] == [ONE_VISIT, "get_user_data"]
 
 
-def test_the_pair_stands_where_the_fetch_stood():
+def test_the_visit_stands_where_the_fetch_stood():
     one = session(segment(tools=("verify_patient_identity", WHOLE_RECORD, "log_triage_outcome")))
     offered_the_index(one)
     assert one["segments"][0]["mandatory_tools"] == [
-        "verify_patient_identity", THE_VISIT_INDEX, ONE_VISIT, "log_triage_outcome"]
+        "verify_patient_identity", ONE_VISIT, "log_triage_outcome"]
+
+
+def test_the_index_is_not_required_of_a_segment():
+    """Requiring it would grade a sequence; it is offered instead, and may be skipped."""
+    one = session(segment())
+    offered_the_index(one)
+    assert THE_VISIT_INDEX not in one["segments"][0]["mandatory_tools"]
+
+
+def test_a_segment_already_asking_for_the_index_stops_requiring_it():
+    one = session(segment(tools=(THE_VISIT_INDEX, ONE_VISIT, "get_user_data")))
+    offered_the_index(one)
+    assert one["segments"][0]["mandatory_tools"] == [ONE_VISIT, "get_user_data"]
 
 
 def test_a_segment_naming_no_visit_keeps_the_whole_record_fetch():
@@ -64,7 +78,8 @@ def test_the_other_tools_of_a_segment_are_untouched():
 # ---- what the session is offered -----------------------------------------------------------------------
 
 
-def test_the_namespace_gains_the_index_without_losing_the_record():
+def test_the_namespace_gains_the_index_and_the_visit_without_losing_the_record():
+    """All three are offered: choosing the cheap path is the behaviour worth measuring."""
     one = session(segment())
     offered_the_index(one)
     assert one["tool_list"] == [THE_VISIT_INDEX, ONE_VISIT, WHOLE_RECORD, "get_user_data"]
