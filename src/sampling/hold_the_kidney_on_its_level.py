@@ -41,7 +41,10 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
 
 CREATININE = re.compile(r"creatinine", re.I)
-A_FILTRATION_RATE = re.compile(r"^(?:egfr|estimated glomerular filtration rate)$", re.I)
+# A laboratory names this assay a dozen ways, and the equation or the unit it appends is not
+# part of the name: "eGFR (CKD-EPI)", "Estimated GFR (eGFR)" and "eGFR (mL/min/1.73m2)" are
+# the same measurement. Anchoring the name to its end hid 234 readings from every kidney rule.
+A_FILTRATION_RATE = re.compile(r"^(?:egfr|estimated\s+(?:glomerular\s+filtration\s+rate|gfr))\b", re.I)
 LEADING_NUMBER = re.compile(r"^\s*(\d+(?:[.,]\d+)?)")
 # Chronic, irreversible kidney failure. A transplant is left out: that is the one thing which does
 # bring a creatinine back.

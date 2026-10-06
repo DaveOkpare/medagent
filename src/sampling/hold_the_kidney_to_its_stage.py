@@ -39,6 +39,7 @@ from data.corpus_files import write
 from data.derived_results import filtration_rate
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.hold_the_kidney_on_its_level import (
+    A_FILTRATION_RATE,
     CREATININE,
     THE_HIGHEST_RATE_REPORTED,
     TRANSPLANTED,
@@ -58,7 +59,6 @@ from sampling.redraw_the_shared_panel import (
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
 
-A_FILTRATION_RATE = re.compile(r"^(?:egfr|estimated glomerular filtration rate)$", re.I)
 # A coded stage, however the record words it. Only 3, 4 and 5 say anything about the rate: stages 1
 # and 2 are defined by damage with a rate that is still normal or nearly so.
 A_CODED_STAGE = re.compile(r"(?:CKD|chronic kidney disease)[^.;]{0,40}stage\s*([345])"

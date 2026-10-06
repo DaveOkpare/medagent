@@ -644,7 +644,10 @@ THE_HIGHEST_RATE_REPORTED = 120.0
 WHITE_CELL_COUNT = re.compile(r"^(?:wbc|white (?:blood )?cells?(?: count)?|total wbc"
                               r"|leu[ck]ocyte count|white cell count)$", re.I)
 WHITE_CELLS_PER_MICROLITRE_ABOVE = 200.0
-A_FILTRATION_RATE = re.compile(r"^(?:egfr|estimated glomerular filtration rate)$", re.I)
+# A laboratory names this assay a dozen ways, and the equation or the unit it appends is not
+# part of the name: "eGFR (CKD-EPI)", "Estimated GFR (eGFR)" and "eGFR (mL/min/1.73m2)" are
+# the same measurement. Anchoring the name to its end hid 234 readings from every kidney rule.
+A_FILTRATION_RATE = re.compile(r"^(?:egfr|estimated\s+(?:glomerular\s+filtration\s+rate|gfr))\b", re.I)
 # A panel of another fluid entirely. A cerebrospinal or urinary white cell count is a microscopy
 # finding and says nothing about the blood.
 ANOTHER_FLUID = re.compile(r"cerebrospinal|\bCSF\b|urinalysis|urine|pleural|ascitic|peritoneal"

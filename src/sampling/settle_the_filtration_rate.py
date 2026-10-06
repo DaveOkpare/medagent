@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import write
 from data.derived_results import filtration_rate
 from sampling.hold_the_kidney_on_its_level import (
+    A_FILTRATION_RATE,
     CREATININE,
     THE_HIGHEST_RATE_REPORTED,
     _as_umol,
@@ -47,7 +48,6 @@ from sampling.redraw_the_shared_panel import (
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
 
-A_FILTRATION_RATE = re.compile(r"^(?:egfr|estimated glomerular filtration rate)$", re.I)
 # How a note refers to a filtration rate, for restating a figure written in words.
 AS_A_NOTE_WRITES_IT = ("egfr", "filtration rate", "gfr")
 

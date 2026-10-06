@@ -1724,14 +1724,21 @@ def check_kidney_against_its_stage(record: PatientRecord,
     dip before the staging visit is left alone: an acute injury on top of chronic disease does fall
     and recover, and a transplant is the one thing that brings a kidney back for good.
     """
-    staged = _staged_from(record)
-    if staged is None or _transplanted(record):
+    if _transplanted(record):
         return
-    staged_days, stage = staged
-    allowed = rules.THE_BEST_RATE_EACH_STAGE_ALLOWS[stage]
-    for encounter in record.encounters:
-        if encounter.days < staged_days:
+    staged = _staged_from(record)
+    if not staged:
+        return
+    for encounter in sorted(record.encounters, key=lambda item: item.days):
+        # The stage this patient had reached by the time of this visit -- not the one they reach
+        # years later. A kidney that goes from stage 3 to stage 5 over five years is a kidney
+        # progressing, and judging its early readings against its final stage calls that a fault.
+        # Days run backwards here: a visit coded earlier carries the more negative number.
+        reached = [stage for days, stage in staged if days <= encounter.days]
+        if not reached:
             continue
+        stage = max(reached)
+        allowed = rules.THE_BEST_RATE_EACH_STAGE_ALLOWS[stage]
         for rate in _filtration_rates(encounter):
             if rate > allowed:
                 yield _finding("diagnosis_contradiction", Severity.WARN,
@@ -1841,20 +1848,18 @@ def _transplanted(record: PatientRecord) -> bool:
                for encounter in record.encounters)
 
 
-def _staged_from(record: PatientRecord) -> tuple[float, int] | None:
-    """When the record first codes a chronic stage, and the worst stage it ever codes.
+def _staged_from(record: PatientRecord) -> list[tuple[float, int]]:
+    """Every visit that codes a chronic stage, with the stage it codes.
 
-    Days are counted backwards, so the first staging visit is the one with the smallest count and an
-    encounter before it has a smaller one still.
+    Each stage belongs to the day it was coded on. Pairing the earliest staging date with the worst
+    stage reached anywhere makes a patient who progresses look like one who never did.
     """
     staged = []
     for encounter in record.encounters:
         found = rules.A_CODED_KIDNEY_STAGE.search(" ; ".join(encounter.diagnoses))
         if found:
             staged.append((encounter.days, int(found.group(1) or found.group(2))))
-    if not staged:
-        return None
-    return min(days for days, _ in staged), max(stage for _, stage in staged)
+    return staged
 
 
 def _filtration_rates(encounter: Encounter) -> list[float]:

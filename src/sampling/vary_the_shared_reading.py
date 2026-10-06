@@ -87,6 +87,8 @@ WIDE_RANGED: Tuple[Tuple[str, re.Pattern, Tuple[str, ...]], ...] = (
      ("inr", "international normalised ratio")),
     ("lactate", re.compile(r"^(?:serum |blood )?lactate$", re.I), ("lactate",)),
     ("pH", re.compile(r"^ph$", re.I), ("ph", "acidosis", "acidaemia", "acidemia")),
+    ("platelets", re.compile(r"^(?:platelets?|platelet count|plt)$", re.I),
+     ("platelet", "platelets", "thrombocytopenia", "thrombocytosis")),
 )
 # A measurement whose name appears on more than one kind of report, and the report this one is on. A
 # urine pH and a blood pH share a name and nothing else: one runs 5 to 7.5 by design and is never
@@ -137,6 +139,10 @@ BANDS: Dict[str, Tuple[Tuple[float, float], ...]] = {
     "lactate": ((0.5, 1.9), (2.0, 3.9), (4.0, 10.0), (10.1, 20.0)),
     # Arterial pH, by the degrees of acidaemia and alkalaemia either side of the normal range.
     "pH": ((6.70, 7.24), (7.25, 7.34), (7.35, 7.45), (7.46, 7.55), (7.56, 7.80)),
+    # Platelets in x10^9/L: the counts that bleed, the ones that are watched, normal, and a reactive
+    # or myeloproliferative rise.
+    "platelets": ((2.0, 19.0), (20.0, 49.0), (50.0, 99.0), (100.0, 149.0), (150.0, 400.0),
+                  (401.0, 600.0), (601.0, 1500.0)),
 }
 # Which panel parameter each measurement is, for reading it in the unit the bands are written in.
 AS_A_PARAMETER = {"haemoglobin": "Haemoglobin", "creatinine": "Creatinine",
@@ -144,7 +150,7 @@ AS_A_PARAMETER = {"haemoglobin": "Haemoglobin", "creatinine": "Creatinine",
                   "HDL cholesterol": "High-Density Lipoprotein Cholesterol",
                   "triglycerides": "Triglycerides", "fibrinogen": "Fibrinogen",
                   "HbA1c": "HbA1c", "random glucose": "Glucose", "INR": "INR",
-                  "lactate": "Lactate", "pH": "pH"}
+                  "lactate": "Lactate", "pH": "pH", "platelets": "Platelet Count"}
 CONCENTRATION = re.compile(r"^(?:mean cell h(?:a)?emoglobin concentration|mchc)$", re.I)
 MEAN_CELL_HAEMOGLOBIN = re.compile(r"^(?:mean cell h(?:a)?emoglobin|mch)$", re.I)
 # A concentration is a percentage of a percentage; a cell haemoglobin is picograms against cells.
