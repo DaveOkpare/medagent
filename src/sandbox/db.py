@@ -30,7 +30,7 @@ from datetime import datetime, timedelta
 from enum import Enum
 from typing import List, Optional, get_args
 
-from sqlalchemy import UniqueConstraint, func
+from sqlalchemy import JSON, Column, UniqueConstraint, func
 from sqlmodel import Field, Relationship, Session, SQLModel, create_engine, select
 
 from data import emr_store, media_findings_store, past_session_summaries_store, patients_store
@@ -186,8 +186,10 @@ class Patient(SQLModel, table=True):
 
     sex: Sex
     nationality: str
-    language: Optional[Language] = None
-    second_language: Optional[Language] = None
+    # Every language the patient speaks, their own first. A list, so it is one column rather than a
+    # first and a second that have to be kept in step. Typed as plain strings because a JSON column
+    # holds what JSON holds: the enum belongs to schema.patients, which validates what goes in.
+    language: List[str] = Field(default_factory=list, sa_column=Column(JSON))
     name: str = Field(index=True)
     age: float
     occupation: str

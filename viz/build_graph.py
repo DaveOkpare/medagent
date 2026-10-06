@@ -174,7 +174,9 @@ def build_patient(sources: PatientSources) -> dict:
         sex=p.get("sex"),
         tier=p.get("tier"),
         nationality=p.get("nationality"),
-        language=p.get("language"),
+        # A patient speaks more than one, their own first; the panel wants a line, not a list.
+        language=", ".join(p.get("language") or []) if isinstance(p.get("language"), list)
+        else p.get("language"),
         occupation=p.get("occupation"),
         consultation_type=p.get("consultation_type"),
         health_literacy=p.get("health_literacy"),

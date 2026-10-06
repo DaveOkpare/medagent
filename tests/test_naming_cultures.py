@@ -146,3 +146,50 @@ def test_the_tongue_that_was_recorded_becomes_the_second_language():
 def test_a_patient_who_needs_nothing_gains_no_second_language():
     entry = speaker("Uche Chukwu", "English")
     assert settled_language(entry) is None and "second_language" not in entry
+
+
+# ---- every language a patient speaks, in one ordered list ---------------------------------------
+
+from sampling.hold_the_languages_in_order import spoken_by  # noqa: E402
+
+
+def speaking(name: str, language, second: str | None = None) -> dict:
+    held = {"name": name, "language": language}
+    return {**held, "second_language": second} if second else held
+
+
+def test_the_tongue_the_name_places_them_among_comes_first():
+    assert spoken_by(speaking("Ayodele Afolabi", "Hausa", "Yoruba")) == ["Yoruba", "Hausa"]
+
+
+def test_a_second_language_joins_the_list():
+    assert spoken_by(speaking("Uche Chukwu", "Igbo", "Hausa")) == ["Igbo", "Hausa"]
+
+
+def test_one_language_is_a_list_of_one():
+    assert spoken_by(speaking("Uche Chukwu", "Igbo")) == ["Igbo"]
+
+
+def test_a_name_this_corpus_cannot_place_keeps_the_order_it_had():
+    assert spoken_by(speaking("Grace Daniel", "English", "Pidgin")) == ["English", "Pidgin"]
+
+
+def test_a_people_whose_tongue_the_corpus_cannot_write_keeps_what_it_had():
+    """The record has no word for Kikuyu, so a Kikuyu patient's English leads as it did."""
+    assert spoken_by(speaking("Njeri Kamau", "English", "Swahili")) == ["English", "Swahili"]
+
+
+def test_a_language_is_never_listed_twice():
+    assert spoken_by(speaking("Uche Chukwu", "Igbo", "Igbo")) == ["Igbo"]
+
+
+def test_a_list_already_in_order_is_left_as_it_is():
+    assert spoken_by(speaking("Ayodele Afolabi", ["Yoruba", "Hausa"])) == ["Yoruba", "Hausa"]
+
+
+def test_a_list_in_the_wrong_order_is_put_right():
+    assert spoken_by(speaking("Ayodele Afolabi", ["Hausa", "Yoruba"])) == ["Yoruba", "Hausa"]
+
+
+def test_a_patient_with_no_language_recorded_speaks_none():
+    assert spoken_by(speaking("Grace Daniel", None)) == []

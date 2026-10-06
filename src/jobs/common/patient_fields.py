@@ -6,6 +6,13 @@ gains a new placeholder."""
 from typing import Any, Dict
 
 
+def _spoken(patient: Dict[str, Any]) -> str:
+    """Every language a patient speaks, their own first, as a line a prompt can carry."""
+    held = patient.get("language")
+    spoken = [held] if isinstance(held, str) else list(held or [])
+    return ", ".join(str(tongue) for tongue in spoken) or "Not recorded"
+
+
 def flatten_patient_for_prompt(patient: Dict[str, Any]) -> Dict[str, Any]:
     sc = patient["sociocultural"]
     return {
@@ -16,8 +23,7 @@ def flatten_patient_for_prompt(patient: Dict[str, Any]) -> Dict[str, Any]:
         "weight_kg": patient.get("weight_kg") if patient.get("weight_kg") is not None else "Not recorded",
         "height_cm": patient.get("height_cm") if patient.get("height_cm") is not None else "Not recorded",
         "nationality": patient["nationality"],
-        "language": patient["language"],
-        "second_language": patient.get("second_language") or "None recorded",
+        "language": _spoken(patient),
         "background_conditions": ", ".join(patient["medical_conditions"]) or "None",
         "baseline_comorbidity_burden": patient["baseline_comorbidity_burden"],
         "tier": patient["tier"],

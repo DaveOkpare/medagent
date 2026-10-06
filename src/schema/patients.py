@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from typing import Optional, Literal, List
 from enum import Enum
 from schema.base import ComplexityTier, ComorbidityBurden, ConsultationType, NaturalDisposition, PregnancyStatus
@@ -109,9 +109,10 @@ class GeoCoordinates(BaseModel):
 
 
 class PatientBiodata(BaseModel):
+    """One patient, as the corpus holds them."""
+
     nationality: str = Field(..., description="Country of citizenship/residence, e.g., 'Nigerian', 'Kenyan'")
-    language: Optional[Language] = Field(None, description="Primary language the patient communicates in during the conversation, e.g., 'Yoruba', 'Pidgin'")
-    second_language: Optional[Language] = Field(None, description="Another language the patient also speaks, where the record knows of one -- a regional lingua franca, or the tongue of the place they live rather than the one they came from. None when the record knows of only one.")
+    language: List[Language] = Field(default_factory=list, description="The languages the patient speaks, their own first -- the one their name places them among where the record knows it, then whatever else they use: a regional lingua franca, or the tongue of the place they live rather than the one they came from. A single language is a list of one. A bare string is accepted and read as a list of one.")
     name: str = Field(..., description='Name of the patient')
     age: float = Field(..., ge=0, le=120, description="Age in years, always -- fractional for infants/neonates (e.g. 0.08 ~= 1 month, 0.5 = 6 months) rather than a separate months unit, so age-band eligibility checks (sampling/patient.py) have one consistent scale")
     sex: Literal['M', 'F']
@@ -123,6 +124,18 @@ class PatientBiodata(BaseModel):
     phone_number: Optional[str] = Field(None, description="Callback number in international format, on a mobile prefix the patient's own country actually issues -- e.g. '+234 803 139 4366' for a Nigerian patient. The number an emergency dispatch request gives the control room. None only for a legacy record that has not been backfilled.")
     marital_status: str
     has_insurance: bool = Field(..., description="Whether the patient is covered under private or national health insurance schemes")
+
+    @field_validator("language", mode="before")
+    @classmethod
+    def _one_language_is_a_list_of_one(cls, written: object) -> object:
+        """Read a bare language as the list of one it means.
+
+        Every stage that writes a patient wrote a single language before this field held several,
+        and a prompt asked for one still answers with one.
+        """
+        if written is None:
+            return []
+        return [written] if isinstance(written, str) else written
     health_literacy: HealthLiteracy
     disposition: NaturalDisposition
     consultation_type: ConsultationType
