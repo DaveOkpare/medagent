@@ -66,6 +66,7 @@ _ELIGIBILITY: Tuple[Tuple[str, Callable[[SessionContext], bool]], ...] = (
     ("schedule_appointment", lambda context: True),
     ("list_patient_visits", lambda context: context.has_clinical_notes),
     ("fetch_emr_visit", lambda context: context.has_clinical_notes),
+    ("fetch_encounter_records", lambda context: context.has_clinical_notes),
     ("fetch_patient_emr", lambda context: context.has_clinical_notes),
     ("retrieve_lab_result", lambda context: context.has_clinical_notes),
     ("retrieve_medication", lambda context: context.has_clinical_notes or context.on_medication),

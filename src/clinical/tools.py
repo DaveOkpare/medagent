@@ -11,6 +11,13 @@ from typing import Any
 import requests
 
 from agentinstruct.session_store import SessionStore, use_scratchpad
+from clinical.patient_state import (
+    EVERY_FIELD,
+    FORGOTTEN,
+    THE_PATIENT_STATE,
+    recalled,
+    remembered,
+)
 from agentinstruct.tools import Tool
 
 BASE_URL = os.environ.get("MEDAGENT_SANDBOX_URL", "http://localhost:8000")
@@ -50,34 +57,56 @@ def stored_emr(patient_id: str) -> Any:
     return response.json()
 
 
-def list_patient_visits(_store: SessionStore, patient_id: str) -> dict:
-    """Return one line per encounter -- date, setting, diagnoses, plan -- for choosing one.
+def list_patient_visits(_store: SessionStore, patient_id: str, with_plan: bool = True) -> dict:
+    """Return one line per encounter -- when, where, what was diagnosed, what was planned.
 
     The whole record is large and most questions turn on a single visit, so this answers which
-    visit without sending any of them. Read it, pick an `event_index`, then fetch that encounter.
+    visit without sending any of them. Read it, pick an `encounter_id`, then fetch that encounter.
 
     Args:
         _store: Session scratchpad, unused by this read-only tool.
         patient_id: Patient medical-record identifier.
+        with_plan: Whether each line carries what was decided. Leave it off where the diagnoses
+            alone say which visit is wanted, and the index costs half as much again.
     """
-    response = requests.get(f"{BASE_URL}/patients/{patient_id}/visits")
+    response = requests.get(f"{BASE_URL}/patients/{patient_id}/visits",
+                            params={"with_plan": str(bool(with_plan)).lower()})
     if response.status_code == HTTPStatus.NOT_FOUND:
         return {"patient_id": patient_id, "records_found": False, "visits": []}
     response.raise_for_status()
     return response.json()
 
 
-def fetch_emr_visit(_store: SessionStore, patient_id: str, event_index: int) -> dict:
-    """Return one encounter in full, chosen from the visit index.
+def fetch_emr_visit(_store: SessionStore, encounter_id: int) -> dict:
+    """Return one encounter's own record: when it was, what was diagnosed, what was written.
+
+    What hangs off the visit -- results, images, prescriptions, observations -- is a separate
+    fetch, because most questions about a visit are answered by its note.
 
     Args:
         _store: Session scratchpad, unused by this read-only tool.
-        patient_id: Patient medical-record identifier.
-        event_index: The visit's own index, as `list_patient_visits` reports it.
+        encounter_id: The encounter, as `list_patient_visits` reports it.
     """
-    response = requests.get(f"{BASE_URL}/patients/{patient_id}/emr/{event_index}")
+    response = requests.get(f"{BASE_URL}/encounters/{encounter_id}")
     if response.status_code == HTTPStatus.NOT_FOUND:
-        return {"patient_id": patient_id, "event_index": event_index, "found": False}
+        return {"encounter_id": encounter_id, "found": False}
+    response.raise_for_status()
+    return response.json()
+
+
+def fetch_encounter_records(_store: SessionStore, encounter_id: int) -> dict:
+    """Return everything recorded alongside one encounter's note.
+
+    The observations taken, every laboratory report with its metrics, the imaging and the
+    medications prescribed -- what is needed to work through a visit rather than read it.
+
+    Args:
+        _store: Session scratchpad, unused by this read-only tool.
+        encounter_id: The encounter, as `list_patient_visits` reports it.
+    """
+    response = requests.get(f"{BASE_URL}/encounters/{encounter_id}/records")
+    if response.status_code == HTTPStatus.NOT_FOUND:
+        return {"encounter_id": encounter_id, "found": False}
     response.raise_for_status()
     return response.json()
 
@@ -202,31 +231,41 @@ def calculate_bmi(_store: SessionStore, weight_kg: float, height_cm: float) -> d
     }
 
 
-def get_user_data(store: SessionStore, patient_id: str) -> dict:
-    """Return everything gleaned about this patient so far this conversation.
+def get_user_data(store: SessionStore, patient_id: str, field: str = EVERY_FIELD) -> dict:
+    """Return what is known about this patient so far, to reason over before answering.
 
-    The read counterpart to `update_user_data`: every tool call this session
-    has recorded (prior `update_user_data` writes, `fetch_patient_emr` and
-    `recall_past_conversations` results if already called), consolidated for
-    the assistant to reason over before answering.
+    The read counterpart to `update_user_data`. Ask for one field when that is all the next step
+    needs, or for everything before a judgement that has to weigh the whole picture.
 
     Args:
         store: Scratchpad for the active session.
         patient_id: Patient medical-record identifier.
+        field: Which field to read, or `all` for the whole state.
     """
-    return {"patient_id": patient_id, "session_data": store.as_json()}
+    held, refused = recalled(store.patient_state, field)
+    if refused:
+        return {"patient_id": patient_id, "error": refused}
+    return {"patient_id": patient_id, "patient_state": held,
+            "fields_held": sorted(store.patient_state)}
 
 
 @use_scratchpad
-def update_user_data(_store: SessionStore, field: str, value: str) -> str:
-    """Record a patient fact learned or corrected during this consultation.
+def update_user_data(store: SessionStore, field: str, value: Any) -> str:
+    """Record something learned or corrected about this patient, in the state the assistant keeps.
+
+    A field written again replaces what it held, because this is a state kept current rather than a
+    log. Writing nothing to a field forgets it, which is what a patient correcting themselves means.
 
     Args:
-        _store: Session scratchpad that records this call.
-        field: Name of the patient fact.
-        value: Patient-supplied or corrected value.
+        store: Session scratchpad holding the state, which records this call.
+        field: Which field to write -- one of the patient-state fields.
+        value: What to hold there. A string, a list or a mapping, whatever the fact needs.
     """
-    return f"Updated {field}."
+    answered = remembered(store.patient_state, field, value)
+    store.flush()
+    if answered == FORGOTTEN:
+        return f"Forgot {field}."
+    return answered or f"Updated {field}."
 
 
 @use_scratchpad
@@ -318,6 +357,11 @@ _IMAGE_TOOL_PARAMS = [
 _IMAGE_TOOL_DESCRIPTION = "Analyze a photo the patient has shared (e.g. of a skin finding, wound, or visible swelling) and return its clinical findings."
 
 
+# The state's own field list, named in the two tools that read and write it so the assistant is told
+# what it may record without having to guess.
+_STATE_FIELDS = "; ".join(f"{name} = {means}" for name, means in THE_PATIENT_STATE.items())
+
+
 def _tool(name: str, description: str, params: list[dict[str, Any]], handler: Any) -> Tool:
     return Tool(name=name, description=description, params=params, handler=handler)
 
@@ -336,13 +380,16 @@ CLINICAL_TOOLSET = [
     _tool("think", "Reason through a complex clinical scenario.", [
         {"name": "scenario", "type": "string", "description": "Clinical scenario", "required": True},
     ], think),
-    _tool("list_patient_visits", "List every encounter in one line -- date, setting, diagnoses, plan -- to find the visit that matters before fetching it.", [
+    _tool("list_patient_visits", "List every encounter in one line -- when it was, the setting, the diagnoses, and what was planned -- to find the visit that matters before fetching it.", [
         {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+        {"name": "with_plan", "type": "boolean", "description": "Carry what was decided at each visit; leave off when the diagnoses alone identify the visit", "required": False},
     ], list_patient_visits),
-    _tool("fetch_emr_visit", "Retrieve one encounter in full, by the event_index the visit list gives.", [
-        {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
-        {"name": "event_index", "type": "number", "description": "The visit's index from list_patient_visits", "required": True},
+    _tool("fetch_emr_visit", "Retrieve one encounter's own record -- its diagnoses and the clinician's note -- by the encounter_id the visit list gives.", [
+        {"name": "encounter_id", "type": "number", "description": "The encounter from list_patient_visits", "required": True},
     ], fetch_emr_visit),
+    _tool("fetch_encounter_records", "Retrieve what was recorded alongside an encounter: its observations, laboratory results, imaging and prescriptions.", [
+        {"name": "encounter_id", "type": "number", "description": "The encounter from list_patient_visits", "required": True},
+    ], fetch_encounter_records),
     _tool("fetch_patient_emr", "Retrieve a patient's whole longitudinal record. Prefer list_patient_visits then fetch_emr_visit unless the question really needs every visit.", [
         {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
     ], fetch_patient_emr),
@@ -364,12 +411,15 @@ CLINICAL_TOOLSET = [
         {"name": "weight_kg", "type": "number", "description": "Patient weight", "required": True},
         {"name": "height_cm", "type": "number", "description": "Patient height", "required": True},
     ], calculate_bmi),
-    _tool("get_user_data", "Read back everything gleaned about this patient so far this conversation.", [
+    _tool("get_user_data", f"Read back what is known about this patient so far -- one field, or all of them. Fields: {_STATE_FIELDS}.", [
         {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
+        {"name": "field", "type": "string", "description": f"One field, or '{EVERY_FIELD}' for the whole state", "required": False,
+         "enum": [EVERY_FIELD, *THE_PATIENT_STATE]},
     ], get_user_data),
-    _tool("update_user_data", "Record a patient fact learned or corrected in this consultation.", [
-        {"name": "field", "type": "string", "description": "Fact name", "required": True},
-        {"name": "value", "type": "string", "description": "Fact value", "required": True},
+    _tool("update_user_data", f"Record something learned or corrected about this patient. Fields: {_STATE_FIELDS}.", [
+        {"name": "field", "type": "string", "description": "Which field to write", "required": True,
+         "enum": list(THE_PATIENT_STATE)},
+        {"name": "value", "type": "string", "description": "What to hold there -- a value, a list, or a mapping; empty forgets the field", "required": True},
     ], update_user_data),
     _tool("log_triage_outcome", "Record the triage decision and urgency.", [
         {"name": "outcome", "type": "string", "description": "Disposition", "required": True},

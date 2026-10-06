@@ -3,7 +3,8 @@ Read-only HTTP surface over medagent.db, one endpoint per tool in
 src/schema/tools.py that the database can actually answer:
 
   LIST_PATIENT_VISITS         -> GET /patients/{mrn_no}/visits   (one line per encounter: pick one, then fetch it)
-  FETCH_EMR_VISIT             -> GET /patients/{mrn_no}/emr/{event_index}
+  FETCH_EMR_VISIT             -> GET /encounters/{encounter_id}          (that encounter's own note)
+  FETCH_ENCOUNTER_RECORDS     -> GET /encounters/{encounter_id}/records  (its results, images, drugs, observations)
   FETCH_PATIENT_EMR           -> GET /patients/{mrn_no}/emr
   VERIFY_PATIENT_IDENTITY     -> GET /patients/{mrn_no}/verify
   RETRIEVE_LAB_RESULT         -> GET /lab-orders/{order_id}, GET /patients/{mrn_no}/lab-orders (filterable by test name / date range)
@@ -71,19 +72,66 @@ def _planned_at(note: db.ClinicalNoteRecord | None) -> str | None:
     return trimmed if len(trimmed) <= A_PLAN_LINE else trimmed[:A_PLAN_LINE].rsplit(" ", 1)[0] + "..."
 
 
-def visit_summary(event: db.EMRTimelineEvent) -> dict:
-    """One encounter as the index carries it: what it was, what was decided, what hangs off it."""
-    return {
-        "event_index": event.event_index,
-        "date_offset": event.date_offset,
+def visit_summary(event: db.EMRTimelineEvent, with_plan: bool = True) -> dict:
+    """One encounter as the index carries it: when it was, what was found, what hangs off it.
+
+    The encounter is named by its own id rather than by its place in a timeline, and dated by the
+    moment it happened rather than by an offset from today, because both are what survive this
+    record being moved into a database.
+
+    Args:
+        event: The encounter.
+        with_plan: Whether to carry the line of plan. Leaving it off makes the index cheaper again
+            where the diagnoses alone say which visit is wanted.
+
+    Returns:
+        One row of the index.
+    """
+    row = {
+        "encounter_id": event.id,
+        "occurred_at": event.occurred_at,
         "setting": event.setting,
         "severity": event.severity,
         "acuity": event.acuity,
-        "linked_condition": event.linked_condition,
         "diagnoses": [{"name": d.name, "icd10_code": d.icd10_code} for d in event.diagnoses],
-        "plan": _planned_at(event.note),
         "holds": {"lab_results": len(event.lab_results), "imaging_results": len(event.imaging_results),
-                  "medications": len(event.medications)},
+                  "medications": len(event.medications), "vitals": bool(event.vitals)},
+    }
+    return {**row, "plan": _planned_at(event.note)} if with_plan else row
+
+
+def encounter_note(event: db.EMRTimelineEvent) -> dict:
+    """One encounter's own record: when it was, what was diagnosed, and what the clinician wrote.
+
+    What hangs off it -- the results, the images, the prescriptions, the observations -- is a
+    separate fetch, because most questions about a visit are answered by its note.
+    """
+    note = event.note
+    return {
+        "encounter_id": event.id,
+        "occurred_at": event.occurred_at,
+        **dump(event, "patient_id", "occurred_at"),
+        "diagnoses": [dump(d, "event_id", "position") for d in event.diagnoses],
+        "note": {**dump(note, "event_id", "practitioner_id"), "author": dump(note.author)}
+        if note else None,
+        "holds": {"lab_results": len(event.lab_results), "imaging_results": len(event.imaging_results),
+                  "medications": len(event.medications), "vitals": bool(event.vitals)},
+    }
+
+
+def encounter_records(event: db.EMRTimelineEvent) -> dict:
+    """Everything recorded alongside one encounter's note.
+
+    The observations taken, the laboratory reports with every metric in them, the imaging, and the
+    medications prescribed -- what a reader needs to work through a visit rather than read it.
+    """
+    return {
+        "encounter_id": event.id,
+        "occurred_at": event.occurred_at,
+        "vitals": dump(event.vitals, "event_id") if event.vitals else None,
+        "lab_results": [lab_report(r) for r in event.lab_results],
+        "imaging_results": [dump(i, "event_id", "position") for i in event.imaging_results],
+        "medications": [dump(m, "event_id", "position") for m in event.medications],
     }
 
 
@@ -150,20 +198,39 @@ def get_patient_record(mrn_no: str, session: Session = Depends(get_session)):
 
 
 @app.get("/patients/{mrn_no}/visits")
-def list_visits(mrn_no: str, session: Session = Depends(get_session)):
+def list_visits(mrn_no: str, with_plan: bool = Query(True, description="Carry the line of plan"),
+                session: Session = Depends(get_session)):
     """LIST_PATIENT_VISITS: every encounter in one line, oldest first, for choosing one.
 
     The whole record is large, and most questions turn on a single visit. This answers which visit
-    without sending any of them: the date, the setting, what was diagnosed, what was decided, and
-    how much hangs off it. Read it, pick an `event_index`, then fetch that one encounter.
+    without sending any of them: when it happened, the setting, what was diagnosed, what was
+    decided, and how much hangs off it. Read it, pick an `encounter_id`, then fetch that encounter.
     """
     patient = get_patient(mrn_no, session)
     return {
         "mrn_no": patient.mrn_no,
         "name": patient.name,
         "records_found": bool(patient.emr),
-        "visits": [visit_summary(e) for e in patient.emr],
+        "visits": [visit_summary(e, with_plan) for e in patient.emr],
     }
+
+
+@app.get("/encounters/{encounter_id}")
+def get_encounter_note(encounter_id: int, session: Session = Depends(get_session)):
+    """FETCH_EMR_VISIT: one encounter's own record -- when it was, what was found, what was written."""
+    event = session.get(db.EMRTimelineEvent, encounter_id)
+    if event is None:
+        raise HTTPException(404, "encounter not found")
+    return encounter_note(event)
+
+
+@app.get("/encounters/{encounter_id}/records")
+def get_encounter_records(encounter_id: int, session: Session = Depends(get_session)):
+    """FETCH_ENCOUNTER_RECORDS: the observations, results, images and prescriptions of one encounter."""
+    event = session.get(db.EMRTimelineEvent, encounter_id)
+    if event is None:
+        raise HTTPException(404, "encounter not found")
+    return encounter_records(event)
 
 
 @app.get("/patients/{mrn_no}/emr")

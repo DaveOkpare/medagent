@@ -46,6 +46,10 @@ class SessionStore:
 
     path: Path | None = None
     calls: dict[str, list[dict]] = field(default_factory=dict)
+    # What the assistant knows about the patient, as against what it has done. The calls are a log
+    # and only grow; this is a state and is kept current, which is what makes it worth reading back
+    # into a context before answering.
+    patient_state: dict[str, object] = field(default_factory=dict)
 
     @classmethod
     def for_session(cls, seed_id: str, output_dir: Path) -> SessionStore:
@@ -78,6 +82,7 @@ class SessionStore:
     def clear(self) -> None:
         """Discard a previous session, on disk as well as in memory."""
         self.calls = {}
+        self.patient_state = {}
         self.flush()
 
     def flush(self) -> None:
@@ -89,8 +94,9 @@ class SessionStore:
         )
 
     def as_json(self) -> dict:
-        """Every call this session has recorded, keyed by tool."""
-        return dict(self.calls)
+        """Every call this session has recorded, keyed by tool, and the state it has built."""
+        recorded = dict(self.calls)
+        return {**recorded, "patient_state": dict(self.patient_state)} if self.patient_state else recorded
 
 
 def use_scratchpad(handler: Callable[..., Any]) -> Callable[..., Any]:

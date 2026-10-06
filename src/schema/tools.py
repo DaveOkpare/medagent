@@ -50,6 +50,7 @@ class AbstractTask(str, Enum):
     """Canonical, stable capability ids. Never shown to the generating/policy LLM -- only concrete ToolDefinition.name is."""
     LIST_PATIENT_VISITS = "list_patient_visits"
     FETCH_EMR_VISIT = "fetch_emr_visit"
+    FETCH_ENCOUNTER_RECORDS = "fetch_encounter_records"
     FETCH_PATIENT_EMR = "fetch_patient_emr"
     SEARCH_CLINICAL_GUIDELINES = "search_clinical_guidelines"
     LOG_TRIAGE_OUTCOME = "log_triage_outcome"
@@ -122,18 +123,28 @@ class ToolDefinition(BaseModel):
 
 _TASK_SPECS: Dict[AbstractTask, Dict[str, Any]] = {
     AbstractTask.LIST_PATIENT_VISITS: {
-        "description": "List a patient's encounters one line each -- date, care setting, severity, diagnoses and the plan -- so the right visit can be identified before any of it is retrieved.",
-        "returns": "One row per encounter carrying its event_index, date, setting, diagnoses and plan, and how many results, images and medications hang off it.",
+        "description": "List a patient's encounters one line each -- when it happened, the care setting, the severity, the diagnoses and what was planned -- so the right visit can be identified before any of it is retrieved.",
+        "returns": "One row per encounter carrying its encounter_id, the date and time it occurred, the setting, the diagnoses, optionally the plan, and how many results, images and medications hang off it.",
         "nouns": ["visit_index", "encounter_list", "chart_index", "visit_summary", "episode_list"],
-        "params": [{"name": "patient_id", "type": "string", "description": "Unique patient/medical record identifier", "required": True}],
-    },
-    AbstractTask.FETCH_EMR_VISIT: {
-        "description": "Retrieve one encounter in full -- its note, observations, laboratory results, imaging and medications -- named by the event_index the visit list gives.",
-        "returns": "A single encounter object, or a not-found result if the patient has no visit at that index.",
-        "nouns": ["encounter", "visit_record", "single_visit", "encounter_detail", "visit_blob"],
         "params": [
             {"name": "patient_id", "type": "string", "description": "Unique patient/medical record identifier", "required": True},
-            {"name": "event_index", "type": "number", "description": "The visit's own index, as the visit list reports it", "required": True},
+            {"name": "with_plan", "type": "boolean", "description": "Carry what was decided at each visit; leave off when the diagnoses alone identify the visit", "required": False},
+        ],
+    },
+    AbstractTask.FETCH_EMR_VISIT: {
+        "description": "Retrieve one encounter's own record -- its diagnoses and the clinician's note -- named by the encounter_id the visit list gives.",
+        "returns": "A single encounter with its diagnoses and note, and a count of what else was recorded alongside it, or a not-found result.",
+        "nouns": ["encounter", "visit_record", "single_visit", "encounter_detail", "visit_note"],
+        "params": [
+            {"name": "encounter_id", "type": "number", "description": "The encounter, as the visit list reports it", "required": True},
+        ],
+    },
+    AbstractTask.FETCH_ENCOUNTER_RECORDS: {
+        "description": "Retrieve everything recorded alongside one encounter's note: the observations taken, every laboratory report with its metrics, the imaging, and the medications prescribed. Use it to work through a visit in detail once its note has been read.",
+        "returns": "The encounter's vitals, laboratory reports, imaging reports and medication orders, or a not-found result.",
+        "nouns": ["encounter_records", "visit_results", "encounter_attachments", "visit_investigations"],
+        "params": [
+            {"name": "encounter_id", "type": "number", "description": "The encounter, as the visit list reports it", "required": True},
         ],
     },
     AbstractTask.FETCH_PATIENT_EMR: {
