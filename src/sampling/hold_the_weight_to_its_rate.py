@@ -51,8 +51,10 @@ A_FLUID_SHIFT = re.compile(r"ascites|paracentesis|o?edema|anasarca|diures|furose
                            r"|fluid (?:removal|balance)|dry weight", re.I)
 # Aggressive diuresis in decompensated failure, or a dialysis session, shifts a kilogram or two a day.
 FLUID_SHIFTS_AT_MOST_PER_DAY = 1.5
-# Tissue does not. Cancer cachexia and refeeding both run at a few kilograms a week at the extreme.
-TISSUE_CHANGES_AT_MOST_PER_DAY = 0.3
+# Tissue does not. Cancer cachexia and refeeding both run at about a kilogram a week at the extreme,
+# and a tenth of a kilogram a day is already that extreme sustained. Three tenths, which this allowed
+# before, is nine kilograms a month, so a ten-kilogram swing inside two months passed unremarked.
+TISSUE_CHANGES_AT_MOST_PER_DAY = 0.12
 # Two visits on the same day still permit this much. A clinic scale and a ward scale disagree, a
 # patient is weighed dressed and then in a gown, and the day's own fluid comes and goes; none of that
 # is the patient's weight changing.

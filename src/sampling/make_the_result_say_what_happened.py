@@ -1,0 +1,236 @@
+"""
+Corrects three results that contradict something the record states plainly elsewhere.
+
+An HIV antibody reported non-reactive in a patient the same record has on antiretroviral therapy.
+Fifty patients carry one. The antibody is how the diagnosis was made and it does not revert, so a
+patient on treatment is seropositive and the result says so.
+
+An anthrax blood culture reported as Gram-negative bacilli. Bacillus anthracis is a large
+Gram-positive rod, which is the finding that puts anthrax on the list in the first place; reported
+the other way the culture argues against the diagnosis the visit made from it.
+
+A blood gas whose three numbers cannot all be true. The Henderson-Hasselbalch equation ties the pH,
+the carbon dioxide tension and the bicarbonate together, so one of them is wrong. Where the pH is
+outside the range a living patient has, the pH is the wrong one and follows the other two; otherwise
+the bicarbonate is the derived figure and follows the pH and the gas.
+
+Usage:
+    python src/sampling/make_the_result_say_what_happened.py [--dry-run]
+"""
+
+import argparse
+import json
+import math
+import re
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+from data.derived_results import CARBONIC_ACID_FACTOR, CARBONIC_ACID_PKA, _bicarbonate
+
+DATA_DIR = ROOT / "data"
+COHORT_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
+
+A_FIGURE = re.compile(r"^-?\d+(?:[.,]\d+)?")
+
+# The antibody that made the diagnosis, and what it says once a patient is on treatment.
+AN_HIV_ANTIBODY = re.compile(r"\bhiv[\s-]*(?:1/2|1|2)?\s*(?:antibody|serology|antibodies|test)", re.I)
+IT_DID_NOT_REVERT = "Reactive"
+SAYS_NOT_INFECTED = re.compile(r"non.?reactive|negative", re.I)
+# What the record says when the patient is being treated for HIV. A single antiretroviral is not
+# enough on its own -- lamivudine treats hepatitis B too -- so the combinations are named.
+ON_ANTIRETROVIRALS = re.compile(
+    r"dolutegravir|efavirenz|nevirapine|atazanavir|lopinavir|ritonavir|raltegravir|darunavir|"
+    r"zidovudine|abacavir|antiretroviral therapy|\bART\b|\bTLD\b|\bHAART\b", re.I)
+# Tenofovir and lamivudine treat hepatitis B as well, so on their own they are not evidence of HIV
+# treatment. Neither is a note that mentions HIV: most of those offer a test or record a negative
+# one, and reading them as treatment would turn six hundred screened patients into infected ones.
+A_DIAGNOSIS_OF_HIV = re.compile(r"\bHIV\b[^.;|]{0,40}(?:infection|disease|positive|on treatment)|"
+                                r"human immunodeficiency virus(?:\s+(?:infection|disease))|\bAIDS\b", re.I)
+
+# The organism and the stain it actually shows.
+ANTHRAX = re.compile(r"anthrax|bacillus anthracis", re.I)
+A_GRAM_STAIN = re.compile(r"gram[\s‐-―-]*(?:negative|positive)\s*(\w+)?", re.I)
+WHAT_ANTHRAX_LOOKS_LIKE = "Gram-positive bacilli"
+
+# The three numbers a blood gas ties together, and the range a living patient's pH lies in.
+A_BLOOD_GAS_PH = re.compile(r"^ph\b|^ph\s*\(", re.I)
+A_URINE_PH = re.compile(r"urine|dipstick|stool", re.I)
+A_CARBON_DIOXIDE = re.compile(r"pco2|paco2|pco₂|carbon dioxide tension", re.I)
+A_BICARBONATE = re.compile(r"bicarb|hco3|hco₃", re.I)
+A_SURVIVABLE_PH = (6.80, 7.80)
+AGREES_WITHIN = 0.15
+
+
+def _figure_of(metric: Dict[str, Any]) -> Optional[float]:
+    """The number a result was reported as."""
+    found = A_FIGURE.match(str(metric.get("observed_value") or "").strip())
+    return float(found.group(0).replace(",", "")) if found else None
+
+
+def _written(metric: Dict[str, Any], figure: float, decimals: int) -> None:
+    """Put a new figure into a result, keeping whatever unit followed the old one."""
+    written = str(metric.get("observed_value") or "")
+    unit = written[len(A_FIGURE.match(written.strip()).group(0)):].strip() if A_FIGURE.match(written.strip()) else ""
+    metric["observed_value"] = f"{figure:.{decimals}f} {unit}".strip()
+
+
+def _history_of(encounters: List[Dict[str, Any]]) -> str:
+    """Everything one record says in words, for asking what it states elsewhere."""
+    spoken = []
+    for encounter in encounters:
+        spoken += [str(value) for value in ((encounter.get("note") or {}).get("note") or {}).values()
+                   if isinstance(value, str)]
+        spoken += [str(order.get("drug_name") or "") for order in encounter.get("medications") or []]
+        spoken += [item.get("name") or "" for item in (encounter.get("metadata") or {}).get("diagnoses") or []]
+    return " ".join(spoken)
+
+
+def antibodies_that_did_not_revert(encounters: List[Dict[str, Any]]) -> int:
+    """Make the HIV antibody of a patient on treatment say they are infected, in place.
+
+    Args:
+        encounters: The patient's whole record.
+
+    Returns:
+        How many results were corrected.
+    """
+    # The combination is the evidence; a diagnosis counts only where the record also names a drug
+    # that treats nothing else.
+    if not ON_ANTIRETROVIRALS.search(_history_of(encounters)) and not _diagnosed_and_treated(encounters):
+        return 0
+    corrected = 0
+    for metric in _every_metric(encounters):
+        name, value = str(metric.get("name") or ""), str(metric.get("observed_value") or "")
+        if AN_HIV_ANTIBODY.search(name) and SAYS_NOT_INFECTED.search(value):
+            metric["observed_value"] = IT_DID_NOT_REVERT
+            corrected += 1
+    return corrected
+
+
+def _diagnosed_and_treated(encounters: List[Dict[str, Any]]) -> bool:
+    """Whether the record both diagnoses HIV and gives a drug combination used to treat it."""
+    diagnosed = " | ".join(item.get("name") or "" for encounter in encounters
+                           for item in (encounter.get("metadata") or {}).get("diagnoses") or [])
+    ordered = " ; ".join(str(order.get("drug_name") or "") for encounter in encounters
+                         for order in encounter.get("medications") or [])
+    return bool(A_DIAGNOSIS_OF_HIV.search(diagnosed)
+                and re.search(r"tenofovir|lamivudine|emtricitabine", ordered, re.I))
+
+
+def stains_of_the_wrong_organism(encounters: List[Dict[str, Any]]) -> int:
+    """Make an anthrax culture show the Gram-positive rod it is, in place.
+
+    Args:
+        encounters: The patient's whole record.
+
+    Returns:
+        How many results were corrected.
+    """
+    # The diagnosis may be made at one visit and the culture reported at another, so the record is
+    # asked rather than the visit.
+    if not ANTHRAX.search(_history_of(encounters)):
+        return 0
+    corrected = 0
+    for metric in _every_metric(encounters):
+        value = str(metric.get("observed_value") or "")
+        if A_GRAM_STAIN.search(value) and "positive" not in value.lower():
+            metric["observed_value"] = A_GRAM_STAIN.sub(WHAT_ANTHRAX_LOOKS_LIKE, value, count=1)
+            corrected += 1
+    for encounter in encounters:
+        note = (encounter.get("note") or {}).get("note") or {}
+        for section, written in list(note.items()):
+            if not isinstance(written, str) or "positive" in written.lower():
+                continue
+            settled = A_GRAM_STAIN.sub(WHAT_ANTHRAX_LOOKS_LIKE, written)
+            if settled != written:
+                note[section] = settled
+                corrected += 1
+    return corrected
+
+
+def _every_metric(encounters: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Every result in a run of visits."""
+    return [metric for encounter in encounters for panel in encounter.get("lab_results") or []
+            for metric in panel.get("metrics") or []]
+
+
+def _the_blood_gas_in(panel: Dict[str, Any]) -> Optional[Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]]:
+    """The pH, carbon dioxide and bicarbonate of one panel, where it is a blood gas at all."""
+    metrics = [item for item in panel.get("metrics") or [] if _figure_of(item) is not None]
+    named = [(str(item.get("name") or ""), item) for item in metrics]
+    acidity = next((item for name, item in named if A_BLOOD_GAS_PH.match(name) and not A_URINE_PH.search(name)), None)
+    gas = next((item for name, item in named if A_CARBON_DIOXIDE.search(name)), None)
+    base = next((item for name, item in named if A_BICARBONATE.search(name)), None)
+    return (acidity, gas, base) if acidity and gas and base else None
+
+
+def gases_brought_into_agreement(encounters: List[Dict[str, Any]]) -> int:
+    """Make each blood gas's three numbers satisfy the equation that ties them, in place.
+
+    Args:
+        encounters: The patient's whole record.
+
+    Returns:
+        How many results were corrected.
+    """
+    corrected = 0
+    for encounter in encounters:
+        for panel in encounter.get("lab_results") or []:
+            found = _the_blood_gas_in(panel)
+            if found is None:
+                continue
+            corrected += _one_gas_settled(*found)
+    return corrected
+
+
+def _one_gas_settled(acidity: Dict[str, Any], gas: Dict[str, Any], base: Dict[str, Any]) -> int:
+    """Settle one blood gas, moving the figure that is derived rather than measured."""
+    ph, carbon_dioxide, bicarbonate = _figure_of(acidity), _figure_of(gas), _figure_of(base)
+    if not carbon_dioxide or carbon_dioxide <= 0 or bicarbonate is None or bicarbonate <= 0 or ph is None:
+        return 0
+    wanted = CARBONIC_ACID_PKA + math.log10(bicarbonate / (CARBONIC_ACID_FACTOR * carbon_dioxide))
+    if abs(wanted - ph) <= AGREES_WITHIN:
+        return 0
+    if not A_SURVIVABLE_PH[0] <= ph <= A_SURVIVABLE_PH[1]:
+        # A pH no living patient has is the wrong figure, whatever the other two say.
+        _written(acidity, min(max(wanted, A_SURVIVABLE_PH[0]), A_SURVIVABLE_PH[1]), 2)
+        return 1
+    _written(base, _bicarbonate(ph, carbon_dioxide), 1)
+    return 1
+
+
+def settled(encounters: List[Dict[str, Any]]) -> Dict[str, int]:
+    """Correct every contradicted result in one record, in place."""
+    return {"antibodies corrected": antibodies_that_did_not_revert(encounters),
+            "stains corrected": stains_of_the_wrong_organism(encounters),
+            "blood gases settled": gases_brought_into_agreement(encounters)}
+
+
+def _cohort(path: Path, dry_run: bool) -> Dict[str, int]:
+    """Correct one cohort's results."""
+    emr = json.loads(path.read_text(encoding="utf-8"))
+    totals: Dict[str, int] = {}
+    for encounters in emr.values():
+        for what, many in settled(encounters).items():
+            totals[what] = totals.get(what, 0) + many
+    if not dry_run:
+        write(path, emr)
+    return totals
+
+
+def main() -> None:
+    """Make every result say what the rest of its record says."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(DATA_DIR / filename, arguments.dry_run)
+                      for cohort, filename in COHORT_FILES.items()}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

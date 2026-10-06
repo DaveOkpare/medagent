@@ -30,6 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from sampling import hold_a_reading_to_its_rate as hold
+from sampling.hold_a_reading_to_its_rate import Series
 from jobs.common.date_offsets import parse_date_offset_days_ago
 
 DATA_DIR = ROOT / "data"
@@ -77,33 +79,12 @@ def believable_move(apart_days: float) -> float:
     return MOVES_AT_MOST_PER_MONTH * months
 
 
-def _disagrees_by(readings: List[Tuple[float, Dict[str, Any]]], at: int) -> float:
-    """How far one reading is beyond what its neighbours allow, summed over both sides."""
-    beyond = 0.0
-    here, value = readings[at][0], _figure_of(readings[at][1])
-    for other in (at - 1, at + 1):
-        if not 0 <= other < len(readings):
-            continue
-        apart = abs(here - readings[other][0])
-        moved = abs(value - _figure_of(readings[other][1]))
-        beyond += max(0.0, moved - believable_move(apart))
-    return beyond
-
-
-def _brought_within(readings: List[Tuple[float, Dict[str, Any]]], at: int) -> float:
-    """Where a stray reading has to sit to be within reach of both its neighbours."""
-    value = _figure_of(readings[at][1])
-    low, high = A_REPORTABLE_HBA1C
-    for other in (at - 1, at + 1):
-        if not 0 <= other < len(readings):
-            continue
-        apart = abs(readings[at][0] - readings[other][0])
-        allowed = believable_move(apart)
-        beside = _figure_of(readings[other][1])
-        low, high = max(low, beside - allowed), min(high, beside + allowed)
-    if low > high:
-        low = high = (low + high) / 2
-    return round(min(max(value, low), high), 1)
+def _rewritten(metric: Dict[str, Any], figure: float) -> None:
+    """Put a new figure into a reading, keeping whatever text surrounded the old one."""
+    written = str(metric.get("observed_value") or "")
+    was = _figure_of(metric)
+    if was is not None:
+        metric["observed_value"] = written.replace(_as_written(was), _as_written(figure), 1)
 
 
 def settled(encounters: List[Dict[str, Any]]) -> List[Tuple[float, float]]:
@@ -115,28 +96,9 @@ def settled(encounters: List[Dict[str, Any]]) -> List[Tuple[float, float]]:
     Returns:
         One (was, now) for each reading moved.
     """
-    readings = readings_of(encounters)
-    moved = []
-    while len(readings) > 1:
-        # Worst first, but a reading its neighbours leave nowhere to go is not the end of the work:
-        # the next one along may still be movable, and stopping there leaves the record as it was.
-        beyond = sorted(range(len(readings)), key=lambda at: -_disagrees_by(readings, at))
-        settled_one = False
-        for at in beyond:
-            if _disagrees_by(readings, at) <= 0:
-                break
-            metric = readings[at][1]
-            was, now = _figure_of(metric), _brought_within(readings, at)
-            if now == was:
-                continue
-            written = str(metric.get("observed_value") or "")
-            metric["observed_value"] = written.replace(_as_written(was), _as_written(now), 1)
-            moved.append((was, now))
-            settled_one = True
-            break
-        if not settled_one:
-            break
-    return moved
+    series = Series(readings_of(encounters), believable_move, A_REPORTABLE_HBA1C,
+                    lambda metric: round(_figure_of(metric) or 0.0, 1))
+    return [(was, round(now, 1)) for was, now in hold.settled(series, _rewritten)]
 
 
 def _cohort(path: Path, dry_run: bool) -> Tuple[int, int]:

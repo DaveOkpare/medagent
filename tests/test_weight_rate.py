@@ -40,7 +40,7 @@ def test_the_allowance_follows_the_mechanism():
     fluid = visit(1, "-30 days", 90.0, "Decompensated with gross oedema.")
     tissue = visit(1, "-30 days", 90.0, "Routine review.")
     assert allowance_between(30, fluid) == FLUID_SHIFTS_AT_MOST_PER_DAY * 30
-    assert allowance_between(30, tissue) == TISSUE_CHANGES_AT_MOST_PER_DAY * 30
+    assert allowance_between(90, tissue) == TISSUE_CHANGES_AT_MOST_PER_DAY * 90
 
 
 def test_the_scale_to_scale_allowance_is_the_floor_under_a_short_gap():
@@ -53,9 +53,9 @@ def test_two_visits_on_one_day_are_allowed_the_difference_between_two_scales():
     assert allowance_between(0, visit(1, "-30 days", 90.0)) == BETWEEN_TWO_SCALES_KG
 
 
-def test_a_long_gap_places_no_real_limit_on_tissue():
-    """Over two years a weight can go anywhere, and the rule should not pretend otherwise."""
-    assert allowance_between(730, visit(1, "-2 years", 90.0)) > 100
+def test_a_long_gap_places_little_limit_on_tissue():
+    """Over two years a weight can go a long way, and the rule should not pretend otherwise."""
+    assert allowance_between(730, visit(1, "-2 years", 90.0)) > 80
 
 
 # ---- holding the run to its rate ------------------------------------------------------------------
@@ -78,10 +78,11 @@ def test_a_hard_diuresis_the_record_explains_is_left_alone():
 
 
 def test_tissue_cannot_move_at_the_rate_fluid_does():
-    events = [visit(14, "-585 days", 108.0, "Routine review."),
-              visit(15, "-570 days", 97.1, "Routine review.")]
+    """Ninety days of cachexia is a few kilograms; ninety days of diuresis would be a hundred."""
+    events = [visit(14, "-660 days", 108.0, "Routine review."),
+              visit(15, "-570 days", 90.0, "Routine review.")]
     held_to_its_rate(PATIENT, events)
-    assert weight_of(events[1]) == 108.0 - TISSUE_CHANGES_AT_MOST_PER_DAY * 15
+    assert weight_of(events[1]) == round(108.0 - TISSUE_CHANGES_AT_MOST_PER_DAY * 90, 1)
 
 
 def test_a_same_day_difference_between_scales_is_left_alone():
