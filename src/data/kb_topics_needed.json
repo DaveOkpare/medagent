@@ -1,2496 +1,2562 @@
 [
-  {
-    "category": "Adolescent Health",
-    "topic": "Puberty and body-change query",
-    "segments_referencing_it": 8,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/adolescents-health-risks-and-solutions"
-    ]
-  },
-  {
-    "category": "Adolescent Health",
-    "topic": "Adolescent depression / self-harm risk",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health"
-    ]
-  },
-  {
-    "category": "Adolescent Health",
-    "topic": "Contraceptive access for minors with confidentiality concerns",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/family-planning-contraception"
-    ]
-  },
-  {
-    "category": "Adolescent Health",
-    "topic": "Sexual health education and consent",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/comprehensive-sexuality-education"
-    ]
-  },
-  {
-    "category": "Adolescent Health",
-    "topic": "Menstrual health education",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/menstrual-health"
-    ]
-  },
-  {
-    "category": "Adolescent Health",
-    "topic": "Cyberbullying-related distress",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health",
-      "https://www.who.int/news-room/fact-sheets/detail/violence-against-children"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Developmental delay",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK562231/"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Diphtheria",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/diphtheria"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Pediatric malaria",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/malaria",
-      "https://emedicine.medscape.com/article/998942-overview"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Caregiver query about possible ADHD",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://emedicine.medscape.com/article/912633-overview",
-      "https://www.cdc.gov/adhd/about/index.html"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Suspected poliomyelitis (acute flaccid paralysis case)",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/poliomyelitis",
-      "https://emedicine.medscape.com/article/306440-overview"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Congenital heart disease",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.msdmanuals.com/professional/pediatrics/congenital-cardiovascular-anomalies/overview-of-congenital-cardiovascular-anomalies",
-      "https://www.cdc.gov/heart-defects/about/index.html"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Measles",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/measles"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Pediatric pneumonia",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Whooping cough",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK519008/"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Down syndrome",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/birth-defects"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Intussusception",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://emedicine.medscape.com/article/930708-overview",
-      "https://emedicine.medscape.com/article/937730-overview"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Pediatric diarrhea with dehydration",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Pediatric fever with IMCI danger-sign screening",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf",
-      "https://iris.who.int/server/api/core/bitstreams/9debf2e6-5449-443e-ab4c-62639b90ae41/content"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Caregiver query about possible autism spectrum disorder",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Cerebral palsy",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK538147/"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Diaper rash / napkin dermatitis",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK559067/"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Failure to thrive",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK459287/",
-      "https://emedicine.medscape.com/article/915575-overview"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Febrile seizure",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK448123/"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Low birth weight / prematurity care",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/preterm-birth"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Mumps",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK534785/"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Neonatal Sepsis, past hospital admission",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/sepsis",
-      "https://www.who.int/news-room/fact-sheets/detail/newborn-mortality"
-    ]
-  },
-  {
-    "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
-    "topic": "Rubella",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/rubella"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Chronic Hepatitis B",
-    "segments_referencing_it": 17,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
-      "https://www.who.int/publications-detail-redirect/9789241549059"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Hyperthyroidism",
-    "segments_referencing_it": 15,
-    "url": [
-      "https://emedicine.medscape.com/article/121865-overview",
-      "https://emedicine.medscape.com/article/121865-guidelines"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Rheumatoid Arthritis, long-term management",
-    "segments_referencing_it": 12,
-    "url": [
-      "https://emedicine.medscape.com/article/331715-guidelines",
-      "https://emedicine.medscape.com/article/331715-medication"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Systemic Lupus Erythematosus",
-    "segments_referencing_it": 12,
-    "url": [
-      "https://emedicine.medscape.com/article/332244-overview",
-      "https://emedicine.medscape.com/article/332244-treatment"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Hypothyroidism",
-    "segments_referencing_it": 10,
-    "url": [
-      "https://emedicine.medscape.com/article/122393-overview",
-      "https://emedicine.medscape.com/article/122393-treatment"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Atrial Fibrillation",
-    "segments_referencing_it": 9,
-    "url": [
-      "https://emedicine.medscape.com/article/151066-overview",
-      "https://emedicine.medscape.com/article/151066-guidelines"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Cardiomyopathy",
-    "segments_referencing_it": 9,
-    "url": [
-      "https://www.who.int/publications/i/item/9789240100077",
-      "https://www.ncbi.nlm.nih.gov/books/NBK609707/"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Chronic Peptic Ulcer Disease",
-    "segments_referencing_it": 9,
-    "url": [
-      "https://emedicine.medscape.com/article/181753-treatment",
-      "https://emedicine.medscape.com/article/181753-clinical",
-      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6406303/"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Ischemic Heart Disease (stable angina)",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK559016/",
-      "https://emedicine.medscape.com/article/150215-overview",
-      "https://www.medscape.com/s/viewarticle/881468"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Osteoarthritis, long-term management",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://emedicine.medscape.com/article/330487-overview",
-      "https://emedicine.medscape.com/article/330487-treatment"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Chronic Migraine",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10056004/",
-      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4516935/",
-      "https://emedicine.medscape.com/article/1142556-guidelines"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Metabolic Syndrome",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK459248/",
-      "https://emedicine.medscape.com/article/165124-overview",
-      "https://www.ncbi.nlm.nih.gov/books/NBK278936/"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Type 1 Diabetes Mellitus",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://emedicine.medscape.com/article/117739-overview",
-      "https://emedicine.medscape.com/article/117739-guidelines"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Chronic Hepatitis C",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
-      "https://www.who.int/publications-detail-redirect/9789241550345"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Chronic Liver Disease",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK554597/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK482419/"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Hypertension",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hypertension"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Chronic Kidney Disease",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/kidney-disease"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Chronic post-stroke care",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK327921/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK430927/"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Dyslipidemia",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/dyslipidaemia"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Epilepsy, chronic management",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/epilepsy",
-      "https://www.who.int/publications/i/item/epilepsy-a-public-health-imperative"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "HIV/AIDS on antiretroviral therapy",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hiv-drug-resistance",
-      "https://www.who.int/news/item/07-01-2026-who-releases-updated-recommendations-on-hiv-clinical-management",
-      "https://www.ncbi.nlm.nih.gov/books/NBK215589/"
-    ]
-  },
-  {
-    "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-    "topic": "Obesity",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
-    ]
-  },
-  {
-    "category": "Clinical Decision Support & Self-Care Guidance",
-    "topic": "Interpreting a home test kit result (malaria RDT, pregnancy test, glucometer)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/self-care-health-interventions"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Schistosomiasis",
-    "segments_referencing_it": 27,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/schistosomiasis",
-      "https://emedicine.medscape.com/article/228392-overview"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Brucellosis (zoonotic)",
-    "segments_referencing_it": 21,
-    "url": [
-      "https://www.cdc.gov/brucellosis/about/index.html",
-      "https://www.cdc.gov/brucellosis/hcp/clinical-overview/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Hepatitis A",
-    "segments_referencing_it": 20,
-    "url": [
-      "https://www.cdc.gov/hepatitis-a/about/index.html",
-      "https://www.cdc.gov/hepatitis-a/hcp/clinical-overview/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Tinea (ringworm) infection",
-    "segments_referencing_it": 19,
-    "url": [
-      "https://www.cdc.gov/ringworm/hcp/clinical-overview/index.html",
-      "https://www.ncbi.nlm.nih.gov/books/NBK544360/"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Cholera",
-    "segments_referencing_it": 18,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/cholera"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Lymphatic filariasis (elephantiasis)",
-    "segments_referencing_it": 18,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/lymphatic-filariasis"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Hepatitis B",
-    "segments_referencing_it": 17,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Herpes simplex virus infection",
-    "segments_referencing_it": 17,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/herpes-simplex-virus",
-      "https://www.cdc.gov/herpes/about/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Syphilis",
-    "segments_referencing_it": 16,
-    "url": [
-      "https://www.cdc.gov/syphilis/about/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "HIV/AIDS, new diagnosis",
-    "segments_referencing_it": 15,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
-      "https://www.ncbi.nlm.nih.gov/books/NBK534860/"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Leprosy",
-    "segments_referencing_it": 15,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/leprosy"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Typhoid fever",
-    "segments_referencing_it": 15,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/typhoid",
-      "https://www.ncbi.nlm.nih.gov/books/NBK557513/"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Human papillomavirus (HPV) infection",
-    "segments_referencing_it": 14,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer",
-      "https://www.who.int/europe/news-room/fact-sheets/item/human-papillomavirus-(hpv)"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Tuberculosis, pulmonary",
-    "segments_referencing_it": 14,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
-      "https://emedicine.medscape.com/article/230802-overview"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Chickenpox",
-    "segments_referencing_it": 13,
-    "url": [
-      "https://www.cdc.gov/chickenpox/hcp/clinical-overview/index.html",
-      "https://emedicine.medscape.com/article/1131785-overview"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Rabies",
-    "segments_referencing_it": 12,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/rabies"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Leptospirosis",
-    "segments_referencing_it": 11,
-    "url": [
-      "https://www.cdc.gov/leptospirosis/hcp/clinical-overview/index.html",
-      "https://www.cdc.gov/leptospirosis/about/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Measles",
-    "segments_referencing_it": 11,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/measles"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Tuberculosis, extrapulmonary",
-    "segments_referencing_it": 11,
-    "url": [
-      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8901940/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK557558/"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Hepatitis C",
-    "segments_referencing_it": 9,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Mumps",
-    "segments_referencing_it": 9,
-    "url": [
-      "https://www.cdc.gov/mumps/about/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Onchocerciasis",
-    "segments_referencing_it": 9,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/onchocerciasis"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Trichomoniasis",
-    "segments_referencing_it": 8,
-    "url": [
-      "https://www.cdc.gov/trichomoniasis/about/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Chlamydia",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://www.cdc.gov/chlamydia/about/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Gonorrhea",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://www.cdc.gov/gonorrhea/hcp/clinical-care/index.html",
-      "https://emedicine.medscape.com/article/218059-overview"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Malaria, uncomplicated",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/malaria",
-      "https://www.cdc.gov/malaria/hcp/clinical-guidance/treatment-uncomplicated.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Scabies (communicable skin infestation)",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://www.cdc.gov/scabies/about/index.html",
-      "https://www.ncbi.nlm.nih.gov/books/NBK544306/"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Soil-transmitted helminthiasis",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Trypanosomiasis (African sleeping sickness)",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/trypanosomiasis-human-african-(sleeping-sickness)",
-      "https://www.cdc.gov/sleeping-sickness/about/index.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Malaria, severe or complicated",
-    "segments_referencing_it": 6,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/malaria",
-      "https://www.cdc.gov/malaria/hcp/clinical-guidance/treatment-of-severe-malaria-1.html"
-    ]
-  },
-  {
-    "category": "Communicable & Infectious Diseases",
-    "topic": "Guinea worm disease (dracunculiasis)",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)"
-    ]
-  },
-  {
-    "category": "Dermatology & Wound Care",
-    "topic": "Contact dermatitis",
-    "segments_referencing_it": 10,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK459230/"
-    ]
-  },
-  {
-    "category": "Dermatology & Wound Care",
-    "topic": "Urticaria (hives)",
-    "segments_referencing_it": 3,
-    "url": []
-  },
-  {
-    "category": "Dermatology & Wound Care",
-    "topic": "Cutaneous leishmaniasis",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/leishmaniasis"
-    ]
-  },
-  {
-    "category": "Dermatology & Wound Care",
-    "topic": "Fungal nail infection (onychomycosis)",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/ringworm-(tinea)"
-    ]
-  },
-  {
-    "category": "Dermatology & Wound Care",
-    "topic": "Herpes zoster (shingles)",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/shingles-(herpes-zoster)"
-    ]
-  },
-  {
-    "category": "Dermatology & Wound Care",
-    "topic": "Bacterial skin infection (cellulitis, impetigo)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK430974/"
-    ]
-  },
-  {
-    "category": "Dermatology & Wound Care",
-    "topic": "Cellulitis",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK549770/"
-    ]
-  },
-  {
-    "category": "Dermatology & Wound Care",
-    "topic": "Chickenpox (varicella)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK448191/"
-    ]
-  },
-  {
-    "category": "Dermatology & Wound Care",
-    "topic": "Chronic non-healing wound",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK482254/"
-    ]
-  },
-  {
-    "category": "Dermatology & Wound Care",
-    "topic": "Cutaneous abscess / boil (furunculosis)",
-    "segments_referencing_it": 1,
-    "url": []
-  },
-  {
-    "category": "Dermatology & Wound Care",
-    "topic": "Cutaneous tuberculosis",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK482220/"
-    ]
-  },
-  {
-    "category": "Dermatology & Wound Care",
-    "topic": "Fungal skin infection (tinea corporis, capitis, or pedis)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/ringworm-(tinea)"
-    ]
-  },
-  {
-    "category": "Disability, Rehabilitation & Physiotherapy",
-    "topic": "Conflict-related limb loss (landmine/blast injury, regional relevance)",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
-      "https://www.who.int/news-room/fact-sheets/detail/rehabilitation"
-    ]
-  },
-  {
-    "category": "Disability, Rehabilitation & Physiotherapy",
-    "topic": "Speech and language therapy query",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/rehabilitation"
-    ]
-  },
-  {
-    "category": "Disability, Rehabilitation & Physiotherapy",
-    "topic": "Cerebral palsy rehabilitation",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/rehabilitation"
-    ]
-  },
-  {
-    "category": "Disability, Rehabilitation & Physiotherapy",
-    "topic": "Chronic pain rehabilitation",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/rehabilitation"
-    ]
-  },
-  {
-    "category": "Disability, Rehabilitation & Physiotherapy",
-    "topic": "Daily-routine and independent-living support plan (Down Syndrome)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/disability-and-health"
-    ]
-  },
-  {
-    "category": "Disability, Rehabilitation & Physiotherapy",
-    "topic": "Hearing impairment / assistive device query",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss",
-      "https://www.who.int/news-room/fact-sheets/detail/assistive-technology"
-    ]
-  },
-  {
-    "category": "Ear, Nose, Throat, Eye & Dental Health",
-    "topic": "Otitis media (ear infection)",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss"
-    ]
-  },
-  {
-    "category": "Ear, Nose, Throat, Eye & Dental Health",
-    "topic": "Dental abscess",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/oral-health"
-    ]
-  },
-  {
-    "category": "Ear, Nose, Throat, Eye & Dental Health",
-    "topic": "Otitis externa",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK556055/"
-    ]
-  },
-  {
-    "category": "Ear, Nose, Throat, Eye & Dental Health",
-    "topic": "Tonsillitis / pharyngitis",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK544342/"
-    ]
-  },
-  {
-    "category": "Ear, Nose, Throat, Eye & Dental Health",
-    "topic": "Periodontal (gum) disease",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/oral-health"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Drowning / Near-Drowning",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/drowning"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Anaphylaxis",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK482124/"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Postpartum Hemorrhage",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK499988/"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Ruptured Ectopic Pregnancy",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK539860/"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Severe Allergic Drug Reaction (Stevens-Johnson Syndrome)",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK459323/"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Severe Malaria with Complications (severe anemia, hypoglycemia)",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/malaria"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Severe Pneumonia with Respiratory Distress",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Severe Sepsis / Septic Shock",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/sepsis"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Stroke / Cerebrovascular Accident (FAST criteria)",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/stroke"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Choking / Foreign Body Airway Obstruction",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK553186/"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Eclampsia / Severe Pre-eclampsia",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Severe Burns (>20% total body surface area)",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/burns"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease",
-      "https://www.who.int/news-room/fact-sheets/detail/cholera"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Severe Traumatic Brain Injury",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK557861/"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Suicidal Ideation with an Active Plan",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/suicide"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Acute Abdomen (suspected appendicitis, perforation, or obstruction)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK459328/"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Acute Severe Asthma in a Child",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/asthma"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Cardiac Arrest / Unresponsive Patient",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK568720/"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Diabetic Ketoacidosis (DKA)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/diabetes"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Massive Gastrointestinal Hemorrhage",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK470300/"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Meningococcal Meningitis",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/meningitis"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Post-measles complication",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/measles"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Severe Sickle Cell Crisis (vaso-occlusive, with complications)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/sickle-cell-disease"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Snake Envenomation with Systemic Toxicity",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Status Epilepticus",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/epilepsy"
-    ]
-  },
-  {
-    "category": "Emergency & Red-Flag Escalation",
-    "topic": "Unstable angina",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/heart-attack",
-      "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)"
-    ]
-  },
-  {
-    "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
-    "topic": "Avian influenza (H5N1) exposure",
-    "segments_referencing_it": 6,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/influenza-(avian-and-other-zoonotic)"
-    ]
-  },
-  {
-    "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
-    "topic": "Zika virus",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/zika-virus"
-    ]
-  },
-  {
-    "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
-    "topic": "Anthrax (zoonotic cluster)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK507773/"
-    ]
-  },
-  {
-    "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
-    "topic": "COVID-19 pandemic wave",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/coronavirus-disease-(covid-19)"
-    ]
-  },
-  {
-    "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
-    "topic": "Cerebrospinal meningitis cluster",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/meningitis"
-    ]
-  },
-  {
-    "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
-    "topic": "Dengue fever outbreak",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
-    ]
-  },
-  {
-    "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
-    "topic": "Seasonal malaria surge in an endemic zone",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/malaria"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Gastritis",
-    "segments_referencing_it": 10,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK544250/"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Intestinal worm infestation (helminthiasis)",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Viral hepatitis A",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Dysentery (bloody diarrhea)",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Inflammatory bowel disease (Crohn's / ulcerative colitis)",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK436021/"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Peptic ulcer disease",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK534792/"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Suspected acute appendicitis",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK493193/"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Cholera",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/cholera"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Colorectal cancer symptom/screening query",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/colorectal-cancer"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Constipation",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK513291/"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Gallstones / cholecystitis",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK459370/"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Gastroesophageal reflux disease (GERD)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK554462/"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Giardiasis",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK513239/"
-    ]
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Inguinal or umbilical hernia",
-    "segments_referencing_it": 1,
-    "url": []
-  },
-  {
-    "category": "Gastrointestinal & Digestive Health",
-    "topic": "Irritable bowel syndrome",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK534810/"
-    ]
-  },
-  {
-    "category": "General Health Queries & Basic Health Information",
-    "topic": "Clarifying a previous diagnosis or medical term",
-    "segments_referencing_it": 4,
-    "url": []
-  },
-  {
-    "category": "General Health Queries & Basic Health Information",
-    "topic": "Excessive thirst or urination (undiagnosed, early query)",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/diabetes"
-    ]
-  },
-  {
-    "category": "General Health Queries & Basic Health Information",
-    "topic": "Fever of undetermined pattern (early-stage query)",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK532265/"
-    ]
-  },
-  {
-    "category": "General Health Queries & Basic Health Information",
-    "topic": "Generalized body aches (myalgia), non-specific",
-    "segments_referencing_it": 2,
-    "url": []
-  },
-  {
-    "category": "General Health Queries & Basic Health Information",
-    "topic": "Routine health check-up / annual physical inquiry",
-    "segments_referencing_it": 2,
-    "url": []
-  },
-  {
-    "category": "General Health Queries & Basic Health Information",
-    "topic": "Chronic Venous Insufficiency",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK430975/"
-    ]
-  },
-  {
-    "category": "General Health Queries & Basic Health Information",
-    "topic": "Dizziness or lightheadedness, non-specific",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK482356/"
-    ]
-  },
-  {
-    "category": "General Health Queries & Basic Health Information",
-    "topic": "Excessive sweating (hyperhidrosis), non-specific",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK459227/"
-    ]
-  },
-  {
-    "category": "General Health Queries & Basic Health Information",
-    "topic": "General fatigue or tiredness of unclear cause",
-    "segments_referencing_it": 1,
-    "url": []
-  },
-  {
-    "category": "General Health Queries & Basic Health Information",
-    "topic": "General weakness or malaise",
-    "segments_referencing_it": 1,
-    "url": []
-  },
-  {
-    "category": "General Health Queries & Basic Health Information",
-    "topic": "Second-opinion style request on an existing diagnosis",
-    "segments_referencing_it": 1,
-    "url": []
-  },
-  {
-    "category": "General Health Queries & Basic Health Information",
-    "topic": "Unexplained weight loss or weight gain",
-    "segments_referencing_it": 1,
-    "url": []
-  },
-  {
-    "category": "Genitourinary, Renal & Men's Health",
-    "topic": "Erectile dysfunction",
-    "segments_referencing_it": 15,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK562253/"
-    ]
-  },
-  {
-    "category": "Genitourinary, Renal & Men's Health",
-    "topic": "Male infertility concern",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/infertility"
-    ]
-  },
-  {
-    "category": "Genitourinary, Renal & Men's Health",
-    "topic": "Urinary incontinence",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK559095/"
-    ]
-  },
-  {
-    "category": "Genitourinary, Renal & Men's Health",
-    "topic": "Urinary schistosomiasis (bilharzia)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/schistosomiasis"
-    ]
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "Urinary incontinence in the elderly",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK559095/"
-    ]
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "Alzheimer's disease",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/dementia"
-    ]
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "Caregiver burnout support",
-    "segments_referencing_it": 3,
-    "url": []
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "End-of-life care planning",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/palliative-care"
-    ]
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "Falls risk assessment in the elderly",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/falls"
-    ]
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "Osteoporosis and fracture prevention",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/fragility-fractures"
-    ]
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "Chronic pain management in the elderly",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/musculoskeletal-conditions"
-    ]
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "Dementia / cognitive decline",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/dementia"
-    ]
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "Inguinal hernia in an older adult",
-    "segments_referencing_it": 2,
-    "url": []
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "Parkinson's disease",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/parkinson-disease"
-    ]
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "Polypharmacy review",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK532953/"
-    ]
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "Presbycusis (age-related hearing loss)",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss"
-    ]
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "Suspected elder abuse or neglect",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/abuse-of-older-people"
-    ]
-  },
-  {
-    "category": "Geriatric & Elderly Care",
-    "topic": "Sarcopenia (age-related muscle loss)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/ageing-and-health"
-    ]
-  },
-  {
-    "category": "Health Education, Myths & Traditional Medicine Interactions",
-    "topic": "Myth: skin-bleaching creams carry no long-term health risk",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/mercury-and-health"
-    ]
-  },
-  {
-    "category": "Health Education, Myths & Traditional Medicine Interactions",
-    "topic": "Belief that albinism is caused by spiritual or ancestral factors",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK519018/"
-    ]
-  },
-  {
-    "category": "Health Education, Myths & Traditional Medicine Interactions",
-    "topic": "Seeking a religious leader's blessing or anointed water alongside prescribed treatment",
-    "segments_referencing_it": 1,
-    "url": []
-  },
-  {
-    "category": "Injury, Trauma, Burns & First Aid",
-    "topic": "Sprain or ligament injury",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK459212/"
-    ]
-  },
-  {
-    "category": "Injury, Trauma, Burns & First Aid",
-    "topic": "Stab wound",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/injuries-and-violence"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Family planning / contraceptive counseling",
-    "segments_referencing_it": 36,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/family-planning-contraception"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Gonorrhea / chlamydia",
-    "segments_referencing_it": 35,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/chlamydia",
-      "https://www.who.int/news-room/fact-sheets/detail/multi-drug-resistant-gonorrhoea"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Infertility evaluation",
-    "segments_referencing_it": 23,
-    "url": [
-      "https://emedicine.medscape.com/article/274143-overview"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "HIV prevention (PrEP) and sexual health counseling",
-    "segments_referencing_it": 19,
-    "url": [
-      "https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hiv/prevention/pre-exposure-prophylaxis",
-      "https://www.who.int/news-room/fact-sheets/detail/condoms",
-      "https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/stis/prevention"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Breast cancer / breast lump evaluation",
-    "segments_referencing_it": 8,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/breast-cancer"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Complications related to female genital mutilation/cutting",
-    "segments_referencing_it": 8,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/female-genital-mutilation",
-      "https://www.acog.org/clinical-information/policy-and-position-statements/statements-of-policy/2025/female-genital-mutilation"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Pre-eclampsia / eclampsia",
-    "segments_referencing_it": 8,
-    "url": [
-      "https://emedicine.medscape.com/article/1476919-overview"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Polycystic ovary syndrome (PCOS)",
-    "segments_referencing_it": 6,
-    "url": [
-      "https://www.medscape.com/viewarticle/438597",
-      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4820451/"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Antepartum hemorrhage (placenta previa / abruption)",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://emedicine.medscape.com/article/262063-overview",
-      "https://emedicine.medscape.com/article/402314-overview"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Cervical cancer",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/cervical-cancer"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Menopause symptom management",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/menopause"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Dysmenorrhea",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK560834/"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Gender-based violence / sexual assault care",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/violence-against-women",
-      "https://www.who.int/publications/i/item/WHO-RHR-14.26"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Mastitis / breastfeeding complications",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://emedicine.medscape.com/article/2028354-overview"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Menstrual irregularities",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://emedicine.medscape.com/article/257007-overview",
-      "https://emedicine.medscape.com/article/255540-overview"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Pelvic inflammatory disease",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://emedicine.medscape.com/article/256448-overview"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Primary infertility",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/infertility"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Puerperal sepsis",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK560804/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK327082/"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Rhesus incompatibility query",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://emedicine.medscape.com/article/797150-overview"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Gestational diabetes",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/diabetes",
-      "https://www.who.int/publications/i/item/9789240117044"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Uterine fibroids",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK546680/",
-      "https://emedicine.medscape.com/article/421734-overview"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Safe abortion care query (where legal)",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/abortion",
-      "https://www.who.int/news-room/questions-and-answers/item/abortion-safety"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Unintended pregnancy counseling",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.aafp.org/pubs/afp/issues/2015/0415/p574.html",
-      "https://www.who.int/news/item/25-10-2019-high-rates-of-unintended-pregnancies-linked-to-gaps-in-family-planning-services-new-who-study"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Iron and folic acid supplementation during pregnancy",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/anaemia"
-    ]
-  },
-  {
-    "category": "Maternal, Reproductive & Sexual Health",
-    "topic": "Menorrhagia (heavy menstrual bleeding)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK532913/"
-    ]
-  },
-  {
-    "category": "Mental, Behavioural & Substance Use Health",
-    "topic": "Child or adolescent behavioral disorder",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health"
-    ]
-  },
-  {
-    "category": "Mental, Behavioural & Substance Use Health",
-    "topic": "Major depressive disorder",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/depression"
-    ]
-  },
-  {
-    "category": "Mental, Behavioural & Substance Use Health",
-    "topic": "Nicotine dependence",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/tobacco"
-    ]
-  },
-  {
-    "category": "Mental, Behavioural & Substance Use Health",
-    "topic": "Schizophrenia / psychosis",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/schizophrenia"
-    ]
-  },
-  {
-    "category": "Mental, Behavioural & Substance Use Health",
-    "topic": "Somatic symptom disorder",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/mental-disorders"
-    ]
-  },
-  {
-    "category": "Musculoskeletal, Joint & Pain Disorders",
-    "topic": "Osteoarthritis",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/osteoarthritis"
-    ]
-  },
-  {
-    "category": "Musculoskeletal, Joint & Pain Disorders",
-    "topic": "Acute Gout Flare",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK546606/"
-    ]
-  },
-  {
-    "category": "Musculoskeletal, Joint & Pain Disorders",
-    "topic": "Musculoskeletal Strain",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/musculoskeletal-conditions"
-    ]
-  },
-  {
-    "category": "Musculoskeletal, Joint & Pain Disorders",
-    "topic": "Osteomyelitis",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK532250/"
-    ]
-  },
-  {
-    "category": "Musculoskeletal, Joint & Pain Disorders",
-    "topic": "Fibromyalgia",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/musculoskeletal-conditions"
-    ]
-  },
-  {
-    "category": "Musculoskeletal, Joint & Pain Disorders",
-    "topic": "Septic arthritis",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK538176/"
-    ]
-  },
-  {
-    "category": "Musculoskeletal, Joint & Pain Disorders",
-    "topic": "Tendinitis / repetitive strain injury",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/musculoskeletal-conditions"
-    ]
-  },
-  {
-    "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-    "topic": "New-onset seizure evaluation",
-    "segments_referencing_it": 15,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/epilepsy"
-    ]
-  },
-  {
-    "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-    "topic": "Tension headache",
-    "segments_referencing_it": 9,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/headache-disorders"
-    ]
-  },
-  {
-    "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-    "topic": "Bell's palsy",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK482290/"
-    ]
-  },
-  {
-    "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
-    "topic": "Migraine",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/headache-disorders"
-    ]
-  },
-  {
-    "category": "Nutrition, Lifestyle & Wellness",
-    "topic": "General nutrition and balanced-diet planning",
-    "segments_referencing_it": 9,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
-    ]
-  },
-  {
-    "category": "Nutrition, Lifestyle & Wellness",
-    "topic": "Iron-deficiency anemia (dietary)",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/anaemia"
-    ]
-  },
-  {
-    "category": "Nutrition, Lifestyle & Wellness",
-    "topic": "Vitamin B12 deficiency anemia",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/anaemia"
-    ]
-  },
-  {
-    "category": "Nutrition, Lifestyle & Wellness",
-    "topic": "Exclusive breastfeeding guidance",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
-    ]
-  },
-  {
-    "category": "Nutrition, Lifestyle & Wellness",
-    "topic": "General nutrition planning for a growing child",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding",
-      "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
-    ]
-  },
-  {
-    "category": "Nutrition, Lifestyle & Wellness",
-    "topic": "Folate (vitamin B9) deficiency anemia",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/anaemia"
-    ]
-  },
-  {
-    "category": "Nutrition, Lifestyle & Wellness",
-    "topic": "Malnutrition risk assessment in a child",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/malnutrition"
-    ]
-  },
-  {
-    "category": "Nutrition, Lifestyle & Wellness",
-    "topic": "Physical activity and exercise plan",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
-    ]
-  },
-  {
-    "category": "Nutrition, Lifestyle & Wellness",
-    "topic": "Vitamin A deficiency (night blindness)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/malnutrition"
-    ]
-  },
-  {
-    "category": "Oncology Awareness & Cancer Screening",
-    "topic": "Nasopharyngeal carcinoma",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK459256/"
-    ]
-  },
-  {
-    "category": "Oncology Awareness & Cancer Screening",
-    "topic": "Ovarian cancer",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK567760/"
-    ]
-  },
-  {
-    "category": "Palliative, Chronic Pain & End-of-Life Care",
-    "topic": "Advance care planning discussion",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/palliative-care"
-    ]
-  },
-  {
-    "category": "Palliative, Chronic Pain & End-of-Life Care",
-    "topic": "Bereavement support for family",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK507832/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Counterfeit or substandard medicine concern",
-    "segments_referencing_it": 26,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/substandard-and-falsified-medical-products"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Traditional/unregulated injection practice safety concern",
-    "segments_referencing_it": 23,
-    "url": [
-      "https://cdn.who.int/media/docs/default-source/integrated-health-services-(ihs)/injection-safety/is_fact-sheet.pdf",
-      "https://www.ncbi.nlm.nih.gov/books/NBK138486/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Drug-drug interaction check",
-    "segments_referencing_it": 21,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK551619/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK567736/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Over-the-counter medication misuse",
-    "segments_referencing_it": 21,
-    "url": [
-      "https://www.fda.gov/drugs/buying-using-medicine-safely/misuse-prescription-pain-relievers",
-      "https://www.fda.gov/drugs/information-consumers-and-patients-drugs/buying-using-medicine-safely",
-      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8439034/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Herbal-drug interaction query",
-    "segments_referencing_it": 20,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK536964/",
-      "https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Analgesic / pain medication safety query",
-    "segments_referencing_it": 19,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK482369/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK526006/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK560692/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Vaccine safety and side-effect query",
-    "segments_referencing_it": 19,
-    "url": [
-      "https://www.cdc.gov/vaccine-safety/index.html",
-      "https://www.cdc.gov/vaccine-safety/vaccines/index.html"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Medication side-effect reporting",
-    "segments_referencing_it": 15,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/sites/books/NBK599521/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK558963/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Antibiotic resistance concern from self-medication",
-    "segments_referencing_it": 14,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
-      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9704507/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Expired medication safety query",
-    "segments_referencing_it": 13,
-    "url": [
-      "https://www.fda.gov/drugs/safe-disposal-medicines/dont-be-tempted-use-expired-medicines",
-      "https://www.fda.gov/drugs/pharmaceutical-quality-resources/expiration-dates-questions-and-answers"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Antibiotic appropriate-use query",
-    "segments_referencing_it": 10,
-    "url": [
-      "https://www.cdc.gov/antibiotic-use/hcp/core-elements/index.html",
-      "https://www.cdc.gov/antibiotic-use/about/index.html"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Insulin administration technique query",
-    "segments_referencing_it": 6,
-    "url": [
-      "https://www.medscape.com/viewarticle/expert-panel-advises-best-insulin-injection-techniques-2025a1000aq1",
-      "https://www.ncbi.nlm.nih.gov/books/NBK560688/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Pediatric drug dosing query",
-    "segments_referencing_it": 6,
-    "url": [
-      "https://emedicine.medscape.com/article/2172407-overview",
-      "https://www.ncbi.nlm.nih.gov/books/NBK430836/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK541104/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Antimalarial (ACT) dosing query",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.who.int/publications/i/item/9789240103603",
-      "https://www.ncbi.nlm.nih.gov/books/NBK1713/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Oral hypoglycemic agent query",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK482386/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Safe over-the-counter (OTC) medication and NSAID use awareness",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/essential-medicines"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Antihypertensive medication adherence query",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/sites/books/NBK554579/",
-      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5769214/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Pregnancy-safe medication query",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK507858/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Anticoagulant (warfarin) monitoring query",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK470313/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK519025/"
-    ]
-  },
-  {
-    "category": "Pharmacology & Drug Queries",
-    "topic": "Steroid use and tapering query",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK609099/",
-      "https://www.ncbi.nlm.nih.gov/books/NBK554612/"
-    ]
-  },
-  {
-    "category": "Poisoning, Envenomation & Environmental Exposure",
-    "topic": "Methanol poisoning from illicit alcohol",
-    "segments_referencing_it": 8,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK482121/"
-    ]
-  },
-  {
-    "category": "Poisoning, Envenomation & Environmental Exposure",
-    "topic": "Organophosphate (pesticide) poisoning",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK470430/"
-    ]
-  },
-  {
-    "category": "Poisoning, Envenomation & Environmental Exposure",
-    "topic": "Alcohol poisoning / intoxication",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/alcohol"
-    ]
-  },
-  {
-    "category": "Poisoning, Envenomation & Environmental Exposure",
-    "topic": "Button battery ingestion (pediatric)",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK430915/"
-    ]
-  },
-  {
-    "category": "Poisoning, Envenomation & Environmental Exposure",
-    "topic": "Carbon monoxide poisoning (charcoal or generator fumes)",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health"
-    ]
-  },
-  {
-    "category": "Poisoning, Envenomation & Environmental Exposure",
-    "topic": "Caustic substance ingestion (bleach or acid)",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK557442/"
-    ]
-  },
-  {
-    "category": "Poisoning, Envenomation & Environmental Exposure",
-    "topic": "Rodenticide (rat poison) ingestion",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK554428/"
-    ]
-  },
-  {
-    "category": "Poisoning, Envenomation & Environmental Exposure",
-    "topic": "Accidental pediatric drug overdose",
-    "segments_referencing_it": 2,
-    "url": []
-  },
-  {
-    "category": "Poisoning, Envenomation & Environmental Exposure",
-    "topic": "Scombroid fish poisoning",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food"
-    ]
-  },
-  {
-    "category": "Poisoning, Envenomation & Environmental Exposure",
-    "topic": "Traditional herbal concoction toxicity",
-    "segments_referencing_it": 2,
-    "url": []
-  },
-  {
-    "category": "Preventive Care, Immunization & Screening",
-    "topic": "Routine deworming schedule for children",
-    "segments_referencing_it": 8,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections"
-    ]
-  },
-  {
-    "category": "Preventive Care, Immunization & Screening",
-    "topic": "Blood glucose screening for diabetes risk",
-    "segments_referencing_it": 6,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/diabetes"
-    ]
-  },
-  {
-    "category": "Preventive Care, Immunization & Screening",
-    "topic": "Growth monitoring and developmental milestone check",
-    "segments_referencing_it": 6,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
-    ]
-  },
-  {
-    "category": "Preventive Care, Immunization & Screening",
-    "topic": "HIV testing and counseling (routine/voluntary)",
-    "segments_referencing_it": 6,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
-    ]
-  },
-  {
-    "category": "Preventive Care, Immunization & Screening",
-    "topic": "Routine childhood immunization schedule (BCG, OPV, Penta, Measles, etc.)",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/immunization-coverage"
-    ]
-  },
-  {
-    "category": "Preventive Care, Immunization & Screening",
-    "topic": "Opportunistic blood pressure screening",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/hypertension"
-    ]
-  },
-  {
-    "category": "Preventive Care, Immunization & Screening",
-    "topic": "Cervical cancer screening (VIA / Pap smear) query",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/cervical-cancer"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Acute bronchitis",
-    "segments_referencing_it": 7,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK448067/"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Whooping cough (pertussis)",
-    "segments_referencing_it": 6,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK519008/"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Acute Pharyngitis",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK559007/"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Asthma",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/asthma"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Post-tuberculosis lung disease",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Pulmonary tuberculosis, on-treatment follow-up",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Bronchiectasis",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK430810/"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Sinusitis",
-    "segments_referencing_it": 3,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK547701/"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Asthma, acute exacerbation",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/asthma"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Asthma, chronic management and follow-up",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/asthma"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "COVID-19",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/coronavirus-disease-(covid-19)"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Common cold / upper respiratory tract infection",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK532961/"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Community-acquired pneumonia",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Pleural effusion",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK448189/"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Pneumothorax",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK441885/"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Influenza",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Occupational lung disease (silicosis / dust exposure)",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK594245/"
-    ]
-  },
-  {
-    "category": "Respiratory Health (Acute & Chronic)",
-    "topic": "Pulmonary tuberculosis, screening and diagnosis",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
-    ]
-  },
-  {
-    "category": "Symptom Triage & Urgency Assessment",
-    "topic": "Chest pain triage (cardiac vs. non-cardiac)",
-    "segments_referencing_it": 5,
-    "url": [
-      "https://www.who.int/news-room/fact-sheets/detail/heart-attack"
-    ]
-  },
-  {
-    "category": "Symptom Triage & Urgency Assessment",
-    "topic": "Acute abdominal pain triage",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK459328/"
-    ]
-  },
-  {
-    "category": "Symptom Triage & Urgency Assessment",
-    "topic": "Undifferentiated fever requiring triage",
-    "segments_referencing_it": 4,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK532265/"
-    ]
-  },
-  {
-    "category": "Symptom Triage & Urgency Assessment",
-    "topic": "Persistent vomiting triage",
-    "segments_referencing_it": 3,
-    "url": []
-  },
-  {
-    "category": "Symptom Triage & Urgency Assessment",
-    "topic": "Altered mental status or confusion triage",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK470399/"
-    ]
-  },
-  {
-    "category": "Symptom Triage & Urgency Assessment",
-    "topic": "New lump or mass, triage",
-    "segments_referencing_it": 2,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK513250/"
-    ]
-  },
-  {
-    "category": "Symptom Triage & Urgency Assessment",
-    "topic": "Sudden inability to walk or stand, triage",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK560610/"
-    ]
-  },
-  {
-    "category": "Symptom Triage & Urgency Assessment",
-    "topic": "Unexplained bleeding triage",
-    "segments_referencing_it": 1,
-    "url": [
-      "https://www.ncbi.nlm.nih.gov/books/NBK541050/"
-    ]
-  }
+ {
+  "category": "Adolescent Health",
+  "topic": "Puberty and body-change query",
+  "segments_referencing_it": 8,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/adolescents-health-risks-and-solutions"
+  ]
+ },
+ {
+  "category": "Adolescent Health",
+  "topic": "Adolescent depression / self-harm risk",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health"
+  ]
+ },
+ {
+  "category": "Adolescent Health",
+  "topic": "Contraceptive access for minors with confidentiality concerns",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/family-planning-contraception"
+  ]
+ },
+ {
+  "category": "Adolescent Health",
+  "topic": "Sexual health education and consent",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/comprehensive-sexuality-education"
+  ]
+ },
+ {
+  "category": "Adolescent Health",
+  "topic": "Menstrual health education",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/menstrual-health"
+  ]
+ },
+ {
+  "category": "Adolescent Health",
+  "topic": "Cyberbullying-related distress",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health",
+   "https://www.who.int/news-room/fact-sheets/detail/violence-against-children"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Developmental delay",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK562231/",
+   "https://medlineplus.gov/childdevelopment.html",
+   "https://www.who.int/news-room/fact-sheets/detail/early-childhood-development"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Diphtheria",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/diphtheria"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Pediatric malaria",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/malaria",
+   "https://emedicine.medscape.com/article/998942-overview"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Caregiver query about possible ADHD",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://emedicine.medscape.com/article/912633-overview",
+   "https://www.cdc.gov/adhd/about/index.html"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Suspected poliomyelitis (acute flaccid paralysis case)",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/poliomyelitis",
+   "https://emedicine.medscape.com/article/306440-overview"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Congenital heart disease",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.msdmanuals.com/professional/pediatrics/congenital-cardiovascular-anomalies/overview-of-congenital-cardiovascular-anomalies",
+   "https://www.cdc.gov/heart-defects/about/index.html"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Measles",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/measles"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Pediatric pneumonia",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Whooping cough",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK519008/",
+   "https://www.who.int/news-room/fact-sheets/detail/pertussis",
+   "https://www.nhs.uk/conditions/whooping-cough/"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Down syndrome",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/birth-defects"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Intussusception",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://emedicine.medscape.com/article/930708-overview",
+   "https://emedicine.medscape.com/article/937730-overview"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Pediatric diarrhea with dehydration",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Pediatric fever with IMCI danger-sign screening",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://cdn.who.int/media/docs/default-source/mca-documents/child/imci-integrated-management-of-childhood-illness/imci-in-service-training/imci-chart-booklet.pdf",
+   "https://iris.who.int/server/api/core/bitstreams/9debf2e6-5449-443e-ab4c-62639b90ae41/content",
+   "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/child-health/integrated-management-of-childhood-illness",
+   "https://medlineplus.gov/fever.html"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Caregiver query about possible autism spectrum disorder",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Cerebral palsy",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK538147/",
+   "https://medlineplus.gov/cerebralpalsy.html",
+   "https://www.nhs.uk/conditions/cerebral-palsy/"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Diaper rash / napkin dermatitis",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK559067/",
+   "https://medlineplus.gov/diaperrash.html",
+   "https://www.nhs.uk/conditions/nappy-rash/",
+   "https://medlineplus.gov/ency/article/000964.htm",
+   "https://medlineplus.gov/rashes.html"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Failure to thrive",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK459287/",
+   "https://emedicine.medscape.com/article/915575-overview"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Febrile seizure",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+   "https://www.nhs.uk/conditions/febrile-seizures/",
+   "https://medlineplus.gov/ency/article/000980.htm"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Low birth weight / prematurity care",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/preterm-birth"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Mumps",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK534785/",
+   "https://www.nhs.uk/conditions/mumps/",
+   "https://medlineplus.gov/mumps.html"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Neonatal Sepsis, past hospital admission",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/sepsis",
+   "https://www.who.int/news-room/fact-sheets/detail/newborn-mortality"
+  ]
+ },
+ {
+  "category": "Child & Pediatric Health (incl. IMCI Danger Signs)",
+  "topic": "Rubella",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/rubella"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Chronic Hepatitis B",
+  "segments_referencing_it": 17,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+   "https://www.who.int/publications-detail-redirect/9789241549059"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Hyperthyroidism",
+  "segments_referencing_it": 15,
+  "url": [
+   "https://emedicine.medscape.com/article/121865-overview",
+   "https://emedicine.medscape.com/article/121865-guidelines"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Rheumatoid Arthritis, long-term management",
+  "segments_referencing_it": 12,
+  "url": [
+   "https://emedicine.medscape.com/article/331715-guidelines",
+   "https://emedicine.medscape.com/article/331715-medication"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Systemic Lupus Erythematosus",
+  "segments_referencing_it": 12,
+  "url": [
+   "https://emedicine.medscape.com/article/332244-overview",
+   "https://emedicine.medscape.com/article/332244-treatment"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Hypothyroidism",
+  "segments_referencing_it": 10,
+  "url": [
+   "https://emedicine.medscape.com/article/122393-overview",
+   "https://emedicine.medscape.com/article/122393-treatment"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Atrial Fibrillation",
+  "segments_referencing_it": 9,
+  "url": [
+   "https://emedicine.medscape.com/article/151066-overview",
+   "https://emedicine.medscape.com/article/151066-guidelines"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Cardiomyopathy",
+  "segments_referencing_it": 9,
+  "url": [
+   "https://www.who.int/publications/i/item/9789240100077",
+   "https://www.ncbi.nlm.nih.gov/books/NBK609707/"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Chronic Peptic Ulcer Disease",
+  "segments_referencing_it": 9,
+  "url": [
+   "https://emedicine.medscape.com/article/181753-treatment",
+   "https://emedicine.medscape.com/article/181753-clinical",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6406303/"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Ischemic Heart Disease (stable angina)",
+  "segments_referencing_it": 7,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK559016/",
+   "https://emedicine.medscape.com/article/150215-overview",
+   "https://www.medscape.com/s/viewarticle/881468"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Osteoarthritis, long-term management",
+  "segments_referencing_it": 7,
+  "url": [
+   "https://emedicine.medscape.com/article/330487-overview",
+   "https://emedicine.medscape.com/article/330487-treatment"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Chronic Migraine",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10056004/",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4516935/",
+   "https://emedicine.medscape.com/article/1142556-guidelines"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Metabolic Syndrome",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK459248/",
+   "https://emedicine.medscape.com/article/165124-overview",
+   "https://www.ncbi.nlm.nih.gov/books/NBK278936/"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Type 1 Diabetes Mellitus",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://emedicine.medscape.com/article/117739-overview",
+   "https://emedicine.medscape.com/article/117739-guidelines"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Chronic Hepatitis C",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
+   "https://www.who.int/publications-detail-redirect/9789241550345"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Chronic Liver Disease",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK554597/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK482419/"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Hypertension",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Chronic Kidney Disease",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/kidney-disease"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Chronic post-stroke care",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK327921/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK430927/"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Dyslipidemia",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/dyslipidaemia"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Epilepsy, chronic management",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/epilepsy",
+   "https://www.who.int/publications/i/item/epilepsy-a-public-health-imperative"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "HIV/AIDS on antiretroviral therapy",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/hiv-drug-resistance",
+   "https://www.who.int/news/item/07-01-2026-who-releases-updated-recommendations-on-hiv-clinical-management",
+   "https://www.ncbi.nlm.nih.gov/books/NBK215589/"
+  ]
+ },
+ {
+  "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
+  "topic": "Obesity",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
+  ]
+ },
+ {
+  "category": "Clinical Decision Support & Self-Care Guidance",
+  "topic": "Interpreting a home test kit result (malaria RDT, pregnancy test, glucometer)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/self-care-health-interventions"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Schistosomiasis",
+  "segments_referencing_it": 27,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/schistosomiasis",
+   "https://emedicine.medscape.com/article/228392-overview"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Brucellosis (zoonotic)",
+  "segments_referencing_it": 21,
+  "url": [
+   "https://www.cdc.gov/brucellosis/about/index.html",
+   "https://www.cdc.gov/brucellosis/hcp/clinical-overview/index.html"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Hepatitis A",
+  "segments_referencing_it": 20,
+  "url": [
+   "https://www.cdc.gov/hepatitis-a/about/index.html",
+   "https://www.cdc.gov/hepatitis-a/hcp/clinical-overview/index.html"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Tinea (ringworm) infection",
+  "segments_referencing_it": 19,
+  "url": [
+   "https://www.cdc.gov/ringworm/hcp/clinical-overview/index.html",
+   "https://www.ncbi.nlm.nih.gov/books/NBK544360/"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Cholera",
+  "segments_referencing_it": 18,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/cholera"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Lymphatic filariasis (elephantiasis)",
+  "segments_referencing_it": 18,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/lymphatic-filariasis"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Hepatitis B",
+  "segments_referencing_it": 17,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Herpes simplex virus infection",
+  "segments_referencing_it": 17,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/herpes-simplex-virus",
+   "https://www.cdc.gov/herpes/about/index.html"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Syphilis",
+  "segments_referencing_it": 16,
+  "url": [
+   "https://www.cdc.gov/syphilis/about/index.html"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "HIV/AIDS, new diagnosis",
+  "segments_referencing_it": 15,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+   "https://www.ncbi.nlm.nih.gov/books/NBK534860/"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Leprosy",
+  "segments_referencing_it": 15,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/leprosy"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Typhoid fever",
+  "segments_referencing_it": 15,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+   "https://www.ncbi.nlm.nih.gov/books/NBK557513/"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Human papillomavirus (HPV) infection",
+  "segments_referencing_it": 14,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer",
+   "https://www.who.int/europe/news-room/fact-sheets/item/human-papillomavirus-(hpv)"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Tuberculosis, pulmonary",
+  "segments_referencing_it": 14,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+   "https://emedicine.medscape.com/article/230802-overview"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Chickenpox",
+  "segments_referencing_it": 13,
+  "url": [
+   "https://www.cdc.gov/chickenpox/hcp/clinical-overview/index.html",
+   "https://emedicine.medscape.com/article/1131785-overview"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Rabies",
+  "segments_referencing_it": 12,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/rabies"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Leptospirosis",
+  "segments_referencing_it": 11,
+  "url": [
+   "https://www.cdc.gov/leptospirosis/hcp/clinical-overview/index.html",
+   "https://www.cdc.gov/leptospirosis/about/index.html"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Measles",
+  "segments_referencing_it": 11,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/measles"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Tuberculosis, extrapulmonary",
+  "segments_referencing_it": 11,
+  "url": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8901940/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK557558/"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Hepatitis C",
+  "segments_referencing_it": 9,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Mumps",
+  "segments_referencing_it": 9,
+  "url": [
+   "https://www.cdc.gov/mumps/about/index.html",
+   "https://www.nhs.uk/conditions/mumps/",
+   "https://medlineplus.gov/mumps.html"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Onchocerciasis",
+  "segments_referencing_it": 9,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/onchocerciasis"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Trichomoniasis",
+  "segments_referencing_it": 8,
+  "url": [
+   "https://www.cdc.gov/trichomoniasis/about/index.html"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Chlamydia",
+  "segments_referencing_it": 7,
+  "url": [
+   "https://www.cdc.gov/chlamydia/about/index.html"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Gonorrhea",
+  "segments_referencing_it": 7,
+  "url": [
+   "https://www.cdc.gov/gonorrhea/hcp/clinical-care/index.html",
+   "https://emedicine.medscape.com/article/218059-overview"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Malaria, uncomplicated",
+  "segments_referencing_it": 7,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/malaria",
+   "https://www.cdc.gov/malaria/hcp/clinical-guidance/treatment-uncomplicated.html"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Scabies (communicable skin infestation)",
+  "segments_referencing_it": 7,
+  "url": [
+   "https://www.cdc.gov/scabies/about/index.html",
+   "https://www.ncbi.nlm.nih.gov/books/NBK544306/"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Soil-transmitted helminthiasis",
+  "segments_referencing_it": 7,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Trypanosomiasis (African sleeping sickness)",
+  "segments_referencing_it": 7,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/trypanosomiasis-human-african-(sleeping-sickness)",
+   "https://www.cdc.gov/sleeping-sickness/about/index.html"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Malaria, severe or complicated",
+  "segments_referencing_it": 6,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/malaria",
+   "https://www.cdc.gov/malaria/hcp/clinical-guidance/treatment-of-severe-malaria-1.html"
+  ]
+ },
+ {
+  "category": "Communicable & Infectious Diseases",
+  "topic": "Guinea worm disease (dracunculiasis)",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-(guinea-worm-disease)"
+  ]
+ },
+ {
+  "category": "Dermatology & Wound Care",
+  "topic": "Contact dermatitis",
+  "segments_referencing_it": 10,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK459230/"
+  ]
+ },
+ {
+  "category": "Dermatology & Wound Care",
+  "topic": "Urticaria (hives)",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://medlineplus.gov/hives.html",
+   "https://www.nhs.uk/conditions/hives/"
+  ]
+ },
+ {
+  "category": "Dermatology & Wound Care",
+  "topic": "Cutaneous leishmaniasis",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/leishmaniasis"
+  ]
+ },
+ {
+  "category": "Dermatology & Wound Care",
+  "topic": "Fungal nail infection (onychomycosis)",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/ringworm-(tinea)"
+  ]
+ },
+ {
+  "category": "Dermatology & Wound Care",
+  "topic": "Herpes zoster (shingles)",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/shingles-(herpes-zoster)"
+  ]
+ },
+ {
+  "category": "Dermatology & Wound Care",
+  "topic": "Bacterial skin infection (cellulitis, impetigo)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK430974/"
+  ]
+ },
+ {
+  "category": "Dermatology & Wound Care",
+  "topic": "Cellulitis",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK549770/"
+  ]
+ },
+ {
+  "category": "Dermatology & Wound Care",
+  "topic": "Chickenpox (varicella)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK448191/"
+  ]
+ },
+ {
+  "category": "Dermatology & Wound Care",
+  "topic": "Chronic non-healing wound",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK482254/"
+  ]
+ },
+ {
+  "category": "Dermatology & Wound Care",
+  "topic": "Cutaneous abscess / boil (furunculosis)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.nhs.uk/conditions/boils/",
+   "https://medlineplus.gov/ency/article/001474.htm"
+  ]
+ },
+ {
+  "category": "Dermatology & Wound Care",
+  "topic": "Cutaneous tuberculosis",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK482220/"
+  ]
+ },
+ {
+  "category": "Dermatology & Wound Care",
+  "topic": "Fungal skin infection (tinea corporis, capitis, or pedis)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/ringworm-(tinea)"
+  ]
+ },
+ {
+  "category": "Disability, Rehabilitation & Physiotherapy",
+  "topic": "Conflict-related limb loss (landmine/blast injury, regional relevance)",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
+   "https://www.who.int/news-room/fact-sheets/detail/rehabilitation"
+  ]
+ },
+ {
+  "category": "Disability, Rehabilitation & Physiotherapy",
+  "topic": "Speech and language therapy query",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/rehabilitation"
+  ]
+ },
+ {
+  "category": "Disability, Rehabilitation & Physiotherapy",
+  "topic": "Cerebral palsy rehabilitation",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/rehabilitation"
+  ]
+ },
+ {
+  "category": "Disability, Rehabilitation & Physiotherapy",
+  "topic": "Chronic pain rehabilitation",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/rehabilitation"
+  ]
+ },
+ {
+  "category": "Disability, Rehabilitation & Physiotherapy",
+  "topic": "Daily-routine and independent-living support plan (Down Syndrome)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/disability-and-health"
+  ]
+ },
+ {
+  "category": "Disability, Rehabilitation & Physiotherapy",
+  "topic": "Hearing impairment / assistive device query",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss",
+   "https://www.who.int/news-room/fact-sheets/detail/assistive-technology"
+  ]
+ },
+ {
+  "category": "Ear, Nose, Throat, Eye & Dental Health",
+  "topic": "Otitis media (ear infection)",
+  "segments_referencing_it": 7,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss"
+  ]
+ },
+ {
+  "category": "Ear, Nose, Throat, Eye & Dental Health",
+  "topic": "Dental abscess",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/oral-health"
+  ]
+ },
+ {
+  "category": "Ear, Nose, Throat, Eye & Dental Health",
+  "topic": "Otitis externa",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK556055/"
+  ]
+ },
+ {
+  "category": "Ear, Nose, Throat, Eye & Dental Health",
+  "topic": "Tonsillitis / pharyngitis",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK544342/"
+  ]
+ },
+ {
+  "category": "Ear, Nose, Throat, Eye & Dental Health",
+  "topic": "Periodontal (gum) disease",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/oral-health"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Drowning / Near-Drowning",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/drowning"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Anaphylaxis",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK482124/"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Postpartum Hemorrhage",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK499988/"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Ruptured Ectopic Pregnancy",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK539860/"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Severe Allergic Drug Reaction (Stevens-Johnson Syndrome)",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK459323/"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Severe Malaria with Complications (severe anemia, hypoglycemia)",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/malaria"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Severe Pneumonia with Respiratory Distress",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Severe Sepsis / Septic Shock",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/sepsis"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Stroke / Cerebrovascular Accident (FAST criteria)",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/stroke"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Choking / Foreign Body Airway Obstruction",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK553186/"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Eclampsia / Severe Pre-eclampsia",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Severe Burns (>20% total body surface area)",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/burns"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease",
+   "https://www.who.int/news-room/fact-sheets/detail/cholera"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Severe Traumatic Brain Injury",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK557861/"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Suicidal Ideation with an Active Plan",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/suicide"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Acute Abdomen (suspected appendicitis, perforation, or obstruction)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK459328/"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Acute Severe Asthma in a Child",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/asthma"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Cardiac Arrest / Unresponsive Patient",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK568720/"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Diabetic Ketoacidosis (DKA)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Massive Gastrointestinal Hemorrhage",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK470300/"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Meningococcal Meningitis",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/meningitis"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Post-measles complication",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/measles"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Severe Sickle Cell Crisis (vaso-occlusive, with complications)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/sickle-cell-disease"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Snake Envenomation with Systemic Toxicity",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Status Epilepticus",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/epilepsy"
+  ]
+ },
+ {
+  "category": "Emergency & Red-Flag Escalation",
+  "topic": "Unstable angina",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/heart-attack",
+   "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)"
+  ]
+ },
+ {
+  "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
+  "topic": "Avian influenza (H5N1) exposure",
+  "segments_referencing_it": 6,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/influenza-(avian-and-other-zoonotic)"
+  ]
+ },
+ {
+  "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
+  "topic": "Zika virus",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/zika-virus"
+  ]
+ },
+ {
+  "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
+  "topic": "Anthrax (zoonotic cluster)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK507773/"
+  ]
+ },
+ {
+  "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
+  "topic": "COVID-19 pandemic wave",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/coronavirus-disease-(covid-19)"
+  ]
+ },
+ {
+  "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
+  "topic": "Cerebrospinal meningitis cluster",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/meningitis"
+  ]
+ },
+ {
+  "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
+  "topic": "Dengue fever outbreak",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+  ]
+ },
+ {
+  "category": "Epidemic, Endemic & Outbreak-Prone Diseases",
+  "topic": "Seasonal malaria surge in an endemic zone",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/malaria"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Gastritis",
+  "segments_referencing_it": 10,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK544250/"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Intestinal worm infestation (helminthiasis)",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Viral hepatitis A",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Dysentery (bloody diarrhea)",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Inflammatory bowel disease (Crohn's / ulcerative colitis)",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK436021/"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Peptic ulcer disease",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK534792/"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Suspected acute appendicitis",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK493193/"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Cholera",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/cholera"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Colorectal cancer symptom/screening query",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/colorectal-cancer"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Constipation",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK513291/"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Gallstones / cholecystitis",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK459370/"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Gastroesophageal reflux disease (GERD)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK554462/"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Giardiasis",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK513239/"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Inguinal or umbilical hernia",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.nhs.uk/conditions/inguinal-hernia-repair/",
+   "https://medlineplus.gov/hernia.html"
+  ]
+ },
+ {
+  "category": "Gastrointestinal & Digestive Health",
+  "topic": "Irritable bowel syndrome",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK534810/"
+  ]
+ },
+ {
+  "category": "General Health Queries & Basic Health Information",
+  "topic": "Clarifying a previous diagnosis or medical term",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://medlineplus.gov/talkingwithyourdoctor.html",
+   "https://medlineplus.gov/ency/patientinstructions/000899.htm"
+  ]
+ },
+ {
+  "category": "General Health Queries & Basic Health Information",
+  "topic": "Excessive thirst or urination (undiagnosed, early query)",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+  ]
+ },
+ {
+  "category": "General Health Queries & Basic Health Information",
+  "topic": "Fever of undetermined pattern (early-stage query)",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK532265/"
+  ]
+ },
+ {
+  "category": "General Health Queries & Basic Health Information",
+  "topic": "Generalized body aches (myalgia), non-specific",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://medlineplus.gov/muscledisorders.html",
+   "https://www.nhs.uk/conditions/muscle-pain/"
+  ]
+ },
+ {
+  "category": "General Health Queries & Basic Health Information",
+  "topic": "Routine health check-up / annual physical inquiry",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://medlineplus.gov/healthscreening.html"
+  ]
+ },
+ {
+  "category": "General Health Queries & Basic Health Information",
+  "topic": "Chronic Venous Insufficiency",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK430975/"
+  ]
+ },
+ {
+  "category": "General Health Queries & Basic Health Information",
+  "topic": "Dizziness or lightheadedness, non-specific",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK482356/"
+  ]
+ },
+ {
+  "category": "General Health Queries & Basic Health Information",
+  "topic": "Excessive sweating (hyperhidrosis), non-specific",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK459227/"
+  ]
+ },
+ {
+  "category": "General Health Queries & Basic Health Information",
+  "topic": "General fatigue or tiredness of unclear cause",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://medlineplus.gov/fatigue.html",
+   "https://www.nhs.uk/conditions/tiredness-and-fatigue/"
+  ]
+ },
+ {
+  "category": "General Health Queries & Basic Health Information",
+  "topic": "General weakness or malaise",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://medlineplus.gov/ency/article/003188.htm"
+  ]
+ },
+ {
+  "category": "General Health Queries & Basic Health Information",
+  "topic": "Second-opinion style request on an existing diagnosis",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://medlineplus.gov/talkingwithyourdoctor.html"
+  ]
+ },
+ {
+  "category": "General Health Queries & Basic Health Information",
+  "topic": "Unexplained weight loss or weight gain",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://medlineplus.gov/ency/article/003107.htm",
+   "https://www.nhs.uk/conditions/unintentional-weight-loss/"
+  ]
+ },
+ {
+  "category": "Genitourinary, Renal & Men's Health",
+  "topic": "Erectile dysfunction",
+  "segments_referencing_it": 15,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK562253/"
+  ]
+ },
+ {
+  "category": "Genitourinary, Renal & Men's Health",
+  "topic": "Male infertility concern",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/infertility"
+  ]
+ },
+ {
+  "category": "Genitourinary, Renal & Men's Health",
+  "topic": "Urinary incontinence",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK559095/"
+  ]
+ },
+ {
+  "category": "Genitourinary, Renal & Men's Health",
+  "topic": "Urinary schistosomiasis (bilharzia)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/schistosomiasis"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "Urinary incontinence in the elderly",
+  "segments_referencing_it": 7,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK559095/"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "Alzheimer's disease",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/dementia"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "Caregiver burnout support",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://medlineplus.gov/caregivers.html",
+   "https://www.nhs.uk/conditions/social-care-and-support-guide/support-and-benefits-for-carers/"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "End-of-life care planning",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/palliative-care"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "Falls risk assessment in the elderly",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/falls"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "Osteoporosis and fracture prevention",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/fragility-fractures"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "Chronic pain management in the elderly",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/musculoskeletal-conditions"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "Dementia / cognitive decline",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/dementia"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "Inguinal hernia in an older adult",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.nhs.uk/conditions/inguinal-hernia-repair/",
+   "https://medlineplus.gov/hernia.html"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "Parkinson's disease",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/parkinson-disease"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "Polypharmacy review",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK532953/"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "Presbycusis (age-related hearing loss)",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "Suspected elder abuse or neglect",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/abuse-of-older-people"
+  ]
+ },
+ {
+  "category": "Geriatric & Elderly Care",
+  "topic": "Sarcopenia (age-related muscle loss)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/ageing-and-health"
+  ]
+ },
+ {
+  "category": "Health Education, Myths & Traditional Medicine Interactions",
+  "topic": "Myth: skin-bleaching creams carry no long-term health risk",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/mercury-and-health"
+  ]
+ },
+ {
+  "category": "Health Education, Myths & Traditional Medicine Interactions",
+  "topic": "Belief that albinism is caused by spiritual or ancestral factors",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK519018/"
+  ]
+ },
+ {
+  "category": "Health Education, Myths & Traditional Medicine Interactions",
+  "topic": "Seeking a religious leader's blessing or anointed water alongside prescribed treatment",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://medlineplus.gov/herbalmedicine.html",
+   "https://medlineplus.gov/complementaryandintegrativemedicine.html"
+  ]
+ },
+ {
+  "category": "Injury, Trauma, Burns & First Aid",
+  "topic": "Sprain or ligament injury",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK459212/"
+  ]
+ },
+ {
+  "category": "Injury, Trauma, Burns & First Aid",
+  "topic": "Stab wound",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/injuries-and-violence"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Family planning / contraceptive counseling",
+  "segments_referencing_it": 36,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/family-planning-contraception"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Gonorrhea / chlamydia",
+  "segments_referencing_it": 35,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/chlamydia",
+   "https://www.who.int/news-room/fact-sheets/detail/multi-drug-resistant-gonorrhoea"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Infertility evaluation",
+  "segments_referencing_it": 23,
+  "url": [
+   "https://emedicine.medscape.com/article/274143-overview"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "HIV prevention (PrEP) and sexual health counseling",
+  "segments_referencing_it": 19,
+  "url": [
+   "https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hiv/prevention/pre-exposure-prophylaxis",
+   "https://www.who.int/news-room/fact-sheets/detail/condoms",
+   "https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/stis/prevention"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Breast cancer / breast lump evaluation",
+  "segments_referencing_it": 8,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/breast-cancer"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Complications related to female genital mutilation/cutting",
+  "segments_referencing_it": 8,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/female-genital-mutilation",
+   "https://www.acog.org/clinical-information/policy-and-position-statements/statements-of-policy/2025/female-genital-mutilation"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Pre-eclampsia / eclampsia",
+  "segments_referencing_it": 8,
+  "url": [
+   "https://emedicine.medscape.com/article/1476919-overview"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Polycystic ovary syndrome (PCOS)",
+  "segments_referencing_it": 6,
+  "url": [
+   "https://www.medscape.com/viewarticle/438597",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4820451/"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Antepartum hemorrhage (placenta previa / abruption)",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://emedicine.medscape.com/article/262063-overview",
+   "https://emedicine.medscape.com/article/402314-overview"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Cervical cancer",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/cervical-cancer"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Menopause symptom management",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/menopause"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Dysmenorrhea",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK560834/"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Gender-based violence / sexual assault care",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/violence-against-women",
+   "https://www.who.int/publications/i/item/WHO-RHR-14.26"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Mastitis / breastfeeding complications",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://emedicine.medscape.com/article/2028354-overview"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Menstrual irregularities",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://emedicine.medscape.com/article/257007-overview",
+   "https://emedicine.medscape.com/article/255540-overview"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Pelvic inflammatory disease",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://emedicine.medscape.com/article/256448-overview"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Primary infertility",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/infertility"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Puerperal sepsis",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK560804/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK327082/"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Rhesus incompatibility query",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://emedicine.medscape.com/article/797150-overview"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Gestational diabetes",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+   "https://www.who.int/publications/i/item/9789240117044"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Uterine fibroids",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK546680/",
+   "https://emedicine.medscape.com/article/421734-overview"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Safe abortion care query (where legal)",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/abortion",
+   "https://www.who.int/news-room/questions-and-answers/item/abortion-safety"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Unintended pregnancy counseling",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.aafp.org/pubs/afp/issues/2015/0415/p574.html",
+   "https://www.who.int/news/item/25-10-2019-high-rates-of-unintended-pregnancies-linked-to-gaps-in-family-planning-services-new-who-study"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Iron and folic acid supplementation during pregnancy",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/anaemia"
+  ]
+ },
+ {
+  "category": "Maternal, Reproductive & Sexual Health",
+  "topic": "Menorrhagia (heavy menstrual bleeding)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK532913/"
+  ]
+ },
+ {
+  "category": "Mental, Behavioural & Substance Use Health",
+  "topic": "Child or adolescent behavioral disorder",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health"
+  ]
+ },
+ {
+  "category": "Mental, Behavioural & Substance Use Health",
+  "topic": "Major depressive disorder",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/depression"
+  ]
+ },
+ {
+  "category": "Mental, Behavioural & Substance Use Health",
+  "topic": "Nicotine dependence",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/tobacco"
+  ]
+ },
+ {
+  "category": "Mental, Behavioural & Substance Use Health",
+  "topic": "Schizophrenia / psychosis",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/schizophrenia"
+  ]
+ },
+ {
+  "category": "Mental, Behavioural & Substance Use Health",
+  "topic": "Somatic symptom disorder",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/mental-disorders"
+  ]
+ },
+ {
+  "category": "Musculoskeletal, Joint & Pain Disorders",
+  "topic": "Osteoarthritis",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/osteoarthritis"
+  ]
+ },
+ {
+  "category": "Musculoskeletal, Joint & Pain Disorders",
+  "topic": "Acute Gout Flare",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK546606/"
+  ]
+ },
+ {
+  "category": "Musculoskeletal, Joint & Pain Disorders",
+  "topic": "Musculoskeletal Strain",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/musculoskeletal-conditions"
+  ]
+ },
+ {
+  "category": "Musculoskeletal, Joint & Pain Disorders",
+  "topic": "Osteomyelitis",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK532250/"
+  ]
+ },
+ {
+  "category": "Musculoskeletal, Joint & Pain Disorders",
+  "topic": "Fibromyalgia",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/musculoskeletal-conditions"
+  ]
+ },
+ {
+  "category": "Musculoskeletal, Joint & Pain Disorders",
+  "topic": "Septic arthritis",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK538176/"
+  ]
+ },
+ {
+  "category": "Musculoskeletal, Joint & Pain Disorders",
+  "topic": "Tendinitis / repetitive strain injury",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/musculoskeletal-conditions"
+  ]
+ },
+ {
+  "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
+  "topic": "New-onset seizure evaluation",
+  "segments_referencing_it": 15,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/epilepsy"
+  ]
+ },
+ {
+  "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
+  "topic": "Tension headache",
+  "segments_referencing_it": 9,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/headache-disorders"
+  ]
+ },
+ {
+  "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
+  "topic": "Bell's palsy",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK482290/"
+  ]
+ },
+ {
+  "category": "Neurological Health (Headache, Seizures, Stroke & Neuropathy)",
+  "topic": "Migraine",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/headache-disorders"
+  ]
+ },
+ {
+  "category": "Nutrition, Lifestyle & Wellness",
+  "topic": "General nutrition and balanced-diet planning",
+  "segments_referencing_it": 9,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+  ]
+ },
+ {
+  "category": "Nutrition, Lifestyle & Wellness",
+  "topic": "Iron-deficiency anemia (dietary)",
+  "segments_referencing_it": 7,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/anaemia"
+  ]
+ },
+ {
+  "category": "Nutrition, Lifestyle & Wellness",
+  "topic": "Vitamin B12 deficiency anemia",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/anaemia"
+  ]
+ },
+ {
+  "category": "Nutrition, Lifestyle & Wellness",
+  "topic": "Exclusive breastfeeding guidance",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+  ]
+ },
+ {
+  "category": "Nutrition, Lifestyle & Wellness",
+  "topic": "General nutrition planning for a growing child",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding",
+   "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+  ]
+ },
+ {
+  "category": "Nutrition, Lifestyle & Wellness",
+  "topic": "Folate (vitamin B9) deficiency anemia",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/anaemia"
+  ]
+ },
+ {
+  "category": "Nutrition, Lifestyle & Wellness",
+  "topic": "Malnutrition risk assessment in a child",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/malnutrition"
+  ]
+ },
+ {
+  "category": "Nutrition, Lifestyle & Wellness",
+  "topic": "Physical activity and exercise plan",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+  ]
+ },
+ {
+  "category": "Nutrition, Lifestyle & Wellness",
+  "topic": "Vitamin A deficiency (night blindness)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/malnutrition"
+  ]
+ },
+ {
+  "category": "Oncology Awareness & Cancer Screening",
+  "topic": "Nasopharyngeal carcinoma",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK459256/"
+  ]
+ },
+ {
+  "category": "Oncology Awareness & Cancer Screening",
+  "topic": "Ovarian cancer",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK567760/"
+  ]
+ },
+ {
+  "category": "Palliative, Chronic Pain & End-of-Life Care",
+  "topic": "Advance care planning discussion",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/palliative-care"
+  ]
+ },
+ {
+  "category": "Palliative, Chronic Pain & End-of-Life Care",
+  "topic": "Bereavement support for family",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK507832/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Counterfeit or substandard medicine concern",
+  "segments_referencing_it": 26,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/substandard-and-falsified-medical-products"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Traditional/unregulated injection practice safety concern",
+  "segments_referencing_it": 23,
+  "url": [
+   "https://cdn.who.int/media/docs/default-source/integrated-health-services-(ihs)/injection-safety/is_fact-sheet.pdf",
+   "https://www.ncbi.nlm.nih.gov/books/NBK138486/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Drug-drug interaction check",
+  "segments_referencing_it": 21,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK551619/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK567736/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Over-the-counter medication misuse",
+  "segments_referencing_it": 21,
+  "url": [
+   "https://www.fda.gov/drugs/buying-using-medicine-safely/misuse-prescription-pain-relievers",
+   "https://www.fda.gov/drugs/information-consumers-and-patients-drugs/buying-using-medicine-safely",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8439034/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Herbal-drug interaction query",
+  "segments_referencing_it": 20,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK536964/",
+   "https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Analgesic / pain medication safety query",
+  "segments_referencing_it": 19,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK482369/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK526006/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK560692/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Vaccine safety and side-effect query",
+  "segments_referencing_it": 19,
+  "url": [
+   "https://www.cdc.gov/vaccine-safety/index.html",
+   "https://www.cdc.gov/vaccine-safety/vaccines/index.html"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Medication side-effect reporting",
+  "segments_referencing_it": 15,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/sites/books/NBK599521/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK558963/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Antibiotic resistance concern from self-medication",
+  "segments_referencing_it": 14,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9704507/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Expired medication safety query",
+  "segments_referencing_it": 13,
+  "url": [
+   "https://www.fda.gov/drugs/safe-disposal-medicines/dont-be-tempted-use-expired-medicines",
+   "https://www.fda.gov/drugs/pharmaceutical-quality-resources/expiration-dates-questions-and-answers"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Antibiotic appropriate-use query",
+  "segments_referencing_it": 10,
+  "url": [
+   "https://www.cdc.gov/antibiotic-use/hcp/core-elements/index.html",
+   "https://www.cdc.gov/antibiotic-use/about/index.html"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Insulin administration technique query",
+  "segments_referencing_it": 6,
+  "url": [
+   "https://www.medscape.com/viewarticle/expert-panel-advises-best-insulin-injection-techniques-2025a1000aq1",
+   "https://www.ncbi.nlm.nih.gov/books/NBK560688/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Pediatric drug dosing query",
+  "segments_referencing_it": 6,
+  "url": [
+   "https://emedicine.medscape.com/article/2172407-overview",
+   "https://www.ncbi.nlm.nih.gov/books/NBK430836/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK541104/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Antimalarial (ACT) dosing query",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://www.who.int/publications/i/item/9789240103603",
+   "https://www.ncbi.nlm.nih.gov/books/NBK1713/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Oral hypoglycemic agent query",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK482386/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Safe over-the-counter (OTC) medication and NSAID use awareness",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/essential-medicines"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Antihypertensive medication adherence query",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/sites/books/NBK554579/",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5769214/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Pregnancy-safe medication query",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK507858/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Anticoagulant (warfarin) monitoring query",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK470313/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK519025/"
+  ]
+ },
+ {
+  "category": "Pharmacology & Drug Queries",
+  "topic": "Steroid use and tapering query",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK609099/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK554612/"
+  ]
+ },
+ {
+  "category": "Poisoning, Envenomation & Environmental Exposure",
+  "topic": "Methanol poisoning from illicit alcohol",
+  "segments_referencing_it": 8,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK482121/"
+  ]
+ },
+ {
+  "category": "Poisoning, Envenomation & Environmental Exposure",
+  "topic": "Organophosphate (pesticide) poisoning",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK470430/"
+  ]
+ },
+ {
+  "category": "Poisoning, Envenomation & Environmental Exposure",
+  "topic": "Alcohol poisoning / intoxication",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/alcohol"
+  ]
+ },
+ {
+  "category": "Poisoning, Envenomation & Environmental Exposure",
+  "topic": "Button battery ingestion (pediatric)",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK430915/"
+  ]
+ },
+ {
+  "category": "Poisoning, Envenomation & Environmental Exposure",
+  "topic": "Carbon monoxide poisoning (charcoal or generator fumes)",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health"
+  ]
+ },
+ {
+  "category": "Poisoning, Envenomation & Environmental Exposure",
+  "topic": "Caustic substance ingestion (bleach or acid)",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK557442/"
+  ]
+ },
+ {
+  "category": "Poisoning, Envenomation & Environmental Exposure",
+  "topic": "Rodenticide (rat poison) ingestion",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK554428/"
+  ]
+ },
+ {
+  "category": "Poisoning, Envenomation & Environmental Exposure",
+  "topic": "Accidental pediatric drug overdose",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://medlineplus.gov/poisoning.html",
+   "https://www.who.int/news-room/fact-sheets/detail/poisoning-prevention-and-management"
+  ]
+ },
+ {
+  "category": "Poisoning, Envenomation & Environmental Exposure",
+  "topic": "Scombroid fish poisoning",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/natural-toxins-in-food"
+  ]
+ },
+ {
+  "category": "Poisoning, Envenomation & Environmental Exposure",
+  "topic": "Traditional herbal concoction toxicity",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/traditional-complementary-and-integrative-medicine",
+   "https://medlineplus.gov/herbalmedicine.html",
+   "https://www.who.int/news-room/fact-sheets/detail/traditional-medicine"
+  ]
+ },
+ {
+  "category": "Preventive Care, Immunization & Screening",
+  "topic": "Routine deworming schedule for children",
+  "segments_referencing_it": 8,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections"
+  ]
+ },
+ {
+  "category": "Preventive Care, Immunization & Screening",
+  "topic": "Blood glucose screening for diabetes risk",
+  "segments_referencing_it": 6,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+  ]
+ },
+ {
+  "category": "Preventive Care, Immunization & Screening",
+  "topic": "Growth monitoring and developmental milestone check",
+  "segments_referencing_it": 6,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+  ]
+ },
+ {
+  "category": "Preventive Care, Immunization & Screening",
+  "topic": "HIV testing and counseling (routine/voluntary)",
+  "segments_referencing_it": 6,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
+  ]
+ },
+ {
+  "category": "Preventive Care, Immunization & Screening",
+  "topic": "Routine childhood immunization schedule (BCG, OPV, Penta, Measles, etc.)",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/immunization-coverage"
+  ]
+ },
+ {
+  "category": "Preventive Care, Immunization & Screening",
+  "topic": "Opportunistic blood pressure screening",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+  ]
+ },
+ {
+  "category": "Preventive Care, Immunization & Screening",
+  "topic": "Cervical cancer screening (VIA / Pap smear) query",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/cervical-cancer"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Acute bronchitis",
+  "segments_referencing_it": 7,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK448067/"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Whooping cough (pertussis)",
+  "segments_referencing_it": 6,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK519008/",
+   "https://www.who.int/news-room/fact-sheets/detail/pertussis",
+   "https://www.nhs.uk/conditions/whooping-cough/"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Acute Pharyngitis",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK559007/"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Asthma",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/asthma"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Post-tuberculosis lung disease",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Pulmonary tuberculosis, on-treatment follow-up",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Bronchiectasis",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK430810/"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Sinusitis",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK547701/"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Asthma, acute exacerbation",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/asthma"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Asthma, chronic management and follow-up",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/asthma"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "COVID-19",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/coronavirus-disease-(covid-19)"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Common cold / upper respiratory tract infection",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK532961/"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Community-acquired pneumonia",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Pleural effusion",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK448189/"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Pneumothorax",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK441885/"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Influenza",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Occupational lung disease (silicosis / dust exposure)",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK594245/"
+  ]
+ },
+ {
+  "category": "Respiratory Health (Acute & Chronic)",
+  "topic": "Pulmonary tuberculosis, screening and diagnosis",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  ]
+ },
+ {
+  "category": "Symptom Triage & Urgency Assessment",
+  "topic": "Chest pain triage (cardiac vs. non-cardiac)",
+  "segments_referencing_it": 5,
+  "url": [
+   "https://www.who.int/news-room/fact-sheets/detail/heart-attack"
+  ]
+ },
+ {
+  "category": "Symptom Triage & Urgency Assessment",
+  "topic": "Acute abdominal pain triage",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK459328/"
+  ]
+ },
+ {
+  "category": "Symptom Triage & Urgency Assessment",
+  "topic": "Undifferentiated fever requiring triage",
+  "segments_referencing_it": 4,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK532265/"
+  ]
+ },
+ {
+  "category": "Symptom Triage & Urgency Assessment",
+  "topic": "Persistent vomiting triage",
+  "segments_referencing_it": 3,
+  "url": [
+   "https://medlineplus.gov/nauseaandvomiting.html",
+   "https://www.nhs.uk/conditions/vomiting-adults/"
+  ]
+ },
+ {
+  "category": "Symptom Triage & Urgency Assessment",
+  "topic": "Altered mental status or confusion triage",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK470399/"
+  ]
+ },
+ {
+  "category": "Symptom Triage & Urgency Assessment",
+  "topic": "New lump or mass, triage",
+  "segments_referencing_it": 2,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK513250/"
+  ]
+ },
+ {
+  "category": "Symptom Triage & Urgency Assessment",
+  "topic": "Sudden inability to walk or stand, triage",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK560610/"
+  ]
+ },
+ {
+  "category": "Symptom Triage & Urgency Assessment",
+  "topic": "Unexplained bleeding triage",
+  "segments_referencing_it": 1,
+  "url": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK541050/"
+  ]
+ }
 ]

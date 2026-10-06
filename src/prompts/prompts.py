@@ -675,6 +675,14 @@ detail that the scoring criteria for this segment follow from it.
 Write exactly six paragraphs, in this order, each beginning with its label in capitals \
 followed by a colon. Separate paragraphs with a blank line.
 
+The whole brief is 300 to 400 words. That is the hardest part of this job and the point of it. \
+Six paragraphs in 350 words means roughly sixty words each, so every sentence has to carry a fact \
+the agents cannot get anywhere else. Cut every word that only connects: "it is important to note \
+that", "the assistant should be sure to", "in this particular segment". Name the thing instead of \
+describing it. One concrete detail -- the phrase the patient uses, the number in the record, the \
+hour of the day -- is worth a paragraph of characterisation. A brief that runs long is not more \
+complete; it is padded, and the padding is what makes every brief read like every other brief.
+
 SETTING: where and when this conversation happens and who is at the keyboard. The patient as a \
 person -- age, sex, work, household, where they live and how far from care, what they can afford, \
 what device they are typing on and how good the connection is. Whether they are typing for \
@@ -714,7 +722,18 @@ value that goes into the triage log. Where a tool can refuse a call, say what re
 and what the assistant should do next.
 
 Hard rules:
+- 300 to 400 words in all. Count them. Under 300 is thin; over 400 means something is padding.
 - Write only what is true of THIS segment. No generic filler, no examples that do not apply here.
+- This brief has to read like nothing else. The other briefs from this same chat are given below: \
+do not open the way any of them opens, do not borrow a sentence shape from them, and do not repeat \
+a detail they already carry unless this segment turns on it. The same goes for the formulas these \
+briefs have fallen into -- "X opens this segment with a new, previously-unreported problem", \
+"Persona guardrails for this segment", "This segment carries a hidden thread". Write what happens \
+here, in the words it happens in.
+- What makes a brief unique is the particulars, not the adjectives. Two patients with the same \
+complaint differ in what they say first, what they are frightened of, what they have already \
+tried, what they can afford, and which word they use for the symptom. Those are in the material \
+below. Use them, and do not invent others.
 - There is no app, no product and no platform. The patient is chatting with an assistant. Never \
 refer to an app, a service, a subscription or a company.
 - Never mention an ambulance, a dispatch, an emergency number or emergency services unless the \

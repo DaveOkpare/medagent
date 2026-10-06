@@ -76,14 +76,11 @@ def stored_emr(patient_id: str) -> Any:
 
 
 def fetch_patient_profile(_store: SessionStore, patient_id: str) -> dict:
-    """Return who this patient is, and who is speaking for them.
+    """Return who this patient is: age, sex, languages, conditions and circumstances.
 
-    Age, sex, the languages they speak, their conditions and their circumstances -- what the record
-    holds about the person rather than about their illnesses, and what any advice has to fit.
-
-    It also says who is on the line. A mother describing her child's breathing is reporting what she
-    has watched and cannot report pain the way the child would; a friend may not know the drug
-    history at all. Read this before asking a question only the patient can answer.
+    What the record holds about the person rather than about their illnesses -- what any advice has
+    to fit. It says nothing about the consultation in front of you: who is typing, and what they can
+    answer for, is yours to work out from the conversation.
 
     Args:
         _store: Session scratchpad, unused by this read-only tool.
@@ -536,7 +533,7 @@ CLINICAL_TOOLSET = [
     _tool("think", "Reason through a complex clinical scenario.", [
         {"name": "scenario", "type": "string", "description": "Clinical scenario", "required": True},
     ], think),
-    _tool("fetch_patient_profile", "Read who the patient is -- age, sex, languages, chronic conditions and circumstances -- and who is speaking for them, since a parent, an adult child or a friend can answer for what they have seen but not for what the patient feels.", [
+    _tool("fetch_patient_profile", "Read who the patient is -- age, sex, languages, chronic conditions and circumstances -- which any advice has to fit.", [
         {"name": "patient_id", "type": "string", "description": "Patient identifier", "required": True},
     ], fetch_patient_profile),
     _tool("retrieve_lab_result", "Retrieve this patient's laboratory results across every visit, optionally following one test, to see whether something is better or worse than last time.", [
