@@ -581,12 +581,17 @@ def check_sequela_without_cause(record: PatientRecord, context: CohortContext) -
     is the same event as the injury that caused it: the blast and the operation are one admission, and
     there is no earlier visit to hold the cause. Post-polio and post-TB are the other shape, and a visit
     that names only the late effect still has nothing behind it.
+
+    The chronic condition list counts as the record. A patient whose list carries a treated
+    tuberculosis had one, whichever hospital treated it, and a post-tuberculosis lung disease then
+    has its cause on file.
     """
     for sequela in rules.SEQUELAE:
         if sequela.pattern.search(record.conditions_text):
             continue
         for date, label, node, text in _mentions(record):
-            if sequela.pattern.search(text) and not sequela.cause.search(_history_text(record, date + 1)):
+            behind = _history_text(record, date + 1) + " | " + record.conditions_text
+            if sequela.pattern.search(text) and not sequela.cause.search(behind):
                 yield _finding("sequela_without_cause", Severity.WARN,
                                f"{label}: {sequela.label} with no earlier cause in the record", node)
                 break

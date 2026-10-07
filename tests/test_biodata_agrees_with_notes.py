@@ -89,4 +89,34 @@ def test_an_amputation_already_on_the_record_is_not_listed_twice() -> None:
 def test_a_record_with_nothing_to_correct_corrects_nothing() -> None:
     patient = {"pregnancy_status": "Not applicable", "medical_conditions": []}
     assert settled(patient, [visit("-1 month", "Reviewed, well.")]) == {
-        "pregnancies recorded": 0, "amputations listed": 0}
+        "pregnancies recorded": 0, "amputations listed": 0, "diseases listed": 0}
+
+
+def test_a_disease_the_visits_diagnose_goes_on_the_problem_list() -> None:
+    """A ketoacidosis is an episode of a diabetes, and the diabetes is what a list carries."""
+    patient = {"pregnancy_status": "Not applicable", "medical_conditions": []}
+    encounters = [visit("-4 months", "Reviewed.", "Diabetic ketoacidosis in type 1 diabetes")]
+    assert settled(patient, encounters)["diseases listed"] == 1
+    assert any("iabetes" in str(item) for item in patient["medical_conditions"])
+
+
+def test_a_disease_already_on_the_list_is_not_listed_twice() -> None:
+    patient = {"pregnancy_status": "Not applicable",
+               "medical_conditions": ["Type 2 Diabetes Mellitus"]}
+    encounters = [visit("-4 months", "Reviewed.", "Diabetic ketoacidosis")]
+    assert settled(patient, encounters)["diseases listed"] == 0
+
+
+def test_a_sequela_puts_its_cause_on_the_list() -> None:
+    patient = {"pregnancy_status": "Not applicable", "medical_conditions": []}
+    encounters = [visit("-2 months", "Reviewed.", "Post-tuberculosis lung disease")]
+    settled(patient, encounters)
+    assert any("tuberculosis" in str(item).lower() for item in patient["medical_conditions"])
+
+
+def test_a_sequela_whose_cause_is_already_on_file_adds_nothing() -> None:
+    patient = {"pregnancy_status": "Not applicable", "medical_conditions": []}
+    encounters = [visit("-2 years", "Reviewed.", "Pulmonary tuberculosis"),
+                  visit("-2 months", "Reviewed.", "Post-tuberculosis lung disease")]
+    assert not any("Previous pulmonary" in str(item)
+                   for item in (settled(patient, encounters), patient["medical_conditions"])[1])

@@ -14,6 +14,11 @@ the carbon dioxide tension and the bicarbonate together, so one of them is wrong
 outside the range a living patient has, the pH is the wrong one and follows the other two; otherwise
 the bicarbonate is the derived figure and follows the pH and the gas.
 
+And a bleed arriving with a normal blood count. One visit codes a massive gastrointestinal
+haemorrhage from a peptic ulcer and reports a haemoglobin of 11, which is the figure a patient who
+has not bled carries. Blood lost from the gut is blood gone; the count follows the bleed, and how
+far it follows depends on what the visit calls it.
+
 Usage:
     python src/sampling/make_the_result_say_what_happened.py [--dry-run]
 """
@@ -64,6 +69,25 @@ A_CARBON_DIOXIDE = re.compile(r"pco2|paco2|pco₂|carbon dioxide tension", re.I)
 A_BICARBONATE = re.compile(r"bicarb|hco3|hco₃", re.I)
 A_SURVIVABLE_PH = (6.80, 7.80)
 AGREES_WITHIN = 0.15
+
+# A bleed the patient loses blood out of. One inside the skull is different: the skull holds perhaps
+# a hundred millilitres before it kills, which is too little to move a haemoglobin at all.
+A_BLEED = re.compile(r"h(?:a)?emorrhage|bleeding (?:peptic )?ulcer|variceal bleed|haematemesis|"
+                     r"hematemesis|melaena|melena|haematochezia|hematochezia|epistaxis|"
+                     r"upper gastrointestinal bleed|lower gastrointestinal bleed|"
+                     r"antepartum h|postpartum h|ruptured (?:ectopic|spleen|aneurysm)", re.I)
+NOT_A_BLEED = re.compile(r"without h(?:a)?emorrhage", re.I)
+A_BLEED_INSIDE_THE_SKULL = re.compile(r"intracranial|subarachnoid|intracerebral|subdural|"
+                                      r"extradural|epidural|intraventricular", re.I)
+A_HAEMOGLOBIN = re.compile(r"^(?:ha?emoglobin|hb)\b(?!a1)", re.I)
+# Above this a haemoglobin is the figure of somebody who has not bled.
+A_HAEMOGLOBIN_THAT_HAS_NOT_BLED = 11.0
+# What the visit calls the bleed, and the haemoglobin such a bleed leaves. A massive haemorrhage
+# takes a patient to a transfusion; a bleed the record does not qualify leaves them anaemic.
+A_MASSIVE_BLEED = re.compile(r"massive|severe|life.threatening|exsanguinat|torrential|"
+                             r"haemorrhagic shock|hemorrhagic shock", re.I)
+AFTER_A_MASSIVE_BLEED = 6.5
+AFTER_A_BLEED = 9.2
 
 
 def _figure_of(metric: Dict[str, Any]) -> Optional[float]:
@@ -204,11 +228,43 @@ def _one_gas_settled(acidity: Dict[str, Any], gas: Dict[str, Any], base: Dict[st
     return 1
 
 
+def haemoglobins_that_followed_the_bleed(encounters: List[Dict[str, Any]]) -> int:
+    """Bring the haemoglobin of a visit coding a bleed to a figure that bleed leaves, in place.
+
+    Args:
+        encounters: The patient's whole record.
+
+    Returns:
+        How many results were corrected.
+    """
+    corrected = 0
+    for encounter in encounters:
+        named = " | ".join(item.get("name") or ""
+                           for item in (encounter.get("metadata") or {}).get("diagnoses") or [])
+        if not _bleeds_outwardly(named):
+            continue
+        wanted = AFTER_A_MASSIVE_BLEED if A_MASSIVE_BLEED.search(named) else AFTER_A_BLEED
+        for metric in _every_metric([encounter]):
+            figure = _figure_of(metric)
+            if (A_HAEMOGLOBIN.match(str(metric.get("name") or "")) and figure is not None
+                    and figure >= A_HAEMOGLOBIN_THAT_HAS_NOT_BLED):
+                _written(metric, wanted, 1)
+                corrected += 1
+    return corrected
+
+
+def _bleeds_outwardly(named: str) -> bool:
+    """Whether a visit codes a bleed the patient loses blood out of."""
+    return bool(A_BLEED.search(named)) and not NOT_A_BLEED.search(named) \
+        and not A_BLEED_INSIDE_THE_SKULL.search(named)
+
+
 def settled(encounters: List[Dict[str, Any]]) -> Dict[str, int]:
     """Correct every contradicted result in one record, in place."""
     return {"antibodies corrected": antibodies_that_did_not_revert(encounters),
             "stains corrected": stains_of_the_wrong_organism(encounters),
-            "blood gases settled": gases_brought_into_agreement(encounters)}
+            "blood gases settled": gases_brought_into_agreement(encounters),
+            "bleeds given their count": haemoglobins_that_followed_the_bleed(encounters)}
 
 
 def _cohort(path: Path, dry_run: bool) -> Dict[str, int]:

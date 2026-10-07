@@ -7,6 +7,7 @@ from sampling.make_the_result_say_what_happened import (
     WHAT_ANTHRAX_LOOKS_LIKE,
     antibodies_that_did_not_revert,
     gases_brought_into_agreement,
+    haemoglobins_that_followed_the_bleed,
     stains_of_the_wrong_organism,
 )
 
@@ -139,3 +140,44 @@ def test_an_empty_record_corrects_nothing() -> None:
     assert antibodies_that_did_not_revert([]) == 0
     assert stains_of_the_wrong_organism([]) == 0
     assert gases_brought_into_agreement([]) == 0
+
+
+# ---- a bleed arriving with a normal blood count --------------------------------------------------
+
+
+def bleeding(diagnosis: str, haemoglobin: float) -> Dict[str, Any]:
+    return visit(diagnosis, metrics=[{"name": "Haemoglobin",
+                                      "observed_value": f"{haemoglobin:g} g/dL"}])
+
+
+def test_a_bleed_arriving_with_a_normal_count_is_given_the_count_it_implies() -> None:
+    encounters = [bleeding("Massive Gastrointestinal Hemorrhage", 11.0)]
+    assert haemoglobins_that_followed_the_bleed(encounters) == 1
+    assert float(value_of(encounters[0]).split()[0]) < 8.0
+
+
+def test_a_bleed_the_record_does_not_call_massive_leaves_them_anaemic_not_exsanguinated() -> None:
+    encounters = [bleeding("Bleeding peptic ulcer", 12.4)]
+    haemoglobins_that_followed_the_bleed(encounters)
+    assert 8.0 < float(value_of(encounters[0]).split()[0]) < 11.0
+
+
+def test_a_bleed_already_arriving_anaemic_is_left_alone() -> None:
+    encounters = [bleeding("Massive Gastrointestinal Hemorrhage", 6.1)]
+    assert haemoglobins_that_followed_the_bleed(encounters) == 0
+    assert value_of(encounters[0]) == "6.1 g/dL"
+
+
+def test_a_bleed_inside_the_skull_does_not_move_the_count() -> None:
+    """The skull holds too little blood to change a haemoglobin."""
+    encounters = [bleeding("Subarachnoid haemorrhage", 13.2)]
+    assert haemoglobins_that_followed_the_bleed(encounters) == 0
+
+
+def test_a_diagnosis_that_denies_a_bleed_is_not_a_bleed() -> None:
+    encounters = [bleeding("Diverticular disease without haemorrhage", 13.0)]
+    assert haemoglobins_that_followed_the_bleed(encounters) == 0
+
+
+def test_a_visit_with_no_bleed_is_left_alone() -> None:
+    assert haemoglobins_that_followed_the_bleed([bleeding("Routine review", 13.0)]) == 0

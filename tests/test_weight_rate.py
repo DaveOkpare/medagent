@@ -188,3 +188,32 @@ def test_a_weight_already_within_reach_is_not_touched():
     events = [visit(1, "-60 days", 70.0, "Reviewed."), visit(2, "-30 days", 73.0, "Reviewed.")]
     assert held_to_its_rate(PATIENT, events) == []
     assert [weight_of(event) for event in events] == [70.0, 73.0]
+
+
+# ---- a child is held to their growth curve -------------------------------------------------------
+
+
+def test_an_infant_may_gain_what_the_curve_gives() -> None:
+    """Half a kilogram in a month is ordinary growth at six months and must not be called a swing."""
+    from sampling.hold_the_weight_to_its_rate import allowance_for_a_child
+
+    assert allowance_for_a_child(30.0, 7.6, 0.5) > 0.6
+
+
+def test_a_school_age_child_may_not_gain_a_fifth_of_themselves_in_two_months() -> None:
+    from sampling.hold_the_weight_to_its_rate import allowance_for_a_child
+
+    assert allowance_for_a_child(60.0, 25.2, 7.1) < 4.4
+
+
+def test_the_allowance_grows_with_the_gap_for_a_child_too() -> None:
+    from sampling.hold_the_weight_to_its_rate import allowance_for_a_child
+
+    assert allowance_for_a_child(365.0, 20.0, 6.0) > allowance_for_a_child(60.0, 20.0, 6.0)
+
+
+def test_an_adult_is_held_to_kilograms_not_to_a_curve() -> None:
+    from sampling.hold_the_weight_to_its_rate import TISSUE_CHANGES_AT_MOST_PER_DAY, allowance_between
+
+    tissue = visit(1, "-90 days", 90.0, "Routine review.")
+    assert allowance_between(90, tissue, 44.0, 90.0) == TISSUE_CHANGES_AT_MOST_PER_DAY * 90

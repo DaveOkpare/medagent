@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from data.paediatric_reference import median_weight_kg
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.redraw_the_shared_panel import (
     Restated,
@@ -59,6 +60,14 @@ TISSUE_CHANGES_AT_MOST_PER_DAY = 0.12
 # patient is weighed dressed and then in a gown, and the day's own fluid comes and goes; none of that
 # is the patient's weight changing.
 BETWEEN_TWO_SCALES_KG = 4.0
+# A child is held to their growth curve rather than to kilograms. Four kilograms is a tenth of a
+# small adult and a fifth of a seven-year-old; half a kilogram in a month is ordinary growth for an
+# infant and a lot for a ten-year-old. What stays roughly constant through childhood is the weight
+# against the median weight for the age, so that ratio is what is held, and these are how far it may
+# move across a gap of so many days.
+A_CHILD_IS_UNDER = 18.0
+THE_RATIO_MOVES_BY_AT_MOST = ((120.0, 0.15), (365.0, 0.25), (math.inf, 0.40))
+DAYS_PER_YEAR = 365.25
 # The allowance is the allowance. An earlier draft kept a margin past it so as not to trim a figure
 # by a few hundred grams, which left the viewer flagging pairs this sweep had decided to leave.
 WORTH_CORRECTING_KG = 0.0
@@ -115,19 +124,48 @@ def records_a_fluid_shift(event: Dict[str, Any]) -> bool:
                                                  if key != "lab_results"}, ensure_ascii=False)))
 
 
-def allowance_between(gap_days: float, event: Dict[str, Any]) -> float:
+def allowance_for_a_child(gap_days: float, weight: float, age_then: float) -> float:
+    """How far a child's weight may move across a gap, read against their growth curve.
+
+    What a growing child keeps is their place on the curve, not their weight. The expected weight at
+    the far end of the gap is what the curve gives, and the allowance is the distance to it plus the
+    room the curve itself leaves: a gain no bigger than the curve predicts is not a swing, however
+    many kilograms it is, and one that leaves the centile is a swing however few.
+
+    Args:
+        gap_days: How long between the two weighings.
+        weight: What the child weighed at the first of them.
+        age_then: How old they were at the first of them, in years.
+
+    Returns:
+        The allowance in kilograms.
+    """
+    now = median_weight_kg(max(0.0, age_then))
+    later = median_weight_kg(max(0.0, age_then + max(gap_days, 0.0) / DAYS_PER_YEAR))
+    expected = weight * later / now if now > 0 else weight
+    room = next(share for window, share in THE_RATIO_MOVES_BY_AT_MOST if gap_days <= window)
+    return abs(expected - weight) + expected * room
+
+
+def allowance_between(gap_days: float, event: Dict[str, Any], age_then: float = 0.0,
+                      weight: float = 0.0) -> float:
     """How far a weight may move across one interval, by the mechanism the later visit records.
 
     Args:
         gap_days: How many days separate the two visits.
         event: The later visit, read for the mechanism it records.
+        age_then: How old the patient was at the earlier of the two visits, because a child is
+            held to their growth curve rather than to a number of kilograms.
+        weight: What they weighed at that visit, which the curve is followed from.
 
     Returns:
         The largest believable change, in kilograms.
     """
-    rate = (FLUID_SHIFTS_AT_MOST_PER_DAY if records_a_fluid_shift(event)
-            else TISSUE_CHANGES_AT_MOST_PER_DAY)
-    return max(rate * max(gap_days, 0.0), BETWEEN_TWO_SCALES_KG)
+    if records_a_fluid_shift(event):
+        return max(FLUID_SHIFTS_AT_MOST_PER_DAY * max(gap_days, 0.0), BETWEEN_TWO_SCALES_KG)
+    if 0.0 < age_then < A_CHILD_IS_UNDER and weight > 0.0:
+        return allowance_for_a_child(gap_days, weight, age_then)
+    return max(TISSUE_CHANGES_AT_MOST_PER_DAY * max(gap_days, 0.0), BETWEEN_TWO_SCALES_KG)
 
 
 def _settled(weighing: Weighing, settled: float) -> List[Restated]:
@@ -197,13 +235,15 @@ def held_to_its_rate(patient: Dict[str, Any],
     weighings = _weighings_of(events)
     if len(weighings) < 2:
         return []
+    age = float(patient.get("age") or 0.0)
     pinned = [corroborates_its_weight(weighing.event, patient) for weighing in weighings]
     was = [weighing.weight for weighing in weighings]
-    _settle_the_worst_first(weighings, pinned)
+    _settle_the_worst_first(weighings, pinned, age)
     return _written_back(weighings, was)
 
 
-def _settle_the_worst_first(weighings: List[Weighing], pinned: List[bool]) -> None:
+def _settle_the_worst_first(weighings: List[Weighing], pinned: List[bool],
+                            age: float = 0.0) -> None:
     """Bring each weight out of reach of its neighbours back inside it, worst offender first.
 
     Order matters. A single stray weight puts both the intervals either side of it out of reach, and
@@ -216,14 +256,14 @@ def _settle_the_worst_first(weighings: List[Weighing], pinned: List[bool]) -> No
         pinned: Whether each weight is one a note has worked from.
     """
     for _ in range(MOST_CORRECTIONS):
-        worst, wanted = _furthest_out_of_reach(weighings, pinned)
+        worst, wanted = _furthest_out_of_reach(weighings, pinned, age)
         if worst is None:
             return
         weighings[worst].weight = wanted
 
 
-def _furthest_out_of_reach(weighings: List[Weighing],
-                           pinned: List[bool]) -> Tuple[Optional[int], float]:
+def _furthest_out_of_reach(weighings: List[Weighing], pinned: List[bool],
+                           age: float = 0.0) -> Tuple[Optional[int], float]:
     """The stray weight to settle next, and where it belongs.
 
     Bringing two neighbours into reach of each other can be done by moving either of them, and the
@@ -243,7 +283,7 @@ def _furthest_out_of_reach(weighings: List[Weighing],
     for position, weighing in enumerate(weighings):
         if pinned[position]:
             continue
-        settled = _within_reach_of_neighbours(weighings, position)
+        settled = _within_reach_of_neighbours(weighings, position, age)
         if abs(settled - weighing.weight) <= OUT_OF_REACH_BY_KG:
             continue
         # Last of the three is the position itself: where there is no evidence either way, as
@@ -282,7 +322,8 @@ def _around(weighings: List[Weighing], position: int) -> float:
     return sum(neighbours) / len(neighbours) if neighbours else weighings[position].weight
 
 
-def _within_reach_of_neighbours(weighings: List[Weighing], position: int) -> float:
+def _within_reach_of_neighbours(weighings: List[Weighing], position: int,
+                                age: float = 0.0) -> float:
     """One weight brought inside the range both its neighbours leave it, as far as they agree.
 
     Args:
@@ -298,8 +339,10 @@ def _within_reach_of_neighbours(weighings: List[Weighing], position: int) -> flo
         if not 0 <= neighbour < len(weighings):
             continue
         later = weighings[max(position, neighbour)]
+        earlier = weighings[min(position, neighbour)]
         gap = abs(weighings[position].days_ago - weighings[neighbour].days_ago)
-        allowed = allowance_between(gap, later.event)
+        allowed = allowance_between(gap, later.event, age - earlier.days_ago / DAYS_PER_YEAR,
+                                    earlier.weight)
         lowest = max(lowest, weighings[neighbour].weight - allowed)
         highest = min(highest, weighings[neighbour].weight + allowed)
     if lowest > highest:

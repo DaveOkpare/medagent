@@ -14,6 +14,14 @@ below-knee residual limb, difficulty using a prosthetic arm -- and no amputation
 problem list. The limb is gone either way; it is the list that is incomplete, and the side and level
 the note gives are what goes on it.
 
+And a problem list that leaves off what the visits diagnose. Three records are admitted with a
+diabetic ketoacidosis or a large-territory ischaemic stroke and carry an empty list; a ketoacidosis
+is an episode of a diabetes and a stroke leaves a patient post-stroke, and both are what a list is
+for. Two more name a sequela whose cause is nowhere: a post-tuberculosis lung disease in a record
+that never had tuberculosis, and a prosthetic-related residual limb pain in one that never had an
+amputation. The patient plainly had both -- at another hospital, which is ordinary -- so the list
+says so.
+
 Usage:
     python src/sampling/let_the_biodata_agree_with_the_notes.py [--dry-run]
 """
@@ -32,7 +40,8 @@ from data.corpus_files import write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 
 DATA_DIR = ROOT / "data"
-COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
+COHORT_FILES = {"train": ("patients.json", "emr.json", "session_seeds.json"),
+                "eval": ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")}
 
 # A clause that denies what follows it rather than recording it.
 DENIED = re.compile(r"\b(?:denies|denied|deny|no|without|negative for|nil|not|nor)\b", re.I)
@@ -54,6 +63,48 @@ A_LEVEL = re.compile(r"\b(below[\s‐-―-]?knee|above[\s‐-―-]?knee|below[\s
 A_SIDE = re.compile(r"\b(left|right)\b", re.I)
 AN_AMPUTATION = "{level} amputation{side}"
 A_LIMB_WITHOUT_A_LEVEL = "Limb amputation"
+
+# The diseases a problem list carries, each recognised however a visit words it, and the name the
+# list gives it. These are the families a record is read by, held here rather than imported: the
+# viewer keeps its own copy and checks this pass's work against it independently.
+A_LASTING_DISEASE = (
+    ("HIV infection", re.compile(r"\bhiv\b|human immunodeficiency", re.I)),
+    ("Diabetes mellitus", re.compile(r"diabet|\bDKA\b|hyperosmolar", re.I)),
+    ("Hypertension", re.compile(r"(?<!pulmonary )(?<!portal )(?<!intracranial )"
+                                r"(?<!gestational )hyperten", re.I)),
+    ("Chronic kidney disease", re.compile(r"chronic kidney|\bckd\b|end.stage (?:renal|kidney)|"
+                                          r"dialysis", re.I)),
+    ("Chronic heart failure", re.compile(r"heart failure|cardiomyopathy", re.I)),
+    ("Epilepsy", re.compile(r"epilep", re.I)),
+    ("Asthma", re.compile(r"\basthma", re.I)),
+    ("Chronic post-stroke care", re.compile(r"(?<!heat )(?<!mini-)(?<!mini)stroke|"
+                                            r"cerebral infarction", re.I)),
+    ("Chronic Liver Disease / Cirrhosis", re.compile(r"cirrhosis|chronic hepatitis b|"
+                                                     r"chronic liver", re.I)),
+    ("Sickle Cell Disease", re.compile(r"sickle cell (?:disease|anaemia|anemia|crisis)|\bhbss\b", re.I)),
+    ("COPD", re.compile(r"\bcopd\b|chronic obstructive", re.I)),
+    ("Albinism", re.compile(r"albinism", re.I)),
+    ("Paraplegia from spinal cord injury", re.compile(r"parapleg|quadripleg|tetrapleg|"
+                                                      r"spinal cord injury", re.I)),
+)
+
+# A finding that is the lasting mark of something earlier, what the record would have to say for
+# that earlier thing to be on file, and what the list carries when it is not.
+A_SEQUELA_OF_SOMETHING = (
+    (re.compile(r"post-tuberculosis|post-tb\b", re.I),
+     re.compile(r"(?<!post-)tuberculosis|(?<!post-)\btb\b", re.I),
+     "Previous pulmonary tuberculosis, treated"),
+    (re.compile(r"post-polio", re.I),
+     re.compile(r"poliomyelitis|acute flaccid paralysis|\bpolio\b(?!.*vaccin)", re.I),
+     "Previous poliomyelitis"),
+    (re.compile(r"amput|prosthe", re.I),
+     re.compile(r"amputation (?:performed|surgery)|traumatic amputation|gangrene|diabet|"
+                r"peripheral arter|crush|landmine|blast", re.I),
+     "Traumatic amputation"),
+    (re.compile(r"post-stroke|after (?:ischaemic )?stroke|late effect of .*stroke", re.I),
+     re.compile(r"(?<!post-)stroke(?! rehab)|cerebral infarction|cerebrovascular accident", re.I),
+     "Chronic post-stroke care"),
+)
 
 
 def _sections(encounter: Dict[str, Any]) -> List[str]:
@@ -116,7 +167,7 @@ def the_amputation_described(encounters: List[Dict[str, Any]]) -> Optional[str]:
     """
     named = []
     for encounter in encounters:
-        for section in _sections(encounter):
+        for section in _sections(encounter) + [_diagnoses_of(encounter)]:
             for found in A_LIMB_IS_GONE.finditer(section):
                 around = section[max(0, found.start() - 90):found.end() + 90]
                 level = _the_most_specific_level(around)
@@ -134,7 +185,7 @@ def the_amputation_described(encounters: List[Dict[str, Any]]) -> Optional[str]:
 def _a_limb_is_described(encounters: List[Dict[str, Any]]) -> bool:
     """Whether any note describes a missing limb at all."""
     return any(A_LIMB_IS_GONE.search(section) for encounter in encounters
-               for section in _sections(encounter))
+               for section in _sections(encounter) + [_diagnoses_of(encounter)])
 
 
 def _the_most_specific_level(around: str) -> Optional[re.Match]:
@@ -147,17 +198,79 @@ def _the_most_specific_level(around: str) -> Optional[re.Match]:
     return max(found, key=lambda item: len(item.group(1))) if found else None
 
 
-def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[str, int]:
+def diseases_the_record_diagnoses(patient: Dict[str, Any],
+                                  encounters: List[Dict[str, Any]]) -> List[str]:
+    """The lasting diseases this record's visits diagnose and its problem list leaves off.
+
+    Args:
+        patient: The patient, read for the list they carry.
+        encounters: Their whole record.
+
+    Returns:
+        The names to add.
+    """
+    diagnosed = " | ".join(_diagnoses_of(encounter) for encounter in encounters)
+    listed = " | ".join(str(item) for item in patient.get("medical_conditions") or [])
+    return [name for name, pattern in A_LASTING_DISEASE
+            if pattern.search(diagnosed) and not pattern.search(listed)]
+
+
+def causes_the_record_implies(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
+                              record: Dict[str, Any]) -> List[str]:
+    """What a sequela in this record says the patient had, where nothing else on file says it.
+
+    The conversations count as the record. A patient whose only mention of a post-tuberculosis lung
+    disease is a chat about it has still had tuberculosis, and the list is where that goes.
+
+    Args:
+        patient: The patient, read for the list they carry.
+        encounters: Their visits.
+        record: Their conversations.
+
+    Returns:
+        The names to add.
+    """
+    # The sequela may be mentioned anywhere, including a conversation. Its cause has to have been
+    # diagnosed, so that is looked for in the diagnoses and the conversations' own subjects rather
+    # than in the prose: a note listing tuberculosis among the things it is not is not a diagnosis
+    # of tuberculosis.
+    spoken = " | ".join(_everything_said(encounters) + _everything_asked(record))
+    diagnosed = " | ".join([_diagnoses_of(encounter) for encounter in encounters]
+                           + _everything_asked(record))
+    listed = " | ".join(str(item) for item in patient.get("medical_conditions") or [])
+    found = []
+    for sequela, cause, name in A_SEQUELA_OF_SOMETHING:
+        if sequela.search(spoken) and not cause.search(diagnosed + " | " + listed):
+            found.append(name)
+    return found
+
+
+def _everything_asked(record: Dict[str, Any]) -> List[str]:
+    """Every illness the patient's conversations are about."""
+    return [str(segment.get("specific_condition_name") or "")
+            for session in record.get("sessions") or []
+            for segment in session.get("segments") or []]
+
+
+def _diagnoses_of(encounter: Dict[str, Any]) -> str:
+    """Everything one visit was coded for."""
+    return " | ".join(item.get("name") or ""
+                      for item in (encounter.get("metadata") or {}).get("diagnoses") or [])
+
+
+def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
+            record: Dict[str, Any] = None) -> Dict[str, int]:
     """Make one patient's biodata agree with their own notes, in place.
 
     Args:
         patient: The patient, corrected in place.
-        encounters: Their whole record.
+        encounters: Their visits.
+        record: Their conversations, which are part of the record a sequela's cause may sit in.
 
     Returns:
         How many fields were corrected, by kind.
     """
-    counts = {"pregnancies recorded": 0, "amputations listed": 0}
+    counts = {"pregnancies recorded": 0, "amputations listed": 0, "diseases listed": 0}
     if FILED_AS_NOT_PREGNANT.search(str(patient.get("pregnancy_status") or "")) \
             and the_pregnancy_still_running(encounters):
         patient["pregnancy_status"] = PREGNANT_NOW
@@ -169,6 +282,12 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
         if amputation is not None:
             patient["medical_conditions"] = list(listed) + [amputation]
             counts["amputations listed"] = 1
+    wanted = (diseases_the_record_diagnoses(patient, encounters)
+              + causes_the_record_implies(patient, encounters, record or {}))
+    if wanted:
+        carried = list(patient.get("medical_conditions") or [])
+        patient["medical_conditions"] = carried + [name for name in wanted if name not in carried]
+        counts["diseases listed"] = len(wanted)
     return counts
 
 
@@ -184,12 +303,14 @@ def _everything_said(encounters: List[Dict[str, Any]]) -> List[str]:
 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's biodata."""
-    patients_file, emr_file = COHORT_FILES[cohort]
+    patients_file, emr_file, seeds_file = COHORT_FILES[cohort]
     patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
     totals: Dict[str, int] = {}
     for patient in patients:
-        for what, many in settled(patient, emr.get(patient["mrn_no"]) or []).items():
+        mrn = patient["mrn_no"]
+        for what, many in settled(patient, emr.get(mrn) or [], seeds.get(mrn) or {}).items():
             totals[what] = totals.get(what, 0) + many
     if not dry_run:
         write(DATA_DIR / patients_file, patients)

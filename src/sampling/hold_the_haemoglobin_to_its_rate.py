@@ -41,10 +41,17 @@ NOT_THE_CONCENTRATION = re.compile(r"a1c|hba1|electrophoresis|fraction|urine|dip
                                    r"corpuscular|\bmch\b|%", re.I)
 A_FIGURE = re.compile(r"^-?\d+(?:\.\d+)?")
 A_UNIT_FOLLOWS = re.compile(r"[A-Za-z%/\u00b7\u00b0].*$")
-# A haematocrit is the same measurement in another scale: the rule of three, which is why a report
-# prints both. Moving the haemoglobin without it leaves the panel contradicting itself.
+# A haematocrit is the same measurement in another scale, which is why a report prints both. Moving
+# the haemoglobin without it leaves the panel contradicting itself.
 A_HAEMATOCRIT = re.compile(r"^\s*(?:h(?:a)?ematocrit|hct|pcv|packed cell volume)\b", re.I)
+A_CONCENTRATION = re.compile(r"^mean cell h(?:a)?emoglobin concentration|^mchc\b", re.I)
+# The rule of three, which is the ratio only on average. Forcing every panel to it exactly makes the
+# haemoglobin concentration inside the red cell the same in every patient alive, and leaves eleven
+# records sharing a haematocrit of 34.2 because they share a haemoglobin of 11.4. Where the panel
+# reports that concentration, it is what sets the ratio; where it does not, the ratio the panel
+# already had is kept, and only a ratio outside what a body does is brought inside.
 HAEMATOCRIT_PER_HAEMOGLOBIN = 3.0
+A_RATIO_A_BODY_REACHES = (2.70, 3.45)
 
 # What a marrow does unaided: about a gram per decilitre a week, already the optimistic figure for a
 # patient whose iron and folate have both been replaced.
@@ -167,6 +174,10 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> List[T
     series = Series(readings, believable_move, A_REPORTABLE_HAEMOGLOBIN,
                     lambda metric: round(_figure_of(metric) or 0.0, 1),
                     lambda at: explained[at] if 0 <= at < len(explained) else False)
+    # Captured before anything moves: once the haemoglobin has been rewritten, the ratio a panel
+    # shows is the new haemoglobin against the old haematocrit, which is not a ratio at all.
+    ratios = {id(panel): _the_ratio_shown_by(panel) for encounter in encounters
+              for panel in encounter.get("lab_results") or []}
     moved = hold.settled(series, _rewritten)
     _spread_off_the_bounds(readings)
     for _, metric in readings:
@@ -176,7 +187,7 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> List[T
     # The haematocrit follows the haemoglobin whether this pass moved one or another pass did: the
     # two are one measurement in different scales, and any pass that touches either breaks the pair.
     for encounter in encounters:
-        _the_panel_restated(patient, encounter)
+        _the_panel_restated(patient, encounter, ratios)
     return moved
 
 
@@ -201,7 +212,8 @@ def _a_reproducible_fraction(key: str) -> float:
     return int(digest, 16) / 0xFFFFFFFF
 
 
-def _the_panel_restated(patient: Dict[str, Any], encounter: Dict[str, Any]) -> None:
+def _the_panel_restated(patient: Dict[str, Any], encounter: Dict[str, Any],
+                        ratios: Dict[int, Optional[float]]) -> None:
     """Bring each panel's haematocrit to its haemoglobin, and the written note to both."""
     from sampling.redraw_the_shared_panel import Restated, _figure_and_unit, _restate_the_timeline, _restate_throughout
 
@@ -211,22 +223,50 @@ def _the_panel_restated(patient: Dict[str, Any], encounter: Dict[str, Any]) -> N
         haemoglobin = next((_figure_of(item) for item in metrics
                             if is_the_concentration(str(item.get("name") or ""))
                             and _figure_of(item) is not None), None)
-        if haemoglobin is None:
+        if haemoglobin is None or haemoglobin <= 0:
             continue
+        ratio = ratios.get(id(panel)) or HAEMATOCRIT_PER_HAEMOGLOBIN
         for metric in metrics:
             if not A_HAEMATOCRIT.match(str(metric.get("name") or "")):
                 continue
-            written = str(metric.get("observed_value") or "")
-            figure, unit = _figure_and_unit(written)
+            figure, unit = _figure_and_unit(str(metric.get("observed_value") or ""))
             if figure is None:
                 continue
-            now = f"{haemoglobin * HAEMATOCRIT_PER_HAEMOGLOBIN:.1f}"
+            now = f"{haemoglobin * ratio:.1f}"
             _written_as(metric, now)
             restated.append(Restated(("haematocrit", "hematocrit", "hct", "packed cell volume", "pcv"),
                                      unit, figure, now))
     if restated:
         _restate_throughout(encounter, restated)
         _restate_the_timeline(patient, encounter, restated)
+
+
+def _the_ratio_shown_by(panel: Dict[str, Any]) -> Optional[float]:
+    """How many points of haematocrit this panel puts on each gram of haemoglobin.
+
+    The panel's own mean cell haemoglobin concentration answers where it reports one, because that
+    is what the ratio is. Failing that the ratio the panel already shows is kept, and only a ratio
+    no body reaches is brought inside what one does.
+
+    Args:
+        panel: One report, read as it stands before anything is rewritten.
+
+    Returns:
+        The ratio, or `None` where the panel shows no haemoglobin to take one against.
+    """
+    metrics = panel.get("metrics") or []
+    found = lambda pattern: next((_figure_of(item) for item in metrics
+                                  if pattern(str(item.get("name") or ""))
+                                  and _figure_of(item) is not None), None)
+    concentration = found(lambda name: bool(A_CONCENTRATION.match(name)))
+    if concentration:
+        return 100.0 / concentration
+    haemoglobin = found(is_the_concentration)
+    haematocrit = found(lambda name: bool(A_HAEMATOCRIT.match(name)))
+    if not haemoglobin or haematocrit is None:
+        return None
+    low, high = A_RATIO_A_BODY_REACHES
+    return min(high, max(low, haematocrit / haemoglobin))
 
 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:

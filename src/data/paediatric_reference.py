@@ -91,6 +91,34 @@ def was_chosen_on_the_adult_scale(value: float, parameter: str, age: float) -> b
     return bool(adult and value > adult)
 
 
+# The sex-averaged median weight a child of each age is, in kilograms. A child's weight is read
+# against this rather than in kilograms: half a kilogram in a month is ordinary growth for an infant
+# and a fifth of the body for a seven-year-old.
+MEDIAN_WEIGHT_BY_AGE: Tuple[Tuple[float, float], ...] = (
+    (0.0, 3.3), (0.083, 4.3), (0.167, 5.3), (0.25, 6.1), (0.333, 6.7), (0.5, 7.6), (0.75, 8.7),
+    (1.0, 9.4), (1.5, 10.7), (2.0, 12.0), (3.0, 14.1), (4.0, 16.1), (5.0, 18.1), (6.0, 20.5),
+    (7.0, 22.9), (8.0, 25.5), (9.0, 28.5), (10.0, 32.0), (11.0, 36.0), (12.0, 40.5), (13.0, 45.5),
+    (14.0, 50.0), (15.0, 53.5), (16.0, 56.5), (17.0, 58.5), (18.0, 60.0),
+)
+
+
+def median_weight_kg(age: float) -> float:
+    """The median weight a child of this age is, interpolated between the table's ages.
+
+    Args:
+        age: Age in years.
+
+    Returns:
+        The median weight in kilograms, held to the table's ends outside it.
+    """
+    if age <= MEDIAN_WEIGHT_BY_AGE[0][0]:
+        return MEDIAN_WEIGHT_BY_AGE[0][1]
+    for (younger, lighter), (older, heavier) in zip(MEDIAN_WEIGHT_BY_AGE, MEDIAN_WEIGHT_BY_AGE[1:]):
+        if age <= older:
+            return lighter + (heavier - lighter) * (age - younger) / (older - younger)
+    return MEDIAN_WEIGHT_BY_AGE[-1][1]
+
+
 def filtration_rate(creatinine_umol: float, height_cm: float) -> Optional[float]:
     """The filtration rate Schwartz's bedside equation gives for a child.
 
