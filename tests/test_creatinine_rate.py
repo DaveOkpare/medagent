@@ -25,10 +25,35 @@ def creatinine_of(encounter: Dict[str, Any]) -> str:
     return str(encounter["lab_results"][0]["metrics"][1]["observed_value"])
 
 
+def implied_rate(encounter: Dict[str, Any], patient: Dict[str, Any]) -> float:
+    """The filtration rate the creatinine now in the record gives."""
+    from data.derived_results import _filtration_for
+    from sampling.hold_the_creatinine_to_its_rate import MICROMOLES_PER_MG_PER_DL
+
+    written = creatinine_of(encounter)
+    figure = float(written.split()[0])
+    umol = figure * MICROMOLES_PER_MG_PER_DL if in_milligrams_per_decilitre(written, figure) else figure
+    return _filtration_for(umol, patient)
+
+
 def test_a_creatinine_that_cannot_give_that_rate_is_recomputed() -> None:
     encounters = [visit(81.0, "6.6 mg/dL")]
     assert settled(dict(ADULT), encounters) == 1
-    assert float(creatinine_of(encounters[0]).split()[0]) < 2.0
+    assert abs(implied_rate(encounters[0], dict(ADULT)) - 81.0) < 1.0
+
+
+def test_the_recomputed_creatinine_is_in_the_range_a_body_reaches() -> None:
+    """Dividing by the conversion factor twice wrote a creatinine of 550 as 0.1 mg/dL."""
+    encounters = [visit(12.0, "0.9 mg/dL")]
+    settled(dict(ADULT), encounters)
+    assert 3.0 < float(creatinine_of(encounters[0]).split()[0]) < 20.0
+
+
+def test_a_creatinine_in_micromoles_is_recomputed_in_micromoles() -> None:
+    encounters = [visit(12.0, "90 umol/L")]
+    assert settled(dict(ADULT), encounters) == 1
+    assert abs(implied_rate(encounters[0], dict(ADULT)) - 12.0) < 1.0
+    assert float(creatinine_of(encounters[0]).split()[0]) > 100.0
 
 
 def test_a_creatinine_that_already_agrees_is_left_alone() -> None:

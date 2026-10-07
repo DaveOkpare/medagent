@@ -51,6 +51,8 @@ A_URINE_RATIO = re.compile(r"ratio|albumin|protein", re.I)
 # A serum creatinine reported without its unit. Nothing alive has 20 micromoles per litre and
 # nothing has 20 milligrams per decilitre either, so the magnitude says which was meant.
 A_FIGURE_THIS_SMALL_IS_MG_PER_DL = 20.0
+# Below this a milligram-per-decilitre figure needs two decimal places to mean anything.
+A_MILLIGRAM_PER_DECILITRE = 1.0
 # The range a serum creatinine is searched within, in micromoles per litre: from a small child's to
 # a figure no living kidney reaches.
 A_CREATININE_LIES_BETWEEN = (5.0, 3000.0)
@@ -108,10 +110,23 @@ def in_milligrams_per_decilitre(written: str, figure: float) -> bool:
     return figure < A_FIGURE_THIS_SMALL_IS_MG_PER_DL
 
 
-def _in_the_unit_of(written: str, figure: float, umol: float) -> str:
-    """The creatinine written in whatever unit the report used."""
-    if in_milligrams_per_decilitre(written, figure):
-        return _as_written(written, umol / MICROMOLES_PER_MG_PER_DL)
+def _in_the_unit_of(written: str, umol: float) -> str:
+    """The creatinine written in whatever unit the report used.
+
+    `_as_written` takes micromoles and does the conversion itself, so the figure is handed over in
+    micromoles. Converting first divides by the same factor twice, which is how a creatinine of 550
+    came to be written as 0.1 mg/dL.
+
+    A toddler's creatinine is a quarter of a milligram per decilitre, and one decimal place cannot
+    tell a quarter from a fifth: rounded to 0.2 it implies a filtration rate a quarter higher than
+    the one printed beside it. Below a milligram the figure is written to two places, which is how
+    a paediatric report writes it.
+    """
+    figure, unit = _figure_and_unit(written)
+    in_milligrams = umol / MICROMOLES_PER_MG_PER_DL
+    if figure is not None and in_milligrams_per_decilitre(written, float(figure)) \
+            and in_milligrams < A_MILLIGRAM_PER_DECILITRE:
+        return f"{in_milligrams:.2f} {unit}".strip()
     return _as_written(written, umol)
 
 
@@ -157,7 +172,7 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
             implied = _filtration_for(in_micromoles, patient)
             if not _disagrees(reported, implied):
                 continue
-            now = _in_the_unit_of(was, charted, umol)
+            now = _in_the_unit_of(was, umol)
             creatinine["observed_value"] = now
             restated.append(Restated(("creatinine",), _figure_and_unit(now)[1], figure, _figure_and_unit(now)[0]))
             recomputed += 1
