@@ -89,6 +89,24 @@ def test_an_empty_record_holds_nothing() -> None:
 
 
 def test_only_a_chronic_visit_without_an_injury_sets_the_level() -> None:
-    assert Visit(1.0, {}, [], chronic=True, injured=False).sets_the_level
-    assert not Visit(1.0, {}, [], chronic=True, injured=True).sets_the_level
-    assert not Visit(1.0, {}, [], chronic=False, injured=False).sets_the_level
+    assert Visit(1.0, {}, [], chronic=True, injured=False).sets_the_level()
+    assert not Visit(1.0, {}, [], chronic=True, injured=True).sets_the_level()
+    assert not Visit(1.0, {}, [], chronic=False, injured=False).sets_the_level()
+
+
+def test_an_injury_stops_explaining_a_kidney_that_has_already_failed_twice() -> None:
+    injured = Visit(1.0, {}, [], chronic=True, injured=True)
+    assert not injured.sets_the_level(has_failed_before=False)
+    assert injured.sets_the_level(has_failed_before=True)
+
+
+def test_a_visit_coded_for_something_else_never_sets_the_level() -> None:
+    """However often the kidney has failed, a visit that does not code it is reporting in passing."""
+    assert not Visit(1.0, {}, [], chronic=False, injured=False).sets_the_level(has_failed_before=True)
+
+
+def test_a_kidney_that_fails_twice_cannot_return_to_normal_between() -> None:
+    encounters = [visit(0, "-36 months", 7.0, INJURED), visit(1, "-24 months", 120.0),
+                  visit(2, "-12 months", 7.0, INJURED), visit(3, "-6 months", 120.0)]
+    assert held(dict(PATIENT), encounters) == 2
+    assert max(rates_of(encounters)) <= 7.0

@@ -1,0 +1,208 @@
+"""
+Makes a patient's biodata say what their own notes say about them.
+
+Two fields deny something the record describes in detail.
+
+Thirty-two women are filed as not currently pregnant while a note of theirs reports a viable
+intra-uterine gestation with a fetal pole and a heartbeat, or an antenatal visit at a stated number
+of weeks. Where that note is recent enough for the pregnancy still to be running, the field follows
+it; where it is older than a pregnancy lasts, the record is describing a pregnancy that has since
+ended and the field already says so.
+
+Fourteen patients have a residual limb and a prosthesis described at a visit -- stump care, a
+below-knee residual limb, difficulty using a prosthetic arm -- and no amputation anywhere on their
+problem list. The limb is gone either way; it is the list that is incomplete, and the side and level
+the note gives are what goes on it.
+
+Usage:
+    python src/sampling/let_the_biodata_agree_with_the_notes.py [--dry-run]
+"""
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+from jobs.common.date_offsets import parse_date_offset_days_ago
+
+DATA_DIR = ROOT / "data"
+COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
+
+# A clause that denies what follows it rather than recording it.
+DENIED = re.compile(r"\b(?:denies|denied|deny|no|without|negative for|nil|not|nor)\b", re.I)
+
+# What the record says when the patient is pregnant now, and what the field should then read.
+A_PREGNANCY_UNDER_WAY = re.compile(r"\b\d+\s*weeks.{0,14}gestation|\bantenatal\b|intra-?uterine gestation|"
+                                   r"\bgravid\b|fetal (?:pole|heart)", re.I)
+FILED_AS_NOT_PREGNANT = re.compile(r"not currently pregnant", re.I)
+PREGNANT_NOW = "Currently pregnant"
+# A pregnancy lasts about this long, so a note older than this describes one that has since ended.
+A_PREGNANCY_RUNS_FOR_DAYS = 280.0
+
+# What the record says when a limb has been amputated, and what goes on the problem list.
+A_LIMB_IS_GONE = re.compile(r"prosthe(?:sis|tic)\s*(?:limb|leg|arm|foot|hand)|\bamputee\b|"
+                            r"residual limb|stump (?:care|sock|oedema|edema)", re.I)
+ALREADY_LISTED = re.compile(r"amputat", re.I)
+A_LEVEL = re.compile(r"\b(below[\s‐-―-]?knee|above[\s‐-―-]?knee|below[\s‐-―-]?elbow|"
+                     r"above[\s‐-―-]?elbow|trans[\s-]?tibial|trans[\s-]?femoral|digit|toe|finger)\b", re.I)
+A_SIDE = re.compile(r"\b(left|right)\b", re.I)
+AN_AMPUTATION = "{level} amputation{side}"
+A_LIMB_WITHOUT_A_LEVEL = "Limb amputation"
+
+
+def _sections(encounter: Dict[str, Any]) -> List[str]:
+    """The written note's sections, which is where the record describes the patient in prose."""
+    return [str(value) for value in ((encounter.get("note") or {}).get("note") or {}).values()
+            if isinstance(value, str)]
+
+
+def stated(text: str, phrase: re.Pattern) -> Optional[re.Match]:
+    """The first place a phrase is stated in its own sentence rather than listed among denials.
+
+    Args:
+        text: One note section.
+        phrase: What to look for.
+
+    Returns:
+        The match, or `None` where every mention is a denial.
+    """
+    for found in phrase.finditer(text):
+        sentence = text.rfind(".", 0, found.start()) + 1
+        if not DENIED.search(text[sentence:found.start()]):
+            return found
+    return None
+
+
+def _days_of(encounter: Dict[str, Any]) -> Optional[float]:
+    """How many days ago a visit happened."""
+    return parse_date_offset_days_ago(str((encounter.get("metadata") or {}).get("date_offset") or ""))
+
+
+def the_pregnancy_still_running(encounters: List[Dict[str, Any]]) -> bool:
+    """Whether a note describes a pregnancy recent enough to still be under way.
+
+    Args:
+        encounters: The patient's whole record.
+
+    Returns:
+        Whether the patient is pregnant now.
+    """
+    for encounter in encounters:
+        days = _days_of(encounter)
+        if days is None or days > A_PREGNANCY_RUNS_FOR_DAYS:
+            continue
+        if any(stated(section, A_PREGNANCY_UNDER_WAY) for section in _sections(encounter)):
+            return True
+    return False
+
+
+def the_amputation_described(encounters: List[Dict[str, Any]]) -> Optional[str]:
+    """The amputation a note describes, named as a problem list names one.
+
+    Every mention across the record is read, not the first: one visit says "residual limb" and
+    another says "left below-knee residual limb", and the second is the one worth listing.
+
+    Args:
+        encounters: The patient's whole record.
+
+    Returns:
+        The diagnosis to add, or `None` where no note describes a missing limb.
+    """
+    named = []
+    for encounter in encounters:
+        for section in _sections(encounter):
+            for found in A_LIMB_IS_GONE.finditer(section):
+                around = section[max(0, found.start() - 90):found.end() + 90]
+                level = _the_most_specific_level(around)
+                if level is None:
+                    continue
+                side = A_SIDE.search(around)
+                named.append(AN_AMPUTATION.format(
+                    level=level.group(1).strip().capitalize(),
+                    side=f", {side.group(1).lower()}" if side else ""))
+    if named:
+        return max(named, key=len)
+    return A_LIMB_WITHOUT_A_LEVEL if _a_limb_is_described(encounters) else None
+
+
+def _a_limb_is_described(encounters: List[Dict[str, Any]]) -> bool:
+    """Whether any note describes a missing limb at all."""
+    return any(A_LIMB_IS_GONE.search(section) for encounter in encounters
+               for section in _sections(encounter))
+
+
+def _the_most_specific_level(around: str) -> Optional[re.Match]:
+    """The level a passage names, preferring the one that says most.
+
+    A note reading "right residual limb and difficulty using her prosthetic arm" names both a limb
+    and an arm, and an arm amputation is the more useful entry.
+    """
+    found = list(A_LEVEL.finditer(around))
+    return max(found, key=lambda item: len(item.group(1))) if found else None
+
+
+def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[str, int]:
+    """Make one patient's biodata agree with their own notes, in place.
+
+    Args:
+        patient: The patient, corrected in place.
+        encounters: Their whole record.
+
+    Returns:
+        How many fields were corrected, by kind.
+    """
+    counts = {"pregnancies recorded": 0, "amputations listed": 0}
+    if FILED_AS_NOT_PREGNANT.search(str(patient.get("pregnancy_status") or "")) \
+            and the_pregnancy_still_running(encounters):
+        patient["pregnancy_status"] = PREGNANT_NOW
+        counts["pregnancies recorded"] = 1
+    listed = patient.get("medical_conditions") or []
+    if not any(ALREADY_LISTED.search(str(item)) for item in listed) \
+            and not ALREADY_LISTED.search(" ".join(_everything_said(encounters))):
+        amputation = the_amputation_described(encounters)
+        if amputation is not None:
+            patient["medical_conditions"] = list(listed) + [amputation]
+            counts["amputations listed"] = 1
+    return counts
+
+
+def _everything_said(encounters: List[Dict[str, Any]]) -> List[str]:
+    """Every word the record holds, for asking whether it already says something."""
+    spoken = []
+    for encounter in encounters:
+        spoken += _sections(encounter)
+        spoken += [item.get("name") or ""
+                   for item in (encounter.get("metadata") or {}).get("diagnoses") or []]
+    return spoken
+
+
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Settle one cohort's biodata."""
+    patients_file, emr_file = COHORT_FILES[cohort]
+    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    totals: Dict[str, int] = {}
+    for patient in patients:
+        for what, many in settled(patient, emr.get(patient["mrn_no"]) or []).items():
+            totals[what] = totals.get(what, 0) + many
+    if not dry_run:
+        write(DATA_DIR / patients_file, patients)
+    return totals
+
+
+def main() -> None:
+    """Make every patient's biodata say what their own notes say."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(cohort, arguments.dry_run) for cohort in COHORT_FILES}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

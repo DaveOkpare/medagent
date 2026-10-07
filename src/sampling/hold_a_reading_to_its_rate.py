@@ -94,7 +94,7 @@ def brought_within(series: Series, at: int) -> float:
 
 
 def settled(series: Series, rewrite: Callable[[Dict[str, Any], float], None]) -> List[Tuple[float, float]]:
-    """Bring every reading in one series within reach of its neighbours, in place.
+    """Bring every reading in one series inside its range and within reach of its neighbours.
 
     Args:
         series: The readings and what a believable series looks like.
@@ -103,7 +103,7 @@ def settled(series: Series, rewrite: Callable[[Dict[str, Any], float], None]) ->
     Returns:
         One (was, now) for each reading moved.
     """
-    moved: List[Tuple[float, float]] = []
+    moved: List[Tuple[float, float]] = _inside_the_range(series, rewrite)
     # Two readings can each be brought towards the other for ever, so the work is bounded. A series
     # that has not settled after this many moves is one no further move will settle.
     for _ in range(len(series.readings) * MOVES_PER_READING_AT_MOST):
@@ -114,6 +114,25 @@ def settled(series: Series, rewrite: Callable[[Dict[str, Any], float], None]) ->
         beyond = sorted(range(len(series.readings)), key=lambda at: -disagrees_by(series, at))
         if not _one_settled(series, beyond, rewrite, moved):
             break
+    return moved
+
+
+def _inside_the_range(series: Series,
+                      rewrite: Callable[[Dict[str, Any], float], None]) -> List[Tuple[float, float]]:
+    """Bring any reading outside the range a laboratory reports into it.
+
+    This runs before the neighbours are consulted, because a reading can sit outside the range and
+    still be within reach of the one beside it -- a haemoglobin of 19.9 beside one of 13.4 a month
+    earlier -- and then nothing would ever question it.
+    """
+    low, high = series.reportable
+    moved = []
+    for _, metric in series.readings:
+        was = series.figure_of(metric)
+        now = round(min(max(was, low), high), series.decimals)
+        if now != was:
+            rewrite(metric, now)
+            moved.append((was, now))
     return moved
 
 

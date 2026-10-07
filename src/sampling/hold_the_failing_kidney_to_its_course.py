@@ -52,6 +52,9 @@ AN_INJURY_ON_TOP = re.compile(r"acute kidney injury|\baki\b|dehydration|obstruct
 DRIFTS_BY_AT_MOST = 1.0
 # Below this a kidney is failing rather than merely impaired, and nothing brings it back.
 A_FAILING_KIDNEY_FILTERS_UNDER = 60.0
+# Below this the kidney has failed outright, and reaching it this many times is not bad luck.
+A_FAILED_KIDNEY_FILTERS_UNDER = 15.0
+FAILING_TWICE_IS_NOT_AN_INJURY = 2
 
 
 class Visit(NamedTuple):
@@ -63,15 +66,25 @@ class Visit(NamedTuple):
     chronic: bool
     injured: bool
 
-    @property
-    def sets_the_level(self) -> bool:
+    def sets_the_level(self, has_failed_before: bool = False) -> bool:
         """Whether this visit's reading becomes the level the kidney cannot climb back past.
 
-        Only a visit that codes the chronic disease without an acute injury on top does. A visit
-        coded for something else reports the kidney in passing and may be measuring a dip; an
-        injured one is measuring a dip by definition, and that dip passes.
+        A visit that codes the chronic disease without an acute injury on top does. A visit coded
+        for something else reports the kidney in passing and may be measuring a dip; an injured one
+        is measuring a dip by definition, and that dip passes.
+
+        An injury is only an explanation the first time. A kidney that measures seven twice is not
+        being injured twice to the same depth -- it has failed -- and once the record shows that,
+        an injured visit sets the level like any other. Without this a record flips between seven
+        and a hundred and twenty for years, calling each fall an acute injury.
+
+        Args:
+            has_failed_before: Whether the record already shows this kidney failing more than once.
+
+        Returns:
+            Whether the reading becomes the level.
         """
-        return self.chronic and not self.injured
+        return self.chronic and (has_failed_before or not self.injured)
 
 
 def _visits_reporting_filtration(encounters: List[Dict[str, Any]]) -> List["Visit"]:
@@ -106,8 +119,12 @@ def held(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
     Returns:
         How many readings were brought back.
     """
+    visits = _visits_reporting_filtration(encounters)
+    failures = sum(1 for visit in visits for metric in visit.rates
+                   if (rate := _value_of(metric)) is not None and rate < A_FAILED_KIDNEY_FILTERS_UNDER)
+    has_failed_before = failures >= FAILING_TWICE_IS_NOT_AN_INJURY
     settled, floor = 0, None
-    for visit in _visits_reporting_filtration(encounters):
+    for visit in visits:
         # Every reading is judged on its own. An injury explains one below the level the chronic
         # disease reached -- and does not become the new level, because it passes -- but nothing
         # explains one above it, in the same visit or any other.
@@ -118,7 +135,7 @@ def held(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
                 continue
             if floor is not None and rate > floor * DRIFTS_BY_AT_MOST:
                 above.append(metric)
-            elif visit.sets_the_level and rate < A_FAILING_KIDNEY_FILTERS_UNDER:
+            elif _sets_the_level(rate, visit, has_failed_before):
                 floor = rate if floor is None else min(floor, rate)
         if not above or floor is None:
             continue
@@ -128,6 +145,26 @@ def held(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
         _restate_the_timeline(patient, visit.encounter, [item for item in restated if item])
         settled += len(above)
     return settled
+
+
+def _sets_the_level(rate: float, visit: Visit, has_failed_before: bool) -> bool:
+    """Whether one reading becomes the level the kidney cannot climb back past.
+
+    A rate this low is kidney failure whoever coded the visit for: a patient filtering at seven has
+    failed kidneys whether the clerk wrote hypertensive emergency, burns or nothing at all. Above
+    that the visit has to be about the kidney before its reading means anything lasting.
+
+    Args:
+        rate: The filtration rate reported.
+        visit: The visit reporting it.
+        has_failed_before: Whether the record already shows this kidney failing more than once.
+
+    Returns:
+        Whether the reading becomes the level.
+    """
+    if rate < A_FAILED_KIDNEY_FILTERS_UNDER and has_failed_before:
+        return True
+    return visit.sets_the_level(has_failed_before) and rate < A_FAILING_KIDNEY_FILTERS_UNDER
 
 
 def _rewritten(metric: Dict[str, Any], rate: float) -> Optional[Any]:

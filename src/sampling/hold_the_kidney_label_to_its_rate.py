@@ -81,6 +81,13 @@ METFORMIN_NEEDS_FILTRATION_ABOVE = 30.0
 METFORMIN = re.compile(r"^metformin", re.I)
 WHAT_A_FAILED_KIDNEY_TAKES_INSTEAD = ("insulin glargine", 10.0, "units")
 
+# Tenofovir disoproxil is cleared by the kidney and injures the proximal tubule, so a failing kidney
+# is given the one antiretroviral in its class that is not: abacavir, at the dose it is given at.
+# Tenofovir alafenamide is a different drug and is not swapped.
+TENOFOVIR_NEEDS_FILTRATION_ABOVE = 30.0
+TENOFOVIR_DISOPROXIL = re.compile(r"tenofovir(?!\s*alafenamide)|\bTDF\b|\bTLD\b", re.I)
+WHAT_A_FAILING_KIDNEY_TAKES_INSTEAD = ("abacavir/lamivudine/dolutegravir", 1.0, "tablet")
+
 
 def _figure_of(metric: Dict[str, Any]) -> Optional[float]:
     """The number a result was reported as."""
@@ -168,16 +175,34 @@ def _drugs_named(encounter: Dict[str, Any]) -> int:
     return named
 
 
+# Each drug a failing kidney cannot clear, the rate it needs, how it is named, and what is given
+# instead.
+WHAT_A_FAILING_KIDNEY_CANNOT_CLEAR = (
+    (METFORMIN_NEEDS_FILTRATION_ABOVE, METFORMIN, WHAT_A_FAILED_KIDNEY_TAKES_INSTEAD),
+    (TENOFOVIR_NEEDS_FILTRATION_ABOVE, TENOFOVIR_DISOPROXIL, WHAT_A_FAILING_KIDNEY_TAKES_INSTEAD),
+)
+
+
 def _drugs_the_kidney_can_take(encounter: Dict[str, Any], rate: Optional[float]) -> int:
-    """Swap a prescription this kidney cannot clear for the one that visit should have written."""
-    if rate is None or rate >= METFORMIN_NEEDS_FILTRATION_ABOVE:
+    """Swap a prescription this kidney cannot clear for the one that visit should have written.
+
+    Args:
+        encounter: The visit, whose orders are rewritten in place.
+        rate: The filtration rate it reported, or `None` where it reported none.
+
+    Returns:
+        How many prescriptions were swapped.
+    """
+    if rate is None:
         return 0
     swapped = 0
     for order in encounter.get("medications") or []:
-        if not METFORMIN.match(str(order.get("drug_name") or "").strip()):
-            continue
-        order["drug_name"], order["dosage"], order["dosage_unit"] = WHAT_A_FAILED_KIDNEY_TAKES_INSTEAD
-        swapped += 1
+        named = str(order.get("drug_name") or "").strip()
+        for needs, pattern, instead in WHAT_A_FAILING_KIDNEY_CANNOT_CLEAR:
+            if rate < needs and pattern.search(named):
+                order["drug_name"], order["dosage"], order["dosage_unit"] = instead
+                swapped += 1
+                break
     return swapped
 
 

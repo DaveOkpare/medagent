@@ -16,6 +16,7 @@ Usage:
 """
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -39,6 +40,7 @@ A_HAEMOGLOBIN = re.compile(r"^(?:haemoglobin|hemoglobin|hb)\b", re.I)
 NOT_THE_CONCENTRATION = re.compile(r"a1c|hba1|electrophoresis|fraction|urine|dipstick|free|plasma|"
                                    r"corpuscular|\bmch\b|%", re.I)
 A_FIGURE = re.compile(r"^-?\d+(?:\.\d+)?")
+A_UNIT_FOLLOWS = re.compile(r"[A-Za-z%/\u00b7\u00b0].*$")
 # A haematocrit is the same measurement in another scale: the rule of three, which is why a report
 # prints both. Moving the haemoglobin without it leaves the panel contradicting itself.
 A_HAEMATOCRIT = re.compile(r"^\s*(?:h(?:a)?ematocrit|hct|pcv|packed cell volume)\b", re.I)
@@ -55,6 +57,10 @@ VARIES_BETWEEN_TWO_DRAWS = 2.5
 # What a laboratory reports at all: below the first figure the patient has exsanguinated, above the
 # second it is a polycythaemia nobody in this corpus has.
 A_REPORTABLE_HAEMOGLOBIN = (2.5, 19.0)
+# How far inside the bound a clamped reading is allowed to land. Clamping every impossible figure to
+# exactly 19.0 puts a spike on the bound and makes blood counts across patients look copied, so each
+# lands at its own point just inside, reproducibly from the figure it had.
+JUST_INSIDE_THE_BOUND = 0.8
 
 # What the record says when it has already explained a jump, in either direction.
 ALREADY_EXPLAINED = re.compile(
@@ -115,17 +121,36 @@ def readings_of(encounters: List[Dict[str, Any]]) -> Tuple[List[Tuple[float, Dic
 
 
 def believable_move(apart_days: float) -> float:
-    """How far a haemoglobin may move between two draws this far apart."""
-    return VARIES_BETWEEN_TWO_DRAWS + MOVES_AT_MOST_PER_WEEK * max(apart_days, 0.0) / DAYS_PER_WEEK
+    """How far a haemoglobin may move between two draws this far apart.
+
+    The larger of the two explanations, not their sum. Adding them allowed six and a half grams in a
+    month -- a month of marrow at its best plus a whole draw's worth of variation on top -- which is
+    how a haemoglobin of 13.4 came to be 19.9 twenty-nine days later with nothing recorded between.
+    """
+    return max(VARIES_BETWEEN_TWO_DRAWS, MOVES_AT_MOST_PER_WEEK * max(apart_days, 0.0) / DAYS_PER_WEEK)
+
+
+def _written_as(metric: Dict[str, Any], figure: str) -> None:
+    """Put a new figure into a reading, keeping the unit and spacing that followed the old one.
+
+    The figure is replaced by position, not by matching its text. Replacing "39" with "39.0" inside
+    "39 %" gives "39.0 %", and doing it again gives "39.0.0 %": a run of this pass over its own
+    output appended a decimal place every time, which is how 2,476 haematocrits came to read
+    "39.0.0.0.0 %".
+    """
+    written = str(metric.get("observed_value") or "").strip()
+    if A_FIGURE.match(written) is None:
+        return
+    # The unit is what follows, from its first letter or sign onward. Keeping everything after the
+    # figure instead would carry a stray ".0" along as though it were part of the unit, which is
+    # what left 212 haematocrits reading "39.0.0 %" after the first repair.
+    unit = A_UNIT_FOLLOWS.search(written)
+    metric["observed_value"] = f"{figure} {unit.group(0).strip()}".strip() if unit else figure
 
 
 def _rewritten(metric: Dict[str, Any], figure: float) -> None:
-    """Put a new figure into a reading, keeping whatever text surrounded the old one."""
-    was = _figure_of(metric)
-    if was is None:
-        return
-    written = str(metric.get("observed_value") or "")
-    metric["observed_value"] = written.replace(f"{was:g}", f"{figure:g}", 1)
+    """Put a new figure into a reading, written as a report writes this measurement."""
+    _written_as(metric, f"{figure:g}")
 
 
 def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> List[Tuple[float, float]]:
@@ -143,10 +168,37 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> List[T
                     lambda metric: round(_figure_of(metric) or 0.0, 1),
                     lambda at: explained[at] if 0 <= at < len(explained) else False)
     moved = hold.settled(series, _rewritten)
-    if moved:
-        for encounter in encounters:
-            _the_panel_restated(patient, encounter)
+    _spread_off_the_bounds(readings)
+    for _, metric in readings:
+        # Written afresh whether the figure moved or not, so a value another pass left malformed is
+        # put back into the shape a report writes.
+        _rewritten(metric, _figure_of(metric) or 0.0)
+    # The haematocrit follows the haemoglobin whether this pass moved one or another pass did: the
+    # two are one measurement in different scales, and any pass that touches either breaks the pair.
+    for encounter in encounters:
+        _the_panel_restated(patient, encounter)
     return moved
+
+
+def _spread_off_the_bounds(readings: List[Tuple[float, Dict[str, Any]]]) -> None:
+    """Move any reading sitting exactly on a bound to its own point just inside it.
+
+    Args:
+        readings: The readings, whose figures are rewritten in place.
+    """
+    low, high = A_REPORTABLE_HAEMOGLOBIN
+    for _, metric in readings:
+        figure = _figure_of(metric)
+        if figure is None or figure not in (low, high):
+            continue
+        inside = _a_reproducible_fraction(str(metric.get("name") or "") + str(figure)) * JUST_INSIDE_THE_BOUND
+        _rewritten(metric, round(figure + inside if figure == low else figure - inside, 1))
+
+
+def _a_reproducible_fraction(key: str) -> float:
+    """A number between nought and one, the same every time for the same key."""
+    digest = hashlib.sha256(key.encode("utf-8")).hexdigest()[:8]
+    return int(digest, 16) / 0xFFFFFFFF
 
 
 def _the_panel_restated(patient: Dict[str, Any], encounter: Dict[str, Any]) -> None:
@@ -166,13 +218,10 @@ def _the_panel_restated(patient: Dict[str, Any], encounter: Dict[str, Any]) -> N
                 continue
             written = str(metric.get("observed_value") or "")
             figure, unit = _figure_and_unit(written)
-            was = _figure_of(metric)
-            if figure is None or was is None:
+            if figure is None:
                 continue
             now = f"{haemoglobin * HAEMATOCRIT_PER_HAEMOGLOBIN:.1f}"
-            # The figure is replaced where it stands, so whatever spacing and unit the report used
-            # around it survives.
-            metric["observed_value"] = written.replace(f"{was:g}", now, 1)
+            _written_as(metric, now)
             restated.append(Restated(("haematocrit", "hematocrit", "hct", "packed cell volume", "pcv"),
                                      unit, figure, now))
     if restated:
