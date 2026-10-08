@@ -71,6 +71,11 @@ class Visit(NamedTuple):
     chronic: bool
     injured: bool
 
+    @property
+    def lowest(self) -> float:
+        """The lowest filtration this visit reported, which is the level its day reached."""
+        return min(rate for metric in self.rates if (rate := _value_of(metric)) is not None)
+
     def sets_the_level(self, has_failed_before: bool = False) -> bool:
         """Whether this visit's reading becomes the level the kidney cannot climb back past.
 
@@ -121,7 +126,10 @@ def _visits_reporting_filtration(encounters: List[Dict[str, Any]], listed: str) 
             found.append(Visit(days, encounter, rates,
                                bool(A_CHRONIC_KIDNEY.search(named + " | " + listed)),
                                bool(AN_INJURY_ON_TOP.search(named))))
-    return sorted(found, key=lambda visit: -visit.days)
+    # Two visits on one day have no chronology between them, so the lower reading goes first and
+    # becomes the day's level. Leaving the order to chance let a pair straddle a stage boundary --
+    # 15 at one and 14 at the other, the record calling the same kidney stage 4 and stage 5.
+    return sorted(found, key=lambda visit: (-visit.days, visit.lowest))
 
 
 def held(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:

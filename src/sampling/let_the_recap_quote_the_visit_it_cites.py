@@ -1,0 +1,233 @@
+"""
+Makes a conversation's recap quote the visit it cites, and a visit that had happened.
+
+A brief that looks back at a visit quotes that visit's planned summary verbatim: `Back then: "..."`.
+The quote is a copy, taken from the first event the segment cites at the moment the brief was
+written, and nothing has kept the copy and the citation together since. Three things have come
+between them.
+
+Thirteen recaps quote a visit dated after the conversation. Nine are off by one: the brief quotes
+event N and cites event N-1, so the chat on day 3 recalls what happened on day 2 -- tomorrow.
+
+Two hundred and sixty-six quote one past visit while citing another. A later pass re-pointed the
+citation, correctly, and left the prose describing the visit it used to point at, so a model that
+follows the link reads one visit and a model that reads the brief reads a different one.
+
+Five hundred and sixty-nine quote a summary that has since been restated. A figure moved -- a
+haemoglobin, a creatinine -- and the timeline was brought up to date while the copy in the brief was
+not, so the brief quotes a number the record no longer holds.
+
+All three are the same fault, that the summary is written down twice, and the same fix: the recap
+quotes the current summary of the visit it cites, and where the citation names a visit that had not
+happened the citation moves first -- to the visit the quote came from where that one had, and
+otherwise to the latest visit before the chat for the same illness. A brief whose quote is not a
+summary at all -- a ward-stay clause, say -- is a different shape and is left alone.
+
+Usage:
+    python src/sampling/let_the_recap_quote_the_visit_it_cites.py [--dry-run]
+"""
+
+import argparse
+import difflib
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, NamedTuple, Optional
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+from jobs.common.date_offsets import parse_date_offset_days_ago
+from sampling.let_the_chat_follow_the_visit import _illness
+
+DATA_DIR = ROOT / "data"
+COHORT_FILES = {"train": ("patients.json", "emr.json", "session_seeds.json"),
+                "eval": ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")}
+
+# How a brief quotes the visit it looks back at. The quote runs to the closing mark, so a summary
+# containing one would be cut short; none does, and a cut-short quote simply fails to match a
+# summary and is left alone.
+A_RECAP_QUOTES_IT = re.compile(r"(?P<opens>(?:Back then:|What actually happened then:)\s*[\"“])"
+                               r"(?P<quote>[^\"”]{40,})(?P<closes>[\"”])")
+# How close a quote has to be to a summary to be a copy of it that has drifted rather than a
+# different kind of clause altogether.
+A_COPY_OF_A_SUMMARY_ABOVE = 0.9
+
+
+class Visit(NamedTuple):
+    """One planned event, as a recap needs it: when it happened, what it says, what illness it was."""
+
+    index: int
+    days_ago: Optional[float]
+    summary: str
+    illness: frozenset
+
+
+def _visits_of(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[int, Visit]:
+    """Each of a patient's planned events, by its number.
+
+    Args:
+        patient: The patient, read for the planned timeline the summaries live on.
+        encounters: Their visits, read for when each event happened and what it was coded for.
+
+    Returns:
+        The events, keyed by event number.
+    """
+    when, named = {}, {}
+    for encounter in encounters:
+        metadata = encounter.get("metadata") or {}
+        index = metadata.get("event_index")
+        if index is None:
+            continue
+        when[int(index)] = parse_date_offset_days_ago(str(metadata.get("date_offset") or ""))
+        named[int(index)] = " ".join(str(item.get("name") or "")
+                                     for item in metadata.get("diagnoses") or [])
+    return {int(entry["event_index"]): Visit(int(entry["event_index"]),
+                                             when.get(int(entry["event_index"])),
+                                             str(entry.get("encounter_summary") or ""),
+                                             frozenset(_illness(named.get(int(entry["event_index"]), ""))))
+            for entry in patient.get("expected_event_timeline") or []
+            if entry.get("event_index") is not None}
+
+
+def the_visit_the_quote_came_from(quote: str, visits: Dict[int, Visit]) -> Optional[int]:
+    """The event whose summary a recap is quoting, drift and all.
+
+    Args:
+        quote: The quoted passage.
+        visits: The patient's planned events.
+
+    Returns:
+        The event's number, or `None` where the quote is not a copy of any summary.
+    """
+    for index, visit in visits.items():
+        if visit.summary and visit.summary == quote:
+            return index
+    scored = [(difflib.SequenceMatcher(None, visit.summary, quote).ratio(), index)
+              for index, visit in visits.items() if visit.summary]
+    best = max(scored, default=(0.0, 0))
+    return best[1] if best[0] >= A_COPY_OF_A_SUMMARY_ABOVE else None
+
+
+def the_visit_a_recap_belongs_to(segment: Dict[str, Any], asked_on: float,
+                                 visits: Dict[int, Visit]) -> Optional[int]:
+    """The event a recap should quote and cite: one that had happened when the chat took place.
+
+    Only the cited event and the quoted one are considered, because between them they are what the
+    record says the recap is about; a third visit would be a guess. Of the two, whichever records
+    more of the illness the segment is about wins -- the citation has been re-pointed at an
+    unrelated visit often enough that preferring it blindly turns a malaria recap into a recap of a
+    facial acne review. Where they record the illness equally well the citation wins, being the
+    field later passes maintain, and being usually the more recent of the two.
+
+    Args:
+        segment: The conversation, read for its citation, its quote and the illness it is about.
+        asked_on: How many days ago the conversation happened.
+        visits: The patient's planned events.
+
+    Returns:
+        The event's number, or `None` where neither candidate had happened yet.
+    """
+    quote = A_RECAP_QUOTES_IT.search(str(segment.get("details") or ""))
+    if quote is None:
+        return None
+    quoted = the_visit_the_quote_came_from(quote.group("quote"), visits)
+    if quoted is None:
+        return None
+    cited = [int(index) for index in (segment.get("linked_emr_event_indices") or [])
+             if int(index) in visits]
+    candidates = [index for index in cited[:1] + [quoted]
+                  if _had_happened(visits[index], asked_on)]
+    if not candidates:
+        return None
+    asked = _illness(str(segment.get("specific_condition_name") or ""))
+    return max(candidates, key=lambda index: len(asked & visits[index].illness))
+
+
+def _had_happened(visit: Visit, asked_on: float) -> bool:
+    """Whether a visit was already in the record when the conversation took place."""
+    return visit.days_ago is not None and visit.days_ago >= asked_on
+
+
+def settled(segment: Dict[str, Any], asked_on: float, visits: Dict[int, Visit]) -> bool:
+    """Put one recap's quote and citation on the same visit, in place.
+
+    Args:
+        segment: The conversation.
+        asked_on: How many days ago it happened.
+        visits: The patient's planned events.
+
+    Returns:
+        Whether anything changed.
+    """
+    wanted = the_visit_a_recap_belongs_to(segment, asked_on, visits)
+    if wanted is None or not visits[wanted].summary:
+        return False
+    details = str(segment.get("details") or "")
+    quoted = A_RECAP_QUOTES_IT.sub(
+        lambda found: found.group("opens") + visits[wanted].summary + found.group("closes"),
+        details, count=1)
+    cited = [int(index) for index in (segment.get("linked_emr_event_indices") or [])]
+    kept = [wanted] + [index for index in cited
+                       if index != wanted and index in visits and _had_happened(visits[index], asked_on)]
+    if quoted == details and cited == kept:
+        return False
+    segment["details"] = quoted
+    segment["linked_emr_event_indices"] = kept
+    return True
+
+
+def recaps_settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
+                   record: Dict[str, Any]) -> int:
+    """Put every recap in a record on the visit it cites, in place.
+
+    Args:
+        patient: The patient, read for the planned summaries.
+        encounters: Their visits.
+        record: Their conversations.
+
+    Returns:
+        How many recaps were settled.
+    """
+    visits = _visits_of(patient, encounters)
+    if not visits:
+        return 0
+    done = 0
+    for session in record.get("sessions") or []:
+        asked_on = parse_date_offset_days_ago(str(session.get("date_offset") or ""))
+        if asked_on is None:
+            continue
+        for segment in session.get("segments") or []:
+            done += settled(segment, asked_on, visits)
+    return done
+
+
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Settle one cohort's recaps."""
+    patients_file, emr_file, seed_file = COHORT_FILES[cohort]
+    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    recaps = people = 0
+    for patient in patients:
+        mrn = patient["mrn_no"]
+        done = recaps_settled(patient, emr.get(mrn) or [], seeds.get(mrn) or {})
+        recaps += done
+        people += bool(done)
+    if not dry_run:
+        write(DATA_DIR / seed_file, seeds)
+    return {"recaps settled": recaps, "patients": people}
+
+
+def main() -> None:
+    """Let every recap quote the visit it cites, and a visit that had happened."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(cohort, arguments.dry_run) for cohort in COHORT_FILES}, indent=1))
+
+
+if __name__ == "__main__":
+    main()
