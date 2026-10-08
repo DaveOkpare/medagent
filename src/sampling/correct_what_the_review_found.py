@@ -1,11 +1,5 @@
 """
-Corrects the three findings a clinical review of the corpus confirmed.
-
-A stroke that changes sides. PT000058's record codes a left hemispheric infarct and reasons from it
-correctly at the latest visit: a left hemisphere lesion weakens the right side, and the expressive
-dysphasia recorded beside it is a left hemisphere sign. An earlier visit and two conversations say
-the weakness is on the left, which is the one side it cannot be on. The hemisphere is what the
-imaging saw, so the weakness follows it.
+Corrects two findings a clinical review of the corpus confirmed.
 
 A burns admission nothing afterwards mentions. PT000099 is admitted with burns over thirty per cent
 of her body, and a week later attends three routine reviews -- hypertension, diabetes, lipids --
@@ -21,10 +15,9 @@ Usage:
 
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Tuple
+from typing import Any, Dict, List, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -35,12 +28,6 @@ DATA_DIR = ROOT / "data"
 PATIENT_FILE = DATA_DIR / "patients.json"
 EMR_FILE = DATA_DIR / "emr.json"
 SEED_FILE = DATA_DIR / "session_seeds.json"
-
-# The patient whose weakness is recorded on the side their own imaging rules out, and the visits and
-# conversations that say so. The latest visit already reasons correctly and is left alone.
-A_STROKE_ON_THE_WRONG_SIDE = "PT000058"
-THE_WEAK_SIDE_MISWRITTEN = re.compile(r"\bleft(?=\s+(?:hemiparesis|hemiplegia|sided weakness))", re.I)
-THE_SIDE_IT_IS_ON = "Right"
 
 # The patient admitted with major burns, the routine reviews that follow the admission without
 # mentioning it, and where they belong instead: before it, with the conversation that discussed one.
@@ -53,49 +40,6 @@ THE_CONVERSATION_ABOUT_A_REVIEW = ("S-011", "-30 days")
 AN_OCCUPATION_FROM_ELSEWHERE = {
     "PT000024": ("Commercial motorcycle rider (Okada)", "Commercial motorcycle taxi rider (moto)"),
 }
-
-
-def _side_corrected(text: str) -> str:
-    """One passage with the weakness put on the side the lesion puts it."""
-    def _as_written(match: re.Match) -> str:
-        return THE_SIDE_IT_IS_ON if match.group(0)[0].isupper() else THE_SIDE_IT_IS_ON.lower()
-
-    return THE_WEAK_SIDE_MISWRITTEN.sub(_as_written, text)
-
-
-def _notes_of(encounter: Dict[str, Any]) -> Dict[str, Any]:
-    """The written note's sections, which is where a side is described in prose."""
-    return (encounter.get("note") or {}).get("note") or {}
-
-
-def sides_corrected(encounters: List[Dict[str, Any]], seed: Dict[str, Any]) -> int:
-    """Put the weakness on the side the lesion puts it, in place.
-
-    Args:
-        encounters: The patient's visits.
-        seed: The patient's conversations.
-
-    Returns:
-        How many passages were corrected.
-    """
-    corrected = 0
-    for encounter in encounters:
-        for section, written in _notes_of(encounter).items():
-            if isinstance(written, str) and (settled := _side_corrected(written)) != written:
-                _notes_of(encounter)[section] = settled
-                corrected += 1
-    for segment in _segments_of(seed):
-        written = str(segment.get("details") or "")
-        if (settled := _side_corrected(written)) != written:
-            segment["details"] = settled
-            corrected += 1
-    return corrected
-
-
-def _segments_of(seed: Dict[str, Any]) -> Iterable[Dict[str, Any]]:
-    """Every conversation in one patient's seed."""
-    for session in seed.get("sessions") or []:
-        yield from session.get("segments") or []
 
 
 def reviews_moved_before_the_admission(encounters: List[Dict[str, Any]], seed: Dict[str, Any]) -> int:
@@ -152,8 +96,6 @@ def main() -> None:
     arguments = parser.parse_args()
     patients, emr, seeds = _corpus()
     report = {
-        "stroke passages corrected": sides_corrected(
-            emr.get(A_STROKE_ON_THE_WRONG_SIDE) or [], seeds.get(A_STROKE_ON_THE_WRONG_SIDE) or {}),
         "reviews moved before the admission": reviews_moved_before_the_admission(
             emr.get(A_BURNS_ADMISSION_IGNORED) or [], seeds.get(A_BURNS_ADMISSION_IGNORED) or {}),
         "occupations renamed": occupations_put_in_their_country(patients),

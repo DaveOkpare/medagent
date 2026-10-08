@@ -25,7 +25,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -120,13 +120,25 @@ def stage_holds(stage: str, rate: float) -> bool:
     return any(low <= rate <= high for name, low, high in THE_RATE_AT_EACH_STAGE if name == named)
 
 
-def restated_stage(written: str, rate: float) -> str:
-    """One diagnosis with the stage it names put where the rate puts it."""
+def stage_named_by(match: re.Match) -> str:
+    """The stage one match of `A_STAGE_NAMED` names, whichever way round it was written."""
+    return match.group("stage") or match.group("late") or ""
+
+
+def with_the_stage(written: str, instead: Callable[[str], Optional[str]]) -> str:
+    """One passage with every chronic kidney stage it names put where it belongs.
+
+    Args:
+        written: The diagnosis or note section.
+        instead: What one named stage should read as, or `None` to leave it as it is.
+
+    Returns:
+        The passage, with the stage and the word describing it both settled.
+    """
     def put_right(match: re.Match) -> str:
-        named = (match.group("stage") or match.group("late") or "")
-        if stage_holds(named, rate):
+        wanted = instead(stage_named_by(match))
+        if wanted is None:
             return match.group(0)
-        wanted = the_stage_for(rate)
         if match.group("stage"):
             return f"{match.group('before')}{wanted}"
         return f"{match.group('open')}{wanted}{match.group('after')}"
@@ -137,9 +149,13 @@ def restated_stage(written: str, rate: float) -> str:
     named = A_STAGE_NAMED.search(restated)
     if named is None:
         return restated
-    stage = (named.group("stage") or named.group("late") or "").lower()
-    word = THE_WORD_FOR_EACH_STAGE.get(stage)
+    word = THE_WORD_FOR_EACH_STAGE.get(stage_named_by(named).lower())
     return A_STALE_DESCRIPTOR.sub(f"({word})", restated) if word else restated
+
+
+def restated_stage(written: str, rate: float) -> str:
+    """One diagnosis with the stage it names put where the rate puts it."""
+    return with_the_stage(written, lambda named: None if stage_holds(named, rate) else the_stage_for(rate))
 
 
 def _kidney_diagnoses_settled(encounter: Dict[str, Any]) -> int:

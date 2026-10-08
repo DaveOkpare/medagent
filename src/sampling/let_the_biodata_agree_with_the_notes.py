@@ -53,6 +53,9 @@ FILED_AS_NOT_PREGNANT = re.compile(r"not currently pregnant", re.I)
 PREGNANT_NOW = "Currently pregnant"
 # A pregnancy lasts about this long, so a note older than this describes one that has since ended.
 A_PREGNANCY_RUNS_FOR_DAYS = 280.0
+# What the coding says when the pregnancy has ended, which it does whatever the antenatal notes say.
+A_DELIVERY_HAPPENED = re.compile(r"\bdeliver|live ?birth|stillbirth|caesarean|normal labour|"
+                                 r"second stage|puerper|postpartum", re.I)
 
 # What the record says when a limb has been amputated, and what goes on the problem list.
 A_LIMB_IS_GONE = re.compile(r"prosthe(?:sis|tic)\s*(?:limb|leg|arm|foot|hand)|\bamputee\b|"
@@ -144,9 +147,15 @@ def the_pregnancy_still_running(encounters: List[Dict[str, Any]]) -> bool:
     Returns:
         Whether the patient is pregnant now.
     """
+    delivered = [days for encounter in encounters
+                 if (days := _days_of(encounter)) is not None
+                 and A_DELIVERY_HAPPENED.search(_diagnoses_of(encounter))]
     for encounter in encounters:
         days = _days_of(encounter)
         if days is None or days > A_PREGNANCY_RUNS_FOR_DAYS:
+            continue
+        # A pregnancy the record then delivers has ended, however recent the antenatal note is.
+        if any(born <= days for born in delivered):
             continue
         if any(stated(section, A_PREGNANCY_UNDER_WAY) for section in _sections(encounter)):
             return True

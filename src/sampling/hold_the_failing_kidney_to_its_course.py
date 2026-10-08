@@ -52,6 +52,11 @@ AN_INJURY_ON_TOP = re.compile(r"acute kidney injury|\baki\b|dehydration|obstruct
 DRIFTS_BY_AT_MOST = 1.0
 # Below this a kidney is failing rather than merely impaired, and nothing brings it back.
 A_FAILING_KIDNEY_FILTERS_UNDER = 60.0
+# A record that has measured a failing kidney in a patient whose chronic list carries the disease has
+# established that the kidney is impaired, whichever visit happened to measure it. An acute injury
+# explains a reading below the level the chronic disease reached; nothing explains one back in the
+# normal range afterwards, so this becomes the ceiling from the first failing reading onward.
+A_FAILING_KIDNEY_NEVER_RETURNS_ABOVE = 59.0
 # Below this the kidney has failed outright, and reaching it this many times is not bad luck.
 A_FAILED_KIDNEY_FILTERS_UNDER = 15.0
 FAILING_TWICE_IS_NOT_AN_INJURY = 2
@@ -87,8 +92,18 @@ class Visit(NamedTuple):
         return self.chronic and (has_failed_before or not self.injured)
 
 
-def _visits_reporting_filtration(encounters: List[Dict[str, Any]]) -> List["Visit"]:
-    """Every dated visit that reports a filtration rate, oldest first."""
+def _visits_reporting_filtration(encounters: List[Dict[str, Any]], listed: str) -> List["Visit"]:
+    """Every dated visit that reports a filtration rate, oldest first.
+
+    Args:
+        encounters: The patient's whole record.
+        listed: The patient's chronic conditions, which say whether the disease is chronic at every
+            visit and not only at the ones a clerk coded it on. A kidney does not stop being scarred
+            because the visit was booked for something else.
+
+    Returns:
+        The visits, oldest first.
+    """
     found = []
     for encounter in encounters:
         metadata = encounter.get("metadata") or {}
@@ -104,7 +119,7 @@ def _visits_reporting_filtration(encounters: List[Dict[str, Any]]) -> List["Visi
                  and _value_of(metric) is not None]
         if rates:
             found.append(Visit(days, encounter, rates,
-                               bool(A_CHRONIC_KIDNEY.search(named)),
+                               bool(A_CHRONIC_KIDNEY.search(named + " | " + listed)),
                                bool(AN_INJURY_ON_TOP.search(named))))
     return sorted(found, key=lambda visit: -visit.days)
 
@@ -119,12 +134,19 @@ def held(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
     Returns:
         How many readings were brought back.
     """
-    visits = _visits_reporting_filtration(encounters)
+    listed = " | ".join(str(item) for item in patient.get("medical_conditions") or [])
+    visits = _visits_reporting_filtration(encounters, listed)
     failures = sum(1 for visit in visits for metric in visit.rates
                    if (rate := _value_of(metric)) is not None and rate < A_FAILED_KIDNEY_FILTERS_UNDER)
     has_failed_before = failures >= FAILING_TWICE_IS_NOT_AN_INJURY
+    chronic_by_list = bool(A_CHRONIC_KIDNEY.search(listed))
     settled, floor = 0, None
     for visit in visits:
+        # The ceiling sticks: `floor` only ever falls, so once one visit has measured a failing
+        # kidney every visit after it is held below the normal range too.
+        if chronic_by_list and _measures_a_failing_kidney(visit):
+            floor = min(floor or A_FAILING_KIDNEY_NEVER_RETURNS_ABOVE,
+                        A_FAILING_KIDNEY_NEVER_RETURNS_ABOVE)
         # Every reading is judged on its own. An injury explains one below the level the chronic
         # disease reached -- and does not become the new level, because it passes -- but nothing
         # explains one above it, in the same visit or any other.
@@ -145,6 +167,12 @@ def held(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
         _restate_the_timeline(patient, visit.encounter, [item for item in restated if item])
         settled += len(above)
     return settled
+
+
+def _measures_a_failing_kidney(visit: Visit) -> bool:
+    """Whether this visit measured a kidney that is no longer filtering normally."""
+    return any(rate is not None and rate < A_FAILING_KIDNEY_FILTERS_UNDER
+               for metric in visit.rates if (rate := _value_of(metric)) is not None)
 
 
 def _sets_the_level(rate: float, visit: Visit, has_failed_before: bool) -> bool:
