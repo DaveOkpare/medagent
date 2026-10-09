@@ -178,24 +178,27 @@ def _drawn(pool: Tuple[str, ...], patient: Dict[str, Any], taken: Set[str],
     return pool[start % len(pool)]
 
 
-def _with_the_name_changed(payload: Any, renames: Dict[str, str]) -> Any:
-    """One record with every mention of a renamed name rewritten, everywhere inside it.
+def with_these_words_changed(payload: Any, changes: Dict[str, str]) -> Any:
+    """One record with every mention of a changed word or phrase rewritten, everywhere inside it.
+
+    A name is the usual case, and a street line is another: both identify the patient and both are
+    repeated in the prose, so both have to move together with the field they came from.
 
     Args:
         payload: Any part of a record -- a string, a list or a mapping.
-        renames: Each old name and the name that replaces it.
+        changes: Each old word or phrase and what replaces it.
 
     Returns:
-        The same shape, with the names rewritten.
+        The same shape, with the words rewritten.
     """
     if isinstance(payload, str):
-        for was, now in renames.items():
+        for was, now in changes.items():
             payload = re.sub(A_WHOLE_WORD.format(name=re.escape(was)), now, payload)
         return payload
     if isinstance(payload, list):
-        return [_with_the_name_changed(item, renames) for item in payload]
+        return [with_these_words_changed(item, changes) for item in payload]
     if isinstance(payload, dict):
-        return {key: _with_the_name_changed(value, renames) for key, value in payload.items()}
+        return {key: with_these_words_changed(value, changes) for key, value in payload.items()}
     return payload
 
 
@@ -240,15 +243,15 @@ def _cohort(cohort: str, taken: Set[str], dry_run: bool) -> Dict[str, int]:
         if not renames:
             continue
         mrn = patient["mrn_no"]
-        patients[index] = _with_the_name_changed(patient, renames)
+        patients[index] = with_these_words_changed(patient, renames)
         for name, store in records.items():
             if mrn in store:
-                store[mrn] = _with_the_name_changed(store[mrn], renames)
+                store[mrn] = with_these_words_changed(store[mrn], renames)
         if mrn in summaries:
-            summaries[mrn] = _with_the_name_changed(summaries[mrn], renames)
+            summaries[mrn] = with_these_words_changed(summaries[mrn], renames)
         for position, session in enumerate(pilot):
             if session.get("mrn_no") == mrn:
-                pilot[position] = _with_the_name_changed(session, renames)
+                pilot[position] = with_these_words_changed(session, renames)
         renamed += 1
     if not dry_run:
         write(DATA_DIR / patients_file, patients)
