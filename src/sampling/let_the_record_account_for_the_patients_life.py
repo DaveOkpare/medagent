@@ -1,11 +1,19 @@
 """
 Makes a record account for the life of the patient it belongs to.
 
-Four findings, each one a record that is sound medicine and wrong about the person.
+Five findings, each one a record that is sound medicine and wrong about the person.
 
 A snake from the wrong continent. EV000175 lives in Giza and is admitted with a puff adder
 envenomation. Bitis arietans does not reach Egypt; the viper that bites a foot there, and that
 causes the same bleeding, is the saw-scaled viper.
+
+An epidemic where there is no epidemic. Sixteen patients are admitted with "epidemic meningococcal
+meningitis", managed to the WHO epidemic protocol and reported to the district for a reactive
+vaccination campaign, in Lagos, Cotonou, Awka, Addis Ababa and Port Harcourt. The dry-season
+epidemics are a feature of the African meningitis belt, the savannah strip from Senegal to Ethiopia;
+south of it the same organism causes the same illness, sporadically, one case at a time. The illness
+stays and the epidemic goes: a sporadic meningococcal meningitis is managed on its own merits and
+not by a campaign nobody is running.
 
 A drink a faith forbids, recorded as though it cost nothing. PT000427 is Sunni and reports a litre
 and a half of local gin a day for two years, and the record notes the stigma attached to her bipolar
@@ -54,6 +62,45 @@ A_SNAKE_FROM_ELSEWHERE: Tuple[Tuple[re.Pattern, str], ...] = (
     (re.compile(r"puff adder", re.I), "saw-scaled viper"),
     (re.compile(r"bitis arietans", re.I), "Echis pyramidum"),
 )
+
+# The African meningitis belt, where a dry-season epidemic of meningococcal disease is the ordinary
+# thing, named by the towns the corpus's own patients live in. Outside it the organism still causes
+# the illness, one case at a time.
+A_BELT_TOWN = re.compile(r"kano|sokoto|maiduguri|kaduna|zaria|katsina|gusau|birnin|niamey|maradi|"
+                         r"zinder|agadez|tahoua|tillaberi|bamako|segou|mopti|ouagadougou|bobo|"
+                         r"n'?djamena|sarh|moundou|abeche|khartoum|omdurman|el obeid|gondar|bahir|"
+                         r"dessie|tamale|bolgatanga|navrongo|parakou|kandi|natitingou|kara|"
+                         r"dapaong|garoua|maroua|ngaound", re.I)
+A_MENINGOCOCCUS = re.compile(r"meningococcal mening|cerebrospinal mening", re.I)
+# How a record calls it an epidemic, and what it reads as once the epidemic is taken out of it.
+AN_EPIDEMIC_IS_CLAIMED: Tuple[Tuple[re.Pattern, str], ...] = (
+    # The longest phrasing first, so the shorter ones below cannot fire on what it already settled.
+    (re.compile(r"for reactive vaccination campaign per WHO epidemic protocol", re.I),
+     "for contact tracing"),
+    (re.compile(r"district[\s\u2010\u2011-]wide outbreak above epidemic threshold", re.I),
+     "cluster of cases in the district"),
+    (re.compile(r"in a high[\s\u2010\u2011-]risk district during epidemic threshold", re.I),
+     "as a single case with no cluster around it"),
+    (re.compile(r"the current dry[\s\u2010\u2011-]season meningitis (?:epidemic|outbreak|surge)", re.I),
+     "a recent cluster of meningitis cases"),
+    (re.compile(r"a dry[\s\u2010\u2011-]season meningitis (?:epidemic|outbreak|surge)", re.I),
+     "a recent cluster of meningitis cases"),
+    (re.compile(r"dry[\s\u2010\u2011-]season meningitis (?:epidemic|outbreak|surge)", re.I),
+     "recent cluster of meningitis cases"),
+    (re.compile(r"the current outbreak in the district", re.I), "the recent cluster in the district"),
+    (re.compile(r"per WHO epidemic protocol", re.I), "for contact tracing"),
+    (re.compile(r"for reactive vaccination campaign", re.I), "for contact tracing"),
+    (re.compile(r"WHO epidemic protocol initiated", re.I), "Treatment started"),
+    (re.compile(r"WHO epidemic protocol", re.I), "WHO guidance"),
+    (re.compile(r"national epidemic response", re.I), "national guidance"),
+    (re.compile(r"WHO epidemic meningitis protocol criteria", re.I),
+     "WHO criteria for bacterial meningitis"),
+    (re.compile(r"national epidemic protocol", re.I), "national guidance"),
+    (re.compile(r"above epidemic threshold", re.I), "in the district"),
+)
+# The word itself, which keeps the capital the diagnosis gave it.
+AN_EPIDEMIC = re.compile(r"\bepidemic(?=\s+(?:meningococcal|cerebrospinal)\s+mening)", re.I)
+SPORADIC = "sporadic"
 
 # A faith that forbids alcohol, and a record that nonetheless diagnoses a dependence on it.
 A_FAITH_THAT_FORBIDS_DRINK = re.compile(r"sunni|shia|islam|muslim|seventh-day adventist", re.I)
@@ -163,6 +210,41 @@ def _as_the_local_species(written: str) -> str:
 def _matching_case(was: str, now: str) -> str:
     """A replacement capitalised the way the text it replaces was."""
     return now[0].upper() + now[1:] if was[:1].isupper() else now
+
+
+def epidemics_kept_to_the_belt(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
+    """Stop a record calling a lone meningococcal case an epidemic outside the belt, in place.
+
+    Args:
+        patient: The patient, read for the town they live in.
+        encounters: Their visits.
+
+    Returns:
+        How many passages were corrected.
+    """
+    if A_BELT_TOWN.search(str(patient.get("address") or "")):
+        return 0
+    corrected = 0
+    for encounter in encounters:
+        if not A_MENINGOCOCCUS.search(_named(encounter)):
+            continue
+        for item in (encounter.get("metadata") or {}).get("diagnoses") or []:
+            name = str(item.get("name") or "")
+            if (settled := _without_the_epidemic(name)) != name:
+                item["name"] = settled
+                corrected += 1
+        for section, written in _notes_of(encounter).items():
+            if isinstance(written, str) and (settled := _without_the_epidemic(written)) != written:
+                _notes_of(encounter)[section] = settled
+                corrected += 1
+    return corrected
+
+
+def _without_the_epidemic(written: str) -> str:
+    """One passage with the epidemic taken out of it and the illness left where it was."""
+    for claimed, instead in AN_EPIDEMIC_IS_CLAIMED:
+        written = claimed.sub(instead, written)
+    return AN_EPIDEMIC.sub(lambda found: _matching_case(found.group(0), SPORADIC), written)
 
 
 def drinking_recorded_as_hidden(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
@@ -281,11 +363,13 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     patients_file, emr_file = COHORT_FILES[cohort]
     patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    tally = {"snakes put in their range": 0, "drinking recorded as hidden": 0,
-             "consent for blood recorded": 0, "retreatments named": 0}
+    tally = {"snakes put in their range": 0, "epidemics kept to the belt": 0,
+             "drinking recorded as hidden": 0, "consent for blood recorded": 0,
+             "retreatments named": 0}
     for patient in patients:
         encounters = emr.get(patient["mrn_no"]) or []
         tally["snakes put in their range"] += snakes_put_in_their_range(patient, encounters)
+        tally["epidemics kept to the belt"] += epidemics_kept_to_the_belt(patient, encounters)
         tally["drinking recorded as hidden"] += drinking_recorded_as_hidden(patient, encounters)
         tally["consent for blood recorded"] += consent_for_blood_recorded(patient, encounters)
         tally["retreatments named"] += retreatments_named(encounters)

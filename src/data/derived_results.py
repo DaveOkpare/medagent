@@ -23,6 +23,13 @@ from data.paediatric_reference import filtration_rate as schwartz_rate
 # Henderson-Hasselbalch, with the carbon dioxide in mmHg: HCO3 = 0.0301 x pCO2 x 10^(pH - 6.1).
 CARBONIC_ACID_FACTOR = 0.0301
 CARBONIC_ACID_PKA = 6.1
+# A blood gas reports its carbon dioxide in either unit, and this corpus uses both: a thousand
+# readings in millimetres of mercury and a hundred and twenty-five in kilopascals. The equation wants
+# millimetres, so a reading in kilopascals is converted before it reaches one. Feeding kilopascals in
+# unconverted divides the bicarbonate by this factor, which is how a hundred and twenty-seven
+# readings came to say 1.6 mmol/L -- a figure no living patient has.
+MMHG_PER_KILOPASCAL = 7.50062
+A_KILOPASCAL = "kpa"
 # Van Slyke, as the base excess is usually written: 0.9287 x (HCO3 - 24.4 + 14.83 x (pH - 7.4)).
 VAN_SLYKE_SCALE = 0.9287
 NORMAL_BICARBONATE = 24.4
@@ -57,8 +64,22 @@ class Derivation:
     reference_range: str
 
 
+def as_millimetres_of_mercury(carbon_dioxide: float, unit: str) -> float:
+    """One carbon dioxide tension in the unit the Henderson-Hasselbalch equation wants.
+
+    Args:
+        carbon_dioxide: The tension as the report prints it.
+        unit: What the report calls it.
+
+    Returns:
+        The tension in millimetres of mercury.
+    """
+    return (carbon_dioxide * MMHG_PER_KILOPASCAL
+            if A_KILOPASCAL in unit.lower() else carbon_dioxide)
+
+
 def _bicarbonate(acidity: float, carbon_dioxide: float) -> float:
-    """The bicarbonate a pH and a carbon dioxide tension imply, in mmol/L."""
+    """The bicarbonate a pH and a carbon dioxide tension in mmHg imply, in mmol/L."""
     return CARBONIC_ACID_FACTOR * carbon_dioxide * 10 ** (acidity - CARBONIC_ACID_PKA)
 
 

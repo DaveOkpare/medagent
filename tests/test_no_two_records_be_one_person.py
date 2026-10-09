@@ -9,10 +9,13 @@ import pytest
 
 from sampling.let_no_two_records_be_one_person import (
     _the_body_of,
-    an_address_nobody_holds,
+    _the_household_of,
     a_body_nobody_holds,
+    a_household_nobody_holds,
     a_name_nobody_holds,
+    an_address_nobody_holds,
     settled,
+    the_households_of_people_like,
     weighings_moved,
 )
 from sampling.share_out_the_catastrophes import Somebody, WhoTheCorpusKnows
@@ -38,8 +41,10 @@ KNOWN = knowing(Somebody("Ugandan", "F", 30, "Namusisi", "Nabirye", "Trader", "M
                 Somebody("Ugandan", "F", 30, "Aisha", "Kyobe", "Nurse", "Musoga"))
 
 
-def nobody_held() -> Dict[str, set]:
-    return {"names": set(), "addresses": set(), "bodies": set()}
+def nobody_held() -> Dict[str, Any]:
+    return {"names": set(), "addresses": set(), "bodies": set(), "households": set(),
+            "phrasings": (("F", 30, "Lives with her sister"), ("F", 30, "Lives alone"),
+                          ("M", 30, "Lives with his brother"), ("M", 30, "Lives alone"))}
 
 
 # ---- redrawing one field --------------------------------------------------------------------
@@ -134,6 +139,54 @@ def test_a_record_sharing_nothing_is_left_as_it_stands() -> None:
                     weight_kg=71.0, height_cm=158.0)
     assert settled(other, held, KNOWN) == {}
     assert other["weight_kg"] == 71.0
+
+
+def test_a_household_is_drawn_from_people_of_the_same_sex() -> None:
+    """The phrasings are gendered, so drawing from the whole corpus hands a woman a wife."""
+    described = (("F", 30, "Lives with her sister"), ("M", 30, "Lives with his wife"))
+    hers = the_households_of_people_like(patient("PT1", "A B", sex="F"), described)
+    assert hers == ("Lives with her sister",)
+
+
+def test_a_household_is_drawn_from_people_of_about_the_same_age() -> None:
+    described = (("F", 20, "Shares a room with other students"),
+                 ("F", 70, "Lives with adult children who help provide care"))
+    young = the_households_of_people_like(patient("PT1", "A B", age=21), described)
+    assert young == ("Shares a room with other students",)
+
+
+def test_a_second_record_of_one_household_in_one_town_is_moved_off_it() -> None:
+    held = nobody_held()
+    first = patient("PT1", "Sarah Nabirye")
+    first["sociocultural"]["household_structure"] = "Lives alone"
+    settled(first, held, KNOWN)
+    second = patient("PT2", "Aisha Kyobe", address="Plot 9, Hospital Road, Entebbe")
+    second["sociocultural"]["household_structure"] = "Lives alone"
+    settled(second, held, KNOWN)
+    assert _the_household_of(second) != _the_household_of(first)
+
+
+def test_a_household_in_another_town_is_free_to_be_the_same() -> None:
+    held = nobody_held()
+    first = patient("PT1", "Sarah Nabirye")
+    first["sociocultural"]["household_structure"] = "Lives alone"
+    settled(first, held, KNOWN)
+    elsewhere = patient("PT2", "Aisha Kyobe", address="Plot 9, Market Road, Jinja")
+    elsewhere["sociocultural"]["household_structure"] = "Lives alone"
+    settled(elsewhere, held, KNOWN)
+    assert elsewhere["sociocultural"]["household_structure"] == "Lives alone"
+
+
+def test_a_household_falls_back_to_moving_the_height() -> None:
+    held = nobody_held()
+    held["phrasings"] = (("F", 30, "Lives alone"),)
+    first = patient("PT1", "Sarah Nabirye")
+    first["sociocultural"]["household_structure"] = "Lives alone"
+    settled(first, held, KNOWN)
+    second = patient("PT2", "Aisha Kyobe", address="Plot 9, Hospital Road, Entebbe")
+    second["sociocultural"]["household_structure"] = "Lives alone"
+    settled(second, held, KNOWN)
+    assert second["height_cm"] != first["height_cm"]
 
 
 # ---- keeping the visits in step --------------------------------------------------------------

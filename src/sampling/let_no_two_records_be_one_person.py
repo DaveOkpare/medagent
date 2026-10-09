@@ -33,7 +33,7 @@ import json
 import random
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -57,12 +57,87 @@ A_TOWN_IS_SEARCHED = 40
 # sight, little enough that no growth curve, dose or index notices.
 A_BODY_DIFFERS_BY_KG = 0.4
 A_BODY_DIFFERS_BY_CM = 0.6
+# What makes two records one household rather than two: the same house full of people, the same
+# height, in the same town. The phrasings themselves are shared on purpose -- ninety-three of them
+# cover eight hundred patients -- so it is the three together that say the dispersal made a sibling
+# of its source rather than a stranger in the same town.
+A_HOUSEHOLD_IS_SHARED_WHEN = ("height_cm", "household_structure", "town")
+# How near in age and of which sex somebody has to be before their household says anything about
+# this one. A household is described in gendered, age-bound words -- "lives with his wife and one
+# child", "lives with adult children who help provide care" -- so a phrasing drawn from the whole
+# corpus would hand a woman a wife and a twenty-year-old grown-up children.
+A_HOUSEHOLD_SUITS_AN_AGE_WITHIN = 12
 
 
 def _the_body_of(patient: Dict[str, Any]) -> Tuple[Any, ...]:
     """What makes one patient's body the same body as another's."""
     return (patient.get("age"), patient.get("sex"), patient.get("weight_kg"),
             patient.get("height_cm"))
+
+
+def the_town_of(patient: Dict[str, Any]) -> str:
+    """The town a patient's address ends in, which is where their illness was sampled."""
+    return str(patient.get("address") or "").split(",")[-1].strip()
+
+
+def _the_household_of(patient: Dict[str, Any]) -> Tuple[Any, ...]:
+    """What makes one patient's household the same household as another's."""
+    return (patient.get("height_cm"),
+            str((patient.get("sociocultural") or {}).get("household_structure") or ""),
+            the_town_of(patient))
+
+
+def the_households_of_people_like(patient: Dict[str, Any],
+                                  described: Sequence[Tuple[str, Any, str]]) -> Tuple[str, ...]:
+    """The ways the corpus describes the household of somebody of this patient's sex and age.
+
+    Args:
+        patient: The patient.
+        described: Every (sex, age, phrasing) the corpus holds.
+
+    Returns:
+        The phrasings, in a settled order.
+    """
+    age = patient.get("age")
+    sex = str(patient.get("sex") or "")
+    near = {phrasing for held, years, phrasing in described
+            if held == sex and isinstance(years, (int, float)) and isinstance(age, (int, float))
+            and abs(float(years) - float(age)) <= A_HOUSEHOLD_SUITS_AN_AGE_WITHIN}
+    return tuple(sorted(near or {phrasing for held, _, phrasing in described if held == sex}))
+
+
+def a_household_nobody_holds(patient: Dict[str, Any], described: Sequence[Tuple[str, Any, str]],
+                             taken: Set[Tuple[Any, ...]]) -> Dict[str, Any]:
+    """A house full of people, and a height, that no record in this town already has.
+
+    The house is tried first: two unrelated people in one town are often the same height, and far
+    less often living the same life.
+
+    Args:
+        patient: The patient, read for the household they have.
+        described: Every (sex, age, phrasing) the corpus holds, narrowed to people like this one.
+        taken: Every household already on file.
+
+    Returns:
+        The fields to update, empty where nothing free was found.
+    """
+    culture = patient.get("sociocultural") or {}
+    households = the_households_of_people_like(patient, described)
+    draw = random.Random(f"{patient.get('mrn_no')}|household")
+    for instead in draw.sample(list(households), k=min(len(households), A_TOWN_IS_SEARCHED)):
+        if instead == culture.get("household_structure"):
+            continue
+        moved = {**culture, "household_structure": instead}
+        if _the_household_of({**patient, "sociocultural": moved}) not in taken:
+            return {"sociocultural": moved}
+    height = patient.get("height_cm")
+    if not isinstance(height, (int, float)):
+        return {}
+    for step in range(1, A_TOWN_IS_SEARCHED):
+        moved = {"height_cm": round(height + A_BODY_DIFFERS_BY_CM * step, 1)}
+        if _the_household_of({**patient, **moved}) not in taken:
+            return moved
+    return {}
 
 
 def a_name_nobody_holds(patient: Dict[str, Any], known: Any, taken: Set[str]) -> Optional[str]:
@@ -150,11 +225,14 @@ def settled(patient: Dict[str, Any], held: Dict[str, Set[Any]], known: Any) -> D
         patient["address"] = instead
         latitude, longitude = coordinates_for(instead, str(patient.get("nationality") or ""))
         patient["coordinates"] = {"lat": latitude, "lng": longitude}
+    if _the_household_of(patient) in held["households"]:
+        patient.update(a_household_nobody_holds(patient, held["phrasings"], held["households"]))
     if _the_body_of(patient) in held["bodies"]:
         patient.update(a_body_nobody_holds(patient, held["bodies"]))
     held["names"].add(str(patient.get("name") or ""))
     held["addresses"].add(str(patient.get("address") or ""))
     held["bodies"].add(_the_body_of(patient))
+    held["households"].add(_the_household_of(patient))
     return {was: now for was, now in changes.items() if was and was != now}
 
 
@@ -197,6 +275,25 @@ def _stores() -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     return patients, stores
 
 
+def _the_households_described(patients: Sequence[Dict[str, Any]]) -> Tuple[Tuple[str, Any, str], ...]:
+    """Every household the corpus describes, with the sex and age of whoever lives in it.
+
+    Nothing is invented: the phrasings are the corpus's own, so a redrawn household is a
+    rearrangement of the sample rather than an addition to it.
+
+    Args:
+        patients: Every patient.
+
+    Returns:
+        One (sex, age, phrasing) per patient who has a household on file.
+    """
+    return tuple(sorted({(str(patient.get("sex") or ""), patient.get("age"), held)
+                         for patient in patients
+                         if (held := str((patient.get("sociocultural") or {})
+                                         .get("household_structure") or ""))},
+                        key=lambda row: (row[0], row[2], str(row[1]))))
+
+
 def _the_visits_of(mrn: str, stores: Dict[str, Any]) -> List[Dict[str, Any]]:
     """One patient's visits, from whichever cohort's record store holds them."""
     for _, emr_file, _ in COHORT_FILES:
@@ -227,16 +324,20 @@ def main() -> None:
     arguments = parser.parse_args()
     patients, stores = _stores()
     known = what_the_corpus_knows(patients, {})
-    held: Dict[str, Set[Any]] = {"names": set(), "addresses": set(), "bodies": set()}
-    tally = {"names redrawn": 0, "houses redrawn": 0, "bodies moved": 0}
+    held: Dict[str, Any] = {"names": set(), "addresses": set(), "bodies": set(),
+                            "households": set(), "phrasings": _the_households_described(patients)}
+    tally = {"names redrawn": 0, "houses redrawn": 0, "households redrawn": 0, "bodies moved": 0}
     for patient in patients:
-        before = (patient.get("name"), patient.get("address"), _the_body_of(patient))
+        before = (patient.get("name"), patient.get("address"), _the_body_of(patient),
+                  _the_household_of(patient))
         changes = settled(patient, held, known)
         mrn = str(patient.get("mrn_no") or "")
         if patient.get("name") != before[0]:
             tally["names redrawn"] += 1
         if patient.get("address") != before[1]:
             tally["houses redrawn"] += 1
+        if _the_household_of(patient) != before[3] and _the_body_of(patient) == before[2]:
+            tally["households redrawn"] += 1
         if _the_body_of(patient) != before[2]:
             tally["bodies moved"] += 1
             tally["weighings moved"] = tally.get("weighings moved", 0) + weighings_moved(

@@ -35,7 +35,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
-from data.derived_results import CARBONIC_ACID_FACTOR, CARBONIC_ACID_PKA, _bicarbonate
+from data.derived_results import (
+    CARBONIC_ACID_FACTOR,
+    CARBONIC_ACID_PKA,
+    _bicarbonate,
+    as_millimetres_of_mercury,
+)
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
@@ -67,8 +72,26 @@ A_BLOOD_GAS_PH = re.compile(r"^ph\b|^ph\s*\(", re.I)
 A_URINE_PH = re.compile(r"urine|dipstick|stool", re.I)
 A_CARBON_DIOXIDE = re.compile(r"pco2|paco2|pco₂|carbon dioxide tension", re.I)
 A_BICARBONATE = re.compile(r"bicarb|hco3|hco₃", re.I)
+# What a result prints before its unit, so that stripping it leaves the unit behind.
+A_FIGURE_COMES_FIRST = re.compile(r"^-?\d+(?:\.\d+)?\s*")
 A_SURVIVABLE_PH = (6.80, 7.80)
 AGREES_WITHIN = 0.15
+# The bicarbonate a living patient can have. The floor is what the deepest ketoacidosis reaches
+# before the buffer is gone; a report saying less than this has printed a mistake, not a measurement.
+A_SURVIVABLE_BICARBONATE = (5.0, 45.0)
+# A blood gas that reports a pH and a bicarbonate and no carbon dioxide tension is not a blood gas
+# any analyser produces, and it is where an impossible bicarbonate hides: with nothing to check it
+# against, it reads as the measurement. So the tension the pair implies is written in beside them.
+A_CARBON_DIOXIDE_IS_CALLED = "pCO2"
+A_TENSION_IN_MILLIMETRES = "mmHg"
+A_NORMAL_TENSION = "35-45 mmHg"
+# The tension a living patient breathes at: ten is a marathon of hyperventilation, a hundred and
+# thirty is a patient about to stop breathing, and the pair that implies anything outside that has a
+# figure of its own wrong.
+A_SURVIVABLE_TENSION = (10.0, 130.0)
+# How many rounds a record's gases are given to stop changing. Two is what the corpus needs; the
+# bound is here so a pair that will not settle cannot spin.
+A_GAS_SETTLES_WITHIN_ROUNDS = 6
 
 # A bleed the patient loses blood out of. One inside the skull is different: the skull holds perhaps
 # a hundred millilitres before it kills, which is too little to move a haemoglobin at all.
@@ -177,20 +200,81 @@ def stains_of_the_wrong_organism(encounters: List[Dict[str, Any]]) -> int:
     return corrected
 
 
+def _the_unit_of(metric: Dict[str, Any]) -> str:
+    """What a report calls the figure it printed, which for a gas decides the equation's units."""
+    return A_FIGURE_COMES_FIRST.sub("", str(metric.get("observed_value") or "")).strip()
+
+
 def _every_metric(encounters: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Every result in a run of visits."""
     return [metric for encounter in encounters for panel in encounter.get("lab_results") or []
             for metric in panel.get("metrics") or []]
 
 
+def _as_the_panel_reads(panel: Dict[str, Any]) -> Tuple[Tuple[str, str], ...]:
+    """Every figure a panel prints, for telling whether settling it changed anything."""
+    return tuple((str(metric.get("name") or ""), str(metric.get("observed_value") or ""))
+                 for metric in panel.get("metrics") or [])
+
+
 def _the_blood_gas_in(panel: Dict[str, Any]) -> Optional[Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]]:
-    """The pH, carbon dioxide and bicarbonate of one panel, where it is a blood gas at all."""
+    """The pH, carbon dioxide and bicarbonate of one panel, where it is a blood gas at all.
+
+    A panel carrying a pH and a bicarbonate and no tension is given the tension the pair implies,
+    because that is the reading an analyser would have printed and the one the other two can be
+    checked against.
+    """
     metrics = [item for item in panel.get("metrics") or [] if _figure_of(item) is not None]
     named = [(str(item.get("name") or ""), item) for item in metrics]
     acidity = next((item for name, item in named if A_BLOOD_GAS_PH.match(name) and not A_URINE_PH.search(name)), None)
     gas = next((item for name, item in named if A_CARBON_DIOXIDE.search(name)), None)
     base = next((item for name, item in named if A_BICARBONATE.search(name)), None)
+    if acidity and base and gas is None:
+        gas = _a_tension_written_in(panel, _figure_of(acidity), _figure_of(base))
     return (acidity, gas, base) if acidity and gas and base else None
+
+
+def the_tension_implied_by(ph: float, bicarbonate: float) -> float:
+    """The carbon dioxide tension a pH and a bicarbonate imply, in millimetres of mercury."""
+    return bicarbonate / (CARBONIC_ACID_FACTOR * 10 ** (ph - CARBONIC_ACID_PKA))
+
+
+def _within(figure: float, bounds: Tuple[float, float]) -> float:
+    """One figure held inside the range a living patient's is in."""
+    return min(max(figure, bounds[0]), bounds[1])
+
+
+def _a_tension_written_in(panel: Dict[str, Any], ph: Optional[float],
+                          bicarbonate: Optional[float]) -> Optional[Dict[str, Any]]:
+    """Add to one panel the carbon dioxide tension its pH and bicarbonate imply, in place.
+
+    All three figures come out inside the range a living patient's are in, and consistent with each
+    other. The pH and the bicarbonate are held inside their own ranges first; where the tension that
+    pair implies is one nobody breathes at, the tension is held too and the bicarbonate -- the
+    derived figure, by this module's convention -- is recomputed from the other two.
+
+    Args:
+        panel: The blood gas, gaining a reading.
+        ph: The pH it reported.
+        bicarbonate: The bicarbonate it reported.
+
+    Returns:
+        The reading added, or `None` where the panel reports no pair to imply one from.
+    """
+    if ph is None or bicarbonate is None or bicarbonate <= 0:
+        return None
+    acidity = _within(ph, A_SURVIVABLE_PH)
+    base = _within(bicarbonate, A_SURVIVABLE_BICARBONATE)
+    tension = the_tension_implied_by(acidity, base)
+    if not A_SURVIVABLE_TENSION[0] <= tension <= A_SURVIVABLE_TENSION[1]:
+        tension = _within(tension, A_SURVIVABLE_TENSION)
+        base = _bicarbonate(acidity, tension)
+    reading = {"name": A_CARBON_DIOXIDE_IS_CALLED,
+               "observed_value": f"{tension:.0f} {A_TENSION_IN_MILLIMETRES}",
+               "reference_range": A_NORMAL_TENSION,
+               "is_abnormal": not 35.0 <= tension <= 45.0}
+    panel.setdefault("metrics", []).append(reading)
+    return reading
 
 
 def gases_brought_into_agreement(encounters: List[Dict[str, Any]]) -> int:
@@ -203,20 +287,44 @@ def gases_brought_into_agreement(encounters: List[Dict[str, Any]]) -> int:
         How many results were corrected.
     """
     corrected = 0
-    for encounter in encounters:
-        for panel in encounter.get("lab_results") or []:
-            found = _the_blood_gas_in(panel)
-            if found is None:
-                continue
-            corrected += _one_gas_settled(*found)
+    # Settling a gas can make the next reading of it say something different -- a panel that gains
+    # the tension its pair implies is then judged against that tension -- so the sweep repeats until
+    # a round changes nothing. One round left four hundred panels for the round after it.
+    for _ in range(A_GAS_SETTLES_WITHIN_ROUNDS):
+        moved = 0
+        for encounter in encounters:
+            for panel in encounter.get("lab_results") or []:
+                before = _as_the_panel_reads(panel)
+                found = _the_blood_gas_in(panel)
+                if found is None:
+                    continue
+                _one_gas_settled(*found)
+                # Counted on what changed, not on what was attempted: writing a figure back as
+                # itself is not a correction, and counting it made the sweep look unsettled forever.
+                moved += int(_as_the_panel_reads(panel) != before)
+        corrected += moved
+        if not moved:
+            break
     return corrected
 
 
 def _one_gas_settled(acidity: Dict[str, Any], gas: Dict[str, Any], base: Dict[str, Any]) -> int:
-    """Settle one blood gas, moving the figure that is derived rather than measured."""
-    ph, carbon_dioxide, bicarbonate = _figure_of(acidity), _figure_of(gas), _figure_of(base)
-    if not carbon_dioxide or carbon_dioxide <= 0 or bicarbonate is None or bicarbonate <= 0 or ph is None:
+    """Settle one blood gas, moving the figure that is derived rather than measured.
+
+    The carbon dioxide goes into the equation in millimetres of mercury whatever the report prints
+    it in. Reading a kilopascal as a millimetre makes the bicarbonate seven and a half times too
+    small, and a bicarbonate of 1.6 mmol/L then looks like the measurement rather than the slip.
+    """
+    ph, bicarbonate = _figure_of(acidity), _figure_of(base)
+    printed = _figure_of(gas)
+    if printed is None or printed <= 0 or bicarbonate is None or bicarbonate <= 0 or ph is None:
         return 0
+    carbon_dioxide = as_millimetres_of_mercury(printed, _the_unit_of(gas))
+    if not A_SURVIVABLE_BICARBONATE[0] <= bicarbonate <= A_SURVIVABLE_BICARBONATE[1]:
+        # A bicarbonate no living patient has is the wrong figure, whatever the other two say.
+        held = min(max(bicarbonate, A_SURVIVABLE_BICARBONATE[0]), A_SURVIVABLE_BICARBONATE[1])
+        _written(base, held, 1)
+        bicarbonate = held
     wanted = CARBONIC_ACID_PKA + math.log10(bicarbonate / (CARBONIC_ACID_FACTOR * carbon_dioxide))
     if abs(wanted - ph) <= AGREES_WITHIN:
         return 0

@@ -44,7 +44,6 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import write
 from sampling.draw_the_blood_count_from_its_parts import (
     a_reproducible_fraction,
-    the_rung_of,
     within_the_same_rung,
 )
 from sampling.redraw_the_shared_panel import Restated, _restate_the_timeline, _restate_throughout
@@ -61,6 +60,12 @@ DRAWN_BY_THE_BLOOD_COUNT = re.compile(
     r"^(?:ha?emoglobin|hb)\b(?!a1)|^(?:h(?:a)?ematocrit|hct|pcv|packed cell volume)\b"
     r"|^red (?:blood )?cell count|^rbc\b|^mean (?:cell|corpuscular)|^mcv\b|^mch\b|^mchc\b"
     r"|^red cell distribution width|^rdw\b", re.I)
+# A blood gas is three readings the Henderson-Hasselbalch equation ties together, so redrawing one of
+# them on its own breaks the other two. `make_the_result_say_what_happened` owns them.
+TIED_TOGETHER_BY_AN_EQUATION = re.compile(
+    r"^ph\b|^arterial ph|^pco2|^paco2|^pco\u2082|^paco\u2082|^partial pressure of carbon dioxide"
+    r"|^po2|^pao2|^po\u2082|^partial pressure of oxygen|^bicarb|^hco3|^hco\u2083|^base excess"
+    r"|^standard bicarb|^oxygen saturation|^lactate", re.I)
 
 A_NUMBER = re.compile(r"^(-?\d[\d,]*(?:\.\d+)?)")
 A_RANGE = re.compile(r"^\s*(-?\d[\d,]*(?:\.\d+)?)\s*[-–]\s*(-?\d[\d,]*(?:\.\d+)?)")
@@ -277,7 +282,8 @@ def _one_panel_redrawn(panel: Dict[str, Any], key: str) -> List[Restated]:
     restated = []
     for metric in panel.get("metrics") or []:
         name = str(metric.get("name") or "")
-        if not metric.get("is_abnormal") or DRAWN_BY_THE_BLOOD_COUNT.match(name):
+        if not metric.get("is_abnormal") or DRAWN_BY_THE_BLOOD_COUNT.match(name) \
+                or TIED_TOGETHER_BY_AN_EQUATION.match(name):
             continue
         wanted = redrawn_result(metric, key)
         if wanted is None:

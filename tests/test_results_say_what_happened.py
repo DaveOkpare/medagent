@@ -130,10 +130,37 @@ def test_a_urine_ph_is_not_a_blood_gas() -> None:
     assert gases_brought_into_agreement(encounters) == 0
 
 
-def test_a_panel_without_a_carbon_dioxide_is_not_a_blood_gas() -> None:
+def test_a_panel_without_a_carbon_dioxide_is_given_the_one_its_pair_implies() -> None:
+    """No analyser prints a pH and a bicarbonate and no tension, and the gap hid bad bicarbonates."""
+    encounters = [visit("Diarrhoea", metrics=[{"name": "pH", "observed_value": "7.20"},
+                                              {"name": "Bicarbonate", "observed_value": "15 mmol/L"}])]
+    assert gases_brought_into_agreement(encounters) == 1
+    added = encounters[0]["lab_results"][0]["metrics"][-1]
+    assert added["name"] == "pCO2"
+    assert 10.0 <= float(added["observed_value"].split()[0]) <= 130.0
+
+
+def test_a_supplied_tension_is_one_a_patient_breathes_at() -> None:
     encounters = [visit("Diarrhoea", metrics=[{"name": "pH", "observed_value": "6.0"},
                                               {"name": "Bicarbonate", "observed_value": "10 mmol/L"}])]
-    assert gases_brought_into_agreement(encounters) == 0
+    gases_brought_into_agreement(encounters)
+    added = encounters[0]["lab_results"][0]["metrics"][-1]
+    assert 10.0 <= float(added["observed_value"].split()[0]) <= 130.0
+
+
+def test_a_tension_in_kilopascals_goes_into_the_equation_as_millimetres() -> None:
+    """Reading 7.4 kPa as 7.4 mmHg is what made a hundred bicarbonates read 1.6 mmol/L."""
+    agreeing = [gas("7.05", "7.4 kPa", "15 mmol/L")]
+    assert gases_brought_into_agreement(agreeing) == 0
+    disagreeing = [gas("7.05", "7.4 kPa", "2 mmol/L")]
+    assert gases_brought_into_agreement(disagreeing) == 1
+    assert float(value_of(disagreeing[0], 2).split()[0]) > 5.0
+
+
+def test_a_bicarbonate_no_living_patient_has_is_brought_back() -> None:
+    encounters = [gas("7.05", "55 mmHg", "1.6 mmol/L")]
+    assert gases_brought_into_agreement(encounters) == 1
+    assert float(value_of(encounters[0], 2).split()[0]) >= 5.0
 
 
 def test_an_empty_record_corrects_nothing() -> None:
