@@ -33,7 +33,6 @@ from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.hold_the_kidney_on_its_level import (
     A_FILTRATION_RATE,
     CREATININE,
-    _as_umol,
     _as_written,
     _value_of,
 )
@@ -163,7 +162,7 @@ def held(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
             rate = _value_of(metric)
             if rate is None:
                 continue
-            if floor is not None and rate > floor * DRIFTS_BY_AT_MOST:
+            if floor is not None and rate > _to_the_precision_of(metric, floor) * DRIFTS_BY_AT_MOST:
                 above.append(metric)
             elif _sets_the_level(rate, visit, has_failed_before):
                 floor = rate if floor is None else min(floor, rate)
@@ -201,6 +200,25 @@ def _sets_the_level(rate: float, visit: Visit, has_failed_before: bool) -> bool:
     if rate < A_FAILED_KIDNEY_FILTERS_UNDER and has_failed_before:
         return True
     return visit.sets_the_level(has_failed_before) and rate < A_FAILING_KIDNEY_FILTERS_UNDER
+
+
+def _to_the_precision_of(metric: Dict[str, Any], rate: float) -> float:
+    """One rate as this report would print it.
+
+    A reading is judged against the floor as the report can write it, not against the floor itself.
+    A floor of 14.6 on a report that prints whole numbers is written 15, and comparing the 15 that
+    comes back against the 14.6 it came from holds the same reading again on every sweep.
+
+    Args:
+        metric: The reading, read for how many decimals its report carries.
+        rate: The rate.
+
+    Returns:
+        The rate rounded to that precision.
+    """
+    from sampling.redraw_the_shared_panel import _decimals_of
+
+    return round(rate, _decimals_of(metric))
 
 
 def _rewritten(metric: Dict[str, Any], rate: float) -> Optional[Any]:

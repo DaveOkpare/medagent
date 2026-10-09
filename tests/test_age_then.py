@@ -90,9 +90,20 @@ def test_a_proxy_bringing_the_patient_does_not_make_it_the_proxys_age() -> None:
     assert "5" in restated(written, 0.10)
 
 
-def test_an_age_within_a_fifth_is_rounding_and_stays() -> None:
+def test_an_age_within_a_year_and_a_half_is_rounding_and_stays() -> None:
     written = f"a 47{HYPHEN}year{HYPHEN}old woman"
-    assert restated(written, 45.0) == written
+    assert restated(written, 46.0) == written
+
+
+def test_a_share_of_the_age_is_not_the_slack() -> None:
+    """A fifth of eighty is sixteen years, which is a different patient, not a rounding."""
+    assert restated(f"an 86{HYPHEN}year{HYPHEN}old woman", 82.0) == f"an 82{HYPHEN}year{HYPHEN}old woman"
+
+
+def test_a_toddler_gets_a_quarter_of_slack_because_a_clinic_rounds_to_the_year() -> None:
+    written = f"a 2{HYPHEN}year{HYPHEN}old boy"
+    assert restated(written, 1.8) == written
+    assert restated(written, 1.1) != written
 
 
 def test_a_baby_gets_a_fortnight_of_slack_rather_than_a_year() -> None:
@@ -102,12 +113,12 @@ def test_a_baby_gets_a_fortnight_of_slack_rather_than_a_year() -> None:
 
 
 def test_a_record_is_settled_visit_by_visit() -> None:
-    patient = {"age": 6.0}
-    encounters = [visit("-390 days", f"a 6{HYPHEN}year{HYPHEN}old male presents"),
-                  visit("-10 days", f"a 6{HYPHEN}year{HYPHEN}old male presents")]
+    patient = {"age": 8.0}
+    encounters = [visit("-1095 days", f"an 8{HYPHEN}year{HYPHEN}old male presents"),
+                  visit("-10 days", f"an 8{HYPHEN}year{HYPHEN}old male presents")]
     assert ages_settled(patient, encounters) == 1
     assert "5" in encounters[0]["note"]["note"]["subjective"]
-    assert "6" in encounters[1]["note"]["note"]["subjective"]
+    assert "8" in encounters[1]["note"]["note"]["subjective"]
 
 
 def test_a_patient_with_no_age_on_file_is_left_alone() -> None:

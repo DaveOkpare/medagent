@@ -12,8 +12,8 @@ from sampling.share_out_the_catastrophes import (
     Somebody,
     WhoTheCorpusKnows,
     _is_long_term,
-    _next_mrn,
     _who_holds_the_consultation,
+    a_name_among,
     an_age_the_illness_occurs_at,
     background_from,
     catastrophes_of,
@@ -23,6 +23,7 @@ from sampling.share_out_the_catastrophes import (
     kept_by,
     shared_out,
     spoken_as,
+    the_next_record_number,
     what_the_corpus_knows,
     work_in,
 )
@@ -188,16 +189,37 @@ def test_nothing_to_share_out_makes_nobody() -> None:
 
 
 def test_a_name_is_drawn_from_people_of_the_same_country_and_sex() -> None:
-    known = corpus_knowing(Somebody("Kenyan", "F", 30, "Achieng", "Adhiambo", "Trader"),
-                           Somebody("Kenyan", "M", 30, "Kipchoge", "Kiptoo", "Farmer"))
+    known = corpus_knowing(Somebody("Kenyan", "F", 30, "Achieng", "Adhiambo", "Trader", "Luo"),
+                           Somebody("Kenyan", "M", 30, "Kipchoge", "Kiptoo", "Farmer", "Kalenjin"))
     given, family = known.names_for("Kenyan", "M")
     assert given == ("Kipchoge",)
     assert set(family) == {"Adhiambo", "Kiptoo"}
 
 
 def test_a_country_with_nobody_of_that_sex_falls_back_to_the_country() -> None:
-    known = corpus_knowing(Somebody("Kenyan", "F", 30, "Achieng", "Adhiambo", "Trader"))
+    known = corpus_knowing(Somebody("Kenyan", "F", 30, "Achieng", "Adhiambo", "Trader", "Luo"))
     assert known.names_for("Kenyan", "M")[0] == ("Achieng",)
+
+
+def test_a_name_is_drawn_from_the_people_before_the_country() -> None:
+    """Nigeria's pool would cross a Hausa given name with an Igbo family one, which is nobody."""
+    import random
+
+    known = corpus_knowing(Somebody("Nigerian", "M", 40, "Usman", "Garba", "Trader", "Hausa"),
+                           Somebody("Nigerian", "M", 40, "Emeka", "Okafor", "Farmer", "Igbo"))
+    assert a_name_among(None, ("Igbo", "Nigerian", "M"), known, random.Random(1), set()) == \
+        "Emeka Okafor"
+    assert a_name_among(None, ("Hausa", "Nigerian", "M"), known, random.Random(1), set()) == \
+        "Usman Garba"
+
+
+def test_a_people_the_corpus_barely_knows_falls_back_to_the_country() -> None:
+    import random
+
+    known = corpus_knowing(Somebody("Nigerian", "M", 40, "Usman", "Garba", "Trader", "Hausa"),
+                           Somebody("Nigerian", "M", 40, "Emeka", "Okafor", "Farmer", "Igbo"))
+    drawn = a_name_among(None, ("Tiv", "Nigerian", "M"), known, random.Random(1), set())
+    assert drawn is not None
 
 
 def test_work_is_drawn_from_people_of_about_that_age() -> None:
@@ -337,11 +359,11 @@ def test_a_patient_with_no_name_is_rewritten_as_nothing() -> None:
 
 
 def test_a_new_record_number_is_written_the_way_the_cohort_writes_them() -> None:
-    assert _next_mrn([{"mrn_no": "EV000355"}, {"mrn_no": "EV000012"}]) == ("EV", 356)
+    assert the_next_record_number([{"mrn_no": "EV000355"}, {"mrn_no": "EV000012"}]) == ("EV", 356)
 
 
 def test_a_cohort_with_no_patients_still_gives_a_number() -> None:
-    assert _next_mrn([]) == ("PT", 1)
+    assert the_next_record_number([]) == ("PT", 1)
 
 
 def test_what_the_corpus_knows_is_read_off_the_corpus() -> None:

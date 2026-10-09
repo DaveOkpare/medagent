@@ -292,7 +292,22 @@ class WhoTheCorpusKnows:
 
     def names_for(self, nationality: str, sex: str) -> Tuple[Tuple[str, ...], Tuple[str, ...]]:
         """The given names people of this country and sex carry, and the family names they carry."""
-        here = [person for person in self.everyone if person.nationality == nationality]
+        return self._names_held_by([person for person in self.everyone
+                                    if person.nationality == nationality], sex)
+
+    def names_among(self, ethnicity: str, sex: str) -> Tuple[Tuple[str, ...], Tuple[str, ...]]:
+        """The given names this people's men or women carry, and the family names they carry.
+
+        A country is not a naming system. Drawing a Nigerian name from the country's pool crosses
+        Hausa given names with Igbo family ones, which is nobody's name; drawing it from the people
+        keeps the two halves together.
+        """
+        return self._names_held_by([person for person in self.everyone
+                                    if person.ethnicity and person.ethnicity == ethnicity], sex)
+
+    @staticmethod
+    def _names_held_by(here: List["Somebody"], sex: str) -> Tuple[Tuple[str, ...], Tuple[str, ...]]:
+        """The given names one group's men or women carry, and the family names the group carries."""
         theirs = [person for person in here if person.sex == sex] or here
         return (tuple(sorted({person.given for person in theirs if person.given})),
                 tuple(sorted({person.family for person in here if person.family})))
@@ -323,6 +338,7 @@ class Somebody:
     given: str
     family: str
     occupation: str
+    ethnicity: str = ""
 
 
 def what_the_corpus_knows(patients: Sequence[Dict[str, Any]], emr: Dict[str, Any]) -> WhoTheCorpusKnows:
@@ -344,7 +360,8 @@ def what_the_corpus_knows(patients: Sequence[Dict[str, Any]], emr: Dict[str, Any
             continue
         everyone.append(Somebody(str(patient.get("nationality") or ""), str(patient.get("sex") or ""),
                                  int(patient["age"]), parts[0], parts[-1],
-                                 str(patient.get("occupation") or "").strip()))
+                                 str(patient.get("occupation") or "").strip(),
+                                 str((patient.get("sociocultural") or {}).get("ethnicity") or "")))
     for mrn, encounters in emr.items():
         patient = by_mrn.get(mrn)
         if patient is None or not isinstance(patient.get("age"), (int, float)):
@@ -425,27 +442,30 @@ def _the_band_the_body_allows(weight_kg: float, known: WhoTheCorpusKnows) -> Opt
     return (min(near), max(near)) if near else None
 
 
-def a_name_among(people: Optional[str], who: Tuple[str, str], known: WhoTheCorpusKnows,
+def a_name_among(people: Optional[str], who: Tuple[str, str, str], known: WhoTheCorpusKnows,
                  draw: random.Random, taken: Iterable[str]) -> Optional[str]:
     """A name of the same people, or failing that of the same country, that nobody carries.
 
-    The table of a people's own names is preferred, because it keeps a Yoruba patient's illness with
-    a Yoruba patient. Where it does not know the name it was given, the cohort's own names for that
-    country are drawn from instead, which is the same guarantee read off the sample.
+    The people come before the country, because a country is not a naming system: Nigeria's pool
+    crosses Hausa given names with Igbo family ones and names nobody. Where the corpus knows too few
+    of a people's names, its names for the country are drawn from instead, and failing that the
+    curated table for the people the old patient's own name places them among.
 
     Args:
         people: The people the old patient's name places them among, where it places them.
-        who: (their country, their sex), which the corpus's own names are drawn by.
+        who: (their people, their country, their sex), which the names are drawn by.
         known: What the corpus shows, read for its names.
         draw: The source of the draw.
         taken: The names the cohort already uses.
 
     Returns:
-        The name, or `None` where neither table knows enough names.
+        The name, or `None` where no table knows enough names.
     """
-    # The corpus's own names come first: a people's name table says nothing about which names a man
-    # is given and which a woman is, and a record that calls a boy Beatrice has named nobody.
-    pools = [known.names_for(*who)]
+    ethnicity, nationality, sex = who
+    # The corpus's own names come before the curated table either way: a people's name table says
+    # nothing about which names a man is given and which a woman is, and a record that calls a boy
+    # Beatrice has named nobody.
+    pools = [known.names_among(ethnicity, sex), known.names_for(nationality, sex)]
     own = NAMES_OF_A_PEOPLE.get(people or "")
     if own and len(own) >= 2:
         pools.append((own, own))
@@ -914,16 +934,17 @@ def a_person_for(source: Dict[str, Any], episodes: Sequence[Episode], mrn: str,
     """
     draw = random.Random(mrn)
     nationality, sex = str(source.get("nationality") or ""), str(source.get("sex") or "F")
-    name = a_name_among(places_the_person(str(source.get("name") or "")), (nationality, sex),
-                        known, draw, taken)
+    sociocultural = source.get("sociocultural") or {}
+    ethnicity = str(sociocultural.get("ethnicity") or "")
+    name = a_name_among(places_the_person(str(source.get("name") or "")),
+                        (ethnicity, nationality, sex), known, draw, taken)
     if name is None:
         return None
     weighed = next((episode.weight_kg for episode in episodes if episode.weight_kg), None)
     age = an_age_the_illness_occurs_at(episodes, int(source.get("age") or 30), known, draw, weighed)
-    sociocultural = source.get("sociocultural") or {}
     return Recipient(mrn, name, age, sex,
                      work_in((nationality, age), known, draw, str(source.get("occupation") or "")),
-                     str(sociocultural.get("ethnicity") or ""),
+                     ethnicity,
                      str(sociocultural.get("household_structure") or ""))
 
 
@@ -1082,7 +1103,7 @@ def _tidy_the_old_record(seed: Dict[str, Any], patient: Dict[str, Any],
         _the_last_session_is_current(seed)
 
 
-def _next_mrn(patients: Sequence[Dict[str, Any]]) -> Tuple[str, int]:
+def the_next_record_number(patients: Sequence[Dict[str, Any]]) -> Tuple[str, int]:
     """How this cohort writes a record number, and the first one nobody in it holds.
 
     Args:
@@ -1111,7 +1132,7 @@ def shared_out_across(corpus: Corpus, known: WhoTheCorpusKnows,
         Counter of patients thinned, visits moved and people created.
     """
     taken = corpus.names_taken() if taken is None else taken
-    prefix, number = _next_mrn(corpus.patients)
+    prefix, number = the_next_record_number(corpus.patients)
     tally: Counter = Counter()
     for source in list(corpus.patients):
         episodes = catastrophes_of(corpus.emr.get(source["mrn_no"]) or [])
@@ -1136,16 +1157,28 @@ def shared_out_across(corpus: Corpus, known: WhoTheCorpusKnows,
     return tally
 
 
-def _loaded(cohort: str) -> Corpus:
-    """One cohort's patients, visits and conversations."""
+def loaded(cohort: str) -> Corpus:
+    """One cohort's patients, visits and conversations.
+
+    Args:
+        cohort: Which cohort to read, as `COHORTS` names it.
+
+    Returns:
+        The cohort's three files, ready to correct together.
+    """
     patients_file, emr_file, seeds_file = COHORTS[cohort]
     return Corpus(json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")),
                   json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")),
                   json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8")))
 
 
-def _saved(cohort: str, corpus: Corpus) -> None:
-    """Write one cohort's three files back."""
+def saved(cohort: str, corpus: Corpus) -> None:
+    """Write one cohort's three files back.
+
+    Args:
+        cohort: Which cohort was corrected, as `COHORTS` names it.
+        corpus: The corrected files.
+    """
     patients_file, emr_file, seeds_file = COHORTS[cohort]
     write(DATA_DIR / patients_file, corpus.patients)
     write(DATA_DIR / emr_file, corpus.emr)
@@ -1157,7 +1190,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
-    loaded = {cohort: _loaded(cohort) for cohort in sorted(COHORTS)}
+    loaded = {cohort: loaded(cohort) for cohort in sorted(COHORTS)}
     # A country's names, the work its people do and the ages an illness occurs at are facts about
     # the corpus, not about one half of it: a cohort on its own knows two Guinean names.
     everyone = [patient for corpus in loaded.values() for patient in corpus.patients]
@@ -1168,7 +1201,7 @@ def main() -> None:
     for cohort, corpus in loaded.items():
         report[cohort] = dict(shared_out_across(corpus, known, taken))
         if not arguments.dry_run:
-            _saved(cohort, corpus)
+            saved(cohort, corpus)
     print(json.dumps(report, indent=1))
 
 

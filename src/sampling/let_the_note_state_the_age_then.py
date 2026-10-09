@@ -54,13 +54,15 @@ AN_ARTICLE_PRECEDES = re.compile(r"\b(a|an)(\s+)$", re.I)
 THE_WORDS_AROUND_IT = 24
 
 # A stated age this far from the truth is a slip rather than the rounding a coarse date leaves behind.
-AGREES_WITHIN_A_SHARE = 0.2
-AGREES_WITHIN_YEARS = 1.0
-# Under these ages a year of slack hides a newborn written up as a toddler, so the floor tightens:
-# a month for a toddler, a fortnight for a baby, because five days old and five weeks old are not
-# the same patient.
+# The figure is the viewer's own tolerance: a share of the age instead let a note call an
+# eighty-year-old sixty-five, and the verifier reads that as the mismatch it is.
+AGREES_WITHIN_YEARS = 1.5
+# Under these ages a year and a half of slack hides a newborn written up as a toddler, so the slack
+# tightens: a quarter for a toddler, because a clinic calls a twenty-two-month-old a two-year-old and
+# means it, and a fortnight for a baby, because five days old and five weeks old are not the same
+# patient.
 A_SMALL_CHILD_IS_UNDER = 3.0
-A_MONTH_IN_YEARS = 1 / 12.0
+A_QUARTER_IN_YEARS = 0.25
 A_BABY_IS_UNDER = 1.0
 A_FORTNIGHT_IN_YEARS = 14 / 365.25
 MONTHS_IN_A_YEAR = 12
@@ -145,12 +147,12 @@ def _is_the_patients_own(section: str, found: re.Match) -> bool:
 def _is_out(stated: float, then: float) -> bool:
     """Whether a stated age is too far from the age the patient was to be rounding."""
     if then < A_BABY_IS_UNDER:
-        floor = A_FORTNIGHT_IN_YEARS
+        allowed = A_FORTNIGHT_IN_YEARS
     elif then < A_SMALL_CHILD_IS_UNDER:
-        floor = A_MONTH_IN_YEARS
+        allowed = A_QUARTER_IN_YEARS
     else:
-        floor = AGREES_WITHIN_YEARS
-    return abs(stated - then) > max(floor, then * AGREES_WITHIN_A_SHARE)
+        allowed = AGREES_WITHIN_YEARS
+    return abs(stated - then) > allowed
 
 
 def restated(section: str, then: float) -> str:
