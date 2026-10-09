@@ -1,0 +1,250 @@
+"""
+Stops a conversation crediting a patient with a condition their record never records.
+
+Fifty-three segments name a condition that appears nowhere in the patient's problem list, coded
+diagnoses, notes or pregnancy status: a care plan for chronic kidney disease on a thirteen-year-old
+with three unrelated visits, an adult health review for Down syndrome on a woman whose record holds
+hypertension and diabetes, skin care for albinism on a man with none. Each one is already a
+standalone segment -- none links to a visit, none quotes one -- so the fault is not a broken link.
+It is the claim itself.
+
+Three shapes of claim, three corrections.
+
+A topic that bundles a congenital condition into a complaint anybody can bring -- "skin cancer,
+including albinism-related risk" -- loses the clause naming the condition. The complaint underneath
+is a real one for anyone with sun-damaged skin, and it is what the conversation is actually about.
+
+A plan or a review of a condition the record lacks cannot stand, because a plan is for something
+established. Where the record holds a condition a review suits, the segment is re-topicked to it.
+Where the record holds nothing -- some of these patients are acute-tier with no chronic illness at
+all -- the segment becomes an educational inquiry about the same condition, which asks after it
+instead of asserting it.
+
+A new presentation is left alone. Meeting a condition for the first time is exactly what a new
+presentation is, so a record that has never mentioned it is right not to have. Eleven patients
+between fifty-five and ninety-one presenting fresh with Alzheimer's disease are how that diagnosis
+is made, and a question about a condition, or a belief held about one, claims nothing either.
+
+Usage:
+    python src/sampling/let_the_chat_name_a_condition_the_record_holds.py [--dry-run]
+"""
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+
+DATA_DIR = ROOT / "data"
+COHORT_FILES = (("patients.json", "emr.json", "session_seeds.json"),
+                ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json"))
+
+# What a record must mention for a segment's condition to be the patient's own.
+THE_RECORD_MUST_MENTION = {
+    "albinis": r"albinis|albino",
+    "down syndrome": r"down syndrome|trisomy 21",
+    "trisomy 21": r"down syndrome|trisomy 21",
+    "alzheimer": r"alzheimer|dementia|cognitive impairment",
+    "chronic kidney": r"kidney|renal|nephropathy|ckd|dialysis",
+    "breastfeed": r"pregnan|postpartum|post-partum|lactat|breastfeed|delivery|antenatal|puerper",
+    "postpartum": r"pregnan|postpartum|post-partum|lactat|breastfeed|delivery|antenatal|puerper",
+}
+# A topic naming a congenital condition alongside a complaint anybody can present with. Dropping
+# the clause leaves the complaint, which needs nothing on the record to be true.
+WITHOUT_THE_CONGENITAL_CLAUSE = {
+    "Skin cancer, including albinism-related risk": "Skin cancer, suspicious skin lesion",
+    "Albinism-related skin care": "Sun-damaged skin, photoprotection advice",
+}
+# A topic that asks after a condition, or reports a belief about one, rather than claiming it.
+ONLY_ASKED_ABOUT = re.compile(r"belief that|\bmyths?\b|is it true|caused by|misconception", re.I)
+# The discussion types that treat a condition as established, and so need it on the record.
+TREATS_IT_AS_ESTABLISHED = ("Collaborative Care/Lifestyle-Change Program Development",
+                            "Explanation/Walkthrough of a Past EMR Visit",
+                            "Retrieval/Clarification of a Specific Clinical Detail")
+AN_EDUCATIONAL_INQUIRY = "Educational Inquiry (drug info, myths/beliefs, disease education)"
+# A condition a long-horizon review suits, a lifelong one ahead of a metabolic one because an adult
+# health review is built around what a patient lives with rather than what they are treated for.
+WHAT_A_REVIEW_SUITS = ("Cerebral Palsy", "Post-polio syndrome / residual paralysis",
+                       "Chronic post-stroke care", "Post-Stroke Chronic Disability",
+                       "Epilepsy, on treatment", "Epilepsy", "Sickle Cell Disease",
+                       "Type 2 Diabetes Mellitus", "Type 1 Diabetes Mellitus", "Obesity",
+                       "Chronic Heart Failure", "Hypertension", "Asthma")
+# Where a segment's scene-setting ends and its persona notes begin.
+THE_PERSONA_NOTES_OPEN = "Persona guardrails for this segment:"
+# How a segment's scene names the person speaking, before it says what they are doing.
+WHO_IS_SPEAKING = re.compile(
+    r"^(?P<who>.{1,160}?)\s+(?:and the AI are|opens this segment|brings up|is asking|"
+    r"is being walked|wants|asks)\b")
+
+
+def _the_record_of(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> str:
+    """Everything a record says it knows about the patient, as one searchable passage."""
+    said = [str(patient.get("medical_conditions") or ""), str(patient.get("pregnancy_status") or "")]
+    for encounter in encounters:
+        said.append(str((encounter.get("metadata") or {}).get("diagnoses") or ""))
+        said.extend(str(written) for written in
+                    ((encounter.get("note") or {}).get("note") or {}).values())
+    return " ".join(said).lower()
+
+
+def the_condition_unaccounted_for(named: str, record: str) -> Optional[str]:
+    """Which of a segment's conditions the record cannot account for.
+
+    Args:
+        named: The segment's condition, as the segment names it.
+        record: Everything the record says it knows, lowercased.
+
+    Returns:
+        The unaccounted-for condition, or `None` where the record accounts for all of them.
+    """
+    return next((condition for condition, mentioned in THE_RECORD_MUST_MENTION.items()
+                 if condition in named.lower() and not re.search(mentioned, record)), None)
+
+
+def the_condition_a_review_suits(patient: Dict[str, Any]) -> Optional[str]:
+    """Which of the patient's own conditions a long-horizon review is built around.
+
+    Args:
+        patient: The patient.
+
+    Returns:
+        The condition, or `None` where the record holds none to build a review on.
+    """
+    held = [str(condition) for condition in patient.get("medical_conditions") or []]
+    return next((suited for suited in WHAT_A_REVIEW_SUITS if suited in held), held[0] if held else None)
+
+
+def _scene_and_persona(details: str) -> tuple:
+    """A segment's scene-setting and its persona notes, which are rewritten separately."""
+    scene, _, persona = details.partition(THE_PERSONA_NOTES_OPEN)
+    return scene, (THE_PERSONA_NOTES_OPEN + persona if persona else "")
+
+
+def _as_prose(category: str) -> str:
+    """A clinical category written as part of a sentence, its acronyms left standing."""
+    return " ".join(word if word.isupper() and len(word) > 1 else word.lower()
+                    for word in category.split())
+
+
+def as_an_educational_inquiry(details: str, named: str, category: str) -> str:
+    """One segment's scene recast as a question asked about a condition rather than a claim to it.
+
+    Args:
+        details: The segment's scene-setting and persona notes.
+        named: The condition, as the segment names it.
+        category: The segment's clinical category.
+
+    Returns:
+        The details, asking after the condition.
+    """
+    scene, persona = _scene_and_persona(details)
+    speaking = WHO_IS_SPEAKING.match(scene.strip())
+    who = speaking.group("who") if speaking else "The patient"
+    return (f"{who} brings up {named} out of general curiosity or concern about "
+            f"{_as_prose(category) or 'their health'}, not as a "
+            f"personal complaint that needs triaging. This is a question-answering exchange -- the "
+            f"AI should teach, correct misconceptions where relevant, and not manufacture urgency "
+            f"that isn't there. {persona}").strip()
+
+
+def _renamed(segment: Dict[str, Any], instead: str) -> None:
+    """Put a segment's condition, and every mention of it in its scene, to another name."""
+    named = str(segment.get("specific_condition_name") or "")
+    segment["specific_condition_name"] = instead
+    if isinstance(segment.get("details"), str):
+        segment["details"] = segment["details"].replace(named, instead)
+
+
+def themes_following_its_segments(session: Dict[str, Any]) -> None:
+    """Put a session's themes to the discussion types its segments hold, in place.
+
+    A session announces its themes and its segments each announce a discussion type. Recasting a
+    segment leaves the theme it used to answer for standing with nothing behind it, which the
+    viewer calls `theme_mismatch`. Only the themes a recast orphaned are touched; a session whose
+    themes already say something its segments do not is left as it is, because hundreds do and
+    none of them are this pass's business.
+
+    Args:
+        session: The session, corrected in place.
+    """
+    held = {str(segment.get("discussion_type")) for segment in session.get("segments") or []}
+    themes = [theme for theme in session.get("themes") or [] if theme in held]
+    session["themes"] = themes + [theme for theme in sorted(held) if theme not in themes]
+
+
+def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
+            record: Dict[str, Any]) -> Dict[str, int]:
+    """Correct every claim one patient's conversations make that their record cannot, in place.
+
+    Args:
+        patient: The patient.
+        encounters: Their visits.
+        record: Their conversations, corrected in place.
+
+    Returns:
+        How many segments were corrected, by the correction each one took.
+    """
+    held = _the_record_of(patient, encounters)
+    counted = {"clause dropped": 0, "re-topicked": 0, "asked about instead": 0}
+    for session in record.get("sessions") or []:
+        for segment in session.get("segments") or []:
+            if took := _the_correction_for(segment, patient, held):
+                counted[took] += 1
+                if took == "asked about instead":
+                    themes_following_its_segments(session)
+    return counted
+
+
+def _the_correction_for(segment: Dict[str, Any], patient: Dict[str, Any],
+                        held: str) -> Optional[str]:
+    """Correct one segment's claim, and say which correction it took."""
+    named = str(segment.get("specific_condition_name") or "")
+    if not the_condition_unaccounted_for(named, held) or ONLY_ASKED_ABOUT.search(named):
+        return None
+    if instead := WITHOUT_THE_CONGENITAL_CLAUSE.get(named):
+        _renamed(segment, instead)
+        return "clause dropped"
+    if not any(shape in str(segment.get("discussion_type")) for shape in TREATS_IT_AS_ESTABLISHED):
+        return None
+    if suited := the_condition_a_review_suits(patient):
+        _renamed(segment, named.replace(named.split(",")[0], suited, 1))
+        return "re-topicked"
+    segment["details"] = as_an_educational_inquiry(str(segment.get("details") or ""), named,
+                                                  str(segment.get("category") or ""))
+    segment["discussion_type"] = AN_EDUCATIONAL_INQUIRY
+    return "asked about instead"
+
+
+def _cohort(cohort: tuple, dry_run: bool) -> Dict[str, int]:
+    """Let one cohort's conversations claim only what its records hold."""
+    patients_file, emr_file, seed_file = cohort
+    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    counted: Dict[str, int] = {}
+    for patient in patients:
+        for took, how_many in settled(patient, emr.get(patient["mrn_no"]) or [],
+                                      seeds.get(patient["mrn_no"]) or {}).items():
+            counted[took] = counted.get(took, 0) + how_many
+    if not dry_run:
+        write(DATA_DIR / seed_file, seeds)
+    return counted
+
+
+def main() -> None:
+    """Let every conversation name only a condition its record holds."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort[0]: _cohort(cohort, arguments.dry_run) for cohort in COHORT_FILES},
+                     indent=1))
+
+
+if __name__ == "__main__":
+    main()

@@ -5,11 +5,14 @@ import re
 from typing import Any, Dict, List, Optional
 
 from sampling.hold_the_haemoglobin_to_its_rate import (
+    AS_A_REPORT_STATES_IT,
     HAEMATOCRIT_PER_HAEMOGLOBIN,
     MOVES_AT_MOST_PER_WEEK,
     VARIES_BETWEEN_TWO_DRAWS,
     believable_move,
+    concentrations_in,
     is_the_concentration,
+    the_unit_put_right,
     readings_of,
     says_what_happened,
     settled,
@@ -136,3 +139,74 @@ def test_a_single_reading_has_nothing_to_disagree_with() -> None:
     encounters = [visit("-1 month", 2.9)]
     assert settled(dict(PATIENT), encounters) == []
     assert figures(encounters) == [2.9]
+
+
+# ---- the unit a reading is stated in -------------------------------------------------------------
+
+
+def test_a_decilitre_figure_labelled_grams_per_litre_is_relabelled() -> None:
+    """18.3 g/L is a tenth of any haemoglobin a living patient has, so the label is what is wrong.
+    Read by a pass that takes only the leading figure, it was compared against a scale it was
+    never in."""
+    metric = {"name": "Haemoglobin", "observed_value": "18.3 g/L"}
+    assert the_unit_put_right(metric)
+    assert metric["observed_value"] == f"18.3 {AS_A_REPORT_STATES_IT}"
+
+
+def test_a_reading_with_no_unit_is_given_one() -> None:
+    metric = {"name": "Haemoglobin", "observed_value": "13"}
+    assert the_unit_put_right(metric)
+    assert metric["observed_value"] == f"13 {AS_A_REPORT_STATES_IT}"
+
+
+def test_a_reading_already_stated_properly_is_left_exactly_as_it_is() -> None:
+    metric = {"name": "Haemoglobin", "observed_value": "11.4 g/dL"}
+    assert not the_unit_put_right(metric)
+    assert metric["observed_value"] == "11.4 g/dL"
+
+
+def test_a_note_on_the_unit_is_not_mistaken_for_the_wrong_unit() -> None:
+    metric = {"name": "Haemoglobin", "observed_value": "12.0 g/dL (patient's own baseline)"}
+    assert not the_unit_put_right(metric)
+
+
+def test_a_figure_outside_the_decilitre_scale_is_not_relabelled() -> None:
+    """A genuine grams-per-litre reading is a different number, not a different label."""
+    metric = {"name": "Haemoglobin", "observed_value": "134 g/L"}
+    assert not the_unit_put_right(metric)
+    assert metric["observed_value"] == "134 g/L"
+
+
+def test_a_reading_with_no_figure_at_all_is_passed_over() -> None:
+    assert not the_unit_put_right({"name": "Haemoglobin", "observed_value": "pending"})
+
+
+def test_every_concentration_in_a_record_is_found_whatever_its_panel() -> None:
+    encounters = [visit("-1 month", 9.0, haematocrit=27.0), visit("-2 weeks", 9.4)]
+    assert len(list(concentrations_in(encounters))) == 2
+
+
+# ---- what the record has already explained ------------------------------------------------------
+
+
+def test_a_visit_recording_no_bleeding_is_not_a_visit_recording_a_bleed() -> None:
+    """"No melaena, no haematemesis, no bleeding" is how every history is taken. Counted as an
+    explanation it licensed every jump in the corpus and this sweep held nothing at all."""
+    assert not says_what_happened(
+        visit("-1 month", 9.0, "No melaena, no haematemesis, no bleeding."))
+    assert not says_what_happened(visit("-1 month", 9.0, "CT head shows no haemorrhage."))
+    assert not says_what_happened(
+        visit("-1 month", 9.0, "Held for anaemia, with no sign of ongoing bleeding."))
+
+
+def test_a_bleed_the_record_states_still_explains_a_jump() -> None:
+    assert says_what_happened(visit("-1 month", 9.0, "Bleeding peptic ulcer, melaena for two days."))
+
+
+def test_a_jump_a_denied_bleed_cannot_explain_is_brought_back() -> None:
+    """Which of the two readings moves is the sweep's own business; that they end up within a
+    month of each other is the invariant."""
+    encounters = [visit("-2 months", 4.4), visit("-1 month", 13.8, "No bleeding, no melaena.")]
+    assert settled(dict(PATIENT), encounters)
+    was, now = figures(encounters)
+    assert abs(now - was) <= believable_move(30.44)

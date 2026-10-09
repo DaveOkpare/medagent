@@ -393,7 +393,7 @@ def build_patient(sources: PatientSources) -> dict:
         b = (curr["raw"].get("vitals") or {}).get("weight_kg")
         if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
             continue
-        by_fluid = bool(rules.WEIGHT_MOVED_BY_FLUID.search(json.dumps(curr["raw"], ensure_ascii=False)))
+        by_fluid = rules.records_fluid_movement(json.dumps(curr["raw"], ensure_ascii=False))
         believable = rules.believable_weight_change(gap, by_fluid)
         if abs(b - a) > believable:
             g.issue(

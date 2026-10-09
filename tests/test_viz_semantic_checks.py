@@ -1195,3 +1195,42 @@ def test_abnormal_values_shared_by_three_patients_are_allowed():
 def test_abnormal_fingerprint_ignores_normal_results():
     panel = _panel("Full Blood Count", *LEUKOCYTOSIS, ("Haemoglobin", "13.0 g/dL", False))
     assert abnormal_fingerprint(panel) == tuple(sorted((name, value) for name, value, _ in LEUKOCYTOSIS))
+
+
+# ---- what licenses a weight to move at the rate fluid moves at -----------------------------------
+
+
+@pytest.mark.parametrize("written", [
+    "HEENT: normocephalic, no oedema.",
+    "No peripheral oedema.",
+    "No lower‑extremity oedema; foot inspection normal.",
+    "Fundoscopy reveals mild papilloedema.",
+    "Ongoing risk of cerebral oedema; fluids restricted.",
+    "Musculoskeletal: bilateral knee effusions.",
+    "Life-threatening decompensation of his epilepsy.",
+])
+def test_a_weight_is_not_licensed_by_fluid_the_record_does_not_hold(written: str) -> None:
+    """Read for the word alone, these licensed every weight swing in the corpus, so this check
+    could not have caught one. A denied oedema, an optic disc and a knee are none of them water
+    the body is carrying."""
+    from clinical_rules import records_fluid_movement
+    assert not records_fluid_movement(written)
+
+
+@pytest.mark.parametrize("written", [
+    "Gross pitting oedema to the thighs.",
+    "Ascites drained by paracentesis.",
+    "Started on furosemide 40 mg daily.",
+    "Large pleural effusion drained.",
+    "Haemodialysis three times weekly; dry weight 68 kg.",
+])
+def test_a_weight_is_licensed_by_fluid_the_record_does_hold(written: str) -> None:
+    from clinical_rules import records_fluid_movement
+    assert records_fluid_movement(written)
+
+
+def test_fluid_stops_when_the_excess_is_off() -> None:
+    """Unbounded, the rate allowed ninety kilograms across two months."""
+    import clinical_rules as rules
+    assert rules.believable_weight_change(60.0, True) == rules.WEIGHT_FLUID_CEILING_KG
+    assert rules.believable_weight_change(4.0, True) == rules.WEIGHT_FLUID_KG_PER_DAY * 4.0

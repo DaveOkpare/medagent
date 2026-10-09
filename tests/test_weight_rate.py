@@ -2,6 +2,7 @@
 
 from sampling.hold_the_weight_to_its_rate import (
     BETWEEN_TWO_SCALES_KG,
+    FLUID_SHIFTS_AT_MOST_KG,
     FLUID_SHIFTS_AT_MOST_PER_DAY,
     TISSUE_CHANGES_AT_MOST_PER_DAY,
     allowance_between,
@@ -39,8 +40,54 @@ def test_a_visit_recording_no_fluid_is_held_to_tissue():
 def test_the_allowance_follows_the_mechanism():
     fluid = visit(1, "-30 days", 90.0, "Decompensated with gross oedema.")
     tissue = visit(1, "-30 days", 90.0, "Routine review.")
-    assert allowance_between(30, fluid) == FLUID_SHIFTS_AT_MOST_PER_DAY * 30
+    assert allowance_between(4, fluid) == FLUID_SHIFTS_AT_MOST_PER_DAY * 4
     assert allowance_between(90, tissue) == TISSUE_CHANGES_AT_MOST_PER_DAY * 90
+
+
+# ---- what a mechanism does not license -----------------------------------------------------------
+
+
+def test_fluid_stops_when_the_excess_is_off():
+    """The rate is right for a fortnight of diuresis and absurd for two months of it: unbounded,
+    it allowed a patient to move ninety kilograms and so licensed every swing in the corpus."""
+    fluid = visit(1, "-2 months", 90.0, "Decompensated with gross oedema.")
+    assert allowance_between(60, fluid) == FLUID_SHIFTS_AT_MOST_KG
+
+
+def test_fluid_never_takes_away_what_time_already_explains():
+    """Fluid is a mechanism on top of tissue, not instead of it. Over two years tissue alone
+    explains more than any amount of water could, and a diuretic mentioned once should not make
+    the allowance smaller than it would have been without one."""
+    fluid = visit(1, "-2 years", 90.0, "Decompensated with gross oedema.")
+    tissue = visit(1, "-2 years", 90.0, "Routine review.")
+    assert allowance_between(730, fluid) == allowance_between(730, tissue)
+    assert allowance_between(730, fluid) > FLUID_SHIFTS_AT_MOST_KG
+
+
+def test_a_fluid_mechanism_the_record_denies_is_no_mechanism():
+    """"No peripheral oedema" is the commonest sentence in a cardiovascular examination."""
+    assert not records_a_fluid_shift(visit(1, "-30 days", 90.0, "HEENT: normocephalic, no oedema."))
+    assert not records_a_fluid_shift(visit(1, "-30 days", 90.0, "No peripheral oedema."))
+    assert not records_a_fluid_shift(visit(1, "-30 days", 90.0,
+                                           "No lower\u2011extremity oedema; foot inspection normal."))
+
+
+def test_swelling_that_is_not_the_body_s_water_is_not_a_mechanism():
+    """Papilloedema is an optic disc under pressure and cerebral oedema is a brain. Neither weighs
+    anything on a ward scale, and a knee effusion is millilitres."""
+    assert not records_a_fluid_shift(visit(1, "-30 days", 90.0, "Fundoscopy: mild papilloedema."))
+    assert not records_a_fluid_shift(visit(1, "-30 days", 90.0, "Risk of cerebral oedema."))
+    assert not records_a_fluid_shift(visit(1, "-30 days", 90.0, "Bilateral knee effusions."))
+
+
+def test_a_pleural_effusion_is_the_body_s_water():
+    assert records_a_fluid_shift(visit(1, "-30 days", 90.0, "Large pleural effusion drained."))
+
+
+def test_a_decompensation_of_something_dry_is_not_a_fluid_shift():
+    """An epilepsy decompensating shifts no water; a heart decompensating says oedema as well."""
+    assert not records_a_fluid_shift(
+        visit(1, "-30 days", 90.0, "Life-threatening decompensation of his epilepsy."))
 
 
 def test_the_scale_to_scale_allowance_is_the_floor_under_a_short_gap():

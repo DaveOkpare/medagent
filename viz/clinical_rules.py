@@ -580,11 +580,48 @@ ABNORMAL_COPY_MIN_PATIENTS = 5
 # twenty in five days. What makes a change believable is the rate, and the mechanism the visit
 # records. These limits are stated here rather than imported from the sweep that corrects the data,
 # so that the check can still disagree with it.
-WEIGHT_MOVED_BY_FLUID = re.compile(r"ascites|paracentesis|o?edema|anasarca|diures|furosemide"
-                                   r"|frusemide|dialysis|ultrafiltrat|fluid overload|decompensat"
-                                   r"|effusion|fluid (?:removal|balance)|dry weight", re.I)
+WEIGHT_MOVED_BY_FLUID = re.compile(r"ascites|paracentesis|\b(?:o?edema|o?edematous)\b|anasarca"
+                                   r"|diures|furosemide|frusemide|dialysis|ultrafiltrat"
+                                   r"|fluid overload"
+                                   r"|(?:pleural|pericardial|peritoneal|ascitic)\s+effusion"
+                                   r"|fluid (?:removal|balance)|dry weight", re.I)
+# A mechanism the note denies is no mechanism, and swelling that is not the body's water is not
+# one either. "No peripheral oedema" is the commonest sentence in a cardiovascular examination,
+# papilloedema is an optic disc under pressure, a knee effusion is millilitres, and an epilepsy
+# decompensating shifts nothing at all. Read as mechanisms, these licensed every weight swing in
+# the corpus, so this check could not have caught one.
+FLUID_RULED_OUT = re.compile(
+    r"(?:\bno\b|\bnot\b|\bnor\b|without|denies|denied|\bnil\b|free of|absent|resolved"
+    r"|negative for|no sign of|no evidence of|no history of|ruled out)"
+    r"(?:[\s\u2010-\u2015-]+\w+){0,4}[\s\u2010-\u2015-]*$", re.I)
+NOT_THE_BODYS_WATER = re.compile(r"papill|cerebral|cerebri|macular|corneal|disc|retinal", re.I)
+WORDS_BEFORE_A_MECHANISM = 52
+WORD_BEFORE_A_MECHANISM = 12
+
+
+def records_fluid_movement(written: str) -> bool:
+    """Whether a record states fluid moving, past everywhere it rules fluid out.
+
+    Args:
+        written: Everything the visit says.
+
+    Returns:
+        Whether the visit records the kind of fluid movement that shifts weight quickly.
+    """
+    return any(_is_the_bodys_water(written, found.start())
+               for found in WEIGHT_MOVED_BY_FLUID.finditer(written))
+
+
+def _is_the_bodys_water(written: str, at: int) -> bool:
+    """Whether a mechanism named at this position is water the body is actually carrying."""
+    before = written[max(0, at - WORDS_BEFORE_A_MECHANISM):at]
+    return not (FLUID_RULED_OUT.search(before)
+                or NOT_THE_BODYS_WATER.search(before[-WORD_BEFORE_A_MECHANISM:]))
 # Aggressive diuresis in decompensated failure, or a dialysis session, shifts a kilogram or two a day.
 WEIGHT_FLUID_KG_PER_DAY = 1.5
+# However long the gap, fluid stops once the excess is off: gross anasarca is twenty or thirty
+# litres at the very worst and a body holds no more.
+WEIGHT_FLUID_CEILING_KG = 20.0
 # Tissue does not. Cancer cachexia and refeeding both run at a few kilograms a week at the extreme.
 WEIGHT_TISSUE_KG_PER_DAY = 0.3
 # Two visits on one day still differ by this much: a clinic scale against a ward scale, a patient
@@ -602,8 +639,13 @@ def believable_weight_change(gap_days: float, moved_by_fluid: bool) -> float:
     Returns:
         The largest change that fits the mechanism.
     """
-    rate = WEIGHT_FLUID_KG_PER_DAY if moved_by_fluid else WEIGHT_TISSUE_KG_PER_DAY
-    return max(rate * max(gap_days, 0.0), WEIGHT_BETWEEN_TWO_SCALES_KG)
+    # Fluid is a mechanism on top of tissue, not instead of it, so the ceiling on what fluid
+    # explains never takes away what time already explains. Capped as an alternative, it called a
+    # child's five years of growing from 27.7 kg to 47.7 kg a swing.
+    tissue = WEIGHT_TISSUE_KG_PER_DAY * max(gap_days, 0.0)
+    fluid = (min(WEIGHT_FLUID_KG_PER_DAY * max(gap_days, 0.0), WEIGHT_FLUID_CEILING_KG)
+             if moved_by_fluid else 0.0)
+    return max(tissue, fluid, WEIGHT_BETWEEN_TWO_SCALES_KG)
 
 
 # ---- what a diagnosis commits its own figures to --------------------------------------------------

@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import write
 from data.paediatric_reference import median_weight_kg
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
+from sampling.what_the_record_denies import reports_it
 from sampling.redraw_the_shared_panel import (
     Restated,
     _restate_the_timeline,
@@ -46,12 +47,27 @@ from sampling.redraw_the_shared_panel import (
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
 
-# What the record has to say for a weight to be allowed to move at the rate fluid moves at.
-A_FLUID_SHIFT = re.compile(r"ascites|paracentesis|o?edema|anasarca|diures|furosemide|frusemide"
-                           r"|dialysis|ultrafiltrat|fluid overload|decompensat|effusion"
+# What the record has to say for a weight to be allowed to move at the rate fluid moves at. A
+# decompensation on its own is not one of them: an epilepsy decompensating shifts no water, and
+# decompensated heart or liver failure says oedema, ascites or a diuretic alongside it anyway.
+A_FLUID_SHIFT = re.compile(r"ascites|paracentesis|\b(?:o?edema|o?edematous)\b|anasarca|diures"
+                           r"|furosemide|frusemide|dialysis|ultrafiltrat|fluid overload"
+                           r"|(?:pleural|pericardial|peritoneal|ascitic)\s+effusion"
                            r"|fluid (?:removal|balance)|dry weight", re.I)
+# Swelling that is not the body's water. Papilloedema is an optic disc under pressure and cerebral
+# oedema is a brain, neither weighing anything on a ward scale; a knee effusion is millilitres,
+# which is why only a pleural, pericardial or peritoneal one counts above. Read as mechanisms --
+# alongside the denials `what_the_record_denies` now screens out -- these licensed every weight
+# swing in the corpus: twenty-three pairs moving ten kilograms or more, every one of them permitted
+# by a note saying the patient had no oedema, or by a swelling somewhere that does not weigh.
+NOT_THE_BODYS_WATER = re.compile(r"papill|cerebral|cerebri|macular|corneal|disc|retinal", re.I)
+THE_WORD_BEFORE_IT = 12
 # Aggressive diuresis in decompensated failure, or a dialysis session, shifts a kilogram or two a day.
 FLUID_SHIFTS_AT_MOST_PER_DAY = 1.5
+# However long the gap, fluid stops when the excess is off. Gross anasarca is twenty or thirty
+# litres at the very worst and a body holds no more, so the rate alone -- unbounded, it allowed
+# ninety kilograms across two months -- cannot be the whole of the allowance.
+FLUID_SHIFTS_AT_MOST_KG = 20.0
 # Tissue does not. Cancer cachexia and refeeding both run at about a kilogram a week at the extreme,
 # and a tenth of a kilogram a day is already that extreme sustained. Three tenths, which this allowed
 # before, is nine kilograms a month, so a ten-kilogram swing inside two months passed unremarked.
@@ -119,9 +135,24 @@ def _weighings_of(events: List[Dict[str, Any]]) -> List[Weighing]:
 
 
 def records_a_fluid_shift(event: Dict[str, Any]) -> bool:
-    """Whether this visit records the kind of fluid movement that shifts weight quickly."""
-    return bool(A_FLUID_SHIFT.search(json.dumps({key: value for key, value in event.items()
-                                                 if key != "lab_results"}, ensure_ascii=False)))
+    """Whether this visit records the kind of fluid movement that shifts weight quickly.
+
+    Args:
+        event: The visit.
+
+    Returns:
+        Whether fluid moved, a mechanism the note denies or one that does not weigh not counting.
+    """
+    written = json.dumps({key: value for key, value in event.items() if key != "lab_results"},
+                         ensure_ascii=False)
+    return any(_is_fluid_the_body_holds(written, found.start())
+               for found in A_FLUID_SHIFT.finditer(written))
+
+
+def _is_fluid_the_body_holds(written: str, at: int) -> bool:
+    """Whether a mechanism the record names is water the body is actually carrying."""
+    return (reports_it(written, at)
+            and not NOT_THE_BODYS_WATER.search(written[max(0, at - THE_WORD_BEFORE_IT):at]))
 
 
 def allowance_for_a_child(gap_days: float, weight: float, age_then: float) -> float:
@@ -161,11 +192,16 @@ def allowance_between(gap_days: float, event: Dict[str, Any], age_then: float = 
     Returns:
         The largest believable change, in kilograms.
     """
-    if records_a_fluid_shift(event):
-        return max(FLUID_SHIFTS_AT_MOST_PER_DAY * max(gap_days, 0.0), BETWEEN_TWO_SCALES_KG)
+    # Fluid is a mechanism on top of whatever time already explains, not instead of it. Capped as
+    # an alternative, the ceiling below called a child's five years of growing from 27.7 kg to
+    # 47.7 kg a swing, because a diuretic mentioned once took the growth curve out of the reckoning.
     if 0.0 < age_then < A_CHILD_IS_UNDER and weight > 0.0:
-        return allowance_for_a_child(gap_days, weight, age_then)
-    return max(TISSUE_CHANGES_AT_MOST_PER_DAY * max(gap_days, 0.0), BETWEEN_TWO_SCALES_KG)
+        over_time = allowance_for_a_child(gap_days, weight, age_then)
+    else:
+        over_time = TISSUE_CHANGES_AT_MOST_PER_DAY * max(gap_days, 0.0)
+    fluid = (min(FLUID_SHIFTS_AT_MOST_PER_DAY * max(gap_days, 0.0), FLUID_SHIFTS_AT_MOST_KG)
+             if records_a_fluid_shift(event) else 0.0)
+    return max(over_time, fluid, BETWEEN_TWO_SCALES_KG)
 
 
 def _settled(weighing: Weighing, settled: float) -> List[Restated]:

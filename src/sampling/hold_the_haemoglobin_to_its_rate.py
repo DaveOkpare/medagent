@@ -21,7 +21,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import write
 from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling import hold_a_reading_to_its_rate as hold
+from sampling.what_the_record_denies import reported_in
 from sampling.hold_a_reading_to_its_rate import Series
 
 DATA_DIR = ROOT / "data"
@@ -76,6 +77,35 @@ ALREADY_EXPLAINED = re.compile(
     r"haematochezia|hematochezia|epistaxis|antepartum|postpartum h|ruptured|exsanguin", re.I)
 
 
+# What a report states a blood haemoglobin in. Eighty-five readings are labelled grams per litre
+# while carrying a grams-per-decilitre figure, and 18.3 g/L is a tenth of any haemoglobin a living
+# patient has; another three hundred and fifty-seven state no unit at all. Both read as g/dL to
+# every pass that only takes the leading figure, so the label is what is wrong, not the number.
+AS_A_REPORT_STATES_IT = "g/dL"
+A_FIGURE_IN_DECILITRES = (2.5, 25.0)
+MISLABELLED = re.compile(r"^\s*g\s*/\s*l\s*$", re.I)
+
+
+def the_unit_put_right(metric: Dict[str, Any]) -> bool:
+    """State one reading in the unit its own figure is in, in place.
+
+    Args:
+        metric: The reading, corrected in place.
+
+    Returns:
+        Whether the unit was put right.
+    """
+    written = str(metric.get("observed_value") or "").strip()
+    figure = _figure_of(metric)
+    if figure is None or not A_FIGURE_IN_DECILITRES[0] <= figure <= A_FIGURE_IN_DECILITRES[1]:
+        return False
+    stated = A_UNIT_FOLLOWS.search(written)
+    if stated and not MISLABELLED.match(stated.group(0)):
+        return False
+    metric["observed_value"] = f"{figure:g} {AS_A_REPORT_STATES_IT}"
+    return True
+
+
 def _figure_of(metric: Dict[str, Any]) -> Optional[float]:
     """The number a result was reported as."""
     found = A_FIGURE.match(str(metric.get("observed_value") or "").strip())
@@ -101,7 +131,10 @@ def says_what_happened(encounter: Dict[str, Any]) -> bool:
     ordered = " ; ".join(str(order.get("drug_name") or "") for order in encounter.get("medications") or [])
     named = " | ".join(item.get("name") or ""
                        for item in (encounter.get("metadata") or {}).get("diagnoses") or [])
-    return bool(ALREADY_EXPLAINED.search(" ".join((note, ordered, named))))
+    # A visit recording no bleeding is not a visit recording a bleed. Counted as one, a thousand
+    # ordinary histories -- "no melaena, no haematemesis, no bleeding" is how every one is taken --
+    # licensed every jump in the corpus, and this sweep held nothing at all.
+    return reported_in(" ".join((note, ordered, named)), ALREADY_EXPLAINED)
 
 
 def readings_of(encounters: List[Dict[str, Any]]) -> Tuple[List[Tuple[float, Dict[str, Any]]], List[bool]]:
@@ -125,6 +158,21 @@ def readings_of(encounters: List[Dict[str, Any]]) -> Tuple[List[Tuple[float, Dic
                     found.append(((days, metric), explained))
     found.sort(key=lambda item: -item[0][0])
     return [reading for reading, _ in found], [explained for _, explained in found]
+
+
+def concentrations_in(encounters: List[Dict[str, Any]]) -> Iterator[Dict[str, Any]]:
+    """Every blood haemoglobin in a record, whichever panel reported it.
+
+    Args:
+        encounters: The patient's whole record.
+
+    Yields:
+        One reading at a time.
+    """
+    return (metric for encounter in encounters
+            for panel in encounter.get("lab_results") or []
+            for metric in panel.get("metrics") or []
+            if is_the_concentration(str(metric.get("name") or "")))
 
 
 def believable_move(apart_days: float) -> float:
@@ -274,15 +322,20 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     patients_file, emr_file = COHORT_FILES[cohort]
     patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    readings = people = 0
+    readings = people = relabelled = 0
     for patient in patients:
-        moved = settled(patient, emr.get(patient["mrn_no"]) or [])
+        encounters = emr.get(patient["mrn_no"]) or []
+        # Before anything is compared: a figure read without its unit is compared against a scale
+        # it was never in, and the rate this pass holds readings to is a rate in g/dL a week.
+        relabelled += sum(the_unit_put_right(metric)
+                          for metric in concentrations_in(encounters))
+        moved = settled(patient, encounters)
         readings += len(moved)
         people += bool(moved)
     if not dry_run:
         write(DATA_DIR / emr_file, emr)
         write(DATA_DIR / patients_file, patients)
-    return {"readings held": readings, "patients": people}
+    return {"readings held": readings, "patients": people, "units put right": relabelled}
 
 
 def main() -> None:

@@ -51,6 +51,15 @@ A_PREGNANCY_UNDER_WAY = re.compile(r"\b\d+\s*weeks.{0,14}gestation|\bantenatal\b
                                    r"\bgravid\b|fetal (?:pole|heart)", re.I)
 FILED_AS_NOT_PREGNANT = re.compile(r"not currently pregnant", re.I)
 PREGNANT_NOW = "Currently pregnant"
+# And what it should read once the pregnancy has ended, by whether the record has her feeding.
+# Five records filed a woman as pregnant while every visit she has is for postpartum depression,
+# because this only ever read the field forward: a record that understated a pregnancy was
+# corrected and a record that had already delivered was not.
+FILED_AS_PREGNANT = re.compile(r"\bcurrently pregnant\b", re.I)
+BREASTFEEDING_NOW = "Currently breastfeeding (post-delivery)"
+A_PREGNANCY_BEHIND_HER = "History of prior pregnancy (not currently pregnant or breastfeeding)"
+SHE_IS_FEEDING = re.compile(r"breastfeed|lactat|nursing her (?:baby|infant)|expressed (?:breast )?milk",
+                            re.I)
 # A pregnancy lasts about this long, so a note older than this describes one that has since ended.
 A_PREGNANCY_RUNS_FOR_DAYS = 280.0
 # What the coding says when the pregnancy has ended, which it does whatever the antenatal notes say.
@@ -160,6 +169,26 @@ def the_pregnancy_still_running(encounters: List[Dict[str, Any]]) -> bool:
         if any(stated(section, A_PREGNANCY_UNDER_WAY) for section in _sections(encounter)):
             return True
     return False
+
+
+def the_pregnancy_already_over(encounters: List[Dict[str, Any]]) -> Optional[str]:
+    """What the field should read where the record has the pregnancy behind her.
+
+    Args:
+        encounters: The patient's whole record.
+
+    Returns:
+        The status the record supports, or `None` where it does not put a pregnancy behind her.
+    """
+    if the_pregnancy_still_running(encounters):
+        return None
+    if not any(A_DELIVERY_HAPPENED.search(_diagnoses_of(encounter))
+               or any(stated(section, A_DELIVERY_HAPPENED) for section in _sections(encounter))
+               for encounter in encounters):
+        return None
+    feeding = any(stated(section, SHE_IS_FEEDING)
+                  for encounter in encounters for section in _sections(encounter))
+    return BREASTFEEDING_NOW if feeding else A_PREGNANCY_BEHIND_HER
 
 
 def the_amputation_described(encounters: List[Dict[str, Any]]) -> Optional[str]:
@@ -280,10 +309,14 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
         How many fields were corrected, by kind.
     """
     counts = {"pregnancies recorded": 0, "amputations listed": 0, "diseases listed": 0}
-    if FILED_AS_NOT_PREGNANT.search(str(patient.get("pregnancy_status") or "")) \
-            and the_pregnancy_still_running(encounters):
+    filed = str(patient.get("pregnancy_status") or "")
+    if FILED_AS_NOT_PREGNANT.search(filed) and the_pregnancy_still_running(encounters):
         patient["pregnancy_status"] = PREGNANT_NOW
         counts["pregnancies recorded"] = 1
+    elif FILED_AS_PREGNANT.search(filed) and not FILED_AS_NOT_PREGNANT.search(filed):
+        if (instead := the_pregnancy_already_over(encounters)) is not None:
+            patient["pregnancy_status"] = instead
+            counts["pregnancies recorded"] = 1
     listed = patient.get("medical_conditions") or []
     if not any(ALREADY_LISTED.search(str(item)) for item in listed) \
             and not ALREADY_LISTED.search(" ".join(_everything_said(encounters))):

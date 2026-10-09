@@ -3,8 +3,11 @@
 from typing import Any, Dict, List
 
 from sampling.let_the_biodata_agree_with_the_notes import (
+    A_PREGNANCY_BEHIND_HER,
+    BREASTFEEDING_NOW,
     PREGNANT_NOW,
     settled,
+    the_pregnancy_already_over,
     stated,
     the_amputation_described,
     the_pregnancy_still_running,
@@ -120,3 +123,54 @@ def test_a_sequela_whose_cause_is_already_on_file_adds_nothing() -> None:
                   visit("-2 months", "Reviewed.", "Post-tuberculosis lung disease")]
     assert not any("Previous pulmonary" in str(item)
                    for item in (settled(patient, encounters), patient["medical_conditions"])[1])
+
+
+# ---- a pregnancy the record has already finished ------------------------------------------------
+
+
+def test_a_record_of_postpartum_visits_is_not_a_record_of_a_pregnancy() -> None:
+    """Five women were filed as pregnant while every visit they had was for postpartum
+    depression, because this only ever read the field forward: a record that understated a
+    pregnancy was corrected and a record that had already delivered was not."""
+    patient = {"pregnancy_status": PREGNANT_NOW, "medical_conditions": []}
+    settled(patient, [visit("-3 weeks", "Reviewed postpartum; she is breastfeeding well.",
+                            "Postpartum depression")])
+    assert patient["pregnancy_status"] == BREASTFEEDING_NOW
+
+
+def test_a_delivery_with_no_feeding_recorded_puts_the_pregnancy_behind_her() -> None:
+    patient = {"pregnancy_status": PREGNANT_NOW, "medical_conditions": []}
+    settled(patient, [visit("-4 months", "Normal labour, live birth at term.", "Delivery")])
+    assert patient["pregnancy_status"] == A_PREGNANCY_BEHIND_HER
+
+
+def test_a_pregnancy_still_running_is_left_filed_as_pregnant() -> None:
+    patient = {"pregnancy_status": PREGNANT_NOW, "medical_conditions": []}
+    settled(patient, [visit("-2 weeks", "Routine antenatal visit at 28 weeks gestation.")])
+    assert patient["pregnancy_status"] == PREGNANT_NOW
+
+
+def test_counselling_about_feeding_to_come_does_not_end_the_pregnancy() -> None:
+    """An antenatal visit that counsels on breastfeeding has not delivered anybody."""
+    patient = {"pregnancy_status": PREGNANT_NOW, "medical_conditions": []}
+    settled(patient, [visit("-1 month", "At 28 weeks gestation. Counselled on exclusive "
+                                        "breastfeeding after delivery.")])
+    assert patient["pregnancy_status"] == PREGNANT_NOW
+
+
+def test_a_record_with_no_pregnancy_in_it_either_way_is_untouched() -> None:
+    patient = {"pregnancy_status": PREGNANT_NOW, "medical_conditions": []}
+    settled(patient, [visit("-1 month", "Reviewed for cough; chest clear.")])
+    assert patient["pregnancy_status"] == PREGNANT_NOW
+
+
+def test_a_record_already_filed_as_not_pregnant_is_not_rewritten() -> None:
+    """"History of prior pregnancy (not currently pregnant...)" contains the word, and reading for
+    the word alone would have rewritten every one of the hundred and forty-three that say it."""
+    patient = {"pregnancy_status": FILED_AS_PAST, "medical_conditions": []}
+    settled(patient, [visit("-4 months", "Normal labour, live birth at term.", "Delivery")])
+    assert patient["pregnancy_status"] == FILED_AS_PAST
+
+
+def test_an_empty_record_finishes_no_pregnancy() -> None:
+    assert the_pregnancy_already_over([]) is None
