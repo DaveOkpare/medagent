@@ -14,8 +14,10 @@ from sampling.let_the_link_point_at_the_right_visit import (
     stands_on_its_own,
     the_nearest_fitting,
     the_nearest_sharing_its_words,
+    citing_as_it_did,
     themes_following_its_segments,
     visits_of,
+    what_each_segment_cites,
     with_room_to_answer,
 )
 from sampling.what_a_chat_topic_is_coded_as import learned_from
@@ -204,6 +206,39 @@ def test_a_recast_segment_takes_its_session_theme_with_it() -> None:
 
 def test_a_record_with_no_sessions_settles_without_complaint() -> None:
     assert sum(settled({}, [], TYPHOID).values()) == 0
+
+
+# ---- a record that will not settle ---------------------------------------------------------------
+
+
+def test_a_record_that_goes_round_in_a_circle_keeps_what_it_arrived_with() -> None:
+    """Spreading a citation off an over-used visit frees that visit to be the nearest fitting one
+    again, and the two corrections hand it back and forth. Which state the record landed in would
+    then depend on how many times the pass had been run."""
+    visits = [visit(1, 30, ("Typhoid fever", "A01.0")), visit(2, 20, ("Enteric fever", "A01.4")),
+              visit(3, 10, ("Typhoid fever", "A01.0"))]
+    held = record(session("S-001", 9, segment("Typhoid fever", 1)),
+                  session("S-002", 8, segment("Typhoid fever", 1)),
+                  session("S-003", 7, segment("Typhoid fever", 1)),
+                  session("S-004", 6, segment("Typhoid fever", 1)))
+    settled(held, visits, TYPHOID)
+    once = what_each_segment_cites(held)
+    settled(held, visits, TYPHOID)
+    assert what_each_segment_cites(held) == once, "a second pass changed what the first settled"
+
+
+def test_a_record_can_be_put_back_to_a_state_it_held() -> None:
+    held = record(session("S-001", 1, segment("Typhoid fever", 1, 2)))
+    was = what_each_segment_cites(held)
+    held["sessions"][0]["segments"][0]["linked_emr_event_indices"] = [7]
+    citing_as_it_did(held, was)
+    assert what_each_segment_cites(held) == was
+
+
+def test_what_a_record_cites_is_one_comparable_value() -> None:
+    held = record(session("S-001", 1, segment("Typhoid fever", 1)))
+    assert what_each_segment_cites(held) == what_each_segment_cites(held)
+    assert isinstance(what_each_segment_cites(held), tuple)
 
 
 # ---- the invariants, asserted against the stored cohorts -----------------------------------------

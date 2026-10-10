@@ -95,10 +95,6 @@ AN_EMERGENCY_IS_RECORDED_WITHIN_DAYS = 14.0
 # one visit frees that visit to be the nearest fitting one for a link elsewhere, so a record needs
 # more than one pass; reaching this bound would mean two rules are undoing each other.
 A_RECORD_SETTLES_WITHIN_SWEEPS = 8
-# And how many sweeps of the whole corpus. What a topic is coded as is read off the links the
-# corpus makes, so correcting the links moves the reading a little: a pass that ran once left two
-# links it would have corrected had it looked again. Re-reading between sweeps settles that.
-THE_CORPUS_SETTLES_WITHIN_SWEEPS = 5
 # Where a segment's scene-setting ends and its persona notes begin.
 THE_PERSONA_NOTES_OPEN = "Persona guardrails for this segment:"
 # How a segment's scene names the person speaking, before it says what they are doing.
@@ -385,11 +381,19 @@ def _would_orphan_a_dispatch(segment: Dict[str, Any], named: str, conversation: 
 
 def _the_nearest_after(named: str, conversation: Asked, was: float,
                        learned: Learned) -> Optional[int]:
-    """The nearest fitting visit that is a different occasion from the one cited."""
+    """The nearest fitting visit that answers the staleness this correction is for.
+
+    The visit has to be a different occasion from the one cited, and it has to be recent enough
+    that the citation is not stale again once moved. Without that second condition a stale link
+    could be moved to a visit still over a year old, which left it to be moved again next sweep,
+    and together with the rule that spreads citations off an over-used visit the two settled into
+    a cycle of forty corrections that never came out.
+    """
     nearer = {index: both
               for index, both in with_room_to_answer(conversation.behind,
                                                      conversation.record).items()
-              if both[0] < was - A_NEARER_VISIT_IS_AT_LEAST_DAYS}
+              if both[0] < was - A_NEARER_VISIT_IS_AT_LEAST_DAYS
+              and both[0] - conversation.when <= A_CITATION_GOES_STALE_AFTER_DAYS}
     return the_nearest_fitting(named, nearer, learned)
 
 
@@ -464,15 +468,70 @@ def settled(record: Dict[str, Any], encounters: List[Dict[str, Any]],
     held = visits_of(encounters)
     counted = {"pointed elsewhere": 0, "brought forward": 0, "left standing alone": 0,
                "spread off one visit": 0, "past session that was not past": 0}
+    # Every state the record has been in. One sweep's corrections can be another's to undo --
+    # spreading a citation off an over-used visit frees it to be the nearest fitting one again --
+    # so a record can flip between two states for as many sweeps as it is given. Stopping when a
+    # state comes round again leaves the record in one of them rather than wherever the sweep
+    # budget happened to run out, and stops the pass reporting eight corrections for ever over
+    # data not one link of which was changing.
+    held_at_first = previous = what_each_segment_cites(record)
+    been = {held_at_first}
     for _ in range(A_RECORD_SETTLES_WITHIN_SWEEPS):
         took = links_pointed_at_the_right_visit(record, held, learned)
         took["spread off one visit"] = citations_spread(record, held, learned)
         took["past session that was not past"] = past_sessions_that_are_earlier(record)
-        if not sum(took.values()):
+        now = what_each_segment_cites(record)
+        if now == previous:
             break
+        if now in been:
+            # The record is going round in a circle: a citation spread off an over-used visit
+            # frees that visit to be the nearest fitting one again, and the two corrections hand
+            # it back and forth. Which of the two states it lands in would then depend on how
+            # many times the pass had been run, so it keeps the one it arrived with and this
+            # record is left alone.
+            citing_as_it_did(record, held_at_first)
+            return {correction: 0 for correction in counted}
+        been.add(now)
+        previous = now
         for correction, how_many in took.items():
             counted[correction] += how_many
     return counted
+
+
+def citing_as_it_did(record: Dict[str, Any], state: Tuple) -> None:
+    """Put a record's citations back to a state it held earlier, in place.
+
+    Args:
+        record: The patient's conversations, corrected in place.
+        state: What each segment cited then, as `what_each_segment_cites` reports it.
+    """
+    held = {(session, segment): cited for session, segment, *cited in state}
+    for session in record.get("sessions") or []:
+        for segment in session.get("segments") or []:
+            cited = held.get((str(session.get("session_id")), str(segment.get("segment_id"))))
+            if cited is None:
+                continue
+            visits, sessions, kind = cited
+            segment["linked_emr_event_indices"] = list(visits)
+            segment["linked_past_session_ids"] = list(sessions)
+            segment["discussion_type"] = kind
+
+
+def what_each_segment_cites(record: Dict[str, Any]) -> Tuple:
+    """What every segment in a record cites, as one value two sweeps can be compared by.
+
+    Args:
+        record: The patient's conversations.
+
+    Returns:
+        The visits, past sessions and kind of each segment, in a fixed order.
+    """
+    return tuple((str(session.get("session_id")), str(segment.get("segment_id")),
+                  tuple(segment.get("linked_emr_event_indices") or []),
+                  tuple(segment.get("linked_past_session_ids") or []),
+                  str(segment.get("discussion_type")))
+                 for session in record.get("sessions") or []
+                 for segment in session.get("segments") or [])
 
 
 def _loaded() -> Dict[str, Tuple[Dict[str, Any], Dict[str, Any]]]:
@@ -496,20 +555,22 @@ def main() -> None:
 
 
 def _swept(loaded: Dict[str, Tuple[Dict[str, Any], Dict[str, Any]]]) -> Dict[str, Dict[str, int]]:
-    """Settle every record, re-reading what each topic is coded as, until nothing moves."""
+    """Settle every record against one fixed reading of what each topic is coded as.
+
+    The reading is taken once and then held. Taking it again between sweeps seemed thorough and is
+    the opposite: what a topic is coded as is read off the links being corrected, so each sweep
+    judged by a reading the sweep before it had moved, and the corpus settled into a cycle of
+    forty corrections that came back however many times the pass ran. Held fixed, every record
+    settles against it, and a later run that reads the corpus afresh finds a little left to do
+    once and nothing after that.
+    """
+    # Read across both cohorts: a topic one cohort uses twice, the other uses thirty times.
+    learned = learned_from((seeds, emr) for emr, seeds in loaded.values())
     counted: Dict[str, Dict[str, int]] = {cohort: {} for cohort in loaded}
-    for _ in range(THE_CORPUS_SETTLES_WITHIN_SWEEPS):
-        # Read across both cohorts: a topic one cohort uses twice, the other uses thirty times.
-        learned = learned_from((seeds, emr) for emr, seeds in loaded.values())
-        moved = 0
-        for cohort, (emr, seeds) in loaded.items():
-            for mrn, record in seeds.items():
-                for correction, how_many in settled(record, emr.get(mrn) or [],
-                                                    learned).items():
-                    counted[cohort][correction] = counted[cohort].get(correction, 0) + how_many
-                    moved += how_many
-        if not moved:
-            break
+    for cohort, (emr, seeds) in loaded.items():
+        for mrn, record in seeds.items():
+            for correction, how_many in settled(record, emr.get(mrn) or [], learned).items():
+                counted[cohort][correction] = counted[cohort].get(correction, 0) + how_many
     return counted
 
 
