@@ -128,3 +128,47 @@ def test_a_patient_with_no_age_on_file_is_left_alone() -> None:
 def test_a_visit_with_no_date_is_left_alone() -> None:
     encounters = [{"metadata": {"date_offset": ""}, "note": {"note": {"subjective": "6 year old"}}}]
     assert ages_settled({"age": 6.0}, encounters) == 0
+
+
+# ---- an age written in the abbreviated form -------------------------------------------------------
+
+
+def test_an_age_written_as_an_abbreviation_is_corrected_too() -> None:
+    """The pattern for prose wants the word "old" after the unit, so "19 y/o" escaped it and a
+    patient put at nineteen when she was fourteen went uncorrected through every run."""
+    assert restated("Patient (Eric Nsengiyumva, 19 y/o) presents", 14.8) \
+        == "Patient (Eric Nsengiyumva, 15 y/o) presents"
+
+
+def test_every_shape_of_the_abbreviation_is_read() -> None:
+    assert restated("a 70 y/o man", 68.4) == "a 68 y/o man"
+    assert restated("a 70 y.o. man", 68.4) == "a 68 y.o. man"
+    assert restated("a 70 yo man", 68.4) == "a 68 yo man"
+    assert restated("a 70 yrs old man", 68.4) == "a 68 yrs old man"
+    assert restated("70 years of age", 68.4) == "68 years of age"
+
+
+def test_an_abbreviation_that_already_agrees_is_untouched() -> None:
+    assert restated("a 68 y/o man", 68.4) == "a 68 y/o man"
+
+
+def test_a_threshold_written_as_an_abbreviation_is_not_the_patient_s_age() -> None:
+    """"A mammogram when she reaches 35 years of age" says nothing about how old she is now."""
+    written = "a mammogram will be arranged only when she reaches 35 years of age"
+    assert restated(written, 21.1) == written
+
+
+def test_a_patient_too_young_for_the_abbreviation_is_written_out_in_full() -> None:
+    """There is no saying a four-month-old in years, so the long form takes over."""
+    assert "month" in restated("the 3 y/o", 0.33)
+
+
+def test_a_year_is_the_most_a_note_may_be_out_by() -> None:
+    """A year and a half was the viewer's figure and left eighteen notes a year or more out."""
+    assert restated(f"a 50{HYPHEN}year{HYPHEN}old trader", 48.6) \
+        == f"a 49{HYPHEN}year{HYPHEN}old trader"
+
+
+def test_a_note_rounding_within_the_year_is_left_alone() -> None:
+    written = f"a 49{HYPHEN}year{HYPHEN}old trader"
+    assert restated(written, 48.6) == written

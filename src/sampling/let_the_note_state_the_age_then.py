@@ -39,6 +39,15 @@ AN_AGE_IN_PROSE = re.compile(
     rf"\b(\d{{1,3}}(?:\.\d{{1,2}})?){A_HYPHEN}(year|month|week|day)s?{A_HYPHEN}"
     rf"(?:(\d{{1,2}}){A_HYPHEN}(month|week|day)s?{A_HYPHEN})?old\b", re.I)
 A_YEAR_HOLDS = {"year": 1.0, "month": 1 / 12.0, "week": 7 / 365.25, "day": 1 / 365.25}
+# How a note abbreviates an age, which is always in years: "19 y/o", "70 y.o.", "43 yrs old",
+# "35 years of age". The pattern above wants the word "old" after the unit, so an age written this
+# way escaped it entirely, and a patient put at nineteen when she was fourteen went uncorrected
+# through every run of this pass.
+AN_AGE_ABBREVIATED = re.compile(
+    r"\b(\d{1,3}(?:\.\d)?)(\s*)(y/o\b|y\.o\.|yo\b|yrs?\.?\s+old\b|years?\s+of\s+age\b)", re.I)
+# An abbreviation says nothing but years, so a patient who turns out to be younger than this is
+# written out in the long form instead of being squeezed into "0 y/o".
+AN_ABBREVIATION_NEEDS_YEARS = 1.0
 
 # An age that belongs to somebody the patient brought with them, or to nobody.
 SOMEBODY_ELSES = re.compile(r"\b(?:her|his|their|my|our|patient'?s)\s+(?:\w+\s+)?$", re.I)
@@ -48,7 +57,8 @@ A_RELATIVE_FOLLOWS = re.compile(r"^[\s,]*(?:\w+\s+)?(?:mother|father|son|daughte
 NOT_A_PERSON_FOLLOWS = re.compile(r"^[\s,]*(?:review|scar|wound|lesion|history|injury|record|note|"
                                   r"visit|appointment|referral|result|report|admission)\b", re.I)
 A_THRESHOLD_PRECEDES = re.compile(r"(?:>|<|≥|≤|if|over|under|above|below|older than|"
-                                  r"younger than|at least|more than|less than)\s*$", re.I)
+                                  r"younger than|at least|more than|less than|reaches|reach|"
+                                  r"turns|turn|until|from|after|before|by|once)\s*$", re.I)
 AN_ARTICLE_PRECEDES = re.compile(r"\b(a|an)(\s+)$", re.I)
 # How far back and forward a phrase is read for whose age it is.
 THE_WORDS_AROUND_IT = 24
@@ -56,7 +66,10 @@ THE_WORDS_AROUND_IT = 24
 # A stated age this far from the truth is a slip rather than the rounding a coarse date leaves behind.
 # The figure is the viewer's own tolerance: a share of the age instead let a note call an
 # eighty-year-old sixty-five, and the verifier reads that as the mismatch it is.
-AGREES_WITHIN_YEARS = 1.5
+# A year and a half was the viewer's own figure and too loose to be worth correcting towards: it
+# left eighteen notes putting a patient a year or more from the age they were, because a year and
+# a quarter is inside it. A year is the most a note can be out and still be rounding.
+AGREES_WITHIN_YEARS = 1.0
 # Under these ages a year and a half of slack hides a newborn written up as a toddler, so the slack
 # tightens: a quarter for a toddler, because a clinic calls a twenty-two-month-old a two-year-old and
 # means it, and a fortnight for a baby, because five days old and five weeks old are not the same
@@ -170,7 +183,16 @@ def restated(section: str, then: float) -> str:
             return found.group(0)
         return as_the_record_writes_it(then, _hyphen_of(found.group(0)))
 
+    def _settled_abbreviation(found: re.Match) -> str:
+        stated = float(found.group(1))
+        if not _is_the_patients_own(section, found) or not _is_out(stated, then):
+            return found.group(0)
+        if then < AN_ABBREVIATION_NEEDS_YEARS:
+            return as_the_record_writes_it(then, " ")
+        return f"{round(then)}{found.group(2)}{found.group(3)}"
+
     rewritten = AN_AGE_IN_PROSE.sub(_settled, section)
+    rewritten = AN_AGE_ABBREVIATED.sub(_settled_abbreviation, rewritten)
     return _articles_agreeing(rewritten)
 
 

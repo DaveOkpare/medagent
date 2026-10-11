@@ -76,6 +76,11 @@ TIDIED = (
 # How far back the corpus models a conversation, and where one outside that window goes instead.
 A_CONVERSATION_IS_WITHIN_DAYS = 720.0
 AND_MOVES_NO_FURTHER_BACK_THAN = 700.0
+# Where a record cannot shift far enough -- it has visits too recent to push into the future --
+# the stray conversation moves on its own instead. It keeps its place in the order, and it keeps
+# its citations only if they stay close enough to still be the visit it is about: the viewer calls
+# a look-back at an acute illness more than two years old a `stale_acute_link`.
+A_CITATION_STAYS_WITHIN_DAYS = 720.0
 
 
 def without_calendar_dates(written: str) -> str:
@@ -189,6 +194,74 @@ def brought_inside_the_window(patient: Dict[str, Any], encounters: List[Dict[str
     return moved
 
 
+def the_conversation_outside_the_window(record: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The one conversation a record holds beyond the window, where it holds exactly one.
+
+    Args:
+        record: The patient's conversations.
+
+    Returns:
+        The session, or `None` where none is outside the window or more than one is.
+    """
+    outside = [session for session in record.get("sessions") or []
+               if (when := parse_date_offset_days_ago(str(session.get("date_offset") or "")))
+               is not None and when > A_CONVERSATION_IS_WITHIN_DAYS]
+    return outside[0] if len(outside) == 1 else None
+
+
+def may_move_on_its_own(session: Dict[str, Any], record: Dict[str, Any],
+                        encounters: List[Dict[str, Any]]) -> bool:
+    """Whether one conversation can be brought inside the window without stranding anything.
+
+    Args:
+        session: The conversation to move.
+        record: The patient's conversations, read for the order the move has to keep.
+        encounters: The patient's visits, read for how far its citations would then reach back.
+
+    Returns:
+        Whether the move is safe to make.
+    """
+    others = [when for other in record.get("sessions") or [] if other is not session
+              if (when := parse_date_offset_days_ago(str(other.get("date_offset") or "")))
+              is not None]
+    if others and max(others) >= AND_MOVES_NO_FURTHER_BACK_THAN:
+        return False
+    cited = {(encounter.get("metadata") or {}).get("event_index"): when
+             for encounter in encounters
+             if (when := _when_a_visit_happened(encounter)) is not None}
+    reaches = [cited[index] - AND_MOVES_NO_FURTHER_BACK_THAN
+               for segment in session.get("segments") or []
+               for index in segment.get("linked_emr_event_indices") or [] if index in cited]
+    return all(reach <= A_CITATION_STAYS_WITHIN_DAYS for reach in reaches)
+
+
+def _when_a_visit_happened(encounter: Dict[str, Any]) -> Optional[float]:
+    """How many days ago a visit happened."""
+    return parse_date_offset_days_ago(str((encounter.get("metadata") or {}).get("date_offset")
+                                          or ""))
+
+
+def brought_inside_on_its_own(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
+                              record: Dict[str, Any]) -> int:
+    """Move one stray conversation to the edge of the window, in place.
+
+    Args:
+        patient: The patient, whose record this is.
+        encounters: The patient's visits.
+        record: The patient's conversations, corrected in place.
+
+    Returns:
+        How many conversations were moved.
+    """
+    if the_shift_that_brings_it_inside(encounters, record):
+        return 0
+    session = the_conversation_outside_the_window(record)
+    if session is None or not may_move_on_its_own(session, record, encounters):
+        return 0
+    session["date_offset"] = f"-{AND_MOVES_NO_FURTHER_BACK_THAN:g} days"
+    return 1
+
+
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Keep one cohort's records to the corpus's own clock."""
     patients_file, emr_file, seed_file = COHORT_FILES[cohort]
@@ -199,11 +272,15 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     moved = sum(brought_inside_the_window(patient, emr.get(patient["mrn_no"]) or [],
                                           seeds.get(patient["mrn_no"]) or {})
                 for patient in patients)
+    alone = sum(brought_inside_on_its_own(patient, emr.get(patient["mrn_no"]) or [],
+                                          seeds.get(patient["mrn_no"]) or {})
+                for patient in patients)
     if not dry_run:
         write(DATA_DIR / patients_file, patients)
         write(DATA_DIR / emr_file, emr)
         write(DATA_DIR / seed_file, seeds)
-    return {"dates taken out": passages, "dates shifted inside the window": moved}
+    return {"dates taken out": passages, "dates shifted inside the window": moved,
+            "conversations moved on their own": alone}
 
 
 def main() -> None:
