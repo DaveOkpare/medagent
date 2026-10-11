@@ -205,7 +205,7 @@ def _the_latest_visit(segment: Dict[str, Any], visits: List[Tuple[int, Set[str],
 
 def _tidy(patient: Dict[str, Any], record: Dict[str, Any]) -> None:
     """Drop the sessions a removal emptied, renegotiate the rest, and leave one current."""
-    from sampling.move_the_unrelated_chats_out import _the_last_session_is_current
+    from sampling.move_the_unrelated_chats_out import the_last_session_is_current
 
     profile = record.get("linguistic_profile") or {}
     sessions = [session for session in record.get("sessions") or [] if session.get("segments")]
@@ -218,7 +218,7 @@ def _tidy(patient: Dict[str, Any], record: Dict[str, Any]) -> None:
         rescale_session(session, normalised(raw_multiplier(patient, profile), 1.0), profile, Counter())
         session["tool_list"] = rebuild_session_tool_list(session, is_first_session=session is sessions[0])
     if sessions and not any(session.get("is_current") for session in sessions):
-        _the_last_session_is_current(record)
+        the_last_session_is_current(record)
 
 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:

@@ -3,7 +3,7 @@
 import random
 
 from sampling.mark_train_validation_split import held_out_patients, patient_stratum
-from sampling.move_the_unrelated_chats_out import _is_groundless, a_patient_beside
+from sampling.move_the_unrelated_chats_out import a_patient_beside, is_groundless
 
 
 def patient(mrn: str, tier: str = "Tier 1: Acute / Simple Cases/Illnesses", notes: bool = True) -> dict:
@@ -54,12 +54,12 @@ def test_holding_none_out_holds_none():
 
 
 def test_a_session_citing_nothing_can_move():
-    assert _is_groundless(session())
+    assert is_groundless(session())
 
 
 def test_a_session_citing_a_visit_cannot():
     """It belongs to whoever owns the visit; carrying it across takes the citation nowhere."""
-    assert not _is_groundless(session(3))
+    assert not is_groundless(session(3))
 
 
 def test_the_new_patient_is_of_the_same_country_and_kind():
@@ -92,31 +92,31 @@ def test_the_same_move_mints_the_same_person_twice():
 
 # ---- what moving a conversation must not break ----------------------------------------------------
 
-from sampling.move_the_unrelated_chats_out import _renamed, _the_last_session_is_current  # noqa: E402
+from sampling.move_the_unrelated_chats_out import renamed_throughout, the_last_session_is_current  # noqa: E402
 
 
 def test_the_conversation_takes_the_new_patient_s_name():
     """A chat that calls the patient by somebody else's name is the defect this move avoids."""
     moved = {"segments": [{"details": "Theoneste Mukandayisenga opens with a sore ankle. Theoneste is 14."}]}
-    _renamed(moved, "Theoneste Mukandayisenga", "Jean Claude Ntirenganya")
+    renamed_throughout(moved, "Theoneste Mukandayisenga", "Jean Claude Ntirenganya")
     assert "Theoneste" not in moved["segments"][0]["details"]
     assert "Jean Claude" in moved["segments"][0]["details"]
 
 
 def test_a_given_name_on_its_own_moves_too():
     moved = {"segments": [{"details": "Theoneste says it hurts."}]}
-    _renamed(moved, "Theoneste Mukandayisenga", "Jean Claude Ntirenganya")
+    renamed_throughout(moved, "Theoneste Mukandayisenga", "Jean Claude Ntirenganya")
     assert moved["segments"][0]["details"] == "Jean Claude says it hurts."
 
 
 def test_a_record_left_without_a_current_session_gets_one():
     """Taking a conversation away can take the current one, and nobody is talking to that record."""
     record = {"sessions": [{"session_id": "S-001"}, {"session_id": "S-002"}]}
-    _the_last_session_is_current(record)
+    the_last_session_is_current(record)
     assert record["sessions"][-1]["is_current"] is True
 
 
 def test_a_record_that_still_has_a_current_session_is_left_alone():
     record = {"sessions": [{"session_id": "S-001", "is_current": True}, {"session_id": "S-002"}]}
-    _the_last_session_is_current(record)
+    the_last_session_is_current(record)
     assert record["sessions"][-1].get("is_current") is None

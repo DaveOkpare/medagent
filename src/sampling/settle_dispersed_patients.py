@@ -232,14 +232,21 @@ def _without_the_repeated_exchange(seed: Dict[str, Any], patient: Dict[str, Any]
             kept.append(segment)
         if not dropped:
             continue
-        session["segments"] = _renumbered(sorted(kept, key=lambda item: str(item.get("segment_id"))))
+        session["segments"] = renumbered(sorted(kept, key=lambda item: str(item.get("segment_id"))))
         rescale_session(session, normalised(raw_multiplier(patient, profile), 1.0), profile, Counter())
         session["tool_list"] = rebuild_session_tool_list(session, is_first_session=True)
     return dropped
 
 
-def _renumbered(segments: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """The segments with ids and positions counted from the start of the session they are now in."""
+def renumbered(segments: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The segments with ids and positions counted from the start of the session they are now in.
+
+    Args:
+        segments: The session's segments, renumbered in place.
+
+    Returns:
+        The same segments.
+    """
     for position, segment in enumerate(segments, start=1):
         segment["segment_id"] = f"SEG-{position:02d}"
         when = segment.get("when")

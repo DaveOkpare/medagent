@@ -82,6 +82,8 @@ AN_ADULT_IS_FROM = 12.0
 A_BABY_CANNOT_SPEAK_UNTIL = 2.0
 A_NEWBORN_IS_UNTIL = 28 / DAYS_PER_YEAR
 A_PSYCHOSIS_IS_LATE_FROM = 40.0
+# The age from which a patient is guarded against becoming confused as a matter of course.
+A_DELIRIUM_IS_GUARDED_AGAINST_FROM = 60.0
 THE_MCHAT_SCREENS_FROM = 16 / 12
 AND_UNTIL = 30 / 12
 
@@ -108,6 +110,14 @@ WHAT_DOES_NOT_SUIT = (
     # A newborn has not had this before.
     NotForTheseYears(re.compile(r"(\b\w+)\s+again\s+has\b", re.I), r"\1 has",
                      suits_from=A_NEWBORN_IS_UNTIL),
+    # Precautions against delirium are what an older patient at risk of becoming confused needs,
+    # and a patient delirious from sepsis, surgery or withdrawal needs them at any age. What a
+    # young adult admitted with an acute psychosis needs is the work-up that rules an organic
+    # cause out, which is why the rule asks for the psychosis and not for the age alone.
+    NotForTheseYears(re.compile(r"\bdelirium precautions\b", re.I),
+                     "screening for an organic cause",
+                     suits_from=A_DELIRIUM_IS_GUARDED_AGAINST_FROM,
+                     needs=re.compile(r"psychotic disorder|psychosis|schizophren", re.I)),
     # A dose stated per kilogram is how a child is prescribed for. An adult's dose is a fixed
     # one, and the annotation beside it is the clearest sign the line was written for somebody
     # smaller -- one of these read "Amoxicillin 1000 mg PO twice daily (~23 mg/kg)".

@@ -270,9 +270,12 @@ def past_sessions_that_are_earlier(record: Dict[str, Any]) -> int:
         asked = when.get(str(session.get("session_id")))
         for segment in session.get("segments") or []:
             cited = segment.get("linked_past_session_ids") or []
+            # A link to a session the record no longer holds goes as well. Taking a conversation
+            # off a record can take the session it was the whole of, and a citation of a session
+            # that is not there says the conversation follows from nothing.
             kept = [past for past in cited
-                    if asked is None or when.get(str(past)) is None
-                    or when[str(past)] > asked]
+                    if asked is None or (str(past) in when and when[str(past)] is not None
+                                         and when[str(past)] > asked)]
             if kept != cited:
                 segment["linked_past_session_ids"] = kept
                 dropped += len(cited) - len(kept)

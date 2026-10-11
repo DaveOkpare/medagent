@@ -45,13 +45,21 @@ WRONGLY_FILED: Tuple[Tuple[str, str, str], ...] = (
 THEIR_OWN: Tuple[str, ...] = ("mrn_no", "name", "phone_number", "address", "coordinates")
 
 
-def _next_record_number(patients: List[Dict[str, Any]]) -> str:
-    """The record number after the highest one in use."""
-    highest = max(int(patient["mrn_no"][2:]) for patient in patients)
-    return f"PT{highest + 1:06d}"
+def the_next_record_number(patients: List[Dict[str, Any]]) -> str:
+    """The record number after the highest one in use, in the cohort's own prefix.
+
+    Args:
+        patients: The cohort.
+
+    Returns:
+        The next record number.
+    """
+    prefix = str(patients[0]["mrn_no"])[:2] if patients else "PT"
+    highest = max(int(str(patient["mrn_no"])[2:]) for patient in patients)
+    return f"{prefix}{highest + 1:06d}"
 
 
-def _a_name_for(patients: List[Dict[str, Any]], nationality: str, sex: str, seed: str) -> str:
+def a_name_for(patients: List[Dict[str, Any]], nationality: str, sex: str, seed: str) -> str:
     """A name of this culture that nobody in the cohort already carries."""
     taken = {patient["name"] for patient in patients}
     free = [name for name in candidate_names(nationality, sex) if name not in taken]
@@ -62,7 +70,7 @@ def _a_name_for(patients: List[Dict[str, Any]], nationality: str, sex: str, seed
 
 
 def a_patient_beside(source: Dict[str, Any], patients: List[Dict[str, Any]],
-                     seed: str) -> Optional[Dict[str, Any]]:
+                     seed: str, called: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """A new patient who could have had this conversation, built beside the one who could not.
 
     They live where the conversation's clinic and language belong -- the same country, the same kind
@@ -74,16 +82,19 @@ def a_patient_beside(source: Dict[str, Any], patients: List[Dict[str, Any]],
         source: The patient the conversation is leaving.
         patients: The cohort, read for what is already taken.
         seed: What to draw the name from, so a rerun gives the same person.
+        called: A name to give them, for a caller that knows of one this module's own pool does
+            not. The pool is keyed by country and sex and is empty for a few of them, which is no
+            reason for a patient not to exist.
 
     Returns:
         The new patient, or `None` where this culture has no spare name to give them.
     """
-    name = _a_name_for(patients, source["nationality"], source["sex"], seed)
+    name = called or a_name_for(patients, source["nationality"], source["sex"], seed)
     if not name:
         return None
     minted = {key: value for key, value in source.items() if key not in THEIR_OWN}
     minted.update({
-        "mrn_no": _next_record_number(patients),
+        "mrn_no": the_next_record_number(patients),
         "name": name,
         "phone_number": phone_number(source["nationality"], seed),
         "address": source.get("address"),
@@ -102,8 +113,13 @@ def _given_name(name: str) -> str:
     return " ".join(parts[:-1]) if len(parts) > 1 else name
 
 
-def _renamed(session: Dict[str, Any], was: str, now: str) -> None:
+def renamed_throughout(session: Dict[str, Any], was: str, now: str) -> None:
     """Put the new patient's name through the conversation, in place.
+
+    Args:
+        session: The conversation, corrected in place.
+        was: The name it was written for.
+        now: The name it is written for now.
 
     A brief written for Theoneste says Theoneste in every paragraph, and a chat that calls the
     patient by somebody else's name is the defect this move exists to avoid, not a smaller one.
@@ -120,8 +136,11 @@ def _renamed(session: Dict[str, Any], was: str, now: str) -> None:
             segment[field] = value
 
 
-def _the_last_session_is_current(record: Dict[str, Any]) -> None:
+def the_last_session_is_current(record: Dict[str, Any]) -> None:
     """Leave the record with exactly one current session: the latest one it still has.
+
+    Args:
+        record: The patient's conversations, corrected in place.
 
     Taking a conversation away can take the current one, and a record with none is a record nobody
     is talking to.
@@ -132,7 +151,7 @@ def _the_last_session_is_current(record: Dict[str, Any]) -> None:
     sessions[-1]["is_current"] = True
 
 
-def _is_groundless(session: Dict[str, Any]) -> bool:
+def is_groundless(session: Dict[str, Any]) -> bool:
     """Whether a session cites no visit, so it can move without taking a citation with it."""
     return not any(segment.get("linked_emr_event_indices") or segment.get("linked_past_session_ids")
                    for segment in session.get("segments") or [])
@@ -156,16 +175,16 @@ def moved(patients: List[Dict[str, Any]], seeds: Dict[str, Any]) -> List[Tuple[s
         if record is None or source is None:
             continue
         session = next((item for item in record["sessions"] if item["session_id"] == session_id), None)
-        if session is None or not _is_groundless(session):
+        if session is None or not is_groundless(session):
             continue
         minted = a_patient_beside(source, patients, f"{mrn}/{session_id}")
         if minted is None:
             continue
         record["sessions"] = [item for item in record["sessions"] if item["session_id"] != session_id]
-        _the_last_session_is_current(record)
+        the_last_session_is_current(record)
         session["is_eval"] = False
         session["is_current"] = True
-        _renamed(session, source["name"], minted["name"])
+        renamed_throughout(session, source["name"], minted["name"])
         patients.append(minted)
         seeds[minted["mrn_no"]] = {**{key: value for key, value in record.items() if key != "sessions"},
                                    "sessions": [{**session, "session_id": "S-001"}]}

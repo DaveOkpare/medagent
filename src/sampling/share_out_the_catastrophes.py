@@ -1083,7 +1083,7 @@ def _tidy_the_old_record(seed: Dict[str, Any], patient: Dict[str, Any],
         patient: The old patient, whose way of talking sets how long a session runs.
         profile: Their chat style.
     """
-    from sampling.move_the_unrelated_chats_out import _the_last_session_is_current
+    from sampling.move_the_unrelated_chats_out import the_last_session_is_current
 
     sessions = [session for session in seed.get("sessions") or [] if session.get("segments")]
     if not sessions:
@@ -1100,7 +1100,7 @@ def _tidy_the_old_record(seed: Dict[str, Any], patient: Dict[str, Any],
                                                   segment.get("linked_past_session_ids") or []
                                                   if item in remaining]
     if not any(session.get("is_current") for session in sessions):
-        _the_last_session_is_current(seed)
+        the_last_session_is_current(seed)
 
 
 def the_next_record_number(patients: Sequence[Dict[str, Any]]) -> Tuple[str, int]:

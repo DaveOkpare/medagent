@@ -109,15 +109,29 @@ def test_the_first_segment_of_a_chat_has_nothing_before_it():
 
 
 def test_a_later_segment_is_given_the_one_before_it():
-    session = next(s for s in _real_record()["sessions"] if len(s["segments"]) > 1)
+    session = _a_session_of_at_least(2)
     block = preceding_segment_block(session, session["segments"][1]["segment_id"])
     assert session["segments"][0]["segment_id"] in block
     assert session["segments"][0]["specific_condition_name"] in block
     assert session["segments"][1]["specific_condition_name"] not in block
 
 
+def _a_session_of_at_least(segments: int):
+    """Any stored session holding this many segments.
+
+    One record's own sessions are the wrong thing to look in: the pass that moves a surplus
+    conversation off a record thins its sessions, and a test that insists on three segments in
+    PT000001 fails for a reason that has nothing to do with what it is testing.
+    """
+    for record in _load("session_seeds.json").values():
+        for session in record.get("sessions") or []:
+            if len(session.get("segments") or []) >= segments:
+                return session
+    raise AssertionError(f"no stored session holds {segments} segments")
+
+
 def test_a_segment_is_never_shown_a_later_one():
-    session = next(s for s in _real_record()["sessions"] if len(s["segments"]) > 2)
+    session = _a_session_of_at_least(3)
     block = preceding_segment_block(session, session["segments"][1]["segment_id"])
     assert session["segments"][2]["specific_condition_name"] not in block
 
