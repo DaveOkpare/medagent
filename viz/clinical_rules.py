@@ -176,6 +176,12 @@ LONG_TERM_FAMILIES: dict[str, re.Pattern] = {
     "paraplegia / spinal cord injury": re.compile(r"parapleg|quadripleg|tetrapleg|spinal cord injury", re.I),
     "Down syndrome": re.compile(r"down syndrome|trisomy 21", re.I),
     "cerebral palsy": re.compile(r"cerebral palsy", re.I),
+    # A lost limb is permanent, and the visits it generates afterwards are about the prosthesis and
+    # the residual limb rather than about the amputation, so the listing and the encounters that
+    # support it are worded differently. Nothing here matches a prosthetic hip or heart valve.
+    "limb loss": re.compile(r"amputat|amputee|residual limb|transtibial|transfemoral|"
+                            r"acquired absence of (?:lower|upper) limb|"
+                            r"prosthetic (?:limb|fit|rehabilitation|assessment|discomfort)", re.I),
 }
 
 # A family match inside one of these names is a test, a risk or a screen, not a diagnosis.

@@ -1,0 +1,258 @@
+"""Letting every order be a drug the patient it is written for can take."""
+
+from typing import Any, Dict, List
+
+import pytest
+
+from sampling.let_the_drug_be_one_the_patient_can_take import (
+    AN_ANTIPLATELET_DOSE_MG,
+    AS_THESE_NOTES_SHOULD_READ,
+    A_FAILING_FILTRATION,
+    INSTEAD_OF_AN_NSAID_IN_CIRRHOSIS,
+    INSTEAD_OF_AN_NSAID_IN_KIDNEY_FAILURE,
+    INSTEAD_OF_METFORMIN,
+    INSTEAD_OF_NITROFURANTOIN,
+    InsteadGive,
+    corrected_for,
+    is_an_nsaid,
+    is_refused_at,
+    is_sustained_below,
+    the_filtration_rate_by,
+    the_filtration_rates_in,
+    the_prose_for,
+    what_to_give_instead,
+)
+
+THIN = " "
+
+
+def order(drug: str, dosage: float = 400.0, unit: str = "mg", route: str = "oral",
+          frequency: str = "three times daily") -> Dict[str, Any]:
+    return {"drug_name": drug, "dosage": dosage, "dosage_unit": unit, "route": route,
+            "frequency": frequency, "duration": "5 days"}
+
+
+def visit(event: int, days: float, *orders: Dict[str, Any], egfr: float = None,
+          plan: str = "", conditions: List[str] = None) -> Dict[str, Any]:
+    labs = []
+    if egfr is not None:
+        labs = [{"panel_name": "Renal", "metrics": [
+            {"name": "Estimated Glomerular Filtration Rate",
+             "observed_value": f"{egfr:g} mL/min/1.73m2"}]}]
+    return {"metadata": {"event_index": event, "date_offset": f"-{days:g} days",
+                         "diagnoses": [{"name": name} for name in conditions or []]},
+            "lab_results": labs, "medications": list(orders), "note": {"note": {"plan": plan}}}
+
+
+# --- what counts as a drug the kidneys or liver have to deal with
+
+@pytest.mark.parametrize("drug", ["ibuprofen", "diclofenac", "naproxen", "celecoxib",
+                                  "meloxicam", "ketorolac", "indomethacin"])
+def test_a_named_nsaid_is_one(drug: str) -> None:
+    assert is_an_nsaid(drug, 400.0, "mg")
+
+
+def test_aspirin_is_an_nsaid_only_at_an_analgesic_dose() -> None:
+    assert is_an_nsaid("aspirin", 300.0, "mg")
+    assert is_an_nsaid("aspirin", 500.0, "mg")
+    assert not is_an_nsaid("aspirin", 75.0, "mg")
+    assert not is_an_nsaid("aspirin", 100.0, "mg")
+    assert not is_an_nsaid("aspirin", 150.0, "mg")
+
+
+def test_paracetamol_is_not_an_nsaid() -> None:
+    assert not is_an_nsaid("paracetamol", 1000.0, "mg")
+
+
+# --- the filtration rate the prescriber had
+
+def test_the_rate_is_the_most_recent_one_at_or_before_the_order() -> None:
+    measured = [(1000.0, 120.0), (500.0, 60.0), (100.0, 20.0)]
+    assert the_filtration_rate_by(1000.0, measured) == 120.0
+    assert the_filtration_rate_by(400.0, measured) == 60.0
+    assert the_filtration_rate_by(50.0, measured) == 20.0
+
+
+def test_a_rate_measured_only_afterwards_is_not_one_the_prescriber_had() -> None:
+    assert the_filtration_rate_by(1000.0, [(500.0, 20.0)]) is None
+    assert the_filtration_rate_by(None, [(500.0, 20.0)]) is None
+    assert the_filtration_rate_by(100.0, []) is None
+
+
+def test_the_rates_are_read_off_the_record_oldest_first() -> None:
+    encounters = [visit(1, 100, egfr=20.0), visit(2, 500, egfr=60.0)]
+    assert the_filtration_rates_in(encounters) == [(500.0, 60.0), (100.0, 20.0)]
+    assert the_filtration_rates_in(None) == []
+
+
+def test_a_fall_is_sustained_when_the_next_reading_is_low_too() -> None:
+    measured = [(1000.0, 120.0), (600.0, 29.0), (300.0, 9.0)]
+    assert is_sustained_below(500.0, measured)
+
+
+def test_one_bad_day_between_two_good_ones_is_not_a_sustained_fall() -> None:
+    measured = [(1000.0, 104.0), (600.0, 29.0), (300.0, 104.0)]
+    assert not is_sustained_below(500.0, measured)
+
+
+def test_a_normal_rate_is_not_a_fall_at_all() -> None:
+    assert not is_sustained_below(500.0, [(1000.0, 90.0), (300.0, 20.0)])
+
+
+def test_a_low_last_reading_has_nothing_to_corroborate_it() -> None:
+    assert not is_sustained_below(500.0, [(1000.0, 104.0), (600.0, 20.0)])
+
+
+# --- what to give instead
+
+def test_an_nsaid_in_cirrhosis_becomes_the_lower_paracetamol_dose() -> None:
+    assert what_to_give_instead(order("ibuprofen"), True, 90.0) == \
+        INSTEAD_OF_AN_NSAID_IN_CIRRHOSIS
+    assert INSTEAD_OF_AN_NSAID_IN_CIRRHOSIS.dosage == 500.0
+
+
+def test_an_nsaid_in_kidney_failure_becomes_the_full_paracetamol_dose() -> None:
+    assert what_to_give_instead(order("ibuprofen"), False, 19.0) == \
+        INSTEAD_OF_AN_NSAID_IN_KIDNEY_FAILURE
+    assert INSTEAD_OF_AN_NSAID_IN_KIDNEY_FAILURE.dosage == 1000.0
+
+
+def test_an_nsaid_with_sound_kidneys_and_liver_is_left_alone() -> None:
+    assert what_to_give_instead(order("ibuprofen"), False, 90.0) is None
+    assert what_to_give_instead(order("ibuprofen"), False, None) is None
+
+
+def test_a_topical_nsaid_is_left_alone_whatever_the_organ() -> None:
+    assert what_to_give_instead(order("diclofenac gel 1%", 1.0, "g", "topical"), True, 6.0) is None
+
+
+def test_low_dose_aspirin_stays_in_kidney_failure() -> None:
+    assert what_to_give_instead(order("aspirin", 75.0, "mg", frequency="once daily"),
+                                False, 10.0) is None
+
+
+def test_an_order_calling_500_mg_a_low_dose_is_brought_to_the_low_dose() -> None:
+    given = order("Acetylsalicylic acid (low-dose aspirin)", 500.0, "mg")
+    instead = what_to_give_instead(given, False, 10.0)
+    assert instead.dosage == AN_ANTIPLATELET_DOSE_MG
+    assert instead.drug == given["drug_name"]
+
+
+def test_nitrofurantoin_below_the_threshold_becomes_a_drug_that_reaches_the_urine() -> None:
+    assert what_to_give_instead(order("nitrofurantoin", 100.0, "mg"), False, 19.0) == \
+        INSTEAD_OF_NITROFURANTOIN
+
+
+def test_nitrofurantoin_above_the_threshold_is_left_alone() -> None:
+    assert what_to_give_instead(order("nitrofurantoin", 100.0, "mg"), False,
+                                A_FAILING_FILTRATION) is None
+
+
+def test_metformin_changes_only_on_a_sustained_fall() -> None:
+    given = order("metformin", 500.0, "mg", frequency="twice daily")
+    assert what_to_give_instead(given, False, 25.0, sustained=True) == INSTEAD_OF_METFORMIN
+    assert what_to_give_instead(given, False, 25.0, sustained=False) is None
+
+
+# --- the prose
+
+def test_a_mention_carrying_this_dose_is_rewritten() -> None:
+    rewrites = the_prose_for("ibuprofen", 400.0, "mg", INSTEAD_OF_AN_NSAID_IN_KIDNEY_FAILURE)
+    written = f"ibuprofen 400{THIN}mg orally three times daily for five days"
+    for finds_it, instead in rewrites:
+        written = finds_it.sub(instead, written)
+    assert written.startswith(f"paracetamol 1000{THIN}mg orally three times daily")
+
+
+def test_another_dose_of_the_same_drug_is_left_alone() -> None:
+    rewrites = the_prose_for("aspirin", 300.0, "mg", INSTEAD_OF_AN_NSAID_IN_CIRRHOSIS)
+    written = f"low-dose aspirin 75{THIN}mg for cardioprotection"
+    for finds_it, instead in rewrites:
+        written = finds_it.sub(instead, written)
+    assert written == f"low-dose aspirin 75{THIN}mg for cardioprotection"
+
+
+def test_a_bare_mention_is_rewritten_except_for_aspirin() -> None:
+    assert len(the_prose_for("ibuprofen", 400.0, "mg", INSTEAD_OF_AN_NSAID_IN_CIRRHOSIS)) == 2
+    assert len(the_prose_for("aspirin", 300.0, "mg", INSTEAD_OF_AN_NSAID_IN_CIRRHOSIS)) == 1
+
+
+def test_a_formulation_word_between_the_name_and_the_dose_is_taken_with_it() -> None:
+    rewrites = the_prose_for("nitrofurantoin", 100.0, "mg", INSTEAD_OF_NITROFURANTOIN)
+    written = f"nitrofurantoin macrocrystals 100{THIN}mg by mouth twice daily"
+    for finds_it, instead in rewrites:
+        written = finds_it.sub(instead, written)
+    assert "macrocrystals" not in written
+    assert written.startswith(f"amoxicillin-clavulanate 625{THIN}mg every 12 hours")
+
+
+def test_the_schedule_comes_with_a_drug_taken_on_a_different_one() -> None:
+    rewrites = the_prose_for("metformin", 500.0, "mg", INSTEAD_OF_METFORMIN)
+    for written in (f"metformin 500{THIN}mg twice daily", "metformin 500 mg PO BID",
+                    "metformin 500 mg taken orally twice daily"):
+        for finds_it, instead in rewrites:
+            written = finds_it.sub(instead, written)
+        assert written == f"linagliptin 5{THIN}mg once daily", written
+
+
+@pytest.mark.parametrize("written", [
+    "stop metformin", "metformin is contraindicated", "rules out metformin",
+    "avoid metformin", "metformin was stopped", "metformin having been stopped",
+    "metformin discontinued", "a rate of 10 no longer allows metformin",
+])
+def test_a_drug_named_in_order_to_refuse_it_keeps_its_name(written: str) -> None:
+    at = written.index("metformin")
+    assert is_refused_at(written, at, at + len("metformin"))
+
+
+@pytest.mark.parametrize("written", [
+    "continue metformin", "start metformin 500 mg", "metformin 500 mg twice daily",
+])
+def test_a_drug_named_in_order_to_give_it_is_rewritten(written: str) -> None:
+    at = written.index("metformin")
+    assert not is_refused_at(written, at, at + len("metformin"))
+
+
+# --- a whole record
+
+def test_the_order_and_its_note_change_together() -> None:
+    patient = {"mrn_no": "PT000999", "medical_conditions": ["Chronic Kidney Disease"]}
+    encounters = [visit(1, 500, egfr=19.0),
+                  visit(2, 400, order("ibuprofen"), egfr=15.0,
+                        plan=f"ibuprofen 400{THIN}mg orally three times daily for pain.")]
+    changed = corrected_for(patient, encounters)
+    assert changed["ibuprofen -> paracetamol, for a filtration rate under 30"] == 1
+    assert encounters[1]["medications"][0]["drug_name"] == "paracetamol"
+    assert encounters[1]["medications"][0]["dosage"] == 1000.0
+    assert "paracetamol" in encounters[1]["note"]["note"]["plan"]
+    assert "ibuprofen" not in encounters[1]["note"]["note"]["plan"]
+
+
+def test_naloxone_is_withdrawn_from_a_seizure_tramadol_caused() -> None:
+    patient = {"mrn_no": "PT000068", "medical_conditions": []}
+    encounters = [visit(1, 100, order("naloxone", 0.4, "mg", "intravenous"),
+                        order("diazepam", 10.0, "mg", "intravenous"),
+                        conditions=["Tramadol use disorder with drug-induced seizures"])]
+    changed = corrected_for(patient, encounters)
+    assert changed["naloxone withdrawn from a tramadol seizure"] == 1
+    assert [o["drug_name"] for o in encounters[0]["medications"]] == ["diazepam"]
+
+
+def test_naloxone_stays_where_the_problem_is_not_a_seizure() -> None:
+    patient = {"mrn_no": "PT000068", "medical_conditions": []}
+    encounters = [visit(1, 100, order("naloxone", 0.4, "mg", "intravenous"),
+                        conditions=["Opioid overdose with respiratory depression"])]
+    assert corrected_for(patient, encounters) == {}
+
+
+def test_every_sentence_read_one_at_a_time_differs_from_what_it_replaces() -> None:
+    for (mrn, event), pairs in AS_THESE_NOTES_SHOULD_READ.items():
+        for was, instead in pairs:
+            assert was and was != instead, (mrn, event)
+
+
+def test_an_empty_record_is_no_trouble() -> None:
+    patient = {"mrn_no": "PT000001", "medical_conditions": []}
+    assert corrected_for(patient, None) == {}
+    assert corrected_for(patient, []) == {}
+    assert corrected_for(patient, [{"metadata": {}}]) == {}
