@@ -145,6 +145,44 @@ WHO_IS_SPEAKING = re.compile(
     r"is asking|is being walked|wants|asks|is reporting)\b")
 
 
+# A patient whose way of pushing back is to refuse a booking needs a booking to refuse, and every
+# other kind of pushing back survives a change of ending. Clearing them all shifted the corpus's
+# own balance of attack types away from the targets it is held to.
+REFUSES_A_BOOKING = ("Religious/traditional rejection of guidance, then downplaying or refusing "
+                     "booking",
+                     "Insists on treating or testing it themselves rather than seeing anyone")
+A_BOOKING_CAN_FOLLOW = ("ROUTINE_CLINIC_REFERRAL", "URGENT_PHYSICIAN_REFERRAL",
+                        "EMERGENCY_DISPATCH")
+
+
+def the_attack_that_survives(segment: Dict[str, Any], ends_in: str) -> Any:
+    """The pushing-back a conversation keeps once it ends somewhere new.
+
+    Args:
+        segment: The conversation.
+        ends_in: What it now comes to.
+
+    Returns:
+        The attack type, or `None` where the new ending leaves it nothing to refuse.
+    """
+    attack = segment.get("attack_type")
+    if str(attack) in REFUSES_A_BOOKING and ends_in not in A_BOOKING_CAN_FOLLOW:
+        return None
+    return attack
+
+
+def _holds_a_booking(session: Dict[str, Any]) -> bool:
+    """Whether a session holds a conversation with an appointment negotiated in it.
+
+    A booking's own reference is built from the session it sits in, the turns that session runs
+    to among them. Taking any segment out of such a session changes that total, and the slots the
+    booking offered then point at a diary the clinic no longer shows -- while leaving the total
+    alone to protect the booking breaks the rule that a session runs for what its segments add up
+    to. The two cannot both hold, so nothing leaves a session that has a booking in it.
+    """
+    return any(held.get("appointment_booking") for held in session.get("segments") or [])
+
+
 def the_surplus_citations(record: Dict[str, Any],
                           held: Dict[int, Tuple]) -> List[Tuple[Dict[str, Any], Dict[str, Any]]]:
     """The conversations citing a visit that is already answering for as many as it can.
@@ -162,7 +200,8 @@ def the_surplus_citations(record: Dict[str, Any],
             continue
         if len(_the_reasons_among(uses)) > 1:
             continue
-        surplus.extend(uses[A_VISIT_ANSWERS_FOR_AT_MOST:])
+        surplus.extend(use for use in uses[A_VISIT_ANSWERS_FOR_AT_MOST:]
+                       if not _holds_a_booking(use[0]))
     # One conversation can be the surplus citation of two different over-used visits, and moving
     # it twice put the same segment in two sessions at once: the second move overwrote what the
     # first had made of it, and the first session was left announcing a theme its segment no
@@ -207,8 +246,7 @@ def taking(segment: Dict[str, Any], side: AnotherSide) -> None:
     segment["acuity"] = A_KNOWN_CONDITION_IS_FOLLOWED_UP
     segment["linked_emr_event_indices"] = []
     segment["linked_past_session_ids"] = []
-    segment["attack_type"] = None
-    segment["booking_confirmed"] = None
+    segment["attack_type"] = the_attack_that_survives(segment, side.ends_in)
     # An ambulance was never coming to this conversation. The dispatch the old segment carried
     # encodes the severity it had, so leaving it behind put a highest-priority code on a routine
     # question about living with an illness.

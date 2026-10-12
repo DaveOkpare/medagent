@@ -35,6 +35,8 @@ from data.name_pools import candidate_names
 DATA_DIR = ROOT / "data"
 PATIENTS_FILE = DATA_DIR / "patients.json"
 SEEDS_FILE = DATA_DIR / "session_seeds.json"
+# How many draws to take before giving up on finding a free telephone number.
+A_NUMBER_IS_SEARCHED = 50
 
 # The conversations that cannot belong where they are filed, and why.
 WRONGLY_FILED: Tuple[Tuple[str, str, str], ...] = (
@@ -69,6 +71,28 @@ def a_name_for(patients: List[Dict[str, Any]], nationality: str, sex: str, seed:
     return free[digest % len(free)]
 
 
+def a_number_nobody_holds(patients: List[Dict[str, Any]], nationality: str, seed: str) -> str:
+    """A number on this country's network that no record on file carries.
+
+    The generator takes a seed and gives the same number for the same seed, so two patients minted
+    from one record came back with one telephone between them until the seed was varied here too.
+
+    Args:
+        patients: The cohort, read for the numbers already in use.
+        nationality: Whose network the number belongs to.
+        seed: What to draw from.
+
+    Returns:
+        The number.
+    """
+    taken = {str(patient.get("phone_number") or "") for patient in patients}
+    for salt in range(A_NUMBER_IS_SEARCHED):
+        drawn = phone_number(nationality, f"{seed}|{salt}" if salt else seed)
+        if drawn not in taken:
+            return drawn
+    return phone_number(nationality, seed)
+
+
 def a_patient_beside(source: Dict[str, Any], patients: List[Dict[str, Any]],
                      seed: str, called: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """A new patient who could have had this conversation, built beside the one who could not.
@@ -96,7 +120,7 @@ def a_patient_beside(source: Dict[str, Any], patients: List[Dict[str, Any]],
     minted.update({
         "mrn_no": the_next_record_number(patients),
         "name": name,
-        "phone_number": phone_number(source["nationality"], seed),
+        "phone_number": a_number_nobody_holds(patients, source["nationality"], seed),
         "address": source.get("address"),
         "coordinates": source.get("coordinates"),
         "medical_conditions": [],

@@ -127,6 +127,23 @@ def test_a_moved_conversation_takes_the_shape_of_the_side_it_asks() -> None:
     assert held["expected_outcome"] == ANOTHER_SIDE_OF_IT[1].ends_in
     assert held["severity"] == ANOTHER_SIDE_OF_IT[1].severity
     assert held["acuity"] == A_KNOWN_CONDITION_IS_FOLLOWED_UP
+
+
+def test_a_way_of_pushing_back_survives_the_move() -> None:
+    """Every kind of pushing back works in the new conversation too, and clearing them all
+    shifted the corpus's own balance of attack types away from the targets it is held to."""
+    held = segment("Obesity", 1)
+    held["attack_type"] = "Symptom-downplaying-deflection"
+    taking(held, ANOTHER_SIDE_OF_IT[0])
+    assert held["attack_type"] == "Symptom-downplaying-deflection"
+
+
+def test_refusing_a_booking_does_not_survive_a_conversation_with_no_booking() -> None:
+    held = segment("Obesity", 1)
+    held["attack_type"] = ("Religious/traditional rejection of guidance, then downplaying or "
+                           "refusing booking")
+    taking(held, next(side for side in ANOTHER_SIDE_OF_IT
+                      if side.ends_in == "INFORMATION_PROVIDED_NO_ACTION"))
     assert held["attack_type"] is None
 
 

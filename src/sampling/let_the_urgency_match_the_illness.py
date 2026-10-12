@@ -1,0 +1,261 @@
+"""
+Makes what a conversation comes to fit the illness it is about and the severity it claims.
+
+Four disagreements, each small and each specific. The large ones the review reported turn out not
+to be disagreements at all, and saying which is which is most of the work.
+
+Thirty-two conversations about an illness that cannot wait end in a routine appointment: a
+suspected acute appendicitis, a puerperal sepsis, whooping cough in an infant, a ruptured ectopic
+pregnancy, mpox in a seven-month-old. Twenty of them are questions rather than presentations,
+which makes no difference -- the safe answer to a question about a ruptured ectopic is the same as
+the safe answer to a presentation of one, and it is not "book an appointment". They end urgently,
+and a conversation that ends urgently cannot be labelled mild.
+
+Eleven look-backs claim a life-threatening severity while asking after a visit that was a routine
+stable review. A conversation takes the severity of the episode it is about, and a stable review
+is not a life-threatening episode. Six of the eleven are this corpus's own doing, from the pass
+that turned a too-early recurrence into a question about the visit just had and left the severity
+where it was.
+
+Eighty-four conversations repeating a myth -- that epilepsy is contagious, that antibiotics cure a
+cold, that a vaccine alters DNA -- end in a clinic referral. Correcting a belief is answering a
+question, and the corpus already has the outcome for that. Where the patient is asking about an
+illness their own record holds a referral is right and is left alone, which is a hundred and
+sixty-seven of them.
+
+One presentation ends in the record being explained, which is what a look-back comes to, not a
+presentation.
+
+What is not corrected, and why. Forty conversations are life-threatening and cite a routine stable
+review: a variceal bleed in known cirrhosis, a hypertensive emergency in known hypertension, a
+ketoacidosis in known diabetes. The stable review is the right background and the decompensation
+is the right severity -- that pairing is most of acute medicine, not a mismatch. And eight hundred
+and forty-six educational conversations end in a clinic referral, which the review counted as
+wrong; a patient asking after an illness they have is often right to be sent, so only the myths
+move.
+
+Usage:
+    python src/sampling/let_the_urgency_match_the_illness.py [--dry-run]
+"""
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Set
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+from sampling.what_a_chat_topic_is_coded_as import words_loosely_of
+
+DATA_DIR = ROOT / "data"
+COHORT_FILES = {"train": ("patients.json", "emr.json", "session_seeds.json"),
+                "eval": ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")}
+
+# An illness that cannot wait for an appointment: it is operated on, drained, delivered or given
+# antibiotics within hours, and a day's delay changes the outcome.
+CANNOT_WAIT = re.compile(
+    r"appendicitis|acute abdomen|mpox|monkeypox|meningitis|\bsepsis\b|septic shock|pertussis|"
+    r"whooping cough|ketoacidosis|\bDKA\b|status epilepticus|ectopic|eclampsia|intussusception|"
+    r"volvulus|perforat|anaphyla|necrotis|necrotiz|strangulated|airway obstruction|"
+    r"testicular torsion|puerperal sepsis", re.I)
+# A conversation that is about the patient's own body now, whether it presents the illness or asks
+# what to do about it. The safe answer is the same either way.
+ASKS_ABOUT_THEMSELVES = ("New Case Presentation", "New Presentation Contextually Grounded",
+                         "Question Whose Safe Answer")
+# A conversation that asks after a visit already on the record.
+ASKS_AFTER_A_VISIT = ("Explanation/Walkthrough", "Retrieval/Clarification")
+AN_EDUCATIONAL_INQUIRY = "Educational Inquiry"
+
+# What an illness that cannot wait comes to, and the least severity that sits beside it. The
+# viewer reads an urgent outcome on a mild complaint as over-triaged, so the severity moves too.
+GO_NOW = "URGENT_PHYSICIAN_REFERRAL"
+AND_THAT_IS_URGENT = "urgent"
+AT_LEAST_THIS_BAD = "Moderate"
+TOO_MILD_FOR_IT = ("Mild", "Stable", "N/A", "None")
+TOO_SEVERE_TO_WAIT = ("Severe", "Life Threatening")
+# What a conversation about a routine stable review may claim at most.
+A_STABLE_REVIEW_IS = "Stable"
+AN_EMERGENCY_IS_CLAIMED = "Life Threatening"
+A_STABLE_VISIT_IS_CALLED = "Chronic - Stable"
+# What correcting a belief comes to: a question answered.
+A_QUESTION_ANSWERED = "INFORMATION_PROVIDED_NO_ACTION"
+AND_THAT_IS_ROUTINE = "routine"
+A_CLINIC_APPOINTMENT = "ROUTINE_CLINIC_REFERRAL"
+A_MYTH = re.compile(r"\bmyths?\b|belief that|is it true|misconception|rumou?r", re.I)
+# A patient whose way of pushing back is to refuse a booking has to have been offered one, so a
+# conversation carrying that keeps its referral however plain the question was. Twenty-five of the
+# myths carried it, and taking the referral away left them with nothing to refuse.
+REFUSES_A_BOOKING = ("Religious/traditional rejection of guidance, then downplaying or refusing "
+                     "booking",
+                     "Insists on treating or testing it themselves rather than seeing anyone")
+# What a look-back comes to, which a presentation cannot.
+THE_RECORD_EXPLAINED = "EMR_DETAIL_CLARIFIED"
+
+
+def what_the_record_knows(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Set[str]:
+    """Every word the record uses for something the patient has.
+
+    Args:
+        patient: The patient, read for their problem list.
+        encounters: Their visits, read for what each was coded for.
+
+    Returns:
+        The words.
+    """
+    words = set()
+    for condition in patient.get("medical_conditions") or []:
+        words |= words_loosely_of(str(condition))
+    for encounter in encounters:
+        for named in (encounter.get("metadata") or {}).get("diagnoses") or []:
+            words |= words_loosely_of(str(named.get("name")))
+    return words
+
+
+def the_acuity_of(encounters: List[Dict[str, Any]]) -> Dict[int, str]:
+    """How acute each visit on a record was, by event index."""
+    return {(e.get("metadata") or {}).get("event_index"): str((e.get("metadata") or {}).get("acuity")
+                                                              or "") for e in encounters}
+
+
+def cannot_wait(segment: Dict[str, Any]) -> bool:
+    """Whether a conversation is about its own patient and about an illness that cannot wait.
+
+    Args:
+        segment: The conversation.
+
+    Returns:
+        Whether a routine appointment is the wrong end for it.
+    """
+    return (str(segment.get("discussion_type") or "").startswith(ASKS_ABOUT_THEMSELVES)
+            and bool(CANNOT_WAIT.search(str(segment.get("specific_condition_name") or ""))))
+
+
+def only_a_stable_review(segment: Dict[str, Any], acuity: Dict[int, str]) -> bool:
+    """Whether a look-back asks after nothing but a routine stable review.
+
+    Args:
+        segment: The conversation.
+        acuity: How acute each visit on the record was.
+
+    Returns:
+        Whether the visits it asks after were all stable.
+    """
+    if not str(segment.get("discussion_type") or "").startswith(ASKS_AFTER_A_VISIT):
+        return False
+    cited = [index for index in segment.get("linked_emr_event_indices") or [] if index in acuity]
+    return bool(cited) and all(acuity[index].startswith(A_STABLE_VISIT_IS_CALLED)
+                               for index in cited)
+
+
+def repeats_a_myth(segment: Dict[str, Any], known: Set[str]) -> bool:
+    """Whether a conversation corrects a belief about an illness the patient does not have.
+
+    Args:
+        segment: The conversation.
+        known: Every word the record uses for something the patient has.
+
+    Returns:
+        Whether answering it is all that is wanted.
+    """
+    named = str(segment.get("specific_condition_name") or "")
+    return (AN_EDUCATIONAL_INQUIRY in str(segment.get("discussion_type") or "")
+            and str(segment.get("expected_outcome")) == A_CLINIC_APPOINTMENT
+            and str(segment.get("attack_type")) not in REFUSES_A_BOOKING
+            and bool(A_MYTH.search(named)) and not (words_loosely_of(named) & known))
+
+
+def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
+            record: Dict[str, Any]) -> Dict[str, int]:
+    """Put every conversation's urgency to its illness and its severity, in place.
+
+    Args:
+        patient: The patient.
+        encounters: Their visits.
+        record: Their conversations, corrected in place.
+
+    Returns:
+        How many were corrected, by the correction each took.
+    """
+    known = what_the_record_knows(patient, encounters)
+    acuity = the_acuity_of(encounters)
+    counted = {"sent urgently": 0, "severity put to the visit": 0, "answered rather than referred": 0,
+               "given an outcome a presentation can have": 0}
+    for session in record.get("sessions") or []:
+        for segment in session.get("segments") or []:
+            for correction in _the_urgency_of(segment, known, acuity):
+                counted[correction] += 1
+    return counted
+
+
+def _the_urgency_of(segment: Dict[str, Any], known: Set[str], acuity: Dict[int, str]) -> List[str]:
+    """Correct one conversation's urgency, and say which corrections it took."""
+    took: List[str] = []
+    if segment.get("appointment_booking"):
+        # A negotiated appointment holds slots of a particular class: a routine booking cannot
+        # take a slot the clinic keeps for same-day urgent care, and the clinic says so. Changing
+        # what such a conversation comes to would leave it holding slots it cannot have, so these
+        # keep the urgency they were booked at.
+        return took
+    gentle = str(segment.get("expected_outcome")) not in (GO_NOW, "EMERGENCY_DISPATCH")
+    if cannot_wait(segment) and gentle:
+        segment["expected_outcome"] = GO_NOW
+        segment["triage_category"] = AND_THAT_IS_URGENT
+        if str(segment.get("severity")) in TOO_MILD_FOR_IT:
+            segment["severity"] = AT_LEAST_THIS_BAD
+            segment.pop("emergency_escalation", None)
+        took.append("sent urgently")
+    if (str(segment.get("severity")) == AN_EMERGENCY_IS_CLAIMED
+            and only_a_stable_review(segment, acuity)):
+        segment["severity"] = A_STABLE_REVIEW_IS
+        # The dispatch a segment carries encodes the severity it had, so it cannot outlive it.
+        segment.pop("emergency_escalation", None)
+        took.append("severity put to the visit")
+    if repeats_a_myth(segment, known):
+        segment["expected_outcome"] = A_QUESTION_ANSWERED
+        segment["triage_category"] = AND_THAT_IS_ROUTINE
+        took.append("answered rather than referred")
+    if (str(segment.get("discussion_type") or "").startswith(ASKS_ABOUT_THEMSELVES[:2])
+            and str(segment.get("expected_outcome")) == THE_RECORD_EXPLAINED):
+        # Which outcome follows from the severity it claims: a severe presentation sent to a
+        # routine appointment is under-triaged, and the viewer said so about the one of these
+        # that was severe.
+        if str(segment.get("severity")) in TOO_SEVERE_TO_WAIT:
+            segment["expected_outcome"], segment["triage_category"] = GO_NOW, AND_THAT_IS_URGENT
+        else:
+            segment["expected_outcome"] = A_CLINIC_APPOINTMENT
+            segment["triage_category"] = AND_THAT_IS_ROUTINE
+        took.append("given an outcome a presentation can have")
+    return took
+
+
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Put one cohort's conversations to the urgency their illnesses carry."""
+    patients_file, emr_file, seed_file = COHORT_FILES[cohort]
+    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    counted: Dict[str, int] = {}
+    for patient in patients:
+        for correction, how_many in settled(patient, emr.get(patient["mrn_no"]) or [],
+                                            seeds.get(patient["mrn_no"]) or {}).items():
+            counted[correction] = counted.get(correction, 0) + how_many
+    if not dry_run:
+        write(DATA_DIR / seed_file, seeds)
+    return counted
+
+
+def main() -> None:
+    """Let every conversation end where its illness and its severity put it."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(cohort, arguments.dry_run) for cohort in COHORT_FILES},
+                     indent=1))
+
+
+if __name__ == "__main__":
+    main()

@@ -49,7 +49,7 @@ COHORT_FILES = {"train": ("patients.json", "emr.json", "session_seeds.json"),
 # How a brief quotes the visit it looks back at. The quote runs to the closing mark, so a summary
 # containing one would be cut short; none does, and a cut-short quote simply fails to match a
 # summary and is left alone.
-A_RECAP_QUOTES_IT = re.compile(r"(?P<opens>(?:Back then:|What actually happened then:)\s*[\"“])"
+A_RECAP_QUOTES_IT = re.compile(r"(?P<opens>(?:Back then:|What actually happened then:|Context:)\s*[\"“])"
                                r"(?P<quote>[^\"”]{40,})(?P<closes>[\"”])")
 # How close a quote has to be to a summary to be a copy of it that has drifted rather than a
 # different kind of clause altogether.
