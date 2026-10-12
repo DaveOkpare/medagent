@@ -140,6 +140,14 @@ CHILDREN_IN_THE_HOUSE = re.compile(r"\bchildren\b|\bchild\b|\bson\b|\bsons\b|\bd
                                    r"\bbaby\b", re.I)
 A_WOMAN = "F"
 
+# --- a household the patient is too old to be in
+# Nobody of seventy-two lives with their own parents. The household is kept when a record is split
+# or redrawn, and the age is not, so the two can part company.
+A_HOUSEHOLD_OF_THE_OLDER_GENERATION = re.compile(r"own parents|parents.in.law|in-laws", re.I)
+NOBODY_THIS_OLD_LIVES_WITH_THEIR_PARENTS = 70.0
+A_HOUSEHOLD_THAT_SUITS_GREAT_AGE = ("Multigenerational extended family household, lives with "
+                                    "adult children and grandchildren")
+
 # --- clinical vocabulary nothing in the record supplies
 FAMILIAR_WITH_CLINICAL_CONCEPTS = "High Health Literacy (Familiar with clinical concepts)"
 MEDIUM_LITERACY = "Medium Health Literacy"
@@ -239,6 +247,25 @@ def the_literacy_the_record_supports(patient: Dict[str, Any]) -> bool:
     return True
 
 
+def the_household_their_age_allows(patient: Dict[str, Any]) -> bool:
+    """Gives a patient a household their age allows.
+
+    Args:
+        patient: The patient, changed in place.
+
+    Returns:
+        Whether anything changed.
+    """
+    society = _society(patient)
+    household = str(society.get("household_structure") or "")
+    if float(patient.get("age") or 0) <= NOBODY_THIS_OLD_LIVES_WITH_THEIR_PARENTS:
+        return False
+    if not A_HOUSEHOLD_OF_THE_OLDER_GENERATION.search(household):
+        return False
+    society["household_structure"] = A_HOUSEHOLD_THAT_SUITS_GREAT_AGE
+    return True
+
+
 def settled_for(patient: Dict[str, Any]) -> Counter:
     """Settles every place one patient's biodata contradicts itself.
 
@@ -254,7 +281,9 @@ def settled_for(patient: Dict[str, Any]) -> Counter:
                            "a marital status brought to the household"),
                           (the_pregnancy_status_for, "a pregnancy status nobody had recorded"),
                           (the_literacy_the_record_supports,
-                           "clinical vocabulary nothing in the record supplies")):
+                           "clinical vocabulary nothing in the record supplies"),
+                          (the_household_their_age_allows,
+                           "a household the patient is too old to be in")):
         if settles(patient):
             changed[what] += 1
     return changed
