@@ -417,13 +417,19 @@ def the_prose_for(was: str, dosage: float, unit: str,
     name = re.escape(was.split()[0])
     writes_it = f"{instead.drug} {_as_a_figure(instead.dosage)}{THIN}{instead.unit}"
     not_topical = rf"(?!{_GAP}*(?:gel|cream|ointment|patch|topical))"
-    # Where the new drug is taken on a different schedule, the schedule written beside the old
-    # dose comes with it, or the note is left saying linagliptin is taken twice a day.
+    # Where the new drug is taken on a different schedule, the schedule written beside the old dose
+    # comes with it, or the note is left saying linagliptin is taken twice a day, or amitriptyline
+    # is taken once daily every eight hours as needed. A chart writes a schedule as a run of tokens
+    # in any order -- "PO at night PRN", "taken orally twice daily" -- so a run of them is absorbed
+    # rather than one, and the run stops at the first word that is neither a route nor a frequency.
     schedule = ""
     if instead.frequency is not None:
-        schedule = (rf"(?:[\s,]*(?:taken|given)?[\s,]*(?:PO|orally|by mouth|oral)?[\s,]*"
-                    rf"(?:(?:once|twice|three times|four times)\s+(?:a\s+)?(?:daily|day)|"
-                    rf"BID|TDS|QDS|\bOD\b|b\.d\.|t\.d\.s\.))?")
+        how_often = (r"(?:once|twice|three times|four times)\s+(?:a\s+)?(?:daily|day)|"
+                     r"BID|TID|QID|BD|TDS|QDS|\bOD\b|b\.d\.|t\.d\.s\.|q\.?[dh]\.?s\.?|"
+                     r"every\s+\d+\s*(?:h\b|hours?\b)|q\d+\s*h\b|"
+                     r"at\s+(?:night|bedtime)|nightly|nocte|PRN\b|as\s+(?:needed|required)")
+        by_what_route = r"taken|given|PO\b|orally|by mouth|oral\b|IM\b|IV\b|intramuscular\w*|intravenous\w*"
+        schedule = rf"(?:[\s,]*(?:{by_what_route}|{how_often}))*"
         writes_it = f"{writes_it} {instead.frequency}"
     # "nitrofurantoin macrocrystals 100 mg" names the formulation between the drug and its dose,
     # and the formulation belongs to the drug being replaced rather than to the one replacing it.
