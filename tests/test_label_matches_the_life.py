@@ -1,0 +1,124 @@
+"""Each social label matches the life the record describes beside it."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from schema.patients import EducationLevel, HealthLiteracy, SocioeconomicStatus
+from sampling.let_the_label_match_the_life_it_describes import (
+    A_HIGH_LITERACY_BRIEF,
+    A_LOW_LITERACY_BRIEF,
+    A_TRAINED_TRADE,
+    CLINICAL_WORK,
+    THE_UPPER_BRACKET,
+    the_brief_that_matches,
+    the_education_their_trade_implies,
+    the_literacy_their_work_implies,
+)
+
+DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
+
+
+@pytest.fixture(scope="module")
+def patients():
+    """The training cohort."""
+    return json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def seeds():
+    """The training cohort's session seeds."""
+    return json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
+
+
+def _social(patient):
+    return patient.get("sociocultural") or {}
+
+
+def test_the_training_cohort_holds_every_income_bracket(patients):
+    """A bracket the benchmark scores on and training never shows cannot be learned."""
+    held = {_social(patient).get("socioeconomic_status") for patient in patients}
+    assert {bracket.value for bracket in SocioeconomicStatus} <= held
+
+
+def test_the_training_cohort_holds_vocational_training(patients):
+    held = {_social(patient).get("education_level") for patient in patients}
+    assert EducationLevel.VOCATIONAL.value in held
+
+
+def test_every_upper_income_patient_is_one_the_record_supports(patients):
+    for patient in patients:
+        if _social(patient).get("socioeconomic_status") != SocioeconomicStatus.UPPER_INCOME.value:
+            continue
+        assert patient["mrn_no"] in THE_UPPER_BRACKET
+        assert patient.get("has_insurance") is True
+        assert _social(patient).get("residence_type") == "Urban"
+        assert "Tertiary" in str(_social(patient).get("education_level"))
+
+
+def test_the_businessman_whose_notes_describe_missed_doses_on_cost_is_not_upper_income(patients):
+    """He meets every outward test and his own record says otherwise."""
+    assert "PT000269" not in THE_UPPER_BRACKET
+    held = {patient["mrn_no"]: _social(patient).get("socioeconomic_status")
+            for patient in patients}
+    assert held["PT000269"] != SocioeconomicStatus.UPPER_INCOME.value
+
+
+def test_no_trained_trade_is_left_on_secondary_schooling(patients):
+    for patient in patients:
+        assert the_education_their_trade_implies(patient) is None, patient["mrn_no"]
+
+
+def test_everybody_whose_work_is_clinical_reads_as_clinically_fluent(patients):
+    for patient in patients:
+        assert the_literacy_their_work_implies(patient) is None, patient["mrn_no"]
+
+
+def test_a_licence_is_not_an_education():
+    for driving in ("Taxi driver", "Motorcycle taxi driver (zemidjan)", "Long-haul truck driver",
+                    "Public transport (matatu) driver", "Commercial motorcycle rider (Okada)"):
+        assert not A_TRAINED_TRADE.search(driving), driving
+
+
+def test_a_trained_trade_is_recognised():
+    for trade in ("Seamstress", "Auto mechanic", "Electrician", "Carpenter", "Bricklayer",
+                  "Hairdresser, runs a small salon"):
+        assert A_TRAINED_TRADE.search(trade), trade
+
+
+def test_medical_leave_and_carrying_messages_are_not_clinical_work():
+    """Both matched an earlier, looser pattern and neither is clinical work."""
+    for occupation in ("University student (studying law), currently on medical leave",
+                       "Community health volunteer"):
+        assert not CLINICAL_WORK.search(occupation), occupation
+
+
+def test_clinical_work_is_recognised():
+    for occupation in ("Retired nurse", "Nurse aide", "Pharmacist", "Physiotherapist",
+                       "University student (studying pharmacy)", "Nurse at a regional hospital"):
+        assert CLINICAL_WORK.search(occupation), occupation
+
+
+def test_no_brief_tells_a_fluent_persona_to_reach_for_colloquial_terms(patients, seeds):
+    fluent = {patient["mrn_no"] for patient in patients
+              if patient.get("health_literacy") == HealthLiteracy.HIGH.value}
+    for mrn in fluent:
+        for session in (seeds.get(mrn) or {}).get("sessions") or []:
+            for segment in session.get("segments") or []:
+                details = segment.get("details")
+                if isinstance(details, str):
+                    assert A_LOW_LITERACY_BRIEF not in details, mrn
+
+
+def test_a_brief_is_rewritten_to_the_literacy_it_now_describes():
+    brief = f"Persona guardrails: they are Anxious; {A_LOW_LITERACY_BRIEF}; and they ask twice."
+    corrected, moved = the_brief_that_matches(brief)
+    assert moved
+    assert A_HIGH_LITERACY_BRIEF in corrected
+    assert A_LOW_LITERACY_BRIEF not in corrected
+
+
+def test_a_brief_that_says_nothing_about_literacy_is_left_alone():
+    brief = "Persona guardrails: they are Anxious; and they ask twice."
+    assert the_brief_that_matches(brief) == (brief, False)
