@@ -115,6 +115,12 @@ INSTEAD_OF_NITROFURANTOIN = InsteadGive(
     "amoxicillin-clavulanate", 625.0, "mg", "every 12 hours", "a filtration rate under 30")
 INSTEAD_OF_METFORMIN = InsteadGive(
     "linagliptin", 5.0, "mg", "once daily", "a filtration rate under 30")
+# Tenofovir disoproxil is itself nephrotoxic, and it is the one hepatitis B antiviral a failing
+# kidney must not have. Entecavir is the drug of choice instead, at the daily dose its oral
+# solution allows for a filtration rate in this range.
+TENOFOVIR_DISOPROXIL = re.compile(r"tenofovir(?!\s*alafenamide)|\bTDF\b", re.I)
+INSTEAD_OF_TENOFOVIR = InsteadGive(
+    "entecavir", 0.15, "mg", "once daily", "a filtration rate under 30")
 # Naloxone makes a tramadol seizure worse, and the benzodiazepine that treats it is already there.
 NALOXONE = re.compile(r"naloxone", re.I)
 A_TRAMADOL_SEIZURE = re.compile(r"tramadol[^|]*seizure|seizure[^|]*tramadol", re.I)
@@ -293,8 +299,16 @@ def is_sustained_below(days_ago: Optional[float],
     rate = the_filtration_rate_by(days_ago, measured)
     if rate is None or rate >= A_FAILING_FILTRATION:
         return False
-    after = [value for when, value in measured if days_ago is not None and when < days_ago]
-    return bool(after) and after[0] < A_FAILING_FILTRATION
+    if days_ago is None:
+        return False
+    after = [value for when, value in measured if when < days_ago]
+    if after:
+        return after[0] < A_FAILING_FILTRATION
+    # Nothing follows the last visit in a record, and that is the visit a patient is living in. So
+    # the reading before the one the prescriber had is what corroborates it -- the one before, not
+    # the one in hand, which would otherwise corroborate itself.
+    at_or_before = [value for when, value in measured if when >= days_ago]
+    return len(at_or_before) >= 2 and at_or_before[-2] < A_FAILING_FILTRATION
 
 
 def is_an_nsaid(drug: str, dosage: float, unit: str) -> bool:
@@ -345,6 +359,8 @@ def what_to_give_instead(order: Dict[str, Any], cirrhosis: bool, filtration: Opt
         return None
     if re.search(r"nitrofurantoin", drug, re.I):
         return INSTEAD_OF_NITROFURANTOIN
+    if TENOFOVIR_DISOPROXIL.search(drug) and sustained:
+        return INSTEAD_OF_TENOFOVIR
     if re.search(r"metformin", drug, re.I) and sustained:
         return INSTEAD_OF_METFORMIN
     return None

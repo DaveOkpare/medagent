@@ -99,7 +99,12 @@ def test_a_normal_rate_is_not_a_fall_at_all() -> None:
     assert not is_sustained_below(500.0, [(1000.0, 90.0), (300.0, 20.0)])
 
 
-def test_a_low_last_reading_has_nothing_to_corroborate_it() -> None:
+def test_the_reading_before_corroborates_when_nothing_follows() -> None:
+    """The last visit in a record has nothing after it, and is the visit a patient lives in."""
+    assert is_sustained_below(500.0, [(1000.0, 90.0), (700.0, 22.0), (600.0, 20.0)])
+
+
+def test_a_low_last_reading_after_a_normal_one_is_still_one_bad_day() -> None:
     assert not is_sustained_below(500.0, [(1000.0, 104.0), (600.0, 20.0)])
 
 

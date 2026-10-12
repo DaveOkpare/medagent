@@ -1190,15 +1190,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
-    loaded = {cohort: loaded(cohort) for cohort in sorted(COHORTS)}
+    both_cohorts = {cohort: loaded(cohort) for cohort in sorted(COHORTS)}
     # A country's names, the work its people do and the ages an illness occurs at are facts about
     # the corpus, not about one half of it: a cohort on its own knows two Guinean names.
-    everyone = [patient for corpus in loaded.values() for patient in corpus.patients]
-    visits = {mrn: events for corpus in loaded.values() for mrn, events in corpus.emr.items()}
+    everyone = [patient for corpus in both_cohorts.values() for patient in corpus.patients]
+    visits = {mrn: events
+              for corpus in both_cohorts.values() for mrn, events in corpus.emr.items()}
     known = what_the_corpus_knows(everyone, visits)
     taken = {str(patient.get("name") or "") for patient in everyone}
     report = {}
-    for cohort, corpus in loaded.items():
+    for cohort, corpus in both_cohorts.items():
         report[cohort] = dict(shared_out_across(corpus, known, taken))
         if not arguments.dry_run:
             saved(cohort, corpus)
