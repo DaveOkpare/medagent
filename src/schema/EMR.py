@@ -155,6 +155,7 @@ class Frequency(str, Enum):
     FOUR_TIMES_DAILY = "four times daily"
     # An emergency titrates on the clock rather than round the day: nebulised salbutamol every twenty
     # minutes, a pressure rechecked every fifteen, an infusion stepped hourly.
+    EVERY_5_MINUTES = "every 5 minutes"
     EVERY_15_MINUTES = "every 15 minutes"
     EVERY_20_MINUTES = "every 20 minutes"
     EVERY_30_MINUTES = "every 30 minutes"
@@ -188,6 +189,7 @@ class DosageUnit(str, Enum):
     MG_PER_HOUR = "mg/hour"
     MG_PER_MIN = "mg/min"
     MCG_PER_MIN = "mcg/min"
+    MCG_PER_KG_PER_MIN = "mcg/kg/min"
     # A dose worked out from the patient's weight, charted as the figure it was worked out from.
     MG_PER_KG = "mg/kg"
     ML_PER_KG = "mL/kg"
@@ -199,7 +201,14 @@ class DosageUnit(str, Enum):
     IU = "IU"
     PERCENT = "%"
     GRAIN = "grain"
+    # Where the form is counted rather than weighed, the unit is the thing the patient is handed.
     TABLET = "tablet"
+    CAPSULE = "capsule"
+    PUFF = "puff"
+    DROP = "drop"
+    SPRAY = "spray"
+    SACHET = "sachet"
+    VIAL = "vial"
 
 class MedicationRecord(BaseModel):
     drug_name: str = Field(..., description="RxNorm standardized drug name e.g omeprazole, lisinopril, amoxicillin")
