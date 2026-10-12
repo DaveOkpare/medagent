@@ -185,8 +185,12 @@ LONG_TERM_FAMILIES: dict[str, re.Pattern] = {
 }
 
 # A family match inside one of these names is a test, a risk or a screen, not a diagnosis.
+# "Evaluation of lower gastrointestinal symptoms for colorectal cancer" is a work-up that names the
+# disease it is looking for; so is a query about one. Reading either as a diagnosis asks the problem
+# list to carry a cancer nobody has found.
 HEDGED_DIAGNOSIS = re.compile(r"screen|\btest|exposure|prophylaxis|\bprep\b|\bpep\b|counsel|\brisk\b|negative"
-                              r"|contact|suspect|gestational|family history", re.I)
+                              r"|contact|suspect|gestational|family history|evaluation|\bquery\b"
+                              r"|under investigation|triage", re.I)
 
 # A comorbidity listed in a note ("background of Alzheimer's, hypertension...") that the patient
 # does not have is another patient's template.
