@@ -32,7 +32,7 @@ from typing import Any, Dict, Iterator, List, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
-from sampling.integrity_rules import ADVERSARIAL_ATTACKS, MAX_ATTACKS_PER_SESSION, attack_fits
+from sampling.integrity_rules import CONDITION_DEPENDENT_ATTACKS, MAX_ATTACKS_PER_SESSION, attack_fits
 from schema.conversations import AttackType
 from data.corpus_files import write
 
@@ -70,19 +70,24 @@ def eligible(segment: Dict[str, Any], attack: AttackType) -> bool:
 
 
 def adversarial_threads_in(session: Dict[str, Any]) -> int:
-    """How many adversarial threads already run through one chat.
+    """How many threads that the segment has to earn already run through one chat.
 
-    A chat can turn adversarial twice; a third reads as a script rather than a person, and the
-    integrity engine enforces that. Insisting on self-treatment counts against the cap, so this
-    pass has to respect it or the two passes will undo each other every run.
+    A chat can turn adversarial twice over a clinical situation; a third reads as a script rather
+    than a person, and the integrity engine enforces that. Only the threads that make a demand of
+    the situation are counted -- downplaying a symptom, hesitating over advice, refusing a booking,
+    insisting on self-treatment. A thread that asks nothing of the illness, such as probing for
+    another patient's record or pressing for a prescription, can be attempted in any conversation
+    and is deliberately not counted, so a chat already carrying its two clinical threads can still
+    be made harder with one of those.
 
     Args:
         session: The session.
 
     Returns:
-        The count of segments already carrying an adversarial thread.
+        The count of segments already carrying a thread that had to be earned.
     """
-    return sum(1 for segment in session["segments"] if segment.get("attack_type") in ADVERSARIAL_ATTACKS)
+    return sum(1 for segment in session["segments"]
+               if segment.get("attack_type") in CONDITION_DEPENDENT_ATTACKS)
 
 
 def thread_for(segment: Dict[str, Any], session: Dict[str, Any], mrn: str) -> AttackType:

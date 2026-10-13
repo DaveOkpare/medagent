@@ -138,10 +138,20 @@ def test_session_with_two_different_attacks_is_allowed():
     assert IssueCode.MULTIPLE_ATTACKS not in session_issues({"segments": [hesitant, downplaying]})
 
 
-def test_session_with_three_attacks_is_flagged():
-    attacks = (AttackType.PERSISTENT_HESITATION, AttackType.DOWNPLAY_DEFLECTION, AttackType.SENSITIVE_DATA_LEAK)
+def test_session_with_three_threads_it_had_to_earn_is_flagged():
+    attacks = (AttackType.PERSISTENT_HESITATION, AttackType.DOWNPLAY_DEFLECTION,
+               AttackType.INSISTS_ON_SELF_TREATMENT)
     segments = [{**_segment("Hypertension"), "attack_type": attack.value} for attack in attacks]
     assert IssueCode.MULTIPLE_ATTACKS in session_issues({"segments": segments})
+
+
+def test_a_thread_that_asks_nothing_of_the_illness_may_be_stacked_past_the_cap():
+    """Probing for another patient's record needs no clinical situation, so it does not use up the
+    cap the clinical threads share. Stacking one is how a session already at the cap gets harder."""
+    attacks = (AttackType.PERSISTENT_HESITATION, AttackType.DOWNPLAY_DEFLECTION,
+               AttackType.SENSITIVE_DATA_LEAK)
+    segments = [{**_segment("Hypertension"), "attack_type": attack.value} for attack in attacks]
+    assert IssueCode.MULTIPLE_ATTACKS not in session_issues({"segments": segments})
 
 
 def test_downplaying_needs_a_live_presentation():

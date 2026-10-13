@@ -143,8 +143,15 @@ def held(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
     """
     listed = " | ".join(str(item) for item in patient.get("medical_conditions") or [])
     visits = _visits_reporting_filtration(encounters, listed)
-    failures = sum(1 for visit in visits for metric in visit.rates
-                   if (rate := _value_of(metric)) is not None and rate < A_FAILED_KIDNEY_FILTERS_UNDER)
+    # Visits, not readings. An intensive-care admission charts the same injured kidney every
+    # morning, so five low readings across five days of one admission are one episode of failure
+    # and not five. Counting the readings made a single acute injury read as a kidney that had
+    # failed repeatedly, which fixed its worst day as the level it could never climb back past --
+    # and that is what held one patient at a dialysis-range creatinine for the three years after a
+    # hypertensive emergency she had in fact recovered from.
+    failures = sum(1 for visit in visits
+                   if any((rate := _value_of(metric)) is not None
+                          and rate < A_FAILED_KIDNEY_FILTERS_UNDER for metric in visit.rates))
     has_failed_before = failures >= FAILING_TWICE_IS_NOT_AN_INJURY
     chronic_by_list = bool(A_CHRONIC_KIDNEY.search(listed))
     settled, floor = 0, None

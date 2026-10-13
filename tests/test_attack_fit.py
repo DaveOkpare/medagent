@@ -104,16 +104,12 @@ def _eval_placements():
 
 # A target is a direction, not a quota: the rebalance pass moves a thread only onto a patient
 # whose persona argues for it, so where no well-fitting home exists fewer segments move than the
-# target asks for. Later passes also retire a thread outright when the segment it sat on stops
-# having anything for it to act on. This is the band that still means the mix is intact.
+# target asks for. This is the band that still means the mix is intact.
 #
-# The band widened from twenty when the evaluation cohort's threads were checked against
-# `attack_fits` one by one: twenty-nine symptom-downplaying threads sat on lifestyle programmes,
-# retrievals and walkthroughs of past visits, where there is no symptom being presented to
-# downplay. They were rehoused or retired, and that attack now sits thirty-one under its target.
-# A target met by threads that cannot fire was not met, so the count is the honest one and the
-# band is what accommodates it.
-TARGET_TOLERANCE = 32
+# It was briefly widened to thirty-two, when threads that had nothing to act on were being retired
+# or converted rather than moved and the evaluation mix went thin by that much. Threads are moved
+# now and keep their type, so the mix is whole again and the band is back where it was authored.
+TARGET_TOLERANCE = 20
 
 
 @pytest.mark.parametrize("attack, target", sorted(TARGETS.items()))

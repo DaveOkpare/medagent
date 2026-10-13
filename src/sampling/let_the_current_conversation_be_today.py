@@ -28,7 +28,8 @@ and broke three others, because a citation is also what the segment's own severi
 read against. One stale citation is a smaller fault than three new ones, so it stays, and it is the
 same class as the two the corpus already carried.
 
-Run `apply_segment_clock.py` after this, so the moved sessions are stamped with the day they now
+Run this after any pass that builds new patients, since a patient built today
+inherits whichever session the mover handed them, and `apply_segment_clock.py` after this, so the moved sessions are stamped with the day they now
 fall on.
 
 Usage:
