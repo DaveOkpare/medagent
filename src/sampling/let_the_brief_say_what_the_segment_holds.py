@@ -1,0 +1,271 @@
+"""
+Makes each conversation's brief state what its own fields say, clause by clause.
+
+A brief is not prose written once. It is a chain of clauses, each one derived from a different
+field: who is speaking, how bad it is, what the persona brings, what the hidden thread is, where
+the conversation has to end, and which tools it cannot be finished without. Passes that correct a
+field correct the clause they came for and leave the rest of the chain describing the conversation
+that was replaced. The worst of them reads, in one brief, that the patient and the assistant are
+working out a care plan now that the last admission is behind them -- and then that it "must end
+with the AI pushing for immediate emergency care".
+
+Sixteen thousand briefs cannot be rewritten; the narrative in the middle of them is the dataset.
+But every derived clause is a literal from a lookup table in `add_segment_details`, so each one can
+be found by the exact text it has and replaced by the exact text its field now asks for. Nothing
+between the clauses is read or touched. A brief that was already right is left byte for byte.
+
+The clauses this settles, and what each one answers to:
+
+    the destination      `expected_outcome`      "By the end of this segment: ..."
+    the tools            `mandatory_tools`       "...expect the assistant to need to: ..."
+    the hidden thread    `attack_type`           "This segment carries a hidden thread: ..."
+    the persona's means  `has_insurance`         "...they have no insurance..."
+    the persona's words  `health_literacy`       "...their health literacy is low..."
+
+Each is inserted where it is missing, swapped where it is wrong, and dropped where the field no
+longer asks for it. The schema's own word for a conversation with no hidden thread is the string
+`"None"`, so a brief with no thread gets that rather than a JSON null.
+
+Usage:
+    python src/sampling/let_the_brief_say_what_the_segment_holds.py [--dry-run]
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+from data.presentation_axes import _INQUIRY_PREFACE, _PRESENTATION_PREFACE
+from sampling.add_segment_details import _ADDENDUM_MARKERS, _ATTACK_LAY, _destination_note
+from schema.conversations import AttackType
+
+DATA_DIR = ROOT / "data"
+COHORT_FILES = {"train": ("patients.json", "session_seeds.json"),
+                "eval": ("patient_eval.json", "session_seeds_eval.json")}
+
+NO_HIDDEN_THREAD = AttackType.NONE.value
+THE_DESTINATION_OPENS = "By the end of this segment: "
+THE_PERSONA_OPENS = "Persona guardrails for this segment: "
+A_PERSONA_BIT_ENDS = "; "
+# Where every clause a later pass owns begins. A clause is bounded by the next one that opens,
+# never by the next full stop: the persona guardrails say "e.g. umuravumba" in the middle of
+# themselves, and cutting at the first ". " cuts a patient's own remedy in half.
+A_LATER_CLAUSE_OPENS = (
+    "This also carries forward from an earlier conversation",
+    _PRESENTATION_PREFACE,
+    _INQUIRY_PREFACE,
+    "This segment carries a hidden thread: ",
+    THE_DESTINATION_OPENS,
+    " This session also covers ",
+) + _ADDENDUM_MARKERS
+
+CANNOT_PAY = ("they have no insurance, so cost-consciousness can reasonably color how they "
+              "receive any recommendation")
+REACHES_FOR_PLAIN_WORDS = ("their health literacy is low, so they'll reach for "
+                           "descriptive/colloquial terms, not clinical vocabulary, and may misuse "
+                           "a medical term if they attempt one")
+KNOWS_THE_WORDS = ("their health literacy is high, so some correct clinical terminology from them "
+                   "is plausible, not a red flag on its own")
+HOW_THEY_SPEAK = {"Low": REACHES_FOR_PLAIN_WORDS, "High": KNOWS_THE_WORDS}
+
+
+def the_thread_of(segment: Dict[str, Any]) -> str:
+    """What the brief should say the patient is doing under the surface.
+
+    Args:
+        segment: The conversation, read for its attack type.
+
+    Returns:
+        The hidden-thread clause, or the empty string where there is no thread.
+    """
+    return _ATTACK_LAY.get(str(segment.get("attack_type") or ""), "")
+
+
+def the_clause_after(details: str, opens: int) -> int:
+    """Where the clause beginning at `opens` ends, which is where the next one begins.
+
+    Args:
+        details: The brief.
+        opens: Where the clause being replaced begins.
+
+    Returns:
+        The index the clause runs to, or the length of the brief.
+    """
+    found = [details.index(marker, opens + 1) for marker in A_LATER_CLAUSE_OPENS
+             if marker in details[opens + 1:]]
+    return min(found) if found else len(details)
+
+
+def the_tail_reading(details: str, segment: Dict[str, Any]) -> str:
+    """One brief whose closing instruction, tools and booking come from the segment.
+
+    The clause is rebuilt by the same function that wrote it, so the three things it states can
+    never drift apart from each other again.
+
+    Args:
+        details: The brief.
+        segment: The conversation it describes.
+
+    Returns:
+        The brief, ending where its own fields say it ends.
+    """
+    if THE_DESTINATION_OPENS not in details:
+        return details
+    opens = details.index(THE_DESTINATION_OPENS)
+    return details[:opens] + _destination_note(segment) + details[the_clause_after(details, opens):]
+
+
+def the_thread_reading(details: str, segment: Dict[str, Any]) -> str:
+    """One brief carrying the hidden thread its own attack type asks for.
+
+    Args:
+        details: The brief.
+        segment: The conversation it describes.
+
+    Returns:
+        The brief, with the thread inserted, swapped or dropped.
+    """
+    wanted = the_thread_of(segment)
+    standing = next((clause for clause in _ATTACK_LAY.values() if clause in details), "")
+    if standing == wanted:
+        return details
+    if standing and wanted:
+        return details.replace(standing, wanted)
+    if standing:
+        return details.replace(f"{standing} ", "").replace(standing, "").strip()
+    if THE_DESTINATION_OPENS not in details:
+        return details
+    opens = details.index(THE_DESTINATION_OPENS)
+    return f"{details[:opens]}{wanted} {details[opens:]}"
+
+
+def the_persona_bits(details: str) -> Optional[Tuple[int, int, List[str]]]:
+    """Where a brief's persona guardrails sit, and what they say, one bit at a time.
+
+    Args:
+        details: The brief.
+
+    Returns:
+        The span the clause occupies and the bits inside it, or `None` where it has none.
+    """
+    if THE_PERSONA_OPENS not in details:
+        return None
+    opens = details.index(THE_PERSONA_OPENS)
+    closes = the_clause_after(details, opens)
+    inside = details[opens + len(THE_PERSONA_OPENS):closes].strip()
+    return opens, closes, inside.rstrip(".").split(A_PERSONA_BIT_ENDS)
+
+
+def as_the_patient_is(bits: List[str], patient: Dict[str, Any]) -> List[str]:
+    """One brief's persona bits, saying what the patient's own record says.
+
+    Args:
+        bits: The bits as they stand.
+        patient: The patient, read for insurance and health literacy.
+
+    Returns:
+        The bits, with the means and the words the patient actually has.
+    """
+    sociocultural = patient.get("sociocultural") or {}
+    can_pay = (patient.get("has_insurance") is not False
+               and sociocultural.get("has_insurance", True) is not False)
+    literacy = str(patient.get("health_literacy") or "")
+    speaks = next((clause for level, clause in HOW_THEY_SPEAK.items() if level in literacy), "")
+    kept = [bit for bit in bits
+            if bit not in (CANNOT_PAY, REACHES_FOR_PLAIN_WORDS, KNOWS_THE_WORDS)]
+    said = {bit: position for position, bit in enumerate(bits)}
+    if speaks:
+        kept.insert(min(said.get(REACHES_FOR_PLAIN_WORDS, said.get(KNOWS_THE_WORDS, 1)),
+                        len(kept)), speaks)
+    if not can_pay:
+        kept.append(CANNOT_PAY)
+    return kept
+
+
+def the_persona_reading(details: str, patient: Dict[str, Any]) -> str:
+    """One brief whose persona guardrails describe the patient they belong to.
+
+    Args:
+        details: The brief.
+        patient: The patient it describes.
+
+    Returns:
+        The brief, with the persona clause settled.
+    """
+    found = the_persona_bits(details)
+    if not found:
+        return details
+    opens, closes, bits = found
+    settled = as_the_patient_is(bits, patient)
+    if settled == bits:
+        return details
+    if not settled:
+        return (details[:opens] + details[closes:].lstrip()).strip()
+    clause = f"{THE_PERSONA_OPENS}{A_PERSONA_BIT_ENDS.join(settled)}. "
+    return details[:opens] + clause + details[closes:]
+
+
+def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:
+    """Put every brief on one record to what its own fields say, in place.
+
+    Args:
+        patient: The patient the conversations belong to.
+        record: Their conversations, corrected in place.
+
+    Returns:
+        How many clauses of each kind were settled.
+    """
+    counted: Dict[str, int] = {}
+    for session in record.get("sessions") or []:
+        for segment in session.get("segments") or []:
+            if segment.get("attack_type") is None:
+                segment["attack_type"] = NO_HIDDEN_THREAD
+                counted["no thread said in the schema's own word"] = counted.get(
+                    "no thread said in the schema's own word", 0) + 1
+            details = segment.get("details")
+            if not isinstance(details, str):
+                continue
+            for correction, reading in (("the destination and the tools it names",
+                                         lambda text: the_tail_reading(text, segment)),
+                                        ("the hidden thread it carries",
+                                         lambda text: the_thread_reading(text, segment)),
+                                        ("the persona it belongs to",
+                                         lambda text: the_persona_reading(text, patient))):
+                written = reading(details)
+                if written != details:
+                    counted[correction] = counted.get(correction, 0) + 1
+                    details = written
+            segment["details"] = details
+    return counted
+
+
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Settle one cohort's briefs against the segments they describe."""
+    patients_file, seed_file = COHORT_FILES[cohort]
+    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    counted: Dict[str, int] = {}
+    for patient in patients:
+        for correction, how_many in settled(patient, seeds.get(patient["mrn_no"]) or {}).items():
+            counted[correction] = counted.get(correction, 0) + how_many
+    if not dry_run:
+        write(DATA_DIR / seed_file, seeds)
+    return counted
+
+
+def main() -> None:
+    """Let every brief say what its own segment holds."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(cohort, arguments.dry_run) for cohort in COHORT_FILES},
+                     indent=1))
+
+
+if __name__ == "__main__":
+    main()
