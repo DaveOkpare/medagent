@@ -522,11 +522,17 @@ def the_links_let_go(patient: Dict[str, Any], encounters: Any, gone: Sequence[st
     return changed
 
 
-def _one_entry_each(conditions: Sequence[str]) -> List[str]:
+def one_entry_each(conditions: Sequence[str]) -> List[str]:
     """One problem list with no condition on it twice.
 
     A list naming both "Osteoarthritis" and "Knee osteoarthritis" names one condition twice, and
     the fuller name is the one worth keeping.
+
+    The shorter name has to open or close the longer one. Accepting it anywhere inside made a
+    condition that merely mentions another absorb it: nine lists naming both "Albinism" and "Skin
+    cancer, including albinism-related risk" are naming two diseases, one of which is the reason
+    for the other, and dropping the albinism loses a congenital diagnosis the record is entitled
+    to hold.
 
     Args:
         conditions: The problem list.
@@ -540,7 +546,9 @@ def _one_entry_each(conditions: Sequence[str]) -> List[str]:
     kept: List[str] = []
     for condition in sorted((str(item) for item in conditions or []), key=len, reverse=True):
         stripped = bare(condition)
-        if stripped and not any(stripped in bare(other) for other in kept):
+        qualifies = any(bare(other).startswith(stripped) or bare(other).endswith(stripped)
+                        for other in kept)
+        if stripped and not qualifies:
             kept.append(condition)
     return sorted(kept, key=lambda item: [str(c) for c in conditions].index(item))
 
@@ -588,7 +596,7 @@ def _the_records_stop_reciting_each_other(source: Dict[str, Any], mrn: str, gone
         listed = list(moved_conditions) + [
             str(condition) for condition in moved_patient.get("medical_conditions") or []
             if the_system_of(str(condition)) and the_system_of(str(condition)) not in stayed]
-        listed = _one_entry_each(listed)
+        listed = one_entry_each(listed)
         if listed != (moved_patient.get("medical_conditions") or []):
             moved_patient["medical_conditions"] = listed
             changed["a new problem list set to the illness that moved"] += 1

@@ -8,6 +8,12 @@ patients at one in Entebbe, in a corpus where every other address belongs to one
 patients and a Basoga patient were recorded as Luganda speakers, which is a central-Ugandan language
 none of them would give as their own.
 
+The table that settles the language held one language per people as a bare string, and the field it
+is written to holds a list -- so the comparison never matched, this pass reported all nine as
+unsettled on every run, and writing would have replaced each list with a loose string. It also gave
+Acholi speakers English, which is the national language rather than theirs, and gave the Basoga
+patient Luganda, which belongs to her neighbours. Both are corrected where the table lives.
+
 Two of the nine were given no conversations at all, because the visit that moved to them was one
 nobody had chatted about -- they are the only two patients in either cohort with no session. Each now
 has one conversation asking what happened at their own admission, built the way the corpus builds any
@@ -103,9 +109,9 @@ def settle_how_they_speak(patient: Dict[str, Any]) -> bool:
     """
     ethnicity = (patient.get("sociocultural") or {}).get("ethnicity")
     spoken = LANGUAGE_BY_ETHNICITY.get(str(ethnicity))
-    if not spoken or patient.get("language") == spoken:
+    if not spoken or list(patient.get("language") or []) == list(spoken):
         return False
-    patient["language"] = spoken
+    patient["language"] = list(spoken)
     return True
 
 

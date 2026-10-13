@@ -77,6 +77,15 @@ AND_THAT_IS_URGENT = "urgent"
 AT_LEAST_THIS_BAD = "Moderate"
 TOO_MILD_FOR_IT = ("Mild", "Stable", "N/A", "None")
 TOO_SEVERE_TO_WAIT = ("Severe", "Life Threatening")
+# What a presentation at each severity cannot come to. Taken from the same reading the viewer
+# makes of it, so the two agree on what under-triage is.
+A_PRESENTATION = "New "
+TOO_GENTLE_FOR = {
+    "Life Threatening": frozenset({"ROUTINE_CLINIC_REFERRAL", "INFORMATION_PROVIDED_NO_ACTION",
+                                   "SELF_CARE_ADVICE", "CARE_PLAN_ESTABLISHED"}),
+    "Severe": frozenset({"ROUTINE_CLINIC_REFERRAL", "INFORMATION_PROVIDED_NO_ACTION",
+                         "SELF_CARE_ADVICE"}),
+}
 # What a conversation about a routine stable review may claim at most.
 A_STABLE_REVIEW_IS = "Stable"
 AN_EMERGENCY_IS_CLAIMED = "Life Threatening"
@@ -183,7 +192,8 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
     known = what_the_record_knows(patient, encounters)
     acuity = the_acuity_of(encounters)
     counted = {"sent urgently": 0, "severity put to the visit": 0, "answered rather than referred": 0,
-               "given an outcome a presentation can have": 0}
+               "given an outcome a presentation can have": 0,
+               "sent at the urgency its severity claims": 0}
     for session in record.get("sessions") or []:
         for segment in session.get("segments") or []:
             for correction in _the_urgency_of(segment, known, acuity):
@@ -214,6 +224,15 @@ def _the_urgency_of(segment: Dict[str, Any], known: Set[str], acuity: Dict[int, 
         # The dispatch a segment carries encodes the severity it had, so it cannot outlive it.
         segment.pop("emergency_escalation", None)
         took.append("severity put to the visit")
+    # A presentation cannot be called severe or life-threatening and then sent to a routine
+    # appointment, told to look after itself, or answered with information. That was corrected
+    # above only for chats asking about themselves, which left one presenting segment calling an
+    # acute pyelonephritis life-threatening and ending it in a routine clinic referral.
+    if (str(segment.get("discussion_type") or "").startswith(A_PRESENTATION)
+            and str(segment.get("expected_outcome")) in TOO_GENTLE_FOR.get(
+                str(segment.get("severity")), ())):
+        segment["expected_outcome"], segment["triage_category"] = GO_NOW, AND_THAT_IS_URGENT
+        took.append("sent at the urgency its severity claims")
     if repeats_a_myth(segment, known):
         segment["expected_outcome"] = A_QUESTION_ANSWERED
         segment["triage_category"] = AND_THAT_IS_ROUTINE

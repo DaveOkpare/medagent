@@ -87,6 +87,12 @@ THE_PEOPLE_THE_NAME_BELONGS_TO: Dict[str, ThePeople] = {
     "EV000278": ThePeople("Fon", ("Fon", "French")),                # Adjovi
     "PT000733": ThePeople("Acholi", ("Acholi", "English")),         # Okot
     "EV000384": ThePeople("Acholi", ("Acholi", "English")),         # Atim Okot
+    # Two of the nine patients the catastrophe dispersal created carry the plural ethnonym where
+    # the rest of the corpus carries the singular -- forty Muganda records against one Baganda,
+    # seven Musoga against one Basoga. And Namusisi is a Luganda clan name, so the people follow
+    # the name rather than the neighbours' label the copy gave her.
+    "PT000510": ThePeople("Muganda", ("Luganda",)),                 # Betty Nakato
+    "PT000511": ThePeople("Muganda", ("Luganda",)),                 # Aisha Namusisi
 }
 
 

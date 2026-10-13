@@ -21,12 +21,16 @@ calendar carries weekdays; a reviewer reading the dates as a chronology is readi
 something they were never built to say. Segment times inside a session, which is the one place the
 calendar does claim to run forward, are in order in every session in both cohorts.
 
-One thing tried and not kept. A session moved from months ago to today can be left citing a
-three-year-old visit where a four-month-old one records the same problem, which is what happened
-to one patient here. Repointing those citations to the most recent matching visit fixed that one
-and broke three others, because a citation is also what the segment's own severity and novelty are
-read against. One stale citation is a smaller fault than three new ones, so it stays, and it is the
-same class as the two the corpus already carried.
+A session moved from months ago to today can be left citing a three-year-old visit where a
+four-month-old one records the same problem. Five conversations here are, and they are named below
+and repointed by hand.
+
+They are named rather than found by a rule, twice over. Repointing every citation in a re-dated
+session to the most recent visit recording its condition was tried and measured: it fixed one
+finding and created three the first time and fixed two and created nineteen the second, because a
+citation is also what a segment's own severity and novelty are read against, and a look-back that
+cites an older visit may be citing it on purpose. There is no rule here that is better than reading
+the five cases.
 
 Run this after any pass that builds new patients, since a patient built today
 inherits whichever session the mover handed them, and `apply_segment_clock.py` after this, so the moved sessions are stamped with the day they now
@@ -51,6 +55,17 @@ from jobs.common.date_offsets import parse_date_offset_days_ago
 
 DATA_DIR = ROOT / "data"
 SEED_FILES = {"main": "session_seeds.json", "eval": "session_seeds_eval.json"}
+# The five conversations whose citation a re-dating left behind. Each is held today and each cites
+# the first visit on its record where a much later one records the same problem: a back pain of
+# eight years against one of thirty-two months, an antiretroviral visit of eight years against one
+# of sixty-six months, a prostate of seventy-five months against one of nine, a back pain of four
+# years against thirteen months, and an epilepsy of four years against two. Three of the five are
+# displaced patients this corpus built, who arrived with one conversation each.
+A_CITATION_READ_BY_HAND = {("EV000379", "S-001", "SEG-01"): 3,
+                           ("EV000384", "S-001", "SEG-01"): 3,
+                           ("PT000721", "S-001", "SEG-01"): 5,
+                           ("PT000732", "S-001", "SEG-01"): 3,
+                           ("PT000735", "S-001", "SEG-01"): 3}
 
 # How the corpus writes "now", in the words four hundred and ninety-five patients already use.
 TODAY = "-0 days"
@@ -90,10 +105,31 @@ def the_most_recent_of(sessions: Any) -> Optional[Dict[str, Any]]:
     return min(dated, key=lambda item: (item[0], item[1]))[2] if dated else None
 
 
-def the_live_conversation_of(sessions: Any) -> Counter:
+def the_citations_brought_forward(mrn: str, session: Dict[str, Any]) -> int:
+    """Points the two named conversations at the visit they should have cited.
+
+    Args:
+        mrn: The patient's record number.
+        session: The session, changed in place.
+
+    Returns:
+        How many citations moved.
+    """
+    moved = 0
+    for segment in session.get("segments") or []:
+        wanted = A_CITATION_READ_BY_HAND.get(
+            (mrn, str(session.get("session_id") or ""), str(segment.get("segment_id") or "")))
+        if wanted and segment.get("linked_emr_event_indices") != [wanted]:
+            segment["linked_emr_event_indices"] = [wanted]
+            moved += 1
+    return moved
+
+
+def the_live_conversation_of(mrn: str, sessions: Any) -> Counter:
     """Makes one patient's most recent session the current one, and dates it today.
 
     Args:
+        mrn: The patient's record number.
         sessions: One patient's sessions, changed in place.
 
     Returns:
@@ -113,6 +149,9 @@ def the_live_conversation_of(sessions: Any) -> Counter:
     if (how_long_ago(latest) or 0.0) > A_CURRENT_CONVERSATION_IS_WITHIN_DAYS:
         latest["date_offset"] = TODAY
         changed["a conversation happening now, dated now"] += 1
+    brought = the_citations_brought_forward(mrn, latest)
+    if brought:
+        changed["a citation read by hand and pointed at the visit it is about"] += brought
     return changed
 
 
@@ -129,8 +168,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
     path = DATA_DIR / SEED_FILES[cohort]
     seeds = json.loads(path.read_text(encoding="utf-8"))
     changed: Counter = Counter()
-    for record in seeds.values():
-        changed.update(the_live_conversation_of(record.get("sessions") or []))
+    for mrn, record in seeds.items():
+        changed.update(the_live_conversation_of(mrn, record.get("sessions") or []))
     if changed and not dry_run:
         write(path, seeds)
     return dict(changed)

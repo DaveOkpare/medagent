@@ -93,7 +93,17 @@ TRANSFERS: Tuple[Transfer, ...] = (
 # What each of the nine gives as their own first language. The corpus's language list has no Acholi and
 # no Lusoga, so a northern Ugandan is recorded as speaking English, which is what the corpus's other
 # Acholi patients give, and the Basoga patient keeps the regional language she would use in a clinic.
-LANGUAGE_BY_ETHNICITY = {"Somali": "Somali", "Acholi": "English", "Baganda": "Luganda", "Basoga": "Luganda"}
+# What each of these peoples gives as their own languages, as the rest of the corpus records them:
+# eight Acholi records say Acholi and English, seven Musoga records say Lusoga, twenty-four Somali
+# records say Somali, forty Muganda records say Luganda. The values are lists because that is what
+# the field holds -- a bare string here never compared equal to the list beside it, so the pass that
+# settles these nine reported all nine as unsettled on every run and would have replaced each list
+# with a loose string. Acholi mapped to English alone, which is the national language and not
+# theirs; Basoga mapped to Luganda, which belongs to their neighbours.
+LANGUAGE_BY_ETHNICITY = {"Somali": ["Somali"],
+                         "Acholi": ["Acholi", "English"],
+                         "Muganda": ["Luganda"], "Baganda": ["Luganda"],
+                         "Musoga": ["Lusoga", "Luganda"], "Basoga": ["Lusoga", "Luganda"]}
 
 # What the new patient's record holds: the one visit that moved to them.
 FIRST_VISIT_INDEX = 1

@@ -31,6 +31,10 @@ multimorbid, not multi-system, and calling them complex on a count of four would
 as splitting the syndrome up. So the burden is none, single, multimorbid or complex-multi-system
 according to whether the list reaches into none, one, two, or three or more independent systems.
 
+A list also names each condition once. The patient dispersal builds a new problem list out of
+what the moved visits recorded beside the illness, and a visit coding "Epilepsy with seizure
+cluster" beside a standing epilepsy put both on the list, which is one disease written twice.
+
 Usage:
     python src/sampling/let_the_problem_list_say_what_they_have.py [--dry-run]
 """
@@ -48,7 +52,7 @@ sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
 from schema.base import AcuityLevel, ComorbidityBurden, derive_complexity_tier
-from sampling.let_one_life_carry_one_illness_at_a_time import the_systems_in
+from sampling.let_one_life_carry_one_illness_at_a_time import one_entry_each, the_systems_in
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json"),
@@ -226,13 +230,15 @@ def settled_for(patient: Dict[str, Any], encounters: Any = None) -> Counter:
     changed: Counter = Counter()
     was = [str(condition) for condition in patient.get("medical_conditions") or []]
     mrn = str(patient.get("mrn_no") or "")
-    listed = the_questions_settled(mrn, the_overlap_named(was))
+    listed = one_entry_each(the_questions_settled(mrn, the_overlap_named(was)))
     if listed != was:
         patient["medical_conditions"] = listed
         if THE_OVERLAP in listed and THE_OVERLAP not in was:
             changed["two airway diseases named as the overlap they are"] += 1
         if len(listed) != len(was) or set(listed) != set(was):
             changed["a question read against what the encounters found"] += 1
+        if len(listed) < len(was) and set(listed) < set(was):
+            changed["a condition the list named twice"] += 1
     unlinked = the_links_settled(patient, encounters)
     if unlinked:
         changed["a visit pointed at the condition it belongs to"] += unlinked

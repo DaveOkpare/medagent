@@ -27,6 +27,12 @@ Every figure here is the creatinine that gives this patient that rate at her age
 `hold_the_kidney_to_its_stage.the_creatinine_for`, so the two numbers on each report agree by
 construction rather than by luck.
 
+The course never improves on itself either, which took a correction. An injury may dip and recover,
+but only back to the best the kidney had already managed, never past it -- so the visit a month
+after an admission that recovered to a rate of thirty-three cannot report thirty-four.
+`hold_the_failing_kidney_to_its_course` is right to refuse that, and it refused it on every run
+until the figures here stopped asking for it.
+
 Usage:
     python src/sampling/let_the_kidney_fall_short_of_failure.py [--dry-run]
 """
@@ -94,11 +100,11 @@ THE_RATE_AT_EACH_READING: Dict[int, Tuple[float, ...]] = {
     12: (25.0,),                            # a second hypertensive emergency, coded as an injury
     15: (33.0,),
     18: (24.0, 27.0, 30.0, 32.0, 33.0),     # hyperosmolar state: dehydration, then correction
-    19: (34.0,),
+    19: (33.0,),
     20: (33.0,),
     21: (25.0, 28.0, 30.0, 32.0, 33.0),     # and again
     22: (33.0,),
-    23: (32.0, 32.0, 33.0, 33.0, 34.0, 34.0),  # mumps meningitis: the kidney is not involved
+    23: (32.0, 32.0, 32.0, 32.0, 32.0, 32.0),  # mumps meningitis: the kidney is not involved
     24: (32.0,),
     25: (31.0,),
 }

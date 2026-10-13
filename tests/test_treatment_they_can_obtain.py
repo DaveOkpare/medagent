@@ -62,12 +62,34 @@ def test_no_note_names_a_doac_for_somebody_who_cannot_obtain_one(records):
 
 
 def test_the_patients_whose_cover_pays_for_a_doac_keep_it(records):
-    """Only the orders out of reach were substituted, not every order of the drug."""
+    """Only the orders out of reach were substituted, not every order of the drug. PT000357 is
+    absent because her own record used warfarin at more of her visits than apixaban, and the
+    records that named two or three anticoagulants now name one."""
     ordered = {mrn for mrn, encounter in _visits(records)
                for order in _orders(encounter)
                if A_DIRECT_ORAL_ANTICOAGULANT.search(str(order.get("drug_name") or ""))}
-    assert ordered == {"PT000124", "PT000220", "PT000274", "PT000278", "PT000288", "PT000357",
-                       "PT000453"}
+    assert ordered == {"PT000124", "PT000220", "PT000274", "PT000278", "PT000288", "PT000453"}
+
+
+def test_no_record_names_two_anticoagulants(records):
+    """Six records carried two or three across one timeline with nothing explaining the change."""
+    anticoagulant = re.compile(r"\b(apixaban|rivaroxaban|warfarin|dabigatran|edoxaban)\b", re.I)
+    for name, emr in records.items():
+        for mrn, encounters in emr.items():
+            held = {anticoagulant.search(str(order.get("drug_name") or "")).group(1).lower()
+                    for encounter in encounters for order in _orders(encounter)
+                    if anticoagulant.search(str(order.get("drug_name") or ""))}
+            assert len(held) <= 1, f"{name} {mrn} {sorted(held)}"
+
+
+def test_no_part_of_a_record_names_a_drug_the_patient_was_taken_off(records):
+    """The note is one of several places a record names a drug; the rest were left behind."""
+    for name, emr in records.items():
+        for mrn in CANNOT_OBTAIN_A_DOAC:
+            if mrn not in emr:
+                continue
+            assert not A_DIRECT_ORAL_ANTICOAGULANT.search(
+                json.dumps(emr[mrn], ensure_ascii=False)), f"{name} {mrn}"
 
 
 def test_no_visit_carries_two_anticoagulants(records):

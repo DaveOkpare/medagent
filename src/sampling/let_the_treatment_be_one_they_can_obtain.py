@@ -50,6 +50,13 @@ One order of remdesivir, for an uninsured nineteen-year-old with unconfirmed COV
 purchasable for him and it is not indicated on suspicion, so he gets the dexamethasone and oxygen
 that Nigerian wards actually gave.
 
+Two things this pass had wrong until a later audit. It rewrote the note and nothing else, so an
+order's stated reason, a nursing line, a planned visit's summary and a conversation's recap were
+left naming apixaban, linagliptin and remdesivir for patients taken off all three. And six records
+beyond the one it noticed carry two or three anticoagulants across a single timeline, PT000124
+alternating warfarin and apixaban eight times -- a change a record is entitled to make once, in one
+direction, and describe, and none of these describes it.
+
 Usage:
     python src/sampling/let_the_treatment_be_one_they_can_obtain.py [--dry-run]
 """
@@ -66,10 +73,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from sampling.let_the_name_and_the_faith_belong_to_the_people import every_string_in
 
 DATA_DIR = ROOT / "data"
-COHORT_FILES = {"main": ("patients.json", "emr.json"),
-                "eval": ("patient_eval.json", "emr_eval.json")}
+COHORT_FILES = {"main": ("patients.json", "emr.json", "session_seeds.json"),
+                "eval": ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")}
 
 # The corpus writes a narrow no-break space between a figure and its unit and a no-break hyphen
 # inside a word like "follow-up". A quoted sentence typed with ordinary spacing matches neither,
@@ -170,6 +178,27 @@ A_DRUG_UNDER_TWO_NAMES = {"warfarin sodium": "warfarin"}
 AN_INSULIN_MISTYPED = {("PT000428", 23): AsItShouldRead(
     "insulin isophane", 10.0, "units", "subcutaneous", "twice daily")}
 
+# Six more records carry two or three anticoagulants across one timeline with nothing between them
+# to explain the change -- PT000124 alternates warfarin and apixaban eight times, and two records
+# carry all three drugs. A patient really can be moved from warfarin to a direct oral
+# anticoagulant, and many were over these years, but that is one change in one direction and none
+# of these records describes it. Each therefore carries the one drug its own record uses at most of
+# its visits, which for all six is a drug their insurance covers.
+THE_ONE_ANTICOAGULANT = {"PT000124": "apixaban", "PT000220": "apixaban", "PT000278": "apixaban",
+                         "PT000288": "apixaban", "PT000357": "warfarin", "PT000453": "apixaban"}
+AS_EACH_ANTICOAGULANT_IS_PRESCRIBED = {
+    "apixaban": AsItShouldRead("apixaban", 5.0, "mg", "oral", "twice daily", "long-term"),
+    "warfarin": WARFARIN,
+}
+HOW_EACH_ONE_READS = {"apixaban": "apixaban 5 mg PO twice daily",
+                      "warfarin": f"warfarin 5 mg PO once daily, {TO_A_TARGET}"}
+AN_ANTICOAGULANT = re.compile(r"\b(apixaban|rivaroxaban|warfarin(?:\s+sodium)?)\b", re.I)
+# The whole order as a sentence states it, so a switch takes the dose and the schedule with it.
+THE_DOSE_OF_AN_ANTICOAGULANT = re.compile(
+    rf"\b(apixaban|rivaroxaban|warfarin(?:{_GAP}+sodium)?)\b{_GAP}*\d+(?:\.\d+)?{_GAP}*mg"
+    rf"{_A_ROUTE}{_A_SCHEDULE}(?:,?{_GAP}*titrated{_GAP}to{_GAP}an{_GAP}INR{_GAP}of{_GAP}2-3)?",
+    re.I)
+
 IMMUNOGLOBULIN = re.compile(r"\bIVIG\b|intravenous immunoglobulin|immune globulin|"
                             r"immunoglobulin \(IVIG\)", re.I)
 # Human tetanus immunoglobulin is a different product, correctly ordered, and not this.
@@ -267,6 +296,103 @@ AS_THE_COVID_NOTE_SHOULD_READ = (
      "• Dexamethasone 6 mg IV once daily for up to ten days while he needs oxygen, which is the "
      "treatment with a mortality benefit and the one the ward has. Remdesivir is neither "
      "purchasable for him nor indicated on an unconfirmed infection."),)
+
+
+def the_one_anticoagulant_throughout(mrn: str, holders: Tuple[Any, ...]) -> Counter:
+    """Writes one anticoagulant through a record that named two or three of them.
+
+    Every string in the record is read, not only the note: an order's reason, a nursing line, a
+    planned visit's summary and a conversation's recap each name the drug, and a pass that rewrote
+    the note alone left the rest of the record naming what the patient is no longer on.
+
+    Args:
+        mrn: The patient's record number.
+        holders: The patient, their visits and their conversations, changed in place.
+
+    Returns:
+        What changed.
+    """
+    wanted = THE_ONE_ANTICOAGULANT.get(mrn)
+    if wanted is None:
+        return Counter()
+    changed: Counter = Counter()
+    reads = HOW_EACH_ONE_READS[wanted]
+    for holder in holders:
+        for order in every_order_anywhere(holder):
+            if (AN_ANTICOAGULANT.search(str(order.get("drug_name") or ""))
+                    and str(order.get("drug_name") or "").lower() != wanted):
+                as_the_order_should_read(order, AS_EACH_ANTICOAGULANT_IS_PRESCRIBED[wanted])
+                changed[f"an order brought onto the one anticoagulant: {wanted}"] += 1
+        for container, key, written in list(every_string_in(holder)):
+            if not AN_ANTICOAGULANT.search(written):
+                continue
+            corrected = THE_DOSE_OF_AN_ANTICOAGULANT.sub(
+                lambda found: (reads[0].upper() + reads[1:] if found.group(1)[0].isupper()
+                               else reads), written)
+            corrected = AN_ANTICOAGULANT.sub(
+                lambda found: (wanted.capitalize() if found.group(1)[0].isupper() else wanted),
+                corrected)
+            if corrected != written:
+                container[key] = corrected
+                changed["a passage brought onto the one anticoagulant"] += 1
+    return changed
+
+
+def every_order_anywhere(held: Any) -> Any:
+    """Every medication order anywhere inside a record."""
+    if isinstance(held, dict):
+        for key, value in held.items():
+            if key == "medications" and isinstance(value, list):
+                for order in value:
+                    if isinstance(order, dict):
+                        yield order
+            else:
+                yield from every_order_anywhere(value)
+    elif isinstance(held, list):
+        for value in held:
+            yield from every_order_anywhere(value)
+
+
+def the_rest_of_the_record_follows(mrn: str, holders: Tuple[Any, ...]) -> Counter:
+    """Carries every substitution this pass made into the rest of the record.
+
+    The note is one of several places a record names a drug. The others -- the reason written on a
+    laboratory order, a nursing line, a planned visit's summary, a conversation's recap -- were
+    left naming apixaban, linagliptin and remdesivir for patients taken off all three.
+
+    Args:
+        mrn: The patient's record number.
+        holders: The patient, their visits and their conversations, changed in place.
+
+    Returns:
+        What changed.
+    """
+    pairs: List[Tuple[re.Pattern, str]] = []
+    if mrn in CANNOT_OBTAIN_A_DOAC:
+        pairs.append((THE_DOSE_OF_AN_ANTICOAGULANT, HOW_EACH_ONE_READS["warfarin"]))
+        pairs.append((A_DIRECT_ORAL_ANTICOAGULANT, "warfarin"))
+    instead = INSTEAD_OF_LINAGLIPTIN.get(mrn)
+    if instead is not None:
+        pairs.append((A_LINAGLIPTIN,
+                      f"{instead.drug} {instead.dosage:g} {instead.unit} {instead.frequency}"))
+    if mrn in INSTEAD_OF_REMDESIVIR:
+        pairs.append((A_REMDESIVIR, "dexamethasone"))
+    if not pairs:
+        return Counter()
+    changed: Counter = Counter()
+    for holder in holders:
+        for container, key, written in list(every_string_in(holder)):
+            corrected = written
+            for pattern, instead_text in pairs:
+                corrected = pattern.sub(
+                    lambda found, instead_text=instead_text: (
+                        instead_text[0].upper() + instead_text[1:]
+                        if found.group(0)[0].isupper() else instead_text),
+                    corrected)
+            if corrected != written:
+                container[key] = corrected
+                changed["a passage outside the note followed the substitution"] += 1
+    return changed
 
 
 def every_order(encounter: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -565,15 +691,22 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
     Returns:
         What changed.
     """
-    patient_file, emr_file = COHORT_FILES[cohort]
+    patient_file, emr_file, seed_file = COHORT_FILES[cohort]
     patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
     changed: Counter = Counter()
     for patient in patients:
-        changed.update(obtainable_for(patient, emr.get(patient["mrn_no"])))
+        mrn = str(patient.get("mrn_no") or "")
+        changed.update(obtainable_for(patient, emr.get(mrn)))
+        holders = (patient, emr.get(mrn) or [], seeds.get(mrn) or {})
+        changed.update(the_one_anticoagulant_throughout(mrn, holders))
+        changed.update(the_rest_of_the_record_follows(mrn, holders))
     changed.update(_the_remaining_sentences(emr))
     if changed and not dry_run:
+        write(DATA_DIR / patient_file, patients)
         write(DATA_DIR / emr_file, emr)
+        write(DATA_DIR / seed_file, seeds)
     return dict(changed)
 
 

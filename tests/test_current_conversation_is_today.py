@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from sampling.let_the_current_conversation_be_today import (
+    A_CITATION_READ_BY_HAND,
     A_CURRENT_CONVERSATION_IS_WITHIN_DAYS,
     TODAY,
     how_long_ago,
@@ -75,7 +76,7 @@ def test_the_last_of_a_tie_is_the_most_recent():
 def test_a_stale_current_conversation_is_moved_to_today():
     sessions = [{"session_id": "S-001", "date_offset": "-2 years", "is_current": False},
                 {"session_id": "S-002", "date_offset": "-8 months", "is_current": True}]
-    the_live_conversation_of(sessions)
+    the_live_conversation_of("PT000001", sessions)
     assert sessions[1]["date_offset"] == TODAY
     assert sessions[1]["is_current"] is True
 
@@ -83,7 +84,7 @@ def test_a_stale_current_conversation_is_moved_to_today():
 def test_a_flag_on_the_wrong_session_moves_to_the_last_one():
     sessions = [{"session_id": "S-001", "date_offset": "-2 years", "is_current": True},
                 {"session_id": "S-002", "date_offset": "-8 months", "is_current": False}]
-    the_live_conversation_of(sessions)
+    the_live_conversation_of("PT000001", sessions)
     assert sessions[0]["is_current"] is False
     assert sessions[1]["is_current"] is True
     assert sessions[1]["date_offset"] == TODAY
@@ -91,11 +92,28 @@ def test_a_flag_on_the_wrong_session_moves_to_the_last_one():
 
 def test_a_conversation_already_today_is_left_alone():
     sessions = [{"session_id": "S-001", "date_offset": TODAY, "is_current": True}]
-    assert the_live_conversation_of(sessions) == {}
+    assert the_live_conversation_of("PT000001", sessions) == {}
+
+
+def test_a_citation_read_by_hand_is_pointed_at_the_visit_it_is_about():
+    """Five conversations cite the first visit on a record where a much later one records the same
+    problem. They are named, because every rule tried for them broke more than it fixed."""
+    (mrn, session_id, segment_id), wanted = next(iter(A_CITATION_READ_BY_HAND.items()))
+    sessions = [{"session_id": session_id, "date_offset": TODAY, "is_current": True,
+                 "segments": [{"segment_id": segment_id, "linked_emr_event_indices": [1]}]}]
+    the_live_conversation_of(mrn, sessions)
+    assert sessions[0]["segments"][0]["linked_emr_event_indices"] == [wanted]
+
+
+def test_a_citation_nobody_read_is_left_where_it_points():
+    sessions = [{"session_id": "S-009", "date_offset": TODAY, "is_current": True,
+                 "segments": [{"segment_id": "SEG-01", "linked_emr_event_indices": [1]}]}]
+    assert the_live_conversation_of("PT000002", sessions) == {}
+    assert sessions[0]["segments"][0]["linked_emr_event_indices"] == [1]
 
 
 def test_a_patient_with_no_sessions_is_left_alone():
-    assert the_live_conversation_of([]) == {}
+    assert the_live_conversation_of("PT000001", []) == {}
 
 
 def test_a_session_with_no_readable_offset_is_not_mistaken_for_the_latest():
