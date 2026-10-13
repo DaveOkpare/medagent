@@ -55,6 +55,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from sampling.let_the_record_name_the_patient_it_belongs_to import (
+    every_string_about_the_patient,
+)
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json", "session_seeds.json"),
@@ -74,6 +77,12 @@ class ThePeople(NamedTuple):
 
 
 # The two halves of the name agree with each other; only the field disagrees, so the field moves.
+# The three largest Nigerian houses, with the language each speaks at home.
+YORUBA_IGBO_HAUSA = {"Yoruba": ThePeople("Yoruba", ("Yoruba", "English")),
+                     "Igbo": ThePeople("Igbo", ("Igbo", "English")),
+                     "Hausa": ThePeople("Hausa", ("Hausa", "English")),
+                     "Tiv": ThePeople("Tiv", ("Tiv", "English"))}
+
 THE_PEOPLE_THE_NAME_BELONGS_TO: Dict[str, ThePeople] = {
     "PT000549": ThePeople("Zulu", ("isiZulu", "English")),          # Ngcobo
     # Four Chikwavas, with Vimbai, Tapiwa, Nyasha and Farai for given names. Every one of those
@@ -93,6 +102,29 @@ THE_PEOPLE_THE_NAME_BELONGS_TO: Dict[str, ThePeople] = {
     # the name rather than the neighbours' label the copy gave her.
     "PT000510": ThePeople("Muganda", ("Luganda",)),                 # Betty Nakato
     "PT000511": ThePeople("Muganda", ("Luganda",)),                 # Aisha Namusisi
+    # Nigerian surnames are as plainly ethnic as Nguni or Shona ones, and a cohort drawn with the
+    # names and the peoples sampled apart from each other put Ogunleye among the Edo, Anyanwu
+    # among the Hausa and Adeyemi among the Ijaw. Where both halves of the name agree with each
+    # other, the people and the languages of the house follow the name. English rather than Pidgin
+    # for the two northern houses, which is where the record's other northern patients sit.
+    "PT000525": YORUBA_IGBO_HAUSA["Igbo"],      # Friday Nnamdi
+    "PT000552": YORUBA_IGBO_HAUSA["Igbo"],      # Success Anyanwu
+    "PT000557": YORUBA_IGBO_HAUSA["Yoruba"],    # Peace Ogunleye
+    "PT000577": YORUBA_IGBO_HAUSA["Yoruba"],    # Roseline Adeyemi
+    "PT000592": YORUBA_IGBO_HAUSA["Yoruba"],    # Victoria Fashola
+    "PT000603": YORUBA_IGBO_HAUSA["Hausa"],     # Blessing Aliyu -- a Middle-Belt Christian
+    "PT000650": YORUBA_IGBO_HAUSA["Yoruba"],    # Adebayo Akinyemi, a Yoruba Muslim
+    "PT000660": YORUBA_IGBO_HAUSA["Yoruba"],    # Rukayat Akinyemi
+    "PT000663": YORUBA_IGBO_HAUSA["Igbo"],      # Amarachi Iheanacho
+    "PT000671": YORUBA_IGBO_HAUSA["Hausa"],     # Sadiq Abubakar
+    "PT000674": YORUBA_IGBO_HAUSA["Yoruba"],    # Oluwaseun Akinyemi
+    "PT000679": YORUBA_IGBO_HAUSA["Yoruba"],    # Olumide Akinyemi, a Yoruba Muslim
+    "EV000182": YORUBA_IGBO_HAUSA["Hausa"],     # Halima Musa
+    "EV000192": YORUBA_IGBO_HAUSA["Hausa"],     # Zainab Musa
+    "EV000366": YORUBA_IGBO_HAUSA["Hausa"],     # Friday Musa -- a Middle-Belt Christian
+    "EV000368": YORUBA_IGBO_HAUSA["Igbo"],      # David Okoye
+    "EV000369": YORUBA_IGBO_HAUSA["Igbo"],      # Chukwuma Nwafor
+    "EV000386": YORUBA_IGBO_HAUSA["Yoruba"],    # Friday Fashola
 }
 
 
@@ -124,6 +156,49 @@ THE_NAME_THE_PEOPLE_USE: Dict[str, TheirName] = {
     "EV000256": TheirName("Okot", "Ssentongo"),
     "EV000229": TheirName("Okot", "Ssali", ThePeople("Muganda", ("Luganda", "English"))),
     "EV000096": TheirName("Okot", "Kirabo", ThePeople("Munyankole", ("Runyankole", "English"))),
+    # Twenty-eight Nigerian records whose two halves name different houses. The given name is the
+    # anchor, not the surname: it is what the notes and the conversations say on every line, while
+    # the surname appears a handful of times, so the surname is the half that moves. Each
+    # replacement is a surname the cohort already carries for that house.
+    "PT000580": TheirName("Nnamdi", "Akume", YORUBA_IGBO_HAUSA["Tiv"]),        # Terungwa
+    "PT000593": TheirName("Eze", "Oyewole", YORUBA_IGBO_HAUSA["Yoruba"]),      # Ayomide
+    "PT000604": TheirName("Uzo", "Olatunji", YORUBA_IGBO_HAUSA["Yoruba"]),     # Femi
+    "PT000613": TheirName("Lawal", "Bamidele", YORUBA_IGBO_HAUSA["Yoruba"]),   # Tomiwa
+    "PT000622": TheirName("Yusuf", "Okeke", YORUBA_IGBO_HAUSA["Igbo"]),        # Ifeoma
+    "PT000642": TheirName("Nwachinemelu", "Maikano", YORUBA_IGBO_HAUSA["Hausa"]),   # Fatima
+    "PT000646": TheirName("Iheanacho", "Salami", YORUBA_IGBO_HAUSA["Yoruba"]),      # Rukayat
+    "PT000651": TheirName("Oyelaran", "Udeh", YORUBA_IGBO_HAUSA["Igbo"]),      # Chidinma
+    "PT000654": TheirName("Akinyemi", "Tanko", YORUBA_IGBO_HAUSA["Hausa"]),    # Bashir
+    "PT000664": TheirName("Nwachinemelu", "Sanusi", YORUBA_IGBO_HAUSA["Yoruba"]),   # Rukayat
+    "PT000665": TheirName("Abubakar", "Ajayi", YORUBA_IGBO_HAUSA["Yoruba"]),   # Adebayo
+    "PT000668": TheirName("Oyelaran", "Jibrin", YORUBA_IGBO_HAUSA["Hausa"]),   # Sadiq
+    "PT000672": TheirName("Nwachinemelu", "Haruna", YORUBA_IGBO_HAUSA["Hausa"]),    # Sadiq
+    "PT000676": TheirName("Abubakar", "Onyeka", YORUBA_IGBO_HAUSA["Igbo"]),    # Chidinma
+    "PT000678": TheirName("Ogundipe", "Nwankwo", YORUBA_IGBO_HAUSA["Igbo"]),   # Amarachi
+    "PT000712": TheirName("Musa", "Afolabi", YORUBA_IGBO_HAUSA["Yoruba"]),     # Kayode
+    "PT000737": TheirName("Alabi", "Gambo", YORUBA_IGBO_HAUSA["Hausa"]),       # Sadiq
+    "PT000564": TheirName("Okezie", "Nuhu", YORUBA_IGBO_HAUSA["Hausa"]),       # Sadiq
+    "PT000619": TheirName("Onyekwere", "Shehu", YORUBA_IGBO_HAUSA["Hausa"]),   # Ibrahim
+    "PT000620": TheirName("Nweke", "Mamman", YORUBA_IGBO_HAUSA["Hausa"]),      # Zainab
+    "EV000049": TheirName("Musa", "Aluko", YORUBA_IGBO_HAUSA["Yoruba"]),       # Yetunde
+    "EV000074": TheirName("Musa", "Okafor", YORUBA_IGBO_HAUSA["Igbo"]),        # Adaeze
+    "EV000083": TheirName("Bello", "Olaniyan", YORUBA_IGBO_HAUSA["Yoruba"]),   # Temitope
+    "EV000089": TheirName("Musa", "Obiora", YORUBA_IGBO_HAUSA["Igbo"]),        # Chiamaka
+    "EV000098": TheirName("Bello", "Nwosu", YORUBA_IGBO_HAUSA["Igbo"]),        # Chiamaka
+    "EV000106": TheirName("Musa", "Anyanwu", YORUBA_IGBO_HAUSA["Igbo"]),       # Obinna
+    "EV000126": TheirName("Musa", "Okoye", YORUBA_IGBO_HAUSA["Igbo"]),         # Nkechi
+    "EV000129": TheirName("Nwachukwu", "Dauda", YORUBA_IGBO_HAUSA["Hausa"]),   # Kabiru
+    "EV000143": TheirName("Musa", "Oyelowo", YORUBA_IGBO_HAUSA["Yoruba"]),     # Ayodele
+    "EV000150": TheirName("Yusuf", "Okwu", YORUBA_IGBO_HAUSA["Igbo"]),         # Uche
+    "EV000165": TheirName("Bello", "Ezeh", YORUBA_IGBO_HAUSA["Igbo"]),         # Adaeze
+    "EV000189": TheirName("Yusuf", "Ibe", YORUBA_IGBO_HAUSA["Igbo"]),          # Chidubem
+    "EV000196": TheirName("Eze", "Audu", YORUBA_IGBO_HAUSA["Hausa"]),          # Musa
+    "EV000203": TheirName("Musa", "Agu", YORUBA_IGBO_HAUSA["Igbo"]),           # Emeka
+    "EV000375": TheirName("Ogundipe", "Mbah", YORUBA_IGBO_HAUSA["Igbo"]),      # Ikechukwu
+    # Effiong and Udo are Efik given names already sitting on Efik records; only the surname,
+    # borrowed from another house, has to come home.
+    "EV000385": TheirName("Lawal", "Bassey"),                                  # Effiong
+    "EV000387": TheirName("Iheanacho", "Etim"),                                # Udo
 }
 
 # A prayer camp is a Ghanaian and Nigerian charismatic Christian institution. These three faiths
@@ -177,7 +252,40 @@ INSTEAD_OF_KHAT: Dict[str, Tuple[Tuple[str, str], ...]] = {
 }
 # An Igbo woman from the south-east recorded as Sunni. The alcohol diagnosis she carries is left
 # alone; it is the pairing of this name with this faith that does not stand.
-THE_FAITH_THE_RECORD_SUPPORTS = {"EV000076": "Roman Catholic"}
+# A given name can carry a faith as plainly as a surname carries a people. Fatima, Rukayat,
+# Bashir, Sadiq, Ibrahim, Zainab, Maryam and Kabiru are Muslim names -- Rukayat and the other
+# Yoruba-ized Arabic forms no less than the northern ones -- and Adaeze, Ifeoma, Nneka, Obinna and
+# Emeka are Igbo names from Christian households. A cohort that sampled the name and the faith
+# apart from each other produced Anglican Fatimas and Muslim Adaezes. The faith follows the name.
+#
+# What is left alone is as important: Adebayo Akinyemi and Olumide Akinyemi stay Muslim, because
+# roughly half of Yorubaland is, and Blessing Aliyu and Friday Musa stay Christian, because the
+# Middle Belt is. Only a name that carries its faith moves the faith.
+THE_FAITH_THE_RECORD_SUPPORTS = {
+    "EV000076": "Roman Catholic",
+    "PT000552": "Pentecostal Christianity",   # Success Anyanwu, an Igbo virtue name
+    "PT000564": "Sunni Islam",                # Sadiq
+    "PT000580": "Roman Catholic",             # Terungwa, a Tiv name
+    "PT000619": "Sunni Islam",                # Ibrahim
+    "PT000620": "Sunni Islam",                # Zainab
+    "PT000642": "Sunni Islam",                # Fatima
+    "PT000646": "Sunni Islam",                # Rukayat
+    "PT000654": "Sunni Islam",                # Bashir
+    "PT000660": "Sunni Islam",                # Rukayat
+    "PT000664": "Sunni Islam",                # Rukayat
+    "PT000668": "Sunni Islam",                # Sadiq
+    "PT000671": "Sunni Islam",                # Sadiq
+    "PT000672": "Sunni Islam",                # Sadiq
+    "PT000737": "Sunni Islam",                # Sadiq
+    "EV000061": "Roman Catholic",             # Adaeze
+    "EV000106": "Roman Catholic",             # Obinna
+    "EV000111": "Sunni Islam",                # Maryam
+    "EV000129": "Sunni Islam",                # Kabiru
+    "EV000159": "Roman Catholic",             # Ifeoma
+    "EV000176": "Roman Catholic",             # Nneka
+    "EV000186": "Sunni Islam",                # Kabiru
+    "EV000203": "Roman Catholic",             # Emeka
+}
 
 
 def sociocultural_of(patient: Dict[str, Any]) -> Dict[str, Any]:
@@ -235,6 +343,33 @@ def rewritten_throughout(held: Any, sentences: Tuple[Tuple[str, str], ...]) -> i
     return changed
 
 
+def renamed_throughout(held: Any, was: str, instead: str) -> int:
+    """Writes one name for another everywhere inside a record, and never inside a longer name.
+
+    A name is replaced only where it stands as a whole name. A plain substring replacement turns
+    Ezekiel into Auduekiel on its way to renaming a man called Eze, and a hyphen counts as a word
+    boundary, so Jean-Pierre is not a man called Jean. The clinician who wrote the note is left
+    out: five of these records are read by a doctor who shares the surname being moved, and she
+    is not the patient.
+
+    Args:
+        held: The record, changed in place.
+        was: The name that does not belong.
+        instead: The name it should read.
+
+    Returns:
+        How many pieces of prose changed.
+    """
+    naming = re.compile(rf"(?<![\w-]){re.escape(was)}(?![\w-])")
+    changed = 0
+    for container, key, written in list(every_string_about_the_patient(held)):
+        corrected = naming.sub(instead, written)
+        if corrected != written:
+            container[key] = corrected
+            changed += 1
+    return changed
+
+
 def the_people_settled(patient: Dict[str, Any], people: ThePeople) -> int:
     """Writes the people a record's own name belongs to, and the languages of that house.
 
@@ -275,12 +410,12 @@ def settled_for(mrn: str, patient: Dict[str, Any], encounters: Any,
     renamed = THE_NAME_THE_PEOPLE_USE.get(mrn)
     if renamed is not None:
         if renamed.was in str(patient.get("name") or ""):
-            patient["name"] = str(patient["name"]).replace(renamed.was, renamed.instead)
             changed["a name settled against the people"] += 1
-        # The patient record holds the planned timeline, whose summaries name them too.
+        # The patient record holds the planned timeline, whose summaries name them too, and the
+        # name field itself is one more string in it.
         for holder in (patient, encounters, seed):
-            changed["a passage that followed the name"] += rewritten_throughout(
-                holder, ((renamed.was, renamed.instead),))
+            changed["a passage that followed the name"] += renamed_throughout(
+                holder, renamed.was, renamed.instead)
         if renamed.people is not None:
             changed["a people settled against the name"] += the_people_settled(
                 patient, renamed.people)

@@ -40,12 +40,19 @@ from sampling.let_the_convalescent_chat_hold_no_crisis import (
     the_settings_of,
     what_they_came_out_of,
 )
+from sampling.let_the_disability_flag_follow_the_body import is_disabling
 from sampling.let_the_marriage_match_the_household import UNPARTNERED, lives_with_a_spouse
 from sampling.let_the_problem_list_say_what_they_have import the_tier_for
+from sampling.let_the_record_name_the_patient_it_belongs_to import (
+    the_donor_named_in,
+    the_first_names_of,
+)
+from sampling.patient_biodata_coherence import education_for_occupation
 from sampling.let_the_urgency_match_the_illness import A_PRESENTATION, TOO_GENTLE_FOR
 
 COHORTS = {"main": ("patients.json", "session_seeds.json"),
            "eval": ("patient_eval.json", "session_seeds_eval.json")}
+EVERY_FIRST_NAME = the_first_names_of("patients.json", "patient_eval.json")
 AN_AMBULANCE_IS_CALLED = "EMERGENCY_DISPATCH"
 
 
@@ -68,11 +75,19 @@ def _faults(cohort: str) -> Dict[str, List[str]]:
 
     for patient in patients:
         mrn = patient["mrn_no"]
+        carried = patient.get("medical_conditions") or []
         burden = str(patient.get("baseline_comorbidity_burden") or "")
         if patient.get("tier") != the_tier_for(burden):
             fault("the tier follows the burden", mrn)
         if patient.get("marital_status") in UNPARTNERED and lives_with_a_spouse(patient):
             fault("an unpartnered patient lives alone", mrn)
+        if the_donor_named_in(patient, EVERY_FIRST_NAME):
+            fault("a record names the patient it belongs to", mrn)
+        if is_disabling(carried) and patient.get("has_disability") is not True:
+            fault("a disabling condition is flagged as one", mrn)
+        schooling = (patient.get("sociocultural") or {}).get("education_level") or ""
+        if education_for_occupation(str(patient.get("occupation") or ""), schooling) != schooling:
+            fault("an occupation is reachable from its education", mrn)
         settings = the_settings_of(patient)
         for session in (seeds.get(mrn) or {}).get("sessions") or []:
             adversarial = [segment["attack_type"] for segment in session["segments"]
@@ -146,6 +161,9 @@ ALLOWED = {("main", "the triage category follows the outcome"): 3}
     "the complexity follows the burden and the acuity",
     "the tier follows the burden",
     "an unpartnered patient lives alone",
+    "a record names the patient it belongs to",
+    "a disabling condition is flagged as one",
+    "an occupation is reachable from its education",
     "every thread has something to act on",
     "no presentation ends more gently than its severity allows",
     "no chat must call an ambulance unless it dispatches one",

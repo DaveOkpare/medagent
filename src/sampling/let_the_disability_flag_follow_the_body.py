@@ -1,0 +1,140 @@
+"""
+Flags the patients whose own problem list records a body that does not work as it did.
+
+`has_disability` is sampled, not derived. `patient.sample_has_disability` draws it against a
+population prevalence of about eleven and a half per cent, conditioned on age and tier, which is
+the right way to carry a demographic attribute that most disabled people's records would not
+otherwise announce.
+
+It is the wrong way to carry one that the problem list states outright. Fifty-two patients across
+the two cohorts have had a leg amputated, live with cerebral palsy, are managing a spinal cord
+injury or have Down syndrome, and are recorded as not disabled -- while twenty-four other patients
+with those same four conditions are recorded as disabled. The corpus disagrees with itself about
+the same diagnosis: cerebral palsy is a disability for six patients and not for eleven, a spinal
+cord injury for ten and not for two.
+
+So these four, and only these four, follow the record. They are chosen because nobody has to decide
+anything about them: a below-knee amputation is a disability for whoever has had one.
+
+Albinism needed a different reading, because whether it is a disability is a question about
+classification rather than about one record, and not one to settle for a cohort from the outside.
+What settles it is each patient's own notes. Thirty-two records carry albinism and two of them were
+flagged, and the split turned out to be arbitrary: PT000270's notes record that he is blind and say
+he is not disabled, while PT000101 has no eye findings at all and says he is. So the eye examination
+decides. An albinism patient whose own notes record nystagmus, photophobia, a reduced visual acuity
+or blindness is disabled by what was measured in them; one whose notes record no such finding is
+left exactly as the cohort has them.
+
+The cohort's flagged prevalence rises because of this, from 11.5 to 18.1 per cent in training. That
+is above the general-population figure the sampler aims at, and should be: a cohort assembled around
+landmine blasts, road traffic collisions, diabetic foot sepsis and birth asphyxia is not a
+population sample, and sixty amputees cannot be made to fit a population rate by recording them as
+able-bodied.
+
+Usage:
+    python src/sampling/let_the_disability_flag_follow_the_body.py [--dry-run]
+"""
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Dict, List
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+
+DATA_DIR = ROOT / "data"
+COHORT_FILES = {"train": ("patients.json", "emr.json"),
+                "eval": ("patient_eval.json", "emr_eval.json")}
+
+# The four conditions whose presence settles the question without anybody having to weigh it.
+A_BODY_THAT_WORKS_DIFFERENTLY = re.compile(
+    r"amputat|transtibial|paraple|quadriple|hemiple|cerebral palsy|spinal cord injur|"
+    r"Down syndrome", re.I)
+# A condition whose disabling effect is in the eye, so the eye examination answers for it.
+ALBINISM = re.compile(r"albinis", re.I)
+# What an examination records when the sight is affected.
+THE_SIGHT_IS_AFFECTED = re.compile(r"nystagmus|photophob|visual impair|low vision|\bblind"
+                                   r"|visual acuity", re.I)
+
+
+def is_disabling(conditions: Any) -> bool:
+    """Whether a problem list records a disability outright.
+
+    Args:
+        conditions: The patient's chronic conditions.
+
+    Returns:
+        Whether one of them is a disability by itself.
+    """
+    return any(A_BODY_THAT_WORKS_DIFFERENTLY.search(str(condition))
+               for condition in conditions or [])
+
+
+def the_sight_is_affected(encounters: List[Dict[str, Any]]) -> bool:
+    """Whether a patient's own notes record a finding that affects their sight.
+
+    Args:
+        encounters: Their visits.
+
+    Returns:
+        Whether an examination found one.
+    """
+    return bool(THE_SIGHT_IS_AFFECTED.search(json.dumps(encounters)))
+
+
+def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[str, int]:
+    """Flag one patient whose own record describes a disability, in place.
+
+    Args:
+        patient: The patient, corrected in place.
+        encounters: Their visits, read for the eye examination.
+
+    Returns:
+        How many corrections were made.
+    """
+    if patient.get("has_disability") is True:
+        return {}
+    conditions = patient.get("medical_conditions") or []
+    if is_disabling(conditions):
+        patient["has_disability"] = True
+        return {"flagged disabled, as their problem list records": 1}
+    if any(ALBINISM.search(str(condition)) for condition in conditions) \
+            and the_sight_is_affected(encounters):
+        patient["has_disability"] = True
+        return {"flagged disabled, as their own eye examination records": 1}
+    return {}
+
+
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Flag one cohort's patients whose problem lists record a disability."""
+    patients_file, emr_file = COHORT_FILES[cohort]
+    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    counted: Dict[str, int] = {}
+    for patient in patients:
+        for correction, how_many in settled(patient, emr.get(patient["mrn_no"]) or []).items():
+            counted[correction] = counted.get(correction, 0) + how_many
+    if not dry_run:
+        write(DATA_DIR / patients_file, patients)
+    flagged = sum(1 for patient in patients if patient.get("has_disability"))
+    counted["flagged disabled in all"] = flagged
+    counted["patients"] = len(patients)
+    return counted
+
+
+def main() -> None:
+    """Let every disability flag follow the body the record describes."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(cohort, arguments.dry_run) for cohort in COHORT_FILES},
+                     indent=1))
+
+
+if __name__ == "__main__":
+    main()

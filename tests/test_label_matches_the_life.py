@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from schema.patients import EducationLevel, HealthLiteracy, SocioeconomicStatus
+from sampling.patient_biodata_coherence import education_for_occupation
 from sampling.let_the_label_match_the_life_it_describes import (
     A_HIGH_LITERACY_BRIEF,
     A_LOW_LITERACY_BRIEF,
@@ -14,6 +15,7 @@ from sampling.let_the_label_match_the_life_it_describes import (
     THE_UPPER_BRACKET,
     the_brief_that_matches,
     the_education_their_trade_implies,
+    relabelled,
     the_literacy_their_work_implies,
 )
 
@@ -122,3 +124,38 @@ def test_a_brief_is_rewritten_to_the_literacy_it_now_describes():
 def test_a_brief_that_says_nothing_about_literacy_is_left_alone():
     brief = "Persona guardrails: they are Anxious; and they ask twice."
     assert the_brief_that_matches(brief) == (brief, False)
+
+
+@pytest.mark.parametrize("occupation, education, expected", [
+    ("Retired pharmacist", "Secondary Education", "Tertiary Education (University / Polytechnic)"),
+    ("Nurse at a regional hospital", "Secondary Education", "Tertiary Education (University / Polytechnic)"),
+    ("Civil engineer", "Secondary Education", "Tertiary Education (University / Polytechnic)"),
+    ("Retired teacher", "No Formal Education", "Tertiary Education (University / Polytechnic)"),
+    ("Veterinary assistant", "Secondary Education", "Vocational / Technical Training"),
+    ("Nurse aide", "Secondary Education", "Vocational / Technical Training"),
+])
+def test_a_profession_implies_the_qualification_it_takes(occupation, education, expected):
+    assert education_for_occupation(occupation, education) == expected
+
+
+@pytest.mark.parametrize("occupation, education", [
+    ("Retired teacher", "Vocational / Technical Training"),
+    ("Nurse", "Tertiary Education (University / Polytechnic)"),
+    ("Market trader", "Primary Education"),
+    ("Subsistence farmer", "No Formal Education"),
+])
+def test_an_education_already_enough_for_the_work_is_left_alone(occupation, education):
+    assert education_for_occupation(occupation, education) == education
+
+
+def test_a_stigma_note_is_read_off_the_record_it_belongs_to():
+    patient = {"mrn_no": "PT000651", "occupation": "Market trader",
+               "sociocultural": {"stigma_sensitivity": "Extremely guarded about her HIV status"}}
+    assert relabelled(patient)["a stigma read off the record it belongs to"] == 1
+    assert patient["sociocultural"]["stigma_sensitivity"] is None
+
+
+def test_a_stigma_note_nobody_read_by_hand_is_left_alone():
+    patient = {"mrn_no": "PT999999", "occupation": "Market trader",
+               "sociocultural": {"stigma_sensitivity": "Guarded about her HIV status"}}
+    assert not relabelled(patient)["a stigma read off the record it belongs to"]

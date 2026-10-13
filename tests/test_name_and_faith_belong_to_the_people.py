@@ -6,6 +6,9 @@ from pathlib import Path
 
 import pytest
 
+from sampling.let_the_record_name_the_patient_it_belongs_to import (
+    every_string_about_the_patient,
+)
 from sampling.let_the_name_and_the_faith_belong_to_the_people import (
     A_NORTHERN_NIGERIAN,
     THE_NAME_THE_PEOPLE_USE,
@@ -44,7 +47,10 @@ def everyone():
 
 
 def _prose(patient, visits, seed):
-    return "".join(json.dumps(one, ensure_ascii=False) for one in (patient, visits, seed))
+    """Every piece of prose about the patient. The clinician who wrote the note is somebody else:
+    five of these records are read by a doctor who shares the surname being moved."""
+    return "".join(text for one in (patient, visits, seed)
+                   for _c, _k, text in every_string_about_the_patient(one))
 
 
 def _social(patient, field):
@@ -77,6 +83,22 @@ def test_the_corrected_names_are_gone_from_every_record(everyone):
             assert renamed.was not in str(patient.get("name") or "")
             assert renamed.instead in str(patient.get("name") or "")
             assert renamed.was not in _prose(patient, visits, seed)
+
+
+def test_the_clinician_who_shares_the_moved_surname_keeps_it(everyone):
+    """Dr. Bimpe Musa reads five of these records and is not any of their patients, so moving
+    Musa off a patient's name must leave the doctor's alone."""
+    kept = 0
+    for patient, visits, _seed in everyone:
+        renamed = THE_NAME_THE_PEOPLE_USE.get(patient["mrn_no"])
+        if renamed is None:
+            continue
+        authors = [author["name"] for visit in visits
+                   for author in [((visit.get("note") or {}).get("author_role") or {})]
+                   if renamed.was in str(author.get("name") or "")]
+        kept += len(authors)
+        assert not str(patient.get("name") or "").endswith(renamed.was)
+    assert kept, "expected at least one note still read by an author sharing a moved surname"
 
 
 def test_every_corrected_people_is_the_one_the_name_belongs_to(everyone):

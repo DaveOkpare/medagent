@@ -8,7 +8,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from sampling.let_the_marriage_match_the_household import MARRIED, lives_with_a_spouse, settled
+from sampling.let_the_marriage_match_the_household import (
+    MARRIED,
+    WHAT_THE_HOUSEHOLD_SAYS_THEY_ARE,
+    lives_with_a_spouse,
+    settled,
+)
 
 
 def a_patient(status, household):
@@ -53,3 +58,25 @@ def test_a_married_patient_is_left_alone():
 
 def test_a_patient_with_no_household_recorded_is_left_alone():
     assert settled({"marital_status": "Single"}) == {}
+
+
+def test_a_married_patient_living_alone_follows_their_household():
+    patient = dict(a_patient(MARRIED, "Lives alone, recently divorced"), mrn_no="PT000693")
+    assert settled(patient)
+    assert patient["marital_status"] == "Divorced"
+
+
+def test_a_married_patient_whose_household_is_not_read_by_hand_is_left_alone():
+    patient = dict(a_patient(MARRIED, "Lives alone"), mrn_no="PT999999")
+    assert settled(patient) == {}
+    assert patient["marital_status"] == MARRIED
+
+
+def test_every_household_read_by_hand_names_a_status_the_cohort_already_uses():
+    """`marital_status` is free text, so the only guard is that these are spellings in use."""
+    import json
+
+    standing = {str(patient.get("marital_status"))
+                for name in ("patients.json", "patient_eval.json")
+                for patient in json.loads((ROOT / "src" / "data" / name).read_text())}
+    assert set(WHAT_THE_HOUSEHOLD_SAYS_THEY_ARE.values()) <= standing

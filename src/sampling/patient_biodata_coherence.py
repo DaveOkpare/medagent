@@ -47,6 +47,19 @@ _SCHOOL_TEACHER_OCCUPATIONS = frozenset({"Primary school teacher", "Retired teac
 _SKILLED_TRADE_OCCUPATIONS = frozenset({"Electrician", "Mechanic", "Nurse aide"})
 _OFFICE_OCCUPATIONS = frozenset({"Civil servant (local government office)", "Retired civil servant"})
 _LOW_EDUCATION = frozenset({"No Formal Education", "Informal / Quranic / Religious Education Only", "Primary Education"})
+_TERTIARY = "Tertiary Education (University / Polytechnic)"
+# Occupations nobody holds without finishing a post-secondary qualification. Matched inside the
+# occupation rather than against the whole of it, because the field carries a workplace with it:
+# "Nurse at a regional hospital", "Retired pharmacist", "University student (studying pharmacy)".
+# A nurse aide is a skilled trade and is tested for first, so this does not reach her.
+_QUALIFIED_PROFESSIONS = re.compile(
+    r"\b(?:nurse|midwife|pharmacist|doctor|physician|clinical officer|laborator\w+ scientist|"
+    r"physiotherapist|dentist|accountant|engineer|lawyer|architect|veterinar\w+|teacher)\b", re.I)
+# An assistant to a profession is not the profession: a veterinary assistant and a nurse aide are
+# trained, not qualified, so a certificate is the right level for them where a degree is the right
+# level for the vet and the nurse.
+_A_CERTIFICATE_IS_ENOUGH = re.compile(r"\b(?:aide|assistant|attendant|orderly)\b", re.I)
+_AT_MOST_SECONDARY = _LOW_EDUCATION | {"Secondary Education"}
 
 
 # ==========================================================================
@@ -182,18 +195,28 @@ def coherent_education(age: float, occupation: str, education: str) -> str:
         return "Secondary Education"
     if age < VOCATIONAL_MIN_AGE and education == "Vocational / Technical Training":
         return "Secondary Education"
-    return _education_for_occupation(occupation, education)
+    return education_for_occupation(occupation, education)
 
 
-def _education_for_occupation(occupation: str, education: str) -> str:
-    if occupation in _SCHOOL_TEACHER_OCCUPATIONS and education not in ("Tertiary Education (University / Polytechnic)",
-                                                                       "Vocational / Technical Training"):
-        return "Tertiary Education (University / Polytechnic)"
+def education_for_occupation(occupation: str, education: str) -> str:
+    """The least education an occupation could have been reached with.
+
+    Args:
+        occupation: The patient's occupation.
+        education: The education level on record.
+
+    Returns:
+        The level the occupation implies, or the one on record where it is already enough.
+    """
+    if occupation in _SCHOOL_TEACHER_OCCUPATIONS and education not in (_TERTIARY, "Vocational / Technical Training"):
+        return _TERTIARY
     if occupation in _SKILLED_TRADE_OCCUPATIONS and education in _LOW_EDUCATION:
         return "Vocational / Technical Training"
     if occupation in _OFFICE_OCCUPATIONS and education in _LOW_EDUCATION:
         return "Secondary Education"
-    return education
+    if education not in _AT_MOST_SECONDARY or not _QUALIFIED_PROFESSIONS.search(occupation):
+        return education
+    return "Vocational / Technical Training" if _A_CERTIFICATE_IS_ENOUGH.search(occupation) else _TERTIARY
 
 
 def proxy_description(patient: Dict[str, Any]) -> Optional[str]:

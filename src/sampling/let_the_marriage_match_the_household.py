@@ -20,6 +20,14 @@ Remarriage after widowhood and after divorce is ordinary, and the one sixteen-ye
 living with a husband and a mother-in-law is describing early marriage, which the cohort's settings
 genuinely contain. Neither is a reason to overwrite the household that records it.
 
+Fourteen more run the other way: married, and living alone, or divorced, or widowed, or a single
+mother, in their own household line. "Lives alone" does not by itself unmarry someone -- people
+work away from home -- but in this corpus a married patient's household says who they live with,
+so a married patient's household saying they live alone is the same contradiction read backwards.
+What each one becomes is read from the household rather than from a rule: a woman estranged from
+her adult children was married once, so she is divorced, not single, while a man described as a
+recent graduate living alone never was.
+
 Usage:
     python src/sampling/let_the_marriage_match_the_household.py [--dry-run]
 """
@@ -45,6 +53,26 @@ LIVES_WITH_A_SPOUSE = re.compile(r"[Ll]ives with (?:her |his )?(?:husband|wife)\
                                  r"|[Ss]hares? a [\w ]+ with (?:her |his )(?:husband|wife)\b")
 UNPARTNERED = ("Single", "Widowed", "Divorced", "Separated", "Single mother (never married)")
 MARRIED = "Married"
+PARTNERED = ("Married", "Cohabiting (unmarried partner)",
+             "Married (polygamous household, two wives)")
+# Read one by one, because what a household says a patient is cannot be had from a pattern: these
+# three say it outright, and the rest say it by who is and is not there.
+WHAT_THE_HOUSEHOLD_SAYS_THEY_ARE = {
+    "PT000516": "Divorced",                      # lives alone, divorced
+    "PT000527": "Single",                        # estranged from family, no spouse named
+    "PT000533": "Single",                        # a young professional living alone
+    "PT000534": "Widowed",                       # her husband has died
+    "PT000562": "Divorced",                      # estranged from her children, so married once
+    "PT000565": "Single",                        # a recent graduate starting his career
+    "PT000582": "Single",                        # lives alone, nobody else named
+    "PT000599": "Single",                        # supported remotely by extended family
+    "PT000645": "Divorced",                      # estranged from her two adult children
+    "PT000659": "Single",                        # estranged from family, no spouse named
+    "PT000664": "Single mother (never married)",  # a single mother with three children
+    "PT000666": "Single",                        # lives alone, nobody else named
+    "PT000678": "Divorced",                      # estranged from her children
+    "PT000693": "Divorced",                      # lives alone, recently divorced
+}
 
 
 def lives_with_a_spouse(patient: Dict[str, Any]) -> bool:
@@ -69,10 +97,15 @@ def settled(patient: Dict[str, Any]) -> Dict[str, int]:
     Returns:
         How many corrections were made.
     """
-    if patient.get("marital_status") not in UNPARTNERED or not lives_with_a_spouse(patient):
-        return {}
-    patient["marital_status"] = MARRIED
-    return {"married, as their household says": 1}
+    standing = patient.get("marital_status")
+    if standing in UNPARTNERED and lives_with_a_spouse(patient):
+        patient["marital_status"] = MARRIED
+        return {"married, as their household says": 1}
+    instead = WHAT_THE_HOUSEHOLD_SAYS_THEY_ARE.get(patient.get("mrn_no", ""))
+    if instead and standing in PARTNERED:
+        patient["marital_status"] = instead
+        return {"unmarried, as their household says": 1}
+    return {}
 
 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:

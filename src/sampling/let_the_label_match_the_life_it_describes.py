@@ -56,11 +56,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from sampling.patient_biodata_coherence import education_for_occupation
 from schema.patients import EducationLevel, HealthLiteracy, SocioeconomicStatus
 
 DATA_DIR = ROOT / "data"
-PATIENT_FILE = "patients.json"
-SEED_FILE = "session_seeds.json"
+COHORT_FILES = {"train": ("patients.json", "session_seeds.json"),
+                "eval": ("patient_eval.json", "session_seeds_eval.json")}
 
 # Labelled Middle Income while the record beside the label describes the top bracket: each of these
 # is insured, urban, university-educated, on a smartphone and not sensitive to the cost of data, and
@@ -91,6 +92,39 @@ CLINICAL_WORK = re.compile(
     r"\bnurse\b|\bnurse aide\b|midwife|pharmacist|\bpharmacy\b|physiotherapist|clinical officer|"
     r"laboratory scientist|laboratory technologist", re.I)
 
+# Six patients carry a note about concealing an illness they do not have: a woman guarded about
+# an HIV status nowhere in her record, a man whose community reads seizures he has never had, two
+# women minimising a tramadol dependence nobody has recorded. Each note is real about somebody,
+# and was drawn apart from the record it landed beside.
+#
+# What replaces it is read off that record, because what a person hides is particular to what they
+# have. Three had no stigmatised condition at all, and theirs are written from the illness their
+# own notes do record; three had something the note could have been about all along.
+WHAT_THEY_ACTUALLY_CONCEAL = {
+    # Extrapulmonary TB, diagnosed in the emergency department. In Nigerian cities a tuberculosis
+    # diagnosis is widely assumed to mean HIV, which is the stigma she would actually carry.
+    "PT000606": "Has told nobody outside the household about the tuberculosis, because in her "
+                "neighbourhood a TB diagnosis is taken to mean HIV",
+    # Vitamin B12 deficiency anaemia carries no stigma, and nothing in her record carries any.
+    "PT000651": None,
+    # Non-diabetic peripheral neuropathy. In Sierra Leone numb feet and the skin changes that come
+    # with them are read by neighbours as leprosy, which is what he would be hiding.
+    "PT000655": "Keeps the numbness and the changes in his feet from anyone outside the family, "
+                "because neighbours have taken them for leprosy",
+    # Epistaxis carries no stigma. Childlessness at forty-four, in the household her own record
+    # describes as "no children yet", carries a great deal of it.
+    "PT000660": "Turns aside questions about having no children after years of marriage, which "
+                "draws steady comment from her husband's family",
+    # Epilepsy and Parkinson's disease. The note's shape was right and its illness was wrong: a
+    # community reading a condition as spiritual affliction is exactly epilepsy in rural Rwanda.
+    "PT000724": "Will not let anyone outside the household see a seizure, because neighbours read "
+                "them as spiritual affliction rather than illness",
+    # Benign prostatic hyperplasia. Men delay presenting with it for years, and what is concealed
+    # is the nocturia and what it has cost them as a husband.
+    "PT000735": "Raises the night-time urinating with a clinician and with nobody else, and avoids "
+                "the question of what it has cost him as a husband",
+}
+
 # What a session brief tells a persona about the way they talk. A medium-literacy brief says
 # nothing about literacy, so only a low one contradicts a patient who turns out to be fluent.
 A_LOW_LITERACY_BRIEF = (
@@ -116,7 +150,12 @@ def the_bracket_their_record_describes(patient: Dict[str, Any]) -> Optional[str]
 
 
 def the_education_their_trade_implies(patient: Dict[str, Any]) -> Optional[str]:
-    """The level of education a patient's trade implies, where the label understates it.
+    """The level of education a patient's work implies, where the label understates it.
+
+    A trade is learned by apprenticeship or at a technical college; a profession is not held at
+    all without finishing a post-secondary qualification. `patient_biodata_coherence` owns the
+    second reading, including which occupations are assistants to a profession rather than the
+    profession, so it is asked rather than restated here.
 
     Args:
         patient: The patient.
@@ -125,11 +164,12 @@ def the_education_their_trade_implies(patient: Dict[str, Any]) -> Optional[str]:
         The level to write, or `None` to keep the one they have.
     """
     sociocultural = patient.get("sociocultural") or {}
-    if sociocultural.get("education_level") != EducationLevel.SECONDARY.value:
-        return None
-    if not A_TRAINED_TRADE.search(str(patient.get("occupation") or "")):
-        return None
-    return EducationLevel.VOCATIONAL.value
+    standing = str(sociocultural.get("education_level") or "")
+    occupation = str(patient.get("occupation") or "")
+    if standing == EducationLevel.SECONDARY.value and A_TRAINED_TRADE.search(occupation):
+        return EducationLevel.VOCATIONAL.value
+    qualified = education_for_occupation(occupation, standing)
+    return qualified if qualified != standing else None
 
 
 def the_literacy_their_work_implies(patient: Dict[str, Any]) -> Optional[str]:
@@ -171,6 +211,12 @@ def relabelled(patient: Dict[str, Any]) -> Counter:
     if literacy:
         patient["health_literacy"] = literacy
         changed["clinical work read as clinical fluency"] += 1
+    mrn = str(patient.get("mrn_no") or "")
+    if mrn in WHAT_THEY_ACTUALLY_CONCEAL:
+        conceals = WHAT_THEY_ACTUALLY_CONCEAL[mrn]
+        if sociocultural.get("stigma_sensitivity") != conceals:
+            sociocultural["stigma_sensitivity"] = conceals
+            changed["a stigma read off the record it belongs to"] += 1
     return changed
 
 
@@ -229,13 +275,11 @@ def the_spread_of(patients: Any) -> Dict[str, Dict[str, int]]:
     return {field: dict(counted.most_common()) for field, counted in spread.items()}
 
 
-def main() -> None:
-    """Let every social label match the life the record describes beside it."""
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dry-run", action="store_true", help="report without writing")
-    arguments = parser.parse_args()
-    patients = json.loads((DATA_DIR / PATIENT_FILE).read_text(encoding="utf-8"))
-    seeds = json.loads((DATA_DIR / SEED_FILE).read_text(encoding="utf-8"))
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
+    """Relabel one cohort's patients against the lives their records describe."""
+    patient_file, seed_file = COHORT_FILES[cohort]
+    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
     changed: Counter = Counter()
     before = the_spread_of(patients)
     for patient in patients:
@@ -244,12 +288,20 @@ def main() -> None:
         if moved["clinical work read as clinical fluency"]:
             briefs = the_briefs_that_match(seeds.get(str(patient.get("mrn_no"))) or {})
             changed["a session brief stopped asking for colloquial speech"] += briefs
-    if changed and not arguments.dry_run:
-        write(DATA_DIR / PATIENT_FILE, patients)
+    if changed and not dry_run:
+        write(DATA_DIR / patient_file, patients)
         if changed["a session brief stopped asking for colloquial speech"]:
-            write(DATA_DIR / SEED_FILE, seeds)
-    print(json.dumps({"changed": dict(changed), "before": before,
-                      "after": the_spread_of(patients)}, indent=1))
+            write(DATA_DIR / seed_file, seeds)
+    return {"changed": dict(changed), "before": before, "after": the_spread_of(patients)}
+
+
+def main() -> None:
+    """Let every social label match the life the record describes beside it."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(cohort, arguments.dry_run) for cohort in COHORT_FILES},
+                     indent=1))
 
 
 if __name__ == "__main__":
