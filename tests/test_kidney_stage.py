@@ -5,7 +5,7 @@ from sampling.hold_the_kidney_to_its_stage import (
     THE_BEST_RATE_EACH_STAGE_ALLOWS,
     coded_stage,
     held,
-    staged_from,
+    the_worst_stage_reached_by,
     the_creatinine_for,
 )
 
@@ -53,13 +53,36 @@ def test_stages_one_and_two_say_nothing_about_the_rate():
 
 def test_a_record_coding_no_stage_commits_to_nothing():
     assert coded_stage(visit(1, "-1 year", [], "Hypertension")) is None
-    assert staged_from([visit(1, "-1 year", ["90 umol/L"])]) is None
+    events = [visit(1, "-1 year", ["90 umol/L"])]
+    assert the_worst_stage_reached_by(events)[id(events[0])] is None
 
 
-def test_the_record_is_held_from_the_first_staging_visit_to_the_worst_stage_coded():
-    """It was already chronic at the stage 3 visit and only got worse, so stage 4 applies from there."""
-    events = [visit(1, "-3 years", [], STAGE_THREE), visit(2, "-1 year", [], STAGE_FOUR)]
-    assert staged_from(events) == (1095.0, 4)
+def test_each_visit_is_held_to_the_worst_stage_reached_by_then():
+    """A kidney cannot get better than a stage it has reached. It can get worse, and this one does,
+    so the earlier visit is judged by stage 3 and not by the stage 4 found two years later."""
+    earlier = visit(1, "-3 years", [], STAGE_THREE)
+    later = visit(2, "-1 year", [], STAGE_FOUR)
+    reached = the_worst_stage_reached_by([earlier, later])
+    assert reached[id(earlier)] == 3
+    assert reached[id(later)] == 4
+
+
+def test_a_visit_before_anything_was_staged_is_judged_by_nothing():
+    """A dip there is an acute injury, which the record is entitled to show recovering."""
+    before = visit(1, "-5 years", ["300 umol/L"])
+    staged = visit(2, "-1 year", [], STAGE_FOUR)
+    reached = the_worst_stage_reached_by([before, staged])
+    assert reached[id(before)] is None
+    assert reached[id(staged)] == 4
+
+
+def test_a_stage_already_reached_is_not_undone_by_a_later_milder_coding():
+    """Scarring does not unscar, so a later visit coding stage 3 does not lift a stage 4 record."""
+    worse = visit(1, "-3 years", [], STAGE_FOUR)
+    milder = visit(2, "-1 year", [], STAGE_THREE)
+    reached = the_worst_stage_reached_by([worse, milder])
+    assert reached[id(worse)] == 4
+    assert reached[id(milder)] == 4
 
 
 # ---- the creatinine a stage allows ---------------------------------------------------------------

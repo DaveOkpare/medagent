@@ -96,24 +96,35 @@ def coded_stage(event: Dict[str, Any]) -> Optional[int]:
     return int(found.group(1) or found.group(2))
 
 
-def staged_from(events: List[Dict[str, Any]]) -> Optional[Tuple[float, int]]:
-    """When the record first commits to a chronic stage, and the worst stage it ever codes.
+def the_worst_stage_reached_by(events: List[Dict[str, Any]]) -> Dict[int, Optional[int]]:
+    """The worst stage the record has committed to at or before each visit.
 
-    A record coding stage 3 early and stage 4 later is held to stage 4 from the stage 3 visit
-    onwards, because the disease was already chronic then and only got worse.
+    A kidney cannot get better than a stage it has reached, which is what this pass holds. It can
+    get worse, and almost every chronic record does: a visit coding stage 3 two years ago and one
+    coding stage 5 last month is a kidney that declined, not a kidney that was always in failure.
+    Holding every visit to the worst stage coded anywhere in the record said the second thing. It
+    erased progression from the corpus -- and it pushed one patient's pre-pregnancy creatinine from
+    215 to 450 umol/L, putting her in failure before the pregnancy that caused it.
+
+    So each visit is held to the worst stage reached by then, and nothing earlier is judged by what
+    a later visit found.
 
     Args:
         events: The patient's encounters.
 
     Returns:
-        (how many days ago the first staging visit was, the worst stage coded), or `None`.
+        The stage each encounter is held to, by its identity; `None` where nothing has staged it yet.
     """
-    staged = [(days_ago(str(event["metadata"].get("date_offset") or "")) or 0.0, stage)
-              for event, stage in ((event, coded_stage(event)) for event in events)
-              if stage is not None]
-    if not staged:
-        return None
-    return max(when for when, _ in staged), max(stage for _, stage in staged)
+    oldest_first = sorted(events, key=lambda event: -(days_ago(
+        str(event["metadata"].get("date_offset") or "")) or 0.0))
+    reached: Optional[int] = None
+    held: Dict[int, Optional[int]] = {}
+    for event in oldest_first:
+        stage = coded_stage(event)
+        if stage is not None:
+            reached = stage if reached is None else max(reached, stage)
+        held[id(event)] = reached
+    return held
 
 
 def the_creatinine_for(rate: float, patient: Dict[str, Any]) -> Optional[float]:
@@ -175,20 +186,18 @@ def held(patient: Dict[str, Any],
     Returns:
         The encounter and the figures that changed in it.
     """
-    staged = staged_from(events)
-    if staged is None or TRANSPLANTED.search(json.dumps(events, ensure_ascii=False)):
+    if TRANSPLANTED.search(json.dumps(events, ensure_ascii=False)):
         return []
-    staged_when, stage = staged
-    floor = the_creatinine_for(THE_BEST_RATE_EACH_STAGE_ALLOWS[stage]
-                               * _where_below(str(patient.get("mrn_no"))), patient)
-    if floor is None:
-        return []
+    reached = the_worst_stage_reached_by(events)
     changed = []
     for event in events:
-        # Counting forwards into the past, so a visit at or after the staging one is the one whose
-        # count is no greater. A dip before it is an acute injury and is left alone.
-        when = days_ago(str(event["metadata"].get("date_offset") or "")) or 0.0
-        if when > staged_when:
+        # A visit before anything was staged is left alone: a dip there is an acute injury.
+        stage = reached.get(id(event))
+        if stage is None:
+            continue
+        floor = the_creatinine_for(THE_BEST_RATE_EACH_STAGE_ALLOWS[stage]
+                                   * _where_below(str(patient.get("mrn_no"))), patient)
+        if floor is None:
             continue
         restatements = _held_in(event, stage, floor, patient)
         if restatements:
