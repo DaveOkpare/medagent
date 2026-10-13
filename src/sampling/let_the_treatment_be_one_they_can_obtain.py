@@ -164,6 +164,9 @@ AS_THESE_NOTES_SHOULD_READ: Tuple[Tuple[str, str], ...] = (
      "insulin isophane 10 units subcutaneously twice daily"),
 )
 # Insulin is not counted in milligrams and is not swallowed.
+# One of this patient's fourteen anticoagulant orders names the salt and the other thirteen do
+# not, which reads as two drugs in one record.
+A_DRUG_UNDER_TWO_NAMES = {"warfarin sodium": "warfarin"}
 AN_INSULIN_MISTYPED = {("PT000428", 23): AsItShouldRead(
     "insulin isophane", 10.0, "units", "subcutaneous", "twice daily")}
 
@@ -235,8 +238,18 @@ AS_THE_DIABETES_NOTES_SHOULD_READ = {
         ("Stop metformin at a filtration rate of 10 and start insulin isophane 10 units once "
          "daily;",
          "Stop metformin at a filtration rate of 10 and start insulin isophane 10 units "
-         "subcutaneously at night; at this filtration rate, and at thirty-four weeks pregnant, no "
-         "tablet is safe and insulin is what both allow;"),
+         "subcutaneously at night;"),
+        # The first draft of this sentence said no tablet is safe in pregnancy, which is wrong --
+        # metformin is used in pregnancy routinely. It is the filtration rate of 10 that rules the
+        # tablets out, and the pregnancy that makes insulin the comfortable choice rather than the
+        # forced one. It also left behind advice to take the dose with meals against stomach upset,
+        # which belonged to the metformin and not to an insulin given at night.
+        ("subcutaneously at night; at this filtration rate, and at thirty-four weeks pregnant, no "
+         "tablet is safe and insulin is what both allow; advise taking with meals to reduce GI "
+         "upset.",
+         "subcutaneously at night. At a filtration rate of 10 neither metformin nor a sulfonylurea "
+         "is safe, and insulin is in any case what the pregnancy allows; teach her and her husband "
+         "to recognise a low sugar and to treat it."),
         ("Metformin has been stopped at a filtration rate of 10 and replaced with insulin isophane "
          "10 units once daily, alongside lisinopril 10 mg daily and atorvastatin 20 mg daily.",
          "Metformin has been stopped at a filtration rate of 10 and replaced with insulin isophane "
@@ -464,6 +477,25 @@ def the_antiviral_they_can_obtain(mrn: str, encounter: Dict[str, Any]) -> Counte
     return changed
 
 
+def named_the_one_way(encounter: Dict[str, Any]) -> Counter:
+    """Names a drug the one way its record names it everywhere else.
+
+    Args:
+        encounter: The visit, changed in place.
+
+    Returns:
+        What changed.
+    """
+    changed: Counter = Counter()
+    for order in every_order(encounter):
+        named = str(order.get("drug_name") or "")
+        instead = A_DRUG_UNDER_TWO_NAMES.get(named.lower())
+        if instead:
+            order["drug_name"] = instead
+            changed["a drug named the one way its record names it"] += 1
+    return changed
+
+
 def the_insulin_retyped(mrn: str, encounter: Dict[str, Any]) -> Counter:
     """Gives a misordered insulin back its unit and its route.
 
@@ -508,6 +540,7 @@ def obtainable_for(patient: Dict[str, Any], encounters: Any) -> Counter:
         changed.update(the_diabetes_drug_they_can_obtain(mrn, encounter))
         changed.update(the_antiviral_they_can_obtain(mrn, encounter))
         changed.update(the_insulin_retyped(mrn, encounter))
+        changed.update(named_the_one_way(encounter))
     return changed
 
 

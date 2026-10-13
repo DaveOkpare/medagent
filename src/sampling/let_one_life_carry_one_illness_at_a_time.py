@@ -661,7 +661,7 @@ def shared_out_across(corpus: Corpus, known: Any, taken: Optional[set] = None) -
             going = which_systems_go(systems, encounters)
             moved_one = False
             for system in going:
-                number, thinned, moved_one = _one_illness_moved(
+                number, thinned, moved_one = one_illness_moved(
                     source, systems, system, corpus, known, taken, number, tally, thinned)
                 if moved_one:
                     # The weakest illness has changed now, so the choice is made again.
@@ -673,7 +673,7 @@ def shared_out_across(corpus: Corpus, known: Any, taken: Optional[set] = None) -
     return tally
 
 
-def _one_illness_moved(source: Dict[str, Any], systems: Dict[str, List[str]], system: str,
+def one_illness_moved(source: Dict[str, Any], systems: Dict[str, List[str]], system: str,
                        corpus: Corpus, known: Any, taken: set, number: int, tally: Counter,
                        thinned: bool) -> Tuple[int, bool, bool]:
     """Gives one illness away, or says why it stayed.
