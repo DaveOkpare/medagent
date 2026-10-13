@@ -1,0 +1,342 @@
+"""
+Settles the names, peoples, faiths and remedies that belonged to somebody else.
+
+A review listed cultural slips. Measured one at a time, most hold, two are the opposite of what was
+reported, and one is a judgement this pass declines to make.
+
+Names against peoples. A surname carries a people, and twelve records put one against another.
+Jacob Ngcobo is recorded as Coloured, and Ngcobo is a Zulu name. Three Adjovis are Yoruba or Bariba,
+and Adjovi is Fon. Four Okots are Muganda or Musoga, and Okot is Acholi. Four Chikwavas are
+Ndebele, and both halves of each of those names are Shona. A Togolese Adjovi recorded as Ewe is
+left alone: in Togo that surname sits on the Adja and Ewe continuum and the pairing is ordinary. Where the two halves of a name agree with each other and
+only the ethnicity disagrees, the ethnicity is what moves, because a name is written through a
+record and a field is not. Where the halves disagree with each other, the surname moves and the
+record is rewritten with it: Kagiso and Lindiwe are Tswana and Nguni given names carrying the Tamil
+surname Naidoo, Mutuku is a Kamba given name on a Kalenjin record, Byaruhanga is Runyoro on an
+Acholi one.
+
+Faiths against practices. Three patients were at a prayer camp, which is a Ghanaian and Nigerian
+charismatic Christian institution. One is a Sunni Oromo woman, one a Sudanese Sunni woman, and one
+a Jehovah's Witness, whose faith refuses the practice outright. Each now does what their own
+tradition does: a stay with a sheikh at a shrine, a Qur'anic healer, and the congregation elders.
+
+Remedies against regions. The word for a boiled herbal decoction is not the same word everywhere.
+`Agbo` is Yoruba, and it is current across southern Nigeria in pidgin -- so an Igbo or Ibibio
+patient drinking agbo is not an error, and the review's example was wrong about that. A Hausa or
+Fulani patient is a different matter: nobody in Kano calls it agbo. And the Ugandan brief had a
+worse problem than its vocabulary: it describes `ekyogero`, which is a Luganda herbal bath for
+babies, as a decoction taken for fever and stomach complaints -- and gives it to Acholi and Basoga
+patients, whose language it is not.
+
+Khat was said never to be mentioned for Ethiopia. It is: an Amhara patient chews it across three
+passages, and a Kenyan chews miraa across six, which is where khat is chewed. What is wrong is the
+other two mentions -- a South African Indian woman of twenty-two and a Hausa man -- in countries
+that chew neither. The Hausa man chews kola, which is what is chewed there.
+
+What this pass declines. Eight patients of faiths that forbid alcohol carry an alcohol diagnosis.
+Muslims and Adventists do develop alcohol dependence; it is concealed rather than absent, and eight
+in eleven hundred is rarer than life. Deleting them would teach a model that the combination does
+not exist, which is worse than leaving it, so what is corrected is the one record where the name
+and the faith cannot both stand: an Igbo woman from the south-east recorded as Sunni.
+
+Usage:
+    python src/sampling/let_the_name_and_the_faith_belong_to_the_people.py [--dry-run]
+"""
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Any, Dict, Iterator, NamedTuple, Optional, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+
+DATA_DIR = ROOT / "data"
+COHORT_FILES = {"main": ("patients.json", "emr.json", "session_seeds.json"),
+                "eval": ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")}
+
+
+class ThePeople(NamedTuple):
+    """The people a record's own name says it belongs to.
+
+    Attributes:
+        ethnicity: What the field should read.
+        language: The languages of that house, or `None` to keep what is there.
+    """
+
+    ethnicity: str
+    language: Optional[Tuple[str, ...]] = None
+
+
+# The two halves of the name agree with each other; only the field disagrees, so the field moves.
+THE_PEOPLE_THE_NAME_BELONGS_TO: Dict[str, ThePeople] = {
+    "PT000549": ThePeople("Zulu", ("isiZulu", "English")),          # Ngcobo
+    # Four Chikwavas, with Vimbai, Tapiwa, Nyasha and Farai for given names. Every one of those
+    # is Shona, and so is the surname.
+    "EV000114": ThePeople("Shona", ("Shona", "English")),
+    "EV000108": ThePeople("Shona", ("Shona", "English")),
+    "EV000178": ThePeople("Shona", ("Shona", "English")),
+    "EV000198": ThePeople("Shona", ("Shona", "English")),
+    "PT000249": ThePeople("Fon", ("Fon", "French")),                # Adjovi
+    "EV000134": ThePeople("Fon", ("Fon", "French")),                # Adjovi
+    "EV000278": ThePeople("Fon", ("Fon", "French")),                # Adjovi
+    "PT000733": ThePeople("Acholi", ("Acholi", "English")),         # Okot
+    "EV000384": ThePeople("Acholi", ("Acholi", "English")),         # Atim Okot
+}
+
+
+class TheirName(NamedTuple):
+    """A name whose halves belong to different peoples, and the one it should be.
+
+    Attributes:
+        was: The part of the name that does not belong.
+        instead: What it should read.
+        people: The people the settled name belongs to, or `None` to keep the field.
+    """
+
+    was: str
+    instead: str
+    people: Optional[ThePeople] = None
+
+
+# Here the halves disagree with each other, so the name moves and the record moves with it.
+THE_NAME_THE_PEOPLE_USE: Dict[str, TheirName] = {
+    # A Tswana given name carrying a Tamil surname.
+    "EV000115": TheirName("Naidoo", "Molefe"),
+    # An Nguni given name carrying a Tamil surname on a Tswana record.
+    "EV000194": TheirName("Naidoo", "Dlamini", ThePeople("Zulu", ("isiZulu", "English"))),
+    # A Kamba given name on a Kalenjin record.
+    "PT000559": TheirName("Mutuku", "Kiprono"),
+    # A Runyoro given name on an Acholi record.
+    "EV000340": TheirName("Byaruhanga", "Ocen"),
+    # A Luganda given name carrying an Acholi surname, on a Muganda record.
+    "EV000256": TheirName("Okot", "Ssentongo"),
+    "EV000229": TheirName("Okot", "Ssali", ThePeople("Muganda", ("Luganda", "English"))),
+    "EV000096": TheirName("Okot", "Kirabo", ThePeople("Munyankole", ("Runyankole", "English"))),
+}
+
+# A prayer camp is a Ghanaian and Nigerian charismatic Christian institution. These three faiths
+# have their own places, and one of them forbids this practice outright.
+# Keyed by faith rather than by patient, so it reaches whoever carries it. A prayer camp is real
+# and common for a Ghanaian or Nigerian charismatic Christian, so those are left exactly as they
+# are; these three traditions have their own places, and one of them forbids the practice outright.
+WHAT_THE_FAITH_ACTUALLY_DOES: Tuple[Tuple[re.Pattern, Tuple[Tuple[str, str], ...]], ...] = (
+    (re.compile(r"Islam|Muslim", re.I),
+     ((" a prayer camp", " a stay at a shrine with a sheikh"),
+      ("weeks at a prayer camp", "weeks of readings with a Qur'anic healer"),
+      ("prayer camp", "shrine"))),
+    (re.compile(r"Jehovah's Witness", re.I),
+     ((" a prayer camp", " a period of intensive prayer with congregation elders"),
+      ("weeks at a prayer camp", "weeks of prayer with congregation elders"),
+      ("prayer camp", "elders' prayer"))),
+    (re.compile(r"Ethiopian Orthodox", re.I),
+     ((" a prayer camp", " a holy-water site at a monastery"),
+      ("weeks at a prayer camp", "weeks at a monastery's holy-water site"),
+      ("prayer camp", "holy-water site"))),
+)
+
+# What a boiled herbal decoction is called where the patient lives. `Agbo` is Yoruba and travels
+# through southern Nigeria in pidgin; it does not travel north.
+A_NORTHERN_NIGERIAN = re.compile(r"Hausa|Fulani|Kanuri|Nupe|Berom|Middle-Belt", re.I)
+INSTEAD_OF_AGBO: Tuple[Tuple[str, str], ...] = (
+    ("agbo (a bitter herbal decoction, often bitter-leaf/dogoyaro/scent-leaf based, brewed at home "
+     "for fevers and 'stomach cleansing')",
+     "maganin gargajiya (a bitter decoction of boiled bark and dogoyaro leaves, brewed at home for "
+     "fevers and 'washing the stomach')"),
+    ("a bitter herbal decoction (agbo)",
+     "a bitter decoction of boiled bark and dogoyaro leaves (maganin gargajiya)"),
+    ("a traditional herbal decoction (agbo)",
+     "a traditional decoction of boiled bark and leaves (maganin gargajiya)"),
+    ("agbo", "maganin gargajiya"),
+)
+# `Ekyogero` is a Luganda herbal bath for an infant, not something an adult drinks for a fever --
+# and it was being given to Acholi and Basoga patients, whose language it is not.
+AN_EAST_AFRICAN = ("Ugandan",)
+INSTEAD_OF_EKYOGERO: Tuple[Tuple[str, str], ...] = (
+    ("a boiled bitter-leaf or herbal-root decoction ('ekyogero'-style home brew) taken for fever "
+     "and stomach complaints",
+     "a boiled decoction of mululuza (bitter leaf) or herbal roots, taken for fever and stomach "
+     "complaints"),
+    ("bitter-leaf", "mululuza (bitter leaf)"),
+)
+# Khat is chewed in the Horn and in Kenya. It is chewed in neither of these two countries.
+INSTEAD_OF_KHAT: Dict[str, Tuple[Tuple[str, str], ...]] = {
+    "EV000368": ((" chewing khat", " chewing kola nut"), ("khat", "kola nut")),
+    "EV000030": ((" chewing khat", " chewing tobacco"), ("khat", "tobacco")),
+}
+# An Igbo woman from the south-east recorded as Sunni. The alcohol diagnosis she carries is left
+# alone; it is the pairing of this name with this faith that does not stand.
+THE_FAITH_THE_RECORD_SUPPORTS = {"EV000076": "Roman Catholic"}
+
+
+def sociocultural_of(patient: Dict[str, Any]) -> Dict[str, Any]:
+    """The patient's sociocultural block, created if the record has none."""
+    return patient.setdefault("sociocultural", {})
+
+
+def every_string_in(held: Any) -> Iterator[Tuple[Any, Any, str]]:
+    """Every piece of prose anywhere inside a record, with where it is held.
+
+    Args:
+        held: Any part of a record.
+
+    Returns:
+        Each (container, key, text) so the text can be written back.
+    """
+    if isinstance(held, dict):
+        for key, value in held.items():
+            if isinstance(value, str):
+                yield held, key, value
+            else:
+                yield from every_string_in(value)
+    elif isinstance(held, list):
+        for position, value in enumerate(held):
+            if isinstance(value, str):
+                yield held, position, value
+            else:
+                yield from every_string_in(value)
+
+
+def rewritten_throughout(held: Any, sentences: Tuple[Tuple[str, str], ...]) -> int:
+    """Replaces each quoted phrase everywhere inside a record.
+
+    Args:
+        held: The record, changed in place.
+        sentences: What each phrase should read instead, longest first.
+
+    Returns:
+        How many strings changed.
+    """
+    changed = 0
+    for container, key, written in list(every_string_in(held)):
+        corrected = written
+        for was, instead in sentences:
+            # The guard is only for a replacement that keeps the words it replaces, which would
+            # match itself and grow on every run. Applied to a plain substitution it suppresses the
+            # fix: a field whose first phrase was already rewritten to "kola nut" then skipped the
+            # pair that would have caught the second "khat" in the same field.
+            if was in instead and instead in corrected:
+                continue
+            corrected = corrected.replace(was, instead)
+        if corrected != written:
+            container[key] = corrected
+            changed += 1
+    return changed
+
+
+def the_people_settled(patient: Dict[str, Any], people: ThePeople) -> int:
+    """Writes the people a record's own name belongs to, and the languages of that house.
+
+    Args:
+        patient: The patient, changed in place.
+        people: The people the name belongs to.
+
+    Returns:
+        How many fields changed.
+    """
+    changed = 0
+    if sociocultural_of(patient).get("ethnicity") != people.ethnicity:
+        sociocultural_of(patient)["ethnicity"] = people.ethnicity
+        changed += 1
+    if people.language and patient.get("language") != list(people.language):
+        patient["language"] = list(people.language)
+        changed += 1
+    return changed
+
+
+def settled_for(mrn: str, patient: Dict[str, Any], encounters: Any,
+                seed: Dict[str, Any]) -> Counter:
+    """Settles one record's name, people, faith and remedies.
+
+    Args:
+        mrn: The patient's record number.
+        patient: The patient, changed in place.
+        encounters: Their visits, changed in place.
+        seed: Their conversations, changed in place.
+
+    Returns:
+        What changed.
+    """
+    changed: Counter = Counter()
+    people = THE_PEOPLE_THE_NAME_BELONGS_TO.get(mrn)
+    if people is not None:
+        changed["a people settled against the name"] += the_people_settled(patient, people)
+    renamed = THE_NAME_THE_PEOPLE_USE.get(mrn)
+    if renamed is not None:
+        if renamed.was in str(patient.get("name") or ""):
+            patient["name"] = str(patient["name"]).replace(renamed.was, renamed.instead)
+            changed["a name settled against the people"] += 1
+        # The patient record holds the planned timeline, whose summaries name them too.
+        for holder in (patient, encounters, seed):
+            changed["a passage that followed the name"] += rewritten_throughout(
+                holder, ((renamed.was, renamed.instead),))
+        if renamed.people is not None:
+            changed["a people settled against the name"] += the_people_settled(
+                patient, renamed.people)
+    religion = str(sociocultural_of(patient).get("religion") or "")
+    for named, instead_of_a_camp in WHAT_THE_FAITH_ACTUALLY_DOES:
+        if not named.search(religion):
+            continue
+        for holder in (patient, encounters, seed):
+            changed["a practice settled against the faith"] += rewritten_throughout(
+                holder, instead_of_a_camp)
+    instead = THE_FAITH_THE_RECORD_SUPPORTS.get(mrn)
+    if instead is not None and sociocultural_of(patient).get("religion") != instead:
+        sociocultural_of(patient)["religion"] = instead
+        changed["a faith settled against the name"] += 1
+    khat = INSTEAD_OF_KHAT.get(mrn)
+    if khat is not None:
+        for holder in (patient, encounters, seed):
+            changed["a stimulant settled against the country"] += rewritten_throughout(holder, khat)
+    if A_NORTHERN_NIGERIAN.search(str(sociocultural_of(patient).get("ethnicity") or "")):
+        for holder in (patient, encounters, seed):
+            changed["a remedy named as the north names it"] += rewritten_throughout(
+                holder, INSTEAD_OF_AGBO)
+    if str(patient.get("nationality") or "") in AN_EAST_AFRICAN:
+        for holder in (patient, encounters, seed):
+            changed["a remedy named as Uganda names it"] += rewritten_throughout(
+                holder, INSTEAD_OF_EKYOGERO)
+    return changed
+
+
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
+    """Settles one cohort's names, peoples, faiths and remedies.
+
+    Args:
+        cohort: Which cohort.
+        dry_run: Report without writing.
+
+    Returns:
+        What changed.
+    """
+    patient_file, emr_file, seed_file = COHORT_FILES[cohort]
+    patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    changed: Counter = Counter()
+    for patient in patients:
+        mrn = str(patient.get("mrn_no") or "")
+        changed.update(settled_for(mrn, patient, emr.get(mrn) or [], seeds.get(mrn) or {}))
+    if changed and not dry_run:
+        write(DATA_DIR / patient_file, patients)
+        write(DATA_DIR / emr_file, emr)
+        write(DATA_DIR / seed_file, seeds)
+    return {key: value for key, value in changed.items() if value}
+
+
+def main() -> None:
+    """Let every name, faith and remedy belong to the people the record names."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(cohort, arguments.dry_run) for cohort in COHORT_FILES},
+                     indent=1))
+
+
+if __name__ == "__main__":
+    main()
