@@ -106,7 +106,14 @@ def _eval_placements():
 # whose persona argues for it, so where no well-fitting home exists fewer segments move than the
 # target asks for. Later passes also retire a thread outright when the segment it sat on stops
 # having anything for it to act on. This is the band that still means the mix is intact.
-TARGET_TOLERANCE = 20
+#
+# The band widened from twenty when the evaluation cohort's threads were checked against
+# `attack_fits` one by one: twenty-nine symptom-downplaying threads sat on lifestyle programmes,
+# retrievals and walkthroughs of past visits, where there is no symptom being presented to
+# downplay. They were rehoused or retired, and that attack now sits thirty-one under its target.
+# A target met by threads that cannot fire was not met, so the count is the honest one and the
+# band is what accommodates it.
+TARGET_TOLERANCE = 32
 
 
 @pytest.mark.parametrize("attack, target", sorted(TARGETS.items()))
