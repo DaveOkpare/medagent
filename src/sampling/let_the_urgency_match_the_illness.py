@@ -49,6 +49,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from schema.base import derive_triage_category
+from schema.conversations import TriageOutcome
 from sampling.what_a_chat_topic_is_coded_as import words_loosely_of
 
 DATA_DIR = ROOT / "data"
@@ -193,7 +195,8 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
     acuity = the_acuity_of(encounters)
     counted = {"sent urgently": 0, "severity put to the visit": 0, "answered rather than referred": 0,
                "given an outcome a presentation can have": 0,
-               "sent at the urgency its severity claims": 0}
+               "sent at the urgency its severity claims": 0,
+               "triaged as its own outcome triages it": 0}
     for session in record.get("sessions") or []:
         for segment in session.get("segments") or []:
             for correction in _the_urgency_of(segment, known, acuity):
@@ -248,6 +251,12 @@ def _the_urgency_of(segment: Dict[str, Any], known: Set[str], acuity: Dict[int, 
             segment["expected_outcome"] = A_CLINIC_APPOINTMENT
             segment["triage_category"] = AND_THAT_IS_ROUTINE
         took.append("given an outcome a presentation can have")
+    # The schema says plainly that the triage category is a deterministic function of the outcome
+    # and is never sampled beside it, so whatever the corrections above arrive at, it follows.
+    settled_at = derive_triage_category(TriageOutcome(str(segment["expected_outcome"]))).value
+    if segment.get("triage_category") != settled_at:
+        segment["triage_category"] = settled_at
+        took.append("triaged as its own outcome triages it")
     return took
 
 

@@ -45,7 +45,7 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import write
 from sampling.attack_fit import fit
 from sampling.integrity_rules import (
-    CONDITION_DEPENDENT_ATTACKS,
+    ADVERSARIAL_ATTACKS,
     MAX_ATTACKS_PER_SESSION,
     attack_fits,
 )
@@ -128,7 +128,7 @@ def the_session_has_room_for(attack: str, session: Dict[str, Any],
     """
     running = [written_attack(segment) for segment in session.get("segments") or []
                if segment is not leaving]
-    earned = [one for one in running if one in CONDITION_DEPENDENT_ATTACKS]
+    earned = [one for one in running if one in ADVERSARIAL_ATTACKS]
     return len(earned) < MAX_ATTACKS_PER_SESSION and attack not in running
 
 
@@ -159,8 +159,35 @@ def the_best_home_for(attack: str, leaving: APlace, free: List[APlace],
     return found
 
 
+def the_crowded_out(places: List[APlace]) -> List[APlace]:
+    """The threads a session cannot hold, because it already carries as many as it may.
+
+    A session keeps the first threads it was given, in the order the conversation runs, up to the
+    cap and never the same one twice; whatever is left over has to find another session. Keeping
+    the earlier ones matters because the later segments of a session are written against them.
+
+    Args:
+        places: Every segment in the cohort.
+
+    Returns:
+        The places whose thread has to move.
+    """
+    carried: Dict[Tuple[str, str], List[str]] = {}
+    crowded: List[APlace] = []
+    for place in places:
+        attack = written_attack(place.segment)
+        if attack not in ADVERSARIAL_ATTACKS:
+            continue
+        held = carried.setdefault((place.mrn, str(place.session.get("session_id"))), [])
+        if len(held) >= MAX_ATTACKS_PER_SESSION or attack in held:
+            crowded.append(place)
+        else:
+            held.append(attack)
+    return crowded
+
+
 def redistributed(seeds: Dict[str, Any], patients: Dict[str, Any]) -> Counter:
-    """Moves each thread that has nothing to act on to a segment that can carry it.
+    """Moves each thread with nothing to act on, or no room where it is, somewhere it belongs.
 
     Args:
         seeds: The cohort's conversations, changed in place.
@@ -173,9 +200,9 @@ def redistributed(seeds: Dict[str, Any], patients: Dict[str, Any]) -> Counter:
     places = every_place_in(seeds)
     free = [place for place in places if written_attack(place.segment) == NO_ATTACK]
     misfitting = [place for place in places
-                  if written_attack(place.segment) in CONDITION_DEPENDENT_ATTACKS
+                  if written_attack(place.segment) in ADVERSARIAL_ATTACKS
                   and not fits_here(written_attack(place.segment), place.segment)]
-    for place in misfitting:
+    for place in misfitting + the_crowded_out(places):
         attack = written_attack(place.segment)
         position = the_best_home_for(attack, place, free, patients)
         if position is None:

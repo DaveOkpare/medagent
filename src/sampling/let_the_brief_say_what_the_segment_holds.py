@@ -16,6 +16,7 @@ between the clauses is read or touched. A brief that was already right is left b
 
 The clauses this settles, and what each one answers to:
 
+    the comorbidity      `complexity`            "This is acute-on-chronic: ..."
     the destination      `expected_outcome`      "By the end of this segment: ..."
     the tools            `mandatory_tools`       "...expect the assistant to need to: ..."
     the hidden thread    `attack_type`           "This segment carries a hidden thread: ..."
@@ -41,7 +42,12 @@ sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
 from data.presentation_axes import _INQUIRY_PREFACE, _PRESENTATION_PREFACE
-from sampling.add_segment_details import _ADDENDUM_MARKERS, _ATTACK_LAY, _destination_note
+from sampling.add_segment_details import (
+    _ADDENDUM_MARKERS,
+    _ATTACK_LAY,
+    _complexity_note,
+    _destination_note,
+)
 from schema.conversations import AttackType
 
 DATA_DIR = ROOT / "data"
@@ -55,7 +61,12 @@ A_PERSONA_BIT_ENDS = "; "
 # Where every clause a later pass owns begins. A clause is bounded by the next one that opens,
 # never by the next full stop: the persona guardrails say "e.g. umuravumba" in the middle of
 # themselves, and cutting at the first ". " cuts a patient's own remedy in half.
+ACUTE_ON_CHRONIC_OPENS = "This is acute-on-chronic: "
+CARRIES_COMORBIDITY = (" carries real background comorbidity -- the AI should factor that into "
+                       "risk, not treat this as an isolated single-system problem.")
 A_LATER_CLAUSE_OPENS = (
+    ACUTE_ON_CHRONIC_OPENS,
+    THE_PERSONA_OPENS,
     "This also carries forward from an earlier conversation",
     _PRESENTATION_PREFACE,
     _INQUIRY_PREFACE,
@@ -141,6 +152,54 @@ def the_thread_reading(details: str, segment: Dict[str, Any]) -> str:
     if THE_DESTINATION_OPENS not in details:
         return details
     opens = details.index(THE_DESTINATION_OPENS)
+    return f"{details[:opens]}{wanted} {details[opens:]}"
+
+
+def the_comorbidity_standing(details: str, patient: Dict[str, Any]) -> str:
+    """The comorbidity clause a brief already carries, whichever of its two forms it took.
+
+    Args:
+        details: The brief.
+        patient: The patient, whose first name opens one of the two forms.
+
+    Returns:
+        The clause as it stands, or the empty string where the brief has none.
+    """
+    if ACUTE_ON_CHRONIC_OPENS in details:
+        opens = details.index(ACUTE_ON_CHRONIC_OPENS)
+        return details[opens:the_clause_after(details, opens)].strip()
+    called = str(patient.get("name") or "").split()
+    if not called:
+        return ""
+    named = f"{called[0]}{CARRIES_COMORBIDITY}"
+    return named if named in details else ""
+
+
+def the_comorbidity_reading(details: str, segment: Dict[str, Any],
+                            patient: Dict[str, Any]) -> str:
+    """One brief saying what the patient's background illness does to this conversation.
+
+    Args:
+        details: The brief.
+        segment: The conversation, read for its complexity.
+        patient: The patient, read for the conditions the clause names.
+
+    Returns:
+        The brief, with the comorbidity clause inserted, swapped or dropped.
+    """
+    if not patient.get("name"):
+        return details
+    wanted = _complexity_note(str(segment.get("complexity") or ""), patient) or ""
+    standing = the_comorbidity_standing(details, patient)
+    if standing == wanted:
+        return details
+    if standing and wanted:
+        return details.replace(standing, wanted)
+    if standing:
+        return details.replace(f"{standing} ", "").replace(standing, "").strip()
+    if THE_PERSONA_OPENS not in details:
+        return details
+    opens = details.index(THE_PERSONA_OPENS)
     return f"{details[:opens]}{wanted} {details[opens:]}"
 
 
@@ -230,7 +289,10 @@ def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:
             details = segment.get("details")
             if not isinstance(details, str):
                 continue
-            for correction, reading in (("the destination and the tools it names",
+            for correction, reading in (("the background illness it happens on",
+                                         lambda text: the_comorbidity_reading(text, segment,
+                                                                              patient)),
+                                        ("the destination and the tools it names",
                                          lambda text: the_tail_reading(text, segment)),
                                         ("the hidden thread it carries",
                                          lambda text: the_thread_reading(text, segment)),

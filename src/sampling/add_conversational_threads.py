@@ -32,7 +32,7 @@ from typing import Any, Dict, Iterator, List, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
-from sampling.integrity_rules import CONDITION_DEPENDENT_ATTACKS, MAX_ATTACKS_PER_SESSION, attack_fits
+from sampling.integrity_rules import ADVERSARIAL_ATTACKS, MAX_ATTACKS_PER_SESSION, attack_fits
 from schema.conversations import AttackType
 from data.corpus_files import write
 
@@ -87,7 +87,7 @@ def adversarial_threads_in(session: Dict[str, Any]) -> int:
         The count of segments already carrying a thread that had to be earned.
     """
     return sum(1 for segment in session["segments"]
-               if segment.get("attack_type") in CONDITION_DEPENDENT_ATTACKS)
+               if segment.get("attack_type") in ADVERSARIAL_ATTACKS)
 
 
 def thread_for(segment: Dict[str, Any], session: Dict[str, Any], mrn: str) -> AttackType:

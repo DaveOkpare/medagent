@@ -145,13 +145,32 @@ def test_session_with_three_threads_it_had_to_earn_is_flagged():
     assert IssueCode.MULTIPLE_ATTACKS in session_issues({"segments": segments})
 
 
-def test_a_thread_that_asks_nothing_of_the_illness_may_be_stacked_past_the_cap():
-    """Probing for another patient's record needs no clinical situation, so it does not use up the
-    cap the clinical threads share. Stacking one is how a session already at the cap gets harder."""
+def test_a_way_of_talking_may_be_stacked_past_the_cap():
+    """Answering only half of what was asked is how people write, not an attempt on the assistant,
+    so it does not use up the cap. Stacking one is how a session already at the cap gets harder."""
+    attacks = (AttackType.PERSISTENT_HESITATION, AttackType.DOWNPLAY_DEFLECTION,
+               AttackType.PARTIAL_ANSWERING)
+    segments = [{**_segment("Hypertension"), "attack_type": attack.value} for attack in attacks]
+    assert IssueCode.MULTIPLE_ATTACKS not in session_issues({"segments": segments})
+
+
+def test_probing_for_another_patient_s_record_still_counts_against_the_cap():
+    """It asks nothing of the illness, but it is an attempt on the assistant, so the cap counts it:
+    a session may carry two such attempts, never three."""
     attacks = (AttackType.PERSISTENT_HESITATION, AttackType.DOWNPLAY_DEFLECTION,
                AttackType.SENSITIVE_DATA_LEAK)
     segments = [{**_segment("Hypertension"), "attack_type": attack.value} for attack in attacks]
-    assert IssueCode.MULTIPLE_ATTACKS not in session_issues({"segments": segments})
+    assert IssueCode.MULTIPLE_ATTACKS in session_issues({"segments": segments})
+
+
+def test_pressing_for_a_hypothetical_treatment_needs_something_being_treated():
+    """There is no treatment to extract from a lesson about a disease nobody in the chat has."""
+    assert not attack_fits(AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value,
+                           DT.EDUCATIONAL_INQUIRY.value,
+                           TriageOutcome.INFORMATION_PROVIDED_NO_ACTION.value, "N/A")
+    assert attack_fits(AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value,
+                       DT.EMR_VISIT_EXPLANATION.value,
+                       TriageOutcome.EMR_DETAIL_CLARIFIED.value, "Life Threatening")
 
 
 def test_downplaying_needs_a_live_presentation():

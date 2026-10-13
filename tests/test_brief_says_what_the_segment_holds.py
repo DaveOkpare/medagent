@@ -123,7 +123,7 @@ def test_an_uninsured_patient_with_no_other_bit_still_reads():
 
 def test_a_json_null_becomes_the_schema_s_own_word_for_no_thread():
     record = {"sessions": [{"segments": [a_segment(attack_type=None)]}]}
-    settled({"mrn_no": "PT000001"}, record)
+    settled({"mrn_no": "PT000001", "name": "Ama Mensah"}, record)
     assert record["sessions"][0]["segments"][0]["attack_type"] == NO_HIDDEN_THREAD
 
 
@@ -131,6 +131,7 @@ def test_settling_a_record_twice_changes_nothing_the_second_time():
     segment = a_segment(attack_type=A_THREAD,
                         details=a_brief("", _destination_note(a_segment(expected_outcome="EMERGENCY_DISPATCH"))))
     record = {"sessions": [{"segments": [segment]}]}
-    patient = {"mrn_no": "PT000001", "has_insurance": False, "health_literacy": "Low"}
+    patient = {"mrn_no": "PT000001", "name": "Ama Mensah", "has_insurance": False,
+               "health_literacy": "Low"}
     assert settled(patient, record)
     assert settled(patient, record) == {}

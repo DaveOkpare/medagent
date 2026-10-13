@@ -1,0 +1,55 @@
+"""A patient living with a spouse is married, and one whose spouse has died is not."""
+
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from sampling.let_the_marriage_match_the_household import MARRIED, lives_with_a_spouse, settled
+
+
+def a_patient(status, household):
+    """A patient whose marital status and household may or may not agree."""
+    return {"marital_status": status, "sociocultural": {"household_structure": household}}
+
+
+@pytest.mark.parametrize("household", [
+    "Lives with husband, no children yet",
+    "Lives with her husband and two children in a rural village",
+    "Lives with wife; children live abroad",
+    "Shares a rented apartment with her husband, nuclear family",
+])
+def test_a_household_holding_a_spouse_is_read_as_one(household):
+    assert lives_with_a_spouse(a_patient("Single", household))
+
+
+@pytest.mark.parametrize("household", [
+    "Lives with her three children; husband deceased",
+    "Lives alone, recently separated from his wife",
+    "Lives alone in a single room",
+])
+def test_a_spouse_merely_mentioned_is_not_a_spouse_in_the_household(household):
+    assert not lives_with_a_spouse(a_patient("Widowed", household))
+
+
+def test_a_patient_living_with_a_spouse_is_married():
+    patient = a_patient("Widowed", "Lives with husband and children")
+    assert settled(patient)
+    assert patient["marital_status"] == MARRIED
+
+
+def test_a_widow_whose_husband_died_stays_a_widow():
+    patient = a_patient("Widowed", "Lives with her three children; husband deceased")
+    assert settled(patient) == {}
+    assert patient["marital_status"] == "Widowed"
+
+
+def test_a_married_patient_is_left_alone():
+    assert settled(a_patient(MARRIED, "Lives with husband and children")) == {}
+
+
+def test_a_patient_with_no_household_recorded_is_left_alone():
+    assert settled({"marital_status": "Single"}) == {}
