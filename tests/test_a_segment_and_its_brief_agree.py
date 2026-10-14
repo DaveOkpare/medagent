@@ -41,7 +41,7 @@ from sampling.let_the_convalescent_chat_hold_no_crisis import (
     what_they_came_out_of,
 )
 from sampling.let_the_disability_flag_follow_the_body import is_disabling
-from sampling.let_the_marriage_match_the_household import UNPARTNERED, lives_with_a_spouse
+from sampling.let_the_marriage_match_the_household import is_unpartnered, lives_with_a_spouse
 from sampling.let_the_problem_list_say_what_they_have import the_tier_for
 from sampling.let_the_record_name_the_patient_it_belongs_to import (
     the_donor_named_in,
@@ -79,7 +79,7 @@ def _faults(cohort: str) -> Dict[str, List[str]]:
         burden = str(patient.get("baseline_comorbidity_burden") or "")
         if patient.get("tier") != the_tier_for(burden):
             fault("the tier follows the burden", mrn)
-        if patient.get("marital_status") in UNPARTNERED and lives_with_a_spouse(patient):
+        if is_unpartnered(str(patient.get("marital_status") or "")) and lives_with_a_spouse(patient):
             fault("an unpartnered patient lives alone", mrn)
         if the_donor_named_in(patient, EVERY_FIRST_NAME):
             fault("a record names the patient it belongs to", mrn)

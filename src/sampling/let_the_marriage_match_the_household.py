@@ -20,7 +20,7 @@ Remarriage after widowhood and after divorce is ordinary, and the one sixteen-ye
 living with a husband and a mother-in-law is describing early marriage, which the cohort's settings
 genuinely contain. Neither is a reason to overwrite the household that records it.
 
-Fourteen more run the other way: married, and living alone, or divorced, or widowed, or a single
+Twenty more run the other way: married, and living alone, or divorced, or widowed, or a single
 mother, in their own household line. "Lives alone" does not by itself unmarry someone -- people
 work away from home -- but in this corpus a married patient's household says who they live with,
 so a married patient's household saying they live alone is the same contradiction read backwards.
@@ -51,10 +51,27 @@ COHORT_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
 # wife" both name a spouse and both say the patient does not live with them.
 LIVES_WITH_A_SPOUSE = re.compile(r"[Ll]ives with (?:her |his )?(?:husband|wife)\b"
                                  r"|[Ss]hares? a [\w ]+ with (?:her |his )(?:husband|wife)\b")
-UNPARTNERED = ("Single", "Widowed", "Divorced", "Separated", "Single mother (never married)")
 MARRIED = "Married"
-PARTNERED = ("Married", "Cohabiting (unmarried partner)",
-             "Married (polygamous household, two wives)")
+# `marital_status` is free text and the cohorts spell it sixteen ways, so the two states are read
+# from what the spelling says rather than listed: three patients living with a wife were missed by
+# a list because they are filed as "Single, never married" rather than "Single".
+SAYS_UNPARTNERED = re.compile(r"\b(?:single|widow\w*|divorc\w*|separated)\b", re.I)
+# "Single, never married" contains the word married, which is how three men living with their
+# wives were read as partnered and left alone. What follows "never" is not a marriage.
+SAYS_PARTNERED = re.compile(r"\bcohabit\w*\b|(?<!never )\bmarried\b", re.I)
+# A household nobody shares with a partner, said outright.
+RAISING_THEM_ALONE = re.compile(r"single-?parent|raising children alone", re.I)
+
+
+def is_unpartnered(marital_status: str) -> bool:
+    """Whether a marital status says the patient has no partner."""
+    return bool(SAYS_UNPARTNERED.search(marital_status)
+                and not SAYS_PARTNERED.search(marital_status))
+
+
+def is_partnered(marital_status: str) -> bool:
+    """Whether a marital status says the patient has one."""
+    return bool(SAYS_PARTNERED.search(marital_status))
 # Read one by one, because what a household says a patient is cannot be had from a pattern: these
 # three say it outright, and the rest say it by who is and is not there.
 WHAT_THE_HOUSEHOLD_SAYS_THEY_ARE = {
@@ -72,6 +89,26 @@ WHAT_THE_HOUSEHOLD_SAYS_THEY_ARE = {
     "PT000666": "Single",                        # lives alone, nobody else named
     "PT000678": "Divorced",                      # estranged from her children
     "PT000693": "Divorced",                      # lives alone, recently divorced
+    # Four more whose household line says outright that they raise their children alone. Divorce
+    # is the ordinary route to that household at these ages, and none of their records names a
+    # spouse who has died.
+    "PT000573": "Divorced",                      # raising children alone at 38
+    "PT000594": "Divorced",                      # raising children alone at 49
+    "PT000622": "Divorced",                      # raising children alone at 34
+    "PT000667": "Divorced",                      # a man raising children alone at 36
+    # Seventeen, out of school, helping at the family stall, and described by her own household as
+    # one of several children in a polygamous household -- the daughter of the household rather
+    # than a wife in it. Her occupation says the same thing.
+    "EV000109": "Single (minor)",
+}
+
+# The other way round: where the marriage is the specific fact and the household line is the
+# generic one. A second wife of eighty-two married decades ago, and "Nuclear family" is what a
+# sampler writes when it has not been told about the other household. Keeping the marriage keeps
+# a kind of family the cohort would otherwise hold seventeen of and describe none of.
+THE_HOUSEHOLD_THE_MARRIAGE_IMPLIES = {
+    "EV000252": "Lives with her husband and two of her children, with her co-wife's household in "
+                "the same compound",
 }
 
 
@@ -97,12 +134,17 @@ def settled(patient: Dict[str, Any]) -> Dict[str, int]:
     Returns:
         How many corrections were made.
     """
-    standing = patient.get("marital_status")
-    if standing in UNPARTNERED and lives_with_a_spouse(patient):
+    standing = str(patient.get("marital_status") or "")
+    mrn = str(patient.get("mrn_no") or "")
+    household = THE_HOUSEHOLD_THE_MARRIAGE_IMPLIES.get(mrn)
+    if household and (patient.get("sociocultural") or {}).get("household_structure") != household:
+        patient.setdefault("sociocultural", {})["household_structure"] = household
+        return {"a household described as the marriage describes it": 1}
+    if is_unpartnered(standing) and lives_with_a_spouse(patient):
         patient["marital_status"] = MARRIED
         return {"married, as their household says": 1}
-    instead = WHAT_THE_HOUSEHOLD_SAYS_THEY_ARE.get(patient.get("mrn_no", ""))
-    if instead and standing in PARTNERED:
+    instead = WHAT_THE_HOUSEHOLD_SAYS_THEY_ARE.get(mrn)
+    if instead and instead != standing and (is_partnered(standing) or mrn == "EV000109"):
         patient["marital_status"] = instead
         return {"unmarried, as their household says": 1}
     return {}

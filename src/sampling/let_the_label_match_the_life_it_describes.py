@@ -56,7 +56,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
-from sampling.patient_biodata_coherence import education_for_occupation
+from sampling.patient_biodata_coherence import VOCATIONAL_MIN_AGE, coherent_education
 from schema.patients import EducationLevel, HealthLiteracy, SocioeconomicStatus
 
 DATA_DIR = ROOT / "data"
@@ -157,6 +157,11 @@ def the_education_their_trade_implies(patient: Dict[str, Any]) -> Optional[str]:
     second reading, including which occupations are assistants to a profession rather than the
     profession, so it is asked rather than restated here.
 
+    It is asked through `coherent_education`, which also holds the age gates, because a thirteen-
+    year-old apprentice tailor has not finished a vocational qualification -- she is in the middle
+    of one. Reading the occupation without the age promoted six of them and the age pass put them
+    back, every run, for ever.
+
     Args:
         patient: The patient.
 
@@ -166,9 +171,11 @@ def the_education_their_trade_implies(patient: Dict[str, Any]) -> Optional[str]:
     sociocultural = patient.get("sociocultural") or {}
     standing = str(sociocultural.get("education_level") or "")
     occupation = str(patient.get("occupation") or "")
-    if standing == EducationLevel.SECONDARY.value and A_TRAINED_TRADE.search(occupation):
+    age = float(patient.get("age") or 0)
+    if (standing == EducationLevel.SECONDARY.value and age >= VOCATIONAL_MIN_AGE
+            and A_TRAINED_TRADE.search(occupation)):
         return EducationLevel.VOCATIONAL.value
-    qualified = education_for_occupation(occupation, standing)
+    qualified = coherent_education(age, occupation, standing)
     return qualified if qualified != standing else None
 
 

@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from schema.patients import EducationLevel, HealthLiteracy, SocioeconomicStatus
-from sampling.patient_biodata_coherence import education_for_occupation
+from sampling.patient_biodata_coherence import education_for_occupation  # noqa: F401
 from sampling.let_the_label_match_the_life_it_describes import (
     A_HIGH_LITERACY_BRIEF,
     A_LOW_LITERACY_BRIEF,

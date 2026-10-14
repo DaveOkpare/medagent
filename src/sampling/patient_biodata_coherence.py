@@ -60,6 +60,12 @@ _QUALIFIED_PROFESSIONS = re.compile(
 # level for the vet and the nurse.
 _A_CERTIFICATE_IS_ENOUGH = re.compile(r"\b(?:aide|assistant|attendant|orderly)\b", re.I)
 _AT_MOST_SECONDARY = _LOW_EDUCATION | {"Secondary Education"}
+# Work or study nobody is doing while still at school. An apprenticeship is not on the list: an
+# apprentice tailor of fifteen is ordinary across the region, and reading one as a schoolboy would
+# take thirteen of them out of the cohort.
+_NEEDS_TO_HAVE_LEFT_SCHOOL = re.compile(
+    r"\buniversity\b|\bpolytechnic\b|graduate trainee|\bofficer\b|"
+    r"\bmanager\b|\bexecutive\b|\bemployed\b", re.I)
 
 
 # ==========================================================================
@@ -83,7 +89,11 @@ def coherent_occupation(age: float, sex: str, occupation: str) -> str:
         return "Not yet in school"
     if age <= PRIMARY_SCHOOL_MAX_AGE:
         return "Primary school pupil"
-    if age <= MINOR_MAX_AGE and occupation in ("Not yet in school", "Primary school pupil", "Not applicable (infant)"):
+    if age <= MINOR_MAX_AGE and (occupation in ("Not yet in school", "Primary school pupil",
+                                                "Not applicable (infant)")
+                                 or _NEEDS_TO_HAVE_LEFT_SCHOOL.search(occupation)):
+        # A thirteen-year-old is not a university student, and a fourteen-year-old is not reading
+        # for a nursing degree, whichever way the occupation was drawn.
         return "Secondary school student"
     if sex == "F" and occupation == "Fisherman":
         return "Fish trader (fishmonger)"
@@ -105,7 +115,8 @@ def coherent_marital_status(age: float, sex: str, marital_status: str, pregnancy
     if age <= MINOR_MAX_AGE:
         early_marriage = marital_status.startswith("Married") and pregnancy_status and pregnancy_status.startswith("Currently")
         return marital_status if early_marriage else "Single (minor)"
-    if marital_status == "Single (minor)":
+    if marital_status in ("Single (minor)", "Not applicable (child)", "Not applicable (infant)"):
+        # Whatever a grown woman's record was drawn as, she is not a child.
         return "Single, never married"
     if sex == "M" and marital_status == "Married (polygamous, second wife)":
         return "Married (polygamous household)"
