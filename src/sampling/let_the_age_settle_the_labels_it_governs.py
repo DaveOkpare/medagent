@@ -26,6 +26,13 @@ A below-knee amputation after gangrene following a snakebite reads as acute and 
 snakebite is how it happened and the amputation is permanent. That is why these five are named
 rather than matched.
 
+One list runs short rather than long. PT000715 is recorded as carrying Alzheimer's disease and
+Parkinson's disease, while his own admission note opens "a 73-year-old man with longstanding
+hypertension, type 2 diabetes, dyslipidaemia and obesity", one of his labs is indicated for
+"glycaemic control in the context of known type 2 diabetes mellitus", and one of his conversations
+walks through a past visit about the diabetes. Four conditions his record documents throughout were
+missing from the one field that summarises them.
+
 Usage:
     python src/sampling/let_the_age_settle_the_labels_it_governs.py [--dry-run]
 """
@@ -67,6 +74,12 @@ AN_EPISODE_NOT_A_BACKGROUND = {
     "PT000637": "Laceration Wound",                   # a presenting complaint
     "PT000644": "Bacterial-toxin food poisoning",     # a presenting complaint
     "PT000665": "Acute abdominal pain triage",        # a presenting complaint
+}
+
+
+# What a record documents throughout and its chronic list leaves out.
+WHAT_THE_NOTES_DOCUMENT = {
+    "PT000715": ("Hypertension", "Type 2 Diabetes Mellitus", "Dyslipidemia", "Obesity"),
 }
 
 
@@ -129,11 +142,16 @@ def settled(patient: Dict[str, Any]) -> Dict[str, int]:
     if proxy and names_another_age(proxy, age):
         patient["proxy_details"] = the_age_in_words(proxy, age)
         took("a proxy introducing them at their own age")
-    episode = AN_EPISODE_NOT_A_BACKGROUND.get(str(patient.get("mrn_no") or ""))
+    mrn = str(patient.get("mrn_no") or "")
+    episode = AN_EPISODE_NOT_A_BACKGROUND.get(mrn)
     carried = patient.get("medical_conditions") or []
     if episode and episode in carried:
-        patient["medical_conditions"] = [one for one in carried if one != episode]
+        patient["medical_conditions"] = carried = [one for one in carried if one != episode]
         took("an episode taken off the chronic list")
+    missing = [named for named in WHAT_THE_NOTES_DOCUMENT.get(mrn, ()) if named not in carried]
+    if missing:
+        patient["medical_conditions"] = carried + missing
+        took("a condition the notes document put on the chronic list")
     return counted
 
 
