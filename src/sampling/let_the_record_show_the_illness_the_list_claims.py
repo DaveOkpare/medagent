@@ -22,6 +22,12 @@ what it treats. The conditions stay on the lists they were always on, which is w
 cohort's condition distribution where it was; what changes is that the record now shows them. Levetiracetam rather than carbamazepine for a ninety-two-year-old,
 because carbamazepine causes hyponatraemia in the very old and this corpus already stocks the other.
 
+One record asserts something else it does not show. PT000681's middle asthma review classifies her
+control as "partly controlled", which is a judgement about lung function, and records none -- the
+only asthma review in either cohort that does not, against twenty-eight that do. Her visit before
+it and her visit after it both measure a peak expiratory flow of 78 per cent of predicted, so the
+reading the review is missing sits between two that are known.
+
 Usage:
     python src/sampling/let_the_record_show_the_illness_the_list_claims.py [--dry-run]
 """
@@ -77,6 +83,14 @@ THE_TREATMENT_THE_LABEL_IMPLIES = {
                                     "Epilepsy", "G40.9"),
 }
 LONG_TERM = "long-term"
+
+# What a note classifies without recording the measurement the classification rests on, and where
+# in the examination the measurement belongs.
+AFTER_THE_EXAMINATION = "Respiratory examination: lungs clear to auscultation at rest."
+THE_MEASUREMENT_THE_NOTE_RESTS_ON = {
+    ("PT000681", 2): (AFTER_THE_EXAMINATION,
+                      f"{AFTER_THE_EXAMINATION} Peak expiratory flow 76 % of predicted."),
+}
 BY_MOUTH = "oral"
 
 
@@ -200,6 +214,21 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
         if written:
             counted["the treatment the list implies, written down"] = counted.get(
                 "the treatment the list implies, written down", 0) + 1
+    for encounter in encounters:
+        reads = THE_MEASUREMENT_THE_NOTE_RESTS_ON.get(
+            (patient["mrn_no"], the_event_index_of(encounter)))
+        if not reads:
+            continue
+        note = (encounter.get("note") or {}).get("note")
+        was, instead = reads
+        # The replacement keeps the words it replaces, so it matches itself: without this guard
+        # the measurement is appended again on every run.
+        if isinstance(note, dict) and instead in str(note.get("objective") or ""):
+            continue
+        if isinstance(note, dict) and was in str(note.get("objective") or ""):
+            note["objective"] = str(note["objective"]).replace(was, instead)
+            counted["the measurement its own classification rests on"] = counted.get(
+                "the measurement its own classification rests on", 0) + 1
     return counted
 
 
