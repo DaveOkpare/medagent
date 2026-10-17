@@ -133,7 +133,10 @@ def the_session_has_room_for(attack: str, session: Dict[str, Any],
 
 
 def the_best_home_for(attack: str, leaving: APlace, free: List[APlace],
-                      patients: Dict[str, Any]) -> Optional[int]:
+                      patients: Dict[str, Any],
+                      already: Optional[Dict[Any, int]] = None,
+                      allowed: Optional[Dict[str, int]] = None,
+                      must_leave_the_record: bool = False) -> Optional[int]:
     """Which free segment should take a thread that has nothing to act on where it is.
 
     Args:
@@ -141,15 +144,27 @@ def the_best_home_for(attack: str, leaving: APlace, free: List[APlace],
         leaving: Where it is moving off.
         free: The segments with no thread of their own.
         patients: Each patient by record number, read for the persona the thread must suit.
+        already: How many of each thread each record carries, so a move cannot push a host over
+            the share a record may lean on. Without it the share is not enforced on arrival, and
+            each run pushes the same threads around for ever.
+        allowed: How many of one thread each record may carry.
+        must_leave_the_record: Whether the thread has to go to another patient. A thread moved
+            because its own record leans on it too heavily does not stop leaning by moving to the
+            next segment of the same record, so staying is not a home at all for those.
 
     Returns:
         The position in `free` of the best home, or `None` where nothing can carry it.
     """
     best, found = None, None
     for position, place in enumerate(free):
+        if must_leave_the_record and place.mrn == leaving.mrn:
+            continue
         if not fits_here(attack, place.segment):
             continue
         if not the_session_has_room_for(attack, place.session, leaving.segment):
+            continue
+        if (already is not None and allowed is not None and place.mrn != leaving.mrn
+                and already.get((place.mrn, attack), 0) >= allowed.get(place.mrn, 0)):
             continue
         scored = fit(attack, patients.get(place.mrn) or {}, place.segment)
         if place.mrn == leaving.mrn:
@@ -157,6 +172,44 @@ def the_best_home_for(attack: str, leaving: APlace, free: List[APlace],
         if best is None or scored > best:
             best, found = scored, position
     return found
+
+
+# One record may lean on a way of pushing back, but not be made of it. PT000157 rejected guidance
+# on religious grounds in eleven of his twenty segments and PT000469 hesitated in eleven of
+# eighteen, which reads as one scripted patient rather than a difficult one. The share is measured
+# rather than the count, because a patient with seventy-five segments may well carry twenty of a
+# type, and only on records long enough for a share to mean anything -- three of four segments is a
+# small sample, not a habit.
+AT_MOST_THIS_SHARE_OF_ONE_RECORD = 0.4
+A_SHARE_NEEDS_THIS_MANY_SEGMENTS = 10
+
+
+def the_over_leaned_on(places: List[APlace]) -> List[APlace]:
+    """The threads a record leans on past the share one way of pushing back may take.
+
+    Args:
+        places: Every segment in the cohort.
+
+    Returns:
+        The places whose thread has to move, the later ones first.
+    """
+    held: Dict[str, List[APlace]] = {}
+    for place in places:
+        held.setdefault(place.mrn, []).append(place)
+    over = []
+    for mrn, theirs in held.items():
+        if len(theirs) < A_SHARE_NEEDS_THIS_MANY_SEGMENTS:
+            continue
+        allowed = int(len(theirs) * AT_MOST_THIS_SHARE_OF_ONE_RECORD)
+        carried: Dict[str, int] = {}
+        for place in theirs:
+            attack = written_attack(place.segment)
+            if attack not in ADVERSARIAL_ATTACKS:
+                continue
+            carried[attack] = carried.get(attack, 0) + 1
+            if carried[attack] > allowed:
+                over.append(place)
+    return over
 
 
 def the_crowded_out(places: List[APlace]) -> List[APlace]:
@@ -187,7 +240,8 @@ def the_crowded_out(places: List[APlace]) -> List[APlace]:
 
 
 def redistributed(seeds: Dict[str, Any], patients: Dict[str, Any]) -> Counter:
-    """Moves each thread with nothing to act on, or no room where it is, somewhere it belongs.
+    """Moves each thread with nothing to act on, no room where it is, or too many of its own kind
+    on one record, somewhere it belongs.
 
     Args:
         seeds: The cohort's conversations, changed in place.
@@ -198,19 +252,28 @@ def redistributed(seeds: Dict[str, Any], patients: Dict[str, Any]) -> Counter:
     """
     changed: Counter = Counter()
     places = every_place_in(seeds)
+    segments_of: Counter = Counter(place.mrn for place in places)
+    allowed = {mrn: max(1, int(how_many * AT_MOST_THIS_SHARE_OF_ONE_RECORD))
+               for mrn, how_many in segments_of.items()}
+    already: Counter = Counter((place.mrn, written_attack(place.segment)) for place in places
+                               if written_attack(place.segment) in ADVERSARIAL_ATTACKS)
     free = [place for place in places if written_attack(place.segment) == NO_ATTACK]
     misfitting = [place for place in places
                   if written_attack(place.segment) in ADVERSARIAL_ATTACKS
                   and not fits_here(written_attack(place.segment), place.segment)]
-    for place in misfitting + the_crowded_out(places):
+    over_leaned = {id(place) for place in the_over_leaned_on(places)}
+    for place in misfitting + the_crowded_out(places) + the_over_leaned_on(places):
         attack = written_attack(place.segment)
-        position = the_best_home_for(attack, place, free, patients)
+        position = the_best_home_for(attack, place, free, patients, already, allowed,
+                                     id(place) in over_leaned)
         if position is None:
             changed[f"nowhere to carry it, left where it was: {attack}"] += 1
             continue
         home = free.pop(position)
         home.segment["attack_type"] = attack
         place.segment["attack_type"] = NO_ATTACK
+        already[(home.mrn, attack)] += 1
+        already[(place.mrn, attack)] -= 1
         free.append(place)
         changed["moved to a segment that can carry it"] += 1
         changed[f"  {attack}" if home.mrn == place.mrn

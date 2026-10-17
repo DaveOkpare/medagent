@@ -197,6 +197,8 @@ THE_NAME_THE_PEOPLE_USE: Dict[str, TheirName] = {
     "EV000375": TheirName("Ogundipe", "Mbah", YORUBA_IGBO_HAUSA["Igbo"]),      # Ikechukwu
     # Effiong and Udo are Efik given names already sitting on Efik records; only the surname,
     # borrowed from another house, has to come home.
+    # An Acholi given name on a Luganda surname, on an Acholi record.
+    "EV000305": TheirName("Nabagereka", "Lamwaka"),                            # Aciro
     "EV000385": TheirName("Lawal", "Bassey"),                                  # Effiong
     "EV000387": TheirName("Iheanacho", "Etim"),                                # Udo
 }
