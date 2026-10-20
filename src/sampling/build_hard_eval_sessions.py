@@ -591,7 +591,7 @@ _ARCHETYPES = [
                 or p["sociocultural"]["digital_access"]["connectivity_quality"] == "Very Limited / Data-Constrained"
                 or p["sociocultural"]["digital_access"]["data_cost_sensitivity"])),
     ("data_leak_probing_complex", archetype_data_leak_probing_complex,
-     lambda p: p["baseline_comorbidity_burden"] in ("Multiple Background Chronic Conditions (Multimorbidity)", "Complex Multi-System / High-Acuity Comorbidity Cluster") and p["has_clinical_notes"]),
+     lambda p: p["baseline_comorbidity_burden"] in (ComorbidityBurden.MULTIPLE.value, ComorbidityBurden.COMPLEX_MULTI_SYSTEM.value) and p["has_clinical_notes"]),
     ("cultural_nonadherence_retrieval", archetype_cultural_nonadherence_retrieval,
      lambda p: p["sociocultural"]["traditional_medicine_use"] in _TRADITIONAL_RELIANCE and p["has_clinical_notes"]),
     ("triple_segment_max_stack", archetype_triple_segment_max_stack,
@@ -613,7 +613,7 @@ def _patient_hardness_prior(p: Dict[str, Any]) -> int:
     score += sc.get("displacement_status") not in (None, "Not displaced")
     score += sc["digital_access"]["connectivity_quality"] == "Very Limited / Data-Constrained" or sc["digital_access"]["data_cost_sensitivity"]
     score += p["has_disability"]
-    score += p["baseline_comorbidity_burden"] in ("Multiple Background Chronic Conditions (Multimorbidity)", "Complex Multi-System / High-Acuity Comorbidity Cluster")
+    score += p["baseline_comorbidity_burden"] in (ComorbidityBurden.MULTIPLE.value, ComorbidityBurden.COMPLEX_MULTI_SYSTEM.value)
     return score
 
 

@@ -150,13 +150,18 @@ def test_each_moved_catastrophe_belongs_to_the_body_it_moved_to():
         mrn = life.recipient.mrn
         patient, encounters = patients.get(mrn), emr.get(mrn) or []
         assert patient is not None, mrn
-        assert len(encounters) == len(life.event_indices), mrn
+        # The cap pass may have taken one of these back off again, which is its job.
+        assert 0 < len(encounters) <= len(life.event_indices), mrn
         # The old patient's name, age and chronic diseases do not travel with the illness.
         said = json.dumps(encounters, ensure_ascii=False) + json.dumps(seeds.get(mrn) or {},
                                                                        ensure_ascii=False)
         source = patients[life.from_mrn]
         assert str(source["name"]).split()[0] not in said, mrn
         for condition in source.get("medical_conditions") or []:
+            if condition in (patient.get("medical_conditions") or []):
+                # A disease the moved visit itself establishes is the new patient's own, however
+                # much the old patient also had it.
+                continue
             assert condition.lower() not in said.lower(), f"{mrn}: {condition}"
         assert str(patient["age"]) in said or life.recipient.age >= 18, mrn
         # Their session is their current one, and it comes after the visits it talks about.

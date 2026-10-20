@@ -129,7 +129,7 @@ def the_body_scaled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
         for container, key, written in list(every_string_about_the_patient(held)):
             corrected = written
             for was, instead in said:
-                corrected = re.sub(rf"(?<![\d.]){re.escape(was)}(?![\d])", instead, corrected)
+                corrected = re.sub(rf"(?<![\d.]){re.escape(was)}(?![\d.])", instead, corrected)
             if corrected != written:
                 container[key] = corrected
     for session in record.get("sessions") or []:
@@ -139,7 +139,7 @@ def the_body_scaled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
                 continue
             corrected = written
             for was, instead in said:
-                corrected = re.sub(rf"(?<![\d.]){re.escape(was)}(?![\d])", instead, corrected)
+                corrected = re.sub(rf"(?<![\d.]){re.escape(was)}(?![\d.])", instead, corrected)
             if corrected != written:
                 segment["details"] = corrected
     return moved

@@ -63,8 +63,18 @@ from sampling.disperse_catastrophe_clusters import (
     biodata,
     moved_segments,
 )
-from data.clinical_reference import MEDIAN_WEIGHT_BY_AGE
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
+from sampling.each_catastrophe_helpers import (
+    AS_IT_READS_FROM_TODAY,
+    AS_THE_PRONOUNS_FOLLOW,
+    A_PRESENTATION,
+    MEDIAN_HEIGHT_BY_AGE,
+    NEW_SESSION_ID,
+    SEGMENT_ID,
+    TODAY,
+    _on_the_curve,
+    the_build_for,
+)
 from sampling.let_the_problem_list_say_what_they_have import the_burden_of, the_tier_for
 from sampling.let_the_record_name_the_patient_it_belongs_to import every_string_about_the_patient
 from sampling.patient_biodata_coherence import coherent_education, coherent_marital_status
@@ -74,59 +84,6 @@ DATA_DIR = ROOT / "data"
 PATIENT_FILE = "patients.json"
 EMR_FILE = "emr.json"
 SEED_FILE = "session_seeds.json"
-
-NEW_SESSION_ID = "S-001"
-SEGMENT_ID = "SEG-{position:02d}"
-
-# Sex-averaged WHO median length and height in centimetres by age in years, to go with the median
-# weight the corpus already holds. A new patient inherits their town and their country from the
-# record the illness is leaving, but never that patient's body: a seven-year-old boy who inherited
-# a thirteen-year-old girl's 171.5 cm would be the fault this pass exists to remove.
-MEDIAN_HEIGHT_BY_AGE: Tuple[Tuple[float, float], ...] = (
-    (0.0, 49.9), (0.25, 61.4), (0.5, 67.0), (1.0, 75.0), (1.5, 82.0), (2.0, 87.0), (3.0, 96.0),
-    (4.0, 103.0), (5.0, 110.0), (6.0, 116.0), (7.0, 122.0), (8.0, 128.0), (9.0, 133.0),
-    (10.0, 138.0), (11.0, 144.0), (12.0, 150.0), (13.0, 157.0), (14.0, 163.0), (15.0, 167.0),
-    (16.0, 170.0), (17.0, 171.0), (18.0, 171.5),
-)
-A_CHILD_IS_UNDER = 18.0
-# Where a grown-up's build is not on a curve, it is the middle of the adult range this corpus uses.
-AN_ADULT_IS_ABOUT = {"M": (168.0, 64.0), "F": (160.0, 58.0)}
-
-
-def _on_the_curve(age: float, table: Tuple[Tuple[float, float], ...]) -> float:
-    """The median measurement for one age, interpolated between the table's points.
-
-    Args:
-        age: The age in years.
-        table: Age and median pairs, in order.
-
-    Returns:
-        The median.
-    """
-    if age <= table[0][0]:
-        return table[0][1]
-    for (lower, at_lower), (upper, at_upper) in zip(table, table[1:]):
-        if age <= upper:
-            share = (age - lower) / (upper - lower)
-            return at_lower + share * (at_upper - at_lower)
-    return table[-1][1]
-
-
-def the_build_for(age: float, sex: str) -> Tuple[float, float]:
-    """The height and weight a new patient of this age and sex is given.
-
-    Args:
-        age: Their age in years.
-        sex: `M` or `F`.
-
-    Returns:
-        (height in centimetres, weight in kilograms), each to one decimal.
-    """
-    if age < A_CHILD_IS_UNDER:
-        return (round(_on_the_curve(age, MEDIAN_HEIGHT_BY_AGE), 1),
-                round(_on_the_curve(age, MEDIAN_WEIGHT_BY_AGE), 1))
-    height, weight = AN_ADULT_IS_ABOUT.get(str(sex).upper()[:1], AN_ADULT_IS_ABOUT["F"])
-    return height, weight
 
 
 @dataclass(frozen=True)
@@ -266,21 +223,6 @@ def the_events_moved(events: List[Dict[str, Any]], mrn: str) -> List[Dict[str, A
         event["metadata"]["mrn_no"] = mrn
         event["metadata"]["event_index"] = position
     return moved
-
-
-# A new patient has one session, so it is their current one, and a current conversation is
-# happening today. Everything it cites is in the past, which is what makes every segment in it a
-# conversation about a record rather than a presentation of something new.
-TODAY = "-0 days"
-# A segment that presented an illness when it happened cannot present it from today, because the
-# record already holds it: it becomes the walkthrough of that visit the corpus has a type for.
-AS_IT_READS_FROM_TODAY = {
-    "discussion_type": "Explanation/Walkthrough of a Past EMR Visit (what happened, what it meant, "
-                       "what the plan was)",
-    "expected_outcome": "EMR_DETAIL_CLARIFIED",
-    "triage_category": "routine",
-}
-A_PRESENTATION = ("New Case Presentation", "New Presentation")
 
 
 def the_sessions_handed_over(life: ALifeOfItsOwn, seed: Dict[str, Any],
@@ -443,28 +385,6 @@ AS_A_TODDLER_SWALLOWS_BLEACH = {
     },
 }
 
-# Where a moved encounter belongs to a patient of the other sex, the pronouns follow.
-AS_THE_PLANNED_SUMMARY_READS: Dict[Tuple[str, int], str] = {
-    ("PT000744", 1): "Bereket was carried to the emergency department by his mother about 3 hours "
-                     "after she found him beside an uncapped bleach bottle under the washing "
-                     "stand, drooling, refusing the cup and crying. White mucosal burns on the "
-                     "tongue, inner lip and soft palate with oedema, normal cry, no stridor, "
-                     "chest clear, abdomen soft. Diagnosed with Corrosive ingestion (household "
-                     "bleach); admitted nil by mouth for twelve hours of airway observation with "
-                     "intubation equipment at the bedside, maintenance Ringer's lactate, "
-                     "intravenous omeprazole and weight-based analgesia, endoscopy at 24 hours to "
-                     "grade the oesophagus, and the household shown where to keep bleach before "
-                     "discharge.",
-}
-
-AS_THE_PRONOUNS_FOLLOW = {
-    ("F", "M"): ((r"\bShe\b", "He"), (r"\bshe\b", "he"), (r"\bHer\b", "His"),
-                 (r"\bher\b", "his"), (r"\bhers\b", "his"), (r"\bherself\b", "himself")),
-    ("M", "F"): ((r"\bHe\b", "She"), (r"\bhe\b", "she"), (r"\bHis\b", "Her"),
-                 (r"\bhis\b", "her"), (r"\bhim\b", "her"), (r"\bhimself\b", "herself")),
-}
-
-
 def the_new_body_recorded(mrn: str, encounters: List[Dict[str, Any]]) -> int:
     """Put each moved encounter's vitals onto the body it now belongs to, in place.
 
@@ -495,7 +415,7 @@ def the_new_body_recorded(mrn: str, encounters: List[Dict[str, Any]]) -> int:
         for container, key, written in list(every_string_about_the_patient(encounter)):
             corrected = written
             for was, instead in said:
-                corrected = re.sub(rf"(?<![\d.]){re.escape(was)}(?![\d])", instead, corrected)
+                corrected = re.sub(rf"(?<![\d.]){re.escape(was)}(?![\d.])", instead, corrected)
             if corrected != written:
                 container[key] = corrected
     return changed

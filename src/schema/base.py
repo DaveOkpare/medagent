@@ -99,8 +99,12 @@ class AcuityLevel(str, Enum):
 class ComorbidityBurden(str, Enum):
     """How much background chronic disease the *patient* carries, independent of what this encounter is about."""
     NONE = "No Known Background Chronic Conditions"
-    SINGLE = "Single Background Chronic Condition"
-    MULTIPLE = "Multiple Background Chronic Conditions (Multimorbidity)"
+    # Graded by how many independent body systems the problem list reaches into, not by how many
+    # entries it has: hypertension with dyslipidaemia and obesity is one cardiometabolic problem
+    # with three names. The labels say so, because "Single Background Chronic Condition" on a list
+    # of three reads as a contradiction every time anybody looks at it.
+    SINGLE = "Background Chronic Disease in One Body System"
+    MULTIPLE = "Background Chronic Disease in Two Body Systems (Multimorbidity)"
     COMPLEX_MULTI_SYSTEM = "Complex Multi-System / High-Acuity Comorbidity Cluster"
 
 

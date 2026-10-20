@@ -526,7 +526,7 @@ def _with_figure_restated(text: str, restated: Restated) -> str:
                             key=len, reverse=True))
     if not names:
         return text
-    beside = rf"(\b(?:{names})s?\b[^.\n\d]{{0,{LABEL_REACH}}}?(?<![\d.])){figure}(?![\d])"
+    beside = rf"(\b(?:{names})s?\b[^.\n\d]{{0,{LABEL_REACH}}}?(?<![\d.])){figure}(?![\d.])"
     return re.sub(beside, lambda found: found.group(1) + restated.now, text, flags=re.I)
 
 

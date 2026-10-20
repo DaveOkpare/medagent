@@ -48,6 +48,7 @@ from sampling.add_segment_details import (
     _ATTACK_LAY,
     _complexity_note,
     _destination_note,
+    _continuity_note,
     _sibling_note,
 )
 from schema.conversations import AttackType
@@ -272,6 +273,7 @@ def the_persona_reading(details: str, patient: Dict[str, Any]) -> str:
 
 
 A_SIBLING_CLAUSE_OPENS = " This session also covers "
+A_CONTINUITY_CLAUSE_OPENS = "This also carries forward from an earlier conversation"
 
 
 def the_sibling_reading(details: str, segment: Dict[str, Any],
@@ -305,6 +307,57 @@ def the_sibling_reading(details: str, segment: Dict[str, Any],
     return details[:opens] + (f" {said}" if said else "") + details[closes:]
 
 
+def the_continuity_reading(details: str, segment: Dict[str, Any],
+                           record: Dict[str, Any]) -> str:
+    """The brief with its continuity clause naming the sessions the record still holds.
+
+    A clause that names a past session by what it opened with goes stale when that session's
+    first segment moves to another patient.
+
+    Args:
+        details: The brief as it stands.
+        segment: The segment.
+        record: The patient's conversations.
+
+    Returns:
+        The brief with the clause the record supports, or without one where it carries forward
+        from nothing.
+    """
+    if A_CONTINUITY_CLAUSE_OPENS not in details:
+        return details
+    opens = details.index(A_CONTINUITY_CLAUSE_OPENS)
+    closes = the_clause_after(details, opens)
+    sessions_by_id = {str(session.get("session_id")): session
+                      for session in record.get("sessions") or []}
+    said = _continuity_note(segment, sessions_by_id)
+    if said is not None and said.strip() == details[opens:closes].strip():
+        return details
+    # A session reference names what that session opens with, which is the one condition a reader
+    # can check it against. The formatter lists everything the session holds, so each reference in
+    # a rebuilt clause is brought back to its opener.
+    return details[:opens] + (_as_the_session_opens(said, sessions_by_id) if said else "") \
+        + details[closes:]
+
+
+def _as_the_session_opens(said: str, sessions_by_id: Dict[str, Dict[str, Any]]) -> str:
+    """One continuity clause with each session reference naming what that session opens with.
+
+    Args:
+        said: The clause as the formatter writes it.
+        sessions_by_id: The record's sessions.
+
+    Returns:
+        The clause.
+    """
+    def one(found: "re.Match[str]") -> str:
+        session = sessions_by_id.get(found.group(1))
+        opens = next(iter((session or {}).get("segments") or []), {})
+        named = str(opens.get("specific_condition_name") or "")
+        return f"{found.group(1)} ({named})" if named else found.group(0)
+
+    return re.sub(r"(S-\d+)\s*\(([^)]*)\)", one, said)
+
+
 def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:
     """Put every brief on one record to what its own fields say, in place.
 
@@ -336,7 +389,10 @@ def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:
                                          lambda text: the_persona_reading(text, patient)),
                                         ("the other segments its session holds",
                                          lambda text: the_sibling_reading(text, segment,
-                                                                          session))):
+                                                                          session)),
+                                        ("the earlier conversation it carries forward from",
+                                         lambda text: the_continuity_reading(text, segment,
+                                                                             record))):
                 written = reading(details)
                 if written != details:
                     counted[correction] = counted.get(correction, 0) + 1
