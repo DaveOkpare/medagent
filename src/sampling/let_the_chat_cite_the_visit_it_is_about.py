@@ -3,8 +3,8 @@ Repoints the twenty-two conversations that cite the wrong visit, or none, or one
 
 Four faults, all of them in what a segment hands the assistant to read.
 
-Eight look-back segments cite a visit for a problem and leave out the later visit for the same
-problem. Citing the older one is not the fault; citing it alone is. A conversation handed both the
+A hundred and six look-back segments cite a visit for a problem and leave out the later visit for
+the same problem. Citing the older one is not the fault; citing it alone is. A conversation handed both the
 kidney review from two years ago and the admission that followed it has the whole history of the
 problem, which is what answering about it takes, so the newer visit is added beside the older --
 unless that visit is already the one five other conversations go back to, in which case adding a
@@ -67,6 +67,13 @@ COHORT_FILES = {"main": ("patients.json", "emr.json", "session_seeds.json"),
 # The viewer's own predicates decide what is wrong, so the repair reaches exactly the segments its
 # checks name and leaves the rest of the corpus alone. Reimplementing them here would be a second
 # definition of staleness that drifts from the first.
+# How stale a cited visit has to be before the later one for the same problem has to come with it.
+# The viewer notices at a year; half a year is the point at which a clinician asked about a problem
+# would pull up the newer review instead, so that is what the citation is held to.
+A_VISIT_IS_STALE_AFTER_DAYS = 180.0
+# How many times a record is read again after a citation is added. A record holds a few dozen
+# visits, so a chain of them cannot run longer than this.
+AS_MANY_TIMES_AS_IT_TAKES = 8
 # How many conversations may already go back to one visit before another is too many. The viewer's
 # own threshold for a record fixed on a single encounter.
 IT_IS_ALREADY_THE_TOPIC_AT = viewer_rules.ENCOUNTER_OVERLINK_SEGMENTS - 1
@@ -155,6 +162,34 @@ def _cited(segment: Dict[str, Any]) -> List[int]:
     return [int(index) for index in segment.get("linked_emr_event_indices") or []]
 
 
+def the_later_visit_for(view: Any, segment: Any, cited: Any) -> Optional[Any]:
+    """The later visit for a problem that a conversation should cite beside the older one.
+
+    The illness is matched loosely, because the later chapter of a problem is rarely written under
+    the same words: a stable "Chronic Kidney Disease" review is followed by a "Chronic Kidney
+    Disease - Exacerbation", and a conversation handed only the review has not been handed the
+    exacerbation. The visit must also address what the conversation is about, so a later admission
+    for uraemia does not displace the review where this patient's blood pressure was last dealt
+    with.
+
+    Args:
+        view: The viewer's assembled record.
+        segment: The conversation.
+        cited: The visit it cites.
+
+    Returns:
+        The most recent later visit, or `None` where there is none. The most recent rather than the
+        next, because what a conversation about a problem needs is where that problem stands now.
+    """
+    topic = segment.condition or cited.condition
+    candidates = [visit for visit in view.encounters
+                  if checks.same_condition(cited.condition, visit.condition)
+                  and checks.same_condition(topic, visit.diagnosis_text)
+                  and cited.days + viewer_rules.NEWER_ENCOUNTER_MIN_GAP_DAYS < visit.days
+                  <= segment.days]
+    return max(candidates, key=lambda visit: visit.days, default=None)
+
+
 def the_later_visit_added(view: Any, record: Dict[str, Any]) -> int:
     """Add the later visit for a problem beside the older one a look-back segment cites.
 
@@ -171,12 +206,10 @@ def the_later_visit_added(view: Any, record: Dict[str, Any]) -> int:
             continue
         for index in segment.linked:
             cited = view.encounter(index)
-            if cited is None:
+            if cited is None or segment.days - cited.days <= A_VISIT_IS_STALE_AFTER_DAYS:
                 continue
-            newer = checks._newer_same_condition(view, cited, segment)
+            newer = the_later_visit_for(view, segment, cited)
             if newer is None or newer.index in segment.linked:
-                continue
-            if segment.days - cited.days <= viewer_rules.STALE_LINK_MIN_GAP_DAYS:
                 continue
             if _how_many_cite(view, newer.index) >= IT_IS_ALREADY_THE_TOPIC_AT:
                 continue
@@ -185,6 +218,32 @@ def the_later_visit_added(view: Any, record: Dict[str, Any]) -> int:
                 continue
             written["linked_emr_event_indices"] = sorted(_cited(written) + [newer.index])
             added += 1
+    return added
+
+
+def the_later_visits_added(patient: Dict[str, Any], encounters: Sequence[Dict[str, Any]],
+                           record: Dict[str, Any]) -> int:
+    """Add every later visit a record's conversations are missing, until none is left.
+
+    One citation added can leave a third visit later than the one just cited, so the record is
+    read again until nothing more is owed. It settles because each pass only ever adds a citation
+    and a record holds a finite number of visits.
+
+    Args:
+        patient: The patient.
+        encounters: Their visits.
+        record: Their conversations, corrected in place.
+
+    Returns:
+        How many citations were added in all.
+    """
+    added = 0
+    for _attempt in range(AS_MANY_TIMES_AS_IT_TAKES):
+        moved = the_later_visit_added(
+            checks.build_record(patient, list(encounters), record), record)
+        added += moved
+        if not moved:
+            break
     return added
 
 
@@ -287,20 +346,23 @@ def the_question_it_left_behind(view: Any, record: Dict[str, Any]) -> int:
 def the_nearest_visit_for(view: Any, segment: Any, held: int) -> Optional[Any]:
     """The most recent visit a segment could have read about its own topic, other than one.
 
+    A visit earlier than the one cited is still a candidate. What matters is that it is about what
+    the conversation is about: a back-pain conversation reads an older back-pain visit sooner than
+    the unlabelled admission five other conversations are already reading.
+
     Args:
         view: The viewer's assembled record.
         segment: The segment.
         held: The event index it currently cites, which is not a candidate.
 
     Returns:
-        The visit, or `None` where nothing nearer exists.
+        The visit, or `None` where the record holds no other for the topic.
     """
     cited = view.encounter(held)
     if cited is None:
         return None
     candidates = [visit for visit in view.encounters
                   if visit.index != held and visit.days <= segment.days
-                  and visit.days > cited.days
                   and (checks.same_condition(segment.condition, visit.diagnosis_text)
                        or checks.same_condition(cited.condition, visit.diagnosis_text))]
     return max(candidates, key=lambda visit: visit.days, default=None)
@@ -375,7 +437,7 @@ def the_citations_settled(patient: Dict[str, Any], encounters: Sequence[Dict[str
         "a one-off illness from years ago read as the question it left behind":
             the_question_it_left_behind(view, record),
         "the later visit for a problem added beside the older one":
-            the_later_visit_added(view, record),
+            the_later_visits_added(patient, encounters, record),
         "a dispatch given the visit for the same problem before it":
             the_visit_before_a_dispatch_cited(view, record),
         "a severe presentation rested on what the record actually holds":
