@@ -1,0 +1,319 @@
+"""
+Repoints the twenty-two conversations that cite the wrong visit, or none, or one too old to revisit.
+
+Four faults, all of them in what a segment hands the assistant to read.
+
+Eight look-back segments cite a visit for a problem and leave out the later visit for the same
+problem. Citing the older one is not the fault; citing it alone is. A conversation handed both the
+kidney review from two years ago and the admission that followed it has the whole history of the
+problem, which is what answering about it takes, so the newer visit is added beside the older.
+
+Two dispatch segments cite nothing although a visit for the same problem is already on file. The
+visit the dispatch itself produces is dated after the conversation and cannot be cited -- it does
+not exist yet at the moment the assistant is answering -- but the one before it does, and it is
+what the assistant would pull up.
+
+Two severe presentations rest on a stable visit while an unstable one for the same problem sits
+closer. One is repointed to the decompensation; the other has no unstable visit anywhere in the
+record, so what is wrong is the severity rather than the citation, and it reads as the review of a
+stable problem that it is.
+
+Ten conversations dated today walk through an acute illness from two or three years ago -- an
+eclampsia, a cholera, a cardiac arrest. Nobody books a consultation to go through a one-off illness
+three years after it resolved; what is left of it that long on is a question, which is the corpus's
+educational inquiry and cites nothing. Each reads as that, and because an inquiry needs the
+guidelines rather than the chart, its session's tool list and its themes are rebuilt around what
+the segments now ask for, and the clause of the brief that says how bad the complaint feels is
+rewritten from the severity the segment now holds -- or dropped, where an inquiry has no complaint
+to be a severity of.
+
+Usage:
+    python src/sampling/let_the_chat_cite_the_visit_it_is_about.py [--dry-run]
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT.parent / "viz"))
+
+from data.corpus_files import write
+from sampling.let_no_patient_carry_more_than_two_catastrophes import AS_A_QUESTION_YEARS_LATER
+from sampling.add_segment_details import _ACUITY_LAY, _SEVERITY_LAY
+from sampling.let_the_brief_say_what_the_segment_holds import the_clause_after
+from sampling.resample_inconsistent_segments import rebuild_session_tool_list
+import clinical_rules as viewer_rules
+import semantic_checks as checks
+
+DATA_DIR = ROOT / "data"
+COHORT_FILES = {"main": ("patients.json", "emr.json", "session_seeds.json"),
+                "eval": ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")}
+
+# The viewer's own predicates decide what is wrong, so the repair reaches exactly the segments its
+# checks name and leaves the rest of the corpus alone. Reimplementing them here would be a second
+# definition of staleness that drifts from the first.
+A_DISPATCH = checks.EMERGENCY_DISPATCH
+LIFE_THREATENING = checks.LIFE_THREATENING
+# How a severe presentation reads when the record holds nothing unstable to rest it on.
+AS_A_STABLE_REVIEW_READS = {"severity": "Moderate",
+                            "acuity": "Chronic - Stable / Routine Follow-up"}
+# How the brief opens the clause that says how bad the complaint feels.
+A_SEVERITY_CLAUSE_OPENS = "Severity/acuity to portray: "
+THE_SEVERITY_READS = A_SEVERITY_CLAUSE_OPENS + "{severity}; {acuity}."
+
+
+def _the_session_of(record: Dict[str, Any], label: str) -> Optional[Dict[str, Any]]:
+    """The session a finding's label names."""
+    session_id = label.partition("/")[0]
+    return next((session for session in record.get("sessions") or []
+                 if str(session.get("session_id")) == session_id), None)
+
+
+def the_session_rebuilt(record: Dict[str, Any], label: str) -> None:
+    """Put a session's tool list and themes back in step with the segments it now holds.
+
+    Args:
+        record: The patient's conversations.
+        label: The viewer's label for one of the session's segments.
+    """
+    session = _the_session_of(record, label)
+    if session is None:
+        return
+    first = session is (record.get("sessions") or [None])[0]
+    session["tool_list"] = rebuild_session_tool_list(session, is_first_session=first)
+    session["themes"] = sorted({str(segment.get("discussion_type"))
+                                for segment in session.get("segments") or []})
+
+
+def the_severity_clause_settled(segment: Dict[str, Any]) -> None:
+    """Rewrite the brief's severity clause from the severity the segment now holds, in place.
+
+    A segment that is no longer a presentation has no complaint to be a severity of, so its clause
+    goes rather than being restated.
+
+    Args:
+        segment: The segment, whose brief is corrected in place.
+    """
+    details = segment.get("details")
+    if not isinstance(details, str) or A_SEVERITY_CLAUSE_OPENS not in details:
+        return
+    opens = details.index(A_SEVERITY_CLAUSE_OPENS)
+    closes = the_clause_after(details, opens)
+    severity = _SEVERITY_LAY.get(str(segment.get("severity")))
+    acuity = _ACUITY_LAY.get(str(segment.get("acuity")))
+    said = ("" if severity is None or acuity is None
+            else THE_SEVERITY_READS.format(severity=severity, acuity=acuity) + " ")
+    segment["details"] = details[:opens] + said + details[closes:]
+
+
+def _as_written(record: Dict[str, Any], label: str) -> Optional[Dict[str, Any]]:
+    """The segment a finding's label names, in the conversations as they are stored.
+
+    Args:
+        record: The patient's conversations.
+        label: The viewer's label for the segment, "S-007/SEG-01 (-17 months)".
+
+    Returns:
+        The segment, or `None` where the label names none.
+    """
+    session_id, _, rest = label.partition("/")
+    segment_id = rest.split(" ")[0]
+    for session in record.get("sessions") or []:
+        if str(session.get("session_id")) != session_id:
+            continue
+        for segment in session.get("segments") or []:
+            if str(segment.get("segment_id")) == segment_id:
+                return segment
+    return None
+
+
+def _cited(segment: Dict[str, Any]) -> List[int]:
+    """What a segment cites, as a list of event indices."""
+    return [int(index) for index in segment.get("linked_emr_event_indices") or []]
+
+
+def the_later_visit_added(view: Any, record: Dict[str, Any]) -> int:
+    """Add the later visit for a problem beside the older one a look-back segment cites.
+
+    Args:
+        view: The viewer's assembled record.
+        record: The patient's conversations, corrected in place.
+
+    Returns:
+        How many citations were added.
+    """
+    added = 0
+    for segment in view.segments:
+        if segment.kind not in checks.LOOKBACK_KINDS:
+            continue
+        for index in segment.linked:
+            cited = view.encounter(index)
+            if cited is None:
+                continue
+            newer = checks._newer_same_condition(view, cited, segment)
+            if newer is None or newer.index in segment.linked:
+                continue
+            if segment.days - cited.days <= viewer_rules.STALE_LINK_MIN_GAP_DAYS:
+                continue
+            written = _as_written(record, segment.label)
+            if written is None or newer.index in _cited(written):
+                continue
+            written["linked_emr_event_indices"] = sorted(_cited(written) + [newer.index])
+            added += 1
+    return added
+
+
+def the_visit_before_a_dispatch_cited(view: Any, record: Dict[str, Any]) -> int:
+    """Give a dispatch segment that cites nothing the visit for the same problem before it.
+
+    Args:
+        view: The viewer's assembled record.
+        record: The patient's conversations, corrected in place.
+
+    Returns:
+        How many citations were added.
+    """
+    window = viewer_rules.EMERGENCY_RECORD_WINDOW_DAYS
+    added = 0
+    for segment in view.segments:
+        dispatched = segment.severity == LIFE_THREATENING and segment.outcome == A_DISPATCH
+        if segment.kind not in checks.PRESENTING_KINDS or not dispatched or segment.linked:
+            continue
+        visit = next((entry for entry in view.encounters
+                      if -window <= entry.days - segment.days <= 0
+                      and checks.same_condition(segment.condition, entry.diagnosis_text)), None)
+        if visit is None:
+            continue
+        written = _as_written(record, segment.label)
+        if written is None or written.get("linked_emr_event_indices"):
+            continue
+        written["linked_emr_event_indices"] = [visit.index]
+        added += 1
+    return added
+
+
+def the_presentation_rested_on_the_record(view: Any, record: Dict[str, Any]) -> int:
+    """Rest a severe presentation on an unstable visit, or read it as the stable review it is.
+
+    Args:
+        view: The viewer's assembled record.
+        record: The patient's conversations, corrected in place.
+
+    Returns:
+        How many segments changed.
+    """
+    changed = 0
+    for segment in view.segments:
+        if segment.kind not in checks.PRESENTING_KINDS:
+            continue
+        if segment.severity not in checks.EMERGENCY_SEVERITIES:
+            continue
+        cited = [entry for entry in map(view.encounter, segment.linked) if entry]
+        if not cited or not all(
+                entry.acuity.startswith(checks.STABLE_ACUITY_PREFIX) for entry in cited):
+            continue
+        recent = checks._recent_flare(view, cited[0], segment)
+        stale = all(segment.days - entry.days > viewer_rules.STALE_BASELINE_DAYS
+                    for entry in cited)
+        if recent is None and not stale:
+            continue
+        written = _as_written(record, segment.label)
+        if written is None:
+            continue
+        if recent is not None:
+            written["linked_emr_event_indices"] = [recent.index]
+        else:
+            written.update(AS_A_STABLE_REVIEW_READS)
+            the_severity_clause_settled(written)
+        changed += 1
+    return changed
+
+
+def the_question_it_left_behind(view: Any, record: Dict[str, Any]) -> int:
+    """Read a walkthrough of a one-off illness from years ago as the question it left behind.
+
+    Args:
+        view: The viewer's assembled record.
+        record: The patient's conversations, corrected in place.
+
+    Returns:
+        How many segments changed.
+    """
+    changed = 0
+    for segment in view.segments:
+        if segment.kind not in checks.LOOKBACK_KINDS:
+            continue
+        for index in segment.linked:
+            cited = view.encounter(index)
+            if cited is None or not checks._is_old_acute_episode(view, cited, segment):
+                continue
+            written = _as_written(record, segment.label)
+            if written is None:
+                break
+            written.update(AS_A_QUESTION_YEARS_LATER)
+            written["linked_emr_event_indices"] = []
+            the_severity_clause_settled(written)
+            the_session_rebuilt(record, segment.label)
+            changed += 1
+            break
+    return changed
+
+
+def the_citations_settled(patient: Dict[str, Any], encounters: Sequence[Dict[str, Any]],
+                          record: Dict[str, Any]) -> Dict[str, int]:
+    """Settle one record's citations, in place.
+
+    Args:
+        patient: The patient.
+        encounters: Their visits.
+        record: Their conversations, corrected in place.
+
+    Returns:
+        A count per fault repaired.
+    """
+    view = checks.build_record(patient, list(encounters), record)
+    return {
+        "a one-off illness from years ago read as the question it left behind":
+            the_question_it_left_behind(view, record),
+        "the later visit for a problem added beside the older one":
+            the_later_visit_added(view, record),
+        "a dispatch given the visit for the same problem before it":
+            the_visit_before_a_dispatch_cited(view, record),
+        "a severe presentation rested on what the record actually holds":
+            the_presentation_rested_on_the_record(view, record),
+    }
+
+
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Settle one cohort's citations."""
+    patients_file, emr_file, seed_file = COHORT_FILES[cohort]
+    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    counted: Dict[str, int] = {}
+    for patient in patients:
+        mrn = patient["mrn_no"]
+        for name, how_many in the_citations_settled(
+                patient, emr.get(mrn) or [], seeds.get(mrn) or {}).items():
+            counted[name] = counted.get(name, 0) + how_many
+    counted = {name: how_many for name, how_many in counted.items() if how_many}
+    if counted and not dry_run:
+        write(DATA_DIR / seed_file, seeds)
+    return counted
+
+
+def main() -> None:
+    """Let the chat cite the visit it is about."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(cohort, arguments.dry_run) for cohort in COHORT_FILES},
+                     indent=1))
+
+
+if __name__ == "__main__":
+    main()

@@ -374,6 +374,14 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   "haemoglobin remained stable (~13.0‑14.0 g/dL)")),
     "PT001119": ((1, "hospital_course_narrative", "he was euvolaemic with BP 120/76 mmHg, PR 69 "
                   "bpm", "he was euvolaemic with BP 120/76 mmHg, PR 78 bpm"),),
+    # --- an illness the record has already had, written as though it never happened ------------
+    "PT001323": ((2, "hospital_course_narrative",
+                  "Day 1 – Admission: The patient presented from the community after a five‑day "
+                  "history of stepwise rising fever",
+                  "This is a relapse of the enteric fever treated here a month ago, for which she "
+                  "completed treatment; blood cultures again grew Salmonella Typhi.\n\nDay 1 – "
+                  "Admission: The patient presented from the community after a five‑day history of "
+                  "stepwise rising fever"),),
     # --- a whole number written as a decimal by a weight substitution --------------------------
     "PT000189": ((2, "plan", "repeat lipid panel at 12.6 months of age",
                   "repeat lipid panel at 12 months of age"),
@@ -401,7 +409,17 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
     "EV000487": ((1, "plan", "30 mL/kg IV bolus (≈1500 mL) followed by continuous infusion of "
                   "Ringer's Lactate 100 mL/kg over 3 hours (≈2500 mL)",
                   "30 mL/kg IV bolus (≈2 110 mL) followed by continuous infusion of Ringer's "
-                  "Lactate 100 mL/kg over 3 hours (≈7 020 mL)"),),
+                  "Lactate 100 mL/kg over 3 hours (≈7 020 mL)"),
+                 (1, "assessment",
+                  "secondary to cholera-related gastroenteritis. 3. 4. The clinical picture",
+                  "secondary to cholera-related gastroenteritis. 3. Chronic kidney disease, on "
+                  "which the acute loss is superimposed; nephrotoxic agents are avoided and the "
+                  "renal panel is repeated after each bolus. 4. Hypertension, whose "
+                  "antihypertensive is held while he is hypotensive. The clinical picture"),
+                 (2, "assessment", "Severe cholera (A00.9) in an outbreak setting.",
+                  "Severe cholera (A00.9) in an outbreak setting, and his second episode: the "
+                  "first, three months ago, was treated here with intravenous fluid and a single "
+                  "dose of doxycycline.")),
     "EV000488": ((1, "plan", "20 mL/kg normal saline bolus (≈156 mL)",
                   "20 mL/kg normal saline bolus (≈1 290 mL)"),
                  (1, "plan", "ceftriaxone 100 mg/kg (≈780 mg) every 12 hours",
@@ -412,6 +430,22 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   "IV paracetamol 1 g every 6 hours"),
                  (1, "plan", "Admit to pediatric inpatient ward for continued IV antibiotics",
                   "Admit to the medical ward for continued IV antibiotics")),
+}
+
+# A visit whose heading names an illness its own diagnoses do not. X11 of PT000252 is headed
+# "Mumps" and diagnoses meningococcal meningitis, which made a mumps presented as new seven days
+# ago look like a repeat of a visit that was never about mumps.
+AS_THE_VISIT_IS_HEADED: Dict[str, Tuple[Tuple[int, str], ...]] = {
+    "PT000252": ((11, "Meningococcal Meningitis"),),
+}
+
+# An observation that reads as a different body between one visit and the next. Each series is
+# settled to the trend the visits either side of it describe, not to a new figure.
+AS_THE_WEIGHT_RAN: Dict[str, Tuple[Tuple[int, float], ...]] = {
+    # Ninety-two kilograms for a year, then a hundred and eight in a fortnight and back again.
+    "PT000182": ((20, 95.0), (21, 94.5), (22, 94.0)),
+    # A boy of one, 7.9 kg at sixteen months back and 10.6 kg at ten, with 10.1 kg between them.
+    "PT000189": ((7, 9.3),),
 }
 
 # The diagnoses a moved visit should record. A visit carries the comorbidities of whoever it
@@ -434,6 +468,9 @@ AS_THE_LIST_SHOULD_READ: Dict[str, Tuple[str, ...]] = {
     # A limb is lost to something. At ninety-one, with no diabetes anywhere in her record, it is
     # the gangrene of an ischaemic leg, and the list says so rather than naming only the loss.
     "PT001424": ("Below-knee amputation after gangrene from peripheral arterial disease",),
+    # "Limb Loss" names the fact without naming the limb or the cause, which is how a problem list
+    # ends up not matching the absence of a lower limb its own visit codes.
+    "PT000894": ("Type 2 Diabetes Mellitus", "Lower-limb amputation after diabetic foot sepsis"),
     "PT000900": ("Chronic Liver Disease / Cirrhosis",
                  "Chronic Obstructive Pulmonary Disease (COPD)"),
     "PT000945": ("Asthma", "Recurrent depressive disorder"),
@@ -442,6 +479,8 @@ AS_THE_LIST_SHOULD_READ: Dict[str, Tuple[str, ...]] = {
     "PT001328": (),
 }
 # Narrow no-break space and non-breaking hyphen, which the notes are written with.
+# How much of a reading's opening tells it apart from the passage it replaces.
+A_DISTINCTIVE_OPENING = 60
 _THIN = " "
 _NBSP = " "
 
@@ -470,6 +509,11 @@ def the_passage_settled(written: str, was: str, instead: str) -> str:
     Returns:
         The field, unchanged where the passage is already gone.
     """
+    # A reading that adds a sentence in front of the passage it matches would match again on the
+    # next run and add it twice, so a field that already opens with the new sentence is finished.
+    opening = instead[:A_DISTINCTIVE_OPENING]
+    if opening not in was[:A_DISTINCTIVE_OPENING] and opening in written:
+        return written
     for reading in _as_the_note_holds_it(was):
         if reading in written:
             return written.replace(reading, instead)
@@ -530,6 +574,68 @@ def the_diagnoses_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int
     return changed
 
 
+def the_heading_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
+    """Head one visit with the illness its own diagnoses name, in place.
+
+    Args:
+        mrn: The patient's record number.
+        encounters: Their visits, corrected in place.
+
+    Returns:
+        How many visits changed.
+    """
+    changed = 0
+    for event, named in AS_THE_VISIT_IS_HEADED.get(mrn) or ():
+        for encounter in encounters:
+            if (encounter["metadata"]["event_index"] == event
+                    and encounter["metadata"].get("linked_condition") != named):
+                encounter["metadata"]["linked_condition"] = named
+                changed += 1
+    return changed
+
+
+def the_planned_heading_settled(patient: Dict[str, Any]) -> int:
+    """Head one patient's planned event with the illness its visit records, in place.
+
+    The planned timeline and the visit beneath it are two statements of one event, so a heading
+    corrected in the visit has to be corrected in the plan beside it.
+
+    Args:
+        patient: The patient, corrected in place.
+
+    Returns:
+        How many planned events changed.
+    """
+    changed = 0
+    for event, named in AS_THE_VISIT_IS_HEADED.get(patient["mrn_no"]) or ():
+        for entry in patient.get("expected_event_timeline") or []:
+            if entry.get("event_index") == event and entry.get("linked_condition") != named:
+                entry["linked_condition"] = named
+                changed += 1
+    return changed
+
+
+def the_weight_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
+    """Settle one patient's recorded weights to the trend their visits describe, in place.
+
+    Args:
+        mrn: The patient's record number.
+        encounters: Their visits, corrected in place.
+
+    Returns:
+        How many visits changed.
+    """
+    changed = 0
+    for event, kilograms in AS_THE_WEIGHT_RAN.get(mrn) or ():
+        for encounter in encounters:
+            vitals = encounter.get("vitals") or {}
+            if (encounter["metadata"]["event_index"] == event
+                    and vitals.get("weight_kg") != kilograms):
+                vitals["weight_kg"] = kilograms
+                changed += 1
+    return changed
+
+
 def the_list_settled(patient: Dict[str, Any]) -> int:
     """Trim one patient's chronic list to what their finished notes name, in place.
 
@@ -561,9 +667,15 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
                  for patient in patients)
     coded = sum(the_diagnoses_settled(patient["mrn_no"], emr.get(patient["mrn_no"]) or [])
                 for patient in patients)
+    headed = sum(the_heading_settled(patient["mrn_no"], emr.get(patient["mrn_no"]) or [])
+                 + the_planned_heading_settled(patient) for patient in patients)
+    weighed = sum(the_weight_settled(patient["mrn_no"], emr.get(patient["mrn_no"]) or [])
+                  for patient in patients)
     lists = sum(the_list_settled(patient) for patient in patients)
     counted = {"a half-written passage finished": fields,
                "a visit left recording only its own diagnoses": coded,
+               "a visit headed with the illness its diagnoses name": headed,
+               "a recorded weight settled to the trend around it": weighed,
                "a chronic list settled to what the notes name": lists}
     counted = {name: how_many for name, how_many in counted.items() if how_many}
     if counted and not dry_run:
