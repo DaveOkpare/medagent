@@ -51,10 +51,26 @@ DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"),
                 "eval": ("patient_eval.json", "emr_eval.json")}
 
-# The four conditions whose presence settles the question without anybody having to weigh it.
+# The conditions whose presence settles the question without anybody having to weigh it: the body
+# works differently afterwards and does not go back.
 A_BODY_THAT_WORKS_DIFFERENTLY = re.compile(
-    r"amputat|transtibial|paraple|quadriple|hemiple|cerebral palsy|spinal cord injur|"
-    r"Down syndrome", re.I)
+    r"amputat|transtibial|paraple|quadriple|hemiple|hemipares|cerebral palsy|"
+    r"spinal cord injur|Down syndrome", re.I)
+# Changes that disable only when the record says they lasted. A concussion is not a disability and
+# a Guillain-Barre paralysis usually recovers, so the word alone is not enough: something near it
+# has to say the change stayed.
+A_CHANGE_THAT_MAY_HAVE_LASTED = re.compile(
+    r"post[\s\u2010-\u2015-]?polio|poliomyelitis|paralys|traumatic brain injury|\bTBI\b", re.I)
+IT_LASTED = re.compile(r"residual|chronic|permanent|long[\s\u2010-\u2015-]?standing|lifelong|"
+                       r"sequela|contractur|wasted|wheelchair|calliper|caliper|crutch|"
+                       r"walking aid|severe traumatic brain injury|diffuse axonal", re.I)
+# A finding the record names only to say it is not there.
+IT_IS_NOT_THERE = re.compile(r"\bno\b[^.;]{0,40}(?:paralys|residual|deficit)|"
+                             r"without[^.;]{0,30}(?:paralys|residual|deficit)|"
+                             r"mild traumatic brain injury|concussion|denies[^.;]{0,40}paralys|"
+                             # An acute flaccid paralysis under surveillance is a suspicion, not
+                             # yet a lasting change, and most such cases are not polio.
+                             r"suspected poliomyelitis|acute flaccid paralysis", re.I)
 # A condition whose disabling effect is in the eye, so the eye examination answers for it.
 ALBINISM = re.compile(r"albinis", re.I)
 # What an examination records when the sight is affected.
@@ -87,12 +103,39 @@ def the_sight_is_affected(encounters: List[Dict[str, Any]]) -> bool:
     return bool(THE_SIGHT_IS_AFFECTED.search(json.dumps(encounters)))
 
 
+def the_body_is_described_in(held: Any) -> bool:
+    """Whether a part of the record describes a body that works differently for good.
+
+    A condition from the settled list counts on its own. One from the list of changes that may
+    have lasted counts only when the sentence around it says it lasted, and never when that
+    sentence is denying the finding.
+
+    Args:
+        held: Any part of the record.
+
+    Returns:
+        Whether it describes one.
+    """
+    said = json.dumps(held, ensure_ascii=False)
+    if A_BODY_THAT_WORKS_DIFFERENTLY.search(said):
+        return True
+    for found in A_CHANGE_THAT_MAY_HAVE_LASTED.finditer(said):
+        around = said[max(0, found.start() - 140):found.end() + 140]
+        if IT_LASTED.search(around) and not IT_IS_NOT_THERE.search(around):
+            return True
+    return False
+
+
 def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[str, int]:
     """Flag one patient whose own record describes a disability, in place.
 
+    The problem list is read first because it is the header the flag is meant to summarise, then
+    the planned timeline and the notes, because a limb lost at a visit the record holds is just
+    as much a disability as one the list happens to name.
+
     Args:
         patient: The patient, corrected in place.
-        encounters: Their visits, read for the eye examination.
+        encounters: Their visits, read for the body and for the eye examination.
 
     Returns:
         How many corrections were made.
@@ -100,9 +143,12 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
     if patient.get("has_disability") is True:
         return {}
     conditions = patient.get("medical_conditions") or []
-    if is_disabling(conditions):
-        patient["has_disability"] = True
-        return {"flagged disabled, as their problem list records": 1}
+    for where, held in (("their problem list", conditions),
+                        ("their planned timeline", patient.get("expected_event_timeline") or []),
+                        ("their own notes", encounters)):
+        if the_body_is_described_in(held):
+            patient["has_disability"] = True
+            return {f"flagged disabled, as {where} records": 1}
     if any(ALBINISM.search(str(condition)) for condition in conditions) \
             and the_sight_is_affected(encounters):
         patient["has_disability"] = True

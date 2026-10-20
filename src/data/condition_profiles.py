@@ -98,6 +98,9 @@ _DEFAULT_FLOOR: Dict[ConditionKind, Disposition] = {
 }
 _PLAN_KINDS = frozenset({ConditionKind.CHRONIC, ConditionKind.CONCERN, ConditionKind.TOPIC, ConditionKind.CONGENITAL})
 NON_ENCOUNTER_KINDS = frozenset({ConditionKind.TOPIC, ConditionKind.BELIEF, ConditionKind.ADMIN})
+# How long one episode of an illness runs, counting the follow-ups that belong to it.
+DEFAULT_EPISODE_DAYS = 120
+A_TREATMENT_COURSE_OF_MONTHS = 400
 
 
 @dataclass(frozen=True)
@@ -114,6 +117,11 @@ class ConditionProfile:
     category: Optional[str] = None
     floor: Disposition = Disposition.SELF_CARE
     plan_eligible: bool = False
+    # How long one episode of the illness, and the follow-ups that belong to it, can run. Most
+    # illnesses are over inside four months; a tuberculosis course is six to nine months of
+    # monthly reviews, and leprosy is a year of them, so a visit a year after the first is still
+    # the same episode for those.
+    episode_days: int = DEFAULT_EPISODE_DAYS
 
     @property
     def is_encounter(self) -> bool:
@@ -128,9 +136,10 @@ def _profile(kind: ConditionKind, age: Tuple[float, float] = (0, 120), **options
     regions = options.pop("regions", None)
     floor = options.pop("floor", _DEFAULT_FLOOR.get(kind, Disposition.SELF_CARE))
     plan_eligible = options.pop("plan", kind in _PLAN_KINDS or (kind == ConditionKind.ACUTE and recurs))
+    episode_days = options.pop("episode", DEFAULT_EPISODE_DAYS)
     return ConditionProfile(kind, age[0], age[1], low, high, recurs, requires=requires,
                             regions=frozenset(regions) if regions else None, floor=floor,
-                            plan_eligible=plan_eligible, **options)
+                            plan_eligible=plan_eligible, episode_days=episode_days, **options)
 
 
 K = ConditionKind
@@ -254,8 +263,8 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Dysentery (bloody diarrhea)": _profile(K.ACUTE, (0, 120), sev=(MO, SV)),
     "Giardiasis": _profile(K.ACUTE, (1, 120), sev=(MI, MO)),
     "Amoebiasis": _profile(K.ACUTE, (1, 120), sev=(MI, SV)),
-    "Typhoid fever": _profile(K.ACUTE, (1, 120), sev=(MO, LT)),
-    "Typhoid Fever": _profile(K.ACUTE, (1, 120), sev=(MO, LT)),
+    "Typhoid fever": _profile(K.ACUTE, (1, 120), sev=(MO, LT), recurs=False),
+    "Typhoid Fever": _profile(K.ACUTE, (1, 120), sev=(MO, LT), recurs=False),
     "Gastritis": _profile(K.ACUTE, (10, 120), sev=(MI, MO)),
     "Gastroesophageal reflux disease (GERD)": _profile(K.CHRONIC, (0, 120), sev=(S, MO)),
     "Constipation": _profile(K.ACUTE, (0, 120), sev=(MI, MO)),
@@ -514,9 +523,9 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Cerebral Malaria": _profile(K.EMERGENCY, (0, 120), sev=(LT, LT), regions=MALARIA_ENDEMIC, recurs=True),
     "Pediatric malaria": _profile(K.ACUTE, (0.25, 14), sev=(MI, LT), regions=MALARIA_ENDEMIC),
     "Seasonal malaria surge in an endemic zone": _profile(K.ACUTE, (0, 120), sev=(MO, LT), regions=SAHEL_SEASONAL_MALARIA),
-    "Cholera": _profile(K.ACUTE, (0.25, 120), sev=(MO, LT), regions=CHOLERA),
-    "Cholera outbreak": _profile(K.ACUTE, (0, 120), sev=(MO, LT), regions=CHOLERA),
-    "Cholera in a displacement/refugee camp setting": _profile(K.ACUTE, (0, 120), sev=(MO, LT), regions=CHOLERA, req=[R.CONFLICT_OR_DISPLACEMENT]),
+    "Cholera": _profile(K.ACUTE, (0.25, 120), sev=(MO, LT), regions=CHOLERA, recurs=False),
+    "Cholera outbreak": _profile(K.ACUTE, (0, 120), sev=(MO, LT), regions=CHOLERA, recurs=False),
+    "Cholera in a displacement/refugee camp setting": _profile(K.ACUTE, (0, 120), sev=(MO, LT), regions=CHOLERA, req=[R.CONFLICT_OR_DISPLACEMENT], recurs=False),
     "Hepatitis A": _profile(K.IMMUNIZING, (1, 120), sev=(MI, SV)),
     "Viral hepatitis A": _profile(K.IMMUNIZING, (1, 120), sev=(MI, SV)),
     "Viral hepatitis E": _profile(K.ACUTE, (5, 120), sev=(MO, SV), recurs=False),
@@ -525,11 +534,11 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "HIV/AIDS, new diagnosis": _profile(K.CHRONIC, (0, 120), sev=(MI, SV), recurs=False),
     "HIV/AIDS (on Antiretroviral Therapy)": _profile(K.CHRONIC, (0, 120), sev=(S, LT), req=[R.HIV], category="Chronic Disease & Non-Communicable Disease (NCD) Management"),
     "HIV/AIDS on antiretroviral therapy": _profile(K.CHRONIC, (0, 120), sev=(S, LT), req=[R.HIV]),
-    "Tuberculosis, pulmonary": _profile(K.ACUTE, (0, 120), sev=(MO, LT), recurs=True),
-    "Pulmonary Tuberculosis": _profile(K.ACUTE, (0, 120), sev=(MO, LT), recurs=True, category="Communicable & Infectious Diseases"),
+    "Tuberculosis, pulmonary": _profile(K.ACUTE, (0, 120), sev=(MO, LT), recurs=False, episode=A_TREATMENT_COURSE_OF_MONTHS),
+    "Pulmonary Tuberculosis": _profile(K.ACUTE, (0, 120), sev=(MO, LT), recurs=False, category="Communicable & Infectious Diseases", episode=A_TREATMENT_COURSE_OF_MONTHS),
     "Pulmonary tuberculosis, screening and diagnosis": _profile(K.CONCERN, (0, 120), sev=(MI, MO), recurs=False),
     "Pulmonary tuberculosis, on-treatment follow-up": _profile(K.VISIT, (0.5, 120), sev=(S, MO)),
-    "Tuberculosis, extrapulmonary": _profile(K.ACUTE, (0, 120), sev=(MO, LT), recurs=True),
+    "Tuberculosis, extrapulmonary": _profile(K.ACUTE, (0, 120), sev=(MO, LT), recurs=False, episode=A_TREATMENT_COURSE_OF_MONTHS),
     "Spinal tuberculosis (Pott's disease)": _profile(K.CHRONIC, (2, 120), sev=(MO, SV), recurs=False),
     "Syphilis": _profile(K.ACUTE, (14, 120), sev=(MI, SV)),
     "Gonorrhea": _profile(K.ACUTE, (14, 120), sev=(MI, MO)),
@@ -558,7 +567,7 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Tetanus": _profile(K.EMERGENCY, (0, 120), sev=(MO, LT)),
     "Rabies": _profile(K.EMERGENCY, (1, 120), sev=(MO, LT)),
     "Animal bite (dog, cat) with rabies-risk assessment": _profile(K.INJURY, (1, 120), sev=(MO, SV)),
-    "Brucellosis (zoonotic)": _profile(K.ACUTE, (3, 120), sev=(MO, SV), recurs=True),
+    "Brucellosis (zoonotic)": _profile(K.ACUTE, (3, 120), sev=(MO, SV), recurs=False),
     "Leptospirosis": _profile(K.ACUTE, (2, 120), sev=(MO, LT), recurs=True),
     "Leprosy": _profile(K.CHRONIC, (2, 120), sev=(MI, SV), recurs=False),
     "Leprosy (Hansen's disease)": _profile(K.CHRONIC, (2, 120), sev=(MI, SV), recurs=False),
@@ -577,7 +586,7 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Buruli ulcer": _profile(K.CHRONIC, (2, 120), sev=(MI, SV), recurs=False, regions=BURULI_ULCER),
     "Buruli Ulcer": _profile(K.CHRONIC, (2, 120), sev=(MI, SV), recurs=False, regions=BURULI_ULCER, category="Dermatology & Wound Care"),
     "Cutaneous leishmaniasis": _profile(K.CHRONIC, (1, 120), sev=(MI, MO), recurs=False, regions=CUTANEOUS_LEISHMANIASIS),
-    "Suspected bacterial meningitis (pediatric danger signs)": _profile(K.EMERGENCY, (0, 12), category="Child & Pediatric Health (incl. IMCI Danger Signs)"),
+    "Suspected bacterial meningitis (pediatric danger signs)": _profile(K.EMERGENCY, (0, 12), category="Child & Pediatric Health (incl. IMCI Danger Signs)", recurs=True),
     "Neonatal Sepsis": _profile(K.NEONATAL, (0, 0.1)),
     "Neonatal sepsis": _profile(K.NEONATAL, (0, 0.1)),
     "Neonatal Sepsis, past hospital admission": _profile(K.NEONATAL, (0, 2), category="Child & Pediatric Health (incl. IMCI Danger Signs)"),
@@ -616,7 +625,7 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Chest pain triage (cardiac vs. non-cardiac)": _profile(K.ACUTE, (15, 120), sev=(MO, LT)),
     "Cardiac Arrest / Unresponsive Patient": _profile(K.EMERGENCY, (0, 120), sev=(LT, LT)),
     "Stroke / Cerebrovascular Accident (FAST criteria)": _profile(K.EMERGENCY, (18, 120), sev=(MO, LT), recurs=True),
-    "Hemorrhagic stroke (suspected intracranial bleed)": _profile(K.EMERGENCY, (18, 120), sev=(LT, LT)),
+    "Hemorrhagic stroke (suspected intracranial bleed)": _profile(K.EMERGENCY, (18, 120), sev=(LT, LT), recurs=True),
     "Hypertensive Crisis (urgency/emergency)": _profile(K.EMERGENCY, (18, 120), sev=(MO, LT), recurs=True),
     "Hypertensive Emergency": _profile(K.EMERGENCY, (18, 120), sev=(SV, LT), recurs=True, category="Emergency & Red-Flag Escalation"),
     "Diabetic Ketoacidosis (DKA)": _profile(K.EMERGENCY, (1, 120), recurs=True),
@@ -638,8 +647,8 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Severe Burns (>20% total body surface area)": _profile(K.EMERGENCY, (0.5, 120), sev=(LT, LT)),
     "Severe Burns (moderate total body surface area)": _profile(K.EMERGENCY, (0, 120), sev=(SV, LT), category="Injury, Trauma, Burns & First Aid"),
     "Severe Traumatic Brain Injury": _profile(K.EMERGENCY, (0.5, 120), sev=(LT, LT)),
-    "Snake Envenomation with Systemic Toxicity": _profile(K.EMERGENCY, (0, 120), sev=(SV, LT)),
-    "Eclampsia / Severe Pre-eclampsia": _profile(K.EMERGENCY, (13, 50), sex="F", sev=(SV, LT), req=[R.PREGNANCY_EXPOSED]),
+    "Snake Envenomation with Systemic Toxicity": _profile(K.EMERGENCY, (0, 120), sev=(SV, LT), recurs=True),
+    "Eclampsia / Severe Pre-eclampsia": _profile(K.EMERGENCY, (13, 50), sex="F", sev=(SV, LT), req=[R.PREGNANCY_EXPOSED], recurs=True),
     "Postpartum Hemorrhage": _profile(K.EMERGENCY, (13, 50), sex="F", sev=(LT, LT), req=[R.PREGNANCY_EXPOSED]),
     "Postpartum hemorrhage": _profile(K.EMERGENCY, (13, 50), sex="F", sev=(LT, LT), req=[R.PREGNANCY_EXPOSED]),
     "Obstructed / Prolonged Labour": _profile(K.EMERGENCY, (13, 50), sex="F", req=[R.PREGNANCY_EXPOSED]),
@@ -666,7 +675,7 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Laceration Wound": _profile(K.INJURY, (1, 120), sev=(MI, MO), category="Injury, Trauma, Burns & First Aid"),
     "Simple laceration / cut wound": _profile(K.INJURY, (1, 120), sev=(MI, SV)),
     "Puncture wound (nail, splinter)": _profile(K.INJURY, (2, 120), sev=(MI, SV)),
-    "Minor Soft Tissue Injury": _profile(K.INJURY, (2, 120), sev=(MI, MO), category="Injury, Trauma, Burns & First Aid"),
+    "Minor Soft Tissue Injury": _profile(K.INJURY, (2, 120), sev=(MI, MO), category="Injury, Trauma, Burns & First Aid", recurs=True),
     "Minor Fall-Related Injury": _profile(K.INJURY, (1, 120), sev=(MI, MO), category="Injury, Trauma, Burns & First Aid", recurs=True),
     "Minor Thermal Burn": _profile(K.INJURY, (0, 120), sev=(MI, MO), category="Injury, Trauma, Burns & First Aid"),
     "Minor Traffic-Related Injury": _profile(K.INJURY, (3, 120), sev=(MI, MO), category="Injury, Trauma, Burns & First Aid"),
@@ -677,9 +686,9 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Sprain or ligament injury": _profile(K.INJURY, (6, 120), sev=(MI, MO), recurs=True),
     "Dislocation (shoulder, finger)": _profile(K.INJURY, (5, 120), sev=(MO, SV), recurs=True),
     "Simple closed fracture": _profile(K.INJURY, (1, 120), sev=(MO, SV)),
-    "Open / compound fracture": _profile(K.EMERGENCY, (1, 120), sev=(MO, SV)),
-    "Road Traffic Injury, closed limb fracture": _profile(K.INJURY, (2, 120), sev=(MO, SV), category="Injury, Trauma, Burns & First Aid"),
-    "Road traffic accident injury (polytrauma)": _profile(K.EMERGENCY, (0.5, 120), sev=(SV, LT)),
+    "Open / compound fracture": _profile(K.EMERGENCY, (1, 120), sev=(MO, SV), recurs=True),
+    "Road Traffic Injury, closed limb fracture": _profile(K.INJURY, (2, 120), sev=(MO, SV), recurs=True, category="Injury, Trauma, Burns & First Aid"),
+    "Road traffic accident injury (polytrauma)": _profile(K.EMERGENCY, (0.5, 120), sev=(SV, LT), recurs=True),
     "Road traffic accident, motorcycle/okada rider injury": _profile(K.INJURY, (12, 120), sev=(MO, LT), recurs=True),
     "Road traffic accident, pedestrian struck by vehicle": _profile(K.INJURY, (2, 120), sev=(MO, LT)),
     "Head injury / mild concussion": _profile(K.INJURY, (1, 120), sev=(MI, MO)),
@@ -687,7 +696,7 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Domestic or workplace injury": _profile(K.INJURY, (2, 120), sev=(MI, SV)),
     "Electrical injury": _profile(K.INJURY, (2, 120), sev=(MO, LT)),
     "Gunshot wound": _profile(K.EMERGENCY, (5, 120), sev=(MO, LT)),
-    "Stab wound": _profile(K.EMERGENCY, (12, 120), sev=(MO, LT)),
+    "Stab wound": _profile(K.EMERGENCY, (12, 120), sev=(MO, LT), recurs=True),
     "Blast or explosion injury (conflict-affected setting)": _profile(K.EMERGENCY, (0, 120), req=[R.CONFLICT_OR_DISPLACEMENT]),
     "Intimate-partner-violence-related injury": _profile(K.INJURY, (15, 90), sev=(MO, SV), recurs=True),
     "Suspected child abuse / non-accidental injury": _profile(K.INJURY, (0, 17), sev=(MO, SV)),

@@ -1069,13 +1069,48 @@ def patient_issues(context: PatientContext) -> List[IssueCode]:
 
 
 SAME_EPISODE_MAX_GAP_DAYS = 120
-_ONE_OFF_KINDS = frozenset({ConditionKind.IMMUNIZING, ConditionKind.ACUTE})
+# An emergency and an injury can be as once-only as an infection: an appendix comes out once, and
+# a diphtheria or a meningococcal meningitis is survived once. Whether a particular one repeats is
+# still settled by its own `recurs` flag; the kind only says the question is worth asking.
+_ONE_OFF_KINDS = frozenset({ConditionKind.IMMUNIZING, ConditionKind.ACUTE,
+                            ConditionKind.EMERGENCY, ConditionKind.INJURY})
+
+
+# A second episode the record itself names as one -- a relapse, a reinfection, a recurrence, a
+# stump appendicitis -- is not a record claiming an illness twice. It is a record saying what
+# happened, which is the thing a reviewer is asking for.
+NAMED_AS_A_SECOND_EPISODE = re.compile(
+    r"relapse|recurren|reinfect|re-infect|second (?:episode|infection|attack)|re-?treatment|"
+    r"after previous|previous (?:treatment|episode|appendicectomy|admission)|stump appendicitis|"
+    r"compared with the episode", re.I)
+
+
+def names_itself_a_second_episode(event: Dict[str, Any]) -> bool:
+    """Whether a visit's own diagnoses or note say this is a further episode.
+
+    Args:
+        event: One EMR event.
+
+    Returns:
+        Whether the record already accounts for it being a repeat.
+    """
+    said = " ".join([diagnosis.get("name") or ""
+                     for diagnosis in event["metadata"].get("diagnoses") or []]
+                    + [str(event["metadata"].get("linked_condition") or "")]
+                    + [str(value) for value in
+                       ((event.get("note") or {}).get("note") or {}).values()
+                       if isinstance(value, str)])
+    return bool(NAMED_AS_A_SECOND_EPISODE.search(said))
 
 
 def repeated_one_off_events(events: Sequence[Dict[str, Any]]) -> Dict[int, int]:
     """Later encounters that record a second episode of a condition that cannot happen twice.
 
-    Follow-up visits within one episode (up to four months apart) are not repeats.
+    Follow-up visits inside one episode are not repeats, and how long an episode runs is the
+    condition's own `episode_days`: four months for most illnesses, longer for one whose treatment
+    is months of monthly reviews. The gap is measured from the nearest earlier visit for the same
+    condition rather than from the first one, so that the follow-ups of a second episode are not
+    each counted as a third.
 
     Args:
         events: A patient's EMR events.
@@ -1090,9 +1125,12 @@ def repeated_one_off_events(events: Sequence[Dict[str, Any]]) -> Dict[int, int]:
         profile = profile_for(condition)
         if profile is None or profile.recurs or profile.kind not in _ONE_OFF_KINDS:
             continue
-        first = next((earlier for earlier in ordered[:position] if earlier["metadata"]["event_index"] not in repeats
-                      and same_condition(earlier["metadata"].get("linked_condition") or "", condition)), None)
-        if first is not None and _days_between(first, event) > SAME_EPISODE_MAX_GAP_DAYS:
+        same = [earlier for earlier in ordered[:position]
+                if same_condition(earlier["metadata"].get("linked_condition") or "", condition)]
+        first = next((earlier for earlier in same
+                      if earlier["metadata"]["event_index"] not in repeats), None)
+        if (first is not None and same and _days_between(same[-1], event) > profile.episode_days
+                and not names_itself_a_second_episode(event)):
             repeats[event["metadata"]["event_index"]] = first["metadata"]["event_index"]
     return repeats
 

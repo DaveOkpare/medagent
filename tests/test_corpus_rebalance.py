@@ -365,7 +365,9 @@ def test_a_condition_that_cannot_recur_is_never_recorded_twice():
 
 
 def test_a_recurring_condition_can_be_recorded_again_years_later():
-    cohort = _cohort_booked([_booked("Typhoid fever")], events=[_encounter("Typhoid fever")])
+    # A urinary tract infection recurs; a typhoid does not, which is what the test above checks.
+    cohort = _cohort_booked([_booked("Urinary Tract Infection")],
+                            events=[_encounter("Urinary Tract Infection")])
     cohort.emr[MRN][0]["metadata"]["date_offset"] = "-6 years"
     assert record_booked_visits(cohort) == 1
 
