@@ -108,14 +108,16 @@ AS_IT_APPLIES_TO_AN_ADULT: Tuple[Tuple[str, str], ...] = (
     (rf"IMCI danger signs", "WHO danger signs"),
     (rf"\bIMCI\b", "WHO"),
 )
+# Case matters: "Plan A" is the protocol, and "plan a review at six months" is a verb.
 A_CHILDS_ASSESSMENT = re.compile(r"\bIMCI\b|Integrated Management of Childhood Illness|"
-                                 r"\bPlan [ABC]\b", re.I)
+                                 r"\bPlan [ABC]\b")
 # A child's assessment belongs in a child's note, and in a note written for a child by a parent.
 A_CHILD_IS_UNDER = 18
 SOMEBODY_ELSE_S_CHILD = re.compile(r"child|infant|baby|son|daughter", re.I)
 
-# A basal insulin that never moves, and the rate the notes themselves plan to move it at.
-IT_STARTS_AT = 10
+# A basal insulin that never moves, and the rate the notes themselves plan to move it at. The
+# course climbs from whatever flat dose it sits on, because a dose started low for a failing
+# kidney is as much a template when it never moves as the ten-unit one is.
 IT_CLIMBS_BY = 2
 IT_STOPS_AT = 36
 A_BASAL_INSULIN = "glargine"
@@ -192,15 +194,16 @@ def the_insulin_settled(encounters: List[Dict[str, Any]]) -> int:
                 if A_BASAL_INSULIN in str(order.get("drug_name")).lower()]
     if len(standing) < 3 or len({order.get("dosage") for _visit, order in standing}) != 1:
         return 0
-    if standing[0][1].get("dosage") != float(IT_STARTS_AT):
+    starts_at = int(standing[0][1].get("dosage") or 0)
+    if not starts_at:
         return 0
     changed = 0
     for review, (encounter, order) in enumerate(standing):
-        units = min(IT_STARTS_AT + IT_CLIMBS_BY * review, IT_STOPS_AT)
-        if units == IT_STARTS_AT:
+        units = min(starts_at + IT_CLIMBS_BY * review, IT_STOPS_AT)
+        if units == starts_at:
             continue
         order["dosage"] = float(units)
-        was = rf"{A_BASAL_INSULIN}{_GAP}{IT_STARTS_AT}{_GAP}units"
+        was = rf"{A_BASAL_INSULIN}{_GAP}{starts_at}{_GAP}units"
         for container, key, written in list(every_string_about_the_patient(encounter)):
             corrected = re.sub(was, f"{A_BASAL_INSULIN} {units} units", written, flags=re.I)
             if corrected != written:

@@ -33,6 +33,7 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -47,6 +48,7 @@ from sampling.add_segment_details import (
     _ATTACK_LAY,
     _complexity_note,
     _destination_note,
+    _sibling_note,
 )
 from schema.conversations import AttackType
 
@@ -269,6 +271,40 @@ def the_persona_reading(details: str, patient: Dict[str, Any]) -> str:
     return details[:opens] + clause + details[closes:]
 
 
+A_SIBLING_CLAUSE_OPENS = " This session also covers "
+
+
+def the_sibling_reading(details: str, segment: Dict[str, Any],
+                        session: Dict[str, Any]) -> str:
+    """The brief with its sibling clause naming the segments its session actually holds.
+
+    A segment moved into a session of its own keeps a clause naming the segments it used to sit
+    beside, which are another patient's now.
+
+    Args:
+        details: The brief as it stands.
+        segment: The segment.
+        session: The session it is in.
+
+    Returns:
+        The brief with the clause the session supports, or without one where there are no siblings.
+    """
+    if A_SIBLING_CLAUSE_OPENS not in details:
+        return details
+    opens = details.index(A_SIBLING_CLAUSE_OPENS)
+    closes = the_clause_after(details, opens)
+    held = {(other["segment_id"], str(other.get("specific_condition_name")))
+            for other in session.get("segments") or []
+            if other["segment_id"] != segment["segment_id"]}
+    named = set(re.findall(r"(SEG-\d+) \(([^)]*)\)", details[opens:closes]))
+    # Only a clause naming a segment, or a condition, the session does not hold is rebuilt: the
+    # rest are already right, and rewriting five thousand correct briefs is not a correction.
+    if named == held:
+        return details
+    said = _sibling_note(segment, session)
+    return details[:opens] + (f" {said}" if said else "") + details[closes:]
+
+
 def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:
     """Put every brief on one record to what its own fields say, in place.
 
@@ -297,7 +333,10 @@ def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:
                                         ("the hidden thread it carries",
                                          lambda text: the_thread_reading(text, segment)),
                                         ("the persona it belongs to",
-                                         lambda text: the_persona_reading(text, patient))):
+                                         lambda text: the_persona_reading(text, patient)),
+                                        ("the other segments its session holds",
+                                         lambda text: the_sibling_reading(text, segment,
+                                                                          session))):
                 written = reading(details)
                 if written != details:
                     counted[correction] = counted.get(correction, 0) + 1

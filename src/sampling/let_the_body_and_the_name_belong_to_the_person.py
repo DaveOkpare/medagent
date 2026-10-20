@@ -47,6 +47,10 @@ COHORT_FILES = {"main": ("patients.json", "emr.json", "session_seeds.json"),
 # What each of the five should measure, read off the growth curve for their age and sex. Every
 # weight and height in the record is scaled by the ratio these imply, so the shape of the growth
 # the record already describes is kept.
+# Two of them have one visit each, taken in infancy, whose figures are right for the age the child
+# was at the time: only the header is wrong, and scaling the visit with it would put a
+# two-year-old's twelve kilograms on a one-month-old.
+ONLY_THE_HEADER_IS_WRONG = frozenset({"PT000521", "PT000553"})
 AS_THE_CURVE_ALLOWS: Dict[str, Tuple[Optional[float], Optional[float]]] = {
     # (metres of height, kilograms) the header should hold; `None` leaves that one alone.
     "PT000097": (164.0, 53.5),
@@ -54,6 +58,23 @@ AS_THE_CURVE_ALLOWS: Dict[str, Tuple[Optional[float], Optional[float]]] = {
     "PT000572": (129.5, 26.5),
     "PT000513": (None, 48.0),
     "EV000096": (63.5, 7.0),
+    # A two-year-old at 99.9 cm and 11.4 kg is a body mass index of 11.4, which is a famine.
+    "PT000189": (88.0, 12.0),
+    # Twelve more whose weight-for-height is below the third centile with nothing in the record
+    # that says why, two of them two-year-olds carrying a newborn's length. The one child the
+    # corpus does record as malnourished, PT000292, keeps her figures: hers are the point.
+    "PT000521": (87.0, 12.0),
+    "PT000553": (88.0, 12.3),
+    "PT000577": (102.0, 15.8),
+    "EV000082": (115.0, 20.0),
+    "EV000087": (54.0, 4.6),
+    "EV000100": (103.5, 16.3),
+    "EV000111": (95.0, 14.0),
+    "EV000197": (138.0, 31.5),
+    "EV000214": (74.5, 9.2),
+    "EV000221": (59.0, 5.6),
+    "EV000227": (51.0, 3.6),
+    "EV000371": (134.0, 28.0),
 }
 
 
@@ -82,7 +103,9 @@ def the_body_scaled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
         return 0
     moved = 0
     said: List[Tuple[str, str]] = []
-    for holder in [patient] + [encounter.get("vitals") or {} for encounter in encounters]:
+    holders = [patient] if patient["mrn_no"] in ONLY_THE_HEADER_IS_WRONG else (
+        [patient] + [encounter.get("vitals") or {} for encounter in encounters])
+    for holder in holders:
         for field, factor in factors.items():
             held = holder.get(field)
             if not isinstance(held, (int, float)) or not held:
@@ -93,15 +116,32 @@ def the_body_scaled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
             said.append((f"{held:g}", f"{instead:g}"))
             holder[field] = instead
             moved += 1
+    if patient["mrn_no"] in ONLY_THE_HEADER_IS_WRONG:
+        return moved
     # Longest first, so 55.5 is not found inside 155.5 after 5.5 has been rewritten.
     said.sort(key=lambda pair: -len(pair[0]))
-    for held in (encounters, record):
+    # The notes, the results and the briefs, and nothing else. A date offset of "-12.6 months" and
+    # a dispatch determinant code of "26-D-12" both hold a number that looks like a weight, and
+    # rewriting either corrupts something that is not a measurement at all.
+    for held in ([(encounter.get("note") or {}) for encounter in encounters]
+                 + [(encounter.get("lab_results") or []) for encounter in encounters]
+                 + [(encounter.get("imaging_results") or []) for encounter in encounters]):
         for container, key, written in list(every_string_about_the_patient(held)):
             corrected = written
             for was, instead in said:
                 corrected = re.sub(rf"(?<![\d.]){re.escape(was)}(?![\d])", instead, corrected)
             if corrected != written:
                 container[key] = corrected
+    for session in record.get("sessions") or []:
+        for segment in session.get("segments") or []:
+            written = segment.get("details")
+            if not isinstance(written, str):
+                continue
+            corrected = written
+            for was, instead in said:
+                corrected = re.sub(rf"(?<![\d.]){re.escape(was)}(?![\d])", instead, corrected)
+            if corrected != written:
+                segment["details"] = corrected
     return moved
 
 
