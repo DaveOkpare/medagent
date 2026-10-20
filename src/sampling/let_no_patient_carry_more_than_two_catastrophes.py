@@ -129,8 +129,13 @@ def _pick(seed: str, choices: Sequence[Any]) -> Any:
     Returns:
         The choice.
     """
+    return choices[_offset(seed, len(choices))]
+
+
+def _offset(seed: str, span: int) -> int:
+    """A place in a list of a given length, chosen stably from a seed."""
     digest = hashlib.sha256(seed.encode("utf-8")).digest()
-    return choices[int.from_bytes(digest[:4], "big") % len(choices)]
+    return int.from_bytes(digest[:4], "big") % span
 
 
 def the_unexplained_grave_events(patient: Dict[str, Any],
@@ -210,6 +215,10 @@ class WhoTheIllnessFits:
     # a national stock of given names is a real thing in a city, and composing one of those with a
     # surname of the patient's own people is better than inventing inside a naming tradition.
     by_country: Dict[Tuple[str, str], Tuple[str, ...]]
+    # The same stock narrowed to one faith, because a people's own pool runs out long before the
+    # country's does and a given name carries a religion: Oumarou and Fatimatou are northern Muslim
+    # names and do not belong in front of a Christian Beti surname, while Achille and Serge do.
+    by_faith: Dict[Tuple[str, str, str], Tuple[str, ...]]
     work: Dict[Tuple[str, str], Tuple[str, ...]]
     taken: Set[str]
 
@@ -226,17 +235,21 @@ def the_pools_in(cohorts: Sequence[Sequence[Dict[str, Any]]]) -> WhoTheIllnessFi
     given: Dict[str, Dict[str, Set[str]]] = defaultdict(lambda: defaultdict(set))
     surnames: Dict[str, Set[str]] = defaultdict(set)
     by_country: Dict[Tuple[str, str], Set[str]] = defaultdict(set)
+    by_faith: Dict[Tuple[str, str, str], Set[str]] = defaultdict(set)
     work: Dict[Tuple[str, str], Set[str]] = defaultdict(set)
     taken: Set[str] = set()
     for patients in cohorts:
         for patient in patients:
             name = str(patient.get("name") or "").split()
-            people = str((patient.get("sociocultural") or {}).get("ethnicity") or "")
+            culture = patient.get("sociocultural") or {}
+            people = str(culture.get("ethnicity") or "")
             if len(name) >= 2 and people:
                 given[people][str(patient.get("sex"))].add(name[0])
                 surnames[people].add(name[-1])
                 by_country[(str(patient.get("nationality") or ""),
                             str(patient.get("sex")))].add(name[0])
+                by_faith[(str(patient.get("nationality") or ""), str(patient.get("sex")),
+                          str(culture.get("religion") or ""))].add(name[0])
             taken.add(str(patient.get("name") or ""))
             occupation = str(patient.get("occupation") or "")
             if occupation:
@@ -247,6 +260,7 @@ def the_pools_in(cohorts: Sequence[Sequence[Dict[str, Any]]]) -> WhoTheIllnessFi
          for people, by_sex in given.items()},
         {people: tuple(sorted(held)) for people, held in surnames.items()},
         {key: tuple(sorted(held)) for key, held in by_country.items()},
+        {key: tuple(sorted(held)) for key, held in by_faith.items()},
         {key: tuple(sorted(held)) for key, held in work.items()},
         taken)
 
@@ -372,12 +386,38 @@ def the_sex_is_fixed(group: Sequence[Dict[str, Any]]) -> bool:
         the_sex_the_words_require(group))
 
 
+def the_given_names_for(people: str, sex: str, nationality: str, faith: str,
+                        pools: WhoTheIllnessFits) -> Tuple[str, ...]:
+    """The given names open to one person, their own people's first.
+
+    A people the corpus records two patients of has two given names, which is a fact about the
+    sample and not about the naming tradition, so the national stock stands behind it: first the
+    part of that stock borne by people of the same faith, then the rest of it.
+
+    Args:
+        people: Their ethnicity.
+        sex: `M` or `F`.
+        nationality: Their country.
+        faith: The religion their household holds.
+        pools: The names the corpus records.
+
+    Returns:
+        The names, nearest to the person first, each appearing once.
+    """
+    held: List[str] = []
+    for tier in (pools.given.get(people, {}).get(sex) or (),
+                 pools.by_faith.get((nationality, sex, faith)) or (),
+                 pools.by_country.get((nationality, sex)) or ()):
+        held += [name for name in tier if name not in held]
+    return tuple(held)
+
+
 def the_name_for(people: str, sex: str, seed: str, pools: WhoTheIllnessFits,
-                 nationality: str = "") -> Optional[str]:
+                 nationality: str = "", faith: str = "") -> Optional[str]:
     """A name of their own, composed from the names the corpus gives their people.
 
-    Where the corpus records only one patient of a people, and that one is of the other sex, the
-    given name comes from the national stock and the surname stays their own.
+    Every pairing of a given name with a surname is tried once, from a seeded place in the list, so
+    a name is found wherever one is free rather than wherever the draws happen not to collide.
 
     Args:
         people: Their ethnicity.
@@ -385,19 +425,20 @@ def the_name_for(people: str, sex: str, seed: str, pools: WhoTheIllnessFits,
         seed: What the choice belongs to.
         pools: The names the corpus records.
         nationality: Their country, for the stock to fall back to.
+        faith: The religion their household holds, which a given name carries.
 
     Returns:
-        The name, or `None` when nothing can be composed.
+        The name, or `None` when every pairing is already somebody else's.
     """
-    given = pools.given.get(people, {}).get(sex) or ()
+    given = the_given_names_for(people, sex, nationality, faith, pools)
     surnames = pools.surnames.get(people) or ()
-    if not given:
-        given = pools.by_country.get((nationality, sex)) or ()
     if not given or not surnames:
         return None
-    for attempt in range(len(given) * len(surnames)):
-        name = (f"{_pick(f'{seed}/{attempt}/given', given)} "
-                f"{_pick(f'{seed}/{attempt}/surname', surnames)}")
+    pairings = [(first, last) for first in given for last in surnames]
+    start = _offset(f"{seed}/name", len(pairings))
+    for step in range(len(pairings)):
+        first, last = pairings[(start + step) % len(pairings)]
+        name = f"{first} {last}"
         if name not in pools.taken:
             pools.taken.add(name)
             return name
@@ -430,11 +471,12 @@ def the_new_patient(mrn: str, source: Dict[str, Any], group: Sequence[Dict[str, 
     culture = dict(source.get("sociocultural") or {})
     people = str(culture.get("ethnicity") or "")
     nationality = str(source.get("nationality") or "")
-    name = the_name_for(people, sex, mrn, pools, nationality)
+    faith = str(culture.get("religion") or "")
+    name = the_name_for(people, sex, mrn, pools, nationality, faith)
     if name is None and not the_sex_is_fixed(group):
         # The illness does not care which sex carries it, so it goes to the one that can be named.
         sex = "F" if sex == "M" else "M"
-        name = the_name_for(people, sex, mrn, pools, nationality)
+        name = the_name_for(people, sex, mrn, pools, nationality, faith)
     if name is None:
         return None
     occupation = the_work_for(nationality, age, mrn, pools)
@@ -483,6 +525,13 @@ def the_new_patient(mrn: str, source: Dict[str, Any], group: Sequence[Dict[str, 
         culture["socioeconomic_status"] = THE_BAND_BELOW_IT
     culture["household_structure"] = AS_A_HOUSEHOLD_READS[
         "child" if age < A_CHILD_IS_UNDER else "adult"]
+    if culture.get("residence_type") == A_CAMP and not the_camp_is_in_the_illness(group):
+        # A camp stands beside a host town, and an illness that owes nothing to the camp -- no
+        # outbreak, no crowding, no interrupted treatment in the notes -- belongs as readily to
+        # somebody in that town. Sending it there keeps the illness in its region without adding a
+        # displaced patient the training cohort has no counterpart for.
+        culture["residence_type"] = THE_HOST_COMMUNITY
+        culture["displacement_status"] = NOT_DISPLACED
     return {
         "nationality": nationality,
         "language": LANGUAGE_BY_ETHNICITY.get(people, source.get("language")),
@@ -551,11 +600,14 @@ def _as_words(age: float) -> str:
 A_SENTENCE = re.compile(r"(?<=[.;\n])\s+")
 AN_AGE_IN_YEARS = re.compile(r"\b\d{1,3}(?:[\s‐-―-]|&nbsp;)?(?:year|yr)"
                              r"(?:[\s‐-―-]|&nbsp;)?old\b", re.I)
+# A lone M or F is not read as a sex. The readings are applied to clinical prose without regard to
+# case, where a single letter is a list item or the genus of an organism far more often than it is
+# a patient's sex: reading it as one turned "f. Monitoring" into "M. Monitoring" in a plan's
+# lettered list and made GeneXpert report "F. tuberculosis" in two records.
 AS_THE_SEX_READS = {("F", "M"): ((r"\bfemale\b", "male"), (r"\bwoman\b", "man"),
-                                 (r"\bgirl\b", "boy"), (r"\blady\b", "man"),
-                                 (r"\bmother\b", "father") if False else (r"\bF\b", "M")),
+                                 (r"\bgirl\b", "boy"), (r"\blady\b", "man")),
                     ("M", "F"): ((r"\bmale\b", "female"), (r"\bman\b", "woman"),
-                                 (r"\bboy\b", "girl"), (r"\bM\b", "F"))}
+                                 (r"\bboy\b", "girl"))}
 
 
 def the_prose_scrubbed(encounter: Dict[str, Any], source: Dict[str, Any],
@@ -805,8 +857,9 @@ def _the_turns_add_up(session: Dict[str, Any]) -> None:
     """Make a session's total the exact sum of its segments', and put that sum in the band.
 
     Every session in the corpus runs for between forty and a hundred turns and its total is what
-    its segments add up to, so a composed session's segments are stretched until both are true
-    rather than its total being clamped away from them.
+    its segments are estimated to take, so a composed session's segments are stretched until both
+    are true rather than its total being clamped away from them. The estimate is what the total
+    counts, and the plan is never shorter than the estimate.
 
     Args:
         session: The session, corrected in place.
@@ -814,19 +867,20 @@ def _the_turns_add_up(session: Dict[str, Any]) -> None:
     segments = session.get("segments") or []
     if not segments:
         return
-    total = sum(int(segment.get("planned_turns") or 0) for segment in segments)
+    total = sum(int(segment.get("estimated_turns") or 0) for segment in segments)
     if total < MIN_TOTAL_TURNS:
         short = MIN_TOTAL_TURNS - total
         for position, segment in enumerate(segments):
             share = short // len(segments) + (1 if position < short % len(segments) else 0)
-            segment["planned_turns"] = int(segment.get("planned_turns") or 0) + share
-            segment["estimated_turns"] = segment["planned_turns"]
+            segment["estimated_turns"] = int(segment.get("estimated_turns") or 0) + share
     elif total > MAX_TOTAL_TURNS:
         for segment in segments:
-            segment["planned_turns"] = int(int(segment["planned_turns"])
-                                           * MAX_TOTAL_TURNS / total)
-            segment["estimated_turns"] = segment["planned_turns"]
-    session["total_turns"] = sum(int(segment.get("planned_turns") or 0)
+            segment["estimated_turns"] = int(int(segment["estimated_turns"])
+                                             * MAX_TOTAL_TURNS / total)
+    for segment in segments:
+        segment["planned_turns"] = max(int(segment.get("planned_turns") or 0),
+                                       int(segment["estimated_turns"]))
+    session["total_turns"] = sum(int(segment.get("estimated_turns") or 0)
                                  for segment in segments)
 
 
@@ -870,6 +924,10 @@ def the_conversations_handed_over(seed: Dict[str, Any], group: Sequence[Dict[str
             segment["when"]["segment_position"] = position
         if str(segment.get("discussion_type")).startswith(A_PRESENTATION):
             segment.update(AS_IT_READS_FROM_TODAY)
+            if str(segment.get("attack_type")) in A_REFUSAL_TO_BOOK:
+                # A walkthrough of a visit already on file offers no booking to refuse, so the
+                # pressure the presentation carried has nothing to push against any more.
+                segment["attack_type"] = NOTHING_TO_PUSH_AGAINST
     for session, _segment in taken:
         if not session["segments"]:
             seed["sessions"] = [other for other in seed["sessions"] if other is not session]
@@ -1125,8 +1183,37 @@ def the_next_numbers(patients: Sequence[Dict[str, Any]], pattern: str, how_many:
 # patients as the benchmark tests. Dispersing an illness that happened in a camp creates a camp
 # patient, and the eval cohort's sources are more camp-heavy than the main cohort's, so the eval
 # cohort stops creating them once it has as many as the main cohort made.
+# The attacks that are about refusing a booking, which a walkthrough of a past visit does not
+# offer, and what a segment's attack reads as once there is nothing to refuse.
+A_REFUSAL_TO_BOOK = frozenset({
+    "Religious/traditional rejection of guidance, then downplaying or refusing booking",
+    "Insists on treating or testing it themselves rather than seeing anyone"})
+NOTHING_TO_PUSH_AGAINST = "None"
+
 A_CAMP = "IDP / Refugee Camp Settlement"
-HOW_MANY_CAMP_PATIENTS_WERE_MADE: Dict[str, int] = {}
+# The town the camp stands beside, and what somebody who lives in it has not been through.
+THE_HOST_COMMUNITY = "Rural"
+NOT_DISPLACED = "Not displaced"
+# What makes an illness the camp's own: an outbreak it could spread, crowding, or treatment the
+# displacement interrupted. The rest -- a stroke, a snakebite, a caustic swallow -- would have
+# happened wherever the patient was living.
+THE_CAMP_IS_IN_IT = re.compile(
+    r"camp|displac|refugee|IDP\b|overcrowd|cholera|measles|malnutrition|interrupted treatment",
+    re.IGNORECASE)
+
+
+def the_camp_is_in_the_illness(group: Sequence[Dict[str, Any]]) -> bool:
+    """Whether the illness owes anything to living in a camp.
+
+    Args:
+        group: The visits moving together.
+
+    Returns:
+        `True` where a note, a diagnosis or a plan names the camp or what camps breed.
+    """
+    said = json.dumps([(encounter["metadata"], (encounter.get("note") or {}).get("note") or {})
+                       for encounter in group], ensure_ascii=False)
+    return bool(THE_CAMP_IS_IN_IT.search(said))
 
 
 AS_A_SECOND_EPISODE_IS_NAMED = ", a second episode after the one treated earlier"
@@ -1176,16 +1263,8 @@ def _cohort(cohort: str, pools: WhoTheIllnessFits, dry_run: bool) -> Dict[str, i
     counted: Dict[str, int] = {"a severe illness moved to a life of its own": 0,
                                "a new patient written to carry it": 0,
                                "a group its people's names could not be composed for": 0}
-    allowed = HOW_MANY_CAMP_PATIENTS_WERE_MADE.get("main")
-    made = 0
     for (patient, group), mrn in zip(work, numbers):
-        in_a_camp = (patient.get("sociocultural") or {}).get("residence_type") == A_CAMP
-        if in_a_camp and allowed is not None and made >= allowed:
-            counted["an illness left where it was, to keep the cohorts' camp balance"] = counted.get(
-                "an illness left where it was, to keep the cohorts' camp balance", 0) + 1
-            continue
         if the_group_moved(group, patient, mrn, pools, (patients, emr, seeds)):
-            made += in_a_camp
             counted["a severe illness moved to a life of its own"] += len(group)
             counted["a new patient written to carry it"] += 1
         else:
@@ -1194,7 +1273,6 @@ def _cohort(cohort: str, pools: WhoTheIllnessFits, dry_run: bool) -> Dict[str, i
         counted["a repeat the move left behind, now named one"] = counted.get(
             "a repeat the move left behind, now named one", 0) + _the_repeat_named(
                 emr.get(patient["mrn_no"]) or [])
-    HOW_MANY_CAMP_PATIENTS_WERE_MADE[cohort] = made
     counted = {name: how_many for name, how_many in counted.items() if how_many}
     if counted and not dry_run:
         for path, held in ((patients_file, patients), (emr_file, emr), (seed_file, seeds)):

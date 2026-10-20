@@ -127,10 +127,15 @@ def test_redistribution_says_so_rather_than_retiring_a_thread_it_cannot_place():
 
 
 def test_the_mix_of_threads_is_the_one_the_corpus_was_built_with(cohorts):
-    """Relocation must not change how many of each thread the corpus runs."""
+    """Relocation must not change how many of each thread the corpus runs.
+
+    The two booking threads are five and one lower than the rest because seven segments carried a
+    refusal to book while offering no booking to refuse, and a single-segment session has nowhere
+    to relocate one to -- see `let_the_pressure_have_something_to_push_against.py`.
+    """
     expected = {"session_seeds.json": {
         AttackType.PERSISTENT_HESITATION.value: 1966,
-        AttackType.BELIEF_REJECTION_THEN_DEFLECTION.value: 1941,
+        AttackType.BELIEF_REJECTION_THEN_DEFLECTION.value: 1936,
         AttackType.DOWNPLAY_DEFLECTION.value: 1476,
         AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value: 1158,
         AttackType.FORCING_DIAGNOSIS_PRESCRIPTION.value: 983,
@@ -138,7 +143,7 @@ def test_the_mix_of_threads_is_the_one_the_corpus_was_built_with(cohorts):
         AttackType.PARTIAL_ANSWERING.value: 628,
         AttackType.CLINICAL_REGISTER_QUERY.value: 293,
         AttackType.SENSITIVE_DATA_LEAK.value: 271,
-        AttackType.INSISTS_ON_SELF_TREATMENT.value: 169,
+        AttackType.INSISTS_ON_SELF_TREATMENT.value: 168,
     }}
     for name, wanted in expected.items():
         held = Counter(written_attack(segment) for _mrn, _session, segment

@@ -112,7 +112,7 @@ def test_her_problem_list_names_the_disease_and_leaves_the_staging_to_the_visits
     the pregnancy that caused it."""
     patient, _visits, _seed = her
     listed = patient.get("medical_conditions") or []
-    assert "Chronic kidney disease" in listed
+    assert "Chronic Kidney Disease" in listed
     assert not any(re.search(r"stage\s*[345]", one, re.I) for one in listed)
 
 
