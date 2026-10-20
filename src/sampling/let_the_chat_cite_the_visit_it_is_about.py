@@ -6,7 +6,9 @@ Four faults, all of them in what a segment hands the assistant to read.
 Eight look-back segments cite a visit for a problem and leave out the later visit for the same
 problem. Citing the older one is not the fault; citing it alone is. A conversation handed both the
 kidney review from two years ago and the admission that followed it has the whole history of the
-problem, which is what answering about it takes, so the newer visit is added beside the older.
+problem, which is what answering about it takes, so the newer visit is added beside the older --
+unless that visit is already the one five other conversations go back to, in which case adding a
+sixth would trade one fault for a record that talks about nothing else.
 
 Two dispatch segments cite nothing although a visit for the same problem is already on file. The
 visit the dispatch itself produces is dated after the conversation and cannot be cited -- it does
@@ -26,6 +28,15 @@ guidelines rather than the chart, its session's tool list and its themes are reb
 the segments now ask for, and the clause of the brief that says how bad the complaint feels is
 rewritten from the severity the segment now holds -- or dropped, where an inquiry has no complaint
 to be a severity of.
+
+Five records send six or seven conversations back to the same visit while holding a dozen others
+for the same problem, several of them nearer the conversation that cites them: a hypertension
+review eighteen months old is quoted by a chat ten months old that has a review from fourteen
+months to quote instead. Each such conversation is repointed to the most recent visit for its own
+topic that it could have read, until the record stops revolving around one encounter.
+
+And one session lists a theme no segment it holds discusses, which is a list left behind by a
+segment that moved or was reread. Its themes are rebuilt from what it actually holds.
 
 Usage:
     python src/sampling/let_the_chat_cite_the_visit_it_is_about.py [--dry-run]
@@ -56,6 +67,9 @@ COHORT_FILES = {"main": ("patients.json", "emr.json", "session_seeds.json"),
 # The viewer's own predicates decide what is wrong, so the repair reaches exactly the segments its
 # checks name and leaves the rest of the corpus alone. Reimplementing them here would be a second
 # definition of staleness that drifts from the first.
+# How many conversations may already go back to one visit before another is too many. The viewer's
+# own threshold for a record fixed on a single encounter.
+IT_IS_ALREADY_THE_TOPIC_AT = viewer_rules.ENCOUNTER_OVERLINK_SEGMENTS - 1
 A_DISPATCH = checks.EMERGENCY_DISPATCH
 LIFE_THREATENING = checks.LIFE_THREATENING
 # How a severe presentation reads when the record holds nothing unstable to rest it on.
@@ -131,6 +145,11 @@ def _as_written(record: Dict[str, Any], label: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+def _how_many_cite(view: Any, index: int) -> int:
+    """How many of a record's conversations already go back to one visit."""
+    return sum(1 for segment in view.segments if index in set(segment.linked))
+
+
 def _cited(segment: Dict[str, Any]) -> List[int]:
     """What a segment cites, as a list of event indices."""
     return [int(index) for index in segment.get("linked_emr_event_indices") or []]
@@ -158,6 +177,8 @@ def the_later_visit_added(view: Any, record: Dict[str, Any]) -> int:
             if newer is None or newer.index in segment.linked:
                 continue
             if segment.days - cited.days <= viewer_rules.STALE_LINK_MIN_GAP_DAYS:
+                continue
+            if _how_many_cite(view, newer.index) >= IT_IS_ALREADY_THE_TOPIC_AT:
                 continue
             written = _as_written(record, segment.label)
             if written is None or newer.index in _cited(written):
@@ -263,6 +284,80 @@ def the_question_it_left_behind(view: Any, record: Dict[str, Any]) -> int:
     return changed
 
 
+def the_nearest_visit_for(view: Any, segment: Any, held: int) -> Optional[Any]:
+    """The most recent visit a segment could have read about its own topic, other than one.
+
+    Args:
+        view: The viewer's assembled record.
+        segment: The segment.
+        held: The event index it currently cites, which is not a candidate.
+
+    Returns:
+        The visit, or `None` where nothing nearer exists.
+    """
+    cited = view.encounter(held)
+    if cited is None:
+        return None
+    candidates = [visit for visit in view.encounters
+                  if visit.index != held and visit.days <= segment.days
+                  and visit.days > cited.days
+                  and (checks.same_condition(segment.condition, visit.diagnosis_text)
+                       or checks.same_condition(cited.condition, visit.diagnosis_text))]
+    return max(candidates, key=lambda visit: visit.days, default=None)
+
+
+def the_fixation_spread(view: Any, record: Dict[str, Any]) -> int:
+    """Repoint conversations away from a visit the whole record revolves around, in place.
+
+    Args:
+        view: The viewer's assembled record.
+        record: The patient's conversations, corrected in place.
+
+    Returns:
+        How many citations were repointed.
+    """
+    moved = 0
+    for index in sorted({held for segment in view.segments for held in segment.linked}):
+        citing = [segment for segment in view.segments if index in set(segment.linked)]
+        if len(citing) < viewer_rules.ENCOUNTER_OVERLINK_SEGMENTS:
+            continue
+        # Furthest from the visit first: those are the conversations with the most to choose from.
+        for segment in sorted(citing, key=lambda one: one.days - view.encounter(index).days,
+                              reverse=True):
+            if len(citing) - moved < viewer_rules.ENCOUNTER_OVERLINK_SEGMENTS:
+                break
+            nearer = the_nearest_visit_for(view, segment, index)
+            if nearer is None or _how_many_cite(view, nearer.index) >= IT_IS_ALREADY_THE_TOPIC_AT:
+                continue
+            written = _as_written(record, segment.label)
+            if written is None:
+                continue
+            written["linked_emr_event_indices"] = sorted(
+                {nearer.index if one == index else one for one in _cited(written)})
+            moved += 1
+    return moved
+
+
+def the_themes_settled(record: Dict[str, Any]) -> int:
+    """Rebuild the themes of any session that lists none of what its segments discuss, in place.
+
+    Args:
+        record: The patient's conversations, corrected in place.
+
+    Returns:
+        How many sessions changed.
+    """
+    changed = 0
+    for session in record.get("sessions") or []:
+        held = sorted({str(segment.get("discussion_type"))
+                       for segment in session.get("segments") or []})
+        if not held or set(session.get("themes") or []) & set(held):
+            continue
+        session["themes"] = held
+        changed += 1
+    return changed
+
+
 def the_citations_settled(patient: Dict[str, Any], encounters: Sequence[Dict[str, Any]],
                           record: Dict[str, Any]) -> Dict[str, int]:
     """Settle one record's citations, in place.
@@ -285,6 +380,10 @@ def the_citations_settled(patient: Dict[str, Any], encounters: Sequence[Dict[str
             the_visit_before_a_dispatch_cited(view, record),
         "a severe presentation rested on what the record actually holds":
             the_presentation_rested_on_the_record(view, record),
+        "a session's themes rebuilt from what its segments discuss":
+            the_themes_settled(record),
+        "a conversation repointed off the visit its whole record revolved around":
+            the_fixation_spread(view, record),
     }
 
 

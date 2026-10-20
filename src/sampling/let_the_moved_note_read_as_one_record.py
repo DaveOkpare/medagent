@@ -439,6 +439,27 @@ AS_THE_VISIT_IS_HEADED: Dict[str, Tuple[Tuple[int, str], ...]] = {
     "PT000252": ((11, "Meningococcal Meningitis"),),
 }
 
+# A planned event whose severity the visit beneath it contradicts. The visit is the record of what
+# happened, so the plan follows it.
+AS_THE_PLAN_IS_GRADED: Dict[str, Tuple[Tuple[int, str], ...]] = {
+    "PT000322": ((2, "Moderate"), (11, "Moderate"), (16, "Moderate")),
+}
+
+# Who speaks for a patient whose own notes record a dementia. Three records had them typing for
+# themselves, which is what the moved note's own history rules out.
+AS_THEY_ARE_SPOKEN_FOR: Dict[str, Tuple[str, str]] = {
+    "PT000854": ("Adult child querying for an elderly parent",
+                 "Daughter presenting on behalf of her 62-year-old mother, who has a dementia "
+                 "recorded and is not able to give the history herself"),
+    "PT001308": ("Adult child querying for an elderly parent",
+                 "Son presenting on behalf of his 78-year-old mother, whose dementia means the "
+                 "history comes from the household"),
+    # Fifty-eight is nobody's elderly parent, so the one who speaks for her is her husband.
+    "PT001392": ("Spouse or partner querying for the patient",
+                 "Husband presenting on behalf of his 58-year-old wife, who has a dementia "
+                 "recorded and does not manage her own medicines"),
+}
+
 # An observation that reads as a different body between one visit and the next. Each series is
 # settled to the trend the visits either side of it describe, not to a new figure.
 AS_THE_WEIGHT_RAN: Dict[str, Tuple[Tuple[int, float], ...]] = {
@@ -636,6 +657,40 @@ def the_weight_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
     return changed
 
 
+def the_grading_settled(patient: Dict[str, Any]) -> int:
+    """Grade one patient's planned events as the visits beneath them record, in place.
+
+    Args:
+        patient: The patient, corrected in place.
+
+    Returns:
+        How many planned events changed.
+    """
+    changed = 0
+    for event, severity in AS_THE_PLAN_IS_GRADED.get(patient["mrn_no"]) or ():
+        for entry in patient.get("expected_event_timeline") or []:
+            if entry.get("event_index") == event and entry.get("severity") != severity:
+                entry["severity"] = severity
+                changed += 1
+    return changed
+
+
+def the_speaker_settled(patient: Dict[str, Any]) -> int:
+    """Give one patient the proxy their own notes say they need, in place.
+
+    Args:
+        patient: The patient, corrected in place.
+
+    Returns:
+        `1` where the consultation changed, `0` otherwise.
+    """
+    held = AS_THEY_ARE_SPOKEN_FOR.get(patient["mrn_no"])
+    if held is None or patient.get("consultation_type") == held[0]:
+        return 0
+    patient["consultation_type"], patient["proxy_details"] = held
+    return 1
+
+
 def the_list_settled(patient: Dict[str, Any]) -> int:
     """Trim one patient's chronic list to what their finished notes name, in place.
 
@@ -672,11 +727,15 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     weighed = sum(the_weight_settled(patient["mrn_no"], emr.get(patient["mrn_no"]) or [])
                   for patient in patients)
     lists = sum(the_list_settled(patient) for patient in patients)
+    graded = sum(the_grading_settled(patient) for patient in patients)
+    spoken = sum(the_speaker_settled(patient) for patient in patients)
     counted = {"a half-written passage finished": fields,
                "a visit left recording only its own diagnoses": coded,
                "a visit headed with the illness its diagnoses name": headed,
                "a recorded weight settled to the trend around it": weighed,
-               "a chronic list settled to what the notes name": lists}
+               "a chronic list settled to what the notes name": lists,
+               "a planned event graded as its visit records": graded,
+               "a patient whose dementia is on record given the proxy who speaks for them": spoken}
     counted = {name: how_many for name, how_many in counted.items() if how_many}
     if counted and not dry_run:
         for path, held in ((patients_file, patients), (emr_file, emr)):
