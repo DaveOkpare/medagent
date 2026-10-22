@@ -105,6 +105,30 @@ A_LINE_FOR_ANOTHER_RECORD: Dict[str, Dict[str, Optional[str]]] = {
     "PT001365": {"stigma_sensitivity": None},
     # Heart and lung disease, and a dialysis schedule, in a record that holds neither.
     "PT000902": {"stigma_sensitivity": None, "occupation": "Retired fisherman"},
+    # Labels that cannot stand together. A trade nobody holds at sixteen, a degree nobody holds
+    # without schooling, a herder in a slum, a grown adult whose health decisions are somebody
+    # else's, a marriage at eighteen in a household the same record says they live alone in.
+    "PT001453": {"occupation": "Former bank manager, not currently working",
+                 "education_level": "Tertiary Education (University / Polytechnic)",
+                 "socioeconomic_status": "Middle Income", "health_decision_maker": "Self"},
+    "EV000411": {"education_level": "Vocational / Technical Training",
+                 "health_decision_maker": "Self"},
+    "PT000767": {"residence_type": "Rural"},
+    "PT001203": {"education_level": "Tertiary Education (University / Polytechnic)",
+                 "health_decision_maker": "Self",
+                 "health_literacy": "High Health Literacy (Familiar with clinical concepts)"},
+    "PT000572": {"occupation": "Primary school pupil"},
+    "PT000513": {"occupation": "Farm labourer on the family plot"},
+    "PT000585": {"occupation": "Primary school pupil"},
+    "PT000642": {"household_structure": "Lives with her husband"},
+    "PT001066": {"pregnancy_status":
+                 "History of prior pregnancy (not currently pregnant or breastfeeding)"},
+    "EV000200": {"marital_status": "Single", "health_decision_maker": "Self"},
+    # Moderate Alzheimer's disease dementia, with his wife answering for him.
+    "PT000406": {"health_decision_maker": "Spouse / Partner", "has_disability": True},
+    # A teaching degree on a record whose own clinic visits are for Down syndrome.
+    "PT000211": {"occupation": "Retired, formerly worked in a sheltered workshop",
+                 "education_level": "Primary Education"},
     # A dialysis schedule nothing in these records orders.
     "PT001055": {"occupation": "Retired fisherman"},
     "PT001245": {"occupation": "Was a taxi driver, now unable to work"},
@@ -114,7 +138,10 @@ A_LINE_FOR_ANOTHER_RECORD: Dict[str, Dict[str, Optional[str]]] = {
     "EV000465": {"occupation": "Retired fisherman"},
     "EV000481": {"occupation": "Retired fisherman"},
 }
-THE_HEADER_HOLDS_IT = ("occupation", "proxy_details", "disposition")
+# The fields the biodata holds directly. Everything else named in the table below is in
+# `sociocultural`.
+THE_HEADER_HOLDS_IT = ("occupation", "proxy_details", "disposition", "marital_status",
+                       "pregnancy_status", "has_disability", "health_literacy", "name")
 
 
 def the_stigma_sexed(patient: Dict[str, Any]) -> int:

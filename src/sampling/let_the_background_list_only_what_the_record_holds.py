@@ -23,7 +23,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Sequence, Tuple
+from typing import Any, Dict, FrozenSet, List, Sequence, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -82,6 +82,31 @@ IT_HAS_BECOME_PROSE = re.compile(r"\b(?:is|are|was|were|remains?|evidenced|consi
                                  re.IGNORECASE)
 
 
+# The pairs the corpus spells both ways. `same_condition` reads the words, so "dyslipidaemia" in a
+# note does not match "Dyslipidemia" on the list, and a clause naming a disease the patient has
+# would be cut for being spelled the other way.
+EITHER_SPELLING: Tuple[Tuple[str, str], ...] = (("aemia", "emia"), ("oedema", "edema"),
+                                                ("haem", "hem"), ("oesoph", "esoph"),
+                                                ("paed", "ped"), ("anaem", "anem"),
+                                                ("diarrhoea", "diarrhea"))
+
+
+def however_it_is_spelled(disease: str) -> FrozenSet[str]:
+    """One disease name in each spelling the corpus uses for it.
+
+    Args:
+        disease: The name as a note writes it.
+
+    Returns:
+        That name and its other spellings.
+    """
+    spellings = {disease}
+    for british, american in EITHER_SPELLING:
+        spellings |= {one.replace(british, american) for one in spellings}
+        spellings |= {one.replace(american, british) for one in spellings}
+    return frozenset(spellings)
+
+
 def the_record_holds(mrn_conditions: Sequence[str], disease: str) -> bool:
     """Whether a disease is on the problem list or diagnosed anywhere in the record.
 
@@ -90,9 +115,11 @@ def the_record_holds(mrn_conditions: Sequence[str], disease: str) -> bool:
         disease: The disease a background clause names.
 
     Returns:
-        `True` where the record accounts for it.
+        `True` where the record accounts for it, however either of them is spelled.
     """
-    return any(checks.same_condition(disease, held) for held in mrn_conditions)
+    return any(checks.same_condition(spelling, held)
+               for spelling in however_it_is_spelled(disease)
+               for held in mrn_conditions)
 
 
 def the_item_around(written: str, start: int, end: int, opens_at: int, limit: int) -> Tuple[int, int]:
@@ -229,19 +256,20 @@ def the_backgrounds_settled(encounters: Sequence[Dict[str, Any]],
     return changed, skipped
 
 
-def _every_name_is_absent(written: str, match, held: Sequence[str]) -> bool:
+def _every_name_is_absent(written: str, opens: int, closes: int, held: Sequence[str]) -> bool:
     """Whether no item in a clause names a disease the record accounts for.
 
     Args:
         written: The field.
-        match: The background clause's match.
+        opens: Where the clause begins.
+        closes: Where it ends.
         held: Every condition the record accounts for.
 
     Returns:
         `True` where the clause would be left empty by the cuts.
     """
     named = [disease for disease in THE_CHRONIC_DISEASES
-             if disease in written[match.start(1):match.end(1)].lower()]
+             if disease in written[opens:closes].lower()]
     return bool(named) and not any(the_record_holds(held, disease) for disease in named)
 
 
@@ -250,8 +278,9 @@ def _the_next_absent_item(written: str, held: Sequence[str]):
     for match in A_BACKGROUND.finditer(written):
         clause_end = match.end(1)
         # Decided before any cut: once the items come off one at a time, the last one no longer
-        # looks like the whole clause and the sentence is emptied instead of reported.
-        if _every_name_is_absent(written, match, held):
+        # looks like the whole clause and the sentence is emptied instead of reported. What should
+        # stand in place of an emptied clause is a judgement about the record, not a deletion.
+        if _every_name_is_absent(written, match.start(1), clause_end, held):
             return match.start(1), clause_end, written[match.start():clause_end]
         for disease in THE_CHRONIC_DISEASES:
             for named in re.finditer(re.escape(disease), written[match.start(1):clause_end],
@@ -260,6 +289,8 @@ def _the_next_absent_item(written: str, held: Sequence[str]):
                     continue
                 start = match.start(1) + named.start()
                 if IT_IS_ANOTHER_ILLNESS.search(written[max(0, start - 20):start]):
+                    continue
+                if start >= clause_end:
                     continue
                 opens, closes = the_item_around(written, start, match.start(1) + named.end(),
                                                 match.start(1), clause_end)

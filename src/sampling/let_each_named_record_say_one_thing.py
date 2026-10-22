@@ -145,11 +145,14 @@ AS_THE_RECORD_ALLOWS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   " He carries no other chronic illness, which leaves androgen deprivation and "
                   "bone\u2011directed therapy as the whole of his treatment burden."),),
     "PT000704": ((2, "assessment", "Co\u2011morbidities: Hashimoto's thyroiditis with "
-                  "hypothyroidism \u2013 all currently well controlled.",
-                  "Co\u2011morbidities: none recorded."),),
-    "PT000736": ((1, "assessment", "currently stable, superimposed on known atrial fibrillation.",
+                  "hypothyroidism, Type 1 diabetes mellitus, systemic lupus erythematosus "
+                  "\u2013 all currently well controlled.", "Co\u2011morbidities: none recorded."),),
+    "PT000736": ((1, "assessment", "currently stable, superimposed on known atrial fibrillation, "
+                  "hypertension and type 2 diabetes mellitus.",
                   "currently stable, and she carries no other chronic illness."),),
-    "PT000708": ((1, "assessment", "2. Co\u2011morbidities:  \u2013 all stable.",
+    "PT000708": ((1, "assessment", "2. Co\u2011morbidities: essential hypertension, chronic "
+                  "kidney disease stage 5, chronic heart failure (NYHA II), chronic hepatitis C "
+                  "genotype 1 \u2013 all stable.",
                   "2. Co\u2011morbidity: Parkinson\u2019s disease \u2013 stable, with no change "
                   "in his motor fluctuations or his gait."),),
     "PT000689": ((1, "assessment", "in a 34\u2011year\u2011old man with longstanding COPD, chronic "
@@ -158,10 +161,133 @@ AS_THE_RECORD_ALLOWS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                  (1, "daily_notes", "optimisation of his chronic cardiac and respiratory "
                   "conditions, and discharge planning pending social assessment.",
                   "and discharge planning once the social assessment is complete.")),
+    # Prose that quotes an order the record forbids.
+    "PT000065": ((13, "hospital_course_narrative",
+                  "ketorolac 30\u202fmg q8h", "paracetamol 1\u202fg q6h"),),
+    "PT000446": ((10, "plan", "ibuprofen 400\u202fmg PO TID for 5\u202fdays; paracetamol "
+                  "1000\u202fmg PO QID for 3\u202fdays",
+                  "paracetamol 1000\u202fmg PO QID for 5\u202fdays"),),
+    "PT000274": ((3, "subjective", "adherent to carbamazepine 200\u202fmg twice daily",
+                  "adherent to levetiracetam 500\u202fmg twice daily"),
+                 (3, "assessment", "stable epilepsy on carbamazepine",
+                  "stable epilepsy on levetiracetam"),
+                 (3, "plan", "monitor renal parameters while on carbamazepine",
+                  "monitor renal parameters while on levetiracetam"),
+                 (3, "plan", "Continue carbamazepine 200\u202fmg orally twice daily",
+                  "Switch to levetiracetam 500\u202fmg orally twice daily, because carbamazepine "
+                  "lowers the rivaroxaban he is anticoagulated with"),
+                 (3, "plan", "Review serum carbamazepine level at the next visit; titrate only if "
+                  "breakthrough seizures recur", "Review seizure control at the next visit; "
+                  "titrate only if breakthrough seizures recur")),
+    "PT000348": ((12, "plan", "Continue Norfloxacin 400\u202fmg PO daily for spontaneous bacterial "
+                  "peritonitis prophylaxis.", "Change the peritonitis prophylaxis from norfloxacin "
+                  "to ceftriaxone 1\u202fg intravenously once daily, because a fluoroquinolone is "
+                  "not given in pregnancy."),),
+    "PT000005": ((9, "daily_notes", "Nifedipine 100\u202fmg PO commenced",
+                  "Nifedipine 60\u202fmg PO commenced"),),
+    "PT000056": ((8, "plan", "Continue tiotropium 2\u202fmg daily",
+                  "Continue tiotropium 18\u202f\u00b5g daily"),
+                 (7, "plan", "continue tiotropium bromide 2.5\u202fmcg",
+                  "continue tiotropium bromide 5\u202fmcg")),
+    "PT000428": ((22, "assessment", "rate controlled (~78\u202fbpm) on metoprolol",
+                  "rate controlled (~78\u202fbpm) on propranolol"),
+                 (22, "plan", "Atrial fibrillation: continue metoprolol tartrate 50\u202fmg twice "
+                  "daily and warfarin", "Atrial fibrillation: the propranolol below controls the "
+                  "rate as well as the portal pressure, so no second beta-blocker is added; "
+                  "continue warfarin")),
+    "PT000197": ((18, "subjective", "since starting the transdermal estradiol patch",
+                  "since starting venlafaxine"),
+                 (18, "subjective", "She confirms adherence to both estradiol and micronised "
+                  "progesterone.", "She confirms adherence to venlafaxine."),
+                 (18, "assessment", "persisting despite hormone replacement therapy (HRT)",
+                  "persisting despite non-hormonal treatment"),
+                 (18, "plan", "Continue current HRT: estradiol transdermal patch 50 mcg weekly and "
+                  "micronised progesterone 200 mg daily for 12 days each cycle.",
+                  "Continue venlafaxine 37.5\u202fmg orally once daily; hormone replacement is not "
+                  "offered, because her cancer is metastatic and she is anticoagulated.")),
+    "PT000203": ((17, "plan", "artesunate 160 mg/kg (\u2248160\u202fmg)",
+                  "artesunate 2.4\u202fmg/kg (\u2248160\u202fmg)"),),
+    "PT000773": ((1, "hospital_course_narrative", "artesunate 109 mg IV",
+                  "artesunate 31.5\u202fmg IV"),),
+    "PT001040": ((1, "daily_notes", "IV artesunate 78 mg started",
+                  "IV artesunate 133\u202fmg started"),),
+    "PT001319": ((1, "daily_notes", "IV artesunate 96.7\u202fmg", "IV artesunate 43.5\u202fmg"),),
+    # An adult's lobar pneumonia described in a ten-month-old: sputum he cannot produce, pleuritic
+    # pain he cannot report, and a fremitus nobody elicits at that age.
+    "PT000553": ((1, "subjective", "a productive cough with rusty coloured sputum, "
+                  "right\u2011sided pleuritic chest pain and increasing breathlessness for the "
+                  "past 5 days. No haemoptysis.", "a cough, fast breathing and increasing "
+                  "difficulty feeding for the past 5 days. No vomiting."),
+                 (1, "objective", "febrile, mildly confused, tachypnoeic",
+                  "febrile, drowsy but rousable, tachypnoeic"),
+                 (1, "objective", ", dullness to percussion at the right base, increased tactile "
+                  "fremitus", " and dullness to percussion at the right base"),
+                 (1, "assessment", "hypoxia, tachypnoea, altered mental status",
+                  "hypoxia, tachypnoea, lethargy"),
+                 (1, "plan", "Obtain sputum sample for GeneXpert",
+                  "Obtain a nasopharyngeal aspirate for GeneXpert")),
+    # A milestone the child had not reached at that visit.
+    "PT000160": ((3, "discharge_condition", "sitting unsupported, walking unaided, no respiratory "
+                  "distress", "sitting unsupported, no respiratory distress"),),
+    "PT000213": ((4, "discharge_condition", "Stable, eating well and mobilising independently "
+                  "(crawling, sitting unsupported).",
+                  "Stable, eating well and moving all four limbs freely."),),
+    "PT000225": ((4, "hospital_course_narrative", "alert, feeding well, ambulating independently, "
+                  "and the crusted lesions", "alert, feeding well, and the crusted lesions"),
+                 (4, "discharge_condition", "feeding well, walking independently, crusted lesions",
+                  "feeding well, crusted lesions")),
+    "EV000096": ((1, "discharge_condition", "Stable, feeding well, alert, walking independently",
+                  "Stable, feeding well, alert and moving all four limbs"),),
+    "EV000214": ((4, "hospital_course_narrative", "afebrile and ambulating independently across the "
+                  "ward floor", "afebrile and pulling to stand at the cot side"),
+                 (4, "discharge_condition", "sitting unsupported, walking independently across the "
+                  "ward, afebrile", "sitting unsupported, pulling to stand, afebrile")),
+    # A look-back with no earlier visit on the record to name.
+    "PT000326": ((1, "subjective", "since the clinic visit 125 days ago",
+                  "since the plaques were first noticed"),),
+    "PT000351": ((1, "subjective", " The rash looks similar to the episode 5 weeks ago.", ""),),
+    "EV000228": ((1, "subjective", " She notes that this presentation mirrors the episode seven "
+                  "months ago when Muthoni was seen for an acute viral upper respiratory tract "
+                  "infection and recovered uneventfully with supportive care and paracetamol.",
+                  " This is her first such illness."),),
+    # Backgrounds whose every name belongs to another record. The general pass reports these rather
+    # than cutting them, because an emptied clause is a sentence with no subject and what should
+    # stand in its place is a judgement about the record.
+    "PT000082": ((21, "assessment", "(CKD, cirrhosis, hepatitis B, cervical cancer)",
+                  "(CKD, cirrhosis, hepatitis B)"),),
+    "PT000203": ((9, "assessment", "his known type 2 diabetes mellitus, asthma and chronic "
+                  "hepatitis B\u2011related liver disease",
+                  "his known type 2 diabetes mellitus and cirrhosis"),),
+    "PT000282": ((8, "assessment", "superimposed on chronic recurrent depressive disorder, "
+                  "type\u20112 diabetes mellitus, alcohol use disorder and post\u2011poliomyelitis "
+                  "syndrome", "superimposed on type\u20112 diabetes mellitus, alcohol use disorder "
+                  "and post\u2011poliomyelitis syndrome"),),
+    "PT000689": ((3, "assessment", "5. Chronic comorbidities (COPD, heart failure, atrial "
+                  "fibrillation, cirrhosis) noted but stable for now.",
+                  "5. No chronic comorbidity other than the epilepsy."),),
+    "PT000714": ((1, "hospital_course_narrative", "superimposed on long\u2011standing hypertension, "
+                  "type\u20112 diabetes and dyslipidaemia",
+                  "with no other chronic illness recorded"),),
+    "PT000730": ((1, "assessment", "Co\u2011morbidities: hypertension, type 2 diabetes mellitus, "
+                  "dyslipidaemia and obesity, all previously documented and currently controlled.",
+                  "Co\u2011morbidities: none recorded."),),
+    "PT001284": ((1, "assessment", "in a patient with chronic Hashimoto's hypothyroidism, Type 1 "
+                  "diabetes mellitus and systemic lupus erythematosus",
+                  "in a patient with type 2 diabetes mellitus and chronic hypertension"),),
+    "EV000023": ((5, "assessment", "(type 2 diabetes, asthma, alcohol use disorder)",
+                  "(type 2 diabetes, alcohol use disorder)"),),
+    "EV000223": ((7, "assessment", "stable HIV infection on ART, alcohol use disorder (mild, "
+                  "stable), dyslipidaemia contributing to cardiovascular risk",
+                  "stable HIV infection on ART and alcohol use disorder (mild, stable)"),),
+    "EV000246": ((2, "assessment", "in a patient with type 2 diabetes mellitus and dyslipidaemia",
+                  "in a patient with type 2 diabetes mellitus"),),
+    "EV000381": ((2, "plan", "(diabetic peripheral neuropathy, hypertension, benign prostatic "
+                  "hyperplasia, chronic liver disease, chronic hepatitis B, chronic "
+                  "lower\u2011back pain)", "(chronic lower\u2011back pain)"),),
     # Mixed dementia, not an HIV infection the record never tests positive for.
     "PT000696": ((2, "assessment", "moderate Alzheimer\u2019s disease dementia superimposed on "
-                  "chronic HIV infection.",
-                  "moderate dementia of mixed Alzheimer\u2019s and vascular type."),),
+                  "chronic HIV infection, stage 5 chronic kidney disease and inflammatory bowel "
+                  "disease.", "moderate dementia of mixed Alzheimer\u2019s and vascular type."),),
 }
 
 # A field rebuilt from a marker rather than by replacing a passage: everything from the marker
@@ -186,9 +312,102 @@ AS_THE_DIAGNOSIS_READS: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
                   "surveillance"),),
 }
 
-# A drug a visit should not have ordered.
+# A field written for another body altogether, replaced whole. PT000780's only admission is a
+# toddler's gastroenteritis -- nine kilograms, a heart rate of 150, breastfeeding and paediatric
+# zinc -- on a woman of seventy-nine whose own observations record 56.3 kg. Severe dehydration from
+# acute gastroenteritis is entirely ordinary at her age, so the admission is kept and written for
+# her, with the clock corrected: the original charts "Day 1 (51:00)" and a blood pressure of 34/60.
+AS_THE_FIELD_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    "PT000780": ((1, "hospital_course_narrative",
+                  "Day 1 (06:00): Divine arrived lethargic, BP 80/50\u202fmmHg, HR 110\u202fbpm, "
+                  "RR 26/min, Temp 37.2\u00b0C, SpO2 97% on room air, weight 54.0\u202fkg. The "
+                  "picture was of hypovolaemic shock secondary to acute watery diarrhoea. "
+                  "Resuscitation with Ringer's lactate 1000\u202fmL intravenously over two hours "
+                  "and ondansetron 4\u202fmg intravenously was started.\n"
+                  "Day 1 (12:00): After six hours of fluid replacement the pressure rose to "
+                  "104/62 with a pulse of 96 and a respiratory rate of 22. Electrolytes showed "
+                  "persistent hyponatraemia (Na 129\u202fmmol/L) and hypokalaemia "
+                  "(K 2.5\u202fmmol/L); the blood gas showed a metabolic acidosis (pH 7.29). "
+                  "Urine output over those six hours was 120\u202fmL.\n"
+                  "Day 1 (18:00): BP 112/68, HR 88, RR 20, Temp 37.0\u00b0C. Sodium rose to "
+                  "132\u202fmmol/L, potassium to 3.2\u202fmmol/L and creatinine fell to "
+                  "98\u202f\u00b5mol/L. Oral rehydration solution 200\u202fmL was given after "
+                  "each loose stool.\n"
+                  "Day 1 (22:00): Observations stable (BP 118/72, HR 84, RR 18). Fluid balance "
+                  "over the first 24\u202fhours was +1510\u202fmL and her weight had risen to "
+                  "55.2\u202fkg.\n"
+                  "Day 2 (06:00\u201322:00): The intravenous fluids were stopped after 24 hours "
+                  "and oral intake increased. Electrolytes normalised (Na 136\u202fmmol/L, "
+                  "K 3.8\u202fmmol/L, creatinine 86\u202f\u00b5mol/L). Urine output averaged "
+                  "1150\u202fmL/24\u202fh. She was alert, her skin turgor was improving and "
+                  "there was no further vomiting.\n"
+                  "Day 3: The full blood count showed resolution of the haemoconcentration "
+                  "(Hb 11.8\u202fg/dL, WBC 10\u202f\u00d710\u2079/L) and the electrolytes "
+                  "stayed within reference ranges. Weight 55.8\u202fkg.\n"
+                  "Day 4: Oral rehydration continued, she tolerated a normal diet and walked to "
+                  "the bathroom unaided. No further blood in the stool.\n"
+                  "Day 5 (06:00): Final observations were stable (BP 122/84, HR 72, RR 16, "
+                  "Temp 36.5\u00b0C, SpO\u2082 99%). Net fluid balance over the admission was "
+                  "+2280\u202fmL and her weight 56.3\u202fkg. She was discharged in stable "
+                  "condition with clear instructions for home care."),
+                 (1, "discharge_condition",
+                  "Alert, drinking oral rehydration solution, tolerating a normal diet, walking "
+                  "unaided, weight 56.3\u202fkg"),
+                 (1, "post_discharge_plan",
+                  "Continue oral rehydration solution after each loose stool and maintain a "
+                  "normal diet. Reinforce hand-washing and safe drinking water. Return to the "
+                  "health centre if blood appears in the stool, vomiting persists, urine output "
+                  "falls, she becomes drowsy or confused, or fever lasts more than three days.")),
+}
+
+# An order the record's own contents forbid, and the one that replaces it. Read against the problem
+# list, the earlier notes and the patient's weight.
+AS_THE_ORDER_IS_PRESCRIBED: Dict[str, Tuple[Tuple[int, str, str, float, str, str, str], ...]] = {
+    # Ketorolac for a migraine in a record that holds an upper gastrointestinal bleed.
+    "PT000065": ((13, "ketorolac", "paracetamol", 1000.0, "mg", "intravenous", "every 6 hours"),),
+    # Carbamazepine induces the metabolism of the rivaroxaban this record started two years
+    # earlier, and the pair leaves the anticoagulation unreliable; levetiracetam does not.
+    "PT000274": ((3, "carbamazepine", "levetiracetam", 500.0, "mg", "oral", "twice daily"),),
+    # A fluoroquinolone for peritonitis prophylaxis in a woman eight weeks pregnant.
+    "PT000348": ((12, "norfloxacin", "ceftriaxone", 1.0, "g", "intravenous", "once daily"),),
+    # Tiotropium ordered in milligrams: a thousand times the inhaled dose, and the same record
+    # writes 18 micrograms at four other visits.
+    "PT000056": ((8, "tiotropium", "tiotropium inhalation powder", 18.0, "mcg", "inhalation",
+                  "once daily"),
+                 (7, "tiotropium", "tiotropium bromide inhalation", 5.0, "mcg", "inhalation",
+                  "once daily")),
+    "PT000118": ((27, "tiotropium", "tiotropium inhalation powder", 18.0, "mcg", "inhalation",
+                  "once daily"),),
+    # Oestrogen for hot flushes in metastatic cancer, on a failing kidney and an anticoagulant.
+    "PT000197": ((18, "estradiol", "venlafaxine", 37.5, "mg", "oral", "once daily"),
+                 (20, "estradiol", "venlafaxine", 37.5, "mg", "oral", "once daily")),
+    # A toddler's fluid and antiemetic doses on a woman of seventy-nine.
+    "PT000780": ((1, "Ringer's lactate", "Ringer's lactate", 1000.0, "mL", "intravenous",
+                  "continuous infusion"),
+                 (1, "ondansetron", "ondansetron", 4.0, "mg", "intravenous", "every 8 hours"),
+                 (1, "oral rehydration salts", "oral rehydration salts", 200.0, "mL", "oral",
+                  "as needed")),
+}
+
+# A dose the patient's own weight or the drug's own range contradicts. Artesunate is 2.4 mg/kg, or
+# 3 mg/kg under twenty kilograms, and nifedipine does not reach a hundred milligrams a day.
+AS_THE_DOSE_READS: Dict[str, Tuple[Tuple[int, str, float], ...]] = {
+    "PT000005": ((9, "nifedipine", 60.0),),
+    "PT000773": ((1, "artesunate", 31.5),),
+    "PT001040": ((1, "artesunate", 133.4),),
+    "PT001319": ((1, "artesunate", 43.5),),
+    "EV000443": ((1, "artesunate", 165.1),),
+}
+
+# A drug a visit should not have ordered. The name is matched loosely, because a record writes the
+# salt as often as the drug: "metoprolol tartrate" is the metoprolol being withdrawn.
 AS_THE_ORDERS_READ: Dict[str, Tuple[Tuple[int, str], ...]] = {
     "PT000731": ((8, "metformin"),),
+    # An NSAID in advanced heart failure, where the same visit already orders paracetamol.
+    "PT000446": ((10, "ibuprofen"),),
+    # A second beta-blocker: the propranolol this visit also orders controls the rate as well as
+    # the portal pressure it was started for.
+    "PT000428": ((22, "metoprolol"),),
 }
 
 # A biodata field and what the rest of the record makes of it.
@@ -248,10 +467,33 @@ def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
                 if diagnosis.get("name") == was:
                     diagnosis["name"] = instead
                     changed += 1
+    for event, field, instead in AS_THE_FIELD_SHOULD_READ.get(mrn) or ():
+        for encounter in _at(encounters, event):
+            body = (encounter.get("note") or {}).get("note") or {}
+            if body.get(field) != instead:
+                body[field] = instead
+                changed += 1
+    for event, drug, named, dose, unit, route, frequency in AS_THE_ORDER_IS_PRESCRIBED.get(mrn) or ():
+        for encounter in _at(encounters, event):
+            for order in encounter.get("medications") or ():
+                if drug.lower() not in str(order.get("drug_name") or "").lower():
+                    continue
+                settled = {"drug_name": named, "dosage": dose, "dosage_unit": unit,
+                           "route": route, "frequency": frequency}
+                if any(order.get(field) != value for field, value in settled.items()):
+                    order.update(settled)
+                    changed += 1
+    for event, drug, dose in AS_THE_DOSE_READS.get(mrn) or ():
+        for encounter in _at(encounters, event):
+            for order in encounter.get("medications") or ():
+                if drug.lower() in str(order.get("drug_name") or "").lower() and order["dosage"] != dose:
+                    order["dosage"] = dose
+                    changed += 1
     for event, drug in AS_THE_ORDERS_READ.get(mrn) or ():
         for encounter in _at(encounters, event):
             held = encounter.get("medications") or []
-            kept = [order for order in held if order.get("drug_name") != drug]
+            kept = [order for order in held
+                    if drug.lower() not in str(order.get("drug_name") or "").lower()]
             if len(kept) != len(held):
                 encounter["medications"] = kept
                 changed += 1
