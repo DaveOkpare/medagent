@@ -60,6 +60,18 @@ ON_TREATMENT = re.compile(r"antiretroviral|\bART\b|tenofovir|dolutegravir|efavir
                           r"|ritonavir|\bTLD\b", re.IGNORECASE)
 AN_HIV_CONDITION = re.compile(r"\bHIV\b", re.IGNORECASE)
 
+# Ghana's National Health Insurance Scheme exempts everyone aged seventy and over from the premium
+# and enrols them automatically, so a Ghanaian of that age being uninsured is a label nobody in the
+# country carries.
+THE_SCHEME_ENROLS_THEM_FREE_FROM = 70.0
+WHERE_THE_OLD_ARE_ENROLLED = "Ghanaian"
+
+# Nobody under this age is married, cohabiting, widowed or divorced on a record, and the status the
+# corpus writes for a minor.
+NOBODY_IS_MARRIED_UNDER = 18.0
+A_MINOR_IS = "Single"
+A_MARRIAGE = re.compile(r"married|cohabit|polygam|widow|divorc|separated", re.IGNORECASE)
+
 # A free-text line written for another record, and what this one supports. `None` clears the field,
 # which `stigma_sensitivity` and `proxy_details` are both optional enough to carry.
 A_LINE_FOR_ANOTHER_RECORD: Dict[str, Dict[str, Optional[str]]] = {
@@ -124,11 +136,26 @@ A_LINE_FOR_ANOTHER_RECORD: Dict[str, Dict[str, Optional[str]]] = {
     "PT001066": {"pregnancy_status":
                  "History of prior pregnancy (not currently pregnant or breastfeeding)"},
     "EV000200": {"marital_status": "Single", "health_decision_maker": "Self"},
+    # Sixteen, and married to a husband she lives with: the marriage goes under the rule above, and
+    # the household it put her in goes with it.
+    "PT000669": {"household_structure": "Lives with parents and two siblings"},
     # Moderate Alzheimer's disease dementia, with his wife answering for him.
     "PT000406": {"health_decision_maker": "Spouse / Partner", "has_disability": True},
     # A teaching degree on a record whose own clinic visits are for Down syndrome.
     "PT000211": {"occupation": "Retired, formerly worked in a sheltered workshop",
                  "education_level": "Primary Education"},
+    # A woman whose own household names a child she has, with no pregnancy on the record. Two of
+    # the six have breastfeeding in their notes; the rest say only that the child is there.
+    "PT000188": {"pregnancy_status":
+                 "History of prior pregnancy (not currently pregnant or breastfeeding)"},
+    "PT000198": {"pregnancy_status": "Currently breastfeeding (post-delivery)"},
+    "PT000246": {"pregnancy_status": "Currently breastfeeding (post-delivery)"},
+    "PT000531": {"pregnancy_status":
+                 "History of prior pregnancy (not currently pregnant or breastfeeding)"},
+    "PT000574": {"pregnancy_status":
+                 "History of prior pregnancy (not currently pregnant or breastfeeding)"},
+    "PT000591": {"pregnancy_status":
+                 "History of prior pregnancy (not currently pregnant or breastfeeding)"},
     # A dialysis schedule nothing in these records orders.
     "PT001055": {"occupation": "Retired fisherman"},
     "PT001245": {"occupation": "Was a taxi driver, now unable to work"},
@@ -277,6 +304,42 @@ def the_borrowed_line_settled(patient: Dict[str, Any]) -> int:
     return changed
 
 
+def the_premium_exemption_applied(patient: Dict[str, Any]) -> int:
+    """Enrol a Ghanaian of seventy or more, whom the scheme enrols for nothing, in place.
+
+    Args:
+        patient: The patient, corrected in place.
+
+    Returns:
+        `1` where the insurance flag changed, `0` otherwise.
+    """
+    if patient.get("nationality") != WHERE_THE_OLD_ARE_ENROLLED:
+        return 0
+    if float(patient.get("age") or 0) < THE_SCHEME_ENROLS_THEM_FREE_FROM:
+        return 0
+    if patient.get("has_insurance"):
+        return 0
+    patient["has_insurance"] = True
+    return 1
+
+
+def the_minors_marriage_undone(patient: Dict[str, Any]) -> int:
+    """Take a marriage off a record of somebody too young to hold one, in place.
+
+    Args:
+        patient: The patient, corrected in place.
+
+    Returns:
+        `1` where the status changed, `0` otherwise.
+    """
+    if float(patient.get("age") or 99) >= NOBODY_IS_MARRIED_UNDER:
+        return 0
+    if not A_MARRIAGE.search(str(patient.get("marital_status") or "")):
+        return 0
+    patient["marital_status"] = A_MINOR_IS
+    return 1
+
+
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's headers."""
     patients_file, emr_file, seeds_file = COHORT_FILES[cohort]
@@ -296,6 +359,10 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
                                  seeds.get(patient["mrn_no"]) or {}) for patient in patients),
         "a stigma note sexed as the patient it is about":
             sum(the_stigma_sexed(patient) for patient in patients),
+        "an insurance the national scheme enrols them in for nothing":
+            sum(the_premium_exemption_applied(patient) for patient in patients),
+        "a marriage taken off a record too young to hold one":
+            sum(the_minors_marriage_undone(patient) for patient in patients),
     }
     counted = {name: how_many for name, how_many in counted.items() if how_many}
     if counted and not dry_run:

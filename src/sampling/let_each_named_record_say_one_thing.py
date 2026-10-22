@@ -161,6 +161,123 @@ AS_THE_RECORD_ALLOWS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                  (1, "daily_notes", "optimisation of his chronic cardiac and respiratory "
                   "conditions, and discharge planning pending social assessment.",
                   "and discharge planning once the social assessment is complete.")),
+    # The childhood algorithm applied to a school-age child. IMCI covers the under-fives: its
+    # danger signs, its feeding questions and its pneumonia criteria all stop there, and a
+    # thirteen-year-old does not breastfeed.
+    "PT000218": ((12, "subjective", "He remains able to drink and breastfeed.",
+                  "He remains able to drink and eat."),
+                 (12, "subjective", "reduced feeding, irritability and post\u2011feed vomiting",
+                  "reduced appetite, irritability and vomiting after meals"),
+                 (12, "assessment", "No IMCI danger signs; oral ACT appropriate.",
+                  "No features of severe malaria; oral ACT appropriate."),
+                 (12, "plan", "Encourage continued breastfeeding; offer small, frequent feeds.",
+                  "Encourage small, frequent meals and plenty of fluids."),
+                 (12, "plan", "to exclude hypoglycaemia in febrile child",
+                  "to exclude hypoglycaemia in a febrile patient")),
+    "PT000419": ((4, "reason", "Falciparum malaria in a child, life\u2011threatening: admitted for "
+                  "IV artesunate, glucose monitoring every 4\u202fhours, transfusion if "
+                  "haemoglobin falls below 4\u202fg/dL",
+                  "Falciparum malaria, life\u2011threatening: admitted for IV artesunate, glucose "
+                  "monitoring every 4\u202fhours, transfusion if haemoglobin falls below "
+                  "5\u202fg/dL"),
+                 (4, "daily_notes", "reduced feeding, irritability and vomiting after feeds",
+                  "reduced appetite, irritability and vomiting after meals"),
+                 (4, "assessment", "IMCI danger signs resolved after 24\u202fh of injectable "
+                  "therapy", "The features of severe malaria resolved after 24\u202fh of "
+                  "injectable therapy")),
+    "PT000524": ((1, "assessment", "This presentation fulfills the IMCI criteria for severe "
+                  "pneumonia in a child, with hypoxaemia and chest indrawing",
+                  "This presentation fulfills the WHO criteria for severe pneumonia, with "
+                  "hypoxaemia and chest indrawing"),),
+    # A second episode of meningitis recalling a first that is nowhere on the record: the nearest
+    # earlier visit, ten months before, was for malaria.
+    "PT000252": ((10, "subjective", " This is a second episode of meningitis; eight months ago she "
+                  "was treated in the Emergency Department for bacterial meningitis with a "
+                  "10\u2011day course of ceftriaxone and diazepam for seizures lasting over five "
+                  "minutes.", ""),
+                 (10, "assessment", "Recurrent acute meningococcal meningitis",
+                  "Acute meningococcal meningitis"),
+                 (11, "subjective", "The mother reports that Zuhura was admitted 52\u202fdays ago "
+                  "with severe meningitis that was first diagnosed during the admission eight "
+                  "weeks ago.", "The mother reports that Zuhura was admitted three months ago "
+                  "with severe meningitis and has been treated for it since.")),
+    # A parent bringing in, speaking for and being counselled about an adult whose own header says
+    # they query for themselves, on records whose childhood noun showed the leak.
+    "PT000987": ((1, "daily_notes", "brought to the surgical ward by his mother after",
+                  "brought to the surgical ward after"),),
+    "PT000988": ((1, "subjective", "08:10 \u2013 Mother brought Refilwe, a 43-year-old woman, "
+                  "complaining", "08:10 \u2013 Refilwe, a 43-year-old woman, attended complaining"),),
+    "PT001039": ((1, "hospital_course_narrative", "was brought to the PHC by his parents with a "
+                  "1\u2011day history", "attended the PHC with a 1\u2011day history"),),
+    "PT001049": ((1, "subjective", "was brought by his mother who reports a first witnessed "
+                  "generalized seizure", "attended after a first witnessed generalized seizure"),
+                 (1, "subjective", "The mother, who speaks Amharic and has low health literacy, is "
+                  "concerned", "He speaks Amharic and has low health literacy, and is concerned")),
+    "PT001107": ((1, "hospital_course_narrative", "was brought in by his parents with a "
+                  "2\u2011week history", "presented with a 2\u2011week history"),),
+    "PT001169": ((1, "subjective", "was brought in by his mother reporting a sudden, severe "
+                  "headache", "presented reporting a sudden, severe headache"),
+                 (1, "plan", "advise mother to alert clinic", "advise him to alert the clinic"),
+                 (2, "subjective", "The mother reports that Hamza described the pain as",
+                  "Hamza described the pain as"),
+                 (2, "plan", "Educate parents on red\u2011flag signs",
+                  "Educate him on red\u2011flag signs")),
+    "PT001241": ((1, "hospital_course_narrative", "was brought to the primary health centre by her "
+                  "mother after five days", "attended the primary health centre after five days"),),
+    "PT001414": ((1, "hospital_course_narrative", "was carried into the district hospital by her "
+                  "mother during a community cholera outbreak",
+                  "was carried into the district hospital during a community cholera outbreak"),),
+    "PT001432": ((1, "subjective", "is brought by his mother who reports progressive abdominal "
+                  "swelling", "attends reporting progressive abdominal swelling"),
+                 (1, "plan", "Counsel mother on strict alcohol abstinence",
+                  "Counsel him on strict alcohol abstinence")),
+    "PT001433": ((1, "subjective", "Mother reports that over the past six weeks Ryan has developed",
+                  "Ryan reports that over the past six weeks he has developed"),
+                 (1, "subjective", "Mother records daily weights", "He records daily weights"),
+                 (1, "plan", "advise mother to report a gain", "advise him to report a gain")),
+    "PT001439": ((1, "subjective", "Parent reports that Rukayat, a 66-year-old woman, had a "
+                  "witnessed", "Rukayat, a woman of sixty-six, had a witnessed"),
+                 (1, "plan", "Counsel parents on supervision around water",
+                  "Counsel her on supervision around water"),
+                 (2, "subjective", "Mother reports that since the emergency department visit",
+                  "Rukayat reports that since the emergency department visit"),
+                 (2, "subjective", "Mother asks whether any treatment is now indicated",
+                  "She asks whether any treatment is now indicated")),
+    "PT001456": ((1, "plan", "Advise parents to seek immediate medical attention",
+                  "Advise him to seek immediate medical attention"),
+                 (2, "subjective", "Parent reports that Willem is feeding well since discharge and "
+                  "has a good appetite", "Willem reports that he is eating well since discharge "
+                  "and has a good appetite"),
+                 (2, "assessment", "now stable with normal growth parameters and no recurrent "
+                  "events", "now stable with no recurrent events"),
+                 (2, "plan", "Advise parents to return urgently", "Advise him to return urgently")),
+    "PT000985": ((1, "subjective", "Mother reports that over the past 6\u202fhours Lwazi has had",
+                  "Lwazi reports that over the past 6\u202fhours he has had"),
+                 (1, "plan", "Admit to the paediatric high\u2011dependency area",
+                  "Admit to the high\u2011dependency unit")),
+    "PT000782": ((1, "plan", "prescribe age\u2011appropriate adrenaline auto\u2011injector",
+                  "prescribe an adrenaline auto\u2011injector"),
+                 (1, "plan", "educate parents on trigger avoidance",
+                  "educate him on trigger avoidance"),
+                 (1, "plan", "advise parents to return sooner", "advise him to return sooner")),
+    # Paediatric reference ranges and infant milestones quoted for an adult.
+    "PT001050": ((1, "hospital_course_narrative", "within normal paediatric ranges",
+                  "within normal adult ranges"),),
+    "PT001052": ((1, "hospital_course_narrative", "vitals were within normal paediatric limits and "
+                  "the patient was eating well, walking independently and engaging in play",
+                  "vitals were within normal limits and the patient was eating well and walking "
+                  "independently"),),
+    "PT001213": ((1, "hospital_course_narrative", "within paediatric reference ranges",
+                  "within adult reference ranges"),),
+    "PT001214": ((1, "hospital_course_narrative", "within paediatric normal limits",
+                  "within normal adult limits"),),
+    "PT000998": ((2, "hospital_course_narrative", "and continued to feed well",
+                  "and continued to eat well"),),
+    "PT001041": ((1, "hospital_course_narrative", "became alert, fed well and was able to sit with "
+                  "support", "became alert, ate well and was able to sit up unaided"),
+                 (1, "discharge_condition", "Alert, feeding well, sitting with support, moving "
+                  "limbs spontaneously", "Alert, eating well, sitting up unaided, moving all "
+                  "limbs")),
     # Prose that quotes an order the record forbids.
     "PT000065": ((13, "hospital_course_narrative",
                   "ketorolac 30\u202fmg q8h", "paracetamol 1\u202fg q6h"),),
@@ -303,8 +420,17 @@ AS_THE_FIELD_IS_REBUILT: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   "amitriptyline 10 mg daily with mild dry mouth and no sedation. Today the "),),
 }
 
+# A visit filed under a condition its own diagnosis contradicts. The planned timeline carries the
+# same label, so it follows.
+AS_THE_VISIT_IS_FILED: Dict[str, Tuple[Tuple[int, str], ...]] = {
+    # A second neonatal admission filed as a fever, diagnosed as acute gastroenteritis.
+    "PT000388": ((2, "Pediatric diarrhea with dehydration"),),
+}
+
 # A diagnosis a visit should code, where its own note already says so.
 AS_THE_DIAGNOSIS_READS: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    # A recurrence coded on the only episode the record holds.
+    "PT000252": ((10, "Meningococcal meningitis, recurrent", "Meningococcal meningitis"),),
     "PT000325": ((8, "Acute ischaemic stroke",
                   "Recurrent acute ischaemic stroke, left middle cerebral artery territory"),),
     "PT000731": ((8, "Chronic Hepatitis B",
@@ -461,6 +587,11 @@ def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
             if settled != written:
                 body[field] = settled
                 changed += 1
+    for event, instead in AS_THE_VISIT_IS_FILED.get(mrn) or ():
+        for encounter in _at(encounters, event):
+            if encounter["metadata"].get("linked_condition") != instead:
+                encounter["metadata"]["linked_condition"] = instead
+                changed += 1
     for event, was, instead in AS_THE_DIAGNOSIS_READS.get(mrn) or ():
         for encounter in _at(encounters, event):
             for diagnosis in encounter["metadata"].get("diagnoses") or []:
@@ -546,6 +677,11 @@ def the_header_settled(patient: Dict[str, Any]) -> int:
         if patient.get(field) != instead:
             patient[field] = instead
             changed += 1
+    for event, instead in AS_THE_VISIT_IS_FILED.get(mrn) or ():
+        for entry in patient.get("expected_event_timeline") or ():
+            if entry.get("event_index") == event and entry.get("linked_condition") != instead:
+                entry["linked_condition"] = instead
+                changed += 1
     household = AS_THE_HOUSEHOLD_READS.get(mrn)
     culture = patient.get("sociocultural") or {}
     if household and culture.get("household_structure") != household:

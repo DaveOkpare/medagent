@@ -26,8 +26,12 @@ from sampling.let_the_bone_drug_be_one_the_kidney_allows import (
 from sampling.let_the_child_be_the_age_the_record_makes_them import (
     AN_INTERVAL, A_CHILD_IS_UNDER, AS_CLOSE_AS_A_NOTE_GETS_IT, the_age_at)
 from sampling.let_the_header_be_written_for_this_record import (
-    A_FIRST_VISIT, MORE_THAN_ONE_CONVERSATION, the_record_screened_for_hiv_and_found_nothing,
-    the_record_treats_hiv)
+    A_FIRST_VISIT, A_MARRIAGE, MORE_THAN_ONE_CONVERSATION, NOBODY_IS_MARRIED_UNDER,
+    THE_SCHEME_ENROLS_THEM_FREE_FROM, WHERE_THE_OLD_ARE_ENROLLED,
+    the_record_screened_for_hiv_and_found_nothing, the_record_treats_hiv)
+from sampling.let_the_narrative_describe_the_body_it_is_about import (
+    AN_ADULT_IS, A_CHILDHOOD_NOUN, AS_AN_ADULT_IS_CALLED, IT_NARRATES_THE_ADMISSION,
+    the_record_settled)
 from sampling.let_no_two_stays_hold_the_same_night import (
     A_BED, it_is_the_same_admission_escalating, the_stays_in)
 
@@ -222,3 +226,120 @@ def test_no_segment_claims_a_condition_the_record_cannot_account_for(cohorts):
                     continue
                 assert any(checks.same_condition(segment.condition, one) for one in held), \
                     f"{mrn} {segment.label}: {segment.condition}"
+
+
+# The childhood algorithm covers the under-fives: its danger signs, its feeding questions and its
+# diarrhoea plans all stop there.
+IMCI_REACHES_TO = 5.0
+A_CHILD_PROTOCOL = re.compile(r"\bIMCI\b|integrated management of childhood|\bplan [ABC]:"
+                              r"|childhood danger sign|under-?five", re.IGNORECASE)
+A_PAEDIATRIC_RANGE = re.compile(r"pae?diatric (?:range|limit|reference|normal)", re.IGNORECASE)
+# What a note calls the patient when the template came from a child's record.
+A_CHILD_IS_THE_PATIENT = re.compile(r"\bthe (?:child|infant|toddler)\b", re.IGNORECASE)
+IT_IS_SOMEBODY_ELSES_CHILD = re.compile(
+    r"\b(?:her|his|their|its|a|an|adult|one)\s*$", re.IGNORECASE)
+HOW_FAR_BACK_A_POSSESSIVE_REACHES = 12
+
+
+def test_no_ghanaian_of_seventy_is_uninsured(cohorts):
+    """Ghana's scheme enrols everyone of that age for nothing, so nobody there is uninsured."""
+    for patients, _, _ in cohorts:
+        for patient in patients:
+            if patient.get("nationality") != WHERE_THE_OLD_ARE_ENROLLED:
+                continue
+            if float(patient.get("age") or 0) < THE_SCHEME_ENROLS_THEM_FREE_FROM:
+                continue
+            assert patient.get("has_insurance"), patient["mrn_no"]
+
+
+def test_nobody_under_eighteen_is_married(cohorts):
+    """A minor's record carries no marriage, cohabitation, widowhood or divorce."""
+    for patients, _, _ in cohorts:
+        for patient in patients:
+            if float(patient.get("age") or 99) >= NOBODY_IS_MARRIED_UNDER:
+                continue
+            assert not A_MARRIAGE.search(str(patient.get("marital_status") or "")), \
+                f"{patient['mrn_no']} at {patient['age']}: {patient['marital_status']}"
+
+
+def test_no_adult_is_called_a_boy_or_a_girl(cohorts):
+    """A figure beside the noun settles it: nobody is a fifty-eight-year-old boy."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            if float(patient.get("age") or 0) < AN_ADULT_IS:
+                continue
+            for encounter in emr.get(patient["mrn_no"]) or ():
+                for written in _prose(encounter):
+                    found = A_CHILDHOOD_NOUN.search(written)
+                    assert not found, (f"{patient['mrn_no']} "
+                                       f"E{encounter['metadata']['event_index']}: {found.group(0)}")
+
+
+def test_no_adults_narrative_calls_the_patient_a_child(cohorts):
+    """The ward narrative describes the body it is about, not a child's."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            if float(patient.get("age") or 0) < AN_ADULT_IS:
+                continue
+            for encounter in emr.get(patient["mrn_no"]) or ():
+                body = (encounter.get("note") or {}).get("note") or {}
+                for field in IT_NARRATES_THE_ADMISSION:
+                    written = body.get(field)
+                    if not isinstance(written, str):
+                        continue
+                    for found in A_CHILD_IS_THE_PATIENT.finditer(written):
+                        lead = written[max(0, found.start()
+                                           - HOW_FAR_BACK_A_POSSESSIVE_REACHES):found.start()]
+                        assert IT_IS_SOMEBODY_ELSES_CHILD.search(lead), \
+                            (f"{patient['mrn_no']} E{encounter['metadata']['event_index']} "
+                             f"[{field}]: {found.group(0)}")
+
+
+def test_the_adult_noun_is_written_for_both_sexes():
+    """The correction needs a word for each sex, or it writes "adult" into a sentence."""
+    assert set(AS_AN_ADULT_IS_CALLED) == {"M", "F"}
+
+
+def test_the_subjective_field_keeps_its_proxy():
+    """"His adult child. The child reports..." is the son who brought him in, and he stays.
+
+    The protection is the field the sentence is in, not the words around it: a proxy speaks in
+    `subjective`, which the correction does not read, and the lead guard alone cannot tell a son
+    from a template.
+    """
+    said = "Etienne arrived with his adult child. The child reports that he drank bleach."
+    patient = {"mrn_no": "PT000000", "age": 79, "sex": "M"}
+    encounters = [{"metadata": {"event_index": 1},
+                   "note": {"note": {"subjective": said,
+                                     "daily_notes": "The child became more comfortable."}}}]
+    the_record_settled(patient, encounters)
+    body = encounters[0]["note"]["note"]
+    assert body["subjective"] == said
+    assert body["daily_notes"] == "The patient became more comfortable."
+    assert "subjective" not in IT_NARRATES_THE_ADMISSION
+
+
+def test_no_childhood_protocol_is_applied_past_the_age_it_covers(cohorts):
+    """IMCI stops at five, so a note on an older child does not quote it."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            if float(patient.get("age") or 0) <= IMCI_REACHES_TO:
+                continue
+            for encounter in emr.get(patient["mrn_no"]) or ():
+                for written in _prose(encounter):
+                    found = A_CHILD_PROTOCOL.search(written)
+                    assert not found, (f"{patient['mrn_no']} at {patient['age']} "
+                                       f"E{encounter['metadata']['event_index']}: {found.group(0)}")
+
+
+def test_no_adult_is_measured_against_a_paediatric_range(cohorts):
+    """An adult's observations are read against adult ranges."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            if float(patient.get("age") or 0) < AN_ADULT_IS:
+                continue
+            for encounter in emr.get(patient["mrn_no"]) or ():
+                for written in _prose(encounter):
+                    found = A_PAEDIATRIC_RANGE.search(written)
+                    assert not found, (f"{patient['mrn_no']} "
+                                       f"E{encounter['metadata']['event_index']}: {found.group(0)}")
