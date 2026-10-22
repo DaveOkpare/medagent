@@ -75,6 +75,10 @@ A_DAY_OR_TWO_BEFORE = 2.0
 AS_IT_READS = "-{days:.0f} days"
 # A conversation already dated this far before the arrival needs no moving.
 IT_IS_ALREADY_BEFORE = 1.0
+# How far into a stay a conversation has to fall before it is one held from the ward. A chat dated
+# on the arrival day itself is the chat that brought the patient in, which is the one record a
+# severe presentation should be resting on, so it keeps its citation.
+A_CHAT_FROM_THE_WARD_IS_AFTER_ARRIVAL = 0.0
 
 
 def _when(offset: Any) -> float:
@@ -116,7 +120,8 @@ def the_admission_it_produced(session: Dict[str, Any], segment: Dict[str, Any],
     stays = the_stays_of(encounters)
     return [index for index in segment.get("linked_emr_event_indices") or []
             if index in stays
-            and 0 <= stays[index] - when <= (nights.get(index) or A_STAY_LASTS)]
+            and A_CHAT_FROM_THE_WARD_IS_AFTER_ARRIVAL < stays[index] - when
+            <= (nights.get(index) or A_STAY_LASTS)]
 
 
 def the_earlier_visit_for(view: Any, segment: Dict[str, Any], when: float,

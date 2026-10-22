@@ -433,7 +433,7 @@ def the_citations_settled(patient: Dict[str, Any], encounters: Sequence[Dict[str
         A count per fault repaired.
     """
     view = checks.build_record(patient, list(encounters), record)
-    return {
+    settled = {
         "a one-off illness from years ago read as the question it left behind":
             the_question_it_left_behind(view, record),
         "the later visit for a problem added beside the older one":
@@ -444,9 +444,14 @@ def the_citations_settled(patient: Dict[str, Any], encounters: Sequence[Dict[str
             the_presentation_rested_on_the_record(view, record),
         "a session's themes rebuilt from what its segments discuss":
             the_themes_settled(record),
-        "a conversation repointed off the visit its whole record revolved around":
-            the_fixation_spread(view, record),
     }
+    # The repairs above add and move citations, so how many conversations a visit now carries is
+    # only visible in a view built after them. Spreading a fixation off a stale view misses the
+    # visit those very repairs pushed over the threshold.
+    view = checks.build_record(patient, list(encounters), record)
+    settled["a conversation repointed off the visit its whole record revolved around"] = \
+        the_fixation_spread(view, record)
+    return settled
 
 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:

@@ -47,12 +47,15 @@ sys.path.insert(0, str(ROOT.parent / "viz"))
 
 from data.corpus_files import write
 from data.mpds_protocols import determinant_code, incident_for, patient_status_for
+import clinical_rules as viewer_rules
 import semantic_checks as checks
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json", "session_seeds.json"),
                 "eval": ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")}
 
+# A visit this many conversations already read is the record's topic, so no more are sent to it.
+IT_IS_ALREADY_THE_TOPIC_AT = viewer_rules.ENCOUNTER_OVERLINK_SEGMENTS - 1
 # The kinds of conversation that read a visit while they answer, and so have to cite one about
 # what they are discussing. A question or an administrative segment reads nothing.
 IT_READS_A_VISIT = checks.LOOKBACK_KINDS | {checks.SegmentKind.CARE_PLAN}
@@ -142,8 +145,25 @@ def the_segments_reading_the_wrong_visit(view: Any) -> List[Any]:
     return loose
 
 
+def how_many_cite(view: Any, index: int) -> int:
+    """How many of a record's conversations already read one visit.
+
+    Args:
+        view: The viewer's assembled record.
+        index: The visit's event index.
+
+    Returns:
+        The number of segments citing it.
+    """
+    return sum(1 for one in view.segments if index in set(one.linked))
+
+
 def the_visit_about_its_topic(view: Any, segment: Any) -> Optional[Any]:
     """The most recent visit a conversation could have read about its own topic.
+
+    A visit the record already revolves around is not offered. Handing it one more conversation
+    trades a mislinked citation for a topic fixation, and the pass that spreads fixations takes it
+    straight back off again.
 
     Args:
         view: The viewer's assembled record.
@@ -154,7 +174,8 @@ def the_visit_about_its_topic(view: Any, segment: Any) -> Optional[Any]:
     """
     candidates = [visit for visit in view.encounters
                   if visit.days <= segment.days
-                  and checks.same_condition(segment.condition, visit.diagnosis_text)]
+                  and checks.same_condition(segment.condition, visit.diagnosis_text)
+                  and how_many_cite(view, visit.index) < IT_IS_ALREADY_THE_TOPIC_AT]
     return max(candidates, key=lambda visit: visit.days, default=None)
 
 
