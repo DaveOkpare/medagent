@@ -6,8 +6,8 @@ not exist, a dose the patient's own weight contradicts, two admissions claiming 
 quoting a weight its own chart denies, an adult given an age counted in months, an HIV-positive
 record reporting a negative test, a qualitative result summarised as a range, a highlight
 quoting a figure its own lab panel denies, one blood sample reporting two cell
-volumes, a blood count that contradicts its own arithmetic, and a result flagged against a range it
-does not sit outside.
+volumes, a blood count that contradicts its own arithmetic, a result flagged against a range it
+does not sit outside, and a highlight naming a panel its own encounter never ran.
 """
 
 import copy
@@ -34,6 +34,9 @@ from sampling.let_the_child_be_the_age_the_record_makes_them import (
     AN_INTERVAL, A_CHILD_IS_UNDER, AS_CLOSE_AS_A_NOTE_GETS_IT, the_age_at)
 from sampling.fix_prescription_errors import WEIGHT_BASED_DOSES, _dose_this_body_wants
 from data.lab_values import outside_range, reading
+from sampling.let_the_header_name_the_panel_the_chart_ran import (
+    A_NAME_WHERE_THE_LETTER_BELONGS, IT_IS_A_PICTURE, IT_STATES_NO_RESULT, the_analyte_restored,
+    the_panels_the_chart_ran, the_test_named)
 from sampling.let_the_header_state_the_result_the_chart_holds import (
     the_highlight_stated, the_panels_of)
 from sampling.draw_the_blood_count_from_its_parts import A_BLOOD_COUNT, the_lines_of
@@ -41,6 +44,7 @@ from sampling.let_the_red_cells_follow_the_count_they_are_part_of import (
     THE_IDENTITY_NEEDS, rounding_can_explain_it, the_half_step_of)
 from sampling.let_one_sample_give_one_cell_volume import (
     THE_COUNT_THAT_MEASURES_IT, _the_volumes_of, the_finding_survives, the_nearest_of)
+from sampling.let_the_header_name_the_panel_the_chart_ran import the_note_mentions
 from sampling.let_the_highlight_quote_the_figure_the_panel_recorded import (
     A_HIGHLIGHT_CORRECTED, A_PANEL_CORRECTED, the_highlight_settled, the_note_quotes,
     the_prose_of, the_values_by_name, they_are_the_same_reading)
@@ -433,6 +437,61 @@ def test_a_counts_unit_is_matched_with_its_own_exponent():
     assert "12" in _unit_pattern("x10^12/L")
     assert "12" not in _unit_pattern("x10^9/L")
     assert _unit_pattern("%") is None
+
+
+def test_no_empty_highlight_names_a_test_the_encounter_has_no_record_of(cohorts):
+    """A highlight that states no result, for a panel the visit never ran, claims nothing."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            encounters = emr.get(patient["mrn_no"]) or []
+            for entry in patient.get("expected_event_timeline") or ():
+                index = (entry.get("event_index") or 0) - 1
+                if not 0 <= index < len(encounters):
+                    continue
+                ran = the_panels_the_chart_ran(encounters[index])
+                prose = the_prose_of(encounters[index])
+                for highlight in ((entry.get("key_highlights") or {}).get("lab_highlights") or ()):
+                    if ":" not in highlight:
+                        continue
+                    name, summary = highlight.split(":", 1)
+                    if summary.strip() not in IT_STATES_NO_RESULT:
+                        continue
+                    assert the_test_named(name.strip()) in ran or the_note_mentions(prose, name.strip()), \
+                        f"{patient['mrn_no']}: {highlight}"
+
+
+def test_no_patient_lends_their_name_to_the_alpha_fetoprotein(cohorts):
+    """The analyte is named for a Greek letter, not for whoever the record happens to be about."""
+    for patients, _, _ in cohorts:
+        for patient in patients:
+            for entry in patient.get("expected_event_timeline") or ():
+                for highlight in ((entry.get("key_highlights") or {}).get("lab_highlights") or ()):
+                    assert not A_NAME_WHERE_THE_LETTER_BELONGS.search(highlight), \
+                        f"{patient['mrn_no']}: {highlight}"
+
+
+def test_the_letter_keeps_whichever_hyphen_the_record_wrote(cohorts):
+    """Restoring the analyte does not also rewrite the hyphen, which would fight the renaming."""
+    assert the_analyte_restored("Betty-Fetoprotein: 6 ng/mL") == "Alpha-Fetoprotein: 6 ng/mL"
+    assert the_analyte_restored("Betty\u2011Fetoprotein: 6 ng/mL") == "Alpha\u2011Fetoprotein: 6 ng/mL"
+    assert the_analyte_restored("Alpha\u2011Fetoprotein: 6 ng/mL") == "Alpha\u2011Fetoprotein: 6 ng/mL"
+
+
+def test_no_picture_is_filed_among_the_results(cohorts):
+    """A chest film and an ECG are not laboratory panels."""
+    for patients, _, _ in cohorts:
+        for patient in patients:
+            for entry in patient.get("expected_event_timeline") or ():
+                for highlight in ((entry.get("key_highlights") or {}).get("lab_highlights") or ()):
+                    assert not IT_IS_A_PICTURE.match(highlight), f"{patient['mrn_no']}: {highlight}"
+
+
+def test_one_test_called_several_things_is_one_test():
+    """The groups are what let a header and a chart that spell a panel differently be compared."""
+    assert the_test_named("Renal Function Panel") == the_test_named("Electrolytes and Renal Function")
+    assert the_test_named("CBC") == the_test_named("Full Blood Count")
+    assert the_test_named("Urinalysis") == the_test_named("Urinalysis (Dipstick)")
+    assert the_test_named("Sputum Smear Microscopy for AFB") != the_test_named("GeneXpert")
 
 
 def test_no_qualitative_result_is_summarised_as_a_range(cohorts):
