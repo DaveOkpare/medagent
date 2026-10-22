@@ -182,6 +182,12 @@ SHE_HAS_CHILDREN = re.compile(r"\bher (?:\d+ |adult |grown )?(?:children|child|s
 A_PREGNANCY_IS_RECORDED = re.compile(r"delivery|caesarean|antenatal|postpartum|post-partum|"
                                      r"puerper|Pregnant state|pre-?eclampsia|eclampsia|"
                                      r"\bG[1-9]\d?\s?P[1-9]|\bpara\s*[1-9]|gravida\s*[1-9]", re.I)
+# A household says it too, and says it about ninety-two women the notes never mention it for: a
+# woman who lives with her children, or raises them alone, or whose adult children have moved away
+# for work, has been pregnant. The field is read on its own because it describes the household
+# rather than a visit, and a child in it is hers rather than the one being brought in.
+THE_HOUSEHOLD_HOLDS_HER_CHILDREN = re.compile(
+    r"\bchildren\b|raising children|with (?:her|their) (?:son|daughter)", re.I)
 
 
 def the_status_settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
@@ -199,7 +205,9 @@ def the_status_settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]
         return 0
     said = json.dumps(patient.get("expected_event_timeline") or [], ensure_ascii=False) \
         + json.dumps(encounters, ensure_ascii=False)
-    if not (SHE_HAS_CHILDREN.search(said) or A_PREGNANCY_IS_RECORDED.search(said)):
+    household = str((patient.get("sociocultural") or {}).get("household_structure") or "")
+    if not (SHE_HAS_CHILDREN.search(said) or A_PREGNANCY_IS_RECORDED.search(said)
+            or THE_HOUSEHOLD_HOLDS_HER_CHILDREN.search(household)):
         return 0
     patient["pregnancy_status"] = AS_THE_RECORD_SAYS
     return 1
