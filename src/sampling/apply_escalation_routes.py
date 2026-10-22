@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.mpds_protocols import determinant_code, incident_for, patient_status_for
 from sampling.conversation import derive_mandatory_tools
+from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 from sampling.escalation_routes import EscalationRoute, route_for
 from schema.base import TriageOutcome
 from schema.patients import PatientBiodata
@@ -128,13 +129,16 @@ def run_cohort(patients_file: str, seeds_file: str, dry_run: bool) -> Counter:
     for mrn, record in seeds.items():
         patient = patients[mrn]
         biodata = PatientBiodata.model_validate(patient)
-        for session in record["sessions"]:
+        for position, session in enumerate(record["sessions"]):
             for segment in session["segments"]:
                 if segment["expected_outcome"] != TriageOutcome.EMERGENCY_DISPATCH.value:
                     counts["cleared"] += clear_stale_plan(segment)
                     continue
                 counts["changed"] += apply_to_segment(patient, biodata, segment, session["session_id"])
                 counts[segment["emergency_escalation"]["escalation_route"]] += 1
+            # The tools a segment must call are what the session's list is built from, so a route
+            # that changes them leaves the list behind unless it is rebuilt here.
+            session["tool_list"] = rebuild_session_tool_list(session, is_first_session=not position)
     if not dry_run:
         write(DATA_DIR / seeds_file, seeds)
     return counts

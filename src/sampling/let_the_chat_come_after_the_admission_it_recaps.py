@@ -15,6 +15,12 @@ own index so that a cohort of post-discharge conversations does not pile onto on
 bounded by the sessions either side of it in the record, so the order of a patient's conversations
 is unchanged, and a session with no room between its neighbours is left where it is and reported.
 
+A dispatch or a first presentation in the session only holds it where it is when it cites the
+admission in question. A session of four segments routinely carries a dispatch about something
+else, and that dispatch says nothing about where the care plan beside it belongs -- a hundred and
+eight recapping conversations were pinned inside the admission they recap by a dispatch that cited
+nothing at all.
+
 Nothing about the conversation changes: the segments, the briefs and the citations are the same
 ones, held a fortnight later. Run the segment clock after this, because the weekday and the clock
 time of every moved session follow its new date.
@@ -32,9 +38,11 @@ from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT.parent / "viz"))
 
 from data.corpus_files import write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
+from semantic_checks import same_condition
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json", "session_seeds.json"),
@@ -57,19 +65,37 @@ IT_CAUSED_THE_ADMISSION = "EMERGENCY_DISPATCH"
 IT_BRINGS_SOMETHING_NEW = ("New Case Presentation", "New Presentation")
 
 
-def it_recaps_rather_than_causes(session: Dict[str, Any]) -> bool:
+def it_recaps_rather_than_causes(session: Dict[str, Any],
+                                 about: Optional[str] = None,
+                                 landed_on: Optional[int] = None) -> bool:
     """Whether a session looks back on the admission rather than sending the patient to it.
+
+    A dispatch or a first presentation only holds the session where it is when it is about the
+    admission in question -- either by citing it, or by presenting the illness it was for. A
+    session of four segments routinely carries a dispatch about something else, and that dispatch
+    says nothing about where the care plan beside it belongs: a hundred and eight recapping
+    conversations were pinned inside the admission they recap by a dispatch for an unrelated
+    illness.
 
     Args:
         session: The session.
+        about: What the admission the session is dated inside was for, where it is known. Without
+            it, any causing segment holds the session, as before.
+        landed_on: That admission's event index, where it is known.
 
     Returns:
         Whether it may be moved.
     """
     for segment in session.get("segments") or []:
-        if str(segment.get("expected_outcome")) == IT_CAUSED_THE_ADMISSION:
+        caused = (str(segment.get("expected_outcome")) == IT_CAUSED_THE_ADMISSION
+                  or str(segment.get("discussion_type")).startswith(IT_BRINGS_SOMETHING_NEW))
+        if not caused:
+            continue
+        if about is None:
             return False
-        if str(segment.get("discussion_type")).startswith(IT_BRINGS_SOMETHING_NEW):
+        if landed_on in (segment.get("linked_emr_event_indices") or []):
+            return False
+        if same_condition(str(segment.get("specific_condition_name") or ""), about):
             return False
     return True
 
@@ -137,6 +163,54 @@ def what_it_lands_on(session: Dict[str, Any],
               for arrival, discharge in (stays[index],)
               if discharge - LANDS_ON_THE_VISIT <= held <= arrival + LANDS_ON_THE_VISIT]
     return min(landed) if landed else None
+
+
+def what_the_admission_was_for(encounters: List[Dict[str, Any]],
+                               index: Optional[int]) -> Optional[str]:
+    """What one admission was for, as the record names it.
+
+    Args:
+        encounters: The patient's visits.
+        index: The admission's event index, or `None`.
+
+    Returns:
+        Its linked condition, its first diagnosis where it has none, or `None` for no index.
+    """
+    if index is None:
+        return None
+    for encounter in encounters:
+        metadata = encounter["metadata"]
+        if metadata["event_index"] != index:
+            continue
+        named = str(metadata.get("linked_condition") or "")
+        if named:
+            return named
+        found = metadata.get("diagnoses") or [{}]
+        return str(found[0].get("name") or "")
+    return None
+
+
+def which_admission_it_lands_on(session: Dict[str, Any],
+                                stays: Dict[int, Tuple[float, float]]) -> Optional[int]:
+    """The event index of the admission a session is dated on top of.
+
+    Args:
+        session: The session.
+        stays: (arrival, discharge) by event index.
+
+    Returns:
+        The index of the admission whose discharge is nearest today, or `None` where the session is
+        clear of all of them.
+    """
+    held = days_ago(session.get("date_offset") or "")
+    if held is None:
+        return None
+    landed = [(discharge, index) for segment in session.get("segments") or []
+              for index in segment.get("linked_emr_event_indices") or []
+              if index in stays
+              for arrival, discharge in (stays[index],)
+              if discharge - LANDS_ON_THE_VISIT <= held <= arrival + LANDS_ON_THE_VISIT]
+    return min(landed)[1] if landed else None
 
 
 def how_long_after(session: Dict[str, Any]) -> int:
@@ -220,7 +294,9 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
         landed_on = what_it_lands_on(session, stays)
         if landed_on is None:
             continue
-        if not it_recaps_rather_than_causes(session):
+        landed_index = which_admission_it_lands_on(session, stays)
+        if not it_recaps_rather_than_causes(
+                session, what_the_admission_was_for(encounters, landed_index), landed_index):
             counted["a chat that sent the ambulance, left where it is"] = counted.get(
                 "a chat that sent the ambulance, left where it is", 0) + 1
             continue

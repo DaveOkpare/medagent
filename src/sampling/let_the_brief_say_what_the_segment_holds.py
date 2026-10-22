@@ -329,14 +329,15 @@ def the_continuity_reading(details: str, segment: Dict[str, Any],
     closes = the_clause_after(details, opens)
     sessions_by_id = {str(session.get("session_id")): session
                       for session in record.get("sessions") or []}
-    said = _continuity_note(segment, sessions_by_id)
-    if said is not None and said.strip() == details[opens:closes].strip():
-        return details
     # A session reference names what that session opens with, which is the one condition a reader
-    # can check it against. The formatter lists everything the session holds, so each reference in
-    # a rebuilt clause is brought back to its opener.
-    return details[:opens] + (_as_the_session_opens(said, sessions_by_id) if said else "") \
-        + details[closes:]
+    # can check it against. The formatter lists everything the session holds, so the clause is
+    # compared against the opener form rather than the formatter's own -- otherwise a clause
+    # already written in the list form matches itself and is left standing.
+    said = _continuity_note(segment, sessions_by_id)
+    wanted = _as_the_session_opens(said, sessions_by_id) if said else ""
+    if wanted.strip() == details[opens:closes].strip():
+        return details
+    return details[:opens] + wanted + details[closes:]
 
 
 def _as_the_session_opens(said: str, sessions_by_id: Dict[str, Dict[str, Any]]) -> str:
@@ -355,7 +356,9 @@ def _as_the_session_opens(said: str, sessions_by_id: Dict[str, Dict[str, Any]]) 
         named = str(opens.get("specific_condition_name") or "")
         return f"{found.group(1)} ({named})" if named else found.group(0)
 
-    return re.sub(r"(S-\d+)\s*\(([^)]*)\)", one, said)
+    # One level of nesting, because a condition's own name may carry brackets: "Iodine deficiency
+    # disorder (goiter)". Stopping at the first bracket leaves the outer one behind.
+    return re.sub(r"(S-\d+)\s*\((?:[^()]|\([^()]*\))*\)", one, said)
 
 
 def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:

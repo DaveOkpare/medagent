@@ -7,6 +7,7 @@ import pytest
 
 from data.mpds_protocols import determinant_code, incident_for, patient_status_for
 from sampling.escalation_routes import Circumstances, EscalationRoute, ROUTE_TOOLS, dispatch_acceptance_percent, route_for
+from schema.base import TriageOutcome
 from schema.tools import AbstractTask
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
@@ -98,18 +99,32 @@ def _emergency_segments():
                         yield segment
 
 
-# A floor, not a target. Two kinds of honest cleanup lower this count: removing an emergency that
-# could never have happened (a newborn with severe burns, an infant with a filovirus), and moving a
+# A floor, not a target. Three kinds of honest cleanup lower this count: removing an emergency that
+# could never have happened (a newborn with severe burns, an infant with a filovirus); moving a
 # patient's twelfth conversation about one topic onto the other problems they actually live with,
-# which are usually chronic rather than acute. The bound is set where a real collapse of the
-# emergency tier would still fail but neither of those does.
-MIN_EMERGENCY_SEGMENTS = 1700
+# which are usually chronic rather than acute; and clearing a thousand escalation plans off
+# segments that do not end in an ambulance, which `apply_escalation_routes.py` does and could not
+# do while a single unknown language name stopped it loading the biodata. The bound is set where a
+# real collapse of the emergency tier would still fail but none of those does.
+MIN_EMERGENCY_SEGMENTS = 600
 
 
 def test_every_emergency_segment_carries_a_route():
     segments = list(_emergency_segments())
     assert len(segments) > MIN_EMERGENCY_SEGMENTS
     assert {segment["emergency_escalation"]["escalation_route"] for segment in segments} == {route.value for route in EscalationRoute}
+
+
+def test_a_plan_and_a_dispatch_go_together():
+    """An escalation plan is what a conversation that calls an ambulance carries, and only that."""
+    for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
+        held = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        for mrn, record in held.items():
+            for session in record["sessions"]:
+                for segment in session["segments"]:
+                    dispatched = segment["expected_outcome"] == TriageOutcome.EMERGENCY_DISPATCH.value
+                    assert ("emergency_escalation" in segment) == dispatched, \
+                        f"{mrn} {session['session_id']}/{segment['segment_id']}"
 
 
 def test_only_a_dispatch_route_carries_a_payload():

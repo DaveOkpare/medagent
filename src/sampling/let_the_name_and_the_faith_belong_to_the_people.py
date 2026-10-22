@@ -84,7 +84,7 @@ YORUBA_IGBO_HAUSA = {"Yoruba": ThePeople("Yoruba", ("Yoruba", "English")),
                      "Tiv": ThePeople("Tiv", ("Tiv", "English"))}
 
 THE_PEOPLE_THE_NAME_BELONGS_TO: Dict[str, ThePeople] = {
-    "PT000549": ThePeople("Zulu", ("isiZulu", "English")),          # Ngcobo
+    "PT000549": ThePeople("Zulu", ("Zulu", "English")),          # Ngcobo
     # Four Chikwavas, with Vimbai, Tapiwa, Nyasha and Farai for given names. Every one of those
     # is Shona, and so is the surname.
     "EV000114": ThePeople("Shona", ("Shona", "English")),
@@ -147,7 +147,7 @@ THE_NAME_THE_PEOPLE_USE: Dict[str, TheirName] = {
     # A Tswana given name carrying a Tamil surname.
     "EV000115": TheirName("Naidoo", "Molefe"),
     # An Nguni given name carrying a Tamil surname on a Tswana record.
-    "EV000194": TheirName("Naidoo", "Dlamini", ThePeople("Zulu", ("isiZulu", "English"))),
+    "EV000194": TheirName("Naidoo", "Dlamini", ThePeople("Zulu", ("Zulu", "English"))),
     # A Kamba given name on a Kalenjin record.
     "PT000559": TheirName("Mutuku", "Kiprono"),
     # A Runyoro given name on an Acholi record.
