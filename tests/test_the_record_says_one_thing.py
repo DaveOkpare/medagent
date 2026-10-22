@@ -4,8 +4,8 @@ Covers the faults no check in `viz/build_graph.py` owns: header prose written fo
 background listing a disease nobody has, a note looking back past a child's birth, a drug that does
 not exist, a dose the patient's own weight contradicts, two admissions claiming one night, a note
 quoting a weight its own chart denies, an adult given an age counted in months, an HIV-positive
-record reporting a negative test, a qualitative result summarised as a range, and a highlight
-quoting a figure its own lab panel denies.
+record reporting a negative test, a qualitative result summarised as a range, a highlight
+quoting a figure its own lab panel denies, and one blood sample reporting two cell volumes.
 """
 
 import copy
@@ -30,8 +30,11 @@ from sampling.let_the_bone_drug_be_one_the_kidney_allows import (
 from sampling.let_the_child_be_the_age_the_record_makes_them import (
     AN_INTERVAL, A_CHILD_IS_UNDER, AS_CLOSE_AS_A_NOTE_GETS_IT, the_age_at)
 from sampling.fix_prescription_errors import WEIGHT_BASED_DOSES, _dose_this_body_wants
+from data.lab_values import reading
 from sampling.let_the_header_state_the_result_the_chart_holds import (
     the_highlight_stated, the_panels_of)
+from sampling.let_one_sample_give_one_cell_volume import (
+    THE_COUNT_THAT_MEASURES_IT, _the_volumes_of, the_finding_survives, the_nearest_of)
 from sampling.let_the_highlight_quote_the_figure_the_panel_recorded import (
     A_HIGHLIGHT_CORRECTED, A_PANEL_CORRECTED, the_highlight_settled, the_note_quotes,
     the_prose_of, the_values_by_name, they_are_the_same_reading)
@@ -339,6 +342,42 @@ def test_a_panel_drawn_twice_keeps_the_figure_the_highlight_chose(cohorts):
     assert any("Hemoglobin 9.4 g/dL" in highlight for highlight in highlights)
     drawn = the_values_by_name(encounters[12])[("Full Blood Count", "hemoglobin")]
     assert len({metric["observed_value"] for metric in drawn}) > 1
+
+
+def test_one_sample_gives_one_cell_volume(cohorts):
+    """A cell volume quoted outside the blood count is one the blood count of that draw recorded."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                measured = _the_volumes_of(encounter, measured=True)
+                quoted = _the_volumes_of(encounter, measured=False)
+                if not measured or not quoted:
+                    continue
+                recorded = {reading(metric["observed_value"]) for metric in measured}
+                for metric in quoted:
+                    assert reading(metric["observed_value"]) in recorded, \
+                        f"{mrn}: {metric['observed_value']} against {sorted(str(f) for f in recorded)}"
+
+
+def test_the_nearest_draw_is_the_one_a_copy_takes(cohorts):
+    """A microcytic copy lands on the microcytic count, not on an arbitrary day of the stay."""
+    drawn = [{"observed_value": "92 fL", "reference_range": "80-100 fL"},
+             {"observed_value": "61 fL", "reference_range": "80-100 fL"}]
+    assert the_nearest_of(drawn, 68.0) == "61 fL"
+    assert the_nearest_of(drawn, 90.0) == "92 fL"
+    assert the_nearest_of(drawn, None) is None
+
+
+def test_a_finding_is_not_turned_into_its_opposite():
+    """Replacing a value is a correction only while it stays on the same side of its range."""
+    macrocytic = {"observed_value": "108 fL", "reference_range": "80-100 fL"}
+    assert not the_finding_survives(macrocytic, "94 fL")
+    assert the_finding_survives(macrocytic, "113 fL")
+
+
+def test_the_blood_count_is_the_panel_that_measures_the_index():
+    """The pass holds the copies to the blood count, not to each other."""
+    assert THE_COUNT_THAT_MEASURES_IT == "Full Blood Count"
 
 
 def test_no_qualitative_result_is_summarised_as_a_range(cohorts):

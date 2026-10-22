@@ -19,10 +19,13 @@ its own results in prose.
     one and the panel is the line that moves. `is_abnormal` is recomputed against the range beside
     it, because a corrected figure can cross it. A random glucose charted at 42.1 mmol/L, which
     nobody survives untreated, is charted so against a note and a header that both say 24.6.
-  * A haemoglobin is never moved this way. The red-cell lines of a blood count are arithmetic on
-    each other -- the haematocrit is the haemoglobin over the mean cell haemoglobin concentration --
-    and moving one of them alone leaves a panel that cannot have come off one sample, so there the
-    highlight follows the panel and the prose is left disagreeing.
+  * Two figures are never moved this way. A haemoglobin is what the red-cell lines of its own
+    blood count are arithmetic on -- the haematocrit is the haemoglobin over the mean cell
+    haemoglobin concentration -- so moving it alone leaves a panel that cannot have come off one
+    sample. And a mean cell volume outside the blood count is a copy of one that
+    `let_one_sample_give_one_cell_volume` holds to the count that measured it; correcting it here
+    from the prose would only set the two passes against each other. For both, the highlight
+    follows the panel instead.
 
 Four things are left alone. A highlight whose label matches no metric of that panel is not quoting
 one. The summaries ("within normal limits") belong to
@@ -70,8 +73,14 @@ A_LABEL_SITS_WITHIN = 40
 # What this pass corrects, as against what it reports having left alone.
 A_HIGHLIGHT_CORRECTED = "a highlight quoting a figure its own panel does not hold"
 A_PANEL_CORRECTED = "a panel figure the note and the header both contradict"
-# Metrics the rest of their own panel is calculated from, so they cannot be moved on their own.
-THE_PANEL_IS_CALCULATED_FROM = {("Full Blood Count", "hemoglobin")}
+# Metrics this pass must not move. A haemoglobin is what the rest of its own panel is calculated
+# from, so it cannot go alone; and a cell volume outside the blood count is a copy of one, which
+# `let_one_sample_give_one_cell_volume` holds to the count that measured it.
+A_FIGURE_ANOTHER_PASS_HOLDS = {
+    ("Full Blood Count", "hemoglobin"),
+    ("Iron Studies", "mcv"),
+    ("Liver Function Tests", "mcv"),
+}
 
 
 def the_values_by_name(encounter: Dict[str, Any]) -> Dict[Tuple[str, str], List[Dict[str, Any]]]:
@@ -259,7 +268,7 @@ def the_item_settled(panel: str, item: str, recorded: Dict[Tuple[str, str], List
     if backs_the_item and the_note_quotes(prose, stored, labelled):
         tally["a note quoting both figures, left alone"] += 1
         return item
-    if backs_the_item and (panel, labelled) not in THE_PANEL_IS_CALCULATED_FROM:
+    if backs_the_item and (panel, labelled) not in A_FIGURE_ANOTHER_PASS_HOLDS:
         the_panel_corrected(metrics, written.strip(), tally)
         return item
     rewritten = _the_item_rewritten(item, written, stored)
