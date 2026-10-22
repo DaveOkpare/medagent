@@ -19,6 +19,10 @@ kilograms has a "BMI recorded in the overweight range". The weight is the figure
 in its own field and the index is derived from it, so the index is recomputed and the weight left
 alone.
 
+A plan letter is told from the verb by the colon after it. "plan C:" and "plan A:" introduce the
+classification; "plan a review at 6 months", "plan a permanent arteriovenous fistula" and "Plan a
+repeat malaria smear" are somebody planning something, and four records read that way.
+
 Usage:
     python src/sampling/let_the_summary_and_the_index_read_for_this_body.py [--dry-run]
 """
@@ -41,6 +45,24 @@ COHORT_FILES = {"main": ("patients.json", "emr.json"),
 
 # Below this age the childhood plans are the right ones.
 A_CHILD_IS_UNDER = 16.0
+
+# A childhood plan names itself with a letter and a colon. Without the colon the word is the verb:
+# "plan a review at 6 months", "plan a permanent arteriovenous fistula", "Plan a repeat malaria
+# smear". Four records in the corpus read that way and none of them is a classification.
+A_CHILDHOOD_PLAN = re.compile(r"\bplan [ABC]:", re.IGNORECASE)
+
+
+def a_childhood_plan_is_named_in(prose: str) -> bool:
+    """Whether a passage names one of the WHO's childhood dehydration plans.
+
+    Args:
+        prose: The passage.
+
+    Returns:
+        `True` where a plan letter is followed by the colon that introduces its treatment, and
+        `False` where "plan" is the verb.
+    """
+    return bool(A_CHILDHOOD_PLAN.search(prose))
 
 # Each childhood plan as a summary writes it, and what the note beneath it actually did. The
 # findings move with the plan, because "drinks poorly" and "skin pinch returns slowly" are read off
