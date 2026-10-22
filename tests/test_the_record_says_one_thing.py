@@ -4,11 +4,13 @@ Covers the faults no check in `viz/build_graph.py` owns: header prose written fo
 background listing a disease nobody has, a note looking back past a child's birth, a drug that does
 not exist, a dose the patient's own weight contradicts, two admissions claiming one night, a note
 quoting a weight its own chart denies, an adult given an age counted in months, an HIV-positive
-record reporting a negative test, and a qualitative result summarised as a range.
+record reporting a negative test, a qualitative result summarised as a range, and a highlight
+quoting a figure its own lab panel denies.
 """
 
 import copy
 import json
+from collections import Counter
 import re
 import sys
 from pathlib import Path
@@ -30,6 +32,9 @@ from sampling.let_the_child_be_the_age_the_record_makes_them import (
 from sampling.fix_prescription_errors import WEIGHT_BASED_DOSES, _dose_this_body_wants
 from sampling.let_the_header_state_the_result_the_chart_holds import (
     the_highlight_stated, the_panels_of)
+from sampling.let_the_highlight_quote_the_figure_the_panel_recorded import (
+    A_HIGHLIGHT_CORRECTED, A_PANEL_CORRECTED, the_highlight_settled, the_note_quotes,
+    the_prose_of, the_values_by_name, they_are_the_same_reading)
 from sampling.let_the_note_weigh_the_body_the_chart_weighed import (
     A_MEASURED_WEIGHT, IT_IS_A_WEIGHT_THAT_CHANGED, IT_IS_THE_BABYS, THE_SAME_BODY_WITHIN_KG)
 from sampling.let_the_header_be_written_for_this_record import (
@@ -287,6 +292,53 @@ def test_no_record_reports_an_hiv_positive_patient_as_negative(cohorts):
                                         found.end() + HOW_FAR_ANOTHER_ANTIGEN_SITS]):
                             continue
                         pytest.fail(f"{mrn} {field}: {found.group(0)}")
+
+
+def test_no_highlight_quotes_a_figure_its_own_panel_denies(cohorts):
+    """A header highlight gives the figure the panel beside it recorded, or none at all."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            encounters = emr.get(patient["mrn_no"]) or []
+            for entry in patient.get("expected_event_timeline") or ():
+                index = (entry.get("event_index") or 0) - 1
+                if not 0 <= index < len(encounters):
+                    continue
+                recorded = the_values_by_name(encounters[index])
+                prose = the_prose_of(encounters[index])
+                for highlight in ((entry.get("key_highlights") or {}).get("lab_highlights") or ()):
+                    left = Counter()
+                    the_highlight_settled(highlight, recorded, prose, left)
+                    assert not left[A_HIGHLIGHT_CORRECTED] and not left[A_PANEL_CORRECTED], \
+                        f"{patient['mrn_no']}: {highlight}"
+
+
+def test_a_reading_written_differently_is_the_same_reading():
+    """Punctuation and a trailing zero do not make two figures two results."""
+    assert they_are_the_same_reading("6.0 mmol/L", "6 mmol/L")
+    assert they_are_the_same_reading("1860 pg/mL", "1,860 pg/mL")
+    assert not they_are_the_same_reading("8.8 g/dL", "9 g/dL")
+    assert not they_are_the_same_reading("6 mmol/L", "6 g/L")
+
+
+def test_a_bare_figure_in_a_note_is_not_a_quotation():
+    """A note has to give the unit beside a figure, or the metric's own name in front of it."""
+    assert not the_note_quotes("admitted 7 days ago, 7 episodes overnight", "7 x10^9/L", "platelet count")
+    assert the_note_quotes("platelets fell to 7 x10^9/L", "7 x10^9/L", "platelet count")
+    assert the_note_quotes("urine protein 2+ on dipstick", "2+", "protein")
+    assert not the_note_quotes("2 litres of fluid given", "2+", "protein")
+
+
+def test_a_panel_drawn_twice_keeps_the_figure_the_highlight_chose(cohorts):
+    """A highlight of a repeated panel reports the draw worth reporting, and is not overwritten."""
+    patients, emr, _ = cohorts[0]
+    encounters = emr["PT000189"]
+    entry = next(entry for entry in next(patient for patient in patients
+                                         if patient["mrn_no"] == "PT000189")["expected_event_timeline"]
+                 if entry["event_index"] == 13)
+    highlights = (entry["key_highlights"] or {})["lab_highlights"]
+    assert any("Hemoglobin 9.4 g/dL" in highlight for highlight in highlights)
+    drawn = the_values_by_name(encounters[12])[("Full Blood Count", "hemoglobin")]
+    assert len({metric["observed_value"] for metric in drawn}) > 1
 
 
 def test_no_qualitative_result_is_summarised_as_a_range(cohorts):
