@@ -29,9 +29,10 @@ def test_a_dose_already_within_tolerance_is_left_alone():
 
 
 def test_a_child_is_dosed_no_lower_than_the_minimum_weight():
+    """A body under the dosing floor is dosed at the floor, and at the small-body rate of 3 mg/kg."""
     order = _order(dosage=1.0)
     assert _dose_by_weight(order, 2.0, Counter())
-    assert order["dosage"] == pytest.approx(12.0)
+    assert order["dosage"] == pytest.approx(15.0)
 
 
 def test_treatment_dose_enoxaparin_follows_the_weight():

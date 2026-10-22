@@ -2,7 +2,9 @@
 
 Covers the faults no check in `viz/build_graph.py` owns: header prose written for another patient, a
 background listing a disease nobody has, a note looking back past a child's birth, a drug that does
-not exist, a dose the patient's own weight contradicts, and two admissions claiming one night.
+not exist, a dose the patient's own weight contradicts, two admissions claiming one night, a note
+quoting a weight its own chart denies, an adult given an age counted in months, an HIV-positive
+record reporting a negative test, and a qualitative result summarised as a range.
 """
 
 import copy
@@ -25,6 +27,11 @@ from sampling.let_the_bone_drug_be_one_the_kidney_allows import (
     A_BISPHOSPHONATE_IS_WITHHELD_UNDER, the_filtration_rate_now)
 from sampling.let_the_child_be_the_age_the_record_makes_them import (
     AN_INTERVAL, A_CHILD_IS_UNDER, AS_CLOSE_AS_A_NOTE_GETS_IT, the_age_at)
+from sampling.fix_prescription_errors import WEIGHT_BASED_DOSES, _dose_this_body_wants
+from sampling.let_the_header_state_the_result_the_chart_holds import (
+    the_highlight_stated, the_panels_of)
+from sampling.let_the_note_weigh_the_body_the_chart_weighed import (
+    A_MEASURED_WEIGHT, IT_IS_A_WEIGHT_THAT_CHANGED, IT_IS_THE_BABYS, THE_SAME_BODY_WITHIN_KG)
 from sampling.let_the_header_be_written_for_this_record import (
     A_FIRST_VISIT, A_MARRIAGE, MORE_THAN_ONE_CONVERSATION, NOBODY_IS_MARRIED_UNDER,
     THE_SCHEME_ENROLS_THEM_FREE_FROM, WHERE_THE_OLD_ARE_ENROLLED,
@@ -45,6 +52,31 @@ A_WEEKLY_BISPHOSPHONATE = re.compile(r"alendronate", re.IGNORECASE)
 # What a milligram order of an inhaled anticholinergic would be: a thousand times the dose.
 TIOTROPIUM_IS_MEASURED_IN = ("mcg", "µg")
 NIFEDIPINE_REACHES_AT_MOST = 90.0
+_GAP = r"[\s\u2011\u2010\u202f\u00a0]*"
+# An age counted in months, which belongs to no adult.
+AN_AGE_IN_MONTHS = re.compile(r"\d+" + _GAP + r"(?:month|week|day)" + _GAP + r"old", re.IGNORECASE)
+AN_HIV_TEST_READ_AS_NEGATIVE = re.compile(
+    r"HIV[^.;\n]{0,70}?(negative|non[\u2011-]?reactive|nonreactive)"
+    r"|(negative|non[\u2011-]?reactive)[^.;\n]{0,25}HIV", re.IGNORECASE)
+# A cryptococcal antigen is reported beside an HIV result and is routinely negative in its own
+# right, on either side of the word.
+IT_IS_ANOTHER_ANTIGEN = re.compile(
+    r"(CrAg|cryptococcal|crypto)[^.;\n]{0,20}negative"
+    r"|negative[^.;\n]{0,20}(CrAg|cryptococcal|crypto)", re.IGNORECASE)
+HOW_FAR_ANOTHER_ANTIGEN_SITS = 30
+
+
+def the_note_of(encounter):
+    """The note's own fields, which sit one level inside `note`."""
+    return (encounter.get("note") or {}).get("note") or {}
+
+
+def the_serology_is_reactive(encounter):
+    """Whether an HIV panel of this encounter came back reactive."""
+    return any("HIV" in (panel.get("panel_name") or "")
+               and any((metric.get("observed_value") or "").lower().startswith("reactive")
+                       for metric in panel.get("metrics") or ())
+               for panel in encounter.get("lab_results") or ())
 
 
 @pytest.fixture(scope="module")
@@ -164,8 +196,8 @@ def test_no_failing_kidney_is_given_a_weekly_bisphosphonate(cohorts):
                         f"{mrn} at eGFR {rate}"
 
 
-def test_every_artesunate_dose_is_within_reach_of_the_weight(cohorts):
-    """Artesunate is 2.4 mg/kg, or 3 mg/kg under twenty kilograms, so no dose is wildly off it."""
+def test_every_artesunate_dose_follows_the_weight_measured_that_day(cohorts):
+    """Artesunate is 2.4 mg/kg, or 3 mg/kg under twenty kilograms, from the day's own weight."""
     for patients, emr, _ in cohorts:
         held = {patient["mrn_no"]: patient for patient in patients}
         for mrn, encounters in emr.items():
@@ -176,9 +208,100 @@ def test_every_artesunate_dose_is_within_reach_of_the_weight(cohorts):
                 for order in encounter.get("medications") or ():
                     if "artesunate" not in order["drug_name"].lower() or not weight:
                         continue
-                    per_kg = order["dosage"] / weight
-                    assert 1.6 <= per_kg <= 4.5, \
-                        f"{mrn} E{encounter['metadata']['event_index']}: {per_kg:.1f} mg/kg"
+                    rule = WEIGHT_BASED_DOSES["artesunate"]
+                    wanted = _dose_this_body_wants(rule, weight)
+                    assert abs(order["dosage"] - wanted) / wanted <= rule["tolerance"], \
+                        f"{mrn} E{encounter['metadata']['event_index']}: " \
+                        f"{order['dosage']} mg for {weight} kg, wanted {wanted} mg"
+
+
+def test_a_small_body_gets_the_higher_dose_per_kilogram():
+    """Under twenty kilograms artesunate is 3 mg/kg, and at or above it 2.4 mg/kg."""
+    rule = WEIGHT_BASED_DOSES["artesunate"]
+    assert _dose_this_body_wants(rule, 19.0) == pytest.approx(57.0)
+    assert _dose_this_body_wants(rule, 20.0) == pytest.approx(48.0)
+
+
+def test_a_treatment_dose_of_enoxaparin_rounds_to_a_syringe_that_exists():
+    """Enoxaparin is dispensed in fixed syringes, so its weight-based dose lands on one."""
+    rule = WEIGHT_BASED_DOSES["enoxaparin"]
+    assert _dose_this_body_wants(rule, 63.6) == pytest.approx(60.0)
+    assert _dose_this_body_wants(rule, 66.6) == pytest.approx(70.0)
+
+
+def test_no_note_quotes_a_weight_its_own_chart_contradicts(cohorts):
+    """A weight a clinician measured is the one the encounter's vitals recorded."""
+    for patients, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                stored = (encounter.get("vitals") or {}).get("weight_kg")
+                if not stored:
+                    continue
+                for field, written in (the_note_of(encounter)).items():
+                    if not isinstance(written, str):
+                        continue
+                    for found in A_MEASURED_WEIGHT.finditer(written):
+                        around = written[max(0, found.start() - 60):found.end() + 20]
+                        if (IT_IS_A_WEIGHT_THAT_CHANGED.search(around)
+                                or IT_IS_THE_BABYS.search(around)):
+                            continue
+                        assert abs(float(found.group(2)) - stored) <= THE_SAME_BODY_WITHIN_KG, \
+                            f"{mrn} {field}: note says {found.group(2)} kg, chart says {stored}"
+
+
+def test_no_adult_record_is_narrated_as_an_infant(cohorts):
+    """A patient of eighteen or more is never given an age counted in months."""
+    for patients, emr, _ in cohorts:
+        held = {patient["mrn_no"]: patient for patient in patients}
+        for mrn, encounters in emr.items():
+            if (held.get(mrn, {}).get("age") or 0) < AN_ADULT_IS:
+                continue
+            for encounter in encounters:
+                for field, written in (the_note_of(encounter)).items():
+                    if not isinstance(written, str):
+                        continue
+                    for found in AN_AGE_IN_MONTHS.finditer(written):
+                        around = written[max(0, found.start() - 70):found.end() + 40]
+                        if IT_IS_THE_BABYS.search(around):
+                            continue
+                        pytest.fail(f"{mrn} {field}: {found.group(0)}")
+
+
+def test_no_record_reports_an_hiv_positive_patient_as_negative(cohorts):
+    """A record that holds HIV never reads a test of it as negative at a reactive encounter."""
+    for patients, emr, _ in cohorts:
+        held = {patient["mrn_no"]: patient for patient in patients}
+        for mrn, encounters in emr.items():
+            if not any("HIV" in condition
+                       for condition in (held.get(mrn, {}).get("medical_conditions") or ())):
+                continue
+            for encounter in encounters:
+                if not the_serology_is_reactive(encounter):
+                    continue
+                for field, written in (the_note_of(encounter)).items():
+                    if not isinstance(written, str):
+                        continue
+                    for found in AN_HIV_TEST_READ_AS_NEGATIVE.finditer(written):
+                        if IT_IS_ANOTHER_ANTIGEN.search(
+                                written[max(0, found.start() - 10):
+                                        found.end() + HOW_FAR_ANOTHER_ANTIGEN_SITS]):
+                            continue
+                        pytest.fail(f"{mrn} {field}: {found.group(0)}")
+
+
+def test_no_qualitative_result_is_summarised_as_a_range(cohorts):
+    """A test whose answer is a word has no normal range for the header to place it within."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            encounters = emr.get(patient["mrn_no"]) or []
+            for entry in patient.get("expected_event_timeline") or ():
+                index = (entry.get("event_index") or 0) - 1
+                if not 0 <= index < len(encounters):
+                    continue
+                panels = the_panels_of(encounters[index])
+                for highlight in ((entry.get("key_highlights") or {}).get("lab_highlights") or ()):
+                    assert the_highlight_stated(highlight, panels, panels) is None, \
+                        f"{patient['mrn_no']}: {highlight}"
 
 
 def test_no_inhaled_anticholinergic_is_ordered_in_milligrams(cohorts):

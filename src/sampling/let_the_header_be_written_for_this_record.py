@@ -81,6 +81,37 @@ A_LINE_FOR_ANOTHER_RECORD: Dict[str, Dict[str, Optional[str]]] = {
     # Heart and lung disease blamed for health problems in a record that holds neither.
     "PT000648": {"stigma_sensitivity": "Defensive when asked about his drinking, and minimizes it "
                  "when asked directly"},
+    # The same deflection in three more records. Two hold a liver or a lung disease that the
+    # drinking does explain, so the deflection moves to something their own life offers: a relief
+    # camp's water for the man displaced to one, and old age for the man of seventy-seven. The
+    # third holds no drinking at all, and an epilepsy a market trader has every reason to hide.
+    "PT000719": {"occupation": "Tailor",
+                 "stigma_sensitivity": "Defensive when asked about his drinking, and blames his "
+                 "health problems on the water and the food at the relief camp"},
+    "PT000739": {"stigma_sensitivity": "Reluctant to let anyone at the market know about his "
+                 "seizures, fearing customers will take them for a spiritual affliction"},
+    "PT000900": {"stigma_sensitivity": "Defensive when asked about his drinking, and blames his "
+                 "health problems solely on his chest and his age"},
+    # The same heart-and-lung deflection in four more records, each holding only part of it: a
+    # mechanic with epilepsy and no drinking at all, a man and a woman in heart failure with no
+    # lung disease, and a pastoralist whose son credits him with a heart condition he has not got.
+    "PT000689": {"stigma_sensitivity": "Reluctant to mention the seizures to anyone at the "
+                 "workshop, in case he is thought unfit to work on a customer's vehicle"},
+    "PT000899": {"stigma_sensitivity": "Defensive when asked about his drinking, and blames his "
+                 "health problems solely on his heart"},
+    "PT000901": {"stigma_sensitivity": "Defensive when asked about her drinking, and blames her "
+                 "health problems solely on her heart"},
+    "PT000720": {"proxy_details": "Son presenting on behalf of his 82-year-old father, whose "
+                 "chest has been bad for years"},
+    # A trade whose name belongs to a woman, in four records of men who do the same work.
+    "PT000769": {"occupation": "Tailor"},
+    "PT001019": {"occupation": "Tailor"},
+    "PT001121": {"occupation": "Tailor"},
+    "PT001238": {"occupation": "Tailor"},
+    # A heart condition in the proxy line of a record whose only illness is a pneumonia.
+    "PT000667": {"proxy_details": "He is currently too breathless to type comfortably with this "
+                 "chest infection, so a close friend is messaging on his behalf describing what "
+                 "he's experiencing"},
     # A lifelong cerebral palsy in a record whose condition is a peripheral neuropathy, carried by a
     # sister on a consult the header files as a neighbour's.
     "PT000662": {"proxy_details": "A neighbour who helps her get about is messaging on her behalf "

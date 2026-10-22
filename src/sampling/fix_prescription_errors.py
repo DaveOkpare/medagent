@@ -72,6 +72,9 @@ INSULIN_RATE_BOUNDS = (1.0, 15.0)
 UNITS_PER_HOUR = DosageUnit.UNITS_PER_HOUR.value
 
 ARTESUNATE_MG_PER_KG = 2.4
+# WHO gives small bodies a higher dose per kilogram, because artesunate clears faster in them.
+ARTESUNATE_MG_PER_KG_FOR_A_SMALL_BODY = 3.0
+A_SMALL_BODY_IS_UNDER_KG = 20.0
 ARTESUNATE_MIN_WEIGHT_KG = 5.0
 TREATMENT_DOSE_ENOXAPARIN_MG_PER_KG = 1.0
 # Drugs dosed by body weight. A fixed total for every patient is the commonest way these go wrong:
@@ -79,14 +82,19 @@ TREATMENT_DOSE_ENOXAPARIN_MG_PER_KG = 1.0
 # hundred-and-ten-kilogram one. `at_frequency` names the schedule that makes the order a weight-based
 # one at all: enoxaparin twelve-hourly is a treatment dose and follows the weight, while enoxaparin
 # once daily is the fixed 40 mg prophylactic dose and must be left alone.
+#
+# `tolerance` is how far the charted total may sit from the weight-based figure before it is the
+# wrong dose rather than rounding to what can be given. Artesunate is drawn by volume from a
+# reconstituted vial, so the figure can follow the weight exactly and a wide tolerance only hides
+# fixed-total errors; enoxaparin comes in fixed syringes, so `step` rounds to one that exists.
 WEIGHT_BASED_DOSES = {
-    "artesunate": {"mg_per_kg": ARTESUNATE_MG_PER_KG, "at_frequency": None},
+    "artesunate": {"mg_per_kg": ARTESUNATE_MG_PER_KG,
+                   "mg_per_kg_for_a_small_body": ARTESUNATE_MG_PER_KG_FOR_A_SMALL_BODY,
+                   "at_frequency": None, "tolerance": 0.05, "step": None},
     "enoxaparin": {"mg_per_kg": TREATMENT_DOSE_ENOXAPARIN_MG_PER_KG,
-                   "at_frequency": Frequency.EVERY_12_HOURS.value},
+                   "mg_per_kg_for_a_small_body": None,
+                   "at_frequency": Frequency.EVERY_12_HOURS.value, "tolerance": 0.2, "step": 10.0},
 }
-# How far a total may sit from the weight-based figure before it is the wrong dose rather than rounding
-# to a vial or a syringe size.
-WEIGHT_DOSE_TOLERANCE = 0.2
 MIN_DOSING_WEIGHT_KG = ARTESUNATE_MIN_WEIGHT_KG
 # Multibacillary leprosy is treated with three drugs; two of them is a regimen that breeds resistance.
 MULTIBACILLARY_LEPROSY = re.compile(r"multibacillary|lepromatous|borderline leproma", re.I)
@@ -144,7 +152,7 @@ def correct_orders(events: List[Dict[str, Any]], weight_kg: Optional[float], tal
 
     Args:
         events: The patient's EMR events, updated in place.
-        weight_kg: The patient's weight, for the orders written per kilogram.
+        weight_kg: The patient's weight, used where an event recorded none of its own.
         tally: Counter of what was corrected, updated in place.
 
     Returns:
@@ -153,12 +161,13 @@ def correct_orders(events: List[Dict[str, Any]], weight_kg: Optional[float], tal
     changed = 0
     for event in events:
         orders = event.get("medications") or []
+        weighed = (event.get("vitals") or {}).get("weight_kg") or weight_kg
         for order in orders:
-            corrections = (_correct_order(order, weight_kg, tally),
+            corrections = (_correct_order(order, weighed, tally),
                            _cap_retinol_in_pregnancy(order, event, tally),
-                           _dose_by_weight(order, weight_kg, tally),
+                           _dose_by_weight(order, weighed, tally),
                            _correct_withdrawal_course(order, tally),
-                           _dose_from_the_weight(order, weight_kg, tally))
+                           _dose_from_the_weight(order, weighed, tally))
             if any(corrections) or _weight_rule(order) is not None:
                 _restate_dose_in_note(event, order)
             changed += sum(1 for corrected in corrections if corrected)
@@ -181,13 +190,35 @@ def _dose_by_weight(order: Dict[str, Any], weight_kg: Optional[float], tally: Co
     rule = _weight_rule(order)
     if rule is None or not weight_kg:
         return False
-    wanted = round(rule["mg_per_kg"] * max(weight_kg, MIN_DOSING_WEIGHT_KG), 1)
+    wanted = _dose_this_body_wants(rule, weight_kg)
     charted = order.get("dosage") or 0.0
-    if abs(charted - wanted) / wanted <= WEIGHT_DOSE_TOLERANCE:
+    if abs(charted - wanted) / wanted <= rule["tolerance"]:
         return False
     order["dosage"] = wanted
     tally["a weight-based dose charted as a fixed amount"] += 1
     return True
+
+
+def _dose_this_body_wants(rule: Dict[str, Any], weight_kg: float) -> float:
+    """The dose a weight-based rule gives this body, rounded to what can be given.
+
+    Args:
+        rule: One entry of `WEIGHT_BASED_DOSES`.
+        weight_kg: The patient's weight.
+
+    Returns:
+        The dose in milligrams.
+    """
+    dosing_weight = max(weight_kg, MIN_DOSING_WEIGHT_KG)
+    for_a_small_body = rule["mg_per_kg_for_a_small_body"]
+    per_kg = rule["mg_per_kg"]
+    if for_a_small_body is not None and dosing_weight < A_SMALL_BODY_IS_UNDER_KG:
+        per_kg = for_a_small_body
+    wanted = per_kg * dosing_weight
+    step = rule["step"]
+    if step:
+        return round(step * round(wanted / step), 1)
+    return round(wanted, 1)
 
 
 def _restate_dose_in_note(event: Dict[str, Any], order: Dict[str, Any]) -> None:
@@ -335,7 +366,7 @@ def _correct_order(order: Dict[str, Any], weight_kg: Optional[float], tally: Cou
         order["dosage"] = standard_mg
         tally["a dose below any real dose of the drug"] += 1
     elif "artesunate" in drug and _is_per_kg_figure(order):
-        order["dosage"] = round(ARTESUNATE_MG_PER_KG * max(weight_kg or 0.0, ARTESUNATE_MIN_WEIGHT_KG), 1)
+        order["dosage"] = _dose_this_body_wants(WEIGHT_BASED_DOSES["artesunate"], weight_kg or 0.0)
         tally["artesunate charted at its per-kilogram figure"] += 1
     elif _above_daily_maximum(drug, order):
         order["dosage"] = DAILY_MAXIMUM_MG[_maximum_key(drug)] / _doses_a_day(order)
