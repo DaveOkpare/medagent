@@ -5,7 +5,9 @@ background listing a disease nobody has, a note looking back past a child's birt
 not exist, a dose the patient's own weight contradicts, two admissions claiming one night, a note
 quoting a weight its own chart denies, an adult given an age counted in months, an HIV-positive
 record reporting a negative test, a qualitative result summarised as a range, a highlight
-quoting a figure its own lab panel denies, and one blood sample reporting two cell volumes.
+quoting a figure its own lab panel denies, one blood sample reporting two cell
+volumes, a blood count that contradicts its own arithmetic, and a result flagged against a range it
+does not sit outside.
 """
 
 import copy
@@ -22,6 +24,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "viz"))
 
 import semantic_checks as checks
+from sampling.redraw_the_shared_panel import _unit_pattern
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_the_background_list_only_what_the_record_holds import (
     the_backgrounds_settled, the_conditions_the_record_accounts_for)
@@ -30,9 +33,12 @@ from sampling.let_the_bone_drug_be_one_the_kidney_allows import (
 from sampling.let_the_child_be_the_age_the_record_makes_them import (
     AN_INTERVAL, A_CHILD_IS_UNDER, AS_CLOSE_AS_A_NOTE_GETS_IT, the_age_at)
 from sampling.fix_prescription_errors import WEIGHT_BASED_DOSES, _dose_this_body_wants
-from data.lab_values import reading
+from data.lab_values import outside_range, reading
 from sampling.let_the_header_state_the_result_the_chart_holds import (
     the_highlight_stated, the_panels_of)
+from sampling.draw_the_blood_count_from_its_parts import A_BLOOD_COUNT, the_lines_of
+from sampling.let_the_red_cells_follow_the_count_they_are_part_of import (
+    THE_IDENTITY_NEEDS, rounding_can_explain_it, the_half_step_of)
 from sampling.let_one_sample_give_one_cell_volume import (
     THE_COUNT_THAT_MEASURES_IT, _the_volumes_of, the_finding_survives, the_nearest_of)
 from sampling.let_the_highlight_quote_the_figure_the_panel_recorded import (
@@ -378,6 +384,55 @@ def test_a_finding_is_not_turned_into_its_opposite():
 def test_the_blood_count_is_the_panel_that_measures_the_index():
     """The pass holds the copies to the blood count, not to each other."""
     assert THE_COUNT_THAT_MEASURES_IT == "Full Blood Count"
+
+
+def test_every_blood_count_agrees_with_its_own_arithmetic(cohorts):
+    """A cell volume is the haematocrit over the red cell count, so any two of them fix the third."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                for panel in encounter.get("lab_results") or ():
+                    if not A_BLOOD_COUNT.search(str(panel.get("panel_name") or "")):
+                        continue
+                    lines = the_lines_of(panel.get("metrics") or [])
+                    if any(name not in lines for name in THE_IDENTITY_NEEDS):
+                        continue
+                    if lines["volume"].figure <= 0 or lines["red cells"].figure <= 0:
+                        continue
+                    assert rounding_can_explain_it(lines), (
+                        f"{mrn}: {lines['red cells'].written} against haematocrit "
+                        f"{lines['haematocrit'].written} and volume {lines['volume'].written}")
+
+
+def test_a_written_figure_claims_the_precision_it_is_written_to():
+    """A haematocrit written 53.8 claims a tenth; one written 54 claims a whole point."""
+    tenths = the_lines_of([{"name": "Haematocrit", "observed_value": "53.8 %"}])["haematocrit"]
+    whole = the_lines_of([{"name": "Haematocrit", "observed_value": "54 %"}])["haematocrit"]
+    assert the_half_step_of(tenths) == pytest.approx(0.05)
+    assert the_half_step_of(whole) == pytest.approx(0.5)
+
+
+def test_every_result_is_flagged_by_its_own_range(cohorts):
+    """`is_abnormal` says what the value and the range beside it say, wherever they compare."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                for panel in encounter.get("lab_results") or ():
+                    for metric in panel.get("metrics") or ():
+                        beyond = outside_range(metric.get("observed_value"),
+                                               metric.get("reference_range"))
+                        if beyond is None:
+                            continue
+                        assert metric.get("is_abnormal") == beyond, (
+                            f"{mrn} {metric.get('name')}: {metric.get('observed_value')} against "
+                            f"{metric.get('reference_range')} flagged {metric.get('is_abnormal')}")
+
+
+def test_a_counts_unit_is_matched_with_its_own_exponent():
+    """A red cell count's figure is never written over a white cell count that happened to hold it."""
+    assert "12" in _unit_pattern("x10^12/L")
+    assert "12" not in _unit_pattern("x10^9/L")
+    assert _unit_pattern("%") is None
 
 
 def test_no_qualitative_result_is_summarised_as_a_range(cohorts):

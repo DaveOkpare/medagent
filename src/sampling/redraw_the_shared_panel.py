@@ -119,10 +119,18 @@ OTHER_WHITE_CELLS_SHARE = 8.0
 STEPS = 96
 # The space a note may put between a figure and its unit, including the narrow one the corpus uses.
 A_GAP = r"(?:\s|\u202f|\u00a0)*"
+# A count's unit carries an exponent, and the exponent is what says which count it is: a white cell
+# count runs in x10^9/L and a red cell count in x10^12/L. Matching the two as one family let a red
+# cell count's new figure be written over a white cell count that happened to hold the old one, so
+# the exponent is read out of the unit and put back into the pattern.
+AN_EXPONENT_UNIT = re.compile(r"[×x]\s*10\s*\^?\s*([0-9\u2070-\u2079]+)", re.I)
+INTO_PLAIN_DIGITS = str.maketrans("\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079",
+                                  "0123456789")
+INTO_SUPERSCRIPTS = str.maketrans("0123456789",
+                                  "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079")
 # A unit as a report writes it, beside the same unit as a note writes it. A report says "x10^9/L"
 # where a note says "×10⁹/L", so units are matched by family rather than character for character.
 UNIT_FAMILIES: Tuple[Tuple[re.Pattern, str], ...] = (
-    (re.compile(r"10\^?(?:9|12)|[×x]\s*10", re.I), r"(?:×|x)\s*10"),
     (re.compile(r"g\s*/\s*dL", re.I), r"g\s*/\s*dL"),
     (re.compile(r"(?:u|µ)mol", re.I), r"(?:u|µ)mol\s*/\s*L"),
     (re.compile(r"mmol", re.I), r"mmol\s*/\s*L"),
@@ -486,6 +494,22 @@ def redraw_panel(patient: Dict[str, Any], event: Dict[str, Any],
 SHARED_UNITS = frozenset({"", "%", "s", "sec", "secs", "second", "seconds"})
 
 
+def _the_exponent_pattern(unit: str) -> Optional[str]:
+    """How a note would write this unit's own exponent, or `None` when it carries none.
+
+    Args:
+        unit: The unit as the report wrote it, e.g. `'x10^12/L'`.
+
+    Returns:
+        A pattern matching that exponent however a note writes it, or `None`.
+    """
+    found = AN_EXPONENT_UNIT.search(unit)
+    if not found:
+        return None
+    digits = found.group(1).translate(INTO_PLAIN_DIGITS)
+    return rf"(?:×|x)\s*10\s*(?:\^\s*{digits}|{digits.translate(INTO_SUPERSCRIPTS)})"
+
+
 def _unit_pattern(unit: str) -> Optional[str]:
     """How a note would write this unit, or `None` when the unit belongs to several measurements.
 
@@ -501,6 +525,9 @@ def _unit_pattern(unit: str) -> Optional[str]:
     """
     if unit.strip().lower() in SHARED_UNITS:
         return None
+    exponent = _the_exponent_pattern(unit)
+    if exponent:
+        return exponent
     return next((written for family, written in UNIT_FAMILIES if family.search(unit)), None)
 
 

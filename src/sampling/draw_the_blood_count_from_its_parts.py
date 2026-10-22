@@ -172,8 +172,17 @@ def _as_written(figure: float, like: str) -> str:
     return f"{figure:.{places}f}"
 
 
-def _restated(line: Line, figure: float) -> Optional[Restated]:
-    """Put a figure into one line of a count, reporting what a note should now say."""
+def the_line_restated(line: Line, figure: float) -> Optional[Restated]:
+    """Put a figure into one line of a count, reporting what a note should now say.
+
+    Args:
+        line: The line to write into, updated in place.
+        figure: The figure it should hold.
+
+    Returns:
+        What a note quoting the old figure should now say, or `None` where the written
+        value is unchanged.
+    """
     was = line.written
     now = _as_written(figure, was)
     if now == was:
@@ -211,28 +220,28 @@ def the_red_cells_redrawn(lines: Dict[str, Line], key: str) -> List[Restated]:
     # Rounded to the precision the report writes before anything is derived from them. Deriving
     # from the unrounded figures and then writing them rounded leaves the written count implying
     # slightly different numbers, so the next run of this pass computes something else again.
-    wanted_volume = _to_the_precision_of(
+    wanted_volume = to_the_precision_of(
         within_the_same_rung(volume, THE_RUNGS_OF_CELL_VOLUME,
                              a_reproducible_fraction(key, "volume")), lines, "volume")
-    wanted_concentration = _to_the_precision_of(
+    wanted_concentration = to_the_precision_of(
         within_the_same_rung(concentration, THE_RUNGS_OF_CONCENTRATION,
                              a_reproducible_fraction(key, "concentration")), lines, "concentration")
-    haematocrit = _to_the_precision_of(
+    haematocrit = to_the_precision_of(
         haemoglobin.figure * 100.0 / wanted_concentration, lines, "haematocrit")
     wanted = {"volume": wanted_volume, "concentration": wanted_concentration,
               "haematocrit": haematocrit,
               "red cells": haematocrit * 10.0 / wanted_volume,
               "cell haemoglobin": wanted_volume * wanted_concentration / 100.0}
-    restated = [_restated(lines[name], figure) for name, figure in wanted.items() if name in lines]
+    restated = [the_line_restated(lines[name], figure) for name, figure in wanted.items() if name in lines]
     width = lines.get("width")
     if width is not None:
-        restated.append(_restated(width, within_the_same_rung(
+        restated.append(the_line_restated(width, within_the_same_rung(
             width.figure, THE_RUNGS_OF_DISTRIBUTION_WIDTH,
             a_reproducible_fraction(key, "width"))))
     return [item for item in restated if item]
 
 
-def _to_the_precision_of(figure: float, lines: Dict[str, Line], name: str) -> float:
+def to_the_precision_of(figure: float, lines: Dict[str, Line], name: str) -> float:
     """One figure rounded to the number of places the report writes that line to.
 
     Args:
@@ -272,8 +281,16 @@ def _the_morphology_of(lines: Dict[str, Line], haemoglobin: float) -> Optional[T
     return size, strength
 
 
-def _the_lines_of(metrics: Sequence[Dict[str, Any]]) -> Dict[str, Line]:
-    """Each red cell line of a count, by the name this pass calls it."""
+def the_lines_of(metrics: Sequence[Dict[str, Any]]) -> Dict[str, Line]:
+    """Each red cell line of a count, by the name this pass calls it.
+
+    Args:
+        metrics: One panel's metrics.
+
+    Returns:
+        The lines the count reports, keyed by `haemoglobin`, `haematocrit`, `red cells`,
+        `volume`, `cell haemoglobin`, `concentration` and `width`.
+    """
     named = {"haemoglobin": HAEMOGLOBIN, "haematocrit": HAEMATOCRIT, "red cells": RED_CELLS,
              "volume": CELL_VOLUME, "cell haemoglobin": CELL_HAEMOGLOBIN,
              "concentration": CELL_CONCENTRATION, "width": DISTRIBUTION_WIDTH}
@@ -304,7 +321,7 @@ def redrawn(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
                 continue
             metrics = panel.get("metrics") or []
             key = f"{mrn}:{visit}:{position}"
-            restated = the_red_cells_redrawn(_the_lines_of(metrics), key)
+            restated = the_red_cells_redrawn(the_lines_of(metrics), key)
             if not restated:
                 continue
             _restate_throughout(encounter, restated)
