@@ -96,6 +96,74 @@ AS_THE_BODY_IS_DESCRIBED: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   "Physical exam: well\u2011nourished elderly woman"),),
 }
 
+# A note claiming a history its own record does not support: a comorbidity list written for another
+# patient, an illness called established at a visit earlier than the one that diagnoses it, a
+# severity word the figure beside it contradicts. Each was read against the record's own timeline.
+AS_THE_RECORD_ALLOWS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    # Epilepsy cannot both be stable on carbamazepine and be confirmed by this visit.
+    "PT000088": ((1, "assessment",
+                  "Eseza has epilepsy that remains clinically stable on carbamazepine, with two or "
+                  "more unprovoked generalized tonic\u2011clonic seizures confirming the diagnosis.",
+                  "Eseza has epilepsy, diagnosed some years ago on two or more unprovoked "
+                  "generalized tonic\u2011clonic seizures, and it remains clinically stable on "
+                  "carbamazepine."),),
+    # Hashimoto's is diagnosed at E3 and the lupus at E5, both after this visit, so neither can be
+    # stable on a treatment nobody has started.
+    "PT000169": ((2, "assessment",
+                  " Co\u2011morbid Hashimoto\u2019s thyroiditis (stable on levothyroxine) and "
+                  "systemic lupus erythematosus (stable on hydroxychloroquine) are unchanged.", ""),),
+    # The Alzheimer's disease is diagnosed at E2, six months after this visit, which is the visit
+    # whose own history is "increasingly forgetful over the past several years".
+    "PT000446": ((1, "subjective", "She is aware of her Alzheimer\u2019s disease and diabetes but "
+                  "feels her condition is stable.",
+                  "She is aware of her diabetes and feels her condition is stable; her daughter "
+                  "adds that she has been growing more forgetful."),
+                 (1, "objective", "unable to recall three\u2011word list (consistent with known "
+                  "dementia)",
+                  "unable to recall three\u2011word list, which her daughter says has been "
+                  "worsening"),
+                 (1, "assessment", "Cardiovascular risk is amplified by co\u2011morbid "
+                  "Alzheimer\u2019s disease, type\u202f2 diabetes mellitus (controlled), and "
+                  "advanced heart failure (symptom\u2011controlled).",
+                  "Cardiovascular risk is amplified by co\u2011morbid type\u202f2 diabetes "
+                  "mellitus (controlled) and advanced heart failure (symptom\u2011controlled).")),
+    # An eGFR of 25 is stage 4, which the record codes as severe in the same breath.
+    "PT000467": ((2, "assessment", "eGFR of 25\u202fmL/min/1.73m2 are consistent with moderate "
+                  "impairment", "eGFR of 25\u202fmL/min/1.73m2 are consistent with severe "
+                  "impairment"),),
+    # A routine follow-up on a drug started at the previous visit is not a new diagnosis.
+    "PT000342": ((1, "subjective", "is moderately anxious about the new diagnosis",
+                  "is moderately anxious about what the reading means"),),
+    # Comorbidity lists belonging to other records: a hydrocele review, a prostate cancer, a breast
+    # cancer, a Parkinson's disease, an Alzheimer's disease and a status epilepticus, each given the
+    # problem list of somebody else.
+    "PT000148": ((5, "assessment", "type\u20112 diabetes mellitus, Alzheimer\u2019s disease do not "
+                  "currently impact", "type\u20112 diabetes mellitus do not currently impact"),),
+    "PT000694": ((1, "assessment", " His comorbidities of Hashimoto\u2019s thyroiditis with "
+                  "hypothyroidism, latent autoimmune diabetes in adults and late\u2011onset "
+                  "systemic lupus erythematosus remain stable.",
+                  " He carries no other chronic illness, which leaves androgen deprivation and "
+                  "bone\u2011directed therapy as the whole of his treatment burden."),),
+    "PT000704": ((2, "assessment", "Co\u2011morbidities: Hashimoto's thyroiditis with "
+                  "hypothyroidism \u2013 all currently well controlled.",
+                  "Co\u2011morbidities: none recorded."),),
+    "PT000736": ((1, "assessment", "currently stable, superimposed on known atrial fibrillation.",
+                  "currently stable, and she carries no other chronic illness."),),
+    "PT000708": ((1, "assessment", "2. Co\u2011morbidities:  \u2013 all stable.",
+                  "2. Co\u2011morbidity: Parkinson\u2019s disease \u2013 stable, with no change "
+                  "in his motor fluctuations or his gait."),),
+    "PT000689": ((1, "assessment", "in a 34\u2011year\u2011old man with longstanding COPD, chronic "
+                  "heart failure, persistent atrial fibrillation, alcohol use disorder and liver "
+                  "cirrhosis.", "in a 34\u2011year\u2011old man with longstanding epilepsy."),
+                 (1, "daily_notes", "optimisation of his chronic cardiac and respiratory "
+                  "conditions, and discharge planning pending social assessment.",
+                  "and discharge planning once the social assessment is complete.")),
+    # Mixed dementia, not an HIV infection the record never tests positive for.
+    "PT000696": ((2, "assessment", "moderate Alzheimer\u2019s disease dementia superimposed on "
+                  "chronic HIV infection.",
+                  "moderate dementia of mixed Alzheimer\u2019s and vascular type."),),
+}
+
 # A field rebuilt from a marker rather than by replacing a passage: everything from the marker
 # onward is kept and the opening is written in front of it. Used where the passage to replace runs
 # over several lines and mixes ordinary spaces with the narrow ones the notes join figures with,
@@ -162,16 +230,8 @@ def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
             if settled != written:
                 body[field] = settled
                 changed += 1
-    for event, field, was, instead in AS_THE_BODY_IS_DESCRIBED.get(mrn) or ():
-        for encounter in _at(encounters, event):
-            body = (encounter.get("note") or {}).get("note") or {}
-            written = body.get(field)
-            if not isinstance(written, str):
-                continue
-            settled = the_passage_settled(written, was, instead)
-            if settled != written:
-                body[field] = settled
-                changed += 1
+    for table in (AS_THE_BODY_IS_DESCRIBED, AS_THE_RECORD_ALLOWS):
+        changed += _the_readings_applied(encounters, table.get(mrn) or ())
     for event, field, marker, opening in AS_THE_FIELD_IS_REBUILT.get(mrn) or ():
         for encounter in _at(encounters, event):
             body = (encounter.get("note") or {}).get("note") or {}
@@ -194,6 +254,31 @@ def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
             kept = [order for order in held if order.get("drug_name") != drug]
             if len(kept) != len(held):
                 encounter["medications"] = kept
+                changed += 1
+    return changed
+
+
+def _the_readings_applied(encounters: Sequence[Dict[str, Any]],
+                          readings: Sequence[Tuple[int, str, str, str]]) -> int:
+    """Replace one passage per reading, in place.
+
+    Args:
+        encounters: The patient's visits, corrected in place.
+        readings: Event, field, the passage as written, and what it should read.
+
+    Returns:
+        How many fields changed.
+    """
+    changed = 0
+    for event, field, was, instead in readings:
+        for encounter in _at(encounters, event):
+            body = (encounter.get("note") or {}).get("note") or {}
+            written = body.get(field)
+            if not isinstance(written, str):
+                continue
+            settled = the_passage_settled(written, was, instead)
+            if settled != written:
+                body[field] = settled
                 changed += 1
     return changed
 

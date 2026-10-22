@@ -28,6 +28,16 @@ DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "session_seeds.json"),
                 "eval": ("patient_eval.json", "session_seeds_eval.json")}
 
+# A presentation the record already holds, with the visit it should be read against. The corpus has
+# a discussion type for exactly this -- a problem coming back the way it came before -- and the
+# viewer reads a plain new presentation of an illness already on file as a contradiction.
+IT_IS_GROUNDED_IN_A_PAST_VISIT = ("New Presentation Contextually Grounded in a Past EMR "
+                                  "Visit/Admission (e.g. 'it's back like last time')")
+AS_THE_SEGMENT_IS_GROUNDED: Tuple[Tuple[str, str, str, int], ...] = (
+    # Silicosis presented as new, with two earlier clinic visits for it on the record.
+    ("PT000104", "S-008", "SEG-01", 7),
+)
+
 # Record number, session, segment, the topic as written, and the topic the cited visit supports.
 AS_THE_SEGMENT_IS_ABOUT: Tuple[Tuple[str, str, str, str, str], ...] = (
     # A life-threatening head injury in a record whose only critical admission is a cholera
@@ -35,6 +45,39 @@ AS_THE_SEGMENT_IS_ABOUT: Tuple[Tuple[str, str, str, str, str], ...] = (
     ("EV000095", "S-002", "SEG-01", "Severe Traumatic Brain Injury",
      "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)"),
 )
+
+
+def _the_segment(seeds: Dict[str, Any], mrn: str, session_id: str,
+                 segment_id: str) -> Tuple[Any, Any]:
+    """One session and one of its segments, or a pair of `None` where the record has neither.
+
+    Args:
+        seeds: The cohort's conversations.
+        mrn: The record number.
+        session_id: The session to find.
+        segment_id: The segment within it.
+
+    Returns:
+        The session and the segment.
+    """
+    sessions = {str(one.get("session_id")): one
+                for one in (seeds.get(mrn) or {}).get("sessions") or ()}
+    session = sessions.get(session_id)
+    if session is None:
+        return None, None
+    found = next((one for one in session.get("segments") or ()
+                  if str(one.get("segment_id")) == segment_id), None)
+    return session, found
+
+
+def _the_brief_rebuilt(segment: Dict[str, Any], patient: Dict[str, Any],
+                       session: Dict[str, Any], seeds: Dict[str, Any]) -> None:
+    """Write one segment's brief again from the segment as it now stands."""
+    sessions = {str(one.get("session_id")): one
+                for one in (seeds.get(patient["mrn_no"]) or {}).get("sessions") or ()}
+    timeline = {entry.get("event_index"): entry
+                for entry in patient.get("expected_event_timeline") or ()}
+    segment["details"] = build_segment_details(segment, patient, session, timeline, sessions)
 
 
 def the_topics_settled(seeds: Dict[str, Any], patients: Dict[str, Dict[str, Any]]) -> int:
@@ -55,23 +98,42 @@ def the_topics_settled(seeds: Dict[str, Any], patients: Dict[str, Dict[str, Any]
     for mrn, session_id, segment_id, was, instead in AS_THE_SEGMENT_IS_ABOUT:
         if mrn not in patients:
             continue
-        record = seeds.get(mrn) or {}
-        sessions = {str(one.get("session_id")): one for one in record.get("sessions") or ()}
-        timeline = {entry.get("event_index"): entry
-                    for entry in patients[mrn].get("expected_event_timeline") or ()}
-        session = sessions.get(session_id)
-        if session is None:
+        session, segment = _the_segment(seeds, mrn, session_id, segment_id)
+        if segment is None or segment.get("specific_condition_name") != was:
             continue
-        for segment in session.get("segments") or ():
-            if str(segment.get("segment_id")) != segment_id:
-                continue
-            if segment.get("specific_condition_name") != was:
-                continue
-            segment["specific_condition_name"] = instead
-            segment.pop("speaker", None)
-            segment["details"] = build_segment_details(segment, patients[mrn], session, timeline,
-                                                       sessions)
-            changed += 1
+        segment["specific_condition_name"] = instead
+        segment.pop("speaker", None)
+        _the_brief_rebuilt(segment, patients[mrn], session, seeds)
+        changed += 1
+    return changed
+
+
+def the_presentations_grounded(seeds: Dict[str, Any],
+                               patients: Dict[str, Dict[str, Any]]) -> int:
+    """Read a presentation the record already holds as the grounded one it is, in place.
+
+    Args:
+        seeds: The cohort's conversations, corrected in place.
+        patients: The cohort's biodata, by record number.
+
+    Returns:
+        How many segments changed.
+    """
+    changed = 0
+    for mrn, session_id, segment_id, event in AS_THE_SEGMENT_IS_GROUNDED:
+        if mrn not in patients:
+            continue
+        session, segment = _the_segment(seeds, mrn, session_id, segment_id)
+        if segment is None:
+            continue
+        cited = sorted(set(segment.get("linked_emr_event_indices") or ()) | {event})
+        if (segment.get("discussion_type") == IT_IS_GROUNDED_IN_A_PAST_VISIT
+                and segment.get("linked_emr_event_indices") == cited):
+            continue
+        segment["discussion_type"] = IT_IS_GROUNDED_IN_A_PAST_VISIT
+        segment["linked_emr_event_indices"] = cited
+        _the_brief_rebuilt(segment, patients[mrn], session, seeds)
+        changed += 1
     return changed
 
 
@@ -82,10 +144,14 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     seeds = json.loads(path.read_text(encoding="utf-8"))
     patients = {patient["mrn_no"]: patient for patient in
                 json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
-    changed = the_topics_settled(seeds, patients)
-    if changed and not dry_run:
+    counted = {"a topic brought to what the cited visit is about":
+               the_topics_settled(seeds, patients),
+               "a presentation read against the visit that already records it":
+               the_presentations_grounded(seeds, patients)}
+    counted = {reason: how_many for reason, how_many in counted.items() if how_many}
+    if counted and not dry_run:
         write(path, seeds)
-    return {"a topic brought to what the cited visit is about": changed} if changed else {}
+    return counted
 
 
 def main() -> None:
