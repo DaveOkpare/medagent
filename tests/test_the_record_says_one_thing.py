@@ -34,6 +34,8 @@ from sampling.let_the_child_be_the_age_the_record_makes_them import (
     AN_INTERVAL, A_CHILD_IS_UNDER, AS_CLOSE_AS_A_NOTE_GETS_IT, the_age_at)
 from sampling.fix_prescription_errors import WEIGHT_BASED_DOSES, _dose_this_body_wants
 from data.lab_values import outside_range, reading
+from sampling.let_the_screening_note_be_about_the_adult_screened import (
+    AN_ADULT_ARM_IS_WIDER_THAN_CM, A_MEASURE_ONLY_A_CHILD_IS_GIVEN)
 from sampling.let_the_chart_record_the_result_the_header_reports import (
     Template, it_reads_against, the_abnormality_of, the_lines_the_header_states,
     the_panel_written, the_templates_of)
@@ -543,6 +545,83 @@ def test_a_panels_template_is_the_shape_the_corpus_writes_most(cohorts):
     blood_count = templates[the_test_named("Full Blood Count")]
     assert len(blood_count.lines) > 3, [name for name, _ in blood_count.lines]
     assert all(limits for _, limits in blood_count.lines)
+
+
+# A mid-upper-arm circumference is a routine adult nutrition screen and reads 25-32 cm in these
+# records; only a figure in a small child's range is somebody else's measurement.
+AN_ARM_CIRCUMFERENCE_STATED = re.compile(
+    r"(?i)(?:MUAC|mid[\s\u2011-]*upper[\s\u2011-]*arm(?:\s+circumference)?)[^0-9\n]{0,24}(\d+(?:\.\d+)?)")
+A_GROWTH_CHART = re.compile(r"(?i)\d+(?:st|nd|rd|th)\s*(?:centile|percentile)|\bcentile\b")
+IT_IS_A_CHILD_FAILING_TO_GROW = re.compile(r"(?i)poor weight gain|failure to thrive|faltering growth")
+IT_IS_SOMEBODY_ELSES_INFANT = re.compile(r"(?i)\b(?:infant|baby|newborn|neonate)\b")
+
+
+def test_no_adult_chart_records_a_childs_measurement(cohorts):
+    """A head circumference is taken in infancy, and a child's arm circumference is not an adult's."""
+    for patients, emr, _ in cohorts:
+        held = {patient["mrn_no"]: patient for patient in patients}
+        for mrn, encounters in emr.items():
+            if (held.get(mrn, {}).get("age") or 0) < AN_ADULT_IS:
+                continue
+            for encounter in encounters:
+                vitals = encounter.get("vitals") or {}
+                assert vitals.get("head_cm") is None, f"{mrn}: head {vitals.get('head_cm')}"
+                arm = vitals.get("muac_cm")
+                assert arm is None or arm >= AN_ADULT_ARM_IS_WIDER_THAN_CM, f"{mrn}: MUAC {arm}"
+
+
+def test_the_measures_only_a_child_is_given_are_named():
+    """The pass clears exactly the two fields a grown body has no reading for."""
+    assert A_MEASURE_ONLY_A_CHILD_IS_GIVEN == ("head_cm", "muac_cm")
+
+
+def test_no_adult_note_plots_a_weight_on_a_growth_chart(cohorts):
+    """A centile line is a child's chart; an adult's weight is reported against a previous one."""
+    for patients, emr, _ in cohorts:
+        held = {patient["mrn_no"]: patient for patient in patients}
+        for mrn, encounters in emr.items():
+            if (held.get(mrn, {}).get("age") or 0) < AN_ADULT_IS:
+                continue
+            for encounter in encounters:
+                for field, written in the_note_of(encounter).items():
+                    if not isinstance(written, str):
+                        continue
+                    found = A_GROWTH_CHART.search(written)
+                    assert found is None, f"{mrn} {field}: {found.group(0)}"
+
+
+def test_no_adult_note_states_a_small_childs_arm_circumference(cohorts):
+    """An arm circumference is measured in adults too; a figure under the adult range is not theirs."""
+    for patients, emr, _ in cohorts:
+        held = {patient["mrn_no"]: patient for patient in patients}
+        for mrn, encounters in emr.items():
+            if (held.get(mrn, {}).get("age") or 0) < AN_ADULT_IS:
+                continue
+            for encounter in encounters:
+                for field, written in the_note_of(encounter).items():
+                    if not isinstance(written, str):
+                        continue
+                    for found in AN_ARM_CIRCUMFERENCE_STATED.finditer(written):
+                        assert float(found.group(1)) >= AN_ADULT_ARM_IS_WIDER_THAN_CM, \
+                            f"{mrn} {field}: {found.group(0)}"
+
+
+def test_no_adult_is_described_as_failing_to_grow(cohorts):
+    """Poor weight gain is how a clinic describes a child; an adult loses weight."""
+    for patients, emr, _ in cohorts:
+        held = {patient["mrn_no"]: patient for patient in patients}
+        for mrn, encounters in emr.items():
+            if (held.get(mrn, {}).get("age") or 0) < AN_ADULT_IS:
+                continue
+            for encounter in encounters:
+                for field, written in the_note_of(encounter).items():
+                    if not isinstance(written, str):
+                        continue
+                    for found in IT_IS_A_CHILD_FAILING_TO_GROW.finditer(written):
+                        around = written[max(0, found.start() - 120):found.end() + 40]
+                        if IT_IS_SOMEBODY_ELSES_INFANT.search(around):
+                            continue
+                        pytest.fail(f"{mrn} {field}: {found.group(0)}")
 
 
 def test_no_qualitative_result_is_summarised_as_a_range(cohorts):
