@@ -52,6 +52,7 @@ from data.corpus_files import write
 from schema.base import derive_triage_category
 from schema.conversations import TriageOutcome
 from sampling.add_segment_details import _SEVERITY_LAY
+from sampling.appointment_negotiation import is_urgent
 from sampling.let_the_chat_cite_the_visit_it_is_about import the_severity_clause_settled
 from sampling.what_a_chat_topic_is_coded_as import words_loosely_of
 
@@ -98,6 +99,14 @@ A_STABLE_REVIEW_IS = "Stable"
 AS_BAD_AS_IT_GETS = ("N/A", "None", "Stable", "Mild", "Moderate", "Severe", "Life Threatening")
 AN_EMERGENCY_IS_CLAIMED = "Life Threatening"
 A_STABLE_VISIT_IS_CALLED = "Chronic - Stable"
+# An administrative request that books an appointment has completed an administrative task, and
+# the corpus codes seventy-four of them that way. Three say instead that the patient's question
+# was answered and no action followed, while mandating the two scheduling tools and holding a
+# negotiated booking with offered slots; their own triage category already reads `admin`, which
+# no outcome they carry derives.
+AN_ADMINISTRATIVE_REQUEST = "Administrative/Navigational"
+THE_TASK_ITSELF = "ADMIN_TASK_COMPLETED"
+IT_BOOKED_SOMETHING = ("check_appointment_availability", "schedule_appointment")
 # What correcting a belief comes to: a question answered.
 A_QUESTION_ANSWERED = "INFORMATION_PROVIDED_NO_ACTION"
 AND_THAT_IS_ROUTINE = "routine"
@@ -236,6 +245,7 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
     severity = the_severity_of(encounters)
     counted = {"sent urgently": 0, "severity put to the visit": 0,
                "the brief reading the severity the field holds": 0,
+               "an administrative task said to be only described": 0,
                "answered rather than referred": 0,
                "given an outcome a presentation can have": 0,
                "sent at the urgency its severity claims": 0,
@@ -245,6 +255,42 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
             for correction in _the_urgency_of(segment, known, acuity, severity):
                 counted[correction] += 1
     return counted
+
+
+def it_completed_the_task_it_was_asked_for(segment: Dict[str, Any]) -> bool:
+    """Whether an administrative request ended in the task being done rather than described.
+
+    Args:
+        segment: The conversation.
+
+    Returns:
+        Whether it is an administrative request that books an appointment and says otherwise.
+    """
+    if not str(segment.get("discussion_type") or "").startswith(AN_ADMINISTRATIVE_REQUEST):
+        return False
+    if str(segment.get("expected_outcome")) == THE_TASK_ITSELF:
+        return False
+    if not segment.get("appointment_booking"):
+        return False
+    return set(IT_BOOKED_SOMETHING) <= set(segment.get("mandatory_tools") or ())
+
+
+def the_booking_would_keep_its_slots(segment: Dict[str, Any], instead: str) -> bool:
+    """Whether changing an outcome leaves a booked conversation holding slots it may hold.
+
+    A slot belongs to a triage class, and `appointment_negotiation.is_urgent` decides which by
+    reading the outcome and comparing it with one value. An outcome that is not urgent either way
+    leaves the class alone, which is what makes this change safe on a conversation the earlier
+    guard otherwise protects.
+
+    Args:
+        segment: The conversation.
+        instead: The outcome it would take.
+
+    Returns:
+        Whether the booking still holds.
+    """
+    return is_urgent(segment) == is_urgent({**segment, "expected_outcome": instead})
 
 
 def the_brief_states_another_severity(segment: Dict[str, Any]) -> bool:
@@ -312,6 +358,10 @@ def _the_urgency_of(segment: Dict[str, Any], known: Set[str], acuity: Dict[int, 
                 str(segment.get("severity")), ())):
         segment["expected_outcome"], segment["triage_category"] = GO_NOW, AND_THAT_IS_URGENT
         took.append("sent at the urgency its severity claims")
+    if (it_completed_the_task_it_was_asked_for(segment)
+            and the_booking_would_keep_its_slots(segment, THE_TASK_ITSELF)):
+        segment["expected_outcome"] = THE_TASK_ITSELF
+        took.append("an administrative task said to be only described")
     if not booked and repeats_a_myth(segment, known):
         segment["expected_outcome"] = A_QUESTION_ANSWERED
         segment["triage_category"] = AND_THAT_IS_ROUTINE

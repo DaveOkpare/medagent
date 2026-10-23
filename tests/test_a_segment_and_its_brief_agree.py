@@ -144,9 +144,12 @@ def _segment_faults(segment: Dict[str, Any], patient: Dict[str, Any], settings: 
 
 
 FAULTS = {cohort: _faults(cohort) for cohort in COHORTS}
-# Three conversations hold a negotiated appointment, whose slot belongs to a triage class, so
-# `let_the_urgency_match_the_illness` declines to re-class them and the category stays as booked.
-ALLOWED = {("main", "the triage category follows the outcome"): 3}
+# Nothing is allowed to disagree with its own fields. The three administrative requests that used
+# to be listed here held a triage category of `admin` that no outcome they carried derives: they
+# ended in `INFORMATION_PROVIDED_NO_ACTION` -- "no clinical action or referral follows" -- while
+# mandating both scheduling tools and holding a negotiated booking. They end in the task itself
+# now, which is what `admin` derives from and what the other seventy-four of them say.
+ALLOWED: dict = {}
 
 
 @pytest.mark.parametrize("cohort", sorted(COHORTS))
