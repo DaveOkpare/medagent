@@ -2,7 +2,7 @@
 
 import json
 import re
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -43,9 +43,11 @@ from sampling.appointment_negotiation import (
     booking_record,
     booking_ref,
     facility_tier_for,
+    is_urgent,
     patient_playbook,
     plan_booking,
 )
+from sampling.let_each_booking_belong_to_its_own_conversation import whose_booking_it_is
 from sampling.conversation import NEGOTIATION_TURN_BONUS
 from sampling.segment_clock import segment_end_points, session_day
 
@@ -412,6 +414,20 @@ def test_no_clinic_ever_offers_a_sunday():
         assert all(slot["weekday"] != "Sunday" for slot in segment["appointment_booking"]["offered_slots"])
 
 
+A_FROZEN_YEAR = SNAPSHOT_YEAR
+
+
+def _stored_booking_sites():
+    """Every stored booking, with the record and session it sits in."""
+    for seeds_file in ("session_seeds.json", "session_seeds_eval.json"):
+        seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        for mrn, record in seeds.items():
+            for session in record.get("sessions") or ():
+                for segment in session.get("segments") or ():
+                    if segment.get("appointment_booking"):
+                        yield mrn, session, segment
+
+
 def test_no_no_consensus_booking_is_also_confirmed():
     """A conversation that found no workable time cannot also have confirmed a slot."""
     for segment in _stored_bookings():
@@ -555,3 +571,29 @@ def test_a_session_runs_for_exactly_what_its_segments_add_up_to():
 def test_no_session_was_negotiated_outside_the_allowed_band():
     for session in _stored_sessions():
         assert MIN_TOTAL_TURNS <= session["total_turns"] <= MAX_TOTAL_TURNS, session["session_id"]
+
+
+def test_every_booking_names_the_conversation_it_belongs_to():
+    """A booking is built from its own conversation's key, so its reference says whose it is."""
+    for mrn, session, segment in _stored_booking_sites():
+        booking = segment["appointment_booking"]
+        assert whose_booking_it_is(booking) == (mrn, session["session_id"], segment["segment_id"]), \
+            f"{mrn} {session['session_id']}/{segment['segment_id']}: {booking['booking_ref']}"
+
+
+def test_every_offered_slot_is_built_from_its_own_conversations_key():
+    """The slot id is the handle the assistant carries back, and it encodes whose booking it is."""
+    for mrn, session, segment in _stored_booking_sites():
+        key = (mrn, session["session_id"], segment["segment_id"])
+        for offered in segment["appointment_booking"].get("offered_slots") or ():
+            day = date(A_FROZEN_YEAR, 1, 1) + timedelta(days=offered["day_of_year"] - 1)
+            assert offered["slot_id"] == slot_id(*key, Slot(day, offered["index"])), \
+                f"{mrn} {session['session_id']}/{segment['segment_id']}: {offered['slot_id']}"
+
+
+def test_the_window_a_clinic_states_follows_the_outcome():
+    """"A week" is what an urgent referral is promised; everything else waits for the next opening."""
+    for _, _, segment in _stored_booking_sites():
+        wanted = "a week" if is_urgent(segment) else "two months"
+        assert segment["appointment_booking"]["seen_within"] == wanted, \
+            f"{segment['expected_outcome']} promised {segment['appointment_booking']['seen_within']}"
