@@ -52,6 +52,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from sampling.let_the_scan_be_the_study_its_view_names import (
+    A_PLAIN_FILM, it_was_a_plain_film, the_prose_renamed)
 from schema.base import AcuityLevel
 
 DATA_DIR = ROOT / "data"
@@ -80,20 +82,8 @@ WHEN_THE_COLLISION_WAS = re.compile(
 THE_SUMMARY_DATES_IT = re.compile(
     r"(?:motorcycle accident)\s+([\w‑‐-]+(?:[\s  ]+"
     r"(?:hours?|days?|weeks?|months?)))\s+ago", re.I)
-# A radiograph's view, which no CT is reported in.
-A_PLAIN_FILMS_VIEW = re.compile(r"\b(?:AP|PA)\s+and\s+lateral\b", re.I)
-A_CROSS_SECTION = "Computed Tomography (CT)"
-A_PLAIN_FILM = "Digital Radiography (X-Ray)"
 # Being hit by a motorcycle is not a chronic illness decompensating.
 IT_IS_NOT_A_DECOMPENSATION = AcuityLevel.CHRONIC_DECOMPENSATED.value
-# A cross-section named in the prose with a radiograph's view beside it, and the film it was.
-AS_THE_IMAGE_IS_DESCRIBED: Tuple[Tuple[str, str], ...] = (
-    ("AP & lateral CT of right forearm", "AP & lateral radiographs of the right forearm"),
-    ("Computed tomography of the right forearm", "Digital radiography of the right forearm"),
-    ("CT of right forearm", "Digital radiography of the right forearm"),
-    ("CT of the right forearm", "Digital radiography of the right forearm"),
-    ("CT of the forearm", "Digital radiography of the forearm"),
-)
 # Three notes carry the leg template's limb as well as their own: a lower leg nobody diagnosed,
 # imaged or treated, in a patient sent home in a forearm splint. As (patient, visit, field,
 # written, instead).
@@ -198,17 +188,16 @@ def the_visit_refiled(encounter: Dict[str, Any], tally: Counter) -> None:
             note[field] = written.replace(A_CODE_FOR_THE_OTHER_LIMB, AS_THE_FRACTURE_IS_CODED)
             tally["a note quoting the lower leg's code for a forearm"] += 1
     for image in encounter.get("imaging_results") or ():
-        if image.get("modality") == A_CROSS_SECTION and A_PLAIN_FILMS_VIEW.search(
-                image.get("view") or ""):
+        if it_was_a_plain_film(image):
             image["modality"] = A_PLAIN_FILM
             tally["a radiograph filed as a cross-section"] += 1
     for field, written in note.items():
         if not isinstance(written, str):
             continue
-        for cross_section, film in AS_THE_IMAGE_IS_DESCRIBED:
-            if cross_section in note[field]:
-                note[field] = note[field].replace(cross_section, film)
-                tally["a note calling a radiograph a cross-section"] += 1
+        wanted = the_prose_renamed(written)
+        if wanted != written:
+            note[field] = wanted
+            tally["a note calling a radiograph a cross-section"] += 1
     _the_phantom_leg_removed(encounter, note, tally)
 
 

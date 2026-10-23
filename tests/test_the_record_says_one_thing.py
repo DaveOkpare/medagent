@@ -71,9 +71,13 @@ from sampling.let_the_pregnancy_status_follow_the_pregnancy_the_record_holds imp
     when_a_pregnancy_last_ended)
 from sampling.let_the_care_plan_stand_on_the_latest_review import the_review_it_should_stand_on
 from sampling.let_the_forearm_fracture_be_filed_as_a_forearm import (
-    A_CODE_FOR_THE_OTHER_LIMB, A_CROSS_SECTION, A_PLAIN_FILMS_VIEW, IT_IS_A_LEG,
-    IT_IS_NOT_A_DECOMPENSATION, THE_INJURY, THE_SUMMARY_DATES_IT,
-    it_describes_the_other_limb, it_is_one_of_these_fractures, when_the_note_says_it_happened)
+    A_CODE_FOR_THE_OTHER_LIMB, IT_IS_A_LEG, IT_IS_NOT_A_DECOMPENSATION, THE_INJURY,
+    THE_SUMMARY_DATES_IT, it_describes_the_other_limb, it_is_one_of_these_fractures,
+    when_the_note_says_it_happened)
+from sampling.let_the_scan_be_the_study_its_view_names import (
+    AN_ULTRASOUND, A_BEAMS_DIRECTION, A_CROSS_SECTION, A_PLAIN_FILM, A_SONOGRAPHERS_WINDOW,
+    it_is_filed_as_the_wrong_machine, it_was_a_plain_film, the_machine_a_report_names,
+    the_machine_the_view_names, the_prose_renamed)
 from sampling.let_the_look_back_name_the_visit_it_means import the_latest_of, the_visits_of
 from schema.base import PregnancyStatus
 
@@ -1093,8 +1097,7 @@ def test_no_forearm_radiograph_is_filed_as_a_cross_section(forearm_fractures):
     """"AP and lateral" is a radiograph's view, and no CT is reported in it."""
     for mrn, encounter, _ in forearm_fractures:
         for image in encounter.get("imaging_results") or ():
-            assert not (image.get("modality") == A_CROSS_SECTION
-                        and A_PLAIN_FILMS_VIEW.search(image.get("view") or "")), \
+            assert not it_was_a_plain_film(image), \
                 f"{mrn} E{encounter['metadata']['event_index']}"
 
 
@@ -1139,3 +1142,128 @@ def test_the_note_interval_keeps_its_own_typography():
 def test_a_note_that_never_dates_the_collision_asks_for_no_interval():
     """An inpatient note with no history field leaves the summary's own interval alone."""
     assert when_the_note_says_it_happened({"metadata": {}, "note": {}}) is None
+
+
+# ---------------------------------------------------------------------------------------------
+# A study called by the machine its own view names.
+
+def test_no_cross_section_is_reported_in_a_plain_films_view(cohorts):
+    """A view says which machine took the picture, and the two cannot disagree."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                for image in encounter.get("imaging_results") or ():
+                    assert not it_was_a_plain_film(image), \
+                        (f"{mrn} E{encounter['metadata']['event_index']}: "
+                         f"{image.get('anatomical_site')} {image.get('view')!r}")
+
+
+def test_no_note_calls_a_plain_film_a_cross_section(cohorts):
+    """The prose follows the picture, including where a genuine CT sits in the same sentence.
+
+    Read only where a plain film used to be mislabelled, because the same words can be right
+    somewhere else: an encounter holding an axial chest CT is entitled to say "CT chest".
+    """
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                if not any("Radiograph" in (image.get("modality") or "")
+                           for image in encounter.get("imaging_results") or ()):
+                    continue
+                for field, written in the_note_of(encounter).items():
+                    if isinstance(written, str):
+                        assert the_prose_renamed(written) == written, \
+                            f"{mrn} E{encounter['metadata']['event_index']} {field}"
+
+
+def test_a_cross_sections_own_view_keeps_its_modality():
+    """An axial non-contrast study is a CT and is left alone."""
+    assert not it_was_a_plain_film({"modality": A_CROSS_SECTION, "view": "Axial non-contrast"})
+    assert not it_was_a_plain_film({"modality": A_CROSS_SECTION, "view": "Contrast-enhanced axial"})
+
+
+def test_no_picture_is_filed_under_a_machine_its_own_report_denies(cohorts):
+    """The view decides where it can, and the report's opening words where it cannot."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                for image in encounter.get("imaging_results") or ():
+                    assert not it_is_filed_as_the_wrong_machine(image), \
+                        (f"{mrn} E{encounter['metadata']['event_index']}: "
+                         f"{image.get('modality')} / {image.get('view')!r} / "
+                         f"{(image.get('description') or '')[:60]!r}")
+
+
+def test_a_plane_names_neither_cross_section_nor_resonance():
+    """Axial, coronal and sagittal are how both machines report, so a plane decides nothing.
+
+    A first draft moved on a plane and would have relabelled twenty-two magnetic resonance scans
+    as computed tomography, one of them described as "low-signal serpiginous lines on T1-weighted
+    images".
+    """
+    for view in ("Axial non-contrast", "Axial FLAIR", "Axial and sagittal T2", "Coronal and axial"):
+        assert the_machine_the_view_names(view) is None, view
+
+
+def test_a_resonance_scan_reporting_itself_keeps_its_machine():
+    """Its report names magnetic resonance, which is the one thing that could move it."""
+    scan = {"modality": "Magnetic Resonance Imaging (MRI)", "view": "Axial FLAIR",
+            "description": "Non-contrast MRI of the brain demonstrating normal basal ganglia"}
+    assert not it_is_filed_as_the_wrong_machine(scan)
+
+
+def test_a_report_names_its_machine_only_at_the_front():
+    """A comparison with another day's picture, mentioned late, settles nothing."""
+    assert the_machine_a_report_names("Gray-scale ultrasound of both kidneys shows an enlarged "
+                                      "right kidney") == AN_ULTRASOUND
+    far_in = ("Enlarged right kidney with increased cortical echogenicity and loss of "
+              "corticomedullary differentiation, unchanged from the ultrasound last month")
+    assert the_machine_a_report_names(far_in) is None
+
+
+def test_an_echocardiogram_is_an_ultrasound_here():
+    """The corpus files its correctly labelled echocardiograms as ultrasonography."""
+    echo = {"modality": A_CROSS_SECTION, "view": "Transthoracic",
+            "description": "Dilated left ventricle, ejection fraction 34%"}
+    assert the_machine_the_view_names(echo["view"]) == AN_ULTRASOUND
+    assert it_is_filed_as_the_wrong_machine(echo)
+
+
+def test_a_periapical_film_is_not_an_apical_cardiac_window():
+    """"Periapical" is a dental radiograph; matching the apex loosely sent fifteen to ultrasound."""
+    assert the_machine_the_view_names("Periapical") == A_PLAIN_FILM
+    assert not A_SONOGRAPHERS_WINDOW.search("Periapical")
+    assert A_BEAMS_DIRECTION.search("Periapical")
+
+
+def test_a_plain_films_view_on_a_cross_section_is_caught():
+    """AP, PA, lateral and oblique are projections, not planes."""
+    for view in ("AP and lateral", "PA", "AP and oblique", "PA & Lateral", "AP/Lat"):
+        assert it_was_a_plain_film({"modality": A_CROSS_SECTION, "view": view}), view
+
+
+def test_a_radiograph_is_not_second_guessed():
+    """The rule reads a mislabelled CT, not every picture in the corpus."""
+    assert not it_was_a_plain_film({"modality": "Digital Radiography (X-Ray)", "view": "PA"})
+    assert not it_was_a_plain_film({"modality": "Ultrasonography (US)",
+                                    "view": "Transverse and longitudinal"})
+
+
+def test_a_genuine_scan_beside_a_mislabelled_film_is_left_standing():
+    """"CT head ... and CT left wrist" loses the wrist and keeps the head."""
+    written = ("Imaging to date: CT head (no intracranial haemorrhage or skull fracture) and "
+               "CT left wrist (distal radius fracture).")
+    renamed = the_prose_renamed(written)
+    assert "CT head" in renamed
+    assert "CT left wrist" not in renamed
+
+
+def test_a_view_naming_two_machines_names_neither():
+    """"Sagittal and transverse" is a cross-section's plane and a probe's sweep at once.
+
+    A view in two vocabularies is left alone, which misses a mislabelled picture rather than
+    renaming a correct one. "Standard" and "N/A" name none and fall through to the report.
+    """
+    assert the_machine_the_view_names("Standard") is None
+    assert the_machine_the_view_names("N/A") is None
+    assert the_machine_the_view_names("AP and transverse") is None
