@@ -73,6 +73,44 @@ def whose_booking_it_is(booking: Dict[str, Any]) -> Tuple[str, ...]:
     return tuple(parts[:A_REFERENCE_NAMES]) if len(parts) >= A_REFERENCE_NAMES else ()
 
 
+def what_the_writer_would_produce(site: BookingSite, segment: Dict[str, Any]) -> Dict[str, Any]:
+    """The booking this conversation would be given now, without writing it onto the segment.
+
+    Args:
+        site: The session the segment belongs to.
+        segment: The referral segment.
+
+    Returns:
+        The block, built from a copy so nothing is written until it is wanted.
+    """
+    trial = dict(segment)
+    apply_to_segment(site, trial, plan_booking(site, trial))
+    return trial["appointment_booking"]
+
+
+def why_it_is_not_its_own(booking: Dict[str, Any], wanted: Dict[str, Any],
+                          key: Tuple[str, ...]) -> str:
+    """What is stale about a booking, named for the report, or an empty string if nothing is.
+
+    Args:
+        booking: The stored block.
+        wanted: The block the writer would produce now.
+        key: (record, session, segment) the booking sits on.
+
+    Returns:
+        A short description, or `""`.
+    """
+    if booking == wanted:
+        return ""
+    if whose_booking_it_is(booking) != key:
+        return "a booking belonging to another conversation"
+    if booking.get("facility_tier") != wanted.get("facility_tier"):
+        return "a booking at a facility the record no longer refers to"
+    if str(booking.get("booking_ref")) != str(wanted.get("booking_ref")):
+        return "a booking keyed to the day its conversation used to be held on"
+    return "a booking whose slots are not the ones its clinic has free"
+
+
 def the_bookings_rebuilt(patients: List[Dict[str, Any]], emr: Dict[str, Any],
                          seeds: Dict[str, Any], tally: Counter) -> int:
     """Rebuild every booking whose reference names a conversation other than its own.
@@ -99,11 +137,13 @@ def the_bookings_rebuilt(patients: List[Dict[str, Any]], emr: Dict[str, Any],
                 booking = segment.get("appointment_booking")
                 if not booking:
                     continue
-                if whose_booking_it_is(booking) == (mrn, session["session_id"],
-                                                    segment["segment_id"]):
+                wanted = what_the_writer_would_produce(site, segment)
+                why = why_it_is_not_its_own(
+                    booking, wanted, (mrn, session["session_id"], segment["segment_id"]))
+                if not why:
                     continue
                 apply_to_segment(site, segment, plan_booking(site, segment))
-                tally["a booking belonging to another conversation"] += 1
+                tally[why] += 1
                 rebuilt += 1
     return rebuilt
 

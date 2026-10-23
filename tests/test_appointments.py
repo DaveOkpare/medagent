@@ -597,3 +597,40 @@ def test_the_window_a_clinic_states_follows_the_outcome():
         wanted = "a week" if is_urgent(segment) else "two months"
         assert segment["appointment_booking"]["seen_within"] == wanted, \
             f"{segment['expected_outcome']} promised {segment['appointment_booking']['seen_within']}"
+
+
+def test_every_booking_offers_slots_its_own_clinic_has_free():
+    """The diary is seeded from the booking's own reference, and a routine referral may not take a
+    slot the clinic holds for same-day urgent care."""
+    for mrn, session, segment in _stored_booking_sites():
+        booking = segment["appointment_booking"]
+        urgent = is_urgent(segment)
+        free = clinic_open_slots(booking["facility_tier"], booking["booking_ref"],
+                                 session_day(session, mrn), urgent)
+        for offered in booking.get("offered_slots") or ():
+            day = date(SNAPSHOT_YEAR, 1, 1) + timedelta(days=offered["day_of_year"] - 1)
+            kind = free.get(Slot(day, offered["index"]))
+            assert kind is not None, f"{mrn} {session['session_id']}: {offered['reads_as']} is not free"
+            assert urgent or kind is SlotKind.ROUTINE, \
+                f"{mrn} {session['session_id']}: routine referral on a same-day urgent slot"
+
+
+def test_every_booking_refers_to_where_the_patient_was_last_seen():
+    """The clinic's busyness follows the patient's own care setting rather than being invented."""
+    for patients_file, emr_file, seeds_file in (
+            ("patients.json", "emr.json", "session_seeds.json"),
+            ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")):
+        patients = {p["mrn_no"]: p for p in
+                    json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))}
+        emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+        seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        for mrn, record in seeds.items():
+            if mrn not in patients:
+                continue
+            tier = facility_tier_for(patients[mrn], emr.get(mrn, []))
+            for session in record.get("sessions") or ():
+                for segment in session.get("segments") or ():
+                    booking = segment.get("appointment_booking")
+                    if booking:
+                        assert booking["facility_tier"] == tier, \
+                            f"{mrn} {session['session_id']}: {booking['facility_tier']} not {tier}"
