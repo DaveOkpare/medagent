@@ -34,6 +34,9 @@ from sampling.let_the_child_be_the_age_the_record_makes_them import (
     AN_INTERVAL, A_CHILD_IS_UNDER, AS_CLOSE_AS_A_NOTE_GETS_IT, the_age_at)
 from sampling.fix_prescription_errors import WEIGHT_BASED_DOSES, _dose_this_body_wants
 from data.lab_values import outside_range, reading
+from sampling.let_the_chart_record_the_result_the_header_reports import (
+    Template, it_reads_against, the_abnormality_of, the_lines_the_header_states,
+    the_panel_written, the_templates_of)
 from sampling.let_the_header_name_the_panel_the_chart_ran import (
     A_NAME_WHERE_THE_LETTER_BELONGS, IT_IS_A_PICTURE, IT_STATES_NO_RESULT, the_analyte_restored,
     the_panels_the_chart_ran, the_test_named)
@@ -492,6 +495,54 @@ def test_one_test_called_several_things_is_one_test():
     assert the_test_named("CBC") == the_test_named("Full Blood Count")
     assert the_test_named("Urinalysis") == the_test_named("Urinalysis (Dipstick)")
     assert the_test_named("Sputum Smear Microscopy for AFB") != the_test_named("GeneXpert")
+
+
+A_QUALITATIVE_PANEL = Template("Malaria Rapid Diagnostic Test", "Whole Blood / Serum",
+                               (("P. falciparum HRP2 antigen", "Negative"),))
+A_NUMERIC_PANEL = Template("C-Reactive Protein", "Whole Blood / Serum", (("CRP", "<5 mg/L"),))
+
+
+def test_a_qualitative_result_unlike_its_range_is_abnormal():
+    """A range that states the normal answer makes any other answer the abnormal one."""
+    assert the_abnormality_of("Positive", "Negative")
+    assert not the_abnormality_of("Negative", "Negative")
+    assert the_abnormality_of("E. coli", "No growth")
+    assert not the_abnormality_of("Non-reactive", "Non-reactive")
+
+
+def test_a_reading_is_only_written_in_the_form_its_range_takes():
+    """"Severely elevated" is not a number and a numeric range cannot judge it."""
+    assert it_reads_against("27.8 mmol/L", "3.9-7.8 mmol/L")
+    assert not it_reads_against("severely elevated", "3.9-7.8 mmol/L")
+    assert it_reads_against("Positive", "Negative")
+    assert not it_reads_against("228 mg/L", "Negative")
+    assert the_lines_the_header_states("severely elevated", A_NUMERIC_PANEL) is None
+
+
+def test_a_bare_value_belongs_to_a_panel_that_reports_one_line():
+    """"Malaria Rapid Diagnostic Test: Negative" names the test in front of the colon."""
+    assert the_lines_the_header_states("Negative", A_QUALITATIVE_PANEL) == \
+        {"P. falciparum HRP2 antigen": "Negative"}
+    assert the_lines_the_header_states("P. falciparum HRP2 antigen Positive", A_QUALITATIVE_PANEL) == \
+        {"P. falciparum HRP2 antigen": "Positive"}
+
+
+def test_a_panel_written_from_a_header_carries_every_line_and_its_range():
+    """A panel is written whole or not at all, with the range the corpus reports it against."""
+    panel = the_panel_written(A_QUALITATIVE_PANEL, {"P. falciparum HRP2 antigen": "Positive"})
+    assert panel["panel_name"] == "Malaria Rapid Diagnostic Test"
+    assert panel["specimen"] == "Whole Blood / Serum"
+    assert panel["metrics"] == [{"name": "P. falciparum HRP2 antigen", "observed_value": "Positive",
+                                 "reference_range": "Negative", "is_abnormal": True}]
+
+
+def test_a_panels_template_is_the_shape_the_corpus_writes_most(cohorts):
+    """The commonest shape is the panel as the corpus means it; the rarest can be a stub."""
+    templates = the_templates_of({name: emr for name, (_, emr, _) in
+                                  zip(("main", "eval"), cohorts)})
+    blood_count = templates[the_test_named("Full Blood Count")]
+    assert len(blood_count.lines) > 3, [name for name, _ in blood_count.lines]
+    assert all(limits for _, limits in blood_count.lines)
 
 
 def test_no_qualitative_result_is_summarised_as_a_range(cohorts):
