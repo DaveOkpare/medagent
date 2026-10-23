@@ -1234,3 +1234,26 @@ def test_fluid_stops_when_the_excess_is_off() -> None:
     import clinical_rules as rules
     assert rules.believable_weight_change(60.0, True) == rules.WEIGHT_FLUID_CEILING_KG
     assert rules.believable_weight_change(4.0, True) == rules.WEIGHT_FLUID_KG_PER_DAY * 4.0
+
+
+@pytest.mark.parametrize(("chronic", "acute"), [
+    ("Hypertension", "Hypertensive Crisis (urgency/emergency)"),
+    ("Hypertension", "Hypertensive emergency"),
+    ("Type 2 Diabetes Mellitus", "Diabetic Ketoacidosis (DKA)"),
+    ("Type 2 Diabetes Mellitus", "Diabetic foot ulcer"),
+    ("Iron-deficiency anaemia", "Anaemic heart failure"),
+])
+def test_an_illness_is_the_same_named_as_a_noun_or_an_adjective(chronic, acute):
+    """A record of a hypertensive crisis is a record of hypertension."""
+    assert same_condition(chronic, acute)
+
+
+@pytest.mark.parametrize(("one", "other"), [
+    ("Hypertension", "Hyperthyroidism"),
+    ("Hypertension", "Nephrotic syndrome"),
+    ("Chronic Hepatitis B", "Hepatic encephalopathy"),
+    ("Diabetes insipidus", "Nephrotic syndrome"),
+])
+def test_two_illnesses_that_merely_look_alike_are_not_paired(one, other):
+    """Six letters of "hypertension" and "hyperthyroidism" agree and the illnesses do not."""
+    assert not same_condition(one, other)

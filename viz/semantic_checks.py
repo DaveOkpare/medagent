@@ -322,8 +322,28 @@ def _segments(mrn: str, age: float, session: dict) -> Iterator[Segment]:
 # ---- shared helpers --------------------------------------------------------------------------
 
 
+# An illness named as a noun and the same illness named as an adjective. Whole-word matching misses
+# the pair, so a record of a hypertensive crisis did not count as a record of hypertension, nor a
+# diabetic ketoacidosis as a record of diabetes. Written out rather than stemmed: six letters of
+# "hypertension" and "hyperthyroidism" are the same, and they are not the same illness. Pairs the
+# corpus uses for two different illnesses are deliberately absent -- a nephrotic syndrome is not a
+# diabetic nephropathy, and a hepatic encephalopathy is not a hepatitis.
+_THE_SAME_ILLNESS_NAMED_EITHER_WAY = (
+    ("hypertension", "hypertensive"),
+    ("diabetes", "diabetic"),
+    ("anaemia", "anaemic"),
+    ("anemia", "anemic"),
+    ("psychosis", "psychotic"),
+    ("thyrotoxicosis", "thyrotoxic"),
+)
+_EITHER_NAME_FOR = {word: pair for pair in _THE_SAME_ILLNESS_NAMED_EITHER_WAY for word in pair}
+
+
 def condition_tokens(name: str) -> frozenset[str]:
     """Significant words of a condition name, for loose same-condition matching.
+
+    An illness that has both a noun and an adjective contributes both, so the two ways of writing
+    it meet.
 
     Args:
         name: A condition or diagnosis name.
@@ -331,7 +351,12 @@ def condition_tokens(name: str) -> frozenset[str]:
     Returns:
         Lower-cased words of four letters or more, minus generic clinical filler.
     """
-    return frozenset(w for w in re.findall(r"[a-z]{4,}", name.lower()) if w not in _STOPWORDS)
+    found = set()
+    for word in re.findall(r"[a-z]{4,}", name.lower()):
+        if word in _STOPWORDS:
+            continue
+        found.update(_EITHER_NAME_FOR.get(word, (word,)))
+    return frozenset(found)
 
 
 def same_condition(first: str, second: str) -> bool:
