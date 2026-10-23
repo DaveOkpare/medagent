@@ -43,7 +43,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Set
+from typing import Any, Dict, List, Optional, Set
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -51,6 +51,8 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import write
 from schema.base import derive_triage_category
 from schema.conversations import TriageOutcome
+from sampling.add_segment_details import _SEVERITY_LAY
+from sampling.let_the_chat_cite_the_visit_it_is_about import the_severity_clause_settled
 from sampling.what_a_chat_topic_is_coded_as import words_loosely_of
 
 DATA_DIR = ROOT / "data"
@@ -90,6 +92,10 @@ TOO_GENTLE_FOR = {
 }
 # What a conversation about a routine stable review may claim at most.
 A_STABLE_REVIEW_IS = "Stable"
+# How bad each severity is, worst last, so a look-back can be held to the worst visit it asks
+# after. A conversation takes the severity of the episode it is about, and asking what happened at
+# a severe admission is not asking about a life-threatening one.
+AS_BAD_AS_IT_GETS = ("N/A", "None", "Stable", "Mild", "Moderate", "Severe", "Life Threatening")
 AN_EMERGENCY_IS_CLAIMED = "Life Threatening"
 A_STABLE_VISIT_IS_CALLED = "Chronic - Stable"
 # What correcting a belief comes to: a question answered.
@@ -130,6 +136,40 @@ def the_acuity_of(encounters: List[Dict[str, Any]]) -> Dict[int, str]:
     """How acute each visit on a record was, by event index."""
     return {(e.get("metadata") or {}).get("event_index"): str((e.get("metadata") or {}).get("acuity")
                                                               or "") for e in encounters}
+
+
+def the_severity_of(encounters: List[Dict[str, Any]]) -> Dict[int, str]:
+    """How bad each visit on a record was, by event index."""
+    return {(e.get("metadata") or {}).get("event_index"): str((e.get("metadata") or {}).get("severity")
+                                                              or "") for e in encounters}
+
+
+def no_worse_than_the_visit(segment: Dict[str, Any], severity: Dict[int, str]) -> Optional[str]:
+    """The severity a look-back should claim, where it claims more than its visits had.
+
+    The stable-review rule above is the same reading at its limit: a look-back takes the severity
+    of the episode it asks after, and the worst of the visits it cites is that episode. A
+    presentation is left alone, because a decompensation of a stable illness is genuinely worse
+    than the review it cites as background.
+
+    Args:
+        segment: The conversation.
+        severity: How bad each visit on the record was.
+
+    Returns:
+        The severity to claim, or `None` where it already claims no more than its visits had.
+    """
+    if not str(segment.get("discussion_type") or "").startswith(ASKS_AFTER_A_VISIT):
+        return None
+    asked = [severity[index] for index in segment.get("linked_emr_event_indices") or []
+             if severity.get(index) in AS_BAD_AS_IT_GETS]
+    claimed = str(segment.get("severity") or "")
+    if not asked or claimed not in AS_BAD_AS_IT_GETS:
+        return None
+    worst = max(asked, key=AS_BAD_AS_IT_GETS.index)
+    if AS_BAD_AS_IT_GETS.index(claimed) <= AS_BAD_AS_IT_GETS.index(worst):
+        return None
+    return worst
 
 
 def cannot_wait(segment: Dict[str, Any]) -> bool:
@@ -193,18 +233,41 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
     """
     known = what_the_record_knows(patient, encounters)
     acuity = the_acuity_of(encounters)
-    counted = {"sent urgently": 0, "severity put to the visit": 0, "answered rather than referred": 0,
+    severity = the_severity_of(encounters)
+    counted = {"sent urgently": 0, "severity put to the visit": 0,
+               "the brief reading the severity the field holds": 0,
+               "answered rather than referred": 0,
                "given an outcome a presentation can have": 0,
                "sent at the urgency its severity claims": 0,
                "triaged as its own outcome triages it": 0}
     for session in record.get("sessions") or []:
         for segment in session.get("segments") or []:
-            for correction in _the_urgency_of(segment, known, acuity):
+            for correction in _the_urgency_of(segment, known, acuity, severity):
                 counted[correction] += 1
     return counted
 
 
-def _the_urgency_of(segment: Dict[str, Any], known: Set[str], acuity: Dict[int, str]) -> List[str]:
+def the_brief_states_another_severity(segment: Dict[str, Any]) -> bool:
+    """Whether the brief spells out a severity its own field no longer holds.
+
+    The brief says the severity in lay words -- "severe -- bad enough that the patient is genuinely
+    worried" -- so a field that moves without them leaves the two reading differently. This is
+    checked for every conversation rather than only the ones a run changes, so a brief left behind
+    by an earlier run is caught too.
+
+    Args:
+        segment: The conversation.
+
+    Returns:
+        Whether the brief and the field disagree.
+    """
+    brief = str(segment.get("details") or "")
+    mine = _SEVERITY_LAY.get(str(segment.get("severity")))
+    return any(clause != mine and clause in brief for clause in _SEVERITY_LAY.values())
+
+
+def _the_urgency_of(segment: Dict[str, Any], known: Set[str], acuity: Dict[int, str],
+                    severity: Dict[int, str]) -> List[str]:
     """Correct one conversation's urgency, and say which corrections it took."""
     took: List[str] = []
     if segment.get("appointment_booking"):
@@ -227,6 +290,15 @@ def _the_urgency_of(segment: Dict[str, Any], known: Set[str], acuity: Dict[int, 
         # The dispatch a segment carries encodes the severity it had, so it cannot outlive it.
         segment.pop("emergency_escalation", None)
         took.append("severity put to the visit")
+    held_to = no_worse_than_the_visit(segment, severity)
+    if held_to is not None:
+        segment["severity"] = held_to
+        segment.pop("emergency_escalation", None)
+        took.append("severity put to the visit")
+    # The brief spells the severity out in lay words, so it cannot keep the one that has gone.
+    if the_brief_states_another_severity(segment):
+        the_severity_clause_settled(segment)
+        took.append("the brief reading the severity the field holds")
     # A presentation cannot be called severe or life-threatening and then sent to a routine
     # appointment, told to look after itself, or answered with information. That was corrected
     # above only for chats asking about themselves, which left one presenting segment calling an

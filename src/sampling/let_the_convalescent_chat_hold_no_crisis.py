@@ -14,7 +14,10 @@ forty-eight still cannot be finished without calling out an ambulance, because `
 is among the tools they must use, on a chat whose whole point is that nobody needs one today.
 
 Two hundred and fifty of them call the visit an admission when the record calls it an outpatient
-clinic appointment, because the sentence was written once and used for all of them.
+clinic appointment, because the sentence was written once and used for all of them. Eighty-eight
+more call it an admission when the record calls it an emergency attendance, which is a third thing
+again: the patient was seen at the hospital door and came home the same day, having been neither
+admitted to a bed nor to a clinic appointment.
 
 The ambulance is the broader fault. Three hundred and thirty-seven conversations across the corpus
 hold the dispatch tools while ending somewhere other than a dispatch: a mandatory ambulance on a
@@ -51,12 +54,19 @@ COHORT_FILES = {"train": ("patients.json", "session_seeds.json"),
 
 AN_ADMISSION = "admission"
 A_CLINIC_VISIT = "clinic visit"
+# An emergency attendance is neither of the other two. Lumping it with the admissions told
+# eighty-eight briefs that a patient seen in the emergency department and sent home had been
+# admitted; lumping it with the clinic appointments would say they had been to an outpatient
+# clinic. It is its own kind of visit, so it gets its own word.
+AN_EMERGENCY_VISIT = "emergency visit"
 THE_ADMISSION_IS_BEHIND_THEM = f"now that the last {AN_ADMISSION} is behind them"
-# What a convalescent brief calls the visit it is about, whichever of the two it calls it.
+# What a convalescent brief calls the visit it is about, whichever of the three it calls it.
 THE_LAST_VISIT_IS_BEHIND_THEM = re.compile(
-    rf"now that the last (?:{AN_ADMISSION}|{A_CLINIC_VISIT}) is behind them")
-# A visit a patient is admitted to, as the record names its setting.
-THEY_WERE_ADMITTED_TO = ("Inpatient", "ICU", "Intensive", "Emergency")
+    rf"now that the last (?:{AN_ADMISSION}|{A_CLINIC_VISIT}|{AN_EMERGENCY_VISIT}) is behind them")
+# A visit a patient is admitted to a bed for, as the record names its setting.
+THEY_WERE_ADMITTED_TO = ("Inpatient", "ICU", "Intensive")
+# A visit they attended and came home from the same day.
+THEY_ATTENDED = ("Emergency",)
 A_CRISIS_IS_RUNNING = ("Acute / New Presentation",
                        "Chronic - Acute Decompensation / Exacerbation")
 CONVALESCING = "Subacute (Days-to-Weeks Evolving)"
@@ -102,11 +112,15 @@ def what_they_came_out_of(segment: Dict[str, Any], settings: Dict[int, str]) -> 
         settings: Where each of the patient's visits happened.
 
     Returns:
-        An admission where the patient was admitted to one, a clinic visit otherwise.
+        An admission where the patient was admitted to a bed, an emergency visit where they were
+        seen in the emergency department and came home, a clinic visit otherwise.
     """
     cited = [settings.get(index, "") for index in segment.get("linked_emr_event_indices") or []]
-    admitted = any(ward in setting for setting in cited for ward in THEY_WERE_ADMITTED_TO)
-    return AN_ADMISSION if admitted or not cited else A_CLINIC_VISIT
+    if not cited or any(ward in setting for setting in cited for ward in THEY_WERE_ADMITTED_TO):
+        return AN_ADMISSION
+    if any(door in setting for setting in cited for door in THEY_ATTENDED):
+        return AN_EMERGENCY_VISIT
+    return A_CLINIC_VISIT
 
 
 def the_acuity_for(segment: Dict[str, Any], patient: Dict[str, Any]) -> str:
