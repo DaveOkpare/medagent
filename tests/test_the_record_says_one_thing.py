@@ -70,6 +70,10 @@ from sampling.let_the_pregnancy_status_follow_the_pregnancy_the_record_holds imp
     A_NEW_PREGNANCY_CAN_BE_KNOWN_AFTER_DAYS, what_the_field_should_say,
     when_a_pregnancy_last_ended)
 from sampling.let_the_care_plan_stand_on_the_latest_review import the_review_it_should_stand_on
+from sampling.let_the_diagnosis_not_precede_itself import (
+    AN_ORDER_THAT_LEAKED_BACKWARDS, AS_THE_PROGRESSION_READS, A_DIAGNOSIS_THAT_LEAKED_BACKWARDS,
+    THE_LEAK_LEFT_WHOLE, the_claim_that_it_is_new, the_visit_of,
+    the_visits_that_name_it_too_early, the_words_of)
 from sampling.let_the_forearm_fracture_be_filed_as_a_forearm import (
     A_CODE_FOR_THE_OTHER_LIMB, IT_IS_A_LEG, IT_IS_NOT_A_DECOMPENSATION, THE_INJURY,
     THE_SUMMARY_DATES_IT, it_describes_the_other_limb, it_is_one_of_these_fractures,
@@ -1267,3 +1271,102 @@ def test_a_view_naming_two_machines_names_neither():
     assert the_machine_the_view_names("Standard") is None
     assert the_machine_the_view_names("N/A") is None
     assert the_machine_the_view_names("AP and transverse") is None
+
+
+# ---------------------------------------------------------------------------------------------
+# A diagnosis that does not precede itself.
+
+def test_no_visit_carries_a_condition_the_chart_diagnoses_later(cohorts):
+    """A note written before the diagnosis cannot describe the disease as established.
+
+    The claim has to govern the condition rather than sit near it: a loose reading counted
+    "chronic peptic ulcer disease, newly diagnosed HIV infection" as a claim about the ulcer, and
+    "a new onset of mucopurulent discharge" as one about the atrial fibrillation named earlier in
+    the same sentence.
+    """
+    left_whole = {mrn: condition for mrn, condition in THE_LEAK_LEFT_WHOLE}
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            mrn = patient["mrn_no"]
+            too_early = [(condition, index) for condition, index
+                         in the_visits_that_name_it_too_early(patient, emr.get(mrn) or [])
+                         if left_whole.get(mrn) != condition]
+            assert not too_early, f"{mrn}: {too_early}"
+
+
+def test_a_claim_of_novelty_must_govern_the_condition():
+    """"newly diagnosed HIV" beside an ulcer says nothing about the ulcer."""
+    among = ["Chronic Peptic Ulcer Disease", "HIV/AIDS (on Antiretroviral Therapy)"]
+    beside = "Co-existing conditions: chronic peptic ulcer disease, newly diagnosed HIV infection."
+    assert not the_claim_that_it_is_new(beside, among[0], among)
+    assert the_claim_that_it_is_new(beside, among[1], among)
+
+
+def test_an_acronym_can_win_a_claim_from_a_spelled_out_neighbour():
+    """HIV, TB and COPD are under four letters, so the condition words have to include them."""
+    assert "hiv" in the_words_of("HIV/AIDS (on Antiretroviral Therapy)")
+    assert "copd" in the_words_of("Chronic Obstructive Pulmonary Disease (COPD)")
+
+
+def test_a_claim_of_novelty_reads_either_way_round():
+    """The corpus writes it before the condition and after it."""
+    one = ["Type 2 Diabetes Mellitus"]
+    assert the_claim_that_it_is_new("confirms a new diagnosis of type 2 diabetes mellitus",
+                                    one[0], one)
+    assert the_claim_that_it_is_new("Type 2 Diabetes Mellitus - newly diagnosed on screening",
+                                    one[0], one)
+
+
+def test_the_one_leak_left_whole_is_still_the_only_one(cohorts):
+    """PT000428's anticoagulation wants unwinding with its INR panels, so it is pinned here."""
+    found = set()
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            for condition, _ in the_visits_that_name_it_too_early(
+                    patient, emr.get(patient["mrn_no"]) or []):
+                found.add((patient["mrn_no"], condition))
+    assert found == set(THE_LEAK_LEFT_WHOLE), found
+
+
+def test_a_word_that_joins_a_name_together_names_no_disease():
+    """"Lower-limb amputation after diabetic foot sepsis" was matched on the word "after"."""
+    assert "after" not in the_words_of("Lower-limb amputation after diabetic foot sepsis")
+    assert "diabetic" in the_words_of("Lower-limb amputation after diabetic foot sepsis")
+
+
+def test_an_organ_alone_names_no_disease():
+    """"liver" turns up in a normal ultrasound report and is not a claim of cirrhosis."""
+    assert "liver" not in the_words_of("Chronic Liver Disease / Cirrhosis")
+    assert "cirrhosis" in the_words_of("Chronic Liver Disease / Cirrhosis")
+
+
+def test_a_mention_a_marker_empties_is_not_an_assertion():
+    """A test for a disease, a risk of it, and a denial of it all name it and give nobody it."""
+    among = ["Chronic Liver Disease / Cirrhosis"]
+    for emptied in ("Risk of progression to cirrhosis from hepatitis B",
+                    "No laboratory evidence of progression to cirrhosis",
+                    "Screening for cirrhosis arranged"):
+        assert not the_visits_that_name_it_too_early(
+            {"mrn_no": "X", "medical_conditions": among},
+            [{"metadata": {"event_index": 1, "date_offset": "-2 years"},
+              "note": {"note": {"assessment": emptied}}},
+             {"metadata": {"event_index": 2, "date_offset": "-1 years"},
+              "note": {"note": {"assessment": "New diagnosis of cirrhosis today."}}}]), emptied
+
+
+def test_every_anchored_replacement_still_names_a_field():
+    """A row pointing at a field that does not exist is a mistake in the table."""
+    emr = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    for mrn, event_index, field, _, _ in (A_DIAGNOSIS_THAT_LEAKED_BACKWARDS
+                                          + AS_THE_PROGRESSION_READS):
+        note = the_note_of(the_visit_of(emr.get(mrn) or [], event_index))
+        assert isinstance(note.get(field), str), f"{mrn} E{event_index} {field}"
+
+
+def test_no_leaked_order_survives():
+    """The four insulin orders written before the diabetes diagnosis are gone."""
+    emr = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    for mrn, event_index, drug in AN_ORDER_THAT_LEAKED_BACKWARDS:
+        orders = the_visit_of(emr.get(mrn) or [], event_index).get("medications") or []
+        assert not any(drug in str(order.get("drug_name") or "").lower() for order in orders), \
+            f"{mrn} E{event_index}"
