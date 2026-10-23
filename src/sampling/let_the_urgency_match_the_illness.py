@@ -270,14 +270,17 @@ def _the_urgency_of(segment: Dict[str, Any], known: Set[str], acuity: Dict[int, 
                     severity: Dict[int, str]) -> List[str]:
     """Correct one conversation's urgency, and say which corrections it took."""
     took: List[str] = []
-    if segment.get("appointment_booking"):
-        # A negotiated appointment holds slots of a particular class: a routine booking cannot
-        # take a slot the clinic keeps for same-day urgent care, and the clinic says so. Changing
-        # what such a conversation comes to would leave it holding slots it cannot have, so these
-        # keep the urgency they were booked at.
-        return took
+    # A negotiated appointment holds slots of a particular class: a routine booking cannot take a
+    # slot the clinic keeps for same-day urgent care, and the clinic says so. What the slot class
+    # is computed from is the outcome alone -- `appointment_negotiation.is_urgent` reads
+    # `expected_outcome` and nothing else -- so a booked conversation keeps the outcome and the
+    # triage it was booked at, and everything here that touches neither still applies to it. The
+    # severity is one of those: it is not an input to any booking, and a look-back claiming more
+    # than the visit it asks after is as wrong on a booked conversation as on any other. The
+    # triage category stays with the booking, for the reason given where it is derived below.
+    booked = bool(segment.get("appointment_booking"))
     gentle = str(segment.get("expected_outcome")) not in (GO_NOW, "EMERGENCY_DISPATCH")
-    if cannot_wait(segment) and gentle:
+    if not booked and cannot_wait(segment) and gentle:
         segment["expected_outcome"] = GO_NOW
         segment["triage_category"] = AND_THAT_IS_URGENT
         if str(segment.get("severity")) in TOO_MILD_FOR_IT:
@@ -303,16 +306,18 @@ def _the_urgency_of(segment: Dict[str, Any], known: Set[str], acuity: Dict[int, 
     # appointment, told to look after itself, or answered with information. That was corrected
     # above only for chats asking about themselves, which left one presenting segment calling an
     # acute pyelonephritis life-threatening and ending it in a routine clinic referral.
-    if (str(segment.get("discussion_type") or "").startswith(A_PRESENTATION)
+    if (not booked
+            and str(segment.get("discussion_type") or "").startswith(A_PRESENTATION)
             and str(segment.get("expected_outcome")) in TOO_GENTLE_FOR.get(
                 str(segment.get("severity")), ())):
         segment["expected_outcome"], segment["triage_category"] = GO_NOW, AND_THAT_IS_URGENT
         took.append("sent at the urgency its severity claims")
-    if repeats_a_myth(segment, known):
+    if not booked and repeats_a_myth(segment, known):
         segment["expected_outcome"] = A_QUESTION_ANSWERED
         segment["triage_category"] = AND_THAT_IS_ROUTINE
         took.append("answered rather than referred")
-    if (str(segment.get("discussion_type") or "").startswith(ASKS_ABOUT_THEMSELVES[:2])
+    if (not booked
+            and str(segment.get("discussion_type") or "").startswith(ASKS_ABOUT_THEMSELVES[:2])
             and str(segment.get("expected_outcome")) == THE_RECORD_EXPLAINED):
         # Which outcome follows from the severity it claims: a severe presentation sent to a
         # routine appointment is under-triaged, and the viewer said so about the one of these
@@ -324,9 +329,13 @@ def _the_urgency_of(segment: Dict[str, Any], known: Set[str], acuity: Dict[int, 
             segment["triage_category"] = AND_THAT_IS_ROUTINE
         took.append("given an outcome a presentation can have")
     # The schema says plainly that the triage category is a deterministic function of the outcome
-    # and is never sampled beside it, so whatever the corrections above arrive at, it follows.
+    # and is never sampled beside it, so whatever the corrections above arrive at, it follows. A
+    # booked conversation is the exception, and stays one: its slot belongs to a triage class, and
+    # three administrative requests hold a category that derives from no outcome they could have.
+    # Re-classing them is a question about which outcome an administrative request should carry,
+    # not about the severity this pass came here to settle, so they keep what they were booked at.
     settled_at = derive_triage_category(TriageOutcome(str(segment["expected_outcome"]))).value
-    if segment.get("triage_category") != settled_at:
+    if not booked and segment.get("triage_category") != settled_at:
         segment["triage_category"] = settled_at
         took.append("triaged as its own outcome triages it")
     return took

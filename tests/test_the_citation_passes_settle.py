@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "viz"))
 import clinical_rules as viewer_rules
 from sampling.let_the_presentation_and_its_plan_stand_where_they_belong import (
     A_CHAT_FROM_THE_WARD_IS_AFTER_ARRIVAL, the_admission_it_produced)
+from sampling.appointment_negotiation import is_urgent
 from sampling.let_the_convalescent_chat_hold_no_crisis import (
     AN_ADMISSION, AN_EMERGENCY_VISIT, A_CLINIC_VISIT, THEY_WERE_ADMITTED_TO,
     THE_LAST_VISIT_IS_BEHIND_THEM, the_settings_of, what_they_came_out_of)
@@ -78,16 +79,27 @@ def test_a_conversation_on_the_arrival_day_keeps_its_admission(cohorts):
 
 
 def test_a_look_back_claims_no_more_severity_than_the_visit_it_asks_after(cohorts):
-    """A conversation takes the severity of the episode it is about."""
+    """A conversation takes the severity of the episode it is about, booked or not.
+
+    A negotiated appointment keeps the outcome and the triage class it was booked at, because the
+    slot is computed from the outcome; no booking reads the severity, so the severity is settled on
+    a booked conversation like any other.
+    """
     for _, emr, seeds in cohorts:
         for mrn, record in seeds.items():
             severity = the_severity_of(emr.get(mrn) or [])
             for session in record.get("sessions") or ():
                 for segment in session.get("segments") or ():
-                    if segment.get("appointment_booking"):
-                        continue
                     assert no_worse_than_the_visit(segment, severity) is None, \
                         f"{mrn} {session['session_id']}/{segment['segment_id']}"
+
+
+def test_a_booking_is_computed_from_the_outcome_and_not_the_severity():
+    """What the narrowed guard rests on: the slot class reads the outcome alone."""
+    routine = {"expected_outcome": "ROUTINE_CLINIC_REFERRAL", "severity": "Life Threatening"}
+    urgent = {"expected_outcome": "URGENT_PHYSICIAN_REFERRAL", "severity": "Mild"}
+    assert not is_urgent(routine)
+    assert is_urgent(urgent)
 
 
 def test_the_severity_ladder_runs_from_nothing_to_life_threatening():
