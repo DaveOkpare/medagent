@@ -1080,9 +1080,12 @@ _ONE_OFF_KINDS = frozenset({ConditionKind.IMMUNIZING, ConditionKind.ACUTE,
 # stump appendicitis -- is not a record claiming an illness twice. It is a record saying what
 # happened, which is the thing a reviewer is asking for.
 NAMED_AS_A_SECOND_EPISODE = re.compile(
-    r"relapse|recurren|reinfect|re-infect|second (?:episode|infection|attack)|re-?treatment|"
-    r"after previous|previous (?:treatment|episode|appendicectomy|admission)|stump appendicitis|"
-    r"compared with the episode", re.I)
+    r"relapse|recurren|reinfect|re-infect|re-?treatment|re-?exposure|readmi(?:tted|ssion)|"
+    r"after (?:a )?previous|previous (?:treatment|episode|appendicectomy|admission|injury)|"
+    r"stump appendicitis|appendiceal stump|compared with the episode|"
+    r"second[^.;\n]{0,25}(?:episode|infection|attack|contact|immersion|submersion|choking|"
+    r"seizure|fracture|time|such)|further[^.;\n]{0,20}(?:fall|seizure|episode|attack)|"
+    r"a month after (?:his|her)", re.I)
 
 
 def names_itself_a_second_episode(event: Dict[str, Any]) -> bool:

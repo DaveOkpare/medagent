@@ -70,6 +70,11 @@ from sampling.let_the_pregnancy_status_follow_the_pregnancy_the_record_holds imp
     A_NEW_PREGNANCY_CAN_BE_KNOWN_AFTER_DAYS, what_the_field_should_say,
     when_a_pregnancy_last_ended)
 from sampling.let_the_care_plan_stand_on_the_latest_review import the_review_it_should_stand_on
+from sampling.integrity_rules import NAMED_AS_A_SECOND_EPISODE, repeated_one_off_events
+from sampling.let_one_course_be_started_once import (
+    AS_THE_SUMMARY_STARTS_A_COURSE, the_courses_of, the_visits_inside_a_running_course)
+from sampling.let_the_second_visit_say_it_is_the_second import (
+    it_tells_itself_as_a_first_visit, the_repeats_that_read_as_a_first_visit)
 from sampling.let_the_diagnosis_not_precede_itself import (
     AN_ORDER_THAT_LEAKED_BACKWARDS, AS_THE_PROGRESSION_READS, A_DIAGNOSIS_THAT_LEAKED_BACKWARDS,
     THE_LEAK_LEFT_WHOLE, the_claim_that_it_is_new, the_visit_of,
@@ -1370,3 +1375,119 @@ def test_no_leaked_order_survives():
         orders = the_visit_of(emr.get(mrn) or [], event_index).get("medications") or []
         assert not any(drug in str(order.get("drug_name") or "").lower() for order in orders), \
             f"{mrn} E{event_index}"
+
+
+# ---------------------------------------------------------------------------------------------
+# A second visit that says it is the second.
+
+def test_no_visit_tells_a_first_presentation_the_chart_already_told(cohorts):
+    """A condition the corpus says cannot recur gets one first presentation, not two.
+
+    `integrity_rules.repeated_one_off_events` already catches two episodes further apart than the
+    condition's own `episode_days`. This catches the other case: two first presentations inside
+    one episode, which that rule passes over because a visit inside an episode is normally a
+    follow-up and it reads the note for a word that says so.
+    """
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            repeats = the_repeats_that_read_as_a_first_visit(patient, emr.get(patient["mrn_no"]) or [])
+            assert not repeats, f"{patient['mrn_no']}: {repeats}"
+
+
+def test_the_corpus_own_repeat_rule_still_finds_nothing(cohorts):
+    """The rule for episodes further apart than one episode stays satisfied."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            assert not repeated_one_off_events(encounters), mrn
+
+
+def test_a_second_episode_is_recognised_by_the_words_the_corpus_uses():
+    """The words these visits were given have to be ones the corpus's own predicate knows."""
+    for said in ("a second attack of shingles", "a second accidental contact with a power line",
+                 "after a second immersion in a river", "a second abrupt choking episode",
+                 "after a further fall", "a further generalised seizure",
+                 "two months after a previous pedestrian injury", "on re-exposure to the drug",
+                 "a perforated appendiceal stump", "a relapse of brucellosis",
+                 "a month after his head injury", "a second time"):
+        assert NAMED_AS_A_SECOND_EPISODE.search(said), said
+
+
+def test_a_plain_first_presentation_is_not_read_as_a_second_episode():
+    """The widened words must not call every visit a repeat."""
+    for said in ("a three-week history of productive cough", "struck by a car this morning",
+                 "sudden weakness of the right side of the face for one day"):
+        assert not NAMED_AS_A_SECOND_EPISODE.search(said), said
+
+
+def test_a_visit_naming_itself_a_review_is_left_alone():
+    """A follow-up inside an episode is what an episode is made of."""
+    review = {"metadata": {"event_index": 2, "acuity": "Acute / New Presentation",
+                           "linked_condition": "Cholera", "date_offset": "-1 month"},
+              "note": {"note": {"subjective": "Seen for review; the stools have settled."}}}
+    assert not it_tells_itself_as_a_first_visit(review, "")
+
+
+# ---------------------------------------------------------------------------------------------
+# One course of treatment, started once.
+
+def test_no_visit_starts_a_course_the_patient_is_already_on(cohorts):
+    """Tuberculosis is treated for six months, and the chart may begin that once per course."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            encounters = emr.get(patient["mrn_no"]) or []
+            inside = set(the_visits_inside_a_running_course(encounters))
+            summaries = {entry.get("event_index"): str(entry.get("encounter_summary") or "")
+                         for entry in patient.get("expected_event_timeline") or ()}
+            for index in inside:
+                assert AS_THE_SUMMARY_STARTS_A_COURSE not in summaries.get(index, ""), \
+                    f"{patient['mrn_no']} E{index}"
+
+
+def test_no_review_on_treatment_is_filed_as_a_new_presentation(cohorts):
+    """A visit inside a running course is a review, and its acuity has to say so."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            encounters = emr.get(patient["mrn_no"]) or []
+            inside = set(the_visits_inside_a_running_course(encounters))
+            for encounter in encounters:
+                if encounter["metadata"].get("event_index") not in inside:
+                    continue
+                assert encounter["metadata"].get("acuity") != "Acute / New Presentation", \
+                    f"{patient['mrn_no']} E{encounter['metadata']['event_index']}"
+
+
+def test_a_course_is_grouped_by_its_own_spacing():
+    """Six months with two months' grace: further apart than that begins a new course."""
+    visits = [{"metadata": {"event_index": 1, "date_offset": "-3 years",
+                            "linked_condition": "Pulmonary Tuberculosis"}},
+              {"metadata": {"event_index": 2, "date_offset": "-35 months",
+                            "linked_condition": "Pulmonary Tuberculosis"}},
+              {"metadata": {"event_index": 3, "date_offset": "-1 year",
+                            "linked_condition": "Pulmonary Tuberculosis"}}]
+    assert the_courses_of(visits) == [[1, 2], [3]]
+
+
+def test_a_note_saying_the_treatment_is_running_marks_the_visit_inside_a_course():
+    """One episode begins at a visit the chart does not hold, and its own note dates the therapy."""
+    visits = [{"metadata": {"event_index": 4, "date_offset": "-1 month",
+                            "linked_condition": "Pulmonary Tuberculosis"},
+               "note": {"note": {"assessment": "in the intensive phase of treatment"}}}]
+    assert the_visits_inside_a_running_course(visits) == [4]
+
+
+def test_no_tuberculosis_note_denies_a_treatment_it_is_taking(cohorts):
+    """"never received anti-tuberculous medication" cannot sit inside a running course."""
+    denies = re.compile(r"never received anti.tuberculous|no prior anti.TB medication|"
+                        r"denies (?:any )?(?:prior|previous) (?:anti.TB|TB|tuberculosis)",
+                        re.IGNORECASE)
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            encounters = emr.get(patient["mrn_no"]) or []
+            inside = set(the_visits_inside_a_running_course(encounters))
+            for encounter in encounters:
+                if encounter["metadata"].get("event_index") not in inside:
+                    continue
+                written = " ".join(value for value in the_note_of(encounter).values()
+                                   if isinstance(value, str))
+                assert not denies.search(written), \
+                    f"{patient['mrn_no']} E{encounter['metadata']['event_index']}"
