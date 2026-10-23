@@ -90,9 +90,36 @@ def the_later_visit_it_means(segment: Dict[str, Any], held_on: Optional[float],
     when, about = visits[newest]
     if not about:
         return None
-    later = [(day, index) for index, (day, illness) in visits.items()
-             if day is not None and when > day >= held_on and same_condition(illness, about)]
-    return max(later)[1] if later else None
+    return the_latest_of(the_visits_between(visits, when, held_on, about))
+
+
+def the_visits_between(visits: Dict[int, Tuple[Optional[float], str]], when: float,
+                       held_on: float, about: str) -> List[Tuple[float, int]]:
+    """Every visit for the same illness after the one cited and before the conversation.
+
+    Args:
+        visits: When each of the patient's visits happened and what it was for.
+        when: The cited visit, as days before today.
+        held_on: The conversation, as days before today.
+        about: The illness the cited visit was for.
+
+    Returns:
+        (days before today, event index) for each, unsorted.
+    """
+    return [(day, index) for index, (day, illness) in visits.items()
+            if day is not None and when > day >= held_on and same_condition(illness, about)]
+
+
+def the_latest_of(candidates: List[Tuple[float, int]]) -> Optional[int]:
+    """The most recent of a list of visits, or `None` where there are none.
+
+    Args:
+        candidates: (days before today, event index) pairs.
+
+    Returns:
+        The event index of the one fewest days ago.
+    """
+    return min(candidates)[1] if candidates else None
 
 
 def the_citations_settled(emr: Dict[str, Any], seeds: Dict[str, Any], tally: Counter) -> int:

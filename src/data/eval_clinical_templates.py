@@ -630,11 +630,15 @@ CONDITION_LIBRARY: Dict[str, ConditionTemplate] = {
         "plan_notes": ["antivenom administration with anaphylaxis precautions", "monitor coagulation status closely", "avoid tourniquet/incision of bite site"],
         "outlier": True, "care_setting": "Emergency Department",
     },
+    # The forearm, the bone and the code here follow
+    # `data.encounter_templates.emergency_trauma`, which writes this condition's notes and
+    # radiographs the right forearm. This entry used to say lower leg and S82.90, and the two
+    # together produced thirty-one charts with a forearm note under a broken-leg summary.
     "Road Traffic Injury, closed limb fracture": {
-        "category": "Injury, Trauma, Burns & First Aid", "icd10": "S82.90", "vitals_profile": "trauma_shock",
+        "category": "Injury, Trauma, Burns & First Aid", "icd10": "S52.2", "vitals_profile": "trauma_shock",
         "min_age": None, "max_age": None, "sex": None,
-        "symptoms": ["motorcycle accident {duration} ago", "severe leg pain, unable to bear weight"],
-        "exam_findings": ["visible deformity of the lower leg", "distal pulses intact", "no open wound"],
+        "symptoms": ["motorcycle accident {duration} ago", "severe right forearm pain, unable to use the arm"],
+        "exam_findings": ["visible deformity of the right forearm", "distal pulses intact", "no open wound"],
         "labs": [],
         "medications": [{"drug_name": "Diclofenac", "dosage": 75, "dosage_unit": "mg", "route": "intramuscular", "frequency": "once daily", "duration": "as needed"}],
         "plan_notes": ["X-ray to confirm fracture pattern", "splint and refer for orthopedic management", "tetanus prophylaxis review"],

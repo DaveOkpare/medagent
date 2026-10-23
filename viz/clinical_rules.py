@@ -229,6 +229,9 @@ PAEDIATRIC_MG_PER_KG_DOSE: dict[str, tuple[float, float]] = {
     "amoxicillin": (10.0, 67.5),
     "metronidazole": (3.0, 15.0),
     "nitrofurantoin": (0.5, 2.7),
+    # 1-3 mg/kg a day in divided doses, so 1.5 mg/kg is the usual most per dose; a once-daily
+    # order of the whole day's amount is legitimate, which is what the 1.5x ceiling leaves room for.
+    "diclofenac": (0.15, 2.25),
 }
 # How a note says a child came by a drug nobody prescribed them: the commonest paediatric poisoning
 # there is, and not a prescribing error.

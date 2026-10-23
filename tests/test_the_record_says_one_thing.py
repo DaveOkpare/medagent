@@ -64,6 +64,18 @@ from sampling.let_the_narrative_describe_the_body_it_is_about import (
     the_record_settled)
 from sampling.let_no_two_stays_hold_the_same_night import (
     A_BED, it_is_the_same_admission_escalating, the_stays_in)
+from sampling.let_the_trade_be_named_for_the_person_who_works_it import (
+    IT_OFFERS_BOTH_WORDS, as_the_worker_would_be_called)
+from sampling.let_the_pregnancy_status_follow_the_pregnancy_the_record_holds import (
+    A_NEW_PREGNANCY_CAN_BE_KNOWN_AFTER_DAYS, what_the_field_should_say,
+    when_a_pregnancy_last_ended)
+from sampling.let_the_care_plan_stand_on_the_latest_review import the_review_it_should_stand_on
+from sampling.let_the_forearm_fracture_be_filed_as_a_forearm import (
+    A_CODE_FOR_THE_OTHER_LIMB, A_CROSS_SECTION, A_PLAIN_FILMS_VIEW, IT_IS_A_LEG,
+    IT_IS_NOT_A_DECOMPENSATION, THE_INJURY, THE_SUMMARY_DATES_IT,
+    it_describes_the_other_limb, it_is_one_of_these_fractures, when_the_note_says_it_happened)
+from sampling.let_the_look_back_name_the_visit_it_means import the_latest_of, the_visits_of
+from schema.base import PregnancyStatus
 
 DATA_DIR = ROOT / "src" / "data"
 COHORTS = (("patients.json", "emr.json", "session_seeds.json"),
@@ -87,6 +99,9 @@ IT_IS_ANOTHER_ANTIGEN = re.compile(
     r"(CrAg|cryptococcal|crypto)[^.;\n]{0,20}negative"
     r"|negative[^.;\n]{0,20}(CrAg|cryptococcal|crypto)", re.IGNORECASE)
 HOW_FAR_ANOTHER_ANTIGEN_SITS = 30
+# Old enough to be dosed and counselled as an adult; `A_CHILD_IS_UNDER` is a much younger child,
+# the age below which a note cannot look back past a birth.
+A_CHILD_IS_UNDER_YEARS = 16.0
 
 
 def the_note_of(encounter):
@@ -801,3 +816,326 @@ def test_no_adult_is_measured_against_a_paediatric_range(cohorts):
                     found = A_PAEDIATRIC_RANGE.search(written)
                     assert not found, (f"{patient['mrn_no']} "
                                        f"E{encounter['metadata']['event_index']}: {found.group(0)}")
+
+
+# ---------------------------------------------------------------------------------------------
+# A trade named for the person who works it.
+
+def test_no_womans_trade_is_named_for_a_man(cohorts):
+    """No woman is called a fisherman or a businessman."""
+    for patients, _, _ in cohorts:
+        for patient in patients:
+            if patient.get("sex") != "F":
+                continue
+            occupation = patient.get("occupation") or ""
+            assert not re.search(r"\b(?:fisherman|businessman)\b", occupation, re.I), \
+                f"{patient['mrn_no']}: {occupation}"
+
+
+def test_no_mans_trade_is_named_for_a_woman(cohorts):
+    """No man is called a seamstress, except in the pair spelling that offers both words."""
+    for patients, _, _ in cohorts:
+        for patient in patients:
+            if patient.get("sex") != "M":
+                continue
+            occupation = patient.get("occupation") or ""
+            if IT_OFFERS_BOTH_WORDS.search(occupation):
+                continue
+            assert not re.search(r"\b(?:seamstress|businesswoman)\b", occupation, re.I), \
+                f"{patient['mrn_no']}: {occupation}"
+
+
+def test_the_pair_spelling_names_the_trade_and_is_left_alone():
+    """"Tailor / seamstress" offers both words, so neither sex has it rewritten."""
+    assert as_the_worker_would_be_called("Tailor / seamstress", "M") == "Tailor / seamstress"
+    assert as_the_worker_would_be_called("Tailor / seamstress", "F") == "Tailor / seamstress"
+
+
+def test_a_renamed_trade_keeps_its_capital():
+    """A word at the start of the field stays capitalised and one inside it does not."""
+    assert as_the_worker_would_be_called("Fisherman", "F") == "Fisherwoman"
+    assert as_the_worker_would_be_called("Retired fisherman", "F") == "Retired fisherwoman"
+
+
+def test_a_trade_that_names_no_sex_is_untouched():
+    """Fishmonger and tailor name the job, so both sexes keep them."""
+    for trade in ("Fishmonger", "Fish trader (fishmonger)", "Tailor", "Apprentice tailor"):
+        assert as_the_worker_would_be_called(trade, "M") == trade
+        assert as_the_worker_would_be_called(trade, "F") == trade
+
+
+# ---------------------------------------------------------------------------------------------
+# A pregnancy field that follows the pregnancy the record holds.
+
+def test_no_record_of_an_ended_pregnancy_says_she_was_never_pregnant(cohorts):
+    """An ectopic pregnancy and a miscarriage are pregnancies the patient had."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            if patient.get("pregnancy_status") != PregnancyStatus.NONE.value:
+                continue
+            assert when_a_pregnancy_last_ended(emr.get(patient["mrn_no"]) or []) is None, \
+                patient["mrn_no"]
+
+
+def test_no_pregnancy_is_under_way_days_after_the_one_that_ended(cohorts):
+    """A pregnancy cannot be known again sooner than ovulation and a positive test allow."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            if patient.get("pregnancy_status") != PregnancyStatus.CURRENTLY_PREGNANT.value:
+                continue
+            ended = when_a_pregnancy_last_ended(emr.get(patient["mrn_no"]) or [])
+            assert ended is None or ended >= A_NEW_PREGNANCY_CAN_BE_KNOWN_AFTER_DAYS, \
+                f"{patient['mrn_no']}: {ended} days"
+
+
+def test_a_pregnancy_in_a_differential_is_not_a_pregnancy_anybody_had():
+    """"ectopic pregnancy" weighed up as a cause of abdominal pain settles nothing."""
+    weighing_it_up = [{"metadata": {"date_offset": "-4 months",
+                                    "linked_condition": "Acute abdominal pain triage"}}]
+    assert when_a_pregnancy_last_ended(weighing_it_up) is None
+
+
+def test_a_field_already_saying_she_was_pregnant_is_left_alone():
+    """Breastfeeding and a history of pregnancy both already say it, so neither is rewritten."""
+    for already in (PregnancyStatus.BREASTFEEDING.value,
+                    PregnancyStatus.HISTORY_OF_PREGNANCY.value):
+        assert what_the_field_should_say(already, 2.0) is None
+
+
+# ---------------------------------------------------------------------------------------------
+# A visit a tubal pregnancy could have ruptured after.
+
+def test_no_visit_sees_a_pregnancy_in_the_uterus_before_a_tubal_rupture(cohorts):
+    """A pregnancy seen in the uterus cannot rupture in the tube afterwards."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            visits = {encounter["metadata"]["event_index"]: encounter
+                      for encounter in emr.get(patient["mrn_no"]) or []}
+            ruptured = [index for index, encounter in visits.items()
+                        if "ectopic" in str(encounter["metadata"].get("linked_condition")
+                                            or "").lower()]
+            if not ruptured:
+                continue
+            first_rupture = min(ruptured)
+            for index, encounter in visits.items():
+                if index >= first_rupture:
+                    continue
+                written = json.dumps(encounter, ensure_ascii=False)
+                assert not re.search(r"live intrauterine|intrauterine (?:fetus|gestation)\b|"
+                                     r"fundal height \d|fetal heart rate \d", written, re.I), \
+                    f"{patient['mrn_no']} E{index} before the rupture at E{first_rupture}"
+
+
+def test_no_note_ends_a_sentence_on_a_missing_measurement(cohorts):
+    """A sentence breaking off on "approximately." has lost the figure it was about to give."""
+    dangling = re.compile(r"\b(?:approximately|approx|roughly|measuring|namely|versus)\s*\."
+                          r"(?!\s*\d)", re.I)
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                for field, written in the_note_of(encounter).items():
+                    if isinstance(written, str):
+                        assert not dangling.search(written), \
+                            f"{mrn} E{encounter['metadata']['event_index']} {field}"
+
+
+# ---------------------------------------------------------------------------------------------
+# One mechanism and one limb.
+
+def test_no_child_is_in_three_major_accidents(cohorts):
+    """Two serious accidents is a hard childhood; three is a chart assembled out of other children.
+
+    One record reaches two and is the only one in either cohort that does: a near-drowning and a
+    road traffic polytrauma, each quoted by a conversation built on it. The third it used to carry
+    was also the one whose own note, summary, code and acuity disagreed with each other, which is
+    what marked it as the spurious one.
+    """
+    major = re.compile(r"drowning|polytrauma|road traffic|severe burns|stabbing|gunshot|"
+                       r"blast|crush", re.I)
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            if (patient.get("age") or 99) >= A_CHILD_IS_UNDER_YEARS:
+                continue
+            accidents = [encounter["metadata"]["event_index"]
+                         for encounter in emr.get(patient["mrn_no"]) or []
+                         if major.search(str(encounter["metadata"].get("linked_condition") or ""))]
+            assert len(accidents) <= 2, f"{patient['mrn_no']}: {accidents}"
+
+
+def test_a_visits_summary_names_the_limb_its_own_note_names(cohorts):
+    """A note about a forearm and a summary about a lower leg are not the same visit."""
+    an_arm = re.compile(r"forearm|radius|ulna|humerus|wrist", re.I)
+    a_leg = re.compile(r"lower leg|tibia|fibula|femur|thigh|ankle", re.I)
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            summaries = {entry.get("event_index"): str(entry.get("encounter_summary") or "")
+                         for entry in patient.get("expected_event_timeline") or []}
+            for encounter in emr.get(patient["mrn_no"]) or []:
+                written = " ".join(value for value in the_note_of(encounter).values()
+                                   if isinstance(value, str))
+                summary = summaries.get(encounter["metadata"]["event_index"], "")
+                if not an_arm.search(written) or a_leg.search(written):
+                    continue
+                assert not a_leg.search(summary), \
+                    f"{patient['mrn_no']} E{encounter['metadata']['event_index']}"
+
+
+# ---------------------------------------------------------------------------------------------
+# A dose a child's body can take.
+
+def test_every_childs_order_sits_inside_the_paediatric_range(cohorts):
+    """The corpus's own mg/kg bounds, which now cover diclofenac too."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            if (patient.get("age") or 99) >= checks.rules.PAEDIATRIC_DOSING_MAX_AGE:
+                continue
+            for encounter in emr.get(patient["mrn_no"]) or []:
+                weight = (encounter.get("vitals") or {}).get("weight_kg") or patient.get("weight_kg")
+                if not weight:
+                    continue
+                for order in encounter.get("medications") or ():
+                    assert checks._paediatric_dose_problem(order, float(weight)) is None, \
+                        f"{patient['mrn_no']} E{encounter['metadata']['event_index']}"
+
+
+def test_diclofenac_has_a_paediatric_range_of_its_own():
+    """A drug absent from the table is a drug no dose of which can be too large."""
+    assert "diclofenac" in checks.rules.PAEDIATRIC_MG_PER_KG_DOSE
+
+
+def test_a_once_daily_diclofenac_order_in_an_adolescent_is_within_range():
+    """1-3 mg/kg a day given in one dose is a real order and must not be flagged."""
+    order = {"drug_name": "Diclofenac", "dosage": 75.0, "dosage_unit": "mg"}
+    assert checks._paediatric_dose_problem(order, 41.4) is None
+
+
+def test_an_adult_diclofenac_tablet_in_a_small_child_is_flagged():
+    """Three and a half milligrams per kilogram is more in one dose than a whole day's maximum."""
+    order = {"drug_name": "Diclofenac", "dosage": 75.0, "dosage_unit": "mg"}
+    assert checks._paediatric_dose_problem(order, 20.9) is not None
+
+
+# ---------------------------------------------------------------------------------------------
+# A care plan standing on the latest review.
+
+def test_no_care_plan_reads_only_an_old_review(cohorts):
+    """A plan for what to do next has to see the illness as it is now."""
+    for patients, emr, seeds in cohorts:
+        for mrn, record in seeds.items():
+            visits = the_visits_of(emr.get(mrn) or [])
+            for session in record.get("sessions") or ():
+                held_on = days_ago(session.get("date_offset") or "")
+                for segment in session.get("segments") or ():
+                    assert the_review_it_should_stand_on(segment, held_on, visits) is None, \
+                        f"{mrn}/{session['session_id']}/{segment['segment_id']}"
+
+
+def test_the_latest_of_takes_the_most_recent_visit():
+    """Fewest days ago is the most recent, which is the one a plan has to stand on."""
+    assert the_latest_of([(600.0, 2), (270.0, 3), (65.0, 5)]) == 5
+
+
+def test_the_latest_of_takes_nothing_from_nothing():
+    """A plan already reading the newest visit has no later one to be given."""
+    assert the_latest_of([]) is None
+
+
+# ---------------------------------------------------------------------------------------------
+# A forearm fracture filed as a forearm.
+
+@pytest.fixture(scope="module")
+def forearm_fractures(cohorts):
+    """Every visit of the condition both templates were writing, with its timeline entry."""
+    found = []
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            entries = {entry.get("event_index"): entry
+                       for entry in patient.get("expected_event_timeline") or ()}
+            for encounter in emr.get(patient["mrn_no"]) or ():
+                if it_is_one_of_these_fractures(encounter):
+                    found.append((patient["mrn_no"], encounter,
+                                  entries.get(encounter["metadata"].get("event_index"))))
+    return found
+
+
+def test_the_corpus_holds_these_fractures(forearm_fractures):
+    """The guard reaches them, so the rules below are testing something."""
+    assert len(forearm_fractures) >= 31
+
+
+def test_no_forearm_fracture_is_summarised_as_a_broken_leg(forearm_fractures):
+    """The summary is the layer a conversation quotes, so its limb has to be the right one."""
+    for mrn, encounter, entry in forearm_fractures:
+        summary = str((entry or {}).get("encounter_summary") or "")
+        assert not IT_IS_A_LEG.search(summary), \
+            f"{mrn} E{encounter['metadata']['event_index']}: {summary[:90]}"
+        assert not it_describes_the_other_limb(summary), \
+            f"{mrn} E{encounter['metadata']['event_index']}: {summary[:90]}"
+
+
+def test_no_forearm_fracture_examines_a_leg(forearm_fractures):
+    """A lower leg nobody diagnosed, imaged or treated is the other template's limb."""
+    for mrn, encounter, _ in forearm_fractures:
+        written = " ".join(value for value in the_note_of(encounter).values()
+                           if isinstance(value, str))
+        assert not IT_IS_A_LEG.search(written), f"{mrn} E{encounter['metadata']['event_index']}"
+
+
+def test_no_forearm_fracture_carries_the_lower_legs_code(forearm_fractures):
+    """S82.9 is a fracture of the lower leg and belongs to no forearm."""
+    for mrn, encounter, _ in forearm_fractures:
+        written = json.dumps(encounter, ensure_ascii=False)
+        assert A_CODE_FOR_THE_OTHER_LIMB not in written, \
+            f"{mrn} E{encounter['metadata']['event_index']}"
+
+
+def test_no_forearm_radiograph_is_filed_as_a_cross_section(forearm_fractures):
+    """"AP and lateral" is a radiograph's view, and no CT is reported in it."""
+    for mrn, encounter, _ in forearm_fractures:
+        for image in encounter.get("imaging_results") or ():
+            assert not (image.get("modality") == A_CROSS_SECTION
+                        and A_PLAIN_FILMS_VIEW.search(image.get("view") or "")), \
+                f"{mrn} E{encounter['metadata']['event_index']}"
+
+
+def test_a_fracture_summary_dates_the_collision_as_its_own_note_does(forearm_fractures):
+    """One interval is sampled for the note and another for the summary, and they must agree."""
+    for mrn, encounter, entry in forearm_fractures:
+        interval = when_the_note_says_it_happened(encounter)
+        said = THE_SUMMARY_DATES_IT.search(str((entry or {}).get("encounter_summary") or ""))
+        if interval is None or said is None:
+            continue
+        assert said.group(1) == interval, \
+            f"{mrn} E{encounter['metadata']['event_index']}: {said.group(1)!r} vs {interval!r}"
+
+
+def test_no_fresh_fracture_is_a_chronic_decompensation(forearm_fractures):
+    """Being hit by a motorcycle is not a chronic illness decompensating."""
+    for mrn, encounter, _ in forearm_fractures:
+        assert encounter["metadata"].get("acuity") != IT_IS_NOT_A_DECOMPENSATION, \
+            f"{mrn} E{encounter['metadata']['event_index']}"
+
+
+def test_the_two_templates_for_this_fracture_name_the_same_bone():
+    """One condition, one limb: the eval template follows the one that writes the notes."""
+    import data.encounter_templates  # noqa: F401  (registers the authored templates)
+    from data.encounter_clinical_library import CLINICAL_TEMPLATES
+    from data.eval_clinical_templates import CONDITION_LIBRARY
+    written = CONDITION_LIBRARY[THE_INJURY]
+    for line in list(written["symptoms"]) + list(written["exam_findings"]):
+        assert not IT_IS_A_LEG.search(line), line
+        assert not it_describes_the_other_limb(line), line
+    assert written["icd10"].startswith("S52")
+    assert "forearm" in CLINICAL_TEMPLATES[THE_INJURY].diagnosis.lower()
+
+
+def test_the_note_interval_keeps_its_own_typography():
+    """A note writing "4-5 days" with a non-breaking hyphen hands that spelling back."""
+    encounter = {"metadata": {},
+                 "note": {"note": {"subjective": "after a motorcycle collision 4‑5 days ago."}}}
+    assert when_the_note_says_it_happened(encounter) == "4‑5 days"
+
+
+def test_a_note_that_never_dates_the_collision_asks_for_no_interval():
+    """An inpatient note with no history field leaves the summary's own interval alone."""
+    assert when_the_note_says_it_happened({"metadata": {}, "note": {}}) is None
