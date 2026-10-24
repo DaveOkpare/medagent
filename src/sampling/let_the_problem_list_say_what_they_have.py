@@ -31,6 +31,30 @@ multimorbid, not multi-system, and calling them complex on a count of four would
 as splitting the syndrome up. So the burden is none, single, multimorbid or complex-multi-system
 according to whether the list reaches into none, one, two, or three or more independent systems.
 
+Thirteen lists leave off an illness the chart follows for life. Four infants and toddlers and two
+older children have a visit for a ventricular septal defect -- reported, measured, and treated with
+furosemide -- beside a problem list that is empty and a burden saying no known chronic conditions.
+Five children have a diagnosed global developmental delay, graded for severity and followed across
+two visits in two of them, and the same empty list. Two patients admitted in ketoacidosis, at
+twenty-four and at thirty-two, are recorded as carrying "Diabetes mellitus", which is the one thing
+their own notes are precise about: both code the admission E10.1, the type 1 code.
+
+Seven more lists are silent about something the rest of the record is not. Three say nothing about
+an HIV infection whose antiretrovirals the notes discuss at eleven visits between them, two of the
+three on a serology that came back reactive twice. Two say nothing about an asthma that one note
+states is on the problem list and another dates a severe exacerbation of. One says nothing about the
+hypertension the visit answers with amlodipine or the dyslipidaemia it answers with a statin, both
+measured that morning. One says nothing about the obesity its own narrative weighs twice.
+
+A congenital defect and a developmental delay are carried from birth, a diabetes has a type, and a
+disease the record treats is one the patient has, so each goes on the list it was missing from, and
+the burden and the tier follow from the list as they already do.
+
+Left alone: a seventy-four-year-old whose note calls his ketoacidosis new-onset type 1 diabetes
+beside a problem list carrying type 2. Both cannot be true, and which one the record means is not
+settled by the list -- the visit is filed under type 1 and his other visits under type 2 -- so it
+is reported rather than guessed at.
+
 A list also names each condition once. The patient dispersal builds a new problem list out of
 what the moved visits recorded beside the illness, and a visit coding "Epilepsy with seizure
 cluster" beside a standing epilepsy put both on the list, which is one disease written twice.
@@ -45,7 +69,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, List, Sequence
+from typing import Any, Dict, List, Sequence, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -92,6 +116,52 @@ A_QUESTION_AS_A_LINK = frozenset({
     "Severe headache triage (red-flag screening)",
 })
 THE_CANCER_WAS_FOUND = ("PT000112",)
+
+# --- a chronic illness the record carries, left off the list that should carry it
+# What each of these records holds and does not list. A congenital defect and a childhood
+# developmental delay are background by definition: they are what the patient carries between
+# visits, which is what this field holds. The rest are conditions the record evidences some other
+# way -- a reactive serology, a lipid panel, a drug the visit itself orders, or a note that says
+# outright that the problem list holds the illness -- while the list stays silent.
+A_CHRONIC_ILLNESS_THE_RECORD_CARRIES: Dict[str, Tuple[str, ...]] = {
+    # A ventricular septal defect, reported and measured and treated with furosemide.
+    "PT000064": ("Congenital heart disease",),
+    "PT000160": ("Congenital heart disease",),
+    "PT000225": ("Congenital heart disease",),
+    "PT000241": ("Congenital heart disease",),
+    "PT000337": ("Congenital heart disease",),
+    "PT000369": ("Congenital heart disease",),
+    # A global developmental delay, graded for severity and followed across the chart.
+    "PT000207": ("Developmental delay",),
+    "PT000221": ("Developmental delay",),
+    "PT000361": ("Developmental delay",),
+    "PT000408": ("Developmental delay",),
+    "PT000455": ("Developmental delay",),
+    # Three records whose notes say the patient takes antiretrovirals: one that names the infection
+    # in a history, an assessment and a plan across two visits, and two whose own serology came
+    # back reactive twice.
+    "PT000037": ("HIV/AIDS (on Antiretroviral Therapy)",),
+    "EV000001": ("HIV/AIDS (on Antiretroviral Therapy)",),
+    "EV000131": ("HIV/AIDS (on Antiretroviral Therapy)",),
+    # A note that says in as many words that asthma is on the problem list, beside an empty one;
+    # and a background paragraph naming chronic asthma beside a severe exacerbation eleven months
+    # earlier that the same note dates.
+    "PT000585": ("Asthma",),
+    "EV000023": ("Asthma",),
+    # A blood pressure of 142/92 answered with the amlodipine this visit orders, and a lipid panel
+    # reporting an LDL of 5.6 answered with the statin it prescribes on discharge.
+    "PT000714": ("Hypertension", "Dyslipidemia"),
+    # Ninety-two kilograms at 164 cm, which the narrative calls obesity and weighs twice.
+    "PT000716": ("Obesity",),
+}
+
+# An entry the record itself is more precise about, as (what the list says, what the record says).
+A_NAME_THE_RECORD_MAKES_PRECISE: Dict[str, Tuple[str, str]] = {
+    # Admitted in ketoacidosis at twenty-four and at thirty-two; both notes code it E10.1, which
+    # is the type 1 code, and the first names the type in as many words.
+    "PT000546": ("Diabetes mellitus", "Type 1 Diabetes Mellitus"),
+    "EV000366": ("Diabetes mellitus", "Type 1 Diabetes Mellitus"),
+}
 
 # --- the two fields that summarise the list
 THE_BURDEN_FOR_SYSTEMS = ((0, ComorbidityBurden.NONE), (1, ComorbidityBurden.SINGLE),
@@ -142,6 +212,26 @@ def the_questions_settled(mrn: str, conditions: Sequence[str]) -> List[str]:
         if found and found not in settled:
             settled.append(found)
     return settled
+
+
+def the_chart_held(mrn: str, conditions: Sequence[str]) -> List[str]:
+    """One problem list carrying the chronic illness its own record evidences.
+
+    Args:
+        mrn: The patient's record number.
+        conditions: The patient's problem list.
+
+    Returns:
+        The list, with every omitted illness held on it and any vague entry named precisely.
+    """
+    listed = [str(condition) for condition in conditions or []]
+    written, instead = A_NAME_THE_RECORD_MAKES_PRECISE.get(mrn, ("", ""))
+    if written and written in listed:
+        listed = [instead if item == written else item for item in listed]
+    for carried in A_CHRONIC_ILLNESS_THE_RECORD_CARRIES.get(mrn, ()):
+        if carried not in listed:
+            listed.append(carried)
+    return listed
 
 
 def the_burden_of(conditions: Sequence[str]) -> str:
@@ -230,14 +320,23 @@ def settled_for(patient: Dict[str, Any], encounters: Any = None) -> Counter:
     changed: Counter = Counter()
     was = [str(condition) for condition in patient.get("medical_conditions") or []]
     mrn = str(patient.get("mrn_no") or "")
-    listed = one_entry_each(the_questions_settled(mrn, the_overlap_named(was)))
+    # Each stage is counted against the one before it, so a tally names the repair it made
+    # rather than every repair that happened to change the same list.
+    overlapping = the_overlap_named(was)
+    held = the_chart_held(mrn, overlapping)
+    asked = the_questions_settled(mrn, held)
+    listed = one_entry_each(asked)
     if listed != was:
         patient["medical_conditions"] = listed
-        if THE_OVERLAP in listed and THE_OVERLAP not in was:
+        if overlapping != was:
             changed["two airway diseases named as the overlap they are"] += 1
-        if len(listed) != len(was) or set(listed) != set(was):
+        if set(held) > set(overlapping):
+            changed["a chronic illness the record carries, held on the list"] += 1
+        if len(held) == len(overlapping) and set(held) != set(overlapping):
+            changed["an entry named as precisely as the record names it"] += 1
+        if asked != held:
             changed["a question read against what the encounters found"] += 1
-        if len(listed) < len(was) and set(listed) < set(was):
+        if listed != asked:
             changed["a condition the list named twice"] += 1
     unlinked = the_links_settled(patient, encounters)
     if unlinked:

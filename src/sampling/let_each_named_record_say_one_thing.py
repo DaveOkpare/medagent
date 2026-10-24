@@ -1,5 +1,5 @@
 """
-Settles nine records a reviewer read one by one, each a single statement its own record denies.
+Settles eleven records a reviewer read one by one, each a single statement its own record denies.
 
 PT000018's pain-clinic note is dated nine months ago and its assessment narrates the six and three
 months after it -- a telephone follow-up, a physiotherapy review, the start of cognitive therapy --
@@ -22,6 +22,19 @@ and the carcinoma takes its place.
 PT000551 is thirteen, in secondary school by her own education field, and works as a primary school
 pupil. PT000705 is married and lives with his girlfriend, and carries a Yoruba given name on a
 Hausa surname in a Hausa household. PT000656 is thirteen and shares a flat with a colleague.
+
+PT000160's growth review, at seventeen months, records no concern about his milestones, a child who
+walks with confidence, climbs stairs and uses two-word phrases, and an assessment calling the visit
+stable. Two months earlier the same chart diagnosed a moderate global developmental delay in a boy
+not yet able to sit unsupported, referred him to physiotherapy, speech therapy and occupational
+therapy, and recorded that no skill had been lost. Nothing between the two visits explains walking
+and two-word phrases, so the review reads as the follow-up it is: the delay persists, with early
+gross-motor progress, and the therapies are checked on. The same note dates his pertussis to eleven
+months of age and his septal defect to ten; the record's own offsets put them at eight and nine.
+
+PT000351's admission narrative opens by bringing a baby to the health centre "at six weeks of age".
+The visit is four weeks ago and the baby is six weeks old now, so he was two weeks old -- which is
+also what makes the discharge diagnosis of neonatal sepsis the right name for it.
 
 PT000656 and PT000661 carry an acute triage label as their whole chronic problem list -- a
 suspected paediatric meningitis and an unexplained bleeding triage, neither of which is a condition
@@ -50,6 +63,35 @@ COHORT_FILES = {"main": ("patients.json", "emr.json"),
 
 # What each note should read: the patient, the visit, the field, the passage and its correction.
 AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    "PT000160": ((7, "subjective",
+                  "she has no concerns about his motor or language milestones",
+                  "she reports no change in his motor or language milestones since they were "
+                  "assessed two months ago"),
+                 (7, "subjective",
+                  "previous admissions for pertussis at 11 months and a large ventricular septal "
+                  "defect diagnosed at 10 months",
+                  "previous admissions for pertussis at 8 months and a large ventricular septal "
+                  "defect diagnosed at 9 months"),
+                 (7, "objective",
+                  "Child is alert, active, and meets age-appropriate motor (walking with "
+                  "confidence, climbing stairs) and language milestones (uses 2-word phrases).",
+                  "Child is alert and active; his motor and language milestones remain behind age "
+                  "expectations, as they were two months ago, with some early progress - he now "
+                  "sits unsupported but does not yet walk unaided, and his speech is a few single "
+                  "words."),
+                 (7, "assessment",
+                  "1. Routine child growth and development check - stable, mild presentation. "
+                  "Growth trajectory remains appropriate for a 17-month-old male.",
+                  "1. Routine child growth and development check - growth trajectory remains "
+                  "appropriate for a 17-month-old male, while the global developmental delay "
+                  "assessed two months ago persists, with early progress in gross motor skills."),
+                 (7, "plan",
+                  "5. Schedule next routine growth review in 3 months",
+                  "5. Confirm attendance at physiotherapy and speech-language therapy, and "
+                  "schedule the next routine growth review in 3 months")),
+    "PT000351": ((2, "hospital_course_narrative",
+                  "brought to the primary health centre at six weeks of age",
+                  "brought to the primary health centre at two weeks of age"),),
     "PT000099": ((5, "objective", "BP 119/76 mmHg, HR 77 bpm",
                   "BP 158/92 mmHg, HR 78 bpm"),
                  (5, "assessment", "2. Essential hypertension – well controlled on existing "

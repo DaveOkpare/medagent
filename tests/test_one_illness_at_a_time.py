@@ -199,13 +199,22 @@ def test_a_recited_list_of_one_reads_as_one() -> None:
 
 # --- the corpus itself
 
+# How many records may carry a fourth independent system. Two were read and left as they are. Four
+# more take an illness their own notes treat across eleven visits between them: three an HIV
+# infection whose antiretrovirals the notes discuss, two of those on a serology that came back
+# reactive twice, and one an asthma a note says in as many words is on the problem list. The notes
+# are the record and the list follows them, which is the reading
+# `let_the_header_be_written_for_this_record` already makes the other way round.
+A_FOURTH_SYSTEM_IS_CARRIED_BY = 6
+
+
 def test_almost_nobody_carries_more_than_three_independent_illnesses() -> None:
     over = []
     for cohort in ("patients.json", "patient_eval.json"):
         for who in json.loads(Path(f"src/data/{cohort}").read_text()):
             if len(the_systems_in(who.get("medical_conditions") or [])) > A_LIFE_CARRIES_AT_MOST:
                 over.append(who["mrn_no"])
-    assert len(over) <= 2, over
+    assert len(over) <= A_FOURTH_SYSTEM_IS_CARRIED_BY, over
 
 
 def test_no_note_recites_an_illness_its_patient_does_not_have() -> None:

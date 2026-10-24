@@ -16,6 +16,7 @@ from collections import Counter
 import re
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -27,7 +28,14 @@ import semantic_checks as checks
 from sampling.redraw_the_shared_panel import _unit_pattern
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_the_background_list_only_what_the_record_holds import (
-    the_backgrounds_settled, the_conditions_the_record_accounts_for)
+    HOW_FAR_BACK_A_DENIAL_REACHES, IT_IS_A_DENIAL, the_backgrounds_settled,
+    the_conditions_the_record_accounts_for)
+from sampling.let_the_problem_list_say_what_they_have import the_chart_held
+from sampling.let_the_note_name_only_the_illnesses_the_record_holds import (
+    A_GRAM_IN_MILLIGRAMS, A_KIDNEY_CANNOT_CLEAR_A_GRAM_UNDER, A_LOG_OF_EACH_DAY,
+    A_NOTE_THAT_NAMES_AN_ILLNESS_THE_RECORD_LACKS, A_STANDING_TREATMENT,
+    HOW_FAR_BACK_A_CONDITION_REACHES, IT_IS_NOT_YET_TAKEN, it_is_already_taken,
+    the_dose_restated, the_illnesses_named)
 from sampling.let_the_bone_drug_be_one_the_kidney_allows import (
     A_BISPHOSPHONATE_IS_WITHHELD_UNDER, the_filtration_rate_now)
 from sampling.let_the_child_be_the_age_the_record_makes_them import (
@@ -1807,3 +1815,155 @@ def test_a_body_mass_class_matches_its_own_figure(cohorts):
                         assert found.group(2).lower().startswith(wanted[:5]), \
                             (f"{patient['mrn_no']} E{encounter['metadata']['event_index']} "
                              f"{field}: {found.group(0)}")
+
+
+def test_every_chronic_illness_the_record_carries_is_on_the_list(cohorts):
+    """A congenital defect and a developmental delay are background, so the list names them."""
+    carried = re.compile(r"congenital heart|developmental delay", re.IGNORECASE)
+    # A listed Down syndrome accounts for a delay the chart follows: the delay is part of it.
+    accounted_for = re.compile(r"congenital heart|developmental delay|down syndrome", re.IGNORECASE)
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            listed = " | ".join(patient.get("medical_conditions") or ())
+            for encounter in emr.get(patient["mrn_no"]) or []:
+                subject = str(encounter["metadata"].get("linked_condition") or "")
+                if carried.search(subject):
+                    assert accounted_for.search(listed), \
+                        f"{patient['mrn_no']}: {subject} not in {listed!r}"
+
+
+def test_no_problem_list_names_a_diabetes_without_its_type(cohorts):
+    """A diabetes on a problem list says which one, because the record does."""
+    for patients, _, _ in cohorts:
+        for patient in patients:
+            for condition in patient.get("medical_conditions") or ():
+                assert not re.fullmatch(r"diabetes mellitus", str(condition), re.IGNORECASE), \
+                    patient["mrn_no"]
+
+
+def test_a_problem_list_already_carrying_the_illness_is_left_alone():
+    """The table appends, so running it twice cannot list a condition twice."""
+    once = the_chart_held("PT000064", ["Dyslipidemia"])
+    assert once == ["Dyslipidemia", "Congenital heart disease"]
+    assert the_chart_held("PT000064", once) == once
+
+
+def test_a_vague_entry_is_renamed_without_disturbing_the_rest():
+    """Naming an entry precisely leaves the list's other entries and its length alone."""
+    assert the_chart_held("PT000546", ["Obesity", "Diabetes mellitus"]) == \
+        ["Obesity", "Type 1 Diabetes Mellitus"]
+
+
+def test_no_note_continues_a_standing_treatment_the_record_has_no_sign_of(cohorts):
+    """A note saying the patient is already on a treatment is a claim the record must support.
+
+    A line that says what would be done -- "consider antihypertensive therapy if readings remain
+    high", "review antihypertensive regimen (none currently)" -- claims nothing, so it is not read.
+    Nor is a ward log's day-by-day "continued", which continues what an earlier day started.
+    """
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            held = " | ".join(patient.get("medical_conditions") or ())
+            encounters = emr.get(patient["mrn_no"]) or []
+            held += " | ".join(str(e["metadata"].get("linked_condition") or "") for e in encounters)
+            ordered = " ".join(str(order.get("drug_name") or "")
+                               for e in encounters for order in (e.get("medications") or ()))
+            for encounter in encounters:
+                for field, written in the_note_of(encounter).items():
+                    if field in A_LOG_OF_EACH_DAY or not isinstance(written, str):
+                        continue
+                    for treatment, condition, drugs in A_STANDING_TREATMENT:
+                        for found in it_is_already_taken(treatment).finditer(written):
+                            opens = max(0, found.start() - HOW_FAR_BACK_A_CONDITION_REACHES)
+                            if IT_IS_NOT_YET_TAKEN.search(written[opens:found.end() + 40]):
+                                continue
+                            assert re.search(condition, held, re.I) or re.search(drugs, ordered, re.I), \
+                                (f"{patient['mrn_no']} E{encounter['metadata']['event_index']} "
+                                 f"{field}: {found.group(0)!r}")
+
+
+# A cause a note raises and then dismisses is not one it claims, and the dismissal can stand either
+# side of the name: "argue against diabetic nephropathy", "diabetic nephropathy -- less likely as
+# fasting glucose is normal".
+IT_IS_RULED_OUT = re.compile(r"unlikely|argue against|absence of|less likely|against", re.IGNORECASE)
+
+
+def test_no_kidney_failure_is_blamed_on_a_disease_the_patient_lacks(cohorts):
+    """A cause named for a kidney failure is one the patient's own list carries."""
+    blamed = re.compile(r"hypertensive[‐-―-]diabetic (?:renal|nephropathy|kidney)"
+                        r"|hypertensive and diabetic kidney"
+                        r"|\bdiabetic (?:nephropathy|kidney disease)\b", re.IGNORECASE)
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            held = " | ".join(patient.get("medical_conditions") or ())
+            for encounter in emr.get(patient["mrn_no"]) or []:
+                for field, written in the_note_of(encounter).items():
+                    if not isinstance(written, str):
+                        continue
+                    for found in blamed.finditer(written):
+                        opens = max(0, found.start() - HOW_FAR_BACK_A_DENIAL_REACHES)
+                        clause = written[opens:found.end() + HOW_FAR_BACK_A_DENIAL_REACHES]
+                        if IT_IS_A_DENIAL.search(clause) or IT_IS_RULED_OUT.search(clause):
+                            continue
+                        assert re.search(r"diabet", held, re.I), \
+                            (f"{patient['mrn_no']} E{encounter['metadata']['event_index']} "
+                             f"{field}: {found.group(0)!r}")
+
+
+def test_no_amoxicillin_is_dosed_at_a_gram_when_the_kidney_has_failed(cohorts):
+    """A gram of amoxicillin three times a day needs a kidney that can clear it."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            for encounter in emr.get(patient["mrn_no"]) or []:
+                rate = the_filtration_rate_now([encounter])
+                if rate is None or rate >= A_KIDNEY_CANNOT_CLEAR_A_GRAM_UNDER:
+                    continue
+                for order in encounter.get("medications") or ():
+                    if "amoxicillin" not in str(order.get("drug_name") or "").lower():
+                        continue
+                    assert (order.get("dosage") or 0) < A_GRAM_IN_MILLIGRAMS, \
+                        (f"{patient['mrn_no']} E{encounter['metadata']['event_index']}: "
+                         f"{order.get('dosage')} mg at eGFR {rate}")
+
+
+def test_a_dose_restatement_leaves_another_drug_at_the_same_dose_alone():
+    """Only the figure standing behind the drug's own name comes down."""
+    written = ("He will receive amoxicillin 1000 mg orally three times daily and paracetamol "
+               "1000 mg orally four times daily.")
+    assert the_dose_restated(written, "amoxicillin", 1000.0, 500.0) == (
+        "He will receive amoxicillin 500 mg orally three times daily and paracetamol "
+        "1000 mg orally four times daily.")
+
+
+def test_a_dose_restatement_finds_the_figure_however_the_space_is_written():
+    """A note writes the space before a unit narrow as often as plain."""
+    assert the_dose_restated("amoxicillin 1000 mg", "amoxicillin", 1000.0, 500.0) == \
+        "amoxicillin 500 mg"
+
+
+def test_a_settled_passage_is_not_reported_as_wanting_a_reading():
+    """A row already applied is silent; only a passage holding neither wording is reported."""
+    wanting = "a passage whose wording has since changed, left for a reading by hand"
+    _, mrn, index, field, _, instead = next(
+        row for row in A_NOTE_THAT_NAMES_AN_ILLNESS_THE_RECORD_LACKS if row[0] == "main")
+    nothing_found = the_illnesses_named({}, "main")[wanting]
+    as_applied = {mrn: [{"metadata": {"event_index": index}, "note": {"note": {field: instead}}}]}
+    assert the_illnesses_named(as_applied, "main")[wanting] == nothing_found - 1
+    rewritten = {mrn: [{"metadata": {"event_index": index},
+                        "note": {"note": {field: "a wording the table does not know"}}}]}
+    assert the_illnesses_named(rewritten, "main")[wanting] == nothing_found
+
+
+def test_a_listed_condition_the_notes_discuss_is_not_called_unseen():
+    """A condition the notes treat is one the record holds, even with no visit filed under it."""
+    written = SimpleNamespace(note="Continue current antiretroviral therapy; adherence confirmed.",
+                              labs=())
+    assert checks._named_in_the_record("HIV/AIDS (on Antiretroviral Therapy)",
+                                       SimpleNamespace(encounters=(written,)))
+
+
+def test_a_listed_condition_nothing_in_the_record_names_is_still_unseen():
+    """The guard reads the record, so a condition no note and no panel names does not pass it."""
+    written = SimpleNamespace(note="He reports two days of a dry cough.", labs=())
+    assert not checks._named_in_the_record("Chronic Kidney Disease",
+                                           SimpleNamespace(encounters=(written,)))

@@ -951,6 +951,30 @@ def _family_in_record(condition: str, record: PatientRecord) -> bool:
                for pattern in rules.LONG_TERM_FAMILIES.values())
 
 
+def _named_in_the_record(condition: str, record: PatientRecord) -> bool:
+    """Whether some encounter names a listed condition outside its own diagnosis.
+
+    A chronic condition the record carries need not be the subject of a visit: an infection the
+    notes discuss the treatment of, and a serology that came back reactive, are both the record
+    saying the patient has it. Only the diagnoses were read before, so three records whose own
+    laboratory or prose names the condition read as listing something nobody has.
+
+    Args:
+        condition: A condition from the patient's problem list.
+        record: The patient's assembled record.
+
+    Returns:
+        `True` where a note or a laboratory panel names it.
+    """
+    for encounter in record.encounters:
+        if same_condition(condition, encounter.note):
+            return True
+        panels = " ".join(str(panel.get("panel_name") or "") for panel in encounter.labs)
+        if panels and same_condition(condition, panels):
+            return True
+    return False
+
+
 def check_listed_conditions_unseen(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
     """Flag listed chronic conditions that never appear in a substantial EMR."""
     if len(record.encounters) < rules.LISTED_CONDITION_MIN_ENCOUNTERS:
@@ -959,6 +983,8 @@ def check_listed_conditions_unseen(record: PatientRecord, context: CohortContext
         if any(same_condition(condition, e.diagnosis_text) for e in record.encounters):
             continue
         if _family_in_record(condition, record):
+            continue
+        if _named_in_the_record(condition, record):
             continue
         yield _finding("listed_condition_unseen", Severity.INFO,
                            f"chronic condition '{condition}' never appears in {len(record.encounters)} encounters",
