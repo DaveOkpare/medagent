@@ -321,6 +321,21 @@ A_DIAGNOSIS_THAT_LEAKED_BACKWARDS: Tuple[Tuple[str, int, str, str, str], ...] = 
      "heart failure (symptom\u2011controlled).",
      "Cardiovascular risk is amplified by her age, and no other chronic illness is on her record "
      "yet."),
+    # A prostate cancer found five months ago, named as background at four earlier visits.
+    ("PT000211", 3, "assessment",
+     "3. Co\u2011morbidities (dyslipidaemia, obesity, prostate cancer) unchanged.",
+     "3. Co\u2011morbidities (dyslipidaemia and obesity) unchanged."),
+    ("PT000211", 17, "assessment",
+     "\\n6. Prostate cancer \u2013 under surveillance, no new urinary symptoms.",
+     ""),
+    ("PT000211", 18, "assessment",
+     "Chronic conditions (hypertension, type 2 diabetes, dyslipidaemia, obesity, prostate cancer) "
+     "remain stable",
+     "Chronic conditions (hypertension, type 2 diabetes, dyslipidaemia and obesity) remain stable"),
+    ("PT000211", 16, "hospital_course_narrative",
+     "- Metastatic carcinoma (prostate cancer considered less likely given current disease "
+     "status)",
+     "- Metastatic carcinoma of unknown primary"),
 )
 
 # A coded diagnosis earlier than the visit the authored plan says first made it. Sixty-two codes

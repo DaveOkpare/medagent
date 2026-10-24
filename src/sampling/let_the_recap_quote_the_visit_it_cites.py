@@ -54,6 +54,10 @@ A_RECAP_QUOTES_IT = re.compile(r"(?P<opens>(?:Back then:|What actually happened 
 # How close a quote has to be to a summary to be a copy of it that has drifted rather than a
 # different kind of clause altogether.
 A_COPY_OF_A_SUMMARY_ABOVE = 0.9
+# How close a quote has to be to one summary, and how far clear of every other, to be a copy of
+# that one that has drifted past the first threshold.
+A_COPY_NOTHING_ELSE_IS_NEAR = 0.6
+AND_NOTHING_ELSE_WITHIN = 0.3
 
 
 class Visit(NamedTuple):
@@ -92,23 +96,48 @@ def _visits_of(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dic
             if entry.get("event_index") is not None}
 
 
-def the_visit_the_quote_came_from(quote: str, visits: Dict[int, Visit]) -> Optional[int]:
+def the_visit_the_quote_came_from(quote: str, visits: Dict[int, Visit],
+                                  cited: Optional[List[int]] = None) -> Optional[int]:
     """The event whose summary a recap is quoting, drift and all.
 
     Args:
         quote: The quoted passage.
         visits: The patient's planned events.
+        cited: The events the segment cites, which corroborate a quote that has drifted past the
+            first threshold. Defaults to none, which holds the quote to that threshold alone.
 
     Returns:
         The event's number, or `None` where the quote is not a copy of any summary.
     """
+    cited = list(cited or ())
     for index, visit in visits.items():
         if visit.summary and visit.summary == quote:
             return index
-    scored = [(difflib.SequenceMatcher(None, visit.summary, quote).ratio(), index)
-              for index, visit in visits.items() if visit.summary]
-    best = max(scored, default=(0.0, 0))
-    return best[1] if best[0] >= A_COPY_OF_A_SUMMARY_ABOVE else None
+    scored = sorted(((difflib.SequenceMatcher(None, visit.summary, quote).ratio(), index)
+                      for index, visit in visits.items() if visit.summary), reverse=True)
+    if not scored:
+        return None
+    best = scored[0]
+    if best[0] >= A_COPY_OF_A_SUMMARY_ABOVE:
+        return best[1]
+    # A quote that has drifted further than that is still a copy of one summary where the segment
+    # cites that one visit and no other summary is anywhere near it. A widow's assault was refiled
+    # as the elder abuse it was, which moved the summary 0.113 away from the brief quoting it while
+    # the next-best summary sat at 0.150, and the brief was left quoting a partner the record no
+    # longer names. Without the citation to corroborate it, this looser reading would also rewrite
+    # the two hundred briefs whose quote was never a summary in the first place.
+    if len(cited) != 1 or cited[0] not in visits:
+        return None
+    # Scored again without `difflib`'s autojunk, which treats any character appearing in more than
+    # a hundredth of a four-hundred-character passage as noise -- that is most of the alphabet, and
+    # it scored two summaries differing by four words at 0.20.
+    kept = [(difflib.SequenceMatcher(None, visit.summary, quote, autojunk=False).ratio(), index)
+            for index, visit in visits.items() if visit.summary]
+    its_own = next((ratio for ratio, index in kept if index == cited[0]), 0.0)
+    others = max((ratio for ratio, index in kept if index != cited[0]), default=0.0)
+    if its_own >= A_COPY_NOTHING_ELSE_IS_NEAR and its_own - others >= AND_NOTHING_ELSE_WITHIN:
+        return cited[0]
+    return None
 
 
 def the_visit_a_recap_belongs_to(segment: Dict[str, Any], asked_on: float,
@@ -133,11 +162,11 @@ def the_visit_a_recap_belongs_to(segment: Dict[str, Any], asked_on: float,
     quote = A_RECAP_QUOTES_IT.search(str(segment.get("details") or ""))
     if quote is None:
         return None
-    quoted = the_visit_the_quote_came_from(quote.group("quote"), visits)
-    if quoted is None:
-        return None
     cited = [int(index) for index in (segment.get("linked_emr_event_indices") or [])
              if int(index) in visits]
+    quoted = the_visit_the_quote_came_from(quote.group("quote"), visits, cited)
+    if quoted is None:
+        return None
     candidates = [index for index in cited[:1] + [quoted]
                   if _had_happened(visits[index], asked_on)]
     if not candidates:

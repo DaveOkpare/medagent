@@ -58,6 +58,10 @@ AS_THE_SUBJECT_SHOULD_READ: Tuple[Tuple[str, str, str, str, str, str], ...] = (
      "Communicable & Infectious Diseases"),
     ("PT000222", "S-018", "SEG-01", "Chemical Dermatitis from Skin-Bleaching Products",
      "Pressure ulcer / bed sore", "Dermatology & Wound Care"),
+    # A widow living in her daughter's household, whose chart now files the assault on her as what
+    # it was. The conversation that recaps it follows the visit.
+    ("PT000446", "S-001", "SEG-01", "Intimate-partner-violence-related injury",
+     "Suspected elder abuse or neglect", "Geriatric & Elderly Care"),
 )
 
 

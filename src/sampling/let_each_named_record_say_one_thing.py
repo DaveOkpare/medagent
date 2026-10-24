@@ -198,6 +198,59 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   "We will continue tenofovir 300 mg orally once daily as before. Liver function "
                   "tests, HBV DNA viral load and alpha-fetoprotein will be repeated in three "
                   "months, with a surveillance ultrasound of the liver at the same visit.")),
+    # A glycated haemoglobin cannot move 2.4 points in a fortnight: it averages three months,
+    # and the fasting glucose of 150 mg/dL beside it is the figure of an HbA1c near eight.
+    "PT000342": ((27, "objective",
+                   "HbA1c 10.0\u202f%",
+                   "HbA1c 7.9\u202f%"),
+                 (27, "assessment",
+                   "HbA1c 10.0\u202f%",
+                   "HbA1c 7.9\u202f%"),
+                 ),
+    # A prostate with a known adenocarcinoma and bone metastases, hard and nodular two months
+    # earlier, does not come back smooth, and the obstruction belongs to the cancer.
+    "PT000211": ((24, "objective",
+                   "Digital rectal exam: prostate enlarged, smooth, non\u2011nodular.",
+                   "Digital rectal exam: prostate hard, irregular and nodular, as at the previous "
+                   "review."),
+                 (24, "assessment",
+                   "1. Urge urinary incontinence with bladder outlet obstruction secondary to "
+                   "benign prostatic enlargement (ICD\u201110 N39.4)",
+                   "1. Urge urinary incontinence with bladder outlet obstruction from his "
+                   "prostate carcinoma (ICD\u201110 N39.4)"),
+                 ),
+    # A widow living in her daughter's household, assaulted by a partner she does not have.
+    "PT000446": ((10, "subjective",
+                   "after being hit and kicked by her partner about 6 hours prior to arrival",
+                   "after being hit and kicked by a relative in her household about 6 hours prior "
+                   "to arrival"),
+                 (10, "subjective",
+                   "this is not the first episode of intimate\u2011partner violence",
+                   "this is not the first episode of violence at home"),
+                 (10, "assessment",
+                   "1. Injuries from intimate partner physical assault (ICD\u201110 T74.1)",
+                   "1. Injuries from physical assault by a household member (ICD\u201110 T74.1)"),
+                 (10, "assessment",
+                   "4. Safety risk: ongoing intimate\u2011partner violence places the patient at "
+                   "imminent risk",
+                   "4. Safety risk: ongoing violence at home places the patient at imminent risk"),
+                 ),
+    # The visit a month earlier records a haemoglobin of 13.5 and a ferritin of 80 on treatment,
+    # so this one is the anaemia coming back after the course ended, not a first presentation.
+    "EV000052": ((10, "subjective",
+                   "She mentions that she has been using traditional remedies intermittently "
+                   "before seeking formal care.",
+                   "She mentions that she stopped the iron tablets when the three\u2011month "
+                   "course ended and has been using traditional remedies since."),
+                 (10, "assessment",
+                   "1. Mild iron\u2011deficiency anaemia, microcytic with low ferritin",
+                   "1. Recurrent iron\u2011deficiency anaemia, microcytic with low ferritin"),
+                 (10, "plan",
+                   "Ferrous sulphate 200\u202fmg oral twice daily for 3\u202fmonths (adherence "
+                   "verified).",
+                   "Ferrous sulphate 200\u202fmg oral twice daily for 3\u202fmonths (restarted "
+                   "today)."),
+                 ),
     # A generalized anxiety disorder named as the background of an ADHD assessment three years
     # before the worry that was diagnosed as it.
     "EV000095": ((1, "assessment",
@@ -638,10 +691,14 @@ AS_THE_FIELD_IS_REBUILT: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
 AS_THE_VISIT_IS_FILED: Dict[str, Tuple[Tuple[int, str], ...]] = {
     # A second neonatal admission filed as a fever, diagnosed as acute gastroenteritis.
     "PT000388": ((2, "Pediatric diarrhea with dehydration"),),
+    # An assault on a widow in her daughter's household, filed as partner violence.
+    "PT000446": ((10, "Suspected elder abuse or neglect"),),
 }
 
 # A diagnosis a visit should code, where its own note already says so.
 AS_THE_DIAGNOSIS_READS: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    "PT000446": ((10, "Injuries from intimate partner physical assault",
+                  "Injuries from physical assault by a household member"),),
     # A recurrence coded on the only episode the record holds.
     "PT000252": ((10, "Meningococcal meningitis, recurrent", "Meningococcal meningitis"),),
     "PT000325": ((8, "Acute ischaemic stroke",
@@ -769,6 +826,18 @@ AS_THE_LIST_READS = {"PT000656": (), "PT000661": ()}
 # clause stands in the summary and again in the highlights, so one row settles both; a highlight
 # that is left empty is dropped, because a drug that was never given has no highlight.
 AS_THE_TIMELINE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    # The same assault, as the planned timeline and its highlights state it.
+    "PT000446": ((10,
+                  "injuries from being hit and kicked by a partner about 6 hours ago",
+                  "injuries from being hit and kicked by a relative in her household about 6 "
+                  "hours ago"),
+                 (10,
+                  "Diagnosed with Injuries from intimate partner physical assault",
+                  "Diagnosed with Injuries from physical assault by a household member"),
+                 (10,
+                  "Injuries from intimate partner physical assault",
+                  "Injuries from physical assault by a household member"),
+                 ),
     # The summary of the visit above, which states the missed insulin twice.
     "EV000250": ((1, "insulin doses missed during illness",
                   "diabetes tablets stopped during illness"),
@@ -886,6 +955,38 @@ def the_codes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
     return changed
 
 
+# A figure a panel records that the record around it denies, as (visit, panel, metric, what it
+# reads, what it should read). The note quoting it is corrected by `AS_THE_NOTE_SHOULD_READ`.
+AS_THE_PANEL_READS: Dict[str, Tuple[Tuple[int, str, str, str, str], ...]] = {
+    # The glycated haemoglobin averages three months, so it cannot be 7.6% at a visit a fortnight
+    # earlier and 10.0% here; the fasting glucose of 150 mg/dL in the same panel says near eight.
+    "PT000342": ((27, "Hemoglobin A1c", "HbA1c", "10.0 %", "7.9 %"),),
+}
+
+
+def the_panels_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
+    """Correct one record's recorded figures, in place.
+
+    Args:
+        mrn: The patient's record number.
+        encounters: Their visits, corrected in place.
+
+    Returns:
+        How many figures changed.
+    """
+    changed = 0
+    for event, panel, metric, was, instead in AS_THE_PANEL_READS.get(mrn) or ():
+        for encounter in _at(encounters, event):
+            for result in encounter.get("lab_results") or []:
+                if result.get("panel_name") != panel:
+                    continue
+                for reading in result.get("metrics") or []:
+                    if reading.get("name") == metric and reading.get("observed_value") == was:
+                        reading["observed_value"] = instead
+                        changed += 1
+    return changed
+
+
 def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
     """Correct one record's notes, diagnoses and orders, in place.
 
@@ -910,6 +1011,7 @@ def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
                 body[field] = settled
                 changed += 1
     changed += the_codes_settled(mrn, encounters)
+    changed += the_panels_settled(mrn, encounters)
     for table in (AS_THE_BODY_IS_DESCRIBED, AS_THE_RECORD_ALLOWS):
         changed += _the_readings_applied(encounters, table.get(mrn) or ())
     for event, field, marker, opening in AS_THE_FIELD_IS_REBUILT.get(mrn) or ():
