@@ -81,6 +81,11 @@ A_FIGURE_ANOTHER_PASS_HOLDS = {
     ("Iron Studies", "mcv"),
     ("Liver Function Tests", "mcv"),
 }
+# A urea is held to the creatinine printed beside it by
+# `let_the_urea_follow_the_creatinine_beside_it`, whatever panel reports it, so it is never moved
+# here to match a note. In two records a bicarbonate of 10 and a BUN copied from another patient's
+# panel read as the note backing the old figure, and pulled a stage 5 urea back to normal.
+A_UREA_ANOTHER_PASS_HOLDS = re.compile(r"\burea\b|\bbun\b", re.I)
 
 
 def the_values_by_name(encounter: Dict[str, Any]) -> Dict[Tuple[str, str], List[Dict[str, Any]]]:
@@ -268,7 +273,8 @@ def the_item_settled(panel: str, item: str, recorded: Dict[Tuple[str, str], List
     if backs_the_item and the_note_quotes(prose, stored, labelled):
         tally["a note quoting both figures, left alone"] += 1
         return item
-    if backs_the_item and (panel, labelled) not in A_FIGURE_ANOTHER_PASS_HOLDS:
+    if backs_the_item and (panel, labelled) not in A_FIGURE_ANOTHER_PASS_HOLDS \
+            and not A_UREA_ANOTHER_PASS_HOLDS.search(labelled):
         the_panel_corrected(metrics, written.strip(), tally)
         return item
     rewritten = _the_item_rewritten(item, written, stored)

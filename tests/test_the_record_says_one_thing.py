@@ -31,6 +31,10 @@ from sampling.let_the_background_list_only_what_the_record_holds import (
     HOW_FAR_BACK_A_DENIAL_REACHES, IT_IS_A_DENIAL, the_backgrounds_settled,
     the_conditions_the_record_accounts_for)
 from sampling.let_the_problem_list_say_what_they_have import the_chart_held
+from sampling.let_the_urea_follow_the_creatinine_beside_it import (
+    A_KIDNEY_HAS_FAILED_ABOVE, A_UREA_RARELY_EXCEEDS, as_the_report_writes_it,
+    it_is_too_low_for, the_creatinine_in_micromoles, the_pairs_in, the_urea_in_millimoles,
+    the_urea_restated, the_urea_the_creatinine_allows, where_it_sits_in_its_own_range)
 from sampling.let_the_note_name_only_the_illnesses_the_record_holds import (
     A_GRAM_IN_MILLIGRAMS, A_KIDNEY_CANNOT_CLEAR_A_GRAM_UNDER, A_LOG_OF_EACH_DAY,
     A_NOTE_THAT_NAMES_AN_ILLNESS_THE_RECORD_LACKS, A_STANDING_TREATMENT,
@@ -1967,3 +1971,91 @@ def test_a_listed_condition_nothing_in_the_record_names_is_still_unseen():
     written = SimpleNamespace(note="He reports two days of a dry cough.", labs=())
     assert not checks._named_in_the_record("Chronic Kidney Disease",
                                            SimpleNamespace(encounters=(written,)))
+
+
+def test_every_urea_is_one_the_creatinine_beside_it_allows(cohorts):
+    """A urea in its own normal range beside a failed kidney's creatinine is not a measurement."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                for creatinine, urea in the_pairs_in(encounter):
+                    micromoles = the_creatinine_in_micromoles(creatinine)
+                    assert micromoles is None or not it_is_too_low_for(urea, micromoles), \
+                        (f"{mrn} E{encounter['metadata']['event_index']}: "
+                         f"urea {urea.get('observed_value')} at creatinine {micromoles}")
+
+
+def test_no_note_calls_a_failed_kidney_normal(cohorts):
+    """A renal function called normal needs a creatinine the kidney is still clearing."""
+    # The claim has to be about the kidney: a comma means another analyte has taken over the
+    # sentence ("blood urea nitrogen 45 mg/dL, electrolytes within normal limits"), "with" means
+    # the same ("stage 5 renal function with normal electrolytes"), and "normalises" is a process
+    # somebody is waiting for rather than a state they are reporting.
+    called_normal = re.compile(r"(?:renal function|urea)[^.;,\n]{0,40}?(?<!with )\bnormal\b"
+                               r"|normal (?:renal function|urea)", re.IGNORECASE)
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                reported = [the_creatinine_in_micromoles(creatinine)
+                            for creatinine, _ in the_pairs_in(encounter)]
+                measured = [figure for figure in reported if figure is not None]
+                if not measured or min(measured) < A_KIDNEY_HAS_FAILED_ABOVE:
+                    continue
+                for field, written in the_note_of(encounter).items():
+                    if not isinstance(written, str):
+                        continue
+                    found = called_normal.search(written)
+                    assert not found, (f"{mrn} E{encounter['metadata']['event_index']} {field}: "
+                                       f"{found.group(0)!r} at creatinine {min(measured)}")
+
+
+def test_a_urea_is_read_in_whatever_unit_the_report_wrote_it():
+    """Millimoles of urea, milligrams of urea and milligrams of its nitrogen are three scales."""
+    assert the_urea_in_millimoles("Urea", "3.2 mmol/L") == pytest.approx(3.2)
+    assert the_urea_in_millimoles("Urea", "20 mg/dL") == pytest.approx(3.33, abs=0.01)
+    assert the_urea_in_millimoles("Blood Urea Nitrogen (BUN)", "20 mg/dL") == pytest.approx(7.14, abs=0.01)
+
+
+def test_a_urea_is_written_back_in_the_unit_the_report_used():
+    """The figure changes and the unit does not."""
+    assert as_the_report_writes_it("Urea", "3.2 mmol/L", 18.1) == "18.1 mmol/L"
+    assert as_the_report_writes_it("Blood Urea Nitrogen", "21 mg/dL", 21.4) == "60 mg/dL"
+
+
+def test_a_reading_keeps_its_place_in_the_band_it_moves_to():
+    """A figure at the bottom of its own range comes back at the bottom of the implied one."""
+    assert where_it_sits_in_its_own_range("2.5 mmol/L", "2.5-7.8 mmol/L") == 0.0
+    assert where_it_sits_in_its_own_range("7.8 mmol/L", "2.5-7.8 mmol/L") == 1.0
+    assert where_it_sits_in_its_own_range("9 mg/dL", "7-20 mg/dL") == pytest.approx(0.154, abs=0.01)
+
+
+def test_a_range_that_does_not_parse_takes_the_bottom_of_the_band():
+    """"Not stated" places nothing, so the smallest correction possible is made."""
+    assert where_it_sits_in_its_own_range("3.2 mmol/L", "Not stated") == 0.0
+
+
+def test_no_urea_is_written_past_what_a_ward_sees():
+    """The ratio alone puts a dialysis creatinine past any figure anybody is dialysed with."""
+    assert the_urea_the_creatinine_allows(1305.0, 1.0) == A_UREA_RARELY_EXCEEDS
+    assert the_urea_the_creatinine_allows(656.0, 0.0) == pytest.approx(16.4, abs=0.1)
+
+
+def test_a_urea_already_in_its_band_is_left_alone():
+    """A figure written back at the floor must not read as too low on the next run."""
+    at_the_floor = {"name": "Urea", "observed_value": "16.4 mmol/L",
+                    "reference_range": "2.5-7.8 mmol/L"}
+    assert not it_is_too_low_for(at_the_floor, 656.0)
+
+
+def test_restating_a_urea_leaves_another_result_reading_the_same_figure_alone():
+    """Only the figure the passage calls a urea moves."""
+    written = ("renal function (creatinine 684 µmol/L, urea 4.1 mmol/L, K⁺ 4.2 mmol/L, "
+               "Na⁺ 136 mmol/L)")
+    assert the_urea_restated(written, "4.1", "26.4") == (
+        "renal function (creatinine 684 µmol/L, urea 26.4 mmol/L, K⁺ 4.2 mmol/L, Na⁺ 136 mmol/L)")
+
+
+def test_a_clause_stating_a_working_kidney_keeps_its_own_urea():
+    """A sentence naming a creatinine of 82 is quoting a panel this correction is not about."""
+    written = "stable baseline renal function (creatinine 82 µmol/L, urea 2.9 mmol/L)"
+    assert the_urea_restated(written, "2.9", "11.7") == written
