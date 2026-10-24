@@ -71,6 +71,7 @@ from sampling.let_the_pregnancy_status_follow_the_pregnancy_the_record_holds imp
     when_a_pregnancy_last_ended)
 from sampling.let_the_care_plan_stand_on_the_latest_review import the_review_it_should_stand_on
 from sampling.integrity_rules import NAMED_AS_A_SECOND_EPISODE, repeated_one_off_events
+from sampling.let_the_order_obey_the_record_it_sits_in import the_order_replaced
 from sampling.let_one_course_be_started_once import (
     AS_THE_SUMMARY_STARTS_A_COURSE, the_courses_of, the_visits_inside_a_running_course)
 from sampling.let_the_second_visit_say_it_is_the_second import (
@@ -1491,3 +1492,159 @@ def test_no_tuberculosis_note_denies_a_treatment_it_is_taking(cohorts):
                                    if isinstance(value, str))
                 assert not denies.search(written), \
                     f"{patient['mrn_no']} E{encounter['metadata']['event_index']}"
+
+
+# ---------------------------------------------------------------------------------------------
+# An order that obeys the record it sits in.
+
+A_FLUOROQUINOLONE = re.compile(r"ciprofloxacin|levofloxacin|ofloxacin|moxifloxacin|norfloxacin",
+                               re.IGNORECASE)
+A_SEIZURE_ILLNESS = re.compile(r"epilep|seizure", re.IGNORECASE)
+A_SULFONYLUREA = re.compile(r"glibenclamide|glyburide|glimepiride|glipizide|tolbutamide",
+                            re.IGNORECASE)
+AN_ORAL_ANTI_INFLAMMATORY = re.compile(
+    r"ibuprofen|diclofenac|naproxen|indomethacin|ketorolac|meloxicam|piroxicam", re.IGNORECASE)
+AN_ANTICOAGULANT = re.compile(r"warfarin|rivaroxaban|apixaban|dabigatran|edoxaban", re.IGNORECASE)
+A_BETA_BLOCKER = re.compile(r"bisoprolol|metoprolol|atenolol|carvedilol|propranolol|nebivolol",
+                            re.IGNORECASE)
+# Reached only by what is swallowed or injected: a drop in the ear or the eye does not raise a
+# blood level, which is why five records with epilepsy keep their ciprofloxacin ear drops.
+A_SYSTEMIC_ROUTE = frozenset({"oral", "intravenous", "intramuscular", "iv", "im",
+                              "subcutaneous", "rectal", ""})
+# Gliclazide is the one sulfonylurea a failing kidney tolerates, and the guidance for it is
+# caution rather than prohibition.
+THE_SULFONYLUREA_A_KIDNEY_TOLERATES = re.compile(r"gliclazide", re.IGNORECASE)
+A_FAILING_FILTRATION = 30.0
+
+
+def _the_route_of(order):
+    """One order's route, lower-cased, as the chart spells it."""
+    return str(order.get("route") or "").strip().lower()
+
+
+def _the_latest_filtration_by(encounters, day):
+    """The most recent eGFR at or before a visit, in mL/min/1.73m2, or `None`."""
+    found = None
+    for encounter in encounters:
+        when = days_ago(encounter["metadata"].get("date_offset") or "")
+        if when is None or when < day:
+            continue
+        for panel in encounter.get("lab_results") or ():
+            for metric in panel.get("metrics") or ():
+                if not re.search(r"eGFR|Glomerular", str(metric.get("name") or ""), re.I):
+                    continue
+                reading = re.search(r"([\d.]+)", str(metric.get("observed_value") or ""))
+                if reading and (found is None or when < found[0]):
+                    found = (when, float(reading.group(1)))
+    return found[1] if found else None
+
+
+def test_no_systemic_fluoroquinolone_reaches_a_patient_with_epilepsy(cohorts):
+    """A fluoroquinolone lowers the seizure threshold, which these patients cannot afford."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            if not A_SEIZURE_ILLNESS.search(" ".join(patient.get("medical_conditions") or [])):
+                continue
+            for encounter in emr.get(patient["mrn_no"]) or []:
+                for order in encounter.get("medications") or ():
+                    if not A_FLUOROQUINOLONE.search(str(order.get("drug_name") or "")):
+                        continue
+                    assert _the_route_of(order) not in A_SYSTEMIC_ROUTE, \
+                        (f"{patient['mrn_no']} E{encounter['metadata']['event_index']}: "
+                         f"{order.get('drug_name')} {order.get('route')}")
+
+
+def test_no_sulfonylurea_a_kidney_cannot_clear_survives(cohorts):
+    """Glibenclamide at a filtration of twelve causes hypoglycaemia that lasts for days."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            encounters = emr.get(patient["mrn_no"]) or []
+            for encounter in encounters:
+                names = " ".join(str(order.get("drug_name") or "")
+                                 for order in encounter.get("medications") or ())
+                if not A_SULFONYLUREA.search(names):
+                    continue
+                when = days_ago(encounter["metadata"].get("date_offset") or "") or 0.0
+                filtration = _the_latest_filtration_by(encounters, when)
+                assert filtration is None or filtration >= A_FAILING_FILTRATION, \
+                    f"{patient['mrn_no']} E{encounter['metadata']['event_index']}: {filtration}"
+
+
+def test_gliclazide_is_left_to_the_kidney_that_tolerates_it(cohorts):
+    """The one sulfonylurea a failing kidney takes is not swept up with the others."""
+    assert not A_SULFONYLUREA.search("gliclazide")
+    assert THE_SULFONYLUREA_A_KIDNEY_TOLERATES.search("gliclazide")
+
+
+def test_no_oral_anti_inflammatory_sits_beside_an_anticoagulant(cohorts):
+    """An NSAID on a direct oral anticoagulant or warfarin is a bleed waiting to happen."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            encounters = emr.get(patient["mrn_no"]) or []
+            started = [days_ago(encounter["metadata"].get("date_offset") or "") or 0.0
+                       for encounter in encounters
+                       for order in encounter.get("medications") or ()
+                       if AN_ANTICOAGULANT.search(str(order.get("drug_name") or ""))]
+            if not started:
+                continue
+            from_then = max(started)
+            for encounter in encounters:
+                when = days_ago(encounter["metadata"].get("date_offset") or "") or 0.0
+                if when > from_then:
+                    continue
+                for order in encounter.get("medications") or ():
+                    if not AN_ORAL_ANTI_INFLAMMATORY.search(str(order.get("drug_name") or "")):
+                        continue
+                    assert _the_route_of(order) not in A_SYSTEMIC_ROUTE, \
+                        (f"{patient['mrn_no']} E{encounter['metadata']['event_index']}: "
+                         f"{order.get('drug_name')}")
+
+
+def test_no_visit_orders_two_standing_beta_blockers(cohorts):
+    """Two oral beta-blockers taken indefinitely is one too many.
+
+    An intravenous dose beside a standing oral one is rate control for today beside the long-term
+    drug, and a bolus beside its own infusion is one regimen written as two lines; both stay.
+    """
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            for encounter in emr.get(patient["mrn_no"]) or []:
+                standing = [order for order in encounter.get("medications") or ()
+                            if A_BETA_BLOCKER.search(str(order.get("drug_name") or ""))
+                            and _the_route_of(order) == "oral"
+                            and "indefinite" in str(order.get("duration") or "").lower()]
+                assert len(standing) <= 1, \
+                    (f"{patient['mrn_no']} E{encounter['metadata']['event_index']}: "
+                     f"{[order.get('drug_name') for order in standing]}")
+
+
+def test_no_hormone_survives_in_the_record_whose_plan_refuses_it():
+    """"hormone replacement is not offered" and an order for it cannot both stand."""
+    emr = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    for encounter in emr.get("PT000197") or []:
+        names = " ".join(str(order.get("drug_name") or "")
+                         for order in encounter.get("medications") or ())
+        assert not re.search(r"progesterone|oestrogen|estrogen|estradiol", names, re.I), \
+            f"E{encounter['metadata']['event_index']}: {names}"
+
+
+def test_a_replacement_order_keeps_what_the_original_recorded():
+    """An adherence flag or an indication must not be lost with the drug it sat beside."""
+    encounter = {"medications": [{"drug_name": "ciprofloxacin", "dosage": 500.0,
+                                  "dosage_unit": "mg", "route": "oral",
+                                  "frequency": "twice daily", "duration": "7 days",
+                                  "adherence_status_verified": True}]}
+    assert the_order_replaced(encounter, "ciprofloxacin",
+                              {"drug_name": "cefixime", "dosage": 400.0, "dosage_unit": "mg",
+                               "route": "oral", "frequency": "once daily", "duration": "10 days"})
+    kept = encounter["medications"][0]
+    assert kept["drug_name"] == "cefixime"
+    assert kept["adherence_status_verified"] is True
+
+
+def test_withdrawing_an_order_leaves_the_rest_of_the_list():
+    """A withdrawal takes one line out and nothing else."""
+    encounter = {"medications": [{"drug_name": "insulin glargine"},
+                                 {"drug_name": "Glibenclamide"}]}
+    assert the_order_replaced(encounter, "glibenclamide", None)
+    assert [order["drug_name"] for order in encounter["medications"]] == ["insulin glargine"]
