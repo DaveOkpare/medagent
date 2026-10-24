@@ -31,6 +31,8 @@ from sampling.let_the_background_list_only_what_the_record_holds import (
     HOW_FAR_BACK_A_DENIAL_REACHES, IT_IS_A_DENIAL, the_backgrounds_settled,
     the_conditions_the_record_accounts_for)
 from sampling.let_the_problem_list_say_what_they_have import the_chart_held
+from sampling.let_the_chart_open_on_the_arrival_it_recorded import (
+    AS_THE_ARRIVAL_IS_MEASURED, the_arrival_row, when_a_row_was_taken)
 from sampling.let_the_disability_flag_follow_the_body import is_disabling
 from sampling.let_the_order_obey_the_record_it_sits_in import the_order_added, the_order_replaced
 from sampling.let_the_urea_follow_the_creatinine_beside_it import (
@@ -2194,3 +2196,32 @@ def test_no_problem_list_names_an_obesity_the_measurements_deny(cohorts):
             index = weight / (height / 100.0) ** 2
             assert index >= OVERWEIGHT_BEGINS_AT, \
                 f"{patient['mrn_no']}: BMI {index:.1f} at {weight} kg and {height} cm"
+
+
+def test_every_chart_opens_on_the_arrival_its_visit_recorded(cohorts):
+    """A visit states its arrival observations once in `vitals` and again as the chart's first row."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                row = the_arrival_row(encounter.get("observation_chart") or [])
+                charted = (row or {}).get("vitals")
+                recorded = encounter.get("vitals") or {}
+                if not isinstance(charted, dict) or not recorded:
+                    continue
+                for measured in AS_THE_ARRIVAL_IS_MEASURED:
+                    arrival, stated = charted.get(measured), recorded.get(measured)
+                    if arrival is None or stated is None:
+                        continue
+                    assert str(arrival).strip() == str(stated).strip(), \
+                        (f"{mrn} E{encounter['metadata']['event_index']} {measured}: "
+                         f"chart {arrival!r} against vitals {stated!r}")
+
+
+def test_every_chart_is_stored_in_the_order_it_was_taken(cohorts):
+    """A chart read in order is what makes its first row the arrival."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                chart = encounter.get("observation_chart") or []
+                assert chart == sorted(chart, key=when_a_row_was_taken), \
+                    f"{mrn} E{encounter['metadata']['event_index']}"

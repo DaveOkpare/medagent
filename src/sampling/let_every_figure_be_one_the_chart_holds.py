@@ -80,9 +80,31 @@ AS_THE_CHART_SHOULD_READ: Tuple[Tuple[str, int, str, str], ...] = (
 # A pulse the chart contradicts and the sentence contradicts too: a child called tachycardic at
 # sixty-two beats, and a rate said to have fallen when the chart has it falling from a hundred and
 # ten to a hundred. As (record, visit, note field, written, instead).
+#
+# Seven more lie outside the whole range their own visit charted, which an hourly chart's gaps
+# cannot explain: a pulse of 42 in a man with a weak thready pulse and cholera, whose chart has him
+# at 110 on arrival; 52 at an 18:00 round the chart puts at 115; 72 at an admission the chart opens
+# at 125, in a sentence that then says the figure "fell steadily"; and, in a four-month-old,
+# 50, 29 to 25, and 36 where the chart reads 150, 130 to 120, and 110. Each takes the reading its
+# own sentence names -- by day and clock time where the sentence gives them, and the arrival row
+# otherwise.
 AS_THE_PULSE_READS: Tuple[Tuple[str, int, str, str, str], ...] = (
     ("PT000300", 2, "hospital_course_narrative", "tachycardic (62 bpm)", "tachycardic (110 bpm)"),
     ("PT000300", 2, "hospital_course_narrative", "HR 55 bpm", "HR 100 bpm"),
+    ("PT000341", 14, "hospital_course_narrative", "PR 52\u202fbpm",
+     "PR 115\u202fbpm"),
+    ("PT000359", 7, "hospital_course_narrative", "PR 42\u202fbpm",
+     "PR 110\u202fbpm"),
+    ("PT000300", 2, "hospital_course_narrative", "HR 51 bpm",
+     "HR 95 bpm"),
+    ("PT000604", 1, "observations", "PR 72\u202fbpm",
+     "PR 125\u202fbpm"),
+    ("EV000096", 1, "hospital_course_narrative", "PR fell to 50 bpm",
+     "PR fell to 150 bpm"),
+    ("EV000096", 1, "hospital_course_narrative", "PR 29 \u2192 25 bpm",
+     "PR 130 \u2192 120 bpm"),
+    ("EV000096", 1, "hospital_course_narrative", "PR 36 bpm",
+     "PR 110 bpm"),
 )
 
 # A body-mass figure called by the wrong class, as (record, visit, note field, written, instead).

@@ -1,5 +1,5 @@
 """
-Settles sixteen records a reviewer read one by one, each a single statement its own record denies.
+Settles seventeen records a reviewer read one by one, each a statement its own record denies.
 
 PT000018's pain-clinic note is dated nine months ago and its assessment narrates the six and three
 months after it -- a telephone follow-up, a physiotherapy review, the start of cognitive therapy --
@@ -22,6 +22,21 @@ and the carcinoma takes its place.
 PT000551 is thirteen, in secondary school by her own education field, and works as a primary school
 pupil. PT000705 is married and lives with his girlfriend, and carries a Yoruba given name on a
 Hausa surname in a Hausa household. PT000656 is thirteen and shares a flat with a colleague.
+
+EV000096's admission is a four-month-old with gastroenteritis, and its narrative quotes figures
+nothing in the record holds. "Electrolytes normalised (Na 31, K 3.5)" sits beside a panel reading
+135 and 3.5, so the potassium is the panel's and the sodium is a sodium nobody survives. The
+haemoglobin is said to fall from 180 to 50 g/L as the volume re-equilibrated, where both of the
+visit's own blood counts read 18.6 g/dL and both haematocrits 54. And the child gains weight to
+7.4 kg and is discharged at 7 kg, having been weighed at 4.3 on arrival -- three kilograms in four
+days -- and is "moving independently" at four months, where the record's own discharge line says
+"alert and moving all four limbs". Each takes what the record holds; the weights take the arrival
+weight plus the rehydrated deficit.
+
+What is reported rather than corrected in that record: its observation chart climbs to a blood
+pressure of 112/74 and a pulse of 70 by day 5, which are an adult's figures and not a
+four-month-old's, and its narrative quotes the renal panels against the wrong days. Redrawing an
+infant's chart is generation rather than repair.
 
 PT001197's only visit is a severe traumatic brain injury, assessed as sitting "on a background of
 obesity (BMI = 34 kg/m2)", and her problem list carries the same figure as its single entry. The
@@ -88,6 +103,20 @@ COHORT_FILES = {"main": ("patients.json", "emr.json"),
 
 # What each note should read: the patient, the visit, the field, the passage and its correction.
 AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    "EV000096": (
+(1, "hospital_course_narrative",
+                  "Electrolytes normalised (Na 31, K 3.5)",
+                  "Electrolytes normalised (Na 135, K 3.5)"),
+                 (1, "hospital_course_narrative",
+                  "haemoglobin falling from 180\u202fg/L to 50\u202fg/L as intravascular volume re\u2011equilibrated",
+                  "haemoglobin unchanged at 18.6 g/dL across both counts"),
+                 (1, "hospital_course_narrative",
+                  "gaining weight (now 7.4\u202fkg)",
+                  "gaining weight (now 4.5\u202fkg)"),
+                 (1, "hospital_course_narrative",
+                  "moving independently, weight 7\u202fkg",
+                  "moving all four limbs, weight 4.5\u202fkg"),
+                 ),
     "PT001197": ((1, "assessment",
                   "bifrontal contusions on a background of obesity (BMI\u202f\u2248\u202f34\u202fkg/m\xb2).",
                   "bifrontal contusions."),),
