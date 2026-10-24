@@ -72,6 +72,8 @@ from sampling.let_the_pregnancy_status_follow_the_pregnancy_the_record_holds imp
 from sampling.let_the_care_plan_stand_on_the_latest_review import the_review_it_should_stand_on
 from sampling.integrity_rules import NAMED_AS_A_SECOND_EPISODE, repeated_one_off_events
 from sampling.let_the_order_obey_the_record_it_sits_in import the_order_replaced
+from sampling.let_the_infusion_be_charted_at_its_rate import (
+    AS_THE_INFUSION_RUNS, it_is_charted_without_a_rate, the_rate_restated)
 from sampling.let_one_course_be_started_once import (
     AS_THE_SUMMARY_STARTS_A_COURSE, the_courses_of, the_visits_inside_a_running_course)
 from sampling.let_the_second_visit_say_it_is_the_second import (
@@ -1648,3 +1650,63 @@ def test_withdrawing_an_order_leaves_the_rest_of_the_list():
                                  {"drug_name": "Glibenclamide"}]}
     assert the_order_replaced(encounter, "glibenclamide", None)
     assert [order["drug_name"] for order in encounter["medications"]] == ["insulin glargine"]
+
+
+# ---------------------------------------------------------------------------------------------
+# An infusion charted at its rate.
+
+def test_every_infusion_is_charted_at_a_rate(cohorts):
+    """`schema.EMR.DosageUnit` says it: a plain dose leaves "over what period?" unanswered."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                for order in encounter.get("medications") or ():
+                    assert not it_is_charted_without_a_rate(order), \
+                        (f"{mrn} E{encounter['metadata']['event_index']}: "
+                         f"{order.get('drug_name')} {order.get('dosage')}"
+                         f"{order.get('dosage_unit')}")
+
+
+def test_a_millilitre_volume_is_not_read_as_a_missing_rate():
+    """A bag is charted as the bag, so its volume is left alone."""
+    assert not it_is_charted_without_a_rate(
+        {"drug_name": "0.9% Sodium Chloride", "dosage": 1000.0, "dosage_unit": "mL",
+         "frequency": "continuous infusion"})
+
+
+def test_a_unit_that_is_already_a_rate_is_left_alone():
+    """units/hour and mcg/kg/min answer the question and are not touched."""
+    for unit in ("units/hour", "mcg/kg/min", "mg/hour", "mcg/min", "mmol/hour"):
+        assert not it_is_charted_without_a_rate(
+            {"drug_name": "x", "dosage": 1.0, "dosage_unit": unit,
+             "frequency": "continuous infusion"})
+
+
+def test_every_rate_unit_is_one_the_schema_allows(cohorts):
+    """A rate invented for this pass would not survive validation."""
+    from schema.EMR import DosageUnit
+    allowed = {unit.value for unit in DosageUnit}
+    for _, unit, _ in AS_THE_INFUSION_RUNS.values():
+        assert unit in allowed, unit
+    for _, emr, _ in cohorts:
+        for encounters in emr.values():
+            for encounter in encounters:
+                for order in encounter.get("medications") or ():
+                    assert str(order.get("dosage_unit") or "") in allowed | {""}, order
+
+
+def test_the_prose_follows_the_rate_whatever_the_micro_sign(cohorts):
+    """A note writing "octreotide 50 µg" has to move with the order that now says an hour."""
+    order = {"drug_name": "octreotide", "dosage": 50.0, "dosage_unit": "mcg",
+             "frequency": "continuous infusion"}
+    for written in ("octreotide 50 µg IV continuous infusion for 5 days",
+                    "Octreotide 50 mcg intravenous infusion",
+                    "octreotide 50 micrograms"):
+        assert "mcg/hour" in the_rate_restated(written, "octreotide", order,
+                                               (50.0, "mcg/hour", None)), written
+
+
+def test_a_bolus_keeps_its_dose_and_loses_the_word_infusion():
+    """Hydralazine has no infusion, so what changes is the schedule and not the figure."""
+    assert AS_THE_INFUSION_RUNS[("hydralazine", 10.0, "mg")] == (10.0, "mg", "as needed")
+    assert AS_THE_INFUSION_RUNS[("heparin", 5000.0, "units")] == (5000.0, "units", "once only")

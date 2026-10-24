@@ -190,6 +190,11 @@ class DosageUnit(str, Enum):
     MG_PER_MIN = "mg/min"
     MCG_PER_MIN = "mcg/min"
     MCG_PER_KG_PER_MIN = "mcg/kg/min"
+    # The rates the rest of the infusions here are prescribed at: an octreotide by the microgram an
+    # hour, a magnesium by the gram, a potassium by the millimole.
+    MCG_PER_HOUR = "mcg/hour"
+    G_PER_HOUR = "g/hour"
+    MMOL_PER_HOUR = "mmol/hour"
     # A dose worked out from the patient's weight, charted as the figure it was worked out from.
     MG_PER_KG = "mg/kg"
     ML_PER_KG = "mL/kg"
