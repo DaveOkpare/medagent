@@ -31,6 +31,7 @@ from sampling.let_the_background_list_only_what_the_record_holds import (
     HOW_FAR_BACK_A_DENIAL_REACHES, IT_IS_A_DENIAL, the_backgrounds_settled,
     the_conditions_the_record_accounts_for)
 from sampling.let_the_problem_list_say_what_they_have import the_chart_held
+from sampling.let_the_order_obey_the_record_it_sits_in import the_order_added, the_order_replaced
 from sampling.let_the_urea_follow_the_creatinine_beside_it import (
     A_KIDNEY_HAS_FAILED_ABOVE, A_UREA_RARELY_EXCEEDS, as_the_report_writes_it,
     it_is_too_low_for, the_creatinine_in_micromoles, the_pairs_in, the_urea_in_millimoles,
@@ -132,6 +133,9 @@ HOW_FAR_ANOTHER_ANTIGEN_SITS = 30
 # Old enough to be dosed and counselled as an adult; `A_CHILD_IS_UNDER` is a much younger child,
 # the age below which a note cannot look back past a birth.
 A_CHILD_IS_UNDER_YEARS = 16.0
+# Albendazole is 400 mg from the second birthday and 200 mg for a child between one and two.
+A_FULL_ALBENDAZOLE_DOSE_FROM_YEARS = 2.0
+A_HALF_ALBENDAZOLE_DOSE_MG = 200.0
 
 
 def the_note_of(encounter):
@@ -2059,3 +2063,73 @@ def test_a_clause_stating_a_working_kidney_keeps_its_own_urea():
     """A sentence naming a creatinine of 82 is quoting a panel this correction is not about."""
     written = "stable baseline renal function (creatinine 82 µmol/L, urea 2.9 mmol/L)"
     assert the_urea_restated(written, "2.9", "11.7") == written
+
+
+def test_no_child_under_two_is_given_the_albendazole_dose_for_an_older_child(cohorts):
+    """Four hundred milligrams is the dose from the second birthday; under two it is two hundred."""
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            for encounter in emr.get(patient["mrn_no"]) or []:
+                age = the_age_at(patient, encounter)
+                if age is None or age >= A_FULL_ALBENDAZOLE_DOSE_FROM_YEARS:
+                    continue
+                for order in encounter.get("medications") or ():
+                    if "albendazole" not in str(order.get("drug_name") or "").lower():
+                        continue
+                    assert (order.get("dosage") or 0) <= A_HALF_ALBENDAZOLE_DOSE_MG, \
+                        (f"{patient['mrn_no']} E{encounter['metadata']['event_index']}: "
+                         f"{order.get('dosage')} mg at {age:.1f} years")
+
+
+def test_no_antimuscarinic_bladder_drug_reaches_a_record_that_forbids_it(cohorts):
+    """Glaucoma, a dementia and the cholinesterase inhibitor treating it each refuse an antimuscarinic.
+
+    Nothing takes its place: mirabegron is what the pharmacology wants, and
+    `let_the_drug_be_one_the_pharmacy_stocks` has already ruled that no pharmacy in these countries
+    sells it. Each of these plans already carries the bladder retraining instead.
+    """
+    antimuscarinic = re.compile(r"oxybutynin|tolterodine|solifenacin|darifenacin|trospium", re.I)
+    forbids_it = re.compile(r"glaucoma|dementia|alzheimer", re.I)
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            held = " | ".join(patient.get("medical_conditions") or ())
+            if not forbids_it.search(held):
+                continue
+            for encounter in emr.get(patient["mrn_no"]) or []:
+                for order in encounter.get("medications") or ():
+                    assert not antimuscarinic.search(str(order.get("drug_name") or "")), \
+                        (f"{patient['mrn_no']} E{encounter['metadata']['event_index']}: "
+                         f"{order.get('drug_name')} with {held}")
+
+
+def test_every_multibacillary_leprosy_is_given_all_three_drugs(cohorts):
+    """Twelve months of multidrug therapy is rifampicin, clofazimine and dapsone."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                named = " ".join(str(written) for written in the_note_of(encounter).values()
+                                 if isinstance(written, str))
+                if not re.search(r"multibacillary", named, re.I):
+                    continue
+                ordered = " ".join(str(order.get("drug_name") or "")
+                                   for order in encounter.get("medications") or ())
+                if not re.search(r"dapsone|rifampicin", ordered, re.I):
+                    continue
+                assert re.search(r"clofazimine", ordered, re.I), \
+                    f"{mrn} E{encounter['metadata']['event_index']}: {ordered}"
+
+
+def test_an_order_whose_dose_alone_changes_settles_on_its_own_result():
+    """A row that rewrites only the dose must not report the same change every run."""
+    visit = {"medications": [{"drug_name": "albendazole", "dosage": 200.0, "dosage_unit": "mg"}]}
+    assert not the_order_replaced(visit, "albendazole", {"dosage": 200.0})
+    assert the_order_replaced(visit, "albendazole", {"dosage": 400.0})
+
+
+def test_an_order_the_regimen_needs_is_added_once():
+    """The adder is idempotent, so running the pass twice does not double a drug."""
+    visit = {"medications": []}
+    order = {"drug_name": "clofazimine", "dosage": 50.0, "dosage_unit": "mg"}
+    assert the_order_added(visit, order)
+    assert not the_order_added(visit, order)
+    assert len(visit["medications"]) == 1

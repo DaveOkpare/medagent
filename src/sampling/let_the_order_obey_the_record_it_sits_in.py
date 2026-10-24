@@ -1,8 +1,8 @@
 """Take out the orders a patient's own record forbids.
 
-Twelve orders give a drug the chart, at the moment of the order, says must not be given. Each is
-read against a number or a condition the record already holds, and each already has a named
-alternative.
+Twenty-one orders give a drug the chart, at the moment of the order, says must not be given, and
+three regimens are ordered with a drug missing. Each is read against a number, an age or a condition
+the record already holds, and each already has a named alternative.
 
 Four give ciprofloxacin for an acute pyelonephritis to a patient with epilepsy. A fluoroquinolone
 lowers the seizure threshold, which is the one thing these four patients cannot afford, and two of
@@ -27,6 +27,47 @@ the agent heart failure wants. The second one goes in each.
 And two continue micronised progesterone in a woman with metastatic carcinoma of the cervix whose
 own plan, in the same note, reads "hormone replacement is not offered, because her cancer is
 metastatic and she is anticoagulated". The prose had already been put right and the orders had not.
+
+Six more, read one at a time.
+
+A four-year-old arrives at 80/50 with a pulse of 151 and a temperature of 38.8, is admitted for a
+severe urinary tract infection, and is treated with oral nitrofurantoin -- a drug that concentrates
+in the bladder and reaches neither the kidney nor the blood. She gets intravenous ceftriaxone at
+fifty milligrams per kilogram of the sixteen her own visit weighed, and the assessment stops saying
+there is no evidence of upper-tract involvement in a child who arrived in shock.
+
+Two children under two are given albendazole four hundred milligrams, at twenty months and at
+fifteen. Four hundred is the dose from the second birthday; under two it is two hundred.
+
+Four patients are given oxybutynin for an overactive bladder against a record that refuses it: one
+with open-angle glaucoma, mixed dementia and Parkinson's disease, one with Alzheimer's disease, one
+with glaucoma, one with mixed dementia. Three of them take donepezil, which works the opposite way.
+Two of the notes offer the reasoning backwards -- oxybutynin "chosen to avoid additional
+anticholinergic burden that could affect visual field or cognition", and "the decision to start
+oxybutynin rather than an anticholinergic" -- because oxybutynin is the most anticholinergic of the
+bladder drugs.
+
+The alternative the pharmacology wants is mirabegron, and `let_the_drug_be_one_the_pharmacy_stocks`
+already decided that no pharmacy in these countries sells it: its own rule substitutes oxybutynin
+for mirabegron, for price. So the drug comes out of all four and nothing replaces it. The bladder
+retraining, the timed voiding and the fluid advice are already in each of those plans, and each
+sentence now says why no drug is added.
+
+The same man's sleeping sickness is assessed as needing escalation to nifurtimox-eflornithine, and
+the plan in the same note both admits him for it and continues the fexinidazole. One regimen
+replaces the other, so the fexinidazole stops and the two drugs of the combination are ordered.
+
+A multibacillary leprosy with a type 1 reaction is put on rifampicin and dapsone for twelve months.
+Twelve months is the multibacillary course and the multibacillary course is three drugs: the
+clofazimine was missing, monthly and daily both.
+
+And a peritonitis prophylaxis in an eight-week pregnancy is changed off norfloxacin, correctly,
+onto ceftriaxone one gram intravenously once daily with a duration of "indefinite". It becomes oral
+cefalexin, which is what an indefinite prophylaxis in pregnancy can actually be.
+
+Three the reviewer named and the record answers: denosumab sixty milligrams once with a repeat at
+six months is the dose and the interval, tiotropium eighteen micrograms is the dose, and the
+norfloxacin flagged as given in pregnancy is the drug that note is explicitly taking away.
 
 One record is corrected the other way round. PT000342's hyperosmolar crisis is assessed as
 "precipitated by missed insulin doses", and he has never been prescribed insulin: his regimen is
@@ -95,7 +136,36 @@ AN_ORDER_THE_RECORD_FORBIDS: Tuple[Tuple[str, int, str, Optional[Dict[str, Any]]
      None),
     ("PT000197", 20, "micronised progesterone",
      None),
+    ("EV000049", 1, "albendazole",
+     {"dosage": 200.0}),
+    ("EV000045", 4, "Nitrofurantoin",
+     {"drug_name": "ceftriaxone", "dosage": 800.0, "dosage_unit": "mg", "route": "intravenous", "frequency": "once daily", "duration": "5 days"}),
+    ("PT000111", 22, "oxybutynin",
+     None),
+    ("PT000111", 25, "fexinidazole",
+     {"drug_name": "eflornithine", "dosage": 15600.0, "dosage_unit": "mg", "route": "intravenous", "frequency": "every 12 hours", "duration": "7 days"}),
+    ("PT000348", 12, "ceftriaxone",
+     {"drug_name": "cefalexin", "dosage": 500.0, "dosage_unit": "mg", "route": "oral", "frequency": "twice daily", "duration": "indefinite"}),    ("PT000156", 6, "oxybutynin",
+     None),
+    ("PT000410", 7, "oxybutynin",
+     None),
+    ("PT000490", 15, "oxybutynin",
+     None),
+    ("PT000370", 7, "albendazole",
+     {"dosage": 200.0}),
 )
+# An order the treatment the record names cannot be given without, as (record, visit, order).
+# Multibacillary leprosy is rifampicin, clofazimine and dapsone, and nifurtimox-eflornithine is one
+# regimen written as two lines; in both records only part of the regimen was ordered.
+AN_ORDER_THE_TREATMENT_NEEDS: Tuple[Tuple[str, int, Dict[str, Any]], ...] = (
+    ("EV000146", 5,
+     {"drug_name": "clofazimine", "dosage": 300.0, "dosage_unit": "mg", "route": "oral", "frequency": "once monthly", "duration": "12 months (supervised)", "adherence_status_verified": True}),
+    ("EV000146", 5,
+     {"drug_name": "clofazimine", "dosage": 50.0, "dosage_unit": "mg", "route": "oral", "frequency": "once daily", "duration": "12 months", "adherence_status_verified": True}),
+    ("PT000111", 25,
+     {"drug_name": "nifurtimox", "dosage": 390.0, "dosage_unit": "mg", "route": "oral", "frequency": "three times daily", "duration": "10 days", "adherence_status_verified": True}),
+)
+
 # The sentence that ordered it, and the sentence that says what is given instead and why, as
 # (record, visit, note field, written, instead).
 AS_THE_PLAN_SHOULD_READ: Tuple[Tuple[str, int, str, str, str], ...] = (
@@ -138,6 +208,56 @@ AS_THE_PLAN_SHOULD_READ: Tuple[Tuple[str, int, str, str, str], ...] = (
     ("PT000342", 10, "assessment",
      "precipitated by missed insulin doses and relative volume depletion",
      "precipitated by missed metformin doses and relative volume depletion"),
+    ("EV000049", 1, "plan",
+     "3. Albendazole 400\u202fmg PO given as a single dose (already administered).",
+     "3. Albendazole 200\u202fmg PO given as a single dose, which is the dose for a child under two (already administered)."),
+    ("EV000045", 4, "daily_notes",
+     "Commenced Nitrofurantoin 25\u202fmg PO bd and IV 0.9% saline 500\u202fml.",
+     "Commenced ceftriaxone 800\u202fmg IV once daily and IV 0.9% saline 500\u202fml, an oral agent being no use to a shocked child."),
+    ("EV000045", 4, "daily_notes",
+     "Day 2: Continued twice\u2011daily Nitrofurantoin, IV fluids reduced to 300\u202fml.",
+     "Day 2: Continued once\u2011daily ceftriaxone, IV fluids reduced to 300\u202fml."),
+    ("EV000045", 4, "assessment",
+     "Severe urinary tract infection, now responding to Nitrofurantoin with resolution of fever and normalisation of vital signs. Full antibiotic course completed; encourage continued high fluid intake. No evidence of upper\u2011tract involvement on repeat examination and investigations.",
+     "Severe urinary tract infection with shock on arrival, now responding to intravenous ceftriaxone with resolution of fever and normalisation of vital signs. Full antibiotic course completed; encourage continued high fluid intake. The shock and the fever place this above a simple lower\u2011tract infection."),
+    ("PT000111", 22, "assessment",
+     "2. Primary open\u2011angle glaucoma \u2013 ongoing, controlled; oxybutynin chosen to avoid additional anticholinergic burden that could affect visual field or cognition.",
+     "2. Primary open\u2011angle glaucoma \u2013 ongoing, controlled; no bladder drug is given, because an antimuscarinic would add anticholinergic burden to his glaucoma, to his dementia and to the donepezil he takes for it, and mirabegron is priced out of reach here."),
+    ("PT000111", 22, "plan",
+     "2. Pharmacologic therapy: oxybutynin 2.5\u202fmg twice daily, long\u2011term, with adherence confirmed at this visit.",
+     "2. Pharmacologic therapy: none. The antimuscarinics his glaucoma and his dementia refuse are the only bladder drugs this pharmacy stocks, so the bladder retraining below carries the treatment."),
+    ("PT000111", 22, "plan",
+     "c. Electrolytes and renal function panel \u2013 baseline before oxybutynin.",
+     "c. Electrolytes and renal function panel \u2013 to exclude a reversible cause."),
+    ("PT000111", 25, "plan",
+     "The existing fexinidazole course will be continued for the first four days at 1800\u202fmg daily, followed by 1200\u202fmg daily for six days, taken with food under supervision.",
+     "The fexinidazole will be stopped: it is not given alongside nifurtimox\u2011eflornithine, and at this depth of central nervous system involvement it is not the regimen he needs."),
+    ("PT000348", 12, "plan",
+     "3. Change the peritonitis prophylaxis from norfloxacin to ceftriaxone 1\u202fg intravenously once daily, because a fluoroquinolone is not given in pregnancy.",
+     "3. Change the peritonitis prophylaxis from norfloxacin to cefalexin 500\u202fmg orally twice daily, because a fluoroquinolone is not given in pregnancy and an indefinite intravenous course is not practicable."),
+    ("EV000146", 5, "post_discharge_plan",
+     "Continue WHO multidrug therapy for 12\u202fmonths",
+     "Continue WHO multibacillary multidrug therapy \u2014 rifampicin, clofazimine and dapsone \u2014 for 12\u202fmonths"),    ("PT000156", 6, "plan",
+     "Initiate oxybutynin 2.5\u202fmg twice daily for overactive bladder;",
+     "Start no bladder drug for the overactive bladder: an antimuscarinic is not given beside the donepezil he takes, and mirabegron is priced out of reach here;"),
+    ("PT000156", 6, "plan",
+     "assess response to oxybutynin",
+     "assess response to the bladder retraining"),
+    ("PT000410", 7, "plan",
+     "a. Continue oxybutynin 2.5\u202fmg twice daily (long\u2011term) \u2013 already prescribed, adherence confirmed.",
+     "a. Stop oxybutynin: an antimuscarinic is not given in glaucoma, and mirabegron is priced out of reach here, so the bladder retraining below carries the treatment."),
+    ("PT000490", 15, "assessment",
+     "The decision to start oxybutynin rather than an anticholinergic reflects concern for preserving cognition in the context of his prior mild cognitive decline.",
+     "No antimuscarinic is given: it would add to the anticholinergic burden his dementia and his donepezil already carry, and mirabegron is priced out of reach here."),
+    ("PT000490", 15, "plan",
+     "baseline renal status before initiating oxybutynin and to detect any electrolyte disturbance. Pharmacologic therapy:\n- oxybutynin 2.5\u202fmg twice daily, long-term. Adherence verified; patient and son counselled on taking the medication with water in the morning.",
+     "baseline renal status and to detect any electrolyte disturbance. Pharmacologic therapy:\n- none; the bladder retraining below carries the treatment, and the patient and his son were counselled on what it involves."),
+    ("PT000490", 15, "plan",
+     "- Explained the mechanism of oxybutynin and why anticholinergics were avoided.",
+     "- Explained why an antimuscarinic is avoided and what the bladder retraining does."),
+    ("PT000370", 7, "plan",
+     "a. Continue albendazole 400 mg orally as a single dose (deworming).",
+     "a. Continue albendazole 200 mg orally as a single dose, the dose for a child under two (deworming)."),
 )
 
 
@@ -186,12 +306,58 @@ def the_order_replaced(encounter: Dict[str, Any], drug: str,
         if drug.lower() not in str(order.get("drug_name") or "").lower():
             kept.append(order)
             continue
-        changed = True
-        if instead is not None:
-            kept.append({**order, **instead})
+        if instead is None:
+            changed = True
+            continue
+        # A row that changes only the dose matches its own result on the next run, so the order is
+        # compared with what the row would make of it rather than with the drug's name alone.
+        settled = {**order, **instead}
+        kept.append(settled)
+        changed = changed or settled != order
     if changed:
         encounter["medications"] = kept
     return changed
+
+
+def the_order_added(encounter: Dict[str, Any], order: Dict[str, Any]) -> bool:
+    """Put one order the treatment needs beside the rest of the visit's list, in place.
+
+    Args:
+        encounter: The visit, changed in place.
+        order: The order to add.
+
+    Returns:
+        Whether anything was added; an order already there is left alone, so the pass settles.
+    """
+    orders = encounter.setdefault("medications", [])
+    already = any(str(held.get("drug_name") or "").lower() == order["drug_name"].lower()
+                  and held.get("dosage") == order["dosage"] for held in orders)
+    if already:
+        return False
+    orders.append(dict(order))
+    return True
+
+
+def the_regimens_completed(emr: Dict[str, Any], tally: Counter) -> int:
+    """Add every order the regimens the records name cannot be given without, in place.
+
+    Args:
+        emr: The cohort's encounters, keyed by record number, changed in place.
+        tally: Counter of what changed, updated in place.
+
+    Returns:
+        How many orders were added.
+    """
+    added = 0
+    for mrn, event_index, order in AN_ORDER_THE_TREATMENT_NEEDS:
+        encounters = emr.get(mrn)
+        if not encounters:
+            continue
+        encounter = the_visit_of(encounters, event_index)
+        if encounter and the_order_added(encounter, order):
+            tally["an order the regimen cannot be given without"] += 1
+            added += 1
+    return added
 
 
 def the_orders_settled(emr: Dict[str, Any], tally: Counter) -> int:
@@ -249,7 +415,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     emr_path = DATA_DIR / COHORT_FILES[cohort]
     emr = json.loads(emr_path.read_text(encoding="utf-8"))
     tally: Counter = Counter()
-    changed = the_orders_settled(emr, tally) + the_plans_settled(emr, tally)
+    changed = (the_orders_settled(emr, tally) + the_regimens_completed(emr, tally)
+               + the_plans_settled(emr, tally))
     if changed and not dry_run:
         write(emr_path, emr)
     return tally
