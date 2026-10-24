@@ -226,6 +226,10 @@ AN_ORDER_THE_TREATMENT_NEEDS: Tuple[Tuple[str, int, Dict[str, Any]], ...] = (
 # The sentence that ordered it, and the sentence that says what is given instead and why, as
 # (record, visit, note field, written, instead).
 AS_THE_PLAN_SHOULD_READ: Tuple[Tuple[str, int, str, str, str], ...] = (
+    # The discharge line that still had her completing the course the order list no longer holds.
+    ("EV000045", 4, "daily_notes",
+     "Ready for discharge after completing 5\u2011day Nitrofurantoin course",
+     "Ready for discharge after completing the 5\u2011day ceftriaxone course"),
     # A hormone the pharmacy never dispensed, and screening for a cancer she is dying of.
     ("PT000197", 20, "subjective",
      "and to the hormone therapy initiated at the visit two months prior.",

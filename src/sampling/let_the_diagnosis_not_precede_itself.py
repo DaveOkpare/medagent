@@ -89,6 +89,18 @@ EMR_FILE = DATA_DIR / "emr.json"
 # A condition named in a visit written before the chart diagnosed it, as
 # (record, visit, note field, written, instead).
 A_DIAGNOSIS_THAT_LEAKED_BACKWARDS: Tuple[Tuple[str, int, str, str, str], ...] = (
+    # Two plans still continuing the insulin this pass withdrew from their order lists.
+    ("PT000012", 3, "subjective",
+     "He confirms he is taking tenofovir and insulin glargine as prescribed",
+     "He confirms he is taking tenofovir as prescribed"),
+    ("PT000012", 3, "plan",
+     "Continue tenofovir 300\u202fmg taken orally once daily and insulin glargine 10\u202funits "
+     "subcutaneously once daily.",
+     "Continue tenofovir 300\u202fmg taken orally once daily."),
+    ("PT000269", 3, "plan",
+     "I will continue tenofovir 300\u202fmg daily and insulin glargine 10\u202funits daily as "
+     "previously prescribed.",
+     "I will continue tenofovir 300\u202fmg daily as previously prescribed."),
     ("PT000005", 2, "assessment",
      "Comorbidities (type\u202f2 diabetes mellitus, dyslipidaemia, obesity, stage 3a chronic kidney disease under conservative care) remain stable",
      "Comorbidities (dyslipidaemia and obesity) remain stable"),

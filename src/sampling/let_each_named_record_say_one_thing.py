@@ -368,13 +368,21 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                     "been no vaginal bleeding, no new breast lumps and no change in appetite."),
                  ),
     # Confusion as a sign for a mother to watch for in a ten-month-old.
-    "PT000553": ((1, "plan",
+    "PT000553": ((1, "subjective",
+                   "She is concerned about his confusion and reduced activity.",
+                   "She is concerned about his drowsiness and reduced activity."),
+                 (1, "plan",
                    "(increasing work of breathing, persistent fever, worsening confusion)",
                    "(increasing work of breathing, persistent fever, drowsiness or refusing to "
                     "feed)"),
                  ),
     # Actinic keratoses, and cryotherapy for them, on a nineteen-month-old.
-    "PT000400": ((4, "objective",
+    "PT000400": ((4, "assessment",
+                   "The presence of actinic keratoses highlights the need for regular monitoring "
+                    "for premalignant change",
+                   "The photodamage already visible at this age makes lifelong sun protection and "
+                    "regular skin surveillance the priority"),
+                 (4, "objective",
                    "The skin shows numerous freckles and solar lentigines over "
                     "sun\u2011exposed sites with scattered actinic keratoses on the forehead; "
                     "there are no ulcerated or suspicious lesions.",
