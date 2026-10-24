@@ -321,6 +321,11 @@ A_DIAGNOSIS_THAT_LEAKED_BACKWARDS: Tuple[Tuple[str, int, str, str, str], ...] = 
      "heart failure (symptom\u2011controlled).",
      "Cardiovascular risk is amplified by her age, and no other chronic illness is on her record "
      "yet."),
+    # A new HIV diagnosis five years before the visit that made it, on a chart whose three
+    # intervening tests all came back non-reactive.
+    ("PT000367", 1, "assessment",
+     "with background epilepsy, cerebral palsy and newly diagnosed HIV/AIDS",
+     "with background epilepsy and cerebral palsy"),
     # A prostate cancer found five months ago, named as background at four earlier visits.
     ("PT000211", 3, "assessment",
      "3. Co\u2011morbidities (dyslipidaemia, obesity, prostate cancer) unchanged.",

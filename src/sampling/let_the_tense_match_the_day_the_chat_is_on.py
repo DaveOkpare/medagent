@@ -21,8 +21,9 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -39,9 +40,85 @@ COHORT_FILES = {"train": ("emr.json", "session_seeds.json"),
                 "eval": ("emr_eval.json", "session_seeds_eval.json")}
 
 # The clause that puts the visit in the past, however the visit is named.
-IT_IS_BEHIND_THEM = re.compile(r"now that the last (admission|clinic visit|hospital stay) is "
-                               r"behind them")
+# Every kind of visit the convalescent pass writes into this clause. Its own vocabulary is the one
+# to follow: it names an emergency visit, which this regex did not, so a brief put behind a patient
+# who was still in the department would have been invisible here.
+IT_IS_BEHIND_THEM = re.compile(r"now that the last (admission|clinic visit|emergency visit|"
+                               r"hospital stay) is behind them")
 WHILE_IT_IS_HAPPENING = r"while that \1 is still going on"
+# A brief dated inside the admission it cites that says nothing about it at all: a plan being built
+# week to week, or a record detail being asked after as though the stay were over. Six of these sit
+# on an admission; two are the presentation that caused it and read correctly as new.
+AS_THE_BRIEF_SHOULD_OPEN: Tuple[Tuple[str, str, str, str, str], ...] = (
+    ("PT000016", "S-032", "SEG-01",
+     "Theoneste and the AI are collaboratively building an ongoing care/lifestyle plan for Severe"
+     " Traumatic Brain Injury.",
+     "Theoneste's family and the AI are working out together how to manage Severe Traumatic Brain"
+     " Injury while that admission is still going on."),
+    ("PT000249", "S-014", "SEG-02",
+     "Rodrigue and the AI are collaboratively building an ongoing care/lifestyle plan for"
+     " Hypertensive Crisis (urgency/emergency).",
+     "Rodrigue and the AI are working out together how to manage Hypertensive Crisis"
+     " (urgency/emergency) while that admission is still going on."),
+    ("PT000038", "S-012", "SEG-01",
+     "is asking to retrieve or clarify one specific detail from a past record.",
+     "is asking to retrieve or clarify one specific detail from the record of the admission she is"
+     " still in."),
+    ("PT000611", "S-001", "SEG-01",
+     "is asking to retrieve or clarify one specific detail from a past record.",
+     "is asking to retrieve or clarify one specific detail from the record of the admission he is"
+     " still in."),
+)
+# A conversation the record calls the current one is held today, which is what 1,453 of the 1,456
+# say and three did not.
+THE_CURRENT_ONE_IS_HELD = "-0 days"
+AS_THE_RECORD_SPELLS_TODAY = ("PT000016", "PT000070", "PT000611")
+
+
+def the_openings_settled(mrn: str, record: Dict[str, Any]) -> int:
+    """Say in a brief dated inside an admission that the admission is still running, in place.
+
+    Args:
+        mrn: The patient's record number.
+        record: Their conversations, corrected in place.
+
+    Returns:
+        How many briefs changed.
+    """
+    changed = 0
+    for who, session_id, segment_id, was, instead in AS_THE_BRIEF_SHOULD_OPEN:
+        if who != mrn:
+            continue
+        for session in record.get("sessions") or []:
+            if session.get("session_id") != session_id:
+                continue
+            for segment in session.get("segments") or []:
+                details = str(segment.get("details") or "")
+                if segment.get("segment_id") != segment_id or was not in details:
+                    continue
+                segment["details"] = details.replace(was, instead)
+                changed += 1
+    return changed
+
+
+def the_current_session_held_today(mrn: str, record: Dict[str, Any]) -> int:
+    """Date the conversation the record calls the current one today, in place.
+
+    Args:
+        mrn: The patient's record number.
+        record: Their conversations, corrected in place.
+
+    Returns:
+        How many sessions were re-dated.
+    """
+    if mrn not in AS_THE_RECORD_SPELLS_TODAY:
+        return 0
+    changed = 0
+    for session in record.get("sessions") or []:
+        if session.get("is_current") and session.get("date_offset") != THE_CURRENT_ONE_IS_HELD:
+            session["date_offset"] = THE_CURRENT_ONE_IS_HELD
+            changed += 1
+    return changed
 
 
 def the_days_admitted(encounters: List[Dict[str, Any]]) -> Dict[int, float]:
@@ -75,20 +152,24 @@ def lands_on_an_admission(segment: Dict[str, Any], held: float,
                for index in segment.get("linked_emr_event_indices") or [])
 
 
-def settled(encounters: List[Dict[str, Any]], record: Dict[str, Any]) -> int:
+def settled(mrn: str, encounters: List[Dict[str, Any]], record: Dict[str, Any]) -> Counter:
     """Put one record's briefs into the tense the day they are on allows, in place.
 
     Args:
+        mrn: The patient's record number, which the conversations are filed under rather than
+            carried in.
         encounters: The patient's visits.
         record: Their conversations, corrected in place.
 
     Returns:
-        How many briefs changed.
+        What was corrected, by the correction each took.
     """
+    counted = Counter()
+    counted["a brief opening on an admission it is sitting inside"] += the_openings_settled(mrn, record)
+    counted["a conversation the record calls current, dated today"] += the_current_session_held_today(mrn, record)
     admitted = the_days_admitted(encounters)
     if not admitted:
-        return 0
-    changed = 0
+        return counted
     for session in record.get("sessions") or []:
         held = days_ago(session.get("date_offset") or "")
         if held is None:
@@ -100,8 +181,8 @@ def settled(encounters: List[Dict[str, Any]], record: Dict[str, Any]) -> int:
             if not lands_on_an_admission(segment, held, admitted):
                 continue
             segment["details"] = IT_IS_BEHIND_THEM.sub(WHILE_IT_IS_HAPPENING, written)
-            changed += 1
-    return changed
+            counted["a brief putting an admission behind a patient still in it"] += 1
+    return counted
 
 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
@@ -109,10 +190,12 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     emr_file, seed_file = COHORT_FILES[cohort]
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
     seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
-    changed = sum(settled(emr.get(mrn) or [], record) for mrn, record in seeds.items())
-    if changed and not dry_run:
+    counted = Counter()
+    for mrn, record in seeds.items():
+        counted.update(settled(mrn, emr.get(mrn) or [], record))
+    if sum(counted.values()) and not dry_run:
         write(DATA_DIR / seed_file, seeds)
-    return {"a brief putting an admission behind a patient still in it": changed} if changed else {}
+    return {what: how_many for what, how_many in counted.items() if how_many}
 
 
 def main() -> None:

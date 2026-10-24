@@ -131,6 +131,9 @@ A_CHRONIC_ILLNESS_THE_RECORD_CARRIES: Dict[str, Tuple[str, ...]] = {
     # An attention-deficit/hyperactivity disorder assessed, graded for severity and coded at
     # the first visit, on a list that carries only the anxiety diagnosed three years later.
     "EV000095": ("Attention-Deficit/Hyperactivity Disorder",),
+    # A mixed dementia diagnosed at the only visit in her record, on a problem list that
+    # carries nothing at all and a tier that calls her a simple acute case at seventy-eight.
+    "PT001308": ("Mixed dementia (Alzheimer's and vascular)",),
     # A manic episode admitted and treated, on a chart that never lists the illness.
     "PT000406": ("Bipolar Disorder",),
     # A ventricular septal defect, reported and measured and treated with furosemide.

@@ -265,6 +265,50 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                    "superimposed on a diabetic nephropathy that has fallen through stage 3 to "
                     "stage 5 over the past two years"),
                  ),
+    # Advice written for somebody who holds a job, on patients whose occupation says retired:
+    # a fitness note for modified duties, ergonomic changes at a work station, adjustments at
+    # a workplace. The advice itself is right; it is the place it names that is not.
+    "PT000036": ((21, "plan",
+                   "and appropriate adjustments at school or workplace.",
+                   "and strategies for the conversations he finds hardest."),
+                 ),
+    "PT000086": ((22, "plan",
+                   "and provided a fitness note to allow modified duties while she recovers.",
+                   "and advised her to let the family take the heavier chores while she recovers."),
+                 ),
+    "PT000126": ((9, "plan",
+                   "and make ergonomic adjustments at work.",
+                   "and make ergonomic adjustments to the tasks he does at home."),
+                 (20, "plan",
+                   "Advise workplace ergonomic modifications: use of a supportive shoulder "
+                   "harness for heavy loads, avoid overhead lifting where possible, and take "
+                   "micro\u2011breaks every hour.",
+                   "Advise ergonomic changes at home: a supportive shoulder harness for heavy "
+                   "loads, avoiding overhead lifting where possible, and a rest every hour."),
+                 (20, "plan",
+                   "Provide a fitness note for modified duties at work for the next two weeks.",
+                   "Advise two weeks of lighter work around the house."),
+                 ),
+    "PT000211": ((21, "plan",
+                   "and implement workplace ergonomic adjustments;",
+                   "and change how he lifts and carries at home;"),
+                 (21, "plan",
+                   "provide fitness note for modified duties.",
+                   "advise two weeks of lighter lifting."),
+                 ),
+    "PT000227": ((21, "plan",
+                   "and implement ergonomic adjustments at his work station.",
+                   "and set up the table where he does close work more comfortably."),
+                 ),
+    "PT000274": ((7, "plan",
+                   "Advise ergonomic adjustments at work and at home to reduce strain on the "
+                   "elbow.",
+                   "Advise ergonomic adjustments at home to reduce strain on the elbow."),
+                 ),
+    "PT000441": ((10, "plan",
+                   "Advise ergonomic adjustments at work/home.",
+                   "Advise ergonomic adjustments at home."),
+                 ),
     # A generalized anxiety disorder named as the background of an ADHD assessment three years
     # before the worry that was diagnosed as it.
     "EV000095": ((1, "assessment",
@@ -824,6 +868,12 @@ AS_THE_ORDERS_READ: Dict[str, Tuple[Tuple[int, str], ...]] = {
 
 # A biodata field and what the rest of the record makes of it.
 AS_THE_HEADER_READS: Dict[str, Dict[str, Any]] = {
+    # Eight weeks pregnant at the only visit in her record, six months ago, which puts her at
+    # about thirty-two weeks now; the header said she was not pregnant at all.
+    "PT001412": {"pregnancy_status": "Currently pregnant"},
+    # A ruptured tubal ectopic five months ago, and a header that still says she is pregnant.
+    "PT000371": {"pregnancy_status": "History of prior pregnancy (not currently pregnant or "
+                                     "breastfeeding)"},
     # Thirteen, and in secondary school by her own education field.
     "PT000551": {"occupation": "Secondary school student"},
     # Married on the header, living with his girlfriend in the household; and a Yoruba given name
@@ -950,6 +1000,9 @@ def the_timeline_settled(patient: Dict[str, Any]) -> int:
 # A coded diagnosis whose own name or classification says the wrong disease, as
 # (visit, the name it carries, the name it should read, the WHO code it should carry).
 AS_THE_CODE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    # The note beside it says she is six weeks pregnant by dates, not eight.
+    "PT001412": ((1, "Pregnant state, incidental (8 weeks' gestation)",
+                  "Pregnant state, incidental (6 weeks' gestation)", "Z33.1"),),
     # The same miscoding on a man of seventy-two: E10.1 is ketoacidosis in type 1 diabetes, and
     # his own note lists type 2 in the past medical history two sentences above the assessment.
     "PT000124": ((15, "Type 1 Diabetes Mellitus with Diabetic Ketoacidosis",
