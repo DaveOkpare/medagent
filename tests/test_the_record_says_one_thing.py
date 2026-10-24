@@ -72,6 +72,8 @@ from sampling.let_the_pregnancy_status_follow_the_pregnancy_the_record_holds imp
 from sampling.let_the_care_plan_stand_on_the_latest_review import the_review_it_should_stand_on
 from sampling.integrity_rules import NAMED_AS_A_SECOND_EPISODE, repeated_one_off_events
 from sampling.let_the_order_obey_the_record_it_sits_in import the_order_replaced
+from sampling.let_every_figure_be_one_the_chart_holds import (
+    _the_field_corrected, it_is_a_reading_a_cuff_reports)
 from sampling.let_the_infusion_be_charted_at_its_rate import (
     AS_THE_INFUSION_RUNS, it_is_charted_without_a_rate, the_rate_restated)
 from sampling.let_one_course_be_started_once import (
@@ -1710,3 +1712,98 @@ def test_a_bolus_keeps_its_dose_and_loses_the_word_infusion():
     """Hydralazine has no infusion, so what changes is the schedule and not the figure."""
     assert AS_THE_INFUSION_RUNS[("hydralazine", 10.0, "mg")] == (10.0, "mg", "as needed")
     assert AS_THE_INFUSION_RUNS[("heparin", 5000.0, "units")] == (5000.0, "units", "once only")
+
+
+# ---------------------------------------------------------------------------------------------
+# Every figure one the chart holds.
+
+def test_no_blood_pressure_carries_its_unit_inside_the_value(cohorts):
+    """Anything reading `vitals.BP` as a number breaks on "150/85 mmHg"."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                for vitals in [encounter.get("vitals") or {}] + [
+                        row.get("vitals") or {}
+                        for row in encounter.get("observation_chart") or ()]:
+                    held = vitals.get("BP")
+                    if not isinstance(held, str) or not held:
+                        continue
+                    assert "mmHg" not in held, \
+                        f"{mrn} E{encounter['metadata']['event_index']}: {held}"
+
+
+def test_every_recorded_blood_pressure_is_one_a_cuff_reports(cohorts):
+    """A systolic below the diastolic is not a reading, wherever it is written."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                for vitals in [encounter.get("vitals") or {}] + [
+                        row.get("vitals") or {}
+                        for row in encounter.get("observation_chart") or ()]:
+                    held = str(vitals.get("BP") or "")
+                    if not held:
+                        continue
+                    halves = re.match(r"^(\d{2,3})/(\d{2,3})$", held)
+                    assert halves, f"{mrn} E{encounter['metadata']['event_index']}: {held}"
+                    assert it_is_a_reading_a_cuff_reports(int(halves.group(1)),
+                                                          int(halves.group(2))), \
+                        f"{mrn} E{encounter['metadata']['event_index']}: {held}"
+
+
+def test_no_prose_figure_is_one_no_machine_reports(cohorts):
+    """A blood pressure or a pulse with two numbers run together cannot survive."""
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                for field, written in the_note_of(encounter).items():
+                    if not isinstance(written, str):
+                        continue
+                    rebuilt, moved = _the_field_corrected(encounter, written, Counter())
+                    assert not moved, \
+                        f"{mrn} E{encounter['metadata']['event_index']} {field}"
+
+
+def test_a_shock_reading_is_left_as_recorded():
+    """49 over 29 in a newborn in shock is low, not impossible."""
+    assert it_is_a_reading_a_cuff_reports(49, 29)
+    assert it_is_a_reading_a_cuff_reports(49, 38)
+    assert not it_is_a_reading_a_cuff_reports(61, 64)
+    assert not it_is_a_reading_a_cuff_reports(13870, 68)
+
+
+def test_an_eye_pressure_is_not_read_as_a_cuff_reading():
+    """"Intra-ocular pressure (16/15 mmHg)" is the two eyes and is left alone."""
+    encounter = {"metadata": {"event_index": 1}, "vitals": {"BP": "132/82"},
+                 "note": {"note": {"assessment":
+                                   "Intra-ocular pressure remains within target (16/15 mmHg)."}}}
+    _, moved = _the_field_corrected(
+        encounter, the_note_of(encounter)["assessment"], Counter())
+    assert not moved
+
+
+def test_a_body_mass_class_matches_its_own_figure(cohorts):
+    """Thirty is where obesity begins, and 18.5 is where underweight ends.
+
+    Only an adult's figure is read: a child's is read against a percentile, and the three notes
+    that say "within normal range for age" are right to.
+    """
+    classes = ((0, 18.5, "underweight"), (18.5, 25, "normal"), (25, 30, "overweight"),
+               (30, 99, "obese"))
+    labelled = re.compile(r"BMI[^.;\n]{0,10}?(?:≈\s*)?(\d{2}\.\d)\s*kg/m[²2]"
+                          r"[^.;\n]{0,4}?[(,–-]\s*(underweight|normal|overweight|obese)",
+                          re.IGNORECASE)
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            if (patient.get("age") or 0) < 18:
+                continue
+            for encounter in emr.get(patient["mrn_no"]) or []:
+                for field, written in the_note_of(encounter).items():
+                    if not isinstance(written, str):
+                        continue
+                    for found in labelled.finditer(written):
+                        figure = float(found.group(1))
+                        wanted = next(name for low, high, name in classes
+                                      if low <= figure < high)
+                        assert found.group(2).lower().startswith(wanted[:5]), \
+                            (f"{patient['mrn_no']} E{encounter['metadata']['event_index']} "
+                             f"{field}: {found.group(0)}")
