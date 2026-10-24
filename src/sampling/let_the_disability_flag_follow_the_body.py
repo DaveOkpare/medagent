@@ -16,6 +16,12 @@ cord injury for ten and not for two.
 So these four, and only these four, follow the record. They are chosen because nobody has to decide
 anything about them: a below-knee amputation is a disability for whoever has had one.
 
+The occupation is read too, where it says what work a body no longer allows: "walks with a limp
+from a childhood farm accident that left her with a permanent leg injury", "now limited by the
+residual weakness in her legs". That field is read on its own terms rather than through the whole
+record, because the words that make it a disability -- permanent, residual, lifelong -- sit beside
+an injury in hundreds of notes that are describing pain rather than a lasting change.
+
 A fifth joined them later, by the same test. Ninety-six patients carry "chronic post-stroke
 disability" and thirty-three of them are recorded as not disabled -- the same disagreement, over an
 entry whose own name is the impairment. The acute stroke itself is not read, because a stroke is an
@@ -76,6 +82,18 @@ IT_IS_NOT_THERE = re.compile(r"\bno\b[^.;]{0,40}(?:paralys|residual|deficit)|"
                              # An acute flaccid paralysis under surveillance is a suspicion, not
                              # yet a lasting change, and most such cases are not polio.
                              r"suspected poliomyelitis|acute flaccid paralysis", re.I)
+# What an occupation says when the work it describes is limited by a body that does not go back:
+# "Not employed; walks with a limp from a childhood farm accident that left her with a permanent leg
+# injury", "Farmer, now limited by the residual weakness in her legs". Only the occupation is read
+# this way, and only where the words say the change stayed: "chronic pain after an injury" appears
+# in hundreds of notes and is not a disability.
+A_TRADE_A_BODY_LIMITS = re.compile(
+    r"(?:permanent|residual|lifelong|lasting|chronic)[^.;]{0,40}?"
+    r"(?:injur|weakness|paralys|impair|deformit|contractur|limp|blind|deaf)"
+    r"|(?:injur|weakness|paralys|impair|deformit|contractur|limp)[^.;]{0,40}?"
+    r"(?:permanent|residual|lifelong|lasting)"
+    r"|walks with a (?:limp|stick|frame)|uses a wheelchair|now limited by", re.I)
+
 # A condition whose disabling effect is in the eye, so the eye examination answers for it.
 ALBINISM = re.compile(r"albinis", re.I)
 # What an examination records when the sight is affected.
@@ -158,6 +176,9 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
             and the_sight_is_affected(encounters):
         patient["has_disability"] = True
         return {"flagged disabled, as their own eye examination records": 1}
+    if A_TRADE_A_BODY_LIMITS.search(str(patient.get("occupation") or "")):
+        patient["has_disability"] = True
+        return {"flagged disabled, as the work they can do records": 1}
     return {}
 
 

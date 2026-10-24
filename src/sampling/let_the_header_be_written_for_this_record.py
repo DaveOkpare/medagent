@@ -7,14 +7,19 @@ non-reactive, twice.
 
 Four faults, each repaired where the record is the authority:
 
-- A stigma note's pronouns are the patient's own, so they follow the patient's sex.
+- A stigma note's pronouns are the patient's own, so they follow the patient's sex. So are an
+  occupation's, where the work it describes is one a body limits: one record reads "walks with a
+  limp from a childhood farm accident that left him with a permanent leg injury" about a woman.
 - "First time using this service" cannot stand on a record holding a dozen earlier conversations.
 - HIV comes off a problem list where the record screened for it and found nothing, and holds no
   antiretroviral, no HIV-linked visit and no conversation about it. The notes are left alone: they
   are consistent, and the list is the one line that disagrees with them.
 - A free-text line naming a diagnosis or a treatment the record never mentions is rewritten for what
   the patient does have, or cleared where the field is optional. A line describing a behaviour or
-  what neighbours assume is not a diagnosis and stays.
+  what neighbours assume is not a diagnosis and stays. The replacement lines carry the patient's own
+  sex: four of the six records given "Retired fisherman" here are women, and writing the man's word
+  onto them made this pass and
+  `let_the_trade_be_named_for_the_person_who_works_it` take turns undoing each other.
 
 Usage:
     python src/sampling/let_the_header_be_written_for_this_record.py [--dry-run]
@@ -188,18 +193,27 @@ A_LINE_FOR_ANOTHER_RECORD: Dict[str, Dict[str, Optional[str]]] = {
     "PT000591": {"pregnancy_status":
                  "History of prior pregnancy (not currently pregnant or breastfeeding)"},
     # A dialysis schedule nothing in these records orders.
-    "PT001055": {"occupation": "Retired fisherman"},
+    "PT001055": {"occupation": "Retired fisherwoman"},
     "PT001245": {"occupation": "Was a taxi driver, now unable to work"},
     "PT001440": {"occupation": "Was a taxi driver, now unable to work"},
-    "EV000434": {"occupation": "Retired fisherman"},
-    "EV000445": {"occupation": "Retired fisherman"},
-    "EV000465": {"occupation": "Retired fisherman"},
+    "EV000434": {"occupation": "Retired fisherwoman"},
+    "EV000445": {"occupation": "Retired fisherwoman"},
+    "EV000465": {"occupation": "Retired fisherwoman"},
     "EV000481": {"occupation": "Retired fisherman"},
 }
 # The fields the biodata holds directly. Everything else named in the table below is in
 # `sociocultural`.
 THE_HEADER_HOLDS_IT = ("occupation", "proxy_details", "disposition", "marital_status",
                        "pregnancy_status", "has_disability", "health_literacy", "name")
+
+
+def _sexed_for(patient: Dict[str, Any], written: str) -> str:
+    """One line of header prose with its pronouns put on the patient it describes."""
+    readings = (AS_A_MAN_IS_WRITTEN_ABOUT if patient.get("sex") == "M"
+                else AS_A_WOMAN_IS_WRITTEN_ABOUT)
+    for was, instead in readings:
+        written = re.sub(was, instead, written)
+    return written
 
 
 def the_stigma_sexed(patient: Dict[str, Any]) -> int:
@@ -215,14 +229,33 @@ def the_stigma_sexed(patient: Dict[str, Any]) -> int:
     written = culture.get("stigma_sensitivity")
     if not isinstance(written, str):
         return 0
-    readings = (AS_A_MAN_IS_WRITTEN_ABOUT if patient.get("sex") == "M"
-                else AS_A_WOMAN_IS_WRITTEN_ABOUT)
-    settled = written
-    for was, instead in readings:
-        settled = re.sub(was, instead, settled)
+    settled = _sexed_for(patient, written)
     if settled == written:
         return 0
     culture["stigma_sensitivity"] = settled
+    return 1
+
+
+def the_occupation_sexed(patient: Dict[str, Any]) -> int:
+    """Put an occupation's pronouns on the patient whose work it describes, in place.
+
+    The occupation carries a pronoun whenever it says what the body can no longer do -- "walks with
+    a limp from a childhood farm accident that left him with a permanent leg injury" -- and that
+    sentence is about the patient from end to end, exactly as a stigma note is.
+
+    Args:
+        patient: The patient, corrected in place.
+
+    Returns:
+        `1` where the occupation changed, `0` otherwise.
+    """
+    written = patient.get("occupation")
+    if not isinstance(written, str):
+        return 0
+    settled = _sexed_for(patient, written)
+    if settled == written:
+        return 0
+    patient["occupation"] = settled
     return 1
 
 
@@ -390,6 +423,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
                                  seeds.get(patient["mrn_no"]) or {}) for patient in patients),
         "a stigma note sexed as the patient it is about":
             sum(the_stigma_sexed(patient) for patient in patients),
+        "an occupation sexed as the patient whose work it is":
+            sum(the_occupation_sexed(patient) for patient in patients),
         "an insurance the national scheme enrols them in for nothing":
             sum(the_premium_exemption_applied(patient) for patient in patients),
         "a marriage taken off a record too young to hold one":

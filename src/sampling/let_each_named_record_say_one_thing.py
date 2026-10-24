@@ -198,6 +198,91 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   "We will continue tenofovir 300 mg orally once daily as before. Liver function "
                   "tests, HBV DNA viral load and alpha-fetoprotein will be repeated in three "
                   "months, with a surveillance ultrasound of the liver at the same visit.")),
+    # A generalized anxiety disorder named as the background of an ADHD assessment three years
+    # before the worry that was diagnosed as it.
+    "EV000095": ((1, "assessment",
+                   ", superimposed on a background of generalized anxiety disorder",
+                   ""),
+                 ),
+    # One note saying he is on oral agents and, two sentences earlier, that he missed his insulin.
+    "EV000250": ((1, "subjective",
+                   "He states he missed his usual insulin doses while unwell.",
+                   "He states he stopped his usual diabetes tablets while unwell and could not "
+                    "keep fluids down."),
+                 ),
+    # Venous disease takes decades; at sixteen this is a chronic wound, not varicose veins.
+    "PT000464": ((7, "objective",
+                   "Left medial malleolus: 4\u202fcm shallow ulcer, sloughy base, surrounding "
+                    "hyperpigmentation, varicose veins noted.",
+                   "Left medial malleolus: 4\u202fcm shallow ulcer with a sloughy base over an "
+                    "old graze; no varicosities and no surrounding pigmentation."),
+                 ),
+    # An adult review of systems, and a full examination "one year ago", for a twelve-month-old.
+    "PT000340": ((7, "subjective",
+                   "Last full examination was approximately one year ago. No history of chest "
+                    "pain, weight loss, bowel or urinary symptoms, or dyspnoea since the "
+                    "previous visit.",
+                   "He was last seen four weeks ago. The parent reports no fever, no cough, no "
+                    "vomiting or diarrhoea, and no change in feeding, stooling or activity "
+                    "since then."),
+                 ),
+    # Menopause as the account of amenorrhoea in a woman treated for a cervical carcinoma.
+    "PT000197": ((20, "subjective",
+                   "presented to the primary health centrewith her younger sibling",
+                   "presented to the primary health centre with her younger sibling"),
+                  (18, "subjective",
+                   "Her periods stopped 6 weeks ago and have not resumed.",
+                   "Her periods stopped after her cancer treatment and have not resumed."),
+                 (20, "subjective",
+                   "She notes that her periods stopped three months ago; there has been no "
+                    "post\u2011menopausal bleeding, no new breast lumps and no change in "
+                    "appetite.",
+                   "She notes that her periods stopped after her cancer treatment; there has "
+                    "been no vaginal bleeding, no new breast lumps and no change in appetite."),
+                 ),
+    # Confusion as a sign for a mother to watch for in a ten-month-old.
+    "PT000553": ((1, "plan",
+                   "(increasing work of breathing, persistent fever, worsening confusion)",
+                   "(increasing work of breathing, persistent fever, drowsiness or refusing to "
+                    "feed)"),
+                 ),
+    # Actinic keratoses, and cryotherapy for them, on a nineteen-month-old.
+    "PT000400": ((4, "objective",
+                   "The skin shows numerous freckles and solar lentigines over "
+                    "sun\u2011exposed sites with scattered actinic keratoses on the forehead; "
+                    "there are no ulcerated or suspicious lesions.",
+                   "The skin shows early freckling over sun\u2011exposed sites and a healing "
+                    "sunburn on the forehead; there are no keratoses, ulcerated or suspicious "
+                    "lesions."),
+                 (4, "plan",
+                   "The actinic keratoses on the forehead will be treated with cryotherapy "
+                    "during this visit.",
+                   "The sunburn on the forehead needs no treatment beyond emollient and shade."),
+                 ),
+    # Infant wording, and a centile the weight beside it denies, on an eight-year-old whose
+    # weight has in fact risen at every visit.
+    "PT000241": ((3, "subjective",
+                   "Ian has had faster breathing and sweats during feeds, with poor weight "
+                    "gain.",
+                   "Ian has had faster breathing and sweats on exertion, and tires quickly at "
+                    "play."),
+                 (3, "objective",
+                   "Weight 28.5\u202fkg (below 3rd centile), height 125.7\u202fcm.",
+                   "Weight 28.5\u202fkg and height 125.7\u202fcm, both on or just above the 50th "
+                    "centile for his age."),
+                 (3, "assessment",
+                   "pulmonary over\u2011circulation causing early heart failure and failure to "
+                    "thrive.",
+                   "pulmonary over\u2011circulation causing early heart failure."),
+                 (3, "plan",
+                   "2. High\u2011calorie, frequent feeds; weigh weekly and plot on growth chart.",
+                   "2. High\u2011calorie diet with supplements between meals; weigh at each visit "
+                    "and plot on the growth chart."),
+                 (3, "plan",
+                   "(threshold: worsening failure to thrive or signs of pulmonary "
+                    "hypertension)",
+                   "(threshold: faltering growth or signs of pulmonary hypertension)"),
+                 ),
 }
 
 # A phrase that describes a body other than the one the record holds: the age word a note reaches for
@@ -680,6 +765,127 @@ AS_THE_HOUSEHOLD_READS = {
 AS_THE_LIST_READS = {"PT000656": (), "PT000661": ()}
 
 
+# What a planned timeline should read where its own note has been corrected under it. The same
+# clause stands in the summary and again in the highlights, so one row settles both; a highlight
+# that is left empty is dropped, because a drug that was never given has no highlight.
+AS_THE_TIMELINE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    # The summary of the visit above, which states the missed insulin twice.
+    "EV000250": ((1, "insulin doses missed during illness",
+                  "diabetes tablets stopped during illness"),
+                 (1, "infection or missed insulin most likely",
+                  "infection or the stopped tablets most likely")),
+    # Infant wording and a centile his own weight denies, on an eight-year-old.
+    "PT000241": ((3, "fast breathing and sweating during feeds with poor weight gain for "
+                  "2 weeks",
+                  "fast breathing and sweating on exertion, tiring quickly at play, for "
+                  "2 weeks"),
+                 (3, "Tachypnoeic, weight below the 3rd centile, pansystolic murmur",
+                  "Tachypnoeic, weight on the 50th centile, pansystolic murmur"),
+                 (3, "furosemide, high-calorie feeds, echocardiogram",
+                  "furosemide, a high-calorie diet, echocardiogram")),
+    # Menopause as the account of amenorrhoea in a woman under palliative care for a cervical
+    # carcinoma, and the hormones another pass withdrew from her orders.
+    "PT000197": ((18, "with periods stopping 6 weeks ago",
+                  "with periods that stopped after her cancer treatment"),
+                 (20, "with periods stopping 3 months ago",
+                  "with three months of symptoms despite venlafaxine, her periods having stopped "
+                  "after her cancer treatment"),
+                 (18, "hormone replacement therapy with lowest effective dose and review, bone "
+                  "health with calcium and vitamin D, cervical and breast screening",
+                  "venlafaxine rather than the hormone replacement her metastatic cancer and "
+                  "anticoagulation rule out, and bone health with calcium and vitamin D"),
+                 (20, "hormone replacement therapy with lowest effective dose and review, bone "
+                  "health with calcium and vitamin D, cervical and breast screening",
+                  "venlafaxine continued with sleep hygiene, hormone replacement still ruled out "
+                  "by her metastatic cancer and her anticoagulation, and bone health with calcium "
+                  "and vitamin D"),
+                 (18, "estradiol transdermal patch 50 mcg once weekly",
+                  "venlafaxine 37.5 mg once daily"),
+                 (20, "estradiol transdermal patch 50 mcg once weekly",
+                  "venlafaxine 37.5 mg once daily"),
+                 (18, "micronised progesterone 200 mg once daily", ""),
+                 (20, "micronised progesterone 200 mg once daily", "")),
+}
+
+
+def _the_highlight_settled(highlights: Dict[str, Any], was: str, instead: str) -> int:
+    """Correct every highlight of one visit that holds a passage, in place.
+
+    Args:
+        highlights: The visit's `key_highlights`, corrected in place.
+        was: The passage as the highlight holds it.
+        instead: What it should read, or the empty string to drop the highlight.
+
+    Returns:
+        How many highlights changed.
+    """
+    changed = 0
+    for kind, listed in highlights.items():
+        if not isinstance(listed, list):
+            continue
+        settled = [the_passage_settled(str(one), was, instead) for one in listed]
+        kept = [one for one in settled if one.strip()]
+        if kept != listed:
+            changed += sum(1 for before, after in zip(listed, settled) if before != after)
+            highlights[kind] = kept
+    return changed
+
+
+def the_timeline_settled(patient: Dict[str, Any]) -> int:
+    """Bring one record's planned timeline to what the notes beneath it now say, in place.
+
+    Args:
+        patient: The patient, whose timeline is corrected in place.
+
+    Returns:
+        How many summaries and highlights changed.
+    """
+    changed = 0
+    for event, was, instead in AS_THE_TIMELINE_SHOULD_READ.get(patient["mrn_no"]) or ():
+        for entry in patient.get("expected_event_timeline") or ():
+            if entry.get("event_index") != event:
+                continue
+            written = str(entry.get("encounter_summary") or "")
+            settled = the_passage_settled(written, was, instead)
+            if settled != written:
+                entry["encounter_summary"] = settled
+                changed += 1
+            changed += _the_highlight_settled(entry.get("key_highlights") or {}, was, instead)
+    return changed
+
+
+# A coded diagnosis whose own name or classification says the wrong disease, as
+# (visit, the name it carries, the name it should read, the WHO code it should carry).
+AS_THE_CODE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    # E10.1 is ketoacidosis in type 1 diabetes. Every other visit in this record codes E11, the
+    # note calls the diabetes type 2 in as many words, and he is seventy-four.
+    "EV000250": ((1, "Diabetic ketoacidosis", "Diabetic ketoacidosis in type 2 diabetes mellitus",
+                  "E11.1"),),
+}
+
+
+def the_codes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
+    """Give one record's miscoded diagnoses the name and the code they should carry, in place.
+
+    Args:
+        mrn: The patient's record number.
+        encounters: Their visits, corrected in place.
+
+    Returns:
+        How many codes changed.
+    """
+    changed = 0
+    for event, was, instead, code in AS_THE_CODE_READS.get(mrn) or ():
+        for encounter in _at(encounters, event):
+            for diagnosis in encounter["metadata"].get("diagnoses") or []:
+                if diagnosis.get("name") != was:
+                    continue
+                diagnosis["name"] = instead
+                diagnosis["icd10_code"] = code
+                changed += 1
+    return changed
+
+
 def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
     """Correct one record's notes, diagnoses and orders, in place.
 
@@ -703,6 +909,7 @@ def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
             if settled != written:
                 body[field] = settled
                 changed += 1
+    changed += the_codes_settled(mrn, encounters)
     for table in (AS_THE_BODY_IS_DESCRIBED, AS_THE_RECORD_ALLOWS):
         changed += _the_readings_applied(encounters, table.get(mrn) or ())
     for event, field, marker, opening in AS_THE_FIELD_IS_REBUILT.get(mrn) or ():
@@ -833,11 +1040,13 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     notes = sum(the_notes_settled(patient["mrn_no"], emr.get(patient["mrn_no"]) or [])
                 for patient in patients)
     headers = sum(the_header_settled(patient) for patient in patients)
+    timelines = sum(the_timeline_settled(patient) for patient in patients)
     counted = {"a note, a code or an order corrected": notes,
-               "a biodata field brought to the record around it": headers}
+               "a biodata field brought to the record around it": headers,
+               "a planned summary or highlight brought to its note": timelines}
     counted = {name: how_many for name, how_many in counted.items() if how_many}
     if counted and not dry_run:
-        if headers:
+        if headers or timelines:
             write(DATA_DIR / patients_file, patients)
         if notes:
             write(DATA_DIR / emr_file, emr)

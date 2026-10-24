@@ -1,7 +1,7 @@
 """Take out the orders a patient's own record forbids.
 
-Twenty-one orders give a drug the chart, at the moment of the order, says must not be given, and
-three regimens are ordered with a drug missing. Each is read against a number, an age or a condition
+Thirty-four orders give a drug the chart, at the moment of the order, says must not be given, and
+five regimens are ordered with a drug missing. Each is read against a number, an age or a condition
 the record already holds, and each already has a named alternative.
 
 Four give ciprofloxacin for an acute pyelonephritis to a patient with epilepsy. A fluoroquinolone
@@ -64,6 +64,35 @@ clofazimine was missing, monthly and daily both.
 And a peritonitis prophylaxis in an eight-week pregnancy is changed off norfloxacin, correctly,
 onto ceftriaxone one gram intravenously once daily with a duration of "indefinite". It becomes oral
 cefalexin, which is what an indefinite prophylaxis in pregnancy can actually be.
+
+Ten more, from a second reading.
+
+A woman whose problem list is "Opioid / Tramadol Use Disorder" is prescribed tramadol at nine
+visits. Six of those are a supervised taper, which is what an opioid use disorder is treated with
+where buprorphine is not stocked, and three are not: at two of them the tramadol is ordered beside
+the buprenorphine/naloxone that replaces it -- a full agonist beside a partial one precipitates the
+withdrawal the partial one is there to settle -- and the third orders it as needed, four weeks after
+the admission coded "Tramadol use disorder with drug-induced seizures" that she arrived at after a
+witnessed seizure. Those three go. The three whose own plan describes a taper while the order says
+"indefinite" get the duration their plan describes.
+
+Three patients with Parkinson's disease are started on risperidone for a psychosis -- one of them
+also with Alzheimer's disease dementia, where it carries a mortality warning, and one with
+cirrhosis, where it would need the dose halved anyway. An antipsychotic worsens the motor disease;
+quetiapine is the one that is given in Parkinson's. A test now holds every Parkinson's record to it,
+which is how the second and third were found.
+
+Two records are ordered an abacavir/lamivudine/dolutegravir combination tablet on top of the
+standalone lamivudine and efavirenz they already take -- two lamivudines -- on visits whose own
+notes say the regimen is tenofovir, lamivudine and efavirenz and never mention the combination. The
+stray tablet goes from both and the tenofovir the notes name is ordered, as the alafenamide: one of
+the two is at a filtration rate of eleven, where the disoproxil's three hundred milligrams daily is
+the wrong salt and the wrong interval.
+
+A woman with stage 5 kidney failure is given streptomycin one gram intramuscularly daily for a
+brucellosis, twice, and her second note blames her persisting fever on missing some of it.
+Streptomycin is cleared by the kidney and is both nephrotoxic and ototoxic; the WHO regimen's other
+arm is doxycycline with rifampicin, which is what she gets.
 
 Three the reviewer named and the record answers: denosumab sixty milligrams once with a repeat at
 six months is the dose and the interval, tiotropium eighteen micrograms is the dose, and the
@@ -152,12 +181,40 @@ AN_ORDER_THE_RECORD_FORBIDS: Tuple[Tuple[str, int, str, Optional[Dict[str, Any]]
     ("PT000490", 15, "oxybutynin",
      None),
     ("PT000370", 7, "albendazole",
-     {"dosage": 200.0}),
+     {"dosage": 200.0}),    ("PT000344", 3, "tramadol",
+     None),
+    ("PT000344", 8, "tramadol",
+     None),
+    ("PT000344", 17, "tramadol",
+     None),
+    ("PT000344", 1, "tramadol",
+     {"duration": "2 weeks, then tapered by 10 mg every 2 weeks"}),
+    ("PT000344", 4, "tramadol",
+     {"duration": "tapered by 10 mg every 2 weeks"}),
+    ("PT000344", 6, "tramadol",
+     {"duration": "2 weeks, then tapered by 10 mg every 2 weeks"}),
+    ("PT000222", 24, "risperidone",
+     {"drug_name": "quetiapine", "dosage": 25.0, "dosage_unit": "mg", "route": "oral", "frequency": "once daily", "duration": "long-term, review in 3 months"}),
+    ("PT000768", 2, "abacavir/lamivudine/dolutegravir",
+     None),
+    ("PT000251", 6, "streptomycin",
+     {"drug_name": "rifampicin", "dosage": 600.0, "dosage_unit": "mg", "route": "oral", "frequency": "once daily", "duration": "6 weeks"}),
+    ("PT000251", 11, "streptomycin",
+     {"drug_name": "rifampicin", "dosage": 600.0, "dosage_unit": "mg", "route": "oral", "frequency": "once daily", "duration": "6 weeks"}),    ("PT000006", 25, "risperidone",
+     {"drug_name": "quetiapine", "dosage": 25.0, "dosage_unit": "mg", "route": "oral", "frequency": "once daily", "duration": "titrated, review in 2 weeks"}),
+    ("PT000354", 3, "risperidone",
+     {"drug_name": "quetiapine", "dosage": 50.0, "dosage_unit": "mg", "route": "oral", "frequency": "once daily", "duration": "long-term, titrated"}),
+    ("PT000167", 16, "abacavir/lamivudine/dolutegravir",
+     None),
 )
 # An order the treatment the record names cannot be given without, as (record, visit, order).
 # Multibacillary leprosy is rifampicin, clofazimine and dapsone, and nifurtimox-eflornithine is one
 # regimen written as two lines; in both records only part of the regimen was ordered.
 AN_ORDER_THE_TREATMENT_NEEDS: Tuple[Tuple[str, int, Dict[str, Any]], ...] = (
+    ("PT000167", 16,
+     {"drug_name": "tenofovir alafenamide", "dosage": 25.0, "dosage_unit": "mg", "route": "oral", "frequency": "once daily", "duration": "indefinite", "adherence_status_verified": True}),
+    ("PT000768", 2,
+     {"drug_name": "tenofovir alafenamide", "dosage": 25.0, "dosage_unit": "mg", "route": "oral", "frequency": "once daily", "duration": "indefinite", "adherence_status_verified": True}),
     ("EV000146", 5,
      {"drug_name": "clofazimine", "dosage": 300.0, "dosage_unit": "mg", "route": "oral", "frequency": "once monthly", "duration": "12 months (supervised)", "adherence_status_verified": True}),
     ("EV000146", 5,
@@ -169,6 +226,28 @@ AN_ORDER_THE_TREATMENT_NEEDS: Tuple[Tuple[str, int, Dict[str, Any]], ...] = (
 # The sentence that ordered it, and the sentence that says what is given instead and why, as
 # (record, visit, note field, written, instead).
 AS_THE_PLAN_SHOULD_READ: Tuple[Tuple[str, int, str, str, str], ...] = (
+    # A hormone the pharmacy never dispensed, and screening for a cancer she is dying of.
+    ("PT000197", 20, "subjective",
+     "and to the hormone therapy initiated at the visit two months prior.",
+     "and to the venlafaxine started at the visit two months prior."),
+    ("PT000197", 20, "assessment",
+     "5. No contraindication to continued hormone therapy identified at this visit.",
+     "5. Hormone therapy remains contraindicated by her metastatic cancer and her "
+     "anticoagulation."),
+    ("PT000197", 20, "plan",
+     "1. Continue estradiol transdermal patch 50\u202f\xb5g weekly; review efficacy and "
+     "tolerance at 3\u202fmonths.",
+     "1. Continue venlafaxine 37.5\u202fmg orally once daily; review efficacy and tolerance "
+     "at 3\u202fmonths."),
+    ("PT000197", 20, "plan",
+     "5. Schedule routine cervical cytology and mammography according to national guidelines "
+     "(next mammogram due in 12\u202fmonths).",
+     "5. No screening tests are scheduled; her cancer care remains palliative and "
+     "symptom\u2011led."),
+    ("PT000197", 18, "plan",
+     "7. Screening: schedule cervical cytology and mammography as per national programme.",
+     "7. Routine cervical and breast screening is not offered: she is under palliative care "
+     "for metastatic disease."),
     ("PT000006", 18, "plan",
      "Pharmacotherapy: continue ciprofloxacin 500\u202fmg PO twice daily to complete a 7\u2011day course (sensitive organism),",
      "Pharmacotherapy: cefixime 400\u202fmg PO once daily for a 10\u2011day course, since a fluoroquinolone lowers her seizure threshold,"),
@@ -257,7 +336,50 @@ AS_THE_PLAN_SHOULD_READ: Tuple[Tuple[str, int, str, str, str], ...] = (
      "- Explained why an antimuscarinic is avoided and what the bladder retraining does."),
     ("PT000370", 7, "plan",
      "a. Continue albendazole 400 mg orally as a single dose (deworming).",
-     "a. Continue albendazole 200 mg orally as a single dose, the dose for a child under two (deworming)."),
+     "a. Continue albendazole 200 mg orally as a single dose, the dose for a child under two (deworming)."),    ("PT000344", 3, "plan",
+     "The tramadol dose will be reduced to 150\u202fmg taken orally every six hours for one week, followed by a decrement of 25\u202fmg each week as tolerated, with the goal of d",
+     "The tramadol is stopped rather than reduced, because the buprenorphine/naloxone started today is a partial agonist and the two are not given together, with the goal of d"),
+    ("PT000344", 8, "plan",
+     "Tramadol will be re\u2011started at 50 mg orally every six hours for two weeks, after which the dose will be reduced by 10 mg each week until cessation, providing",
+     "Tramadol is not re\u2011started: the buprenorphine/naloxone begun today occupies the same receptors and a full agonist beside it would precipitate the withdrawal it is meant to settle, providing"),
+    ("PT000344", 17, "plan",
+     "2. Tramadol 50\u202fmg oral every 6\u202fhours PRN for breakthrough pain (maximum two doses per day).",
+     "2. No tramadol: it caused the seizure that brought her in four weeks ago, and the buprenorphine\u2011naloxone covers both the dependence and the pain."),
+    ("PT000222", 24, "hospital_course_narrative",
+     "Risperidone 0.5\u202fmg PO was started after coaxing.",
+     "Quetiapine 25\u202fmg PO was started after coaxing, an antipsychotic his Parkinson's disease and his dementia both tolerate better than risperidone."),
+    ("PT000222", 24, "post_discharge_plan",
+     "Continue risperidone 0.5\u202fmg PO daily.",
+     "Continue quetiapine 25\u202fmg PO daily."),
+    ("PT000768", 2, "plan",
+     "\u2022 Continue current ART regimen (Tenofovir 300\u202fmg PO daily, Lamivudine 300\u202fmg PO daily, Efavirenz 600\u202fmg PO daily) with close monitoring for drug interactions and renal toxicity.",
+     "\u2022 Continue current ART regimen (tenofovir alafenamide 25\u202fmg PO daily, lamivudine 300\u202fmg PO daily, efavirenz 600\u202fmg PO daily) with close monitoring for drug interactions; the alafenamide is used because his filtration rate is 11."),
+    ("PT000768", 2, "assessment",
+     "3. HIV infection, currently on ART (Tenofovir/lamivudine/efavirenz).",
+     "3. HIV infection, currently on ART (tenofovir alafenamide, lamivudine and efavirenz)."),
+    ("PT000251", 6, "plan",
+     "2. Pharmacotherapy: doxycycline 100\u202fmg PO twice daily for 6\u202fweeks and streptomycin 1\u202fg IM once daily for 14\u202fdays (streptomycin for first 2\u202fweeks of doxycycline course).",
+     "2. Pharmacotherapy: doxycycline 100\u202fmg PO twice daily and rifampicin 600\u202fmg PO once daily, both for 6\u202fweeks. An aminoglycoside is not given: her kidney has failed and streptomycin is cleared by it."),
+    ("PT000251", 11, "subjective",
+     "She confirms taking doxycycline twice daily as prescribed and receiving the daily streptomycin injection, although she missed two doses while visiting relatives, and she expresses concern about the pain of the injection.",
+     "She confirms taking the doxycycline twice daily as prescribed, although she missed two doses of the rifampicin while visiting relatives."),
+    ("PT000251", 11, "assessment",
+     "the current regimen of doxycycline and streptomycin remains appropriate, but incomplete adherence to the streptomycin course may be responsible for the persisting low\u2011grade fever.",
+     "the current regimen of doxycycline and rifampicin remains appropriate, but the missed rifampicin doses may be responsible for the persisting low\u2011grade fever."),
+    ("PT000251", 11, "plan",
+     "The antimicrobial therapy will be continued: doxycycline 100\u202fmg orally twice daily for six weeks and streptomycin 1\u202fg intramuscularly once daily for a total of fourteen days, with reinforced counselling on the necessity of completing the streptomycin course.",
+     "The antimicrobial therapy will be continued: doxycycline 100\u202fmg orally twice daily and rifampicin 600\u202fmg orally once daily, both for six weeks, with reinforced counselling on the necessity of completing the course."),    ("PT000006", 25, "hospital_course_narrative",
+     "Risperidone 1\u202fmg PO started.",
+     "Quetiapine 25\u202fmg PO started, which his Parkinson's disease tolerates where risperidone would not."),
+    ("PT000006", 25, "post_discharge_plan",
+     "Continue risperidone 1\u202fmg PO nightly, review dose in two weeks.",
+     "Continue quetiapine 25\u202fmg PO nightly, review dose in two weeks."),
+    ("PT000354", 3, "plan",
+     "2. Continue risperidone 2 mg oral once daily, long-term, titrated; adherence verified.",
+     "2. Continue quetiapine 50 mg oral once daily, long-term, titrated, an antipsychotic his Parkinson's disease tolerates; adherence verified."),
+    ("PT000167", 16, "plan",
+     "\u2022 Continue current ART regimen (Tenofovir 300\u202fmg, Lamivudine 300\u202fmg, Efavirenz 600\u202fmg) without interruption.",
+     "\u2022 Continue current ART regimen (tenofovir alafenamide 25\u202fmg, lamivudine 300\u202fmg, efavirenz 600\u202fmg) without interruption."),
 )
 
 
@@ -397,7 +519,7 @@ def the_plans_settled(emr: Dict[str, Any], tally: Counter) -> int:
         if not isinstance(held, str) or written not in held:
             continue
         note[field] = held.replace(written, instead)
-        tally["a plan ordering a drug the record forbids"] += 1
+        tally["a plan naming what the record forbids"] += 1
         changed += 1
     return changed
 

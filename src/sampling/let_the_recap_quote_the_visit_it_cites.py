@@ -179,6 +179,47 @@ def settled(segment: Dict[str, Any], asked_on: float, visits: Dict[int, Visit]) 
     return True
 
 
+# What a chat should cite, where what it cited was a visit about another illness. A chat about a
+# diabetes review cited a hypertension clinic three times over, and a chest infection cited the
+# urinary one; each left its visit recapped by more conversations than a record should carry. The
+# visits named here are the most recent before the chat for the illness the chat is actually about,
+# so nothing is left ungrounded and no citation is left staler than another.
+AS_THE_SEGMENT_SHOULD_CITE: Dict[str, Tuple[Tuple[str, str, Tuple[int, ...]], ...]] = {
+    "PT000045": (("S-015", "SEG-02", (9,)),
+                 ("S-016", "SEG-03", (9,))),
+    "PT000405": (("S-005", "SEG-01", (3,)),
+                 ("S-007", "SEG-01", (3,)),
+                 ("S-007", "SEG-02", (3,))),
+}
+
+
+def the_citations_that_fit(mrn: str, record: Dict[str, Any]) -> int:
+    """Put every citation a record's chats are not about on the visit they are, in place.
+
+    The quote follows in the same run, because the recaps are settled afterwards.
+
+    Args:
+        mrn: The patient's record number.
+        record: Their conversations, corrected in place.
+
+    Returns:
+        How many segments were re-pointed.
+    """
+    moved = 0
+    for session_id, segment_id, belongs_to in AS_THE_SEGMENT_SHOULD_CITE.get(mrn) or ():
+        for session in record.get("sessions") or []:
+            if session.get("session_id") != session_id:
+                continue
+            for segment in session.get("segments") or []:
+                if segment.get("segment_id") != segment_id:
+                    continue
+                cited = [int(index) for index in segment.get("linked_emr_event_indices") or []]
+                if cited != list(belongs_to):
+                    segment["linked_emr_event_indices"] = list(belongs_to)
+                    moved += 1
+    return moved
+
+
 def recaps_settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
                    record: Dict[str, Any]) -> int:
     """Put every recap in a record on the visit it cites, in place.
@@ -194,7 +235,7 @@ def recaps_settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
     visits = _visits_of(patient, encounters)
     if not visits:
         return 0
-    done = 0
+    done = the_citations_that_fit(str(patient.get("mrn_no") or ""), record)
     for session in record.get("sessions") or []:
         asked_on = parse_date_offset_days_ago(str(session.get("date_offset") or ""))
         if asked_on is None:

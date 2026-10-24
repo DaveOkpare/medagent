@@ -2225,3 +2225,65 @@ def test_every_chart_is_stored_in_the_order_it_was_taken(cohorts):
                 chart = encounter.get("observation_chart") or []
                 assert chart == sorted(chart, key=when_a_row_was_taken), \
                     f"{mrn} E{encounter['metadata']['event_index']}"
+
+
+def test_no_opioid_agonist_is_ordered_beside_the_agonist_that_replaces_it(cohorts):
+    """Buprenorphine is a partial agonist: a full one beside it precipitates withdrawal."""
+    a_full_agonist = re.compile(r"\btramadol\b|\bmorphine\b|\bcodeine\b|\bpethidine\b", re.I)
+    the_replacement = re.compile(r"buprenorphine", re.I)
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                ordered = [str(order.get("drug_name") or "")
+                           for order in encounter.get("medications") or ()]
+                if not any(the_replacement.search(name) for name in ordered):
+                    continue
+                for name in ordered:
+                    assert not a_full_agonist.search(name), \
+                        f"{mrn} E{encounter['metadata']['event_index']}: {name} beside buprenorphine"
+
+
+def test_no_antipsychotic_a_movement_disorder_forbids_is_ordered(cohorts):
+    """Risperidone and haloperidol worsen Parkinson's disease; quetiapine is the one that is given."""
+    forbidden = re.compile(r"risperidone|haloperidol|olanzapine|chlorpromazine|fluphenazine", re.I)
+    refuses_it = re.compile(r"parkinson", re.I)
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            if not refuses_it.search(" | ".join(patient.get("medical_conditions") or ())):
+                continue
+            for encounter in emr.get(patient["mrn_no"]) or []:
+                for order in encounter.get("medications") or ():
+                    assert not forbidden.search(str(order.get("drug_name") or "")), \
+                        (f"{patient['mrn_no']} E{encounter['metadata']['event_index']}: "
+                         f"{order.get('drug_name')} in Parkinson's disease")
+
+
+def test_no_aminoglycoside_is_ordered_for_a_kidney_that_has_failed(cohorts):
+    """Streptomycin, gentamicin and amikacin are cleared by the kidney and poison it and the ear."""
+    aminoglycoside = re.compile(r"streptomycin|gentamicin|amikacin|tobramycin", re.I)
+    has_failed = re.compile(r"stage 5|kidney failure|\bESRD\b|\bESKD\b|dialysis", re.I)
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            if not has_failed.search(" | ".join(patient.get("medical_conditions") or ())):
+                continue
+            for encounter in emr.get(patient["mrn_no"]) or []:
+                for order in encounter.get("medications") or ():
+                    assert not aminoglycoside.search(str(order.get("drug_name") or "")), \
+                        (f"{patient['mrn_no']} E{encounter['metadata']['event_index']}: "
+                         f"{order.get('drug_name')} at stage 5")
+
+
+def test_no_visit_orders_one_drug_twice_under_two_names(cohorts):
+    """A combination tablet carries its parts, so a standalone part beside it is a double dose."""
+    inside_a_combination = re.compile(r"/")
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                ordered = [str(order.get("drug_name") or "").lower()
+                           for order in encounter.get("medications") or ()]
+                parts = {part.strip() for name in ordered if inside_a_combination.search(name)
+                         for part in name.split("/") if len(part.strip()) > 5}
+                alone = {name for name in ordered if not inside_a_combination.search(name)}
+                shared = parts & alone
+                assert not shared, \
+                    f"{mrn} E{encounter['metadata']['event_index']}: {sorted(shared)} ordered twice"

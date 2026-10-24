@@ -204,8 +204,11 @@ def test_a_recited_list_of_one_reads_as_one() -> None:
 # infection whose antiretrovirals the notes discuss, two of those on a serology that came back
 # reactive twice, and one an asthma a note says in as many words is on the problem list. The notes
 # are the record and the list follows them, which is the reading
-# `let_the_header_be_written_for_this_record` already makes the other way round.
-A_FOURTH_SYSTEM_IS_CARRIED_BY = 6
+# `let_the_header_be_written_for_this_record` already makes the other way round. The seventh is
+# PT000406, admitted for three weeks of mania with previous depressive episodes, treated with
+# olanzapine and a mood stabiliser, and recapped by a chat on the subject: a bipolar disorder the
+# ward documented and the list did not carry.
+A_FOURTH_SYSTEM_IS_CARRIED_BY = 7
 
 
 def test_almost_nobody_carries_more_than_three_independent_illnesses() -> None:

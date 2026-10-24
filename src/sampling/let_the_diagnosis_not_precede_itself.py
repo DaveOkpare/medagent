@@ -260,9 +260,88 @@ A_DIAGNOSIS_THAT_LEAKED_BACKWARDS: Tuple[Tuple[str, int, str, str, str], ...] = 
     ("PT000199", 2, "plan",
      "The current regimen of amlodipine 5 mg once daily, insulin glargine 10 units once daily and atorvastatin 20 mg nightly will be continued.",
      "The current regimen of amlodipine 5 mg once daily and atorvastatin 20 mg nightly will be continued."),
+    # An atrial fibrillation written as known four visits before the irregular pulse that
+    # found it, down to the rhythm in its own vitals line.
+    ("PT000124", 2, "objective",
+     "pulse 78 bpm (irregularly irregular)",
+     "pulse 78 bpm, regular"),
+    ("PT000124", 2, "objective",
+     "Rhythm is irregularly irregular consistent with known atrial fibrillation.",
+     "Rhythm is regular."),
+    ("PT000124", 2, "assessment",
+     "3. Persistent atrial fibrillation \u2013 rate controlled, no evidence of rapid ventricular "
+     "response.",
+     "3. No arrhythmia documented to date; the rhythm has been regular at every review."),
+    ("PT000124", 2, "assessment",
+     "or uncontrolled AF with rapid ventricular response (HR >100 bpm)",
+     "or a new arrhythmia with a fast ventricular rate (an irregular pulse, HR >100 bpm)"),
+    # The two diabetes mentions left behind when this visit's insulin was withdrawn.
+    ("PT000199", 2, "subjective",
+     "her antihypertensive, antidiabetic and cholesterol medicines",
+     "her antihypertensive and cholesterol medicines"),
+    ("PT000199", 2, "assessment",
+     "The modest elevation in LDL and slightly above\u2011target HbA1c reflect the need for "
+     "ongoing optimisation of lifestyle and adherence.",
+     "The modest elevation in LDL needs lifestyle optimisation, and the raised HbA1c needs a "
+     "confirmatory test before anything is added."),
+    # A heart failure called compensated a month before it developed.
+    ("PT000301", 2, "assessment",
+     "2. Chronic heart failure, compensated on current regimen.",
+     "2. No features of heart failure: no breathlessness, no oedema and no raised venous "
+     "pressure."),
+    # A cardiomyopathy called quiescent, and a beta-blocker managing it, two and a half
+    # years before the breathlessness that revealed it.
+    ("PT000467", 2, "assessment",
+     "Cardiomyopathy appears clinically quiescent; BNP is within normal limits and he reports no "
+     "new cardiac symptoms.",
+     "His BNP is within normal limits and he reports no cardiac symptoms."),
+    ("PT000467", 2, "plan",
+     "together with lisinopril 10 mg daily and bisoprolol 5 mg daily to protect renal function "
+     "and manage the cardiomyopathy",
+     "together with lisinopril 10 mg daily to protect renal function"),
+    # A chronic kidney disease and a cervical cancer named as background seven months before
+    # the visits that found them; the asthma beside them is real and stays.
+    ("PT000149", 8, "assessment",
+     "on a background of chronic kidney disease, asthma, cervical cancer.",
+     "on a background of asthma."),
+    # A prostate cancer in the patient's one-line description four months before it was found.
+    ("PT000211", 19, "hospital_course_narrative",
+     "obesity, Down syndrome and prostate cancer, presented",
+     "obesity and Down syndrome, presented"),
+    # A dementia six months early and a heart failure four and a half years early, in the
+    # very first visit of the record.
+    ("PT000446", 1, "subjective",
+     "She is aware of her Alzheimer\u2019s disease but feels her condition is stable.",
+     "She feels well in herself and says her blood pressure has given her no trouble."),
+    ("PT000446", 1, "objective",
+     "oriented to person, unable to recall three\u2011word list (consistent with known dementia)",
+     "fully oriented, with intact recall of a three\u2011word list"),
+    ("PT000446", 1, "assessment",
+     "Cardiovascular risk is amplified by co\u2011morbid Alzheimer\u2019s disease and advanced "
+     "heart failure (symptom\u2011controlled).",
+     "Cardiovascular risk is amplified by her age, and no other chronic illness is on her record "
+     "yet."),
+)
+
+# A coded diagnosis earlier than the visit the authored plan says first made it. Sixty-two codes
+# across the two cohorts sit earlier than their condition's own first review visit, and all but
+# these are a chronic illness carried into the code list of a visit about something else, which is
+# how a problem list works. These are the ones the plan itself settles: the later visit's summary
+# narrates a first diagnosis in as many words -- "testing confirmed new-onset type 2 diabetes",
+# "cardiomyopathy had developed" -- so the code that precedes it is the leak. PT000223 is not here;
+# its leak runs the other way, and the note above says why.
+A_CODE_THAT_LEAKED_BACKWARDS: Tuple[Tuple[str, int, str], ...] = (
+    ("PT000124", 2, "Persistent atrial fibrillation"),
+    ("PT000199", 2, "Type 2 Diabetes Mellitus"),
+    ("PT000269", 3, "Type 2 diabetes mellitus"),
+    ("PT000269", 5, "Type 2 diabetes mellitus without complications"),
+    ("PT000301", 2, "Chronic heart failure, unspecified"),
+    ("PT000428", 4, "Type 2 Diabetes Mellitus without complications"),
+    ("PT000467", 2, "Cardiomyopathy, unspecified"),
 )
 # A drug written for a disease the chart had not yet diagnosed, as (record, visit, drug).
 AN_ORDER_THAT_LEAKED_BACKWARDS: Tuple[Tuple[str, int, str], ...] = (
+    ("PT000467", 2, "bisoprolol"),
     ("PT000012", 3, "insulin glargine"),
     ("PT000269", 3, "insulin glargine"),
     ("PT000269", 5, "insulin glargine"),
@@ -673,6 +752,35 @@ def the_orders_withdrawn(emr: Dict[str, Any], counted: Counters) -> int:
     return withdrawn
 
 
+def the_codes_withdrawn(emr: Dict[str, Any], counted: Counters) -> int:
+    """Take each diagnosis code out of the visit that recorded it before the chart made it.
+
+    The code is only ever a secondary one: the visit keeps its own `linked_condition` and the rest
+    of its codes, so nothing is left unlabelled.
+
+    Args:
+        emr: The cohort's EMR, corrected in place.
+        counted: What was withdrawn, updated in place.
+
+    Returns:
+        How many codes were withdrawn.
+    """
+    withdrawn = 0
+    for mrn, event_index, name in A_CODE_THAT_LEAKED_BACKWARDS:
+        metadata = the_visit_of(emr.get(mrn) or [], event_index).get("metadata") or {}
+        coded = metadata.get("diagnoses") or []
+        kept = [one for one in coded if str(one.get("name") or "") != name]
+        if len(kept) == len(coded):
+            continue
+        if not kept:
+            counted.unanchored[f"{mrn} E{event_index}: {name} is the visit's only code"] += 1
+            continue
+        metadata["diagnoses"] = kept
+        counted.corrected["a code recorded before the chart made the diagnosis"] += 1
+        withdrawn += 1
+    return withdrawn
+
+
 def the_summaries_corrected(patients: List[Dict[str, Any]], counted: Counters) -> int:
     """Bring the one restaged visit's timeline summary to what its note now says.
 
@@ -715,6 +823,7 @@ def correct(dry_run: bool) -> Counters:
     changed += the_prose_corrected(emr, AS_THE_PROGRESSION_READS,
                                    "a restaging called a first diagnosis", counted)
     changed += the_orders_withdrawn(emr, counted)
+    changed += the_codes_withdrawn(emr, counted)
     if changed and not dry_run:
         write(EMR_FILE, emr)
     if the_summaries_corrected(patients, counted) and not dry_run:
