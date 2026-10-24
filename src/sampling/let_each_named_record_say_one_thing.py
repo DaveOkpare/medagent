@@ -1176,6 +1176,39 @@ def the_panels_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
     return changed
 
 
+# A diagnosis a visit should carry and does not, as (visit, name, WHO code). A code list enumerates
+# what the visit is about, so a cancer found and handed to an oncology service belongs on the
+# reviews that follow it.
+AS_THE_CODE_IS_CARRIED: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    # The hepatocellular carcinoma found at the admission 210 days ago, absent from all three of
+    # the chronic-disease reviews since. Nothing in their prose names it either way.
+    "PT000428": ((26, "Hepatocellular carcinoma", "C22.0"),
+                 (28, "Hepatocellular carcinoma", "C22.0"),
+                 (29, "Hepatocellular carcinoma", "C22.0")),
+}
+
+
+def the_codes_carried(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
+    """Give one record's visits the diagnoses they should carry, in place.
+
+    Args:
+        mrn: The patient's record number.
+        encounters: Their visits, corrected in place.
+
+    Returns:
+        How many codes were added.
+    """
+    added = 0
+    for event, name, code in AS_THE_CODE_IS_CARRIED.get(mrn) or ():
+        for encounter in _at(encounters, event):
+            coded = encounter["metadata"].setdefault("diagnoses", [])
+            if any(str(one.get("name") or "") == name for one in coded):
+                continue
+            coded.append({"name": name, "icd10_code": code})
+            added += 1
+    return added
+
+
 def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
     """Correct one record's notes, diagnoses and orders, in place.
 
@@ -1201,6 +1234,7 @@ def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
                 changed += 1
     changed += the_codes_settled(mrn, encounters)
     changed += the_panels_settled(mrn, encounters)
+    changed += the_codes_carried(mrn, encounters)
     changed += the_ranges_settled(mrn, encounters)
     for table in (AS_THE_BODY_IS_DESCRIBED, AS_THE_RECORD_ALLOWS):
         changed += _the_readings_applied(encounters, table.get(mrn) or ())

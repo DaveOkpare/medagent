@@ -84,6 +84,12 @@ YORUBA_IGBO_HAUSA = {"Yoruba": ThePeople("Yoruba", ("Yoruba", "English")),
                      "Tiv": ThePeople("Tiv", ("Tiv", "English"))}
 
 THE_PEOPLE_THE_NAME_BELONGS_TO: Dict[str, ThePeople] = {
+    # Three more Acholi records where both halves of the name agree with each other and only the
+    # field disagrees, so the field moves: Nabirye and Nakimuli are both Lusoga and Luganda, Nakato
+    # and Ssekandi are both Luganda, Mugisha and Tumusiime are both Runyankole.
+    "EV000069": ThePeople("Musoga", ("Lusoga", "Luganda")),
+    "EV000429": ThePeople("Muganda", ("Luganda",)),
+    "EV000234": ThePeople("Munyankole", ("Runyankole", "Luganda")),
     "PT000549": ThePeople("Zulu", ("Zulu", "English")),          # Ngcobo
     # Four Chikwavas, with Vimbai, Tapiwa, Nyasha and Farai for given names. Every one of those
     # is Shona, and so is the surname.
@@ -152,6 +158,19 @@ THE_NAME_THE_PEOPLE_USE: Dict[str, TheirName] = {
     "PT000559": TheirName("Mutuku", "Kiprono"),
     # A Runyoro given name on an Acholi record.
     "EV000340": TheirName("Byaruhanga", "Ocen"),
+    # Nine more Acholi records carrying a Luganda or Runyankole surname -- Ssekandi, Nakimuli,
+    # Byamukama, Tumusiime -- which is the shape the four Okots had. The given name is Acholi, or
+    # is written through the record either way, so the surname is the half that moves, to an Acholi
+    # one the cohort already carries.
+    "PT000736": TheirName("Ssekandi", "Komakech"),
+    "PT000886": TheirName("Nakimuli", "Oceng"),
+    "PT001298": TheirName("Byamukama", "Lakony"),
+    "PT001302": TheirName("Ssekandi", "Oneka"),
+    "PT001303": TheirName("Nakimuli", "Komakech"),
+    "EV000138": TheirName("Ssekandi", "Lamwaka"),
+    "EV000173": TheirName("Tumusiime", "Oceng"),
+    "EV000355": TheirName("Byamukama", "Lakony"),
+    "EV000470": TheirName("Byamukama", "Oneka"),
     # A Sotho surname on a South African Indian Hindu household in Durban, where the ethnicity,
     # the religion and the address all agree with each other and only the surname does not. Pillay
     # is a surname the Durban Tamil community carries and the corpus already uses.
