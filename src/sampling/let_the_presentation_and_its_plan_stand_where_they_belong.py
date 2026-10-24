@@ -141,9 +141,15 @@ def the_earlier_visit_for(view: Any, segment: Dict[str, Any], when: float,
         The visit's event index, or `None` where the record holds none.
     """
     topic = str(segment.get("specific_condition_name") or "")
+    # The visit's own condition is read beside its coded diagnoses, because the two can disagree:
+    # a visit filed under "Migraine" is coded "Cervicogenic headache with migrainous features",
+    # which shares no word with the topic. `check_new_but_recorded` reads the condition, so a
+    # presentation read only against the diagnosis text was demoted to a new case while the record
+    # held the visit that grounds it.
     candidates = [visit for visit in view.encounters
                   if abs(visit.days) > when and visit.index not in produced
-                  and checks.same_condition(topic, visit.diagnosis_text)]
+                  and (checks.same_condition(topic, visit.diagnosis_text)
+                       or checks.same_condition(topic, visit.condition))]
     return max(candidates, key=lambda visit: visit.days).index if candidates else None
 
 
@@ -195,6 +201,71 @@ def the_session_dated_before(record: Dict[str, Any], session: Dict[str, Any],
     return 1
 
 
+def the_visit_that_already_records_it(view: Any, segment: Dict[str, Any],
+                                      session: Dict[str, Any]) -> Optional[Any]:
+    """The earlier visit that already records what a presentation calls new.
+
+    The viewer's own predicates decide it, because the viewer is what judges the result: an episode
+    the chat is still inside, and a problem that is the same problem rather than an acute event
+    belonging to a standing illness. Reading only "is there an earlier visit for this condition"
+    instead claimed two hundred and thirty-eight presentations were not new, where almost all of
+    them are a fresh episode of something the patient has had before.
+
+    Args:
+        view: The viewer's assembled record.
+        segment: The segment.
+        session: The conversation it belongs to, which carries the identifier the node is built from.
+
+    Returns:
+        The visit, or `None`.
+    """
+    wanted = f"S{session.get('session_id')}:{segment.get('segment_id')}"
+    named = next((held for held in view.segments if str(held.node).endswith(wanted)), None)
+    if named is None or named.kind is not checks.SegmentKind.NEW_CASE:
+        return None
+    return next((visit for visit in view.encounters
+                 if visit.days < named.days - 1 and checks._still_current(visit, named)
+                 and checks._same_problem(named.condition, visit.condition)), None)
+
+
+def the_grounding_restored(view: Any, segment: Dict[str, Any], session: Dict[str, Any],
+                           patient: Dict[str, Any], held: Dict[Any, Any],
+                           sessions: Dict[str, Any]) -> int:
+    """Ground a plain presentation in the earlier visit its own record already holds, in place.
+
+    This is the inverse of the demotion below, and it is here because the two decide the same
+    thing. A conversation cannot present a problem as new when the chart holds a visit for it: one
+    eval segment opened "a new, previously-unreported problem: Migraine" seven months after the
+    visit filed under migraine, which is what `check_new_but_recorded` reads.
+
+    Args:
+        view: The viewer's assembled record.
+        segment: The segment, corrected in place.
+        session: The conversation it belongs to.
+        patient: The patient.
+        held: The planned timeline, keyed by visit number.
+        sessions: The record's conversations, keyed by identifier.
+
+    Returns:
+        `1` where the segment was grounded, `0` otherwise.
+    """
+    if str(segment.get("discussion_type")) != IT_IS_A_PLAIN_PRESENTATION:
+        return 0
+    held_already = the_visit_that_already_records_it(view, segment, session)
+    if held_already is None:
+        return 0
+    earlier = held_already.index
+    segment["discussion_type"] = IT_IS_GROUNDED_IN_A_PAST_VISIT
+    segment["linked_emr_event_indices"] = sorted(
+        set(segment.get("linked_emr_event_indices") or []) | {earlier})
+    segment["details"] = build_segment_details(segment, patient, session, held, sessions)
+    # The conversation's themes are the kinds its segments hold, so they follow the kind.
+    session["themes"] = sorted({str(held_segment.get("discussion_type"))
+                                for held_segment in session.get("segments") or []
+                                if held_segment.get("discussion_type")})
+    return 1
+
+
 def the_citation_settled(patient: Dict[str, Any], encounters: Sequence[Dict[str, Any]],
                          record: Dict[str, Any]) -> Dict[str, int]:
     """Take the admission a presentation produced out of its citations, in place.
@@ -213,11 +284,14 @@ def the_citation_settled(patient: Dict[str, Any], encounters: Sequence[Dict[str,
     sessions = {str(session.get("session_id")): session
                 for session in record.get("sessions") or []}
     counted = {"a presentation repointed to the visit it is read against": 0,
-               "a presentation left ungrounded, and read as the plain one it is": 0}
+               "a presentation left ungrounded, and read as the plain one it is": 0,
+               "a presentation grounded in the visit its record already holds": 0}
     for session in record.get("sessions") or []:
         for segment in session.get("segments") or []:
             produced = the_admission_it_produced(session, segment, encounters)
             if not produced:
+                grounded = the_grounding_restored(view, segment, session, patient, held, sessions)
+                counted["a presentation grounded in the visit its record already holds"] += grounded
                 continue
             when = _when(session.get("date_offset"))
             earlier = the_earlier_visit_for(view, segment, when, produced)

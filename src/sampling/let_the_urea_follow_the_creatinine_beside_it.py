@@ -505,8 +505,11 @@ A_PASSAGE_THE_PANEL_DENIES: Tuple[Tuple[str, str, int, str, str, str], ...] = (
      "Renal function remains within normal limits despite CKD background.",
      "Renal function remains at its usual markedly reduced level."),
     ("main", "PT000925", 1, "hospital_course_narrative",
-     "Renal function had normalised (creatinine 700\u202f\xb5mol/L, potassium 4.5\u202fmmol/L)",
-     "Her urine output had recovered while the creatinine stayed high (creatinine 700\u202f\xb5mol/L, potassium 4.5\u202fmmol/L)"),
+     # The anchor stops short of the figure: `hold_the_creatinine_to_its_rate` recomputes it,
+     # and a hand row spanning a figure another pass derives goes unanchored the moment that
+     # pass runs.
+     "Renal function had normalised (creatinine",
+     "Her urine output had recovered while the creatinine stayed high (creatinine"),
     ("main", "PT000995", 1, "assessment",
      "Renal function trends upward, lactate normalising",
      "Renal function is recovering though the creatinine remains raised, lactate normalising"),

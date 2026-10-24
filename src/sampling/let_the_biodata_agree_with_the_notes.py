@@ -328,8 +328,12 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
               + causes_the_record_implies(patient, encounters, record or {}))
     if wanted:
         carried = list(patient.get("medical_conditions") or [])
-        patient["medical_conditions"] = carried + [name for name in wanted if name not in carried]
-        counts["diseases listed"] = len(wanted)
+        # Counted by what was added rather than by what was wanted: a name already on the list is
+        # not a correction, and counting it reported the same disease on every run for ever.
+        added = [name for name in wanted if name not in carried]
+        if added:
+            patient["medical_conditions"] = carried + added
+            counts["diseases listed"] = len(added)
     return counts
 
 
