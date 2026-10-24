@@ -44,11 +44,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_the_link_point_at_the_right_visit import WHO_IS_SPEAKING
 
 DATA_DIR = ROOT / "data"
-COHORT_FILES = {"train": ("patients.json", "session_seeds.json"),
-                "eval": ("patient_eval.json", "session_seeds_eval.json")}
+COHORT_FILES = {"train": ("patients.json", "emr.json", "session_seeds.json"),
+                "eval": ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")}
 
 # Presentations during which the patient cannot be the one typing. Stated here rather than
 # imported from the verifier, so that the check can still disagree with the correction.
@@ -57,12 +58,21 @@ NOBODY_TYPES_THROUGH = re.compile(
     r"severe (?:traumatic )?(?:brain|head) injury|cerebral malaria|delirium|encephalopath|"
     r"encephalitis|eclampsia|septic shock|hyperosmolar|respiratory (?:arrest|failure)|"
     r"(?<!post-)(?<!post )(?<!mini-)(?<!mini)stroke(?!.*rehabilitation)|"
-    r"cerebrovascular accident|\bCVA\b|intracranial (?:bleed|h(?:a)?emorrhage)|subarachnoid",
+    r"cerebrovascular accident|\bCVA\b|intracranial (?:bleed|h(?:a)?emorrhage)|subarachnoid|"
+    # Burns over a fifth of the body are nursed in intensive care under sedation and analgesia
+    # that the pain itself requires, which is a stay and not an episode somebody recounts from a
+    # keyboard. A lesser burn is not here: a scald on a forearm is dressed and talked about.
+    r"severe burns",
     re.I)
 # A conversation in which the patient is presenting their own body now.
 PRESENTS_THEIR_OWN = ("New Case Presentation", "New Presentation Contextually Grounded")
 # What the record says when nobody else holds the patient's consultations.
 THE_PATIENT_HOLDS_IT = "Patient querying for self"
+# Where a patient is nursed rather than seen, so the stay is measured in days and not in hours.
+IN_INTENSIVE_CARE = re.compile(r"ICU|Intensive", re.I)
+# How near a conversation's day has to be to a stay's first day to be held during it. The record
+# dates both to the day, so the day the patient arrived and the day after it are the stay.
+LANDS_ON_THE_SAME_DAY = 1.0
 WHERE_IT_IS_SAID = "segment_speaker"
 
 # Who is at the keyboard, by the household the record describes.
@@ -75,6 +85,9 @@ A_SPOUSE = ("Spouse or partner querying for the patient", "{their} {husband_or_w
 A_BYSTANDER = ("Bystander at the scene acting as a proxy", "a bystander who was there")
 HOW_THE_RECORD_REFERS_TO_THEM = {"M": ("his", "wife"), "F": ("her", "husband")}
 IF_THE_RECORD_DOES_NOT_SAY = ("their", "partner")
+# The reflexive each pronoun takes. "His" does not give "hisself", which is what building the word
+# out of the possessive gave eighteen of these briefs.
+A_REFLEXIVE = {"he": "himself", "she": "herself", "they": "themselves"}
 
 # Why the patient cannot speak, in the words the presentation itself gives.
 WHY_THEY_CANNOT = (
@@ -90,8 +103,10 @@ WHY_THEY_CANNOT = (
      "{they} {is} confused and not making sense"),
     (re.compile(r"septic shock|hyperosmolar|respiratory failure", re.I),
      "{they} {is} too unwell to hold a conversation"),
+    (re.compile(r"severe burns", re.I),
+     "{they} {is} sedated for {their} dressings and cannot use {their} hands"),
 )
-AND_OTHERWISE = "{they} cannot speak for {their}self just now"
+AND_OTHERWISE = "{they} cannot speak for {themself} just now"
 
 # The conversation a man actually has about his partner's diagnosis.
 A_WOMANS_DIAGNOSIS = re.compile(r"pelvic inflammatory disease", re.I)
@@ -119,8 +134,9 @@ def _as_the_record_puts_it(patient: Dict[str, Any]) -> Dict[str, str]:
     """The words a note uses for this patient, so a reason reads as the record reads."""
     their, spouse = HOW_THE_RECORD_REFERS_TO_THEM.get(str(patient.get("sex") or ""),
                                                       IF_THE_RECORD_DOES_NOT_SAY)
-    return {"they": "he" if their == "his" else "she" if their == "her" else "they",
-            "their": their, "is": "is", "has": "has", "husband_or_wife": spouse}
+    they = "he" if their == "his" else "she" if their == "her" else "they"
+    return {"they": they, "their": their, "is": "is", "has": "has",
+            "themself": A_REFLEXIVE[they], "husband_or_wife": spouse}
 
 
 def whoever_is_with(patient: Dict[str, Any]) -> Tuple[str, str]:
@@ -177,6 +193,48 @@ def the_speaker_for(named: str, patient: Dict[str, Any]) -> Dict[str, str]:
             "because": why_the_patient_cannot(named, patient)}
 
 
+def the_stays_nobody_types_through(encounters: Any) -> Dict[int, str]:
+    """The intensive-care stays a patient could not have been at a keyboard during.
+
+    Args:
+        encounters: The patient's visits.
+
+    Returns:
+        The presentation, by the day the stay began, for intensive-care visits whose own
+        presentation nobody types through.
+    """
+    stays = {}
+    for encounter in encounters or ():
+        metadata = encounter.get("metadata") or {}
+        if not IN_INTENSIVE_CARE.search(str(metadata.get("setting") or "")):
+            continue
+        named = " ".join([str(metadata.get("linked_condition") or "")]
+                         + [str(one.get("name") or "") for one in metadata.get("diagnoses") or ()])
+        day = days_ago(str(metadata.get("date_offset") or ""))
+        if day is not None and nobody_could_type_through(named):
+            stays[day] = named.strip()
+    return stays
+
+
+def the_stay_it_is_held_during(session: Dict[str, Any], stays: Dict[int, str]) -> Optional[str]:
+    """The stay a conversation is dated inside, if it is dated inside one.
+
+    Args:
+        session: The conversation's session, read for its day.
+        stays: Presentations by the day their stay began.
+
+    Returns:
+        The presentation the patient was in intensive care for, or `None`.
+    """
+    held = days_ago(str(session.get("date_offset") or ""))
+    if held is None:
+        return None
+    for day, named in stays.items():
+        if abs(held - day) <= LANDS_ON_THE_SAME_DAY:
+            return named
+    return None
+
+
 def asking_for_his_partner(details: str, named: str) -> str:
     """One brief rewritten as a man asking after his partner's diagnosis.
 
@@ -194,19 +252,28 @@ def asking_for_his_partner(details: str, named: str) -> str:
     return f"{opened} {THE_PERSONA_NOTES_OPEN}{persona}".strip() if persona else opened
 
 
-def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:
+def settled(patient: Dict[str, Any], encounters: Any, record: Dict[str, Any]) -> Dict[str, int]:
     """Say who is speaking wherever the patient could not be, in place.
+
+    A patient is away from the keyboard for two reasons: the conversation opens on a presentation
+    nobody types through, or it is held on the day they were in intensive care for one. The second
+    reads innocently segment by segment -- an obesity plan, a question about leprosy -- and is the
+    same impossibility, because the patient it is filed under was ventilated that day.
 
     Args:
         patient: The patient, read for who usually holds their consultations.
+        encounters: Their visits, read for the stays nobody types through.
         record: Their conversations, corrected in place.
 
     Returns:
         How many were corrected, by the correction each took.
     """
     holds_their_own = str(patient.get("consultation_type") or "") == THE_PATIENT_HOLDS_IT
-    counted = {"given a speaker who could have spoken": 0, "asked on a partner's behalf": 0}
+    stays = the_stays_nobody_types_through(encounters) if holds_their_own else {}
+    counted = {"given a speaker who could have spoken": 0, "asked on a partner's behalf": 0,
+               "given a speaker for the day they were in intensive care": 0}
     for session in record.get("sessions") or []:
+        during = the_stay_it_is_held_during(session, stays)
         for segment in session.get("segments") or []:
             named = str(segment.get("specific_condition_name") or "")
             details = str(segment.get("details") or "")
@@ -215,6 +282,9 @@ def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:
                     and not segment.get(WHERE_IT_IS_SAID)):
                 segment[WHERE_IT_IS_SAID] = the_speaker_for(named, patient)
                 counted["given a speaker who could have spoken"] += 1
+            elif during and not segment.get(WHERE_IT_IS_SAID):
+                segment[WHERE_IT_IS_SAID] = the_speaker_for(during, patient)
+                counted["given a speaker for the day they were in intensive care"] += 1
             elif A_WOMANS_DIAGNOSIS.search(named) and str(patient.get("sex")) == "M" and details:
                 if (asked := asking_for_his_partner(details, named)) != details:
                     segment["details"] = asked
@@ -224,12 +294,13 @@ def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:
 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Say who is speaking across one cohort wherever the patient could not be."""
-    patients_file, seed_file = COHORT_FILES[cohort]
+    patients_file, emr_file, seed_file = COHORT_FILES[cohort]
     patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
     seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
     counted: Dict[str, int] = {}
     for patient in patients:
-        for correction, how_many in settled(patient,
+        for correction, how_many in settled(patient, emr.get(patient["mrn_no"]),
                                             seeds.get(patient["mrn_no"]) or {}).items():
             counted[correction] = counted.get(correction, 0) + how_many
     if not dry_run:
