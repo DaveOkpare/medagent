@@ -152,6 +152,18 @@ THE_NAME_THE_PEOPLE_USE: Dict[str, TheirName] = {
     "PT000559": TheirName("Mutuku", "Kiprono"),
     # A Runyoro given name on an Acholi record.
     "EV000340": TheirName("Byaruhanga", "Ocen"),
+    # A Sotho surname on a South African Indian Hindu household in Durban, where the ethnicity,
+    # the religion and the address all agree with each other and only the surname does not. Pillay
+    # is a surname the Durban Tamil community carries and the corpus already uses.
+    "PT001321": TheirName("Mokoena", "Pillay"),
+    # Half an Afrikaans surname -- van der Merwe with the van der gone -- on a Zulu-speaking Zulu
+    # household in Johannesburg.
+    "PT000579": TheirName("Merwe", "Mthembu"),
+    # A Luganda surname on an Acholi record. The ethnicity stays: the corpus pairs this given name
+    # with Acholi records twice elsewhere, and the language field says Acholi too, so the surname
+    # is the half out of step -- written four times against the given name's forty-six. Lamwaka is
+    # Acholi and the cohort already carries it.
+    "EV000052": TheirName("Ssekandi", "Lamwaka"),
     # A Luganda given name carrying an Acholi surname, on a Muganda record.
     "EV000256": TheirName("Okot", "Ssentongo"),
     "EV000229": TheirName("Okot", "Ssali", ThePeople("Muganda", ("Luganda", "English"))),

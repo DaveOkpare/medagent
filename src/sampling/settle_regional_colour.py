@@ -137,9 +137,18 @@ def settle_cohort(cohort: str, dry_run: bool) -> Counter:
             emr[mrn] = settled_throughout(emr.get(mrn) or [], counted)
         if mrn in by_mrn and CARRIES_THE_COLOUR.search(json.dumps(by_mrn[mrn], ensure_ascii=False)):
             by_mrn[mrn] = settled_throughout(by_mrn[mrn], counted)
+        # The planned timeline holds each visit's summary, and `let_the_recap_quote_the_visit_it_cites`
+        # copies that summary into every brief that looks back at the visit. Settling the brief and
+        # leaving the summary made the two passes take turns: this one put the word right in the
+        # brief, the recap pass copied the old word back out of the summary, and neither ever came
+        # to rest.
+        timeline = patient.get("expected_event_timeline")
+        if timeline and CARRIES_THE_COLOUR.search(json.dumps(timeline, ensure_ascii=False)):
+            patient["expected_event_timeline"] = settled_throughout(timeline, counted)
         if sum(counted.values()):
             tally[mrn] = sum(counted.values())
     if not dry_run:
+        write(DATA_DIR / patients_file, patients)
         write(DATA_DIR / emr_file, emr)
         write(DATA_DIR / seeds_file, seeds if isinstance(seeds, dict) else list(by_mrn.values()))
     return tally
