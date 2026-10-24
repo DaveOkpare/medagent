@@ -219,6 +219,16 @@ AS_THE_SEGMENT_SHOULD_CITE: Dict[str, Tuple[Tuple[str, str, Tuple[int, ...]], ..
     "PT000405": (("S-005", "SEG-01", (3,)),
                  ("S-007", "SEG-01", (3,)),
                  ("S-007", "SEG-02", (3,))),
+    # Four look-backs quoting a visit more than a year older than the chat while a newer visit for
+    # the same illness sits uncited. `check_stale_emr_links` asks for the newer one to be cited and
+    # reads the cited visit's own condition rather than the segment's topic, which is why these
+    # four pass it: the topic is the illness, and the newest visit for it is the one to recall.
+    # PT001009 is not here: its sibling segment in the same sitting already walks through the
+    # newer visit, so the pair covers both and pointing this one forward would make the two the
+    # same conversation.
+    "PT000364": (("S-009", "SEG-01", (12,)),),
+    "PT001272": (("S-001", "SEG-01", (2,)),),
+    "EV000062": (("S-010", "SEG-01", (15,)),),
 }
 
 

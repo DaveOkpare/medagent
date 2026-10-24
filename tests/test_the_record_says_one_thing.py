@@ -2287,3 +2287,25 @@ def test_no_visit_orders_one_drug_twice_under_two_names(cohorts):
                 shared = parts & alone
                 assert not shared, \
                     f"{mrn} E{encounter['metadata']['event_index']}: {sorted(shared)} ordered twice"
+
+
+def test_no_hand_table_names_one_record_twice():
+    """A repeated key in a dict literal silently discards every row under the first copy.
+
+    Four of these had accumulated, three of them pre-existing: `AS_THE_RECORD_ALLOWS` held
+    PT000446, PT000689 and PT000203 twice each, so one correction for each was written down and
+    never applied. Nothing in the pass or the suite noticed, because a shadowed row simply never
+    matches anything.
+    """
+    import ast
+    from collections import Counter
+
+    for module in sorted(Path("src/sampling").glob("*.py")):
+        tree = ast.parse(module.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Dict):
+                continue
+            named = [key.value for key in node.keys
+                     if isinstance(key, ast.Constant) and isinstance(key.value, str)]
+            repeated = {name: count for name, count in Counter(named).items() if count > 1}
+            assert not repeated, f"{module.name}:{node.lineno} {repeated}"

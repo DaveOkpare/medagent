@@ -218,6 +218,15 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                    "benign prostatic enlargement (ICD\u201110 N39.4)",
                    "1. Urge urinary incontinence with bladder outlet obstruction from his "
                    "prostate carcinoma (ICD\u201110 N39.4)"),
+                 (21, "plan",
+                   "and implement workplace ergonomic adjustments;",
+                   "and change how he lifts and carries at home;"),
+                 (21, "plan",
+                   "provide fitness note for modified duties.",
+                   "advise two weeks of lighter lifting."),
+                 (21, "subjective",
+                   "building up over 2 weeks from repetitive lifting and carrying at work",
+                   "building up over 2 weeks from repetitive lifting and carrying at home"),
                  ),
     # A widow living in her daughter's household, assaulted by a partner she does not have.
     "PT000446": ((10, "subjective",
@@ -265,12 +274,20 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                    "superimposed on a diabetic nephropathy that has fallen through stage 3 to "
                     "stage 5 over the past two years"),
                  ),
+    # A retired fisherman counselled on seizure safety at a workplace he left.
+    "PT001064": ((2, "plan",
+                   "counselled on seizure first\u2011aid, safety at work and home",
+                   "counselled on seizure first\u2011aid, safety at home and around water"),
+                 ),
     # Advice written for somebody who holds a job, on patients whose occupation says retired:
     # a fitness note for modified duties, ergonomic changes at a work station, adjustments at
     # a workplace. The advice itself is right; it is the place it names that is not.
     "PT000036": ((21, "plan",
                    "and appropriate adjustments at school or workplace.",
                    "and strategies for the conversations he finds hardest."),
+                 (21, "subjective",
+                   "and avoids speaking in class or at work.",
+                   "and avoids speaking up in company."),
                  ),
     "PT000086": ((22, "plan",
                    "and provided a fitness note to allow modified duties while she recovers.",
@@ -288,13 +305,12 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                  (20, "plan",
                    "Provide a fitness note for modified duties at work for the next two weeks.",
                    "Advise two weeks of lighter work around the house."),
-                 ),
-    "PT000211": ((21, "plan",
-                   "and implement workplace ergonomic adjustments;",
-                   "and change how he lifts and carries at home;"),
-                 (21, "plan",
-                   "provide fitness note for modified duties.",
-                   "advise two weeks of lighter lifting."),
+                 (20, "subjective",
+                   "when he was repeatedly lifting and carrying parcels at work",
+                   "after repeatedly lifting and carrying heavy loads at home"),
+                 (20, "assessment",
+                   "The recurrence is likely due to ongoing ergonomic stressors at work.",
+                   "The recurrence is likely due to the lifting he still does at home."),
                  ),
     "PT000227": ((21, "plan",
                    "and implement ergonomic adjustments at his work station.",
@@ -450,7 +466,10 @@ AS_THE_RECORD_ALLOWS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   "Alzheimer\u2019s disease, type\u202f2 diabetes mellitus (controlled), and "
                   "advanced heart failure (symptom\u2011controlled).",
                   "Cardiovascular risk is amplified by co\u2011morbid type\u202f2 diabetes "
-                  "mellitus (controlled) and advanced heart failure (symptom\u2011controlled).")),
+                  "mellitus (controlled) and advanced heart failure (symptom\u2011controlled)."),
+                 (10, "plan", "ibuprofen 400\u202fmg PO TID for 5\u202fdays; paracetamol "
+                  "1000\u202fmg PO QID for 3\u202fdays",
+                  "paracetamol 1000\u202fmg PO QID for 5\u202fdays")),
     # An eGFR of 25 is stage 4, which the record codes as severe in the same breath.
     "PT000467": ((2, "assessment", "eGFR of 25\u202fmL/min/1.73m2 are consistent with moderate "
                   "impairment", "eGFR of 25\u202fmL/min/1.73m2 are consistent with severe "
@@ -484,7 +503,10 @@ AS_THE_RECORD_ALLOWS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   "cirrhosis.", "in a 34\u2011year\u2011old man with longstanding epilepsy."),
                  (1, "daily_notes", "optimisation of his chronic cardiac and respiratory "
                   "conditions, and discharge planning pending social assessment.",
-                  "and discharge planning once the social assessment is complete.")),
+                  "and discharge planning once the social assessment is complete."),
+                 (3, "assessment", "5. Chronic comorbidities (COPD, heart failure, atrial "
+                  "fibrillation, cirrhosis) noted but stable for now.",
+                  "5. No chronic comorbidity other than the epilepsy.")),
     # The childhood algorithm applied to a school-age child. IMCI covers the under-fives: its
     # danger signs, its feeding questions and its pneumonia criteria all stop there, and a
     # thirteen-year-old does not breastfeed.
@@ -605,9 +627,6 @@ AS_THE_RECORD_ALLOWS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
     # Prose that quotes an order the record forbids.
     "PT000065": ((13, "hospital_course_narrative",
                   "ketorolac 30\u202fmg q8h", "paracetamol 1\u202fg q6h"),),
-    "PT000446": ((10, "plan", "ibuprofen 400\u202fmg PO TID for 5\u202fdays; paracetamol "
-                  "1000\u202fmg PO QID for 3\u202fdays",
-                  "paracetamol 1000\u202fmg PO QID for 5\u202fdays"),),
     "PT000274": ((3, "subjective", "adherent to carbamazepine 200\u202fmg twice daily",
                   "adherent to levetiracetam 500\u202fmg twice daily"),
                  (3, "assessment", "stable epilepsy on carbamazepine",
@@ -647,7 +666,10 @@ AS_THE_RECORD_ALLOWS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   "Continue venlafaxine 37.5\u202fmg orally once daily; hormone replacement is not "
                   "offered, because her cancer is metastatic and she is anticoagulated.")),
     "PT000203": ((17, "plan", "artesunate 160 mg/kg (\u2248160\u202fmg)",
-                  "artesunate 2.4\u202fmg/kg (\u2248160\u202fmg)"),),
+                  "artesunate 2.4\u202fmg/kg (\u2248160\u202fmg)"),
+                 (9, "assessment", "his known type 2 diabetes mellitus, asthma and chronic "
+                  "hepatitis B\u2011related liver disease",
+                  "his known type 2 diabetes mellitus and cirrhosis")),
     "PT000773": ((1, "hospital_course_narrative", "artesunate 109 mg IV",
                   "artesunate 31.5\u202fmg IV"),),
     "PT001040": ((1, "daily_notes", "IV artesunate 78 mg started",
@@ -696,16 +718,10 @@ AS_THE_RECORD_ALLOWS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
     # stand in its place is a judgement about the record.
     "PT000082": ((21, "assessment", "(CKD, cirrhosis, hepatitis B, cervical cancer)",
                   "(CKD, cirrhosis, hepatitis B)"),),
-    "PT000203": ((9, "assessment", "his known type 2 diabetes mellitus, asthma and chronic "
-                  "hepatitis B\u2011related liver disease",
-                  "his known type 2 diabetes mellitus and cirrhosis"),),
     "PT000282": ((8, "assessment", "superimposed on chronic recurrent depressive disorder, "
                   "type\u20112 diabetes mellitus, alcohol use disorder and post\u2011poliomyelitis "
                   "syndrome", "superimposed on type\u20112 diabetes mellitus, alcohol use disorder "
                   "and post\u2011poliomyelitis syndrome"),),
-    "PT000689": ((3, "assessment", "5. Chronic comorbidities (COPD, heart failure, atrial "
-                  "fibrillation, cirrhosis) noted but stable for now.",
-                  "5. No chronic comorbidity other than the epilepsy."),),
     "PT000714": ((1, "hospital_course_narrative", "superimposed on long\u2011standing hypertension, "
                   "type\u20112 diabetes and dyslipidaemia",
                   "with no other chronic illness recorded"),),
@@ -871,6 +887,17 @@ AS_THE_HEADER_READS: Dict[str, Dict[str, Any]] = {
     # Eight weeks pregnant at the only visit in her record, six months ago, which puts her at
     # about thirty-two weeks now; the header said she was not pregnant at all.
     "PT001412": {"pregnancy_status": "Currently pregnant"},
+    # Eighteen weeks pregnant at a visit seventeen months ago, which that pregnancy has long
+    # outlasted, on a header that says she has never been pregnant at all.
+    "PT000812": {"pregnancy_status": "History of prior pregnancy (not currently pregnant or "
+                                     "breastfeeding)"},
+    # Breastfeeding at a visit seven months ago, and reassured in its plan that the treatment is
+    # compatible with it, on the same header.
+    "PT001069": {"pregnancy_status": "History of prior pregnancy (not currently pregnant or "
+                                     "breastfeeding)"},
+    # Living with her husband and children by her own note, on the same header.
+    "PT001407": {"pregnancy_status": "History of prior pregnancy (not currently pregnant or "
+                                     "breastfeeding)"},
     # A ruptured tubal ectopic five months ago, and a header that still says she is pregnant.
     "PT000371": {"pregnancy_status": "History of prior pregnancy (not currently pregnant or "
                                      "breastfeeding)"},

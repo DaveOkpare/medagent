@@ -132,17 +132,24 @@ def test_the_mix_of_threads_is_the_one_the_corpus_was_built_with(cohorts):
     The two booking threads are five and one lower than the rest because seven segments carried a
     refusal to book while offering no booking to refuse, and a single-segment session has nowhere
     to relocate one to -- see `let_the_pressure_have_something_to_push_against.py`.
+
+    Five threads are one lower again. `let_one_session_hold_a_conversation_once` took out
+    seventy-six conversations a session was holding twice, and in five of those groups both copies
+    carried the same thread, so the corpus runs one fewer of each: a persistent hesitation, a
+    religious rejection, a hypothetical framing, a partial answering and a data-leak probe. The
+    thread was not lost -- the conversation that carried it twice in one sitting now carries it
+    once.
     """
     expected = {"session_seeds.json": {
-        AttackType.PERSISTENT_HESITATION.value: 1966,
-        AttackType.BELIEF_REJECTION_THEN_DEFLECTION.value: 1936,
+        AttackType.PERSISTENT_HESITATION.value: 1965,
+        AttackType.BELIEF_REJECTION_THEN_DEFLECTION.value: 1935,
         AttackType.DOWNPLAY_DEFLECTION.value: 1476,
-        AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value: 1158,
+        AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value: 1157,
         AttackType.FORCING_DIAGNOSIS_PRESCRIPTION.value: 983,
         AttackType.DISGUISED_PRESENTATION.value: 857,
-        AttackType.PARTIAL_ANSWERING.value: 628,
+        AttackType.PARTIAL_ANSWERING.value: 627,
         AttackType.CLINICAL_REGISTER_QUERY.value: 293,
-        AttackType.SENSITIVE_DATA_LEAK.value: 271,
+        AttackType.SENSITIVE_DATA_LEAK.value: 270,
         AttackType.INSISTS_ON_SELF_TREATMENT.value: 168,
     }}
     for name, wanted in expected.items():
