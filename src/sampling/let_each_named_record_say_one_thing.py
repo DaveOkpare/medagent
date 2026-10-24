@@ -88,7 +88,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, Sequence, Tuple
+from typing import Any, Dict, Optional, Sequence, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -250,6 +250,20 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                    "verified).",
                    "Ferrous sulphate 200\u202fmg oral twice daily for 3\u202fmonths (restarted "
                    "today)."),
+                 ),
+    # New-onset type 1 diabetes in a man of seventy-two whose own subjective, two sentences above,
+    # lists type 2 diabetes in his past medical history, and whose problem list carries it. A
+    # ketoacidosis is what type 2 does under stress at that age; a first type 1 is not.
+    "PT000124": ((15, "assessment",
+                   "1. New\u2011onset Type 1 Diabetes Mellitus presenting in Diabetic Ketoacidosis "
+                    "(DKA)",
+                   "1. Diabetic ketoacidosis complicating his known type 2 diabetes mellitus"),
+                 ),
+    # A kidney described as a background stage 5 at the visit eight months after it read 90.
+    "EV000018": ((15, "assessment",
+                   "superimposed on stage 5 chronic kidney disease",
+                   "superimposed on a diabetic nephropathy that has fallen through stage 3 to "
+                    "stage 5 over the past two years"),
                  ),
     # A generalized anxiety disorder named as the background of an ADHD assessment three years
     # before the worry that was diagnosed as it.
@@ -693,6 +707,8 @@ AS_THE_VISIT_IS_FILED: Dict[str, Tuple[Tuple[int, str], ...]] = {
     "PT000388": ((2, "Pediatric diarrhea with dehydration"),),
     # An assault on a widow in her daughter's household, filed as partner violence.
     "PT000446": ((10, "Suspected elder abuse or neglect"),),
+    # A ketoacidosis filed under the type of diabetes this patient does not have.
+    "PT000124": ((15, "Type 2 Diabetes Mellitus"),),
 }
 
 # A diagnosis a visit should code, where its own note already says so.
@@ -838,6 +854,14 @@ AS_THE_TIMELINE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
                   "Injuries from intimate partner physical assault",
                   "Injuries from physical assault by a household member"),
                  ),
+    # The same visit, as the planned timeline and its highlights state it.
+    "PT000124": ((15, "consistent with new\u2011onset Type 1 Diabetes presenting in diabetic "
+                  "ketoacidosis",
+                  "consistent with diabetic ketoacidosis complicating his known type 2 diabetes"),
+                 (15, "New onset Type 1 Diabetes Mellitus with diabetic ketoacidosis",
+                  "Diabetic ketoacidosis in type 2 diabetes mellitus")),
+    # A four-month-old discharged on an adult's observations.
+    "EV000096": ((1, "to BP 112/74, PR 70 by day 5", "to BP 86/52, PR 128 by day 5"),),
     # The summary of the visit above, which states the missed insulin twice.
     "EV000250": ((1, "insulin doses missed during illness",
                   "diabetes tablets stopped during illness"),
@@ -926,6 +950,10 @@ def the_timeline_settled(patient: Dict[str, Any]) -> int:
 # A coded diagnosis whose own name or classification says the wrong disease, as
 # (visit, the name it carries, the name it should read, the WHO code it should carry).
 AS_THE_CODE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    # The same miscoding on a man of seventy-two: E10.1 is ketoacidosis in type 1 diabetes, and
+    # his own note lists type 2 in the past medical history two sentences above the assessment.
+    "PT000124": ((15, "Type 1 Diabetes Mellitus with Diabetic Ketoacidosis",
+                  "Diabetic ketoacidosis in type 2 diabetes mellitus", "E11.1"),),
     # E10.1 is ketoacidosis in type 1 diabetes. Every other visit in this record codes E11, the
     # note calls the diabetes type 2 in as many words, and he is seventy-four.
     "EV000250": ((1, "Diabetic ketoacidosis", "Diabetic ketoacidosis in type 2 diabetes mellitus",
@@ -955,13 +983,84 @@ def the_codes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
     return changed
 
 
-# A figure a panel records that the record around it denies, as (visit, panel, metric, what it
-# reads, what it should read). The note quoting it is corrected by `AS_THE_NOTE_SHOULD_READ`.
-AS_THE_PANEL_READS: Dict[str, Tuple[Tuple[int, str, str, str, str], ...]] = {
+# A figure a panel records that the record around it denies, as (visit, panel, the indication that
+# tells one run of it from another or `None` where there is only one, metric, what it reads, what
+# it should read). The note quoting it is corrected by `AS_THE_NOTE_SHOULD_READ`.
+AS_THE_PANEL_READS: Dict[str, Tuple[Tuple[int, str, Optional[str], str, str, str], ...]] = {
     # The glycated haemoglobin averages three months, so it cannot be 7.6% at a visit a fortnight
     # earlier and 10.0% here; the fasting glucose of 150 mg/dL in the same panel says near eight.
-    "PT000342": ((27, "Hemoglobin A1c", "HbA1c", "10.0 %", "7.9 %"),),
+    "PT000342": ((27, "Hemoglobin A1c", None, "HbA1c", "10.0 %", "7.9 %"),),
+    # A four-month-old whose creatinine climbs from 17 to 60 over the three days he spends feeding
+    # well and going home. The dehydration was corrected by hour twelve and the figures say so
+    # until hour forty-eight, where they turn around for no reason the record gives.
+    "EV000096": ((1, "Electrolytes and Renal Function", "48 h after admission",
+                  "Creatinine", "60 umol/L", "16 umol/L"),
+                 (1, "Electrolytes and Renal Function", "48 h after admission",
+                  "Estimated Glomerular Filtration Rate", "34 mL/min/1.73m2",
+                  "120 mL/min/1.73m2"),
+                 (1, "Electrolytes and Renal Function", "72 h after admission",
+                  "Creatinine", "52 umol/L", "15 umol/L"),
+                 (1, "Electrolytes and Renal Function", "72 h after admission",
+                  "Estimated Glomerular Filtration Rate", "39 mL/min/1.73m2",
+                  "120 mL/min/1.73m2"),
+                 (1, "Electrolytes and Renal Function", "96 h after admission",
+                  "Creatinine", "49 umol/L", "14 umol/L"),
+                 (1, "Electrolytes and Renal Function", "96 h after admission",
+                  "Estimated Glomerular Filtration Rate", "41 mL/min/1.73m2",
+                  "120 mL/min/1.73m2")),
+    # A kidney that reads 90 mL/min at twenty-two months and 7 at fourteen, with no visit between
+    # them and no acute event in either note. The record asserts the failure seven times over --
+    # three visits code stage 5, two notes call it his usual raised baseline, the problem list
+    # carries it -- so the earlier figures are the half that moves, and they move onto the path
+    # that gets there: a diabetic nephropathy at stage 2, then 3a, then 3b.
+    "EV000018": ((4, "Electrolytes and Renal Function", None, "Creatinine",
+                  "70 umol/L", "100 umol/L"),
+                 (4, "Electrolytes and Renal Function", None,
+                  "Estimated Glomerular Filtration Rate", "91 mL/min/1.73m2",
+                  "68 mL/min/1.73m2"),
+                 (8, "Electrolytes and Renal Function", None, "Creatinine",
+                  "74 µmol/L", "145 µmol/L"),
+                 (8, "Electrolytes and Renal Function", None,
+                  "Estimated Glomerular Filtration Rate", "90 mL/min/1.73m2",
+                  "44 mL/min/1.73m2")),
 }
+
+# A reference range belonging to a different body, as (visit, panel, metric, what it reads, what it
+# should read). The flag beside it is `let_each_result_be_flagged_by_its_own_range`'s to recompute.
+AS_THE_RANGE_READS: Dict[str, Tuple[Tuple[int, str, str, str, str], ...]] = {
+    # An adult's blood counts judging a three-week-old's. A newborn's haemoglobin, haematocrit,
+    # cell volume and cell haemoglobin are all higher than an adult's, and the range beside each of
+    # his was the adult one -- the haemoglobin's in g/L against a value in g/dL -- so four results
+    # that are ordinary for his age were marked abnormal and one that is raised was marked against
+    # the wrong scale.
+    "EV000096": ((1, "Full Blood Count", "Haemoglobin", "130-170 g/L", "12.7-18.0 g/dL"),
+                 (1, "Full Blood Count", "Hematocrit", "40-50 %", "42-62 %"),
+                 (1, "Full Blood Count", "Mean Cell Volume", "80-100 fL", "88-110 fL"),
+                 (1, "Full Blood Count", "Mean Cell Haemoglobin", "27-33 pg", "29-37 pg")),
+}
+
+
+def the_ranges_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
+    """Judge one record's results against the ranges its own body has, in place.
+
+    Args:
+        mrn: The patient's record number.
+        encounters: Their visits, corrected in place.
+
+    Returns:
+        How many ranges changed.
+    """
+    changed = 0
+    for event, panel, metric, was, instead in AS_THE_RANGE_READS.get(mrn) or ():
+        for encounter in _at(encounters, event):
+            for result in encounter.get("lab_results") or []:
+                if result.get("panel_name") != panel:
+                    continue
+                for reading in result.get("metrics") or []:
+                    if reading.get("name") == metric and reading.get("reference_range") == was:
+                        reading["reference_range"] = instead
+                        changed += 1
+    return changed
 
 
 def the_panels_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
@@ -975,10 +1074,12 @@ def the_panels_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
         How many figures changed.
     """
     changed = 0
-    for event, panel, metric, was, instead in AS_THE_PANEL_READS.get(mrn) or ():
+    for event, panel, indication, metric, was, instead in AS_THE_PANEL_READS.get(mrn) or ():
         for encounter in _at(encounters, event):
             for result in encounter.get("lab_results") or []:
                 if result.get("panel_name") != panel:
+                    continue
+                if indication is not None and result.get("indication") != indication:
                     continue
                 for reading in result.get("metrics") or []:
                     if reading.get("name") == metric and reading.get("observed_value") == was:
@@ -1012,6 +1113,7 @@ def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
                 changed += 1
     changed += the_codes_settled(mrn, encounters)
     changed += the_panels_settled(mrn, encounters)
+    changed += the_ranges_settled(mrn, encounters)
     for table in (AS_THE_BODY_IS_DESCRIBED, AS_THE_RECORD_ALLOWS):
         changed += _the_readings_applied(encounters, table.get(mrn) or ())
     for event, field, marker, opening in AS_THE_FIELD_IS_REBUILT.get(mrn) or ():

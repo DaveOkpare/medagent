@@ -62,6 +62,9 @@ AS_THE_SUBJECT_SHOULD_READ: Tuple[Tuple[str, str, str, str, str, str], ...] = (
     # it was. The conversation that recaps it follows the visit.
     ("PT000446", "S-001", "SEG-01", "Intimate-partner-violence-related injury",
      "Suspected elder abuse or neglect", "Geriatric & Elderly Care"),
+    # The ketoacidosis his chart now files under the diabetes he actually has.
+    ("PT000124", "S-001", "SEG-02", "Type 1 Diabetes Mellitus", "Type 2 Diabetes Mellitus",
+     "Chronic Disease & Non-Communicable Disease (NCD) Management"),
 )
 
 
