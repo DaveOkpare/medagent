@@ -1,5 +1,5 @@
 """
-Settles eleven records a reviewer read one by one, each a single statement its own record denies.
+Settles sixteen records a reviewer read one by one, each a single statement its own record denies.
 
 PT000018's pain-clinic note is dated nine months ago and its assessment narrates the six and three
 months after it -- a telephone follow-up, a physiotherapy review, the start of cognitive therapy --
@@ -22,6 +22,31 @@ and the carcinoma takes its place.
 PT000551 is thirteen, in secondary school by her own education field, and works as a primary school
 pupil. PT000705 is married and lives with his girlfriend, and carries a Yoruba given name on a
 Hausa surname in a Hausa household. PT000656 is thirteen and shares a flat with a colleague.
+
+PT001197's only visit is a severe traumatic brain injury, assessed as sitting "on a background of
+obesity (BMI = 34 kg/m2)", and her problem list carries the same figure as its single entry. The
+weight her own admission recorded is 63.1 kilograms at 173.5 centimetres, which is a body mass index
+of 21. The measurement stands and the derived figure goes, from the clause and from the list, as the
+background pass's own docstring says these bracketed ones must be read by hand.
+
+PT000056's septic shock is assessed as "secondary to Gram-positive bacilli sepsis" in the same
+sentence that says the cultures confirmed E. coli, which is a Gram-negative bacillus, and the daily
+notes say both things one clause apart. The organism stays and the stain follows it.
+
+PT000093's herpes zoster ophthalmicus is admitted with "burning pain in a band on the right side of
+her chest followed by a vesicular rash ... over the ophthalmic division of the trigeminal nerve".
+One shingles is one dermatome; the band moves to the forehead the rest of the admission is about.
+
+PT000265's type 1 diabetes is diagnosed as new-onset at one visit and called longstanding at the
+next, three weeks later. The second visit says what the first one found. Twenty-one months later
+his failing kidney is attributed to "longstanding hypertension and diabetes": he has no
+hypertension on his list or anywhere in his record, and a diabetes of three years does not produce
+a filtration rate of twelve, so the sentence stops naming a cause.
+
+PT000472's cervical cancer is listed among her background conditions at two visits, twenty-six and
+fourteen months ago, and diagnosed at the visit twelve months ago -- whose own assessment names
+"osteoarthritis, obesity, hypertension and chronic lower back pain" and correctly leaves the cancer
+out. The two earlier mentions go.
 
 PT000160's growth review, at seventeen months, records no concern about his milestones, a child who
 walks with confidence, climbs stairs and uses two-word phrases, and an assessment calling the visit
@@ -63,6 +88,38 @@ COHORT_FILES = {"main": ("patients.json", "emr.json"),
 
 # What each note should read: the patient, the visit, the field, the passage and its correction.
 AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    "PT001197": ((1, "assessment",
+                  "bifrontal contusions on a background of obesity (BMI\u202f\u2248\u202f34\u202fkg/m\xb2).",
+                  "bifrontal contusions."),),
+    "PT000056": ((26, "daily_notes",
+                  "Blood cultures grew Gram-positive bacilli; sensitivities returned",
+                  "Blood cultures grew Gram-negative bacilli; sensitivities returned"),
+                 (26, "assessment",
+                  "Septic shock secondary to Gram-positive bacilli sepsis",
+                  "Septic shock secondary to Gram-negative bacilli sepsis")),
+    "PT000093": ((23, "hospital_course_narrative",
+                  "burning pain in a band on the right side of her chest followed by a vesicular "
+                  "rash",
+                  "burning pain over her right forehead and scalp followed by a vesicular rash"),),
+    "PT000265": ((3, "assessment",
+                  "in the context of longstanding type\xa01 diabetes",
+                  "in the context of the type\xa01 diabetes diagnosed earlier today after a "
+                  "long unrecognised period"),
+                 (7, "assessment",
+                  "secondary to longstanding hypertension and diabetes.",
+                  "whose cause is not established: he has no hypertension and his diabetes is too "
+                  "recent to account for it.")),
+    "PT000472": ((4, "assessment",
+                  "\n5. Cervical cancer \u2013 no new concerns at this visit.",
+                  ""),
+                 (4, "plan",
+                  "\n5. Cervical cancer \u2013 continue oncology follow\u2011up; no acute issues today.",
+                  ""),
+                 (7, "assessment",
+                  "osteoarthritis, obesity, hypertension, chronic lower back pain and cervical "
+                  "cancer. Urine dipstick",
+                  "osteoarthritis, obesity, hypertension and chronic lower back pain. Urine "
+                  "dipstick")),
     "PT000160": ((7, "subjective",
                   "she has no concerns about his motor or language milestones",
                   "she reports no change in his motor or language milestones since they were "

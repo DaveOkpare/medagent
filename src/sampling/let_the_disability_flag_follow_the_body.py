@@ -16,6 +16,11 @@ cord injury for ten and not for two.
 So these four, and only these four, follow the record. They are chosen because nobody has to decide
 anything about them: a below-knee amputation is a disability for whoever has had one.
 
+A fifth joined them later, by the same test. Ninety-six patients carry "chronic post-stroke
+disability" and thirty-three of them are recorded as not disabled -- the same disagreement, over an
+entry whose own name is the impairment. The acute stroke itself is not read, because a stroke is an
+event and most people who have one recover function.
+
 Albinism needed a different reading, because whether it is a disability is a question about
 classification rather than about one record, and not one to settle for a cohort from the outside.
 What settles it is each patient's own notes. Thirty-two records carry albinism and two of them were
@@ -25,7 +30,7 @@ decides. An albinism patient whose own notes record nystagmus, photophobia, a re
 or blindness is disabled by what was measured in them; one whose notes record no such finding is
 left exactly as the cohort has them.
 
-The cohort's flagged prevalence rises because of this, from 11.5 to 18.1 per cent in training. That
+The cohort's flagged prevalence rises because of this, from 11.5 to 20.0 per cent in training. That
 is above the general-population figure the sampler aims at, and should be: a cohort assembled around
 landmine blasts, road traffic collisions, diabetic foot sepsis and birth asphyxia is not a
 population sample, and sixty amputees cannot be made to fit a population rate by recording them as
@@ -55,7 +60,7 @@ COHORT_FILES = {"train": ("patients.json", "emr.json"),
 # works differently afterwards and does not go back.
 A_BODY_THAT_WORKS_DIFFERENTLY = re.compile(
     r"amputat|transtibial|paraple|quadriple|hemiple|hemipares|cerebral palsy|"
-    r"spinal cord injur|Down syndrome", re.I)
+    r"spinal cord injur|Down syndrome|post[\s\u2010-\u2015-]?stroke disabilit", re.I)
 # Changes that disable only when the record says they lasted. A concussion is not a disability and
 # a Guillain-Barre paralysis usually recovers, so the word alone is not enough: something near it
 # has to say the change stayed.

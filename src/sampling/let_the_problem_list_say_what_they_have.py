@@ -46,6 +46,10 @@ states is on the problem list and another dates a severe exacerbation of. One sa
 hypertension the visit answers with amlodipine or the dyslipidaemia it answers with a statin, both
 measured that morning. One says nothing about the obesity its own narrative weighs twice.
 
+One list says the opposite thing. Its single entry is "Obesity (BMI = 34 kg/m2)" and the only
+admission it has weighed her at 63.1 kilograms and 173.5 centimetres, which is a body mass index of
+21. The measurement stands and the entry goes.
+
 A congenital defect and a developmental delay are carried from birth, a diabetes has a type, and a
 disease the record treats is one the patient has, so each goes on the list it was missing from, and
 the burden and the tier follow from the list as they already do.
@@ -155,6 +159,13 @@ A_CHRONIC_ILLNESS_THE_RECORD_CARRIES: Dict[str, Tuple[str, ...]] = {
     "PT000716": ("Obesity",),
 }
 
+# An entry the record's own measurements deny, as (record number, the entry to take off). The one
+# here reads "Obesity (BMI = 34 kg/m2)" beside an admission that weighed her at 63.1 kilograms and
+# 173.5 centimetres, which is a body mass index of 21.
+AN_ENTRY_THE_MEASUREMENTS_DENY: Dict[str, str] = {
+    "PT001197": "Obesity (BMI\u202f\u2248\u202f34\u202fkg/m\u00b2)",
+}
+
 # An entry the record itself is more precise about, as (what the list says, what the record says).
 A_NAME_THE_RECORD_MAKES_PRECISE: Dict[str, Tuple[str, str]] = {
     # Admitted in ketoacidosis at twenty-four and at thirty-two; both notes code it E10.1, which
@@ -228,6 +239,9 @@ def the_chart_held(mrn: str, conditions: Sequence[str]) -> List[str]:
     written, instead = A_NAME_THE_RECORD_MAKES_PRECISE.get(mrn, ("", ""))
     if written and written in listed:
         listed = [instead if item == written else item for item in listed]
+    denied = AN_ENTRY_THE_MEASUREMENTS_DENY.get(mrn)
+    if denied:
+        listed = [item for item in listed if item != denied]
     for carried in A_CHRONIC_ILLNESS_THE_RECORD_CARRIES.get(mrn, ()):
         if carried not in listed:
             listed.append(carried)
@@ -334,6 +348,8 @@ def settled_for(patient: Dict[str, Any], encounters: Any = None) -> Counter:
             changed["a chronic illness the record carries, held on the list"] += 1
         if len(held) == len(overlapping) and set(held) != set(overlapping):
             changed["an entry named as precisely as the record names it"] += 1
+        if set(held) < set(overlapping):
+            changed["an entry the record's own measurements deny"] += 1
         if asked != held:
             changed["a question read against what the encounters found"] += 1
         if listed != asked:

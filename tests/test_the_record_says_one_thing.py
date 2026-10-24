@@ -31,6 +31,7 @@ from sampling.let_the_background_list_only_what_the_record_holds import (
     HOW_FAR_BACK_A_DENIAL_REACHES, IT_IS_A_DENIAL, the_backgrounds_settled,
     the_conditions_the_record_accounts_for)
 from sampling.let_the_problem_list_say_what_they_have import the_chart_held
+from sampling.let_the_disability_flag_follow_the_body import is_disabling
 from sampling.let_the_order_obey_the_record_it_sits_in import the_order_added, the_order_replaced
 from sampling.let_the_urea_follow_the_creatinine_beside_it import (
     A_KIDNEY_HAS_FAILED_ABOVE, A_UREA_RARELY_EXCEEDS, as_the_report_writes_it,
@@ -135,6 +136,21 @@ HOW_FAR_ANOTHER_ANTIGEN_SITS = 30
 A_CHILD_IS_UNDER_YEARS = 16.0
 # Albendazole is 400 mg from the second birthday and 200 mg for a child between one and two.
 A_FULL_ALBENDAZOLE_DOSE_FROM_YEARS = 2.0
+# A Gram stain and an organism whose stain is the other one. The window is the clause either side,
+# because a note writes "cultures grew Gram-positive bacilli; sensitivities returned E. coli".
+A_GRAM_POSITIVE = re.compile(r"Gram[\s\u2010-\u2015-]?positive", re.IGNORECASE)
+A_GRAM_NEGATIVE = re.compile(r"Gram[\s\u2010-\u2015-]?negative", re.IGNORECASE)
+AN_ORGANISM_THAT_STAINS_NEGATIVE = re.compile(
+    r"E\.?\s*coli|Escherichia|Klebsiella|Pseudomonas|Salmonella|Shigella|Proteus|Neisseria"
+    r"|Haemophilus|Acinetobacter", re.IGNORECASE)
+AN_ORGANISM_THAT_STAINS_POSITIVE = re.compile(
+    r"Staphyloc|Streptoc|Pneumoc?occ|Enterococc|Listeria|Clostrid", re.IGNORECASE)
+A_STAIN_AND_ITS_ORGANISM_WITHIN = 200
+# Where an adult's body mass index has to reach before an obesity entry is supported. The threshold
+# is the overweight band rather than the obese one, because a list entry carries a judgement made
+# at some earlier weight and a few kilograms lost since do not make it wrong.
+AN_ADULT_IS_OVER = 18.0
+OVERWEIGHT_BEGINS_AT = 25.0
 A_HALF_ALBENDAZOLE_DOSE_MG = 200.0
 
 
@@ -2133,3 +2149,48 @@ def test_an_order_the_regimen_needs_is_added_once():
     assert the_order_added(visit, order)
     assert not the_order_added(visit, order)
     assert len(visit["medications"]) == 1
+
+
+def test_no_record_denies_a_disability_its_problem_list_names(cohorts):
+    """An amputation, a cerebral palsy, a spinal cord injury, a Down syndrome and a post-stroke
+    disability each settle the flag by themselves; the judgement calls are left to the sampler."""
+    for patients, _, _ in cohorts:
+        for patient in patients:
+            if is_disabling(patient.get("medical_conditions")):
+                assert patient.get("has_disability") is True, \
+                    f"{patient['mrn_no']}: {patient.get('medical_conditions')}"
+
+
+def test_no_passage_names_a_gram_stain_its_own_organism_contradicts(cohorts):
+    """E. coli is a Gram-negative bacillus, so a sepsis note cannot call it Gram-positive."""
+    stains = ((A_GRAM_POSITIVE, AN_ORGANISM_THAT_STAINS_NEGATIVE),
+              (A_GRAM_NEGATIVE, AN_ORGANISM_THAT_STAINS_POSITIVE))
+    for _, emr, _ in cohorts:
+        for mrn, encounters in emr.items():
+            for encounter in encounters:
+                for field, written in the_note_of(encounter).items():
+                    if not isinstance(written, str):
+                        continue
+                    for stain, of_the_other_stain in stains:
+                        for found in stain.finditer(written):
+                            opens = max(0, found.start() - A_STAIN_AND_ITS_ORGANISM_WITHIN)
+                            clause = written[opens:found.end() + A_STAIN_AND_ITS_ORGANISM_WITHIN]
+                            assert not of_the_other_stain.search(clause), \
+                                (f"{mrn} E{encounter['metadata']['event_index']} {field}: "
+                                 f"{found.group(0)!r} beside "
+                                 f"{of_the_other_stain.search(clause).group(0)!r}")
+
+
+def test_no_problem_list_names_an_obesity_the_measurements_deny(cohorts):
+    """An obesity on an adult's list needs a weight and a height that reach the overweight band."""
+    for patients, _, _ in cohorts:
+        for patient in patients:
+            weight, height = patient.get("weight_kg"), patient.get("height_cm")
+            if (patient.get("age") or 0) < AN_ADULT_IS_OVER or not weight or not height:
+                continue
+            if not any(re.search(r"obesity|obese", str(condition), re.I)
+                       for condition in patient.get("medical_conditions") or ()):
+                continue
+            index = weight / (height / 100.0) ** 2
+            assert index >= OVERWEIGHT_BEGINS_AT, \
+                f"{patient['mrn_no']}: BMI {index:.1f} at {weight} kg and {height} cm"
