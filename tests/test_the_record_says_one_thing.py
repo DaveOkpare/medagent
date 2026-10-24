@@ -2309,3 +2309,28 @@ def test_no_hand_table_names_one_record_twice():
                      if isinstance(key, ast.Constant) and isinstance(key.value, str)]
             repeated = {name: count for name, count in Counter(named).items() if count > 1}
             assert not repeated, f"{module.name}:{node.lineno} {repeated}"
+
+
+def test_a_recovering_injury_is_staged_on_the_rate_it_goes_home_on():
+    """A chronic stage is not read off the worst figure of an acute injury.
+
+    `hold_the_kidney_label_to_its_rate` reads a visit's stage off the rate beside it, and uses the
+    chronic baseline instead where the visit is an injury on top of one. An injury at the first
+    visit in a record has no earlier baseline, and reading the first figure of the stay then called
+    PT001264's single admission a chronic stage 5 on a filtration of 10 that the patient left at 30.
+    """
+    from sampling.hold_the_kidney_label_to_its_rate import _the_chronic_rate_at, the_stage_for
+
+    recovering = {"metadata": {"diagnoses": [{"name": "Acute kidney injury on chronic kidney "
+                                                      "disease, stage 3"}]},
+                  "lab_results": [{"metrics": [{"name": "eGFR", "observed_value": f"{rate} mL/min"}]}
+                                  for rate in (10, 14, 19, 25, 30)]}
+    assert _the_chronic_rate_at(recovering, None) == 30.0
+    assert the_stage_for(30.0) == "3b"
+    # With a baseline on file, that is still what the chronic label follows.
+    assert _the_chronic_rate_at(recovering, 42.0) == 42.0
+    # A visit that is not an injury keeps reading the figure it reports.
+    settled = {"metadata": {"diagnoses": [{"name": "Chronic kidney disease, stage 3a"}]},
+               "lab_results": [{"metrics": [{"name": "eGFR", "observed_value": "11 mL/min"}]}]}
+    assert _the_chronic_rate_at(settled, None) == 11.0
+    assert the_stage_for(11.0) == "5"

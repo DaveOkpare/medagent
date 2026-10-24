@@ -95,15 +95,18 @@ def _figure_of(metric: Dict[str, Any]) -> Optional[float]:
     return float(found.group(0)) if found else None
 
 
+def the_rates_at(encounter: Dict[str, Any]) -> List[float]:
+    """Every filtration rate this visit reported, in the order its panels report them."""
+    return [figure for panel in encounter.get("lab_results") or []
+            for metric in panel.get("metrics") or []
+            if A_FILTRATION_RATE.match(str(metric.get("name") or ""))
+            and (figure := _figure_of(metric)) is not None]
+
+
 def the_rate_at(encounter: Dict[str, Any]) -> Optional[float]:
     """The filtration rate this visit reported, or `None` where it reported none."""
-    for panel in encounter.get("lab_results") or []:
-        for metric in panel.get("metrics") or []:
-            if A_FILTRATION_RATE.match(str(metric.get("name") or "")):
-                figure = _figure_of(metric)
-                if figure is not None:
-                    return figure
-    return None
+    rates = the_rates_at(encounter)
+    return rates[0] if rates else None
 
 
 def the_stage_for(rate: float) -> str:
@@ -256,12 +259,20 @@ def settled(encounter: Dict[str, Any], baseline: Optional[float] = None) -> Dict
 
 def _the_chronic_rate_at(encounter: Dict[str, Any], baseline: Optional[float]) -> Optional[float]:
     """The rate this visit's stage should be read off, which is not the acute one during an injury."""
-    rate = the_rate_at(encounter)
+    rates = the_rates_at(encounter)
     named = " ".join(str(item.get("name") or "")
                      for item in (encounter.get("metadata") or {}).get("diagnoses") or [])
-    if baseline is not None and AN_INJURY_ON_TOP.search(named):
-        return baseline
-    return rate
+    if AN_INJURY_ON_TOP.search(named):
+        if baseline is not None:
+            return baseline
+        # An injury at the first visit in a record has no earlier baseline to read, and the first
+        # figure of the stay is the injury itself. PT001264's single admission runs 10, 14, 19, 25
+        # then 30 as the kidney recovers, so reading the first called a chronic stage 5 on a
+        # filtration of 10 that the patient left at 30 -- a stage its own last figure denies, and
+        # `check_diagnosis_contradiction` says so. The rate the patient goes home on is the one the
+        # chronic label is about.
+        return rates[-1] if rates else None
+    return rates[0] if rates else None
 
 
 def _chronic_baseline(encounters: List[Dict[str, Any]]) -> Dict[int, Optional[float]]:
