@@ -39,8 +39,8 @@ from sampling.hold_sickle_cell_haemoglobin import (
     HAEMOGLOBIN,
     LEADING_NUMBER,
     _as_written,
-    _follow_with_the_haematocrit,
     _in_grams_per_decilitre,
+    _the_haematocrit_followed,
     _value_of,
     _within_the_band,
 )
@@ -168,7 +168,7 @@ def bled(patient: Dict[str, Any], events: List[Dict[str, Any]]) -> int:
             metric["is_abnormal"] = True
             redrawn += 1
         for panel in event.get("lab_results") or []:
-            _follow_with_the_haematocrit(panel)
+            _the_haematocrit_followed(panel)
     return redrawn
 
 

@@ -351,10 +351,32 @@ def the_highlights_settled(patient: Dict[str, Any], encounters: List[Dict[str, A
             continue
         changed += the_analytes_restored(entry, tally)
         changed += the_pictures_moved(entry, tally)
-        index = (entry.get("event_index") or 0) - 1
-        if 0 <= index < len(encounters):
-            changed += the_highlights_read_against(entry, encounters[index], tally)
+        beside = the_encounter_the_entry_is_about(encounters, entry)
+        if beside is not None:
+            changed += the_highlights_read_against(entry, beside, tally)
     return changed
+
+
+def the_encounter_the_entry_is_about(encounters: List[Dict[str, Any]], entry: Dict[str, Any]
+                                    ) -> Optional[Dict[str, Any]]:
+    """The visit a timeline entry describes, found by the number it carries.
+
+    Three hundred and ninety-four records number their visits with gaps in them, so counting
+    `event_index` places into the list arrives at a visit several admissions later, or runs past
+    the end of it and reads the entry against nothing at all.
+
+    Args:
+        encounters: The record's visits.
+        entry: One entry of its planned timeline.
+
+    Returns:
+        The visit the entry is about, or `None` where the record holds no such visit.
+    """
+    index = entry.get("event_index")
+    if not index:
+        return None
+    return next((encounter for encounter in encounters
+                 if (encounter.get("metadata") or {}).get("event_index") == index), None)
 
 
 def correct(cohort: str, dry_run: bool) -> Counter:

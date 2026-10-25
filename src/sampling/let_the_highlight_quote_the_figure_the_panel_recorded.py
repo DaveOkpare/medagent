@@ -313,10 +313,18 @@ def the_prose_of(encounter: Dict[str, Any]) -> str:
 
 def _the_encounter_at(encounters: List[Dict[str, Any]], event_index: Optional[int]
                       ) -> Optional[Dict[str, Any]]:
-    """The encounter a timeline entry refers to, or `None` where the record holds no such event."""
-    if not event_index or not 1 <= event_index <= len(encounters):
+    """The encounter a timeline entry refers to, or `None` where the record holds no such event.
+
+    The visit is found by the number it carries rather than by counting into the list. Three
+    hundred and ninety-four records number their visits with gaps in them -- a record running
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 17 -- and counting fourteen places into that list
+    arrives at visit 17, so a highlight was read against a visit three admissions later than its
+    own, or against nothing at all where the number ran past the end.
+    """
+    if not event_index:
         return None
-    return encounters[event_index - 1]
+    return next((encounter for encounter in encounters
+                 if (encounter.get("metadata") or {}).get("event_index") == event_index), None)
 
 
 def the_highlights_settled(patients: List[Dict[str, Any]], emr: Dict[str, Any],

@@ -206,10 +206,13 @@ def the_results_recorded(patient: Dict[str, Any], encounters: List[Dict[str, Any
     filed = 0
     for entry in patient.get("expected_event_timeline") or ():
         highlights = (entry.get("key_highlights") or {}).get("lab_highlights") or ()
-        index = (entry.get("event_index") or 0) - 1
-        if not highlights or not 0 <= index < len(encounters):
+        # Found by the number the visit carries: three hundred and ninety-four records number
+        # their visits with gaps in them, and counting into the list arrives at a later visit.
+        encounter = next((held for held in encounters
+                          if (held.get("metadata") or {}).get("event_index")
+                          == entry.get("event_index")), None)
+        if not highlights or encounter is None:
             continue
-        encounter = encounters[index]
         for highlight in highlights:
             if ":" not in highlight:
                 continue

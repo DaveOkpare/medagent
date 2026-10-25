@@ -130,10 +130,15 @@ def _the_encounter_at(encounters: List[Dict[str, Any]], event_index: Optional[in
     A timeline is what the record was planned to hold, so its last entries can point past the
     encounters that were written. Such an entry still has highlights to settle, from the rest of
     the record.
+
+    The visit is found by the number it carries rather than by counting into the list. Three
+    hundred and ninety-four records number their visits with gaps in them, so counting
+    `event_index` places into one arrives at a visit several admissions later than its own.
     """
-    if not event_index or not 1 <= event_index <= len(encounters):
+    if not event_index:
         return None
-    return encounters[event_index - 1]
+    return next((encounter for encounter in encounters
+                 if (encounter.get("metadata") or {}).get("event_index") == event_index), None)
 
 
 def the_highlights_settled(patients: List[Dict[str, Any]], emr: Dict[str, Any],

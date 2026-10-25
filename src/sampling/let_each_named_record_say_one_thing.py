@@ -934,6 +934,10 @@ AS_THE_LIST_READS = {"PT000656": (), "PT000661": ()}
 # clause stands in the summary and again in the highlights, so one row settles both; a highlight
 # that is left empty is dropped, because a drug that was never given has no highlight.
 AS_THE_TIMELINE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    # Visit 16's panel reads negative and its note calls active infection unlikely in as many
+    # words. The highlight above them is the only thing in the visit calling the test positive.
+    "PT000053": ((16, "Helicobacter pylori Stool Antigen: Positive",
+                  "Helicobacter pylori Stool Antigen: Negative"),),
     # The same assault, as the planned timeline and its highlights state it.
     "PT000446": ((10,
                   "injuries from being hit and kicked by a partner about 6 hours ago",
@@ -1082,6 +1086,10 @@ def the_codes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
 # tells one run of it from another or `None` where there is only one, metric, what it reads, what
 # it should read). The note quoting it is corrected by `AS_THE_NOTE_SHOULD_READ`.
 AS_THE_PANEL_READS: Dict[str, Tuple[Tuple[int, str, Optional[str], str, str, str], ...]] = {
+    # Visit 25 runs the stool antigen twice and reports it both ways. Its own note says the test is
+    # negative and no eradication is required, and the other panel of the pair reads not detected.
+    "PT000053": ((25, "Helicobacter pylori Stool Antigen", None, "H. pylori antigen",
+                  "Positive", "Negative"),),
     # The glycated haemoglobin averages three months, so it cannot be 7.6% at a visit a fortnight
     # earlier and 10.0% here; the fasting glucose of 150 mg/dL in the same panel says near eight.
     "PT000342": ((27, "Hemoglobin A1c", None, "HbA1c", "10.0 %", "7.9 %"),),
@@ -1183,6 +1191,36 @@ def the_panels_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
     return changed
 
 
+# A panel whose name misspells the test it ran, as (visit, the name it carries, the name it should
+# read). The corpus names this test two hundred and sixty-six times; these three spell it wrong, and
+# a highlight quoting the test by its own name then finds nothing in the visit to be read against.
+AS_THE_PANEL_IS_NAMED: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    "PT000008": ((9, "Urine Albumine-Creatinine Ratio", "Urine Albumin-Creatinine Ratio"),),
+    "PT000051": ((14, "Urine Albumine-Creatinine Ratio", "Urine Albumin-Creatinine Ratio"),),
+    "PT000061": ((23, "Urine Album\u2011Creatinine Ratio", "Urine Albumin\u2011Creatinine Ratio"),),
+}
+
+
+def the_panel_names_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
+    """Give one record's panels the name the corpus calls the test they ran, in place.
+
+    Args:
+        mrn: The patient's record number.
+        encounters: Their visits, corrected in place.
+
+    Returns:
+        How many panel names changed.
+    """
+    changed = 0
+    for event, was, instead in AS_THE_PANEL_IS_NAMED.get(mrn) or ():
+        for encounter in _at(encounters, event):
+            for result in encounter.get("lab_results") or []:
+                if result.get("panel_name") == was:
+                    result["panel_name"] = instead
+                    changed += 1
+    return changed
+
+
 # A diagnosis a visit should carry and does not, as (visit, name, WHO code). A code list enumerates
 # what the visit is about, so a cancer found and handed to an oncology service belongs on the
 # reviews that follow it.
@@ -1241,6 +1279,7 @@ def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
                 changed += 1
     changed += the_codes_settled(mrn, encounters)
     changed += the_panels_settled(mrn, encounters)
+    changed += the_panel_names_settled(mrn, encounters)
     changed += the_codes_carried(mrn, encounters)
     changed += the_ranges_settled(mrn, encounters)
     for table in (AS_THE_BODY_IS_DESCRIBED, AS_THE_RECORD_ALLOWS):

@@ -180,6 +180,20 @@ def _prose(encounter):
             if isinstance(written, str)]
 
 
+def the_encounter_the_entry_is_about(encounters, entry):
+    """The visit a timeline entry describes, found by the number it carries.
+
+    Three hundred and ninety-four records number their visits with gaps in them, so counting
+    `event_index` places into the list arrives at a visit several admissions later -- or runs past
+    the end of it, which skipped the entry altogether.
+    """
+    index = entry.get("event_index")
+    if not index:
+        return None
+    return next((encounter for encounter in encounters
+                 if (encounter.get("metadata") or {}).get("event_index") == index), None)
+
+
 def test_no_stigma_note_is_written_about_the_other_sex(cohorts):
     """A stigma note is about the patient from end to end, so its pronouns are theirs."""
     for patients, _, _ in cohorts:
@@ -385,11 +399,11 @@ def test_no_highlight_quotes_a_figure_its_own_panel_denies(cohorts):
         for patient in patients:
             encounters = emr.get(patient["mrn_no"]) or []
             for entry in patient.get("expected_event_timeline") or ():
-                index = (entry.get("event_index") or 0) - 1
-                if not 0 <= index < len(encounters):
+                encounter = the_encounter_the_entry_is_about(encounters, entry)
+                if encounter is None:
                     continue
-                recorded = the_values_by_name(encounters[index])
-                prose = the_prose_of(encounters[index])
+                recorded = the_values_by_name(encounter)
+                prose = the_prose_of(encounter)
                 for highlight in ((entry.get("key_highlights") or {}).get("lab_highlights") or ()):
                     left = Counter()
                     the_highlight_settled(highlight, recorded, prose, left)
@@ -414,16 +428,22 @@ def test_a_bare_figure_in_a_note_is_not_a_quotation():
 
 
 def test_a_panel_drawn_twice_keeps_the_figure_the_highlight_chose(cohorts):
-    """A highlight of a repeated panel reports the draw worth reporting, and is not overwritten."""
+    """A highlight of a repeated panel reports the draw worth reporting, and is not overwritten.
+
+    This pinned PT000189's thirteenth entry against `encounters[12]`, which is that record's
+    eighteenth visit: its visits are numbered 1, 2, 5, 7, 8, 9, 10, 12, 13, 14, 15, 17, 18, and
+    the figure it pinned was held by neither the visit it counted to nor the one the entry is
+    about. PT000110's third visit draws a haemoglobin twice and its highlight keeps the first.
+    """
     patients, emr, _ = cohorts[0]
-    encounters = emr["PT000189"]
     entry = next(entry for entry in next(patient for patient in patients
-                                         if patient["mrn_no"] == "PT000189")["expected_event_timeline"]
-                 if entry["event_index"] == 13)
+                                         if patient["mrn_no"] == "PT000110")["expected_event_timeline"]
+                 if entry["event_index"] == 3)
     highlights = (entry["key_highlights"] or {})["lab_highlights"]
-    assert any("Hemoglobin 9.4 g/dL" in highlight for highlight in highlights)
-    drawn = the_values_by_name(encounters[12])[("Full Blood Count", "hemoglobin")]
-    assert len({metric["observed_value"] for metric in drawn}) > 1
+    assert any("Hemoglobin 7.0 g/dL" in highlight for highlight in highlights)
+    drawn = the_values_by_name(the_encounter_the_entry_is_about(emr["PT000110"], entry))
+    assert len({metric["observed_value"]
+                for metric in drawn[("Full Blood Count", "hemoglobin")]}) > 1
 
 
 def test_one_sample_gives_one_cell_volume(cohorts):
@@ -517,11 +537,11 @@ def test_no_empty_highlight_names_a_test_the_encounter_has_no_record_of(cohorts)
         for patient in patients:
             encounters = emr.get(patient["mrn_no"]) or []
             for entry in patient.get("expected_event_timeline") or ():
-                index = (entry.get("event_index") or 0) - 1
-                if not 0 <= index < len(encounters):
+                encounter = the_encounter_the_entry_is_about(encounters, entry)
+                if encounter is None:
                     continue
-                ran = the_panels_the_chart_ran(encounters[index])
-                prose = the_prose_of(encounters[index])
+                ran = the_panels_the_chart_ran(encounter)
+                prose = the_prose_of(encounter)
                 for highlight in ((entry.get("key_highlights") or {}).get("lab_highlights") or ()):
                     if ":" not in highlight:
                         continue
@@ -697,10 +717,10 @@ def test_no_qualitative_result_is_summarised_as_a_range(cohorts):
         for patient in patients:
             encounters = emr.get(patient["mrn_no"]) or []
             for entry in patient.get("expected_event_timeline") or ():
-                index = (entry.get("event_index") or 0) - 1
-                if not 0 <= index < len(encounters):
+                encounter = the_encounter_the_entry_is_about(encounters, entry)
+                if encounter is None:
                     continue
-                panels = the_panels_of(encounters[index])
+                panels = the_panels_of(encounter)
                 for highlight in ((entry.get("key_highlights") or {}).get("lab_highlights") or ()):
                     assert the_highlight_stated(highlight, panels, panels) is None, \
                         f"{patient['mrn_no']}: {highlight}"
@@ -2399,3 +2419,30 @@ def test_the_urea_written_back_is_one_its_own_check_accepts():
             allowed = the_urea_the_creatinine_allows(micromoles, position)
             written = {"name": "Urea", "observed_value": f"{allowed} mmol/L"}
             assert not it_is_too_low_for(written, micromoles), (micromoles, position, allowed)
+
+
+def test_no_sickle_cell_record_reports_a_haemoglobin_the_disease_does_not_leave(cohorts):
+    """Homozygous sickle cell disease is a chronic haemolytic anaemia, on every day of every visit.
+
+    The pass that holds these readings used to anchor on the first haemoglobin of a visit, so a
+    transfused admission opening at 3.8 g/dL and going on to report 16.0 was invisible to it.
+    """
+    from sampling.hold_sickle_cell_haemoglobin import (
+        _band_for,
+        _haemoglobins_in,
+        _in_grams_per_decilitre,
+        _value_of,
+        has_sickle_cell_disease,
+    )
+
+    for patients, emr, _ in cohorts:
+        for patient in patients:
+            if not has_sickle_cell_disease(patient):
+                continue
+            for encounter in emr.get(patient["mrn_no"]) or []:
+                _, ceiling = _band_for(encounter)
+                for metric in _haemoglobins_in(encounter):
+                    held = _in_grams_per_decilitre(_value_of(metric))
+                    assert held < ceiling, (
+                        f"{patient['mrn_no']} E{encounter['metadata']['event_index']}: "
+                        f"{metric['observed_value']} against a ceiling of {ceiling}")
