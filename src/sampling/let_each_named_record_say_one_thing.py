@@ -418,6 +418,13 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                     "hypertension)",
                    "(threshold: faltering growth or signs of pulmonary hypertension)"),
                  ),
+    # The stay reports a creatinine of 311 and a filtration rate of 24 on every day of it, which is
+    # a kidney at stage 4 holding steady rather than one inside its own normal range.
+    "PT000759": ((1, "hospital_course_narrative",
+                  "Electrolytes and renal function remained within normal limits",
+                  "Electrolytes remained within normal limits and renal function was unchanged "
+                  "from admission"),
+                 ),
 }
 
 # A phrase that describes a body other than the one the record holds: the age word a note reaches for

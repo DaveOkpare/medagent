@@ -2380,3 +2380,22 @@ def test_a_late_effect_is_read_as_one_however_its_hyphen_is_written():
     # A stroke that only hyphenates its territory is still an acute stroke.
     assert not NOT_AN_ACUTE_STROKE.search(
         "Acute large‑territory ischemic stroke, left middle cerebral artery distribution")
+
+
+def test_the_urea_written_back_is_one_its_own_check_accepts():
+    """What the urea write-back produces is never what the same module calls too low.
+
+    The write-back draws from a band capped at the figure a ward stops seeing, while the check
+    asked for the ratio alone. Past a creatinine of about 1600 the two disagreed, so PT001314's
+    urea was held at the cap and then read as below the floor on every run after.
+    """
+    from sampling.let_the_urea_follow_the_creatinine_beside_it import (
+        it_is_too_low_for,
+        the_urea_the_creatinine_allows,
+    )
+
+    for micromoles in (260.0, 500.0, 656.0, 1176.0, 1600.0, 1713.0, 2500.0):
+        for position in (0.0, 0.5, 1.0):
+            allowed = the_urea_the_creatinine_allows(micromoles, position)
+            written = {"name": "Urea", "observed_value": f"{allowed} mmol/L"}
+            assert not it_is_too_low_for(written, micromoles), (micromoles, position, allowed)

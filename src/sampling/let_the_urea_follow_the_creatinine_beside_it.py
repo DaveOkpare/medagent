@@ -254,7 +254,11 @@ def it_is_too_low_for(urea: Dict[str, Any], micromoles: float) -> bool:
                                        str(urea.get("observed_value") or ""))
     if millimoles is None:
         return False
-    return millimoles < micromoles * A_UREA_PER_CREATININE[0] - A_FIGURE_ROUNDS_WITHIN
+    # The band the write-back draws from stops at the figure the ward stops seeing, so the floor
+    # asked for here stops there too. Past a creatinine of about 1600 the ratio alone would demand
+    # a urea nobody reports, and this read it as too low while the write-back held it at the cap.
+    floor = min(micromoles * A_UREA_PER_CREATININE[0], A_UREA_RARELY_EXCEEDS)
+    return millimoles < floor - A_FIGURE_ROUNDS_WITHIN
 
 
 def _it_states_a_working_kidney(prose: str, opens: int, closes: int) -> bool:
