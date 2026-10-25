@@ -103,6 +103,133 @@ COHORT_FILES = {"main": ("patients.json", "emr.json"),
 
 # What each note should read: the patient, the visit, the field, the passage and its correction.
 AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    # A man of sixty-six called a breastfeeding mother in his own note, with his analgesia chosen
+    # for a nursing infant and his breastfeeding status listed among the red flags of a thunderclap
+    # headache. He has no infant and no record of one.
+    "PT001073": ((1, "subjective",
+                  "Jacob Ntsihlele, a 66-year-old breastfeeding mother, presents",
+                  "Jacob Ntsihlele, a 66-year-old man, presents"),
+                 (1, "subjective",
+                  "He reports using a traditional herbal decoction for headaches but is concerned "
+                  "about medication safety while breastfeeding.",
+                  "He reports using a traditional herbal decoction for headaches, and says this "
+                  "one is not like those."),
+                 (1, "assessment",
+                  "(thunderclap onset, meningism, breastfeeding status)",
+                  "(thunderclap onset, meningism)"),
+                 (1, "assessment",
+                  "2. Breastfeeding \u2013 requires reassurance regarding analgesic safety. 3. Low "
+                  "health literacy",
+                  "2. Low health literacy"),
+                 (1, "plan", "for 3\u202fdays (safe in breastfeeding).",
+                  "for 3\u202fdays, with the care his age calls for.")),
+    # A retired civil servant of sixty-two, nursing an infant through two malaria admissions three
+    # years apart, on a record whose header says she has never been pregnant. The age and the
+    # header agree, so the infant goes.
+    "EV000414": ((1, "subjective",
+                  "Neema Mwakasege, 59-year-old female, currently breastfeeding, presents",
+                  "Neema Mwakasege, 59-year-old female, presents"),
+                 (2, "subjective",
+                  " She is currently breastfeeding and worries about the effect of the illness on "
+                  "her infant.", ""),
+                 (2, "plan",
+                  "in 3 days for repeat labs and review of infant feeding safety.",
+                  "in 3 days for repeat labs and review of her recovery.")),
+    # A subsistence farmer of seventy-eight, breastfeeding an infant, in a note about a diarrhoeal
+    # illness. The sentence is the whole of the claim and the record holds no infant.
+    "PT001067": ((1, "subjective", " He is currently breastfeeding his infant.", ""),),
+    # A man's oral thrush managed as an infant's: feeding bottles to sterilise and a partner's
+    # nipples to treat.
+    "PT000144": ((12, "plan",
+                  "sterilise feeding bottles and any oral care devices, and avoid sugary drinks. "
+                  "If breastfeeding, advise partner to treat possible nipple thrush.",
+                  "sterilise any oral care devices, and avoid sugary drinks."),),
+    # A child's examination form on an adult: the two notes that record a mid-upper arm and a head
+    # circumference as not taken.
+    "PT000479": ((16, "objective", " MUAC and head circumference not recorded.", ""),),
+    # A large ventricular septal defect in a woman of eighteen, managed as an infant's: frequent
+    # high-calorie feeds, RSV prophylaxis for an infant feeding context, and a red flag of feeding
+    # less than half her usual. Her own note has her breathless on exertion and losing weight
+    # despite eating well, and what a defect this size needs at her age is a surgical review and
+    # cover against endocarditis.
+    "PT000369": ((2, "plan",
+                  "3. Nutrition: advise high\u2011calorie, frequent feeds; monitor intake and "
+                  "weight weekly.",
+                  "3. Nutrition: advise a high\u2011calorie diet with frequent meals; monitor "
+                  "intake and weight weekly."),
+                 (2, "plan",
+                  "5. Preventive care: ensure up\u2011to\u2011date immunisations, consider RSV "
+                  "prophylaxis given infant feeding context.",
+                  "5. Preventive care: ensure her influenza and pneumococcal vaccinations are up "
+                  "to date, and counsel her on endocarditis cover before any dental work."),
+                 (2, "plan",
+                  "return sooner if worsening tachypnoea, feeding less than half of usual, new "
+                  "cyanosis, fever, or rapid weight loss.",
+                  "return sooner if worsening breathlessness, new cyanosis, fever, or rapid "
+                  "weight loss.")),
+    # The corpus's only note that opens on the same sentence twice, and a discharge plan counselling
+    # a man towards riding a motorcycle taxi again on the day he first stood with a walker. His
+    # cerebral palsy is on file from four years back and two visits before this one record the
+    # contractures that took his ambulation, so the work is what gives.
+    "PT000117": ((30, "hospital_course_narrative", "4 weeks ago Moses was brought in as an emergency with Hypertensive emergency, and that admission is the background to this consultation. 4 weeks ago Moses was brought in as an emergency with Hypertensive emergency, and that admission is the background to this consultation. ",
+                  "4 weeks ago Moses was brought in as an emergency with Hypertensive emergency, and that admission is the background to this consultation. "),
+                 (30, "post_discharge_plan",
+                  "Vocational counselling for safe return to boda\u2011boda driving.",
+                  "Vocational counselling about work he can manage seated, now that riding is no "
+                  "longer safe for him.")),
+    # A chat's standing question -- a colorectal cancer screening query the record genuinely holds,
+    # with a positive faecal test and a colonoscopy already arranged -- written into the emergency
+    # that brought her in anuric and confused, as a worry she voiced and a problem to be assessed
+    # beside her hyperkalaemia. The thread stays where the record keeps it; this visit is a kidney.
+    "PT000143": ((16, "subjective",
+                  "She denies flank pain and is worried about possible colorectal cancer "
+                  "symptoms.",
+                  "She denies flank pain."),
+                 (16, "assessment",
+                  "superimposed on chronic obstructive pulmonary disease and a current query "
+                  "regarding colorectal cancer symptoms.",
+                  "superimposed on chronic obstructive pulmonary disease and chronic kidney "
+                  "disease."),
+                 (16, "plan",
+                  "A separate outpatient appointment will be made to evaluate her colorectal "
+                  "cancer concerns.",
+                  "The colonoscopy already arranged for her waits until she is through this "
+                  "admission.")),
+    # A schoolboy's life written on a school administrator of fifty-three: escorted by his mother,
+    # his attendance falling, peers and teachers persecuting him, an illness called early-onset.
+    # The header says otherwise three times over -- his age, his job, and the friend who speaks for
+    # him in the chat, which is not how a child's care is reported -- and schizophrenia at
+    # fifty-two is late-onset, not early. So the illness, the drug and the two visits stay, and the
+    # life they are written on becomes his: the school is where he works, and a relative of the
+    # household he lives in brings him.
+    "PT001434": ((1, "subjective",
+                  "Johan was escorted to the clinic by his mother. The mother reports that",
+                  "Johan was escorted to the clinic by a relative he lives with. The relative "
+                  "reports that"),
+                 (1, "subjective",
+                  "and his school attendance has fallen markedly.",
+                  "and he has stopped going in to the school where he works."),
+                 (1, "subjective", "The mother is concerned about Johan's safety",
+                  "The relative is concerned about Johan's safety"),
+                 (1, "assessment", "(social withdrawal, reduced school performance)",
+                  "(social withdrawal, no longer going in to work)"),
+                 (1, "plan", "school liaison for academic support",
+                  "liaison with his employer about a graded return to work"),
+                 (2, "subjective", "Mother reports that over the past three weeks",
+                  "The relative reports that over the past three weeks"),
+                 (2, "subjective",
+                  "persecutory beliefs that peers and teachers intend to harm his.",
+                  "persecutory beliefs that colleagues at the school intend to harm him."),
+                 (2, "subjective",
+                  "Mother also reports hearing voices commenting on Johan's actions.",
+                  "He also describes voices commenting on his own actions."),
+                 (2, "subjective",
+                  "a recent decline in school performance. Mother is anxious",
+                  "three weeks away from work. The relative is anxious"),
+                 (2, "assessment", "Schizophrenia, early\u2011onset, moderate severity",
+                  "Schizophrenia, moderate severity"),
+                 (2, "plan", "Counsel mother on medication adherence",
+                  "Counsel Johan and the relative who brings him on medication adherence")),
     # A silicosis a civil engineer acquired quarrying and crushing stone, in a record whose own
     # header has him on building sites -- that is where he lost a leg to a crush injury -- and a
     # second severe pyelonephritis a month after the first, admitted as though it were the first,
@@ -344,7 +471,8 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                  ),
     # A prostate with a known adenocarcinoma and bone metastases, hard and nodular two months
     # earlier, does not come back smooth, and the obstruction belongs to the cancer.
-    "PT000211": ((21, "assessment",
+    "PT000211": ((20, "objective", " No MUAC or head circumference recorded.", ""),
+                 (21, "assessment",
                    "Work\u2011related muscle strain, mild presentation",
                    "Muscle strain of the neck and shoulder, mild presentation"),
                  (21, "assessment",
@@ -1188,6 +1316,49 @@ AS_THE_LIST_READS = {"PT000656": (), "PT000661": ()}
 # clause stands in the summary and again in the highlights, so one row settles both; a highlight
 # that is left empty is dropped, because a drug that was never given has no highlight.
 AS_THE_TIMELINE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    # Two household contact screenings and a ventricular septal defect, whose notes read as the
+    # adults' they are while the planned summaries above them keep the child's version: a weight on
+    # the fifteenth centile, poor weight gain, sweating during feeds, and a screening the coded
+    # diagnosis calls an adult's.
+    "PT000433": ((4, "with a cough and poor weight gain for 3 weeks",
+                  "with a cough and weight loss over 3 weeks"),
+                 (4, "Weight on the 15th centile having fallen from the 50th, chest clear, no "
+                  "lymphadenopathy",
+                  "Weight down since the household contact was diagnosed, chest clear, no "
+                  "lymphadenopathy"),
+                 (4, "Tuberculosis screening of a child household contact",
+                  "Tuberculosis screening of an adult household contact")),
+    "PT000369": ((2, "with fast breathing and sweating during feeds with poor weight gain for "
+                  "4 weeks",
+                  "with breathlessness and sweating on exertion, losing weight despite eating "
+                  "well, for 4 weeks"),
+                 (2, "Tachypnoeic, weight below the 3rd centile, pansystolic murmur",
+                  "Tachypnoeic, pansystolic murmur"),
+                 (2, "furosemide, high-calorie feeds, echocardiogram and cardiology referral for "
+                  "surgical closure, immunisations and RSV precautions.",
+                  "furosemide, a high-calorie diet, echocardiogram and cardiology referral for "
+                  "surgical closure.")),
+    # A child's version of a visit whose note reads as the adult's it is: a man of twenty-eight,
+    # seventy-one kilograms, screened as a household contact of an adult with tuberculosis, whose
+    # planned summary has him gaining weight poorly and sitting on the fifteenth centile, and
+    # names the visit a child's screening where the coded diagnosis says an adult's.
+    "PT000310": ((10, "with a cough and poor weight gain for 3 weeks",
+                  "with a cough and 5 kg of weight loss over 3 weeks"),
+                 (10, "Weight on the 15th centile having fallen from the 50th, chest clear, no "
+                  "lymphadenopathy",
+                  "Five kilograms down since the last visit, chest clear, no lymphadenopathy"),
+                 (10, "Tuberculosis screening of a child household contact",
+                  "Tuberculosis screening of an adult household contact")),
+    # The second of those two visits, as the planned timeline states it: a mother who brought "his"
+    # in, and a concern for a daughter this record has no trace of.
+    "PT001434": ((2, "Johan's mother brought his in describing",
+                  "A relative Johan lives with brought him in describing"),
+                 (2, "that had begun affecting his schoolwork.",
+                  "that had begun keeping him away from work."),
+                 (2, "His mother was deeply anxious throughout the evaluation, caught between "
+                  "concern for his daughter and uncertainty",
+                  "The relative was deeply anxious throughout the evaluation, caught between "
+                  "concern for him and uncertainty")),
     # The two visits above, as the planned timeline states them. Visit 16's summary promises an
     # ultrasound its own note says was never done; the note is where the stay is recorded, so the
     # promise moves to the discharge plan and the summary states the stay.
@@ -1228,7 +1399,14 @@ AS_THE_TIMELINE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
                  (20, "stretching programme, workplace ergonomic adjustments and a fitness note "
                   "for modified duties.",
                   "a stretching programme and advice on lifting at home.")),
-    "PT000211": ((21, "carrying at work.", "carrying at home."),
+    "PT000211": ((17, "with a cough and poor weight gain for 4 weeks",
+                  "with a cough and weight loss over 4 weeks"),
+                 (17, "Weight on the 15th centile having fallen from the 50th, chest clear, no "
+                  "lymphadenopathy",
+                  "Weight down since his wife was diagnosed, chest clear, no lymphadenopathy"),
+                 (17, "Tuberculosis screening of a child household contact",
+                  "Tuberculosis screening of an adult household contact"),
+                 (21, "carrying at work.", "carrying at home."),
                  (21, "Work-related muscle strain", "Muscle strain of the neck and shoulder"),
                  (21, "stretching programme, workplace ergonomic adjustments and a fitness note "
                   "for modified duties.",
