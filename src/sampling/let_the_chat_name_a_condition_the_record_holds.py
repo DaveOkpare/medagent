@@ -34,12 +34,16 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from functools import lru_cache
+from typing import Any, Dict, FrozenSet, List, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import semantic_checks as checks
+
 from data.corpus_files import write
+from sampling.let_the_chat_cite_the_visit_it_is_about import A_SYMPTOM_IS_NOT_AN_ILLNESS
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = (("patients.json", "emr.json", "session_seeds.json"),
@@ -93,8 +97,37 @@ def _the_record_of(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) ->
     return " ".join(said).lower()
 
 
+@lru_cache(maxsize=1)
+def the_illnesses_this_corpus_codes() -> FrozenSet[str]:
+    """Every illness some record in this corpus codes, by its distinctive words.
+
+    A conversation can plan a diet, a sleep routine or a course of speech therapy without any
+    diagnosis behind it, and dozens here do. Only a topic this corpus somewhere writes down as an
+    illness is one a record has to account for.
+
+    Returns:
+        The distinctive words of every coded diagnosis and problem list entry in both cohorts.
+    """
+    words: set = set()
+    for patients_file, emr_file, _ in COHORT_FILES:
+        for patient in json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8")):
+            for condition in patient.get("medical_conditions") or []:
+                words.add(checks._normalized(str(condition)))
+        for encounters in json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8")).values():
+            for encounter in encounters:
+                for diagnosis in (encounter.get("metadata") or {}).get("diagnoses") or []:
+                    words.add(checks._normalized(str(diagnosis.get("name"))))
+    return frozenset(words)
+
+
 def the_condition_unaccounted_for(named: str, record: str) -> Optional[str]:
     """Which of a segment's conditions the record cannot account for.
+
+    A condition named in the table is looked for under every name the record might give it, and
+    anything else under its own distinctive words: a record writing "UTI" accounts for a urinary
+    tract infection and one writing "zoster" for a herpes zoster, while a record with no word of a
+    hyperthyroidism in it anywhere accounts for none. The words a dozen illnesses share -- a fever,
+    an infection, a pain -- say nothing about which illness a record holds, so they do not count.
 
     Args:
         named: The segment's condition, as the segment names it.
@@ -103,8 +136,18 @@ def the_condition_unaccounted_for(named: str, record: str) -> Optional[str]:
     Returns:
         The unaccounted-for condition, or `None` where the record accounts for all of them.
     """
-    return next((condition for condition, mentioned in THE_RECORD_MUST_MENTION.items()
-                 if condition in named.lower() and not re.search(mentioned, record)), None)
+    listed = next((condition for condition, mentioned in THE_RECORD_MUST_MENTION.items()
+                   if condition in named.lower() and not re.search(mentioned, record)), None)
+    if listed is not None:
+        return listed
+    if any(condition in named.lower() for condition in THE_RECORD_MUST_MENTION):
+        return None
+    if checks._normalized(named) not in the_illnesses_this_corpus_codes():
+        return None
+    its_own = checks.condition_tokens(named) - A_SYMPTOM_IS_NOT_AN_ILLNESS
+    if its_own and not (its_own & checks.condition_tokens(record)):
+        return named
+    return None
 
 
 def the_condition_a_review_suits(patient: Dict[str, Any]) -> Optional[str]:
@@ -154,11 +197,20 @@ def as_an_educational_inquiry(details: str, named: str, category: str) -> str:
 
 
 def _renamed(segment: Dict[str, Any], instead: str) -> None:
-    """Put a segment's condition, and every mention of it in its scene, to another name."""
+    """Put a segment's condition, and every mention of it in its scene, to another name.
+
+    The scene spells the condition as a sentence spells it -- "Contact dermatitis" where the field
+    says "Contact Dermatitis" -- so the mention is found without regard to case. Matching the
+    field's own capitalisation left a re-topicked plan still naming the illness it was moved off.
+
+    Args:
+        segment: The conversation, renamed in place.
+        instead: The condition it is about.
+    """
     named = str(segment.get("specific_condition_name") or "")
     segment["specific_condition_name"] = instead
-    if isinstance(segment.get("details"), str):
-        segment["details"] = segment["details"].replace(named, instead)
+    if named and isinstance(segment.get("details"), str):
+        segment["details"] = re.sub(re.escape(named), instead, segment["details"], flags=re.I)
 
 
 def themes_following_its_segments(session: Dict[str, Any]) -> None:

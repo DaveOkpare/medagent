@@ -183,8 +183,8 @@ def the_later_visit_for(view: Any, segment: Any, cited: Any) -> Optional[Any]:
     """
     topic = segment.condition or cited.condition
     candidates = [visit for visit in view.encounters
-                  if checks.same_condition(cited.condition, visit.condition)
-                  and checks.same_condition(topic, visit.diagnosis_text)
+                  if it_names_the_same_illness(cited.condition, visit.condition)
+                  and it_names_the_same_illness(topic, visit.diagnosis_text)
                   and cited.days + viewer_rules.NEWER_ENCOUNTER_MIN_GAP_DAYS < visit.days
                   <= segment.days]
     return max(candidates, key=lambda visit: visit.days, default=None)
@@ -247,6 +247,38 @@ def the_later_visits_added(patient: Dict[str, Any], encounters: Sequence[Dict[st
     return added
 
 
+# A word two illnesses share that says nothing about their being one illness. The viewer matches a
+# condition against a visit on any significant word they share, which is right for the two ways one
+# illness is written -- a "Chronic Kidney Disease" review and a "Chronic Kidney Disease -
+# Exacerbation" -- and wrong for a symptom both of them happen to cause: a typhoid fever and a
+# dengue fever share only the fever, and that gave a typhoid presentation the dengue admission nine
+# days before it. Grounding a dispatch on the wrong admission is worse than grounding it on none,
+# so here the two have to share more than a symptom.
+A_SYMPTOM_IS_NOT_AN_ILLNESS = frozenset({
+    "fever", "pain", "ache", "infection", "sepsis", "bleeding", "swelling", "cough",
+    "acute", "chronic", "severe", "suspected", "disease", "syndrome", "disorder", "outbreak",
+    # Nor is the word for a passage through the body: an upper respiratory tract infection and a
+    # urinary tract infection share "tract" and "infection" and share no illness at all, which
+    # gave three of PT000405's cold conversations its urinary admission.
+    "tract"})
+
+
+def it_names_the_same_illness(condition: str, diagnosis: str) -> bool:
+    """Whether two names share an illness rather than only a symptom one of them causes.
+
+    Args:
+        condition: What a conversation is about.
+        diagnosis: What a visit was coded for.
+
+    Returns:
+        `True` where the viewer reads them as one condition on more than a shared symptom.
+    """
+    if not checks.same_condition(condition, diagnosis):
+        return False
+    shared = checks.condition_tokens(condition) & checks.condition_tokens(diagnosis)
+    return bool(shared - A_SYMPTOM_IS_NOT_AN_ILLNESS)
+
+
 def the_visit_before_a_dispatch_cited(view: Any, record: Dict[str, Any]) -> int:
     """Give a dispatch segment that cites nothing the visit for the same problem before it.
 
@@ -263,6 +295,10 @@ def the_visit_before_a_dispatch_cited(view: Any, record: Dict[str, Any]) -> int:
         dispatched = segment.severity == LIFE_THREATENING and segment.outcome == A_DISPATCH
         if segment.kind not in checks.PRESENTING_KINDS or not dispatched or segment.linked:
             continue
+        # The viewer's own reading, loose as it is: `check_emergency_visit_unlinked` asks for this
+        # citation wherever it reads the visit as recording the illness, and a dispatch left
+        # uncited there trades one finding for another. The stricter reading belongs where no
+        # check demands the looser one, which is `the_later_visit_for` below.
         visit = next((entry for entry in view.encounters
                       if -window <= entry.days - segment.days <= 0
                       and checks.same_condition(segment.condition, entry.diagnosis_text)), None)

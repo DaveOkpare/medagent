@@ -68,7 +68,12 @@ def the_review_it_should_stand_on(segment: Dict[str, Any], held_on: Optional[flo
     if not read:
         return None
     newest = min(read, key=lambda index: visits[index][0])
-    when, about = visits[newest]
+    when, subject = visits[newest]
+    # The illness to bring a plan up to date on is the one the plan is for, not whatever the visit
+    # it happens to cite is filed under. PT000301's COPD plan cites a visit filed as chronic heart
+    # failure -- the two run together through that record -- and reading the file rather than the
+    # plan sent it on to the next heart failure review, which holds no COPD at all.
+    about = str(segment.get("specific_condition_name") or "") or subject
     if not about:
         return None
     return the_latest_of(the_visits_between(visits, when, held_on, about))

@@ -36,7 +36,11 @@ from sampling.hold_the_weight_to_its_rate import (
     Weighing,
     _as_the_record_writes_it,
 )
-from sampling.redraw_the_shared_panel import _restate_the_timeline, _restate_throughout
+from sampling.restate_what_quotes_a_figure import (
+    Restated,
+    the_passages_restated,
+    the_planned_entry,
+)
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
@@ -62,6 +66,16 @@ A_WASTING_ILLNESS_TAKES = 0.09
 LOSES_AT_MOST_PER_DAY = TISSUE_CHANGES_AT_MOST_PER_DAY
 # Below this a body is not a body, whatever the arithmetic says.
 NOBODY_WEIGHS_UNDER_KG = 28.0
+# How a passage names the weight the scale read, and what in front of the name says it read
+# something else: a birth weight and a target weight are not what the patient weighs today.
+A_PASSAGE_NAMES_THE_WEIGHT = r"(?:weigh(?:s|ed|ing|t)|\bwt\b)"
+NOT_THE_WEIGHT_RECORDED = re.compile(
+    r"(?:birth|dry|ideal|target|goal|usual|baseline|pre-?morbid|estimated|expected)\s*$", re.I)
+# The index that follows from the weight and the height, which moves with the weight. A passage
+# naming a threshold rather than a measurement -- "BMI below 18.5" -- is left where it stands.
+A_PASSAGE_NAMES_THE_INDEX = (r"(?:BMI|body mass index)"
+                             r"(?![^\d\n]{0,14}?(?:below|above|under|over|target|goal|"
+                             r"\u2265|\u2264|<|>))")
 
 
 def _sections(encounter: Dict[str, Any]) -> List[str]:
@@ -169,17 +183,46 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> int:
     return moved
 
 
-def _write(patient: Dict[str, Any], weighing: Weighing, wanted: float) -> None:
-    """Put one weight into the record, and into whatever the note said about it."""
-    from sampling.redraw_the_shared_panel import Restated
+def _the_index_restated(event: Dict[str, Any], was: float, wanted: float) -> Optional[Restated]:
+    """The body mass index that followed from the old weight, and the one that follows now.
 
-    was = _as_the_record_writes_it(weighing.weight)
+    Args:
+        event: The visit, read for the height the index is taken against.
+        was: The weight the visit recorded.
+        wanted: The weight it records now.
+
+    Returns:
+        The index to restate, or `None` where the visit records no height to take one against.
+    """
+    height = (event.get("vitals") or {}).get("height_cm")
+    if not height:
+        return None
+    metres = float(height) / 100.0
+    if metres <= 0:
+        return None
+    return Restated(A_PASSAGE_NAMES_THE_INDEX, round(was / metres ** 2, 1),
+                    f"{wanted / metres ** 2:.1f}")
+
+
+def _write(patient: Dict[str, Any], weighing: Weighing, wanted: float) -> None:
+    """Put one weight into the record, and into whatever the note said about it.
+
+    The index the note works out from the weight moves with it. A quotation is found by what it
+    measures rather than by how it is written, because a note states a weight of `55.0` where the
+    visit records `55`, and that spelling left one of these passages behind.
+    """
+    was = weighing.weight
     (weighing.event.get("vitals") or {})["weight_kg"] = wanted
     weighing.weight = wanted
-    restated = [Restated(("weight", "wt", "weighs", "weighing"), "kg", was,
-                         _as_the_record_writes_it(wanted))]
-    _restate_throughout(weighing.event, restated)
-    _restate_the_timeline(patient, weighing.event, restated)
+    restated = [Restated(A_PASSAGE_NAMES_THE_WEIGHT, was, _as_the_record_writes_it(wanted),
+                         NOT_THE_WEIGHT_RECORDED)]
+    index = _the_index_restated(weighing.event, was, wanted)
+    if index is not None:
+        restated.append(index)
+    the_passages_restated(weighing.event, restated)
+    planned = the_planned_entry(patient, (weighing.event.get("metadata") or {}).get("event_index"))
+    if planned is not None:
+        the_passages_restated(planned, restated)
 
 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:

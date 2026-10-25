@@ -27,11 +27,18 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
 from data.corpus_files import write
+from sampling.restate_what_quotes_a_figure import (
+    Restated,
+    it_is_quoted_in,
+    the_passages_restated,
+    the_planned_entry,
+    the_substitutions_in,
+)
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
@@ -54,9 +61,8 @@ PER_LITRE_ABOVE = 25.0
 # A haematocrit runs about three times the haemoglobin as a percentage.
 HAEMATOCRIT_MULTIPLE = 3.0
 STEPS = 20
-# How a passage names each analyte, and what a note may put between the name and the figure: a
-# colon, "of", "rose to", a bracket. The name is required, because the figures these reports hold
-# are also a dosing interval and a cell count -- a visit reporting a haemoglobin of 12 orders
+# How a passage names each analyte. The name is required, because the figures these reports hold are
+# also a dosing interval and a cell count -- a visit reporting a haemoglobin of 12 orders
 # "ceftriaxone 2 g every 12" hours and reports "Urine microscopy: 12" white cells in the same note.
 A_PASSAGE_NAMES_THE_HAEMOGLOBIN = r"(?:ha?emoglobin|\bHb\b)"
 # A mean cell haemoglobin, a glycated one and a urine dipstick all carry the word, and none of them
@@ -65,25 +71,8 @@ NOT_THE_CONCENTRATION_IN_PROSE = re.compile(
     r"(?:mean (?:cell|corpuscular)|corpuscular|glyc(?:ated|osylated)|f[oe]etal|free|plasma|"
     r"urinary|urine)\s*$", re.I)
 A_PASSAGE_NAMES_THE_HAEMATOCRIT = r"(?:h(?:a)?ematocrit|\bHct\b|packed cell volume|\bPCV\b)"
-BEFORE_THE_FIGURE = r"[^\d\n]{0,14}?"
-A_STATED_FIGURE = r"(\d+(?:\.\d+)?)"
-# A passage and the report it quotes spell one reading two ways -- a note states a haemoglobin of
-# `12.0` where its own report holds `12` -- so a quotation is recognised by what it measures rather
-# than by how it is written, and is rewritten to read exactly as the report now does.
-A_FIGURE_ROUNDS_WITHIN = 0.05
-# A passage that calls its reading normal in the same breath -- "Hb 16.0 g/dL (normal)" -- has to
-# stop calling it that once the reading is one the disease leaves. The word has to sit immediately
-# after the figure and its unit, so that a reading beside "WBC normal" does not take that word.
-A_READING_CALLED_NORMAL = re.compile(r"^\s*(?:g/dL)?\s*[(\[,;-]?\s*(normal)\b", re.I)
+# Below this a haemoglobin is not a normal one, whatever the passage beside it calls it.
 A_NORMAL_HAEMOGLOBIN_FROM = 12.0
-
-
-class Restated(NamedTuple):
-    """One analyte's figure, as a report wrote it and as it now reads."""
-
-    names: str
-    was: float
-    now: str
 
 
 def _value_of(metric: Dict[str, Any]) -> Optional[float]:
@@ -132,116 +121,6 @@ def _the_figure_in(metric: Dict[str, Any]) -> str:
     return found.group(1) if found else ""
 
 
-def the_figure_restated(prose: str, restated: Restated) -> str:
-    """One passage with a named analyte's figure rewritten, and every other figure left alone.
-
-    Args:
-        prose: The passage.
-        restated: The analyte, the figure its report used to hold and the figure it holds now.
-
-    Returns:
-        The passage, restated.
-    """
-    quoted = re.compile(rf"({restated.names}{BEFORE_THE_FIGURE}){A_STATED_FIGURE}", re.I)
-    settled = prose
-    for found in reversed(list(quoted.finditer(prose))):
-        if abs(float(found.group(2)) - restated.was) > A_FIGURE_ROUNDS_WITHIN:
-            continue
-        if NOT_THE_CONCENTRATION_IN_PROSE.search(prose[:found.start(1)]):
-            continue
-        settled = _the_normality_settled(settled, found.end(2), float(restated.now))
-        settled = settled[:found.start(2)] + restated.now + settled[found.end(2):]
-    return settled
-
-
-def _the_normality_settled(prose: str, closes: int, value: float) -> str:
-    """One passage that stops calling its reading normal where the reading no longer is.
-
-    Args:
-        prose: The passage.
-        closes: Where the reading's figure ends.
-        value: The figure the report holds now.
-
-    Returns:
-        The passage, with a reading below the normal range called low instead of normal.
-    """
-    if value >= A_NORMAL_HAEMOGLOBIN_FROM:
-        return prose
-    found = A_READING_CALLED_NORMAL.match(prose[closes:])
-    if found is None:
-        return prose
-    opens = closes + found.start(1)
-    return prose[:opens] + "low" + prose[opens + len(found.group(1)):]
-
-
-def the_passages_restated(holder: Any, restatements: Sequence[Restated]) -> int:
-    """Rewrite every passage of a record that quotes a figure its reports no longer hold, in place.
-
-    Args:
-        holder: Any part of a record that holds prose, changed in place.
-        restatements: The figures that moved.
-
-    Returns:
-        How many passages changed.
-    """
-    if isinstance(holder, dict):
-        entries: Any = list(holder.items())
-    elif isinstance(holder, list):
-        entries = list(enumerate(holder))
-    else:
-        return 0
-    changed = 0
-    for key, value in entries:
-        if not isinstance(value, str):
-            changed += the_passages_restated(value, restatements)
-            continue
-        settled = value
-        for restated in restatements:
-            settled = the_figure_restated(settled, restated)
-        if settled != value:
-            holder[key] = settled
-            changed += 1
-    return changed
-
-
-def the_substitutions_in(moved: Sequence[Restated]) -> Tuple[List[Restated], List[Restated]]:
-    """The figures a passage can be restated from, and the ones too ambiguous to restate.
-
-    Two reports at one visit can hold the same figure and want different ones -- a haematocrit of
-    26.3 in two panels of one admission -- and a passage quoting it cannot be told which report it
-    means, so that figure is left alone for a reading by hand.
-
-    Args:
-        moved: Every figure the visit's reports moved.
-
-    Returns:
-        The unambiguous substitutions, and the figures two reports could have written.
-    """
-    now_by: Dict[Tuple[str, float], str] = {}
-    for item in moved:
-        if not item.now or abs(item.was - float(item.now)) <= A_FIGURE_ROUNDS_WITHIN:
-            continue
-        if now_by.setdefault((item.names, item.was), item.now) != item.now:
-            now_by[(item.names, item.was)] = ""
-    return ([Restated(names, was, now) for (names, was), now in now_by.items() if now],
-            [Restated(names, was, "") for (names, was), now in now_by.items() if not now])
-
-
-def it_is_quoted_in(holder: Any, restated: Restated) -> bool:
-    """Whether any passage here states this analyte at the figure its report used to hold.
-
-    Args:
-        holder: Any part of a record that holds prose.
-        restated: The analyte and the figure a report has moved.
-
-    Returns:
-        `True` where a passage quotes it, so that a figure left for a hand is one worth reading.
-    """
-    quoted = re.compile(rf"{restated.names}{BEFORE_THE_FIGURE}{A_STATED_FIGURE}", re.I)
-    return any(abs(float(found.group(1)) - restated.was) <= A_FIGURE_ROUNDS_WITHIN
-               for found in quoted.finditer(json.dumps(holder, ensure_ascii=False)))
-
-
 def _the_passages_settled(passages: Sequence[Any], settled: Sequence[Restated],
                           ambiguous: Sequence[Restated]) -> Counter:
     """Restate every passage that quotes a figure its reports have moved, in place."""
@@ -254,12 +133,6 @@ def _the_passages_settled(passages: Sequence[Any], settled: Sequence[Restated],
     if by_hand:
         done["a figure two reports could have written, left for a reading by hand"] = by_hand
     return done
-
-
-def the_planned_entry(patient: Dict[str, Any], index: Any) -> Optional[Dict[str, Any]]:
-    """The planned timeline's entry for one visit, by the number it carries."""
-    return next((entry for entry in patient.get("expected_event_timeline") or []
-                 if entry.get("event_index") == index), None)
 
 
 def hold(patient: Dict[str, Any], events: List[Dict[str, Any]]) -> Counter:
@@ -305,7 +178,8 @@ def _the_reading_moved(metric: Dict[str, Any], value: float) -> Restated:
     was = _value_of(metric) or 0.0
     metric["observed_value"] = _as_written(metric, value)
     metric["is_abnormal"] = True
-    return Restated(A_PASSAGE_NAMES_THE_HAEMOGLOBIN, was, _the_figure_in(metric))
+    return Restated(A_PASSAGE_NAMES_THE_HAEMOGLOBIN, was, _the_figure_in(metric),
+                    NOT_THE_CONCENTRATION_IN_PROSE, A_NORMAL_HAEMOGLOBIN_FROM)
 
 
 def _the_series_moved(patient: Dict[str, Any], event: Dict[str, Any],

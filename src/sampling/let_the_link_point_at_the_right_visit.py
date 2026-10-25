@@ -45,6 +45,8 @@ from typing import Any, Dict, List, NamedTuple, Optional, Set, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import semantic_checks as checks
+
 from data.corpus_files import write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.what_a_chat_topic_is_coded_as import (
@@ -282,6 +284,30 @@ def past_sessions_that_are_earlier(record: Dict[str, Any]) -> int:
     return dropped
 
 
+def one_visit_cited_once(record: Dict[str, Any]) -> int:
+    """Collapse every citation list that holds one visit twice, in place.
+
+    Re-pointing a citation at a visit the segment already cites leaves the list naming it twice,
+    and nothing downstream reads a repeated citation as anything but a fault. The order the record
+    held is kept, because a list is read as the order the conversation reaches for its visits.
+
+    Args:
+        record: The patient's conversations, corrected in place.
+
+    Returns:
+        How many lists were collapsed.
+    """
+    collapsed = 0
+    for session in record.get("sessions") or []:
+        for segment in session.get("segments") or []:
+            held = [int(index) for index in segment.get("linked_emr_event_indices") or []]
+            once = list(dict.fromkeys(held))
+            if once != held:
+                segment["linked_emr_event_indices"] = once
+                collapsed += 1
+    return collapsed
+
+
 def links_pointed_at_the_right_visit(record: Dict[str, Any],
                                      held: Dict[int, Tuple[float, Dict[str, Any]]],
                                      learned: Learned) -> Dict[str, int]:
@@ -311,6 +337,14 @@ def links_pointed_at_the_right_visit(record: Dict[str, Any],
     return counted
 
 
+def _what_was_coded(encounter: Dict[str, Any]) -> str:
+    """What one visit was about, as the viewer reads it: its own condition and its diagnoses."""
+    metadata = encounter.get("metadata") or {}
+    return " ; ".join([str(metadata.get("linked_condition") or "")]
+                      + [str(diagnosis.get("name") or "")
+                         for diagnosis in metadata.get("diagnoses") or ()])
+
+
 def _the_links_of(segment: Dict[str, Any], conversation: Asked,
                   learned: Learned) -> Dict[str, int]:
     """Correct one segment's links, and say which correction each one took."""
@@ -331,9 +365,22 @@ def _the_links_of(segment: Dict[str, Any], conversation: Asked,
             if instead is None:
                 if _would_orphan_a_dispatch(segment, named, conversation):
                     continue
+                if checks.same_condition(named, _what_was_coded(conversation.behind[index][1])):
+                    # The viewer reads this visit as recording the illness, on a word the two
+                    # names share, and `check_emergency_visit_unlinked` asks for exactly this
+                    # citation. Dropping it trades one finding for another.
+                    continue
                 stands_on_its_own(segment)
                 counted["left standing alone"] += 1
                 return counted
+            # Already grounded where this pass would ground it. The citation beside it belongs to
+            # `let_the_chat_cite_the_visit_it_is_about`, which adds the later visit for a problem
+            # by the viewer's own reading of what the same illness is; this pass reads that visit
+            # as nowhere near, and re-pointing it only hands the link back and forth between the
+            # two for as long as either is run. The `brought forward` branch below yields for the
+            # same reason.
+            if instead in (segment.get("linked_emr_event_indices") or []):
+                continue
             _repointed(segment, index, instead)
             counted["pointed elsewhere"] += 1
         elif was - conversation.when > A_CITATION_GOES_STALE_AFTER_DAYS:
@@ -470,7 +517,8 @@ def settled(record: Dict[str, Any], encounters: List[Dict[str, Any]],
     """
     held = visits_of(encounters)
     counted = {"pointed elsewhere": 0, "brought forward": 0, "left standing alone": 0,
-               "spread off one visit": 0, "past session that was not past": 0}
+               "one visit cited twice": 0, "spread off one visit": 0,
+               "past session that was not past": 0}
     # Every state the record has been in. One sweep's corrections can be another's to undo --
     # spreading a citation off an over-used visit frees it to be the nearest fitting one again --
     # so a record can flip between two states for as many sweeps as it is given. Stopping when a
@@ -481,6 +529,7 @@ def settled(record: Dict[str, Any], encounters: List[Dict[str, Any]],
     been = {held_at_first}
     for _ in range(A_RECORD_SETTLES_WITHIN_SWEEPS):
         took = links_pointed_at_the_right_visit(record, held, learned)
+        took["one visit cited twice"] = one_visit_cited_once(record)
         took["spread off one visit"] = citations_spread(record, held, learned)
         took["past session that was not past"] = past_sessions_that_are_earlier(record)
         now = what_each_segment_cites(record)

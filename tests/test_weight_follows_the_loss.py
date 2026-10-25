@@ -94,3 +94,68 @@ def test_the_patient_baseline_follows_the_last_weight() -> None:
 
 def test_an_empty_record_moves_nothing() -> None:
     assert settled(dict(PATIENT), []) == 0
+
+
+# ---- carrying the fall into what quoted it ---------------------------------------------------------
+
+A_STATED_LOSS = "Three-week history of marked weight loss and oral thrush."
+
+
+def _run_quoting(said: str) -> List[Dict[str, Any]]:
+    """A frozen run whose last visit states the loss and quotes its own weight in `said`."""
+    run = frozen_run(A_STATED_LOSS)
+    run[-1]["note"]["note"]["objective"] = said
+    run[-1]["vitals"]["height_cm"] = 172.0
+    return run
+
+
+def _as_the_chart_writes_it(weight: float) -> str:
+    """One weight written as the chart writes it, which is to one decimal place at most."""
+    return f"{weight:g}" if weight == int(weight) else f"{weight:.1f}"
+
+
+def test_a_passage_quoting_the_weight_is_restated_with_it() -> None:
+    """A note stating a weight the visit no longer records contradicts its own chart."""
+    encounters = _run_quoting("Weight 101.1 kg, height 172.0 cm.")
+    settled(dict(PATIENT), encounters)
+    held = _as_the_chart_writes_it(encounters[-1]["vitals"]["weight_kg"])
+    assert f"Weight {held} kg" in encounters[-1]["note"]["note"]["objective"]
+    assert "101.1" not in encounters[-1]["note"]["note"]["objective"]
+
+
+def test_a_passage_and_the_chart_spelling_one_weight_two_ways_still_agree() -> None:
+    """A note states `101.0` where the chart records `101`, which a text match walked past.
+
+    EV000148's eighteenth visit was left reading "Weight 55.0 kg" against a chart that had moved
+    it to 52.1, because the chart writes a whole number without its decimal place.
+    """
+    encounters = frozen_run(A_STATED_LOSS)
+    for encounter in encounters:
+        encounter["vitals"]["weight_kg"] = 101.0
+    encounters[-1]["note"]["note"]["objective"] = "Weight 101.0 kg on the ward scale."
+    settled({**PATIENT, "weight_kg": 101.0}, encounters)
+    assert "Weight 101.0 kg" not in encounters[-1]["note"]["note"]["objective"]
+    held = _as_the_chart_writes_it(encounters[-1]["vitals"]["weight_kg"])
+    assert f"Weight {held} kg" in encounters[-1]["note"]["note"]["objective"]
+
+
+def test_the_index_the_note_works_out_falls_with_the_weight() -> None:
+    """A body mass index follows from the weight and the height, so it moves with the weight."""
+    encounters = _run_quoting("Weight 101.1 kg, height 172.0 cm (BMI 34.2).")
+    settled(dict(PATIENT), encounters)
+    held = encounters[-1]["vitals"]["weight_kg"]
+    assert f"(BMI {held / 1.72 ** 2:.1f})" in encounters[-1]["note"]["note"]["objective"]
+
+
+def test_an_index_named_as_a_threshold_is_left_where_it_stands() -> None:
+    """"BMI below 34.2" is what the ward is aiming at, not what the scale and the tape say."""
+    encounters = _run_quoting("Weight 101.1 kg. Aim for a BMI below 34.2 over the year.")
+    settled(dict(PATIENT), encounters)
+    assert "BMI below 34.2" in encounters[-1]["note"]["note"]["objective"]
+
+
+def test_a_weight_that_is_not_todays_is_left_where_it_stands() -> None:
+    """A birth weight and a target weight are not what the scale read at this visit."""
+    encounters = _run_quoting("Weight 101.1 kg. Target weight 101.1 kg discussed.")
+    settled(dict(PATIENT), encounters)
+    assert "Target weight 101.1 kg" in encounters[-1]["note"]["note"]["objective"]

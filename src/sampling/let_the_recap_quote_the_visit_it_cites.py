@@ -214,7 +214,9 @@ def settled(segment: Dict[str, Any], asked_on: float, visits: Dict[int, Visit]) 
 # visits named here are the most recent before the chat for the illness the chat is actually about,
 # so nothing is left ungrounded and no citation is left staler than another.
 AS_THE_SEGMENT_SHOULD_CITE: Dict[str, Tuple[Tuple[str, str, Tuple[int, ...]], ...]] = {
-    "PT000045": (("S-015", "SEG-02", (9,)),
+    # Visit 13 codes this record's hypertension and its diabetes together and is two hundred and
+    # ten days nearer the chat than visit 9, so a diabetes conversation recalls that one.
+    "PT000045": (("S-015", "SEG-02", (13,)),
                  ("S-016", "SEG-03", (9,))),
     "PT000405": (("S-005", "SEG-01", (3,)),
                  ("S-007", "SEG-01", (3,)),
@@ -229,6 +231,11 @@ AS_THE_SEGMENT_SHOULD_CITE: Dict[str, Tuple[Tuple[str, str, Tuple[int, ...]], ..
     "PT000364": (("S-009", "SEG-01", (12,)),),
     "PT001272": (("S-001", "SEG-01", (2,)),),
     "EV000062": (("S-010", "SEG-01", (15,)),),
+    # A diabetes chat holding the hypertensive urgency of visit 22, twelve days before it, while
+    # the uncontrolled diabetes of visit 20 sits uncited. Its sibling in the sitting before it is
+    # a retrieval about the blood pressure and keeps visit 20: a retrieval reads whichever visit
+    # holds the detail it is asking after, which is where this record's blood pressures are.
+    "PT000330": (("S-015", "SEG-01", (20,)),),
 }
 
 

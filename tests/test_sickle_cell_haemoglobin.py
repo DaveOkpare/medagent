@@ -2,12 +2,8 @@
 
 import pytest
 
-from sampling.hold_sickle_cell_haemoglobin import (
-    Restated,
-    has_sickle_cell_disease,
-    hold,
-    the_figure_restated,
-)
+from sampling.hold_sickle_cell_haemoglobin import has_sickle_cell_disease, hold
+from sampling.restate_what_quotes_a_figure import Restated, the_figure_restated
 
 DISEASE = {"mrn_no": "PT1", "age": 24, "sex": "F",
            "medical_conditions": ["Sickle Cell Disease", "Hypertension"]}

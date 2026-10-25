@@ -33,7 +33,11 @@ from sampling import hold_a_reading_to_its_rate as hold
 from sampling.what_the_record_denies import reported_in
 from sampling.hold_a_reading_to_its_rate import Series
 from sampling.hold_sickle_cell_haemoglobin import (
+    A_NORMAL_HAEMOGLOBIN_FROM,
     A_PASSAGE_NAMES_THE_HAEMOGLOBIN,
+    NOT_THE_CONCENTRATION_IN_PROSE,
+)
+from sampling.restate_what_quotes_a_figure import (
     Restated,
     the_passages_restated,
     the_planned_entry,
@@ -330,7 +334,9 @@ def _the_haemoglobin_restated(patient: Dict[str, Any], encounter: Dict[str, Any]
     for metric in concentrations_in([encounter]):
         was = held.get(id(metric))
         if was is not None:
-            moved.append(Restated(A_PASSAGE_NAMES_THE_HAEMOGLOBIN, was, _the_figure_written(metric)))
+            moved.append(Restated(A_PASSAGE_NAMES_THE_HAEMOGLOBIN, was,
+                                  _the_figure_written(metric),
+                                  NOT_THE_CONCENTRATION_IN_PROSE, A_NORMAL_HAEMOGLOBIN_FROM))
     settled, _ = the_substitutions_in(moved)
     if not settled:
         return 0

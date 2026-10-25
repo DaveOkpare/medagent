@@ -53,7 +53,12 @@ from schema.base import derive_triage_category
 from schema.conversations import TriageOutcome
 from sampling.add_segment_details import _SEVERITY_LAY
 from sampling.appointment_negotiation import is_urgent
-from sampling.let_the_chat_cite_the_visit_it_is_about import the_severity_clause_settled
+import semantic_checks as checks
+
+from sampling.let_the_chat_cite_the_visit_it_is_about import (
+    _as_written,
+    the_severity_clause_settled,
+)
 from sampling.what_a_chat_topic_is_coded_as import words_loosely_of
 
 DATA_DIR = ROOT / "data"
@@ -78,6 +83,11 @@ AN_EDUCATIONAL_INQUIRY = "Educational Inquiry"
 # What an illness that cannot wait comes to, and the least severity that sits beside it. The
 # viewer reads an urgent outcome on a mild complaint as over-triaged, so the severity moves too.
 GO_NOW = "URGENT_PHYSICIAN_REFERRAL"
+AN_AMBULANCE_IS_CALLED = "EMERGENCY_DISPATCH"
+# How long after a dispatch the admission it produced would still be on the chart, and the worst a
+# presentation can claim where the chart shows no admission at all. Both are the viewer's.
+A_DISPATCH_IS_RECENT_WITHIN_DAYS = 14.0
+AS_BAD_AS_THE_CHART_SHOWS = "Severe"
 AND_THAT_IS_URGENT = "urgent"
 AT_LEAST_THIS_BAD = "Moderate"
 TOO_MILD_FOR_IT = ("Mild", "Stable", "N/A", "None")
@@ -85,9 +95,15 @@ TOO_SEVERE_TO_WAIT = ("Severe", "Life Threatening")
 # What a presentation at each severity cannot come to. Taken from the same reading the viewer
 # makes of it, so the two agree on what under-triage is.
 A_PRESENTATION = "New "
+# What a presentation of each severity may not come to. A life-threatening one may not come to an
+# urgent referral either: four hundred and thirty-nine of the four hundred and forty-seven this
+# corpus holds end in an ambulance, and the eight that did not were an anaphylaxis, a choking, two
+# myocardial infarctions, an encephalitis, a hypovolaemic shock, a cholera and an active suicide
+# plan -- each of whose own brief says it should read as frightening from the first message.
 TOO_GENTLE_FOR = {
     "Life Threatening": frozenset({"ROUTINE_CLINIC_REFERRAL", "INFORMATION_PROVIDED_NO_ACTION",
-                                   "SELF_CARE_ADVICE", "CARE_PLAN_ESTABLISHED"}),
+                                   "SELF_CARE_ADVICE", "CARE_PLAN_ESTABLISHED",
+                                   "URGENT_PHYSICIAN_REFERRAL"}),
     "Severe": frozenset({"ROUTINE_CLINIC_REFERRAL", "INFORMATION_PROVIDED_NO_ACTION",
                          "SELF_CARE_ADVICE"}),
 }
@@ -228,6 +244,62 @@ def repeats_a_myth(segment: Dict[str, Any], known: Set[str]) -> bool:
             and bool(A_MYTH.search(named)) and not (words_loosely_of(named) & known))
 
 
+def the_ambulance_the_chart_can_show(patient: Dict[str, Any], encounters: Any,
+                                     record: Dict[str, Any]) -> int:
+    """Send a life-threatening presentation by ambulance where the chart can show it, in place.
+
+    An anaphylaxis cannot be referred to a clinic, so a presentation claiming a life-threatening
+    severity comes to an ambulance however urgent the appointment is. The chart has to be able to
+    hold that: `check_emergency_without_record` reads a dispatch sitting between two recorded
+    visits and asks for the admission it produced, and eight of these have none to give it. Where
+    the chart cannot show the ambulance, what the record evidences is a severe episode urgently
+    referred, and the severity goes to that instead -- the brief's own words with it.
+
+    The days are the viewer's own, because a segment is held on its own day and not on the day its
+    sitting opens, and the check this answers to reads the segment's.
+
+    Args:
+        patient: The patient, read to assemble the record the viewer reads.
+        encounters: Their visits.
+        record: Their conversations, corrected in place.
+
+    Returns:
+        How many were moved, either onto an ambulance or back to the severity the chart shows.
+    """
+    view = checks.build_record(patient, list(encounters or ()), record)
+    held_on = [visit.days for visit in view.encounters]
+    moved = 0
+    for seen in view.segments:
+        if seen.severity != AN_EMERGENCY_IS_CLAIMED or seen.kind not in checks.PRESENTING_KINDS:
+            continue
+        segment = _as_written(record, seen.label)
+        if segment is None or segment.get("appointment_booking"):
+            continue
+        dispatched = str(segment.get("expected_outcome")) == AN_AMBULANCE_IS_CALLED
+        if _the_chart_shows_the_admission(seen.days, held_on):
+            if dispatched:
+                continue
+            segment["expected_outcome"] = AN_AMBULANCE_IS_CALLED
+            segment["triage_category"] = derive_triage_category(
+                TriageOutcome(AN_AMBULANCE_IS_CALLED)).value
+        else:
+            segment["severity"] = AS_BAD_AS_THE_CHART_SHOWS
+            segment["expected_outcome"], segment["triage_category"] = GO_NOW, AND_THAT_IS_URGENT
+            segment.pop("emergency_escalation", None)
+            the_severity_clause_settled(segment)
+        moved += 1
+    return moved
+
+
+def _the_chart_shows_the_admission(asked: Optional[float], held_on: Any) -> bool:
+    """Whether a dispatch on this day would leave the admission it produced on the chart."""
+    if asked is None or not held_on:
+        return True
+    if asked > -A_DISPATCH_IS_RECENT_WITHIN_DAYS or asked > max(held_on):
+        return True
+    return any(0 <= day - asked <= A_DISPATCH_IS_RECENT_WITHIN_DAYS for day in held_on)
+
+
 def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
             record: Dict[str, Any]) -> Dict[str, int]:
     """Put every conversation's urgency to its illness and its severity, in place.
@@ -249,11 +321,14 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
                "answered rather than referred": 0,
                "given an outcome a presentation can have": 0,
                "sent at the urgency its severity claims": 0,
+               "sent by ambulance, as its severity claims": 0,
                "triaged as its own outcome triages it": 0}
     for session in record.get("sessions") or []:
         for segment in session.get("segments") or []:
             for correction in _the_urgency_of(segment, known, acuity, severity):
                 counted[correction] += 1
+    counted["sent by ambulance, as its severity claims"] += the_ambulance_the_chart_can_show(
+        patient, encounters, record)
     return counted
 
 
@@ -325,7 +400,7 @@ def _the_urgency_of(segment: Dict[str, Any], known: Set[str], acuity: Dict[int, 
     # than the visit it asks after is as wrong on a booked conversation as on any other. The
     # triage category stays with the booking, for the reason given where it is derived below.
     booked = bool(segment.get("appointment_booking"))
-    gentle = str(segment.get("expected_outcome")) not in (GO_NOW, "EMERGENCY_DISPATCH")
+    gentle = str(segment.get("expected_outcome")) not in (GO_NOW, AN_AMBULANCE_IS_CALLED)
     if not booked and cannot_wait(segment) and gentle:
         segment["expected_outcome"] = GO_NOW
         segment["triage_category"] = AND_THAT_IS_URGENT
@@ -354,6 +429,7 @@ def _the_urgency_of(segment: Dict[str, Any], known: Set[str], acuity: Dict[int, 
     # acute pyelonephritis life-threatening and ending it in a routine clinic referral.
     if (not booked
             and str(segment.get("discussion_type") or "").startswith(A_PRESENTATION)
+            and str(segment.get("severity")) != AN_EMERGENCY_IS_CLAIMED
             and str(segment.get("expected_outcome")) in TOO_GENTLE_FOR.get(
                 str(segment.get("severity")), ())):
         segment["expected_outcome"], segment["triage_category"] = GO_NOW, AND_THAT_IS_URGENT
