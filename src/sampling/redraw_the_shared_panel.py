@@ -490,8 +490,10 @@ def redraw_panel(patient: Dict[str, Any], event: Dict[str, Any],
 # ---- restating the words that quote a figure ------------------------------------------------------
 
 # A unit that does not say on its own which measurement a figure belongs to: an oxygen saturation and
-# a neutrophil percentage are both written in per cent.
-SHARED_UNITS = frozenset({"", "%", "s", "sec", "secs", "second", "seconds"})
+# a neutrophil percentage are both written in per cent. Twelve measurements in this corpus are
+# written in grams per decilitre -- a haemoglobin, a mean cell haemoglobin concentration, an
+# albumin, a glucose -- so restating one by its unit alone rewrote the others standing beside it.
+SHARED_UNITS = frozenset({"", "%", "s", "sec", "secs", "second", "seconds", "g/dl"})
 
 
 def _the_exponent_pattern(unit: str) -> Optional[str]:

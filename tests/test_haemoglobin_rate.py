@@ -2,6 +2,7 @@
 
 import re
 
+from collections import Counter
 from typing import Any, Dict, List, Optional
 
 from sampling.hold_the_haemoglobin_to_its_rate import (
@@ -40,20 +41,20 @@ def figures(encounters: List[Dict[str, Any]]) -> List[float]:
 
 def test_a_rise_no_marrow_could_make_is_brought_back() -> None:
     encounters = [visit("-2 months", 4.4), visit("-1 month", 13.8)]
-    assert settled(dict(PATIENT), encounters)
+    assert settled(dict(PATIENT), encounters, Counter())
     older, newer = figures(encounters)
     assert abs(newer - older) <= believable_move(30.0) + 0.05
 
 
 def test_a_rise_a_transfusion_explains_is_left_alone() -> None:
     encounters = [visit("-2 months", 4.4), visit("-1 month", 13.8, "Two units transfused.")]
-    assert settled(dict(PATIENT), encounters) == []
+    assert settled(dict(PATIENT), encounters, Counter()) == []
     assert figures(encounters) == [4.4, 13.8]
 
 
 def test_a_fall_a_haemorrhage_explains_is_left_alone() -> None:
     encounters = [visit("-2 months", 13.0), visit("-1 month", 4.0, "Massive haematemesis.")]
-    assert settled(dict(PATIENT), encounters) == []
+    assert settled(dict(PATIENT), encounters, Counter()) == []
 
 
 def test_a_transfusion_in_the_orders_counts_as_well_as_in_the_note() -> None:
@@ -66,7 +67,7 @@ def test_a_routine_visit_explains_nothing() -> None:
 
 def test_a_slow_climb_over_months_is_left_alone() -> None:
     encounters = [visit("-6 months", 7.0), visit("-1 month", 12.0)]
-    assert settled(dict(PATIENT), encounters) == []
+    assert settled(dict(PATIENT), encounters, Counter()) == []
 
 
 def test_two_draws_on_one_day_may_differ_by_laboratory_variation() -> None:
@@ -86,12 +87,12 @@ def test_a_month_of_marrow_is_not_a_month_plus_a_whole_draw_of_variation() -> No
 
 def test_two_draws_on_one_day_that_cannot_both_be_true_are_settled() -> None:
     encounters = [visit("-1 month", 7.2), visit("-1 month", 14.6)]
-    assert settled(dict(PATIENT), encounters)
+    assert settled(dict(PATIENT), encounters, Counter())
 
 
 def test_the_haematocrit_follows_the_haemoglobin_it_was_printed_beside() -> None:
     encounters = [visit("-2 months", 4.4, haematocrit=13.2), visit("-1 month", 13.8, haematocrit=41.4)]
-    settled(dict(PATIENT), encounters)
+    settled(dict(PATIENT), encounters, Counter())
     for encounter in encounters:
         metrics = {m["name"]: str(m["observed_value"]) for m in encounter["lab_results"][0]["metrics"]}
         haemoglobin = float(metrics["Haemoglobin"].split()[0])
@@ -102,17 +103,17 @@ def test_the_haematocrit_follows_the_haemoglobin_it_was_printed_beside() -> None
 def test_running_the_pass_over_its_own_output_changes_nothing_further() -> None:
     """Replacing "39" with "39.0" inside "39 %" and repeating it gave "39.0.0.0.0 %"."""
     encounters = [visit("-2 months", 4.4, haematocrit=13), visit("-1 month", 13.8, haematocrit=41)]
-    settled(dict(PATIENT), encounters)
+    settled(dict(PATIENT), encounters, Counter())
     once = [str(m["observed_value"]) for e in encounters for m in e["lab_results"][0]["metrics"]]
     for _ in range(3):
-        settled(dict(PATIENT), encounters)
+        settled(dict(PATIENT), encounters, Counter())
     twice = [str(m["observed_value"]) for e in encounters for m in e["lab_results"][0]["metrics"]]
     assert once == twice
 
 
 def test_a_figure_keeps_its_unit_and_spacing_when_it_is_rewritten() -> None:
     encounters = [visit("-2 months", 4.4, haematocrit=13), visit("-1 month", 13.8, haematocrit=41)]
-    settled(dict(PATIENT), encounters)
+    settled(dict(PATIENT), encounters, Counter())
     for encounter in encounters:
         for metric in encounter["lab_results"][0]["metrics"]:
             written = str(metric["observed_value"])
@@ -132,12 +133,12 @@ def test_a_visit_with_no_readable_date_is_passed_over() -> None:
 
 
 def test_an_empty_record_settles_nothing() -> None:
-    assert settled(dict(PATIENT), []) == []
+    assert settled(dict(PATIENT), [], Counter()) == []
 
 
 def test_a_single_reading_has_nothing_to_disagree_with() -> None:
     encounters = [visit("-1 month", 2.9)]
-    assert settled(dict(PATIENT), encounters) == []
+    assert settled(dict(PATIENT), encounters, Counter()) == []
     assert figures(encounters) == [2.9]
 
 
@@ -207,6 +208,60 @@ def test_a_jump_a_denied_bleed_cannot_explain_is_brought_back() -> None:
     """Which of the two readings moves is the sweep's own business; that they end up within a
     month of each other is the invariant."""
     encounters = [visit("-2 months", 4.4), visit("-1 month", 13.8, "No bleeding, no melaena.")]
-    assert settled(dict(PATIENT), encounters)
+    assert settled(dict(PATIENT), encounters, Counter())
     was, now = figures(encounters)
     assert abs(now - was) <= believable_move(30.44)
+
+
+# ---- carrying the move into what quoted it ---------------------------------------------------------
+
+# A pair a marrow cannot get across, where the older reading is the one brought towards the newer.
+TOO_FAR_APART = (4.4, 13.8)
+
+
+def test_a_passage_quoting_the_reading_is_restated_with_it() -> None:
+    """A note stating a haemoglobin its own report no longer holds contradicts the record."""
+    older, newer = TOO_FAR_APART
+    said = f"Full blood count shows haemoglobin {older:g} g/dL (low), reticulocytes 1.1 %."
+    encounters = [visit("-2 months", older, said), visit("-1 month", newer)]
+    tally: Counter = Counter()
+    assert settled(dict(PATIENT), encounters, tally)
+    assert tally["passages restated to the reading now reported"] == 1
+    held = str(encounters[0]["lab_results"][0]["metrics"][0]["observed_value"]).split()[0]
+    assert float(held) != older
+    assert f"haemoglobin {held} g/dL (low)" in encounters[0]["note"]["note"]["objective"]
+
+
+def test_a_passage_and_its_report_spelling_one_reading_two_ways_still_agree() -> None:
+    """A note states `4.40` where its own report holds `4.4`, so the figure is read by value."""
+    older, newer = TOO_FAR_APART
+    encounters = [visit("-2 months", older, f"Hb {older:.2f} g/dL on arrival."),
+                  visit("-1 month", newer)]
+    settled(dict(PATIENT), encounters, Counter())
+    held = str(encounters[0]["lab_results"][0]["metrics"][0]["observed_value"]).split()[0]
+    assert f"Hb {held} g/dL" in encounters[0]["note"]["note"]["objective"]
+
+
+def test_another_measurement_written_in_the_same_unit_is_left_where_it_stands() -> None:
+    """Twelve measurements in this corpus are written in g/dL, the cell concentration among them.
+
+    A figure is this reading only where the passage names it, so restating the haemoglobin leaves a
+    mean cell haemoglobin concentration written as the same figure beside it alone. The two are
+    given one figure here because that is the case a unit alone cannot tell apart.
+    """
+    older, newer = TOO_FAR_APART
+    said = (f"Haemoglobin {older:g} g/dL, mean cell haemoglobin concentration {older:g} g/dL.")
+    encounters = [visit("-2 months", older, said), visit("-1 month", newer)]
+    settled(dict(PATIENT), encounters, Counter())
+    held = str(encounters[0]["lab_results"][0]["metrics"][0]["observed_value"]).split()[0]
+    settled_note = encounters[0]["note"]["note"]["objective"]
+    assert f"mean cell haemoglobin concentration {older:g} g/dL" in settled_note
+    assert f"Haemoglobin {held} g/dL," in settled_note
+
+
+def test_a_reading_that_did_not_move_restates_nothing() -> None:
+    encounters = [visit("-2 months", 8.0, "Haemoglobin 8.0 g/dL, unchanged.")]
+    tally: Counter = Counter()
+    settled(dict(PATIENT), encounters, tally)
+    assert not tally["passages restated to the reading now reported"]
+    assert "Haemoglobin 8.0 g/dL" in encounters[0]["note"]["note"]["objective"]

@@ -21,6 +21,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from collections import Counter
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +32,13 @@ from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling import hold_a_reading_to_its_rate as hold
 from sampling.what_the_record_denies import reported_in
 from sampling.hold_a_reading_to_its_rate import Series
+from sampling.hold_sickle_cell_haemoglobin import (
+    A_PASSAGE_NAMES_THE_HAEMOGLOBIN,
+    Restated,
+    the_passages_restated,
+    the_planned_entry,
+    the_substitutions_in,
+)
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
@@ -104,6 +112,12 @@ def the_unit_put_right(metric: Dict[str, Any]) -> bool:
         return False
     metric["observed_value"] = f"{figure:g} {AS_A_REPORT_STATES_IT}"
     return True
+
+
+def _the_figure_written(metric: Dict[str, Any]) -> str:
+    """The figure a reading opens with, as the report wrote it."""
+    found = A_FIGURE.match(str(metric.get("observed_value") or "").strip())
+    return found.group(0) if found else ""
 
 
 def _figure_of(metric: Dict[str, Any]) -> Optional[float]:
@@ -208,12 +222,14 @@ def _rewritten(metric: Dict[str, Any], figure: float) -> None:
     _written_as(metric, f"{figure:g}")
 
 
-def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> List[Tuple[float, float]]:
+def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
+            tally: Counter) -> List[Tuple[float, float]]:
     """Bring one record's haemoglobins within reach of each other, in place.
 
     Args:
         patient: The patient, read so the written note can be restated with the figures.
         encounters: The patient's whole record.
+        tally: Counter of what else was corrected alongside, updated in place.
 
     Returns:
         One (was, now) for each reading moved.
@@ -226,6 +242,7 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> List[T
     # shows is the new haemoglobin against the old haematocrit, which is not a ratio at all.
     ratios = {id(panel): _the_ratio_shown_by(panel) for encounter in encounters
               for panel in encounter.get("lab_results") or []}
+    held = {id(metric): _figure_of(metric) for metric in concentrations_in(encounters)}
     moved = hold.settled(series, _rewritten)
     _spread_off_the_bounds(readings)
     for _, metric in readings:
@@ -236,6 +253,8 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> List[T
     # two are one measurement in different scales, and any pass that touches either breaks the pair.
     for encounter in encounters:
         _the_panel_restated(patient, encounter, ratios)
+        tally["passages restated to the reading now reported"] += _the_haemoglobin_restated(
+            patient, encounter, held)
     return moved
 
 
@@ -289,6 +308,39 @@ def _the_panel_restated(patient: Dict[str, Any], encounter: Dict[str, Any],
         _restate_the_timeline(patient, encounter, restated)
 
 
+def _the_haemoglobin_restated(patient: Dict[str, Any], encounter: Dict[str, Any],
+                              held: Dict[int, Optional[float]]) -> int:
+    """Bring every passage quoting one visit's haemoglobin to the figure its report now holds.
+
+    The haematocrit beside it is carried through by the panel restatement, which knows a quotation
+    by the measurement named in front of it. A haemoglobin is recognised the same way and never by
+    its unit: twelve measurements in this corpus are written in grams per decilitre, the mean cell
+    haemoglobin concentration and a glucose among them, so a figure is this reading only where the
+    passage says it is.
+
+    Args:
+        patient: The patient, whose planned timeline quotes the reports.
+        encounter: The visit, read for what its reports now hold.
+        held: What each reading held before it moved, by the identity of the reading.
+
+    Returns:
+        How many passages were restated.
+    """
+    moved = []
+    for metric in concentrations_in([encounter]):
+        was = held.get(id(metric))
+        if was is not None:
+            moved.append(Restated(A_PASSAGE_NAMES_THE_HAEMOGLOBIN, was, _the_figure_written(metric)))
+    settled, _ = the_substitutions_in(moved)
+    if not settled:
+        return 0
+    restated = the_passages_restated(encounter.get("note") or {}, settled)
+    planned = the_planned_entry(patient, (encounter.get("metadata") or {}).get("event_index"))
+    if planned is not None:
+        restated += the_passages_restated(planned, settled)
+    return restated
+
+
 def _the_ratio_shown_by(panel: Dict[str, Any]) -> Optional[float]:
     """How many points of haematocrit this panel puts on each gram of haemoglobin.
 
@@ -322,20 +374,20 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     patients_file, emr_file = COHORT_FILES[cohort]
     patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    readings = people = relabelled = 0
+    tally: Counter = Counter()
     for patient in patients:
         encounters = emr.get(patient["mrn_no"]) or []
         # Before anything is compared: a figure read without its unit is compared against a scale
         # it was never in, and the rate this pass holds readings to is a rate in g/dL a week.
-        relabelled += sum(the_unit_put_right(metric)
-                          for metric in concentrations_in(encounters))
-        moved = settled(patient, encounters)
-        readings += len(moved)
-        people += bool(moved)
+        tally["units put right"] += sum(the_unit_put_right(metric)
+                                        for metric in concentrations_in(encounters))
+        moved = settled(patient, encounters, tally)
+        tally["readings held"] += len(moved)
+        tally["patients"] += bool(moved)
     if not dry_run:
         write(DATA_DIR / emr_file, emr)
         write(DATA_DIR / patients_file, patients)
-    return {"readings held": readings, "patients": people, "units put right": relabelled}
+    return {name: count for name, count in tally.items() if count}
 
 
 def main() -> None:

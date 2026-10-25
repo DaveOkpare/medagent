@@ -59,6 +59,11 @@ STEPS = 20
 # are also a dosing interval and a cell count -- a visit reporting a haemoglobin of 12 orders
 # "ceftriaxone 2 g every 12" hours and reports "Urine microscopy: 12" white cells in the same note.
 A_PASSAGE_NAMES_THE_HAEMOGLOBIN = r"(?:ha?emoglobin|\bHb\b)"
+# A mean cell haemoglobin, a glycated one and a urine dipstick all carry the word, and none of them
+# is the concentration in the blood. What stands in front of the name says which measurement it is.
+NOT_THE_CONCENTRATION_IN_PROSE = re.compile(
+    r"(?:mean (?:cell|corpuscular)|corpuscular|glyc(?:ated|osylated)|f[oe]etal|free|plasma|"
+    r"urinary|urine)\s*$", re.I)
 A_PASSAGE_NAMES_THE_HAEMATOCRIT = r"(?:h(?:a)?ematocrit|\bHct\b|packed cell volume|\bPCV\b)"
 BEFORE_THE_FIGURE = r"[^\d\n]{0,14}?"
 A_STATED_FIGURE = r"(\d+(?:\.\d+)?)"
@@ -141,6 +146,8 @@ def the_figure_restated(prose: str, restated: Restated) -> str:
     settled = prose
     for found in reversed(list(quoted.finditer(prose))):
         if abs(float(found.group(2)) - restated.was) > A_FIGURE_ROUNDS_WITHIN:
+            continue
+        if NOT_THE_CONCENTRATION_IN_PROSE.search(prose[:found.start(1)]):
             continue
         settled = _the_normality_settled(settled, found.end(2), float(restated.now))
         settled = settled[:found.start(2)] + restated.now + settled[found.end(2):]
