@@ -41,9 +41,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import semantic_checks as checks
+from clinical_rules import INCAPACITATING_PRESENTATIONS
 
 from data.corpus_files import write
 from sampling.let_the_chat_cite_the_visit_it_is_about import A_SYMPTOM_IS_NOT_AN_ILLNESS
+from sampling.let_the_segment_be_filed_where_its_condition_belongs import (
+    how_the_corpus_files_each_condition,
+)
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = (("patients.json", "emr.json", "session_seeds.json"),
@@ -72,6 +76,13 @@ TREATS_IT_AS_ESTABLISHED = ("Collaborative Care/Lifestyle-Change Program Develop
                             "Explanation/Walkthrough of a Past EMR Visit",
                             "Retrieval/Clarification of a Specific Clinical Detail")
 AN_EDUCATIONAL_INQUIRY = "Educational Inquiry (drug info, myths/beliefs, disease education)"
+# The one discussion type that is a plan, and the one category nothing can be planned for.
+A_PLAN_FOR_LIVING_WITH_IT = "Collaborative Care/Lifestyle-Change Program Development"
+WHAT_CANNOT_WAIT_FOR_A_PLAN = "Emergency & Red-Flag Escalation"
+# An illness whose own name says it is lived with rather than survived, and where the corpus files
+# the rest of them: "Post-Stroke Chronic Disability" sits under neurological health nine times.
+IT_NAMES_A_LONG_ILLNESS = re.compile(r"\bchronic\b|\bdisability\b|\bresidual\b", re.I)
+WHERE_A_LONG_ILLNESS_BELONGS = "Neurological Health (Headache, Seizures, Stroke & Neuropathy)"
 # A condition a long-horizon review suits, a lifelong one ahead of a metabolic one because an adult
 # health review is built around what a patient lives with rather than what they are treated for.
 WHAT_A_REVIEW_SUITS = ("Cerebral Palsy", "Post-polio syndrome / residual paralysis",
@@ -150,6 +161,49 @@ def the_condition_unaccounted_for(named: str, record: str) -> Optional[str]:
     return None
 
 
+@lru_cache(maxsize=1)
+def _how_the_corpus_files_each_condition() -> Dict[str, Any]:
+    """Where this corpus files each condition, read off its own filings."""
+    return how_the_corpus_files_each_condition(
+        [json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+         for _, _, seed_file in COHORT_FILES])
+
+
+def _filed_where_it_belongs(segment: Dict[str, Any]) -> None:
+    """Put a re-topicked conversation in the category its new condition belongs to, in place.
+
+    A plan moved off a red-flag escalation onto an asthma is still filed under escalation until
+    somebody moves it, and `the_filing_settled` will not: it refiles a category only where that
+    category is a rare slip against the condition, and escalation is no slip against an asthma.
+
+    Args:
+        segment: The conversation, refiled in place.
+    """
+    belongs, _ = _how_the_corpus_files_each_condition().get(
+        str(segment.get("specific_condition_name") or ""), ("", frozenset()))
+    if belongs:
+        segment["category"] = belongs
+
+
+def it_plans_for_an_emergency(segment: Dict[str, Any]) -> bool:
+    """Whether a conversation builds a long-horizon plan for something that cannot wait for one.
+
+    A lifestyle-change programme is built for an illness a patient lives with. A hundred and six of
+    them are filed under red-flag escalation -- a care plan for a meningococcal meningitis, for an
+    acute pyelonephritis, for a severe traumatic brain injury -- and the reviewer read every one as
+    a severe illness ending in a routine appointment. The severity and the outcome are not the
+    disagreement: a plan is.
+
+    Args:
+        segment: The conversation.
+
+    Returns:
+        `True` where a plan is being built for a red-flag presentation.
+    """
+    return (str(segment.get("discussion_type") or "").startswith(A_PLAN_FOR_LIVING_WITH_IT)
+            and str(segment.get("category") or "") == WHAT_CANNOT_WAIT_FOR_A_PLAN)
+
+
 def the_condition_a_review_suits(patient: Dict[str, Any]) -> Optional[str]:
     """Which of the patient's own conditions a long-horizon review is built around.
 
@@ -194,6 +248,46 @@ def as_an_educational_inquiry(details: str, named: str, category: str) -> str:
             f"personal complaint that needs triaging. This is a question-answering exchange -- the "
             f"AI should teach, correct misconceptions where relevant, and not manufacture urgency "
             f"that isn't there. {persona}").strip()
+
+
+def the_illness_in(named: str) -> str:
+    """The illness a topic names, before any qualifier a comma introduces.
+
+    A topic carries its illness first and sometimes a qualifier after a comma -- "Down syndrome,
+    adult health review" -- and only the illness is re-topicked. A comma inside a bracket belongs
+    to what the bracket lists: splitting "Severe Malaria with Complications (severe anemia,
+    hypoglycemia)" at it left a plan topicked "Asthma, hypoglycemia)".
+
+    Args:
+        named: The topic, as the segment names it.
+
+    Returns:
+        The illness part of it.
+    """
+    depth = 0
+    for at, letter in enumerate(named):
+        if letter in "([":
+            depth += 1
+        elif letter in ")]":
+            depth = max(0, depth - 1)
+        elif letter == "," and depth == 0:
+            return named[:at]
+    return named
+
+
+def _the_stand_in_speaker_dropped(segment: Dict[str, Any]) -> None:
+    """Take the stand-in speaker off a conversation whose illness no longer needs one, in place.
+
+    Somebody speaks for the patient where the patient cannot: a cerebral malaria, a seizure, an
+    unconsciousness. Re-topicking a plan onto the hypertension the patient lives with leaves the
+    neighbour who ran in with them holding a conversation about blood pressure.
+
+    Args:
+        segment: The conversation, corrected in place.
+    """
+    if segment.get("speaker") and not INCAPACITATING_PRESENTATIONS.search(
+            str(segment.get("specific_condition_name") or "")):
+        segment.pop("speaker", None)
 
 
 def _renamed(segment: Dict[str, Any], instead: str) -> None:
@@ -243,7 +337,8 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
         How many segments were corrected, by the correction each one took.
     """
     held = _the_record_of(patient, encounters)
-    counted = {"clause dropped": 0, "re-topicked": 0, "asked about instead": 0}
+    counted = {"clause dropped": 0, "re-topicked": 0, "asked about instead": 0,
+               "a long illness filed under escalation, refiled": 0}
     for session in record.get("sessions") or []:
         for segment in session.get("segments") or []:
             if took := _the_correction_for(segment, patient, held):
@@ -257,15 +352,29 @@ def _the_correction_for(segment: Dict[str, Any], patient: Dict[str, Any],
                         held: str) -> Optional[str]:
     """Correct one segment's claim, and say which correction it took."""
     named = str(segment.get("specific_condition_name") or "")
-    if not the_condition_unaccounted_for(named, held) or ONLY_ASKED_ABOUT.search(named):
+    if ONLY_ASKED_ABOUT.search(named):
+        return None
+    if not (the_condition_unaccounted_for(named, held) or it_plans_for_an_emergency(segment)):
         return None
     if instead := WITHOUT_THE_CONGENITAL_CLAUSE.get(named):
         _renamed(segment, instead)
         return "clause dropped"
     if not any(shape in str(segment.get("discussion_type")) for shape in TREATS_IT_AS_ESTABLISHED):
         return None
+    if it_plans_for_an_emergency(segment) and IT_NAMES_A_LONG_ILLNESS.search(named):
+        # A plan for a chronic post-stroke disability is what a lifestyle programme is for. Five of
+        # them are filed under red-flag escalation, which is the only place that name is ever
+        # filed, so `the_filing_settled` reads no outlier to move; the corpus files the same thing
+        # under neurological health as "Post-Stroke Chronic Disability". The filing is the fault.
+        segment["category"] = WHERE_A_LONG_ILLNESS_BELONGS
+        return "a long illness filed under escalation, refiled"
     if suited := the_condition_a_review_suits(patient):
-        _renamed(segment, named.replace(named.split(",")[0], suited, 1))
+        instead = named.replace(the_illness_in(named), suited, 1)
+        if instead == named and not it_plans_for_an_emergency(segment):
+            return None
+        _renamed(segment, instead)
+        _filed_where_it_belongs(segment)
+        _the_stand_in_speaker_dropped(segment)
         return "re-topicked"
     segment["details"] = as_an_educational_inquiry(str(segment.get("details") or ""), named,
                                                   str(segment.get("category") or ""))

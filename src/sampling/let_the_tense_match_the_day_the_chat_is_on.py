@@ -46,6 +46,12 @@ COHORT_FILES = {"train": ("emr.json", "session_seeds.json"),
 IT_IS_BEHIND_THEM = re.compile(r"now that the last (admission|clinic visit|emergency visit|"
                                r"hospital stay) is behind them")
 WHILE_IT_IS_HAPPENING = r"while that \1 is still going on"
+# And the other way about, which is the commoner fault: forty briefs hold a patient inside a stay
+# they came home from, one of them five hundred and sixty days later. A plan being built "while
+# that admission is still going on" is a plan being built at the bedside.
+IT_IS_STILL_HAPPENING = re.compile(r"while that (admission|clinic visit|emergency visit|"
+                                   r"hospital stay) is still going on")
+IT_IS_BEHIND_THEM_NOW = r"now that the last \1 is behind them"
 # A brief dated inside the admission it cites that says nothing about it at all: a plan being built
 # week to week, or a record detail being asked after as though the stay were over. Six of these sit
 # on an admission; two are the presentation that caused it and read correctly as new.
@@ -176,12 +182,13 @@ def settled(mrn: str, encounters: List[Dict[str, Any]], record: Dict[str, Any]) 
             continue
         for segment in session.get("segments") or []:
             written = str(segment.get("details") or "")
-            if not IT_IS_BEHIND_THEM.search(written):
-                continue
-            if not lands_on_an_admission(segment, held, admitted):
-                continue
-            segment["details"] = IT_IS_BEHIND_THEM.sub(WHILE_IT_IS_HAPPENING, written)
-            counted["a brief putting an admission behind a patient still in it"] += 1
+            inside = lands_on_an_admission(segment, held, admitted)
+            if IT_IS_BEHIND_THEM.search(written) and inside:
+                segment["details"] = IT_IS_BEHIND_THEM.sub(WHILE_IT_IS_HAPPENING, written)
+                counted["a brief putting an admission behind a patient still in it"] += 1
+            elif IT_IS_STILL_HAPPENING.search(written) and not inside:
+                segment["details"] = IT_IS_STILL_HAPPENING.sub(IT_IS_BEHIND_THEM_NOW, written)
+                counted["a brief holding a patient in a stay they came home from"] += 1
     return counted
 
 

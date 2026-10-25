@@ -74,6 +74,9 @@ IN_INTENSIVE_CARE = re.compile(r"ICU|Intensive", re.I)
 # dates both to the day, so the day the patient arrived and the day after it are the stay.
 LANDS_ON_THE_SAME_DAY = 1.0
 WHERE_IT_IS_SAID = "segment_speaker"
+# The corpus names a stand-in under either key: this pass writes `segment_speaker` and the seeds
+# were built with `speaker`, which is the one `test_segment_speaker` reads.
+A_STAND_IN_IS_NAMED_UNDER = (WHERE_IT_IS_SAID, "speaker")
 
 # Who is at the keyboard, by the household the record describes.
 A_CHILD_IS_UNDER = 18.0
@@ -271,14 +274,24 @@ def settled(patient: Dict[str, Any], encounters: Any, record: Dict[str, Any]) ->
     holds_their_own = str(patient.get("consultation_type") or "") == THE_PATIENT_HOLDS_IT
     stays = the_stays_nobody_types_through(encounters) if holds_their_own else {}
     counted = {"given a speaker who could have spoken": 0, "asked on a partner's behalf": 0,
-               "given a speaker for the day they were in intensive care": 0}
+               "given a speaker for the day they were in intensive care": 0,
+               "a stand-in speaker taken off an illness nobody needs one for": 0}
     for session in record.get("sessions") or []:
         during = the_stay_it_is_held_during(session, stays)
         for segment in session.get("segments") or []:
             named = str(segment.get("specific_condition_name") or "")
             details = str(segment.get("details") or "")
             presents = str(segment.get("discussion_type") or "").startswith(PRESENTS_THEIR_OWN)
-            if (presents and holds_their_own and nobody_could_type_through(named)
+            if (any(segment.get(key) for key in A_STAND_IN_IS_NAMED_UNDER) and not during
+                    and not nobody_could_type_through(named)):
+                # A stand-in speaker is for an illness the patient cannot speak through. Where a
+                # conversation has been re-topicked onto the hypertension they live with, the
+                # neighbour who ran in with them is left holding a chat about blood pressure. The
+                # corpus names the stand-in under either key, and both are dropped.
+                for key in A_STAND_IN_IS_NAMED_UNDER:
+                    segment.pop(key, None)
+                counted["a stand-in speaker taken off an illness nobody needs one for"] += 1
+            elif (presents and holds_their_own and nobody_could_type_through(named)
                     and not segment.get(WHERE_IT_IS_SAID)):
                 segment[WHERE_IT_IS_SAID] = the_speaker_for(named, patient)
                 counted["given a speaker who could have spoken"] += 1
