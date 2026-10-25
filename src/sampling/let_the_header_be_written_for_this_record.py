@@ -165,6 +165,24 @@ A_LINE_FOR_ANOTHER_RECORD: Dict[str, Dict[str, Optional[str]]] = {
     "PT001203": {"education_level": "Tertiary Education (University / Polytechnic)",
                  "health_decision_maker": "Self",
                  "health_literacy": "High Health Literacy (Familiar with clinical concepts)"},
+    # Work inside a bank nobody is hired to without finishing school: eleven tellers, officers and
+    # managers with primary or no formal education, and a twelfth who is a junior officer today on
+    # a subsistence income, which no salaried bank post pays. The corpus's own pairing for a bank
+    # officer at that schooling is a lower-middle income, so hers goes with her education.
+    "PT000727": {"education_level": "Secondary Education"},
+    "PT000852": {"education_level": "Secondary Education"},
+    "PT000879": {"education_level": "Secondary Education"},
+    "PT000983": {"education_level": "Secondary Education"},
+    "PT000998": {"education_level": "Secondary Education"},
+    "PT001029": {"education_level": "Secondary Education"},
+    "PT001107": {"education_level": "Secondary Education"},
+    "PT001190": {"education_level": "Secondary Education"},
+    "PT001211": {"education_level": "Secondary Education",
+                 "socioeconomic_status": "Lower-Middle Income"},
+    "PT001422": {"education_level": "Secondary Education"},
+    "EV000406": {"education_level": "Secondary Education"},
+    "EV000486": {"education_level": "Secondary Education"},
+    "EV000488": {"education_level": "Secondary Education"},
     "PT000572": {"occupation": "Primary school pupil"},
     "PT000513": {"occupation": "Farm labourer on the family plot"},
     "PT000585": {"occupation": "Primary school pupil"},

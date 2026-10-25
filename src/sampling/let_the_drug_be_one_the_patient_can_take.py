@@ -121,6 +121,13 @@ INSTEAD_OF_METFORMIN = InsteadGive(
 TENOFOVIR_DISOPROXIL = re.compile(r"tenofovir(?!\s*alafenamide)|\bTDF\b", re.I)
 INSTEAD_OF_TENOFOVIR = InsteadGive(
     "entecavir", 0.15, "mg", "once daily", "a filtration rate under 30")
+# A treatment dose of enoxaparin is cleared by the kidney, so under a filtration rate of 30 the
+# same dose is given once a day rather than twice. The note writes the schedule three ways.
+ENOXAPARIN = re.compile(r"enoxaparin", re.I)
+TWICE_A_DAY_IS_ORDERED = re.compile(r"every\s*12\s*hour|q12h|twice daily|\bbd\b", re.I)
+TWICE_A_DAY_IS_WRITTEN = re.compile(
+    r"(enoxaparin[^.;\n]{0,40}?)(?:q12h|every\s*12\s*h(?:ours?|rs?)?|twice daily)", re.I)
+ONCE_A_DAY = "once daily"
 # Naloxone makes a tramadol seizure worse, and the benzodiazepine that treats it is already there.
 NALOXONE = re.compile(r"naloxone", re.I)
 A_TRAMADOL_SEIZURE = re.compile(r"tramadol[^|]*seizure|seizure[^|]*tramadol", re.I)
@@ -563,6 +570,43 @@ def _naloxone_withdrawn(encounter: Dict[str, Any]) -> int:
     return len(orders) - len(kept)
 
 
+def the_enoxaparin_held_to_the_filtration(encounter: Dict[str, Any],
+                                          filtration: Optional[float]) -> int:
+    """Give a treatment dose of enoxaparin the once-daily schedule a failing kidney allows.
+
+    A treatment dose is a milligram per kilogram twice a day, and the kidney is what clears it: at
+    a filtration rate under 30 the same dose is given once a day, because a second arrives before
+    the first has gone. Eight orders give it twice daily at rates of six to thirteen, and five of
+    those visits write the schedule into the note as well.
+
+    Args:
+        encounter: The visit, corrected in place.
+        filtration: The filtration rate by that visit, or `None` where none was measured.
+
+    Returns:
+        How many orders and passages changed.
+    """
+    if filtration is None or filtration >= A_FAILING_FILTRATION:
+        return 0
+    changed = 0
+    for order in encounter.get("medications") or []:
+        if (ENOXAPARIN.search(str(order.get("drug_name") or ""))
+                and TWICE_A_DAY_IS_ORDERED.search(str(order.get("frequency") or ""))):
+            order["frequency"] = ONCE_A_DAY
+            changed += 1
+    if not changed:
+        return 0
+    note = (encounter.get("note") or {}).get("note") or {}
+    for field, written in list(note.items()):
+        if not isinstance(written, str):
+            continue
+        settled = TWICE_A_DAY_IS_WRITTEN.sub(lambda found: found.group(1) + ONCE_A_DAY, written)
+        if settled != written:
+            note[field] = settled
+            changed += 1
+    return changed
+
+
 def corrected_for(patient: Dict[str, Any], encounters: Any) -> Counter:
     """Lets every one of one patient's orders be a drug that patient can take.
 
@@ -585,6 +629,9 @@ def corrected_for(patient: Dict[str, Any], encounters: Any) -> Counter:
             changed["a sentence read and rewritten one at a time"] += one_at_a_time
         rewrites: List[Tuple[re.Pattern, str]] = []
         sustained = is_sustained_below(_days_ago(encounter), measured)
+        held = the_enoxaparin_held_to_the_filtration(encounter, filtration)
+        if held:
+            changed["enoxaparin given once a day, as the filtration allows"] += held
         for order in encounter.get("medications") or []:
             instead = what_to_give_instead(order, cirrhosis, filtration, sustained)
             if instead is None:

@@ -449,6 +449,23 @@ AS_THE_BODY_IS_DESCRIBED: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   "generalized seizure in a woman in her forties with severe presentation"),),
     "PT001436": ((2, "objective", "Physical exam: well\u2011nourished adolescent",
                   "Physical exam: well\u2011nourished elderly woman"),),
+    # A twelve-year-old's influenza admission written into the chart of a retired trader of
+    # sixty-nine, down to the school she was to go back to. The stay itself is hers -- the same
+    # fever, the same oxygen, the same two drugs -- so only the body it is written on moves.
+    "PT001211": ((1, "hospital_course_narrative",
+                  "A single dose of praziquantel 1350 mg was given orally",
+                  "A single dose of praziquantel 2256 mg was given orally"),),
+    "PT001318": ((1, "post_discharge_plan",
+                  "Keep child at home until at least 24\u202fhours fever\u2011free.",
+                  "Stay at home until at least 24\u202fhours fever\u2011free."),
+                 (2, "hospital_course_narrative", "12\u2011yr female presented", "She presented"),
+                 (2, "hospital_course_narrative",
+                  "showed febrile, tachypnoeic child with",
+                  "showed a febrile, tachypnoeic patient with"),
+                 (2, "hospital_course_narrative", "Child remained afebrile thereafter",
+                  "She remained afebrile thereafter"),
+                 (2, "post_discharge_plan", "Return to school when afebrile for 24\u202fh",
+                  "Resume her usual activities when afebrile for 24\u202fh")),
 }
 
 # A note claiming a history its own record does not support: a comorbidity list written for another
@@ -879,6 +896,10 @@ AS_THE_ORDER_IS_PRESCRIBED: Dict[str, Tuple[Tuple[int, str, str, float, str, str
 # A dose the patient's own weight or the drug's own range contradicts. Artesunate is 2.4 mg/kg, or
 # 3 mg/kg under twenty kilograms, and nifedipine does not reach a hundred milligrams a day.
 AS_THE_DOSE_READS: Dict[str, Tuple[Tuple[int, str, float], ...]] = {
+    # Her own discharge plan says "praziquantel 40 mg/kg single dose (already administered)", and
+    # she weighs 56.4 kg: the order and the narrative both read 1350 mg, which is 24 mg/kg and
+    # under-treats a urogenital schistosomiasis. The plan is the side the record asserts twice.
+    "PT001211": ((1, "praziquantel", 2256.0),),
     "PT000005": ((9, "nifedipine", 60.0),),
     "PT000773": ((1, "artesunate", 31.5),),
     "PT001040": ((1, "artesunate", 133.4),),

@@ -46,6 +46,11 @@ _PARTNERED_STATUSES = frozenset({"Married (monogamous)", "Cohabiting, not formal
 _SCHOOL_TEACHER_OCCUPATIONS = frozenset({"Primary school teacher", "Retired teacher"})
 _SKILLED_TRADE_OCCUPATIONS = frozenset({"Electrician", "Mechanic", "Nurse aide"})
 _OFFICE_OCCUPATIONS = frozenset({"Civil servant (local government office)", "Retired civil servant"})
+# Work inside a bank is clerical work: a teller counts and reconciles, an officer reads and writes
+# the forms, and nobody is hired to either without finishing school. Twelve of these are on record
+# with primary or no formal education, two of them as managers. Matched inside the occupation,
+# because the field carries a workplace and a tense with it: "Retired bank teller".
+_BANK_WORK = re.compile(r"\bbank(?:ing)?\b", re.I)
 _LOW_EDUCATION = frozenset({"No Formal Education", "Informal / Quranic / Religious Education Only", "Primary Education"})
 _TERTIARY = "Tertiary Education (University / Polytechnic)"
 # Occupations nobody holds without finishing a post-secondary qualification. Matched inside the
@@ -224,6 +229,8 @@ def education_for_occupation(occupation: str, education: str) -> str:
     if occupation in _SKILLED_TRADE_OCCUPATIONS and education in _LOW_EDUCATION:
         return "Vocational / Technical Training"
     if occupation in _OFFICE_OCCUPATIONS and education in _LOW_EDUCATION:
+        return "Secondary Education"
+    if _BANK_WORK.search(occupation) and education in _LOW_EDUCATION:
         return "Secondary Education"
     if education not in _AT_MOST_SECONDARY or not _QUALIFIED_PROFESSIONS.search(occupation):
         return education

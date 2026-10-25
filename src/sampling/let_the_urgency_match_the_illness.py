@@ -91,6 +91,8 @@ AS_BAD_AS_THE_CHART_SHOWS = "Severe"
 AND_THAT_IS_URGENT = "urgent"
 AT_LEAST_THIS_BAD = "Moderate"
 TOO_MILD_FOR_IT = ("Mild", "Stable", "N/A", "None")
+# A baby in its first month, in years, which is how this corpus writes an age.
+A_NEWBORN_IS_UNDER_YEARS = 28.0 / 365.25
 TOO_SEVERE_TO_WAIT = ("Severe", "Life Threatening")
 # What a presentation at each severity cannot come to. Taken from the same reading the viewer
 # makes of it, so the two agree on what under-triage is.
@@ -244,6 +246,36 @@ def repeats_a_myth(segment: Dict[str, Any], known: Set[str]) -> bool:
             and bool(A_MYTH.search(named)) and not (words_loosely_of(named) & known))
 
 
+def the_newborn_sent_to_be_seen(patient: Dict[str, Any], record: Dict[str, Any]) -> int:
+    """Send a newborn's presentation to be looked at rather than booked, in place.
+
+    A baby in its first month has no reserve and few signs: a fever, a fast breath or a poor feed
+    is a danger sign and the answer is to be seen today, never an appointment at the clinic. A
+    fifteen-day-old was presenting with a respiratory infection and being sent to one.
+
+    Args:
+        patient: The patient, read for their age.
+        record: Their conversations, corrected in place.
+
+    Returns:
+        How many presentations were sent to be seen.
+    """
+    if float(patient.get("age") or 99) > A_NEWBORN_IS_UNDER_YEARS:
+        return 0
+    sent = 0
+    for session in record.get("sessions") or []:
+        for segment in session.get("segments") or []:
+            if (segment.get("appointment_booking")
+                    or not str(segment.get("discussion_type") or "").startswith(A_PRESENTATION)
+                    or str(segment.get("expected_outcome")) in (GO_NOW, AN_AMBULANCE_IS_CALLED)):
+                continue
+            segment["expected_outcome"], segment["triage_category"] = GO_NOW, AND_THAT_IS_URGENT
+            if str(segment.get("severity")) in TOO_MILD_FOR_IT:
+                segment["severity"] = AT_LEAST_THIS_BAD
+            sent += 1
+    return sent
+
+
 def the_ambulance_the_chart_can_show(patient: Dict[str, Any], encounters: Any,
                                      record: Dict[str, Any]) -> int:
     """Send a life-threatening presentation by ambulance where the chart can show it, in place.
@@ -327,6 +359,7 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
         for segment in session.get("segments") or []:
             for correction in _the_urgency_of(segment, known, acuity, severity):
                 counted[correction] += 1
+    counted["sent urgently"] += the_newborn_sent_to_be_seen(patient, record)
     counted["sent by ambulance, as its severity claims"] += the_ambulance_the_chart_can_show(
         patient, encounters, record)
     return counted
