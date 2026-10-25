@@ -103,6 +103,79 @@ COHORT_FILES = {"main": ("patients.json", "emr.json"),
 
 # What each note should read: the patient, the visit, the field, the passage and its correction.
 AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    # Silicosis needs ten to thirty years of silica and shows up long after it, which is why the
+    # corpus can put it on a man who no longer quarries -- "since his earlier work as a quarry and
+    # stone-crushing labourer", as PT000140's own note has it. Five records state the exposure in
+    # the present instead, on a bank supervisor, a pharmacist, a motorcycle taxi rider and two
+    # retired civil servants. The disease stays, and the quarry goes where it belongs: before the
+    # work they do now.
+    "PT000089": ((10, "subjective",
+                  "following many years of quarrying and stone\u2011crushing work without "
+                  "respiratory protection.",
+                  "following the years he spent quarrying and crushing stone without respiratory "
+                  "protection, before he trained as an electrician."),),
+    "EV000116": ((19, "subjective",
+                  "following several years of quarrying and stone\u2011crushing work without "
+                  "respiratory protection.",
+                  "following the years he spent quarrying and crushing stone without respiratory "
+                  "protection, before he took work at the clinic."),),
+    "PT000138": ((14, "subjective",
+                  "He recalls many years of quarry work and stone\u2011crushing without "
+                  "respiratory protection and wonders if this exposure is the cause.",
+                  "He recalls the years of quarry work and stone\u2011crushing before the bank, "
+                  "without respiratory protection, and wonders if that exposure is the cause."),
+                 (13, "subjective",
+                  "He relates a long history of quarrying and stone\u2011crushing work without "
+                  "respiratory protection.",
+                  "He relates it to the years he spent quarrying and crushing stone without "
+                  "respiratory protection, before he took work at the bank."),),
+    "PT000141": ((4, "subjective",
+                  "She relates this to many years of quarrying and stone\u2011crushing work "
+                  "performed without a respirator.",
+                  "She relates this to the years she spent quarrying and crushing stone without a "
+                  "respirator, before she trained as a pharmacist."),),
+    "PT000310": ((14, "subjective",
+                  "for the past six months after years of quarrying and stone\u2011crushing "
+                  "without respiratory protection.",
+                  "for the past six months, after the years he spent crushing stone without "
+                  "respiratory protection before he took up riding."),),
+    "EV000088": ((12, "subjective",
+                  "She relates these symptoms to decades of quarrying and stone\u2011crushing "
+                  "work performed without respiratory protection.",
+                  "She relates these symptoms to the years she spent quarrying and crushing stone "
+                  "without respiratory protection, before she joined the civil service."),),
+    # An irritant hand dermatitis blamed on engine oils and solvents in three records whose work
+    # involves neither: an accountant, a woman who bakes injera to sell, and a bank manager who no
+    # longer works at all. The pattern -- worse on working days, better on the days off -- is the
+    # diagnosis, and it survives being told about the hands it actually happens to.
+    "PT000017": ((4, "subjective",
+                  "He notes that the symptoms worsen on work days when he is handling engine oils "
+                  "and solvents and improve on his days off.",
+                  "He notes that the symptoms worsen on the days he spends counting stock in the "
+                  "firm's workshop store, with his hands in engine oils and solvents, and improve "
+                  "on his days off."),),
+    "PT000090": ((3, "subjective",
+                  "The lesions worsen on the days she works with engine oils and solvents and "
+                  "improve on her days off.",
+                  "The lesions worsen on the days she bakes injera, oiling the mitad and washing "
+                  "up afterwards, and improve on the days she does not."),
+                 (3, "assessment",
+                  "The pattern remains classic for irritant dermatitis secondary to repeated "
+                  "exposure to oil and solvent irritants.",
+                  "The pattern remains classic for irritant dermatitis secondary to repeated "
+                  "exposure to cooking oil, heat and detergents."),),
+    "PT001453": ((1, "assessment",
+                  "Occupational irritant contact dermatitis of the hands, moderate severity.",
+                  "Irritant contact dermatitis of the hands, moderate severity."),
+                 (1, "subjective",
+                  "She reports that the irritation worsens during the work week when she is "
+                  "handling engine oils and solvents and improves on her days off.",
+                  "She reports that the irritation worsens on the days she cleans the house with "
+                  "bleach and detergent, and settles when she keeps her hands out of water."),
+                 (1, "assessment",
+                  "Chronic hand dermatitis with clear work\u2011related aggravation from oils and "
+                  "solvents;",
+                  "Chronic hand dermatitis aggravated by household cleaning agents;"),),
     # Two admissions a month apart for the same influenza, each written as a fresh infection with
     # the same two days of abrupt fever, the same observations and the same antiviral. A woman of
     # sixty-nine does not catch influenza twice in four weeks; what comes back is the pneumonia
@@ -1178,6 +1251,8 @@ AS_THE_VISIT_IS_FILED: Dict[str, Tuple[Tuple[int, str], ...]] = {
     "PT000446": ((10, "Suspected elder abuse or neglect"),),
     # A ketoacidosis filed under the type of diabetes this patient does not have.
     "PT000124": ((15, "Type 2 Diabetes Mellitus"),),
+    # A dermatitis filed as occupational on a bank manager who no longer works.
+    "PT001453": ((1, "Contact Dermatitis"),),
     # A strain from lifting in her son's household, filed as an occupational one on a retiree.
     "PT000086": ((22, "Musculoskeletal Strain"),),
     # The same strain on two more men retired from the work it is named for, whose notes already
@@ -1188,6 +1263,9 @@ AS_THE_VISIT_IS_FILED: Dict[str, Tuple[Tuple[int, str], ...]] = {
 
 # A diagnosis a visit should code, where its own note already says so.
 AS_THE_DIAGNOSIS_READS: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    # A dermatitis coded as occupational on a woman who has not worked for years.
+    "PT001453": ((1, "Occupational irritant contact dermatitis of the hands",
+                  "Irritant contact dermatitis of the hands"),),
     "PT000446": ((10, "Injuries from intimate partner physical assault",
                   "Injuries from physical assault by a household member"),),
     # A recurrence coded on the only episode the record holds.
@@ -1357,6 +1435,45 @@ AS_THE_LIST_READS = {"PT000656": (), "PT000661": ()}
 # clause stands in the summary and again in the highlights, so one row settles both; a highlight
 # that is left empty is dropped, because a drug that was never given has no highlight.
 AS_THE_TIMELINE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    "PT000089": ((10, "without a respirator. Fine crackles",
+                  "without a respirator, before he trained as an electrician. Fine crackles"),),
+    "EV000116": ((19, "without a respirator. Fine crackles",
+                  "without a respirator, before he took work at the clinic. Fine crackles"),
+                 (20, "without a respirator. Fine crackles",
+                  "without a respirator, before he took work at the clinic. Fine crackles")),
+    "PT000140": ((3, "without a respirator. Fine crackles",
+                  "without a respirator, before he joined the ministry. Fine crackles"),),
+    # The eight visits above, as the planned timelines state them, and a snake bite the summary puts
+    # in a field a day ago where the note has it in a compound a week ago.
+    "PT000138": ((13, "without a respirator. Fine crackles",
+                  "without a respirator, before he took work at the bank. Fine crackles"),
+                 (14, "without a respirator. Fine crackles",
+                  "without a respirator, before he took work at the bank. Fine crackles")),
+    "PT000141": ((4, "without a respirator. Fine crackles",
+                  "without a respirator, before she trained as a pharmacist. Fine crackles"),
+                 (6, "without a respirator. Fine crackles",
+                  "without a respirator, before she trained as a pharmacist. Fine crackles")),
+    "EV000088": ((12, "without a respirator. Fine crackles",
+                  "without a respirator, before she joined the civil service. Fine crackles"),),
+    "PT000098": ((22, "without a respirator. Breathless at rest",
+                  "without a respirator, before she joined the civil service. Breathless at rest"),),
+    "PT000017": ((4, "that worsens during the work week and improves on days off for 3 months, "
+                  "working with engine oils and solvents",
+                  "that worsens on the days he counts stock in the firm's workshop store and "
+                  "improves on days off for 3 months, his hands in engine oils and solvents"),),
+    "PT000090": ((3, "that worsens during the work week and improves on days off for 3 months, "
+                  "working with engine oils and solvents",
+                  "that worsens on the days she bakes injera and improves on the days she does "
+                  "not, for 3 months, oiling the mitad and washing up afterwards"),),
+    "PT001453": ((1, "that worsens during the work week and improves on days off for 3 months, "
+                  "working with engine oils and solvents",
+                  "that worsens on the days she cleans the house and settles when she keeps her "
+                  "hands dry, for 3 months, with bleach and detergent"),
+                 (1, "Occupational irritant contact dermatitis of the hands",
+                  "Irritant contact dermatitis of the hands")),
+    "EV000370": ((1, "snake bite to the leg while farming, 1 day ago",
+                  "snake bite to the leg while clearing the yard of the house where he works, a "
+                  "week ago"),),
     # The second admission above, whose planned summary and highlights are the first's copied word
     # for word, down to the two days of abrupt fever and the antiviral it no longer gives.
     "PT001318": ((2, "was admitted to the ward with sudden high fever, dry cough, sore throat, "
@@ -1400,7 +1517,9 @@ AS_THE_TIMELINE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
                   "lymphadenopathy",
                   "Five kilograms down since the last visit, chest clear, no lymphadenopathy"),
                  (10, "Tuberculosis screening of a child household contact",
-                  "Tuberculosis screening of an adult household contact")),
+                  "Tuberculosis screening of an adult household contact"),
+                 (14, "without a respirator. Fine crackles",
+                  "without a respirator, before he took up riding. Fine crackles")),
     # The second of those two visits, as the planned timeline states it: a mother who brought "his"
     # in, and a concern for a daughter this record has no trace of.
     "PT001434": ((2, "Johan's mother brought his in describing",

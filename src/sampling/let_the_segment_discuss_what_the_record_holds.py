@@ -53,6 +53,10 @@ AS_THE_SEGMENT_IS_ABOUT: Tuple[Tuple[str, str, str, str, str], ...] = (
     ("PT000086", "S-013", "SEG-01", "Occupational muscle strain", "Musculoskeletal Strain"),
     ("PT000126", "S-019", "SEG-02", "Occupational muscle strain", "Musculoskeletal Strain"),
     ("PT000211", "S-013", "SEG-04", "Occupational muscle strain", "Musculoskeletal Strain"),
+    # A hand dermatitis filed as occupational on a bank manager who has not worked for years, whose
+    # own note now has it flaring with the household cleaning.
+    ("PT001453", "S-001", "SEG-01", "Occupational contact dermatitis (from oils/solvents)",
+     "Contact Dermatitis"),
 )
 
 
