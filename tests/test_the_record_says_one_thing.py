@@ -2334,3 +2334,49 @@ def test_a_recovering_injury_is_staged_on_the_rate_it_goes_home_on():
                "lab_results": [{"metrics": [{"name": "eGFR", "observed_value": "11 mL/min"}]}]}
     assert _the_chronic_rate_at(settled, None) == 11.0
     assert the_stage_for(11.0) == "5"
+
+
+def test_a_recurrence_is_named_on_the_stroke_and_not_on_the_diagnosis_beside_it():
+    """Naming a second stroke does not overwrite the illness recorded next to it.
+
+    `let_a_second_episode_say_it_is_one` renamed the first diagnosis that did not already read the
+    recurrence, which is the stroke on a record it has never touched and the diagnosis *after* the
+    stroke on one it has. PT000118's second run would have written the thalamic haemorrhage over
+    the cirrhosis of liver beside it.
+    """
+    from sampling.let_a_second_episode_say_it_is_one import the_recurrence_renamed
+
+    named = "Recurrent intracerebral haemorrhage, left thalamus"
+    first_run = {"metadata": {"diagnoses": [{"name": "Intracerebral haemorrhage, left thalamus"},
+                                            {"name": "Cirrhosis of liver"}]}}
+    assert the_recurrence_renamed(first_run, named) == 1
+    assert [item["name"] for item in first_run["metadata"]["diagnoses"]] == [
+        named, "Cirrhosis of liver"]
+    # Having said it once, the visit has nothing left to say.
+    assert the_recurrence_renamed(first_run, named) == 0
+    assert first_run["metadata"]["diagnoses"][1]["name"] == "Cirrhosis of liver"
+    # A visit holding no cerebrovascular event is left alone rather than renamed at its first slot.
+    elsewhere = {"metadata": {"diagnoses": [{"name": "Cirrhosis of liver"}]}}
+    assert the_recurrence_renamed(elsewhere, named) == 0
+    assert elsewhere["metadata"]["diagnoses"][0]["name"] == "Cirrhosis of liver"
+
+
+def test_a_late_effect_is_read_as_one_however_its_hyphen_is_written():
+    """The guard that keeps a late effect from being coded as an acute stroke reads every hyphen.
+
+    The corpus writes "post-stroke" with a plain hyphen and with a non-breaking one, and a pattern
+    matching only the plain hyphen let PT000159's "Exacerbation of chronic post‑stroke
+    hemiparesis" pass for an acute stroke and be renamed a recurrence of itself.
+    """
+    from sampling.let_the_stroke_precede_its_late_effect import (
+        A_LATE_EFFECT,
+        NOT_AN_ACUTE_STROKE,
+    )
+
+    for hyphen in ("-", "‐", "‑", "–"):
+        weakness = f"Exacerbation of chronic post{hyphen}stroke hemiparesis"
+        assert NOT_AN_ACUTE_STROKE.search(weakness), weakness
+        assert A_LATE_EFFECT.search(weakness), weakness
+    # A stroke that only hyphenates its territory is still an acute stroke.
+    assert not NOT_AN_ACUTE_STROKE.search(
+        "Acute large‑territory ischemic stroke, left middle cerebral artery distribution")

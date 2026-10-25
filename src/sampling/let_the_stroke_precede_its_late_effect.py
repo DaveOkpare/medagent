@@ -34,12 +34,16 @@ from jobs.common.date_offsets import parse_date_offset_days_ago
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"), "eval": ("patient_eval.json", "emr_eval.json")}
 
-A_LATE_EFFECT = re.compile(r"late effects? of|as a late effect|post-?stroke", re.I)
+# The corpus hyphenates "post-stroke" three ways -- plain, non-breaking and as an en dash -- and a
+# pattern that reads only the plain one lets a late effect pass for an acute stroke.
+A_HYPHEN = r"[-\u2010\u2011\u2013]?"
+A_LATE_EFFECT = re.compile(rf"late effects? of|as a late effect|post{A_HYPHEN}stroke", re.I)
 AN_ACUTE_STROKE = re.compile(r"\bstroke\b|cerebral infarction|cerebrovascular accident|\bCVA\b", re.I)
-NOT_AN_ACUTE_STROKE = re.compile(r"post-?stroke|heat stroke|mini-?stroke|late effect|sequela", re.I)
+NOT_AN_ACUTE_STROKE = re.compile(
+    rf"post{A_HYPHEN}stroke|heat stroke|mini{A_HYPHEN}stroke|late effect|sequela", re.I)
 # What the problem list says when the first stroke happened before the record begins.
 A_STROKE_ALREADY_BEHIND_THEM = "Chronic post-stroke care"
-ALREADY_ON_THE_LIST = re.compile(r"post-?stroke", re.I)
+ALREADY_ON_THE_LIST = re.compile(rf"post{A_HYPHEN}stroke", re.I)
 # How the coding names a stroke in a patient who has had one before.
 A_RECURRENCE = "Recurrent "
 ALREADY_A_RECURRENCE = re.compile(r"^recurrent\b", re.I)

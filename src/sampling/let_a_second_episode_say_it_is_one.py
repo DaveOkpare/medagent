@@ -32,6 +32,7 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -198,6 +199,35 @@ def the_film_renamed(encounter: Dict[str, Any], described: str, impression: str)
     return changed
 
 
+A_CEREBROVASCULAR_EVENT = re.compile(
+    r"(?i)\b(stroke|infarct|infarction|h(?:a)?emorrhage|haematoma)\b")
+
+
+def the_recurrence_renamed(encounter: Dict[str, Any], named: str) -> int:
+    """Name this visit's cerebrovascular event, in place, and leave its other diagnoses alone.
+
+    A stroke admission carries diagnoses that are not the stroke -- a cirrhosis, a hypertension --
+    so the one to rename is found by what it names rather than by where it sits in the list. A
+    visit whose stroke already reads `named` has nothing to do, which is what keeps a second run
+    from writing the recurrence over the diagnosis beside it.
+
+    Args:
+        encounter: The visit, corrected in place.
+        named: What this visit's cerebrovascular event should read.
+
+    Returns:
+        1 if a diagnosis changed, 0 if one already read `named` or none names a stroke.
+    """
+    diagnoses = encounter["metadata"].get("diagnoses") or []
+    if any(diagnosis.get("name") == named for diagnosis in diagnoses):
+        return 0
+    for diagnosis in diagnoses:
+        if A_CEREBROVASCULAR_EVENT.search(str(diagnosis.get("name") or "")):
+            diagnosis["name"] = named
+            return 1
+    return 0
+
+
 def the_record_settled(mrn: str, encounters: List[Dict[str, Any]]) -> Dict[str, int]:
     """Make one record's second episodes say they are second episodes, in place.
 
@@ -229,14 +259,9 @@ def the_record_settled(mrn: str, encounters: List[Dict[str, Any]]) -> Dict[str, 
         recurrence = AS_A_RECURRENCE_READS.get(where)
         if recurrence:
             named, described, impression = recurrence
-            renamed = 0
-            for diagnosis in encounter["metadata"].get("diagnoses") or []:
-                if diagnosis.get("name") != named:
-                    diagnosis["name"] = named
-                    renamed = 1
-                    break
             tally("a stroke in the artery the first one was in",
-                  max(renamed, the_film_renamed(encounter, described, impression)))
+                  max(the_recurrence_renamed(encounter, named),
+                      the_film_renamed(encounter, described, impression)))
         first = AS_THE_FIRST_OF_TWO_READS.get(where)
         if first:
             tally("a first stroke that called itself the recurrence",
