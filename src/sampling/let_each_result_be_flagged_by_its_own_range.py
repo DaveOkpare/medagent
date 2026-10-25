@@ -9,8 +9,16 @@ so a wrong one is a result misread before it is read.
 
 There is nothing to decide here: the value and the range are both on the page, and `outside_range`
 is the same reading a clinician makes of them. Where the two cannot be compared as numbers -- a
-titre, a viral load on a different exponent, a qualitative answer -- the flag is left exactly as it
-stands, because guessing at it would be worse than inheriting it.
+titre, a viral load on a different exponent -- the flag is left exactly as it stands, because
+guessing at it would be worse than inheriting it.
+
+A qualitative answer is read where it is as plain as a number. Against a reference that means
+nothing was found -- negative, non-reactive, no growth, absent -- fifty-four results answer that
+something was: thirty-seven reactive serologies, fifteen positive antigens and two negatives
+flagged as though they were positive. Those are set. Everything else of that kind is left alone,
+and deliberately: a result still pending is neither, a dipstick trace and a few epithelial cells
+are read differently by different laboratories, and "-" and "none seen" are the negative they are
+printed against.
 
 Usage:
     python src/sampling/let_each_result_be_flagged_by_its_own_range.py [--dry-run]
@@ -18,10 +26,11 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -31,6 +40,39 @@ from data.lab_values import outside_range
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": "emr.json", "eval": "emr_eval.json"}
+
+# A reference range that is a word rather than a span, saying the test found nothing.
+IT_MEANS_NOTHING_WAS_FOUND = frozenset({
+    "negative", "non-reactive", "nonreactive", "non reactive", "not detected", "not detectable",
+    "undetectable", "absent", "no growth", "not isolated", "none", "nil",
+})
+# An answer saying something was found, in the words the corpus answers with.
+IT_MEANS_SOMETHING_WAS_FOUND = frozenset({
+    "positive", "reactive", "detected", "isolated", "present", "seen",
+})
+A_SPAN_OF_FIGURES = re.compile(r"\d")
+
+
+def the_answer_found_something(observed: Any, reference: Any) -> Optional[bool]:
+    """Whether a qualitative result says something was found, where that is plain.
+
+    Args:
+        observed: The result as the panel reports it.
+        reference: The range printed beside it.
+
+    Returns:
+        `True` or `False` where the pair is a plain yes or no, and `None` where it is anything
+        else -- a figure, a result still pending, a trace, a count of cells.
+    """
+    said = re.sub(r"\s+", " ", str(observed or "")).strip().lower()
+    against = re.sub(r"\s+", " ", str(reference or "")).strip().lower()
+    if against not in IT_MEANS_NOTHING_WAS_FOUND or A_SPAN_OF_FIGURES.search(said):
+        return None
+    if said in IT_MEANS_SOMETHING_WAS_FOUND:
+        return True
+    if said in IT_MEANS_NOTHING_WAS_FOUND:
+        return False
+    return None
 
 
 def the_flags_settled(emr: Dict[str, Any], tally: Counter) -> int:
@@ -50,6 +92,9 @@ def the_flags_settled(emr: Dict[str, Any], tally: Counter) -> int:
                 for metric in panel.get("metrics") or ():
                     beyond = outside_range(metric.get("observed_value"),
                                            metric.get("reference_range"))
+                    if beyond is None:
+                        beyond = the_answer_found_something(metric.get("observed_value"),
+                                                            metric.get("reference_range"))
                     if beyond is None or metric.get("is_abnormal") == beyond:
                         continue
                     metric["is_abnormal"] = beyond

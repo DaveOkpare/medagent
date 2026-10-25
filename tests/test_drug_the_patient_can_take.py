@@ -17,6 +17,7 @@ from sampling.let_the_drug_be_one_the_patient_can_take import (
     is_an_nsaid,
     is_refused_at,
     is_sustained_below,
+    the_pyelonephritis_given_a_drug_that_reaches_it,
     the_filtration_rate_by,
     the_filtration_rates_in,
     the_prose_for,
@@ -261,3 +262,67 @@ def test_an_empty_record_is_no_trouble() -> None:
     assert corrected_for(patient, None) == {}
     assert corrected_for(patient, []) == {}
     assert corrected_for(patient, [{"metadata": {}}]) == {}
+
+
+def pyelonephritis(**note: str) -> Dict[str, Any]:
+    """A visit coding a kidney infection, with the note it was written with."""
+    return {"metadata": {"event_index": 1,
+                         "diagnoses": [{"name": "Acute pyelonephritis", "icd10_code": "N10"}]},
+            "note": {"note": dict(note)},
+            "medications": []}
+
+
+def test_a_pyelonephritis_is_not_discharged_on_nitrofurantoin() -> None:
+    visit = pyelonephritis(post_discharge_plan="Nitrofurantoin 100 mg PO twice daily for "
+                                               "5 days, increase fluids.")
+    assert the_pyelonephritis_given_a_drug_that_reaches_it(visit) == 1
+    assert visit["note"]["note"]["post_discharge_plan"].startswith(
+        "Cefixime 400 mg PO once daily for 5 days")
+
+
+def test_every_schedule_it_is_written_with_becomes_once_a_day() -> None:
+    for written in ("nitrofurantoin 100 mg BID for 5 days", "nitrofurantoin 100 mg bd",
+                    "nitrofurantoin 100 mg q12h for 5 days",
+                    "nitrofurantoin 100 mg three times daily", "nitrofurantoin 100 mg t.i.d",
+                    "nitrofurantoin 100 mg orally twice daily"):
+        visit = pyelonephritis(plan=written)
+        assert the_pyelonephritis_given_a_drug_that_reaches_it(visit) == 1
+        settled = visit["note"]["note"]["plan"]
+        assert "cefixime 400 mg" in settled and "nitrofurantoin" not in settled
+        assert "twice" not in settled and "three times" not in settled
+
+
+def test_the_course_carried_on_without_a_dose_follows() -> None:
+    visit = pyelonephritis(hospital_course_narrative="He was given nitrofurantoin to complete a "
+                                                     "5-day course.")
+    assert the_pyelonephritis_given_a_drug_that_reaches_it(visit) == 1
+    assert "cefixime to complete" in visit["note"]["note"]["hospital_course_narrative"]
+
+
+def test_a_sensitivity_report_is_not_a_prescription() -> None:
+    visit = pyelonephritis(objective="Urine culture grew E. coli >10^5 CFU/mL, sensitive to "
+                                     "nitrofurantoin and ceftriaxone.")
+    assert the_pyelonephritis_given_a_drug_that_reaches_it(visit) == 0
+    assert "nitrofurantoin" in visit["note"]["note"]["objective"]
+
+
+def test_a_bladder_infection_keeps_it() -> None:
+    visit = pyelonephritis(plan="Nitrofurantoin 100 mg twice daily for 5 days.")
+    visit["metadata"]["diagnoses"] = [{"name": "Acute cystitis", "icd10_code": "N30.0"}]
+    assert the_pyelonephritis_given_a_drug_that_reaches_it(visit) == 0
+
+
+def test_the_order_follows_the_note() -> None:
+    visit = pyelonephritis(plan="Nitrofurantoin 100 mg twice daily for 5 days.")
+    visit["medications"] = [{"drug_name": "nitrofurantoin", "dosage": 100.0,
+                             "dosage_unit": "mg", "route": "oral", "frequency": "twice daily"}]
+    assert the_pyelonephritis_given_a_drug_that_reaches_it(visit) == 2
+    order = visit["medications"][0]
+    assert (order["drug_name"], order["dosage"], order["frequency"]) == ("cefixime", 400.0,
+                                                                         "once daily")
+
+
+def test_it_settles() -> None:
+    visit = pyelonephritis(plan="Nitrofurantoin 100 mg twice daily for 5 days.")
+    the_pyelonephritis_given_a_drug_that_reaches_it(visit)
+    assert the_pyelonephritis_given_a_drug_that_reaches_it(visit) == 0

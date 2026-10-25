@@ -106,7 +106,7 @@ CULTURAL_CONTEXT_BY_NATIONALITY: Dict[str, CulturalContext] = {
     },
     "Ugandan": {
         "remedies": [
-            "a boiled bitter-leaf or herbal-root decoction ('ekyogero'-style home brew) taken for fever and stomach complaints",
+            "a boiled decoction of mululuza (bitter leaf) or herbal roots, taken for fever and stomach complaints",
             "steam inhalation with eucalyptus leaves for cough/cold",
         ],
         "healer_terms": ["a traditional herbalist"],

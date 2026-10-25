@@ -103,6 +103,141 @@ COHORT_FILES = {"main": ("patients.json", "emr.json"),
 
 # What each note should read: the patient, the visit, the field, the passage and its correction.
 AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    # A silicosis a civil engineer acquired quarrying and crushing stone, in a record whose own
+    # header has him on building sites -- that is where he lost a leg to a crush injury -- and a
+    # second severe pyelonephritis a month after the first, admitted as though it were the first,
+    # with the renal ultrasound its own planned summary promises never arranged.
+    "PT000435": ((6, "subjective",
+                  "years of quarrying and stone\u2011crushing work without a respirator.",
+                  "years on building sites where concrete and stone were cut and crushed without "
+                  "a respirator."),
+                 (16, "hospital_course_narrative",
+                  "was admitted with a one\u2011day history",
+                  "was readmitted a month after his last pyelonephritis with a one\u2011day "
+                  "history"),
+                 # The `was` is written so that applying it removes it: a row whose replacement
+                 # still holds its own anchor appends again on every run.
+                 (16, "post_discharge_plan",
+                  "vomiting or visible blood in urine.",
+                  "vomiting or visible blood in the urine.\n6. Renal tract ultrasound within the "
+                  "week, this being his second pyelonephritis in a month, and urology review if "
+                  "it shows an obstruction or a stone.")),
+    # The three gastritis reviews that reason from a negative stool antigen the record's bleeding
+    # ulcers either side of them contradict, and the last bleed, which promises an eradication
+    # course for the third time and orders nothing. The course is given there, which is what makes
+    # the negative antigen a month later mean anything. The same visit would transfuse at a
+    # haemoglobin of three and check it three-hourly; seven is the threshold its five siblings use.
+    "PT000053": ((8, "assessment", "The negative Helicobacter pylori stool antigen makes H.",
+                  "The positive Helicobacter pylori stool antigen makes H."),
+                 (8, "assessment", "pylori infection unlikely.", "pylori the likely cause."),
+                 (8, "plan",
+                  "I have ordered a Helicobacter pylori stool antigen test to confirm the current "
+                  "negative result.",
+                  "I have ordered a Helicobacter pylori stool antigen test to confirm the positive "
+                  "result, and eradication is to follow once his bleeding has settled."),
+                 (16, "assessment", "pylori stool antigen is negative, making active H.",
+                  "pylori stool antigen is positive, and untreated, making active H."),
+                 (16, "assessment", "pylori infection unlikely.", "pylori infection likely."),
+                 (18, "objective", "A stool sample tested negative for Helicobacter pylori "
+                  "antigen.",
+                  "A stool sample tested positive for Helicobacter pylori antigen."),
+                 (18, "assessment",
+                  "pylori stool antigen test is negative, making infection an unlikely driver of "
+                  "the current inflammation.",
+                  "pylori stool antigen test is positive, which is the likely driver of the "
+                  "current inflammation."),
+                 (22, "plan",
+                  "Monitor haemoglobin q3\u202fh; transfuse packed red cells if haemoglobin falls "
+                  "<3\u202fg/dL.",
+                  "Monitor haemoglobin q12\u202fh; transfuse packed red cells if haemoglobin "
+                  "falls <7\u202fg/dL."),
+                 (24, "plan",
+                  "After stabilisation a standard H. pylori eradication regimen comprising "
+                  "amoxicillin, clarithromycin and a proton\u2011pump inhibitor will be started.",
+                  "After stabilisation the standard H. pylori eradication regimen -- amoxicillin, "
+                  "clarithromycin and a proton\u2011pump inhibitor for fourteen days -- is "
+                  "started, promised at two earlier bleeds and not given either time, which is "
+                  "the likeliest reason this is his sixth.")),
+    # The plan that recites those four drugs.
+    "PT001292": ((1, "plan",
+                  "Continue chronic medications: clopidogrel 75\u202fmg PO daily, atorvastatin "
+                  "40\u202fmg PO daily, amlodipine 5\u202fmg PO daily, baclofen 10\u202fmg PO "
+                  "TID, metformin 1000\u202fmg PO BID.",
+                  "Continue her amlodipine 5\u202fmg PO daily."),),
+    # A man whose record carries a lower-limb amputation after diabetic foot sepsis, and whose
+    # visits never say when it happened: his first visit records intact sensation and palpable
+    # pulses in both feet, and five months after the clinic last saw him he is admitted with his
+    # contractures, then turns up ten weeks later with a fitted prosthesis rubbing. The corpus
+    # carries an amputation as history on thirty-odd other records rather than as an operation of
+    # its own, so this one is dated in the admission that follows the gap it happened in. The same
+    # narrative also quotes two creatinines its panels put three and eleven higher, and calls a
+    # haemoglobin of eight normal twice.
+    "PT000330": ((12, "hospital_course_narrative",
+                  "Day 1 (Admission): Okon presented with worsening leg stiffness",
+                  "Background: a below-knee amputation at the district hospital four months ago "
+                  "for diabetic foot sepsis, the stump healed and a prosthesis awaited.\n"
+                  "Day 1 (Admission): Okon presented with worsening leg stiffness"),
+                 (12, "hospital_course_narrative",
+                  "creatinine fell to 122\u202f\u00b5mol/L",
+                  "creatinine fell to 125\u202f\u00b5mol/L"),
+                 (12, "hospital_course_narrative",
+                  "Labs within reference (Hb\u202f8.1\u202fg/dL, WCC\u202f8.9\u202f\u00d710\u2079/L, "
+                  "Na\u207a\u202f138\u202fmmol/L, K\u207a\u202f4.0\u202fmmol/L, "
+                  "Creatinine\u202f122\u202f\u00b5mol/L",
+                  "Labs improving, his anaemia unchanged (Hb\u202f8.1\u202fg/dL, "
+                  "WCC\u202f8.9\u202f\u00d710\u2079/L, Na\u207a\u202f138\u202fmmol/L, "
+                  "K\u207a\u202f4.0\u202fmmol/L, Creatinine\u202f133\u202f\u00b5mol/L"),
+                 (12, "hospital_course_narrative",
+                  "labs normal (Hb\u202f8.1\u202fg/dL, WCC\u202f8.9\u202f\u00d710\u2079/L",
+                  "his anaemia unchanged (Hb\u202f8.0\u202fg/dL, WCC\u202f8.0\u202f\u00d710\u2079/L"),
+                 (12, "post_discharge_plan", "review orthotics in 2 weeks",
+                  "review the prosthetic fitting in 2 weeks")),
+    # A kidney failure found six months after a normal renal panel, and a note that accounts for it
+    # by the hypertension diagnosed at that same normal visit: hypertensive nephrosclerosis takes
+    # years, and a woman of twenty-three losing her filtration in months has a glomerulonephritis
+    # whose first sign was the blood pressure. The note also calls her creatinine stable against
+    # prior values that were normal, grades a filtration rate of ten as mild, writes the code of
+    # the stage above the one it names, and plans to look again in three months for a decline that
+    # has already happened.
+    "PT000209": ((2, "assessment",
+                  "stage\u202f5 (N18.3), secondary to essential hypertension (I10). The reduced "
+                  "eGFR (10\u202fmL/min/1.73\u202fm\u00b2) and mild proteinuria (1+ on dipstick) "
+                  "confirm progression from previously undiagnosed renal impairment.",
+                  "stage\u202f5 (N18.5), with essential hypertension (I10). The reduced eGFR "
+                  "(10\u202fmL/min/1.73\u202fm\u00b2) and proteinuria (1+ on dipstick), six "
+                  "months after a normal renal panel, are a rapid loss of function and not the "
+                  "slow course hypertensive damage takes."),
+                 (2, "assessment",
+                  "1. Hypertensive nephropathy (most likely given the history and imaging).",
+                  "1. A rapidly progressive glomerulonephritis (most likely: the function went "
+                  "over months, and her blood pressure rose with it rather than years before "
+                  "it)."),
+                 (2, "assessment",
+                  "unlikely as creatinine is stable compared with prior values and there is no "
+                  "recent nephrotoxic exposure.",
+                  "possible on top of it, though there has been no nephrotoxic exposure and no "
+                  "fall in urine output."),
+                 (2, "assessment",
+                  "ratio in 3\u202fmonths to assess trajectory; a rapid decline would prompt "
+                  "escalation of antihypertensive regimen and possible referral for renal "
+                  "replacement planning.",
+                  "ratio at two weeks rather than three months, given how fast the function has "
+                  "gone; nephrology to decide on biopsy and on renal replacement planning."),
+                 (2, "assessment",
+                  "Overall severity is mild, but blood pressure remains above target",
+                  "She is not acutely unwell, but her blood pressure remains above target"),
+                 (2, "plan", "and urinalysis in 3\u202fmonths", "and urinalysis in 2\u202fweeks")),
+    # A background line three visits into a kidney failure, calling the disease stage 4 and giving
+    # a filtration rate of 55 for it. The record's panels either side of this visit report 12 and
+    # every diagnosis from four visits earlier codes stage 5, so both halves come to the record.
+    # `let_the_kidney_be_staged_once` passes this note over by design: a note arguing a stage from
+    # a figure is corrected against the record's own figures, not by raising the word.
+    "PT000054": ((11, "subjective", "stage 4 chronic kidney disease",
+                  "stage 5 chronic kidney disease"),
+                 (11, "objective", "CKD stage 4 with eGFR ~55 mL/min/1.73m\u00b2",
+                  "CKD stage 5 with eGFR ~12 mL/min/1.73m\u00b2"),
+                 (11, "assessment", "chronic kidney disease stage 4",
+                  "chronic kidney disease stage 5")),
     "EV000096": (
 (1, "hospital_course_narrative",
                   "Electrolytes normalised (Na 31, K 3.5)",
@@ -209,7 +344,14 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                  ),
     # A prostate with a known adenocarcinoma and bone metastases, hard and nodular two months
     # earlier, does not come back smooth, and the obstruction belongs to the cancer.
-    "PT000211": ((24, "objective",
+    "PT000211": ((21, "assessment",
+                   "Work\u2011related muscle strain, mild presentation",
+                   "Muscle strain of the neck and shoulder, mild presentation"),
+                 (21, "assessment",
+                   "Overuse muscle strain from work ergonomics without neurological involvement.",
+                   "Overuse muscle strain from lifting at home without neurological "
+                   "involvement."),
+                 (24, "objective",
                    "Digital rectal exam: prostate enlarged, smooth, non\u2011nodular.",
                    "Digital rectal exam: prostate hard, irregular and nodular, as at the previous "
                    "review."),
@@ -289,9 +431,61 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                    "and avoids speaking in class or at work.",
                    "and avoids speaking up in company."),
                  ),
+    # A retired trader's strain, written as a second episode of a visit the record does not hold,
+    # and a hepatitis C admission that asks for the hepatitis B serology this record settled four
+    # years earlier. Her cirrhosis is graded C on laboratory values scoring eight -- class B -- and
+    # the same note puts her at Child-Pugh B six months before.
     "PT000086": ((22, "plan",
                    "and provided a fitness note to allow modified duties while she recovers.",
                    "and advised her to let the family take the heavier chores while she recovers."),
+                 (1, "assessment", "Pugh class C", "Pugh class B"),
+                 (22, "subjective",
+                   "three weeks that mirrors the episode she described a few weeks ago when she "
+                   "first sought care for a similar strain.",
+                   "three weeks."),
+                 (22, "subjective",
+                   "weakness, or any worsening since the last visit.",
+                   "weakness, or any worsening since it began."),
+                 (22, "assessment",
+                   "a work\u2011related muscle strain of the cervical\u2011shoulder girdle, mild",
+                   "a muscle strain of the cervical\u2011shoulder girdle, mild"),
+                 (22, "plan", "I have continued paracetamol", "I have prescribed paracetamol"),
+                 (22, "plan",
+                   "course to reduce inflammation and pain.",
+                   "course to ease the pain."),
+                 (22, "plan",
+                   "including the use of a supportive belt and avoiding heavy lifting where "
+                   "possible",
+                   "including carrying smaller loads close to the body and avoiding heavy lifting "
+                   "where possible"),
+                 (24, "admission_diagnosis",
+                   "Chronic hepatitis C with cirrhosis (severe)",
+                   "Chronic hepatitis C on known hepatitis B cirrhosis (severe)"),
+                 (24, "discharge_diagnosis",
+                   "Chronic hepatitis C with cirrhosis",
+                   "Chronic hepatitis C on known hepatitis B cirrhosis"),
+                 (24, "hospital_course_narrative",
+                   "chronic liver disease and cervical cancer, was admitted",
+                   "hepatitis B cirrhosis and cervical cancer, was admitted"),
+                 (24, "hospital_course_narrative",
+                   "liver function tests were within normal limits (ALT",
+                   "liver function tests were preserved (ALT"),
+                 (24, "hospital_course_narrative",
+                   "and INR 1.2. She was started on pangenotypic",
+                   "and INR 1.2, her cirrhosis compensated on treatment and abstinence. She was "
+                   "started on pangenotypic"),
+                 (24, "hospital_course_narrative",
+                   "for HBV/HIV testing and SVR12 viral load at 12",
+                   "for hepatitis B viral load monitoring and an SVR12 viral load at 12"),
+                 (24, "discharge_condition",
+                   ", no ascites or encephalopathy, wound sites clean.",
+                   ", no ascites or encephalopathy."),
+                 (24, "post_discharge_plan",
+                   "Arrange HBV and HIV testing if not already done.",
+                   "Monitor her hepatitis B viral load during and after the antiviral course, "
+                   "since chronic hepatitis B can reactivate on direct\u2011acting antivirals; HIV "
+                   "serology this admission was non\u2011reactive. Book variceal screening "
+                   "endoscopy and six\u2011monthly liver ultrasound."),
                  ),
     "PT000126": ((9, "plan",
                    "and make ergonomic adjustments at work.",
@@ -311,6 +505,23 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                  (20, "assessment",
                    "The recurrence is likely due to ongoing ergonomic stressors at work.",
                    "The recurrence is likely due to the lifting he still does at home."),
+                 (20, "subjective",
+                   "has recurred over the past fortnight, mirroring the episode he described two "
+                   "weeks ago after repeatedly",
+                   "has built up over the past fortnight after repeatedly"),
+                 (20, "subjective",
+                   "He states he has been using the ibuprofen prescribed at the last visit and "
+                   "finds it modestly helpful but the pain persists.",
+                   "He states he has been taking ibuprofen bought from a nearby pharmacy and "
+                   "finds it modestly helpful but the pain persists."),
+                 (20, "assessment",
+                   "Recurrent work\u2011related muscle strain (ICD\u201110 M62.6)",
+                   "Muscle strain of the neck and shoulder (ICD\u201110 M62.6)"),
+                 (20, "assessment",
+                   "The recurrence is likely due to the lifting he still does at home.",
+                   "The strain is likely due to the lifting he still does at home."),
+                 (20, "plan",
+                   "(already commenced at previous visit)", "(already started on his own)"),
                  ),
     "PT000227": ((21, "plan",
                    "and implement ergonomic adjustments at his work station.",
@@ -801,6 +1012,12 @@ AS_THE_VISIT_IS_FILED: Dict[str, Tuple[Tuple[int, str], ...]] = {
     "PT000446": ((10, "Suspected elder abuse or neglect"),),
     # A ketoacidosis filed under the type of diabetes this patient does not have.
     "PT000124": ((15, "Type 2 Diabetes Mellitus"),),
+    # A strain from lifting in her son's household, filed as an occupational one on a retiree.
+    "PT000086": ((22, "Musculoskeletal Strain"),),
+    # The same strain on two more men retired from the work it is named for, whose notes already
+    # put the lifting at home.
+    "PT000126": ((20, "Musculoskeletal Strain"),),
+    "PT000211": ((21, "Musculoskeletal Strain"),),
 }
 
 # A diagnosis a visit should code, where its own note already says so.
@@ -814,6 +1031,16 @@ AS_THE_DIAGNOSIS_READS: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
     "PT000731": ((8, "Chronic Hepatitis B",
                   "Chronic hepatitis B with compensated cirrhosis, on hepatocellular carcinoma "
                   "surveillance"),),
+    # A strain named for work on a woman retired from it, and a new hepatitis C read as the cause
+    # of a cirrhosis this record has attributed to hepatitis B since the first visit.
+    "PT000126": ((20, "Work-related muscle strain",
+                  "Muscle strain of the neck and shoulder"),),
+    "PT000211": ((21, "Work-related muscle strain",
+                  "Muscle strain of the neck and shoulder"),),
+    "PT000086": ((22, "Work-related muscle strain",
+                  "Muscle strain of the neck and shoulder"),
+                 (24, "Chronic hepatitis C with cirrhosis",
+                  "Chronic hepatitis C on known hepatitis B cirrhosis")),
 }
 
 # A field written for another body altogether, replaced whole. PT000780's only admission is a
@@ -910,6 +1137,12 @@ AS_THE_DOSE_READS: Dict[str, Tuple[Tuple[int, str, float], ...]] = {
 # A drug a visit should not have ordered. The name is matched loosely, because a record writes the
 # salt as often as the drug: "metoprolol tartrate" is the metoprolol being withdrawn.
 AS_THE_ORDERS_READ: Dict[str, Tuple[Tuple[int, str], ...]] = {
+    # Another patient's repeat prescription, continued at the bedside of a woman of eighty-seven
+    # whose record holds one condition: a clopidogrel with no vascular disease behind it, a statin
+    # with no lipids measured, a baclofen with no spasticity and a metformin with no diabetes --
+    # the cerebral palsy and diabetes set of a man thirty years younger. Her amlodipine is the one
+    # her hypertension accounts for, and it stays.
+    "PT001292": ((1, "clopidogrel"), (1, "atorvastatin"), (1, "baclofen"), (1, "metformin")),
     "PT000731": ((8, "metformin"),),
     # An NSAID in advanced heart failure, where the same visit already orders paracetamol.
     "PT000446": ((10, "ibuprofen"),),
@@ -955,10 +1188,76 @@ AS_THE_LIST_READS = {"PT000656": (), "PT000661": ()}
 # clause stands in the summary and again in the highlights, so one row settles both; a highlight
 # that is left empty is dropped, because a drug that was never given has no highlight.
 AS_THE_TIMELINE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
-    # Visit 16's panel reads negative and its note calls active infection unlikely in as many
-    # words. The highlight above them is the only thing in the visit calling the test positive.
-    "PT000053": ((16, "Helicobacter pylori Stool Antigen: Positive",
-                  "Helicobacter pylori Stool Antigen: Negative"),),
+    # The two visits above, as the planned timeline states them. Visit 16's summary promises an
+    # ultrasound its own note says was never done; the note is where the stay is recorded, so the
+    # promise moves to the discharge plan and the summary states the stay.
+    "PT000435": ((6, "after years of quarrying and stone crushing without a respirator",
+                  "after years on building sites where concrete and stone were cut without a "
+                  "respirator"),
+                 (16, "admitted for IV ceftriaxone for pyelonephritis/urosepsis with renal "
+                  "ultrasound, switch to oral based on culture.",
+                  "readmitted a month after the first for IV ceftriaxone, switched to oral on "
+                  "culture, with a renal ultrasound to follow as an outpatient.")),
+    # The admission above, as the planned timeline states it: the amputation the record never dates
+    # belongs in the background it recites.
+    "PT000330": ((12, "with cerebral palsy since early childhood.",
+                  "with cerebral palsy since early childhood and a below-knee amputation four "
+                  "months earlier for diabetic foot sepsis."),),
+    # The second admission's summary and highlights, copied from the first word for word: the same
+    # five weeks of cough, the same four kilograms, the same crackles and the same suspicion of a
+    # tuberculosis its own visit excluded.
+    "PT000932": ((2, "was admitted to the ward with a persistent dry to productive cough for 5 "
+                  "weeks. Low-grade fever, weight loss of 4 kg, coarse crackles in the right "
+                  "upper zone. Diagnosed with Chronic cough with suspected pulmonary "
+                  "tuberculosis; sputum GeneXpert and chest X-ray done; trial of intranasal "
+                  "steroid for postnasal drip, stop smoking and avoid smoke from cooking fires.",
+                  "was readmitted to the ward with a cough that had not settled since her "
+                  "admission 3 months earlier, less frequent but still present. Low-grade fever "
+                  "on arrival, chest clear with no respiratory distress, no night sweats or "
+                  "haemoptysis. Diagnosed with Chronic cough, tuberculosis excluded; repeat "
+                  "sputum GeneXpert and chest X-ray both negative, intranasal steroid for "
+                  "postnasal drip continued to completion, avoid smoke from cooking fires."),
+                 (2, "Low-grade fever, weight loss of 4 kg, coarse crackles in the right upper "
+                  "zone",
+                  "Low-grade fever on arrival, chest clear with no respiratory distress"),
+                 (2, "Chronic cough with suspected pulmonary tuberculosis",
+                  "Chronic cough, tuberculosis excluded")),
+    # The same strain, as the two planned timelines state it.
+    "PT000126": ((20, "carrying at work.", "carrying at home."),
+                 (20, "Work-related muscle strain", "Muscle strain of the neck and shoulder"),
+                 (20, "stretching programme, workplace ergonomic adjustments and a fitness note "
+                  "for modified duties.",
+                  "a stretching programme and advice on lifting at home.")),
+    "PT000211": ((21, "carrying at work.", "carrying at home."),
+                 (21, "Work-related muscle strain", "Muscle strain of the neck and shoulder"),
+                 (21, "stretching programme, workplace ergonomic adjustments and a fitness note "
+                  "for modified duties.",
+                  "a stretching programme and advice on lifting at home.")),
+    # The three visits above, as the planned timeline and its highlights state them. Visit 1's
+    # highlights quote an INR and a platelet count the panel beneath them never reported.
+    "PT000086": ((1, "(Child-Pugh C)", "(Child-Pugh B)"),
+                 (1, "INR 1.7", "INR 1.4"),
+                 (1, "Platelet Count 98 x10^9/L", "Platelet Count 97 x10^9/L"),
+                 (22, "carrying at work.", "carrying in the household."),
+                 (22, "Work-related muscle strain", "Muscle strain of the neck and shoulder"),
+                 (22, "stretching programme, workplace ergonomic adjustments and a fitness note "
+                  "for modified duties.",
+                  "a stretching programme and advice on lifting at home."),
+                 (24, "with a positive hepatitis C antibody found at blood donation 2 months ago, "
+                  "with mild tiredness.",
+                  "with a reactive hepatitis C antibody and mild tiredness."),
+                 (24, "sofosbuvir/daclatasvir for 24 weeks given cirrhosis,",
+                  "sofosbuvir/daclatasvir for 12 weeks,"),
+                 (24, "Chronic hepatitis C with cirrhosis",
+                  "Chronic hepatitis C on known hepatitis B cirrhosis")),
+    # The two gastritis reviews whose highlight quotes the negative antigen their own panel no
+    # longer holds: the record's bleeding ulcers either side of them read positive and no
+    # eradication was given until the last of them, so the reviews between read positive too. The
+    # phrasing is the one the record's seven positive highlights use.
+    "PT000053": ((8, "Helicobacter pylori Stool Antigen: Negative",
+                  "Helicobacter pylori Stool Antigen: H. pylori antigen Positive"),
+                 (16, "Helicobacter pylori Stool Antigen: Negative",
+                  "Helicobacter pylori Stool Antigen: H. pylori antigen Positive")),
     # The same assault, as the planned timeline and its highlights state it.
     "PT000446": ((10,
                   "injuries from being hit and kicked by a partner about 6 hours ago",
@@ -1107,10 +1406,59 @@ def the_codes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
 # tells one run of it from another or `None` where there is only one, metric, what it reads, what
 # it should read). The note quoting it is corrected by `AS_THE_NOTE_SHOULD_READ`.
 AS_THE_PANEL_READS: Dict[str, Tuple[Tuple[int, str, Optional[str], str, str, str], ...]] = {
-    # Visit 25 runs the stool antigen twice and reports it both ways. Its own note says the test is
-    # negative and no eradication is required, and the other panel of the pair reads not detected.
-    "PT000053": ((25, "Helicobacter pylori Stool Antigen", None, "H. pylori antigen",
-                  "Positive", "Negative"),),
+    # A stool antigen that alternates with the visit it is run at: negative at three and a half
+    # years and at two, then positive at every bleeding ulcer from fifteen months on -- seven of
+    # them -- and negative again at the three gastritis reviews wedged between those bleeds, with
+    # no eradication given anywhere in between. An untreated infection does not clear itself three
+    # times, so the three reviews read as the bleeds either side of them do. The negative a month
+    # ago is left standing: by then the course promised at the last bleed had been given, and it is
+    # what a cleared infection looks like.
+    "PT000053": ((8, "Helicobacter pylori Stool Antigen", None, "H. pylori antigen",
+                  "Negative", "Positive"),
+                 (16, "Helicobacter pylori Stool Antigen", None, "H. pylori antigen",
+                  "Negative", "Positive"),
+                 (18, "Helicobacter pylori Stool Antigen", None, "H. pylori antigen",
+                  "Negative", "Positive"),
+                 # Visit 25 runs the stool antigen twice and reports it both ways. Its own note
+                 # says the test is negative and no eradication is required, and the other panel
+                 # of the pair reads not detected.
+                 (25, "Helicobacter pylori Stool Antigen", None, "H. pylori antigen",
+                  "Positive", "Negative")),
+    # An admission screen reporting a well man, under a narrative that reads his day as a sick one:
+    # anaemia at 8.4, white cells at 16.8, a sodium of 131, a potassium of 3.2, a creatinine of 155
+    # and a glucose of 3.1, none of which the panels hold. The days after decide it -- the second
+    # day's sodium of 134 and potassium of 3.6 are an improvement on 131 and 3.2 and a worsening on
+    # 136 and 3.9, the fifth day's haemoglobin of 8.0 is the narrative's anaemia and not the
+    # panel's 10.4 -- so the screen comes to the narrative, and the counts either side of it with
+    # their haematocrit and cell count recomputed from the haemoglobin they now report.
+    "PT000330": ((12, "Admission Screen", "Admission baseline", "Haemoglobin",
+                  "10.4 g/dL", "8.4 g/dL"),
+                 (12, "Admission Screen", "Admission baseline", "White cell count",
+                  "4.6 x10^9/L", "16.8 x10^9/L"),
+                 (12, "Admission Screen", "Admission baseline", "Sodium",
+                  "136 mmol/L", "131 mmol/L"),
+                 (12, "Admission Screen", "Admission baseline", "Potassium",
+                  "3.9 mmol/L", "3.2 mmol/L"),
+                 (12, "Admission Screen", "Admission baseline", "Creatinine",
+                  "44 umol/L", "155 umol/L"),
+                 (12, "Admission Screen", "Admission baseline", "Random blood glucose",
+                  "7.1 mmol/L", "3.1 mmol/L"),
+                 (12, "Full Blood Count", "Admission baseline", "Haemoglobin",
+                  "10.2 g/dL", "8.4 g/dL"),
+                 (12, "Full Blood Count", "Admission baseline", "White cell count",
+                  "4.6 x10^9/L", "16.8 x10^9/L"),
+                 (12, "Full Blood Count", "Admission baseline", "Haematocrit",
+                  "28.9 %", "23.8 %"),
+                 (12, "Full Blood Count", "Admission baseline", "Red Blood Cell Count",
+                  "3.1 x10^12/L", "2.6 x10^12/L"),
+                 (12, "Full Blood Count", "Every second day monitoring", "Haemoglobin",
+                  "10.1 g/dL", "8.1 g/dL"),
+                 (12, "Full Blood Count", "Every second day monitoring", "White cell count",
+                  "10.0 x10^9/L", "12.5 x10^9/L"),
+                 (12, "Full Blood Count", "Every second day monitoring", "Haematocrit",
+                  "30.1 %", "24.1 %"),
+                 (12, "Full Blood Count", "Every second day monitoring", "Red Blood Cell Count",
+                  "3.3 x10^12/L", "2.6 x10^12/L")),
     # The glycated haemoglobin averages three months, so it cannot be 7.6% at a visit a fortnight
     # earlier and 10.0% here; the fasting glucose of 150 mg/dL in the same panel says near eight.
     "PT000342": ((27, "Hemoglobin A1c", None, "HbA1c", "10.0 %", "7.9 %"),),
@@ -1275,6 +1623,48 @@ def the_codes_carried(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
     return added
 
 
+# A note written in the wrong shape for the visit it belongs to: an outpatient review, in the four
+# headings of a clinic note, on a five-night admission whose panels run Day 1 to Day 5. Fifteen
+# notes in the corpus carry a type their own headings contradict; this one also quotes a
+# haemoglobin, a potassium and a creatinine none of its panels hold, and its planned summary and
+# highlights are the previous admission's copied word for word. The stay is what the record can
+# show -- the panels, the radiograph, the drug and the coded diagnosis are all its own -- so the
+# note is written again as the discharge summary it says it is, from those.
+AS_THE_NOTE_IS_WRITTEN: Dict[str, Tuple[Tuple[int, Dict[str, str]], ...]] = {
+    "PT000932": ((2, {
+        "admission_diagnosis": "Persistent chronic cough, for repeat tuberculosis evaluation "
+                               "(severe)",
+        "discharge_diagnosis": "Chronic cough, tuberculosis excluded",
+        "hospital_course_narrative":
+            "Neema Kilimba, a 77\u2011year\u2011old woman with albinism followed in the "
+            "dermatology clinic for skin surveillance, was readmitted three months after her "
+            "first admission with a cough that had never fully settled. On arrival (Day 1, "
+            "06:00) her vitals were BP 117/76 mmHg, PR 85 bpm, Temp 37.6 \u00b0C, RR 18/min, "
+            "SpO2 96% on room air, weight 63.3 kg. She reported no night sweats, no haemoptysis "
+            "and no further weight loss, and said the cough had become less frequent on the "
+            "intranasal fluticasone started at the first admission.\n\n"
+            "Sputum GeneXpert was negative for M. tuberculosis as it had been three months "
+            "earlier, and the chest radiograph showed clear lung fields with a normal cardiac "
+            "silhouette, so tuberculosis was excluded as the cause. The baseline full blood count was unremarkable (Hb 13.5 "
+            "g/dL, WBC 8.5 x10^9/L, platelets 250 x10^9/L) and the HIV rapid test was "
+            "non\u2011reactive. Electrolytes were normal on admission (Na 138 mmol/L, K 4.2 "
+            "mmol/L, bicarbonate 24 mmol/L) and on each daily check to discharge.\n\n"
+            "She was afebrile from Day 2, ate and walked independently throughout and needed no "
+            "oxygen. The cough was attributed to post\u2011nasal drip, and the fluticasone "
+            "course was continued to completion. She was discharged on Day 5.",
+        "discharge_condition":
+            "Alert, afebrile, eating well, walking independently, no respiratory distress; the "
+            "cough is present but less frequent.",
+        "post_discharge_plan":
+            "Complete the remaining fluticasone nasal spray 100 mcg intranasally once daily. "
+            "Attend outpatient review in two weeks to reassess the cough and her weight. Repeat "
+            "the chest radiograph only if the cough does not improve. Avoid smoke from cooking "
+            "fires. Return urgently if haemoptysis, fever, night sweats, further weight loss or "
+            "breathlessness develop.",
+    }),),
+}
+
+
 def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
     """Correct one record's notes, diagnoses and orders, in place.
 
@@ -1286,6 +1676,11 @@ def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
         How many pieces changed.
     """
     changed = 0
+    for event, written in AS_THE_NOTE_IS_WRITTEN.get(mrn) or ():
+        for encounter in _at(encounters, event):
+            if (encounter.get("note") or {}).get("note") != written:
+                encounter["note"]["note"] = dict(written)
+                changed += 1
     for event, field, was, instead in AS_THE_NOTE_SHOULD_READ.get(mrn) or ():
         for encounter in _at(encounters, event):
             body = (encounter.get("note") or {}).get("note") or {}

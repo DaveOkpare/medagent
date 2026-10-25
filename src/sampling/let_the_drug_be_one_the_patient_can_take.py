@@ -124,6 +124,22 @@ INSTEAD_OF_TENOFOVIR = InsteadGive(
 # A treatment dose of enoxaparin is cleared by the kidney, so under a filtration rate of 30 the
 # same dose is given once a day rather than twice. The note writes the schedule three ways.
 ENOXAPARIN = re.compile(r"enoxaparin", re.I)
+# A diagnosis of the kidney's own infection, as against a bladder one.
+THE_KIDNEY_ITSELF_IS_INFECTED = re.compile(r"pyelonephritis", re.I)
+NITROFURANTOIN = re.compile(r"nitrofurantoin", re.I)
+REACHES_THE_KIDNEY = "cefixime"
+A_CEFIXIME_DOSE = 400.0
+# Nitrofurantoin written as a prescription: a dose beside the drug, and the schedule that follows
+# it in any of the spellings the notes use. A sensitivity report has no dose and is not matched.
+NITROFURANTOIN_IS_PRESCRIBED = re.compile(
+    r"(?P<drug>nitrofurantoin)(?P<gap>[\s\u202f\u00a0]+)100(?P<unit>[\s\u202f\u00a0]*mg)"
+    r"(?P<route>[\s\u202f\u00a0]+(?:PO|orally|oral))?"
+    r"(?P<freq>[\s\u202f\u00a0]+(?:twice daily|three times daily|q12h|q8h|BID|TID|TDS|BD|"
+    r"bid|tid|tds|bd|t\.i\.d\.?|b\.i\.d\.?|t\.d\.s\.?|b\.d\.?))?", re.I)
+# The same prescription carried on without repeating the dose.
+NITROFURANTOIN_IS_CONTINUED = re.compile(
+    r"nitrofurantoin(?=[\s\u202f\u00a0]+(?:to complete|to finish|for the remaining|"
+    r"was added|was continued))", re.I)
 TWICE_A_DAY_IS_ORDERED = re.compile(r"every\s*12\s*hour|q12h|twice daily|\bbd\b", re.I)
 TWICE_A_DAY_IS_WRITTEN = re.compile(
     r"(enoxaparin[^.;\n]{0,40}?)(?:q12h|every\s*12\s*h(?:ours?|rs?)?|twice daily)", re.I)
@@ -548,6 +564,17 @@ def _highlights_follow(planned: Optional[Dict[str, Any]],
     return changed
 
 
+def _the_cefixime_written(found: "re.Match[str]") -> str:
+    """One nitrofurantoin prescription written as the cefixime that replaces it."""
+    drug = REACHES_THE_KIDNEY.capitalize() if found.group("drug")[0].isupper() else REACHES_THE_KIDNEY
+    written = drug + found.group("gap") + "400" + found.group("unit")
+    if found.group("route"):
+        written += found.group("route")
+    if found.group("freq"):
+        written += found.group("freq")[:len(found.group("freq")) - len(found.group("freq").lstrip())] + ONCE_A_DAY
+    return written
+
+
 def _naloxone_withdrawn(encounter: Dict[str, Any]) -> int:
     """Takes naloxone off a visit whose problem is a seizure tramadol caused.
 
@@ -607,6 +634,52 @@ def the_enoxaparin_held_to_the_filtration(encounter: Dict[str, Any],
     return changed
 
 
+def the_pyelonephritis_given_a_drug_that_reaches_it(encounter: Dict[str, Any]) -> int:
+    """Treat a kidney infection with a drug that gets into the kidney.
+
+    Nitrofurantoin is concentrated in the urine and reaches almost no tissue, which is what makes
+    it a good drug for a bladder infection and the wrong one for a pyelonephritis: the infection is
+    in the kidney itself. Thirty records discharge a pyelonephritis on it, most of them after the
+    intravenous ceftriaxone that was treating it properly, and one note in the corpus already says
+    in as many words that it does not reach the kidney. Cefixime is the oral cephalosporin this
+    corpus steps down to, and it is given once a day. It is the substitute here rather than the
+    amoxicillin-clavulanate this module gives when a failing kidney cannot clear nitrofurantoin,
+    because these cultures report the organism sensitive to ceftriaxone: a cephalosporin is the
+    step-down the record's own sensitivities support.
+
+    A culture reporting the organism sensitive to nitrofurantoin is not a prescription and is left
+    alone: only a dose written beside the drug is read as one.
+
+    Args:
+        encounter: The visit, corrected in place.
+
+    Returns:
+        How many orders and passages changed.
+    """
+    coded = " ; ".join(str(diagnosis.get("name") or "")
+                       for diagnosis in encounter["metadata"].get("diagnoses") or ())
+    if not THE_KIDNEY_ITSELF_IS_INFECTED.search(coded):
+        return 0
+    changed = 0
+    for order in encounter.get("medications") or []:
+        if NITROFURANTOIN.search(str(order.get("drug_name") or "")):
+            order.update({"drug_name": REACHES_THE_KIDNEY, "dosage": A_CEFIXIME_DOSE,
+                          "dosage_unit": "mg", "frequency": ONCE_A_DAY})
+            changed += 1
+    note = (encounter.get("note") or {}).get("note") or {}
+    for field, written in list(note.items()):
+        if not isinstance(written, str):
+            continue
+        settled = NITROFURANTOIN_IS_PRESCRIBED.sub(_the_cefixime_written, written)
+        settled = NITROFURANTOIN_IS_CONTINUED.sub(
+            lambda found: (REACHES_THE_KIDNEY.capitalize() if found.group(0)[0].isupper()
+                           else REACHES_THE_KIDNEY), settled)
+        if settled != written:
+            note[field] = settled
+            changed += 1
+    return changed
+
+
 def corrected_for(patient: Dict[str, Any], encounters: Any) -> Counter:
     """Lets every one of one patient's orders be a drug that patient can take.
 
@@ -646,6 +719,9 @@ def corrected_for(patient: Dict[str, Any], encounters: Any) -> Counter:
                 continue
             changed[f"{was.split()[0].lower()} -> {instead.drug}, for {instead.because}"] += 1
             rewrites.extend(the_prose_for(was, dosage, unit, instead))
+        reaching = the_pyelonephritis_given_a_drug_that_reaches_it(encounter)
+        if reaching:
+            changed["a pyelonephritis given a drug that reaches the kidney"] += reaching
         withdrawn = _naloxone_withdrawn(encounter)
         if withdrawn:
             changed["naloxone withdrawn from a tramadol seizure"] += withdrawn

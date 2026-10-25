@@ -1,0 +1,34 @@
+"""Flagging a result whose answer is a word rather than a figure."""
+
+from sampling.let_each_result_be_flagged_by_its_own_range import the_answer_found_something
+
+
+def test_a_positive_answer_against_a_negative_reference_is_abnormal() -> None:
+    assert the_answer_found_something("Positive", "Negative") is True
+    assert the_answer_found_something("Reactive", "Non-reactive") is True
+    assert the_answer_found_something("Detected", "Not detected") is True
+
+
+def test_an_answer_agreeing_with_its_reference_is_normal() -> None:
+    assert the_answer_found_something("Negative", "Negative") is False
+    assert the_answer_found_something("Not Detected", "Negative") is False
+    assert the_answer_found_something("No growth", "No growth") is False
+
+
+def test_an_answer_that_is_neither_is_left_to_the_record() -> None:
+    for said in ("Pending", "Result pending", "Not performed", "Trace", "Few", "-", "None seen",
+                 "Normal"):
+        assert the_answer_found_something(said, "Negative") is None
+
+
+def test_a_figure_is_left_to_the_range() -> None:
+    assert the_answer_found_something("12.4 g/dL", "Negative") is None
+
+
+def test_a_reference_that_is_a_span_is_left_to_the_range() -> None:
+    assert the_answer_found_something("Positive", "11.5-16.5 g/dL") is None
+
+
+def test_spacing_and_case_do_not_matter() -> None:
+    assert the_answer_found_something(" positive ", "  NEGATIVE ") is True
+    assert the_answer_found_something("non reactive", "Non-Reactive") is False

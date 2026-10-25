@@ -44,6 +44,25 @@ AS_THE_SEGMENT_IS_ABOUT: Tuple[Tuple[str, str, str, str, str], ...] = (
     # dehydration, and which holds no head injury anywhere.
     ("EV000095", "S-002", "SEG-01", "Severe Traumatic Brain Injury",
      "Severe Dehydration with Hypovolemic Shock (acute gastroenteritis/cholera)"),
+    # A strain named for work, on a woman of sixty-nine retired from trading, whose own note puts
+    # the lifting in her son's household. The corpus already treats the two names as analogues.
+    # A walkthrough of a varicella pneumonia admission, filed under the advanced cancer that made
+    # her susceptible to it. Every word of the brief, including the quote it opens with, is about
+    # the admission; only the topic field says otherwise.
+    ("PT001243", "S-001", "SEG-01", "Advanced cancer, palliative phase", "Chickenpox"),
+    ("PT000086", "S-013", "SEG-01", "Occupational muscle strain", "Musculoskeletal Strain"),
+    ("PT000126", "S-019", "SEG-02", "Occupational muscle strain", "Musculoskeletal Strain"),
+    ("PT000211", "S-013", "SEG-04", "Occupational muscle strain", "Musculoskeletal Strain"),
+)
+
+
+# A conversation about a condition the patient carries, citing a visit about something else. The
+# citation is what makes the brief describe the visit's complaint as a symptom of the condition, so
+# it goes and the brief is written again from the condition alone.
+AS_THE_SEGMENT_STANDS_ON_A_CONDITION: Tuple[Tuple[str, str, str], ...] = (
+    # A palliative care plan citing the varicella pneumonia admission beside it, which left the
+    # plan describing a chickenpox rash as what her advanced cancer leads with.
+    ("PT001243", "S-001", "SEG-02"),
 )
 
 
@@ -80,6 +99,32 @@ def _the_brief_rebuilt(segment: Dict[str, Any], patient: Dict[str, Any],
     segment["details"] = build_segment_details(segment, patient, session, timeline, sessions)
 
 
+def the_briefs_of_the_sitting_rebuilt(session: Dict[str, Any], patient: Dict[str, Any],
+                                      seeds: Dict[str, Any]) -> int:
+    """Write every brief in one sitting again, in place.
+
+    A brief names the topics of the segments beside it -- "this session also covers SEG-01
+    (Hepatitis C)" -- so renaming one segment leaves its neighbours describing the topic it used to
+    have. The whole sitting is written again for it, which is also how a brief that was already
+    right stays unchanged.
+
+    Args:
+        session: The sitting, whose briefs are corrected in place.
+        patient: The patient the briefs describe.
+        seeds: The cohort's conversations, for the sittings a brief looks back to.
+
+    Returns:
+        How many briefs changed.
+    """
+    changed = 0
+    for segment in session.get("segments") or ():
+        written = segment.get("details")
+        _the_brief_rebuilt(segment, patient, session, seeds)
+        if segment.get("details") != written:
+            changed += 1
+    return changed
+
+
 def the_topics_settled(seeds: Dict[str, Any], patients: Dict[str, Dict[str, Any]]) -> int:
     """Rename every hand-read topic in one cohort, in place.
 
@@ -99,10 +144,39 @@ def the_topics_settled(seeds: Dict[str, Any], patients: Dict[str, Dict[str, Any]
         if mrn not in patients:
             continue
         session, segment = _the_segment(seeds, mrn, session_id, segment_id)
-        if segment is None or segment.get("specific_condition_name") != was:
+        if segment is None:
             continue
-        segment["specific_condition_name"] = instead
-        segment.pop("speaker", None)
+        if segment.get("specific_condition_name") == was:
+            segment["specific_condition_name"] = instead
+            segment.pop("speaker", None)
+            changed += 1
+        if segment.get("specific_condition_name") == instead:
+            changed += the_briefs_of_the_sitting_rebuilt(session, patients[mrn], seeds)
+    return changed
+
+
+def the_plans_standing_on_a_condition(seeds: Dict[str, Any],
+                                     patients: Dict[str, Dict[str, Any]]) -> int:
+    """Take the citation away from every hand-read plan about a condition, in place.
+
+    The brief is written again afterwards, because it is the citation that put the cited visit's
+    complaint into the plan's account of the condition.
+
+    Args:
+        seeds: The cohort's conversations, corrected in place.
+        patients: The cohort's biodata, by record number.
+
+    Returns:
+        How many segments changed.
+    """
+    changed = 0
+    for mrn, session_id, segment_id in AS_THE_SEGMENT_STANDS_ON_A_CONDITION:
+        if mrn not in patients:
+            continue
+        session, segment = _the_segment(seeds, mrn, session_id, segment_id)
+        if segment is None or not segment.get("linked_emr_event_indices"):
+            continue
+        segment["linked_emr_event_indices"] = []
         _the_brief_rebuilt(segment, patients[mrn], session, seeds)
         changed += 1
     return changed
@@ -147,7 +221,9 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     counted = {"a topic brought to what the cited visit is about":
                the_topics_settled(seeds, patients),
                "a presentation read against the visit that already records it":
-               the_presentations_grounded(seeds, patients)}
+               the_presentations_grounded(seeds, patients),
+               "a plan standing on the condition rather than a visit about something else":
+               the_plans_standing_on_a_condition(seeds, patients)}
     counted = {reason: how_many for reason, how_many in counted.items() if how_many}
     if counted and not dry_run:
         write(path, seeds)
