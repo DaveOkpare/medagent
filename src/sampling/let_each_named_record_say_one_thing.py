@@ -103,6 +103,44 @@ COHORT_FILES = {"main": ("patients.json", "emr.json"),
 
 # What each note should read: the patient, the visit, the field, the passage and its correction.
 AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    # Two admissions a month apart for the same influenza, each written as a fresh infection with
+    # the same two days of abrupt fever, the same observations and the same antiviral. A woman of
+    # sixty-nine does not catch influenza twice in four weeks; what comes back is the pneumonia
+    # after it, which is what the second admission's own discharge diagnosis calls it. So the
+    # second reads as the relapse it is, and the oseltamivir goes with the influenza that is four
+    # weeks behind her. Its narrative also quotes a haemoglobin of 16.1 where its own count reads
+    # 12.8.
+    "PT001318": ((2, "hospital_course_narrative",
+                  "She presented with abrupt high fever, dry cough, sore throat and myalgia for "
+                  "2\u202fdays.",
+                  "She had not fully recovered since that discharge, and presented with fever, a "
+                  "worsening cough and breathlessness over 2\u202fdays."),
+                 (2, "hospital_course_narrative", "normal (Hb 16.1\u202fg/dL", "normal (Hb "
+                  "12.8\u202fg/dL"),
+                 (2, "hospital_course_narrative",
+                  "Started on oral oseltamivir 75\u202fmg bid and IV ceftriaxone 2\u202fg od",
+                  "Started on IV ceftriaxone 2\u202fg od"),
+                 (2, "post_discharge_plan",
+                  "1. Oseltamivir 75 mg oral twice daily for a total of 5 days (continue if any "
+                  "days remain). 2. Ceftriaxone 2 g intravenous once daily for a total of 7 days "
+                  "(complete inpatient course).",
+                  "1. Ceftriaxone 2 g intravenous once daily for a total of 7 days (complete "
+                  "inpatient course). No further antiviral: the influenza itself is four weeks "
+                  "behind her."),
+                 (2, "post_discharge_plan",
+                  "Complete full course of antivirals; no further antibiotics needed after IV "
+                  "course.",
+                  "No further antibiotics are needed after the intravenous course."),
+                 (2, "admission_diagnosis", "Influenza complicated by secondary pneumonia",
+                  "Relapsed pneumonia after influenza")),
+    # A commercial driver of forty-five written as a university student in a hostel, and weighed at
+    # fifty-five kilograms where his own observations record sixty-two.
+    "PT000965": ((1, "subjective", "a 45-year-old male university student",
+                  "a 45-year-old commercial driver"),
+                 (1, "subjective", "weight 55.0\u202fkg", "weight 62.3\u202fkg"),
+                 (1, "objective", "weight 55.0\u202fkg", "weight 62.3\u202fkg"),
+                 (1, "plan", "Educate the patient and his hostel mates on choking",
+                  "Educate the patient and the drivers he shares the motor park with on choking")),
     # A man of sixty-six called a breastfeeding mother in his own note, with his analgesia chosen
     # for a nursing infant and his breastfeeding status listed among the red flags of a thunderclap
     # headache. He has no infant and no record of one.
@@ -1265,6 +1303,9 @@ AS_THE_DOSE_READS: Dict[str, Tuple[Tuple[int, str, float], ...]] = {
 # A drug a visit should not have ordered. The name is matched loosely, because a record writes the
 # salt as often as the drug: "metoprolol tartrate" is the metoprolol being withdrawn.
 AS_THE_ORDERS_READ: Dict[str, Tuple[Tuple[int, str], ...]] = {
+    # A second course of oseltamivir four weeks after the influenza it was for, at an admission for
+    # the pneumonia that followed it.
+    "PT001318": ((2, "oseltamivir"),),
     # Another patient's repeat prescription, continued at the bedside of a woman of eighty-seven
     # whose record holds one condition: a clopidogrel with no vascular disease behind it, a statin
     # with no lipids measured, a baclofen with no spasticity and a metformin with no diabetes --
@@ -1316,6 +1357,17 @@ AS_THE_LIST_READS = {"PT000656": (), "PT000661": ()}
 # clause stands in the summary and again in the highlights, so one row settles both; a highlight
 # that is left empty is dropped, because a drug that was never given has no highlight.
 AS_THE_TIMELINE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    # The second admission above, whose planned summary and highlights are the first's copied word
+    # for word, down to the two days of abrupt fever and the antiviral it no longer gives.
+    "PT001318": ((2, "was admitted to the ward with sudden high fever, dry cough, sore throat, "
+                  "headache and marked muscle aches for 2 days.",
+                  "was readmitted to the ward a month after the first admission, never fully "
+                  "recovered, with fever, a worsening cough and breathlessness for 2 days."),
+                 (2, "Diagnosed with Influenza with secondary pneumonia; admitted for oxygen, "
+                  "oseltamivir and empirical antibiotics for secondary bacterial pneumonia.",
+                  "Diagnosed with a relapse of the pneumonia that followed her influenza; "
+                  "admitted for oxygen and intravenous antibiotics."),
+                 (2, "oseltamivir 75 mg twice daily", "")),
     # Two household contact screenings and a ventricular septal defect, whose notes read as the
     # adults' they are while the planned summaries above them keep the child's version: a weight on
     # the fifteenth centile, poor weight gain, sweating during feeds, and a screening the coded

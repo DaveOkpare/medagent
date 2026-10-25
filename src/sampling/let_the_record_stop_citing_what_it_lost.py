@@ -46,10 +46,12 @@ DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
 
 # A sentence that sets the scene by pointing back at an admission, taken whole so that removing it
-# leaves no half-sentence behind.
+# leaves no half-sentence behind. Twenty of them say the admission was spent in theatre, which the
+# pattern read as no citation at all until it was asked to.
 AN_ADMISSION_IS_CITED = re.compile(
     r"\s*\b(\d+)\s*(day|week|month|year)s?\s+ago\b[^.]{0,40}?\b(?:was|were)\b[^.]{0,30}?"
-    r"(?:in intensive care|admitted to|brought in as an emergency|in hospital)[^.]{0,200}?\.", re.I)
+    r"(?:in intensive care|admitted to|brought in as an emergency|in hospital|in theatre)"
+    r"[^.]{0,200}?\.", re.I)
 DAYS_IN = {"day": 1.0, "week": 7.0, "month": 30.44, "year": 365.25}
 # Where the record keeps an admission, so that a citation can be checked against one.
 AN_ADMISSION_HAPPENED_AT = re.compile(r"ICU|Inpatient|Emergency|Surgical", re.I)
