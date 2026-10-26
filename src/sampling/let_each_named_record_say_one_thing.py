@@ -3203,6 +3203,28 @@ AS_THE_NOTE_IS_WRITTEN: Dict[str, Tuple[Tuple[int, Dict[str, str]], ...]] = {
 # What a picture should be reported as, where the record around it has been corrected under it, as
 # (visit, field, what it reads, what it should read).
 AS_THE_PICTURE_IS_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    # Seven chest films describing bilateral peripheral ground-glass opacities, every one of them
+    # taken to assess the pulmonary involvement of a COVID-19 pneumonia with hypoxaemia, and every
+    # one of them read as "No pneumonia" -- a template default, which the same corpus writes
+    # correctly elsewhere as "Viral pneumonitis consistent with COVID-19". The reading follows the
+    # film, in the house phrasing, which varies from report to report.
+    "PT000030": ((11, "clinical_impression", "No pneumonia",
+                  "Bilateral peripheral ground\u2011glass change consistent with COVID\u201119 "
+                  "pneumonia"),),
+    "PT000625": ((1, "clinical_impression", "No pneumonia",
+                  "Peripheral lower\u2011zone infiltrates in keeping with COVID\u201119 "
+                  "pneumonia"),),
+    "PT000752": ((1, "clinical_impression", "No pneumonia",
+                  "Viral pneumonia consistent with COVID\u201119, no bacterial consolidation"),),
+    "PT001052": ((1, "clinical_impression", "No pneumonia",
+                  "COVID\u201119 pneumonia at presentation"),),
+    "PT001261": ((1, "clinical_impression", "No pneumonia",
+                  "Bilateral peripheral infiltrates compatible with COVID\u201119 pneumonia"),),
+    "PT001281": ((1, "clinical_impression", "No pneumonia",
+                  "Ground\u2011glass opacification in keeping with acute COVID\u201119 "
+                  "pneumonia"),),
+    "EV000023": ((14, "clinical_impression", "No pneumonia",
+                  "Extent of pulmonary involvement consistent with COVID\u201119 pneumonia"),),
     # A head CT read as Alzheimer's disease on a man whose dementia belongs to his Parkinson's.
     "PT000715": ((2, "description",
                   "Generalised atrophy with disproportionate medial temporal lobe volume loss, "
