@@ -1,0 +1,106 @@
+"""One condition is recorded one way in one record.
+
+Covers the faults `let_one_condition_read_the_same_throughout` corrects: a chronic kidney stage
+named beside a filtration rate from another band, and a recurrent stroke whose note describes the
+vessel its own imaging rules out.
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from data.corpus_files import DATA_DIR
+from sampling.let_one_condition_read_the_same_throughout import (
+    AS_THE_HIGHLIGHTS_READ, AS_THE_NOTE_READS, AS_THE_SUMMARY_READS, THE_BANDS, correct,
+    the_band_of, the_disagreements_in)
+
+THE_CHARTS = {}
+for _name in ("emr", "emr_eval"):
+    THE_CHARTS.update(json.loads((DATA_DIR / f"{_name}.json").read_text(encoding="utf-8")))
+THE_ROSTERS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+               for name in ("patients", "patient_eval")}
+
+
+def test_the_bands_cover_every_rate_without_a_gap():
+    """A rate falling between two bands would be read as no stage at all."""
+    for (_, _, past), (_, lowest, _) in zip(THE_BANDS, THE_BANDS[1:]):
+        assert past == lowest
+    assert the_band_of(0) == "5" and the_band_of(14.9) == "5"
+    assert the_band_of(15) == "4" and the_band_of(45) == "3a"
+    assert the_band_of(89.9) == "2" and the_band_of(90) == "1"
+
+
+def test_an_acute_injury_is_not_read_as_a_chronic_stage():
+    """An acute injury is staged one to three on a scale of its own."""
+    assert the_disagreements_in("Acute Kidney Injury, stage 3 with an eGFR of 19") == []
+
+
+def test_a_stage_three_is_one_band_however_it_is_spelled():
+    """The corpus writes stage 3, 3a and 3b, and a rate of 35 sits in all three readings."""
+    for held in ("stage 3", "stage 3a", "stage 3b"):
+        assert the_disagreements_in(f"CKD {held} with an eGFR of 35") == []
+
+
+def test_a_disagreement_is_reported_with_both_readings():
+    """The report names the stage held and the band the rate falls in."""
+    assert the_disagreements_in("Chronic kidney disease stage 5 stable (eGFR ~70)") == [("5", "2")]
+
+
+def test_no_note_names_a_chronic_stage_against_its_own_rate():
+    """Nine sentences did, and two more disagreed across an encounter rather than in a sentence."""
+    for mrn, encounters in THE_CHARTS.items():
+        for encounter in encounters:
+            for field, text in ((encounter.get("note") or {}).get("note") or {}).items():
+                if not isinstance(text, str):
+                    continue
+                found = the_disagreements_in(text)
+                assert not found, f"{mrn} E{encounter['metadata']['event_index']} {field}: {found}"
+
+
+def test_the_recurrent_stroke_names_the_vessel_its_film_found():
+    """The second visit's note was the first visit's, in the territory its own film excludes."""
+    second = [e for e in THE_CHARTS["PT000962"] if e["metadata"]["event_index"] == 2][0]
+    body = second["note"]["note"]
+    assert "posterior cerebral artery" in body["assessment"]
+    assert "MCA" not in body["assessment"]
+    assert "homonymous hemianopia" in body["objective"]
+    assert "global aphasia" not in body["objective"]
+
+
+def test_the_recurrent_stroke_weighs_what_its_chart_weighs_it():
+    """The timeline entry gave her 69.1 kg where both visits weigh her at 62.8."""
+    patient = next(p for p in THE_ROSTERS["patients"] if p["mrn_no"] == "PT000962")
+    entry = next(t for t in patient["expected_event_timeline"] if t["event_index"] == 2)
+    weighed = {e["vitals"]["weight_kg"] for e in THE_CHARTS["PT000962"]}
+    for figure in re.findall(r"weight (\d+\.\d) kg", entry["encounter_summary"]):
+        assert float(figure) in weighed
+
+
+def test_the_timeline_entry_names_its_own_visit_findings():
+    """A highlight list copied from the first visit names a diagnosis the second one is not."""
+    patient = next(p for p in THE_ROSTERS["patients"] if p["mrn_no"] == "PT000962")
+    entry = next(t for t in patient["expected_event_timeline"] if t["event_index"] == 2)
+    named = next(e for e in THE_CHARTS["PT000962"]
+                 if e["metadata"]["event_index"] == 2)["metadata"]["diagnoses"]
+    assert entry["key_highlights"]["diagnosis_highlights"] == [d["name"] for d in named]
+    assert "posterior cerebral" in entry["key_highlights"]["imaging_highlights"][0]
+    assert "posterior cerebral" in entry["encounter_summary"]
+
+
+def test_the_pass_has_settled():
+    """Every row's passage is written, so a re-run must find nothing to do."""
+    for cohort in ("main", "eval"):
+        assert sum(correct(cohort, dry_run=True).values()) == 0, cohort
+
+
+def test_no_row_is_written_for_a_record_it_cannot_reach():
+    """A row naming a visit the chart does not hold would never be applied and never be noticed."""
+    for table in (AS_THE_NOTE_READS, AS_THE_SUMMARY_READS, AS_THE_HIGHLIGHTS_READ):
+        for mrn, rows in table.items():
+            held = {e["metadata"]["event_index"] for e in THE_CHARTS[mrn]}
+            for row in rows:
+                assert row[0] in held, f"{mrn} has no visit {row[0]}"
