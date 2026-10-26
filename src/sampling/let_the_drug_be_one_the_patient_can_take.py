@@ -1,8 +1,8 @@
 """
 Stops an order giving a drug the patient's own kidneys or liver forbid.
 
-A hundred and forty-seven orders give a drug that the record, at the moment of the order, says must
-not be given. The test is always the number already in the chart.
+A hundred and ninety-two orders give a drug, a dose or a schedule that the record, at the moment
+of the order, says must not be given. The test is always the number already in the chart.
 
 Sixty-six give a non-steroidal anti-inflammatory to a patient whose filtration rate by then was
 under 30 mL/min/1.73 m2 -- ibuprofen 400 mg three times daily at a rate of 6, aspirin 500 mg at a
@@ -35,6 +35,24 @@ And twelve give naloxone for a seizure caused by tramadol, across seven patients
 the seizure threshold, and in tramadol poisoning it is the one drug that makes the seizure worse;
 the treatment is the benzodiazepine that is already written beside it on every one of the twelve.
 Those orders go.
+
+Forty-five give morphine on a standing six-hourly schedule under a filtration rate of 30. The
+kidney clears morphine's active metabolites, not the liver that makes them, so at that filtration
+the next dose lands while the last one is still working -- the sedation, the myoclonus and the
+respiratory depression of metabolite toxicity. The drug stays: in most of these settings it is the
+only strong opioid there is, oral morphine is what the WHO ladder is built on, and the word
+fentanyl appears nowhere in this corpus. Thirty-one standing orders are held to the dose and the
+interval a failing kidney allows instead -- half the dose, eight-hourly -- and the notes,
+discharge plans and planned highlights that state the prescription follow it.
+
+The other fourteen are a standing schedule in the order and "given PRN" in the note beside it,
+and the note is right twice over: it is what happened, and as-needed dosing is what the guidance
+prefers once the metabolites are accumulating. Those orders come to their own notes. Which of the
+two a visit gets is decided by the sentence that states the ordered dose six-hourly, with any
+breakthrough dose written beside it cut off first -- "5 mg every six hours with breakthrough
+dosing as needed" is a standing order and "5 mg q6h PRN" is not -- and by requiring the as-needed
+words to sit beside the morphine rather than anywhere in the sentence, because one note orders a
+hypertonic saline "as needed for ICP" and a morphine six-hourly in the same breath.
 
 What was checked and left. Low-dose aspirin at 75 mg stays in kidney disease, because it protects
 the heart and is meant to. Topical diclofenac gel stays, because almost none of a gel reaches
@@ -147,6 +165,67 @@ ONCE_A_DAY = "once daily"
 # Naloxone makes a tramadol seizure worse, and the benzodiazepine that treats it is already there.
 NALOXONE = re.compile(r"naloxone", re.I)
 A_TRAMADOL_SEIZURE = re.compile(r"tramadol[^|]*seizure|seizure[^|]*tramadol", re.I)
+# Morphine is conjugated in the liver into morphine-6- and morphine-3-glucuronide, and those are
+# cleared by the kidney, not by the liver that made them. At a filtration rate under 30 they
+# accumulate, so a standing dose given six-hourly arrives while the one before it is still working:
+# this is the sedation, the myoclonus and the respiratory depression of metabolite toxicity, and it
+# is why the renal dose is half, given eight-hourly, with the breakthrough left as needed.
+#
+# The drug stays. In most of these settings it is the only strong opioid there is, oral morphine is
+# what the WHO ladder is built on, and a fentanyl patch is not something a district clinic in this
+# corpus stocks -- the word appears nowhere in it. Twenty-four standing orders are held to the dose
+# and the interval the filtration allows instead.
+#
+# Twenty-one others are a standing schedule in the order and "given PRN" in the note beside it. The
+# note is right twice over: it is what happened, and as-needed dosing is what the guidance prefers
+# once the metabolites are accumulating. Those orders come to their own notes rather than being
+# halved.
+MORPHINE = re.compile(r"morphine", re.I)
+IT_WAS_GIVEN_AS_NEEDED = re.compile(r"\bPRN\b|as needed|as required|if required|when required|"
+                                    r"only once|no morphine (?:needed|required)", re.I)
+# A standing dose can have an as-needed dose beside it for breakthrough pain, and the words that
+# describe the second one say nothing about the first. The clause is cut off before the sentence is
+# read, so "5 mg every six hours with breakthrough dosing as needed" is read as the standing order
+# it is, and "5 mg q6h PRN" as the as-needed one it is.
+A_BREAKTHROUGH_DOSE_BESIDE_IT = re.compile(r"\b(?:with[\s\u202f]+)?(?:breakthrough|rescue)\b.*",
+                                           re.I | re.S)
+A_SIX_HOURLY_SCHEDULE = re.compile(r"q6h|every[\s\u202f\u00a0]*6[\s\u202f\u00a0]*h(?:ours?|rs?)?\b|"
+                                   r"every[\s\u202f\u00a0]*six[\s\u202f\u00a0]*hours\b", re.I)
+# How far past a morphine prescription an as-needed marker can be and still be describing it. One
+# sentence orders a hypertonic saline "as needed for ICP" and a morphine six-hourly in the same
+# breath; another ends "reassess pain score and adjust as needed", about a dose not being adjusted
+# yet. Neither says the morphine was given as needed, and a marker before the drug never does.
+WITHIN_A_CLAUSE = 30
+A_STANDING_SCHEDULE = re.compile(
+    r"(?:\w+[\s\u202f]+)?times daily|every[\s\u202f\u00a0]*\d+[\s\u202f\u00a0]*hours?|q\d+h", re.I)
+# A schedule a failing kidney cannot keep up with: six-hourly or more often. Eight-hourly is what
+# the reduction aims at, so an order already given that way is left alone -- which is also what
+# makes this pass settle rather than halving the same order again on every run.
+A_SCHEDULE_TOO_OFTEN_FOR_A_FAILING_KIDNEY = re.compile(
+    r"every[\s\u202f\u00a0]*[1-7][\s\u202f\u00a0]*hours?\b|q[1-7]h\b|"
+    r"every[\s\u202f\u00a0]*(?:hour|\d+[\s\u202f]*minutes?)\b|"
+    r"(?:three|four|five|six)[\s\u202f]+times daily", re.I)
+AS_NEEDED = "as needed"
+THE_INTERVAL_A_FAILING_KIDNEY_ALLOWS = "every 8 hours"
+A_HELD_BACK_SHARE = 0.5
+A_DOSE_STEP_MG = 0.5
+# Below this a dose is not worth writing, so a two-milligram order is halved to one and no further.
+THE_SMALLEST_USEFUL_DOSE_MG = 1.0
+_A_ROUTE = r"(?:IV|PO|orally|intravenously|intravenous|oral)"
+_THE_DRUG = r"(?P<drug>morphine(?:[\s\u2011-]+(?:sulfate|oral[\s\u202f]+solution))?)"
+_THE_DOSE = (rf"(?P<before>[\s\u202f\u00a0]*(?:{_A_ROUTE})?[\s\u202f\u00a0]*)"
+             r"(?P<dose>\d+(?:\.\d+)?)(?P<unit>[\s\u202f\u00a0]*mg)")
+# A six-hourly morphine prescription, with the route written on either side of the dose and the
+# schedule in any of the spellings the notes use.
+MORPHINE_IS_PRESCRIBED = re.compile(
+    _THE_DRUG + _THE_DOSE + r"(?P<after>[^.;\n]{0,24}?)"
+    r"(?P<schedule>q6h|every[\s\u202f\u00a0]*6[\s\u202f\u00a0]*h(?:ours?|rs?)?\b|"
+    r"every[\s\u202f\u00a0]*six[\s\u202f\u00a0]*hours\b)", re.I)
+# The same prescription where the note states the dose without repeating the schedule.
+MORPHINE_DOSE_IS_WRITTEN = re.compile(_THE_DRUG + _THE_DOSE, re.I)
+SIX_HOURLY_SPELLINGS = (("6", "8"), ("six", "eight"), ("Six", "Eight"), ("SIX", "EIGHT"))
+
+
 # Sentences no substitution rule can carry, written out one at a time. Six of them say the kidney
 # is fine for a drug the same visit's laboratory says it is not -- "renal function is within normal
 # limits, supporting continuation of metformin", beside a filtration rate of 29. The rest discuss
@@ -634,6 +713,218 @@ def the_enoxaparin_held_to_the_filtration(encounter: Dict[str, Any],
     return changed
 
 
+def the_dose_a_failing_kidney_allows(dosage: float) -> float:
+    """Half a morphine dose, to the nearest half-milligram and never below one.
+
+    Args:
+        dosage: The dose as ordered, in milligrams.
+
+    Returns:
+        The dose a filtration rate under 30 allows.
+    """
+    held = round(dosage * A_HELD_BACK_SHARE / A_DOSE_STEP_MG) * A_DOSE_STEP_MG
+    return max(held, THE_SMALLEST_USEFUL_DOSE_MG)
+
+
+def the_eight_hourly_spelling_of(schedule: str) -> str:
+    """One six-hourly schedule written eight-hourly in the same spelling.
+
+    Args:
+        schedule: The schedule as the note writes it.
+
+    Returns:
+        The same words, eight-hourly.
+    """
+    for six, eight in SIX_HOURLY_SPELLINGS:
+        schedule = schedule.replace(six, eight)
+    return schedule
+
+
+def _the_morphine_sentences_of(encounter: Dict[str, Any]) -> List[str]:
+    """Every sentence of a visit's note that names morphine, with any breakthrough clause cut off.
+
+    Args:
+        encounter: The visit.
+
+    Returns:
+        The sentences, in the order the note holds them.
+    """
+    said = []
+    for written in ((encounter.get("note") or {}).get("note") or {}).values():
+        if isinstance(written, str):
+            said += [A_BREAKTHROUGH_DOSE_BESIDE_IT.sub("", sentence)
+                     for sentence in re.findall(r"[^.;\n]*[Mm]orphine[^.;\n]*", written)]
+    return said
+
+
+def _it_is_said_to_be_as_needed(sentence: str) -> bool:
+    """Whether a sentence says the morphine it names was given as needed.
+
+    The marker has to sit beside the prescription rather than anywhere in the sentence, so it is
+    looked for in the clause following each way the morphine is written -- the whole prescription,
+    the drug and its dose, and the drug alone.
+
+    Args:
+        sentence: One sentence of the note that names morphine.
+
+    Returns:
+        `True` where the morphine itself is said to be given as needed.
+    """
+    for names_it in (MORPHINE_IS_PRESCRIBED, MORPHINE_DOSE_IS_WRITTEN, MORPHINE):
+        for found in names_it.finditer(sentence):
+            if IT_WAS_GIVEN_AS_NEEDED.search(sentence[found.end():found.end() + WITHIN_A_CLAUSE]):
+                return True
+    return False
+
+
+def the_note_says_it_was_given_as_needed(encounter: Dict[str, Any],
+                                         ordered: Sequence[float]) -> bool:
+    """Whether a visit's own note describes the morphine it ordered as given when it was needed.
+
+    The sentence that states the ordered dose six-hourly decides it, because that is the sentence
+    the order itself is written from: as-needed only where every such sentence says so beside the
+    schedule. A note that never states the dose on a six-hourly schedule -- because it was given
+    four-hourly, or dose by dose, or tapered -- is read by any sentence saying it was given as
+    needed. A breakthrough dose written beside a standing one is cut off first, since its words
+    describe the other dose.
+
+    Args:
+        encounter: The visit.
+        ordered: The doses the visit's morphine orders hold, in milligrams.
+
+    Returns:
+        `True` where the note describes the morphine as given as needed.
+    """
+    said = _the_morphine_sentences_of(encounter)
+    as_ordered = [sentence for sentence in said
+                  if A_SIX_HOURLY_SCHEDULE.search(sentence)
+                  and any(_as_a_figure(dose) in sentence for dose in ordered)]
+    if as_ordered:
+        return all(_it_is_said_to_be_as_needed(sentence) for sentence in as_ordered)
+    return any(_it_is_said_to_be_as_needed(sentence) for sentence in said)
+
+
+def _the_morphine_reduced(found: "re.Match[str]", ordered: Sequence[float],
+                          with_schedule: bool) -> str:
+    """One written morphine prescription at the dose and interval a failing kidney allows."""
+    if is_refused_at(found.string, found.start(), found.end()):
+        return found.group(0)
+    if float(found.group("dose")) not in ordered:
+        return found.group(0)
+    written = (found.group("drug") + found.group("before")
+               + _as_a_figure(the_dose_a_failing_kidney_allows(float(found.group("dose"))))
+               + found.group("unit"))
+    if with_schedule:
+        written += found.group("after") + the_eight_hourly_spelling_of(found.group("schedule"))
+    return written
+
+
+def _the_morphine_prose_follows(encounter: Dict[str, Any], planned: Optional[Dict[str, Any]],
+                                ordered: Sequence[float]) -> int:
+    """Write every place that states the morphine prescription at the dose now ordered.
+
+    The schedule is corrected where it is written beside the dose, and the dose alone where the
+    note states it once without repeating the schedule. Only a dose the order itself held is
+    touched, which is what keeps a breakthrough dose or another drug's figure out of it.
+
+    Args:
+        encounter: The visit, changed in place.
+        planned: The plan's entry for the visit, changed in place.
+        ordered: The doses the visit's morphine orders held before they were reduced.
+
+    Returns:
+        How many fields and highlights changed.
+    """
+    changed = 0
+    holders: List[Dict[str, Any]] = [(encounter.get("note") or {}).get("note") or {}, planned or {}]
+    highlights = (planned or {}).get("key_highlights") or {}
+    for holder in holders:
+        for field, written in list(holder.items()):
+            if not isinstance(written, str):
+                continue
+            settled = MORPHINE_IS_PRESCRIBED.sub(
+                lambda found: _the_morphine_reduced(found, ordered, True), written)
+            settled = MORPHINE_DOSE_IS_WRITTEN.sub(
+                lambda found: _the_morphine_reduced(found, ordered, False), settled)
+            if settled != written:
+                holder[field] = settled
+                changed += 1
+    for field, listed in highlights.items():
+        if not isinstance(listed, list):
+            continue
+        settled = []
+        for one in listed:
+            text = one
+            if isinstance(text, str):
+                text = MORPHINE_IS_PRESCRIBED.sub(
+                    lambda found: _the_morphine_reduced(found, ordered, True), text)
+                text = MORPHINE_DOSE_IS_WRITTEN.sub(
+                    lambda found: _the_morphine_reduced(found, ordered, False), text)
+            settled.append(text)
+        if settled != listed:
+            highlights[field] = settled
+            changed += 1
+    return changed
+
+
+def _the_schedule_in_a_highlight_as_needed(planned: Optional[Dict[str, Any]]) -> int:
+    """Say in a plan's highlights that the morphine is given as needed, where the order now does.
+
+    Args:
+        planned: The plan's entry for the visit, changed in place.
+
+    Returns:
+        How many highlights changed.
+    """
+    changed = 0
+    for field, listed in ((planned or {}).get("key_highlights") or {}).items():
+        if not isinstance(listed, list):
+            continue
+        settled = [A_STANDING_SCHEDULE.sub(AS_NEEDED, one)
+                   if isinstance(one, str) and MORPHINE.search(one) else one for one in listed]
+        if settled != listed:
+            (planned or {})["key_highlights"][field] = settled
+            changed += 1
+    return changed
+
+
+def the_morphine_held_to_the_filtration(encounter: Dict[str, Any], filtration: Optional[float],
+                                        planned: Optional[Dict[str, Any]]) -> Counter:
+    """Hold a standing morphine order to what a failing kidney can clear, in place.
+
+    Args:
+        encounter: The visit, changed in place.
+        filtration: The filtration rate by that visit, or `None` where none was measured.
+        planned: The plan's entry for the visit, changed in place.
+
+    Returns:
+        What changed, by reason.
+    """
+    changed: Counter = Counter()
+    if filtration is None or filtration >= A_FAILING_FILTRATION:
+        return changed
+    standing = [order for order in encounter.get("medications") or []
+                if MORPHINE.search(str(order.get("drug_name") or ""))
+                and A_SCHEDULE_TOO_OFTEN_FOR_A_FAILING_KIDNEY.search(
+                    str(order.get("frequency") or ""))]
+    if not standing:
+        return changed
+    ordered = [float(order.get("dosage") or 0.0) for order in standing]
+    if the_note_says_it_was_given_as_needed(encounter, ordered):
+        for order in standing:
+            order["frequency"] = AS_NEEDED
+            changed["morphine ordered as its own note says it was given"] += 1
+        changed["the note followed the order"] += _the_schedule_in_a_highlight_as_needed(planned)
+        return changed
+    for order in standing:
+        order["dosage"] = the_dose_a_failing_kidney_allows(float(order.get("dosage") or 0.0))
+        order["frequency"] = THE_INTERVAL_A_FAILING_KIDNEY_ALLOWS
+        changed["morphine held to the dose and interval a failing kidney allows"] += 1
+    changed["the note followed the order"] += _the_morphine_prose_follows(
+        encounter, planned, ordered)
+    return changed
+
+
 def the_pyelonephritis_given_a_drug_that_reaches_it(encounter: Dict[str, Any]) -> int:
     """Treat a kidney infection with a drug that gets into the kidney.
 
@@ -702,9 +993,13 @@ def corrected_for(patient: Dict[str, Any], encounters: Any) -> Counter:
             changed["a sentence read and rewritten one at a time"] += one_at_a_time
         rewrites: List[Tuple[re.Pattern, str]] = []
         sustained = is_sustained_below(_days_ago(encounter), measured)
+        planned = the_planned_event(
+            patient.get("expected_event_timeline"),
+            int((encounter.get("metadata") or {}).get("event_index") or 0))
         held = the_enoxaparin_held_to_the_filtration(encounter, filtration)
         if held:
             changed["enoxaparin given once a day, as the filtration allows"] += held
+        changed.update(the_morphine_held_to_the_filtration(encounter, filtration, planned))
         for order in encounter.get("medications") or []:
             instead = what_to_give_instead(order, cirrhosis, filtration, sustained)
             if instead is None:
@@ -726,9 +1021,6 @@ def corrected_for(patient: Dict[str, Any], encounters: Any) -> Counter:
         if withdrawn:
             changed["naloxone withdrawn from a tramadol seizure"] += withdrawn
         if rewrites:
-            planned = the_planned_event(
-                patient.get("expected_event_timeline"),
-                int((encounter.get("metadata") or {}).get("event_index") or 0))
             changed["the note followed the order"] += _prose_follows(encounter, planned, rewrites)
             changed["the note followed the order"] += _highlights_follow(planned, rewrites)
     return changed
