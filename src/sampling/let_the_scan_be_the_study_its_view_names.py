@@ -27,6 +27,12 @@ twenty-one of their timeline highlights already say US. The corpus files its fou
 labelled echocardiograms as `Ultrasonography (US)` with these same views, so that is what these
 become.
 
+Six more are named by what they report rather than by the machine word. Four hepatic abscesses and
+a kidney were filed as cross-sections or plain films while being reported in echoes -- hypoechoic,
+echotexture, corticomedullary differentiation -- which only an ultrasound measures. Two were the
+second film of a serial pair whose first, taken the day before in the same admission, is a plain
+radiograph of the same chest: nobody re-scans a resolving oedema by computed tomography.
+
 **Only an ultrasound and a radiograph can be named this way.** A plane through the body -- axial,
 coronal, sagittal -- is how a computed tomograph and a magnetic resonance scan are both reported,
 so a plane names neither, and nothing is ever moved *to* either of them on the strength of one. A
@@ -106,9 +112,28 @@ THE_MACHINE_A_REPORT_NAMES: Tuple[Tuple[str, Pattern[str]], ...] = (
     (A_CROSS_SECTION, re.compile(r"\bCT\b|computed tomograph", re.I)),
     ("Magnetic Resonance Imaging (MRI)", re.compile(r"\bMRI\b|magnetic resonance", re.I)),
 )
+# A word only one machine can report. Echo is what an ultrasound measures: a computed tomograph
+# reports a lesion as hypodense and a magnetic resonance as hyperintense, and neither can call one
+# hypoechoic. Four hepatic abscesses were filed as cross-sections and one as a plain film while
+# being reported in echoes.
+A_SONOGRAPHERS_FINDING = re.compile(
+    r"hypoechoic|hyperechoic|anechoic|echogenic|echotexture|corticomedullary differentiation",
+    re.I)
+
 # How far into a report the machine has to be named to be the study it is reporting. Further in,
 # a mention is as likely to be a comparison with some other picture taken another day.
 A_REPORT_NAMES_ITS_MACHINE_WITHIN = 70
+
+# Two follow-up films of a congestion whose own first film, taken the day before in the same
+# admission, is a plain radiograph. Neither view names a machine and neither report says one, so
+# the pair is what settles it: a chest reported in interstitial markings and vascular congestion
+# on consecutive days of one stay is the same machine twice, and nobody re-scans a resolving
+# oedema by computed tomography.
+AS_THE_SECOND_FILM_OF_A_PAIR_IS_FILED: Dict[str, str] = {
+    "Significant reduction in vascular congestion; clear lung fields, no pleural effusion.":
+        A_PLAIN_FILM,
+    "Marked reduction of interstitial markings, clear lung fields, no congestion.": A_PLAIN_FILM,
+}
 
 # A picture named in prose for the machine that did not take it, and what it should be called.
 # Longest first, so a phrase is not shadowed by a shorter one inside it.
@@ -178,8 +203,14 @@ def the_machine_a_picture_was_taken_on(image: Dict[str, Any]) -> Optional[str]:
     Returns:
         A modality, or `None` where neither settles it.
     """
+    description = str(image.get("description") or "")
+    paired = AS_THE_SECOND_FILM_OF_A_PAIR_IS_FILED.get(description.strip())
+    if paired:
+        return paired
+    if A_SONOGRAPHERS_FINDING.search(description):
+        return AN_ULTRASOUND
     return (the_machine_the_view_names(image.get("view") or "")
-            or the_machine_a_report_names(image.get("description") or ""))
+            or the_machine_a_report_names(description))
 
 
 def it_is_filed_as_the_wrong_machine(image: Dict[str, Any]) -> bool:
