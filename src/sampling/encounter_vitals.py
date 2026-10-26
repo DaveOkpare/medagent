@@ -20,7 +20,7 @@ import hashlib
 import re
 from dataclasses import dataclass
 from enum import Enum
-from typing import Dict, FrozenSet, List, Tuple
+from typing import Dict, FrozenSet, List, Optional, Set, Tuple
 
 from data.encounter_clinical_library import VitalsPattern
 
@@ -68,22 +68,51 @@ class Finding(Enum):
     BORDERLINE_OXYGEN = "Borderline oxygen saturation"
 
 
+# A phrase this corpus writes with whatever joins its words on the day: an ordinary space, a
+# narrow no-break space, a non-breaking hyphen, an en dash. "low-grade fever" with a plain hyphen
+# matched one note of the four hundred and eighty-three that write it, so the low-grade finding
+# never fired and every low-grade fever was read as a full one -- which would have put a
+# temperature of 38.1 or more under an examination that says 37.7. "fast breathing" missed three.
+_HOWEVER_JOINED = r"[\s\u202f\u00a0\u2011\u2010\u2013-]+"
+
+
+def _however_joined(phrase: str) -> str:
+    """One finding phrase as a pattern that accepts any of the joiners the notes use."""
+    return _HOWEVER_JOINED.join(re.escape(word) for word in phrase.split())
+
+
 _FINDING_PATTERNS: Dict[Finding, re.Pattern] = {
     Finding.FEVER: re.compile(r"\bfebrile\b|\bfever\b|\bpyrexi", re.I),
-    Finding.LOW_GRADE_FEVER: re.compile(r"low-grade fever", re.I),
+    Finding.LOW_GRADE_FEVER: re.compile(_however_joined("low grade fever"), re.I),
     Finding.HYPOTHERMIA: re.compile(r"hypotherm", re.I),
     Finding.TACHYCARDIA: re.compile(r"tachycard|tachyarrhythm", re.I),
     Finding.BRADYCARDIA: re.compile(r"bradycard", re.I),
-    Finding.HYPOTENSION: re.compile(r"hypotensi|\bshock|circulatory collapse|impalpable radial pulse|thready pulse|mottled", re.I),
+    Finding.HYPOTENSION: re.compile("|".join((r"hypotensi", r"\bshock",
+                                              _however_joined("circulatory collapse"),
+                                              _however_joined("impalpable radial pulse"),
+                                              _however_joined("thready pulse"), r"mottled")), re.I),
     Finding.HYPERTENSION: re.compile(r"\bhypertensive\b(?! retinopathy)", re.I),
-    Finding.SEVERE_HYPERTENSION: re.compile(r"severely hypertensive", re.I),
-    Finding.TACHYPNOEA: re.compile(r"tachypn|fast breathing|respiratory distress|breathless at rest|kussmaul|acidotic breathing|"
-                                   r"grunting|indrawing|recession|accessory muscle|single words|unable to speak", re.I),
+    Finding.SEVERE_HYPERTENSION: re.compile(_however_joined("severely hypertensive"), re.I),
+    Finding.TACHYPNOEA: re.compile("|".join((
+        r"tachypn", _however_joined("fast breathing"), _however_joined("respiratory distress"),
+        _however_joined("breathless at rest"), r"kussmaul", _however_joined("acidotic breathing"),
+        r"grunting", r"indrawing", r"recession", _however_joined("accessory muscle"),
+        _however_joined("in single words"), _however_joined("unable to speak"))), re.I),
     Finding.HYPOXIA: re.compile(r"hypoxi|cyanos|cyanotic", re.I),
-    Finding.BORDERLINE_OXYGEN: re.compile(r"borderline oxygen", re.I),
+    Finding.BORDERLINE_OXYGEN: re.compile(_however_joined("borderline oxygen"), re.I),
 }
 _NEGATION = re.compile(r"\b(no|not|without|nil)\b", re.I)
-_CLAUSE_SEPARATOR = re.compile(r"[,;]")
+# A negation reaches to the end of its sentence but no further. Splitting the examination on commas
+# alone let one "No peripheral oedema." suppress every finding stated after it in the same
+# comma-free run -- ninety-four examinations, sixty-eight of them a tachycardia -- including the
+# fever in "All observations within normal limits apart from the fever".
+_SENTENCE_SEPARATOR = re.compile(r"(?:[.;]\s+|\n+)")
+# Within a sentence each comma starts a fresh assertion, except where the comma is only separating
+# the items a single negation governs: "no cervical lymphadenopathy, rash or signs of respiratory
+# distress" denies all three. Such an item is coordinated and states no figure of its own.
+_ITEM_SEPARATOR = re.compile(r",\s+")
+_COORDINATED = re.compile(r"\b(or|nor|and)\b", re.I)
+_STATES_A_FIGURE = re.compile(r"\d")
 _OVERRIDDEN_BY = {Finding.FEVER: Finding.LOW_GRADE_FEVER, Finding.HYPERTENSION: Finding.SEVERE_HYPERTENSION}
 
 
@@ -96,14 +125,33 @@ def documented_findings(exam: str) -> FrozenSet[Finding]:
     Returns:
         The affirmed findings.
     """
-    found = {finding for clause in _CLAUSE_SEPARATOR.split(exam) for finding, pattern in _FINDING_PATTERNS.items()
-             if _affirms(clause, pattern)}
+    found = {finding for sentence in _SENTENCE_SEPARATOR.split(exam)
+             for finding in _affirmed_in(sentence)}
     return frozenset(finding for finding in found if _OVERRIDDEN_BY.get(finding) not in found)
 
 
-def _affirms(clause: str, pattern: re.Pattern) -> bool:
+def _affirmed_in(sentence: str) -> Set[Finding]:
+    """The findings one sentence states, reading each comma-separated assertion in turn."""
+    affirmed: Set[Finding] = set()
+    governing_negation = False
+    for item in _ITEM_SEPARATOR.split(sentence):
+        negation = _NEGATION.search(item)
+        if negation or not _governed_by(governing_negation, item):
+            affirmed |= {finding for finding, pattern in _FINDING_PATTERNS.items()
+                         if _affirms(item, pattern, negation)}
+        governing_negation = governing_negation or bool(negation)
+    return affirmed
+
+
+def _governed_by(negation_in_an_earlier_item: bool, item: str) -> bool:
+    """Whether an earlier negation in the sentence still covers this item."""
+    return (negation_in_an_earlier_item and bool(_COORDINATED.search(item))
+            and not _STATES_A_FIGURE.search(item))
+
+
+def _affirms(clause: str, pattern: re.Pattern, negation: Optional[re.Match]) -> bool:
     match = pattern.search(clause)
-    return bool(match) and not _NEGATION.search(clause[:match.start()])
+    return bool(match) and not (negation and negation.start() < match.start())
 
 
 def normal_vitals(age: float) -> Dict[str, int]:

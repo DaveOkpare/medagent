@@ -142,13 +142,62 @@ COHORT_FILES = {"main": ("patients.json", "emr.json"),
 
 # What each note should read: the patient, the visit, the field, the passage and its correction.
 AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
-    # A severe chickenpox urgently referred on the same day as this admission, which records a
-    # urinary sepsis and never mentions the rash. The sepsis stays as the cause of the confusion;
-    # the rash is written in as the state he arrived in.
-    "PT000289": ((11, "hospital_course_narrative",
+    # A temperature of 38.4 called a low-grade fever, in the one examination line of a visit whose
+    # subjective calls the fever continuous, whose assessment is an acute undifferentiated febrile
+    # illness, whose plan tests for malaria and whose planned summary opens "Febrile". A low-grade
+    # fever is under 38, and the same sentence calls every observation normal while that one is
+    # not. Six statements of a plain fever against one of a low-grade one.
+    "PT000033": ((12, "objective",
+                  "All observations within normal limits apart from low\u2011grade fever.",
+                  "All observations within normal limits apart from the fever."),),
+    # The other way round: a low-grade fever named in the examination, in the planned summary and
+    # in the planned highlights, with a temperature of 37.4 that is neither a fever nor the
+    # unremarkable range -- the corpus puts a low-grade fever at 37.6 to 37.9, and this patient's
+    # pneumonia reviews either side of this one read 37.6 and 37.9.
+    # A severe chickenpox urgently referred on the same day as the admission at visit 11, which
+    # records a urinary sepsis and never mentions the rash. The sepsis stays as the cause of the
+    # confusion; the rash is written in as the state he arrived in.
+    "PT000289": ((5, "objective", "temperature 37.4\u00b0C", "temperature 37.7\u00b0C"),
+                 (11, "hospital_course_narrative",
                   "drowsiness of 3\u202fdays\u2019 duration.",
                   "drowsiness of 3\u202fdays\u2019 duration, on a crusting chickenpox rash of "
                   "ten days\u2019 standing."),),
+    # Seven examinations that call the patient afebrile in the same breath as the febrile
+    # temperature they state. The figure is the measurement and the word is the gloss on it, so the
+    # word is the side that moves.
+    "PT000109": ((1, "objective", "the child is afebrile with a temperature of 38.6\u00b0C",
+                  "the child is febrile with a temperature of 38.6\u00b0C"),),
+    "PT000128": ((1, "objective", "is afebrile apart from the measured temperature",
+                  "is febrile at the measured temperature"),),
+    "PT000252": ((12, "objective",
+                  "the child is afebrile but has a temperature of 38.5\u202f\u00b0C",
+                  "the child is febrile, with a temperature of 38.5\u202f\u00b0C"),
+                 (12, "assessment", "stable apart from a low\u2011grade fever.",
+                  "stable apart from the fever."),),
+    "EV000020": ((2, "objective", "appeared afebrile aside from the measured temperature",
+                  "appeared febrile at the measured temperature"),),
+    "EV000024": ((2, "objective",
+                  "the child is afebrile to a mild degree with a temperature of 38.0\u202f\u00b0C",
+                  "the child is mildly febrile, with a temperature of 38.0\u202f\u00b0C"),),
+    "EV000176": ((2, "objective", "Nneka was afebrile at 38.1\u202f\u00b0C",
+                  "Nneka was febrile at 38.1\u202f\u00b0C"),),
+    # Four outpatient examinations that deny the fever their own arrival observations record. The
+    # first states 39.3 two clauses earlier and its assessment opens "She is febrile (39.3 °C)".
+    "EV000043": ((1, "objective",
+                  "Examination: No fever on auscultation, no costovertebral angle tenderness. "
+                  "Afebrile appearance, suprapubic tenderness present.",
+                  "Examination: febrile and flushed, no costovertebral angle tenderness, "
+                  "suprapubic tenderness present."),),
+    "PT000500": ((11, "objective", "No fever, no flank pain, no vaginal symptoms.",
+                  "Febrile at 38.2\u202f\u00b0C, no flank pain, no vaginal symptoms."),),
+    "PT000882": ((1, "objective", "No fever documented on examination.",
+                  "Fever of 38.0\u202f\u00b0C documented on examination."),),
+    # The fourth also calls 38.5 low-grade, which the corpus puts at 37.6 to 37.9, and its own plan
+    # makes a fever above 38.5 the red flag to return on.
+    "EV000129": ((1, "objective", "No fever documented at the time of exam.",
+                  "Fever of 38.5\u202f\u00b0C documented at the time of exam."),
+                 (1, "assessment", "moderate symptoms and low\u2011grade fever",
+                  "moderate symptoms and fever"),),
     # A woman whose record holds an infant before it holds a delivery. The emergency visit two
     # months ago asks when she can care for her baby and is told to keep breastfeeding; the
     # admission the next day is discharged "able to care for infant while breastfeeding"; and the
@@ -332,7 +381,9 @@ AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
     # the present instead, on a bank supervisor, a pharmacist, a motorcycle taxi rider and two
     # retired civil servants. The disease stays, and the quarry goes where it belongs: before the
     # work they do now.
-    "PT000089": ((10, "subjective",
+    "PT000089": ((4, "objective", "Craig is afebrile at 38.4\u202f\u00b0C",
+                  "Craig is febrile at 38.4\u202f\u00b0C"),
+                 (10, "subjective",
                   "following many years of quarrying and stone\u2011crushing work without "
                   "respiratory protection.",
                   "following the years he spent quarrying and crushing stone without respiratory "
@@ -3234,6 +3285,9 @@ AS_THE_OBSERVATIONS_READ: Dict[str, Tuple[Tuple[int, Dict[str, Any]], ...]] = {
     # A ward admission for a tuberculous pleural effusion carrying the emergency department's
     # observations from the day before, down to the pulse.
     "PT000335": ((2, {"BP": "112/70", "PR": 98}),),
+    # A low-grade fever named three times over a temperature of 37.4, which is below the 37.6 the
+    # corpus puts the band at. The reading comes to the band its own note and plan describe.
+    "PT000289": ((5, {"Temp_celsius": 37.7}),),
 }
 
 

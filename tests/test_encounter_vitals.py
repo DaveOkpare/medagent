@@ -53,6 +53,44 @@ def test_hypertensive_retinopathy_is_not_raised_blood_pressure():
     assert documented_findings("Grade III hypertensive retinopathy") == frozenset()
 
 
+@pytest.mark.parametrize("spelling", [
+    "Low-grade fever",
+    "Low\u2011grade fever",
+    "Low\u2013grade fever",
+    "Low grade fever",
+    "Low\u202fgrade fever",
+])
+def test_a_low_grade_fever_is_read_however_its_joiner_is_written(spelling):
+    assert documented_findings(spelling) == frozenset({Finding.LOW_GRADE_FEVER})
+
+
+def test_fast_breathing_is_read_however_its_joiner_is_written():
+    assert Finding.TACHYPNOEA in documented_findings("Fast\u2011breathing with recession")
+
+
+def test_a_negation_does_not_reach_into_the_next_sentence():
+    exam = "No peripheral oedema. All observations within normal limits apart from the fever."
+    assert documented_findings(exam) == frozenset({Finding.FEVER})
+
+
+def test_a_negation_governs_the_list_it_introduces():
+    exam = "No cervical lymphadenopathy, rash or signs of respiratory distress."
+    assert documented_findings(exam) == frozenset()
+
+
+def test_a_negation_does_not_reach_an_assertion_that_states_a_figure():
+    exam = "No pallor, temperature 38.9 \u00b0C and the patient is tachypnoeic"
+    assert documented_findings(exam) == frozenset({Finding.TACHYPNOEA})
+
+
+def test_a_childs_language_milestone_is_not_breathlessness():
+    assert documented_findings("His speech is a few single words") == frozenset()
+
+
+def test_speaking_in_single_words_is_breathlessness():
+    assert Finding.TACHYPNOEA in documented_findings("He is able to speak in single words only")
+
+
 def test_documented_fever_gives_a_fever():
     assert _vitals("Febrile, neck stiffness")["Temp_celsius"] >= 38.0
 
