@@ -7,6 +7,13 @@ hypotensive" must come with a raised temperature, a fast pulse and a low blood p
 an examination silent on fever must not sit next to 38.9°C. So findings documented in the
 examination set the abnormal ranges, and every vital sign the examination does not describe
 is kept within the unremarkable range for the patient's age.
+
+A finding sets a bound rather than a figure. Clamping to the bound would discard the
+per-encounter wobble and land every encounter of the same finding and severity on the band's
+edge, which is how sixty-four groups of visits in this corpus came to share one abnormal
+reading; so the bound is moved inwards by a variation of the encounter's own, salted per vital.
+An unremarkable reading is left where it was: a normal set repeating across three hundred
+visits is a corpus of healthy outpatients, not a duplication.
 """
 
 import hashlib
@@ -31,6 +38,18 @@ _MIN_SATURATION, _MAX_SATURATION = 78, 100
 _BASELINE_SATURATION = 98
 _MAX_WOBBLE = 2  # small reproducible per-encounter variation in beats, mmHg and tenths of a degree
 _TEMPERATURE_WOBBLE_C = 0.1
+# A documented finding sets a floor or a ceiling, and clamping to it discards the wobble: every
+# encounter with the same finding and the same severity then lands on the band's edge and reads
+# alike. Sixty-four groups of visits in this corpus share one abnormal reading for that reason, a
+# hypertensive at 148/92 at two reviews two years apart and a febrile child at 38.6 twice. So the
+# bound is moved inwards by a variation of the encounter's own, salted per vital so that two
+# encounters have to agree three times over rather than once, and never zero so that no reading
+# rests exactly on the edge. The finding stays as true as it was, and an unremarkable reading is
+# left exactly where it was: a normal set repeating across three hundred visits is the design.
+# Only the three the builder already varies -- the pressure, the pulse and the temperature. The
+# respiratory rate and the saturation have never carried a wobble, and moving them by a whole unit
+# or a whole point is a change of physiology rather than of measurement noise.
+_FINDING_SALT = ("pulse", "systolic", "diastolic", "temperature")
 
 
 class Finding(Enum):
@@ -131,8 +150,11 @@ def vital_signs(request: VitalsRequest, age: float) -> Dict[str, float]:
         "Temp_celsius": _BASELINE_TEMPERATURE + shifts["temperature"] + wobble * _TEMPERATURE_WOBBLE_C,
         "oxygen_saturation_pct": _BASELINE_SATURATION - shifts["desaturation"],
     }
-    reconciled = {**patterned, **_temperature(patterned, findings, step), **_pulse(patterned, findings, normal, step),
-                  **_blood_pressure(patterned, findings, normal, age), **_breathing(patterned, findings, normal, step)}
+    inwards = {name: _inwards(request.key, name) for name in _FINDING_SALT}
+    reconciled = {**patterned, **_temperature(patterned, findings, step, inwards),
+                  **_pulse(patterned, findings, normal, step, inwards),
+                  **_blood_pressure(patterned, findings, normal, age, inwards),
+                  **_breathing(patterned, findings, normal, step)}
     return {
         "PR": round(reconciled["PR"]), "RR": max(_MIN_RESPIRATORY_RATE, round(reconciled["RR"])),
         "SBP": round(reconciled["SBP"]), "DBP": round(reconciled["DBP"]), "Temp_celsius": round(reconciled["Temp_celsius"], 1),
@@ -162,36 +184,55 @@ BORDERLINE_SATURATION_RANGE = (93, 94)
 UNREMARKABLE_MIN_SATURATION = 96
 
 
-def _temperature(values: Dict[str, float], findings: FrozenSet[Finding], step: int) -> Dict[str, float]:
-    temperature = values["Temp_celsius"]
+def _inwards(key: str, vital: str) -> int:
+    """How far inside a documented finding's bound this encounter's reading sits.
+
+    Args:
+        key: Identifies the encounter.
+        vital: Which vital sign, so that each one varies on its own.
+
+    Returns:
+        A whole number of at least one, so that no reading rests on the bound itself.
+    """
+    digest = hashlib.sha256(f"{key}|{vital}".encode("utf-8")).hexdigest()
+    return int(digest[:8], 16) % _MAX_WOBBLE + 1
+
+
+def _temperature(values: Dict[str, float], findings: FrozenSet[Finding], step: int,
+                 inwards: Dict[str, int]) -> Dict[str, float]:
+    temperature, inward = values["Temp_celsius"], inwards["temperature"] * _TEMPERATURE_WOBBLE_C
     if Finding.FEVER in findings:
-        return {"Temp_celsius": max(temperature, FEVER_MIN_C + FEVER_RISE_PER_STEP_C * step)}
+        return {"Temp_celsius": max(temperature, FEVER_MIN_C + FEVER_RISE_PER_STEP_C * step + inward)}
     if Finding.LOW_GRADE_FEVER in findings:
         low, high = LOW_GRADE_FEVER_RANGE_C
-        return {"Temp_celsius": min(max(temperature, low), high)}
+        return {"Temp_celsius": min(max(temperature, low + inward), high)}
     if Finding.HYPOTHERMIA in findings:
-        return {"Temp_celsius": min(temperature, HYPOTHERMIA_MAX_C)}
+        return {"Temp_celsius": min(temperature, HYPOTHERMIA_MAX_C - inward)}
     return {"Temp_celsius": min(temperature, UNREMARKABLE_MAX_TEMPERATURE_C)}
 
 
-def _pulse(values: Dict[str, float], findings: FrozenSet[Finding], normal: Dict[str, int], step: int) -> Dict[str, float]:
-    pulse = values["PR"]
+def _pulse(values: Dict[str, float], findings: FrozenSet[Finding], normal: Dict[str, int], step: int,
+           inwards: Dict[str, int]) -> Dict[str, float]:
+    pulse, inward = values["PR"], inwards["pulse"]
     if Finding.TACHYCARDIA in findings:
-        return {"PR": max(pulse, normal["PR"] * TACHYCARDIA_FRACTION + TACHYCARDIA_BEATS_PER_STEP * step)}
+        return {"PR": max(pulse, normal["PR"] * TACHYCARDIA_FRACTION
+                          + TACHYCARDIA_BEATS_PER_STEP * step + inward)}
     if Finding.BRADYCARDIA in findings:
-        return {"PR": min(pulse, normal["PR"] * BRADYCARDIA_FRACTION)}
+        return {"PR": min(pulse, normal["PR"] * BRADYCARDIA_FRACTION - inward)}
     low, high = UNREMARKABLE_PULSE_FRACTIONS
     return {"PR": min(max(pulse, normal["PR"] * low), normal["PR"] * high)}
 
 
-def _blood_pressure(values: Dict[str, float], findings: FrozenSet[Finding], normal: Dict[str, int], age: float) -> Dict[str, float]:
+def _blood_pressure(values: Dict[str, float], findings: FrozenSet[Finding], normal: Dict[str, int],
+                    age: float, inwards: Dict[str, int]) -> Dict[str, float]:
     systolic, diastolic = values["SBP"], values["DBP"]
+    up, across = inwards["systolic"], inwards["diastolic"]
     if Finding.HYPOTENSION in findings:
-        return {"SBP": min(systolic, normal["SBP"] * HYPOTENSION_SYSTOLIC_FRACTION),
-                "DBP": min(diastolic, normal["DBP"] * HYPOTENSION_DIASTOLIC_FRACTION)}
+        return {"SBP": min(systolic, normal["SBP"] * HYPOTENSION_SYSTOLIC_FRACTION - up),
+                "DBP": min(diastolic, normal["DBP"] * HYPOTENSION_DIASTOLIC_FRACTION - across)}
     raised = _raised_pressure_floor(findings, normal, age)
     if raised:
-        return {"SBP": max(systolic, raised[0]), "DBP": max(diastolic, raised[1])}
+        return {"SBP": max(systolic, raised[0] + up), "DBP": max(diastolic, raised[1] + across)}
     is_adult = age >= _ADULT_MIN_AGE
     upper = ADULT_UNREMARKABLE_MAX_MMHG if is_adult else (normal["SBP"] * CHILD_UNREMARKABLE_MAX_FRACTION,
                                                          normal["DBP"] * CHILD_UNREMARKABLE_MAX_FRACTION)
@@ -210,7 +251,8 @@ def _raised_pressure_floor(findings: FrozenSet[Finding], normal: Dict[str, int],
     return adult if age >= _ADULT_MIN_AGE else (normal["SBP"] * child_fraction, normal["DBP"] * child_fraction)
 
 
-def _breathing(values: Dict[str, float], findings: FrozenSet[Finding], normal: Dict[str, int], step: int) -> Dict[str, float]:
+def _breathing(values: Dict[str, float], findings: FrozenSet[Finding], normal: Dict[str, int],
+               step: int) -> Dict[str, float]:
     respiration, saturation = values["RR"], values["oxygen_saturation_pct"]
     if Finding.TACHYPNOEA in findings:
         respiration = max(respiration, normal["RR"] * TACHYPNOEA_FRACTION + step)
@@ -218,7 +260,8 @@ def _breathing(values: Dict[str, float], findings: FrozenSet[Finding], normal: D
         respiration = min(respiration, normal["RR"] * UNREMARKABLE_MAX_RESPIRATION_FRACTION)
     if Finding.HYPOXIA in findings:
         is_severe = step >= SEVERITY_STEP["Severe"]
-        saturation = min(saturation, HYPOXIA_MAX_SATURATION - SEVERE_HYPOXIA_EXTRA_DROP * is_severe)
+        saturation = min(saturation,
+                         HYPOXIA_MAX_SATURATION - SEVERE_HYPOXIA_EXTRA_DROP * is_severe)
     elif Finding.BORDERLINE_OXYGEN in findings:
         low, high = BORDERLINE_SATURATION_RANGE
         saturation = min(max(saturation, low), high)
