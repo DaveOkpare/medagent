@@ -166,6 +166,28 @@ def the_derived_fields_settled(segment: Dict[str, Any], patient: Dict[str, Any])
     return changed
 
 
+def the_themes_of_the_sitting_settled(session: Dict[str, Any]) -> int:
+    """Name in a sitting's themes the discussion types its conversations now carry, in place.
+
+    A sitting lists its themes beside its conversations, and the viewer reads a theme that matches
+    none of them as a sitting about something else. Changing what a conversation is makes the
+    theme it was filed under stale.
+
+    Args:
+        session: The sitting, corrected in place.
+
+    Returns:
+        1 where the themes changed, 0 where they already held.
+    """
+    carried = [segment.get("discussion_type") for segment in session.get("segments") or ()]
+    themes = [theme for theme in session.get("themes") or () if theme in carried]
+    themes += [one for one in carried if one and one not in themes]
+    if themes == list(session.get("themes") or ()):
+        return 0
+    session["themes"] = themes
+    return 1
+
+
 def the_conversations_settled(seeds: Dict[str, Any], patients: Dict[str, Dict[str, Any]]) -> int:
     """Bring every hand-read conversation to what its own record holds, in place.
 
@@ -188,6 +210,7 @@ def the_conversations_settled(seeds: Dict[str, Any], patients: Dict[str, Dict[st
                 segment[field] = value
                 changed += 1
         changed += the_derived_fields_settled(segment, patients[mrn])
+        changed += the_themes_of_the_sitting_settled(session)
         changed += the_briefs_of_the_sitting_rebuilt(session, patients[mrn], seeds)
     return changed
 
