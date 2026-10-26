@@ -46,6 +46,7 @@ from data.presentation_axes import _INQUIRY_PREFACE, _PRESENTATION_PREFACE
 from sampling.add_segment_details import (
     _ADDENDUM_MARKERS,
     _ATTACK_LAY,
+    _SEVERITY_LAY,
     _complexity_note,
     _destination_note,
     _continuity_note,
@@ -249,6 +250,24 @@ def as_the_patient_is(bits: List[str], patient: Dict[str, Any]) -> List[str]:
     return kept
 
 
+def the_severity_reading(details: str, segment: Dict[str, Any]) -> str:
+    """One brief saying how bad the complaint is in the words its own severity asks for.
+
+    Args:
+        details: The brief.
+        segment: The conversation, read for its severity.
+
+    Returns:
+        The brief, with the severity clause swapped for the one its field now holds.
+    """
+    wanted = _SEVERITY_LAY.get(str(segment.get("severity") or ""))
+    if wanted is None:
+        return details
+    standing = next((clause for clause in _SEVERITY_LAY.values()
+                     if clause != wanted and clause in details), "")
+    return details.replace(standing, wanted) if standing else details
+
+
 def the_persona_reading(details: str, patient: Dict[str, Any]) -> str:
     """One brief whose persona guardrails describe the patient they belong to.
 
@@ -386,6 +405,8 @@ def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, int]:
                                                                               patient)),
                                         ("the destination and the tools it names",
                                          lambda text: the_tail_reading(text, segment)),
+                                        ("how bad its severity says it is",
+                                         lambda text: the_severity_reading(text, segment)),
                                         ("the hidden thread it carries",
                                          lambda text: the_thread_reading(text, segment)),
                                         ("the persona it belongs to",
