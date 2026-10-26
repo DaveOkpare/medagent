@@ -144,3 +144,74 @@ def test_the_restaged_visits_carry_the_cirrhosis_in_every_field_that_names_it():
                 held = body.get(field)
                 if isinstance(held, str):
                     assert A_PRE_CIRRHOTIC_STAGE not in held.lower(), f"{mrn} {field}"
+
+
+A_MONTH = 30
+THE_WORDS_FOR_A_COUNT = {"two": 2, "four": 4, "six": 6, "eight": 8, "ten": 10, "twelve": 12}
+# How far apart two statements of one date may read, given the corpus's coarse offsets.
+AS_CLOSE_AS_COARSE_OFFSETS_GET_IT = 31
+
+
+def _the_amputation_dated(said: str, visited: float) -> float:
+    """How many days ago one statement puts the amputation.
+
+    Args:
+        said: The sentence, naming a count of months before or after the visit.
+        visited: How many days ago the visit was.
+
+    Returns:
+        Days before today.
+    """
+    found = re.search(r"\b(two|four|six|eight|ten|twelve) months? (after|ago)\b", said, re.I)
+    months = THE_WORDS_FOR_A_COUNT[found.group(1).lower()]
+    return visited + months * A_MONTH
+
+
+def test_every_visit_dates_the_amputation_to_the_same_day():
+    """Two reviews 65 days apart both read "six months after", and a third said eight weeks."""
+    from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
+
+    dated = {}
+    for encounter in THE_CHARTS["PT000220"]:
+        said = ((encounter.get("note") or {}).get("note") or {}).get("subjective")
+        if not isinstance(said, str) or "amputation" not in said:
+            continue
+        for sentence in said.split("."):
+            if "amputation" not in sentence or not re.search(r"months? (after|ago)", sentence):
+                continue
+            visited = days_ago(str(encounter["metadata"]["date_offset"]))
+            dated[encounter["metadata"]["event_index"]] = _the_amputation_dated(sentence, visited)
+    assert len(dated) >= 3, dated
+    assert max(dated.values()) - min(dated.values()) <= AS_CLOSE_AS_COARSE_OFFSETS_GET_IT, dated
+
+
+def test_no_visit_after_the_switch_orders_the_regimen_before_it():
+    """Two visits kept ordering lithium, one of them the day before a visit without it."""
+    switched = False
+    for encounter in sorted(THE_CHARTS["PT000248"],
+                            key=lambda e: e["metadata"]["event_index"]):
+        named = {str(o.get("drug_name")).lower() for o in encounter.get("medications") or ()}
+        if "lamotrigine" in named:
+            switched = True
+        if switched:
+            assert "lithium carbonate" not in named, encounter["metadata"]["event_index"]
+
+
+def test_the_maintenance_lithium_keeps_one_schedule():
+    """One visit dropped to twice daily between two that say three times, each saying continue."""
+    kept = {str(o.get("frequency")) for e in THE_CHARTS["PT000248"]
+            for o in e.get("medications") or ()
+            if str(o.get("drug_name")) == "Lithium carbonate"
+            and e["metadata"]["event_index"] > 1}
+    assert kept == {"three times daily"}, kept
+
+
+def test_the_two_visits_a_day_apart_order_the_same_regimen():
+    """A regimen cannot change and change back between one day and the next."""
+    held = {}
+    for event in (15, 16):
+        encounter = next(e for e in THE_CHARTS["PT000248"]
+                         if e["metadata"]["event_index"] == event)
+        held[event] = sorted((str(o.get("drug_name")).lower(), o.get("dosage"),
+                              str(o.get("frequency"))) for o in encounter.get("medications") or ())
+    assert held[15] == held[16], held

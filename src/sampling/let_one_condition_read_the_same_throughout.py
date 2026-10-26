@@ -30,6 +30,26 @@ The kidney:
     An acute injury is staged one to three on its own scale, so "Acute Kidney Injury, stage 3"
     beside a chronic rate is not a disagreement and is left alone.
 
+The regimen:
+
+    PT000248    bipolar disorder on lithium and a nightly antipsychotic for the first five visits,
+                then on quetiapine 300 mg each morning with lamotrigine from twenty-three months
+                ago -- a switch the record keeps at six visits, with its own titration narrative.
+                Two visits never follow it: a cystitis visit that continues lithium as background,
+                and a psychiatric review thirty-one days ago that reviews a lithium level the visit
+                has no lab for, the day before a visit ordering the regimen in force. One earlier
+                visit also drops the lithium to twice daily between two that give it three times,
+                each of the three saying only "continue".
+
+The amputation:
+
+    PT000220    a below-knee amputation nothing in the record operates. Two prosthetic reviews
+                sixty-five days apart both read "six months after his below-knee amputation", and
+                a third, eight weeks ago, calls it eight weeks since the amputation while its own
+                assessment calls him an established amputee. The earliest review anchors it, which
+                puts the amputation twelve months back; the other two statements, and the timeline
+                entry that restates one of them, follow from there.
+
 The liver:
 
     The severe case of the hepatitis B template is filed as "Chronic hepatitis B with advanced
@@ -77,6 +97,24 @@ from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json"),
                 "eval": ("patient_eval.json", "emr_eval.json")}
+
+# The regimen this record is on from its switch onward, as the visits either side of the two
+# stragglers order it. Two visits still order the lithium era's regimen, one of them a day before a
+# visit ordering this one.
+THE_REGIMEN_IN_FORCE: Tuple[Dict[str, Any], ...] = (
+    {"drug_name": "quetiapine", "dosage": 300.0, "dosage_unit": "mg", "route": "oral",
+     "frequency": "once daily", "duration": "titrated from 50 mg over 4 days, long-term",
+     "adherence_status_verified": True},
+    {"drug_name": "lamotrigine", "dosage": 25.0, "dosage_unit": "mg", "route": "oral",
+     "frequency": "once daily", "duration": "titrated slowly to 200 mg over 6 weeks",
+     "adherence_status_verified": True},
+)
+THE_DRUGS_THE_REGIMEN_REPLACES = ("Lithium carbonate", "quetiapine", "lamotrigine")
+AS_THE_REGIMEN_IS_ORDERED: Dict[str, Tuple[int, ...]] = {"PT000248": (10, 15)}
+# One order kept on a schedule the maintenance either side of it does not use.
+AS_THE_SCHEDULE_READS: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    "PT000248": ((3, "Lithium carbonate", "three times daily"),),
+}
 
 # The visits that file a pre-cirrhotic stage for a liver the record has already called cirrhotic.
 # The template writes a severe hepatitis B admission as "advanced fibrosis", which is the stage
@@ -180,6 +218,46 @@ AS_THE_NOTE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
     "PT000372": ((18, "objective", "eGFR 42 mL/min", "eGFR 12 mL/min"),
                  (18, "assessment", "(eGFR 42)", "(eGFR 12)")),
     "PT000461": ((23, "assessment", "an eGFR of 45 mL/min", "an eGFR of 12 mL/min"),),
+    "PT000220": ((21, "subjective",
+                  "six months after his below‑knee amputation",
+                  "eight months after his below‑knee amputation"),
+                 (24, "subjective", "since his last prosthetic review four months ago",
+                  "since his last prosthetic review two months ago"),
+                 (24, "subjective",
+                  "Relevant history: Eight weeks ago he underwent a below‑knee amputation",
+                  "Relevant history: Ten months ago he underwent a below‑knee amputation")),
+    "PT000248": ((3, "subjective",
+                  "lithium carbonate 300 mg twice daily and quetiapine",
+                  "lithium carbonate 300 mg three times daily and quetiapine"),
+                 (3, "assessment",
+                  "well controlled on lithium carbonate 300 mg twice daily",
+                  "well controlled on lithium carbonate 300 mg three times daily"),
+                 (3, "plan", "Continue lithium carbonate 300 mg orally twice daily",
+                  "Continue lithium carbonate 300 mg orally three times daily"),
+                 (10, "subjective", "bipolar disorder, well‑controlled on lithium.",
+                  "bipolar disorder, well‑controlled on quetiapine and lamotrigine."),
+                 (10, "plan",
+                  "Lithium carbonate 300 mg twice daily will be continued, with a serum lithium "
+                  "level scheduled in four weeks as part of routine bipolar follow‑up.",
+                  "Her quetiapine 300 mg and lamotrigine 25 mg each morning will be continued, "
+                  "with routine bipolar follow‑up unchanged."),
+                 (15, "subjective",
+                  "No side effects from lithium or quetiapine; denies insomnia, tremor, polyuria, "
+                  "or gastrointestinal upset.",
+                  "No side effects from quetiapine or lamotrigine; denies insomnia, tremor, "
+                  "sedation, rash or gastrointestinal upset."),
+                 (15, "assessment",
+                  "well controlled on lithium carbonate 300 mg TID and quetiapine 100 mg "
+                  "nocte. Therapeutic lithium level (0.78 mEq/L) and normal renal, hepatic and "
+                  "thyroid function support continuation of current regimen.",
+                  "well controlled on quetiapine 300 mg once daily and lamotrigine 25 mg once "
+                  "daily. Normal renal, hepatic and thyroid function and no rash support "
+                  "continuation of current regimen."),
+                 (15, "plan",
+                  "1. Continue lithium carbonate 300 mg PO three times daily and quetiapine "
+                  "100 mg PO nightly.\n2. Repeat lithium level, serum creatinine, eGFR and TSH",
+                  "1. Continue quetiapine 300 mg PO once daily and lamotrigine 25 mg PO once "
+                  "daily.\n2. Repeat serum creatinine, eGFR and TSH")),
     "PT000962": ((2, "subjective",
                   "seizure precautions are in place.\n\nEsperance reports a sudden onset of "
                   "right\u2011sided weakness, facial droop and slurred speech beginning about "
@@ -209,6 +287,8 @@ AS_THE_NOTE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
 # A timeline entry restating the note of a visit it does not belong to. The visit is named by its
 # own event index, because the entries are not stored in index order.
 AS_THE_SUMMARY_READS: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    "PT000220": ((21, "6 months after a below-knee amputation",
+                  "8 months after a below-knee amputation"),),
     "PT000962": ((2,
                   "Esperance was brought to the emergency department with sudden right-sided "
                   "weakness, facial droop and slurred speech that began about 2 hours before "
@@ -279,6 +359,56 @@ def _the_admission_restaged(encounter: Dict[str, Any], tally: Counter) -> int:
             changed += 1
     if changed:
         tally["an admission staging a cirrhotic liver as pre-cirrhotic"] += changed
+    return changed
+
+
+def _the_orders_replaced(orders: List[Dict[str, Any]], tally: Counter) -> int:
+    """One visit's psychiatric orders replaced by the regimen in force at its date.
+
+    Args:
+        orders: The visit's medication list, corrected in place.
+        tally: What was corrected.
+
+    Returns:
+        1 where the list changed, 0 where it already holds the regimen.
+    """
+    held = [order for order in orders if order.get("drug_name") in THE_DRUGS_THE_REGIMEN_REPLACES]
+    wanted = [dict(order) for order in THE_REGIMEN_IN_FORCE]
+    if held == wanted:
+        return 0
+    for order in held:
+        orders.remove(order)
+    orders.extend(wanted)
+    tally["a visit ordering a regimen the record has left behind"] += 1
+    return 1
+
+
+def the_regimen_corrected(record: Tuple[str, List[Dict[str, Any]]], tally: Counter) -> int:
+    """One patient's orders brought onto the regimen their record keeps.
+
+    Args:
+        record: The patient's number and their encounters, corrected in place.
+        tally: What was corrected.
+
+    Returns:
+        How many orders changed.
+    """
+    mrn, encounters = record
+    changed = 0
+    for encounter in encounters:
+        event, orders = encounter["metadata"]["event_index"], encounter.get("medications")
+        if not isinstance(orders, list):
+            continue
+        if event in AS_THE_REGIMEN_IS_ORDERED.get(mrn, ()):
+            changed += _the_orders_replaced(orders, tally)
+        for at_event, drug, schedule in AS_THE_SCHEDULE_READS.get(mrn, ()):
+            if at_event != event:
+                continue
+            for order in orders:
+                if order.get("drug_name") == drug and order.get("frequency") != schedule:
+                    order["frequency"] = schedule
+                    tally["an order on a schedule the record does not keep"] += 1
+                    changed += 1
     return changed
 
 
@@ -369,8 +499,9 @@ def the_timeline_corrected(patient: Dict[str, Any], tally: Counter) -> int:
     changed = 0
     for at_event, was, instead in AS_THE_SUMMARY_READS.get(mrn, ()):
         entry = entries.get(at_event)
-        if entry and entry.get("encounter_summary") == was:
-            entry["encounter_summary"] = instead
+        held = (entry or {}).get("encounter_summary")
+        if isinstance(held, str) and was in held:
+            entry["encounter_summary"] = held.replace(was, instead)
             tally["a timeline entry restating another visit"] += 1
             changed += 1
     for at_event, key, was, instead in AS_THE_HIGHLIGHTS_READ.get(mrn, ()):
@@ -400,7 +531,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     timelines = sum(the_timeline_corrected(patient, tally)
                     + the_liver_timeline_corrected(patient, tally) for patient in roster)
     passages = sum(the_passages_corrected(record, tally)
-                   + the_liver_staging_corrected(record, tally) for record in emr.items())
+                   + the_liver_staging_corrected(record, tally)
+                   + the_regimen_corrected(record, tally) for record in emr.items())
     if not dry_run:
         if timelines:
             write(DATA_DIR / patient_file, roster)
