@@ -18,6 +18,7 @@ import pytest
 
 from sampling.let_every_result_name_the_range_it_is_judged_against import (
     AS_THE_ANALYTE_IS_NAMED,
+    AS_THE_RESULT_SHOULD_READ,
     IT_HAS_NO_NORMAL_VALUE,
     NOBODY_WROTE_ONE_DOWN,
     NO_NORMAL_VALUE_EXISTS,
@@ -27,8 +28,11 @@ from sampling.let_every_result_name_the_range_it_is_judged_against import (
     it_names_no_range,
     the_analyte_of,
     the_band_of,
+    the_measure_of,
     the_range_agreed_on,
     the_range_for,
+    the_range_the_flag_answers_to,
+    the_specimen_of,
     the_ranges_printed_in,
     the_unit_of,
     they_are_reported_in_one_unit,
@@ -43,8 +47,13 @@ def _metric(value, name="Creatinine", reference="Not stated", abnormal=False):
             "is_abnormal": abnormal}
 
 
-def _visit(*metrics):
-    return {"metadata": {"event_index": 1}, "lab_results": [{"metrics": list(metrics)}]}
+def _visit(*metrics, panel="Renal Panel"):
+    return {"metadata": {"event_index": 1},
+            "lab_results": [{"panel_name": panel, "metrics": list(metrics)}]}
+
+
+def _measured(metric, panel="Renal Panel"):
+    return (the_measure_of({"panel_name": panel}, metric), metric)
 
 
 def _metrics(emr_file):
@@ -145,7 +154,8 @@ def test_an_analyte_with_no_normal_value_says_so():
     for analyte in ("Sensitive to", "Sensitivity", "Susceptibility", "ABO/Rh group", "Rh D",
                     "Blood group", "Units issued", "Units cross-matched", "HER2"):
         assert IT_HAS_NO_NORMAL_VALUE.search(analyte.lower()), analyte
-        assert the_range_for(_metric("x", name=analyte), {}, {}) == NO_NORMAL_VALUE_EXISTS
+        assert the_range_for(_measured(_metric("x", name=analyte)), {}, {}) \
+            == NO_NORMAL_VALUE_EXISTS
 
 
 def test_an_analyte_that_does_have_a_normal_value_is_not_called_not_applicable():
@@ -154,23 +164,23 @@ def test_an_analyte_that_does_have_a_normal_value_is_not_called_not_applicable()
 
 
 def test_the_patients_own_range_is_preferred_to_the_corpus():
-    mine = {"creatinine": Counter({"53-106 umol/L": 4})}
-    theirs = {"creatinine": Counter({"60-110 umol/L": 400})}
-    assert the_range_for(_metric("80 umol/L"), mine, theirs) == "53-106 umol/L"
+    mine = {"blood|creatinine": Counter({"53-106 umol/L": 4})}
+    theirs = {"blood|creatinine": Counter({"60-110 umol/L": 400})}
+    assert the_range_for(_measured(_metric("80 umol/L")), mine, theirs) == "53-106 umol/L"
 
 
 def test_the_corpus_is_asked_where_the_patient_states_nothing():
-    theirs = {"creatinine": Counter({"60-110 umol/L": 400})}
-    assert the_range_for(_metric("80 umol/L"), {}, theirs) == "60-110 umol/L"
+    theirs = {"blood|creatinine": Counter({"60-110 umol/L": 400})}
+    assert the_range_for(_measured(_metric("80 umol/L")), {}, theirs) == "60-110 umol/L"
 
 
 def test_a_written_report_borrows_no_range_from_another_patient():
-    theirs = {"report": Counter({"Clear lungs": 40})}
-    assert the_range_for(_metric("Patchy opacity", name="Report"), {}, theirs) is None
+    theirs = {"blood|report": Counter({"Clear lungs": 40})}
+    assert the_range_for(_measured(_metric("Patchy opacity", name="Report")), {}, theirs) is None
 
 
 def test_nothing_is_written_where_the_record_states_no_range():
-    assert the_range_for(_metric("80 umol/L"), {}, {}) is None
+    assert the_range_for(_measured(_metric("80 umol/L")), {}, {}) is None
 
 
 def test_a_range_the_flag_disagrees_with_is_not_written():
@@ -187,7 +197,7 @@ def test_a_range_nothing_can_be_read_from_does_not_contradict_a_flag():
 def test_the_ranges_a_record_prints_skip_its_placeholders():
     printed = the_ranges_printed_in([_visit(_metric("80 umol/L", reference="53-106 umol/L"),
                                             _metric("90 umol/L", reference="Not stated"))])
-    assert printed == {"creatinine": Counter({"53-106 umol/L": 1})}
+    assert printed == {"blood|creatinine": Counter({"53-106 umol/L": 1})}
 
 
 def test_the_agreement_threshold_is_the_one_the_pass_reads():
@@ -212,6 +222,86 @@ def test_only_an_analyte_with_no_normal_value_is_called_not_applicable(emr_file)
     assert not wrong, wrong[:8]
 
 
+@pytest.mark.parametrize("panel, specimen", [
+    ("Arterial Blood Gas", "gas"), ("ABG", "gas"), ("Urinalysis (Dipstick)", "urine"),
+    ("Urine Culture and Sensitivity", "urine"),
+    ("Cerebrospinal Fluid Analysis", "cerebrospinal fluid"), ("CSF Analysis", "cerebrospinal fluid"),
+    ("Stool Microscopy", "stool"), ("Ascitic Fluid Analysis", "body fluid"),
+    ("Full Blood Count", "blood"), ("Serum Ketones", "blood"), ("Blood Ketones", "blood"),
+])
+def test_the_specimen_a_panel_names(panel, specimen):
+    assert the_specimen_of({"panel_name": panel}) == specimen
+
+
+def test_the_specimen_is_part_of_what_a_result_measures():
+    """A pH is 7.35 to 7.45 in arterial blood and 5.0 to 8.0 in urine."""
+    gas = the_measure_of({"panel_name": "Arterial Blood Gas"}, {"name": "pH"})
+    urine = the_measure_of({"panel_name": "Urinalysis (Dipstick)"}, {"name": "pH"})
+    assert gas != urine
+
+
+def test_a_urine_band_is_never_borrowed_for_an_arterial_ph():
+    printed = {the_measure_of({"panel_name": "Urinalysis"}, {"name": "pH"}):
+               Counter({"5.0-8.0": 1000})}
+    arterial = _measured(_metric("7.30", name="pH"), panel="Arterial Blood Gas")
+    assert the_range_for(arterial, {}, printed) is None
+
+
+def test_the_band_the_flag_answers_to_is_taken_where_one_exists():
+    """A white cell count of 11.5 flagged normal is a child's, and that band is printed."""
+    printed = Counter({"4.0-11.0 x10^9/L": 400, "5-15 x10^9/L": 9})
+    child = _metric("11.5 x10^9/L", name="White cell count", abnormal=False)
+    assert the_range_the_flag_answers_to(child, printed) == "5-15 x10^9/L"
+
+
+def test_a_band_without_an_explicit_unit_never_answers_for_the_flag():
+    """A unit-less "3.9-7.8" is millimoles, and a glucose of 92 mg/dL is not in it."""
+    printed = Counter({"3.9-7.8": 100})
+    assert the_range_the_flag_answers_to(_metric("92 mg/dL", name="Glucose"), printed) is None
+
+
+def test_no_band_answers_for_a_flag_nothing_supports():
+    printed = Counter({"4.0-11.0 x10^9/L": 400})
+    adrift = _metric("13.8 x10^9/L", name="White cell count", abnormal=False)
+    assert the_range_the_flag_answers_to(adrift, printed) is None
+
+
+def test_each_misfiled_result_is_replaced_by_a_different_one():
+    for mrn, rows in AS_THE_RESULT_SHOULD_READ.items():
+        for event, analyte, was, value, reference in rows:
+            assert was != value and isinstance(event, int) and analyte, mrn
+            assert not any(character.isdigit() for character in value), f"{mrn}: {value}"
+
+
+@pytest.mark.parametrize("emr_file", COHORTS)
+def test_no_result_is_judged_against_a_range_its_own_flag_denies(emr_file):
+    adrift = [f"{where}: {metric.get('name')} {metric.get('observed_value')!r} against "
+              f"{metric.get('reference_range')!r} flagged {metric.get('is_abnormal')}"
+              for where, metric in _metrics(emr_file)
+              if _it_contradicts_the_flag_already_set(metric, str(metric.get("reference_range")))]
+    assert not adrift, adrift[:6]
+
+
+@pytest.mark.parametrize("emr_file", COHORTS)
+def test_no_dipstick_result_is_judged_against_another_specimens_range(emr_file):
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    mismatched = []
+    for mrn, encounters in emr.items():
+        for encounter in encounters:
+            for panel in encounter.get("lab_results") or ():
+                specimen = the_specimen_of(panel)
+                for metric in panel.get("metrics") or ():
+                    analyte = the_analyte_of(metric)
+                    reference = str(metric.get("reference_range") or "")
+                    figures = any(character.isdigit() for character in reference)
+                    if analyte == "glucose" and specimen == "urine" and figures:
+                        mismatched.append(f"{mrn}: urine glucose against {reference!r}")
+                    if analyte == "ph" and specimen == "gas" and reference.startswith(("5.0", "4.5",
+                                                                                       "5-")):
+                        mismatched.append(f"{mrn}: arterial pH against {reference!r}")
+    assert not mismatched, mismatched[:6]
+
+
 @pytest.mark.parametrize("emr_file", COHORTS)
 def test_the_pass_has_settled(emr_file):
     """No result still carries a placeholder the record itself could replace."""
@@ -226,8 +316,9 @@ def test_the_pass_has_settled(emr_file):
                 for metric in panel.get("metrics") or ():
                     if not it_names_no_range(metric.get("reference_range")):
                         continue
-                    reference = the_range_for(metric, in_this_record, in_the_corpus)
-                    if reference is None or _it_contradicts_the_flag_already_set(metric, reference):
+                    measured = (the_measure_of(panel, metric), metric)
+                    reference = the_range_for(measured, in_this_record, in_the_corpus)
+                    if reference is None:
                         continue
                     if str(metric.get("reference_range") or "").strip() != reference:
                         unsettled.append(f"{mrn}: {metric.get('name')} -> {reference}")

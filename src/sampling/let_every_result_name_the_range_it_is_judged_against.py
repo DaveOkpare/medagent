@@ -8,43 +8,62 @@ at all: `let_each_result_be_flagged_by_its_own_range` leaves every one of them e
 stands, and a reviewer cannot tell a creatinine of 480 umol/L flagged normal from one flagged
 abnormal.
 
-Nothing here is invented. Of the eighteen hundred and fifty-six, six hundred and eighteen are
-given the range the record itself states, five hundred and fifty-five are given "Not applicable"
-because no normal value exists for them, and six hundred and eighty-three are left saying "Not
-stated", which is now the one phrase for that instead of five.
+Nothing here is invented. Of the eighteen hundred and fifty-six, thirteen hundred and
+eighty-eight are given the range the record itself states, five hundred and fifty-five are given
+"Not applicable" because no normal value exists for them, and four hundred and sixty-eight are
+left saying "Not stated", which is now the one phrase for that instead of five.
 
 A sensitivity, a blood group, a crossmatch and a count of units issued have no normal value at
 all, and a range for them would be a fiction. Five hundred and fifty-five of these said five
 different things, and nineteen said a bare "2", which is a count of units that leaked out of the
 result and into the range.
 
-Six hundred and eighteen are analytes a range is already printed for, and the patient's own other
-panels are asked first: that range was chosen for their age, their sex and the units their
-laboratory reports in. Where their own record is silent the corpus is asked, and a corpus range is
-taken only where one numeric band holds nine tenths of that analyte's uses. That admits a blood
-gas, an electrolyte, a C-reactive protein and the negative of a dipstick, and refuses a
-haemoglobin, a creatinine, a glucose and a pH, whose ranges move with sex, age, units and specimen.
-A haemoglobin is the clearest refusal: a hundred and seventy-two adult men in this corpus are
-printed against the female range of 12.0 to 16.0 g/dL, so there is no majority worth copying.
+The rest are analytes a range is already printed for, and the patient's own other panels are asked
+first: that range was chosen for their age, their sex and the units their laboratory reports in.
+Where their own record is silent the corpus is asked, and only where one numeric band holds nine
+tenths of that measure's uses. That admits a blood gas, an electrolyte, a C-reactive protein and
+the negative of a dipstick, and refuses a haemoglobin, whose band moves with sex and age and which
+this corpus does not state consistently: a hundred and seventy-two adult men are printed against
+the female range of 12.0 to 16.0 g/dL, so there is no majority worth copying.
 
-Three things are never borrowed across. A unit: a creatinine range in milligrams per decilitre
-says nothing about a creatinine in micromoles per litre. The kind of question: a urine glucose is
-negative or it is not, and a blood glucose is eighty-one milligrams per decilitre, and the two are
-printed under the same analyte name -- which is how thirty-four blood glucoses came to be offered
-the range "Negative". And a flag: where the range the record would give makes the result's own
-`is_abnormal` wrong, the range is the guess and the flag is the record, so nothing is written.
+What a result measures is its analyte **in the specimen it was taken from**, because a pH is 7.35
+to 7.45 in arterial blood and 5.0 to 8.0 in urine, a glucose is a figure in blood, negative in
+urine and 2.5 to 4.4 mmol/L in cerebrospinal fluid, and a protein is negative in urine and 0.15 to
+0.45 g/L in cerebrospinal fluid. Neither the unit nor the kind of answer separates the first pair,
+so without the specimen an arterial pH of 7.30 is judged against a urine band and reads as normal.
+Nor is a range ever borrowed across a unit, because one in milligrams per decilitre says nothing
+about one in micromoles per litre; nor across the kind of question, because a urine glucose is
+negative or it is not while a blood glucose is eighty-one milligrams per decilitre, and the two are
+printed under the same analyte name.
 
-A hundred and ninety-six are left for that last reason, and they are a fault of their own rather
-than a gap: a hundred and twenty-five sit just outside the band they would be judged against and
-are flagged normal, which is a borderline value and a borrowed band disagreeing; thirty-nine sit
-far outside one and are flagged normal, among them a creatinine of 3.6 mg/dL, a white cell count
-of 18.3 and a serial glucose of 13.2 mmol/L; and eleven sit inside the band while flagged
-abnormal. Which side is wrong is not this pass's to decide, so it reports them.
+Two hundred results have a flag their own record's range denies, and the flag is asked before the
+range is written. For forty-five of them the corpus prints another band for that very measure, in
+that very unit, that the flag squares with: a white cell count of 11.5 and a creatinine of 35
+umol/L flagged normal are a child's, and "5-15 x10^9/L" and "14-35 umol/L" are printed for a
+child; a glucose of 9.5 mmol/L flagged normal was taken at random rather than fasting, and
+"3.9-11.1 mmol/L" is the random band. The flag knew something the commonest band did not.
 
-Four hundred and eighty-seven name an analyte the record states no range for anywhere, under
-either its own spelling or the one the corpus knows it by -- "K⁺", "Hct", "whitebloodcell
-count", "cloride (Cl)" are read under the latter. A range invented for a result is worse than a
-result that admits it has none.
+For the other hundred and fifty-five no band the corpus prints for that measure would make the
+flag right, so the flag is the one thing out of step and the range is written for
+`let_each_result_be_flagged_by_its_own_range` to correct it from. Their own records say as much.
+PT000118's acute severe asthma reads "hypoxic on room air (SpO2 88%)" and "marked hypoxaemia
+confirmed a severe exacerbation" over a blood gas whose pO2 of 55 mmHg, pCO2 of 55 mmHg,
+saturation of 88 per cent and pH of 7.25 were every one of them flagged normal. PT000041's scabies
+with secondary infection reads "a white-cell count of 13.8 x10^9/L and CRP 47 mg/L, reflecting
+active bacterial inflammation", both flagged normal. PT000246's severe dehydration carried a
+sodium of 130, a potassium of 3.2 and a creatinine of 2.8 mg/dL, all flagged normal. The eleven
+that go the other way are the tail of PT000190's hyperosmolar state, a capillary glucose falling
+from 621 mg/dL to 81 on an insulin infusion: the last eleven readings sit inside 70 to 99 mg/dL
+and were flagged abnormal.
+
+Three dipsticks reported their glucose as a blood glucose -- "80 mg/dL" against "70-110 mg/dL" --
+while every other row of the same panel was a dipstick answer. A dipstick cannot report milligrams
+per decilitre, and a normal blood glucose means no glycosuria, so each reads "Negative".
+
+Four hundred and sixty-eight name a measure the record states no range for anywhere, under either
+its own spelling or the one the corpus knows it by -- "K⁺", "Hct", "whitebloodcell count",
+"cloride (Cl)" are read under the latter. Those keep "Not stated". A range invented for a result is
+worse than a result that admits it has none.
 
 Usage:
     python src/sampling/let_every_result_name_the_range_it_is_judged_against.py [--dry-run]
@@ -56,7 +75,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Pattern, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -84,6 +103,20 @@ NOBODY_WROTE_ONE_DOWN = "Not stated"
 IT_HAS_NO_NORMAL_VALUE = re.compile(
     r"sensitiv|susceptib|\bresistan|^abo|\brh\b|^rh[\s‐-―-]?d\b|blood group|"
     r"crossmatch|cross[\s‐-―-]matched|^units\b|\bher2\b|phenotype", re.I)
+# The specimen is part of an analyte's identity. A pH is 7.35 to 7.45 in arterial blood and 5.0 to
+# 8.0 in urine; a glucose is a figure in blood, negative in urine, and 2.5 to 4.4 mmol/L in
+# cerebrospinal fluid; a protein is negative in urine and 0.15 to 0.45 g/L in cerebrospinal fluid.
+# Neither the unit nor the kind of answer separates the first pair, so without the specimen an
+# arterial pH of 7.30 can be judged against a urine band and called normal.
+THE_SPECIMEN_A_PANEL_NAMES: Tuple[Tuple[str, Pattern[str]], ...] = (
+    ("gas", re.compile(r"blood gas|\babg\b|\bvbg\b", re.I)),
+    ("cerebrospinal fluid", re.compile(r"cerebrospinal|\bcsf\b", re.I)),
+    ("urine", re.compile(r"urinalys|urine|dipstick", re.I)),
+    ("stool", re.compile(r"stool|faec|fecal", re.I)),
+    ("body fluid", re.compile(r"ascitic|pleural|synovial|peritoneal|pericardial", re.I)),
+)
+A_PANEL_THAT_NAMES_NO_SPECIMEN = "blood"
+
 # An analyte whose answer is a sentence rather than a measurement. One patient's range for it says
 # nothing about another's, so none is borrowed from the cohort.
 IT_IS_A_WRITTEN_REPORT = frozenset({
@@ -99,6 +132,17 @@ A_BOUND = re.compile(r"([<>≤≥])\s*(\d+(?:\.\d+)?)")
 A_FIGURE = re.compile(r"\d")
 # The unit a figure is reported in: what follows it once the figures and the separators are gone.
 A_UNIT = re.compile(r"[a-zA-Zµμ%µ/\^\.\d]*[a-zA-Zµμ%][a-zA-Zµμ%/\^\.\d]*\s*$")
+
+# Three dipsticks whose glucose row is a blood glucose. Every other row of those panels is a
+# dipstick answer -- protein 2+, ketones negative, pH 6.0, specific gravity 1.015 -- and a
+# dipstick cannot report milligrams per decilitre. The figures are normal blood glucoses, which on
+# a dipstick is no glycosuria. The patient, the visit, the analyte, the result and what it and its
+# range should read.
+AS_THE_RESULT_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str, str], ...]] = {
+    "PT000054": ((18, "Glucose", "80 mg/dL", "Negative", "Negative"),
+                 (18, "Glucose", "78 mg/dL", "Negative", "Negative")),
+    "PT000389": ((23, "Glucose", "110 mg/dL", "Negative", "Negative"),),
+}
 
 # The name the corpus knows an analyte by, where a panel spells it its own way.
 AS_THE_ANALYTE_IS_NAMED: Dict[str, str] = {
@@ -143,6 +187,35 @@ def the_analyte_of(metric: Dict[str, Any]) -> str:
     """
     said = re.sub(r"\s+", " ", str(metric.get("name") or "")).strip().lower()
     return AS_THE_ANALYTE_IS_NAMED.get(said, said)
+
+
+def the_specimen_of(panel: Dict[str, Any]) -> str:
+    """Which specimen a panel was taken from, by what the panel calls itself.
+
+    Args:
+        panel: One entry of an encounter's `lab_results`.
+
+    Returns:
+        The specimen's name, or `"blood"` where the panel does not say.
+    """
+    said = str(panel.get("panel_name") or "")
+    for specimen, named in THE_SPECIMEN_A_PANEL_NAMES:
+        if named.search(said):
+            return specimen
+    return A_PANEL_THAT_NAMES_NO_SPECIMEN
+
+
+def the_measure_of(panel: Dict[str, Any], metric: Dict[str, Any]) -> str:
+    """What one result measures: its analyte, in the specimen it was measured in.
+
+    Args:
+        panel: The panel the result belongs to.
+        metric: One entry of that panel's `metrics`.
+
+    Returns:
+        A key that two results share only where one range answers for both.
+    """
+    return f"{the_specimen_of(panel)}|{the_analyte_of(metric)}"
 
 
 def the_unit_of(stated: Any) -> str:
@@ -217,7 +290,7 @@ def the_ranges_printed_in(encounters: List[Dict[str, Any]]) -> Dict[str, Counter
             for metric in panel.get("metrics") or ():
                 reference = str(metric.get("reference_range") or "").strip()
                 if not it_names_no_range(reference):
-                    printed[the_analyte_of(metric)][reference] += 1
+                    printed[the_measure_of(panel, metric)][reference] += 1
     return printed
 
 
@@ -281,28 +354,29 @@ def _the_spelling_that_names_the_unit(value: Any, band: Tuple[Any, ...],
     return max(naming_the_unit or spellings, key=lambda reference: comparable[reference])
 
 
-def the_range_for(metric: Dict[str, Any], in_this_record: Dict[str, Counter],
+def the_range_for(measured: Tuple[str, Dict[str, Any]], in_this_record: Dict[str, Counter],
                   in_the_corpus: Dict[str, Counter]) -> Optional[str]:
     """The range one result should be judged against, where the record says what it is.
 
     Args:
-        metric: One entry of a panel's `metrics`.
+        measured: What the result measures, and the result itself.
         in_this_record: The ranges this patient's own panels print.
         in_the_corpus: The ranges the whole cohort prints.
 
     Returns:
         The range, or `None` where nothing in the record settles it.
     """
+    measure, metric = measured
     analyte = the_analyte_of(metric)
     if IT_HAS_NO_NORMAL_VALUE.search(analyte):
         return NO_NORMAL_VALUE_EXISTS
     value = metric.get("observed_value")
-    theirs = the_range_agreed_on(value, in_this_record.get(analyte) or Counter())
+    theirs = the_range_agreed_on(value, in_this_record.get(measure) or Counter())
     if theirs:
         return theirs
     if analyte in IT_IS_A_WRITTEN_REPORT:
         return None
-    return the_range_agreed_on(value, in_the_corpus.get(analyte) or Counter())
+    return the_range_agreed_on(value, in_the_corpus.get(measure) or Counter())
 
 
 def _what_was_written(reference: str) -> str:
@@ -324,10 +398,6 @@ def _what_was_written(reference: str) -> str:
 def _it_contradicts_the_flag_already_set(metric: Dict[str, Any], reference: str) -> bool:
     """Whether a range would make a result's own flag wrong.
 
-    The flag was set by whoever knew the range: a creatinine of 34 umol/L flagged normal is a
-    child's, and an adult range borrowed for it would call it low. Where the two disagree the
-    range is the guess and the flag is the record, so nothing is written.
-
     Args:
         metric: One entry of a panel's `metrics`.
         reference: The range being considered for it.
@@ -339,46 +409,109 @@ def _it_contradicts_the_flag_already_set(metric: Dict[str, Any], reference: str)
     return beyond is not None and beyond != bool(metric.get("is_abnormal"))
 
 
-def _the_range_to_write(metric: Dict[str, Any], in_this_record: Dict[str, Counter],
+def the_range_the_flag_answers_to(metric: Dict[str, Any], printed: Counter) -> Optional[str]:
+    """A range printed for this very measure that the result's own flag agrees with.
+
+    A white cell count of 11.5 flagged normal is a child's, and the corpus prints "5-15 x10^9/L"
+    for a child's white cells; a creatinine of 35 umol/L flagged normal is a child's, and
+    "14-35 umol/L" is printed for it; a glucose of 9.5 mmol/L flagged normal was taken at random
+    rather than fasting, and "3.9-11.1 mmol/L" is the random band. The flag knows something the
+    commonest band does not, and the range that squares with it is already in the corpus.
+
+    Args:
+        metric: One entry of a panel's `metrics`.
+        printed: The ranges printed for what it measures, and how often.
+
+    Returns:
+        The range, or `None` where none of them squares with the flag.
+    """
+    value = metric.get("observed_value")
+    flag = bool(metric.get("is_abnormal"))
+    unit = the_unit_of(value)
+    answering = {reference: how_many for reference, how_many in printed.items()
+                 if unit and the_unit_of(reference) == unit
+                 and it_answers_the_same_kind_of_question(value, reference)
+                 and outside_range(value, reference) == flag}
+    if not answering:
+        return None
+    return max(answering, key=lambda reference: answering[reference])
+
+
+def _the_range_to_write(measured: Tuple[str, Dict[str, Any]], in_this_record: Dict[str, Counter],
                         in_the_corpus: Dict[str, Counter]) -> Tuple[str, Optional[str]]:
     """The range to write for one result, and why it is only a placeholder where it is.
 
     Args:
-        metric: One entry of a panel's `metrics`.
+        measured: What the result measures, and the result itself.
         in_this_record: The ranges this patient's own panels print.
         in_the_corpus: The ranges the whole cohort prints.
 
     Returns:
         The range, and the reason it is a placeholder, or `None` where it is a real range.
     """
-    reference = the_range_for(metric, in_this_record, in_the_corpus)
+    measure, metric = measured
+    reference = the_range_for(measured, in_this_record, in_the_corpus)
     if reference is None:
         return NOBODY_WROTE_ONE_DOWN, "no range stated anywhere in the record"
-    if _it_contradicts_the_flag_already_set(metric, reference):
-        return NOBODY_WROTE_ONE_DOWN, "the range the record states and the flag disagree"
+    if not _it_contradicts_the_flag_already_set(metric, reference):
+        return reference, None
+    printed = Counter(in_this_record.get(measure) or {})
+    printed.update(in_the_corpus.get(measure) or {})
+    answering = the_range_the_flag_answers_to(metric, printed)
+    if answering:
+        return answering, None
+    # No band the corpus prints for this measure would make the flag right, so the flag is the one
+    # thing out of step and the flagging pass corrects it from the range written here.
     return reference, None
 
 
-def the_record_settled(encounters: List[Dict[str, Any]], in_the_corpus: Dict[str, Counter],
-                       tally: Counter) -> int:
+def _the_result_corrected(rows: List[Tuple[str, str, str, str]], metric: Dict[str, Any],
+                          tally: Counter) -> int:
+    """A result written down as belonging to another specimen, corrected in place.
+
+    Args:
+        rows: Each (analyte, result, correction, range) written down for this visit.
+        metric: One entry of a panel's `metrics`.
+        tally: What was corrected.
+
+    Returns:
+        1 where the result changed.
+    """
+    for analyte, was, value, reference in rows:
+        if (str(metric.get("name")), str(metric.get("observed_value"))) != (analyte, was):
+            continue
+        metric["observed_value"] = value
+        metric["reference_range"] = reference
+        tally["a result reported in another specimen's units"] += 1
+        return 1
+    return 0
+
+
+def the_record_settled(record: Tuple[str, List[Dict[str, Any]]],
+                       in_the_corpus: Dict[str, Counter], tally: Counter) -> int:
     """One patient's results given the ranges their own record states, in place.
 
     Args:
-        encounters: Their visits, corrected in place.
+        record: The patient's number and their visits, corrected in place.
         in_the_corpus: The ranges the whole cohort prints.
         tally: What was corrected, and what was left.
 
     Returns:
         How many ranges were written.
     """
+    mrn, encounters = record
     in_this_record = the_ranges_printed_in(encounters)
     written = 0
     for encounter in encounters:
+        corrections = [row[1:] for row in AS_THE_RESULT_SHOULD_READ.get(mrn, ())
+                       if row[0] == encounter["metadata"]["event_index"]]
         for panel in encounter.get("lab_results") or ():
             for metric in panel.get("metrics") or ():
+                written += _the_result_corrected(corrections, metric, tally)
                 if not it_names_no_range(metric.get("reference_range")):
                     continue
-                reference, left = _the_range_to_write(metric, in_this_record, in_the_corpus)
+                reference, left = _the_range_to_write((the_measure_of(panel, metric), metric),
+                                                      in_this_record, in_the_corpus)
                 if left:
                     tally[f"LEFT: {left}"] += 1
                 if str(metric.get("reference_range") or "").strip() == reference:
@@ -404,8 +537,8 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     in_the_corpus = the_ranges_printed_in([encounter for encounters in emr.values()
                                            for encounter in encounters])
     tally: Counter = Counter()
-    written = sum(the_record_settled(encounters, in_the_corpus, tally)
-                  for encounters in emr.values())
+    written = sum(the_record_settled(record, in_the_corpus, tally)
+                  for record in emr.items())
     if written and not dry_run:
         write(path, emr)
     return tally
