@@ -132,3 +132,36 @@ def test_an_inquiry_note_describes_how_the_question_arrives():
     note = inquiry_note(PATIENT, "PT1", "S-001", "SEG-1")
     assert note.startswith("Keep this exchange this person's own:")
     assert note.endswith(".")
+
+
+@pytest.mark.parametrize("occupation", ["Digital marketing consultant", "Marketing manager",
+                                        "Marketing coordinator", "Marketing officer",
+                                        "Marketing executive at a telecom company"])
+def test_a_marketing_job_is_office_work_and_not_a_market_stall(occupation):
+    assert work_life_of(occupation, 35) is WorkLife.OFFICE
+
+
+@pytest.mark.parametrize("occupation,work_life", [("Fisherman", WorkLife.FIELD),
+                                                  ("Shopkeeper", WorkLife.MARKET),
+                                                  ("Market trader", WorkLife.MARKET),
+                                                  ("Petty trader (market stall)", WorkLife.MARKET),
+                                                  ("Winery farm manager", WorkLife.FIELD),
+                                                  ("Retired bank manager", WorkLife.RETIRED)])
+def test_a_compound_job_title_is_still_read_by_the_trade_in_it(occupation, work_life):
+    assert work_life_of(occupation, 60) is work_life
+
+
+@pytest.mark.parametrize("occupation", ["Bank teller", "Software developer", "Lawyer", "Architect",
+                                        "Data analyst", "Human resources manager", "IT consultant",
+                                        "Administrative assistant, currently on reduced hours"])
+def test_a_professional_is_not_described_as_running_a_household(occupation):
+    assert work_life_of(occupation, 40) is WorkLife.OFFICE
+
+
+@pytest.mark.parametrize("occupation", [
+    "Not employed; participates in a community day program",
+    "Not employed; walks with a limp from a childhood farm accident that left her with a "
+    "permanent leg injury",
+    "Not currently employed due to frequent hospitalizations"])
+def test_someone_out_of_work_is_not_read_by_the_work_they_mention(occupation):
+    assert work_life_of(occupation, 45) is WorkLife.DEPENDENT

@@ -1,5 +1,6 @@
 """
-Settles seventeen records a reviewer read one by one, each a statement its own record denies.
+Settles a hundred and forty-six records read one by one, each a statement its own
+record denies.
 
 PT000018's pain-clinic note is dated nine months ago and its assessment narrates the six and three
 months after it -- a telephone follow-up, a physiotherapy review, the start of cognitive therapy --
@@ -80,6 +81,25 @@ PT000656 and PT000661 carry an acute triage label as their whole chronic problem
 suspected paediatric meningitis and an unexplained bleeding triage, neither of which is a condition
 anybody lives with. Both lists empty, and the burden and the tier follow.
 
+PT000715's five-night Parkinson's admission narrates an admission screen nobody ran: a
+leukocytosis, a hyponatraemia, a hypokalaemia and a hypoglycaemia, against panels reading 8.1,
+136, 5.0 and 6.6, and a statin and liver enzymes the visit neither prescribes nor tests. His
+second visit then diagnoses Alzheimer's disease four months after the Parkinson's, which is two
+neurodegenerative diseases in one man; the cognitive decline is the dementia of the illness he
+has, and the head CT read as Alzheimer's is read as what it shows.
+
+PT000335's record holds an infant before it holds a delivery. The emergency visit two months ago
+asks when she can care for her baby and is told to keep breastfeeding, the admission the next day
+discharges her "able to care for infant while breastfeeding", and the postpartum check five weeks
+later dates the delivery three weeks before itself -- after both of them. The infant is asserted
+on both sides of the admission and the interval only once, so the check becomes the seven-week one
+its own date makes it. The admission also carries the emergency department's blood pressure and
+pulse from the day before, and neither visit mentions the other.
+
+PT000276 is prescribed insulin glargine at two visits, soluble insulin in intensive care at two
+more, and records an HbA1c of 8.1, 9.1, 9.0 and 8.5 per cent, on a problem list that names a
+diabetic foot ulcer and never the diabetes.
+
 Usage:
     python src/sampling/let_each_named_record_say_one_thing.py [--dry-run]
 """
@@ -94,6 +114,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from sampling.let_the_chart_open_on_the_arrival_it_recorded import the_arrival_row
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 from sampling.let_no_patient_carry_more_than_two_catastrophes import the_burden_of, the_tier_for
 
@@ -103,6 +124,190 @@ COHORT_FILES = {"main": ("patients.json", "emr.json"),
 
 # What each note should read: the patient, the visit, the field, the passage and its correction.
 AS_THE_NOTE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    # A severe chickenpox urgently referred on the same day as this admission, which records a
+    # urinary sepsis and never mentions the rash. The sepsis stays as the cause of the confusion;
+    # the rash is written in as the state he arrived in.
+    "PT000289": ((11, "hospital_course_narrative",
+                  "drowsiness of 3\u202fdays\u2019 duration.",
+                  "drowsiness of 3\u202fdays\u2019 duration, on a crusting chickenpox rash of "
+                  "ten days\u2019 standing."),),
+    # A woman whose record holds an infant before it holds a delivery. The emergency visit two
+    # months ago asks when she can care for her baby and is told to keep breastfeeding; the
+    # admission the next day is discharged "able to care for infant while breastfeeding"; and the
+    # postpartum check five weeks later dates the delivery three weeks before itself, which is
+    # after both of them. The infant is asserted on both sides of the admission and the interval
+    # only once, so the interval is the side that is wrong: the check becomes the seven-week one
+    # its own date makes it, and its uterus is where a uterus is at seven weeks. The two visits
+    # either side then say what they never said -- that she was two weeks delivered, that the
+    # ward admission began the day after the emergency department sent her home, and that the
+    # treatment she left on is the one she is still taking at the visits that follow.
+    "PT000335": ((3, "subjective", "reports feeling well three weeks after delivery.",
+                  "reports feeling well seven weeks after delivery."),
+                 (3, "subjective", "any increase in asthma symptoms.",
+                  "any increase in asthma symptoms, and she is in the second month of her "
+                  "anti\u2011tuberculosis treatment, taking it each morning with pyridoxine, "
+                  "with no jaundice, vomiting or change in her vision."),
+                 (3, "objective",
+                  "Abdomen: uterus firm, mid\u2011line, approximately 2\u202fcm below the "
+                  "umbilicus, consistent with normal involution.",
+                  "Abdomen: soft and non\u2011tender, the uterus no longer palpable "
+                  "abdominally, involution complete."),
+                 (3, "assessment",
+                  "Uncomplicated postpartum recovery at three weeks with well\u2011established "
+                  "exclusive breastfeeding.",
+                  "Uncomplicated postpartum recovery at seven weeks with well\u2011established "
+                  "exclusive breastfeeding, on anti\u2011tuberculosis treatment."),
+                 (3, "plan",
+                  "2. Continue oral ferrous sulphate 200\u202fmg with folic acid once daily for "
+                  "a total of three months; reinforce adherence.",
+                  "2. Continue oral ferrous sulphate 200\u202fmg with folic acid once daily for "
+                  "a total of three months, and the fixed\u2011dose anti\u2011tuberculosis "
+                  "regimen with pyridoxine, which is compatible with breastfeeding; reinforce "
+                  "adherence to both."),
+                 (3, "plan", "6. Schedule routine postpartum review in six weeks.",
+                  "6. Review at the tuberculosis clinic in four weeks, and sooner if any "
+                  "postpartum concern arises."),
+                 (1, "subjective",
+                  "Face\u2011to\u2011face review in primary care (7 days post\u2011ED): "
+                  "patient stated that symptoms were largely controlled;",
+                  "Face\u2011to\u2011face review in primary care (7 days post\u2011ED, the day "
+                  "after she came home from the ward where she had been admitted overnight with "
+                  "a tuberculous pleural effusion): patient stated that the wheeze was largely "
+                  "controlled;"),
+                 (1, "assessment",
+                  "No evidence of complications, and breastfeeding remains uninterrupted.",
+                  "The admission the following day with a tuberculous pleural effusion accounts "
+                  "for the breathlessness that outlasted the wheeze; no complication of the "
+                  "asthma itself, and breastfeeding remains uninterrupted."),
+                 (2, "hospital_course_narrative",
+                  "Onyinye Chukwuka presented with a four\u2011week history of dry cough, "
+                  "right\u2011sided chest heaviness, evening fevers and exertional dyspnoea.",
+                  "Onyinye Chukwuka, two weeks after an uncomplicated delivery and "
+                  "breastfeeding, presented with a four\u2011week history of dry cough, "
+                  "right\u2011sided chest heaviness, evening fevers and exertional dyspnoea, "
+                  "having been treated in the emergency department the previous day for what "
+                  "was taken there to be an exacerbation of her asthma."),
+                 (2, "hospital_course_narrative",
+                  "On arrival (Day\u202f1, 06:00) her vitals were BP 120/76\u202fmmHg, PR "
+                  "85\u202fbpm,",
+                  "On arrival (Day\u202f1, 06:00) her vitals were BP 112/70\u202fmmHg, PR "
+                  "98\u202fbpm,"),
+                 (2, "hospital_course_narrative",
+                  "Observations on admission: BP 120/76\u202fmmHg, PR 85\u202fbpm,",
+                  "Observations on admission: BP 112/70\u202fmmHg, PR 98\u202fbpm,"),
+                 (2, "hospital_course_narrative",
+                  "with creatinine falling from 0.63\u202fmg/dL on admission to "
+                  "0.8\u202fmg/dL by Day\u202f5",
+                  "with creatinine moving from 0.60\u202fmg/dL on admission to "
+                  "0.83\u202fmg/dL by Day\u202f5, inside the reference range throughout"),
+                 (2, "post_discharge_plan",
+                  "Continue fixed\u2011dose anti\u2011TB regimen for 6 months with pyridoxine, "
+                  "repeat chest X\u2011ray at 2 months,",
+                  "Continue the fixed\u2011dose anti\u2011TB regimen for 6 months with "
+                  "pyridoxine, which is compatible with breastfeeding, and the beclometasone "
+                  "controller and salbutamol reliever started in the emergency department, with "
+                  "a repeat chest X\u2011ray at 2 months,"),
+                 (4, "subjective", "Mood is low but she denies suicidal ideation.",
+                  "Mood is low but she denies suicidal ideation. She is breastfeeding a "
+                  "ten\u2011week\u2011old infant and is in the third month of "
+                  "anti\u2011tuberculosis treatment."),
+                 (4, "plan",
+                  "monitor for sedation or anticholinergic side effects.",
+                  "monitor for sedation or anticholinergic side effects. The dose is low enough "
+                  "to be compatible with breastfeeding, and she has been asked to watch the "
+                  "infant for drowsiness or poor feeding.")),
+    # A five-night Parkinson's admission whose narrative reads a sicker man than its own panels
+    # record -- leukocytosis, hyponatraemia, hypokalaemia and hypoglycaemia, none of which was
+    # measured -- and quotes a statin and liver enzymes the visit neither prescribes nor runs. The
+    # figures come to the panels, and the panels keep the one abnormality they agree on: an
+    # anaemia and a mild renal impairment settling over the stay. The blood pressure of 87/53 is
+    # the illness itself, so the note now says why a man with longstanding hypertension arrives
+    # on no tablet for it.
+    "PT000715": ((1, "hospital_course_narrative",
+                  "Background: dyslipidaemia; the statin continues and liver enzymes are checked "
+                  "with it. Obesity; the weight and the waist were measured again and the trend "
+                  "discussed.",
+                  "Background: dyslipidaemia and obesity, neither on drug treatment; the weight "
+                  "was recorded again at 95\u202fkg and the trend discussed."),
+                 (1, "hospital_course_narrative",
+                  "man with longstanding hypertension, type 2 diabetes, dyslipidaemia and "
+                  "obesity, was admitted",
+                  "man with longstanding hypertension and type 2 diabetes, both held on diet "
+                  "since his pressures began to fall with the autonomic features of this "
+                  "illness, and with dyslipidaemia and obesity, was admitted"),
+                 (1, "hospital_course_narrative",
+                  "Initial labs showed anaemia, leukocytosis, hyponatraemia, hypokalaemia, "
+                  "acute\u2011on\u2011chronic renal impairment and hypoglycaemia.",
+                  "Initial labs showed an anaemia of 10.3\u202fg/dL and an "
+                  "acute\u2011on\u2011chronic renal impairment -- creatinine "
+                  "105\u202f\xb5mol/L, urea 11\u202fmmol/L, eGFR "
+                  "63\u202fmL/min/1.73m2 -- with the sodium, potassium, white\u2011cell count "
+                  "and glucose all within range."),
+                 (1, "hospital_course_narrative",
+                  "Repeat electrolytes on Day\u202f2 showed modest correction of sodium "
+                  "(133\u202fmmol/L) and potassium (3.4\u202fmmol/L) and rising glucose "
+                  "(5.2\u202fmmol/L).",
+                  "Repeat electrolytes on Day\u202f2 held the sodium at 138\u202fmmol/L and the "
+                  "potassium at 5.1\u202fmmol/L, with a random glucose of 7.8\u202fmmol/L."),
+                 (1, "hospital_course_narrative",
+                  "Blood pressure stabilised at 115/72\u202fmmHg, and white\u2011cell count "
+                  "fell to 13.0\u202f\xd710\u2079/L.",
+                  "Blood pressure stabilised at 115/72\u202fmmHg, and the creatinine came down "
+                  "to 88\u202f\xb5mol/L with an eGFR of 79\u202fmL/min/1.73m2."),
+                 (1, "hospital_course_narrative",
+                  "Full blood count repeated \u2013 haemoglobin rose to 10.3\u202fg/dL and "
+                  "white\u2011cell count to 12.0\u202f\xd710\u2079/L. Electrolytes normalised "
+                  "(Na\u207a 135\u202fmmol/L, K\u207a 3.6\u202fmmol/L) and creatinine fell to "
+                  "120\u202f\xb5mol/L.",
+                  "Full blood count repeated \u2013 haemoglobin 9.9\u202fg/dL after "
+                  "rehydration, white\u2011cell count 5.8\u202f\xd710\u2079/L. The sodium was "
+                  "140\u202fmmol/L, the potassium 5.1\u202fmmol/L and the urea down to "
+                  "6\u202fmmol/L."),
+                 (1, "hospital_course_narrative",
+                  "Day\u202f4: Haematology continued to improve (Hb 11.1\u202fg/dL, WCC "
+                  "8.5\u202f\xd710\u2079/L). Renal function returned to baseline (creatinine "
+                  "110\u202f\xb5mol/L).",
+                  "Day\u202f4: Renal function continued to recover (creatinine "
+                  "88\u202f\xb5mol/L, eGFR 79\u202fmL/min/1.73m2, urea 6\u202fmmol/L)."),
+                 (1, "hospital_course_narrative",
+                  "normal electrolytes, and satisfactory fluid balance.",
+                  "a pre\u2011discharge haemoglobin of 11.1\u202fg/dL, a creatinine of "
+                  "82\u202f\xb5mol/L with an eGFR of 85\u202fmL/min/1.73m2, and satisfactory "
+                  "fluid balance."),
+                 # A dementia diagnosed four months after a severe Parkinson's admission, read as
+                 # a second neurodegenerative disease. A man does not acquire two of them at once:
+                 # the cognitive decline is the one he already has, and the forgetfulness is dated
+                 # after the movement disorder so that it reads as what it is.
+                 (2, "subjective",
+                  "progressive forgetfulness over the past two years.",
+                  "progressive forgetfulness over the past year, on top of the tremor and "
+                  "stiffness he has had for several years."),
+                 (2, "objective",
+                  "Head CT shows generalised atrophy with medial temporal lobe volume loss "
+                  "consistent with Alzheimer\u2019s disease.",
+                  "Head CT shows generalised cortical atrophy with no infarcts and no "
+                  "disproportionate medial temporal loss."),
+                 (2, "assessment",
+                  "Mild Alzheimer\u2019s disease dementia (G30.9).",
+                  "Mild dementia in Parkinson\u2019s disease (F02.80), on a movement disorder "
+                  "present for several years before it."),
+                 (2, "assessment",
+                  "(thyroid dysfunction, B12 deficiency, HIV, depression, syphilis) have been "
+                  "excluded by recent investigations.",
+                  "(thyroid dysfunction, B12 deficiency, HIV and poor glycaemic control) have "
+                  "been excluded by recent investigations, and the head CT shows no vascular or "
+                  "structural cause."),
+                 (2, "plan",
+                  "head CT have already been performed to rule out reversible causes and to "
+                  "support the diagnosis.",
+                  "head CT have already been performed to rule out reversible causes and to "
+                  "exclude a vascular or structural cause."),
+                 (2, "plan",
+                  "plan to increase to 10 mg after four weeks if tolerated.",
+                  "plan to increase to 10 mg after four weeks if tolerated. Levodopa/carbidopa "
+                  "100 mg three times daily continues unchanged; antipsychotics and "
+                  "anticholinergics are to be avoided, as either would worsen the movement "
+                  "disorder and the confusion together.")),
     # Silicosis needs ten to thirty years of silica and shows up long after it, which is why the
     # corpus can put it on a man who no longer quarries -- "since his earlier work as a quarry and
     # stone-crushing labourer", as PT000140's own note has it. Five records state the exposure in
@@ -1259,6 +1464,8 @@ AS_THE_VISIT_IS_FILED: Dict[str, Tuple[Tuple[int, str], ...]] = {
     # put the lifting at home.
     "PT000126": ((20, "Musculoskeletal Strain"),),
     "PT000211": ((21, "Musculoskeletal Strain"),),
+    # A cognitive decline filed as a disease of its own beside the Parkinson's it belongs to.
+    "PT000715": ((2, "Dementia / cognitive decline"),),
 }
 
 # A diagnosis a visit should code, where its own note already says so.
@@ -1428,13 +1635,30 @@ AS_THE_HOUSEHOLD_READS = {
     "PT000656": "Lives with parents and two siblings",
 }
 # A problem list holding an acute triage label as though it were a condition lived with.
-AS_THE_LIST_READS = {"PT000656": (), "PT000661": ()}
+AS_THE_LIST_READS = {"PT000656": (), "PT000661": (),
+                    # Alzheimer's disease and Parkinson's disease carried side by side on one
+                    # man, four months apart. The dementia belongs to the illness he has.
+                    "PT000715": ("Dementia / cognitive decline", "Parkinson's disease",
+                                 "Hypertension", "Type 2 Diabetes Mellitus", "Dyslipidemia",
+                                 "Obesity"),
+                    # A diabetic foot ulcer twice, insulin glargine twice, soluble insulin in
+                    # intensive care twice and an HbA1c of 8.1, 9.1, 9.0 and 8.5 per cent -- and
+                    # a problem list that never names the diabetes all of it is for.
+                    "PT000276": ("Osteoporosis", "Chronic Kidney Disease",
+                                 "Type 2 Diabetes Mellitus", "Diabetic foot ulcer")}
 
 
 # What a planned timeline should read where its own note has been corrected under it. The same
 # clause stands in the summary and again in the highlights, so one row settles both; a highlight
 # that is left empty is dropped, because a drug that was never given has no highlight.
 AS_THE_TIMELINE_SHOULD_READ: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
+    "PT000335": ((2, "observations moved from BP 120/76, PR 85",
+                  "observations moved from BP 112/70, PR 98"),
+                 (3, "postpartum check 3 weeks after", "postpartum check 7 weeks after")),
+    "PT000715": ((2, "Alzheimer's disease dementia", "Dementia in Parkinson's disease"),
+                 (2, "Head CT: Features consistent with Alzheimer's disease",
+                  "Head CT: Atrophy in keeping with a neurodegenerative dementia"),
+                 (2, "money over about 2 years", "money over about a year")),
     "PT000089": ((10, "without a respirator. Fine crackles",
                   "without a respirator, before he trained as an electrician. Fine crackles"),),
     "EV000116": ((19, "without a respirator. Fine crackles",
@@ -1715,6 +1939,9 @@ def the_timeline_settled(patient: Dict[str, Any]) -> int:
 # A coded diagnosis whose own name or classification says the wrong disease, as
 # (visit, the name it carries, the name it should read, the WHO code it should carry).
 AS_THE_CODE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    # G30.9 is Alzheimer's disease, on a record whose other visit diagnoses Parkinson's disease
+    # four months earlier. F02.80 is the dementia of that illness.
+    "PT000715": ((2, "Alzheimer's disease dementia", "Dementia in Parkinson's disease", "F02.80"),),
     # The note beside it says she is six weeks pregnant by dates, not eight.
     "PT001412": ((1, "Pregnant state, incidental (8 weeks' gestation)",
                   "Pregnant state, incidental (6 weeks' gestation)", "Z33.1"),),
@@ -1755,6 +1982,26 @@ def the_codes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
 # tells one run of it from another or `None` where there is only one, metric, what it reads, what
 # it should read). The note quoting it is corrected by `AS_THE_NOTE_SHOULD_READ`.
 AS_THE_PANEL_READS: Dict[str, Tuple[Tuple[int, str, Optional[str], str, str, str], ...]] = {
+    # The admission screen and the metabolic panel beside it report two different creatinines on
+    # the same morning, and the days after drop the figure to 60 and the urea to 2 overnight. The
+    # metabolic panel is the side the narrative and the eGFR agree with, so the screen comes to
+    # it and the days after settle towards it instead of undershooting it.
+    "PT000715": ((1, "Admission Screen", "Baseline assessment", "Creatinine",
+                  "60 umol/L", "105 umol/L"),
+                 (1, "Electrolytes and Renal Function", "Daily monitoring", "Creatinine",
+                  "60 umol/L", "88 umol/L"),
+                 (1, "Electrolytes and Renal Function", "Pre\u2011discharge assessment",
+                  "Creatinine", "60 umol/L", "82 umol/L"),
+                 (1, "Electrolytes and Renal Function", "Daily monitoring",
+                  "Estimated Glomerular Filtration Rate",
+                  "98 mL/min/1.73m2", "79 mL/min/1.73m2"),
+                 (1, "Electrolytes and Renal Function", "Pre\u2011discharge assessment",
+                  "Estimated Glomerular Filtration Rate",
+                  "98 mL/min/1.73m2", "85 mL/min/1.73m2"),
+                 (1, "Electrolytes and Renal Function", "Daily monitoring", "Urea",
+                  "2 mmol/L", "6 mmol/L"),
+                 (1, "Electrolytes and Renal Function", "Pre\u2011discharge assessment", "Urea",
+                  "2 mmol/L", "5 mmol/L")),
     # A stool antigen that alternates with the visit it is run at: negative at three and a half
     # years and at two, then positive at every bleeding ulcer from fifteen months on -- seven of
     # them -- and negative again at the three gastritis reviews wedged between those bleeds, with
@@ -2014,6 +2261,119 @@ AS_THE_NOTE_IS_WRITTEN: Dict[str, Tuple[Tuple[int, Dict[str, str]], ...]] = {
 }
 
 
+# What a picture should be reported as, where the record around it has been corrected under it, as
+# (visit, field, what it reads, what it should read).
+AS_THE_PICTURE_IS_READ: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
+    # A head CT read as Alzheimer's disease on a man whose dementia belongs to his Parkinson's.
+    "PT000715": ((2, "description",
+                  "Generalised atrophy with disproportionate medial temporal lobe volume loss, "
+                  "no infarcts",
+                  "Generalised cortical atrophy, no infarcts and no disproportionate medial "
+                  "temporal lobe volume loss"),
+                 (2, "clinical_impression", "Features consistent with Alzheimer's disease",
+                  "Atrophy in keeping with a neurodegenerative dementia, with no vascular or "
+                  "structural cause"),
+                 (2, "indication",
+                  "Structural imaging to support the diagnosis of Alzheimer\u2019s disease and "
+                  "exclude other intracranial pathology.",
+                  "Structural imaging to exclude a vascular or structural cause for the "
+                  "cognitive decline.")),
+}
+
+
+def the_pictures_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
+    """Report one record's pictures as the record around them now reads, in place.
+
+    Args:
+        mrn: The patient's record number.
+        encounters: Their visits, corrected in place.
+
+    Returns:
+        How many reports changed.
+    """
+    changed = 0
+    for event, field, was, instead in AS_THE_PICTURE_IS_READ.get(mrn) or ():
+        for encounter in _at(encounters, event):
+            for picture in encounter.get("imaging_results") or ():
+                written = picture.get(field)
+                if not isinstance(written, str):
+                    continue
+                settled = the_passage_settled(written, was, instead)
+                if settled != written:
+                    picture[field] = settled
+                    changed += 1
+    return changed
+
+
+# A long-term drug a visit should still be carrying, as (visit, drug, dose, unit, route,
+# frequency, how long). A review that writes a new drug into its plan and drops the one the
+# patient has been on since the admission reads as a drug stopped without anybody saying so.
+AS_THE_ORDER_IS_CONTINUED: Dict[str, Tuple[Tuple[int, str, float, str, str, str, str], ...]] = {
+    # The levodopa his own plan says continues, absent from the orders of the review that says it.
+    "PT000715": ((2, "levodopa/carbidopa", 100.0, "mg", "oral", "three times daily",
+                  "long-term"),),
+}
+
+
+def the_orders_continued(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
+    """Give one record's visits back the long-term orders they should still carry, in place.
+
+    Args:
+        mrn: The patient's record number.
+        encounters: Their visits, corrected in place.
+
+    Returns:
+        How many orders were written back.
+    """
+    changed = 0
+    for event, drug, dose, unit, route, frequency, duration in AS_THE_ORDER_IS_CONTINUED.get(mrn) or ():
+        for encounter in _at(encounters, event):
+            held = encounter.setdefault("medications", [])
+            if any(drug.lower() in str(order.get("drug_name") or "").lower() for order in held):
+                continue
+            held.append({"drug_name": drug, "dosage": dose, "dosage_unit": unit, "route": route,
+                         "frequency": frequency, "duration": duration,
+                         "adherence_status_verified": True})
+            changed += 1
+    return changed
+
+
+# An observation a visit should record, as (visit, the readings it should carry). An admission
+# that repeats the blood pressure, pulse and temperature of a different illness seen the day
+# before is reading one set of observations for two days. The arrival row of the observation
+# chart states the same readings, so it is corrected with them.
+AS_THE_OBSERVATIONS_READ: Dict[str, Tuple[Tuple[int, Dict[str, Any]], ...]] = {
+    # A ward admission for a tuberculous pleural effusion carrying the emergency department's
+    # observations from the day before, down to the pulse.
+    "PT000335": ((2, {"BP": "112/70", "PR": 98}),),
+}
+
+
+def the_observations_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
+    """Give one record's visits the observations they should carry, in place.
+
+    Args:
+        mrn: The patient's record number.
+        encounters: Their visits, corrected in place.
+
+    Returns:
+        How many readings changed.
+    """
+    changed = 0
+    for event, readings in AS_THE_OBSERVATIONS_READ.get(mrn) or ():
+        for encounter in _at(encounters, event):
+            arrival = the_arrival_row(encounter.get("observation_chart") or [])
+            charted = (arrival or {}).get("vitals")
+            for observed in (encounter.setdefault("vitals", {}), charted):
+                if not isinstance(observed, dict):
+                    continue
+                for field, value in readings.items():
+                    if field in observed and observed[field] != value:
+                        observed[field] = value
+                        changed += 1
+    return changed
+
+
 def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
     """Correct one record's notes, diagnoses and orders, in place.
 
@@ -2046,6 +2406,9 @@ def the_notes_settled(mrn: str, encounters: Sequence[Dict[str, Any]]) -> int:
     changed += the_panels_settled(mrn, encounters)
     changed += the_panel_names_settled(mrn, encounters)
     changed += the_codes_carried(mrn, encounters)
+    changed += the_pictures_settled(mrn, encounters)
+    changed += the_observations_settled(mrn, encounters)
+    changed += the_orders_continued(mrn, encounters)
     changed += the_ranges_settled(mrn, encounters)
     for table in (AS_THE_BODY_IS_DESCRIBED, AS_THE_RECORD_ALLOWS):
         changed += _the_readings_applied(encounters, table.get(mrn) or ())

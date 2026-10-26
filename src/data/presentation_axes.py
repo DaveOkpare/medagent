@@ -151,21 +151,54 @@ class WorkLife(str, Enum):
 
 _WORK_LIFE_KEYWORDS: Tuple[Tuple[WorkLife, Tuple[str, ...]], ...] = (
     (WorkLife.INFANT, ("infant", "newborn", "toddler", "pre-school", "preschool", "not yet in school")),
-    (WorkLife.DEPENDENT, ("not employed due to", "unable to work", "disability", "cared for by family")),
+    (WorkLife.DEPENDENT, ("not employed", "not currently employed", "unable to work", "disability",
+                          "cared for by family")),
     (WorkLife.RETIRED, ("retired", "no longer working", "pensioner")),
     (WorkLife.SCHOOL, ("pupil", "student", "schoolboy", "schoolgirl", "apprentice")),
-    (WorkLife.FIELD, ("farmer", "farm", "fisher", "fishing", "herder", "pastoralist", "miner", "plantation")),
-    (WorkLife.MARKET, ("trader", "market", "shop", "vendor", "hawker", "seller", "fishmonger", "kiosk")),
+    (WorkLife.FIELD, ("farmer", "farm", "fisher", "fishing", "herder", "pastoralist", "miner",
+                      "plantation")),
+    (WorkLife.MARKET, ("trader", "market", "shop", "vendor", "hawker", "seller", "fishmonger", "kiosk",
+                       "stall", "trading", "dealer", "boutique", "businessman", "businesswoman",
+                       "import-export")),
     (WorkLife.ROAD, ("driver", "rider", "okada", "conductor", "courier", "boda")),
-    (WorkLife.OFFICE, ("teacher", "nurse", "clerk", "civil servant", "officer", "engineer", "accountant",
-                       "pharmacist", "designer", "banker", "secretary", "administrator", "lecturer", "journalist")),
+    (WorkLife.OFFICE, ("teacher", "nurse", "clerk", "civil servant", "officer", "official", "engineer",
+                       "accountant", "pharmacist", "designer", "banker", "banking", "secretary",
+                       "administrator", "administrative", "lecturer", "journalist", "marketing", "manager",
+                       "supervisor", "consultant", "analyst", "architect", "lawyer", "developer",
+                       "programmer", "technician", "technologist", "teller", "sales", "representative",
+                       "coordinator", "principal", "auditor", "economist", "executive", "writer", "broker",
+                       "physiotherapist", "assistant", "trainee")),
     (WorkLife.HOME, ("housewife", "homemaker", "domestic", "caregiver", "carer", "housekeeper", "unemployed")),
 )
 _MANUAL_TRADES = ("mechanic", "tailor", "seamstress", "bricklayer", "construction", "carpenter", "welder",
-                  "electrician", "plumber", "hairdresser", "barber", "butcher", "baker", "cleaner", "guard",
-                  "labourer", "laborer", "porter", "painter", "cobbler", "weaver", "blacksmith")
+                  "electrician", "plumber", "hairdresser", "hair stylist", "barber", "butcher", "baker",
+                  "caterer", "restaurant", "cleaner", "guard", "labourer", "laborer", "porter", "painter",
+                  "cobbler", "weaver", "blacksmith", "dock worker")
 _SCHOOL_AGE_MAX = 18
 _INFANT_AGE_MAX = 5
+
+
+# A keyword is read anywhere inside the occupation, which is what lets "fisherman" and
+# "shopkeeper" be recognised by "fisher" and "shop". A longer job word can contain a trade word
+# without naming that trade: a marketing manager keeps no market stall. Those jobs are listed
+# here, and a trade word found only inside one of them does not count as a match.
+_ONLY_LOOKS_LIKE_A_TRADE: Tuple[str, ...] = ("marketing",)
+
+
+def _names_the_work(occupation: str, keyword: str) -> bool:
+    """Whether an occupation names this work, rather than merely containing the letters of it.
+
+    Args:
+        occupation: The patient's stated occupation, in lower case.
+        keyword: One word a working life is recognised by.
+
+    Returns:
+        `True` where the occupation uses the keyword outside any job that only looks like it.
+    """
+    for job in _ONLY_LOOKS_LIKE_A_TRADE:
+        if keyword != job and keyword in job:
+            occupation = occupation.replace(job, " ")
+    return keyword in occupation
 
 
 def work_life_of(occupation: str, age: float) -> WorkLife:
@@ -182,9 +215,9 @@ def work_life_of(occupation: str, age: float) -> WorkLife:
     if age <= _INFANT_AGE_MAX:
         return WorkLife.INFANT
     for work_life, keywords in _WORK_LIFE_KEYWORDS:
-        if any(keyword in text for keyword in keywords):
+        if any(_names_the_work(text, keyword) for keyword in keywords):
             return work_life
-    if any(trade in text for trade in _MANUAL_TRADES):
+    if any(_names_the_work(text, trade) for trade in _MANUAL_TRADES):
         return WorkLife.TRADE
     return WorkLife.SCHOOL if age <= _SCHOOL_AGE_MAX else WorkLife.HOME
 
