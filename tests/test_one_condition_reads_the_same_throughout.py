@@ -15,8 +15,9 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from data.corpus_files import DATA_DIR
 from sampling.let_one_condition_read_the_same_throughout import (
-    AS_THE_HIGHLIGHTS_READ, AS_THE_NOTE_READS, AS_THE_SUMMARY_READS, THE_BANDS, correct,
-    the_band_of, the_disagreements_in)
+    A_PRE_CIRRHOTIC_STAGE, AS_THE_HIGHLIGHTS_READ, AS_THE_LIVER_IS_STAGED, AS_THE_NOTE_READS,
+    AS_THE_SUMMARY_READS, THE_BANDS, THE_FIELDS_THAT_NAME_THE_ADMISSION, correct, the_band_of,
+    the_disagreements_in)
 
 THE_CHARTS = {}
 for _name in ("emr", "emr_eval"):
@@ -104,3 +105,42 @@ def test_no_row_is_written_for_a_record_it_cannot_reach():
             held = {e["metadata"]["event_index"] for e in THE_CHARTS[mrn]}
             for row in rows:
                 assert row[0] in held, f"{mrn} has no visit {row[0]}"
+
+
+def test_no_admission_stages_a_cirrhotic_liver_as_pre_cirrhotic():
+    """Cirrhosis is where fibrosis ends, so one admission cannot be filed as both."""
+    for mrn, encounters in THE_CHARTS.items():
+        for encounter in encounters:
+            named = " ".join(d["name"] for d in encounter["metadata"].get("diagnoses") or ())
+            if "cirrhosis" not in named.lower():
+                continue
+            assert A_PRE_CIRRHOTIC_STAGE not in named.lower(), \
+                f"{mrn} E{encounter['metadata']['event_index']}: {named}"
+
+
+def test_a_fibrosis_visit_before_the_cirrhosis_is_left_alone():
+    """Fibrosis progressing to cirrhosis is the natural history of the disease, not a fault.
+
+    Two of the restaged patients also hold an earlier fibrosis admission, from before the cirrhosis
+    was first recorded, so the roster names visits rather than patients.
+    """
+    still_staged = {(mrn, e["metadata"]["event_index"])
+                    for mrn, encounters in THE_CHARTS.items() for e in encounters
+                    for d in e["metadata"].get("diagnoses") or ()
+                    if A_PRE_CIRRHOTIC_STAGE in d["name"].lower()}
+    assert still_staged, "the pass has renamed every advanced-fibrosis admission in the corpus"
+    restaged = {(mrn, event) for mrn, events in AS_THE_LIVER_IS_STAGED.items() for event in events}
+    assert not still_staged & restaged
+
+
+def test_the_restaged_visits_carry_the_cirrhosis_in_every_field_that_names_it():
+    """The ward note names its diagnosis in four places and the timeline in two more."""
+    for mrn, events in AS_THE_LIVER_IS_STAGED.items():
+        for encounter in THE_CHARTS[mrn]:
+            if encounter["metadata"]["event_index"] not in events:
+                continue
+            body = (encounter.get("note") or {}).get("note") or {}
+            for field in THE_FIELDS_THAT_NAME_THE_ADMISSION:
+                held = body.get(field)
+                if isinstance(held, str):
+                    assert A_PRE_CIRRHOTIC_STAGE not in held.lower(), f"{mrn} {field}"

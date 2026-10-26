@@ -30,6 +30,19 @@ The kidney:
     An acute injury is staged one to three on its own scale, so "Acute Kidney Injury, stage 3"
     beside a chronic rate is not a disagreement and is left alone.
 
+The liver:
+
+    The severe case of the hepatitis B template is filed as "Chronic hepatitis B with advanced
+    fibrosis", which is the stage before cirrhosis. Seventeen patients carry that admission and 13
+    also carry a cirrhosis diagnosis; in 9 of them the cirrhosis was recorded first, and a liver
+    does not go back from it. Three of those visits name the cirrhosis in the same admission's own
+    diagnoses. Eleven visits across the 9 are restaged, in the diagnosis, the admission and
+    discharge diagnoses, the ward narrative, and the two timeline fields that restate them.
+
+    PT000012 and PT000082 file theirs before the cirrhosis appears, which is the natural history of
+    the disease, and two of the restaged patients hold such a visit as well, so the roster names
+    visits rather than patients.
+
 The stroke:
 
     PT000962    two strokes six months apart. The second visit's diagnosis, imaging description and
@@ -64,6 +77,21 @@ from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"main": ("patients.json", "emr.json"),
                 "eval": ("patient_eval.json", "emr_eval.json")}
+
+# The visits that file a pre-cirrhotic stage for a liver the record has already called cirrhotic.
+# The template writes a severe hepatitis B admission as "advanced fibrosis", which is the stage
+# before cirrhosis; a liver does not go back to it, and three of these visits name the cirrhosis in
+# the same admission's own diagnoses. A visit filed before the cirrhosis was first recorded is the
+# natural history of the disease and is left alone.
+AS_THE_LIVER_IS_STAGED: Dict[str, Tuple[int, ...]] = {
+    "PT000053": (15,), "PT000092": (7,), "PT000119": (8,), "PT000161": (9, 11), "PT000178": (26,),
+    "PT000241": (10,), "PT000266": (9, 10), "PT000292": (9,), "PT000295": (12,),
+}
+A_PRE_CIRRHOTIC_STAGE = "with advanced fibrosis"
+AS_THE_CIRRHOSIS_READS = "with cirrhosis"
+# The fields of a ward note that name the admission's own diagnosis.
+THE_FIELDS_THAT_NAME_THE_ADMISSION = ("admission_diagnosis", "discharge_diagnosis",
+                                      "hospital_course_narrative")
 
 # The filtration bands the chronic stages are defined by, in millilitres per minute.
 THE_BANDS: Tuple[Tuple[str, float, float], ...] = (
@@ -215,6 +243,88 @@ AS_THE_HIGHLIGHTS_READ: Dict[str, Tuple[Tuple[int, str, Tuple[str, ...], Tuple[s
 }
 
 
+def _restaged(written: Any) -> Any:
+    """One string with the pre-cirrhotic stage read as the cirrhosis it cannot go back from.
+
+    Args:
+        written: A field, which may not be a string.
+
+    Returns:
+        The field.
+    """
+    if not isinstance(written, str):
+        return written
+    return written.replace(A_PRE_CIRRHOTIC_STAGE, AS_THE_CIRRHOSIS_READS)
+
+
+def _the_admission_restaged(encounter: Dict[str, Any], tally: Counter) -> int:
+    """One admission's diagnosis and narrative reading the cirrhosis the record holds.
+
+    Args:
+        encounter: The encounter, corrected in place.
+        tally: What was corrected.
+
+    Returns:
+        How many fields changed.
+    """
+    changed = 0
+    for diagnosis in encounter["metadata"].get("diagnoses") or ():
+        if _restaged(diagnosis.get("name")) != diagnosis.get("name"):
+            diagnosis["name"] = _restaged(diagnosis["name"])
+            changed += 1
+    body = (encounter.get("note") or {}).get("note") or {}
+    for field in THE_FIELDS_THAT_NAME_THE_ADMISSION:
+        if _restaged(body.get(field)) != body.get(field):
+            body[field] = _restaged(body[field])
+            changed += 1
+    if changed:
+        tally["an admission staging a cirrhotic liver as pre-cirrhotic"] += changed
+    return changed
+
+
+def the_liver_staging_corrected(record: Tuple[str, List[Dict[str, Any]]], tally: Counter) -> int:
+    """One patient's liver admissions read against the cirrhosis their record already holds.
+
+    Args:
+        record: The patient's number and their encounters, corrected in place.
+        tally: What was corrected.
+
+    Returns:
+        How many fields changed.
+    """
+    mrn, encounters = record
+    filed = AS_THE_LIVER_IS_STAGED.get(mrn, ())
+    return sum(_the_admission_restaged(encounter, tally) for encounter in encounters
+               if encounter["metadata"]["event_index"] in filed)
+
+
+def the_liver_timeline_corrected(patient: Dict[str, Any], tally: Counter) -> int:
+    """One patient's timeline entries reading the cirrhosis their admission now names.
+
+    Args:
+        patient: The patient record, corrected in place.
+        tally: What was corrected.
+
+    Returns:
+        How many entries changed.
+    """
+    filed = AS_THE_LIVER_IS_STAGED.get(patient.get("mrn_no"), ())
+    changed = 0
+    for entry in patient.get("expected_event_timeline") or ():
+        if entry.get("event_index") not in filed:
+            continue
+        if _restaged(entry.get("encounter_summary")) != entry.get("encounter_summary"):
+            entry["encounter_summary"] = _restaged(entry["encounter_summary"])
+            changed += 1
+        named = (entry.get("key_highlights") or {}).get("diagnosis_highlights")
+        if isinstance(named, list) and [_restaged(one) for one in named] != named:
+            entry["key_highlights"]["diagnosis_highlights"] = [_restaged(one) for one in named]
+            changed += 1
+    if changed:
+        tally["a timeline entry staging a cirrhotic liver as pre-cirrhotic"] += changed
+    return changed
+
+
 def the_passages_corrected(record: Tuple[str, List[Dict[str, Any]]], tally: Counter) -> int:
     """One patient's notes brought onto what the rest of the record states.
 
@@ -287,8 +397,10 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     roster = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
     tally: Counter = Counter()
-    timelines = sum(the_timeline_corrected(patient, tally) for patient in roster)
-    passages = sum(the_passages_corrected(record, tally) for record in emr.items())
+    timelines = sum(the_timeline_corrected(patient, tally)
+                    + the_liver_timeline_corrected(patient, tally) for patient in roster)
+    passages = sum(the_passages_corrected(record, tally)
+                   + the_liver_staging_corrected(record, tally) for record in emr.items())
     if not dry_run:
         if timelines:
             write(DATA_DIR / patient_file, roster)
