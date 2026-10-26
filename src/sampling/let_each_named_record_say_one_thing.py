@@ -2364,7 +2364,7 @@ AS_THE_NOTE_IS_WRITTEN: Dict[str, Tuple[Tuple[int, Dict[str, str]], ...]] = {
             "His type 2 diabetes was reviewed on the four\u2011hourly glucose and his home "
             "regimen confirmed before discharge, and he was watched for alcohol withdrawal "
             "throughout with thiamine cover.",
-        "operative_log": "None",
+        "operative_log": None,
         "observations":
             "Admission observations were BP 85/50\u202fmmHg, pulse 150\u202fbpm, temperature "
             "36.7\u202f\u00b0C, respiratory rate 18\u202f/min and oxygen saturation "
@@ -2866,7 +2866,7 @@ AS_THE_NOTE_IS_WRITTEN: Dict[str, Tuple[Tuple[int, Dict[str, str]], ...]] = {
             "therapy \u2013 radioiodine ablation or total thyroidectomy \u2013 is the question "
             "this third decompensation settles, and an endocrine referral has been made before "
             "discharge.",
-        "operative_log": "None",
+        "operative_log": None,
         "observations":
             "Admission observations (Day\u202f1, 02:00) were BP 101/67\u202fmmHg, PR "
             "109\u202fbpm, Temp 39.1\u202f\u00b0C, RR 18\u202f/min and SpO\u2082 "
@@ -3049,7 +3049,7 @@ AS_THE_NOTE_IS_WRITTEN: Dict[str, Tuple[Tuple[int, Dict[str, str]], ...]] = {
             "a cerebrospinal fluid leak, an HIV test and a review of her meningococcal "
             "immunisation record have all been requested, to be followed up with infectious "
             "diseases and haematology.",
-        "operative_log": "None",
+        "operative_log": None,
         "observations":
             "Admission observations (Day\u202f1, 06:00) were BP 86/52\u202fmmHg, PR "
             "110\u202fbpm, Temp 39.2\u202f\u00b0C, RR 26\u202f/min and SpO\u2082 "
