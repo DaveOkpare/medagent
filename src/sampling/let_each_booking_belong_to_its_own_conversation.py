@@ -32,6 +32,16 @@ hundred and forty-seven correct ones are left untouched.
 Run `let_the_brief_say_what_the_segment_holds` after this, because a brief states the booking it is
 about.
 
+A second round of a hundred and seventy, from the other end of the same function. What a patient
+volunteers when a time is proposed comes from their working life, and `work_life_of` was misreading
+a hundred and eighty-seven occupations: a hundred and sixty-nine bookings had a bank teller, a
+software developer, a lawyer or an architect refusing slots because the children have to be
+collected in the afternoon, and twenty-four marketing staff refusing them because Monday and
+Thursday are market days and the stall cannot be left. The constraint is not a line of dialogue
+that can be reworded on its own -- it decides which slots suit both sides, which decides what kind
+of booking this is and whether a slot is confirmed at all -- so each of those blocks is rebuilt
+whole, the same way.
+
 Usage:
     python src/sampling/let_each_booking_belong_to_its_own_conversation.py [--dry-run]
 """
@@ -108,6 +118,8 @@ def why_it_is_not_its_own(booking: Dict[str, Any], wanted: Dict[str, Any],
         return "a booking at a facility the record no longer refers to"
     if str(booking.get("booking_ref")) != str(wanted.get("booking_ref")):
         return "a booking keyed to the day its conversation used to be held on"
+    if booking.get("patient_constraints") != wanted.get("patient_constraints"):
+        return "a booking quoting a week the patient's occupation does not give them"
     return "a booking whose slots are not the ones its clinic has free"
 
 
