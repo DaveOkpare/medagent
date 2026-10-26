@@ -33,6 +33,7 @@ from sampling.let_every_result_name_the_range_it_is_judged_against import (
     the_range_for,
     the_range_the_flag_answers_to,
     the_specimen_of,
+    they_are_the_same_band,
     the_ranges_printed_in,
     the_unit_of,
     they_are_reported_in_one_unit,
@@ -323,3 +324,37 @@ def test_the_pass_has_settled(emr_file):
                     if str(metric.get("reference_range") or "").strip() != reference:
                         unsettled.append(f"{mrn}: {metric.get('name')} -> {reference}")
     assert not unsettled, unsettled[:8]
+
+
+def test_two_bands_a_step_apart_are_one_band():
+    """A potassium of 3.5-5.1 and one of 3.5-5.0 are the same range, reported a step apart."""
+    assert they_are_the_same_band(the_band_of("3.5-5.1 mmol/L"), the_band_of("3.5-5.0 mmol/L"))
+    assert they_are_the_same_band(the_band_of("98-106 mmol/L"), the_band_of("98-107 mmol/L"))
+    assert they_are_the_same_band(the_band_of("<5 mg/L"), the_band_of("<6 mg/L"))
+
+
+def test_two_bands_further_apart_than_a_step_are_two_bands():
+    assert not they_are_the_same_band(the_band_of("150-400 x10^9/L"),
+                                      the_band_of("150-450 x10^9/L"))
+    assert not they_are_the_same_band(the_band_of("12.0-16.0 g/dL"),
+                                      the_band_of("13.5-17.5 g/dL"))
+    assert not they_are_the_same_band(the_band_of("3.5-5.0"), the_band_of("3.5-5.2"))
+
+
+def test_a_bound_and_a_span_are_never_one_band():
+    assert not they_are_the_same_band(the_band_of("<2.0 mmol/L"), the_band_of("0.5-2.0 mmol/L"))
+
+
+def test_a_word_band_is_compared_as_it_is_written():
+    assert they_are_the_same_band(the_band_of("Negative"), the_band_of("negative"))
+    assert not they_are_the_same_band(the_band_of("Negative"), the_band_of("No growth"))
+
+
+def test_a_range_the_corpus_agrees_on_only_a_step_apart_is_borrowed():
+    printed = Counter({"3.5-5.1 mmol/L": 64, "3.5-5.0 mmol/L": 35})
+    assert the_range_agreed_on("4.1 mmol/L", printed) == "3.5-5.1 mmol/L"
+
+
+def test_a_range_the_corpus_splits_between_two_real_bands_is_not_borrowed():
+    printed = Counter({"150-400 x10^9/L": 64, "150-450 x10^9/L": 36})
+    assert the_range_agreed_on("250 x10^9/L", printed) is None

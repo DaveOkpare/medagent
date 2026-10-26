@@ -60,10 +60,24 @@ Three dipsticks reported their glucose as a blood glucose -- "80 mg/dL" against 
 while every other row of the same panel was a dipstick answer. A dipstick cannot report milligrams
 per decilitre, and a normal blood glucose means no glycosuria, so each reads "Negative".
 
-Four hundred and sixty-eight name a measure the record states no range for anywhere, under either
-its own spelling or the one the corpus knows it by -- "K⁺", "Hct", "whitebloodcell count",
-"cloride (Cl)" are read under the latter. Those keep "Not stated". A range invented for a result is
-worse than a result that admits it has none.
+Two bands a step apart are one band. A potassium of 3.5 to 5.1 and one of 3.5 to 5.0 are the same
+reference range reported by two laboratories, and this corpus prints both; a chloride of 98 to 106
+and one of 98 to 107 likewise. Comparing bands by exact figures counted those as a disagreement
+and refused a hundred and fifty-seven results a range the corpus does in fact agree on. Bands
+whose every bound agrees to within one step of the finer one's precision are now one band, which
+keeps a platelet count of 150 to 400 apart from one of 150 to 450 and a haemoglobin of 12.0 to
+16.0 apart from one of 13.5 to 17.5 -- fifty units and two sexes are not a rounding step.
+
+A measure is read under the name the corpus knows it by first: "K⁺", "Hct", "whitebloodcell
+count" and "cloride (Cl)" all find their own range that way.
+
+Three hundred and eleven keep "Not stated", each for a stated reason. Forty-six are a written
+report, which has no range at all. Forty-two have nothing comparable printed for them anywhere, in
+their unit or in their kind of answer. The remaining two hundred and twenty-three are measures
+this corpus prints between two and twenty-six genuinely different bands for -- a haemoglobin by
+sex, a glucose fasting against random, a urea in two scales -- and choosing one of those would be
+inventing a band for a person rather than reading one from the record. A range invented for a
+result is worse than a result that admits it has none.
 
 Usage:
     python src/sampling/let_every_result_name_the_range_it_is_judged_against.py [--dry-run]
@@ -126,6 +140,9 @@ IT_IS_A_WRITTEN_REPORT = frozenset({
 })
 # How much of an analyte's range has to agree before the corpus's own answer can be borrowed.
 THE_COHORT_AGREES_ENOUGH = 0.9
+
+# How much of a rounding error two figures may differ by and still be compared.
+A_ROUNDING_HAIR = 1e-12
 
 A_SPAN = re.compile(r"(\d+(?:\.\d+)?)\s*(?:[-‐-―]|to)\s*(\d+(?:\.\d+)?)")
 A_BOUND = re.compile(r"([<>≤≥])\s*(\d+(?:\.\d+)?)")
@@ -311,6 +328,45 @@ def it_answers_the_same_kind_of_question(value: Any, reference: str) -> bool:
     return bool(A_FIGURE.search(str(value or ""))) == bool(A_FIGURE.search(reference))
 
 
+def _they_agree_to_one_step(figure: float, other: float) -> bool:
+    """Whether two figures agree to within one step of the finer one's precision.
+
+    Args:
+        figure: One figure.
+        other: The other.
+
+    Returns:
+        `True` where they are the same figure reported a step apart.
+    """
+    # A bound parsed from "98-107" comes back as 107.0, whose trailing nought is the parser's and
+    # not the laboratory's: the step for that range is one, not a tenth.
+    places = max(len(str(stated).split(".")[1].rstrip("0")) if "." in str(stated) else 0
+                 for stated in (figure, other))
+    return abs(figure - other) <= 10 ** -places + A_ROUNDING_HAIR
+
+
+def they_are_the_same_band(band: Tuple[Any, ...], other: Tuple[Any, ...]) -> bool:
+    """Whether two bands are one reference range written by two laboratories.
+
+    A potassium of 3.5 to 5.1 and one of 3.5 to 5.0 are the same range reported a step apart, and
+    the corpus prints both; a platelet count of 150 to 400 and one of 150 to 450 are not, and a
+    haemoglobin of 12.0 to 16.0 and one of 13.5 to 17.5 are two sexes.
+
+    Args:
+        band: One band.
+        other: The other.
+
+    Returns:
+        `True` where every bound agrees to within one step.
+    """
+    if band[0] != other[0] or band[0] not in ("span", "bound"):
+        return band == other
+    if band[0] == "bound":
+        return band[1] == other[1] and _they_agree_to_one_step(band[2], other[2])
+    return (_they_agree_to_one_step(band[1], other[1])
+            and _they_agree_to_one_step(band[2], other[2]))
+
+
 def the_range_agreed_on(value: Any, printed: Counter) -> Optional[str]:
     """The one range a tally agrees on for a result in this unit, where it agrees.
 
@@ -327,11 +383,17 @@ def the_range_agreed_on(value: Any, printed: Counter) -> Optional[str]:
                           and the_band_of(reference)[0] != "figures"})
     if not comparable:
         return None
-    bands: Counter = Counter()
+    bands: List[Tuple[Tuple[Any, ...], int]] = []
     for reference, how_many in comparable.items():
-        bands[the_band_of(reference)] += how_many
-    band, how_many = bands.most_common(1)[0]
-    if how_many / sum(bands.values()) < THE_COHORT_AGREES_ENOUGH:
+        band = the_band_of(reference)
+        for position, (standing, counted) in enumerate(bands):
+            if they_are_the_same_band(standing, band):
+                bands[position] = (standing, counted + how_many)
+                break
+        else:
+            bands.append((band, how_many))
+    band, how_many = max(bands, key=lambda pair: pair[1])
+    if how_many / sum(counted for _, counted in bands) < THE_COHORT_AGREES_ENOUGH:
         return None
     return _the_spelling_that_names_the_unit(value, band, comparable)
 
@@ -348,7 +410,8 @@ def _the_spelling_that_names_the_unit(value: Any, band: Tuple[Any, ...],
     Returns:
         The range as it should be printed.
     """
-    spellings = [reference for reference in comparable if the_band_of(reference) == band]
+    spellings = [reference for reference in comparable
+                 if they_are_the_same_band(the_band_of(reference), band)]
     naming_the_unit = [reference for reference in spellings
                        if the_unit_of(reference) == the_unit_of(value) != ""]
     return max(naming_the_unit or spellings, key=lambda reference: comparable[reference])
