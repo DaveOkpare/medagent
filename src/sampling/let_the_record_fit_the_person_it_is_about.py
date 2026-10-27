@@ -78,6 +78,13 @@ The conversations:
                 pelvic inflammatory disease her record does account for -- what scars a tube, and
                 what that ectopic came of -- which is severe and urgently referred, exactly as
                 the segment was already graded.
+    PT000298    twenty-two, with hepatitis B, hepatitis C, cirrhosis and HIV, and a neighbour
+                asking on her behalf about mastitis and breastfeeding complications. Her record
+                holds no birth either, and the question is one whose answer is an urgent referral
+                rather than a piece of education, so the fit checks apply to it. It becomes the
+                same pelvic inflammatory disease, which an untreated HIV makes likelier and which
+                her record can hold. Two of that session's other briefs list the topic they share
+                with it by name, so the new name follows them there.
 
 The displacements:
 
@@ -142,7 +149,11 @@ WHOSE_DISPLACEMENT_NAMES_ANOTHER_COUNTRYS_WAR = ("PT000016", "PT000512", "PT0005
 AS_THE_CONVERSATION_READS: Dict[str, Tuple[Tuple[str, str, str, str], ...]] = {
     "PT000161": (("S-001", "SEG-01", "Mastitis / breastfeeding complications",
                   "Pelvic inflammatory disease"),),
+    "PT000298": (("S-005", "SEG-03", "Mastitis / breastfeeding complications",
+                  "Pelvic inflammatory disease"),),
 }
+# How a brief lists the other segments of its own session, which carry the topic's name with them.
+AS_A_SHARED_TOPIC_IS_LISTED = "{segment_id} ({condition})"
 
 # A passage describing somebody the visit is not about. The patient, the visit, the field, the
 # passage and what it should read.
@@ -593,8 +604,36 @@ def the_conversation_corrected(record: Tuple[str, Dict[str, Any]], tally: Counte
             raise ValueError(msg)
         segment["specific_condition_name"] = wanted
         segment["details"] = str(segment["details"]).replace(held, wanted)
+        corrected += 1 + _the_shared_topic_renamed(conversations, (session_id, segment_id),
+                                                   (held, wanted))
         tally["a conversation presenting an illness the patient has no body for"] += 1
-        corrected += 1
+    return corrected
+
+
+def _the_shared_topic_renamed(conversations: Dict[str, Any], named: Tuple[str, str],
+                              correction: Tuple[str, str]) -> int:
+    """Rename a re-pointed conversation where its session's other briefs list it, in place.
+
+    Args:
+        conversations: The patient's conversations.
+        named: The session and segment that were re-pointed.
+        correction: The name the briefs list it under, and the one to use.
+
+    Returns:
+        How many briefs were corrected.
+    """
+    session_id, segment_id = named
+    held, wanted = correction
+    was = AS_A_SHARED_TOPIC_IS_LISTED.format(segment_id=segment_id, condition=held)
+    instead = AS_A_SHARED_TOPIC_IS_LISTED.format(segment_id=segment_id, condition=wanted)
+    corrected = 0
+    for session in conversations.get("sessions") or []:
+        if str(session.get("session_id")) != session_id:
+            continue
+        for brief in session.get("segments") or []:
+            if was in str(brief.get("details") or ""):
+                brief["details"] = str(brief["details"]).replace(was, instead)
+                corrected += 1
     return corrected
 
 

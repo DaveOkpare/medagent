@@ -12,6 +12,9 @@ not a middle name, it is the first half of the surname, and "Merwe" alone is not
 name. Restoring it means the new name contains the old one, so the pattern refuses a mention that
 already carries the particle; otherwise a second run would write "van der van der Merwe".
 
+A fourth record spells its own patient's given name two ways: twenty-seven mentions of Namutebi
+and three of Nametebi, two of them inside one note.
+
 One of the five then shares a name with somebody. "Deborah Wyk" becomes a second "Deborah van
 Wyk", and no two patients in this corpus share a name -- which is also why the misspelling
 survived. Her given name is quoted five times in her own record against the other Deborah's
@@ -48,6 +51,8 @@ AS_THEY_ARE_NOW_CALLED: Dict[str, Tuple[Tuple[str, str], ...]] = {
     "PT001273": (("Wyk", "van Wyk"),),
     # And the one whose restored surname would make her a second Deborah van Wyk.
     "PT001315": (("Wyk", "van Wyk"), ("Deborah", "Marli")),
+    # A given name misspelled in three of the places that quote it.
+    "PT000064": (("Nametebi", "Namutebi"),),
 }
 
 

@@ -197,3 +197,26 @@ def test_the_record_that_ruled_out_the_mastitis_still_holds_no_birth():
     record = json.dumps(THE_CHARTS["emr"]["PT000161"], ensure_ascii=False)
     assert "ectopic" in record.lower()
     assert A_BIRTH.search(record) is None
+
+
+def test_a_re_pointed_conversation_is_renamed_where_its_session_lists_it() -> None:
+    """Two of that session's briefs list the topic they share with it by name."""
+    conversations = THE_CONVERSATIONS["session_seeds"]["PT000298"]
+    for session in conversations["sessions"]:
+        if session["session_id"] != "S-005":
+            continue
+        for brief in session["segments"]:
+            assert "Mastitis" not in brief["details"], brief["segment_id"]
+            assert "breastfeeding complications" not in brief["details"], brief["segment_id"]
+        listed = [brief["details"] for brief in session["segments"]
+                  if brief["segment_id"] != "SEG-03"]
+        assert all("SEG-03 (Pelvic inflammatory disease)" in details for details in listed)
+        return
+    raise AssertionError("PT000298 S-005 is no longer on file")
+
+
+def test_neither_re_pointed_conversation_belongs_to_a_record_with_a_birth() -> None:
+    """The premise for both: no delivery, no breastfeeding, anywhere in their charts."""
+    for mrn in ("PT000161", "PT000298"):
+        record = json.dumps(THE_CHARTS["emr"][mrn], ensure_ascii=False)
+        assert A_BIRTH.search(record) is None, mrn

@@ -94,3 +94,68 @@ def test_the_comparison_names_a_visit_the_record_holds():
     assessment = _the_visit("PT000184", 15)["note"]["note"]["assessment"]
     assert "refraction ten months ago" in assessment
     assert "two years ago" not in assessment
+
+
+# --- a newborn with a history
+
+def test_a_two_day_old_has_no_previous_episode_to_compare_with():
+    """Her two visits are a day apart, so neither can look back on the other."""
+    for event_index in (1, 2):
+        written = " ".join(str(value) for value
+                           in _the_visit("PT000064", event_index)["note"]["note"].values())
+        assert "at the same visit" not in written, event_index
+        assert "previous episode" not in written, event_index
+
+
+def test_a_drug_course_is_no_longer_than_the_infant_has_lived():
+    written = _the_visit("PT000064", 2)["note"]["note"]["subjective"]
+    assert "began three days after" not in written
+    assert "within a day of starting" in written
+
+
+def test_the_two_visits_really_are_a_day_apart():
+    """The premise: the chart dates them to the first and second days of her life."""
+    offsets = {visit["metadata"]["event_index"]: visit["metadata"]["date_offset"]
+               for visit in THE_CHART["PT000064"]}
+    assert offsets[1] == "-151 days"
+    assert offsets[2] == "-5 months"
+
+
+# --- an admission nobody was admitted to
+
+def test_no_summary_cites_an_admission_the_record_does_not_hold():
+    record = json.dumps(THE_CHART["PT000298"], ensure_ascii=False)
+    assert "tuberculo" not in record.lower()
+    for patient in THE_ROSTER:
+        if patient["mrn_no"] != "PT000298":
+            continue
+        planned = json.dumps(patient["expected_event_timeline"], ensure_ascii=False)
+        assert "tuberculous lymphadenitis" not in planned
+
+
+# --- two years of trying to conceive, in a couple whose child is two
+
+def test_the_infertility_is_secondary_and_dated_from_the_contraception():
+    visit = _the_visit("PT000487", 8)
+    written = " ".join(str(value) for value in visit["note"]["note"].values())
+    assert "Secondary infertility" in written
+    assert "unprotected intercourse for approximately two years" not in written
+
+
+def test_no_vasectomy_is_arranged_while_the_couple_are_being_evaluated():
+    written = " ".join(str(value) for value in _the_visit("PT000487", 9)["note"]["note"].values())
+    assert "vasectomy service arranged" not in written
+    assert "Permanent methods deferred" in written
+
+
+def test_a_mans_infertility_examination_records_no_female_findings():
+    written = " ".join(str(value) for value in _the_visit("PT000487", 8)["note"]["note"].values())
+    assert "galactorrhoea" not in written
+    assert "hirsutism" not in written
+    assert "External genital examination normal" in written
+
+
+def test_the_child_the_record_holds_is_what_makes_it_secondary():
+    """The premise: the family-planning visits put their last child two years back."""
+    written = " ".join(str(value) for value in _the_visit("PT000487", 9)["note"]["note"].values())
+    assert "last child was born two years ago" in written
