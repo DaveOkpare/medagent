@@ -27,6 +27,29 @@ Delirium precautions in a thirty-five-year-old were on the list of findings this
 from, and are not here: a patient delirious from sepsis, surgery or withdrawal needs them at any
 age, and the fault in that record was the "late-onset" beside them.
 
+Four more, found by reading what a record claims a small child said or was counselled.
+
+Four children under five -- the youngest five months -- are seen for reflux and the visit is
+written from the adult template: "heartburn and sour regurgitation after meals and on lying down",
+"Well, BMI noted, mild epigastric tenderness, no masses", and a plan that counsels weight loss and
+less alcohol, caffeine and spicy food before adding "in infants, smaller more frequent feeds". A
+baby does not report heartburn; a mother sees regurgitation and a baby's discomfort. Under five the
+growth indicator is weight for age, not a body mass index -- one note computes a BMI of 24 for an
+infant of five months -- and under two the meals are feeds and the bed is a cot. The plan keeps the
+half of itself that was already written for an infant.
+
+A ten-month-old's pneumonia is recapped as "productive cough with rusty sputum, right-sided
+pleuritic chest pain and breathlessness ... Febrile, confused ... sputum GeneXpert to exclude TB".
+His own note is the paediatric one it should have been copied from: cough, fast breathing and
+difficulty feeding, drowsy but rousable, and a nasopharyngeal aspirate, which is how a GeneXpert is
+taken from a child who expectorates nothing. An induced sputum, which is a technique for a child
+old enough for it, is not touched.
+
+Three children with a first seizure, the youngest two, are told not to drive until they are
+seizure-free, to avoid alcohol, and are asked about alcohol and drug use. Three toddlers with
+hepatitis A are told to avoid alcohol and keep paracetamol under two grams a day, which is an
+adult's ceiling and about four times the dose any of them is given.
+
 Usage:
     python src/sampling/let_the_care_suit_the_patients_years.py [--dry-run]
 """
@@ -80,6 +103,18 @@ A_WEIGHT_BAND_DOSE = r"\s*\(\s*[≈~]?\s*\d+(?:\.\d+)?\s*mg\s*/\s*kg[^)]{0,24}\)
 BESIDE_A_FIGURE = "\u202f"
 AN_ADULT_IS_FROM = 12.0
 A_BABY_CANNOT_SPEAK_UNTIL = 2.0
+# A symptom felt inside the chest is one the patient has to be old enough to tell somebody about.
+A_SYMPTOM_IS_REPORTED_FROM = 5.0
+# The World Health Organization's indicator under five is weight for age; a body mass index is
+# what is plotted after that, and it is not plotted at all before the second birthday.
+GROWTH_IS_READ_FROM_THE_BMI_FROM = 5.0
+A_BMI_IS_PLOTTED_FROM = 2.0
+# Before this a child is fed rather than taking meals, and sleeps in a cot rather than a bed.
+MEALS_REPLACE_FEEDS_FROM = 2.0
+# What a reflux plan tells an adult to do, in the one clause the template writes it as.
+THE_ADULT_REFLUX_ADVICE = (r"avoid late meals, raise the head of the bed, weight loss and reduce"
+                           r" alcohol, caffeine and spicy food; in infants, smaller more frequent"
+                           r" feeds and upright positioning after feeds")
 A_NEWBORN_IS_UNTIL = 28 / DAYS_PER_YEAR
 A_PSYCHOSIS_IS_LATE_FROM = 40.0
 # The age from which a patient is guarded against becoming confused as a matter of course.
@@ -127,6 +162,61 @@ WHAT_DOES_NOT_SUIT = (
     NotForTheseYears(re.compile(r"\bM[\s‐‑-]?CHAT\b", re.I),
                      "Social Communication Questionnaire",
                      suits_from=THE_MCHAT_SCREENS_FROM, suits_until=AND_UNTIL),
+    # Heartburn is a sensation a patient reports. What is seen in a small child is the
+    # regurgitation and the discomfort that goes with it.
+    NotForTheseYears(
+        re.compile(r"(?:a burning sensation in the chest|heartburn)"
+                   r" and sour(?:[\u2011\u2010-]tasting)? regurgitation", re.I),
+        "sour regurgitation and discomfort",
+        suits_from=A_SYMPTOM_IS_REPORTED_FROM, needs=re.compile(r"reflux", re.I)),
+    NotForTheseYears(re.compile(r"Well, BMI noted, mild epigastric tenderness, no masses"),
+                     "Well grown, weight for age noted, abdomen soft with no masses",
+                     suits_from=GROWTH_IS_READ_FROM_THE_BMI_FROM,
+                     needs=re.compile(r"reflux", re.I)),
+    # The advice a reflux plan gives an adult, where the same plan already carries the infant's.
+    # Two readings of it, the under-twos first: once the feeds have replaced the meals the second
+    # row has nothing left to match, so a child of three or four keeps meals and a bed.
+    NotForTheseYears(
+        re.compile(THE_ADULT_REFLUX_ADVICE),
+        "smaller more frequent feeds, upright positioning after feeds and raising the head of"
+        " the cot",
+        suits_from=MEALS_REPLACE_FEEDS_FROM, needs=re.compile(r"reflux", re.I)),
+    NotForTheseYears(
+        re.compile(THE_ADULT_REFLUX_ADVICE),
+        "smaller more frequent meals, staying upright after eating and raising the head of"
+        " the bed",
+        suits_from=GROWTH_IS_READ_FROM_THE_BMI_FROM, needs=re.compile(r"reflux", re.I)),
+    NotForTheseYears(re.compile(r"late[\u2011\u2010-]night meals", re.I), "late-night feeds",
+                     suits_from=MEALS_REPLACE_FEEDS_FROM, needs=re.compile(r"reflux", re.I)),
+    NotForTheseYears(re.compile(r"after meals and (?:when|on) lying down", re.I),
+                     "after feeds and when laid flat",
+                     suits_from=MEALS_REPLACE_FEEDS_FROM, needs=re.compile(r"reflux", re.I)),
+    NotForTheseYears(re.compile(r"\s*\(BMI[^)]*\)"), "", suits_from=A_BMI_IS_PLOTTED_FROM),
+    # A child who expectorates nothing has no sputum to describe, no chest pain to localise and
+    # no sample to give. Each of these is what the visit's own note recorded instead.
+    NotForTheseYears(
+        re.compile(r"productive cough with rusty sputum,"
+                   r" right[\u2011\u2010-]sided pleuritic chest pain and breathlessness", re.I),
+        "cough, fast breathing and difficulty feeding",
+        suits_from=A_SYMPTOM_IS_REPORTED_FROM, needs=re.compile(r"pneumonia", re.I)),
+    NotForTheseYears(re.compile(r"Febrile, confused, tachypnoeic"),
+                     "Febrile, drowsy but rousable, tachypnoeic",
+                     suits_from=A_SYMPTOM_IS_REPORTED_FROM, needs=re.compile(r"pneumonia", re.I)),
+    # An induced sputum is a technique for a child old enough for it, and keeps its name.
+    NotForTheseYears(re.compile(r"(?<!induced )sputum GeneXpert", re.I),
+                     "a nasopharyngeal aspirate for GeneXpert",
+                     suits_from=A_SYMPTOM_IS_REPORTED_FROM, needs=re.compile(r"pneumonia", re.I)),
+    # Counselling a child on driving, drinking and an adult's paracetamol ceiling.
+    NotForTheseYears(
+        re.compile(r",? no driving until seizure[\u2011\u2010-]free per local (?:rules|law)", re.I),
+        "", suits_from=AN_ADULT_IS_FROM, needs=re.compile(r"seizure|epilep", re.I)),
+    NotForTheseYears(re.compile(r"avoid alcohol, water and heights safety advice", re.I),
+                     "water and heights safety advice", suits_from=AN_ADULT_IS_FROM),
+    NotForTheseYears(re.compile(r", no alcohol or drug use", re.I), "",
+                     suits_from=AN_ADULT_IS_FROM),
+    NotForTheseYears(re.compile(r"avoid alcohol and paracetamol above 2\s?g daily", re.I),
+                     "keep paracetamol within the weight-band dose",
+                     suits_from=AN_ADULT_IS_FROM, needs=re.compile(r"hepatitis", re.I)),
 )
 # What an adult who needs a parenteral agent for pneumonia is given instead, on the orders list.
 A_CHILDS_PARENTERAL_AGENT = re.compile(r"^\s*gentamicin\b", re.I)
@@ -258,6 +348,29 @@ def plans_that_suit(patient: Dict[str, Any]) -> int:
         if written and (settled := as_it_suits(written, years)) != written:
             entry["encounter_summary"] = settled
             changed += 1
+        changed += _highlights_that_suit(entry, years)
+    return changed
+
+
+def _highlights_that_suit(entry: Dict[str, Any], years: float) -> int:
+    """Put one planned event's highlights to the patient's years, in place.
+
+    The highlights quote the visit's own findings, so a finding corrected in the summary is still
+    stated here until it is corrected here too.
+
+    Args:
+        entry: One planned event, corrected in place.
+        years: How old the patient was.
+
+    Returns:
+        How many highlights were changed.
+    """
+    changed = 0
+    for heading, stated in ((entry.get("key_highlights") or {})).items():
+        for position, written in enumerate(stated or []):
+            if isinstance(written, str) and (settled := as_it_suits(written, years)) != written:
+                entry["key_highlights"][heading][position] = settled
+                changed += 1
     return changed
 
 
