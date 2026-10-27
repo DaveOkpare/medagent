@@ -81,8 +81,8 @@ AS_THE_NOTE_READS: Dict[str, Tuple[AsTheNoteReads, ...]] = {
                        "Renal panel is within normal limits: creatinine 96 µmol/L, "
                        "urea 6.1 mmol/L, potassium 4.4 mmol/L, sodium 136 mmol/L",
                        "Renal panel shows advanced impairment: creatinine 572 µmol/L, "
-                       "urea 14.3 mmol/L, with potassium 4.4 mmol/L and sodium 136 mmol/L within "
-                       "normal limits"),
+                       "urea 14.3 mmol/L, with potassium 4.4 mmol/L within normal limits and "
+                       "sodium 131 mmol/L low"),
     ),
     "PT000034": (
         AsTheNoteReads(21, "objective", f"serum creatinine 1.5{F}mg/dL",
