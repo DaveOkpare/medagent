@@ -50,6 +50,31 @@ seizure-free, to avoid alcohol, and are asked about alcohol and drug use. Three 
 hepatitis A are told to avoid alcohol and keep paracetamol under two grams a day, which is an
 adult's ceiling and about four times the dose any of them is given.
 
+Then the symptoms small children are recorded as having told somebody about. Of fifty-two such
+passages in the three hundred and ten visits of children under four, most are return precautions
+-- a list of what to watch for, which is addressed to the parent -- and these are left. The rest
+are claims about the child.
+
+Seventeen of them, in nine records, are the malaria history template: "intermittent fever with
+chills, headache, body aches and poor appetite". It is right in the seventy-four adult records
+that carry it and not in a toddler, whose mother reports what these same records report everywhere
+else -- irritability, poor feeding and less interest in play.
+
+Four infants are described in words that need a patient who can speak. A one-month-old with
+meningococcal meningitis has a severe headache and photophobia, and is "febrile, irritable,
+confused"; a three-month-old with herpes encephalitis has a headache, odd behaviour and an
+expressive dysphasia, which cannot be recorded in a child with no speech to lose; a ten-month-old
+is admitted with confusion and disorientation and coded for a delirium, where the condition her
+own record links the visit to -- an altered mental status under evaluation -- is the term that
+covers an infant; and a one-year-old with an extradural haematoma complains of a headache over the
+left parietal region, where her own note records the boggy swelling she was brought in with. A
+two-year-old reports neck pain and a three-year-old a pressure-like headache, which is a quality
+only the person feeling it can give.
+
+Nothing is put in a record that was not already in it: an unreportable symptom is replaced by what
+that record states elsewhere, or by what the corpus's own paediatric histories say, and otherwise
+it comes out.
+
 Usage:
     python src/sampling/let_the_care_suit_the_patients_years.py [--dry-run]
 """
@@ -217,6 +242,62 @@ WHAT_DOES_NOT_SUIT = (
     NotForTheseYears(re.compile(r"avoid alcohol and paracetamol above 2\s?g daily", re.I),
                      "keep paracetamol within the weight-band dose",
                      suits_from=AN_ADULT_IS_FROM, needs=re.compile(r"hepatitis", re.I)),
+    # The malaria history template, which seventy-four adult records carry correctly. What a
+    # mother brings a toddler in with is what these same records say everywhere else.
+    NotForTheseYears(
+        re.compile(r"intermittent fever with chills, headache, (?:generali[sz]ed )?body aches"
+                   r"(?: and (?:a )?(?:poor|reduced) appetite)?", re.I),
+        "intermittent fever with chills, irritability, poor feeding and less interest in play",
+        suits_from=A_SYMPTOM_IS_REPORTED_FROM),
+    # A one-month-old with meningitis. The nuchal rigidity is an examination finding and stays;
+    # the headache and the photophobia are not, and the record's own word is irritability.
+    NotForTheseYears(
+        re.compile(r"high fever, severe headache, neck stiffness, photophobia and vomiting", re.I),
+        "high fever, irritability, poor feeding, dislike of being handled and vomiting",
+        suits_from=A_SYMPTOM_IS_REPORTED_FROM, needs=re.compile(r"meningitis", re.I)),
+    NotForTheseYears(re.compile(r"febrile, irritable, confused"), "febrile, irritable, lethargic",
+                     suits_from=A_SYMPTOM_IS_REPORTED_FROM,
+                     needs=re.compile(r"meningitis", re.I)),
+    NotForTheseYears(re.compile(r"marked nuchal rigidity, photophobia"),
+                     "marked nuchal rigidity, irritability on handling",
+                     suits_from=A_SYMPTOM_IS_REPORTED_FROM,
+                     needs=re.compile(r"meningitis", re.I)),
+    # An infant's altered consciousness is what the record's own linked condition calls it.
+    NotForTheseYears(re.compile(r"progressive confusion, disorientation and increasing drowsiness"),
+                     "increasing drowsiness and reduced responsiveness",
+                     suits_from=A_SYMPTOM_IS_REPORTED_FROM),
+    NotForTheseYears(re.compile(r"new confusion, disorientation and drowsiness"),
+                     "new drowsiness and reduced responsiveness",
+                     suits_from=A_SYMPTOM_IS_REPORTED_FROM),
+    NotForTheseYears(re.compile(r"Acute confusional state \(delirium\) under evaluation"),
+                     "Acute altered mental status under evaluation",
+                     suits_from=A_SYMPTOM_IS_REPORTED_FROM),
+    # A three-month-old with encephalitis. A dysphasia needs speech to lose.
+    NotForTheseYears(
+        re.compile(r"high fever, headache, progressive confusion, odd behaviour and a witnessed"
+                   r" seizure", re.I),
+        "high fever, progressive drowsiness, abnormal movements and a witnessed seizure",
+        suits_from=A_SYMPTOM_IS_REPORTED_FROM),
+    NotForTheseYears(re.compile(r" with expressive dysphasia but no neck stiffness"),
+                     " with no neck stiffness", suits_from=A_SYMPTOM_IS_REPORTED_FROM),
+    # A one-year-old after a fall. Her note records the swelling she was brought in with.
+    NotForTheseYears(re.compile(r" and complains of headache over the left parietal region"), "",
+                     suits_from=A_SYMPTOM_IS_REPORTED_FROM,
+                     needs=re.compile(r"head injury|extradural", re.I)),
+    NotForTheseYears(re.compile(r"the swelling of the arm and the headache"),
+                     "the swelling of the arm and the head injury",
+                     suits_from=A_SYMPTOM_IS_REPORTED_FROM,
+                     needs=re.compile(r"head injury|extradural", re.I)),
+    # A toddler with meningitis, whose neck stiffness its own examination records.
+    NotForTheseYears(re.compile(r"irritability, neck pain/headache and refusal to feed"),
+                     "irritability and refusal to feed",
+                     suits_from=A_SYMPTOM_IS_REPORTED_FROM,
+                     needs=re.compile(r"meningitis", re.I)),
+    NotForTheseYears(re.compile(r"irritability, a pressure[\u2011\u2010-]like headache and neck"
+                                r" stiffness"),
+                     "irritability and neck stiffness",
+                     suits_from=A_SYMPTOM_IS_REPORTED_FROM,
+                     needs=re.compile(r"meningitis", re.I)),
 )
 # What an adult who needs a parenteral agent for pneumonia is given instead, on the orders list.
 A_CHILDS_PARENTERAL_AGENT = re.compile(r"^\s*gentamicin\b", re.I)
@@ -327,7 +408,31 @@ def notes_that_suit(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -
                     and (settled := as_it_suits(written, years, among)) != written:
                 _notes_of(encounter)[section] = settled
                 changed += 1
+        changed += diagnoses_that_suit(encounter, years)
         changed += orders_that_suit(encounter, years)
+    return changed
+
+
+def diagnoses_that_suit(encounter: Dict[str, Any], years: float) -> int:
+    """Put one visit's coded diagnoses to the patient's years, in place.
+
+    A diagnosis renamed in the note and left alone in the code leaves the visit disagreeing with
+    itself about what it was for.
+
+    Args:
+        encounter: The visit, whose coded diagnoses are corrected in place.
+        years: How old the patient was.
+
+    Returns:
+        How many diagnoses were renamed.
+    """
+    changed = 0
+    among = _written_of(encounter)
+    for coded in (encounter.get("metadata") or {}).get("diagnoses") or []:
+        named = str(coded.get("name") or "")
+        if named and (settled := as_it_suits(named, years, among)) != named:
+            coded["name"] = settled
+            changed += 1
     return changed
 
 

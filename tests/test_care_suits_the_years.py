@@ -7,6 +7,7 @@ import pytest
 from sampling.let_the_care_suit_the_patients_years import (
     AN_ADULTS_INSTEAD,
     as_it_suits,
+    diagnoses_that_suit,
     notes_that_suit,
     orders_that_suit,
     the_age_at,
@@ -302,8 +303,10 @@ def test_every_record_already_suits_the_years_it_is_written_for() -> None:
                 among = " ".join(str(value) for value
                                  in ((visit.get("note") or {}).get("note") or {}).values()
                                  if isinstance(value, str))
-                for written in ((visit.get("note") or {}).get("note") or {}).values():
-                    if isinstance(written, str):
+                coded = [str(found.get("name") or "")
+                         for found in visit["metadata"].get("diagnoses") or []]
+                for written in list(((visit.get("note") or {}).get("note") or {}).values()) + coded:
+                    if isinstance(written, str) and written:
                         examined += 1
                         assert as_it_suits(written, years, among) == written, f"{mrn} {years:.1f}"
             for entry in person.get("expected_event_timeline") or []:
@@ -315,3 +318,90 @@ def test_every_record_already_suits_the_years_it_is_written_for() -> None:
                     examined += 1
                     assert as_it_suits(written, years) == written, f"{mrn} {years:.1f}"
     assert examined > 100_000, f"only {examined} passages examined"
+
+
+# ---- what a small child is recorded as having told somebody ---------------------------------------
+
+A_MALARIA_HISTORY = ("Mother reports intermittent fever with chills, headache, body aches and poor "
+                     "appetite for 4 days.")
+
+
+def test_a_toddlers_fever_is_reported_as_a_mother_sees_it() -> None:
+    """The template is right in seventy-four adult records and not in a toddler."""
+    settled = as_it_suits(A_MALARIA_HISTORY, 1.5)
+    assert settled == ("Mother reports intermittent fever with chills, irritability, poor feeding "
+                       "and less interest in play for 4 days.")
+
+
+def test_an_adults_malaria_history_keeps_the_aches() -> None:
+    assert as_it_suits(A_MALARIA_HISTORY, 30.0) == A_MALARIA_HISTORY
+
+
+def test_an_infant_with_meningitis_is_not_photophobic() -> None:
+    written = ("He reports a 2-day history of high fever, severe headache, neck stiffness, "
+               "photophobia and vomiting.")
+    settled = as_it_suits(written, 0.1, written + " meningococcal meningitis")
+    assert settled == ("He reports a 2-day history of high fever, irritability, poor feeding, "
+                       "dislike of being handled and vomiting.")
+
+
+def test_an_infants_nuchal_rigidity_stands_and_the_photophobia_does_not() -> None:
+    """The rigidity is an examination finding; the photophobia is a report."""
+    written = "Neurological: marked nuchal rigidity, photophobia, no focal deficits."
+    settled = as_it_suits(written, 0.1, written + " meningitis")
+    assert settled == ("Neurological: marked nuchal rigidity, irritability on handling, no focal "
+                       "deficits.")
+
+
+def test_an_infant_is_lethargic_rather_than_confused() -> None:
+    written = "General: febrile, irritable, confused."
+    assert as_it_suits(written, 0.1, written + " meningitis") == "General: febrile, irritable, lethargic."
+
+
+def test_an_infant_has_no_speech_to_lose() -> None:
+    written = "Her Glasgow Coma Scale was 12/15 with expressive dysphasia but no neck stiffness."
+    assert as_it_suits(written, 0.26) == ("Her Glasgow Coma Scale was 12/15 with no neck "
+                                          "stiffness.")
+
+
+def test_an_infants_delirium_is_an_altered_mental_status() -> None:
+    """The term that covers an infant is the one her own record links the visit to."""
+    assert as_it_suits("Acute confusional state (delirium) under evaluation", 0.86) == (
+        "Acute altered mental status under evaluation")
+
+
+def test_an_older_patients_delirium_keeps_its_name() -> None:
+    written = "Acute confusional state (delirium) under evaluation"
+    assert as_it_suits(written, 78.0) == written
+
+
+def test_a_one_year_old_does_not_localise_a_headache() -> None:
+    written = ("Since arrival she has been drowsy but arousable and complains of headache over the "
+               "left parietal region. Mother is concerned about the swelling of the arm and the "
+               "headache.")
+    settled = as_it_suits(written, 1.0, written + " head injury")
+    assert settled == ("Since arrival she has been drowsy but arousable. Mother is concerned about "
+                       "the swelling of the arm and the head injury.")
+
+
+def test_a_toddler_does_not_give_the_quality_of_a_headache() -> None:
+    written = "two-day history of high fever, vomiting, irritability, a pressure-like headache and neck stiffness"
+    settled = as_it_suits(written, 3.4, written + " bacterial meningitis")
+    assert settled == ("two-day history of high fever, vomiting, irritability and neck stiffness")
+
+
+# ---- a coded diagnosis agrees with the note beside it ---------------------------------------------
+
+
+def test_a_coded_diagnosis_is_renamed_with_the_note_it_sits_beside() -> None:
+    """Renaming the prose and leaving the code left seven visits disagreeing with themselves."""
+    encounter = {"metadata": {"diagnoses": [{"name": "Late-onset psychotic disorder"}]},
+                 "note": {"note": {"admission_diagnosis": "First-episode psychotic disorder"}}}
+    assert diagnoses_that_suit(encounter, 35.0) == 1
+    assert encounter["metadata"]["diagnoses"][0]["name"] == "First-episode psychotic disorder"
+
+
+def test_a_coded_diagnosis_that_suits_the_years_is_left_alone() -> None:
+    encounter = {"metadata": {"diagnoses": [{"name": "Late-onset psychotic disorder"}]},
+                 "note": {"note": {"admission_diagnosis": "Late-onset psychotic disorder"}}}
+    assert diagnoses_that_suit(encounter, 74.0) == 0
