@@ -70,7 +70,7 @@ sys.path.insert(0, str(ROOT.parent / "viz"))
 from data.condition_profiles import Disposition, profile_for
 from data.corpus_files import write
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
-from sampling.add_segment_details import _OUTCOME_LAY, _SEVERITY_LAY, _TOOL_LAY
+from sampling.add_segment_details import _OUTCOME_LAY, _SEVERITY_LAY, as_the_tools_read
 from sampling.let_the_convalescent_chat_hold_no_crisis import without_the_ambulance
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 import clinical_rules as viewer_rules
@@ -246,11 +246,6 @@ def _as_the_lead_symptom_reads(symptom: str) -> str:
     return f"they lead with {symptom} and the rest"
 
 
-def _as_the_tools_read(tools: Sequence[str]) -> str:
-    """The brief's own list of what the assistant must call, as the brief writes them."""
-    return "; ".join(_TOOL_LAY.get(tool, tool) for tool in tools)
-
-
 def the_brief_rewritten(segment: Dict[str, Any], grading: str) -> str:
     """One segment's brief, carrying the grading and the ending the demotion gives it.
 
@@ -268,7 +263,7 @@ def the_brief_rewritten(segment: Dict[str, Any], grading: str) -> str:
     written = written.replace(_SEVERITY_LAY[LIFE_THREATENING], _SEVERITY_LAY[grading])
     written = written.replace(_OUTCOME_LAY[A_DISPATCH], _OUTCOME_LAY[AN_URGENT_REFERRAL])
     held = segment.get("mandatory_tools") or []
-    return written.replace(_as_the_tools_read(held), _as_the_tools_read(without_the_ambulance(held)))
+    return written.replace(as_the_tools_read(held), as_the_tools_read(without_the_ambulance(held)))
 
 
 def read_as_an_urgent_referral(segment: Dict[str, Any], grading: str) -> None:

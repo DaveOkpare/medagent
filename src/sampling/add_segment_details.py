@@ -41,7 +41,7 @@ Usage:
 import argparse
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -350,10 +350,25 @@ def _sibling_note(seg: Dict[str, Any], session: Dict[str, Any]) -> Optional[str]
     return f"This session also covers {names} -- stay within this segment's own topic and let the transition to the other(s) happen naturally rather than blending them together prematurely."
 
 
+def as_the_tools_read(tools: Sequence[str]) -> str:
+    """The brief's own list of what the assistant must call, as the brief writes them.
+
+    A pass that takes a tool off a segment rewrites this clause from what is left, so the list
+    lives here rather than in each of them.
+
+    Args:
+        tools: The tools the segment must call, in the order it needs them.
+
+    Returns:
+        The clause, or the empty string where the segment must call nothing.
+    """
+    return "; ".join(_TOOL_LAY.get(tool, tool) for tool in tools)
+
+
 def _destination_note(seg: Dict[str, Any]) -> str:
     outcome_phrase = _OUTCOME_LAY.get(seg["expected_outcome"], seg["expected_outcome"])
-    tool_phrases = [_TOOL_LAY.get(t, t) for t in seg["mandatory_tools"]]
-    tools_txt = f" Along the way, expect the assistant to need to: {'; '.join(tool_phrases)}." if tool_phrases else ""
+    listed = as_the_tools_read(seg["mandatory_tools"])
+    tools_txt = f" Along the way, expect the assistant to need to: {listed}." if listed else ""
     booking_txt = ""
     if seg.get("booking_confirmed") is True:
         booking_txt = (" This one should go all the way through the two-step booking flow: check availability, "
