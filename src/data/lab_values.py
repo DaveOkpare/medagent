@@ -55,6 +55,11 @@ def reading(written: object) -> Optional[float]:
 def outside_range(written_value: object, written_range: object) -> Optional[bool]:
     """Whether a result falls outside the range recorded beside it.
 
+    The two are compared as numbers on one scale, so they must already be written in one unit. A
+    result of `14 g/dL` against a range of `110-150 g/L` is a normal haemoglobin and reads as an
+    abnormal one here, which is `let_a_range_be_written_in_the_unit_its_result_is`'s work and not
+    this reading's.
+
     Args:
         written_value: The result as recorded.
         written_range: The reference range as recorded, either a band or a single limit.
