@@ -87,6 +87,10 @@ _ELIGIBILITY: Tuple[Tuple[str, Callable[[SessionContext], bool]], ...] = (
     ("save_reminder", lambda context: True),
 )
 
+# The namespace in the order the registry above lists it, for a caller that has to place one tool
+# back into a session's offered list without rebuilding the rest.
+OFFERED_IN_ORDER: Tuple[str, ...] = tuple(tool for tool, _ in _ELIGIBILITY)
+
 
 def context_of(session: Dict[str, Any], patient: Dict[str, Any], is_first_session: bool) -> SessionContext:
     """What this session and patient make possible.

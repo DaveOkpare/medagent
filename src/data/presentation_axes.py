@@ -51,10 +51,12 @@ _CONTEXT_TAIL = re.compile(
     r",?\s+(?:for|over|since|after|following|starting|during|with|on a background of|that|which)\s+"
     r"(?:\{duration\}|a |an |the |regular |previous |known |recent |his |her |their )", re.I)
 _SPLIT = re.compile(r",\s*|\s+and\s+")
-# Fragments that qualify a complaint rather than being one: durations, contexts, timings.
+# Fragments that qualify a complaint rather than being one: durations, contexts, timings. A
+# fragment opening with a bare "on" is one of them -- "on lying down" is when the heartburn comes,
+# "on endocrine therapy" is what the patient is taking, and neither is something they complain of.
 _NOT_A_COMPLAINT = re.compile(
     r"^(for|over|worse|better|with|without|then|starting|following|after|before|since|last|most|"
-    r"taking|now|and|plus|during|on a background|in the|at the|no |a review|a check|followed|"
+    r"taking|now|and|plus|during|on|in the|at the|no |a review|a check|followed|"
     r"identified|noticed|witnessed)\b", re.I)
 # Words that only describe a complaint, never are one. A history listing "a hot, swollen,
 # very painful knee" splits into fragments that read as complaints only from "painful knee" on.
@@ -81,8 +83,15 @@ def _protect_welded(history: str) -> Tuple[str, Dict[str, str]]:
     return history, protected
 
 
-def _is_complaint(fragment: str) -> bool:
-    """Whether a fragment of an authored history reads as something a patient would complain of."""
+def is_a_complaint(fragment: str) -> bool:
+    """Whether a fragment of an authored history reads as something a patient would complain of.
+
+    Args:
+        fragment: One piece of a history, as `complaints_in` splits it.
+
+    Returns:
+        `True` if a patient could lead with it, `False` for a duration, a context or a timing.
+    """
     if not fragment or _NOT_A_COMPLAINT.match(fragment):
         return False
     words = [word for word in fragment.lower().split() if word not in _ARTICLES]
@@ -111,7 +120,7 @@ def complaints_in(history: str) -> Tuple[str, ...]:
             fragment = fragment.replace(token, phrase)
         fragment = _EXTRA_SPACE.sub(" ", _PLACEHOLDER.sub("", fragment)).strip(" .;,")
         fragment = _DANGLING_TAIL.sub("", fragment).strip(" .;,")
-        if _is_complaint(fragment):
+        if is_a_complaint(fragment):
             found.append(fragment)
     return tuple(found)
 

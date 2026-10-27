@@ -398,12 +398,20 @@ def _age_at(patient: Dict[str, Any], session: Dict[str, Any]) -> float:
     return max(0.0, float(patient["age"]) - days_ago / DAYS_PER_YEAR)
 
 
-def _authored_history(condition: str, patient: Dict[str, Any], session: Dict[str, Any]) -> Optional[str]:
+def authored_history(condition: str, patient: Dict[str, Any], session: Dict[str, Any]) -> Optional[str]:
     """The presenting history for this condition as this patient would tell it.
 
     A condition whose story differs by age or sex carries variants, and the complaint a patient
     leads with has to come from the variant that describes them: a child's first herpes infection
     is in the mouth, so the brief cannot have a toddler leading with genital ulcers.
+
+    Args:
+        condition: The segment's `specific_condition_name`.
+        patient: The owning patient's biodata.
+        session: The session the segment belongs to, which dates the patient's age.
+
+    Returns:
+        The authored history, or `None` for a condition with no template.
     """
     if not has_template(condition):
         return None
@@ -429,7 +437,7 @@ def _diversity_note(seg: Dict[str, Any], patient: Dict[str, Any], session: Dict[
     keys = (patient["mrn_no"], session["session_id"], seg["segment_id"], seg["specific_condition_name"])
     if seg["discussion_type"] not in _PRESENTING_TYPES:
         return inquiry_note(patient, *keys)
-    return presentation_note(patient, _authored_history(seg["specific_condition_name"], patient, session), *keys,
+    return presentation_note(patient, authored_history(seg["specific_condition_name"], patient, session), *keys,
                              condition=seg["specific_condition_name"])
 
 
