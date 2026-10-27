@@ -28,6 +28,18 @@ schooling and a market trader can know her own disease precisely, but familiarit
 *concepts* is a claim about vocabulary that primary schooling and fish trading do not supply. Those
 become medium, which also moves the eval cohort's literacy a little towards the main cohort's.
 
+Five South Africans are recorded as Afrikaner, speaking only Afrikaans, under a name that is
+Nguni or Sotho in both halves: Thabo Mthembu, Thabo Khumalo, Palesa Mthembu, Refilwe Ndlovu,
+Nomvula Sekgobela. Their names are quoted through their own notes and briefs and the ethnicity is
+quoted nowhere, so the people and the language follow the surname -- Mthembu, Ndlovu and Khumalo
+to Zulu, Sekgobela to the Northern Sotho this corpus files its other five Sekgobelas under.
+
+Only those five. South African names cross these pools constantly, in this corpus and in the
+country: Desmond Ndlovu, Jacob Ngcobo and Thandiwe Mkhize are Zulu patients with English given
+names, Refilwe van der Merwe is a Zulu woman with an Afrikaans surname, and a Coloured household
+speaking Afrikaans is the norm rather than a contradiction. What cannot stand is a name that is
+African in both halves beside an ethnicity and a language that are neither.
+
 Checked and left alone, because the complaint does not survive the data. "Not applicable (child)"
 and "Single (minor)" are the correct marital status for a child, not a marital status wrongly
 assigned to one. EV000109 is seventeen and married as a second wife in a polygamous household,
@@ -159,6 +171,16 @@ CLINICAL_WORK = re.compile(r"nurse|midwife|doctor|clinic|health worker|pharmac|l
 # Below this age the literacy recorded is the literacy of whoever speaks for the patient.
 SPEAKS_FOR_THEMSELVES_FROM_YEARS = 18.0
 
+# A surname and the people it comes from, for the five whose ethnicity names another.
+AS_THE_SURNAME_NAMES_ITS_PEOPLE = {"Mthembu": ("Zulu", ("Zulu",)),
+                                   "Ndlovu": ("Zulu", ("Zulu",)),
+                                   "Khumalo": ("Zulu", ("Zulu",)),
+                                   "Sekgobela": ("Northern Sotho", ("Northern Sotho",))}
+# The ethnicity the corpus writes two ways, and whose name these five do not carry.
+AN_AFRIKANER = ("Afrikaner", "South African (Afrikaner)")
+WHOSE_NAME_IS_NOT_THE_PEOPLE_RECORDED = ("PT000569", "PT000570", "PT000584", "PT000968",
+                                         "EV000253")
+
 
 def _society(patient: Dict[str, Any]) -> Dict[str, Any]:
     """The patient's sociocultural block, which several of these fields live in."""
@@ -266,6 +288,29 @@ def the_household_their_age_allows(patient: Dict[str, Any]) -> bool:
     return True
 
 
+def the_people_their_name_belongs_to(patient: Dict[str, Any]) -> bool:
+    """Brings an Afrikaner ethnicity to the people the patient's own surname names.
+
+    The name is quoted through the notes and the briefs and the ethnicity is quoted nowhere, so
+    the name is the half that stays.
+
+    Args:
+        patient: The patient, changed in place.
+
+    Returns:
+        Whether anything changed.
+    """
+    if patient["mrn_no"] not in WHOSE_NAME_IS_NOT_THE_PEOPLE_RECORDED:
+        return False
+    society = _society(patient)
+    if str(society.get("ethnicity") or "") not in AN_AFRIKANER:
+        return False
+    people, spoken = AS_THE_SURNAME_NAMES_ITS_PEOPLE[str(patient["name"]).split()[-1]]
+    society["ethnicity"] = people
+    patient["language"] = list(spoken)
+    return True
+
+
 def settled_for(patient: Dict[str, Any]) -> Counter:
     """Settles every place one patient's biodata contradicts itself.
 
@@ -283,7 +328,9 @@ def settled_for(patient: Dict[str, Any]) -> Counter:
                           (the_literacy_the_record_supports,
                            "clinical vocabulary nothing in the record supplies"),
                           (the_household_their_age_allows,
-                           "a household the patient is too old to be in")):
+                           "a household the patient is too old to be in"),
+                          (the_people_their_name_belongs_to,
+                           "an ethnicity brought to the people the name names")):
         if settles(patient):
             changed[what] += 1
     return changed

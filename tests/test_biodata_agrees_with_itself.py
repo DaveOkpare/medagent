@@ -7,6 +7,8 @@ from typing import Any, Dict
 import pytest
 
 from sampling.let_the_biodata_agree_with_itself import (
+    AS_THE_SURNAME_NAMES_ITS_PEOPLE,
+    AN_AFRIKANER,
     A_PREGNANCY_BEHIND_HER,
     MARRIED,
     MEDIUM_LITERACY,
@@ -17,7 +19,9 @@ from sampling.let_the_biodata_agree_with_itself import (
     settled_for,
     the_literacy_the_record_supports,
     the_marital_status_the_household_implies,
+    the_people_their_name_belongs_to,
     the_pregnancy_status_for,
+    WHOSE_NAME_IS_NOT_THE_PEOPLE_RECORDED,
 )
 
 CLINICAL_CONCEPTS = "High Health Literacy (Familiar with clinical concepts)"
@@ -27,6 +31,8 @@ def patient(**fields: Any) -> Dict[str, Any]:
     society = {key: fields.pop(key) for key in
                ("residence_type", "displacement_status", "household_structure", "education_level")
                if key in fields}
+    if "ethnicity" in fields:
+        society["ethnicity"] = fields.pop("ethnicity")
     return {"mrn_no": fields.pop("mrn_no", "PT000001"), "sociocultural": society, **fields}
 
 
@@ -170,3 +176,57 @@ def test_no_patient_is_left_without_a_pregnancy_status() -> None:
     for cohort in ("patients.json", "patient_eval.json"):
         for who in json.loads(Path(f"src/data/{cohort}").read_text()):
             assert who.get("pregnancy_status"), who["mrn_no"]
+
+
+# --- an ethnicity that is not the people the name names
+
+def test_an_african_name_brings_the_ethnicity_and_the_language_with_it() -> None:
+    who = patient(mrn_no="PT000968", name="Thabo Mthembu", ethnicity="Afrikaner",
+                  language=["Afrikaans"])
+    assert the_people_their_name_belongs_to(who)
+    assert who["sociocultural"]["ethnicity"] == "Zulu"
+    assert who["language"] == ["Zulu"]
+    assert not the_people_their_name_belongs_to(who)
+
+
+def test_a_sekgobela_goes_to_the_people_the_corpus_files_them_under() -> None:
+    who = patient(mrn_no="PT000569", name="Nomvula Sekgobela", ethnicity="Afrikaner",
+                  language=["Afrikaans"])
+    assert the_people_their_name_belongs_to(who)
+    assert who["sociocultural"]["ethnicity"] == "Northern Sotho"
+    assert who["language"] == ["Northern Sotho"]
+
+
+def test_a_patient_this_pass_has_not_read_is_left_alone() -> None:
+    """A name crossing these pools is the norm here, so only the five measured ones move."""
+    who = patient(mrn_no="PT000731", name="Desmond Ndlovu", ethnicity="Afrikaner",
+                  language=["Afrikaans"])
+    assert not the_people_their_name_belongs_to(who)
+
+
+def test_an_ethnicity_already_settled_is_left_alone() -> None:
+    who = patient(mrn_no="PT000584", name="Refilwe Ndlovu", ethnicity="Zulu", language=["Zulu"])
+    assert not the_people_their_name_belongs_to(who)
+
+
+def test_every_surname_this_pass_moves_names_a_people_it_knows() -> None:
+    """A row naming a surname the table has no people for would raise on the patient it names."""
+    for mrn in WHOSE_NAME_IS_NOT_THE_PEOPLE_RECORDED:
+        for cohort in ("patients.json", "patient_eval.json"):
+            for who in json.loads(Path(f"src/data/{cohort}").read_text()):
+                if who["mrn_no"] != mrn:
+                    continue
+                surname = str(who["name"]).split()[-1]
+                assert surname in AS_THE_SURNAME_NAMES_ITS_PEOPLE, f"{mrn} {surname}"
+                assert who["sociocultural"]["ethnicity"] not in AN_AFRIKANER, mrn
+
+
+def test_no_fully_african_name_is_recorded_as_afrikaner() -> None:
+    """The five the pass names, read back off the corpus."""
+    african = set(AS_THE_SURNAME_NAMES_ITS_PEOPLE)
+    for cohort in ("patients.json", "patient_eval.json"):
+        for who in json.loads(Path(f"src/data/{cohort}").read_text()):
+            if who["mrn_no"] not in WHOSE_NAME_IS_NOT_THE_PEOPLE_RECORDED:
+                continue
+            assert str(who["name"]).split()[-1] in african
+            assert who["language"] != ["Afrikaans"], who["mrn_no"]

@@ -86,3 +86,32 @@ def test_a_rename_matches_whole_words_only() -> None:
 def test_a_possessive_keeps_its_apostrophe() -> None:
     settled = with_these_words_changed({"note": "Chukwu's wound"}, {"Chukwu": "Adeyemi"})
     assert settled["note"] == "Adeyemi's wound"
+
+
+# --- a surname that has lost the particle that is part of it
+
+def test_a_restored_particle_is_not_prefixed_twice() -> None:
+    """The new name contains the old one, so a second run must find nothing to do."""
+    from sampling.let_the_renamed_patient_be_called_that_everywhere import the_pattern_for
+
+    pattern = the_pattern_for("Merwe", "van der Merwe")
+    once = pattern.sub("van der Merwe", "Andre Merwe came in with Merwe's own complaint")
+    assert once == "Andre van der Merwe came in with van der Merwe's own complaint"
+    assert pattern.sub("van der Merwe", once) == once
+
+
+def test_a_plain_rename_still_replaces_every_mention() -> None:
+    from sampling.let_the_renamed_patient_be_called_that_everywhere import the_pattern_for
+
+    pattern = the_pattern_for("Adebayo", "Bashir")
+    assert pattern.sub("Bashir", "Adebayo and Adebayo's mother") == "Bashir and Bashir's mother"
+
+
+def test_no_south_african_surname_is_left_without_its_particle() -> None:
+    import json
+    from pathlib import Path
+
+    for cohort in ("patients.json", "patient_eval.json"):
+        for who in json.loads(Path(f"src/data/{cohort}").read_text()):
+            surname = " ".join(str(who.get("name") or "").split()[1:])
+            assert surname not in ("Merwe", "Wyk"), who["mrn_no"]

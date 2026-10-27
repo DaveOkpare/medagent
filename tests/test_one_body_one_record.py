@@ -21,7 +21,8 @@ from sampling.let_one_clinic_day_hold_one_set_of_readings import (AS_SHE_IS_PRES
                                                                   AS_THE_DAY_MEASURED,
                                                                   THE_PATIENT,
                                                                   THE_SAME_ATTENDANCE)
-from sampling.let_the_renamed_patient_be_called_that_everywhere import AS_THEY_ARE_NOW_CALLED
+from sampling.let_the_renamed_patient_be_called_that_everywhere import (
+    AS_THEY_ARE_NOW_CALLED, the_pattern_for)
 from sampling.let_the_segment_discuss_what_the_record_holds import AS_THE_SEGMENT_IS_ABOUT
 
 DATA_DIR = ROOT / "src" / "data"
@@ -113,8 +114,10 @@ def test_the_renamed_patient_is_called_that_everywhere(main_cohort, eval_cohort)
     """No part of a renamed patient's own record still uses the name that was corrected."""
     for patients, emr, seeds in (main_cohort, eval_cohort):
         held = {patient["mrn_no"]: patient for patient in patients}
-        for mrn, (was, _) in AS_THEY_ARE_NOW_CALLED.items():
+        for mrn, corrections in AS_THEY_ARE_NOW_CALLED.items():
             if mrn not in held:
                 continue
-            for part in (held[mrn], emr.get(mrn), seeds.get(mrn)):
-                assert was not in json.dumps(part, ensure_ascii=False), mrn
+            for was, instead in corrections:
+                pattern = the_pattern_for(was, instead)
+                for part in (held[mrn], emr.get(mrn), seeds.get(mrn)):
+                    assert not pattern.search(json.dumps(part, ensure_ascii=False)), f"{mrn} {was}"
