@@ -21,10 +21,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from data.corpus_files import DATA_DIR
 from sampling.let_the_record_fit_the_person_it_is_about import (
-    AS_THE_ANTIBIOTIC_IS_CHOSEN, AS_THE_CEFTRIAXONE_READS, NITROFURANTOIN,
-    THE_BLOCKS_THAT_QUOTE_THE_ORDER, THE_CEFTRIAXONE_A_CLINIC_GIVES,
-    THE_CEFTRIAXONE_AN_ADMISSION_GIVES, _the_prescriptions_renamed, it_treats_more_than_cystitis,
-    the_ceftriaxone_for)
+    AS_THE_ANTIBIOTIC_IS_CHOSEN, AS_THE_CEFTRIAXONE_READS, AS_THE_CONVERSATION_READS,
+    A_CONFLICT_THAT_WAS_NOT_THEIRS, NITROFURANTOIN, THE_BLOCKS_THAT_QUOTE_THE_ORDER,
+    THE_CEFTRIAXONE_A_CLINIC_GIVES, THE_CEFTRIAXONE_AN_ADMISSION_GIVES, _the_prescriptions_renamed,
+    _the_segment, it_treats_more_than_cystitis, the_ceftriaxone_for)
 
 AN_OCCUPATION_ONLY_A_NEWBORN_HAS = "None (newborn)"
 A_NEWBORN_IS_UNDER = 1
@@ -32,6 +32,13 @@ THE_CHARTS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="u
               for name in ("emr", "emr_eval")}
 THE_ROSTERS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
                for name in ("patients", "patient_eval")}
+THE_CONVERSATIONS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+                     for name in ("session_seeds", "session_seeds_eval")}
+# Whose country the Lord's Resistance Army actually fought in.
+WHOSE_WAR_IT_WAS = "Ugandan"
+# Ringer's lactate is not a lactation, so the word is spelled out rather than stemmed.
+A_BIRTH = re.compile(r"\bdeliver(?:y|ed)\b|\bpuerper|\bpostpartum\b|\bbreastfe|\blactating\b"
+                     r"|\blactation\b|\bpara\s*[1-9]|\bgave birth\b", re.I)
 
 
 def _the_rostered_encounters():
@@ -151,3 +158,42 @@ def test_no_occupation_calls_a_walking_child_a_newborn():
             if patient.get("occupation") != AN_OCCUPATION_ONLY_A_NEWBORN_HAS:
                 continue
             assert patient.get("age", 0) < A_NEWBORN_IS_UNDER, patient["mrn_no"]
+
+
+def test_no_record_names_a_war_that_never_reached_its_country():
+    """Eight Rwandan records carried a displacement from a conflict fought in Uganda."""
+    for roster in THE_ROSTERS.values():
+        for patient in roster:
+            displaced = (patient.get("sociocultural") or {}).get("displacement_status") or ""
+            if "Lord's Resistance" not in displaced:
+                continue
+            assert patient.get("nationality") == WHOSE_WAR_IT_WAS, patient["mrn_no"]
+
+
+def test_a_corrected_displacement_still_records_a_displacement():
+    """The conflict comes out of the line; the family was still displaced and resettled."""
+    corrected = [patient for roster in THE_ROSTERS.values() for patient in roster
+                 if patient["mrn_no"] in ("PT000016", "PT000519", "PT000773")]
+    assert len(corrected) == 3
+    for patient in corrected:
+        displaced = patient["sociocultural"]["displacement_status"]
+        assert displaced != A_CONFLICT_THAT_WAS_NOT_THEIRS
+        assert "displaced" in displaced and "resettled" in displaced
+
+
+def test_no_conversation_presents_an_illness_its_patient_has_no_body_for():
+    """A woman with no birth on file cannot present with a breastfeeding complication."""
+    for mrn, rows in AS_THE_CONVERSATION_READS.items():
+        conversations = next(held[mrn] for held in THE_CONVERSATIONS.values() if mrn in held)
+        for session_id, segment_id, held, wanted in rows:
+            segment = _the_segment(conversations, session_id, segment_id)
+            assert segment is not None, f"{mrn} {session_id}/{segment_id}"
+            assert segment["specific_condition_name"] == wanted
+            assert held not in segment["details"]
+
+
+def test_the_record_that_ruled_out_the_mastitis_still_holds_no_birth():
+    """The premise of that re-pointing: a ruptured ectopic is the only pregnancy on her file."""
+    record = json.dumps(THE_CHARTS["emr"]["PT000161"], ensure_ascii=False)
+    assert "ectopic" in record.lower()
+    assert A_BIRTH.search(record) is None

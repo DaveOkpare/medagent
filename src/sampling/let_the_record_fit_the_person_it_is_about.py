@@ -69,6 +69,27 @@ The antibiotic:
     a parenteral course, which no ceftriaxone could be substituted into because it has no oral
     form. A first attempt rewrote all of them.
 
+The conversations:
+
+    PT000161    twenty, single and living in a university hostel, and her first conversation
+                presents mastitis and breastfeeding complications. Her record holds no birth: its
+                one pregnancy is a tubal ectopic that ruptured ten months after this conversation
+                and cost her the tube, so there was never a lactation to inflame. It becomes the
+                pelvic inflammatory disease her record does account for -- what scars a tube, and
+                what that ectopic came of -- which is severe and urgently referred, exactly as
+                the segment was already graded.
+
+The displacements:
+
+    PT000016    eight Rwandan records saying the family was displaced during the Lord's
+    PT000512    Resistance Army conflict. The LRA fought in northern Uganda and across into South
+    PT000519    Sudan, the DRC and the Central African Republic, and never in Rwanda. The one
+    PT000520    Ugandan record in this corpus carrying the same line is the only one it can
+    PT000770    describe, and it keeps it. In these eight the conflict that was not theirs comes
+    PT000771    out and the displacement itself stays.
+    PT000772
+    PT000773
+
 Usage:
     python src/sampling/let_the_record_fit_the_person_it_is_about.py [--dry-run]
 """
@@ -87,8 +108,8 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import write
 
 DATA_DIR = ROOT / "data"
-COHORT_FILES = {"main": ("patients.json", "emr.json"),
-                "eval": ("patient_eval.json", "emr_eval.json")}
+COHORT_FILES = {"main": ("patients.json", "emr.json", "session_seeds.json"),
+                "eval": ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")}
 
 # A background diagnosis the patient's own age or sex rules out, and what it should read. An empty
 # correction removes the line, for a condition the record mentions nowhere else.
@@ -106,6 +127,21 @@ AS_THE_OCCUPATION_READS: Dict[str, Tuple[str, str]] = {
     "PT001047": ("None (newborn)", "None (pre-school age)"),
     "PT001215": ("None (newborn)", "None (toddler)"),
     "EV000361": ("None (newborn)", "None (infant)"),
+}
+
+# A displacement naming a conflict that never reached the patient's country, and what it reads
+# once that conflict comes out of it.
+A_CONFLICT_THAT_WAS_NOT_THEIRS = ("Family was previously displaced during the Lord's Resistance "
+                                  "Army conflict; resettled")
+AS_THE_DISPLACEMENT_READS = "Family was previously displaced during the regional conflict; resettled"
+WHOSE_DISPLACEMENT_NAMES_ANOTHER_COUNTRYS_WAR = ("PT000016", "PT000512", "PT000519", "PT000520",
+                                                 "PT000770", "PT000771", "PT000772", "PT000773")
+
+# A conversation presenting an illness its patient has no body for. The session, the segment, the
+# illness it names and the one their own record accounts for.
+AS_THE_CONVERSATION_READS: Dict[str, Tuple[Tuple[str, str, str, str], ...]] = {
+    "PT000161": (("S-001", "SEG-01", "Mastitis / breastfeeding complications",
+                  "Pelvic inflammatory disease"),),
 }
 
 # A passage describing somebody the visit is not about. The patient, the visit, the field, the
@@ -502,6 +538,66 @@ def the_passages_corrected(record: Tuple[str, List[Dict[str, Any]]], tally: Coun
     return changed
 
 
+def the_displacement_corrected(patient: Dict[str, Any], tally: Counter) -> int:
+    """Take another country's war out of one patient's displacement, in place.
+
+    Args:
+        patient: The patient's header.
+        tally: What was corrected, updated in place.
+
+    Returns:
+        How many headers were corrected.
+    """
+    if patient["mrn_no"] not in WHOSE_DISPLACEMENT_NAMES_ANOTHER_COUNTRYS_WAR:
+        return 0
+    sociocultural = patient.get("sociocultural") or {}
+    if sociocultural.get("displacement_status") != A_CONFLICT_THAT_WAS_NOT_THEIRS:
+        return 0
+    sociocultural["displacement_status"] = AS_THE_DISPLACEMENT_READS
+    tally["a displacement naming a war that never reached the country"] += 1
+    return 1
+
+
+def _the_segment(conversations: Dict[str, Any], session_id: str, segment_id: str) -> Any:
+    """One segment of one patient's conversations, or `None` where it is no longer on file."""
+    for session in conversations.get("sessions") or []:
+        if str(session.get("session_id")) != session_id:
+            continue
+        for segment in session.get("segments") or []:
+            if str(segment.get("segment_id")) == segment_id:
+                return segment
+    return None
+
+
+def the_conversation_corrected(record: Tuple[str, Dict[str, Any]], tally: Counter) -> int:
+    """Re-point the conversations presenting an illness their patient has no body for.
+
+    Args:
+        record: One patient's medical record number and their conversations.
+        tally: What was corrected, updated in place.
+
+    Returns:
+        How many segments were corrected.
+
+    Raises:
+        ValueError: Where a listed segment no longer presents the illness it is listed under.
+    """
+    mrn, conversations = record
+    corrected = 0
+    for session_id, segment_id, held, wanted in AS_THE_CONVERSATION_READS.get(mrn, ()):
+        segment = _the_segment(conversations, session_id, segment_id)
+        if segment is None or segment["specific_condition_name"] == wanted:
+            continue
+        if segment["specific_condition_name"] != held:
+            msg = f"{mrn} {session_id}/{segment_id} no longer presents {held!r}"
+            raise ValueError(msg)
+        segment["specific_condition_name"] = wanted
+        segment["details"] = str(segment["details"]).replace(held, wanted)
+        tally["a conversation presenting an illness the patient has no body for"] += 1
+        corrected += 1
+    return corrected
+
+
 def correct(cohort: str, dry_run: bool) -> Counter:
     """Correct one cohort.
 
@@ -512,18 +608,23 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     Returns:
         What was corrected.
     """
-    patient_file, emr_file = COHORT_FILES[cohort]
+    patient_file, emr_file, seed_file = COHORT_FILES[cohort]
     roster = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
     tally: Counter = Counter()
     headers = sum(the_background_corrected(patient, tally)
-                  + the_occupation_corrected(patient, tally) for patient in roster)
+                  + the_occupation_corrected(patient, tally)
+                  + the_displacement_corrected(patient, tally) for patient in roster)
     passages = sum(the_passages_corrected(record, tally) for record in emr.items())
+    conversations = sum(the_conversation_corrected(record, tally) for record in seeds.items())
     if not dry_run:
         if headers:
             write(DATA_DIR / patient_file, roster)
         if passages:
             write(DATA_DIR / emr_file, emr)
+        if conversations:
+            write(DATA_DIR / seed_file, seeds)
     return tally
 
 
