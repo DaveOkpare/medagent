@@ -1,0 +1,323 @@
+"""Let a detail agree with the record that holds it.
+
+Twelve passages, two orders and four header fields, each a fact the record states twice and once
+wrongly. They are the residue of a reviewer's reading, and each was confirmed against the rest of
+its own record before being touched.
+
+**Four mothers who were never pregnant.** PT000783, PT000784, PT000785 and PT000786 are described
+as "Single mother (never married)" with a pregnancy status of "No current or prior pregnancy". Three
+hundred and sixty-four other women carry that status without being called mothers, so the status is
+what moves, to the one the corpus already uses for 279 of them.
+
+**A hypoglycaemia blamed on a drug nobody ordered.** PT000282's visit 14 is a sulfonylurea coma:
+"finding Tumelo unresponsive at home ... while still taking his regular dose of glibenclamide",
+"glibenclamide accumulation in the setting of advanced chronic kidney disease", "Glibenclamide will
+be discontinued permanently". The chart never orders it, and the visit that manages his diabetes
+says only "Maintain current oral hypoglycaemic agents". That visit names the agent. The same plan
+then arranges a referral "to initiate an insulin-based regimen", which he has been on since visit 2,
+forty-four months earlier, so the referral adjusts the insulin instead of starting it.
+
+**An antiretroviral regimen of one drug.** PT000298 is recorded as HIV positive on suppressive
+therapy, and the only antiretroviral in her chart is tenofovir, which is also her hepatitis B drug.
+Tenofovir alone is not a regimen. The lamivudine and dolutegravir that make it one are ordered
+beside it, which is the combination her hepatitis B needs as well.
+
+**Four genotypes that changed.** A hepatitis C genotype is fixed for life, and four records give
+two. PT000298 reads 1a twice and 1b once, PT000218 reads 1a once and 1b three times, PT000285 reads
+1a once and 1b six times, and PT000475 reads 4 once and 1 twice. In each the minority reading moves
+to the majority. A bare "genotype 1" is not a disagreement with 1b: it is the same genotype with the
+subtype left off, and PT000285's two are left as they are.
+
+**A shingles rash in two dermatomes.** PT000132's visit 14 is coded herpes zoster ophthalmicus
+twice over, with Hutchinson's sign, a red left eye, aciclovir eye ointment and discharge advice
+about eye pain. Its narrative and summary both open the rash on his chest, which is a thoracic
+dermatome and not the ophthalmic division of anything. The rash moves to the forehead the rest of
+the record describes.
+
+**An age a year early.** PT000169's visit 22 calls him 59 eleven months before his 59th birthday.
+
+**Eclampsia in three differentials that cannot have it.** PT000324's and PT000411's hypertensive
+emergencies are men of 26 and 25, and PT001062's patient is a woman of 71. PT000490's note shows
+the phrasing that works -- "and, in women, eclampsia were considered, although the latter is not
+applicable here" -- but these three state it flat, so it comes out of each.
+
+**A visit recalling itself.** PT000487's infertility evaluation and his second family-planning
+counselling are two days apart, and the counselling recalls "an infertility evaluation seven months
+ago" -- which is its own age, not the evaluation's. It happened that week.
+
+The twelve months since he stopped contraception were read as running backwards against the
+counselling ten months ago, and are left alone: asking about contraception is not using it, and the
+figure is `let_a_condition_be_as_old_as_the_record_makes_it`'s, derived there and written into his
+summary as well.
+
+Usage:
+    python src/sampling/let_a_detail_agree_with_the_record_that_holds_it.py [--dry-run]
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any, Dict, NamedTuple, Optional, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+
+DATA_DIR = ROOT / "data"
+CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
+RECORD_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
+# The plan's own summary, which is not a field of the note.
+WHERE_THE_PLAN_SUMS_IT_UP = "ENCOUNTER_SUMMARY"
+# What a woman's record says where she has borne a child, in 279 of its own patients.
+AS_A_PRIOR_PREGNANCY_IS_RECORDED = ("History of prior pregnancy (not currently pregnant or "
+                                    "breastfeeding)")
+
+
+class AsAHeaderIsSettled(NamedTuple):
+    """One header field contradicting what the rest of the record says about the person."""
+
+    mrn: str
+    field: str
+    was: str
+    instead: str
+
+
+AS_A_HEADER_IS_SETTLED: Dict[str, Tuple[AsAHeaderIsSettled, ...]] = {
+    "train": tuple(AsAHeaderIsSettled(mrn, "pregnancy_status",
+                                      "No current or prior pregnancy",
+                                      AS_A_PRIOR_PREGNANCY_IS_RECORDED)
+                   for mrn in ("PT000783", "PT000784", "PT000785", "PT000786")),
+    "eval": (),
+}
+
+
+class AnOrderIsRecorded(NamedTuple):
+    """One drug the record argues from and never orders."""
+
+    mrn: str
+    at: int
+    because: str
+    order: Dict[str, Any]
+
+
+AN_ORDER_IS_RECORDED: Dict[str, Tuple[AnOrderIsRecorded, ...]] = {
+    "train": (
+        AnOrderIsRecorded(
+            "PT000282", 6, "still taking his regular dose of glibenclamide",
+            {"drug_name": "glibenclamide", "dosage": 5.0, "dosage_unit": "mg", "route": "oral",
+             "frequency": "once daily", "duration": "indefinite",
+             "adherence_status_verified": False}),
+        AnOrderIsRecorded(
+            "PT000298", 12, "HIV infection (on antiretroviral therapy, suppressed)",
+            {"drug_name": "Lamivudine", "dosage": 300.0, "dosage_unit": "mg", "route": "oral",
+             "frequency": "once daily", "duration": "indefinite",
+             "adherence_status_verified": True}),
+        AnOrderIsRecorded(
+            "PT000298", 12, "HIV infection (on antiretroviral therapy, suppressed)",
+            {"drug_name": "dolutegravir", "dosage": 50.0, "dosage_unit": "mg", "route": "oral",
+             "frequency": "once daily", "duration": "indefinite",
+             "adherence_status_verified": True}),
+    ),
+    "eval": (),
+}
+
+
+class AsAPassageIsSettled(NamedTuple):
+    """One passage stating a detail the rest of the record denies."""
+
+    mrn: str
+    at: int
+    field: str
+    was: str
+    instead: str
+
+
+AS_A_PASSAGE_IS_SETTLED: Dict[str, Tuple[AsAPassageIsSettled, ...]] = {
+    "train": (
+        AsAPassageIsSettled("PT000282", 6, "plan",
+                            "Maintain current oral hypoglycaemic agents",
+                            "Maintain glibenclamide 5\u202fmg orally once daily"),
+        AsAPassageIsSettled("PT000282", 14, "plan",
+                            "arranged to initiate an insulin\u2011based regimen that can be "
+                            "safely titrated",
+                            "arranged to adjust the insulin glargine he already takes, which can "
+                            "be safely titrated"),
+        AsAPassageIsSettled("PT000298", 12, "plan",
+                            "Continue tenofovir disoproxil fumarate 300\u202fmg orally once "
+                            "daily indefinitely",
+                            "Continue tenofovir disoproxil fumarate 300\u202fmg, lamivudine "
+                            "300\u202fmg and dolutegravir 50\u202fmg orally once daily "
+                            "indefinitely"),
+        AsAPassageIsSettled("PT000298", 18, "assessment",
+                            "Chronic hepatitis C genotype 1b",
+                            "Chronic hepatitis C genotype 1a"),
+        AsAPassageIsSettled("PT000218", 1, "assessment",
+                            "and genotype 1a", "and genotype 1b"),
+        AsAPassageIsSettled("PT000285", 4, "objective",
+                            "genotype 1a, unchanged from prior results",
+                            "genotype 1b, unchanged from prior results"),
+        AsAPassageIsSettled("PT000475", 8, "assessment",
+                            "genotype\u202f4", "genotype\u202f1"),
+        AsAPassageIsSettled("PT000132", 14, "hospital_course_narrative",
+                            "a dermatomal band on the left side of his chest",
+                            "a dermatomal band over his left forehead and upper eyelid"),
+        AsAPassageIsSettled("PT000132", 14, WHERE_THE_PLAN_SUMS_IT_UP,
+                            "burning pain in a band on one side of the chest followed by",
+                            "burning pain in a band over one side of the forehead followed by"),
+        AsAPassageIsSettled("PT000169", 22, "assessment",
+                            "59\u2011year\u2011old male", "58\u2011year\u2011old male"),
+        AsAPassageIsSettled("PT000324", 11, "assessment",
+                            "(stroke, acute coronary syndrome, eclampsia)",
+                            "(stroke, acute coronary syndrome)"),
+        AsAPassageIsSettled("PT000411", 11, "assessment",
+                            "acute stroke, acute coronary syndrome and eclampsia considered",
+                            "acute stroke and acute coronary syndrome considered"),
+        AsAPassageIsSettled("PT001062", 1, "assessment",
+                            "Stroke, eclampsia and acute coronary syndrome have been considered",
+                            "Stroke and acute coronary syndrome have been considered"),
+        AsAPassageIsSettled("PT000487", 9, "subjective",
+                            "an infertility evaluation seven months ago",
+                            "an infertility evaluation earlier this week"),
+    ),
+    "eval": (),
+}
+
+
+def the_visit_at(events: Any, at: int) -> Optional[Dict[str, Any]]:
+    """One visit of a chart, found by the event index it numbers itself with."""
+    return next((event for event in events
+                 if (event.get("metadata") or {}).get("event_index") == at), None)
+
+
+def the_plan_item_at(record: Dict[str, Any], at: int) -> Optional[Dict[str, Any]]:
+    """One item of a patient's planned timeline, found by the event index it numbers itself with."""
+    return next((item for item in record.get("expected_event_timeline") or []
+                 if item.get("event_index") == at), None)
+
+
+def settled_in_the_header(record: Dict[str, Any], row: AsAHeaderIsSettled) -> bool:
+    """Write one header field to what the rest of the record says, in place.
+
+    Args:
+        record: The patient record rewritten in place.
+        row: The field and the two readings of it.
+
+    Returns:
+        Whether the field was written, which is `False` once it already reads the new way.
+
+    Raises:
+        ValueError: If the field reads neither value.
+    """
+    written = record.get(row.field)
+    if written == row.instead:
+        return False
+    if written != row.was:
+        msg = f"{row.mrn} {row.field} reads {written!r}, not {row.was!r}"
+        raise ValueError(msg)
+    record[row.field] = row.instead
+    return True
+
+
+def recorded(event: Dict[str, Any], row: AnOrderIsRecorded) -> bool:
+    """Record one order the visit's own words argue from, in place.
+
+    Args:
+        event: The visit whose orders are appended to in place.
+        row: The order recorded.
+
+    Returns:
+        Whether it was recorded, which is `False` once the visit already orders that drug.
+    """
+    orders = event.get("medications") or []
+    event["medications"] = orders
+    if any(one.get("drug_name") == row.order["drug_name"] for one in orders):
+        return False
+    orders.append(dict(row.order))
+    return True
+
+
+def the_passage_holding(event: Dict[str, Any], item: Dict[str, Any],
+                        field: str) -> Tuple[Dict[str, Any], str]:
+    """Where one row's passage lives and what key it is under."""
+    if field == WHERE_THE_PLAN_SUMS_IT_UP:
+        return item, "encounter_summary"
+    return (event.get("note") or {}).get("note") or {}, field
+
+
+def settled(event: Dict[str, Any], item: Dict[str, Any], row: AsAPassageIsSettled) -> bool:
+    """Write one passage to what the rest of its record says, in place.
+
+    Args:
+        event: The visit whose note is rewritten in place.
+        item: The plan item whose summary is rewritten in place.
+        row: The field and the two readings of the passage.
+
+    Returns:
+        Whether it was written, which is `False` once it already reads the new way.
+
+    Raises:
+        ValueError: If the passage does not hold the old words exactly once.
+    """
+    holder, key = the_passage_holding(event, item, row.field)
+    written = holder.get(key) or ""
+    if row.instead in written and row.was not in written:
+        return False
+    if written.count(row.was) != 1:
+        msg = (f"{row.mrn} visit {row.at} {row.field} says {row.was!r} "
+               f"{written.count(row.was)} times, not once")
+        raise ValueError(msg)
+    holder[key] = written.replace(row.was, row.instead)
+    return True
+
+
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Let one cohort's details agree with the records that hold them.
+
+    Raises:
+        ValueError: If a measured record or visit is no longer in the cohort.
+    """
+    chart_path = DATA_DIR / CHART_FILES[cohort]
+    record_path = DATA_DIR / RECORD_FILES[cohort]
+    chart = json.loads(chart_path.read_text(encoding="utf-8"))
+    records = json.loads(record_path.read_text(encoding="utf-8"))
+    by_record = {record["mrn_no"]: record for record in records}
+
+    def visit_of(mrn: str, at: int) -> Dict[str, Any]:
+        event = the_visit_at(chart.get(mrn) or [], at)
+        if event is None:
+            msg = f"No visit {at} of {mrn}"
+            raise ValueError(msg)
+        return event
+
+    counted = {
+        "a header the rest of the record denies":
+            sum(settled_in_the_header(by_record[row.mrn], row)
+                for row in AS_A_HEADER_IS_SETTLED[cohort]),
+        "a drug the record argues from and never ordered":
+            sum(recorded(visit_of(row.mrn, row.at), row)
+                for row in AN_ORDER_IS_RECORDED[cohort]),
+        "a passage the rest of the record denies":
+            sum(settled(visit_of(row.mrn, row.at),
+                        the_plan_item_at(by_record.get(row.mrn) or {}, row.at) or {}, row)
+                for row in AS_A_PASSAGE_IS_SETTLED[cohort]),
+    }
+    written = {because: count for because, count in counted.items() if count}
+    if written and not dry_run:
+        write(chart_path, chart)
+        write(record_path, records)
+    return written
+
+
+def main() -> None:
+    """Let every detail agree with the record that holds it."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(cohort, arguments.dry_run) for cohort in CHART_FILES},
+                     indent=1))
+
+
+if __name__ == "__main__":
+    main()
