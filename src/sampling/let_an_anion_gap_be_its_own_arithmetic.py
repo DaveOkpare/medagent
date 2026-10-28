@@ -15,10 +15,8 @@ Eleven sentences quote a gap being corrected, and each is substituted with the s
 substitution is required to match once in its own field, because a serial record states several
 gaps and replacing the wrong one would move a figure that was right.
 
-What is not done here is the five-part differential. A hundred and fourteen of 7,741 do not sum to
-a hundred, some of them a long way off -- 113, with a lymphocyte fraction of 97 per cent beside a
-neutrophil fraction of 11 -- but closing a differential means choosing which of five fractions is
-wrong, and the panels do not say.
+The five-part differential, which was reported here and not repaired, is settled by
+`let_a_differential_sum_to_a_hundred`.
 
 Raising a gap moves it across its own reference range, so twenty-five results change their
 `is_abnormal` flag. `let_each_result_be_flagged_by_its_own_range` owns that field and is run after

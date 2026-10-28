@@ -4,8 +4,9 @@ Covers `let_an_anion_gap_be_its_own_arithmetic`, and carries the audit itself: i
 does a panel state an anion gap its own three electrolytes do not make, and no note still quotes a
 gap that moved.
 
-The five-part differential is counted here and not asserted, because closing one means choosing
-which of five fractions is wrong and the panels do not say.
+The five-part differential is now settled by `let_a_differential_sum_to_a_hundred`, which rewrites
+each fraction as its share of their own sum; the count here is kept at nought as a second pair of
+eyes on that.
 """
 
 import json
@@ -33,7 +34,7 @@ AS_THE_PARTS_ARE_NAMED = (r"\bneutrophil", r"\blymphocyte", r"\bmonocyte", r"\be
                           r"\bbasophil")
 # What the five fractions of a differential come to, and how far off the corpus still is.
 A_WHOLE_DIFFERENTIAL = 100.0
-DIFFERENTIALS_NOT_SUMMING_TO_A_WHOLE = 114
+DIFFERENTIALS_NOT_SUMMING_TO_A_WHOLE = 0
 
 
 def the_panels_of(cohort):
@@ -96,8 +97,8 @@ def test_every_measured_quotation_is_in_the_field_it_names(cohort):
         assert written.count(quote.instead) >= quote.times
 
 
-def test_the_differential_is_counted_and_not_asserted():
-    """A hundred and fourteen do not sum to a whole, and the panels do not say which part is wrong."""
+def test_the_differential_is_settled_elsewhere():
+    """`let_a_differential_sum_to_a_hundred` owns it now, and its own test asserts the invariant."""
     adrift = 0
     for cohort in THE_CHARTS:
         for _, _, metrics in the_panels_of(cohort):
