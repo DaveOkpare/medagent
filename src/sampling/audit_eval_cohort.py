@@ -139,8 +139,9 @@ def main(dry_run: bool = False) -> None:
         graded = sum(1 for r in session_seeds.values() for s in r["sessions"]
                      if "difficulty" not in s and s.get("is_eval"))
         print(f"  sessions carrying no difficulty: {n_untagged} of {n_sessions} -- "
-              f"{n_untagged - graded} history sessions, which are not graded, and {graded} "
-              f"whose score cannot be recomputed on today's frequencies")
+              f"{n_untagged - graded} history sessions, which a benchmark item looks back at and "
+              f"which are not graded"
+              + (f", and {graded} graded sessions that should be" if graded else ""))
     print(f"  patients with >=1 outlier/emergency condition: {n_outlier_patients} ({100*n_outlier_patients/len(patients):.1f}%)")
 
     if dry_run:

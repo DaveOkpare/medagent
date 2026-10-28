@@ -1,8 +1,8 @@
 """Every session says whether it is an eval item.
 
 Covers `let_every_eval_session_say_it_is_one`, and carries both the invariant and the refusal: every
-session of both cohorts now holds `is_eval`, and the three other keys the thirteen are missing are
-counted rather than filled in, because the score they would need is no longer reproducible.
+session of both cohorts now holds `is_eval`, and the thirteen are scored by a
+corpus-wide re-score, which is what makes every graded session's score comparable again.
 
 The key-set census is here too. A misspelled or absent key is invisible to every clinical check, so
 the shapes are swept rather than the values.
@@ -29,12 +29,11 @@ A_SESSION_WORTH_TRUSTING = 8000
 # The shapes the corpus holds beside the full one, which are deliberate and are counted here so a
 # new straggler shows up: a train session carrying a difficulty the train cohort does not grade on,
 # a train session with no supplementary tools, and an eval history session, which is not graded.
-# The thirteen keep their own shape: the score they would need is no longer reproducible and the
-# supplementary tools are never rebuilt, so only the flag was supplied.
+# The thirteen are scored now, by a corpus-wide re-score, and keep only the supplementary tools
+# that are never rebuilt. The 139 are history sessions, which are not graded at all.
 AS_A_SHAPE_IS_HELD = {"train": {("difficulty",): 98, ("supplementary_tools",): 31},
                       "eval": {("difficulty", "difficulty_score"): 139,
-                               ("difficulty", "difficulty_score",
-                                "supplementary_tools"): 13}}
+                               ("supplementary_tools",): 13}}
 EVERY_ROW = [(cohort, row) for cohort, rows in AS_THE_SESSION_IS_FLAGGED.items() for row in rows]
 
 
@@ -81,7 +80,8 @@ def test_every_flag_written_is_the_one_its_own_siblings_hold(cohort, row):
 @pytest.mark.parametrize("cohort, row", EVERY_ROW, ids=lambda row: getattr(row, "mrn", row))
 def test_every_flag_written_sits_where_the_other_sessions_carry_it(cohort, row):
     fields = list(the_session_of(THE_SEEDS[cohort][row.mrn], row.session_id))
-    assert fields.index(WHERE_THE_FLAG_IS) == fields.index(THE_FIELD_THE_FLAG_FOLLOWS) + 1
+    between = fields[fields.index(THE_FIELD_THE_FLAG_FOLLOWS) + 1:fields.index(WHERE_THE_FLAG_IS)]
+    assert between in ([], ["difficulty", "difficulty_score"])
 
 
 @pytest.mark.parametrize("cohort", sorted(THE_SEEDS))
@@ -107,21 +107,24 @@ def test_the_difficulty_bands_are_contiguous_and_do_not_overlap():
         assert lower >= higher
 
 
-def test_the_stored_difficulty_scores_are_no_longer_reproducible():
-    """The refusal's premise. If this starts passing, the thirteen can be scored properly."""
+def test_every_stored_difficulty_score_is_the_one_todays_corpus_gives():
+    """This was the refusal's premise, inverted: a corpus-wide re-score made them comparable."""
     from sampling.build_eval_sessions import build_corpus_frequencies, score_session
+    from sampling.let_every_graded_session_be_scored_on_todays_corpus import (
+        THE_PLACES_A_SCORE_CARRIES)
 
     records = {one["mrn_no"]: one for one in
                json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))}
     conditions, categories = build_corpus_frequencies(THE_SEEDS["eval"])
-    adrift = 0
+    adrift = []
     for mrn, session in the_sessions_of("eval"):
         if "difficulty_score" not in session:
             continue
         recomputed = score_session(mrn, session, records[mrn], conditions, categories,
                                    sum(conditions.values()), sum(categories.values()))["score"]
-        adrift += abs(recomputed - session["difficulty_score"]) > 1
-    assert adrift > 0
+        if round(recomputed, THE_PLACES_A_SCORE_CARRIES) != session["difficulty_score"]:
+            adrift.append((mrn, session["session_id"], session["difficulty_score"], recomputed))
+    assert adrift == []
 
 
 def test_a_flag_is_written_once_and_then_left_alone():

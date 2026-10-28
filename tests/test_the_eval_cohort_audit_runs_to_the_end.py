@@ -22,9 +22,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from data.corpus_files import DATA_DIR
 
 THE_SEEDS = json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding="utf-8"))
-# The bands harden_eval_corpus cut, read off the sessions it labelled.
-THE_BANDS = {"easy": (24.0, 57.5), "medium": (57.5, 117.0), "hard": (116.0, 204.0),
-             "fiendish": (204.0, 381.0)}
+# The bands the corpus-wide re-score cut, read off the sessions it labelled. They moved when every
+# graded session was scored again on today's frequencies, which is what made them comparable.
+THE_BANDS = {"easy": (24.0, 67.9), "medium": (67.8, 123.0), "hard": (122.8, 195.7),
+             "fiendish": (195.6, 378.0)}
 A_SESSION_WORTH_TRUSTING = 1500
 
 
@@ -88,10 +89,10 @@ def test_the_bands_are_read_from_the_table_that_cuts_them():
     assert dict(DIFFICULTY_BANDS) == {"easy": 0.15, "medium": 0.30, "hard": 0.35, "fiendish": 0.20}
 
 
-def test_an_ungraded_session_is_reported_as_history_or_as_unscorable():
-    """The section's count splits them, so neither kind reads as a session somebody forgot."""
+def test_the_only_ungraded_sessions_are_the_history_a_benchmark_item_looks_back_at():
+    """A graded session with no difficulty would be one somebody forgot; there are none left."""
     ungraded = [session for _, session in the_sessions() if "difficulty" not in session]
-    assert len(ungraded) == 152
-    assert sum(1 for session in ungraded if session.get("is_eval")) == 13
+    assert len(ungraded) == 139
+    assert [session for session in ungraded if session.get("is_eval")] == []
     assert sum(1 for session in ungraded if session.get("is_eval") is False) == 139
 
