@@ -416,18 +416,28 @@ def settled(patient: Dict[str, Any], encounters: Sequence[Dict[str, Any]]) -> Di
 
 # A passage built on a urea or a creatinine the panel beside it denies, as (cohort, record number,
 # visit, the note's field, what it says, what it should say). Thirty call a renal function or a
-# urea normal, or trending toward normal, at a creatinine between 345 and 719; four state a figure
+# urea normal, or trending toward normal, at a creatinine between 345 and 719; five state a figure
 # the panel beside them contradicts, one of them a whole renal panel copied from somebody whose
-# kidney works; four score a pneumonia or a Stevens-Johnson by a urea threshold the reported figure
-# does not cross; and two describe a figure that did not move -- a creatinine "630 to 630", a white
-# cell count that "fell" from 12.0 to 12.0 -- as a response to treatment.
+# kidney works and one a "small fall in creatinine to 92 micromoles" on the second day of a stay
+# whose five daily panels all read 435; three score a pneumonia or a Stevens-Johnson by a urea
+# threshold the reported figure does not cross; and two describe a figure that did not move -- a
+# creatinine "630 to 630", a white cell count that "fell" from 12.0 to 12.0 -- as a response to
+# treatment.
+#
+# A fourth scoring row was retired. PT000276's assessment read "(CURB-65 score 2: age >=65 and
+# RR > 20)" and was to become a score of 3 counting the respiratory rate, but CURB-65's
+# respiratory criterion is a rate of thirty or more and his is 24, so two -- age and a urea of
+# 21.3 -- is the score. The passage has since been restated as "score 2: age >=65 and urea
+# 21.3 mmol/L", which is right, and the row would have broken it.
 A_PASSAGE_THE_PANEL_DENIES: Tuple[Tuple[str, str, int, str, str, str], ...] = (
-    ("main", "PT000276", 21, "assessment",
-     "(CURB\u201165 score 2: age \u226565 and RR\u202f>\u202f20)",
-     "(CURB\u201165 score 3: age \u226565, urea 21.3\u202fmmol/L and RR\u202f>\u202f20)"),
     ("main", "PT000276", 21, "assessment",
      "2. Chronic kidney disease, stable, baseline creatinine 80\u202f\xb5mol/L.",
      "2. Chronic kidney disease, stage 5, at his usual creatinine of 663\u202f\xb5mol/L."),
+    ("main", "PT000082", 17, "hospital_course_narrative",
+     "Repeat renal panel showed a small fall in creatinine to 92\u202f\xb5mol/L and stable "
+     "electrolytes.",
+     "Repeat renal panel showed her creatinine stable at 435\u202f\xb5mol/L and stable "
+     "electrolytes."),
     ("main", "PT000174", 8, "assessment",
      "CURB\u201165 score = 3 (confusion, urea 20.7\u202fmmol/L, respiratory rate 29)",
      "CURB\u201165 score = 3 (confusion, urea 20.7\u202fmmol/L, age \u226565)"),
@@ -446,9 +456,11 @@ A_PASSAGE_THE_PANEL_DENIES: Tuple[Tuple[str, str, int, str, str, str], ...] = (
     ("eval", "EV000178", 13, "assessment",
      "serum urea normal, glucose normal, serum bicarbonate not measured, serum sodium 136\u202fmmol/L, serum creatinine 570\u202f\xb5mol/L) yields a score of 2, indicating an estimated mortality of ~12\u202f%.",
      "serum urea 17.5\u202fmmol/L, glucose normal, serum bicarbonate not measured, serum sodium 136\u202fmmol/L, serum creatinine 570\u202f\xb5mol/L) yields a score of 3, indicating an estimated mortality of ~35\u202f%."),
+    # Chantal is a forty-one-year-old woman; the passage was restated with her own pronoun by the
+    # time this row ran, which is why the row names it too.
     ("main", "PT000082", 17, "hospital_course_narrative",
      "normal renal function and electrolytes",
-     "his usual stage 5 renal function with normal electrolytes"),
+     "her usual stage 5 renal function with normal electrolytes"),
     ("main", "PT000197", 16, "hospital_course_narrative",
      "normal renal function, a modest hyponatraemia",
      "her usual stage 5 renal function, a modest hyponatraemia"),
