@@ -22,6 +22,17 @@ both readings are of a result a patient can return, nothing is touched: a urea o
 of 2-6.5 mmol/L is 5 mmol/L or it is 5 mg/dL, both are ordinary, and that is a different repair
 with the patient's other panels to read first.
 
+Fifty-seven more are judged against a range that names the result's own unit and still does not
+share its scale: a haematocrit of 48.9 beside a band of 0.40-0.50, both of them saying litres per
+litre, or 39.8 beside 0.40-0.52 with both saying per cent. There is no unit to convert between
+here, because the two sides agree about the unit and disagree about the figure: one of them is a
+fraction and the other a percentage. The same arithmetic settles it, because a band of 0.40-0.50
+is a band no patient's haematocrit falls in and 40-50 is the band every other blood count in the
+corpus is read against. So the band is brought onto the result's scale, the unit is written as
+that scale's -- a figure of 48.9 is per cent whatever is printed beside it -- and the flag is
+recomputed, which nineteen of them lose: a haematocrit of 48.9 per cent against 40-50 per cent is
+an ordinary blood count, and not one of those nineteen notes says otherwise.
+
 Usage:
     python src/sampling/let_a_range_be_written_in_the_unit_its_result_is.py [--dry-run]
 """
@@ -74,15 +85,25 @@ A_RESULT_A_PATIENT_CAN_RETURN: Dict[str, Tuple[float, float]] = {
 }
 
 # The analyte a result measures, under the several spellings the corpus writes it in. A mean cell
-# haemoglobin and its concentration are measures of a cell, not of the blood, and are left out.
+# haemoglobin and its concentration are measures of a cell, not of the blood, and are left out, as
+# is a glycated haemoglobin, which is a percentage of one. A packed cell volume answers to its
+# initials as often as a haemoglobin does.
 THE_ANALYTE_NAMED: Dict[str, str] = {
     "creatinine": "creatinine",
     "serum creatinine": "creatinine",
+    "creatinine (serum)": "creatinine",
+    "creatinine (mg/dl)": "creatinine",
     "haemoglobin": "haemoglobin",
     "hemoglobin": "haemoglobin",
     "hb": "haemoglobin",
+    "haemoglobin (hb)": "haemoglobin",
+    "hemoglobin (hb)": "haemoglobin",
+    "hemoglobin (g/dl)": "haemoglobin",
     "haematocrit": "haematocrit",
     "hematocrit": "haematocrit",
+    "hct": "haematocrit",
+    "haematocrit (hct)": "haematocrit",
+    "hematocrit (hct)": "haematocrit",
 }
 
 
@@ -153,6 +174,64 @@ def the_conversion_the_record_settles(metric: Dict[str, Any]) -> Optional[AsTheB
     return None
 
 
+def the_scale_the_record_settles(metric: Dict[str, Any]) -> Optional[AsTheBandConverts]:
+    """How to restate a range that names the result's own unit and not its scale.
+
+    The two sides agree about the unit, so there is nothing to convert between; what disagrees is
+    the scale their figures are on. The record settles that the same way, by arithmetic: the
+    result must be a measurement as written and not one on the range's scale, the range's own
+    limits must not be measurements as written, and the conversion must make limits of them.
+
+    Both halves of the reading about the result are needed. A child's creatinine of 17 beside a
+    band of 16-40, both in micromoles per litre, is a figure that reads as a result in either
+    scale -- seventeen micromoles or 0.19 milligrams per decilitre -- and it sits inside its own
+    band, so nothing about it is off the scale and it is left alone.
+
+    Args:
+        metric: One reading, as recorded.
+
+    Returns:
+        The conversion to apply to the range's limits, or `None` when the two share a scale.
+    """
+    analyte = the_analyte_of(metric)
+    if analyte is None:
+        return None
+    figure = reading(metric.get("observed_value"))
+    found = BAND.match(str(metric.get("reference_range") or ""))
+    if figure is None or found is None:
+        return None
+    if the_unit_the_range_carries(metric) != the_unit_the_result_carries(metric):
+        return None
+    if not _is_a_result_a_patient_can_return(figure, analyte):
+        return None
+    limits = [reading(found.group(1)), reading(found.group(2))]
+    for conversion in THE_BANDS_THAT_CONVERT:
+        if _is_a_result_a_patient_can_return(figure * conversion.by, analyte):
+            continue
+        as_written = all(_is_a_result_a_patient_can_return(limit, analyte) for limit in limits)
+        converted = all(_is_a_result_a_patient_can_return(limit * conversion.by, analyte)
+                        for limit in limits)
+        if converted and not as_written:
+            return conversion
+    return None
+
+
+def the_result_restated(written_value: str, conversion: AsTheBandConverts) -> str:
+    """One result, with its unit written as the scale its figure is on.
+
+    The figure is untouched. A haematocrit of `48.9 L/L` is a percentage whatever is printed
+    beside it, and saying so is what makes the band beside it readable.
+
+    Args:
+        written_value: The result as recorded, e.g. `'48.9 L/L'`.
+        conversion: The arithmetic between the two scales.
+
+    Returns:
+        The result with its unit on the figure's own scale, e.g. `'48.9 %'`.
+    """
+    return written_value.replace(conversion.written_in, conversion.read_in, 1)
+
+
 def the_band_restated(written_range: str, conversion: AsTheBandConverts) -> str:
     """One range, written in the unit its result is written in.
 
@@ -184,6 +263,10 @@ def restated(metric: Dict[str, Any]) -> Optional[str]:
         A short word for what was put right, or `None` when nothing needed it.
     """
     conversion = the_conversion_the_record_settles(metric)
+    off_the_scale = conversion is None and the_scale_the_record_settles(metric)
+    if off_the_scale:
+        conversion = off_the_scale
+        metric["observed_value"] = the_result_restated(str(metric["observed_value"]), conversion)
     if conversion is None:
         return None
     metric["reference_range"] = the_band_restated(str(metric["reference_range"]), conversion)
@@ -193,6 +276,8 @@ def restated(metric: Dict[str, Any]) -> Optional[str]:
         metric["is_abnormal"] = abnormal
     if abnormal is not None and abnormal != was:
         return f"a {the_analyte_of(metric)} whose flag the band in its own unit denies"
+    if off_the_scale:
+        return f"a {the_analyte_of(metric)} band brought onto its result's scale"
     return f"a {the_analyte_of(metric)} range restated in {conversion.read_in}"
 
 
