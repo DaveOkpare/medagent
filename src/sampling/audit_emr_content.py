@@ -91,6 +91,11 @@ _NOTE_TYPE_EXPECTED_KEYS = {
 # deliberately never listed as implausible below).
 _IMPLAUSIBLE_NOTE_TYPES_FOR_SETTING = {
     "Outpatient Clinic": {"Inpatient Note", "ICU Daily Progress Note", "Surgical / Operative Procedure Note"},
+    # An Inpatient Note is deliberately absent here. Requirement 1's "ED-discharge -> SOAP" is
+    # about a patient sent home from the Emergency Department; fifty-one of these are three and
+    # four day stays, charted over days one to four, of patients who arrived there and were
+    # admitted, and an Inpatient Note is the shape that stay is written in.
+    "Emergency Department": {"ICU Daily Progress Note", "Surgical / Operative Procedure Note"},
     "Inpatient Ward": {"ICU Daily Progress Note", "Surgical / Operative Procedure Note"},
     "ICU / Intensive Care": {"Inpatient Note", "Surgical / Operative Procedure Note"},
     "Surgical Inpatient Ward / Operating Room": {"Inpatient Note", "ICU Daily Progress Note"},

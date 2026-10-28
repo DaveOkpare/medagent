@@ -5,6 +5,7 @@ cohort states a direction and then states two figures that go the other way.
 """
 
 import copy
+import re
 import json
 import sys
 from pathlib import Path
@@ -16,6 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from data.corpus_files import DATA_DIR
 from sampling.let_a_trend_run_the_way_its_figures_do import (
+    THE_SCALES_A_WORD_IS_READ_ON, the_scale_its_word_denies,
     AS_THE_TREND_IS_REDRAWN, BESIDE, FROM_ONE_FIGURE_TO_ANOTHER, THE_COURSE_OF_THE_STAY,
     as_the_notes_write_it, the_clause_stating, the_course_of, the_direction_its_figures_deny,
     the_figure_read, the_sentences_of, the_trend_redrawn, the_visit_at)
@@ -179,3 +181,74 @@ def test_a_visit_the_record_does_not_number_is_not_found():
 def test_a_note_that_states_no_hospital_course_offers_none():
     assert the_course_of({"note": {"note": {"subjective": "well"}}}) is None
     assert the_course_of({}) is None
+
+
+# A floor under the scale audit, so that a run reading no scales cannot report no faults. A scale
+# is named in every kind of note, not only in a hospital course, so this audit reads them all.
+A_SCALE_WORTH_TRUSTING = {"train": 25, "eval": 10}
+
+
+def the_sentences_written_of(chart):
+    """Every sentence of every note in one chart, with the patient and visit it was written at."""
+    for mrn, events in chart.items():
+        for event in events:
+            at = (event.get("metadata") or {}).get("event_index")
+            for field in ((event.get("note") or {}).get("note") or {}).values():
+                if isinstance(field, str):
+                    for sentence in the_sentences_of(field):
+                        yield mrn, at, sentence
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
+def test_the_audit_reads_the_scales_rather_than_finding_none(cohort):
+    read = sum(1 for _, _, sentence in the_sentences_written_of(the_chart(cohort))
+               for scale in THE_SCALES_A_WORD_IS_READ_ON
+               if re.search(scale.named, sentence, re.I) and "from" in sentence.lower())
+    assert read >= A_SCALE_WORTH_TRUSTING[cohort]
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
+def test_no_scale_moves_against_the_word_beside_it(cohort):
+    denied = [(mrn, at, the_scale_its_word_denies(sentence))
+              for mrn, at, sentence in the_sentences_written_of(the_chart(cohort))
+              if the_scale_its_word_denies(sentence) is not None]
+    assert denied == []
+
+
+def test_a_rising_early_warning_score_is_not_an_improvement():
+    denied = the_scale_its_word_denies("His early warning score improved from 2 to 3 overnight.")
+    assert denied is not None
+    assert denied[0] == "an early warning score called an improvement"
+
+
+def test_a_rising_glasgow_coma_score_is_an_improvement():
+    assert the_scale_its_word_denies("GCS improved from 10 to 14 by the second day.") is None
+
+
+def test_a_falling_pain_score_is_an_improvement():
+    assert the_scale_its_word_denies("Pain improved from 8 to 3 after the block.") is None
+
+
+def test_a_rising_pain_score_is_not_an_improvement():
+    assert the_scale_its_word_denies("Pain improved from 3 to 8 after the block.") is not None
+
+
+def test_a_saturation_read_on_different_oxygen_is_not_two_readings_of_one_scale():
+    assert the_scale_its_word_denies(
+        "SpO2 improved from 97 % on supplemental O2 to 96 % on room air.") is None
+
+
+def test_a_claim_is_read_inside_its_own_clause():
+    assert the_scale_its_word_denies("SpO2 improved from 95 % and RR fell to 18.") is None
+
+
+def test_a_scale_without_a_direction_word_is_left_alone():
+    assert the_scale_its_word_denies("Early warning score went from 2 to 3.") is None
+
+
+def test_a_scale_that_did_not_move_is_left_alone():
+    assert the_scale_its_word_denies("Pain improved from 4 to 4 overnight.") is None
+
+
+def test_every_scale_names_which_way_better_runs():
+    assert all(scale.better_is in (-1, 1) for scale in THE_SCALES_A_WORD_IS_READ_ON)

@@ -22,6 +22,21 @@ a visit measured no such thing -- EV000187's urine output -- the unsupported sec
 rather than a new one arriving to replace it. One repair follows through: PT000393's creatinine is
 stated twice, and correcting the Day 2 clause leaves the Day 3 line to be corrected with it.
 
+A word can also be denied by a scale rather than by a direction. "His early warning score improved
+from 2 to 3" states both of its figures and still cannot be read against them without knowing
+which way the scale runs: a rising early warning score is a worsening patient, as a rising pain
+score, CURB-65 or qSOFA is, while a rising Glasgow coma score or saturation is a recovering one.
+Forty-two clauses in the two cohorts name a scale and both of its figures, and one of them moves
+against the word beside it -- PT000210's, whose own observation chart records 2, 2, 2 and then 3
+through the first twenty-four hours, beside a sentence that notes the modest rise in blood
+pressure in the same breath.
+
+Two refusals earn their place. A clause has to be read inside its own commas, or "SpO2 improved to
+95 % and RR fell to 18" reads as ninety-five falling to eighteen, which is twenty-two clauses of
+these forty-two. And a saturation measured on different oxygen is not two readings of one scale:
+"SpO2 improved from 97 % on supplemental O2 to 96 % on room air" is a patient who no longer needs
+the oxygen, and says so.
+
 Usage:
     python src/sampling/let_a_trend_run_the_way_its_figures_do.py [--dry-run]
 """
@@ -89,6 +104,11 @@ AS_THE_TREND_IS_REDRAWN: Dict[str, Tuple[AsTheTrendIsRedrawn, ...]] = {
             "creatinine fell from 0.6 mg/dL to 1.1 mg/dL",
             "creatinine rose from 0.6 mg/dL to 1.1 mg/dL, remaining within the reference range",
             "both figures are drawn in this visit and 1.1 is the later of the two"),
+        AsTheTrendIsRedrawn(
+            "PT000210", 18,
+            "early warning score improved from 2 to 3 despite a modest rise in blood pressure",
+            "early warning score rose from 2 to 3 with a modest rise in blood pressure",
+            "a score where a higher figure is a worse patient, called an improvement as it rose"),
         AsTheTrendIsRedrawn(
             "PT000266", 9,
             "Daily weight fell from 76.7 kg to 77.6 kg",
@@ -289,6 +309,75 @@ def the_direction_its_figures_deny(sentence: str) -> Optional[Tuple[str, str]]:
             return "a fall", clause
         if rose and second < first:
             return "a rise", clause
+    return None
+
+
+# A scale a direction word cannot be read on without knowing which way it runs. A rising early
+# warning score is a worsening patient and a rising saturation is a recovering one, so "improved"
+# beside two figures says something about each only once the scale is known. The sign is which way
+# a better patient moves the figure.
+class AsTheScaleRuns(NamedTuple):
+    """One scale a reader has to know the direction of, and which way better is."""
+
+    named: str
+    reads_as: str
+    better_is: int
+
+
+THE_SCALES_A_WORD_IS_READ_ON: Tuple[AsTheScaleRuns, ...] = (
+    AsTheScaleRuns(r"(?:early[\s\u2011-]*warning[\s\u2011-]*score|\bEWS\b)",
+                   "an early warning score", -1),
+    AsTheScaleRuns(r"pain(?:\s*scores?)?", "a pain score", -1),
+    AsTheScaleRuns(r"CURB[\s\u2011-]*65", "a CURB-65 score", -1),
+    AsTheScaleRuns(r"qSOFA", "a qSOFA score", -1),
+    AsTheScaleRuns(r"(?:GCS|Glasgow[\s\u2011-]*coma[\s\u2011-]*(?:score|scale))",
+                   "a Glasgow coma score", +1),
+    AsTheScaleRuns(r"(?:SpO\u2082|SpO2|oxygen[\s\u2011-]*saturation|saturations?)",
+                   "an oxygen saturation", +1),
+)
+A_BETTER_PATIENT = re.compile(r"\b(?:improv\w*|better|recover\w*|settl\w*)\b", re.I)
+A_WORSE_PATIENT = re.compile(r"\b(?:worsen\w*|deteriorat\w*)\b", re.I)
+# The oxygen a saturation was measured on. A saturation of 96 on room air is a better patient than
+# one of 97 on supplemental oxygen, so a clause that names a change in what the patient is
+# breathing is not read against its two figures at all.
+WHAT_THE_PATIENT_IS_BREATHING = re.compile(
+    r"\b(?:room air|supplemental|nasal cannula|nasal prongs|face mask|ventilator|FiO\u2082|FiO2|"
+    r"\d+\s*L(?:/min)?\b|O\u2082|oxygen therapy|weaned)\b", re.I)
+# Within one clause, so that "improved to 95 % and RR fell to 18" is not read as 95 falling to 18.
+WITHIN_ONE_CLAUSE = r"[^.;,]"
+
+
+def _as_the_scale_reads(scale: AsTheScaleRuns) -> re.Pattern:
+    """A claim about one scale, from one figure to another, inside a single clause."""
+    return re.compile(
+        r"((?:" + scale.named + r")" + WITHIN_ONE_CLAUSE + r"{0,40}?\bfrom\s*(\d{1,3})"
+        r"(?:\s*/\s*\d+)?\s*%?\s*" + WITHIN_ONE_CLAUSE + r"{0,40}?\bto\s*"
+        r"(?:\u2264\s*)?(\d{1,3}))", re.I)
+
+
+def the_scale_its_word_denies(sentence: str) -> Optional[Tuple[str, str]]:
+    """The scale a sentence moves against the word beside it, where it does.
+
+    Args:
+        sentence: One sentence of a note.
+
+    Returns:
+        What the clause claims and the clause itself, or `None` where its figures agree with it.
+    """
+    for scale in THE_SCALES_A_WORD_IS_READ_ON:
+        for found in _as_the_scale_reads(scale).finditer(sentence):
+            clause = found.group(1)
+            first, second = int(found.group(2)), int(found.group(3))
+            better, worse = A_BETTER_PATIENT.search(clause), A_WORSE_PATIENT.search(clause)
+            if first == second or bool(better) == bool(worse):
+                continue
+            if " and " in clause.lower() or WHAT_THE_PATIENT_IS_BREATHING.search(clause):
+                continue
+            moved = 1 if second > first else -1
+            if better and moved * scale.better_is < 0:
+                return f"{scale.reads_as} called an improvement", clause
+            if worse and moved * scale.better_is > 0:
+                return f"{scale.reads_as} called a deterioration", clause
     return None
 
 
