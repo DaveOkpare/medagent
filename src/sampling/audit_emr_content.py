@@ -308,7 +308,7 @@ _A_HIGHLIGHT_THAT_PROMISES_NOTHING = re.compile(
     r"pending|prn|needed|required|indicated|necessarily|routinely|appropriate|per|e\.g\.|"
     r"continue|continued|ongoing|previously|established|maintain\w*|titrat\w*|avoid\w*|"
     r"identification|hold|stop|withhold|discontinu\w*|cease\w*|consult\w*|possible|"
-    r"not)\b", re.I)
+    r"prepar\w*|not)\b", re.I)
 
 # What the plan writes where the note names the member it picked. A highlight names a CLASS --
 # "Intravenous loop diuretic" -- and the chart names furosemide, so matching on words alone
@@ -413,8 +413,8 @@ _A_STUDY_THE_CORPUS_FILES_ELSEWHERE = re.compile(
 # neither is a specimen sent to a laboratory, so lab_results is the wrong place to look for them.
 _A_RESULT_NO_LABORATORY_REPORTS = re.compile(
     r"\b(?:peak expiratory flow|urine output|ecg|ekg|electrocardiogra\w*|echocardiogra\w*|"
-    r"radiograph\w*|angiogra\w*|ultrasound|ultrasonogra\w*|tomogra\w*|x-?ray|mri|"
-    r"endoscopy|biopsy)\b", re.I)
+    r"radiograph\w*|angiogra\w*|ultrasound|ultrasonogra\w*|tomogra\w*|"
+    r"x[\u2010\u2011-]?ray|mri|\bct\b|endoscopy|biopsy)\b", re.I)
 
 # What a finding named in prose is measured by. A lab highlight may state the result rather than
 # the test -- "CRP markedly elevated", "Metabolic acidosis (anion gap elevated)" -- and the panel
@@ -497,10 +497,21 @@ _THE_ANALYTES_A_FINDING_NAMES: Dict[tuple, tuple] = {
     ("metabolic", "panel"): ("sodium", "potassium", "chloride", "bicarbonate", "urea",
                              "creatinine", "glucose"),
     ("platelet",): ("platelet",),
-    # A token needs three letters, so "PT prolonged" yields the one word "prolonged" and the
-    # coagulation screen beside it goes unread. Every other highlight using the word says
-    # "prolonged course" of a diarrhoea, where no coagulation screen was run to excuse.
-    ("prolonged",): ("prothrombin", "normalised ratio", "thromboplastin"),
+}
+
+# The short labels the word pattern above cannot see. A token needs three letters, so "pH 6.74"
+# yields no word at all and "PT prolonged" yields only "prolonged", leaving the blood gas and the
+# coagulation screen beside them unread -- 122 highlights write a measurement this way. Each is
+# keyed on the label as the plan writes it and holds the words the record names the measurement
+# with, matched whole so that "CK" is not read inside "neck". "K" is deliberately absent: the one
+# medication highlight writing it means vitamin K, which potassium would wrongly excuse.
+_WHAT_A_SHORT_LABEL_IS_MEASURED_BY: Dict[str, tuple] = {
+    "ph": ("blood gas", "base excess", "urinalysis", "dipstick"),
+    "pt": ("prothrombin", "coagulation"),
+    "hb": ("haemoglobin", "hemoglobin"),
+    "ck": ("ck", "creatine kinase"),
+    "na": ("sodium",),
+    "cl": ("chloride",),
 }
 
 # What a study highlight may name instead of the words the record writes the study with. The
@@ -554,7 +565,27 @@ def _the_chart_records_it(highlight: str, recorded: str, families: Dict[tuple, t
     written = recorded.lower()
     if _tokens(highlight) & _tokens(recorded):
         return True
+    if _a_short_label_is_measured_in(highlight, written):
+        return True
     return any(member in written for member in _the_members_a_class_names(highlight, families))
+
+
+def _a_short_label_is_measured_in(highlight: str, written: str) -> bool:
+    """Whether a highlight's one- or two-letter label names something the record measures.
+
+    Args:
+        highlight: One `key_highlights` entry.
+        written: The names the record gives the things of that category, lowercased.
+
+    Returns:
+        Whether the record measures what a short label in the highlight names.
+    """
+    for label, measured in _WHAT_A_SHORT_LABEL_IS_MEASURED_BY.items():
+        if not re.search(rf"\b{label}\b", highlight, re.I):
+            continue
+        if any(re.search(rf"\b{re.escape(name)}\b", written) for name in measured):
+            return True
+    return False
 
 
 def _the_diagnoses_the_chart_has_nowhere(key_highlights: Dict[str, List[str]],
@@ -593,11 +624,30 @@ def _the_panels_the_visit_did_not_run(key_highlights: Dict[str, List[str]],
             and not _the_chart_records_it(hl, labs, _THE_ANALYTES_A_FINDING_NAMES)]
 
 
+def _the_studies_a_visit_is_written_with(event: Dict[str, Any]) -> str:
+    """Every study one visit records, wherever it files them.
+
+    Forty-eight radiology reports are filed as lab panels rather than imaging records -- nineteen
+    of them named "Chest X-ray" -- so reading the imaging block alone misses the film the highlight
+    is asking after.
+
+    Args:
+        event: One visit.
+
+    Returns:
+        The names and findings of its studies, in one string.
+    """
+    written = [" ".join(str(study.get(field) or "") for field in _WHAT_A_STUDY_IS_WRITTEN_WITH)
+               for study in event.get("imaging_results", [])]
+    written += [panel["panel_name"] for panel in event.get("lab_results", [])
+                if _A_RESULT_NO_LABORATORY_REPORTS.search(panel["panel_name"])]
+    return " ".join(written)
+
+
 def _the_studies_the_visit_did_not_take(key_highlights: Dict[str, List[str]],
                                         event: Dict[str, Any]) -> List[str]:
     """Every highlighted study the visit has no imaging record of."""
-    imaging = " ".join(" ".join(str(r.get(field) or "") for field in _WHAT_A_STUDY_IS_WRITTEN_WITH)
-                       for r in event.get("imaging_results", []))
+    imaging = _the_studies_a_visit_is_written_with(event)
     return [f"imaging_highlight '{hl}' has no matching imaging_results entry"
             for hl in key_highlights.get("imaging_highlights", [])
             if not _A_HIGHLIGHT_THAT_PROMISES_NOTHING.search(hl)

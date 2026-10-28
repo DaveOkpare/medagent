@@ -314,3 +314,51 @@ def test_a_class_key_is_read_inside_the_word_that_holds_it():
                                                      _THE_ANALYTES_A_FINDING_NAMES)
     assert _the_members_a_class_names("Sodium 131 mmol/L",
                                       _THE_DRUGS_A_CLASS_IS_WRITTEN_WITH) == set()
+
+
+@pytest.mark.parametrize("highlight, panel, metric", [
+    ("pH 6.74", "Arterial Blood Gas", "pH"),
+    ("pH 7.08 (severe acidosis)", "Arterial Blood Gas", "Base Excess"),
+    ("Hb 6.2 g/dL", "Full Blood Count", "Hemoglobin"),
+    ("CK markedly raised", "Muscle Enzymes", "CK"),
+    ("Na 118 mmol/L", "Electrolytes and Renal Function", "Sodium"),
+])
+def test_a_short_label_reaches_the_panel_that_measures_it(highlight, panel, metric):
+    """A token needs three letters, so "pH 6.74" yields no word for the panel to be matched on."""
+    event = {"metadata": {"diagnoses": []},
+             "lab_results": [{"panel_name": panel, "metrics": [{"name": metric}]}]}
+    assert check_key_highlights({"lab_highlights": [highlight]}, event, "") == []
+
+
+def test_a_short_label_is_not_read_inside_a_longer_word():
+    """"CK" must not be met by a neck ultrasound, nor "pH" by a phosphate."""
+    event = {"metadata": {"diagnoses": []},
+             "lab_results": [{"panel_name": "Bone Profile", "metrics": [{"name": "Phosphate"}]}]}
+    assert check_key_highlights({"lab_highlights": ["pH 7.08"]}, event, "")
+
+
+def test_vitamin_k_is_not_met_by_a_potassium_order():
+    """The one medication highlight writing a bare "K" means vitamin K, not the electrolyte."""
+    event = {"metadata": {"diagnoses": []},
+             "medications": [{"drug_name": "potassium chloride"}]}
+    assert check_key_highlights({"medication_highlights": ["IV vitamin K"]}, event, "")
+
+
+def test_a_preparation_for_a_transfusion_claims_nothing_was_given():
+    event = {"metadata": {"diagnoses": []}, "medications": [{"drug_name": "artesunate"}]}
+    assert check_key_highlights(
+        {"medication_highlights": ["Preparation for packed red blood cell transfusion"]},
+        event, "") == []
+
+
+def test_a_film_filed_as_a_lab_panel_still_answers_its_own_highlight():
+    """Forty-eight radiology reports are filed as lab panels, nineteen of them chest films."""
+    event = {"metadata": {"diagnoses": []},
+             "lab_results": [{"panel_name": "Chest X\u2011ray",
+                              "metrics": [{"name": "Report"}]}],
+             "imaging_results": [{"modality": "Computed Tomography (CT)",
+                                  "anatomical_site": "Head", "view": "Axial",
+                                  "description": "Normal", "clinical_impression": "Normal"}]}
+    assert check_key_highlights(
+        {"imaging_highlights": ["Chest X\u2011ray: repeated through the stay"]}, event, "") == []
+

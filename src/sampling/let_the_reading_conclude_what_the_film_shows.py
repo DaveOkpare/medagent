@@ -402,20 +402,28 @@ AS_THE_STUDY_SHOULD_READ: Dict[str, Tuple[Tuple[int, int, str, str, str], ...]] 
 # showed a congestion that had cleared by the second day, PT000349's say the pre-operative scan
 # showed a left cholesteatoma reaching the mastoid with no intracranial extension, and PT001124's
 # operative log says a uniplanar external fixator was applied across the tibia.
+#
+# PT000135's and PT000349's descriptions carry a finding their prose does not:
+# `let_a_radiology_report_be_filed_as_a_study` found each film filed a second time as a lab
+# panel, and the duplicate named a cardiomegaly, an unchanged cardiac silhouette, the attic
+# involvement of the cholesteatoma and the absence of a lateral sinus thrombosis. Those are
+# written here, where the description is owned, rather than left to be dropped with the panel.
 AS_THE_STUDY_IS_FILED: Dict[str, Tuple[Tuple[int, int, Dict[str, str]], ...]] = {
-    "PT000135": ((18, 0, {"description": "Mild pulmonary vascular congestion in both lower zones",
+    "PT000135": ((18, 0, {"description": "Mild pulmonary vascular congestion in both lower "
+                                         "zones, mild cardiomegaly, no infiltrates",
                           "clinical_impression": "Mild pulmonary congestion"}),
                  (18, 1, {"description": "Lung fields clear, the previous congestion no longer "
-                                         "seen",
+                                         "seen, cardiac silhouette unchanged",
                           "clinical_impression": "Congestion no longer present"})),
     "PT000201": ((2, 0, {"description": "No haemorrhage, mass effect or hydrocephalus",
                          "clinical_impression": "No acute intracranial abnormality"}),),
     "PT000337": ((8, 0, {"description": "Single hypoechoic lesion 5 cm in the right lobe "
                                         "consistent with amoebic liver abscess",
                          "clinical_impression": "Right lobe amoebic liver abscess, single"}),),
-    "PT000349": ((4, 0, {"description": "Left‑sided cholesteatoma extending into the mastoid "
-                                        "with erosion of the ossicular chain, no intracranial "
-                                        "extension",
+    "PT000349": ((4, 0, {"description": "Left‑sided cholesteatoma involving the attic and "
+                                        "extending into the mastoid with erosion of the "
+                                        "ossicular chain, no intracranial extension or lateral "
+                                        "sinus thrombosis",
                          "clinical_impression": "Left cholesteatoma with mastoid extension"}),),
     "PT000917": ((1, 0, {"modality": "Ultrasonography (US)", "anatomical_site": "Abdomen",
                          "description": "Single 6‑cm hypoechoic lesion in the right hepatic "
