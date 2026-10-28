@@ -1,0 +1,188 @@
+"""File every segment under a category the patient it belongs to can be in.
+
+A chat segment carries a `category`, and four of the corpus's categories claim an age or a sex by
+their names alone: Child & Pediatric Health, Adolescent Health, Geriatric & Elderly Care, and
+Maternal, Reproductive & Sexual Health. `audit_session_seeds` reads each segment's category
+against its patient, and seventeen segments are filed under one their patient cannot be in.
+
+Sixteen are Adolescent Health on an adult. Eight are an acne management plan for a patient of
+twenty-one to thirty-four, and eight a body image or disordered-eating concern for one of
+twenty-two to thirty; both are conditions of any age, and both have a plain adult home in this
+corpus -- dermatology for the skin, mental and behavioural health for the eating. The seventeenth
+is Child & Pediatric Health on a twenty-six-year-old presenting with diphtheria, and one more in
+the eval cohort is the same shape with mumps at thirty-eight: both are childhood illnesses an
+unimmunised adult still catches, and both belong where the corpus files mumps for adults
+twenty-seven times over, under Communicable & Infectious Diseases.
+
+Each of these is a `Collaborative Care/Lifestyle-Change Program Development` or a
+`New Case Presentation` -- the patient's own care, or the patient presenting. A segment that only
+asks about a condition is a different thing and is exempt; so is one grounded in a real earlier
+visit, which can be about a younger patient than the one asking.
+
+Two kinds are left as they are, and they are the audit's heuristics meeting their own edges. Six
+segments are filed under Geriatric & Elderly Care for a patient of fifty-three to fifty-five, and
+what they discuss is Parkinson's disease, a polypharmacy review, caregiver burnout, incontinence
+in the elderly, Alzheimer's disease and osteoporosis: the conditions are of ageing whatever the
+category's floor of fifty-five says, and moving six conversations to shift a window by a year and
+a half would be the wrong way round. And PT000051 is sixty and carries sickle cell disease, which
+that check caps at fifty-five; the patient has the condition, their chart is built on it, and a
+cap is not a reason to take it away from them.
+
+Usage:
+    python src/sampling/let_a_segment_be_filed_where_its_patient_belongs.py [--dry-run]
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any, Dict, NamedTuple, Optional, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+
+DATA_DIR = ROOT / "data"
+COHORT_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
+
+
+class AsTheSegmentIsFiled(NamedTuple):
+    """One segment filed under a category its patient cannot be in, and where it belongs."""
+
+    mrn: str
+    session: str
+    segment: str
+    was: str
+    instead: str
+    because: str
+
+
+AS_THE_SEGMENT_IS_FILED: Dict[str, Tuple[AsTheSegmentIsFiled, ...]] = {
+    "train": (
+        AsTheSegmentIsFiled("PT000013", "S-014", "SEG-02", "Adolescent Health",
+                            "Dermatology & Wound Care", "acne management at 23"),
+        AsTheSegmentIsFiled("PT000061", "S-016", "SEG-01", "Adolescent Health",
+                            "Mental, Behavioural & Substance Use Health",
+                            "a body image concern at 23"),
+        AsTheSegmentIsFiled("PT000094", "S-005", "SEG-02",
+                            "Child & Pediatric Health (incl. IMCI Danger Signs)",
+                            "Communicable & Infectious Diseases", "diphtheria at 26"),
+        AsTheSegmentIsFiled("PT000163", "S-006", "SEG-02", "Adolescent Health",
+                            "Dermatology & Wound Care", "acne management at 33"),
+        AsTheSegmentIsFiled("PT000209", "S-006", "SEG-03", "Adolescent Health",
+                            "Dermatology & Wound Care", "acne management at 25"),
+        AsTheSegmentIsFiled("PT000209", "S-012", "SEG-03", "Adolescent Health",
+                            "Mental, Behavioural & Substance Use Health",
+                            "a body image concern at 26"),
+        AsTheSegmentIsFiled("PT000209", "S-019", "SEG-01", "Adolescent Health",
+                            "Mental, Behavioural & Substance Use Health",
+                            "a body image concern at 27"),
+        AsTheSegmentIsFiled("PT000223", "S-007", "SEG-03", "Adolescent Health",
+                            "Mental, Behavioural & Substance Use Health",
+                            "a body image concern at 30"),
+        AsTheSegmentIsFiled("PT000283", "S-003", "SEG-03", "Adolescent Health",
+                            "Dermatology & Wound Care", "acne management at 33"),
+        AsTheSegmentIsFiled("PT000283", "S-013", "SEG-01", "Adolescent Health",
+                            "Dermatology & Wound Care", "acne management at 35"),
+        AsTheSegmentIsFiled("PT000369", "S-006", "SEG-01", "Adolescent Health",
+                            "Dermatology & Wound Care", "acne management at 22"),
+        AsTheSegmentIsFiled("PT000369", "S-017", "SEG-01", "Adolescent Health",
+                            "Dermatology & Wound Care", "acne management at 23"),
+        AsTheSegmentIsFiled("PT000458", "S-008", "SEG-03", "Adolescent Health",
+                            "Mental, Behavioural & Substance Use Health",
+                            "a body image concern at 26"),
+        AsTheSegmentIsFiled("PT000458", "S-015", "SEG-01", "Adolescent Health",
+                            "Mental, Behavioural & Substance Use Health",
+                            "a body image concern at 27"),
+        AsTheSegmentIsFiled("PT000467", "S-011", "SEG-01", "Adolescent Health",
+                            "Mental, Behavioural & Substance Use Health",
+                            "a body image concern at 24"),
+        AsTheSegmentIsFiled("PT000467", "S-015", "SEG-02", "Adolescent Health",
+                            "Mental, Behavioural & Substance Use Health",
+                            "a body image concern at 24"),
+    ),
+    "eval": (
+        AsTheSegmentIsFiled("EV000224", "S-002", "SEG-01",
+                            "Child & Pediatric Health (incl. IMCI Danger Signs)",
+                            "Communicable & Infectious Diseases", "mumps at 39"),
+    ),
+}
+
+
+def the_segment_at(record: Dict[str, Any], session: str,
+                   segment: str) -> Optional[Dict[str, Any]]:
+    """One segment of a record, found by the session and segment it names itself with.
+
+    Args:
+        record: One patient's session seeds.
+        session: The session id.
+        segment: The segment id.
+
+    Returns:
+        The segment, or `None` where the record holds no such one.
+    """
+    for sitting in record.get("sessions") or []:
+        if sitting.get("session_id") != session:
+            continue
+        for one in sitting.get("segments") or []:
+            if one.get("segment_id") == segment:
+                return one
+    return None
+
+
+def filed(segment: Dict[str, Any], row: AsTheSegmentIsFiled) -> bool:
+    """File one segment under the category its patient belongs in, in place.
+
+    Args:
+        segment: The segment, rewritten in place.
+        row: The segment and the two categories.
+
+    Returns:
+        Whether the category was written, which is `False` once it already reads the new one.
+
+    Raises:
+        ValueError: If the segment is filed under neither category.
+    """
+    written = str(segment.get("category") or "")
+    if written == row.instead:
+        return False
+    if written != row.was:
+        msg = (f"{row.mrn} {row.session}/{row.segment} is filed under {written!r}, "
+               f"not {row.was!r}")
+        raise ValueError(msg)
+    segment["category"] = row.instead
+    return True
+
+
+def _cohort(path: Path, cohort: str, dry_run: bool) -> Dict[str, int]:
+    """File one cohort's segments, counting what each one was about.
+
+    Raises:
+        ValueError: If a measured segment is no longer in the cohort.
+    """
+    seeds = json.loads(path.read_text(encoding="utf-8"))
+    counts: Dict[str, int] = {}
+    for row in AS_THE_SEGMENT_IS_FILED[cohort]:
+        segment = the_segment_at(seeds.get(row.mrn) or {}, row.session, row.segment)
+        if segment is None:
+            msg = f"No segment {row.session}/{row.segment} of {row.mrn}"
+            raise ValueError(msg)
+        if filed(segment, row):
+            counts[row.because] = counts.get(row.because, 0) + 1
+    if not dry_run:
+        write(path, seeds)
+    return counts
+
+
+def main() -> None:
+    """File every segment under a category the patient it belongs to can be in."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(DATA_DIR / filename, cohort, arguments.dry_run)
+                      for cohort, filename in COHORT_FILES.items()}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

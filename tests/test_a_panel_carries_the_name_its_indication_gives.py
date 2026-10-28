@@ -15,10 +15,13 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from data.corpus_files import DATA_DIR
 from sampling.let_a_panel_carry_the_name_its_indication_gives import (
-    COHORT_FILES, has_no_name, named, the_name_and_when, the_panels_that_were_run)
+    COHORT_FILES, has_no_name, named, the_highlights_that_name_a_test, the_name_and_when,
+    the_panels_that_were_run)
 
-THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
-              for cohort, filename in COHORT_FILES.items()}
+THE_CHARTS = {cohort: json.loads((DATA_DIR / chart).read_text(encoding="utf-8"))
+              for cohort, (_, chart) in COHORT_FILES.items()}
+THE_RECORDS = {cohort: json.loads((DATA_DIR / seeds).read_text(encoding="utf-8"))
+               for cohort, (seeds, _) in COHORT_FILES.items()}
 A_PANEL_WORTH_TRUSTING = {"train": 10000, "eval": 2000}
 
 
@@ -103,3 +106,31 @@ def test_a_named_panel_with_no_result_is_kept():
 def test_a_visit_with_no_panels_drops_nothing():
     assert the_panels_that_were_run({}) == 0
     assert the_panels_that_were_run({"lab_results": []}) == 0
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_RECORDS))
+def test_no_highlight_names_no_test_at_all(cohort):
+    nameless = [(patient["mrn_no"], entry.get("event_index"), line)
+                for patient in THE_RECORDS[cohort]
+                for entry in patient.get("expected_event_timeline") or []
+                for line in (entry.get("key_highlights") or {}).get("lab_highlights") or []
+                if has_no_name({"panel_name": line.split(":", 1)[0]})]
+    assert nameless == []
+
+
+def test_a_highlight_naming_no_test_is_dropped_with_its_panel():
+    entry = {"key_highlights": {"lab_highlights": [
+        "Full Blood Count: repeated through the stay", "None: repeated through the stay"]}}
+    assert the_highlights_that_name_a_test(entry) == 1
+    assert entry["key_highlights"]["lab_highlights"] == [
+        "Full Blood Count: repeated through the stay"]
+
+
+def test_an_entry_whose_highlights_all_name_a_test_is_left_alone():
+    entry = {"key_highlights": {"lab_highlights": ["Full Blood Count: within normal limits"]}}
+    assert the_highlights_that_name_a_test(entry) == 0
+
+
+def test_an_entry_with_no_highlights_drops_nothing():
+    assert the_highlights_that_name_a_test({}) == 0
+    assert the_highlights_that_name_a_test({"key_highlights": {"lab_highlights": []}}) == 0

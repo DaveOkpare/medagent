@@ -13,7 +13,9 @@ sample was drawn, which is what makes a serial panel's trend readable.
 The other two hold no metrics either. PT000111's eighth visit already reports six arterial gases,
 three blood counts and two C-reactive proteins, and PT000428's twentieth a liver function test and
 a blood count; the nameless twelfth and first are empty shells beside them. A panel with no name
-and no result is not a panel that was run, so both are dropped.
+and no result is not a panel that was run, so both are dropped -- and PT000111's timeline
+summarises that shell as "None: repeated through the stay", a highlight naming no test at all,
+which goes with the panel it was about.
 
 Usage:
     python src/sampling/let_a_panel_carry_the_name_its_indication_gives.py [--dry-run]
@@ -32,7 +34,9 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import write
 
 DATA_DIR = ROOT / "data"
-COHORT_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
+COHORT_FILES = {"train": ("patients.json", "emr.json"),
+                "eval": ("patient_eval.json", "emr_eval.json")}
+WHERE_RESULTS_GO = "lab_highlights"
 # A panel that says it has no name, in each of the ways the corpus says it.
 IT_HAS_NO_NAME = re.compile(r"^\s*(?:none|null|)\s*$", re.I)
 # An indication that opens with the panel's name and then says when it was drawn, parted by a dash.
@@ -94,11 +98,42 @@ def the_panels_that_were_run(event: Dict[str, Any]) -> int:
     return dropped
 
 
-def _cohort(path: Path, dry_run: bool) -> Dict[str, int]:
+def the_highlights_that_name_a_test(entry: Dict[str, Any]) -> int:
+    """Drop one timeline entry's highlights that name no test at all, in place.
+
+    A highlight reads "<panel>: <what it showed>", so one reading "None: repeated through the
+    stay" summarises nothing. PT000111's does, about the nameless empty panel this pass drops.
+
+    Args:
+        entry: One timeline entry, whose highlights are rewritten in place.
+
+    Returns:
+        How many were dropped.
+    """
+    highlights = (entry.get("key_highlights") or {}).get(WHERE_RESULTS_GO)
+    if not highlights:
+        return 0
+    kept = [line for line in highlights
+            if not has_no_name({"panel_name": line.split(":", 1)[0]})]
+    dropped = len(highlights) - len(kept)
+    entry["key_highlights"][WHERE_RESULTS_GO] = kept
+    return dropped
+
+
+def the_entry_at(timeline: Any, at: Any) -> Optional[Dict[str, Any]]:
+    """One entry of a record's timeline, found by the event index it numbers itself with."""
+    return next((entry for entry in timeline or [] if entry.get("event_index") == at), None)
+
+
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Name one cohort's nameless panels and drop the empty ones."""
-    chart = json.loads(path.read_text(encoding="utf-8"))
+    seeds_file, chart_file = COHORT_FILES[cohort]
+    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+    by_record = {patient["mrn_no"]: patient for patient in seeds}
     counts: Dict[str, int] = {}
-    for events in chart.values():
+    for mrn, events in chart.items():
+        patient = by_record.get(mrn) or {}
         for event in events:
             for panel in event.get("lab_results") or []:
                 what = named(panel)
@@ -108,8 +143,15 @@ def _cohort(path: Path, dry_run: bool) -> Dict[str, int]:
             if dropped:
                 counts["a nameless panel with no result at all"] = counts.get(
                     "a nameless panel with no result at all", 0) + dropped
+            entry = the_entry_at(patient.get("expected_event_timeline"),
+                                 (event.get("metadata") or {}).get("event_index"))
+            orphaned = the_highlights_that_name_a_test(entry) if entry else 0
+            if orphaned:
+                counts["a highlight naming no test at all"] = counts.get(
+                    "a highlight naming no test at all", 0) + orphaned
     if not dry_run:
-        write(path, chart)
+        write(DATA_DIR / chart_file, chart)
+        write(DATA_DIR / seeds_file, seeds)
     return counts
 
 
@@ -118,8 +160,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
-    print(json.dumps({cohort: _cohort(DATA_DIR / filename, arguments.dry_run)
-                      for cohort, filename in COHORT_FILES.items()}, indent=1))
+    print(json.dumps({cohort: _cohort(cohort, arguments.dry_run)
+                      for cohort in COHORT_FILES}, indent=1))
 
 
 if __name__ == "__main__":
