@@ -1,15 +1,18 @@
 """Let an acuity say what kind of presentation its visit is.
 
 `MetadataEvent.acuity` is assembled programmatically from the `EncounterPlanItem` it was expanded
-from, so the two cannot disagree -- and in twenty-three visits they do, fourteen in the train
+from, so the two cannot disagree -- and in twenty-two visits they do, thirteen in the train
 cohort and nine in eval, which `audit_emr_content` does not read. The audit auto-fixes every train
 drift to the plan on the grounds that the plan is authoritative. That is right thirteen times out
-of fourteen, and in eval the plan is the stale side more often than not, so all twenty-three are
+of thirteen, and in eval the plan is the stale side more often than not, so all twenty-two are
 settled by hand instead.
 
-Fifteen records hold a chronic label on an illness nobody has chronically. `schema/base.py` states
+PT000355's visit 14 is settled by `let_a_severity_say_how_sick_this_encounter_is` instead, because
+its acuity, its severity and its plan's own summary all answer to the same reading of the visit.
+
+Fourteen records hold a chronic label on an illness nobody has chronically. `schema/base.py` states
 the rule itself: a chronic acuity "is a null label with no chronic condition to be stable about". A
-dog bite whose post-exposure prophylaxis is complete, a cholera with some dehydration, a
+cholera with some dehydration, a
 meningococcal meningitis, an enteric fever with suspected perforation, a typhoid fever and a
 bacterial meningitis under treatment are all acute illnesses, and a tuberculous lymphadenitis
 admitted to an inpatient ward at severe is not a routine follow-up either. Three more are an
@@ -79,8 +82,6 @@ AS_THE_RECORD_IS_SETTLED: Dict[str, Tuple[AsTheAcuityIsSettled, ...]] = {
                              "a meningococcal meningitis called chronic"),
         AsTheAcuityIsSettled("PT000325", 7, CHRONIC_STABLE, ACUTE_NEW,
                              "a cholera with dehydration called chronic"),
-        AsTheAcuityIsSettled("PT000355", 14, CHRONIC_DECOMPENSATED, ACUTE_NEW,
-                             "severe dog bite injuries called chronic"),
         AsTheAcuityIsSettled("PT000386", 11, CHRONIC_STABLE, CHRONIC_DECOMPENSATED,
                              "a worsening spinal tuberculosis called a routine follow-up"),
         AsTheAcuityIsSettled("PT000393", 4, CHRONIC_DECOMPENSATED, SUBACUTE,
