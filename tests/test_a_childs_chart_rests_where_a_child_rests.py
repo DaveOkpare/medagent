@@ -1,27 +1,22 @@
-"""What a child's observation chart relaxes to, measured and recorded rather than repaired.
+"""No child's chart rests below a rate a child of that age can hold.
 
-A paediatric recovery series in this corpus starts at a correctly raised reading and declines
-smoothly -- and the decline is modelled on an adult's resting rate, so the tail lands below anything
-a child of that age can be. PT000305 is four and three quarters and his cellulitis chart runs a
-pulse of 132 down to 80 and a respiratory rate of 26 down to 13, where his own outpatient visits at
-four and eleven months put him at a pulse of 100 to 106 and a rate of 20 to 24. EV000096 is three
-weeks old and his gastroenteritis chart ends at a pulse of 70 and a rate of 26, where the corpus's
-own well infants under three months sit at a median pulse of 140 and a median rate of 45.
+A paediatric recovery series used to start at a correctly raised reading and decline toward an
+adult's resting rate, so its tail landed below anything a child of that age could be. PT000019 is
+sixteen days old and his chart ran a pulse of 157 down to 86 and a respiratory rate of 52 down to
+24. `let_a_childs_chart_rest_where_a_child_rests` rescaled sixty-three charts and five single
+visits, keeping each admission reading and the shape of each decline and landing the tail on the
+resting rate the corpus's own well children of that age hold.
 
-The footprint is the reason this is a measurement and not a pass. Read against the tenth percentile
-of the corpus's own well-child readings for each age band, 1,320 pulses and 778 respiratory rates
-sit below the floor, across 133 paediatric patients. Repairing that means re-deriving the recovery
-tail of a hundred and forty-one charts, which is generation rather than correction, and clamping
-only the few readings that breach a hard physiological limit would be arbitrary -- there is no
-reason to move a neonate's pulse of 70 and leave the 85 beside it.
+This test carries both readings of the result. The hard one is an invariant: no reading anywhere in
+a paediatric record sits below the lowest resting rate a child of that band can hold, except one
+that is a finding rather than a drift. The soft one is a census against the tenth percentile of the
+corpus's own well-child readings, which is stricter than physiology and still passed by 710 pulses
+and 420 rates -- an ill child legitimately rests below where a well one does, so that figure is
+recorded rather than driven to nought.
 
-So the figures are pinned here. They are a census of the corpus as it stands, not an invariant: if
-a later pass re-derives these series the numbers come down and this test says so, and if something
-makes them worse it says that too.
-
-Three readings that breach a hard limit are deliberate findings and named so nobody clamps them:
-PT000136's respiratory rate of 6 in alcohol-induced respiratory failure, PT000362's rate of 8 in a
-paediatric drug overdose, and PT000100's rate of 72 in severe pneumonia with respiratory distress.
+PT000362's visit 15 is the one exemption, and it is named so nobody lifts it: a respiratory rate of
+8 in an accidental paediatric drug overdose graded life-threatening, stated in the note beside a
+pulse of 138 and a pressure of 80/50. That is respiratory depression, which is the diagnosis.
 """
 
 import json
@@ -54,13 +49,16 @@ THE_BANDS_A_CHILD_RESTS_IN = ((0.25, "under 3 months"), (1, "3-12 months"), (3, 
 AS_A_WELL_VISIT_IS_GRADED = ("Mild", "Stable")
 AS_AN_OUTPATIENT_SETTING_IS_NAMED = "Outpatient"
 A_WELL_READING_WORTH_A_FLOOR = 5
-# What the corpus holds today, read against the tenth percentile of its own well-child readings.
-PULSES_BELOW_THE_FLOOR = 1320
-RATES_BELOW_THE_FLOOR = 778
+# What the corpus holds against the tenth percentile of its own well-child readings, which is
+# stricter than physiology: an ill child rests below where a well one does.
+PULSES_BELOW_THE_FLOOR = 710
+RATES_BELOW_THE_FLOOR = 420
 # Distinct patients. A child who crosses a band between visits is one patient, not two.
-PATIENTS_WITH_A_READING_BELOW_THE_FLOOR = 133
-# Readings that breach a hard physiological limit on purpose, as the diagnosis beside them says.
+PATIENTS_WITH_A_READING_BELOW_THE_FLOOR = 121
+# Readings that breach a physiological limit on purpose, as the diagnosis beside them says.
 AS_A_FINDING_RATHER_THAN_A_DRIFT = {("PT000136", 22), ("PT000362", 15), ("PT000100", 7)}
+# The one paediatric visit allowed under its own floor, and why.
+AS_RESPIRATORY_DEPRESSION_IS_RECORDED = ("PT000362", 15)
 
 
 def the_figure_in(written):
@@ -169,11 +167,40 @@ def test_the_census_of_readings_below_the_floor_is_what_it_was_measured_to_be():
     assert len(patients) == PATIENTS_WITH_A_READING_BELOW_THE_FLOOR
 
 
+def test_no_child_rests_below_a_rate_a_child_of_that_age_can_hold():
+    """The invariant the rescale established, with its one named exemption."""
+    from sampling.let_a_childs_chart_rest_where_a_child_rests import THE_FLOOR_OF_EACH_BAND
+
+    under = []
+    for mrn, event, band in the_childrens_visits():
+        at = (event.get("metadata") or {}).get("event_index")
+        if (mrn, at) == AS_RESPIRATORY_DEPRESSION_IS_RECORDED:
+            continue
+        pulse_floor, rate_floor = THE_FLOOR_OF_EACH_BAND[band]
+        for pulse, rate in the_readings_of(event):
+            if (pulse is not None and pulse < pulse_floor) or (rate is not None
+                                                               and rate < rate_floor):
+                under.append((mrn, at, band, pulse, rate))
+    assert under == []
+
+
+def test_the_one_depressed_rate_is_still_in_the_record():
+    """An exemption that has gone would make the invariant above quietly stricter."""
+    from sampling.let_a_childs_chart_rest_where_a_child_rests import THE_FLOOR_OF_EACH_BAND
+
+    mrn, at = AS_RESPIRATORY_DEPRESSION_IS_RECORDED
+    event = next(one for one in THE_CHARTS["train"][mrn]
+                 if (one.get("metadata") or {}).get("event_index") == at)
+    rate = the_figure_in((event.get("vitals") or {}).get("RR"))
+    assert rate is not None
+    assert rate < THE_FLOOR_OF_EACH_BAND["3-6 years"][1]
+
+
 def test_the_corpus_reads_a_well_infant_the_way_a_well_infant_reads():
     """The floors are worth something only if the well readings they come from are plausible."""
     floors = the_floors_of_each_band()
     assert floors["under 3 months"][0] >= 110
-    assert floors["under 3 months"][1] >= 25
+    assert floors["under 3 months"][1] >= 30
     assert floors["12-18 years"][0] <= 90
 
 
