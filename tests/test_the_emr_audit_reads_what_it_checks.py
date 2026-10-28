@@ -19,8 +19,9 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from data.corpus_files import DATA_DIR
 from sampling.audit_emr_content import (
-    _ICD10_RE, _tokens, age_at, check_coverage, check_icd10_format,
-    check_key_highlights, diagnosis_demographic_issue)
+    _ICD10_RE, _THE_ANALYTES_A_FINDING_NAMES, _THE_DRUGS_A_CLASS_IS_WRITTEN_WITH, _tokens, age_at,
+    check_coverage, check_icd10_format, check_key_highlights, diagnosis_demographic_issue,
+    _the_members_a_class_names)
 from sampling.conversation import _MATERNAL_KEYWORDS_UNCONDITIONAL, _PREGNANCY_KEYWORDS
 
 THE_CHARTS = {"train": json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8")),
@@ -142,10 +143,112 @@ def test_a_header_naming_a_panel_the_visit_measured_matches_it():
     event = {"metadata": {"diagnoses": []}, "lab_results": [
         {"panel_name": "Diabetes Monitoring",
          "metrics": [{"name": "HbA1c", "observed_value": "9.1 %"}]}]}
-    assert check_key_highlights({"lab_highlights": ["HbA1c: elevated above target"]}, event) == []
+    assert check_key_highlights({"lab_highlights": ["HbA1c: elevated above target"]}, event, "") == []
 
 
 def test_a_header_naming_a_panel_the_visit_did_not_measure_is_reported():
     event = {"metadata": {"diagnoses": []}, "lab_results": [
         {"panel_name": "Full Blood Count", "metrics": [{"name": "Hemoglobin"}]}]}
-    assert check_key_highlights({"lab_highlights": ["HbA1c: elevated above target"]}, event)
+    assert check_key_highlights({"lab_highlights": ["HbA1c: elevated above target"]}, event, "")
+
+
+@pytest.mark.parametrize("highlight", [
+    "Chest X-ray only if the mechanism raises suspicion of a fracture",
+    "Bone density (DEXA) not necessarily repeated at every visit",
+    "Appropriate antibiotic per local resistance pattern",
+    "Continue renoprotective therapy and management of the underlying cause",
+    "Discontinue herbal thyroid preparation",
+    "Symptomatic/supportive care; antibiotics not routinely indicated",
+])
+def test_a_highlight_that_promises_nothing_asks_nothing_of_the_record(highlight):
+    event = {"metadata": {"diagnoses": []}, "lab_results": [], "imaging_results": [],
+             "medications": []}
+    for category in ("lab_highlights", "imaging_highlights", "medication_highlights"):
+        assert check_key_highlights({category: [highlight]}, event, "") == []
+
+
+@pytest.mark.parametrize("highlight, drug", [
+    ("Intravenous loop diuretic", "furosemide"),
+    ("NSAID analgesic prescribed", "ibuprofen"),
+    ("Intravenous isotonic fluids", "0.9% Sodium Chloride (Normal Saline) IV"),
+    ("Topical corticosteroid and antihistamine", "hydrocortisone 1% cream"),
+    ("Proton-pump inhibitor", "omeprazole"),
+    ("Intravenous rate-control agent", "diltiazem"),
+    ("Pancreatic enzyme replacement", "pancrelipase"),
+])
+def test_a_class_is_met_by_the_drug_the_record_picked(highlight, drug):
+    event = {"metadata": {"diagnoses": []}, "medications": [{"drug_name": drug}]}
+    assert check_key_highlights({"medication_highlights": [highlight]}, event, "") == []
+
+
+def test_a_class_the_record_did_not_prescribe_from_is_still_reported():
+    event = {"metadata": {"diagnoses": []}, "medications": [{"drug_name": "paracetamol"}]}
+    assert check_key_highlights({"medication_highlights": ["Intravenous loop diuretic"]},
+                                event, "")
+
+
+@pytest.mark.parametrize("highlight, metric", [
+    ("HbA1c: elevated above target", "Hemoglobin A1c"),
+    ("BUN elevated", "Urea"),
+    ("Mild hypokalemia", "Potassium"),
+    ("AST 210 U/L, ALT 90 U/L", "Aspartate Aminotransferase"),
+    ("eGFR 23 mL/min/1.73m2 (decreased)", "Estimated Glomerular Filtration Rate"),
+    ("WBC 18,000 with left shift", "White Blood Cell Count"),
+    ("Urine microscopy: pyuria", "Leukocyte Esterase"),
+    ("Elevated GGT", "Gamma-Glutamyl Transferase"),
+])
+def test_a_finding_is_met_by_the_analyte_that_measures_it(highlight, metric):
+    event = {"metadata": {"diagnoses": []},
+             "lab_results": [{"panel_name": "Panel", "metrics": [{"name": metric}]}]}
+    assert check_key_highlights({"lab_highlights": [highlight]}, event, "") == []
+
+
+def test_a_study_says_what_it_found_in_its_own_impression():
+    event = {"metadata": {"diagnoses": []}, "imaging_results": [
+        {"modality": "Ultrasonography (US)", "anatomical_site": "Abdomen",
+         "description": "Small shrunken nodular liver and moderate ascites",
+         "clinical_impression": "Cirrhosis with portal hypertension"}]}
+    assert check_key_highlights({"imaging_highlights": ["Cirrhosis with portal hypertension"]},
+                                event, "") == []
+
+
+@pytest.mark.parametrize("highlight", ["ECG: ST-segment depression in lateral leads",
+                                       "Echocardiogram"])
+def test_a_trace_this_corpus_files_elsewhere_is_not_a_missing_study(highlight):
+    event = {"metadata": {"diagnoses": []}, "imaging_results": [
+        {"modality": "Digital Radiography (X-Ray)", "anatomical_site": "Chest",
+         "description": "Clear lung fields"}]}
+    assert check_key_highlights({"imaging_highlights": [highlight]}, event, "") == []
+
+
+@pytest.mark.parametrize("highlight", ["Peak expiratory flow <40% predicted",
+                                       "Urine output: <0.5 mL/kg/h", "CT Pulmonary Angiogram"])
+def test_a_reading_no_laboratory_reports_is_not_a_missing_panel(highlight):
+    event = {"metadata": {"diagnoses": []},
+             "lab_results": [{"panel_name": "Full Blood Count", "metrics": [{"name": "Hemoglobin"}]}]}
+    assert check_key_highlights({"lab_highlights": [highlight]}, event, "") == []
+
+
+def test_a_comorbidity_is_read_against_the_whole_chart():
+    """The visit codes the acute reason; the chronic problem is highlighted all the same."""
+    event = {"metadata": {"diagnoses": [{"name": "Contusion of forearm"}]}}
+    assert check_key_highlights({"diagnosis_highlights": ["Dyslipidemia"]}, event,
+                                "Hyperlipidemia, unspecified Essential (primary) hypertension")
+    assert check_key_highlights({"diagnosis_highlights": ["Hyperlipidemia"]}, event,
+                                "Hyperlipidemia, unspecified Essential (primary) hypertension") == []
+
+
+def test_a_diagnosis_the_chart_has_nowhere_is_reported():
+    event = {"metadata": {"diagnoses": [{"name": "Contusion of forearm"}]}}
+    assert check_key_highlights({"diagnosis_highlights": ["Pulmonary tuberculosis"]}, event,
+                                "Contusion of forearm Essential (primary) hypertension")
+
+
+def test_a_class_key_is_read_inside_the_word_that_holds_it():
+    """`hypokalemia` names potassium, and `hyperkalaemia` names it too."""
+    assert "potassium" in _the_members_a_class_names("Mild hypokalemia",
+                                                     _THE_ANALYTES_A_FINDING_NAMES)
+    assert "potassium" in _the_members_a_class_names("Hyperkalaemia on admission",
+                                                     _THE_ANALYTES_A_FINDING_NAMES)
+    assert _the_members_a_class_names("Sodium 131 mmol/L",
+                                      _THE_DRUGS_A_CLASS_IS_WRITTEN_WITH) == set()
