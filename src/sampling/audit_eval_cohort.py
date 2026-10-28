@@ -10,6 +10,13 @@ checks the main corpus doesn't need: zero patient/MRN/name overlap with data/pat
 full Pydantic re-validation of all three files, and a report on the difficulty split
 and outlier/important-case coverage the user explicitly asked for.
 
+The composition section reports rather than grades. Its targets were the build spec's -- 50 to 100
+patients, 250 to 500 encounters, 250 to 500 sessions and a three-band 10/30/60 difficulty split --
+and the cohort has deliberately grown past all four, to 495 patients and 2,186 encounters, and been
+re-cut into the four bands `harden_eval_corpus.DIFFICULTY_BANDS` defines. An audit that reports a
+by-design figure as a problem teaches its reader to skip the section, so the counts are printed
+plainly and only the band shares are checked, against the table that cuts them.
+
 Usage:
     python src/sampling/audit_eval_cohort.py [--dry-run]
 """
@@ -28,7 +35,12 @@ from data.patients_store import load_patients as load_main_patients
 from schema.EMR import EMRTimelineEvent
 from schema.patients import PatientBiodata
 from sampling.audit_session_seeds import audit_and_fix
+from sampling.harden_eval_corpus import DIFFICULTY_BANDS
 from data.corpus_files import write
+
+# How far a band may sit from the share it was cut to before it is worth reporting. The cut is by
+# rank, so a band lands within a session or two of its share and drifts only if sessions are added.
+A_BAND_IS_CUT_TO_WITHIN = 1.5
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 PATIENTS_PATH = DATA_DIR / "patient_eval.json"
@@ -113,15 +125,22 @@ def main(dry_run: bool = False) -> None:
             for item in p["expected_event_timeline"]
         )
     )
-    print(f"  patients: {len(patients)} (target 50-100)")
-    print(f"  EMR encounters: {n_encounters} (target 250-500)")
-    print(f"  chat sessions: {n_sessions} (target 250-500)")
+    print(f"  patients: {len(patients)}")
+    print(f"  EMR encounters: {n_encounters} "
+          f"({n_encounters / len(patients):.1f} per patient)")
+    print(f"  chat sessions: {n_sessions} ({n_sessions / len(patients):.1f} per patient)")
     n_tagged = sum(diff_dist.values())
-    print(f"  difficulty split: {dict(diff_dist)} "
-          f"({', '.join(f'{k}={100*v/n_tagged:.1f}%' for k, v in diff_dist.items())}) (target 10/30/60)")
+    for label, share in DIFFICULTY_BANDS:
+        held = 100 * diff_dist.get(label, 0) / n_tagged
+        adrift = "" if abs(held - 100 * share) <= A_BAND_IS_CUT_TO_WITHIN else "  <- off its band"
+        print(f"  difficulty {label}: {diff_dist.get(label, 0)} ({held:.1f}%, "
+              f"cut to {100 * share:.0f}%){adrift}")
     if n_untagged:
-        print(f"  sessions carrying no difficulty at all: {n_untagged} of {n_sessions} "
-              f"(added after the last re-scoring; no difficulty_score either)")
+        graded = sum(1 for r in session_seeds.values() for s in r["sessions"]
+                     if "difficulty" not in s and s.get("is_eval"))
+        print(f"  sessions carrying no difficulty: {n_untagged} of {n_sessions} -- "
+              f"{n_untagged - graded} history sessions, which are not graded, and {graded} "
+              f"whose score cannot be recomputed on today's frequencies")
     print(f"  patients with >=1 outlier/emergency condition: {n_outlier_patients} ({100*n_outlier_patients/len(patients):.1f}%)")
 
     if dry_run:

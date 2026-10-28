@@ -259,6 +259,10 @@ def main():
             print("  " + line)
         return
 
+    if not result["changelog"]:
+        print("\nNo fixes needed -- data/session_seeds.json unchanged.")
+        return
+
     save_session_seeds(session_seeds)
     print("\nWrote fixes to data/session_seeds.json. Full changelog:")
     for line in result["changelog"]:

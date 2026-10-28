@@ -2,6 +2,12 @@
 
 Covers the composition section of `audit_eval_cohort`, which used to stop at a `KeyError` on the
 hundred and fifty-two sessions added after the cohort was last re-scored, so nothing below it ran.
+
+It also pins what that section now reports. Its first four figures were graded against the build
+spec -- 50 to 100 patients, 250 to 500 encounters and sessions, and a three-band 10/30/60
+difficulty split -- and the cohort has grown past all of them on purpose, so the section printed
+four by-design facts as problems. The counts are printed plainly now, and the only thing graded is
+each band against the share `harden_eval_corpus` cut it to.
 """
 
 import json
@@ -53,3 +59,39 @@ def test_every_label_sits_in_the_band_it_was_cut_from():
 @pytest.mark.parametrize("label", sorted(THE_BANDS))
 def test_every_band_holds_sessions_of_its_own(label):
     assert any(session.get("difficulty") == label for _, session in the_sessions())
+
+
+def test_the_composition_section_grades_nothing_the_cohort_outgrew():
+    """A target the corpus was built past is not a finding, and reading it as one hides the rest."""
+    written = (ROOT / "src" / "sampling" / "audit_eval_cohort.py").read_text(encoding="utf-8")
+    composition = written.split("5. Cohort composition")[1]
+    for retired in ("target 50-100", "target 250-500", "target 10/30/60"):
+        assert retired not in composition
+
+
+@pytest.mark.parametrize("label, share", [("easy", 0.15), ("medium", 0.30), ("hard", 0.35),
+                                          ("fiendish", 0.20)])
+def test_every_band_holds_the_share_it_was_cut_to(label, share):
+    """The one figure the section still grades, against the table that cuts it."""
+    from sampling.audit_eval_cohort import A_BAND_IS_CUT_TO_WITHIN
+
+    labelled = [session["difficulty"] for _, session in the_sessions()
+                if "difficulty" in session]
+    held = 100 * labelled.count(label) / len(labelled)
+    assert abs(held - 100 * share) <= A_BAND_IS_CUT_TO_WITHIN
+
+
+def test_the_bands_are_read_from_the_table_that_cuts_them():
+    """The shares above are the owner's, so a change there has to reach this test."""
+    from sampling.harden_eval_corpus import DIFFICULTY_BANDS
+
+    assert dict(DIFFICULTY_BANDS) == {"easy": 0.15, "medium": 0.30, "hard": 0.35, "fiendish": 0.20}
+
+
+def test_an_ungraded_session_is_reported_as_history_or_as_unscorable():
+    """The section's count splits them, so neither kind reads as a session somebody forgot."""
+    ungraded = [session for _, session in the_sessions() if "difficulty" not in session]
+    assert len(ungraded) == 152
+    assert sum(1 for session in ungraded if session.get("is_eval")) == 13
+    assert sum(1 for session in ungraded if session.get("is_eval") is False) == 139
+
