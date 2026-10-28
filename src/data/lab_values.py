@@ -12,7 +12,14 @@ import re
 from typing import Optional
 
 NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
-BAND = re.compile(r"^\s*(-?\d[\d,]*(?:\.\d+)?)\s*(?:[-–—]|to)\s*(-?\d[\d,]*(?:\.\d+)?)")
+# The dash between a range's two limits, in every form this corpus writes it: a hyphen-minus, a
+# non-breaking hyphen, a figure dash, an en dash or an em dash. They are one dash to read, and a
+# range whose dash is not recognised is a range no result can be compared against at all.
+A_DASH = r"[-\u2010\u2011\u2012\u2013\u2014]"
+# A limit may be signed on either side of zero: a base excess is judged against `-2 to +2`, and a
+# band whose upper limit carries a plus is a band no result can be compared against at all.
+A_LIMIT = r"([-+]?\d[\d,]*(?:\.\d+)?)"
+BAND = re.compile(r"^\s*" + A_LIMIT + r"\s*(?:" + A_DASH + r"|to)\s*" + A_LIMIT)
 ONE_SIDED = re.compile(r"^\s*(<=|>=|[<>≤≥])\s*(-?\d[\d,]*(?:\.\d+)?)")
 # An upper limit, as against a lower one: `< 5` means anything at or above five is abnormal.
 UPPER_LIMITS = ("<", "<=", "≤")
