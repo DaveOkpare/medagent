@@ -55,7 +55,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, List, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # -> src/
 
@@ -65,11 +65,15 @@ from jobs.common.date_offsets import parse_date_offset_days_ago
 from sampling.conversation import (
     _condition_name_demographic_issue as _explicit_name_demographic_issue,
     _MALE_ONLY_KEYWORDS,
-    _MATERNAL_KEYWORDS,
+    _MATERNAL_KEYWORDS_UNCONDITIONAL,
     _MATERNAL_PLAUSIBLE_AGE_RANGE,
+    _PREGNANCY_KEYWORDS,
 )
 
-_ICD10_RE = re.compile(r"^[A-TV-Z][0-9][0-9AB](\.[0-9A-TV-Z]{1,4})?$", re.IGNORECASE)
+# Chapter XXII, U00-U85, "codes for special purposes", was unused when this pattern was written
+# and is not now: U07.1 is the WHO code for COVID-19, which nineteen diagnoses here carry.
+_ICD10_RE = re.compile(r"^[A-Z][0-9][0-9AB](\.[0-9A-TV-Z]{1,4})?$", re.IGNORECASE)
+_DAYS_PER_YEAR = 365.25
 
 _SOAP_KEYS = {"subjective", "objective", "assessment", "plan"}
 _INPATIENT_ICU_KEYS = {"reason", "daily_notes", "assessment", "observations"}  # operative_log optional
@@ -130,27 +134,46 @@ def diagnosis_demographic_issue(name: str, age: float, sex: str) -> Optional[str
     (a condition filed under an unrelated category silently skipping the category-gated
     keyword check)."""
     lname = name.lower()
-    if any(k in lname for k in _MATERNAL_KEYWORDS):
-        if sex != "F":
-            return f"maternal/reproductive-health-specific diagnosis on a {sex} patient"
-        if not (_MATERNAL_PLAUSIBLE_AGE_RANGE[0] <= age <= _MATERNAL_PLAUSIBLE_AGE_RANGE[1]):
-            return f"maternal/pregnancy-specific diagnosis implausible at age {age}"
+    if any(k in lname for k in _MATERNAL_KEYWORDS_UNCONDITIONAL) and sex != "F":
+        return f"maternal/reproductive-health-specific diagnosis on a {sex} patient"
+    if any(k in lname for k in _PREGNANCY_KEYWORDS) and sex == "F" and not (
+            _MATERNAL_PLAUSIBLE_AGE_RANGE[0] <= age <= _MATERNAL_PLAUSIBLE_AGE_RANGE[1]):
+        return f"maternal/pregnancy-specific diagnosis implausible at age {age}"
     if any(k in lname for k in _MALE_ONLY_KEYWORDS) and sex != "M":
         return f"male-specific diagnosis on a {sex} patient"
     return _explicit_name_demographic_issue(name, age, sex)
 
 
-def check_coverage(expected_n: int, events: List[Dict[str, Any]]) -> Optional[str]:
+def check_coverage(expected_n: int, events: List[Dict[str, Any]],
+                   planned: Iterable[int]) -> Optional[str]:
+    """Whether a record holds the visits it says it holds, numbered as its plan numbers them.
+
+    Against the plan's own numbering rather than one to N. Three hundred and ninety-three records
+    number their visits with gaps -- a repair pass that removed a visit left the rest numbered as
+    they were -- and every one of them holds exactly as many events as it expects. A gap is how
+    this corpus records a visit that went away, so what is worth checking is that the chart and
+    the plan name the same visits, and that there are as many of them as the record says.
+
+    Args:
+        expected_n: How many encounters the record says it has.
+        events: The record's whole chart.
+        planned: The event indices its plan's timeline names.
+
+    Returns:
+        What disagrees, or `None` when nothing does.
+    """
     indices = [e["metadata"]["event_index"] for e in events]
-    expected, actual = set(range(1, expected_n + 1)), set(indices)
+    actual, expected = set(indices), set(planned)
     problems = []
     if len(indices) != len(actual):
         problems.append("duplicate event_index values present")
+    if len(actual) != expected_n:
+        problems.append(f"{len(actual)} events against an expected {expected_n}")
     missing, extra = sorted(expected - actual), sorted(actual - expected)
     if missing:
-        problems.append(f"missing event_index {missing}")
+        problems.append(f"event_index {missing} planned but not charted")
     if extra:
-        problems.append(f"unexpected event_index {extra}")
+        problems.append(f"event_index {extra} charted but not planned")
     return "; ".join(problems) if problems else None
 
 
@@ -175,6 +198,24 @@ def check_metadata_drift(meta: Dict[str, Any], plan_item: Dict[str, Any]) -> Lis
         for meta_field, plan_field in _METADATA_PLAN_FIELDS
         if meta.get(meta_field) != plan_item.get(plan_field)
     ]
+
+
+def age_at(event: Dict[str, Any], age_now: float) -> float:
+    """The patient's age on the day of one visit, which for an infant is not their age now.
+
+    A neonatal diagnosis is read against the age it was made at. PT000019 is fifty-five days old
+    today and was twenty-five days old at the visit that diagnosed a neonatal fever; nine
+    diagnoses in five infants were flagged for being older than they were.
+
+    Args:
+        event: One visit, read for how long ago it was.
+        age_now: The patient's age as the record holds it.
+
+    Returns:
+        The age at that visit, never below zero.
+    """
+    days_ago = parse_date_offset_days_ago(event["metadata"].get("date_offset") or "") or 0.0
+    return max(0.0, age_now - days_ago / _DAYS_PER_YEAR)
 
 
 def check_diagnoses_demographics(diagnoses: List[Dict[str, Any]], linked_condition: Optional[str],
@@ -230,8 +271,16 @@ def check_icd10_format(diagnoses: List[Dict[str, Any]]) -> List[str]:
     ]
 
 
+# A word a highlight and a result can be matched on. Letters only, four or more, loses every label
+# this corpus writes as an abbreviation with a digit in it or without one: HbA1c, CRP, INR, BNP,
+# ABG, CBC. Three hundred and seventy-one headers naming an HbA1c were reported as having no
+# matching panel beside a panel that measures one, because "HbA1c" yields no token at all.
+_A_WORD_WORTH_MATCHING = re.compile(r"[a-z][a-z0-9]{2,}")
+
+
 def _tokens(text: str) -> set:
-    return set(re.findall(r"[a-z]{4,}", text.lower()))
+    """Every word of a label that a highlight and a result can be matched on."""
+    return set(_A_WORD_WORTH_MATCHING.findall(text.lower()))
 
 
 def check_key_highlights(key_highlights: Dict[str, List[str]], event: Dict[str, Any]) -> List[str]:
@@ -272,7 +321,8 @@ def audit_and_fix(patients: List[Dict[str, Any]], emr_by_mrn: Dict[str, List[Dic
         timeline_by_index = {item["event_index"]: item for item in patient.get("expected_event_timeline", [])}
         events = emr_by_mrn.get(mrn_no, [])
 
-        cov_issue = check_coverage(patient.get("expected_num_encounters", 0), events)
+        cov_issue = check_coverage(patient.get("expected_num_encounters", 0), events,
+                                   timeline_by_index)
         if cov_issue:
             counts["coverage_mismatch"] += 1
             flagged[mrn_no].append(f"coverage: {cov_issue}")
@@ -297,7 +347,8 @@ def audit_and_fix(patients: List[Dict[str, Any]], emr_by_mrn: Dict[str, List[Dic
                 counts["event_with_no_plan_item"] += 1
                 flagged[mrn_no].append(f"{loc}: no matching expected_event_timeline entry for event_index {idx}")
 
-            for issue in check_diagnoses_demographics(meta["diagnoses"], meta.get("linked_condition"), age, sex):
+            for issue in check_diagnoses_demographics(
+                    meta["diagnoses"], meta.get("linked_condition"), age_at(event, age), sex):
                 counts["demographic_implausible_diagnosis"] += 1
                 flagged[mrn_no].append(f"{loc}: {issue}")
 

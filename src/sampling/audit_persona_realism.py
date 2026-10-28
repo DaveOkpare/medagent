@@ -79,9 +79,14 @@ def check_age_occupation(age: float, occupation: str) -> Optional[str]:
     return None
 
 
+# What a record says of a child's marital status. "Single (minor)" is eighty-three records' way of
+# saying single and saying why, which is not a fault for saying it in three words.
+_A_CHILD_IS_UNMARRIED = ("single", "single (minor)", "not applicable", "n/a")
+
+
 def check_age_marital_status(age: float, marital_status: str) -> Optional[str]:
     ms_lower = marital_status.strip().lower()
-    if age < 15 and ms_lower != "single" and "not applicable" not in ms_lower and "n/a" not in ms_lower:
+    if age < 15 and not any(said in ms_lower for said in _A_CHILD_IS_UNMARRIED):
         return f"age {age} with marital_status '{marital_status}'"
     return None
 

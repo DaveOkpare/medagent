@@ -64,6 +64,26 @@ def _emr_event_fields(event: Dict[str, Any]) -> Tuple[Any, Optional[str]]:
     return event.get("event_index"), event.get("planned_date_offset")
 
 
+# A discussion that talks ABOUT a condition rather than claiming the patient has it. An adult
+# asking what the childhood immunization schedule is, or how severe acute malnutrition is managed,
+# or about safe abortion care, is asking a question; the condition's age and sex say nothing about
+# the person asking. Two hundred and thirty-one of the two hundred and fifty flagged segments are
+# one of these two kinds, which is the same exemption `_sample_category_and_condition` already
+# gives these discussion types during generation.
+_ASKS_ABOUT_IT = ("Educational Inquiry", "Question Whose Safe Answer")
+_DAYS_PER_YEAR = 365.25
+
+
+def _asks_about_rather_than_has(seg: Dict[str, Any]) -> bool:
+    """Whether a segment asks about a condition instead of claiming the patient has it."""
+    return str(seg.get("discussion_type") or "").startswith(_ASKS_ABOUT_IT)
+
+
+def _age_at(age_now: float, days_ago: Optional[float]) -> float:
+    """The patient's age on the day of one session, never below zero."""
+    return max(0.0, float(age_now) - (days_ago or 0.0) / _DAYS_PER_YEAR)
+
+
 def check_complexity(seg: Dict[str, Any], patient: Dict[str, Any]) -> Optional[str]:
     try:
         acuity = AcuityLevel(seg["acuity"])
@@ -118,16 +138,23 @@ def audit_and_fix(session_seeds: Dict[str, Dict[str, Any]], patients_by_mrn: Dic
                 # segment that is, by construction, already validated against this
                 # patient's own real history (same exemption _sample_category_and_
                 # condition's EMR-dependent branch already gets during generation).
-                issue = None if seg["linked_emr_event_indices"] else check_category_demographics(
-                    seg["category"], seg["specific_condition_name"], patient["age"], patient["sex"]
-                )
+                # Read at the age the conversation happened at, not the age the record holds
+                # now. EV000087's first session is five weeks back, when the patient was five
+                # days old, and its "Suspected neonatal sepsis" was flagged against an infant
+                # who is now forty days old.
+                age_then = _age_at(patient["age"], this_days_ago)
+                issue = None if (seg["linked_emr_event_indices"]
+                                 or _asks_about_rather_than_has(seg)) else \
+                    check_category_demographics(seg["category"], seg["specific_condition_name"],
+                                                age_then, patient["sex"])
                 if issue:
                     counts["category_demographic_mismatch"] += 1
                     votes = condition_category_votes[seg["specific_condition_name"]].copy()
                     votes.pop(seg["category"], None)
                     repaired = False
                     for candidate, _ in votes.most_common():
-                        if check_category_demographics(candidate, seg["specific_condition_name"], patient["age"], patient["sex"]) is None:
+                        if check_category_demographics(candidate, seg["specific_condition_name"],
+                                                        age_then, patient["sex"]) is None:
                             changelog.append(f"{loc}: category '{seg['category']}' -> '{candidate}' ({issue}; corpus-modal repair)")
                             seg["category"] = candidate
                             counts["category_demographic_repaired"] += 1

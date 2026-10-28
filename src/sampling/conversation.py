@@ -496,6 +496,20 @@ _MATERNAL_KEYWORDS_UNCONDITIONAL = tuple(
 )
 _MALE_ONLY_KEYWORDS_UNCONDITIONAL = _MALE_ONLY_KEYWORDS  # no documented collisions
 
+# Of the maternal keywords, the ones that are about carrying a child, and so the only ones an age
+# can make implausible. The rest of that table names a condition of a reproductive organ, and
+# those run the other way with age: a squamous carcinoma of the cervix at sixty-nine, a palliated
+# one at sixty-one and menopause symptoms at sixty-one are what those conditions look like, and
+# anaemia from heavy menstrual bleeding at fifty-eight is perimenopausal bleeding. Eight of them
+# were being rejected against the pregnancy window.
+_PREGNANCY_KEYWORDS = tuple(
+    k for k in _MATERNAL_KEYWORDS_UNCONDITIONAL
+    if k in ("pregnan", "antenatal", "postnatal", "postpartum", "gestational", "obstetric",
+             "labor", "labour", "prenatal", "eclampsia", "placenta", "abortion", "miscarriage",
+             "puerperal", "mastitis", "breastfeeding", "rhesus", "isoimmunization",
+             "mother-to-child")
+)
+
 # Pediatric-signaling keyword -> age ceiling, unconditional (any category). Generalizes what
 # was previously only caught name-by-name in _CONDITION_MAX_AGE -- e.g. "Accidental pediatric
 # drug overdose" and "Growth monitoring and developmental milestone check" (both filed under
@@ -615,11 +629,11 @@ def _condition_name_demographic_issue(condition_name: str, age: float, sex: str)
         return None
 
     cond_lower = condition_name.lower()
-    if any(k in cond_lower for k in _MATERNAL_KEYWORDS_UNCONDITIONAL):
-        if sex != "F":
-            return f"maternal/reproductive-health-specific condition '{condition_name}' on a {sex} patient"
-        if not (_MATERNAL_PLAUSIBLE_AGE_RANGE[0] <= age <= _MATERNAL_PLAUSIBLE_AGE_RANGE[1]):
-            return f"maternal/pregnancy-specific condition '{condition_name}' implausible at age {age}"
+    if any(k in cond_lower for k in _MATERNAL_KEYWORDS_UNCONDITIONAL) and sex != "F":
+        return f"maternal/reproductive-health-specific condition '{condition_name}' on a {sex} patient"
+    if any(k in cond_lower for k in _PREGNANCY_KEYWORDS) and sex == "F" and not (
+            _MATERNAL_PLAUSIBLE_AGE_RANGE[0] <= age <= _MATERNAL_PLAUSIBLE_AGE_RANGE[1]):
+        return f"maternal/pregnancy-specific condition '{condition_name}' implausible at age {age}"
     if any(k in cond_lower for k in _MALE_ONLY_KEYWORDS_UNCONDITIONAL) and sex != "M":
         return f"male-specific condition '{condition_name}' on a {sex} patient"
     for kw, max_age in _PEDIATRIC_KEYWORD_MAX_AGE.items():
