@@ -65,8 +65,12 @@ COHORT_FILES = {"main": ("patients.json", "emr.json"),
 _GAP = r"[\s  ]*"
 _HYPHEN = r"[‐-―-]"
 
-# A kidney is read as failing when the record stages it at four or five, or when a filtration rate
-# anywhere in it is below the figure at which these drugs stop being safe.
+# A kidney is read as failing when the record stages it at four or five, which does not recover, or
+# when a filtration rate is below the figure at which these drugs stop being safe. A rate below it
+# is read at the visit that recorded it and not across the whole record, because a rate can fall in
+# an acute injury and come back: PT000211's dips to 26 and 29 during two emergency admissions and
+# stands at 65, 107 and 115 at the clinic visits that prescribe metformin, which is holding the
+# drug through the injury and resuming it after, not prescribing it to a failing kidney.
 A_FAILING_KIDNEY = re.compile(rf"chronic kidney disease[^.;)]{{0,40}}stage{_GAP}[45]|"
                               rf"stage{_GAP}[45][^.;)]{{0,30}}(?:chronic kidney|CKD)|"
                               rf"kidney failure|end{_HYPHEN}stage renal|CKD{_GAP}[45]\b", re.I)
@@ -74,8 +78,14 @@ A_RATE = re.compile(r"(?:eGFR|Estimated Glomerular Filtration Rate|Estimated GFR
 THE_DRUGS_STOP_BEING_SAFE_BELOW = 30
 
 
-def the_kidney_is_failing(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> bool:
-    """Whether one record stages a kidney low enough for these drugs to be wrong.
+def it_names_a_kidney_disease(said: str) -> bool:
+    """Whether a passage names chronic kidney disease at all."""
+    return bool(re.search(r"chronic kidney disease|\bCKD\b", said, re.I))
+
+
+def the_kidney_is_staged_as_failing(patient: Dict[str, Any],
+                                    encounters: List[Dict[str, Any]]) -> bool:
+    """Whether one record stages a kidney at four or five, which it does not recover from.
 
     Args:
         patient: The patient.
@@ -85,12 +95,39 @@ def the_kidney_is_failing(patient: Dict[str, Any], encounters: List[Dict[str, An
         Whether it does.
     """
     said = json.dumps(encounters, ensure_ascii=False) + json.dumps(patient, ensure_ascii=False)
-    if not re.search(r"chronic kidney disease|\bCKD\b", said, re.I):
+    return it_names_a_kidney_disease(said) and bool(A_FAILING_KIDNEY.search(said))
+
+
+def the_kidney_is_failing_at(encounter: Dict[str, Any]) -> bool:
+    """Whether one visit's own readings put the kidney below where these drugs are safe.
+
+    Args:
+        encounter: One visit.
+
+    Returns:
+        Whether they do.
+    """
+    said = json.dumps(encounter, ensure_ascii=False)
+    if not it_names_a_kidney_disease(said):
         return False
     if A_FAILING_KIDNEY.search(said):
         return True
     rates = [int(found) for found in A_RATE.findall(said)]
     return bool(rates) and min(rates) < THE_DRUGS_STOP_BEING_SAFE_BELOW
+
+
+def the_kidney_is_failing(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> bool:
+    """Whether a record stages a kidney low enough for these drugs to be wrong anywhere in it.
+
+    Args:
+        patient: The patient.
+        encounters: Their visits.
+
+    Returns:
+        Whether the stage says so, or any one visit's own readings do.
+    """
+    return (the_kidney_is_staged_as_failing(patient, encounters)
+            or any(the_kidney_is_failing_at(encounter) for encounter in encounters))
 
 
 # What each drug a failing kidney cannot take becomes, and the sentence that says why.
@@ -258,10 +295,13 @@ def the_kidney_settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]
     Returns:
         How many orders were replaced.
     """
-    if not the_kidney_is_failing(patient, encounters):
+    staged = the_kidney_is_staged_as_failing(patient, encounters)
+    if not staged and not any(the_kidney_is_failing_at(one) for one in encounters):
         return 0
     replaced = 0
     for encounter in encounters:
+        if not staged and not the_kidney_is_failing_at(encounter):
+            continue
         for names, instead, said in AS_THE_KIDNEY_ALLOWS:
             how_many = the_order_replaced(encounter, names, instead)
             if how_many:

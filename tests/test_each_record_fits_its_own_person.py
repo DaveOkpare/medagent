@@ -19,18 +19,28 @@ def _read(filename: str) -> Any:
 
 
 def test_no_failing_kidney_is_ordered_a_drug_it_cannot_clear():
+    """A staged kidney is read across the record; a fallen rate is read at its own visit.
+
+    Stage four or five does not recover, so a drug those kidneys cannot clear is wrong anywhere in
+    the record. A filtration rate below thirty can be an acute injury that comes back, and holding
+    a drug through the injury and resuming it after is the care rather than the fault: PT000211's
+    rate dips to 26 and 29 at two emergency admissions and stands at 65, 107 and 115 at the clinic
+    visits that prescribe metformin.
+    """
     from sampling.let_the_prescription_suit_the_body_it_is_for import (
         AS_THE_KIDNEY_ALLOWS,
-        the_kidney_is_failing,
+        the_kidney_is_failing_at,
+        the_kidney_is_staged_as_failing,
     )
 
     for patients_file, emr_file in COHORTS:
         emr = _read(emr_file)
         for patient in _read(patients_file):
             encounters = emr.get(patient["mrn_no"]) or []
-            if not the_kidney_is_failing(patient, encounters):
-                continue
+            staged = the_kidney_is_staged_as_failing(patient, encounters)
             for encounter in encounters:
+                if not staged and not the_kidney_is_failing_at(encounter):
+                    continue
                 for order in encounter.get("medications") or []:
                     for names, _instead, _said in AS_THE_KIDNEY_ALLOWS:
                         assert not re.search(names, str(order.get("drug_name")), re.I), (

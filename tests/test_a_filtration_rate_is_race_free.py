@@ -21,8 +21,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from data.corpus_files import DATA_DIR
 from data.derived_results import MICROMOLES_PER_MG_PER_DL, filtration_rate
 from sampling.let_a_filtration_rate_be_race_free import (
-    AS_THE_RATE_IS_RECOMPUTED, CHART_FILES, THE_COEFFICIENT_THAT_WAS_REMOVED, WHERE_THE_VALUE_IS,
-    recomputed, the_metric_at, the_visit_at)
+    AS_THE_QUOTE_FOLLOWS, AS_THE_RATE_IS_RECOMPUTED, AS_THE_READING_FOLLOWS, CHART_FILES,
+    THE_COEFFICIENT_THAT_WAS_REMOVED, WHERE_THE_VALUE_IS, recomputed, the_metric_at,
+    the_quotes_followed, the_reading_followed, the_visit_at)
 
 THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
               for cohort, filename in CHART_FILES.items()}
@@ -37,9 +38,8 @@ WHEN_AN_ADULT_EQUATION_APPLIES = 18
 WITHIN = 0.10
 WITHIN_OF_THE_COEFFICIENT = 0.08
 A_PAIR_WORTH_TRUSTING = 3000
-# What the pass left for a decision about the cohort: a stage crossing, a quotation, or any talk
-# of chronic kidney disease in the note.
-LEFT_FOR_A_DECISION = 128
+# Nothing is left: every adult pair now reads what its own creatinine gives.
+LEFT_FOR_A_DECISION = 0
 
 
 def the_figure_in(written):
@@ -110,18 +110,14 @@ def test_the_audit_reads_the_pairs_rather_than_finding_none():
     assert counted >= A_PAIR_WORTH_TRUSTING
 
 
-def test_the_corpus_computes_its_rates_with_the_race_free_equation():
-    """Most informative pairs agree, which is what makes a disagreement worth reading."""
-    agreed = total = 0
-    for cohort in THE_CHARTS:
-        for _, _, recorded, computed in the_pairs_of(cohort):
-            total += 1
-            agreed += abs(computed - recorded) <= max(3.0, WITHIN * computed)
-    assert total
-    assert agreed / total > 0.9
+def test_every_adult_rate_is_the_one_its_own_creatinine_gives():
+    adrift = [(mrn, at, recorded, round(computed))
+              for cohort in THE_CHARTS for mrn, at, recorded, computed in the_pairs_of(cohort)
+              if abs(computed - recorded) > max(3.0, WITHIN * computed)]
+    assert adrift == []
 
 
-def test_no_measured_rate_still_carries_the_retired_coefficient():
+def test_no_rate_still_carries_the_retired_coefficient():
     carried = []
     for cohort in THE_CHARTS:
         for mrn, at, recorded, computed in the_pairs_of(cohort):
@@ -138,6 +134,36 @@ def test_every_measured_rate_already_reads_the_race_free_one(cohort):
     chart = THE_CHARTS[cohort]
     assert all(recomputed(the_visit_at(chart.get(row.mrn) or [], row.at), row) is False
                for row in AS_THE_RATE_IS_RECOMPUTED[cohort])
+
+
+@pytest.mark.parametrize("cohort", sorted(AS_THE_QUOTE_FOLLOWS))
+def test_every_measured_quotation_already_cites_the_new_rate(cohort):
+    chart = THE_CHARTS[cohort]
+    grouped = {}
+    for quote in AS_THE_QUOTE_FOLLOWS[cohort]:
+        grouped.setdefault((quote.mrn, quote.at, quote.field), []).append(quote)
+    for (mrn, at, _), rows in grouped.items():
+        assert the_quotes_followed(the_visit_at(chart[mrn], at), tuple(rows)) == 0
+
+
+@pytest.mark.parametrize("cohort", sorted(AS_THE_READING_FOLLOWS))
+def test_every_clinical_reading_already_answers_to_the_new_rate(cohort):
+    chart = THE_CHARTS[cohort]
+    assert all(the_reading_followed(the_visit_at(chart[row.mrn], row.at), row) is False
+               for row in AS_THE_READING_FOLLOWS[cohort])
+
+
+def test_the_staged_patient_is_staged_where_her_own_first_visit_staged_her():
+    """A rate of 82 is stage 2, and PT000054's visit 1 already read her that way."""
+    assessment = (the_visit_at(THE_CHARTS["train"]["PT000054"], 2)["note"]["note"]["assessment"])
+    assert "Chronic kidney disease, stage\u202f2" in assessment
+    assert "stage\u202f1" not in assessment
+
+
+def test_the_metformin_threshold_is_a_guideline_and_not_an_echo():
+    plan = the_visit_at(THE_CHARTS["train"]["PT000200"], 11)["note"]["note"]["plan"]
+    assert "eGFR >45" in plan
+    assert "eGFR >38" not in plan
 
 
 @pytest.mark.parametrize("cohort", sorted(AS_THE_RATE_IS_RECOMPUTED))
