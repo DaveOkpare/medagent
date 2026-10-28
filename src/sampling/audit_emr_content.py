@@ -38,16 +38,18 @@ Checks (each documented at its own function below):
    something the record should hold, the matching GeneratedEncounterNote category must
    account for it. A plan is written in the vocabulary of planning and a record in the
    vocabulary of what was done, so matching the two on words alone reported 2,423
-   highlights of which about fifty were real. Three readings separate them: a highlight
+   highlights of which thirty-nine were real. Three readings separate them: a highlight
    that promises nothing ("Chest X-ray only if pneumonia cannot be clinically excluded",
    "Bone density (DEXA) not necessarily repeated at every visit") claims nothing to
    follow through; a highlight naming a class, an abbreviation or a finding is met by the
    member, the spelling or the analyte the record writes ("Intravenous loop diuretic" by
-   furosemide, "HbA1c" by Hemoglobin A1c, "Mild hypokalemia" by Potassium); and a
-   diagnosis is read against the patient's whole chart, because a chronic problem
-   highlighted at a visit coded for the acute reason is how a comorbidity is documented.
-   What is left -- a result or an order the visit has no record of -- is flagged, not
-   fixed: filling it in would mean inventing the value.
+   furosemide, "HbA1c" by Hemoglobin A1c, "Mild hypokalemia" by Potassium, "Minor Soft
+   Tissue Injury" by a superficial abrasion of the left forearm, "Chest Radiograph" by
+   Digital Radiography of the Thorax); and a diagnosis is read against the patient's
+   whole chart, because a chronic problem highlighted at a visit coded for the acute
+   reason is how a comorbidity is documented. What is left -- a result or an order the
+   visit has no record of -- is flagged, not fixed: the value has to be chosen for that
+   patient's own case, which `let_the_record_hold_what_its_plan_highlights` does by hand.
 
 Fix policy: only (2) has one unambiguous, mechanically correct value (the plan) and
 is auto-fixed. Everything else needs clinical/narrative judgment to correct -- not
@@ -348,9 +350,9 @@ _THE_DRUGS_A_CLASS_IS_WRITTEN_WITH: Dict[tuple, tuple] = {
                      "pantoprazole", "dolutegravir", "atorvastatin", "simvastatin"),
     ("antibiotic",): ("cillin", "cef", "ceph", "cycline", "mycin", "oxacin", "metronidazole",
                       "cotrimoxazole", "chloramphenicol", "nitrofurantoin", "gentamicin",
-                      "meropenem", "clindamycin", "linezolid", "vancomycin"),
+                      "meropenem", "clindamycin", "linezolid", "vancomycin", "mupirocin"),
     ("antimicrobial",): ("cillin", "cef", "ceph", "cycline", "mycin", "oxacin",
-                         "metronidazole", "cotrimoxazole", "nitrofurantoin"),
+                         "metronidazole", "cotrimoxazole", "nitrofurantoin", "mupirocin"),
     ("antiretroviral",): ("tenofovir", "lamivudine", "dolutegravir", "efavirenz",
                           "emtricitabine", "abacavir", "zidovudine", "nevirapine",
                           "atazanavir", "lopinavir", "ritonavir"),
@@ -387,6 +389,9 @@ _THE_DRUGS_A_CLASS_IS_WRITTEN_WITH: Dict[tuple, tuple] = {
                    "diazepam", "lorazepam", "phenobarbital", "midazolam", "topiramate"),
     ("tmp",): ("cotrimoxazole", "trimethoprim", "sulfamethoxazole"),
     ("ivig",): ("immunoglobulin",),
+    ("saline",): ("sodium chloride", "saline", "nacl"),
+    ("acetaminophen",): ("paracetamol", "acetaminophen"),
+    ("paracetamol",): ("paracetamol", "acetaminophen"),
 }
 
 # A highlight naming a procedure, a device or a whole course of care does not name a drug, so the
@@ -491,6 +496,37 @@ _THE_ANALYTES_A_FINDING_NAMES: Dict[tuple, tuple] = {
     ("drug", "screen"): ("drug screen", "toxicology", "urine"),
     ("metabolic", "panel"): ("sodium", "potassium", "chloride", "bicarbonate", "urea",
                              "creatinine", "glucose"),
+    ("platelet",): ("platelet",),
+    # A token needs three letters, so "PT prolonged" yields the one word "prolonged" and the
+    # coagulation screen beside it goes unread. Every other highlight using the word says
+    # "prolonged course" of a diarrhoea, where no coagulation screen was run to excuse.
+    ("prolonged",): ("prothrombin", "normalised ratio", "thromboplastin"),
+}
+
+# What a study highlight may name instead of the words the record writes the study with. The
+# record files a chest film as Digital Radiography of the Thorax, so the two share no word at all.
+_THE_STUDIES_A_CLASS_IS_WRITTEN_WITH: Dict[tuple, tuple] = {
+    ("chest", "radiograph"): ("thorax", "chest"),
+    ("chest", "ray"): ("thorax", "chest"),
+    ("chest", "film"): ("thorax", "chest"),
+}
+_WHAT_A_STUDY_HIGHLIGHT_MAY_NAME = {**_THE_ANALYTES_A_FINDING_NAMES,
+                                    **_THE_STUDIES_A_CLASS_IS_WRITTEN_WITH}
+
+# What the plan writes where the chart codes the condition it picked. A highlight names a CLASS --
+# "Minor Soft Tissue Injury" -- and the chart codes a superficial abrasion of the left forearm, so
+# the two share no word. Keyed like the drug classes, on the words the highlight spells the class
+# with, and holding the stems the corpus's own diagnoses use for it.
+_THE_DIAGNOSES_A_CLASS_IS_WRITTEN_WITH: Dict[tuple, tuple] = {
+    ("soft", "tissue"): ("abrasion", "contusion", "laceration", "bruis", "sprain", "strain",
+                         "haematoma", "hematoma", "wound"),
+    ("fall", "injury"): ("abrasion", "contusion", "laceration", "fracture", "bruis", "wound",
+                         "head injury"),
+    ("dyslipid",): ("hyperlipid", "cholesterol", "triglyceride", "lipid"),
+    ("urinary", "tract", "infection"): ("cystitis", "pyelonephritis", "urethritis", "uti",
+                                        "bacteriuria"),
+    ("thyroid", "storm"): ("thyrotoxicosis", "hyperthyroid", "graves"),
+    ("amputee",): ("amputation", "absence of lower limb", "stump"),
 }
 
 
@@ -530,7 +566,8 @@ def _the_diagnoses_the_chart_has_nowhere(key_highlights: Dict[str, List[str]],
     """
     return [f"diagnosis_highlight '{hl}' names a diagnosis the chart has nowhere"
             for hl in key_highlights.get("diagnosis_highlights", [])
-            if not _the_chart_records_it(hl, chart_diagnoses, {})]
+            if not _the_chart_records_it(hl, chart_diagnoses,
+                                         _THE_DIAGNOSES_A_CLASS_IS_WRITTEN_WITH)]
 
 
 def _the_drugs_the_visit_did_not_order(key_highlights: Dict[str, List[str]],
@@ -565,7 +602,7 @@ def _the_studies_the_visit_did_not_take(key_highlights: Dict[str, List[str]],
             for hl in key_highlights.get("imaging_highlights", [])
             if not _A_HIGHLIGHT_THAT_PROMISES_NOTHING.search(hl)
             and not _A_STUDY_THE_CORPUS_FILES_ELSEWHERE.search(hl)
-            and not _the_chart_records_it(hl, imaging, _THE_ANALYTES_A_FINDING_NAMES)]
+            and not _the_chart_records_it(hl, imaging, _WHAT_A_STUDY_HIGHLIGHT_MAY_NAME)]
 
 
 def check_key_highlights(key_highlights: Dict[str, List[str]], event: Dict[str, Any],

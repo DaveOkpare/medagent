@@ -232,10 +232,72 @@ def test_a_reading_no_laboratory_reports_is_not_a_missing_panel(highlight):
 def test_a_comorbidity_is_read_against_the_whole_chart():
     """The visit codes the acute reason; the chronic problem is highlighted all the same."""
     event = {"metadata": {"diagnoses": [{"name": "Contusion of forearm"}]}}
-    assert check_key_highlights({"diagnosis_highlights": ["Dyslipidemia"]}, event,
-                                "Hyperlipidemia, unspecified Essential (primary) hypertension")
     assert check_key_highlights({"diagnosis_highlights": ["Hyperlipidemia"]}, event,
                                 "Hyperlipidemia, unspecified Essential (primary) hypertension") == []
+    assert check_key_highlights({"diagnosis_highlights": ["Hyperlipidemia"]}, event,
+                                "Contusion of forearm Essential (primary) hypertension")
+
+
+@pytest.mark.parametrize("highlight, coded", [
+    ("Dyslipidemia", "Hyperlipidemia, unspecified"),
+    ("Minor Soft Tissue Injury", "Superficial abrasion of left forearm"),
+    ("Minor Soft Tissue Injury", "Contusion and superficial laceration of left forearm"),
+    ("Minor Fall-Related Injury", "Contusion of hip"),
+    ("Urinary Tract Infection", "Acute cystitis (UTI)"),
+    ("Thyroid storm (Graves' disease)", "Decompensated thyrotoxicosis (hyperthyroid crisis)"),
+    ("Amputee rehabilitation need", "Acquired absence of lower limb, status post amputation"),
+])
+def test_a_diagnosis_class_is_read_through_the_condition_the_chart_codes(highlight, coded):
+    """The plan names the class and the chart codes the member, so the two share no word."""
+    event = {"metadata": {"diagnoses": [{"name": coded}]}}
+    assert check_key_highlights({"diagnosis_highlights": [highlight]}, event, coded) == []
+
+
+def test_a_diagnosis_class_does_not_excuse_a_condition_of_another_kind():
+    event = {"metadata": {"diagnoses": [{"name": "Contusion of forearm"}]}}
+    assert check_key_highlights({"diagnosis_highlights": ["Minor Soft Tissue Injury"]}, event,
+                                "Pulmonary tuberculosis Essential (primary) hypertension")
+
+
+@pytest.mark.parametrize("highlight", ["Chest Radiograph: repeated through the stay",
+                                       "Chest X-ray: no consolidation", "Chest film on admission"])
+def test_a_chest_film_is_read_as_the_record_files_it(highlight):
+    """The record files one as Digital Radiography of the Thorax, which shares no word with it."""
+    event = {"metadata": {"diagnoses": []},
+             "imaging_results": [{"modality": "Digital Radiography (X-Ray)",
+                                  "anatomical_site": "Thorax", "view": "PA",
+                                  "description": "Clear lung fields",
+                                  "clinical_impression": "Normal study"}]}
+    assert check_key_highlights({"imaging_highlights": [highlight]}, event, "") == []
+
+
+def test_a_chest_film_highlight_is_still_reported_where_no_film_was_taken():
+    event = {"metadata": {"diagnoses": []},
+             "imaging_results": [{"modality": "Computed Tomography (CT)",
+                                  "anatomical_site": "Head", "view": "Axial",
+                                  "description": "No haemorrhage", "clinical_impression": "Normal"}]}
+    assert check_key_highlights({"imaging_highlights": ["Chest Radiograph: on admission"]},
+                                event, "")
+
+
+@pytest.mark.parametrize("highlight, panel, metric", [
+    ("Platelets 61 x10^9/L", "Full Blood Count", "Platelet Count"),
+    ("PT prolonged", "Coagulation Screen", "Prothrombin Time"),
+])
+def test_a_plural_and_a_two_letter_label_still_reach_their_own_panel(highlight, panel, metric):
+    event = {"metadata": {"diagnoses": []},
+             "lab_results": [{"panel_name": panel, "metrics": [{"name": metric}]}]}
+    assert check_key_highlights({"lab_highlights": [highlight]}, event, "") == []
+
+
+@pytest.mark.parametrize("highlight, ordered", [
+    ("IV 0.9% saline bolus 1000 mL", "0.9% Sodium Chloride IV"),
+    ("IV acetaminophen for fever", "paracetamol"),
+    ("Topical antibiotic ointment", "mupirocin"),
+])
+def test_a_drug_the_plan_names_by_another_word_is_read_as_ordered(highlight, ordered):
+    event = {"metadata": {"diagnoses": []}, "medications": [{"drug_name": ordered}]}
+    assert check_key_highlights({"medication_highlights": [highlight]}, event, "") == []
 
 
 def test_a_diagnosis_the_chart_has_nowhere_is_reported():
