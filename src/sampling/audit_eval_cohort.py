@@ -98,7 +98,15 @@ def main(dry_run: bool = False) -> None:
     print("\n=== 5. Cohort composition ===")
     n_sessions = sum(len(r["sessions"]) for r in session_seeds.values())
     n_encounters = sum(len(v) for v in emr.values())
-    diff_dist = Counter(s["difficulty"] for r in session_seeds.values() for s in r["sessions"])
+    # A hundred and fifty-two sessions carry no difficulty: they were added to the cohort after
+    # harden_eval_corpus last re-scored it, and they have no difficulty_score either, so there is
+    # nothing to band them by without re-scoring all 1,697 against today's corpus frequencies --
+    # which would move every one of the 1,545 labels that are already there. Counted and reported
+    # rather than crashed on, so the sections below this one run.
+    diff_dist = Counter(s["difficulty"] for r in session_seeds.values() for s in r["sessions"]
+                        if "difficulty" in s)
+    n_untagged = sum(1 for r in session_seeds.values() for s in r["sessions"]
+                     if "difficulty" not in s)
     n_outlier_patients = sum(
         1 for p in patients if any(
             (item["linked_condition"] and CONDITION_LIBRARY.get(item["linked_condition"], {}).get("outlier"))
@@ -108,8 +116,12 @@ def main(dry_run: bool = False) -> None:
     print(f"  patients: {len(patients)} (target 50-100)")
     print(f"  EMR encounters: {n_encounters} (target 250-500)")
     print(f"  chat sessions: {n_sessions} (target 250-500)")
+    n_tagged = sum(diff_dist.values())
     print(f"  difficulty split: {dict(diff_dist)} "
-          f"({', '.join(f'{k}={100*v/n_sessions:.1f}%' for k, v in diff_dist.items())}) (target 10/30/60)")
+          f"({', '.join(f'{k}={100*v/n_tagged:.1f}%' for k, v in diff_dist.items())}) (target 10/30/60)")
+    if n_untagged:
+        print(f"  sessions carrying no difficulty at all: {n_untagged} of {n_sessions} "
+              f"(added after the last re-scoring; no difficulty_score either)")
     print(f"  patients with >=1 outlier/emergency condition: {n_outlier_patients} ({100*n_outlier_patients/len(patients):.1f}%)")
 
     if dry_run:
