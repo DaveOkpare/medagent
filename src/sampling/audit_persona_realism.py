@@ -65,17 +65,41 @@ _ADULT_PROFESSIONAL_KEYWORDS = (
     "consultant", "supervisor", "executive", "entrepreneur", "businessman", "businesswoman",
 )
 _CHILD_OCCUPATION_KEYWORDS = ("pupil", "student", "schoolchild", "preschooler", "infant", "toddler", "none", "not applicable")
-_BARE_STUDENT_KEYWORDS = ("primary school pupil", "secondary school student", "schoolchild", "preschooler")
+# The ages a school occupation can belong to, as (youngest, oldest). A single bound of twenty for
+# all of them was wrong at both ends. At the top it assumed schooling that runs on time: over-age
+# enrolment is routine across this corpus's countries, and the five personas it faulted are
+# secondary students of twenty to twenty-four in rural Guinea, urban Uganda and Ethiopia and a
+# Nigerian informal settlement. At the bottom there was no bound at all, which let eleven
+# personas be schoolchildren at an age no child is at school: a toddler of seventeen months and
+# three three-year-olds recorded as secondary students, and a seven-year-old in secondary school.
+_THE_AGES_A_SCHOOL_BELONGS_TO = {
+    "preschooler": (2, 7),
+    "primary school pupil": (5, 19),
+    "schoolchild": (5, 19),
+    "secondary school student": (10, 25),
+}
+_BARE_STUDENT_KEYWORDS = tuple(_THE_AGES_A_SCHOOL_BELONGS_TO)
 
 _FAMILY_KEYWORDS = ("husband", "wife", "married", "spouse")
 
 
 def check_age_occupation(age: float, occupation: str) -> Optional[str]:
+    """Whether a persona's occupation belongs to somebody of their age.
+
+    Args:
+        age: The age the record states.
+        occupation: The occupation it states beside it.
+
+    Returns:
+        The mismatch, or `None` where the two can belong together.
+    """
     occ_lower = occupation.lower()
     if age < 10 and any(k in occ_lower for k in _ADULT_PROFESSIONAL_KEYWORDS):
         return f"age {age} with adult-professional occupation '{occupation}'"
-    if age >= 20 and any(k in occ_lower for k in _BARE_STUDENT_KEYWORDS):
-        return f"age {age} with child-school occupation '{occupation}'"
+    for school, (youngest, oldest) in _THE_AGES_A_SCHOOL_BELONGS_TO.items():
+        if school in occ_lower and not youngest <= age <= oldest:
+            return (f"age {age} with a school occupation '{occupation}' that belongs to "
+                    f"{youngest}-{oldest}")
     return None
 
 

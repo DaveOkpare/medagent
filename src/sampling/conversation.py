@@ -460,14 +460,17 @@ _SEX_CONDITIONAL_MIN_AGE: Dict[str, Dict[str, float]] = {
 }
 
 # Found via corpus audit: 10 patients (1 train, 9 eval) had "Sickle Cell Disease" as an
-# ACTIVE background condition (ongoing vaso-occlusive crises, not just trait/carrier
-# status) at ages 59-94 -- implausible survival for homozygous sickle cell disease in a
-# low-resource PHC setting with limited hydroxyurea/transfusion access, where median
-# survival historically clusters in the 40s-50s even with improving care. A ceiling this
-# high still allows a genuine long-term survivor persona; it only excludes the
-# clinically-impossible tail (a 79-94-year-old with an active hemolytic crisis disorder).
+# A ceiling, not a median. Homozygous sickle cell disease in a low-resource setting with limited
+# hydroxyurea and transfusion access has a median survival clustering in the 40s and 50s, but a
+# median is what half of a cohort passes, so using it as a contradiction threshold faults the
+# survivors. This corpus carries three of them deliberately: PT000051 at 61, whose record names
+# sickle cell fifty-four times across twenty-seven visits; PT001127 at 66, whose only chronic
+# condition it is; and PT001310 at 75, whose haemoglobin the chart says is "read against a low
+# baseline" because of it. The ceiling therefore only excludes the clinically impossible tail --
+# a seventy-nine to ninety-four-year-old with an active hemolytic crisis disorder -- which is
+# what the comment here always described and the value of 55.0 did not.
 _LIFE_LIMITING_KEYWORD_MAX_AGE: Dict[str, float] = {
-    "sickle cell": 55.0,
+    "sickle cell": 78.0,
 }
 
 # Adult-onset/degenerative conditions with no pregnancy/pediatric/STI keyword to catch

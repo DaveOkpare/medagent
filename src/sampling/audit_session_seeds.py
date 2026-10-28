@@ -84,6 +84,30 @@ def _age_at(age_now: float, days_ago: Optional[float]) -> float:
     return max(0.0, float(age_now) - (days_ago or 0.0) / _DAYS_PER_YEAR)
 
 
+def _demographic_issue_at_either_age(seg: Dict[str, Any], patient: Dict[str, Any],
+                                     days_ago: Optional[float]) -> Optional[str]:
+    """Whether a segment fits its patient at neither the session's age nor the record's.
+
+    The record states an age in whole years, so the age at a session months back is only known to
+    within a year of it, and a category boundary read against the fraction faults a record that
+    meets it. Five "Geriatric & Elderly Care" segments were flagged for patients of 54.1 to 54.9
+    who are every one of them recorded as 55. Reading both ages brackets the year the record
+    actually asserts, and keeps the neonatal reading the age-at-session was added for.
+
+    Args:
+        seg: One session segment.
+        patient: The persona it belongs to.
+        days_ago: How long ago the session was.
+
+    Returns:
+        The mismatch, or `None` where either age admits the segment.
+    """
+    readings = (_age_at(patient["age"], days_ago), float(patient["age"]))
+    issues = [check_category_demographics(seg["category"], seg["specific_condition_name"],
+                                          age, patient["sex"]) for age in readings]
+    return None if any(issue is None for issue in issues) else issues[0]
+
+
 def check_complexity(seg: Dict[str, Any], patient: Dict[str, Any]) -> Optional[str]:
     try:
         acuity = AcuityLevel(seg["acuity"])
@@ -142,11 +166,9 @@ def audit_and_fix(session_seeds: Dict[str, Dict[str, Any]], patients_by_mrn: Dic
                 # now. EV000087's first session is five weeks back, when the patient was five
                 # days old, and its "Suspected neonatal sepsis" was flagged against an infant
                 # who is now forty days old.
-                age_then = _age_at(patient["age"], this_days_ago)
                 issue = None if (seg["linked_emr_event_indices"]
                                  or _asks_about_rather_than_has(seg)) else \
-                    check_category_demographics(seg["category"], seg["specific_condition_name"],
-                                                age_then, patient["sex"])
+                    _demographic_issue_at_either_age(seg, patient, this_days_ago)
                 if issue:
                     counts["category_demographic_mismatch"] += 1
                     votes = condition_category_votes[seg["specific_condition_name"]].copy()
