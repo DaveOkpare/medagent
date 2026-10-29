@@ -40,11 +40,11 @@ that owns it. And a hundred and ninety-nine walkthroughs open with the generator
 raises Y in this segment", which says nothing a walkthrough contradicts; none of them states a
 severity either.
 
-One more clause answers to the same type and is not this pass's: a thousand four hundred and
-forty-five briefs of conversations that are not presentations carry the presentation form of the
-diversity note, and nine presentations carry the inquiry form. That clause is generated prose
-rather than a phrase from a lookup table, so it belongs with the pass that owns
-`data.presentation_axes`.
+A third clause answers to the same type: the diversity note, which is written in a presentation
+form and an inquiry form. A thousand four hundred and fifty-four briefs carried the form of the
+other kind, and `let_the_diversity_note_match_its_conversation` settles those, because that clause
+is generated prose rather than a phrase from a lookup table and has to be redrawn rather than
+swapped.
 
 Usage:
     python src/sampling/let_a_brief_open_as_the_conversation_it_describes.py [--dry-run]
@@ -97,7 +97,6 @@ CLAUSES_GIVEN = 23
 # Left alone, with the reason in the docstring.
 BRIEFS_A_PASS_OF_ITS_OWN_WROTE_WHOLE = 18
 WALKTHROUGHS_OPENING_WITH_THE_FALLBACK = 199
-BRIEFS_WHOSE_DIVERSITY_NOTE_READS_AS_THE_WRONG_KIND = 1454
 
 
 def the_kind_a_brief_opens_as(details: str) -> Optional[str]:

@@ -7,9 +7,7 @@ nor leave a presentation without that clause.
 
 Two figures are recorded here rather than asserted away, because the pass leaves them on purpose:
 the eighteen briefs `let_a_chat_only_patient_take_the_surplus` wrote whole in its own spare shape,
-and the hundred and ninety-nine walkthroughs that open with the generator's fallback sentence. A
-third is recorded because it belongs to another pass: the briefs whose diversity note is written
-for the wrong kind of conversation.
+and the hundred and ninety-nine walkthroughs that open with the generator's fallback sentence.
 """
 
 import json
@@ -25,11 +23,9 @@ from sampling.add_segment_details import (
     THE_SEVERITY_CLAUSE,
 )
 from sampling.integrity_rules import DT, PRESENTING_TYPES
-from data.presentation_axes import _INQUIRY_PREFACE, _PRESENTATION_PREFACE
 from sampling.let_a_brief_open_as_the_conversation_it_describes import (
     BRIEFS_A_PASS_OF_ITS_OWN_WROTE_WHOLE,
     BRIEFS_OPENING_AS_ANOTHER_KIND,
-    BRIEFS_WHOSE_DIVERSITY_NOTE_READS_AS_THE_WRONG_KIND,
     CLAUSES_DROPPED,
     CLAUSES_GIVEN,
     EDUCATIONAL_INQUIRIES_OPENING_FROM_THE_RECORD,
@@ -132,20 +128,6 @@ def test_the_walkthroughs_opening_with_the_fallback_are_left_as_they_are():
     assert len(fallback) == WALKTHROUGHS_OPENING_WITH_THE_FALLBACK
     assert [one["segment_id"] for one in fallback
             if A_SEVERITY_CLAUSE_OPENS in one["details"]] == []
-
-
-def test_the_diversity_note_written_for_the_wrong_kind_is_recorded_for_the_pass_that_owns_it():
-    counted = 0
-    for _, _, segment, _ in the_segments():
-        presenting = segment["discussion_type"] in PRESENTING_TYPES
-        details = segment["details"]
-        reads_as_a_presentation = _PRESENTATION_PREFACE in details
-        reads_as_an_inquiry = _INQUIRY_PREFACE in details
-        if presenting and reads_as_an_inquiry and not reads_as_a_presentation:
-            counted += 1
-        if not presenting and reads_as_a_presentation and not reads_as_an_inquiry:
-            counted += 1
-    assert counted == BRIEFS_WHOSE_DIVERSITY_NOTE_READS_AS_THE_WRONG_KIND
 
 
 def test_the_census_is_what_it_was_measured_to_be():

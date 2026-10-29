@@ -1,0 +1,189 @@
+"""
+Writes each brief's diversity note for the kind of conversation the segment actually is.
+
+Every brief carries one sentence whose job is to keep this conversation from reading like every
+other one about the same condition, and the generator writes it in one of two forms. A live
+presentation gets the presentation form -- what the patient leads with, when it bites, what they
+have already tried, what it is costing them, what made them ask today, where they stand on getting
+a test for themselves. Everything else gets the inquiry form -- how they open, what prompted them,
+who else is in the room. A pass that retypes a segment and leaves the prose behind leaves the brief
+being told to keep the patient's version of their complaint their own in a conversation where the
+patient has no complaint.
+
+A thousand four hundred and fifty-four briefs carry the form of the other kind. Nine hundred and
+sixty-six are about a past visit (five hundred and ten walkthroughs, four hundred and fifty-six
+detail retrievals), four hundred and twenty-eight are care plans, fifty-one are inquiries or
+errands, and nine are live presentations carrying the inquiry form instead. Each gets the note its
+own kind asks for, written by the generator's own `_diversity_note`, and nothing outside that one
+sentence is read.
+
+What is deliberately not done is re-deriving the notes that are already in the right form. Two
+thousand eight hundred and ninety of those no longer reproduce from their own keys, and that is not
+a fault: every fragment is a stable choice over the patient, the session, the segment and the
+condition, so a segment whose condition was renamed or that moved to another sitting draws a
+different fragment from the same pool -- different prose, not wrong prose. The passes that repair
+single fragments of this note (`repair_prompted_today`, `repair_presentation_axes`,
+`let_the_day_the_illness_interrupts_be_theirs`, `apply_testing_stance`, `vary_repeated_topics`)
+each re-derive their own fragment from these same tables, so rewriting the whole sentence
+underneath them would throw away work they did and settle nothing. Only the form is corrected.
+
+The restraint is checkable against the backlog it leaves. `repair_presentation_axes` would have
+redrawn a fragment on two thousand one hundred and sixty-seven segments before this change and on
+eighteen hundred and fifty after, and not one of the fourteen hundred and fifty-four is among
+them: correcting the form settled three hundred and seventeen of that pass's backlog and added
+nothing to it. `apply_testing_stance` reports the same three hundred and three briefs either way.
+
+One fragment of the pool names a weekday -- "somebody with transport is travelling that way on
+Monday" -- and the day a brief names answers to the segment's own clock stamp rather than to the
+draw, so each rewritten note is put onto the stamped day by the helper that owns that agreement.
+Seven notes needed it, and a fresh run of this pass over the briefs as they stood leaves the pass
+that owns the weekday nothing to do. Those seven are the only notes this pass leaves not
+reproducing from their own keys, because the stamped day is the one thing in the sentence that does
+not answer to the draw.
+
+Two briefs carry no diversity note at all and keep none. Both were written by hand rather than by
+the generator -- one tells the assistant what a patient was told at a church health day, the other
+that the patient is asking about pre-eclampsia although she is not pregnant -- and a brief somebody
+wrote for a reason is not one to paste a generated sentence into.
+
+Usage:
+    python src/sampling/let_the_diversity_note_match_its_conversation.py [--dry-run]
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any, Dict, Optional, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+from data.presentation_axes import _INQUIRY_PREFACE, _PRESENTATION_PREFACE
+from sampling.add_segment_details import _diversity_note
+from sampling.integrity_rules import PRESENTING_TYPES
+from sampling.let_the_brief_name_the_day_the_clock_says import the_day_settled
+from sampling.let_the_brief_say_what_the_segment_holds import the_clause_after
+
+DATA_DIR = ROOT / "data"
+COHORT_FILES = {"train": ("patients.json", "session_seeds.json"),
+                "eval": ("patient_eval.json", "session_seeds_eval.json")}
+# The two forms the note takes, and the one a live presentation is written in.
+THE_PREFACES: Tuple[str, str] = (_PRESENTATION_PREFACE, _INQUIRY_PREFACE)
+AS_A_PRESENTATION_READS = _PRESENTATION_PREFACE
+# What was measured, as the docstring sets it out. A re-run finds nothing.
+NOTES_WRITTEN_FOR_THE_WRONG_KIND = 1454
+OF_THOSE_ABOUT_A_PAST_VISIT = 966
+OF_THOSE_A_CARE_PLAN = 428
+OF_THOSE_AN_INQUIRY_OR_AN_ERRAND = 51
+OF_THOSE_A_LIVE_PRESENTATION = 9
+# Left alone, with the reasons in the docstring.
+NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2890
+BRIEFS_A_HAND_WROTE_WITHOUT_ONE = 2
+# Rewritten notes whose weekday had to follow the segment's clock stamp afterwards.
+NOTES_PUT_ONTO_THE_STAMPED_DAY = 7
+
+
+def the_note_standing(details: str) -> Optional[Tuple[int, int]]:
+    """Where a brief's diversity note sits.
+
+    Args:
+        details: The brief.
+
+    Returns:
+        The span the note occupies, or `None` where the brief carries none. The clause is bounded
+        by the next clause that opens rather than by a full stop, because the note itself says
+        things like "e.g. a honey-and-ginger remedy" in the middle of itself.
+    """
+    opens = [details.index(preface) for preface in THE_PREFACES if preface in details]
+    if not opens:
+        return None
+    at = min(opens)
+    return at, the_clause_after(details, at)
+
+
+def the_form_its_kind_reads_in(segment: Dict[str, Any]) -> str:
+    """Which of the two forms the note for this conversation is written in.
+
+    Args:
+        segment: The conversation, read for its discussion type.
+
+    Returns:
+        The preface that form opens with.
+    """
+    return (_PRESENTATION_PREFACE if segment["discussion_type"] in PRESENTING_TYPES
+            else _INQUIRY_PREFACE)
+
+
+def the_note_settled(segment: Dict[str, Any], patient: Dict[str, Any],
+                     session: Dict[str, Any]) -> bool:
+    """Write one brief's diversity note for the kind of conversation it is, in place.
+
+    A note already in the right form is left byte for byte, whether or not its own keys still
+    reproduce it. A note that is rewritten is then put onto the weekday the segment's clock stamp
+    holds, because one fragment of the pool names a day and the stamp is the authority on it.
+
+    Args:
+        segment: The conversation, whose brief is corrected in place.
+        patient: The patient it belongs to, whose life the note is drawn from.
+        session: The sitting it is held in.
+
+    Returns:
+        Whether the note was rewritten.
+    """
+    details = str(segment.get("details") or "")
+    found = the_note_standing(details)
+    if found is None:
+        return False
+    opens, closes = found
+    said = details[opens:closes]
+    if said.startswith(the_form_its_kind_reads_in(segment)):
+        return False
+    wanted = _diversity_note(segment, patient, session)
+    trailing = said[len(said.rstrip()):]
+    segment["details"] = details[:opens] + wanted + trailing + details[closes:]
+    the_day_settled(segment, str(patient.get("name") or ""))
+    return True
+
+
+def the_record_settled(patient: Dict[str, Any], record: Dict[str, Any]) -> int:
+    """Write every diversity note on one record for the conversation it belongs to, in place.
+
+    Args:
+        patient: The patient the conversations belong to.
+        record: Their conversations, corrected in place.
+
+    Returns:
+        How many notes were rewritten.
+    """
+    return sum(the_note_settled(segment, patient, session)
+               for session in record.get("sessions") or []
+               for segment in session.get("segments") or [])
+
+
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Write one cohort's diversity notes for the conversations they belong to."""
+    patients_file, seed_file = COHORT_FILES[cohort]
+    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    counted = {"diversity notes written for the kind of conversation they belong to": 0}
+    for patient in patients:
+        counted["diversity notes written for the kind of conversation they belong to"] += (
+            the_record_settled(patient, seeds.get(patient["mrn_no"]) or {}))
+    if not dry_run:
+        write(DATA_DIR / seed_file, seeds)
+    return counted
+
+
+def main() -> None:
+    """Let every brief's diversity note match the conversation it describes."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(cohort, arguments.dry_run) for cohort in COHORT_FILES},
+                     indent=1))
+
+
+if __name__ == "__main__":
+    main()
