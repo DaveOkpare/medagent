@@ -282,6 +282,20 @@ def _history_sentence(template: ClinicalTemplate, facts: "EncounterFacts") -> st
 
 
 def _sentence_continuation(text: str) -> str:
+    """The text as the continuation of a sentence rather than the start of one.
+
+    A head carrying a capital of its own is an acronym and keeps it. Lowering it turned sixteen
+    templates' plans into `iV artesunate`, the `sAFE strategy` and the `dKA protocol` on 770
+    clauses, which `let_an_acronym_keep_its_capital` restored.
+
+    Args:
+        text: The clause being joined on.
+
+    Returns:
+        The clause, opening in lower case unless it opens on an acronym.
+    """
+    if len(text) > 1 and text[1].isupper():
+        return text
     return text[:1].lower() + text[1:]
 
 
