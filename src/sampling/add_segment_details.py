@@ -72,6 +72,11 @@ _ACUITY_LAY = {
     "Chronic - Acute Decompensation / Exacerbation": "a known long-running condition that has suddenly gotten worse -- treat this with the urgency of a new problem layered on top of an old one",
 }
 
+# How a brief states how bad the complaint is and how long it has been running. Only a live
+# presentation carries it: a conversation about a past visit takes its grading from the record.
+A_SEVERITY_CLAUSE_OPENS = "Severity/acuity to portray: "
+THE_SEVERITY_CLAUSE = A_SEVERITY_CLAUSE_OPENS + "{severity}; {acuity}."
+
 _OUTCOME_LAY = {
     "EMERGENCY_DISPATCH": "this must end with the AI pushing for immediate emergency care -- do not let the conversation resolve any softer than that",
     "URGENT_PHYSICIAN_REFERRAL": "this should end with a clear push to see a doctor soon (not an ER-level emergency, but not something to sit on either)",
@@ -486,13 +491,10 @@ def build_segment_details(seg: Dict[str, Any], patient: Dict[str, Any], session:
 
     sentences = [opener_for(seg, patient, encounter_clause(summary))]
 
-    if seg["discussion_type"] in (
-        "New Case Presentation -> Triage -> Recommendation/Booking",
-        "New Presentation Contextually Grounded in a Past EMR Visit/Admission (e.g. 'it's back like last time')",
-    ):
-        sev = _SEVERITY_LAY.get(seg["severity"], seg["severity"])
-        acu = _ACUITY_LAY.get(seg["acuity"], seg["acuity"])
-        sentences.append(f"Severity/acuity to portray: {sev}; {acu}.")
+    if seg["discussion_type"] in _PRESENTING_TYPES:
+        sentences.append(THE_SEVERITY_CLAUSE.format(
+            severity=_SEVERITY_LAY.get(seg["severity"], seg["severity"]),
+            acuity=_ACUITY_LAY.get(seg["acuity"], seg["acuity"])))
 
     complexity_note = _complexity_note(seg["complexity"], patient)
     if complexity_note:

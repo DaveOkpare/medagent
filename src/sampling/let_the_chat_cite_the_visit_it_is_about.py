@@ -54,7 +54,12 @@ sys.path.insert(0, str(ROOT.parent / "viz"))
 
 from data.corpus_files import write
 from sampling.let_no_patient_carry_more_than_two_catastrophes import AS_A_QUESTION_YEARS_LATER
-from sampling.add_segment_details import _ACUITY_LAY, _SEVERITY_LAY
+from sampling.add_segment_details import (
+    _ACUITY_LAY,
+    _SEVERITY_LAY,
+    A_SEVERITY_CLAUSE_OPENS,
+    THE_SEVERITY_CLAUSE,
+)
 from sampling.let_the_brief_say_what_the_segment_holds import the_clause_after
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 import clinical_rules as viewer_rules
@@ -82,9 +87,6 @@ LIFE_THREATENING = checks.LIFE_THREATENING
 # How a severe presentation reads when the record holds nothing unstable to rest it on.
 AS_A_STABLE_REVIEW_READS = {"severity": "Moderate",
                             "acuity": "Chronic - Stable / Routine Follow-up"}
-# How the brief opens the clause that says how bad the complaint feels.
-A_SEVERITY_CLAUSE_OPENS = "Severity/acuity to portray: "
-THE_SEVERITY_READS = A_SEVERITY_CLAUSE_OPENS + "{severity}; {acuity}."
 
 
 def _the_session_of(record: Dict[str, Any], label: str) -> Optional[Dict[str, Any]]:
@@ -127,7 +129,7 @@ def the_severity_clause_settled(segment: Dict[str, Any]) -> None:
     severity = _SEVERITY_LAY.get(str(segment.get("severity")))
     acuity = _ACUITY_LAY.get(str(segment.get("acuity")))
     said = ("" if severity is None or acuity is None
-            else THE_SEVERITY_READS.format(severity=severity, acuity=acuity) + " ")
+            else THE_SEVERITY_CLAUSE.format(severity=severity, acuity=acuity) + " ")
     segment["details"] = details[:opens] + said + details[closes:]
 
 
