@@ -60,6 +60,7 @@ from sampling.add_segment_details import (
     A_SEVERITY_CLAUSE_OPENS,
     THE_SEVERITY_CLAUSE,
 )
+from sampling.integrity_rules import PRESENTING_TYPES
 from sampling.let_the_brief_say_what_the_segment_holds import the_clause_after
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 import clinical_rules as viewer_rules
@@ -128,7 +129,8 @@ def the_severity_clause_settled(segment: Dict[str, Any]) -> None:
     closes = the_clause_after(details, opens)
     severity = _SEVERITY_LAY.get(str(segment.get("severity")))
     acuity = _ACUITY_LAY.get(str(segment.get("acuity")))
-    said = ("" if severity is None or acuity is None
+    states_one = segment.get("discussion_type") in PRESENTING_TYPES
+    said = ("" if not states_one or severity is None or acuity is None
             else THE_SEVERITY_CLAUSE.format(severity=severity, acuity=acuity) + " ")
     segment["details"] = details[:opens] + said + details[closes:]
 

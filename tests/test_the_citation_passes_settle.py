@@ -27,6 +27,9 @@ from sampling.let_the_convalescent_chat_hold_no_crisis import (
     THE_LAST_VISIT_IS_BEHIND_THEM, the_settings_of, what_they_came_out_of)
 from sampling.let_the_look_back_name_the_visit_it_means import (
     the_later_visit_it_means, the_visits_of)
+from sampling.add_segment_details import _ACUITY_LAY, _SEVERITY_LAY, THE_SEVERITY_CLAUSE
+from sampling.integrity_rules import DT
+from sampling.let_the_chat_cite_the_visit_it_is_about import the_severity_clause_settled
 from sampling.let_the_segment_cite_a_visit_about_its_own_topic import IT_IS_ALREADY_THE_TOPIC_AT
 from sampling.let_the_urgency_match_the_illness import (
     AS_BAD_AS_IT_GETS, no_worse_than_the_visit, the_severity_of)
@@ -193,3 +196,34 @@ def test_only_the_known_conversation_is_held_from_intensive_care(cohorts):
                         if not speaks:
                             found.add((mrn, session["session_id"]))
     assert found == THE_ONE_HELD_FROM_INTENSIVE_CARE, sorted(found)
+
+
+# How a brief states the grade the generator writes for a live presentation, and the one kind of
+# conversation that is not one: a walkthrough of a past visit takes its grading from the record.
+A_MODERATE_PRESENTATION = {"severity": "Moderate", "acuity": "Acute / New Presentation",
+                           "discussion_type": DT.NEW_CASE_TRIAGE.value}
+A_WALKTHROUGH_OF_THE_SAME_VISIT = dict(A_MODERATE_PRESENTATION,
+                                       discussion_type=DT.EMR_VISIT_EXPLANATION.value)
+
+
+def _brief_stating_a_severity(severity, acuity):
+    return ("Ada wants help with something. "
+            + THE_SEVERITY_CLAUSE.format(severity=_SEVERITY_LAY[severity],
+                                         acuity=_ACUITY_LAY[acuity])
+            + " By the end of this segment: something.")
+
+
+def test_a_presentations_severity_clause_is_restated_rather_than_dropped():
+    segment = dict(A_MODERATE_PRESENTATION,
+                   details=_brief_stating_a_severity("Severe", "Acute / New Presentation"))
+    the_severity_clause_settled(segment)
+    assert segment["details"] == _brief_stating_a_severity("Moderate", "Acute / New Presentation")
+
+
+def test_a_conversation_about_a_past_visit_loses_the_clause_rather_than_restating_it():
+    """`let_a_brief_open_as_the_conversation_it_describes` drops it; this must not put it back."""
+    segment = dict(A_WALKTHROUGH_OF_THE_SAME_VISIT,
+                   details=_brief_stating_a_severity("Severe", "Acute / New Presentation"))
+    the_severity_clause_settled(segment)
+    assert segment["details"] == ("Ada wants help with something. By the end of this segment:"
+                                  " something.")
