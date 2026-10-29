@@ -47,6 +47,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from sampling.integrity_rules import A_CRISIS_IS_RUNNING
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "session_seeds.json"),
@@ -67,8 +68,6 @@ THE_LAST_VISIT_IS_BEHIND_THEM = re.compile(
 THEY_WERE_ADMITTED_TO = ("Inpatient", "ICU", "Intensive")
 # A visit they attended and came home from the same day.
 THEY_ATTENDED = ("Emergency",)
-A_CRISIS_IS_RUNNING = ("Acute / New Presentation",
-                       "Chronic - Acute Decompensation / Exacerbation")
 CONVALESCING = "Subacute (Days-to-Weeks Evolving)"
 BACK_TO_ROUTINE_FOLLOW_UP = "Chronic - Stable / Routine Follow-up"
 AN_AMBULANCE_IS_CALLED = "EMERGENCY_DISPATCH"

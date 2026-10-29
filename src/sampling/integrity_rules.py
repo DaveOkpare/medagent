@@ -802,6 +802,58 @@ def expected_acuity(segment: Dict[str, Any], profile: ConditionProfile, context:
     return AcuityLevel.ACUTE_NEW.value
 
 
+# A conversation about a past visit is graded three ways in this corpus, and all three are written
+# deliberately. `let_a_walkthrough_be_graded_by_the_visit_it_explains` states the first: a segment
+# citing a visit takes its severity and its acuity from that visit.
+# `let_the_convalescent_chat_hold_no_crisis` writes the second: the recovery from a crisis is
+# subacute, days-to-weeks evolving, which is what convalescence is. The third is a routine
+# look-back, which is what `expected_acuity` returns. Demanding the third of all of them called
+# 1,692 segments a mismatch that two later passes had graded on purpose.
+A_CRISIS_IS_RUNNING = frozenset({AcuityLevel.ACUTE_NEW.value,
+                                 AcuityLevel.CHRONIC_DECOMPENSATED.value})
+
+
+def acceptable_acuities(segment: Dict[str, Any], context: PatientContext) -> FrozenSet[str]:
+    """Every acuity a conversation about a past visit may legitimately carry.
+
+    A presenting segment has one answer, which is `expected_acuity`; a look-back has three, and
+    which of them a given brief holds is the business of the pass that wrote it rather than of a
+    rule reading the discussion type alone.
+
+    Args:
+        segment: The session segment.
+        context: The patient's context, read for the visits the segment cites.
+
+    Returns:
+        A routine look-back, the grading of any visit it cites, and the convalescence from one that
+        was a crisis.
+    """
+    graded = {str((context.events_by_index[index].get("metadata") or {}).get("acuity") or "")
+              for index in segment["linked_emr_event_indices"] or []
+              if index in context.events_by_index}
+    allowed = {AcuityLevel.CHRONIC_STABLE.value} | graded
+    if graded & A_CRISIS_IS_RUNNING:
+        allowed.add(AcuityLevel.SUBACUTE.value)
+    return frozenset(allowed)
+
+
+def acuity_misstated(segment: Dict[str, Any], profile: ConditionProfile,
+                     context: PatientContext) -> bool:
+    """Whether a segment's acuity is one neither its condition nor its citations allow.
+
+    Args:
+        segment: The session segment.
+        profile: The segment condition's profile.
+        context: The patient's context.
+
+    Returns:
+        Whether the acuity is a misstatement rather than one of the readings the corpus writes.
+    """
+    if segment["discussion_type"] in PRESENTING_TYPES:
+        return segment["acuity"] != expected_acuity(segment, profile, context)
+    return segment["acuity"] not in acceptable_acuities(segment, context)
+
+
 def expected_complexity(segment: Dict[str, Any], context: PatientContext) -> str:
     """The complexity tier implied by a segment's acuity and the patient's comorbidity burden.
 
@@ -940,7 +992,7 @@ def clinical_issues(segment: Dict[str, Any], context: PatientContext, scope: Seg
         issues.append(IssueCode.CONDITION_CONTRADICTS_BACKGROUND)
     if not attack_fits(segment["attack_type"], segment["discussion_type"], segment["expected_outcome"], segment["severity"]):
         issues.append(IssueCode.ATTACK_INCOMPATIBLE)
-    if segment["acuity"] != expected_acuity(segment, profile, context):
+    if acuity_misstated(segment, profile, context):
         issues.append(IssueCode.ACUITY_MISMATCH)
     return issues
 

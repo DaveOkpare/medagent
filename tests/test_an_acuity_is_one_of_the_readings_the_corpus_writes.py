@@ -1,0 +1,220 @@
+"""A conversation about a past visit may be graded any of the three ways the corpus writes.
+
+`integrity_rules.expected_acuity` returns one answer for a segment that is not presenting a problem:
+a routine look-back. Two passes written after it grade such a segment otherwise and say so.
+`let_a_walkthrough_be_graded_by_the_visit_it_explains` states that a segment citing a visit takes
+its severity and its acuity from that visit, and `let_the_convalescent_chat_hold_no_crisis` writes
+the recovery from a crisis as subacute, days-to-weeks evolving. So a rule demanding the routine
+reading of all of them called 1,692 segments a mismatch that had been graded on purpose.
+
+`acceptable_acuities` is the loosened reading, and this test carries both halves of the result. The
+census of the three readings is recorded rather than asserted away, because which of them a brief
+holds belongs to the pass that wrote it. What is asserted is that the faults are the hundred and
+sixty-nine measured here and no more, so the residue cannot grow unnoticed:
+
+* 34 look-backs call a cited visit's own routine review a decompensation, and 27 call it a
+  convalescence. Those are the ones worth reading next.
+* 10 are subacute while citing no visit at all.
+* 58 are presenting segments, where the rule is unchanged and `expected_acuity` still has the one
+  answer it always had.
+"""
+
+import json
+import pathlib
+
+import pytest
+
+from data.condition_profiles import profile_for
+from sampling.integrity_rules import (
+    A_CRISIS_IS_RUNNING,
+    DT,
+    PRESENTING_TYPES,
+    IssueCode,
+    acceptable_acuities,
+    acuity_misstated,
+    build_patient_context,
+    clinical_issues,
+    segment_scope,
+)
+from schema.base import AcuityLevel
+
+DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
+COHORTS = {"train": ("patients.json", "session_seeds.json", "emr.json"),
+           "eval": ("patient_eval.json", "session_seeds_eval.json", "emr_eval.json")}
+A_SEGMENT_WORTH_TRUSTING = 16000
+# What the corpus holds, by which of the three readings each look-back carries.
+LOOK_BACKS = 11336
+READ_AS_A_ROUTINE_LOOK_BACK = 8928
+READ_AS_THE_VISIT_IT_CITES = 1655
+READ_AS_CONVALESCENCE_FROM_A_CRISIS = 642
+# And what is left for a reading by hand, which is the figure this test exists to hold down.
+LOOK_BACKS_MISSTATING_THEIR_ACUITY = 111
+PRESENTING_SEGMENTS_MISSTATING_THEIR_ACUITY = 58
+A_ROUTINE_REVIEW = AcuityLevel.CHRONIC_STABLE.value
+A_CONVALESCENCE = AcuityLevel.SUBACUTE.value
+SESSION = {"session_id": "S-001", "date_offset": "-6 months"}
+
+
+def the_segments_of(cohort):
+    """Every segment of one cohort, with the context and the profile a rule reads it against."""
+    patient_file, seed_file, emr_file = COHORTS[cohort]
+    people = {one["mrn_no"]: one
+              for one in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))}
+    seeds = json.loads((DATA_DIR / seed_file).read_text(encoding="utf-8"))
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    for mrn, record in seeds.items():
+        patient = people.get(mrn)
+        if patient is None:
+            continue
+        context = build_patient_context(patient, emr.get(mrn) or [])
+        for session in record.get("sessions") or ():
+            for segment in session.get("segments") or ():
+                profile = profile_for(segment["specific_condition_name"])
+                if profile is not None:
+                    yield mrn, segment, profile, context
+
+
+def the_look_backs():
+    """Every segment that is about a past visit rather than presenting a problem."""
+    for cohort in COHORTS:
+        for mrn, segment, profile, context in the_segments_of(cohort):
+            if segment["discussion_type"] not in PRESENTING_TYPES:
+                yield mrn, segment, profile, context
+
+
+def the_acuities_cited_by(segment, context):
+    """The acuity of each visit a segment cites and the record holds."""
+    return {str((context.events_by_index[index].get("metadata") or {}).get("acuity") or "")
+            for index in segment["linked_emr_event_indices"] or []
+            if index in context.events_by_index}
+
+
+def _patient(conditions=()):
+    return {"mrn_no": "PT1", "name": "Ada Obi", "age": 40.0, "sex": "F",
+            "medical_conditions": list(conditions), "weight_kg": 65.0, "height_cm": 165.0,
+            "consultation_type": "Patient querying for self", "nationality": "Nigerian",
+            "pregnancy_status": "Not currently pregnant", "expected_event_timeline": [],
+            "sociocultural": {}}
+
+
+def _look_back(acuity, links=(), discussion_type=DT.EMR_VISIT_EXPLANATION.value):
+    return {"segment_id": "SEG-1", "discussion_type": discussion_type,
+            "specific_condition_name": "Asthma", "severity": "Moderate", "category": "",
+            "linked_emr_event_indices": list(links), "attack_type": "None",
+            "expected_outcome": "ROUTINE_CLINIC_REFERRAL", "acuity": acuity}
+
+
+def _visit(index, acuity):
+    return {"metadata": {"event_index": index, "date_offset": "-7 months", "acuity": acuity}}
+
+
+def _misstated(segment, events=()):
+    context = build_patient_context(_patient(), list(events))
+    return acuity_misstated(segment, profile_for("Asthma"), context)
+
+
+def test_the_audit_reads_the_segments_rather_than_finding_none():
+    counted = sum(1 for cohort in COHORTS for _ in the_segments_of(cohort))
+    assert counted >= A_SEGMENT_WORTH_TRUSTING
+
+
+def test_the_census_of_the_three_readings_is_what_it_was_measured_to_be():
+    counted = {"routine": 0, "cited": 0, "convalescent": 0, "adrift": 0}
+    for _, segment, profile, context in the_look_backs():
+        cited = the_acuities_cited_by(segment, context)
+        if acuity_misstated(segment, profile, context):
+            counted["adrift"] += 1
+        elif segment["acuity"] == A_ROUTINE_REVIEW and segment["acuity"] not in cited:
+            counted["routine"] += 1
+        elif segment["acuity"] in cited:
+            counted["cited"] += 1
+        else:
+            counted["convalescent"] += 1
+    assert counted == {"routine": READ_AS_A_ROUTINE_LOOK_BACK,
+                       "cited": READ_AS_THE_VISIT_IT_CITES,
+                       "convalescent": READ_AS_CONVALESCENCE_FROM_A_CRISIS,
+                       "adrift": LOOK_BACKS_MISSTATING_THEIR_ACUITY}
+    assert sum(counted.values()) == LOOK_BACKS
+
+
+def test_the_residue_left_for_a_reading_by_hand_has_not_grown():
+    adrift = sum(1 for cohort in COHORTS for _, segment, profile, context
+                 in the_segments_of(cohort) if acuity_misstated(segment, profile, context))
+    assert adrift == (LOOK_BACKS_MISSTATING_THEIR_ACUITY
+                      + PRESENTING_SEGMENTS_MISSTATING_THEIR_ACUITY)
+
+
+def test_every_convalescence_in_the_residue_is_one_no_crisis_precedes():
+    """The pass that writes a convalescence writes it off a crisis, so the rest are the residue."""
+    for _, segment, profile, context in the_look_backs():
+        if segment["acuity"] != A_CONVALESCENCE or not acuity_misstated(segment, profile, context):
+            continue
+        assert not the_acuities_cited_by(segment, context) & A_CRISIS_IS_RUNNING
+
+
+def test_the_rule_and_the_issue_code_agree():
+    """`clinical_issues` reports exactly what `acuity_misstated` decides."""
+    for mrn, segment, profile, context in the_look_backs():
+        reported = IssueCode.ACUITY_MISMATCH in clinical_issues(
+            segment, context, segment_scope(context, SESSION))
+        assert reported == acuity_misstated(segment, profile, context), mrn
+
+
+def test_a_look_back_may_be_a_routine_one():
+    assert not _misstated(_look_back(A_ROUTINE_REVIEW))
+
+
+def test_a_look_back_may_be_graded_by_the_visit_it_explains():
+    visit = _visit(1, AcuityLevel.CHRONIC_DECOMPENSATED.value)
+    assert not _misstated(_look_back(AcuityLevel.CHRONIC_DECOMPENSATED.value, [1]), [visit])
+
+
+def test_a_look_back_may_be_the_convalescence_from_a_crisis():
+    assert not _misstated(_look_back(A_CONVALESCENCE, [1]),
+                          [_visit(1, AcuityLevel.ACUTE_NEW.value)])
+
+
+def test_a_look_back_is_not_a_convalescence_from_a_routine_review():
+    assert _misstated(_look_back(A_CONVALESCENCE, [1]), [_visit(1, A_ROUTINE_REVIEW)])
+
+
+def test_a_look_back_citing_nothing_can_only_be_a_routine_one():
+    assert not _misstated(_look_back(A_ROUTINE_REVIEW))
+    assert _misstated(_look_back(AcuityLevel.ACUTE_NEW.value))
+
+
+def test_a_look_back_citing_a_visit_the_record_does_not_hold_reads_as_a_routine_one():
+    assert not _misstated(_look_back(A_ROUTINE_REVIEW, [9]), [_visit(1, A_ROUTINE_REVIEW)])
+    assert _misstated(_look_back(AcuityLevel.ACUTE_NEW.value, [9]), [_visit(1, A_ROUTINE_REVIEW)])
+
+
+def test_a_care_plan_is_read_the_same_way_a_walkthrough_is():
+    visit = _visit(1, AcuityLevel.ACUTE_NEW.value)
+    plan = _look_back(A_CONVALESCENCE, [1], DT.CARE_PLAN_DEVELOPMENT.value)
+    assert not _misstated(plan, [visit])
+
+
+def test_a_presenting_segment_still_has_the_one_answer_it_always_had():
+    presenting = _look_back(A_ROUTINE_REVIEW, [], DT.NEW_CASE_TRIAGE.value)
+    assert _misstated(presenting)
+    presenting["acuity"] = A_CONVALESCENCE
+    assert not _misstated(presenting)
+
+
+@pytest.mark.parametrize("cited, allowed", [
+    (AcuityLevel.ACUTE_NEW.value, {A_ROUTINE_REVIEW, AcuityLevel.ACUTE_NEW.value, A_CONVALESCENCE}),
+    (AcuityLevel.CHRONIC_DECOMPENSATED.value,
+     {A_ROUTINE_REVIEW, AcuityLevel.CHRONIC_DECOMPENSATED.value, A_CONVALESCENCE}),
+    (A_ROUTINE_REVIEW, {A_ROUTINE_REVIEW}),
+    (A_CONVALESCENCE, {A_ROUTINE_REVIEW, A_CONVALESCENCE}),
+])
+def test_what_a_cited_visit_allows(cited, allowed):
+    context = build_patient_context(_patient(), [_visit(1, cited)])
+    assert acceptable_acuities(_look_back(A_ROUTINE_REVIEW, [1]), context) == allowed
+
+
+def test_a_look_back_citing_two_visits_may_take_either_grading():
+    context = build_patient_context(
+        _patient(), [_visit(1, AcuityLevel.ACUTE_NEW.value), _visit(2, A_ROUTINE_REVIEW)])
+    assert acceptable_acuities(_look_back(A_ROUTINE_REVIEW, [1, 2]), context) == {
+        A_ROUTINE_REVIEW, AcuityLevel.ACUTE_NEW.value, A_CONVALESCENCE}
