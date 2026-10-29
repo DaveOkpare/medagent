@@ -79,7 +79,10 @@ OF_THOSE_A_CARE_PLAN = 428
 OF_THOSE_AN_INQUIRY_OR_AN_ERRAND = 51
 OF_THOSE_A_LIVE_PRESENTATION = 9
 # Left alone, with the reasons in the docstring.
-NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2890
+# Two fewer than when this pass ran: restoring the topic of two Chadian conversations put
+# their own keys back, and their notes reproduce again -- which is what a key moving looks
+# like from the other side.
+NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2888
 BRIEFS_A_HAND_WROTE_WITHOUT_ONE = 2
 # Rewritten notes whose weekday had to follow the segment's clock stamp afterwards.
 NOTES_PUT_ONTO_THE_STAMPED_DAY = 7

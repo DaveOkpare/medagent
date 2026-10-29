@@ -8,9 +8,12 @@ the first citation is the visit the conversation is about, and the ones after it
 is read against.
 
 So the condition check follows the division the same function already makes for the severity a
-retrieval reports, and applies to the primary link alone. What is left is eighty-six segments: in
-eighty-one the only visit cited is about something else, and in five the first of several is. Those
-are real and are recorded here rather than asserted away, so the figure cannot grow unnoticed.
+retrieval reports, and applies to the primary link alone. What is left is eighty-four segments: in
+seventy-nine the only visit cited is about something else, and in five the first of several is.
+Those are real and are recorded here rather than asserted away, so the figure cannot grow
+unnoticed. It was eighty-six until
+`let_the_illness_belong_where_the_patient_lives` gave two Chadian conversations back the
+meningitis-belt epidemic their own charts record, which is the illness their citations name.
 """
 
 import json
@@ -31,8 +34,8 @@ COHORTS = {"train": ("patients.json", "session_seeds.json", "emr.json"),
            "eval": ("patient_eval.json", "session_seeds_eval.json", "emr_eval.json")}
 A_CITATION_WORTH_TRUSTING = 3000
 # What is left for a reading by hand, which is the figure this test exists to hold down.
-SEGMENTS_WHOSE_FIRST_LINK_IS_OFF_TOPIC = 86
-OF_THOSE_CITING_ONE_VISIT_ONLY = 81
+SEGMENTS_WHOSE_FIRST_LINK_IS_OFF_TOPIC = 84
+OF_THOSE_CITING_ONE_VISIT_ONLY = 79
 OF_THOSE_CITING_SEVERAL = 5
 # Citations the corpus writes beside the topic's own visit, which are no longer faulted.
 COMORBIDITY_CITATIONS_ALLOWED = 229

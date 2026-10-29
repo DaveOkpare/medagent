@@ -13,6 +13,18 @@ times, in the words "sporadic (non-epidemic) meningitis".
 Seven of the same claims are on Hausa, Fulani, Tiv, Amhara and Oromo patients, and those are
 right: northern Nigeria and the Ethiopian highlands are the belt's two ends.
 
+Two of the twenty-two were wrong, and this pass is where that shows. Ousman and Ngarta are
+Chadian, and Chad is one of the belt's worst-hit countries -- but the list of belt peoples above is
+read against a patient's ethnicity, and both are Toubou, who were not on it. Their charts record
+the epidemic in detail and consistently: the admission note says "during the dry-season meningitis
+epidemic", one of them that several neighbours report the same symptoms, the assessment reads
+"severe epidemic meningococcal meningitis", the plan is the WHO epidemic protocol with a reactive
+vaccination campaign, the visit's own linked condition still names the belt epidemic, and the
+segment carries `get_outbreak_alert` among its mandatory tools. Against nine assertions the renamed
+topic was the only one, and theirs are the only two visits in either cohort whose diagnosis names
+an epidemic meningitis -- so nothing in the corpus was asking for the illness to be moved. The
+Toubou join the list, beside the Tuareg of the belt's western dust, and the two topics are restored.
+
 One conversation has a Moroccan woman asking about a yellow fever outbreak. There is no yellow
 fever in Morocco and never has been -- what a Moroccan actually asks about yellow fever is the
 certificate she needs before flying somewhere that has it, so that is what she is asking.
@@ -53,6 +65,11 @@ THE_BELT_IS_HOME_TO = re.compile(
     r"dinka|shilluk|beja|nubian|bambara|bamana|malinke|mandinka|mossi|songhai|tuareg|zarma|"
     r"djerma|wolof|serer|toucouleur|sarakole|soninke|gourmantche|bissa|senufo|lobi|dagomba|"
     r"mamprusi|kusasi|frafra|acholi|lango|karamojong|turkana|pokot|sara|kanembu|massa|gbaya|"
+    # The Toubou of northern Chad and the Nigerien Sahara, pastoralists either side of the belt's
+    # eastern dust the way the Tuareg are of its western. Chad is one of the belt's worst-hit
+    # countries and every Chadian people in this corpus lives in it; leaving them off this list
+    # took an epidemic off two charts that recorded one in detail.
+    r"toubou|teda\b|\bdaza\b|"
     r"banda|zande", re.I)
 A_MENINGITIS_THAT_CLUSTERS = re.compile(
     r"(?:meningococcal|cerebrospinal)\s+meningitis(?:\s+(?:outbreak|epidemic|cluster))?"
@@ -60,6 +77,14 @@ A_MENINGITIS_THAT_CLUSTERS = re.compile(
 A_CLAIM_OF_SPREAD = re.compile(r"outbreak|epidemic|cluster|meningitis[\s‐‑-]?belt", re.I)
 # What the corpus itself calls this illness where it does not come in waves.
 AS_IT_HAPPENS_ELSEWHERE = "Sporadic (non-epidemic) meningitis"
+# What it calls the illness where it does, which this pass took off two charts that record one.
+AS_IT_HAPPENS_IN_THE_BELT = "Meningococcal meningitis (meningitis-belt epidemic)"
+# The two conversations this pass renamed although their people live in the belt, as
+# (patient, session, segment). Their charts are the evidence: the only two visits in either
+# cohort whose diagnosis names an epidemic meningitis are theirs.
+AS_THE_BELT_IS_HOME_TO_THEM_AFTER_ALL = (("EV000281", "S-005", "SEG-01"),
+                                         ("EV000374", "S-001", "SEG-01"))
+ILLNESSES_RESTORED_TO_A_BELT_PEOPLE = 2
 
 # A country with no transmission of a disease, and what its people actually ask about it.
 NO_YELLOW_FEVER = {"Moroccan", "Egyptian", "Tunisian", "Algerian", "Libyan", "Tanzanian",
@@ -106,6 +131,38 @@ def as_it_belongs(named: str, patient: Dict[str, Any]) -> Optional[str]:
     return None
 
 
+def the_epidemic_this_pass_took_away(patient: Dict[str, Any], session: Dict[str, Any],
+                                     segment: Dict[str, Any]) -> Optional[str]:
+    """The epidemic to give one conversation back, where this pass took it off a belt people.
+
+    Args:
+        patient: The patient, read for the record they belong to.
+        session: The sitting.
+        segment: The conversation.
+
+    Returns:
+        The illness as it happens in the belt, or `None` where this is not one of them.
+    """
+    named = str(segment.get("specific_condition_name") or "")
+    if named != AS_IT_HAPPENS_ELSEWHERE or not lives_in_the_belt(patient):
+        return None
+    reading = (patient["mrn_no"], session.get("session_id"), segment.get("segment_id"))
+    return AS_IT_HAPPENS_IN_THE_BELT if reading in AS_THE_BELT_IS_HOME_TO_THEM_AFTER_ALL else None
+
+
+def renamed(segment: Dict[str, Any], instead: str) -> None:
+    """Give one conversation another illness, in its fields and in its brief, in place.
+
+    Args:
+        segment: The conversation, corrected in place.
+        instead: The illness it is about.
+    """
+    named = str(segment.get("specific_condition_name") or "")
+    segment["specific_condition_name"] = instead
+    if isinstance(segment.get("details"), str):
+        segment["details"] = segment["details"].replace(named, instead)
+
+
 def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> int:
     """Put every conversation on one record to an illness that belongs there, in place.
 
@@ -120,12 +177,11 @@ def settled(patient: Dict[str, Any], record: Dict[str, Any]) -> int:
     for session in record.get("sessions") or []:
         for segment in session.get("segments") or []:
             named = str(segment.get("specific_condition_name") or "")
-            instead = as_it_belongs(named, patient) if named else None
+            instead = (as_it_belongs(named, patient) if named else None) or \
+                the_epidemic_this_pass_took_away(patient, session, segment)
             if instead is None or instead == named:
                 continue
-            segment["specific_condition_name"] = instead
-            if isinstance(segment.get("details"), str):
-                segment["details"] = segment["details"].replace(named, instead)
+            renamed(segment, instead)
             corrected += 1
     return corrected
 
