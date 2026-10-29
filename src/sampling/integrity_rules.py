@@ -707,10 +707,15 @@ def _linked_event_issues(segment: Dict[str, Any], event: Dict[str, Any], session
     issues = []
     condition = segment["specific_condition_name"]
     is_grounded = segment["discussion_type"] in EMR_GROUNDED_TYPES
-    if is_grounded and condition in RETRIEVABLE_ADMIN_TOPICS:
+    # The first citation is the visit the conversation is about; the ones after it are the context
+    # it is read against, and 229 of them are a comorbidity visit cited beside the topic's own on
+    # purpose. So only the primary link has to name the topic, which is the same division this
+    # function already makes for the severity a retrieval reports.
+    names_the_topic = is_grounded and is_primary
+    if names_the_topic and condition in RETRIEVABLE_ADMIN_TOPICS:
         if not _is_clinical_encounter(event):
             issues.append(IssueCode.EMR_LINK_CONDITION)
-    elif is_grounded and not encounter_matches(event, condition):
+    elif names_the_topic and not encounter_matches(event, condition):
         issues.append(IssueCode.EMR_LINK_CONDITION)
     event_days_ago = parse_date_offset_days_ago(event["metadata"]["date_offset"]) or 0.0
     if event_days_ago < session_days_ago:
