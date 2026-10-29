@@ -31,6 +31,13 @@ multimorbid, not multi-system, and calling them complex on a count of four would
 as splitting the syndrome up. So the burden is none, single, multimorbid or complex-multi-system
 according to whether the list reaches into none, one, two, or three or more independent systems.
 
+Four lists carry a Down syndrome their records show nothing of. Five other records carry it and
+every one of them carries its adult correlates -- the trisomy named, a hypothyroidism, a dementia,
+and in two cases a sheltered workshop and a supported-employment job. In these four the words
+appear nowhere outside the list itself, no conversation is about it, and the lives are a
+mechanic's, a boda-boda rider's and two sales representatives'. The entry comes off, and the
+burden and the tier follow it.
+
 Thirteen lists leave off an illness the chart follows for life. Four infants and toddlers and two
 older children have a visit for a ventricular septal defect -- reported, measured, and treated with
 furosemide -- beside a problem list that is empty and a burden saying no known chronic conditions.
@@ -177,6 +184,16 @@ A_CHRONIC_ILLNESS_THE_RECORD_CARRIES: Dict[str, Tuple[str, ...]] = {
     # subject of two conversations of his own, on a list that holds only the hypertension and the
     # diabetes -- which is why his burden counted one system and should count two.
     "EV000322": ("Late-onset psychotic disorder",),
+    # A Guillain-Barre syndrome her only note calls "superimposed on her pre-existing
+    # post-poliomyelitis residual paralysis", on an empty list beside a flag saying she is
+    # disabled. The paralysis is what the flag is about.
+    "PT000831": ("Post-polio syndrome / residual paralysis",),
+    # A crescendo transient ischaemic attack whose assessment names "hypertensive urgency" and
+    # whose orders are aspirin, clopidogrel, atorvastatin and amlodipine, on a list that holds
+    # nothing. The hypertension the assessment names goes on it. The dyslipidaemia the same
+    # sentence calls a "markedly abnormal lipid profile" does not: no encounter codes it, and the
+    # viewer reads a listed condition no encounter shows as a finding of its own.
+    "EV000191": ("Hypertension",),
     # One visit, whose own numbered assessment carries an epilepsy "well-controlled on current
     # anti-seizure medication", an HIV infection "on antiretroviral therapy, virologically
     # suppressed" and a chronic kidney disease at "stage 2, stable renal parameters", beside a
@@ -190,6 +207,16 @@ A_CHRONIC_ILLNESS_THE_RECORD_CARRIES: Dict[str, Tuple[str, ...]] = {
 # 173.5 centimetres, which is a body mass index of 21.
 AN_ENTRY_THE_MEASUREMENTS_DENY: Dict[str, str] = {
     "PT001197": "Obesity (BMI\u202f\u2248\u202f34\u202fkg/m\u00b2)",
+    # Down syndrome on four records that show nothing of it. Five other records carry it and all
+    # five carry its adult correlates -- the trisomy named, a hypothyroidism, a dementia, and for
+    # two of them a sheltered workshop and a supported-employment job. These four carry none: the
+    # words appear nowhere in their charts or their conversations, no segment is about it, and
+    # their work is a mechanic's, a boda-boda rider's and two sales representatives'. One is
+    # twenty-three, lists nothing else, and her only visit is an obstructed labour.
+    "PT000791": "Down syndrome",
+    "PT001255": "Down syndrome",
+    "PT001256": "Down syndrome",
+    "PT001257": "Down syndrome",
 }
 
 # An entry the record itself is more precise about, as (what the list says, what the record says).

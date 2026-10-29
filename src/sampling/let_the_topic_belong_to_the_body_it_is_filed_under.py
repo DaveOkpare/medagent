@@ -71,6 +71,12 @@ AS_THE_SUBJECT_SHOULD_READ: Tuple[Tuple[str, str, str, str, str, str], ...] = (
     # needing a guideline fits, is the epilepsy she takes medication for through that pregnancy.
     ("EV000056", "S-002", "SEG-01", "Primary infertility", "Epilepsy, on treatment",
      "Neurological Health (Headache, Seizures, Stroke & Neuropathy)"),
+    # A care plan for a chronic heart failure in a record that holds none: six visits, three of
+    # them a lower-leg cellulitis, and no heart anywhere. A plan built four months ago cannot be
+    # about the transient ischaemic attack she has two months later either. What three episodes of
+    # cellulitis in five years ask for is the skin care that keeps the fourth away.
+    ("EV000191", "S-003", "SEG-03", "Chronic Heart Failure",
+     "Personal hygiene and skin-care routine plan", "Nutrition, Lifestyle & Wellness"),
 )
 
 
