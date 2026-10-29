@@ -54,6 +54,18 @@ sofosbuvir/daclatasvir her cirrhosis is treated with eleven months ago, so that 
 visits before it wait for it -- her own last visit asks about insurance coverage, which is why --
 and the visits after it record that it is finished and the virus undetectable.
 
+Four more records were read later, and each is faulted by its own pages. David's acute
+pancreatitis at fourteen is blamed on a heavy alcohol binge in a record that says sixteen times
+that he has never drunk -- he is under-age, his parents supervise his meals, and every other
+visit's dietary counselling warns him off fried food, which is the trigger those pages allow.
+Feyisayo's dog bite is to her lower leg in her own history and in the next sentence of the same
+examination, and to her face and both hands in the sentence between them. Kagiso is offered
+intravenous alteplase two months after a large-territory infarct with cerebral oedema: the note
+lists the contraindications to exclude and leaves out the one its own subjective opens on, and
+the only order the visit holds is the aspirin that treatment leaves standing. And Msafiri's two
+phenytoin loading doses are stated as 1500 and 1550 milligrams beside orders that both read
+1200, which is the twenty milligrams per kilogram his weight earns.
+
 Usage:
     python src/sampling/let_a_note_claim_only_what_its_record_holds.py [--dry-run]
 """
@@ -76,8 +88,8 @@ PATIENT_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
 SEED_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
 
 # What was measured, as the docstring sets it out. A re-run finds nothing.
-PASSAGES_A_RECORD_DENIES = 38
-RECORDS_THEY_SIT_IN = 9
+PASSAGES_A_RECORD_DENIES = 48
+RECORDS_THEY_SIT_IN = 13
 CODES_A_RECORD_DENIES = 1
 HEADINGS_A_RECORD_DENIES = 1
 ORDERS_THE_YEARS_OR_THE_COURSE_REFUSE = 7
@@ -457,6 +469,73 @@ AS_THE_RECORD_HOLDS_IT: Tuple[AsTheRecordHoldsIt, ...] = (
         'Direct‑acting antiviral therapy: discuss eligibility for a 12‑week course of sofosbuvir/daclatasvir at next visit;',
         'Direct-acting antiviral therapy: the twenty-four week course was completed and the virus is undetectable;',
         'she has been treated, so there is no eligibility left to discuss'),
+    # A fourteen-year-old Jehovah's Witness whose record says sixteen times that he has never
+    # drunk -- "he has never consumed alcohol", "under‑age", his parents confirming complete
+    # avoidance -- and whose acute pancreatitis one visit blames on a binge. The fried food his
+    # dietary counselling warns about at every other visit is the trigger the record allows.
+    AsTheRecordHoldsIt(
+        "PT000396", 11, "subjective",
+        "after a heavy alcohol binge.", "after a large fried meal at a family gathering.",
+        "sixteen other sentences in this record have him never drinking, and he is fourteen"),
+    AsTheRecordHoldsIt(
+        "PT000396", 11, "assessment",
+        "likely alcohol‑induced in the setting of pre‑existing chronic pancreatitis.",
+        "an exacerbation of his pre‑existing chronic pancreatitis, with the fatty meal the "
+        "likely trigger.",
+        "the same reading, in the sentence that names the cause"),
+    AsTheRecordHoldsIt(
+        "PT000396", 11, "plan",
+        "Alcohol cessation counselling and referral to community support for substance use.",
+        "Dietary counselling with his parents on low‑fat meals, and referral to the dietitian.",
+        "a plan written for a drinker, in a record where the parents supervise the meals"),
+    # A dog bite to the lower leg whose examination finds the lacerations on a face and two hands.
+    AsTheRecordHoldsIt(
+        "PT001234", 1, "objective",
+        "Multiple deep lacerations were noted on the face and both hands with tissue loss",
+        "Multiple deep lacerations were noted on the bitten lower leg with tissue loss",
+        "her own subjective and the next sentence of the same examination both say the lower leg"),
+    # A thrombolysis offered two months after a large-territory infarct with cerebral oedema,
+    # which is inside the three-month window that rules it out. The note lists the
+    # contraindications to exclude and omits the one its own subjective states; the order beside
+    # it is aspirin, which is the treatment that stands.
+    AsTheRecordHoldsIt(
+        "PT001331", 2, "assessment",
+        "The patient meets criteria for IV alteplase pending exclusion of contraindications "
+        "(e.g., recent herbal ingestion, uncontrolled BP, active bleeding).",
+        "IV alteplase is contraindicated: the large‑territory ischaemic stroke two months ago "
+        "falls inside the three‑month window that rules thrombolysis out, so the acute "
+        "treatment is aspirin with blood‑pressure control.",
+        "his own subjective opens on that admission two months ago"),
+    AsTheRecordHoldsIt(
+        "PT001331", 2, "plan",
+        "to target BP < 180/105 mmHg before thrombolysis.", "to target BP < 180/105 mmHg.",
+        "the target belongs to a thrombolysis that is not given"),
+    AsTheRecordHoldsIt(
+        "PT001331", 2, "plan",
+        "If BP controlled and no contraindications, administer IV alteplase 0.9 mg/kg "
+        "(10% bolus, remainder over 60 min) per protocol.",
+        "Withhold thrombolysis: the ischaemic stroke two months ago is an absolute "
+        "contraindication to alteplase, and the aspirin loading dose above is the treatment that "
+        "stands.",
+        "the only order this visit holds is that aspirin, which its own first item already gives"),
+    AsTheRecordHoldsIt(
+        "PT001331", 2, "plan",
+        "Document informed consent for thrombolysis discussion with patient’s adult child.",
+        "Document the discussion with the patient’s adult child about why thrombolysis cannot "
+        "be given.",
+        "consent is not what there is to discuss"),
+    # Two loading doses the orders beside them deny: both visits order 1200 mg, which is the
+    # twenty milligrams per kilogram his weight earns, and both plans state something else.
+    AsTheRecordHoldsIt(
+        "PT001064", 1, "plan",
+        "Phenytoin 1500 mg IV loading dose administered over 20 minutes.",
+        "Phenytoin 1200 mg IV loading dose administered over 20 minutes.",
+        "the order reads 1200 mg, and 20 mg/kg of 58.9 kg is 1178"),
+    AsTheRecordHoldsIt(
+        "PT001064", 2, "plan",
+        "phenytoin 1550 mg IV loading dose administered over 20 min.",
+        "phenytoin 1200 mg IV loading dose administered over 20 min.",
+        "the same, at the second attendance"),
 )
 
 AS_THE_CODE_SHOULD_READ: Tuple[AsTheCodeShouldRead, ...] = (
@@ -596,6 +675,12 @@ AS_THE_SUMMARY_SHOULD_READ: Tuple[AsTheSummaryShouldRead, ...] = (
     AsTheSummaryShouldRead(
         "PT000064", 2, "an itchy rash and nausea", "an itchy rash",
         "a three-day-old does not report nausea"),
+    AsTheSummaryShouldRead(
+        "PT000396", 11, "after heavy alcohol intake", "after a large fried meal",
+        "a fourteen-year-old whose record says sixteen times that he has never drunk"),
+    AsTheSummaryShouldRead(
+        "PT000396", 11, "alcohol cessation counselling", "dietary counselling",
+        "the same, in the sentence that lists what was done"),
 )
 
 

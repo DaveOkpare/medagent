@@ -194,6 +194,11 @@ A_CHRONIC_ILLNESS_THE_RECORD_CARRIES: Dict[str, Tuple[str, ...]] = {
     # sentence calls a "markedly abnormal lipid profile" does not: no encounter codes it, and the
     # viewer reads a listed condition no encounter shows as a finding of its own.
     "EV000191": ("Hypertension",),
+    # A second unprovoked seizure four days after the first, which is the pair that establishes
+    # epilepsy, on a list that holds only the paraplegia. Her own department evaluated the first.
+    "PT000137": ("Epilepsy",),
+    # The same pair a month apart, on a list of six conditions that does not hold it.
+    "EV000065": ("Epilepsy",),
     # One visit, whose own numbered assessment carries an epilepsy "well-controlled on current
     # anti-seizure medication", an HIV infection "on antiretroviral therapy, virologically
     # suppressed" and a chronic kidney disease at "stage 2, stable renal parameters", beside a

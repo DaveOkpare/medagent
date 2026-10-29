@@ -79,11 +79,12 @@ OF_THOSE_A_CARE_PLAN = 428
 OF_THOSE_AN_INQUIRY_OR_AN_ERRAND = 51
 OF_THOSE_A_LIVE_PRESENTATION = 9
 # Left alone, with the reasons in the docstring.
-# Two fewer than when this pass ran, and then two more: restoring the topic of two Chadian
-# conversations put their own keys back and their notes reproduce again, and retopicing one
-# conversation from primary infertility and one from chronic heart failure moved two keys the
-# other way. A fragment redrawn under a moved key is different prose, not wrong prose.
-NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2890
+# Two fewer than when this pass ran, and then three more: restoring the topic of two Chadian
+# conversations put their own keys back and their notes reproduce again, while retopicing four
+# conversations -- from primary infertility, from chronic heart failure, and two dispatches onto
+# the illness their admission recorded -- moved three keys the other way. A fragment redrawn
+# under a moved key is different prose, not wrong prose.
+NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2891
 BRIEFS_A_HAND_WROTE_WITHOUT_ONE = 2
 # Rewritten notes whose weekday had to follow the segment's clock stamp afterwards.
 NOTES_PUT_ONTO_THE_STAMPED_DAY = 7
