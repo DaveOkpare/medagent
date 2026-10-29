@@ -115,7 +115,7 @@ AS_THE_PHRASE_IS_DATED: Dict[str, Tuple[AsThePhraseIsDated, ...]] = {
                            "a two\u2011week history", "a five\u2011day history"),
         AsThePhraseIsDated("EV000221", 1, "assessment",
                            "chronic relapsing flexural dermatitis on a background of eczema",
-                           "flexural dermatitis"),
+                           "in the facial and extensor pattern of infancy"),
     ),
 }
 

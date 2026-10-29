@@ -322,7 +322,7 @@ AS_THE_PLAN_SHOULD_READ: Tuple[Tuple[str, int, str, str, str], ...] = (
      "Continue WHO multidrug therapy for 12\u202fmonths",
      "Continue WHO multibacillary multidrug therapy \u2014 rifampicin, clofazimine and dapsone \u2014 for 12\u202fmonths"),    ("PT000156", 6, "plan",
      "Initiate oxybutynin 2.5\u202fmg twice daily for overactive bladder;",
-     "Start no bladder drug for the overactive bladder: an antimuscarinic is not given beside the donepezil he takes, and mirabegron is priced out of reach here;"),
+     "Start no bladder drug for the overactive bladder: an antimuscarinic is not given beside the donepezil she takes, and mirabegron is priced out of reach here;"),
     ("PT000156", 6, "plan",
      "assess response to oxybutynin",
      "assess response to the bladder retraining"),

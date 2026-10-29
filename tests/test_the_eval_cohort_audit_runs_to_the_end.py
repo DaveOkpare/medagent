@@ -24,7 +24,9 @@ from data.corpus_files import DATA_DIR
 THE_SEEDS = json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding="utf-8"))
 # The bands the corpus-wide re-score cut, read off the sessions it labelled. They moved when every
 # graded session was scored again on today's frequencies, which is what made them comparable.
-THE_BANDS = {"easy": (24.0, 67.9), "medium": (67.8, 123.0), "hard": (122.8, 195.7),
+# The cut points the cohort's own ranking produces, with a tenth of tolerance either side: the
+# labels are cut by rank to fixed shares, so rescoring the corpus moves these a little.
+THE_BANDS = {"easy": (24.0, 68.6), "medium": (68.5, 123.0), "hard": (122.8, 195.7),
              "fiendish": (195.6, 378.0)}
 A_SESSION_WORTH_TRUSTING = 1500
 

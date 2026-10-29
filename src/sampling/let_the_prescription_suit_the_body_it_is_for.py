@@ -152,7 +152,7 @@ AS_THE_KIDNEY_ALLOWS: Tuple[Tuple[str, Dict[str, Any], str], ...] = (
      {"drug_name": "insulin glargine", "dosage": 8.0, "dosage_unit": "units",
       "route": "subcutaneous", "frequency": "once daily", "duration": "indefinite",
       "adherence_status_verified": True},
-     " Metformin is stopped because it accumulates below a filtration of thirty, and her glucose "
+     " Metformin is stopped because it accumulates below a filtration of thirty, and the glucose "
      "is handed to a basal insulin started at a low dose and titrated against fasting readings."),
     (r"\bnitrofurantoin\b",
      {"drug_name": "cefixime", "dosage": 200.0, "dosage_unit": "mg", "route": "oral",

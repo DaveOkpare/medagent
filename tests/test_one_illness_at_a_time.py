@@ -207,8 +207,10 @@ def test_a_recited_list_of_one_reads_as_one() -> None:
 # `let_the_header_be_written_for_this_record` already makes the other way round. The seventh is
 # PT000406, admitted for three weeks of mania with previous depressive episodes, treated with
 # olanzapine and a mood stabiliser, and recapped by a chat on the subject: a bipolar disorder the
-# ward documented and the list did not carry.
-A_FOURTH_SYSTEM_IS_CARRIED_BY = 7
+# ward documented and the list did not carry. The eighth is PT000684, whose one visit's own
+# numbered assessment carries an epilepsy, an HIV infection on antiretroviral therapy and a stage
+# 2 chronic kidney disease beside the knee osteoarthritis it is for.
+A_FOURTH_SYSTEM_IS_CARRIED_BY = 8
 
 
 def test_almost_nobody_carries_more_than_three_independent_illnesses() -> None:

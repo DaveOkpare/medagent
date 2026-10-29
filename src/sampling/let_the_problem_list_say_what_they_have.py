@@ -165,6 +165,24 @@ A_CHRONIC_ILLNESS_THE_RECORD_CARRIES: Dict[str, Tuple[str, ...]] = {
     "PT000714": ("Hypertension", "Dyslipidemia"),
     # Ninety-two kilograms at 164 cm, which the narrative calls obesity and weighs twice.
     "PT000716": ("Obesity",),
+    # A rheumatoid arthritis diagnosed three months before the current sitting and then managed
+    # long-term in a conversation of his own, on an empty list that calls him free of background
+    # illness at twenty-seven.
+    "PT000094": ("Rheumatoid Arthritis",),
+    # A rheumatoid arthritis at one visit and a lupus flare with multi-organ involvement at the
+    # last, both of them hers to discuss, on the same empty list. Two connective-tissue diseases
+    # reach into one system, so the burden stays single.
+    "PT000106": ("Rheumatoid Arthritis", "Systemic Lupus Erythematosus"),
+    # A late-onset psychotic disorder diagnosed two months before the current sitting and the
+    # subject of two conversations of his own, on a list that holds only the hypertension and the
+    # diabetes -- which is why his burden counted one system and should count two.
+    "EV000322": ("Late-onset psychotic disorder",),
+    # One visit, whose own numbered assessment carries an epilepsy "well-controlled on current
+    # anti-seizure medication", an HIV infection "on antiretroviral therapy, virologically
+    # suppressed" and a chronic kidney disease at "stage 2, stable renal parameters", beside a
+    # list that holds only the knee osteoarthritis the visit is for.
+    "PT000684": ("Osteoarthritis", "Epilepsy", "HIV/AIDS (on Antiretroviral Therapy)",
+                 "Chronic Kidney Disease"),
 }
 
 # An entry the record's own measurements deny, as (record number, the entry to take off). The one

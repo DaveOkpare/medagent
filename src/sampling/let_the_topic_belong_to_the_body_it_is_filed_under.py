@@ -65,6 +65,12 @@ AS_THE_SUBJECT_SHOULD_READ: Tuple[Tuple[str, str, str, str, str, str], ...] = (
     # The ketoacidosis his chart now files under the diabetes he actually has.
     ("PT000124", "S-001", "SEG-02", "Type 1 Diabetes Mellitus", "Type 2 Diabetes Mellitus",
      "Chronic Disease & Non-Communicable Disease (NCD) Management"),
+    # A guideline question about primary infertility, asked seven months ago, when her own chart
+    # has her twenty weeks pregnant a month later and delivered three weeks before today. Primary
+    # infertility means never having conceived. What her record does hold, and what a question
+    # needing a guideline fits, is the epilepsy she takes medication for through that pregnancy.
+    ("EV000056", "S-002", "SEG-01", "Primary infertility", "Epilepsy, on treatment",
+     "Neurological Health (Headache, Seizures, Stroke & Neuropathy)"),
 )
 
 

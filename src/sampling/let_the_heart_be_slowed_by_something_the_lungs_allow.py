@@ -101,7 +101,7 @@ AS_THE_PASSAGE_FOLLOWS: Dict[str, Tuple[AsThePassageFollows, ...]] = {
             "PT000294", 4, "note.plan",
             "Continue bisoprolol 5\u202fmg orally once daily until euthyroid is achieved",
             "Continue diltiazem 60\u202fmg orally every 8\u202fhours until euthyroid is achieved; "
-            "a beta\u2011blocker is avoided because of her asthma"),
+            "a beta\u2011blocker is avoided because of his asthma"),
         AsThePassageFollows(
             "PT000294", 4, "note.plan",
             "no known drug\u2011drug interactions with carbimazole or bisoprolol",
@@ -116,7 +116,7 @@ AS_THE_PASSAGE_FOLLOWS: Dict[str, Tuple[AsThePassageFollows, ...]] = {
         AsThePassageFollows("EV000071", 25, "note.plan",
                             "- Bisoprolol 5\u202fmg PO once daily.",
                             "- Diltiazem 60\u202fmg PO every 8\u202fhours, a beta\u2011blocker "
-                            "being avoided because of her asthma."),
+                            "being avoided because of his asthma."),
         AsThePassageFollows("EV000071", 25, "summary",
                             "aspirin, atorvastatin, bisoprolol and sublingual GTN",
                             "aspirin, atorvastatin, diltiazem and sublingual GTN"),

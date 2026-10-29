@@ -27,11 +27,11 @@ that was actually done. What is left is what two visits examined and planned for
 rehabilitation referral. Why she lost it is not recorded, which is ordinary; that she lost it
 after an eye that corrected to 6/6 is what the record can support.
 
-**A newborn with a history.** Sarah is seen on the first and second days of her life, a day
-apart. The second visit calls her three days old, dates her rash to "three days after starting a
-newly prescribed medication", and recalls "at the same visit" an irritant napkin dermatitis that
-"resolved with barrier cream" with "no recurrence" -- the dermatitis visit being the following
-day, and the drug course longer than she has been alive. Its assessment compares this eruption
+**A newborn with a history.** Sarah is seen on the second and third days of her life, a day
+apart. The second visit dates her rash to "three days after starting a newly prescribed
+medication" and recalls "at the same visit" an irritant napkin dermatitis that "resolved with
+barrier cream" with "no recurrence" -- the dermatitis visit being the day before, and the drug
+course as long as she has been alive. Its assessment compares this eruption
 with "the previous episode ... at the same visit", which is two things at once. The first visit
 dates a napkin rash to "the past 2 days", which is since birth. Each is brought to the day the
 chart puts it on.
@@ -81,7 +81,7 @@ AS_THE_NOTE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   "obtain liver function tests")),
     "PT000064": ((1, "subjective", "napkin area for the past 2 days",
                   "napkin area since yesterday"),
-                 (2, "subjective", "a 3‑day‑old infant", "a day‑old infant"),
+                 (2, "subjective", "a 3‑day‑old infant", "a three‑day‑old infant"),
                  (2, "subjective", "The symptoms began three days after starting a newly "
                   "prescribed medication.",
                   "The symptoms began within a day of starting a newly prescribed medication."),
