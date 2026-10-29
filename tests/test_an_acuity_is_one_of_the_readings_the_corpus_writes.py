@@ -42,11 +42,14 @@ DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = {"train": ("patients.json", "session_seeds.json", "emr.json"),
            "eval": ("patient_eval.json", "session_seeds_eval.json", "emr_eval.json")}
 A_SEGMENT_WORTH_TRUSTING = 16000
-# What the corpus holds, by which of the three readings each look-back carries.
-LOOK_BACKS = 11336
-READ_AS_A_ROUTINE_LOOK_BACK = 8928
-READ_AS_THE_VISIT_IT_CITES = 1655
-READ_AS_CONVALESCENCE_FROM_A_CRISIS = 642
+# What the corpus holds, by which of the three readings each look-back carries. The census counts
+# the look-backs a rule can read, so it grew by fifty-three when the registry gained the
+# thirty-one condition names `let_the_schema_grade_every_condition_a_chat_names` added: a segment
+# whose condition had no profile was never read against this rule at all.
+LOOK_BACKS = 11389
+READ_AS_A_ROUTINE_LOOK_BACK = 8967
+READ_AS_THE_VISIT_IT_CITES = 1659
+READ_AS_CONVALESCENCE_FROM_A_CRISIS = 652
 # And what is left for a reading by hand, which is the figure this test exists to hold down.
 LOOK_BACKS_MISSTATING_THEIR_ACUITY = 111
 PRESENTING_SEGMENTS_MISSTATING_THEIR_ACUITY = 58

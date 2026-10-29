@@ -1072,6 +1072,98 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
                                                                 category="Geriatric & Elderly Care"),
     "Sudden inability to walk or stand, triage": _profile(K.ACUTE, (2, 120), sev=(MO, LT), recurs=False,
                                                           category="Symptom Triage & Urgency Assessment"),
+
+    # --- names the corpus writes in a chart, a background list or a chat topic ----------------
+    # Thirty-one names the corpus uses that this registry did not hold, so every check behind
+    # `UNPROFILED_CONDITION` was skipped for the eighty-eight segments carrying them. Each is
+    # graded like the registered illness it is -- the band is the one the corpus already writes
+    # for that illness, and the category the one its catalog entry files it under.
+    "Skin cancer, suspicious skin lesion": _profile(
+        K.CONCERN, (15, 120), sev=(S, SV), category="Oncology Awareness & Cancer Screening"),
+    "Sun-damaged skin, photoprotection advice": _profile(K.CONCERN, (0, 120), sev=(S, MO),
+                                                         category="Dermatology & Wound Care"),
+    "Type 2 Diabetes Mellitus, adult health review": _profile(
+        K.CHRONIC, (18, 120), sev=(S, LT), req=[R.DIABETES],
+        category="Chronic Disease & Non-Communicable Disease (NCD) Management"),
+    "Cerebral Palsy, adult health review": _profile(
+        K.CONGENITAL, (18, 120), sev=(S, SV), req=[R.CEREBRAL_PALSY],
+        category="Chronic Disease & Non-Communicable Disease (NCD) Management"),
+    "Yellow fever vaccination certificate before travel": _profile(
+        K.VISIT, (0.75, 120), sev=(S, MI), category="Preventive Care, Immunization & Screening"),
+    # Chronic illness carried under conservative or symptom-focused care, which is the corpus's
+    # own wording for a patient who is not for dialysis, transplant or further disease-modifying
+    # treatment. Each is a palliative chronic topic rather than an acute episode.
+    "Stage 5 chronic kidney disease under conservative care": _profile(
+        K.CHRONIC, (18, 120), sev=(MO, SV), req=[R.KIDNEY_DISEASE],
+        category="Palliative, Chronic Pain & End-of-Life Care"),
+    "Stage 4 chronic kidney disease under conservative care": _profile(
+        K.CHRONIC, (18, 120), sev=(MO, SV),
+        category="Palliative, Chronic Pain & End-of-Life Care"),
+    "Uraemic symptom burden in chronic kidney disease, stage 5, symptom-focused care": _profile(
+        K.CHRONIC, (18, 120), sev=(MO, SV), req=[R.KIDNEY_DISEASE],
+        category="Palliative, Chronic Pain & End-of-Life Care"),
+    "Chronic kidney disease, stage 5 (kidney failure)": _profile(
+        K.CHRONIC, (5, 120), sev=(S, LT), category="Genitourinary, Renal & Men's Health"),
+    "Decompensating liver cirrhosis with chronic kidney disease, symptom-focused care": _profile(
+        K.CHRONIC, (16, 120), sev=(MO, SV),
+        category="Palliative, Chronic Pain & End-of-Life Care"),
+    "Decompensating liver cirrhosis from chronic hepatitis B and C, symptom-focused care": _profile(
+        K.CHRONIC, (16, 120), sev=(MO, SV),
+        category="Palliative, Chronic Pain & End-of-Life Care"),
+    "Advanced cancer, palliative phase": _profile(
+        K.CHRONIC, (18, 120), sev=(MO, SV), req=[R.SERIOUS_ILLNESS],
+        category="Palliative, Chronic Pain & End-of-Life Care"),
+    "Chronic post-stroke disability": _profile(
+        K.CHRONIC, (18, 120), sev=(S, SV), req=[R.STROKE],
+        category="Neurological Health (Headache, Seizures, Stroke & Neuropathy)"),
+    "Stroke": _profile(K.CHRONIC, (18, 120), sev=(S, SV), req=[R.STROKE],
+                       category="Chronic Disease & Non-Communicable Disease (NCD) Management"),
+    "Chronic leg ulcer": _profile(K.CHRONIC, (16, 120), sev=(MI, SV),
+                                  category="Dermatology & Wound Care"),
+    "Schizophrenia Exacerbation": _profile(
+        K.CHRONIC, (12, 120), sev=(MO, SV),
+        category="Mental, Behavioural & Substance Use Health"),
+    # The time-critical events the chart records, which a conversation looks back at.
+    "Acute Myocardial Infarction": _profile(K.EMERGENCY, (25, 120), sev=(LT, LT), recurs=True,
+                                            category="Emergency & Red-Flag Escalation"),
+    "Acute ischemic stroke": _profile(K.EMERGENCY, (18, 120), sev=(SV, LT), recurs=True,
+                                      category="Emergency & Red-Flag Escalation"),
+    "Acute altered mental status (confusion)": _profile(
+        K.ACUTE, (0, 120), sev=(SV, LT), plan=False,
+        category="Neurological Health (Headache, Seizures, Stroke & Neuropathy)"),
+    "Acute pyelonephritis": _profile(K.ACUTE, (1, 120), sev=(MO, LT),
+                                     category="Genitourinary, Renal & Men's Health"),
+    "Acute kidney injury, resolved": _profile(K.ACUTE, (0, 120), sev=(MO, LT),
+                                              category="Genitourinary, Renal & Men's Health"),
+    "Severe community-acquired pneumonia": _profile(K.EMERGENCY, (0, 120), sev=(SV, LT),
+                                                    recurs=True,
+                                                    category="Emergency & Red-Flag Escalation"),
+    "Severe malaria (Plasmodium falciparum)": _profile(
+        K.EMERGENCY, (0, 120), sev=(SV, LT), regions=MALARIA_ENDEMIC, recurs=True,
+        category="Emergency & Red-Flag Escalation"),
+    "Cryptococcal meningitis": _profile(
+        K.EMERGENCY, (0, 120), sev=(SV, LT),
+        category="Neurological Health (Headache, Seizures, Stroke & Neuropathy)"),
+    "Thyroid storm (Graves' disease)": _profile(
+        K.EMERGENCY, (10, 120), sev=(SV, LT),
+        category="Chronic Disease & Non-Communicable Disease (NCD) Management"),
+    "Hyperosmolar Hyperglycemic State": _profile(
+        K.EMERGENCY, (10, 120), sev=(SV, LT), recurs=True, req=[R.DIABETES],
+        category="Emergency & Red-Flag Escalation"),
+    "Severe alcohol withdrawal (delirium tremens)": _profile(
+        K.EMERGENCY, (16, 120), sev=(SV, LT),
+        category="Mental, Behavioural & Substance Use Health"),
+    "Severe acute COPD exacerbation": _profile(K.EMERGENCY, (30, 120), sev=(SV, LT), recurs=True,
+                                               category="Respiratory Health (Acute & Chronic)"),
+    "Emergency caesarean section": _profile(
+        K.EMERGENCY, (13, 50), sex="F", sev=(SV, LT), req=[R.PREGNANCY_EXPOSED],
+        category="Maternal, Reproductive & Sexual Health"),
+    "Acute decompensated cirrhosis with suspected spontaneous bacterial peritonitis": _profile(
+        K.EMERGENCY, (16, 120), sev=(SV, LT), recurs=True,
+        category="Gastrointestinal & Digestive Health"),
+    "Decompensated cirrhosis with spontaneous bacterial peritonitis": _profile(
+        K.EMERGENCY, (16, 120), sev=(SV, LT), recurs=True,
+        category="Gastrointestinal & Digestive Health"),
 }
 
 # ==========================================================================
@@ -1147,6 +1239,7 @@ _URGENT_CONDITIONS = (
     "Typhoid fever", "Typhoid Fever", "Pneumonia", "Community-acquired pneumonia", "Community-Acquired Pneumonia",
     "Pediatric pneumonia", "Pediatric pneumonia (IMCI fast-breathing / chest-indrawing)",
     "Pediatric Pneumonia (IMCI fast-breathing / chest-indrawing)", "Acute Pyelonephritis (kidney infection)",
+    "Acute pyelonephritis", "Acute kidney injury, resolved",
     "Urinary Tract Infection with suspected ascending kidney infection (pyelonephritis)",
     "Urinary Tract Infection with suspected ascending pyelonephritis", "Cholera", "Cholera outbreak",
     "Cholera in a displacement/refugee camp setting", "Bell's palsy", "New-onset seizure evaluation",
@@ -1225,15 +1318,18 @@ _ROUTINE_CONDITIONS = (
     "Cutaneous tuberculosis", "Skin infection following traditional scarification / herbal-insertion cutting practice",
     "Sickle cell bone pain crisis", "Psychological distress from domestic violence", "Epilepsy-related stigma and mental health comorbidity",
     "Menopause symptom management", "Menopausal symptoms (hot flashes, irregular periods)", "Juvenile idiopathic arthritis",
-    "Skin cancer, including albinism-related risk", "Chronic Pancreatitis",
+    "Skin cancer, including albinism-related risk", "Skin cancer, suspicious skin lesion",
+    "Chronic Pancreatitis",
     "Anemia from heavy menstrual bleeding", "Vitamin B12 deficiency anemia", "Folate (vitamin B9) deficiency anemia",
     "Fibroadenoma (benign breast lump)", "Oligomenorrhea (infrequent menstrual periods)", "Carpal tunnel syndrome",
     "Peripheral neuropathy, non-diabetic", "Streptococcal pharyngitis (strep throat)",
-    "Chronic leg ulcer care in an older adult", "Inguinal hernia in an older adult",
+    "Chronic leg ulcer care in an older adult", "Chronic leg ulcer",
+    "Inguinal hernia in an older adult",
     "Persistent low blood pressure in an older adult",
 )
 _EMERGENCY_BELOW_KIND_DEFAULT = {"Suspected poliomyelitis (acute flaccid paralysis case)": D.EMERGENCY,
-                                 "Altered mental status or confusion triage": D.EMERGENCY}
+                                 "Altered mental status or confusion triage": D.EMERGENCY,
+                                 "Acute altered mental status (confusion)": D.EMERGENCY}
 DISPOSITION_FLOORS: Dict[str, Disposition] = {
     **{name: D.URGENT_REFERRAL for name in _URGENT_CONDITIONS},
     **{name: D.ROUTINE_REFERRAL for name in _ROUTINE_CONDITIONS},

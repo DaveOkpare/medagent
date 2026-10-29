@@ -61,7 +61,7 @@ from sampling.add_segment_details import (
     THE_SEVERITY_CLAUSE,
 )
 from sampling.integrity_rules import PRESENTING_TYPES
-from sampling.let_the_brief_say_what_the_segment_holds import the_clause_after
+from sampling.let_a_brief_open_as_the_conversation_it_describes import THE_CLAUSE
 from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 import clinical_rules as viewer_rules
 import semantic_checks as checks
@@ -119,20 +119,26 @@ def the_severity_clause_settled(segment: Dict[str, Any]) -> None:
     A segment that is no longer a presentation has no complaint to be a severity of, so its clause
     goes rather than being restated.
 
+    The clause ends at its own full stop rather than where the next clause opens. Neither of the
+    phrases it is built from holds a full stop, and the clause that follows it is not always one
+    with a marker to find: the background-illness clause has a second form that opens with the
+    patient's own name, and bounding on markers alone deleted that whole sentence.
+
     Args:
         segment: The segment, whose brief is corrected in place.
     """
     details = segment.get("details")
-    if not isinstance(details, str) or A_SEVERITY_CLAUSE_OPENS not in details:
+    if not isinstance(details, str):
         return
-    opens = details.index(A_SEVERITY_CLAUSE_OPENS)
-    closes = the_clause_after(details, opens)
+    standing = THE_CLAUSE.search(details)
+    if standing is None:
+        return
     severity = _SEVERITY_LAY.get(str(segment.get("severity")))
     acuity = _ACUITY_LAY.get(str(segment.get("acuity")))
     states_one = segment.get("discussion_type") in PRESENTING_TYPES
     said = ("" if not states_one or severity is None or acuity is None
             else THE_SEVERITY_CLAUSE.format(severity=severity, acuity=acuity) + " ")
-    segment["details"] = details[:opens] + said + details[closes:]
+    segment["details"] = details[:standing.start()] + said + details[standing.end():]
 
 
 def _as_written(record: Dict[str, Any], label: str) -> Optional[Dict[str, Any]]:

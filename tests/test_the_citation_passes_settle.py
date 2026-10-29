@@ -227,3 +227,36 @@ def test_a_conversation_about_a_past_visit_loses_the_clause_rather_than_restatin
     the_severity_clause_settled(segment)
     assert segment["details"] == ("Ada wants help with something. By the end of this segment:"
                                   " something.")
+
+
+# The background-illness clause takes this second form when the patient's own name opens it, so it
+# carries no marker for a boundary search to find and the severity clause before it has to end at
+# its own full stop instead.
+A_BACKGROUND_CLAUSE_NAMING_THE_PATIENT = (
+    "Ada carries real background comorbidity -- the AI should factor that into risk, not treat"
+    " this as an isolated single-system problem.")
+
+
+def test_restating_a_severity_leaves_the_sentence_after_it_alone():
+    """Bounding the clause on the next marker deleted a whole sentence of a patient's background."""
+    segment = dict(A_MODERATE_PRESENTATION,
+                   details=f"Ada wants help with something. "
+                           + THE_SEVERITY_CLAUSE.format(severity=_SEVERITY_LAY["Severe"],
+                                                        acuity=_ACUITY_LAY["Acute / New Presentation"])
+                           + f" {A_BACKGROUND_CLAUSE_NAMING_THE_PATIENT} Persona guardrails for"
+                             " this segment: calm.")
+    the_severity_clause_settled(segment)
+    assert A_BACKGROUND_CLAUSE_NAMING_THE_PATIENT in segment["details"]
+    assert _SEVERITY_LAY["Moderate"] in segment["details"]
+    assert _SEVERITY_LAY["Severe"] not in segment["details"]
+
+
+def test_dropping_a_severity_leaves_the_sentence_after_it_alone():
+    segment = dict(A_WALKTHROUGH_OF_THE_SAME_VISIT,
+                   details=f"Ada wants help with something. "
+                           + THE_SEVERITY_CLAUSE.format(severity=_SEVERITY_LAY["Severe"],
+                                                        acuity=_ACUITY_LAY["Acute / New Presentation"])
+                           + f" {A_BACKGROUND_CLAUSE_NAMING_THE_PATIENT}")
+    the_severity_clause_settled(segment)
+    assert segment["details"] == ("Ada wants help with something. "
+                                  + A_BACKGROUND_CLAUSE_NAMING_THE_PATIENT)
