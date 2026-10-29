@@ -47,6 +47,7 @@ from sampling.add_segment_details import (
     _ADDENDUM_MARKERS,
     _ATTACK_LAY,
     _SEVERITY_LAY,
+    A_SEVERITY_CLAUSE_OPENS,
     _complexity_note,
     _destination_note,
     _continuity_note,
@@ -70,6 +71,10 @@ CARRIES_COMORBIDITY = (" carries real background comorbidity -- the AI should fa
                        "risk, not treat this as an isolated single-system problem.")
 A_LATER_CLAUSE_OPENS = (
     ACUTE_ON_CHRONIC_OPENS,
+    # A handful of briefs state how bad the complaint is after the background illness rather than
+    # before it, and a clause that does not know this one opens reads straight through it and
+    # deletes it.
+    A_SEVERITY_CLAUSE_OPENS,
     THE_PERSONA_OPENS,
     "This also carries forward from an earlier conversation",
     _PRESENTATION_PREFACE,

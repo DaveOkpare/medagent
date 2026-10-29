@@ -12,11 +12,12 @@ census of the three readings is recorded rather than asserted away, because whic
 holds belongs to the pass that wrote it. What is asserted is that the faults are the hundred and
 sixty-nine measured here and no more, so the residue cannot grow unnoticed:
 
-* 34 look-backs call a cited visit's own routine review a decompensation, and 27 call it a
-  convalescence. Those are the ones worth reading next.
-* 10 are subacute while citing no visit at all.
-* 58 are presenting segments, where the rule is unchanged and `expected_acuity` still has the one
-  answer it always had.
+* No look-back is adrift any longer: `let_every_chat_read_as_long_as_its_conversation_allows`
+  gave each of the hundred and eleven the reading of the visit it is about, or the routine one
+  where it is about none.
+* 18 presenting segments are left, all of them the drug-side-effect query
+  `let_a_chat_only_patient_take_the_surplus` writes as a presentation, where the type rather than
+  the reading is the half that is wrong.
 """
 
 import json
@@ -47,12 +48,15 @@ A_SEGMENT_WORTH_TRUSTING = 16000
 # thirty-one condition names `let_the_schema_grade_every_condition_a_chat_names` added: a segment
 # whose condition had no profile was never read against this rule at all.
 LOOK_BACKS = 11389
-READ_AS_A_ROUTINE_LOOK_BACK = 8967
-READ_AS_THE_VISIT_IT_CITES = 1659
+READ_AS_A_ROUTINE_LOOK_BACK = 8977
+READ_AS_THE_VISIT_IT_CITES = 1760
 READ_AS_CONVALESCENCE_FROM_A_CRISIS = 652
 # And what is left for a reading by hand, which is the figure this test exists to hold down.
-LOOK_BACKS_MISSTATING_THEIR_ACUITY = 111
-PRESENTING_SEGMENTS_MISSTATING_THEIR_ACUITY = 58
+# `let_every_chat_read_as_long_as_its_conversation_allows` settled a hundred and fifty-one of the
+# hundred and sixty-nine that were adrift: every look-back, and every presentation but the eighteen
+# drug-side-effect queries whose discussion type rather than whose reading is the wrong half.
+LOOK_BACKS_MISSTATING_THEIR_ACUITY = 0
+PRESENTING_SEGMENTS_MISSTATING_THEIR_ACUITY = 18
 A_ROUTINE_REVIEW = AcuityLevel.CHRONIC_STABLE.value
 A_CONVALESCENCE = AcuityLevel.SUBACUTE.value
 SESSION = {"session_id": "S-001", "date_offset": "-6 months"}

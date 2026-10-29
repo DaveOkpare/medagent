@@ -10,11 +10,13 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from sampling.add_segment_details import _ATTACK_LAY, _destination_note
 from sampling.let_the_brief_say_what_the_segment_holds import (
+    ACUTE_ON_CHRONIC_OPENS,
     CANNOT_PAY,
     KNOWS_THE_WORDS,
     NO_HIDDEN_THREAD,
     REACHES_FOR_PLAIN_WORDS,
     THE_DESTINATION_OPENS,
+    THE_PERSONA_OPENS,
     as_the_patient_is,
     settled,
     the_clause_after,
@@ -135,3 +137,27 @@ def test_settling_a_record_twice_changes_nothing_the_second_time():
                "health_literacy": "Low"}
     assert settled(patient, record)
     assert settled(patient, record) == {}
+
+
+# A handful of briefs state how bad the complaint is after the background illness rather than
+# before it, so a clause boundary that does not know this sentence opens reads through it.
+A_SEVERITY_SENTENCE = ("Severity/acuity to portray: mild -- uncomfortable but not frightening; a"
+                       " fresh problem that just started.")
+
+
+def test_a_clause_ends_where_the_severity_sentence_opens():
+    details = f"Ama opens this segment. {ACUTE_ON_CHRONIC_OPENS}her asthma. {A_SEVERITY_SENTENCE}"
+    opens = details.index(ACUTE_ON_CHRONIC_OPENS)
+    assert details[opens:the_clause_after(details, opens)] == (
+        f"{ACUTE_ON_CHRONIC_OPENS}her asthma. ")
+
+
+def test_settling_a_brief_keeps_a_severity_sentence_that_follows_the_background_clause():
+    """Bounding the background clause on the next marker alone deleted this sentence."""
+    segment = a_segment(complexity="Tier 1: Acute / Simple Cases/Illnesses")
+    segment["details"] = (f"Ama opens this segment. {ACUTE_ON_CHRONIC_OPENS}her asthma."
+                          f" {A_SEVERITY_SENTENCE} {THE_PERSONA_OPENS}calm.")
+    record = {"sessions": [{"segments": [segment]}]}
+    settled({"mrn_no": "PT000001", "name": "Ama Mensah"}, record)
+    assert A_SEVERITY_SENTENCE in segment["details"]
+    assert ACUTE_ON_CHRONIC_OPENS not in segment["details"]
