@@ -146,7 +146,8 @@ AS_THE_TREND_IS_REDRAWN: Dict[str, Tuple[AsTheTrendIsRedrawn, ...]] = {
             "Creat 0.60 mg/dL",
             "the Day 3 line states the same creatinine the Day 2 clause does"),
         AsTheTrendIsRedrawn(
-            "PT000426", 3,
+            # Her admission sits at visit 2 since the follow-up dated before it was put after it.
+            "PT000426", 2,
             "CRP fell from 40 mg/L on day 1 to 60 mg/L",
             "CRP fell from 293 mg/L on day 1 to 67 mg/L",
             "the baseline and 48-hour CRP draws are 293 and 67"),

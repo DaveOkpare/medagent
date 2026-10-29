@@ -28,10 +28,11 @@ have one visit in the whole chart and a note that remembers being in hospital be
 PT000384's note also calls an eighty-two-year-old man "the child", which goes with the admission
 it imagines.
 
-One is left. PT000426's follow-up "after treated neonatal sepsis" is dated the day *before* the
-sepsis admission it follows, in a baby eighteen days old. Neither the prose nor the date can be
-settled alone: the two visits need renumbering so that the admission comes first, and that moves
-every citation of them.
+One was left for a pass of its own. PT000426's follow-up "after treated neonatal sepsis" was
+dated the day *before* the sepsis admission it follows, in a baby eighteen days old, and neither
+the prose nor the date settled alone: the two visits had to change days and the conversations
+citing them had to follow. `let_a_follow_up_come_after_the_admission_it_follows` does that, so
+nothing in either cohort now recalls an admission its chart does not hold.
 
 Usage:
     python src/sampling/let_a_note_recall_only_the_visits_its_chart_holds.py [--dry-run]
@@ -58,9 +59,10 @@ OF_THOSE_RECALLING_AN_OUTPATIENT_VISIT_AS_AN_ADMISSION = 7
 OF_THOSE_RECALLING_AN_EPISODE_THE_CHART_HAS_NOWHERE = 6
 OF_THOSE_RECALLING_THE_VISIT_THEY_ARE_WRITTEN_IN = 4
 PASSAGES_SETTLED = 16
-# Left, because the prose and the date cannot be settled without renumbering the two visits.
-RECORDS_NEEDING_A_RENUMBER = 1
-THE_RECORD_NEEDING_A_RENUMBER = "PT000426"
+# The one this pass left, which `let_a_follow_up_come_after_the_admission_it_follows` settled by
+# moving the two visits onto the days their own prose gives.
+RECORDS_LEFT_FOR_A_PASS_OF_THEIR_OWN = 1
+THE_RECORD_LEFT_FOR_A_PASS_OF_ITS_OWN = "PT000426"
 
 
 class AsTheChartHoldsIt(NamedTuple):

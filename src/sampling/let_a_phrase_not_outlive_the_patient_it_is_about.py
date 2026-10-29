@@ -106,7 +106,9 @@ AS_THE_PHRASE_IS_DATED: Dict[str, Tuple[AsThePhraseIsDated, ...]] = {
         AsThePhraseIsDated("PT000370", 9, WHERE_THE_PLAN_SUMS_IT_UP,
                            "last examined 2 years ago", "last examined two months ago"),
         # A course longer than the stay it ran in.
-        AsThePhraseIsDated("PT000426", 3, "hospital_course_narrative",
+        # Her admission sits at visit 2 since the follow-up that had been dated before it was put
+        # after it; the narrative moved with the visit's contents.
+        AsThePhraseIsDated("PT000426", 2, "hospital_course_narrative",
                            "Completed 10\u202fdays of IV gentamicin",
                            "Completed 5\u202fdays of IV gentamicin"),
     ),

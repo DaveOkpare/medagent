@@ -19,8 +19,8 @@ from sampling.let_a_note_recall_only_the_visits_its_chart_holds import (
     OF_THOSE_RECALLING_AN_OUTPATIENT_VISIT_AS_AN_ADMISSION,
     OF_THOSE_RECALLING_THE_VISIT_THEY_ARE_WRITTEN_IN,
     PASSAGES_SETTLED,
-    RECORDS_NEEDING_A_RENUMBER,
-    THE_RECORD_NEEDING_A_RENUMBER,
+    RECORDS_LEFT_FOR_A_PASS_OF_THEIR_OWN,
+    THE_RECORD_LEFT_FOR_A_PASS_OF_ITS_OWN,
     the_note_of,
     the_passage_of,
     the_visit_at,
@@ -66,9 +66,10 @@ def test_the_audit_reads_the_charts_rather_than_finding_none():
     assert sum(len(charts) for charts in the_charts()) >= A_CHART_WORTH_TRUSTING
 
 
-def test_the_only_note_left_recalling_an_admission_is_the_one_awaiting_a_renumber():
+def test_no_note_recalls_an_admission_its_chart_does_not_hold():
+    """The one this pass left is settled by `let_a_follow_up_come_after_the_admission_it_follows`."""
     left = sorted({mrn for mrn, _, _ in the_notes_recalling_an_admission_the_chart_has_not()})
-    assert left == [THE_RECORD_NEEDING_A_RENUMBER]
+    assert left == []
 
 
 def test_every_row_has_been_applied_and_its_old_reading_is_gone():
@@ -94,12 +95,13 @@ def test_no_note_calls_an_eighty_two_year_old_man_the_child():
 
 def test_the_census_is_what_it_was_measured_to_be():
     assert PASSAGES_SETTLED == len(AS_THE_CHART_HOLDS_IT)
-    assert NOTES_RECALLING_AN_ADMISSION_THE_CHART_HAS_NOT == (PASSAGES_SETTLED
-                                                              + RECORDS_NEEDING_A_RENUMBER)
+    assert NOTES_RECALLING_AN_ADMISSION_THE_CHART_HAS_NOT == (
+        PASSAGES_SETTLED + RECORDS_LEFT_FOR_A_PASS_OF_THEIR_OWN)
     assert (OF_THOSE_RECALLING_AN_OUTPATIENT_VISIT_AS_AN_ADMISSION
             + OF_THOSE_RECALLING_AN_EPISODE_THE_CHART_HAS_NOWHERE
             + OF_THOSE_RECALLING_THE_VISIT_THEY_ARE_WRITTEN_IN) == 17
-    assert RECORDS_NEEDING_A_RENUMBER == 1
+    assert RECORDS_LEFT_FOR_A_PASS_OF_THEIR_OWN == 1
+    assert THE_RECORD_LEFT_FOR_A_PASS_OF_ITS_OWN == "PT000426"
 
 
 def _row(**fields):

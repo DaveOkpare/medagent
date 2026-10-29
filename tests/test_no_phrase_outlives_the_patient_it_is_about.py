@@ -163,7 +163,7 @@ def test_no_rewritten_span_is_longer_than_the_one_it_replaced(cohort, row):
 
 def test_a_course_is_not_longer_than_the_stay_it_ran_in():
     """PT000426's five-day admission recorded ten days of gentamicin completed on its day five."""
-    event = the_visit_at(THE_CHARTS["train"]["PT000426"], 3)
+    event = the_visit_at(THE_CHARTS["train"]["PT000426"], 2)
     narrative = event["note"]["note"]["hospital_course_narrative"]
     for found in re.finditer(rf"Completed {A_NUMBER}{A_SPACE}days of", narrative, re.I):
         assert the_days_in(found.group(1), "day") <= event["length_of_stay_days"]
