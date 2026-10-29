@@ -66,6 +66,16 @@ the only order the visit holds is the aspirin that treatment leaves standing. An
 phenytoin loading doses are stated as 1500 and 1550 milligrams beside orders that both read
 1200, which is the twenty milligrams per kilogram his weight earns.
 
+A fifth was read with them. Emmanuel arrives in thyroid storm having taken his own carbimazole
+that morning, is loaded with propylthiouracil six hundred milligrams and continued on two hundred
+six-hourly -- which is the right choice, because propylthiouracil blocks the peripheral conversion
+of T4 to T3 and carbimazole does not -- and the plan then says to continue the carbimazole as
+well, indefinitely, alongside it. Two thionamides are not given together and the second order
+goes. One other record orders both, and it is not a fault: Bukola's ward course states the
+propylthiouracil as a forty-eight-hour bridge while her interrupted carbimazole reaches
+therapeutic level, bounds both orders in their own durations, and checks her liver enzymes and
+white count while they overlap. That record is reasoning, not drifting, and it stays as written.
+
 Usage:
     python src/sampling/let_a_note_claim_only_what_its_record_holds.py [--dry-run]
 """
@@ -88,15 +98,15 @@ PATIENT_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
 SEED_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
 
 # What was measured, as the docstring sets it out. A re-run finds nothing.
-PASSAGES_A_RECORD_DENIES = 48
-RECORDS_THEY_SIT_IN = 13
+PASSAGES_A_RECORD_DENIES = 49
+RECORDS_THEY_SIT_IN = 14
 CODES_A_RECORD_DENIES = 1
 HEADINGS_A_RECORD_DENIES = 1
-ORDERS_THE_YEARS_OR_THE_COURSE_REFUSE = 7
+ORDERS_THE_YEARS_OR_THE_COURSE_REFUSE = 8
 DOSES_WRITTEN_FOR_A_BIGGER_BODY = 1
 INDICATIONS_WRITTEN_FOR_A_DRUG_NOT_GIVEN = 3
 # What a withdrawn order leaves behind in the planned timeline, which the content audit reads.
-HIGHLIGHTS_AN_ORDER_LEFT_BEHIND = 3
+HIGHLIGHTS_AN_ORDER_LEFT_BEHIND = 5
 PLANNED_SUMMARIES_AN_ORDER_LEFT_BEHIND = 5
 # The dementia the recital invented, counted every time the record writes it.
 MENTIONS_OF_THE_DEMENTIA_IN_THE_WHOLE_RECORD = 2
@@ -532,6 +542,13 @@ AS_THE_RECORD_HOLDS_IT: Tuple[AsTheRecordHoldsIt, ...] = (
         "Phenytoin 1200 mg IV loading dose administered over 20 minutes.",
         "the order reads 1200 mg, and 20 mg/kg of 58.9 kg is 1178"),
     AsTheRecordHoldsIt(
+        "PT000013", 24, "plan",
+        "- Continue carbimazole 30 mg PO daily (adjusted dose pending TFT trend).",
+        "- Stop carbimazole: propylthiouracil is loaded and continued here because it blocks "
+        "the peripheral conversion of T4 to T3 as carbimazole does not, and two thionamides are "
+        "not given together.",
+        "the same visit loads propylthiouracil 600 mg and continues 200 mg six‑hourly"),
+    AsTheRecordHoldsIt(
         "PT001064", 2, "plan",
         "phenytoin 1550 mg IV loading dose administered over 20 min.",
         "phenytoin 1200 mg IV loading dose administered over 20 min.",
@@ -562,6 +579,11 @@ AS_THE_ORDER_IS_WITHDRAWN: Tuple[AsTheOrderIsWithdrawn, ...] = (
         2,
         'cetirizine',
         'not used under two years'),
+    AsTheOrderIsWithdrawn(
+        'PT000013',
+        24,
+        'carbimazole',
+        'the storm is treated with propylthiouracil, and two thionamides are not given together'),
     AsTheOrderIsWithdrawn(
         'EV000221',
         1,
@@ -636,6 +658,12 @@ AS_THE_HIGHLIGHT_SHOULD_READ: Tuple[AsTheHighlightShouldRead, ...] = (
     AsTheHighlightShouldRead(
         "PT000740", 3, "ceftriaxone 2 g once daily", "ceftriaxone 1 g once daily",
         "the dose his weight takes"),
+    AsTheHighlightShouldRead(
+        "PT000013", 24, "Continue carbimazole at adjusted dose", "",
+        "the visit no longer continues it"),
+    AsTheHighlightShouldRead(
+        "PT000013", 24, "carbimazole 30 mg once daily", "",
+        "nor orders it"),
 )
 
 AS_THE_SUMMARY_SHOULD_READ: Tuple[AsTheSummaryShouldRead, ...] = (
