@@ -494,7 +494,9 @@ AS_THE_LIST_SHOULD_READ: Dict[str, Tuple[str, ...]] = {
     "PT000894": ("Type 2 Diabetes Mellitus", "Lower-limb amputation after diabetic foot sepsis"),
     "PT000900": ("Chronic Liver Disease / Cirrhosis",
                  "Chronic Obstructive Pulmonary Disease (COPD)"),
-    "PT000945": ("Asthma", "Recurrent depressive disorder"),
+    # The corpus writes this one with capitals, twenty-three times; a later pass that spells every
+    # field one way had already put her list that way and left this row unable to apply.
+    "PT000945": ("Asthma", "Recurrent Depressive Disorder"),
     "PT001147": ("Chronic post-stroke disability",),
     "PT001320": (),
     "PT001328": (),
