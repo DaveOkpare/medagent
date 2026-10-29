@@ -1,6 +1,7 @@
 """Let a school-age occupation belong to a school-age child.
 
-Eleven personas are recorded as schoolchildren at an age no child is at school. A toddler of
+Fourteen personas are recorded at work or at school at an age that allows neither. Eleven are
+schoolchildren at an age no child is at school. A toddler of
 seventeen months, three three-year-olds and three four-year-olds are "Secondary school student" or
 "Primary school pupil", and three children of seven, nine and ten are in secondary school. Each of
 the under-fives also records "No Formal Education" beside it, so the record contradicts itself in
@@ -67,6 +68,12 @@ AS_THE_OCCUPATION_FITS_THE_AGE: Dict[str, Tuple[AsTheOccupationFitsTheAge, ...]]
                                   "Primary school pupil, currently on modified school attendance"),
         AsTheOccupationFitsTheAge("PT000555", 10, "Secondary school student",
                                   "Primary school pupil"),
+        # A trade rather than a school, which the reading above had no word for. An apprenticeship
+        # is ordinary from twelve in these settings and the corpus writes nine of them between
+        # twelve and fourteen; at four and at nine it is not an occupation anyone can hold.
+        AsTheOccupationFitsTheAge("PT001106", 4, "Apprentice tailor", "None (pre-school age)"),
+        AsTheOccupationFitsTheAge("PT000554", 9, "Apprentice tailor", "Primary school pupil"),
+        AsTheOccupationFitsTheAge("PT001345", 9, "Apprentice tailor", "Primary school pupil"),
     ),
     "eval": (
         AsTheOccupationFitsTheAge("EV000371", 9, "Secondary school student",

@@ -137,3 +137,38 @@ def test_a_category_boundary_is_still_read_at_the_age_the_session_happened_at():
 def test_a_patient_of_neither_age_is_still_faulted():
     segment = {"category": GERIATRIC, "specific_condition_name": "Polypharmacy review"}
     assert _demographic_issue_at_either_age(segment, {"age": 40, "sex": "M"}, 30) is not None
+
+
+AN_APPRENTICESHIP_IS_ORDINARY_FROM = 12.0
+A_TRADE_RATHER_THAN_A_SCHOOL = ("apprentice", "tailor", "trader", "farmer", "mechanic", "driver",
+                                "welder", "carpenter", "miner", "vendor", "seamstress")
+
+
+def test_no_child_too_young_for_a_trade_is_recorded_in_one():
+    """An apprenticeship is ordinary from twelve in these settings; at four it is not an answer."""
+    import json
+
+    adrift = [(patient["mrn_no"], patient["age"], patient.get("occupation"))
+              for name in ("patients.json", "patient_eval.json")
+              for patient in json.loads((ROOT / "src" / "data" / name).read_text())
+              if float(patient.get("age") or 99) < AN_APPRENTICESHIP_IS_ORDINARY_FROM
+              and any(word in str(patient.get("occupation") or "").lower()
+                      for word in A_TRADE_RATHER_THAN_A_SCHOOL)]
+    assert adrift == []
+
+
+def test_an_apprenticeship_from_twelve_is_left_where_the_corpus_writes_it():
+    """Nine records carry one between twelve and fourteen, and none of them is this pass's."""
+    import json
+
+    from sampling.let_a_school_age_occupation_belong_to_a_school_age_child import (
+        AS_THE_OCCUPATION_FITS_THE_AGE)
+
+    kept = [patient["mrn_no"]
+            for name in ("patients.json", "patient_eval.json")
+            for patient in json.loads((ROOT / "src" / "data" / name).read_text())
+            if AN_APPRENTICESHIP_IS_ORDINARY_FROM <= float(patient.get("age") or 0) <= 14
+            and "apprentice" in str(patient.get("occupation") or "").lower()]
+    named = {row.mrn for rows in AS_THE_OCCUPATION_FITS_THE_AGE.values() for row in rows}
+    assert kept
+    assert not set(kept) & named

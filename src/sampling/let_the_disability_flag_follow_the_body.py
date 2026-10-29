@@ -89,7 +89,12 @@ IT_IS_NOT_THERE = re.compile(r"\bno\b[^.;]{0,40}(?:paralys|residual|deficit)|"
 # in hundreds of notes and is not a disability.
 A_TRADE_A_BODY_LIMITS = re.compile(
     r"(?:permanent|residual|lifelong|lasting|chronic)[^.;]{0,40}?"
-    r"(?:injur|weakness|paralys|impair|deformit|contractur|limp|blind|deaf)"
+    # "Not employed due to lifelong disability" names the thing itself, which the second group
+    # had no word for: seven records carry it beside a flag saying no, and twelve carry it beside
+    # a flag saying yes. A bare "no longer able to work" is not added, because five of the six
+    # records that say it have no impairment anywhere in them -- one has a giardiasis and nothing
+    # else -- and a flag that followed the phrase rather than the body would invent one.
+    r"(?:injur|weakness|paralys|impair|deformit|contractur|limp|blind|deaf|disabilit)"
     r"|(?:injur|weakness|paralys|impair|deformit|contractur|limp)[^.;]{0,40}?"
     r"(?:permanent|residual|lifelong|lasting)"
     r"|walks with a (?:limp|stick|frame)|uses a wheelchair|now limited by", re.I)

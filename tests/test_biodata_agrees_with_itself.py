@@ -230,3 +230,28 @@ def test_no_fully_african_name_is_recorded_as_afrikaner() -> None:
                 continue
             assert str(who["name"]).split()[-1] in african
             assert who["language"] != ["Afrikaans"], who["mrn_no"]
+
+
+def test_no_child_lives_in_student_lodgings():
+    """A twelve-year-old in primary six had a university hostel for a household."""
+    from sampling.let_the_biodata_agree_with_itself import (
+        A_HOUSEHOLD_OF_A_STUDENT, NOBODY_THIS_YOUNG_LIVES_IN_STUDENT_LODGINGS)
+
+    adrift = [(patient["mrn_no"], patient["age"])
+              for name in ("patients.json", "patient_eval.json")
+              for patient in json.loads(Path(f"src/data/{name}").read_text())
+              if float(patient.get("age") or 99) < NOBODY_THIS_YOUNG_LIVES_IN_STUDENT_LODGINGS
+              and A_HOUSEHOLD_OF_A_STUDENT.search(
+                  str((patient.get("sociocultural") or {}).get("household_structure") or ""))]
+    assert adrift == []
+
+
+def test_a_student_household_is_left_to_the_students_who_have_one():
+    from sampling.let_the_biodata_agree_with_itself import A_HOUSEHOLD_OF_A_STUDENT
+
+    kept = [float(patient.get("age") or 0)
+            for name in ("patients.json", "patient_eval.json")
+            for patient in json.loads(Path(f"src/data/{name}").read_text())
+            if A_HOUSEHOLD_OF_A_STUDENT.search(
+                str((patient.get("sociocultural") or {}).get("household_structure") or ""))]
+    assert all(age >= 18 for age in kept), kept

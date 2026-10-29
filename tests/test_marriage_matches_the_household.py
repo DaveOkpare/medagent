@@ -80,3 +80,46 @@ def test_every_household_read_by_hand_names_a_status_the_cohort_already_uses():
                 for name in ("patients.json", "patient_eval.json")
                 for patient in json.loads((ROOT / "src" / "data" / name).read_text())}
     assert set(WHAT_THE_HOUSEHOLD_SAYS_THEY_ARE.values()) <= standing
+
+
+A_SINGLE_PARENT_HOUSEHOLD = "Single mother living with her three children"
+A_POLYGAMOUS_HOUSEHOLD = "Polygamous household, one of several wives/co-wives"
+
+
+def test_a_household_raising_them_alone_is_read_as_one():
+    """"Single mother" says it in words a reading for "single-parent" could not see."""
+    from sampling.let_the_marriage_match_the_household import RAISING_THEM_ALONE
+
+    assert RAISING_THEM_ALONE.search(A_SINGLE_PARENT_HOUSEHOLD)
+    assert RAISING_THEM_ALONE.search("Single-parent household, mother-headed")
+    assert not RAISING_THEM_ALONE.search("Lives with her husband and three children")
+
+
+def test_no_patient_is_partnered_beside_a_household_that_raises_them_alone():
+    import json
+    import re
+
+    from sampling.let_the_marriage_match_the_household import (
+        RAISING_THEM_ALONE, is_partnered)
+
+    adrift = [patient["mrn_no"]
+              for name in ("patients.json", "patient_eval.json")
+              for patient in json.loads((ROOT / "src" / "data" / name).read_text())
+              if is_partnered(str(patient.get("marital_status") or ""))
+              and RAISING_THEM_ALONE.search(
+                  str((patient.get("sociocultural") or {}).get("household_structure") or ""))]
+    assert adrift == []
+
+
+def test_no_patient_is_monogamous_beside_a_household_of_co_wives():
+    import json
+    import re
+
+    adrift = [patient["mrn_no"]
+              for name in ("patients.json", "patient_eval.json")
+              for patient in json.loads((ROOT / "src" / "data" / name).read_text())
+              if re.search(r"monogam", str(patient.get("marital_status") or ""), re.I)
+              and re.search(r"polygam",
+                            str((patient.get("sociocultural") or {}).get("household_structure")
+                                or ""), re.I)]
+    assert adrift == []

@@ -70,3 +70,33 @@ def test_settling_a_patient_twice_changes_nothing_the_second_time():
     patient = {"medical_conditions": ["Albinism"], "has_disability": False}
     assert settled(patient, AN_EYE_EXAMINATION)
     assert settled(patient, AN_EYE_EXAMINATION) == {}
+
+
+def test_an_occupation_naming_a_lifelong_disability_is_read_as_one():
+    """The words name the thing itself, which a list of impairments had no word for."""
+    from sampling.let_the_disability_flag_follow_the_body import A_TRADE_A_BODY_LIMITS
+
+    assert A_TRADE_A_BODY_LIMITS.search("Not employed due to lifelong disability")
+    assert A_TRADE_A_BODY_LIMITS.search("Unable to work due to lifelong disability")
+
+
+def test_no_longer_able_to_work_is_not_read_as_a_disability_on_its_own():
+    """Five of the six records that say it hold no impairment anywhere; one has a giardiasis."""
+    from sampling.let_the_disability_flag_follow_the_body import A_TRADE_A_BODY_LIMITS
+
+    assert not A_TRADE_A_BODY_LIMITS.search("Was a taxi driver, now unable to work")
+    assert not A_TRADE_A_BODY_LIMITS.search(
+        "Was a long-distance lorry driver; no longer able to work")
+
+
+def test_no_occupation_names_a_lifelong_disability_beside_a_flag_denying_it():
+    import json
+
+    from sampling.let_the_disability_flag_follow_the_body import A_TRADE_A_BODY_LIMITS
+
+    adrift = [patient["mrn_no"]
+              for name in ("patients.json", "patient_eval.json")
+              for patient in json.loads((ROOT / "src" / "data" / name).read_text())
+              if A_TRADE_A_BODY_LIMITS.search(str(patient.get("occupation") or ""))
+              and patient.get("has_disability") is not True]
+    assert adrift == []

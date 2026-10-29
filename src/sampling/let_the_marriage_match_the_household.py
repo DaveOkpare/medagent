@@ -20,8 +20,12 @@ Remarriage after widowhood and after divorce is ordinary, and the one sixteen-ye
 living with a husband and a mother-in-law is describing early marriage, which the cohort's settings
 genuinely contain. Neither is a reason to overwrite the household that records it.
 
-Twenty more run the other way: married, and living alone, or divorced, or widowed, or a single
-mother, in their own household line. "Lives alone" does not by itself unmarry someone -- people
+Twenty-three run the other way: married, and living alone, or divorced, or widowed, or a single
+mother, in their own household line. Three joined them later. "Single mother living with her three
+children" is that household said outright, and a reading that looked for "single-parent" or
+"raising children alone" did not see it. And two patients are filed as monogamous beside a
+household of co-wives, which is the same contradiction in a field this corpus spells sixteen ways:
+the household is again the fuller statement, and one of the two says "co-wife" in its own prose. "Lives alone" does not by itself unmarry someone -- people
 work away from home -- but in this corpus a married patient's household says who they live with,
 so a married patient's household saying they live alone is the same contradiction read backwards.
 What each one becomes is read from the household rather than from a rule: a woman estranged from
@@ -60,7 +64,8 @@ SAYS_UNPARTNERED = re.compile(r"\b(?:single|widow\w*|divorc\w*|separated)\b", re
 # wives were read as partnered and left alone. What follows "never" is not a marriage.
 SAYS_PARTNERED = re.compile(r"\bcohabit\w*\b|(?<!never )\bmarried\b", re.I)
 # A household nobody shares with a partner, said outright.
-RAISING_THEM_ALONE = re.compile(r"single-?parent|raising children alone", re.I)
+RAISING_THEM_ALONE = re.compile(r"single-?parent|raising children alone"
+                                r"|single (?:mother|father)", re.I)
 
 
 def is_unpartnered(marital_status: str) -> bool:
@@ -75,6 +80,15 @@ def is_partnered(marital_status: str) -> bool:
 # Read one by one, because what a household says a patient is cannot be had from a pattern: these
 # three say it outright, and the rest say it by who is and is not there.
 WHAT_THE_HOUSEHOLD_SAYS_THEY_ARE = {
+    # Filed as married, and her own household line says she raises her three children alone.
+    # Nothing in her chart, her timeline or her briefs names a husband, a partner, a separation
+    # or a bereavement, and the corpus spells this household's status eight times over.
+    "PT001371": "Single mother (never married)",
+    # Filed as monogamous beside a household of co-wives. One of their records says "co-wife" in
+    # as many words; neither says monogamous anywhere but the status field. The corpus writes
+    # this household's status twenty-three times.
+    "EV000226": "Married (polygamous household)",
+    "EV000344": "Married (polygamous household)",
     "PT000516": "Divorced",                      # lives alone, divorced
     "PT000527": "Single",                        # estranged from family, no spouse named
     "PT000533": "Single",                        # a young professional living alone

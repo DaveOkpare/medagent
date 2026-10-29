@@ -1,7 +1,7 @@
 """
 Settles the places where a patient's own biodata contradicts itself.
 
-Four things, measured and read one at a time.
+Five things, measured and read one at a time.
 
 Twenty-eight eval patients live in an IDP or refugee camp settlement and have no displacement
 status at all, which leaves a camp with nobody in it for a reason. Each now carries the reason its
@@ -159,6 +159,11 @@ A_HOUSEHOLD_OF_THE_OLDER_GENERATION = re.compile(r"own parents|parents.in.law|in
 NOBODY_THIS_OLD_LIVES_WITH_THEIR_PARENTS = 70.0
 A_HOUSEHOLD_THAT_SUITS_GREAT_AGE = ("Multigenerational extended family household, lives with "
                                     "adult children and grandchildren")
+# And the same parting read the other way: a child in student lodgings. One twelve-year-old in
+# primary six "lives in university hostel", whose mother presents for him from a homestead.
+A_HOUSEHOLD_OF_A_STUDENT = re.compile(r"university hostel|student hostel|hall of residence", re.I)
+NOBODY_THIS_YOUNG_LIVES_IN_STUDENT_LODGINGS = 18.0
+A_HOUSEHOLD_THAT_SUITS_A_SCHOOLCHILD = "Lives with parents"
 
 # --- clinical vocabulary nothing in the record supplies
 FAMILIAR_WITH_CLINICAL_CONCEPTS = "High Health Literacy (Familiar with clinical concepts)"
@@ -280,7 +285,12 @@ def the_household_their_age_allows(patient: Dict[str, Any]) -> bool:
     """
     society = _society(patient)
     household = str(society.get("household_structure") or "")
-    if float(patient.get("age") or 0) <= NOBODY_THIS_OLD_LIVES_WITH_THEIR_PARENTS:
+    years = float(patient.get("age") or 0)
+    if (years < NOBODY_THIS_YOUNG_LIVES_IN_STUDENT_LODGINGS
+            and A_HOUSEHOLD_OF_A_STUDENT.search(household)):
+        society["household_structure"] = A_HOUSEHOLD_THAT_SUITS_A_SCHOOLCHILD
+        return True
+    if years <= NOBODY_THIS_OLD_LIVES_WITH_THEIR_PARENTS:
         return False
     if not A_HOUSEHOLD_OF_THE_OLDER_GENERATION.search(household):
         return False
@@ -328,7 +338,7 @@ def settled_for(patient: Dict[str, Any]) -> Counter:
                           (the_literacy_the_record_supports,
                            "clinical vocabulary nothing in the record supplies"),
                           (the_household_their_age_allows,
-                           "a household the patient is too old to be in"),
+                           "a household the patient's years do not allow"),
                           (the_people_their_name_belongs_to,
                            "an ethnicity brought to the people the name names")):
         if settles(patient):
