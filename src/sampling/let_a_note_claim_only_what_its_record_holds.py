@@ -561,6 +561,17 @@ AS_THE_HIGHLIGHT_SHOULD_READ: Tuple[AsTheHighlightShouldRead, ...] = (
 
 AS_THE_SUMMARY_SHOULD_READ: Tuple[AsTheSummaryShouldRead, ...] = (
     AsTheSummaryShouldRead(
+        "PT001419", 1,
+        "a recurring headache coinciding with intensive preparation for her matric examinations."
+        " Examination was reassuringly normal, consistent with tension-type headache related to"
+        " exam stress and poor sleep. She was visibly anxious about her academic performance and"
+        " was given advice on rest and pacing her study schedule.",
+        "a recurring headache towards the end of the day. Examination was reassuringly normal,"
+        " consistent with tension-type headache related to poor sleep. She was visibly anxious"
+        " about her kidney results and was given advice on rest and sleep.",
+        "the examinations her note was corrected of are in her planned summary too, and a brief"
+        " quotes that word for word"),
+    AsTheSummaryShouldRead(
         "PT000064", 2,
         "switch to an alternative, antihistamine, document the allergy",
         "switch to an alternative, document the allergy",

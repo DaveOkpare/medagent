@@ -88,9 +88,12 @@ def test_every_row_has_been_applied_and_its_old_reading_is_gone():
         assert row.reason
 
 
-def test_no_note_calls_an_eighty_two_year_old_man_the_child():
+def test_the_concern_in_a_proxy_record_stays_with_the_person_who_brought_them():
+    """His consultation is by an adult child, and his note gives the concern to the son."""
     charts = next(holder for holder in the_charts() if "PT000384" in holder)
-    assert "The child" not in json.dumps(charts["PT000384"], ensure_ascii=False)
+    written = json.dumps(charts["PT000384"], ensure_ascii=False)
+    assert "The son is concerned" in written
+    assert "previous admission" not in written
 
 
 def test_the_census_is_what_it_was_measured_to_be():

@@ -25,8 +25,11 @@ state it says the symptoms "echo"; PT000500's at the hypertensive emergency; PT0
 leptospirosis; PT001314's at the acute kidney injury; and PT000539, PT001345 and PT001356 each
 have one visit in the whole chart and a note that remembers being in hospital before it.
 
-PT000384's note also calls an eighty-two-year-old man "the child", which goes with the admission
-it imagines.
+PT000384's note gives that concern to "the child", which reads as the eighty-two-year-old until
+the record is read: his consultation is by an adult child, the note itself says "accompanied by
+his adult son. The son reports", and fourteen other elderly records use the same words for the
+same person. So the speaker stays and only the admission goes, with "the son" in place of "the
+child" because that is what this note calls him two sentences earlier.
 
 One was left for a pass of its own. PT000426's follow-up "after treated neonatal sepsis" was
 dated the day *before* the sepsis admission it follows, in a baby eighteen days old, and neither
@@ -103,8 +106,8 @@ AS_THE_CHART_HOLDS_IT: Tuple[AsTheChartHoldsIt, ...] = (
         13,
         'subjective',
         'The child is concerned that these symptoms echo a previous admission for a hyperglycaemic emergency.',
-        'He is concerned that these symptoms are those of the high blood sugar his diabetes is watched for.',
-        'he is eighty-two, this visit is itself the hyperosmolar hyperglycaemic state, and his chart holds no admission at all'),
+        'The son is concerned that these symptoms are those of the high blood sugar his diabetes is watched for.',
+        'this visit is itself the hyperosmolar hyperglycaemic state and his chart holds no admission at all; the concern stays the son\'s, which is whose the note gives it to'),
     AsTheChartHoldsIt(
         'PT000500',
         9,
