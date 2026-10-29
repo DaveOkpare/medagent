@@ -39,7 +39,8 @@ AS_AN_INDICATION_IS_IMPLIED = {
     ("PT000556", "levetiracetam"): "seizure prophylaxis after a traumatic extradural haematoma",
     ("PT001232", "metformin"): "antipsychotic-induced weight gain in schizophrenia",
     ("PT001258", "salbutamol"): "airflow obstruction in post-tuberculosis lung disease",
-    ("EV000127", "insulin glargine"): "the only hypoglycaemic a filtration rate of 13 allows",
+    ("EV000127", "insulin glargine"): "basal insulin for the type 2 diabetes his record now names,"
+                                      " the only hypoglycaemic a filtration rate of 13 allows",
 }
 AN_ORDER_WORTH_TRUSTING = 10000
 EVERY_ORDER = [(cohort, row) for cohort, rows in AS_THE_ORDER_IS_WITHDRAWN.items()

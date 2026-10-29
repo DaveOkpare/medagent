@@ -14,10 +14,10 @@ and the reading is what was wrong:
   standard answer to antipsychotic-induced weight gain.
 * PT001258's salbutamol, in post-tuberculosis lung disease with airflow obstruction, treats the
   obstruction.
-* EV000127's insulin glargine is recorded against metabolic syndrome rather than diabetes, and at a
-  filtration rate of thirteen insulin is the only hypoglycaemic she can have. The gap is in what her
-  conditions are called, not in the order, and renaming a chronic condition is a bigger decision
-  than this pass is making.
+* EV000127's insulin glargine was recorded against metabolic syndrome rather than diabetes, and at
+  a filtration rate of thirteen insulin is the only hypoglycaemic he can have. The gap was in what
+  his conditions are called, not in the order, and the condition has since been renamed by
+  `let_the_condition_insulin_treats_be_named_diabetes`.
 
 Two are not sound.
 
