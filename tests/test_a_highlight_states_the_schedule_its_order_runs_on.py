@@ -9,6 +9,7 @@ import pathlib
 
 import pytest
 
+from sampling.let_a_visit_agree_with_the_record_around_it import AS_THE_HIGHLIGHT_READS
 from sampling.let_a_highlight_state_the_schedule_its_order_runs_on import (
     HIGHLIGHTS_STATING_A_SCHEDULE_THEIR_ORDER_DENIES,
     MEDICATION_HIGHLIGHTS,
@@ -165,11 +166,16 @@ def test_the_splits_the_docstring_counted_sum_to_the_class():
         OF_THOSE_THE_FULLER_DRUG_NAME_TOO) == HIGHLIGHTS_STATING_A_SCHEDULE_THEIR_ORDER_DENIES
 
 
+# `let_a_visit_agree_with_the_record_around_it` withdrew the metformin highlight of a visit whose
+# record is not diabetic, after this census was taken.
+WITHDRAWN_SINCE_THE_CENSUS = sum(1 for row in AS_THE_HIGHLIGHT_READS if row.instead == "")
+
+
 def test_the_corpus_holds_the_highlights_the_docstring_counted():
     counted = sum(len((entry.get("key_highlights") or {}).get("medication_highlights") or ())
                   for cohort, patient, _ in the_timelines() if cohort != "pilot"
                   for entry in patient.get("expected_event_timeline") or ())
-    assert counted == MEDICATION_HIGHLIGHTS
+    assert counted == MEDICATION_HIGHLIGHTS - WITHDRAWN_SINCE_THE_CENSUS
 
 
 def test_no_medication_highlight_denies_the_order_it_quotes():

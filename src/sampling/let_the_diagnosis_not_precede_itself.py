@@ -28,11 +28,13 @@ is rewritten to what was true at that visit instead, which keeps the list, keeps
 in several places sets up the diagnosis that follows -- the glaucoma line becomes the routine eye
 check that finds it, and the diabetes line becomes the fasting glucose that is about to be sent.
 
-One record is left whole and reported. PT000428's atrial fibrillation is treated with warfarin at
-three visits before the visit that calls it "newly recognised", and that visit in turn says the
-warfarin "will be continued" and quotes a therapeutic INR of 2.3 on the day of diagnosis. The leak
-runs in both directions and carries the anticoagulation and its INR panels with it, so it wants
-unwinding as a piece of its own rather than a phrase here.
+One record was left whole and reported, and has since been settled.
+`let_a_visit_agree_with_the_record_around_it` took PT000428's atrial fibrillation the other way:
+the warfarin at three visits before, the INR of 2.9 drawn on it forty-eight months back and the
+"will be continued" in the visit that calls the rhythm "newly recognised" all say the rhythm was
+already known, so the three phrases at that visit moved and the anticoagulation stayed where it
+was. Nothing needed unwinding -- the INR panels were already those of an established
+anticoagulation.
 
 One record runs the other way and is left to run it. PT000223's chart records an eGFR of 68 with
 trace proteinuria at one visit and is "newly diagnosed with chronic kidney disease stage 3" at the
@@ -380,9 +382,9 @@ AN_ORDER_THAT_LEAKED_BACKWARDS: Tuple[Tuple[str, int, str], ...] = (
     ("PT000428", 4, "insulin glargine"),
     ("PT000199", 2, "insulin glargine"),
 )
-# The one record left whole, because its anticoagulation and its INR panels have to be unwound
-# together; see the note above.
-THE_LEAK_LEFT_WHOLE: Tuple[Tuple[str, str], ...] = (("PT000428", "Atrial Fibrillation"),)
+# No record is left whole any more: PT000428's was settled by
+# `let_a_visit_agree_with_the_record_around_it`; see the note above.
+THE_LEAK_LEFT_WHOLE: Tuple[Tuple[str, str], ...] = ()
 # The one record whose earlier visit holds the lab that proves the disease, so the later visit's
 # claim of a first diagnosis is what is wrong. Its timeline summary follows the note.
 AS_THE_PROGRESSION_READS: Tuple[Tuple[str, int, str, str, str], ...] = (

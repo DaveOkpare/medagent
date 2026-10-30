@@ -42,13 +42,13 @@ in men offer "cervical screening where applicable", which is a service listed wi
 condition attached rather than a screening arranged for this patient -- the two sentences settled
 here are the ones that assert it about him.
 
-An age spelled in words is a third shape, and it is left for the pass that can repair what it
-finds: "Ama, a two-year-old Ghanaian girl" opens an eighty-one-year-old woman's ward narrative, and
-"Theoneste, a two-year-old boy" opens a visit at which he was three and a half. Both sit inside a
-larger leak -- Ama's discharge has her "feeding well" and "able to play comfortably" on 125 mg of
-flucloxacillin, a child's dose -- so neither is a one-word repair. A word list for this must guard
-against the compound: "eighty-six-year-old" holds "six", and the one patient it flagged is
-eighty-six.
+An age spelled in words is a third shape, and both of its instances are repaired by
+`let_a_note_be_written_for_the_age_its_patient_is`: "Ama, a two-year-old Ghanaian girl" opens an
+eighty-one-year-old woman's ward narrative, and "Theoneste, a two-year-old boy" opens a visit at
+which he was three and a half. Neither was a one-word repair, because both sit inside a larger leak
+-- Ama's discharge has her "feeding well" and "able to play comfortably" on 125 mg of
+flucloxacillin, a child's dose. A word list for this must guard against the compound:
+"eighty-six-year-old" holds "six", and the one patient it flagged is eighty-six.
 
 A reverse case is left for its own pass: PT000792's header calls her a bricklayer while her whole
 record is lead poisoning from battery recycling, down to the succimer and the order to remove her

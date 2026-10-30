@@ -1,0 +1,639 @@
+"""Let a visit agree with the record around it.
+
+Five visits state the opposite of what their own records hold, and in each the neighbours settle it.
+
+**PT000223's visit 14 is suppressed in the middle of a treatment failure.** His viral load and CD4
+count run 86,000 with 142 cells at visit 12, 82,000 with 145 at visit 13, and 90,000 with 141 at
+visit 15, across three months in which two emergency attendances are coded "HIV infection with
+suspected antiretroviral treatment failure", he loses six kilograms, and he admits missing doses.
+Visit 14, one month after the second and one month before the third, reports a load under 20 copies
+and a CD4 of 620, and its assessment calls him "virologically suppressed" and "immunologically
+stable". No CD4 goes from 145 to 620 and back to 141 in two months, and no viral load from 82,000 to
+undetectable to 90,000. `let_the_virus_stay_suppressed_as_the_record_says` settled PT000173 on that
+same arithmetic, in the other direction: there seven visits said suppressed and two said failure, so
+the two moved. Here three say failure and one says suppressed, so the one moves, to a load of 84,000
+and a CD4 of 148 -- between the readings that bracket it.
+
+Visit 14 is also the only one of the four that gives efavirenz. Visits 12, 13 and 15 all prescribe
+tenofovir alafenamide, lamivudine and dolutegravir, and all three order co-trimoxazole "until
+CD4 >350 cells/µL and viral load suppressed", which at a CD4 of 148 is still running. The third drug
+becomes dolutegravir and the prophylaxis is ordered beside it, which is what a refill visit in the
+middle of that episode dispenses.
+
+**PT000297's visit 12 is diabetic in a record that is not.** His registered conditions name
+"Peripheral neuropathy, non-diabetic", and visit 4 diagnoses it as G62.9 with the words "He reports
+no known diabetes on recent testing" and "symmetrical sensory loss with normal glucose", naming a
+vitamin B12 deficiency as the treatable contributor. Four random glucoses across five years read
+5.4, 5.5, 5.2 and 5.7 mmol/L, bracketing visit 12 on both sides, and a urine dipstick two months ago
+reads glucose negative. Visit 12 alone codes E11.4, reports a random glucose of 13.3 with an HbA1c
+of 9.6%, calls the glycaemic control suboptimal and starts metformin. An HbA1c of 9.6% is three
+months of hyperglycaemia, which a 5.2 four months earlier and a 5.7 thirteen months later both
+refute.
+
+The examination at visit 12 is the same examination as visit 4 -- stocking-distribution sensory
+loss, absent ankle reflexes, intact skin -- so the visit is the neuropathy its record registers,
+reviewed eight years on. It takes visit 4's own diagnosis and code, its glucose and HbA1c come back
+normal, and the metformin and the glycaemic-control instruction go with the diabetes. Three chat
+segments cite this visit and two of them already call it "Peripheral neuropathy, non-diabetic"; the
+third follows them.
+
+**Three records date a condition against their own figures.** PT000494's chronic kidney disease is
+registered at visit 14, whose own subjective says the creatinine of 156 turned up "where every
+earlier panel had been normal", and whose eleven earlier panels read a filtration of 107 to 111 at a
+creatinine of 53 micromoles. Visit 7 says so outright -- "her renal function tests are still normal,
+so this is the earliest change rather than established kidney disease". Three earlier notes
+nonetheless call the disease hers already: visit 1 monitors renal function "given comorbid chronic
+kidney disease", visit 8 orders a panel "to monitor chronic kidney disease", and visit 12 opens
+"with known bipolar disorder, chronic kidney disease and type 2 diabetes". She is on lithium from
+visit 1, which is the reason those panels are drawn, so the monitoring stays and the disease goes.
+
+PT000495's epilepsy is registered at visit 2, which presents a first seizure -- "no prior history of
+seizures" -- and starts the carbamazepine every later visit continues. Visit 1, six months earlier,
+opens "with known epilepsy, COPD and chronic hepatitis B-related cirrhosis" and calls the epilepsy
+stable, and prescribes no antiepileptic. The epilepsy goes from both clauses; the COPD stays,
+because ten places across her record describe it even though her problem list does not carry it.
+
+PT000428's atrial fibrillation runs the other way. Visit 9 calls it a "new diagnosis", "newly
+recognised", and "a fourth chronic condition", and says he "was started on rate control and
+anticoagulation". Visits 4 and 7, forty-eight and thirty months back, both code "Unspecified atrial
+fibrillation", and warfarin has been prescribed since visit 4. Nobody anticoagulates an
+undiagnosed rhythm for twenty-two months, so visit 9 reviews a rhythm he already has. An INR of
+2.9 was drawn on that warfarin at visit 4, which is what an established anticoagulation looks like,
+so nothing beyond the three phrases needs moving -- `let_the_diagnosis_not_precede_itself` left this
+record whole for fear that the anticoagulation and its INR panels would have to be unwound with it,
+and they do not.
+
+Measured and left: the twelve notes a census of this shape turned up are nine records, and six are
+the detector reading a denial or a different illness -- "She denies known kidney stones", "No known
+sick contacts" against a contact dermatitis, "no known contacts with infection" against a urinary
+tract infection. PT000088, which an earlier reading of mine recorded as having the same fault,
+mentions chronic kidney disease nowhere at all.
+
+A renamed condition has three more copies to reach, and no pass that owns them moved: three
+segments quote visit 12's summary verbatim inside their `details`, two more name "SEG-01 (Diabetic
+Peripheral Neuropathy)" in the clause that lists their session's other topics, and session S-009's
+entry in `past_session_summaries` lists it again. Every other session of that record lists exactly
+its own segments' conditions, so all three follow here.
+
+Dependency: `let_each_result_be_flagged_by_its_own_range` owns `is_abnormal`.
+
+Usage:
+    python src/sampling/let_a_visit_agree_with_the_record_around_it.py [--dry-run]
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any, Dict, NamedTuple, Optional, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
+
+DATA_DIR = ROOT / "data"
+CHART_FILE = "emr.json"
+RECORD_FILE = "patients.json"
+SEED_FILE = "session_seeds.json"
+WHERE_THE_PLAN_SUMS_IT_UP = "encounter_summary"
+# The neuropathy PT000297's own registered conditions and visit 4 both name.
+A_NEUROPATHY_THE_RECORD_REGISTERS = "Peripheral neuropathy, non-diabetic"
+AS_VISIT_FOUR_DIAGNOSED_IT = {"name": "Peripheral sensory neuropathy, non-diabetic",
+                              "icd10_code": "G62.9"}
+# The prophylaxis visits 12, 13 and 15 order while the CD4 count is under 350.
+AS_THE_PROPHYLAXIS_IS_ORDERED = {
+    "drug_name": "co-trimoxazole", "dosage": 960.0, "dosage_unit": "mg", "route": "oral",
+    "frequency": "once daily",
+    "duration": "until CD4 >350 cells/uL and viral load suppressed",
+    "adherence_status_verified": True}
+
+
+class AsThePassageReads(NamedTuple):
+    """One passage of a note, or of a plan item's summary, and the two readings of it."""
+
+    mrn: str
+    at: int
+    field: str
+    was: str
+    instead: str
+
+
+AS_THE_PASSAGE_READS: Tuple[AsThePassageReads, ...] = (
+    AsThePassageReads(
+        "PT000223", 14, "assessment",
+        "who remains virologically suppressed (viral load <20 copies/mL) and immunologically "
+        "stable (CD4 count 620 cells/mm³)",
+        "whose viral load remains high at 84,000 copies/mL with a CD4 count of 148 cells/mm³"),
+    AsThePassageReads(
+        "PT000223", 14, "assessment",
+        "Adherence to antiretroviral therapy has been verified.",
+        "Adherence remains the central concern, and enhanced counselling continues."),
+    AsThePassageReads(
+        "PT000223", 14, "plan",
+        "maintain his current antiretroviral regimen of tenofovir alafenamide, lamivudine and "
+        "efavirenz",
+        "maintain his current antiretroviral regimen of tenofovir alafenamide, lamivudine and "
+        "dolutegravir, with co-trimoxazole 960 mg once daily continued while the CD4 count is "
+        "under 350"),
+    AsThePassageReads(
+        "PT000223", 14, WHERE_THE_PLAN_SUMS_IT_UP,
+        "Routine quarterly follow-up showed both his HIV and kidney disease holding steady.",
+        "Routine quarterly follow-up found his viral load still high and his CD4 count low, while "
+        "his kidney disease held steady."),
+    AsThePassageReads(
+        "PT000297", 12, "assessment",
+        "1. Diabetic peripheral neuropathy, mild, on a background of epilepsy, cerebral palsy. "
+        "2. Symmetrical length‑dependent sensory neuropathy consistent with long‑standing "
+        "diabetes; B12 deficiency excluded by laboratory testing. 3. Glycaemic control suboptimal "
+        "(HbA1c 9.6%).",
+        "1. Peripheral sensory neuropathy, non‑diabetic, mild, on a background of epilepsy, "
+        "cerebral palsy. 2. Symmetrical length‑dependent sensory neuropathy unchanged from the "
+        "original presentation; diabetes and B12 deficiency both excluded by laboratory testing. "
+        "3. Random glucose and HbA1c normal, so a diabetic cause remains excluded."),
+    AsThePassageReads(
+        "PT000297", 12, "plan",
+        "repeat Blood Glucose and HbA1c, Vitamin B12, and Renal Function Panel to monitor control "
+        "and medication safety.",
+        "repeat Blood Glucose and HbA1c, Vitamin B12, and Renal Function Panel to keep a diabetic "
+        "and a B12 cause excluded and to monitor medication safety."),
+    AsThePassageReads(
+        "PT000297", 12, "plan",
+        "for neuropathic pain; metformin 1000 mg oral twice daily, long‑term for glucose "
+        "control.",
+        "for neuropathic pain."),
+    AsThePassageReads(
+        "PT000297", 12, "plan",
+        "3. Lifestyle: enforce tighter glycaemic control, daily foot inspection",
+        "3. Lifestyle: daily foot inspection"),
+    AsThePassageReads(
+        "PT000297", 12, "plan",
+        "titration of amitriptyline, and repeat HbA1c in 3 months.",
+        "titration of amitriptyline, and repeat vitamin B12 in 3 months."),
+    AsThePassageReads(
+        "PT000494", 1, "plan",
+        "given comorbid chronic kidney disease and diabetes",
+        "given the lithium she is starting and her diabetes"),
+    AsThePassageReads(
+        "PT000494", 8, "plan",
+        "renal function panel to monitor chronic kidney disease and medication safety",
+        "renal function panel to monitor lithium safety"),
+    AsThePassageReads(
+        "PT000494", 12, "subjective",
+        "with known bipolar disorder, chronic kidney disease and type 2 diabetes",
+        "with known bipolar disorder and type 2 diabetes"),
+    AsThePassageReads(
+        "PT000495", 1, "subjective",
+        "with known epilepsy, COPD and chronic hepatitis B‑related cirrhosis",
+        "with known COPD and chronic hepatitis B‑related cirrhosis"),
+    AsThePassageReads(
+        "PT000495", 1, "assessment",
+        "Co‑existent epilepsy and COPD are stable and do not contribute to the acute "
+        "presentation.",
+        "Co‑existent COPD is stable and does not contribute to the acute presentation."),
+    AsThePassageReads(
+        "PT000428", 9, "subjective",
+        "He is very anxious about the new diagnosis and the added cost of medications.",
+        "He is very anxious about the palpitations and the added cost of medications."),
+    AsThePassageReads(
+        "PT000428", 9, "assessment",
+        "The patient has newly recognised atrial fibrillation with a controlled ventricular rate",
+        "The patient's known atrial fibrillation has a controlled ventricular rate"),
+    AsThePassageReads(
+        "PT000428", 9, WHERE_THE_PLAN_SUMS_IT_UP,
+        "testing confirmed atrial fibrillation as a fourth chronic condition",
+        "testing confirmed that his atrial fibrillation was behind them"),
+    AsThePassageReads(
+        "PT000428", 9, WHERE_THE_PLAN_SUMS_IT_UP,
+        "He was started on rate control and anticoagulation therapy alongside his existing "
+        "medications.",
+        "He continued rate control and anticoagulation therapy alongside his existing "
+        "medications."),
+    AsThePassageReads(
+        "PT000297", 12, WHERE_THE_PLAN_SUMS_IT_UP,
+        "Diagnosed with Diabetic peripheral neuropathy; amitriptyline at night titrated for "
+        "neuropathic pain, tighter glycaemic control, daily foot inspection",
+        "Diagnosed with Peripheral sensory neuropathy, non-diabetic; amitriptyline at night "
+        "titrated for neuropathic pain, daily foot inspection"),
+)
+
+
+class AsAResultIsRead(NamedTuple):
+    """One metric of one panel, and the reading the record around it supports."""
+
+    mrn: str
+    at: int
+    panel: str
+    metric: str
+    value: str
+    band: str
+    abnormal: bool
+
+
+AS_A_RESULT_IS_READ: Tuple[AsAResultIsRead, ...] = (
+    AsAResultIsRead("PT000223", 14, "HIV Viral Load", "HIV Viral Load",
+                    "84,000 copies/mL", "<50 copies/mL (suppressed)", True),
+    AsAResultIsRead("PT000223", 14, "CD4 Count", "CD4 Count",
+                    "148 cells/mm³", "500-1500 cells/mm³", True),
+    AsAResultIsRead("PT000297", 12, "Blood Glucose and HbA1c", "Random glucose",
+                    "5.6 mmol/L", "3.9-7.8 mmol/L", False),
+    AsAResultIsRead("PT000297", 12, "Blood Glucose and HbA1c", "HbA1c",
+                    "5.6 %", "<6.5 %", False),
+)
+
+
+class AsTheRegimenIsWritten(NamedTuple):
+    """One order of a visit, and the drug the episode around it is treated with."""
+
+    mrn: str
+    at: int
+    was: str
+    instead: Optional[Dict[str, Any]]
+
+
+AS_THE_REGIMEN_IS_WRITTEN: Tuple[AsTheRegimenIsWritten, ...] = (
+    AsTheRegimenIsWritten("PT000223", 14, "Efavirenz", {
+        "drug_name": "dolutegravir", "dosage": 50.0, "dosage_unit": "mg", "route": "oral",
+        "frequency": "once daily", "duration": "long-term", "adherence_status_verified": True}),
+    AsTheRegimenIsWritten("PT000297", 12, "metformin", None),
+)
+
+
+class AsTheHighlightReads(NamedTuple):
+    """One kind of highlight of one plan item, and the two readings of a line in it."""
+
+    mrn: str
+    at: int
+    kind: str
+    was: str
+    instead: str
+
+
+# What a highlight becomes where the order beneath it is withdrawn and nothing should name it.
+NOTHING_AT_ALL = ""
+AS_THE_HIGHLIGHT_READS: Tuple[AsTheHighlightReads, ...] = (
+    AsTheHighlightReads("PT000297", 12, "diagnosis_highlights",
+                        "Diabetic peripheral neuropathy",
+                        AS_VISIT_FOUR_DIAGNOSED_IT["name"]),
+    AsTheHighlightReads("PT000297", 12, "lab_highlights",
+                        "Blood Glucose and HbA1c: Random glucose 13.3 mmol/L, HbA1c 9.6 %",
+                        "Blood Glucose and HbA1c: Random glucose 5.6 mmol/L, HbA1c 5.6 %"),
+    AsTheHighlightReads("PT000297", 12, "medication_highlights",
+                        "metformin 1000 mg twice daily", NOTHING_AT_ALL),
+)
+
+# The visits whose metadata names a condition the record does not register, and what it becomes.
+AS_THE_VISIT_IS_CODED: Tuple[Tuple[str, int, str, str], ...] = (
+    ("PT000297", 12, "Diabetic Peripheral Neuropathy", A_NEUROPATHY_THE_RECORD_REGISTERS),
+)
+# The segments naming that condition, which its two siblings already name the other way.
+AS_THE_SEGMENT_NAMES_IT: Tuple[Tuple[str, str, str], ...] = (
+    ("PT000297", "Diabetic Peripheral Neuropathy", A_NEUROPATHY_THE_RECORD_REGISTERS),
+)
+# A segment's `details` quotes the visit's summary verbatim and names its sibling segments' topics,
+# and a past session's `topics` lists the same names again, so a renamed condition has three more
+# copies to reach.
+AS_THE_QUOTE_IS_CARRIED: Dict[str, Tuple[Tuple[str, str], ...]] = {
+    "PT000297": (
+        ("Diagnosed with Diabetic peripheral neuropathy; amitriptyline at night titrated for "
+         "neuropathic pain, tighter glycaemic control, daily foot inspection",
+         "Diagnosed with Peripheral sensory neuropathy, non-diabetic; amitriptyline at night "
+         "titrated for neuropathic pain, daily foot inspection"),
+        ("SEG-01 (Diabetic Peripheral Neuropathy)",
+         f"SEG-01 ({A_NEUROPATHY_THE_RECORD_REGISTERS})"),
+    ),
+}
+PAST_SESSIONS_FILE = "past_session_summaries.json"
+
+
+def the_visit_at(encounters: Any, at: int) -> Optional[Dict[str, Any]]:
+    """One visit of a chart, found by the event index it numbers itself with.
+
+    Args:
+        encounters: The patient's visits.
+        at: The event index.
+
+    Returns:
+        The visit, or `None` where the chart does not hold it.
+    """
+    return next((event for event in encounters or ()
+                 if (event.get("metadata") or {}).get("event_index") == at), None)
+
+
+def the_plan_item_at(record: Dict[str, Any], at: int) -> Optional[Dict[str, Any]]:
+    """One item of a planned timeline, found by the event index it numbers itself with.
+
+    Args:
+        record: The patient.
+        at: The event index.
+
+    Returns:
+        The plan item, or `None` where the timeline does not hold it.
+    """
+    return next((item for item in record.get("expected_event_timeline") or ()
+                 if item.get("event_index") == at), None)
+
+
+def the_passage_holding(visit: Dict[str, Any], item: Optional[Dict[str, Any]],
+                        field: str) -> Tuple[Dict[str, Any], str]:
+    """Where one row's passage lives and the key it is written under.
+
+    Args:
+        visit: The visit whose note may hold it.
+        item: The plan item whose summary may hold it.
+        field: The row's field.
+
+    Returns:
+        The dictionary holding the passage and the key within it.
+    """
+    if field == WHERE_THE_PLAN_SUMS_IT_UP:
+        return item or {}, WHERE_THE_PLAN_SUMS_IT_UP
+    return (visit.get("note") or {}).get("note") or {}, field
+
+
+def read_as_the_record_does(holder: Dict[str, Any], key: str, row: AsThePassageReads) -> bool:
+    """Write one passage as the record around it reads, in place.
+
+    Args:
+        holder: The note or summary holding the passage.
+        key: The key the passage is written under.
+        row: The two readings of it.
+
+    Returns:
+        Whether it was written, which is `False` once it already reads the new way.
+
+    Raises:
+        ValueError: Where the passage holds neither reading.
+    """
+    written = str(holder.get(key) or "")
+    settled = the_passage_settled(written, row.was, row.instead)
+    if settled == written:
+        if row.instead not in written:
+            msg = f"{row.mrn} visit {row.at} {row.field} holds neither reading of {row.was!r}"
+            raise ValueError(msg)
+        return False
+    holder[key] = settled
+    return True
+
+
+def the_metric_in(visit: Dict[str, Any], row: AsAResultIsRead) -> Optional[Dict[str, Any]]:
+    """One metric of one of a visit's panels, or `None` where the visit holds no such line.
+
+    Args:
+        visit: The visit whose panels are searched.
+        row: The panel and metric wanted.
+
+    Returns:
+        The metric, in place.
+    """
+    for panel in visit.get("lab_results") or ():
+        if panel.get("panel_name") != row.panel:
+            continue
+        for metric in panel.get("metrics") or ():
+            if metric.get("name") == row.metric:
+                return metric
+    return None
+
+
+def read_between_its_neighbours(visit: Dict[str, Any], row: AsAResultIsRead) -> bool:
+    """Write one result as the readings around it support, in place.
+
+    Args:
+        visit: The visit whose panel is corrected.
+        row: The reading and the band.
+
+    Returns:
+        Whether anything changed.
+
+    Raises:
+        ValueError: Where the visit holds no such metric.
+    """
+    metric = the_metric_in(visit, row)
+    if metric is None:
+        msg = f"{row.mrn} visit {row.at} has no {row.metric} in its {row.panel}"
+        raise ValueError(msg)
+    before = (metric.get("observed_value"), metric.get("reference_range"), metric.get("is_abnormal"))
+    metric["observed_value"] = row.value
+    metric["reference_range"] = row.band
+    metric["is_abnormal"] = row.abnormal
+    return before != (row.value, row.band, row.abnormal)
+
+
+def written_as_the_episode_is_treated(visit: Dict[str, Any], row: AsTheRegimenIsWritten) -> bool:
+    """Replace or withdraw one order, in place.
+
+    Args:
+        visit: The visit whose orders are corrected.
+        row: The drug named and what takes its place, or `None` to withdraw it.
+
+    Returns:
+        Whether the orders changed.
+    """
+    orders = visit.get("medications") or []
+    kept = [one for one in orders if one.get("drug_name") != row.was]
+    if len(kept) == len(orders):
+        return False
+    if row.instead is not None:
+        kept.append(dict(row.instead))
+    visit["medications"] = kept
+    return True
+
+
+def ordered_beside_it(visit: Dict[str, Any], order: Dict[str, Any]) -> bool:
+    """Order one drug the visit's own episode is on, in place.
+
+    Args:
+        visit: The visit whose orders are appended to.
+        order: The prescription.
+
+    Returns:
+        Whether it was ordered, which is `False` once the visit already holds that drug.
+    """
+    orders = visit.get("medications") or []
+    visit["medications"] = orders
+    if any(one.get("drug_name") == order["drug_name"] for one in orders):
+        return False
+    orders.append(dict(order))
+    return True
+
+
+def coded_as_the_record_registers(visit: Dict[str, Any], item: Optional[Dict[str, Any]],
+                                  naming: Tuple[str, int, str, str]) -> bool:
+    """Write one visit's condition and diagnosis as the record registers them, in place.
+
+    Args:
+        visit: The visit whose metadata is corrected.
+        item: The plan item whose linked condition is corrected.
+        naming: The record number, the visit, the name held and the name registered.
+
+    Returns:
+        Whether anything changed.
+    """
+    _, _, was, instead = naming
+    metadata = visit.get("metadata") or {}
+    changed = False
+    for holder in (metadata, item or {}):
+        if holder.get("linked_condition") == was:
+            holder["linked_condition"] = instead
+            changed = True
+    for diagnosis in metadata.get("diagnoses") or ():
+        if diagnosis.get("name") != AS_VISIT_FOUR_DIAGNOSED_IT["name"]:
+            diagnosis.update(AS_VISIT_FOUR_DIAGNOSED_IT)
+            changed = True
+    return changed
+
+
+def the_highlight_read_as_the_record_does(item: Dict[str, Any], row: AsTheHighlightReads) -> bool:
+    """Write one plan item's highlights as the record around them reads, in place.
+
+    A highlight whose whole line names what the visit no longer holds is dropped rather than
+    rewritten, because there is nothing left for it to name.
+
+    Args:
+        item: The plan item whose highlights are corrected.
+        row: The kind of highlight and the two readings.
+
+    Returns:
+        Whether a highlight changed.
+    """
+    listed = (item.get("key_highlights") or {}).get(row.kind) or []
+    settled = [one.replace(row.was, row.instead) if isinstance(one, str) else one for one in listed]
+    settled = [one for one in settled if one != NOTHING_AT_ALL]
+    if settled == listed:
+        return False
+    item["key_highlights"][row.kind] = settled
+    return True
+
+
+def named_as_its_siblings_name_it(held: Dict[str, Any], naming: Tuple[str, str, str]) -> int:
+    """Write one patient's segments to the condition name their siblings use, in place.
+
+    Args:
+        held: The patient's session seeds.
+        naming: The record number, the name held and the name its siblings use.
+
+    Returns:
+        How many segments changed.
+    """
+    _, was, instead = naming
+    changed = 0
+    for session in held.get("sessions") or ():
+        for segment in session.get("segments") or ():
+            if segment.get("specific_condition_name") == was:
+                segment["specific_condition_name"] = instead
+                changed += 1
+    return changed
+
+
+def the_quote_carried(held: Dict[str, Any], mrn: str) -> int:
+    """Carry a renamed condition into every segment of one patient's seeds, in place.
+
+    Args:
+        held: The patient's session seeds.
+        mrn: Their record number.
+
+    Returns:
+        How many segments changed.
+    """
+    changed = 0
+    for session in held.get("sessions") or ():
+        for segment in session.get("segments") or ():
+            written = str(segment.get("details") or "")
+            settled = written
+            for was, instead in AS_THE_QUOTE_IS_CARRIED.get(mrn, ()):
+                settled = settled.replace(was, instead)
+            if settled != written:
+                segment["details"] = settled
+                changed += 1
+    return changed
+
+
+def the_topics_carried(sessions: Any, naming: Tuple[str, str, str]) -> int:
+    """Write a past session's topics to the condition name its segments now use, in place.
+
+    Args:
+        sessions: The patient's past session summaries.
+        naming: The record number, the name held and the name registered.
+
+    Returns:
+        How many sessions changed.
+    """
+    _, was, instead = naming
+    changed = 0
+    for session in sessions or ():
+        listed = session.get("topics") or []
+        settled = [instead if one == was else one for one in listed]
+        if settled != listed:
+            session["topics"] = settled
+            changed += 1
+    return changed
+
+
+def _settle(dry_run: bool) -> Dict[str, int]:
+    """Let both visits agree with the records around them.
+
+    Raises:
+        ValueError: Where a listed visit or plan item is no longer in the cohort.
+    """
+    chart = json.loads((DATA_DIR / CHART_FILE).read_text(encoding="utf-8"))
+    records = json.loads((DATA_DIR / RECORD_FILE).read_text(encoding="utf-8"))
+    seeds = json.loads((DATA_DIR / SEED_FILE).read_text(encoding="utf-8"))
+    past = json.loads((DATA_DIR / PAST_SESSIONS_FILE).read_text(encoding="utf-8"))
+    by_record = {record["mrn_no"]: record for record in records}
+
+    def visit_of(mrn: str, at: int) -> Dict[str, Any]:
+        visit = the_visit_at(chart.get(mrn), at)
+        if visit is None:
+            msg = f"No visit {at} of {mrn}"
+            raise ValueError(msg)
+        return visit
+
+    counted = {
+        "a passage read as the record around it does": sum(
+            read_as_the_record_does(*the_passage_holding(
+                visit_of(row.mrn, row.at), the_plan_item_at(by_record[row.mrn], row.at),
+                row.field), row)
+            for row in AS_THE_PASSAGE_READS),
+        "a result read between the readings that bracket it": sum(
+            read_between_its_neighbours(visit_of(row.mrn, row.at), row)
+            for row in AS_A_RESULT_IS_READ),
+        "an order written as the episode is treated": sum(
+            written_as_the_episode_is_treated(visit_of(row.mrn, row.at), row)
+            for row in AS_THE_REGIMEN_IS_WRITTEN),
+        "the prophylaxis the episode is on": int(
+            ordered_beside_it(visit_of("PT000223", 14), AS_THE_PROPHYLAXIS_IS_ORDERED)),
+        "a visit coded as the record registers it": sum(
+            coded_as_the_record_registers(visit_of(naming[0], naming[1]),
+                                          the_plan_item_at(by_record[naming[0]], naming[1]), naming)
+            for naming in AS_THE_VISIT_IS_CODED),
+        "a highlight read as the record around it does": sum(
+            the_highlight_read_as_the_record_does(
+                the_plan_item_at(by_record[row.mrn], row.at) or {}, row)
+            for row in AS_THE_HIGHLIGHT_READS),
+        "a segment named as its siblings name it": sum(
+            named_as_its_siblings_name_it(seeds.get(naming[0]) or {}, naming)
+            for naming in AS_THE_SEGMENT_NAMES_IT),
+        "a segment quoting the summary it came from": sum(
+            the_quote_carried(seeds.get(mrn) or {}, mrn) for mrn in AS_THE_QUOTE_IS_CARRIED),
+        "a past session's topics": sum(
+            the_topics_carried(past.get(naming[0]), naming) for naming in AS_THE_SEGMENT_NAMES_IT),
+    }
+    if any(counted.values()) and not dry_run:
+        write(DATA_DIR / CHART_FILE, chart)
+        write(DATA_DIR / RECORD_FILE, records)
+        write(DATA_DIR / SEED_FILE, seeds)
+        write(DATA_DIR / PAST_SESSIONS_FILE, past)
+    return {reason: count for reason, count in counted.items() if count}
+
+
+def main() -> None:
+    """Let a visit agree with the record around it."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps(_settle(arguments.dry_run), indent=1))
+
+
+if __name__ == "__main__":
+    main()
