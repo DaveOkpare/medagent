@@ -1,6 +1,7 @@
 """Let a visit agree with the record around it.
 
-Five visits state the opposite of what their own records hold, and in each the neighbours settle it.
+Twelve visits state the opposite of what their own records hold, and in each the neighbours settle
+it.
 
 **PT000223's visit 14 is suppressed in the middle of a treatment failure.** His viral load and CD4
 count run 86,000 with 142 cells at visit 12, 82,000 with 145 at visit 13, and 90,000 with 141 at
@@ -68,6 +69,62 @@ the detector reading a denial or a different illness -- "She denies known kidney
 sick contacts" against a contact dermatitis, "no known contacts with infection" against a urinary
 tract infection. PT000088, which an earlier reading of mine recorded as having the same fault,
 mentions chronic kidney disease nowhere at all.
+
+**Five more visits state what their own figures deny.** PT000007's kidney is staged 4 at an eGFR of
+24 fifteen months back and staged 3 thirty-two months back, and the visit one month after the stage
+4 calls it "mild stage"; a stage does not go back. PT001136's ketoacidosis rests "on a background of
+known Type 1 Diabetes Mellitus" in a man whose registered condition is type 2. PT000050's faint is a
+textbook vasovagal one -- "a brief loss of consciousness while standing in a hot, crowded place",
+nausea, sweating, tunnel vision, full recovery in minutes -- and its assessment and summary both
+call the trigger exertional, which is the one history that would refute the diagnosis the same
+sentence makes. PT000395 is twenty-five, and the visit that finds a blood pressure of 148/94 reads
+it as "sustained hypertension" and the kidney disease as "secondary to longstanding hypertension",
+against her own nine earlier readings of 112/70 to 136/85 and the 119/76 and 110/70 that follow.
+PT000369 has twenty-five visits and no urinary infection among them -- her appendicitis records "No
+evidence of urinary infection" outright -- and her visit 19 reports recovery from one in both its
+note and its summary.
+
+**One header and one citation.** PT001354's two ward narratives both open "Agnes Chebet, a
+45-year-old physiotherapist" while her header calls her a business consultant; her education is
+already the tertiary one `education_for_occupation` asks a physiotherapist for, so the header is the
+single place the other trade is written. And PT000097 holds both schistosomiases -- the intestinal
+S. mansoni at visit 3 and the urogenital one at visit 7 -- and a segment about the urinary disease
+cites the intestinal visit, while its sibling, about schistosomiasis in general, cites visit 3
+correctly and stays.
+
+Measured and left alone:
+
+* **PT000784's syncope**, offered as the same template as PT000050's: its assessment reads "severe
+  presentation but low-risk features (rapid full recovery, normal ECG)" and its murmur is "newly
+  noted, for transthoracic echocardiography". Nothing in it is exertional. Two other records
+  mention exertion beside a reflex syncope, and both are return precautions or an explicit
+  exclusion -- "no features suggestive of a cardiac or exertional cause".
+* **PT000395's ibuprofen and nitrofurantoin.** `let_the_drug_be_one_the_patient_can_take` sets the
+  threshold for both at a filtration rate under 30, with a census behind it; hers is 52 eleven
+  months before and 30 at the visit that measures it, so the corpus's own rule permits them. Moving
+  that threshold would move twenty-one other records and is the owner's call, not a quiet edit here.
+* **PT000942's two pedestrian injuries.** Visit 1 is its own admission -- "Patient arrived after a
+  pedestrian-vehicle collision... Emergency four-compartment fasciotomy and reamed intramedullary
+  tibial nailing performed" -- and visit 2, four months later, opens "four months after a previous
+  pedestrian injury". The dates agree.
+* **PT001146's occupation.** The corpus holds thirteen human-resources patients and writes six of
+  them at secondary education with a low income, including two others with this exact job title;
+  `education_for_occupation` accepts secondary for the role, and 59 of its salaried white-collar
+  patients sit in that income band. One of six is not a contradiction to settle alone.
+* **PT000031's and PT000200's Down syndrome**, which a reviewer asked to remove as "adult-onset".
+  Nothing is adult-onset: the surveillance is. Both carry `has_disability`, low health literacy,
+  levothyroxine for the hypothyroidism adult Down syndrome brings, short stature and the facial
+  features in their examinations, an unchanged ejection murmur, and the audiometry, ophthalmology,
+  sleep-apnoea, dental and cognitive schedule the adult guidelines specify.
+* **EV000165's pregnancy.** An antenatal visit ten months ago, dysmenorrhoea three months ago and a
+  current pregnancy need that first pregnancy to have ended and a second to have begun, which ten
+  months allows; nothing in the record claims one continuous gestation, and
+  `let_the_pregnancy_reach_its_delivery` writes in no birth for her. What the record lacks is the
+  end of the first pregnancy, which is a gap rather than a contradiction.
+* **Eleven of the twelve segments whose topic is absent from the visit they cite.** Reading the
+  cited visit's note rather than its codes alone, stemming the words so "tuberculous pleural
+  effusion" answers "tuberculosis", and exempting an educational inquiry and an explicitly
+  previously-unreported presentation take that detector from fifteen hits to PT000097 alone.
 
 A renamed condition has three more copies to reach, and no pass that owns them moved: three
 segments quote visit 12's summary verbatim inside their `details`, two more name "SEG-01 (Diabetic
@@ -171,6 +228,50 @@ AS_THE_PASSAGE_READS: Tuple[AsThePassageReads, ...] = (
         "PT000297", 12, "plan",
         "titration of amitriptyline, and repeat HbA1c in 3 months.",
         "titration of amitriptyline, and repeat vitamin B12 in 3 months."),
+    # PT000007's kidney is staged 4 at an eGFR of 24 one month before this visit calls it mild, and
+    # staged 3 thirty-two months before that. A stage does not go back.
+    AsThePassageReads("PT000007", 5, "assessment",
+                      "3. Chronic kidney disease, mild stage, stable renal function.",
+                      "3. Chronic kidney disease, stage 4, stable renal function."),
+    # PT001136's registered condition is type 2 diabetes, and his ketoacidosis says type 1 once.
+    AsThePassageReads("PT001136", 1, "assessment",
+                      "on a background of known Type 1 Diabetes Mellitus",
+                      "on a background of known Type 2 Diabetes Mellitus"),
+    # PT000050's own history is a textbook faint: "a brief loss of consciousness while standing in
+    # a hot, crowded place", with nausea, sweating and tunnel vision and full recovery in minutes.
+    # Nothing in it is exertional, and an exertional faint is what would refute the diagnosis.
+    AsThePassageReads("PT000050", 9, "assessment",
+                      "Vasovagal (reflex) syncope, severe presentation due to exertional trigger "
+                      "and presence of a systolic murmur.",
+                      "Vasovagal (reflex) syncope, severe presentation given the systolic murmur "
+                      "found alongside it."),
+    AsThePassageReads("PT000050", 9, WHERE_THE_PLAN_SUMS_IT_UP,
+                      "Syncope during exertion with an ejection systolic murmur",
+                      "Syncope on standing in the heat, with an ejection systolic murmur"),
+    # PT000395 is twenty-five, and her nine readings before this visit run 112/70 to 136/85. The
+    # 148/94 found here is the first raised one, and the next two visits read 119/76 and 110/70.
+    AsThePassageReads("PT000395", 10, "objective",
+                      "Cardiovascular: sustained hypertension, no murmurs.",
+                      "Cardiovascular: blood pressure raised today at 148/94, no murmurs."),
+    AsThePassageReads("PT000395", 10, "assessment",
+                      "Findings are consistent with progressive CKD secondary to longstanding "
+                      "hypertension.",
+                      "Findings are consistent with progressive chronic kidney disease of "
+                      "undetermined cause; the blood pressure raised today is new and more likely "
+                      "a consequence than the origin."),
+    AsThePassageReads("PT000395", 10, WHERE_THE_PLAN_SUMS_IT_UP,
+                      "Pale, hypertensive, mild pitting ankle oedema",
+                      "Pale, blood pressure raised today, mild pitting ankle oedema"),
+    # PT000369 has twenty-five visits and no urinary infection among them: the appendicitis at
+    # visit 11 records "No evidence of urinary infection" outright.
+    AsThePassageReads("PT000369", 19, "subjective",
+                      "She has had no new complaints and no recent illness since the urinary tract "
+                      "infection resolved",
+                      "She has had no new complaints and no recent illness since her last review"),
+    AsThePassageReads("PT000369", 19, WHERE_THE_PLAN_SUMS_IT_UP,
+                      "Routine follow-up showed all four conditions stable following her recovery "
+                      "from the urinary infection.",
+                      "Routine follow-up showed all four conditions stable since her last review."),
     AsThePassageReads(
         "PT000494", 1, "plan",
         "given comorbid chronic kidney disease and diabetes",
@@ -305,6 +406,41 @@ AS_THE_QUOTE_IS_CARRIED: Dict[str, Tuple[Tuple[str, str], ...]] = {
     ),
 }
 PAST_SESSIONS_FILE = "past_session_summaries.json"
+
+
+class AsAHeaderFieldReads(NamedTuple):
+    """One header field, and the two readings of it."""
+
+    mrn: str
+    field: str
+    was: str
+    instead: str
+
+
+# PT001354's two ward narratives both open "Agnes Chebet, a 45-year-old physiotherapist", and her
+# education is already the tertiary one `education_for_occupation` asks a physiotherapist for, so
+# the header is the one place the other trade is written.
+AS_A_HEADER_FIELD_READS: Tuple[AsAHeaderFieldReads, ...] = (
+    AsAHeaderFieldReads("PT001354", "occupation", "Business consultant", "Physiotherapist"),
+)
+
+
+class AsACitationPoints(NamedTuple):
+    """One segment's citation, the visit it names and the visit its own illness is recorded at."""
+
+    mrn: str
+    session: str
+    segment: str
+    was: Tuple[int, ...]
+    instead: Tuple[int, ...]
+
+
+# PT000097 holds both schistosomiases: the intestinal S. mansoni at visit 3 and the urogenital one
+# at visit 7. A segment about the urinary disease cites the intestinal visit; its sibling segment,
+# which is about schistosomiasis in general, cites visit 3 correctly and stays.
+AS_A_CITATION_POINTS: Tuple[AsACitationPoints, ...] = (
+    AsACitationPoints("PT000097", "S-011", "SEG-03", (3,), (7,)),
+)
 
 
 def the_visit_at(encounters: Any, at: int) -> Optional[Dict[str, Any]]:
@@ -570,6 +706,60 @@ def the_topics_carried(sessions: Any, naming: Tuple[str, str, str]) -> int:
     return changed
 
 
+def read_as_its_own_notes_do(record: Dict[str, Any], row: AsAHeaderFieldReads) -> bool:
+    """Write one header field to what the record's own notes say, in place.
+
+    Args:
+        record: The patient, corrected in place.
+        row: The field and the two readings.
+
+    Returns:
+        Whether it was written, which is `False` once it already reads the new way.
+
+    Raises:
+        ValueError: Where the field reads neither value.
+    """
+    written = record.get(row.field)
+    if written == row.instead:
+        return False
+    if written != row.was:
+        msg = f"{row.mrn} {row.field} reads {written!r}, not {row.was!r}"
+        raise ValueError(msg)
+    record[row.field] = row.instead
+    return True
+
+
+def pointed_at_the_visit_it_means(held: Dict[str, Any], row: AsACitationPoints) -> bool:
+    """Point one segment's citation at the visit its own illness is recorded at, in place.
+
+    Args:
+        held: The patient's session seeds.
+        row: The segment and the two citations.
+
+    Returns:
+        Whether it was pointed, which is `False` once it already names the right visit.
+
+    Raises:
+        ValueError: Where the segment is not in the seeds, or cites neither.
+    """
+    for session in held.get("sessions") or ():
+        if session.get("session_id") != row.session:
+            continue
+        for segment in session.get("segments") or ():
+            if segment.get("segment_id") != row.segment:
+                continue
+            cited = tuple(segment.get("linked_emr_event_indices") or ())
+            if cited == row.instead:
+                return False
+            if cited != row.was:
+                msg = f"{row.mrn} {row.session} {row.segment} cites {cited}, not {row.was}"
+                raise ValueError(msg)
+            segment["linked_emr_event_indices"] = list(row.instead)
+            return True
+    msg = f"{row.mrn} has no {row.session} {row.segment}"
+    raise ValueError(msg)
+
+
 def _settle(dry_run: bool) -> Dict[str, int]:
     """Let both visits agree with the records around them.
 
@@ -618,6 +808,11 @@ def _settle(dry_run: bool) -> Dict[str, int]:
             the_quote_carried(seeds.get(mrn) or {}, mrn) for mrn in AS_THE_QUOTE_IS_CARRIED),
         "a past session's topics": sum(
             the_topics_carried(past.get(naming[0]), naming) for naming in AS_THE_SEGMENT_NAMES_IT),
+        "a header field read as the record's own notes do": sum(
+            read_as_its_own_notes_do(by_record[row.mrn], row) for row in AS_A_HEADER_FIELD_READS),
+        "a citation pointed at the visit it means": sum(
+            pointed_at_the_visit_it_means(seeds.get(row.mrn) or {}, row)
+            for row in AS_A_CITATION_POINTS),
     }
     if any(counted.values()) and not dry_run:
         write(DATA_DIR / CHART_FILE, chart)

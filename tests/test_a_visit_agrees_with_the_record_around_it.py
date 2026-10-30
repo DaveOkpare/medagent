@@ -16,6 +16,8 @@ from sampling.let_a_visit_agree_with_the_record_around_it import (
     AS_THE_PROPHYLAXIS_IS_ORDERED,
     AS_THE_QUOTE_IS_CARRIED,
     AS_THE_REGIMEN_IS_WRITTEN,
+    AS_A_CITATION_POINTS,
+    AS_A_HEADER_FIELD_READS,
     AS_THE_SEGMENT_NAMES_IT,
     AS_THE_VISIT_IS_CODED,
     AS_VISIT_FOUR_DIAGNOSED_IT,
@@ -29,6 +31,8 @@ from sampling.let_a_visit_agree_with_the_record_around_it import (
     the_metric_in,
     the_passage_holding,
     the_plan_item_at,
+    pointed_at_the_visit_it_means,
+    read_as_its_own_notes_do,
     the_quote_carried,
     the_topics_carried,
     the_visit_at,
@@ -225,3 +229,103 @@ def test_a_passage_holding_neither_reading_is_refused():
     row = AS_THE_PASSAGE_READS[0]
     with pytest.raises(ValueError, match="neither reading"):
         read_as_the_record_does({row.field: "nothing of the sort"}, row.field, row)
+
+
+@pytest.mark.parametrize("row", AS_A_HEADER_FIELD_READS, ids=lambda row: row.mrn)
+def test_every_header_field_reads_as_its_own_notes_do(records, chart, row):
+    assert records[row.mrn][row.field] == row.instead
+    said = json.dumps(chart[row.mrn], ensure_ascii=False)
+    assert row.instead.lower() in said.lower(), row.mrn
+    assert row.was.lower() not in said.lower(), row.mrn
+
+
+def test_the_moved_occupation_still_satisfies_the_house_education_rule(records):
+    from sampling.patient_biodata_coherence import education_for_occupation
+    for row in AS_A_HEADER_FIELD_READS:
+        if row.field != "occupation":
+            continue
+        education = (records[row.mrn].get("sociocultural") or {}).get("education_level")
+        assert education_for_occupation(row.instead, education) == education, row.mrn
+
+
+@pytest.mark.parametrize("row", AS_A_CITATION_POINTS, ids=lambda row: f"{row.mrn}-{row.segment}")
+def test_every_citation_points_at_the_visit_it_means(seeds, chart, row):
+    segment = next(one for session in seeds[row.mrn]["sessions"]
+                   if session["session_id"] == row.session
+                   for one in session["segments"] if one["segment_id"] == row.segment)
+    assert tuple(segment["linked_emr_event_indices"]) == row.instead
+    # the illness the segment names is the one the visit it now cites records
+    cited = the_visit_at(chart[row.mrn], row.instead[0])
+    named = str(segment["specific_condition_name"]).lower()
+    coded = json.dumps(cited["metadata"], ensure_ascii=False).lower()
+    assert any(word in coded for word in named.split() if len(word) > 5), row.mrn
+
+
+def test_the_kidney_is_not_staged_milder_than_the_visit_before_it(chart):
+    staged = the_note_of_assessment(chart, "PT000007", 5)
+    assert "mild stage" not in staged
+    assert "stage 4" in staged
+
+
+def test_the_ketoacidosis_rests_on_the_diabetes_the_record_registers(chart, records):
+    assert records["PT001136"]["medical_conditions"] == ["Type 2 Diabetes Mellitus"]
+    assert "Type 1" not in the_note_of_assessment(chart, "PT001136", 1)
+
+
+def test_the_faint_is_not_argued_from_an_exertional_trigger(chart, records):
+    assessed = the_note_of_assessment(chart, "PT000050", 9)
+    assert "exertional trigger" not in assessed
+    assert "vasovagal" in assessed.lower()
+    summary = next(one["encounter_summary"] for one in records["PT000050"]["expected_event_timeline"]
+                   if one["event_index"] == 9)
+    assert "during exertion" not in summary
+
+
+def test_the_young_kidney_is_not_blamed_on_a_hypertension_the_record_lacks(chart):
+    assessed = the_note_of_assessment(chart, "PT000395", 10)
+    assert "longstanding hypertension" not in assessed
+    assert "undetermined cause" in assessed
+
+
+def test_no_copy_of_the_follow_up_claims_a_urinary_infection(chart, records, seeds):
+    for held in (chart["PT000369"], records["PT000369"], seeds["PT000369"]):
+        written = json.dumps(held, ensure_ascii=False)
+        assert "recovery from the urinary infection" not in written
+        assert "since the urinary tract infection resolved" not in written
+
+
+def test_a_header_field_already_read_the_new_way_is_left_alone():
+    row = AS_A_HEADER_FIELD_READS[0]
+    assert read_as_its_own_notes_do({row.field: row.instead}, row) is False
+
+
+def test_a_header_field_reading_neither_value_is_refused():
+    row = AS_A_HEADER_FIELD_READS[0]
+    with pytest.raises(ValueError, match="reads"):
+        read_as_its_own_notes_do({row.field: "Something else"}, row)
+
+
+def test_a_citation_already_pointed_the_right_way_is_left_alone():
+    row = AS_A_CITATION_POINTS[0]
+    held = {"sessions": [{"session_id": row.session, "segments": [
+        {"segment_id": row.segment, "linked_emr_event_indices": list(row.instead)}]}]}
+    assert pointed_at_the_visit_it_means(held, row) is False
+
+
+def test_a_citation_naming_neither_visit_is_refused():
+    row = AS_A_CITATION_POINTS[0]
+    held = {"sessions": [{"session_id": row.session, "segments": [
+        {"segment_id": row.segment, "linked_emr_event_indices": [99]}]}]}
+    with pytest.raises(ValueError, match="cites"):
+        pointed_at_the_visit_it_means(held, row)
+
+
+def test_a_segment_the_seeds_do_not_hold_is_refused():
+    row = AS_A_CITATION_POINTS[0]
+    with pytest.raises(ValueError, match="has no"):
+        pointed_at_the_visit_it_means({"sessions": []}, row)
+
+
+def the_note_of_assessment(chart, mrn, at):
+    """One visit's assessment."""
+    return ((the_visit_at(chart[mrn], at).get("note") or {}).get("note") or {})["assessment"]

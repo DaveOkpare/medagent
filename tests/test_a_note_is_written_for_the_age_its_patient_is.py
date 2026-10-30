@@ -10,7 +10,16 @@ import pathlib
 import pytest
 
 from sampling.let_a_note_be_written_for_the_age_its_patient_is import (
+    AN_AGE_IS_STATED,
     AN_ADMISSION_SCREEN,
+    AS_A_BODY_IS_MEASURED,
+    COHORT_FILES,
+    THE_COHORT_OF,
+    it_is_the_patient_being_aged,
+    it_is_wide_of_the_window,
+    the_age_a_note_states,
+    the_ages_a_visit_cannot_explain,
+    the_years_before,
     AN_ADULT_GENERALIST,
     AS_A_DOSE_IS_WRITTEN,
     AS_A_HIGHLIGHT_READS,
@@ -43,13 +52,19 @@ AS_THE_SECOND_ADMISSION_READS = ("10.0 g/dL", "16.7 x10^9/L", "130 mmol/L", "3.2
 
 @pytest.fixture(scope="module")
 def chart():
-    return json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    """Both cohorts' charts in one mapping, because the rosters span them."""
+    held = {}
+    for chart_file, _ in COHORT_FILES.values():
+        held.update(json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")))
+    return held
 
 
 @pytest.fixture(scope="module")
 def records():
+    """Both cohorts' patients by record number."""
     return {one["mrn_no"]: one
-            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+            for _, record_file in COHORT_FILES.values()
+            for one in json.loads((DATA_DIR / record_file).read_text(encoding="utf-8"))}
 
 
 def the_note_of(chart, mrn, at):
@@ -231,3 +246,104 @@ def test_every_result_row_reads_as_the_roster_says(chart):
         metric = the_metric_in(the_visit_at(chart[row.mrn], row.at), row)
         assert (metric["observed_value"], metric["reference_range"], metric["is_abnormal"]) == (
             row.value, row.band, row.abnormal), f"{row.mrn} E{row.at} {row.metric}"
+
+
+def the_cohorts():
+    """Every cohort's charts and the patients they belong to."""
+    for chart_file, record_file in COHORT_FILES.values():
+        yield (json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")),
+               json.loads((DATA_DIR / record_file).read_text(encoding="utf-8")))
+
+
+def test_no_note_states_an_age_its_own_visit_cannot_reach():
+    left = [(one["mrn_no"],) + row for chart, records in the_cohorts() for one in records
+            for row in the_ages_a_visit_cannot_explain(one, chart.get(one["mrn_no"]))]
+    assert left == []
+
+
+@pytest.mark.parametrize("header, offset, written", [
+    (2, "-14 months", "Simple febrile seizure in a two-year-old."),
+    (2, "-15 months", "The mother brought Winnie, a two-year-old, reporting a cough."),
+    (81, "-9 months", "Ama, a two-year-old Ghanaian girl, was admitted."),
+    (5, "-16 months", "The mother brings Theoneste, a two-year-old boy."),
+])
+def test_the_detector_catches_an_age_that_is_another_persons(header, offset, written):
+    record = {"age": header, "mrn_no": "PT000000"}
+    encounters = [{"metadata": {"event_index": 1, "date_offset": offset},
+                   "note": {"note": {"assessment": written}}}]
+    assert the_ages_a_visit_cannot_explain(record, encounters)
+
+
+@pytest.mark.parametrize("at, stated", [(28.0, 29.0), (57.0, 58.0), (12.0, 13.0)])
+def test_an_adult_note_rounding_the_whole_year_up_is_not_flagged(at, stated):
+    assert it_is_wide_of_the_window(at, stated) is False
+
+
+def test_the_detector_allows_a_note_to_round_down_to_the_year_reached():
+    record = {"age": 2, "mrn_no": "PT000000"}
+    encounters = [{"metadata": {"event_index": 1, "date_offset": "-4 months"},
+                   "note": {"note": {"subjective": "Deqa, a 2-year-old girl, presents."}}}]
+    assert the_ages_a_visit_cannot_explain(record, encounters) == []
+
+
+@pytest.mark.parametrize("written", [
+    "an eighty-six-year-old with hypertension",
+    "honey may be given for cough as she is over one year old",
+    "She is currently breastfeeding her 3-month-old infant",
+    "Review most recent HbA1c (obtain if >3 months old)",
+])
+def test_the_four_guards_keep_the_detector_off_what_is_not_the_patient(written):
+    found = [match for match in AN_AGE_IS_STATED.finditer(written)
+             if it_is_the_patient_being_aged(written, match)]
+    assert found == []
+
+
+def test_a_compound_age_reads_as_the_whole_number():
+    written = "Ama, an eighty-one-year-old Ghanaian woman"
+    assert [match.group(0) for match in AN_AGE_IS_STATED.finditer(written)] == []
+
+
+@pytest.mark.parametrize("offset, years", [("-12 months", 1.0), ("-2 years", 2.0),
+                                           ("-52 weeks", 1.0), ("-365 days", 0.9993155373032169)])
+def test_an_offset_is_read_in_years(offset, years):
+    assert the_years_before(offset) == pytest.approx(years)
+
+
+@pytest.mark.parametrize("written, years", [("a two-year-old", 2.0), ("a 16-month-old", 16 / 12),
+                                            ("a ten-week-old", 10 / 52)])
+def test_a_stated_age_is_read_in_years(written, years):
+    match = next(AN_AGE_IS_STATED.finditer(written))
+    assert the_age_a_note_states(match) == pytest.approx(years)
+
+
+@pytest.mark.parametrize("row", AS_A_BODY_IS_MEASURED, ids=lambda row: row.mrn)
+def test_a_measured_body_sits_inside_the_corpus_band_for_its_age(row, chart, records):
+    patient = records[row.mrn]
+    others = [one["height_cm"] for _, roster in the_cohorts() for one in roster
+              if one.get("age") == patient.get("age") and one.get("sex") == patient.get("sex")
+              and one.get("height_cm") and one["mrn_no"] != row.mrn]
+    assert min(others) <= row.height_cm <= max(others), row.mrn
+    assert the_visit_at(chart[row.mrn], row.at)["vitals"]["height_cm"] == row.height_cm
+
+
+def test_the_pneumonia_plan_no_longer_monitors_a_diabetes_the_record_lacks(chart, records):
+    plan = the_note_of(chart, "PT000522", 1)["plan"]
+    assert "insulin" not in plan
+    assert "6." not in plan and "5. Follow" in plan
+    assert records["PT000522"]["medical_conditions"] == []
+
+
+def test_the_infants_summary_reads_as_her_ward_note_does():
+    patients = json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))
+    item = next(one for record in patients if record["mrn_no"] == "EV000361"
+                for one in record["expected_event_timeline"] if one["event_index"] == 1)
+    assert "headache" not in item["encounter_summary"]
+    assert "dysphasia" not in item["encounter_summary"]
+    assert "drowsiness" in item["encounter_summary"]
+
+
+def test_every_listed_record_is_filed_under_the_cohort_that_holds_it():
+    for mrn, cohort in THE_COHORT_OF.items():
+        chart_file, _ = COHORT_FILES[cohort]
+        chart = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+        assert mrn in chart, mrn

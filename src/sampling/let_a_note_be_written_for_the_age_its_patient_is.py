@@ -41,6 +41,32 @@ half that applies at three and a half is the drink. And the sentence that report
 denies any known sick contacts and notes that Theoneste appears more lethargic", where the historian
 is the mother the sentence before names.
 
+**Four notes state an age their own visit cannot reach.** PT000189's visit 5 calls him "a
+two-year-old" fourteen months before a header age of two, which makes him ten; the same record's
+siblings say fourteen, sixteen and twenty months, he weighs 8.7 kg at 73.5 cm, his fontanelle is
+still palpable and his amoxicillin is 23 mg/kg of that weight. Its visit 12 calls him two at twenty
+months. PT000370's visit 2 calls her "a two-year-old" at nine months, in a growth series that runs
+8.6 to 12.3 kg across thirteen visits. And EV000361's planned summary has a one-year-old admitted
+with "fever and headache" and examined with "expressive dysphasia", where her ward note records
+"high fever, progressive drowsiness, abnormal movements and a witnessed seizure" and a GCS of 12 --
+an infant has neither the words to report a headache nor the speech to lose.
+
+Finding those needed a tolerance that scales. A flat year and a half around the age passes a
+ten-month-old called two, and the detector that works reads the header age as a floor, allows a
+note to round down to the whole year it has reached, and otherwise allows a tenth of the age or two
+months, whichever is larger. Four guards keep it honest: the compound ("eighty-six-year-old"
+contains "six-year-old"), a threshold rather than an age ("honey may be given as she is over one
+year old"), somebody else's baby ("breastfeeding her 3-month-old infant"), and the age of a test
+rather than of a person ("obtain if >3 months old"). Blunt, it reports fourteen; guarded, it
+reports the four above and nothing else.
+
+**One body is measured as another age's.** PT000522 is four, and his only visit records 22.1 kg at
+130.8 cm -- twenty centimetres taller than any other four-year-old boy in the corpus, whose seven
+others run 77.5 to 110.3 cm at 10.2 to 17.6 kg. Both of his antibiotic doses were worked out from
+that weight, 50 mg/kg of ampicillin and 7.5 mg/kg of gentamicin, so they move with it to 810 and
+122 mg at 16.3 kg and 103.0 cm. His plan also monitors a diabetes the record does not hold and
+orders no insulin for, and that item goes with its numbering closed behind it.
+
 Read and left: the 29 other places a parent is a patient's historian, where the patient is young
 enough for one or the historian is their own adult child -- "The son reports that his father says",
 "accompanied by her mother who is concerned about Adhiambo's increasing alcohol consumption" -- and
@@ -59,9 +85,10 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, NamedTuple, Optional, Tuple
+from typing import Any, Dict, List, NamedTuple, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -70,8 +97,11 @@ from data.corpus_files import write
 from sampling.let_the_moved_note_read_as_one_record import the_passage_settled
 
 DATA_DIR = ROOT / "data"
-CHART_FILE = "emr.json"
-RECORD_FILE = "patients.json"
+COHORT_FILES = {"main": ("emr.json", "patients.json"),
+                "eval": ("emr_eval.json", "patient_eval.json")}
+# Which cohort each listed record belongs to, so a row names only its own patient.
+THE_COHORT_OF = {"PT001216": "main", "PT000781": "main", "PT000189": "main",
+                 "PT000370": "main", "PT000522": "main", "EV000361": "eval"}
 # Where a row's passage lives when it is not a field of the note itself.
 WHERE_THE_PLAN_SUMS_IT_UP = "encounter_summary"
 AN_ADULT_GENERALIST = "General Practitioner / Family Medicine"
@@ -146,6 +176,48 @@ AS_THE_PASSAGE_READS: Tuple[AsThePassageReads, ...] = (
         "PT001216", 2, "post_discharge_plan",
         "will assess skin healing, weight gain and reinforce hygiene measures.",
         "will assess skin healing and reinforce hygiene measures."),
+    # PT000370 is two, and the visit fifteen months back makes her nine months: 9.6 kg and 77.2 cm,
+    # in a growth series that runs 8.6 to 12.3 kg and 72.9 to 93.1 cm across thirteen visits, with
+    # amoxicillin at 25 mg/kg of that weight. The proportional detector found this one; the reviewer
+    # did not.
+    AsThePassageReads("PT000370", 2, "subjective",
+                      "The mother brought Winnie, a two‑year‑old, reporting",
+                      "The mother brought Winnie, a nine‑month‑old, reporting"),
+    # PT000189 is two, and the visit fourteen months back makes him ten months: 8.7 kg, 73.5 cm, a
+    # palpable fontanelle, amoxicillin at 23 mg/kg. Its sibling visits say fourteen, sixteen and
+    # twenty months, so the record's own series is in months.
+    AsThePassageReads("PT000189", 5, "assessment",
+                      "Simple febrile seizure in a two‑year‑old with underlying dyslipidaemia",
+                      "Simple febrile seizure in a ten‑month‑old with underlying dyslipidaemia"),
+    AsThePassageReads("PT000189", 12, "subjective",
+                      "Damilare, a two‑year‑old boy, with a one‑day history",
+                      "Damilare, a twenty‑month‑old boy, with a one‑day history"),
+    # PT000522's plan recites the doses its own weight gave, and monitors a diabetes the record
+    # does not hold and prescribes no insulin for.
+    AsThePassageReads("PT000522", 1, "objective",
+                      "Weight 22.1 kg, height 130.8 cm.", "Weight 16.3 kg, height 103.0 cm."),
+    AsThePassageReads("PT000522", 1, "plan",
+                      "Ampicillin 1100 mg IV every 6 h for 5 days and Gentamicin "
+                      "165 mg IV once daily for 5 days",
+                      "Ampicillin 810 mg IV every 6 h for 5 days and Gentamicin "
+                      "122 mg IV once daily for 5 days"),
+    AsThePassageReads("PT000522", 1, "plan",
+                      "4. Diabetes monitoring: Capillary blood glucose check q4 h and adjust "
+                      "insulin as per paediatric protocol.\n5. Education:",
+                      "4. Education:"),
+    AsThePassageReads("PT000522", 1, "plan",
+                      "\n6. Follow‑up: Review in 72 h", "\n5. Follow‑up: Review in 72 h"),
+    # EV000361 is one year old, 8.7 kg and 79.4 cm, and her ward note records "high fever,
+    # progressive drowsiness, abnormal movements and a witnessed seizure" with a GCS of 12. Her
+    # planned summary reads a headache and an expressive dysphasia instead, neither of which an
+    # infant has the speech or the words for.
+    AsThePassageReads("EV000361", 1, WHERE_THE_PLAN_SUMS_IT_UP,
+                      "with fever and headache followed by confusion, strange behaviour and a "
+                      "seizure over 2 days. Febrile, disoriented GCS 12, expressive dysphasia, no "
+                      "neck stiffness, no focal limb weakness.",
+                      "with fever and irritability followed by drowsiness, abnormal movements and "
+                      "a seizure over 2 days. Febrile, drowsy with a GCS of 12, no neck stiffness, "
+                      "no focal limb weakness."),
     AsThePassageReads(
         "PT000781", 1, "subjective",
         "The mother brings Theoneste, a two‑year‑old boy, and reports",
@@ -216,6 +288,22 @@ AS_A_RESULT_IS_READ: Tuple[AsAResultIsRead, ...] = (
 )
 
 
+class AsABodyIsMeasured(NamedTuple):
+    """One visit's recorded size, and the size a child of that age has."""
+
+    mrn: str
+    at: int
+    weight_kg: float
+    height_cm: float
+
+
+# PT000522 is four, and 22.1 kg at 130.8 cm is twenty centimetres taller than any other
+# four-year-old boy in the corpus, whose seven others run 77.5 to 110.3 cm at 10.2 to 17.6 kg.
+AS_A_BODY_IS_MEASURED: Tuple[AsABodyIsMeasured, ...] = (
+    AsABodyIsMeasured("PT000522", 1, 16.3, 103.0),
+)
+
+
 class AsADoseIsWritten(NamedTuple):
     """One order, the dose it holds and the dose the patient's age needs."""
 
@@ -229,6 +317,10 @@ class AsADoseIsWritten(NamedTuple):
 AS_A_DOSE_IS_WRITTEN: Tuple[AsADoseIsWritten, ...] = (
     AsADoseIsWritten("PT001216", 1, "flucloxacillin", 125.0, 500.0),
     AsADoseIsWritten("PT001216", 2, "flucloxacillin", 125.0, 500.0),
+    # Both were worked out from the 22.1 kg this visit recorded: 50 mg/kg of ampicillin and
+    # 7.5 mg/kg of gentamicin, which at 16.3 kg are 810 and 122.
+    AsADoseIsWritten("PT000522", 1, "ampicillin", 1100.0, 810.0),
+    AsADoseIsWritten("PT000522", 1, "gentamicin", 165.0, 122.0),
 )
 
 # The visits a paediatric cadre authored for a patient these notes describe as an adult.
@@ -236,6 +328,14 @@ AS_THE_AUTHOR_IS_CREDITED: Tuple[Tuple[str, int], ...] = (("PT001216", 1), ("PT0
 
 # What the planned timeline highlights, where the order beneath it moved.
 AS_A_HIGHLIGHT_READS: Tuple[AsThePassageReads, ...] = (
+    AsThePassageReads("PT000522", 1, "medication_highlights",
+                      "ampicillin 1100 mg every 6 hours", "ampicillin 810 mg every 6 hours"),
+    AsThePassageReads("PT000522", 1, "medication_highlights",
+                      "gentamicin 165 mg once daily", "gentamicin 122 mg once daily"),
+    AsThePassageReads("EV000361", 1, "note_highlights",
+                      "Febrile, disoriented GCS 12, expressive dysphasia, no neck stiffness, no "
+                      "focal limb weakness",
+                      "Febrile, drowsy with a GCS of 12, no neck stiffness, no focal limb weakness"),
     AsThePassageReads("PT001216", 1, "medication_highlights",
                       "flucloxacillin 125 mg four times daily",
                       "flucloxacillin 500 mg four times daily"),
@@ -245,6 +345,131 @@ AS_A_HIGHLIGHT_READS: Tuple[AsThePassageReads, ...] = (
     AsThePassageReads("PT000781", 1, "note_highlights",
                       "unable to breastfeed, stiff neck", "unable to drink, stiff neck"),
 )
+
+
+# How long a date offset puts a visit before today, in years.
+A_YEAR_OF = {"year": 1.0, "month": 1 / 12, "week": 1 / 52, "day": 1 / 365.25}
+AN_OFFSET = re.compile(r"-?(\d+(?:\.\d+)?)\s*(year|month|week|day)s?")
+# The ages a note spells, in figures or in words.
+THE_FIGURE_A_WORD_HOLDS = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+    "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+    "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+    "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+_GAP = r"[-\u2010\u2011\s\u202f]"
+# A stated age. The lookbehind is what keeps "eighty-six-year-old" from reading as "six-year-old".
+AN_AGE_IS_STATED = re.compile(
+    r"(?<![-\u2010\u2011\w])(?P<figure>\d{1,3}(?:\.\d)?|"
+    + "|".join(sorted(THE_FIGURE_A_WORD_HOLDS, key=len, reverse=True)) + r")"
+    + _GAP + r"(?P<unit>year|month|week)s?" + _GAP + r"old\b", re.I)
+# A threshold rather than an age, somebody else's baby, and the age of a test rather than a person.
+IT_IS_A_THRESHOLD = re.compile(
+    r"(?:over|under|above|below|older than|younger than|more than|less than|>|<)\s*$", re.I)
+IT_IS_SOMEBODY_ELSE = re.compile(
+    r"^\s*(?:infant|baby|child|son|daughter|twin|neonate|newborn)", re.I)
+IT_IS_A_TEST = re.compile(r"HbA1c|result|sample|reading|film|scan|x-?ray", re.I)
+# How far back the words either side of a stated age are read for the guards above.
+A_GLANCE_EITHER_SIDE = 28
+
+
+def the_years_before(offset: Any) -> float:
+    """How long before today a visit's date offset puts it.
+
+    Args:
+        offset: The offset as the metadata holds it.
+
+    Returns:
+        The interval in years.
+    """
+    return sum(float(figure) * A_YEAR_OF[unit]
+               for figure, unit in AN_OFFSET.findall(str(offset or "")))
+
+
+def the_age_a_note_states(match: "re.Match[str]") -> float:
+    """One stated age in years.
+
+    Args:
+        match: A match of `AN_AGE_IS_STATED`.
+
+    Returns:
+        The age in years.
+    """
+    written = match.group("figure").lower()
+    figure = float(written) if written[0].isdigit() else float(THE_FIGURE_A_WORD_HOLDS[written])
+    return figure * A_YEAR_OF[match.group("unit").lower()]
+
+
+def it_is_the_patient_being_aged(written: str, match: "re.Match[str]") -> bool:
+    """Whether a stated age is the patient's own rather than a threshold, a baby or a test.
+
+    Args:
+        written: The note as one string.
+        match: A match of `AN_AGE_IS_STATED`.
+
+    Returns:
+        Whether the age is a claim about this patient.
+    """
+    before = written[max(0, match.start() - A_GLANCE_EITHER_SIDE):match.start()]
+    after = written[match.end():match.end() + A_GLANCE_EITHER_SIDE]
+    return not (IT_IS_A_THRESHOLD.search(before) or IT_IS_SOMEBODY_ELSE.match(after)
+                or IT_IS_A_TEST.search(before))
+
+
+# How far wide of the window a stated age has to be before it is a different person's age rather
+# than a note rounding. The test is proportional because a year's error means a great deal at nine
+# months and nothing at fifty-eight: 83 adult notes state the whole year above the computed age,
+# which is the header's own floor being rounded up, and not one of them is wrong about the patient.
+HALF_AGAIN_AND_SIX_MONTHS = (1.5, 0.5)
+A_THIRD_BELOW = 0.67
+
+
+def it_is_wide_of_the_window(at: float, stated: float) -> bool:
+    """Whether a stated age is too far from the age at a visit to be that patient's.
+
+    Args:
+        at: The age the visit's own date gives, which the whole-year header makes a floor.
+        stated: The age the note states.
+
+    Returns:
+        Whether the two describe different people.
+    """
+    steeper, flatter = HALF_AGAIN_AND_SIX_MONTHS
+    if stated > at + 1.0 and stated > at * steeper + flatter:
+        return True
+    return stated < int(max(at, 0.0)) and stated < at * A_THIRD_BELOW
+
+
+def the_ages_a_visit_cannot_explain(record: Dict[str, Any],
+                                    encounters: Any) -> List[Tuple[int, float, float, str]]:
+    """Every age one patient's notes state that the visit's own date cannot reach.
+
+    The header age is a whole year and so a floor: at a visit the patient is somewhere in
+    `[at, at + 1)`, and a note may round down to the whole year it has reached. So a stated age
+    fits when it is at least the floor of the age at that visit and under a year above it, which
+    needs no tolerance of its own -- the floor is what absorbs a note's rounding.
+
+    Args:
+        record: The patient, read for the header age.
+        encounters: Their visits.
+
+    Returns:
+        One row per stated age that does not fit, as the visit, the age at it, the age stated and
+        the words that state it.
+    """
+    header = float(record.get("age") or 0)
+    found = []
+    for visit in encounters or ():
+        at = header - the_years_before((visit.get("metadata") or {}).get("date_offset"))
+        written = json.dumps((visit.get("note") or {}).get("note") or {}, ensure_ascii=False)
+        for match in AN_AGE_IS_STATED.finditer(written):
+            if not it_is_the_patient_being_aged(written, match):
+                continue
+            stated = the_age_a_note_states(match)
+            if not it_is_wide_of_the_window(at, stated):
+                continue
+            found.append(((visit.get("metadata") or {}).get("event_index"), round(at, 2),
+                          round(stated, 2), match.group(0)))
+    return found
 
 
 def the_visit_at(encounters: Any, at: int) -> Optional[Dict[str, Any]]:
@@ -421,18 +646,43 @@ def the_highlight_read_for_the_patient(item: Dict[str, Any], row: AsThePassageRe
     return True
 
 
+def measured_as_a_child_of_that_age(visit: Dict[str, Any], record: Dict[str, Any],
+                                    row: AsABodyIsMeasured) -> bool:
+    """Write one visit's size, and the header's, to the size a child of that age has, in place.
+
+    Args:
+        visit: The visit whose vitals are corrected.
+        record: The patient, whose header weight and height are corrected.
+        row: The size.
+
+    Returns:
+        Whether anything changed.
+    """
+    vitals = visit.get("vitals") or {}
+    before = (vitals.get("weight_kg"), vitals.get("height_cm"),
+              record.get("weight_kg"), record.get("height_cm"))
+    vitals["weight_kg"] = record["weight_kg"] = row.weight_kg
+    vitals["height_cm"] = record["height_cm"] = row.height_cm
+    return before != (row.weight_kg, row.height_cm, row.weight_kg, row.height_cm)
+
+
 def _settle(dry_run: bool) -> Dict[str, int]:
     """Write both records for the ages their patients are.
 
     Raises:
         ValueError: Where a listed visit or plan item is no longer in the cohort.
     """
-    chart = json.loads((DATA_DIR / CHART_FILE).read_text(encoding="utf-8"))
-    records = json.loads((DATA_DIR / RECORD_FILE).read_text(encoding="utf-8"))
-    by_record = {record["mrn_no"]: record for record in records}
+    charts, rosters, by_record = {}, {}, {}
+    for cohort, (chart_file, record_file) in COHORT_FILES.items():
+        charts[cohort] = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+        rosters[cohort] = json.loads((DATA_DIR / record_file).read_text(encoding="utf-8"))
+        by_record.update({record["mrn_no"]: record for record in rosters[cohort]})
+
+    def chart_of(mrn: str) -> Any:
+        return charts[THE_COHORT_OF[mrn]].get(mrn)
 
     def visit_of(mrn: str, at: int) -> Dict[str, Any]:
-        visit = the_visit_at(chart.get(mrn), at)
+        visit = the_visit_at(chart_of(mrn), at)
         if visit is None:
             msg = f"No visit {at} of {mrn}"
             raise ValueError(msg)
@@ -456,10 +706,14 @@ def _settle(dry_run: bool) -> Dict[str, int]:
         "a highlight following the record beneath it": sum(
             the_highlight_read_for_the_patient(the_plan_item_at(by_record[row.mrn], row.at) or {}, row)
             for row in AS_A_HIGHLIGHT_READS),
+        "a body measured as a child of that age": sum(
+            measured_as_a_child_of_that_age(visit_of(row.mrn, row.at), by_record[row.mrn], row)
+            for row in AS_A_BODY_IS_MEASURED),
     }
     if any(counted.values()) and not dry_run:
-        write(DATA_DIR / CHART_FILE, chart)
-        write(DATA_DIR / RECORD_FILE, records)
+        for cohort, (chart_file, record_file) in COHORT_FILES.items():
+            write(DATA_DIR / chart_file, charts[cohort])
+            write(DATA_DIR / record_file, rosters[cohort])
     return {reason: count for reason, count in counted.items() if count}
 
 
