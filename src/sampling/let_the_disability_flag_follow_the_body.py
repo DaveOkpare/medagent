@@ -27,6 +27,24 @@ disability" and thirty-three of them are recorded as not disabled -- the same di
 entry whose own name is the impairment. The acute stroke itself is not read, because a stroke is an
 event and most people who have one recover function.
 
+A later reading went back to "no longer able to work", which the flag still does not follow, and
+found that the refusal only disposed of half the question. Ten occupations in the corpus say the
+patient has stopped working. Five are flagged disabled and every one of the five is supported --
+a cerebral palsy, two dialysis schedules, a post-stroke disability, an HIV wasting syndrome -- which
+is the pattern the field is written to. Of the five that are not flagged, one is supported too:
+a thirty-year-old long-distance lorry driver with chronic heart failure, chronic obstructive
+pulmonary disease and persistent atrial fibrillation, whose two admissions are acute exacerbations,
+has genuinely stopped driving lorries, and his flag is left as the sampler drew it because that is
+a different claim from the one his occupation makes.
+
+The other four are the fault, and it is in the occupation rather than the flag. A taxi driver with
+nothing in her record but a suicidal crisis, another with a giardiasis and no listed conditions at
+all, and two lorry drivers whose charts hold a resolved typhoid perforation and a cassava poisoning
+are all recorded as no longer able to work, and nothing anywhere in those four records stopped
+them. The clause comes off and they keep their trades. Reading the flag against the phrase would
+have invented an impairment; reading the phrase against the record takes back a claim the record
+never made.
+
 Albinism needed a different reading, because whether it is a disability is a question about
 classification rather than about one record, and not one to settle for a cohort from the outside.
 What settles it is each patient's own notes. Thirty-two records carry albinism and two of them were
@@ -51,7 +69,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, NamedTuple, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -93,7 +111,8 @@ A_TRADE_A_BODY_LIMITS = re.compile(
     # had no word for: seven records carry it beside a flag saying no, and twelve carry it beside
     # a flag saying yes. A bare "no longer able to work" is not added, because five of the six
     # records that say it have no impairment anywhere in them -- one has a giardiasis and nothing
-    # else -- and a flag that followed the phrase rather than the body would invent one.
+    # else -- and a flag that followed the phrase rather than the body would invent one. Four of
+    # those five have the clause taken off their occupation instead, by AS_THE_TRADE_SHOULD_READ.
     r"(?:injur|weakness|paralys|impair|deformit|contractur|limp|blind|deaf|disabilit)"
     r"|(?:injur|weakness|paralys|impair|deformit|contractur|limp)[^.;]{0,40}?"
     r"(?:permanent|residual|lifelong|lasting)"
@@ -104,6 +123,40 @@ ALBINISM = re.compile(r"albinis", re.I)
 # What an examination records when the sight is affected.
 THE_SIGHT_IS_AFFECTED = re.compile(r"nystagmus|photophob|visual impair|low vision|\bblind"
                                    r"|visual acuity", re.I)
+
+# What was measured, as the docstring sets it out. A re-run finds nothing.
+OCCUPATIONS_SAYING_THE_WORK_HAS_STOPPED = 10
+OF_THOSE_FLAGGED_AND_SUPPORTED = 5
+OF_THOSE_UNFLAGGED_AND_SUPPORTED = 1
+TRADES_THE_RECORD_DOES_NOT_STOP = 4
+
+
+class AsTheTradeShouldRead(NamedTuple):
+    """One occupation claiming an incapacity nothing in its record supports."""
+
+    mrn: str
+    was: str
+    instead: str
+    reason: str
+
+
+AS_THE_TRADE_SHOULD_READ: Tuple[AsTheTradeShouldRead, ...] = (
+    AsTheTradeShouldRead(
+        "PT001229", "Was a long-distance lorry driver; no longer able to work",
+        "Long-distance lorry driver",
+        "a type 2 diabetes, a hypertension and one cassava poisoning, none of which stops her "
+        "driving"),
+    AsTheTradeShouldRead(
+        "PT001245", "Was a taxi driver, now unable to work", "Taxi driver",
+        "a suicidal crisis nine months ago, which is not a lasting incapacity"),
+    AsTheTradeShouldRead(
+        "PT001323", "Was a long-distance lorry driver; no longer able to work",
+        "Long-distance lorry driver",
+        "an enteric fever with perforation that resolved over two visits"),
+    AsTheTradeShouldRead(
+        "PT001440", "Was a taxi driver, now unable to work", "Taxi driver",
+        "one giardiasis and an empty list of chronic conditions"),
+)
 
 
 def is_disabling(conditions: Any) -> bool:
@@ -154,6 +207,23 @@ def the_body_is_described_in(held: Any) -> bool:
     return False
 
 
+def the_trade_settled(patient: Dict[str, Any]) -> Dict[str, int]:
+    """Take an incapacity nothing in the record supports off one patient's occupation, in place.
+
+    Args:
+        patient: The patient, corrected in place.
+
+    Returns:
+        How many corrections were made.
+    """
+    for row in AS_THE_TRADE_SHOULD_READ:
+        if row.mrn != patient.get("mrn_no") or str(patient.get("occupation") or "") != row.was:
+            continue
+        patient["occupation"] = row.instead
+        return {"left the trade their record does not stop them doing": 1}
+    return {}
+
+
 def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[str, int]:
     """Flag one patient whose own record describes a disability, in place.
 
@@ -168,6 +238,9 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
     Returns:
         How many corrections were made.
     """
+    trade = the_trade_settled(patient)
+    if trade:
+        return trade
     if patient.get("has_disability") is True:
         return {}
     conditions = patient.get("medical_conditions") or []

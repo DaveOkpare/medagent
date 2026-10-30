@@ -100,3 +100,49 @@ def test_no_occupation_names_a_lifelong_disability_beside_a_flag_denying_it():
               if A_TRADE_A_BODY_LIMITS.search(str(patient.get("occupation") or ""))
               and patient.get("has_disability") is not True]
     assert adrift == []
+
+
+def test_the_trades_the_record_does_not_stop_now_read_as_trades():
+    """The flag still refuses the phrase; the four occupations that claimed it gave it up."""
+    import json
+
+    from sampling.let_the_disability_flag_follow_the_body import (
+        AS_THE_TRADE_SHOULD_READ,
+        TRADES_THE_RECORD_DOES_NOT_STOP,
+    )
+
+    assert len(AS_THE_TRADE_SHOULD_READ) == TRADES_THE_RECORD_DOES_NOT_STOP
+    patients = {patient["mrn_no"]: patient for name in ("patients.json", "patient_eval.json")
+                for patient in json.loads((ROOT / "src" / "data" / name).read_text())}
+    for row in AS_THE_TRADE_SHOULD_READ:
+        assert patients[row.mrn]["occupation"] == row.instead
+        assert patients[row.mrn].get("has_disability") is not True
+
+
+def test_every_occupation_that_still_says_the_work_stopped_is_one_the_record_supports():
+    """Six are left: five flagged and supported, and one unflagged whose chart supports it."""
+    import json
+    import re
+
+    from sampling.let_the_disability_flag_follow_the_body import (
+        OCCUPATIONS_SAYING_THE_WORK_HAS_STOPPED,
+        OF_THOSE_FLAGGED_AND_SUPPORTED,
+        OF_THOSE_UNFLAGGED_AND_SUPPORTED,
+        TRADES_THE_RECORD_DOES_NOT_STOP,
+    )
+
+    stopped = re.compile(r"no longer able to work|now unable to work|unable to work"
+                         r"|stopped working|cannot work|retired early", re.I)
+    saying = [patient for name in ("patients.json", "patient_eval.json")
+              for patient in json.loads((ROOT / "src" / "data" / name).read_text())
+              if stopped.search(str(patient.get("occupation") or ""))]
+    assert (OF_THOSE_FLAGGED_AND_SUPPORTED + OF_THOSE_UNFLAGGED_AND_SUPPORTED
+            + TRADES_THE_RECORD_DOES_NOT_STOP == OCCUPATIONS_SAYING_THE_WORK_HAS_STOPPED)
+    assert len(saying) == OCCUPATIONS_SAYING_THE_WORK_HAS_STOPPED - TRADES_THE_RECORD_DOES_NOT_STOP
+    flagged = [patient for patient in saying if patient.get("has_disability") is True]
+    assert len(flagged) == OF_THOSE_FLAGGED_AND_SUPPORTED
+    unflagged = [patient["mrn_no"] for patient in saying if patient not in flagged]
+    assert len(unflagged) == OF_THOSE_UNFLAGGED_AND_SUPPORTED
+    held = {condition for patient in saying if patient["mrn_no"] in unflagged
+            for condition in patient.get("medical_conditions") or []}
+    assert "Chronic Heart Failure" in held, "his chart is what supports the claim"
