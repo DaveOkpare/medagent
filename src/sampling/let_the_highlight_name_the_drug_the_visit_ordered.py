@@ -46,6 +46,9 @@ COHORT_FILES = {"main": ("patients.json", "emr.json"),
 # writes and the only shape an order list can contradict. A drug's own name may carry a capital, a
 # full stop or a strength -- "Ringer's lactate", "sodium chloride 0.9%" -- and a unit may end in a
 # character no word boundary follows, so requiring neither is what makes those two recognisable.
+# The unit list stays narrow on purpose: adding a rate unit reads "High-flow nasal oxygen 40 L/min
+# FiO2 0.6" and "Supplemental oxygen 2 L/min via nasal cannula" as drugs the visit never ordered,
+# and this pass would drop them.
 A_HIGHLIGHT_NAMES_ONE_DRUG = re.compile(
     r"^(?P<drug>[A-Za-z0-9'%./\u2011 ()-]{3,70}?)\s(?P<dose>\d+(?:\.\d+)?)\s?"
     r"(?P<unit>mg|mcg|g|mL|ml|%|units?|IU|tablets?)(?!\w)", re.I)

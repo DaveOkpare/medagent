@@ -97,12 +97,14 @@ AS_THE_NOTE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   f"potassium chloride 150{BESIDE_A_FIGURE}mg PO three times daily"),),
 }
 
-# What the timeline says the visit gave: the visit, the highlight and its reading.
+# What the timeline says the visit gave: the visit, the highlight and its reading. The gram is a
+# loading dose, so the schedule each reading states is the order's own "once only" rather than the
+# eight-hour infusion its duration goes on to describe.
 AS_THE_HIGHLIGHT_READS: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
-    "PT000772": ((1, "tranexamic acid 0.65 g every 8 hours", "tranexamic acid 1 g every 8 hours"),),
-    "PT001027": ((1, "tranexamic acid 0.45 g every 8 hours", "tranexamic acid 1 g every 8 hours"),),
-    "PT001045": ((1, "tranexamic acid 0.65 g every 8 hours", "tranexamic acid 1 g every 8 hours"),),
-    "PT001137": ((1, "tranexamic acid 0.45 g every 8 hours", "tranexamic acid 1 g every 8 hours"),),
+    "PT000772": ((1, "tranexamic acid 0.65 g every 8 hours", "tranexamic acid 1 g once only"),),
+    "PT001027": ((1, "tranexamic acid 0.45 g every 8 hours", "tranexamic acid 1 g once only"),),
+    "PT001045": ((1, "tranexamic acid 0.65 g every 8 hours", "tranexamic acid 1 g once only"),),
+    "PT001137": ((1, "tranexamic acid 0.45 g every 8 hours", "tranexamic acid 1 g once only"),),
     "PT000521": ((1, "potassium chloride 250 mg three times daily",
                   "potassium chloride 150 mg three times daily"),),
 }
