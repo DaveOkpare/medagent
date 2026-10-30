@@ -31,6 +31,10 @@ the status epilepticus at their other visits record. Restoring multiple sclerosi
 condition the catalog cannot grade; finishing the rename only needs the record to stop using the
 illness's vocabulary for the illness it no longer has.
 
+Two coded names are untidy rather than wrong, and are tidied in passing: one of the thirty-six is
+coded "Epilepsy, " with whatever followed the comma lost, and one kidney diagnosis in an unrelated
+record ends on a stray space.
+
 What is left standing, because a neurologist writes it about anyone: five examinations recording
 cerebellar signs or their absence, and two vitamin D results with a target above 30 ng/mL, which is
 ordinary care for a patient on an antiseizure drug that depletes it. "Ms Bizimana" is a courtesy
@@ -65,6 +69,7 @@ SUMMARIES_WRITTEN_AS_MULTIPLE_SCLEROSIS = 17
 PASSAGES_WRITTEN_AS_MULTIPLE_SCLEROSIS = 31
 BRIEFS_QUOTING_THEM = 5
 # Read and left, with the reasons in the docstring.
+NAMES_TIDIED_IN_PASSING = 2
 EXAMINATIONS_RECORDING_CEREBELLAR_SIGNS = 5
 VITAMIN_D_TARGETS_AN_ANTISEIZURE_DRUG_EARNS = 2
 
@@ -420,6 +425,27 @@ def the_summary_of(patient: Dict[str, Any], index: int) -> Dict[str, Any]:
     raise KeyError(msg)
 
 
+def the_names_tidied(charts: Dict[str, Any]) -> int:
+    """Strip a coded diagnosis name of trailing space or comma, across the cohort, in place.
+
+    Args:
+        charts: Every patient's visits, by record number.
+
+    Returns:
+        How many names changed.
+    """
+    tidied = 0
+    for events in charts.values():
+        for event in events if isinstance(events, list) else []:
+            for diagnosis in (event.get("metadata") or {}).get("diagnoses") or []:
+                written = str(diagnosis.get("name") or "")
+                settled = written.strip().rstrip(",").strip()
+                if settled != written:
+                    diagnosis["name"] = settled
+                    tidied += 1
+    return tidied
+
+
 def the_code_settled(events: Any, row: AsTheCodeShouldRead) -> int:
     """Put one visit's coded diagnoses on epilepsy's own code, in place.
 
@@ -526,7 +552,8 @@ def the_corpus_settled(dry_run: bool) -> Dict[str, int]:
     charts = json.loads((DATA_DIR / CHART_FILE).read_text(encoding="utf-8"))
     seeds = json.loads((DATA_DIR / SEED_FILE).read_text(encoding="utf-8"))
     by_mrn = {patient["mrn_no"]: patient for patient in patients}
-    counted = {"coded diagnoses carrying multiple sclerosis's code": 0,
+    counted = {"coded names tidied in passing": the_names_tidied(charts),
+               "coded diagnoses carrying multiple sclerosis's code": 0,
                "summaries written as multiple sclerosis": 0,
                "briefs quoting them": 0,
                "passages written as multiple sclerosis": 0}

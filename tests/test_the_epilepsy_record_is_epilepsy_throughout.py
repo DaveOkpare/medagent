@@ -18,6 +18,7 @@ from sampling.let_the_epilepsy_record_be_epilepsy_throughout import (
     CODED_DIAGNOSES_CARRYING_THE_WRONG_CODE,
     EPILEPSY_UNSPECIFIED,
     EXAMINATIONS_RECORDING_CEREBELLAR_SIGNS,
+    NAMES_TIDIED_IN_PASSING,
     MULTIPLE_SCLEROSIS,
     PASSAGES_WRITTEN_AS_MULTIPLE_SCLEROSIS,
     RECORDS_CALLING_MULTIPLE_SCLEROSIS_EPILEPSY,
@@ -104,8 +105,9 @@ def test_the_corpus_still_codes_epilepsy_the_way_it_always_did():
     assert counted == THE_CODE_THE_CORPUS_USES_FOR_EPILEPSY_ELSEWHERE + CODED_DIAGNOSES_CARRYING_THE_WRONG_CODE
 
 
-def test_no_coded_name_ends_on_a_stray_comma():
-    """One visit was coded "Epilepsy, " with the qualifier after the comma lost."""
+def test_no_coded_name_ends_on_a_stray_comma_or_space():
+    """Two names were untidy: one "Epilepsy, " and one kidney stage ending on a space."""
+    assert NAMES_TIDIED_IN_PASSING == 2
     astray = [(mrn, index, diagnosis["name"]) for mrn, index, diagnosis in the_coded_diagnoses()
               if str(diagnosis.get("name") or "") != str(diagnosis.get("name") or "").strip().rstrip(",")]
     assert astray == []
