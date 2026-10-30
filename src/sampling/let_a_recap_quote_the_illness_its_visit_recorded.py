@@ -60,7 +60,10 @@ OF_THOSE_ANOTHER_VISIT_IN_THE_SAME_RECORD = 1
 # After the repair, eight of the twelve quote a summary that states its diagnosis in another form --
 # "Intestinal amoebiasis (amoebic dysentery), moderate presentation", a ward stay's discharge
 # clause -- so the population the census is read against is smaller than the one it was measured on.
-QUOTES_NAMING_A_DIAGNOSIS_ONCE_SETTLED = 3728
+# One more since, and not a drift: raising three patients' schooling raised their health literacy,
+# and the pass that owns that coupling rebuilt the three briefs quoting it. One of the rebuilt
+# briefs quotes a summary that states its diagnosis, so the population it is read against grew.
+QUOTES_NAMING_A_DIAGNOSIS_ONCE_SETTLED = 3729
 
 # How a brief quotes the visit it looks back at, as `let_the_recap_quote_the_visit_it_cites` reads
 # it. The quote runs to the closing mark.

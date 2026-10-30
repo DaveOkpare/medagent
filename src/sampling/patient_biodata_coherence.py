@@ -57,13 +57,32 @@ _TERTIARY = "Tertiary Education (University / Polytechnic)"
 # occupation rather than against the whole of it, because the field carries a workplace with it:
 # "Nurse at a regional hospital", "Retired pharmacist", "University student (studying pharmacy)".
 # A nurse aide is a skilled trade and is tested for first, so this does not reach her.
+# The list reached the clinical and the classical professions and stopped short of the ones a
+# screen is the workplace for. Seven adults were on record holding one of those with no formal or
+# only primary education -- a software developer, two data analysts, an IT consultant, an IT
+# support technician, a flight attendant and a law student -- and the occupation is quoted in their
+# notes and briefs while the schooling is asserted nowhere, so the schooling is the side that moves.
 _QUALIFIED_PROFESSIONS = re.compile(
     r"\b(?:nurse|midwife|pharmacist|doctor|physician|clinical officer|laborator\w+ scientist|"
-    r"physiotherapist|dentist|accountant|engineer|lawyer|architect|veterinar\w+|teacher)\b", re.I)
+    r"physiotherapist|dentist|accountant|engineer|lawyer|architect|veterinar\w+|teacher|"
+    r"software (?:developer|engineer)|programmer|data (?:analyst|scientist)|statistician|"
+    r"IT consultant)\b", re.I)
 # An assistant to a profession is not the profession: a veterinary assistant and a nurse aide are
 # trained, not qualified, so a certificate is the right level for them where a degree is the right
 # level for the vet and the nurse.
-_A_CERTIFICATE_IS_ENOUGH = re.compile(r"\b(?:aide|assistant|attendant|orderly)\b", re.I)
+# A junior is the same shape as an assistant: a trainee in the profession rather than a member of
+# it. An eighteen-year-old junior software developer came through a technical route, not a degree,
+# and reading them as a graduate would be the age gate and the occupation rule contradicting each
+# other -- `education_for_occupation` is asked without the gates by the corpus-wide invariant, so
+# whatever it returns has to be a level the patient could actually hold.
+_A_CERTIFICATE_IS_ENOUGH = re.compile(r"\b(?:aide|assistant|attendant|orderly|junior)\b", re.I)
+# Two floors rather than two jumps. Sitting in a lecture hall says secondary is finished, not that a
+# degree is: eleven of the corpus's own university students are recorded at secondary and that is
+# right, so the rule raises only the ones below it. A technician and a cabin crew member hold a
+# technical qualification, which is the certificate the house already reasons about for an aide.
+_NEEDS_AT_LEAST_SECONDARY = re.compile(r"\b(?:university|polytechnic) student\b", re.I)
+_NEEDS_AT_LEAST_A_CERTIFICATE = re.compile(r"\bIT (?:support|technician)\b|\bflight attendant\b|"
+                                           r"\bcabin crew\b", re.I)
 _AT_MOST_SECONDARY = _LOW_EDUCATION | {"Secondary Education"}
 # Work or study nobody is doing while still at school. An apprenticeship is not on the list: an
 # apprentice tailor of fifteen is ordinary across the region, and reading one as a schoolboy would
@@ -211,7 +230,12 @@ def coherent_education(age: float, occupation: str, education: str) -> str:
         return "Secondary Education"
     if age < VOCATIONAL_MIN_AGE and education == "Vocational / Technical Training":
         return "Secondary Education"
-    return education_for_occupation(occupation, education)
+    qualified = education_for_occupation(occupation, education)
+    if age < TERTIARY_MIN_AGE and qualified == "Tertiary Education (University / Polytechnic)":
+        return "Secondary Education"
+    if age < VOCATIONAL_MIN_AGE and qualified == "Vocational / Technical Training":
+        return "Secondary Education"
+    return qualified
 
 
 def education_for_occupation(occupation: str, education: str) -> str:
@@ -230,6 +254,10 @@ def education_for_occupation(occupation: str, education: str) -> str:
         return "Vocational / Technical Training"
     if occupation in _OFFICE_OCCUPATIONS and education in _LOW_EDUCATION:
         return "Secondary Education"
+    if _NEEDS_AT_LEAST_SECONDARY.search(occupation) and education in _LOW_EDUCATION:
+        return "Secondary Education"
+    if _NEEDS_AT_LEAST_A_CERTIFICATE.search(occupation) and education in _LOW_EDUCATION:
+        return "Vocational / Technical Training"
     if _BANK_WORK.search(occupation) and education in _LOW_EDUCATION:
         return "Secondary Education"
     if education not in _AT_MOST_SECONDARY or not _QUALIFIED_PROFESSIONS.search(occupation):

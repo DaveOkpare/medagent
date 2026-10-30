@@ -90,7 +90,9 @@ OF_THOSE_A_LIVE_PRESENTATION = 9
 # the template's own "in class or at work". The stored prose is the corrected one; the draw is
 # not wrong, it is the template, and the template cannot be right for a pupil and a truck driver
 # at once.
-NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2901
+# And one fewer since: rebuilding a brief restores its note to what the generator draws, so the
+# three briefs rebuilt for the literacy they quote put one of their notes back in step.
+NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2900
 BRIEFS_A_HAND_WROTE_WITHOUT_ONE = 2
 # Rewritten notes whose weekday had to follow the segment's clock stamp afterwards.
 NOTES_PUT_ONTO_THE_STAMPED_DAY = 7

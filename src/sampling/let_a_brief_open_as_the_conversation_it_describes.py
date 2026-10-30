@@ -96,7 +96,10 @@ CLAUSES_DROPPED = 128
 CLAUSES_GIVEN = 23
 # Left alone, with the reason in the docstring.
 BRIEFS_A_PASS_OF_ITS_OWN_WROTE_WHOLE = 18
-WALKTHROUGHS_OPENING_WITH_THE_FALLBACK = 199
+# One fewer since: raising three patients' schooling raised their health literacy, and the pass
+# that owns that coupling rebuilt the three briefs quoting it. One of the rebuilt walkthroughs now
+# opens on its own cited visit rather than on the fallback.
+WALKTHROUGHS_OPENING_WITH_THE_FALLBACK = 198
 
 
 def the_kind_a_brief_opens_as(details: str) -> Optional[str]:
