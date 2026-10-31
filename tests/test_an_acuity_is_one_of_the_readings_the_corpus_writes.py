@@ -48,12 +48,13 @@ A_SEGMENT_WORTH_TRUSTING = 16000
 # thirty-one condition names `let_the_schema_grade_every_condition_a_chat_names` added: a segment
 # whose condition had no profile was never read against this rule at all.
 LOOK_BACKS = 11389
-READ_AS_A_ROUTINE_LOOK_BACK = 8977
-# One moved from convalescence to the visit it cites: PT000070's asthma care plan cited an
-# intensive-care malaria admission as well as her one asthma visit, and with the admission
-# dropped there is no crisis to convalesce from and the clinic visit's acuity is the one left.
-READ_AS_THE_VISIT_IT_CITES = 1761
-READ_AS_CONVALESCENCE_FROM_A_CRISIS = 651
+# Twelve moved from a routine look-back to the visit they cite, and one from convalescence:
+# twenty-one care plans naming an illness their record has no trace of were re-pointed at a
+# chronic entry on their own problem list, and a plan whose topic is now the linked visit's own
+# condition reads as that visit's acuity rather than as routine upkeep of nothing in particular.
+READ_AS_A_ROUTINE_LOOK_BACK = 8966
+READ_AS_THE_VISIT_IT_CITES = 1773
+READ_AS_CONVALESCENCE_FROM_A_CRISIS = 650
 # And what is left for a reading by hand, which is the figure this test exists to hold down.
 # `let_every_chat_read_as_long_as_its_conversation_allows` settled a hundred and fifty-one of the
 # hundred and sixty-nine that were adrift: every look-back, and every presentation but the eighteen

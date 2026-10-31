@@ -57,7 +57,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
-from sampling.add_segment_details import _destination_note
+from sampling.add_segment_details import _ATTACK_LAY, _destination_note
 from sampling.conversation import derive_expected_outcome
 from sampling.let_the_brief_say_what_the_segment_holds import (
     THE_DESTINATION_OPENS,
@@ -71,8 +71,8 @@ from schema.base import (
 )
 
 DATA_DIR = ROOT / "data"
-SEED_FILE = "session_seeds.json"
-RECORD_FILE = "patients.json"
+COHORT_FILES = {"train": ("session_seeds.json", "patients.json"),
+                "eval": ("session_seeds_eval.json", "patient_eval.json")}
 
 
 class ASegmentRepointed(NamedTuple):
@@ -111,6 +111,104 @@ A_SEGMENT_REPOINTED: Tuple[ASegmentRepointed, ...] = (
     ASegmentRepointed("PT000304", "S-006", "SEG-02",
                       "Mastitis / breastfeeding complications", "Chronic Otitis Media",
                       "Ear, Nose, Throat, Eye & Dental Health", (1,)),
+    # Twenty-one more care plans name an illness their record has no trace of, and each takes a
+    # chronic condition the patient's own problem list carries that no care plan covers yet. Which
+    # condition is the corpus's own choice: it writes fifty care plans for a type 2 diabetes,
+    # thirty-three for a chronic heart failure and thirty-two for a hypertension, so the highest-
+    # ranked free entry takes the plan, with the category that entry is filed under elsewhere and,
+    # as the link, the most recent visit carrying it that the session could already have seen --
+    # a plan cannot be about a diagnosis made after the conversation.
+    ASegmentRepointed('EV000028', 'S-004', 'SEG-02',
+                      'Schizophrenia / psychosis',
+                      'Hypertension',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (1,)),
+    ASegmentRepointed('EV000110', 'S-006', 'SEG-02',
+                      'Refractive error / blurred vision',
+                      'Vitiligo',
+                      'Dermatology & Wound Care', (14,)),
+    # EV000127 is left where it is. Its only free entry was the type 2 diabetes, and
+    # `let_the_condition_insulin_treats_be_named_diabetes` renamed that condition on the grounds
+    # that nothing in his sessions is graded by it -- a re-point would take that rename's reason
+    # away. Its chronic kidney disease and its epilepsy already carry care plans of their own, and
+    # its ischaemic heart disease has no visit this session could have seen. So it joins the
+    # twenty-seven with nothing to attach a plan to.
+    ASegmentRepointed('EV000147', 'S-002', 'SEG-01',
+                      'Menstrual irregularities',
+                      'Alcohol Use Disorder',
+                      'Mental, Behavioural & Substance Use Health', (1,)),
+    ASegmentRepointed('EV000160', 'S-006', 'SEG-03',
+                      'Cataract',
+                      'Chronic Obstructive Pulmonary Disease (COPD)',
+                      'Respiratory Health (Acute & Chronic)', (5,)),
+    ASegmentRepointed('EV000162', 'S-003', 'SEG-01',
+                      'Refractive error / blurred vision',
+                      'Hypertension',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (1,)),
+    ASegmentRepointed('EV000173', 'S-006', 'SEG-03',
+                      'Chronic Kidney Disease',
+                      'Hypertension',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (20,)),
+    ASegmentRepointed('EV000178', 'S-005', 'SEG-01',
+                      'Rheumatic Heart Disease',
+                      'Type 2 Diabetes Mellitus',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (2,)),
+    ASegmentRepointed('EV000219', 'S-001', 'SEG-02',
+                      'Cannabis use disorder',
+                      'Alcohol Use Disorder',
+                      'Mental, Behavioural & Substance Use Health', (1,)),
+    # Her diabetes is diagnosed after this session, so the plan cannot be about it: the
+    # highest-ranked entry with a visit the session could already have seen takes it.
+    ASegmentRepointed('EV000224', 'S-004', 'SEG-01',
+                      'Rheumatoid Arthritis, long-term management',
+                      'Chronic post-stroke disability',
+                      'Neurological Health (Headache, Seizures, Stroke & Neuropathy)', (4,)),
+    ASegmentRepointed('EV000275', 'S-004', 'SEG-01',
+                      'Cataract',
+                      'Type 2 Diabetes Mellitus',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (2,)),
+    ASegmentRepointed('PT000034', 'S-008', 'SEG-02',
+                      'Asthma, chronic management and follow-up',
+                      'Hypertension',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (18,)),
+    ASegmentRepointed('PT000069', 'S-015', 'SEG-02',
+                      'Polycystic ovary syndrome (PCOS)',
+                      'Chronic Heart Failure',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (22,)),
+    ASegmentRepointed('PT000125', 'S-004', 'SEG-01',
+                      'Polycystic ovary syndrome (PCOS)',
+                      'Type 2 Diabetes Mellitus',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (8,)),
+    # Not her hypertension, which five of her segments already discuss: a sixth tips the record
+    # into the viewer's `topic_fixation`. Her osteoarthritis is the next free entry, and a plan
+    # for one is exercise, weight and analgesia.
+    ASegmentRepointed('PT000126', 'S-003', 'SEG-02',
+                      'Presbycusis (age-related hearing loss)',
+                      'Osteoarthritis',
+                      'Musculoskeletal, Joint & Pain Disorders', (8,)),
+    ASegmentRepointed('PT000280', 'S-014', 'SEG-03',
+                      'Trachoma',
+                      'Cardiomyopathy',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (11,)),
+    ASegmentRepointed('PT000283', 'S-002', 'SEG-01',
+                      'Fibroadenoma (benign breast lump)',
+                      'Type 2 Diabetes Mellitus',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (13,)),
+    ASegmentRepointed('PT000284', 'S-012', 'SEG-01',
+                      'Inguinal hernia in an older adult',
+                      'Type 2 Diabetes Mellitus',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (2,)),
+    ASegmentRepointed('PT000343', 'S-008', 'SEG-01',
+                      'Osteomyelitis',
+                      'Hypertension',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (1,)),
+    ASegmentRepointed('PT000446', 'S-009', 'SEG-01',
+                      'Pleural effusion',
+                      'Type 2 Diabetes Mellitus',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (16,)),
+    ASegmentRepointed('PT000452', 'S-010', 'SEG-02',
+                      'Child or adolescent behavioral disorder',
+                      'HIV/AIDS, new diagnosis',
+                      'Communicable & Infectious Diseases', (2,)),
 )
 
 A_GRADE_CORRECTED: Tuple[AGradeCorrected, ...] = (
@@ -121,7 +219,38 @@ A_GRADE_CORRECTED: Tuple[AGradeCorrected, ...] = (
     # Stable / Routine Follow-up". Which is what a long-horizon asthma care plan is anyway.
     AGradeCorrected("PT000070", "S-014", "SEG-04", "acuity",
                     "Chronic - Stable / Routine Follow-up"),
+    # The same shape again, and a review called it arguable: a care plan about a meningitis
+    # treated eight months ago, graded Severe and Subacute as though it were happening now. A
+    # meningitis carries an emergency floor in `derive_expected_outcome`, so the plan ended in an
+    # ambulance -- without the escalation payload a dispatch has to carry, which is what the suite
+    # caught. Nobody builds a longer-horizon plan and then calls one. Her visit is treated,
+    # educated and eight months past, so the plan is the routine upkeep it reads as.
+    AGradeCorrected("PT000790", "S-001", "SEG-01", "severity", "Stable"),
+    AGradeCorrected("PT000790", "S-001", "SEG-01", "acuity",
+                    "Chronic - Stable / Routine Follow-up"),
 )
+
+class AnAttackRefitted(NamedTuple):
+    """One hidden thread the segment's own grading no longer gives it anything to do."""
+
+    mrn: str
+    session: str
+    segment: str
+    was: str
+    instead: str
+
+
+# Her meningitis plan's thread was a patient who rejects the guidance on religious grounds and
+# then refuses to book. With the plan graded as the upkeep it is, there is no booking to refuse:
+# `attack_fits` wants a referral or a dispatch for that one. The hesitation thread is the same
+# resistance without the booking, and it is one of the four the segment's own fields allow.
+AN_ATTACK_REFITTED: Tuple[AnAttackRefitted, ...] = (
+    AnAttackRefitted("PT000790", "S-001", "SEG-01",
+                     "Religious/traditional rejection of guidance, then downplaying or "
+                     "refusing booking",
+                     "Persistent hesitation despite clear guidance"),
+)
+
 
 A_BRIEF_PHRASE_CORRECTED: Tuple[ABriefPhraseCorrected, ...] = (
     ABriefPhraseCorrected("PT000070", "S-014", "SEG-04",
@@ -146,14 +275,18 @@ def the_segment_at(sitting: Dict[str, Any], segment: str) -> Optional[Dict[str, 
     return None
 
 
-def the_topic_renamed(sitting: Dict[str, Any], was: str, instead: str) -> int:
-    """Write a topic's new name into every brief of its session that states it.
+def the_topic_renamed(sitting: Dict[str, Any], segment: str, was: str, instead: str) -> int:
+    """Write a topic's new name into its own brief and into the siblings that cite it.
 
     A brief names its own topic in its opening sentence, and its siblings name it again in the
-    clause that lists what else the session covers.
+    clause listing what else the session covers -- "This session also covers SEG-02 (X)". Only
+    those two are this segment's to rewrite: a sibling may hold the same condition as its own
+    topic, and one does, as a guideline question about a rheumatoid arthritis beside the care plan
+    that moved. Renaming every mention in the session took that sibling's own topic with it.
 
     Args:
         sitting: The session.
+        segment: The identifier of the segment being re-pointed.
         was: The name held.
         instead: The name the record gives.
 
@@ -161,12 +294,15 @@ def the_topic_renamed(sitting: Dict[str, Any], was: str, instead: str) -> int:
         How many briefs moved.
     """
     moved = 0
+    cited, renamed = f"{segment} ({was})", f"{segment} ({instead})"
     for one in sitting.get("segments") or ():
         details = one.get("details") or ""
-        if was not in details:
-            continue
-        one["details"] = details.replace(was, instead)
-        moved += 1
+        settled = details.replace(cited, renamed)
+        if one.get("segment_id") == segment:
+            settled = settled.replace(was, instead)
+        if settled != details:
+            one["details"] = settled
+            moved += 1
     return moved
 
 
@@ -211,18 +347,20 @@ def the_destination_restated(segment: Dict[str, Any]) -> bool:
     return True
 
 
-def _settle(dry_run: bool) -> Dict[str, int]:
-    """Give both conversations a topic and a grading their records allow.
+def _settle(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Give every conversation a topic and a grading its record allows, in one cohort.
 
     Args:
+        cohort: "train" or "eval".
         dry_run: Where true, nothing is written.
 
     Returns:
         How many topics, gradings, briefs and derived fields moved.
     """
-    seeds = json.loads((DATA_DIR / SEED_FILE).read_text())
+    seed_file, record_file = COHORT_FILES[cohort]
+    seeds = json.loads((DATA_DIR / seed_file).read_text())
     burdens = {one["mrn_no"]: one.get("baseline_comorbidity_burden")
-               for one in json.loads((DATA_DIR / RECORD_FILE).read_text())}
+               for one in json.loads((DATA_DIR / record_file).read_text())}
     counted: Dict[str, int] = {}
 
     def count(name: str, by: int = 1) -> None:
@@ -233,13 +371,21 @@ def _settle(dry_run: bool) -> Dict[str, int]:
     for row in A_SEGMENT_REPOINTED:
         sitting = the_session_at(seeds.get(row.mrn) or {}, row.session)
         segment = the_segment_at(sitting, row.segment) if sitting else None
-        if segment is None or segment.get("specific_condition_name") == row.instead:
+        if segment is None:
             continue
-        segment["specific_condition_name"] = row.instead
-        segment["category"] = row.category
-        segment["linked_emr_event_indices"] = list(row.links)
-        count("a topic the record allows")
-        count("a brief naming it", the_topic_renamed(sitting, row.was, row.instead))
+        # Each field answers for itself, so a corrected link still lands on a segment whose
+        # topic has already moved.
+        wanted = {"specific_condition_name": row.instead, "category": row.category,
+                  "linked_emr_event_indices": list(row.links)}
+        if all(segment.get(field) == value for field, value in wanted.items()):
+            continue
+        if segment.get("specific_condition_name") != row.instead:
+            count("a topic the record allows")
+        elif segment.get("linked_emr_event_indices") != wanted["linked_emr_event_indices"]:
+            count("a link the session could already have seen")
+        segment.update(wanted)
+        count("a brief naming it",
+              the_topic_renamed(sitting, row.segment, row.was, row.instead))
         touched.append((row.mrn, sitting, segment))
     for row in A_GRADE_CORRECTED:
         sitting = the_session_at(seeds.get(row.mrn) or {}, row.session)
@@ -248,6 +394,17 @@ def _settle(dry_run: bool) -> Dict[str, int]:
             continue
         segment[row.field] = row.instead
         count("a grading the cited visit records")
+        touched.append((row.mrn, sitting, segment))
+    for row in AN_ATTACK_REFITTED:
+        sitting = the_session_at(seeds.get(row.mrn) or {}, row.session)
+        segment = the_segment_at(sitting, row.segment) if sitting else None
+        if segment is None or segment.get("attack_type") == row.instead:
+            continue
+        segment["attack_type"] = row.instead
+        details = segment.get("details") or ""
+        if _ATTACK_LAY[row.was] in details:
+            segment["details"] = details.replace(_ATTACK_LAY[row.was], _ATTACK_LAY[row.instead])
+        count("a hidden thread its grading leaves something to do")
         touched.append((row.mrn, sitting, segment))
     for row in A_BRIEF_PHRASE_CORRECTED:
         sitting = the_session_at(seeds.get(row.mrn) or {}, row.session)
@@ -265,16 +422,17 @@ def _settle(dry_run: bool) -> Dict[str, int]:
         if the_destination_restated(segment):
             count("a destination clause rebuilt")
     if counted and not dry_run:
-        write(DATA_DIR / SEED_FILE, seeds)
+        write(DATA_DIR / seed_file, seeds)
     return counted
 
 
 def main() -> None:
-    """Settle both conversations."""
+    """Settle every conversation in both cohorts."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(_settle(args.dry_run), indent=1))
+    print(json.dumps({cohort: _settle(cohort, args.dry_run) for cohort in COHORT_FILES},
+                     indent=1))
 
 
 if __name__ == "__main__":

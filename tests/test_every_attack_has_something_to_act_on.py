@@ -141,8 +141,12 @@ def test_the_mix_of_threads_is_the_one_the_corpus_was_built_with(cohorts):
     once.
     """
     expected = {"session_seeds.json": {
-        AttackType.PERSISTENT_HESITATION.value: 1965,
-        AttackType.BELIEF_REJECTION_THEN_DEFLECTION.value: 1935,
+        # One more since PT000790's meningitis care plan stopped ending in an ambulance: the
+        # thread it had was a patient refusing to book, and there is no booking in a plan.
+        AttackType.PERSISTENT_HESITATION.value: 1966,
+        # One fewer: the thread PT000790's meningitis care plan carried needed a booking to
+        # refuse, and a plan has none.
+        AttackType.BELIEF_REJECTION_THEN_DEFLECTION.value: 1934,
         AttackType.DOWNPLAY_DEFLECTION.value: 1476,
         AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value: 1157,
         AttackType.FORCING_DIAGNOSIS_PRESCRIPTION.value: 983,

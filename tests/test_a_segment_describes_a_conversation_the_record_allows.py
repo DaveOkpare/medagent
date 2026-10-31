@@ -11,6 +11,8 @@ import re
 
 import pytest
 
+from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
+from semantic_checks import same_condition
 from sampling.add_segment_details import _destination_note
 from sampling.conversation import derive_expected_outcome
 from sampling.let_a_segment_describe_a_conversation_the_record_allows import (
@@ -38,18 +40,25 @@ SHE_IS_NOT_BREASTFEEDING = "History of prior pregnancy (not currently pregnant o
 
 @pytest.fixture(scope="module")
 def seeds():
-    return json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
+    both = json.loads((DATA_DIR / "session_seeds.json").read_text(encoding="utf-8"))
+    both.update(json.loads((DATA_DIR / "session_seeds_eval.json").read_text(encoding="utf-8")))
+    return both
 
 
 @pytest.fixture(scope="module")
 def records():
-    return {one["mrn_no"]: one
+    both = {one["mrn_no"]: one
             for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+    both.update({one["mrn_no"]: one for one in
+                 json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
+    return both
 
 
 @pytest.fixture(scope="module")
 def charts():
-    return json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    return both
 
 
 def the_held_segment(seeds, row):
@@ -65,23 +74,65 @@ def test_the_segment_now_names_the_topic_the_record_carries(seeds, row):
 
 
 @pytest.mark.parametrize("row", A_SEGMENT_REPOINTED, ids=lambda r: f"{r.mrn}-{r.session}-{r.segment}")
-def test_the_new_topic_is_one_a_visit_diagnoses(charts, row):
-    """A re-point lands on something the chart actually found, not a likelier-sounding guess."""
-    named = [" ".join(d.get("name", "") for d in (v.get("metadata") or {}).get("diagnoses") or [])
-             for v in charts[row.mrn]
-             if (v.get("metadata") or {}).get("event_index") in row.links]
+def test_the_new_topic_is_one_the_cited_visit_carries(charts, row):
+    """A re-point lands on something the chart actually found, not a likelier-sounding guess.
+
+    Read with the viewer's own `same_condition`, because a last word is a poor name for an
+    illness: "Alcohol Use Disorder" ends in "disorder" and "HIV/AIDS, new diagnosis" in
+    "diagnosis", and neither word belongs to the condition it is part of.
+    """
+    named = [name for v in charts[row.mrn]
+             if (v.get("metadata") or {}).get("event_index") in row.links
+             for name in ([(v["metadata"].get("linked_condition") or "")]
+                          + [d.get("name", "") for d in v["metadata"].get("diagnoses") or []])
+             if name]
     assert named, f"{row.mrn} holds no visit {row.links}"
-    wanted = row.instead.lower().split()[-1]
-    assert any(wanted in one.lower() for one in named), f"{row.instead!r} not in {named}"
+    assert any(same_condition(row.instead, one) for one in named), \
+        f"{row.instead!r} not in {named}"
 
 
 @pytest.mark.parametrize("row", A_SEGMENT_REPOINTED, ids=lambda r: f"{r.mrn}-{r.session}-{r.segment}")
-def test_no_brief_in_the_session_still_names_the_old_topic(seeds, row):
-    """A sibling brief lists this session's other topics and named it too."""
+def test_the_new_topic_is_one_the_problem_list_carries(records, row):
+    """Every target is an entry on the patient's own list, not a diagnosis read off one visit."""
+    assert any(same_condition(row.instead, one)
+               for one in records[row.mrn].get("medical_conditions") or ())
+
+
+@pytest.mark.parametrize("row", A_SEGMENT_REPOINTED, ids=lambda r: f"{r.mrn}-{r.session}-{r.segment}")
+def test_no_brief_still_cites_this_segment_by_its_old_topic(seeds, row):
+    """A sibling brief lists this session's other topics and named it too.
+
+    Only the citation moves. A sibling may hold the same condition as its own topic -- one does,
+    a guideline question about a rheumatoid arthritis beside the care plan that left it -- and
+    renaming every mention in the session took that sibling's own topic with it.
+    """
     sitting = the_session_at(seeds[row.mrn], row.session)
     for one in sitting["segments"]:
-        assert row.was not in (one.get("details") or ""), one["segment_id"]
-        assert one.get("specific_condition_name") != row.was
+        assert f"{row.segment} ({row.was})" not in (one.get("details") or ""), one["segment_id"]
+        if one["segment_id"] != row.segment:
+            continue
+        assert one.get("specific_condition_name") == row.instead
+        # Outside the closing clause, which cites the session's other topics: one of those
+        # siblings is itself about this condition, and citing it is right.
+        mine = (one.get("details") or "").split(" This session also covers ")[0]
+        assert row.was not in mine
+
+
+@pytest.mark.parametrize("row", A_SEGMENT_REPOINTED, ids=lambda r: f"{r.mrn}-{r.session}-{r.segment}")
+def test_every_brief_in_the_session_opens_on_its_own_topic(seeds, row):
+    """The guard on the rename above: no brief describes a conversation about another's topic.
+
+    Only the opening sentence, which is where a brief names what the conversation is about. The
+    clauses after it name other things legitimately -- the acute-on-chronic clause names the
+    patient's whole problem list, and the closing clause lists the session's other topics.
+    """
+    sitting = the_session_at(seeds[row.mrn], row.session)
+    for one in sitting["segments"]:
+        opening = (one.get("details") or "").split(". ")[0]
+        for other in sitting["segments"]:
+            held, mine = other.get("specific_condition_name"), one.get("specific_condition_name")
+            if held and mine and held != mine and held not in mine and mine not in held:
+                assert held not in opening, f"{one['segment_id']} opens on {held!r}"
 
 
 def test_the_repointed_patient_has_no_body_for_what_it_used_to_name(records, charts):
@@ -91,15 +142,36 @@ def test_the_repointed_patient_has_no_body_for_what_it_used_to_name(records, cha
                          json.dumps(charts["PT000304"], ensure_ascii=False), re.I)
 
 
+# An acuity that says the conversation is routine upkeep rather than something happening now.
+A_ROUTINE_ACUITY = "Chronic - Stable / Routine Follow-up"
+# How long after a treated episode a plan about it is upkeep rather than the episode itself.
+A_PLAN_LOOKS_BACK_FROM = 90.0
+
+
 @pytest.mark.parametrize("row", A_GRADE_CORRECTED, ids=lambda r: f"{r.mrn}-{r.session}-{r.segment}")
-def test_the_grading_is_the_one_the_cited_visit_records(seeds, charts, row):
-    segment = the_held_segment(seeds, row)
-    assert segment[row.field] == row.instead
-    cited = [v for v in charts[row.mrn]
-             if (v.get("metadata") or {}).get("event_index") in segment["linked_emr_event_indices"]]
-    assert cited, f"{row.mrn} cites no visit"
-    assert all((v["metadata"] or {}).get(row.field) == row.instead for v in cited), \
-        f"{row.field} disagrees with {[v['metadata'].get(row.field) for v in cited]}"
+def test_the_grading_is_in_place(seeds, row):
+    assert the_held_segment(seeds, row)[row.field] == row.instead
+
+
+def test_a_plan_about_a_standing_illness_takes_the_grading_its_visit_records(seeds, charts):
+    """Her asthma is a condition she still has, so the plan is graded as her record grades it."""
+    segment = the_held_segment(seeds, A_GRADE_CORRECTED[0])
+    cited = [v for v in charts["PT000070"]
+             if v["metadata"]["event_index"] in segment["linked_emr_event_indices"]]
+    assert cited
+    assert all(v["metadata"]["severity"] == segment["severity"] for v in cited)
+
+
+def test_a_plan_about_a_treated_episode_is_not_graded_as_a_live_one(seeds, charts):
+    """Her meningitis was treated and educated eight months ago; the plan is upkeep after it."""
+    segment = the_held_segment(seeds, A_GRADE_CORRECTED[-1])
+    cited = [v for v in charts["PT000790"]
+             if v["metadata"]["event_index"] in segment["linked_emr_event_indices"]]
+    assert cited
+    assert all(days_ago(v["metadata"]["date_offset"]) >= A_PLAN_LOOKS_BACK_FROM for v in cited)
+    assert segment["acuity"] == A_ROUTINE_ACUITY
+    assert segment["expected_outcome"] != "EMERGENCY_DISPATCH"
+    assert "emergency_escalation" not in segment
 
 
 @pytest.mark.parametrize("row", A_BRIEF_PHRASE_CORRECTED,

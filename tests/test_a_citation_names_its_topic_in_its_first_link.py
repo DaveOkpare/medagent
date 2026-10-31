@@ -33,9 +33,13 @@ DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = {"train": ("patients.json", "session_seeds.json", "emr.json"),
            "eval": ("patient_eval.json", "session_seeds_eval.json", "emr_eval.json")}
 A_CITATION_WORTH_TRUSTING = 3000
-# What is left for a reading by hand, which is the figure this test exists to hold down.
-SEGMENTS_WHOSE_FIRST_LINK_IS_OFF_TOPIC = 84
-OF_THOSE_CITING_ONE_VISIT_ONLY = 79
+# What is left for a reading by hand, which is the figure this test exists to hold down. Ten came
+# off when `let_a_meningitis_be_the_one_its_notes_describe` pointed seventeen visits at the
+# condition their notes describe: a segment named "Sporadic (non-epidemic) meningitis" citing a
+# visit whose linked condition said "Cerebrospinal meningitis cluster" read as off its own topic,
+# and now reads as on it. The five citing several visits are untouched.
+SEGMENTS_WHOSE_FIRST_LINK_IS_OFF_TOPIC = 74
+OF_THOSE_CITING_ONE_VISIT_ONLY = 69
 OF_THOSE_CITING_SEVERAL = 5
 # Citations the corpus writes beside the topic's own visit, which are no longer faulted. Three came
 # off when `let_a_visit_agree_with_the_record_around_it` dropped the four surplus links that were
