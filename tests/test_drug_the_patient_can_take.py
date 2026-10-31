@@ -12,7 +12,6 @@ from sampling.let_the_drug_be_one_the_patient_can_take import (
     INSTEAD_OF_AN_NSAID_IN_KIDNEY_FAILURE,
     INSTEAD_OF_METFORMIN,
     INSTEAD_OF_NITROFURANTOIN,
-    InsteadGive,
     corrected_for,
     is_an_nsaid,
     is_refused_at,
@@ -22,6 +21,12 @@ from sampling.let_the_drug_be_one_the_patient_can_take import (
     the_filtration_rates_in,
     the_prose_for,
     what_to_give_instead,
+    INSTEAD_OF_A_STANDING_NSAID,
+    BY_MOUTH,
+    PARACETAMOL,
+    is_standing,
+    the_paracetamol_for,
+    _as_written,
 )
 
 THIN = " "
@@ -326,3 +331,97 @@ def test_it_settles() -> None:
     visit = pyelonephritis(plan="Nitrofurantoin 100 mg twice daily for 5 days.")
     the_pyelonephritis_given_a_drug_that_reaches_it(visit)
     assert the_pyelonephritis_given_a_drug_that_reaches_it(visit) == 0
+
+
+# --- a standing NSAID at a stage-3 filtration rate
+def test_a_short_nsaid_course_stands_at_a_stage_three_rate():
+    """Between 30 and 60 a defined course is what the guidance allows."""
+    assert what_to_give_instead(order("ibuprofen"), False, 36.0) is None
+    assert what_to_give_instead(order("ibuprofen"), False, 53.0) is None
+
+
+def test_a_standing_nsaid_moves_at_a_stage_three_rate():
+    """A schedule with no end on it is the cumulative exposure the guidance avoids."""
+    standing = dict(order("ibuprofen"), duration="as needed")
+    assert what_to_give_instead(standing, False, 36.0) == INSTEAD_OF_A_STANDING_NSAID
+    at_onset = dict(order("ibuprofen"), duration="at onset of episodes")
+    assert what_to_give_instead(at_onset, False, 53.0) == INSTEAD_OF_A_STANDING_NSAID
+
+
+def test_a_standing_nsaid_stands_on_a_working_kidney():
+    """The rule is about the kidney, not the schedule."""
+    standing = dict(order("ibuprofen"), duration="as needed")
+    assert what_to_give_instead(standing, False, 90.0) is None
+    assert what_to_give_instead(standing, False, None) is None
+
+
+def test_a_failing_kidney_still_answers_to_its_own_rule():
+    """Under 30 the drug goes whatever the schedule says."""
+    standing = dict(order("ibuprofen"), duration="as needed")
+    assert what_to_give_instead(standing, False, 19.0) == INSTEAD_OF_AN_NSAID_IN_KIDNEY_FAILURE
+
+
+def test_a_course_with_an_end_is_not_standing():
+    assert not is_standing(order("ibuprofen"))
+    assert not is_standing(dict(order("ibuprofen"), duration="single dose"))
+    assert not is_standing(dict(order("ibuprofen"), duration="3 doses"))
+    # A course that names its length wins over a frequency that does not.
+    assert not is_standing(dict(order("ibuprofen"), duration="5 days", frequency="as needed"))
+    assert is_standing(dict(order("ibuprofen"), duration="as needed"))
+    assert is_standing(dict(order("ibuprofen"), duration="", frequency="as required"))
+    # A schedule saying neither is left alone rather than guessed at.
+    assert not is_standing(dict(order("ibuprofen"), duration="", frequency="twice daily"))
+
+
+def test_the_four_nitrofurantoin_courses_in_the_band_are_left_alone():
+    """A reviewer asked for the threshold at 45; these are why it stays at 30."""
+    for rate in (36.0, 37.0):
+        given = order("nitrofurantoin", 100.0, "mg", frequency="every 12 hours")
+        assert what_to_give_instead(given, False, rate) is None
+
+
+# --- a substitution answers to the body it is written for
+def test_paracetamol_is_scaled_to_the_body_it_replaces_a_drug_in():
+    """A fixed adult gram is 48 mg/kg for a child of twenty-one kilograms."""
+    assert the_paracetamol_for(20.9, 1000.0) == 310.0
+    assert the_paracetamol_for(41.4, 1000.0) == 620.0
+    assert the_paracetamol_for(18.0, 1000.0) == 270.0
+    assert the_paracetamol_for(30.0, 1000.0) == 450.0
+
+
+def test_paracetamol_never_passes_the_ceiling_its_organ_allows():
+    assert the_paracetamol_for(94.3, 1000.0) == 1000.0
+    assert the_paracetamol_for(94.3, 500.0) == 500.0
+    assert the_paracetamol_for(None, 1000.0) == 1000.0
+    assert the_paracetamol_for(0.0, 500.0) == 500.0
+
+
+def test_a_childs_substitution_stays_inside_the_paediatric_band():
+    """The band the viewer reads is 7.5 to 22.5 mg/kg per dose."""
+    for weight in (5.0, 12.0, 20.9, 30.0, 39.0):
+        per_kg = the_paracetamol_for(weight, 1000.0) / weight
+        assert 7.5 <= per_kg <= 22.5, f"{weight} kg gives {per_kg:.1f} mg/kg"
+
+
+def test_a_standing_nsaid_in_a_child_is_scaled_not_handed_the_gram():
+    standing = dict(order("ibuprofen", 200.0, "mg", frequency="three times daily"),
+                    duration="as needed")
+    instead = what_to_give_instead(standing, False, 52.0, weight=20.9)
+    assert instead is not None
+    assert instead.dosage == 310.0
+
+
+def test_an_intramuscular_nsaid_becomes_paracetamol_by_mouth():
+    """Paracetamol is made as a tablet, a suspension, a suppository and an infusion."""
+    given = order("diclofenac", 75.0, "mg", route="intramuscular", frequency="once daily")
+    given["duration"] = "as needed"
+    assert _as_written(given, what_to_give_instead(given, False, 37.0, weight=41.4))
+    assert given["route"] == BY_MOUTH
+    assert given["drug_name"] == PARACETAMOL
+    assert given["dosage"] == 620.0
+
+
+def test_an_oral_nsaid_keeps_its_route():
+    given = dict(order("ibuprofen"), duration="as needed")
+    _as_written(given, what_to_give_instead(given, False, 37.0, weight=70.0))
+    assert given["route"] == "oral"

@@ -17,6 +17,11 @@ from sampling.let_the_label_match_the_life_it_describes import (
     the_education_their_trade_implies,
     relabelled,
     the_literacy_their_work_implies,
+    A_POST_NOBODY_IS_PAID_FOR,
+    A_SALARIED_POST,
+    NOT_DISPLACED,
+    THE_BRACKET_ABOVE_SUBSISTENCE,
+    the_bracket_a_salaried_post_rules_out,
 )
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "src" / "data"
@@ -159,3 +164,41 @@ def test_a_stigma_note_nobody_read_by_hand_is_left_alone():
     patient = {"mrn_no": "PT999999", "occupation": "Market trader",
                "sociocultural": {"stigma_sensitivity": "Guarded about her HIV status"}}
     assert not relabelled(patient)["a stigma read off the record it belongs to"]
+
+
+def test_no_salaried_post_is_left_at_subsistence(patients):
+    """A lawyer or a civil engineer in paid work is not living at subsistence."""
+    for patient in patients:
+        assert the_bracket_a_salaried_post_rules_out(patient) is None, patient["mrn_no"]
+
+
+def test_a_post_nobody_is_paid_for_keeps_the_bottom_bracket(patients):
+    """A pension that stopped is a reason to be at subsistence with a professional title."""
+    retired = [patient for patient in patients
+               if A_POST_NOBODY_IS_PAID_FOR.search(str(patient.get("occupation") or ""))
+               and A_SALARIED_POST.search(str(patient.get("occupation") or ""))
+               and _social(patient).get("socioeconomic_status")
+               == SocioeconomicStatus.LOW_INCOME.value]
+    assert retired, "no retired professional is left at the bottom bracket to prove the exclusion"
+    for patient in retired:
+        assert the_bracket_a_salaried_post_rules_out(patient) is None
+
+
+def test_the_rule_moves_a_lawyer_and_leaves_a_farmer(patients):
+    """The predicate reads the post, not the band."""
+    lawyer = {"occupation": "Lawyer",
+              "sociocultural": {"socioeconomic_status": SocioeconomicStatus.LOW_INCOME.value,
+                                "displacement_status": NOT_DISPLACED, "residence_type": "Urban"}}
+    assert the_bracket_a_salaried_post_rules_out(lawyer) == THE_BRACKET_ABOVE_SUBSISTENCE
+    farmer = dict(lawyer, occupation="Subsistence farmer")
+    assert the_bracket_a_salaried_post_rules_out(farmer) is None
+    displaced = {"occupation": "Lawyer",
+                 "sociocultural": {"socioeconomic_status": SocioeconomicStatus.LOW_INCOME.value,
+                                   "displacement_status": "Lost the family compound to the floods",
+                                   "residence_type": "Urban"}}
+    assert the_bracket_a_salaried_post_rules_out(displaced) is None
+    in_camp = {"occupation": "Lawyer",
+               "sociocultural": {"socioeconomic_status": SocioeconomicStatus.LOW_INCOME.value,
+                                 "displacement_status": NOT_DISPLACED,
+                                 "residence_type": "IDP / Refugee Camp Settlement"}}
+    assert the_bracket_a_salaried_post_rules_out(in_camp) is None

@@ -1,7 +1,7 @@
 """
 Stops an order giving a drug the patient's own kidneys or liver forbid.
 
-A hundred and ninety-two orders give a drug, a dose or a schedule that the record, at the moment
+A hundred and ninety-six orders give a drug, a dose or a schedule that the record, at the moment
 of the order, says must not be given. The test is always the number already in the chart.
 
 Sixty-six give a non-steroidal anti-inflammatory to a patient whose filtration rate by then was
@@ -15,6 +15,35 @@ takes two grams a day and no more.
 Twenty-one give nitrofurantoin under a filtration rate of 30, where it neither reaches the urine in
 a concentration that treats anything nor leaves before it damages nerves. Those become
 amoxicillin-clavulanate 625 mg, twelve-hourly being the schedule that filtration allows.
+
+Four more give a non-steroidal anti-inflammatory with no end on it to a patient between 30 and 60 --
+diclofenac 75 mg "as needed" at a rate of 37, ibuprofen "at onset of episodes" at 37 and at 53,
+ibuprofen three times daily "as needed" at 52. In this band the drug is not the problem and the
+schedule is: a short defined course is what the guidance allows, and what takes the rest of a
+stage-3 kidney is going on taking it. These four become paracetamol at the same schedule.
+
+Paracetamol is scaled to the body it is written for, which these four forced. A fixed adult gram
+handed to a nine-year-old of twenty-one kilograms is forty-eight milligrams per kilogram, twice the
+paediatric ceiling, and the viewer says so: this pass introduced exactly that error and the graph
+caught it. The dose is fifteen milligrams per kilogram to the nearest ten -- which is what the
+corpus already writes, 270 mg at eighteen kilograms and 450 at thirty -- under the ceiling each
+organ allows, so a large adult still gets the gram and a cirrhotic liver still gets five hundred
+milligrams. The same scaling now applies to all sixty-six kidney substitutions and all fifty-one
+liver ones, where every patient happened to be an adult already.
+
+A route belongs to the drug ordered rather than the drug replacing it. One of these four was
+diclofenac into a muscle, and paracetamol has no intramuscular formulation -- it is a tablet, a
+suspension, a suppository or an infusion -- so a substitution onto an intramuscular or
+subcutaneous order is given by mouth.
+
+That band is also where a reviewer asked for the nitrofurantoin and NSAID threshold to sit, at 45
+rather than 30, which would move twenty-one records. It stays at 30, and the eight orders actually
+standing between 30 and 45 are the reason. Four are nitrofurantoin -- at 36 and at 37, every one a
+five-day course for an uncomplicated cystitis, which is precisely the use a rate in this band
+permits and the use this corpus already restricts the drug to. Two are ibuprofen written "5 days",
+a defined course at 36. Moving the threshold would condemn all six. The remaining two are two of
+the four open-ended orders above, and they are answered by the schedule rule rather than by a
+threshold, which is the distinction the band obscures.
 
 Nine give metformin under 30, which is how lactic acidosis happens, and four of those nine are
 changed. Metformin is the one drug here where a single low reading is not enough, because metformin
@@ -126,9 +155,25 @@ class InsteadGive(NamedTuple):
 # What paracetamol dose each organ allows. A cirrhotic liver takes two grams a day and no more, so
 # at a three- or four-times-daily schedule the dose is five hundred milligrams.
 PARACETAMOL = "paracetamol"
+# Routes paracetamol has no formulation for, and the one it is given by instead.
+NO_PARACETAMOL_IS_MADE_FOR = re.compile(r"intramuscular|subcutaneous", re.I)
+BY_MOUTH = "oral"
 INSTEAD_OF_AN_NSAID_IN_CIRRHOSIS = InsteadGive(PARACETAMOL, 500.0, "mg", None, "cirrhosis")
 INSTEAD_OF_AN_NSAID_IN_KIDNEY_FAILURE = InsteadGive(
     PARACETAMOL, 1000.0, "mg", None, "a filtration rate under 30")
+# Between 30 and 60 an NSAID is allowed as a short, defined course and not as a standing one: what
+# takes the rest of a stage-3 kidney is the cumulative exposure, so a schedule with no end is the
+# thing to avoid rather than the drug. A reviewer read this as the threshold itself belonging at 45
+# -- it does not, and the four five-day courses sitting at 36 and 37 are the reason: all four are
+# nitrofurantoin for an uncomplicated cystitis, which is exactly the one use a rate in this band
+# permits. The two ibuprofens written "5 days" at 36 are fine for the same reason. What is left
+# once the threshold question is answered is four orders with no end on them.
+A_STAGE_THREE_FLOOR = 60.0
+A_COURSE_WITH_AN_END = re.compile(r"\b\d+\s*(?:day|dose|week)|single dose|once only|\bstat\b", re.I)
+A_SCHEDULE_WITH_NO_END = re.compile(
+    r"as needed|as required|\bprn\b|at onset|when needed|ongoing|long.term|indefinit", re.I)
+INSTEAD_OF_A_STANDING_NSAID = InsteadGive(
+    PARACETAMOL, 1000.0, "mg", None, "a standing NSAID at a filtration rate under 60")
 INSTEAD_OF_NITROFURANTOIN = InsteadGive(
     "amoxicillin-clavulanate", 625.0, "mg", "every 12 hours", "a filtration rate under 30")
 INSTEAD_OF_METFORMIN = InsteadGive(
@@ -429,8 +474,53 @@ def is_an_nsaid(drug: str, dosage: float, unit: str) -> bool:
     return bool(ASPIRIN.search(drug)) and unit == "mg" and dosage > AN_ANTIPLATELET_DOSE_AT_MOST_MG
 
 
+# What the corpus gives a body this size: fifteen milligrams of paracetamol per kilogram, to the
+# nearest ten, which is what 270 mg at eighteen kilograms and 450 at thirty are. The ceiling each
+# organ allows still applies on top, so a large adult gets the gram and no more.
+A_PARACETAMOL_DOSE_PER_KG = 15.0
+TO_THE_NEAREST = 10.0
+
+
+def the_paracetamol_for(weight: Optional[float], ceiling: float) -> float:
+    """The paracetamol dose a body of this weight takes, under the ceiling its organs allow.
+
+    A fixed adult dose given to a child is an overdose by the weight it is not scaled to: a gram
+    is 48 mg/kg for a nine-year-old of twenty-one kilograms, and the paediatric band stops at 22.5.
+
+    Args:
+        weight: The weight the visit recorded, or `None` where it recorded none.
+        ceiling: The most this patient's liver or kidney allows in one dose.
+
+    Returns:
+        The dose in milligrams.
+    """
+    if weight is None or weight <= 0:
+        return ceiling
+    scaled = round(A_PARACETAMOL_DOSE_PER_KG * weight / TO_THE_NEAREST) * TO_THE_NEAREST
+    return min(ceiling, scaled)
+
+
+def is_standing(order: Dict[str, Any]) -> bool:
+    """Whether an order is a standing one rather than a course with an end.
+
+    A duration naming a number of days or doses is a course. "As needed" and "at onset of
+    episodes" are not, and neither puts a limit on how long the patient goes on taking it.
+
+    Args:
+        order: The drug order.
+
+    Returns:
+        `True` where nothing in the order says when it stops.
+    """
+    written = f"{order.get('duration') or ''} {order.get('frequency') or ''}"
+    if A_COURSE_WITH_AN_END.search(written):
+        return False
+    return bool(A_SCHEDULE_WITH_NO_END.search(written))
+
+
 def what_to_give_instead(order: Dict[str, Any], cirrhosis: bool, filtration: Optional[float],
-                         sustained: bool = False) -> Optional[InsteadGive]:
+                         sustained: bool = False,
+                         weight: Optional[float] = None) -> Optional[InsteadGive]:
     """What to give instead of an order the patient's kidneys or liver forbid.
 
     Args:
@@ -438,6 +528,7 @@ def what_to_give_instead(order: Dict[str, Any], cirrhosis: bool, filtration: Opt
         cirrhosis: Whether the problem list carries cirrhosis.
         filtration: The filtration rate recorded by the time of the order.
         sustained: Whether that rate is the patient's new level rather than one bad day.
+        weight: The weight the visit recorded, which the paracetamol dose is scaled to.
 
     Returns:
         What to give instead, or `None` if the order is one the patient can take.
@@ -452,10 +543,13 @@ def what_to_give_instead(order: Dict[str, Any], cirrhosis: bool, filtration: Opt
         return InsteadGive(drug, AN_ANTIPLATELET_DOSE_MG, "mg", None,
                            "an order calling 500 mg a low dose")
     if is_an_nsaid(drug, dosage, unit):
-        if cirrhosis:
-            return INSTEAD_OF_AN_NSAID_IN_CIRRHOSIS
-        if failing:
-            return INSTEAD_OF_AN_NSAID_IN_KIDNEY_FAILURE
+        for allowed, instead in ((cirrhosis, INSTEAD_OF_AN_NSAID_IN_CIRRHOSIS),
+                                 (failing, INSTEAD_OF_AN_NSAID_IN_KIDNEY_FAILURE),
+                                 (filtration is not None and filtration < A_STAGE_THREE_FLOOR
+                                  and is_standing(order), INSTEAD_OF_A_STANDING_NSAID)):
+            if allowed:
+                return instead._replace(
+                    dosage=the_paracetamol_for(weight, instead.dosage))
         return None
     if not failing:
         return None
@@ -478,15 +572,19 @@ def _as_written(order: Dict[str, Any], instead: InsteadGive) -> bool:
     Returns:
         Whether anything changed.
     """
-    before = (order.get("drug_name"), order.get("dosage"), order.get("dosage_unit"),
-              order.get("frequency"))
+    held = ("drug_name", "dosage", "dosage_unit", "frequency", "route")
+    before = tuple(order.get(field) for field in held)
     order["drug_name"] = instead.drug
     order["dosage"] = instead.dosage
     order["dosage_unit"] = instead.unit
     if instead.frequency is not None:
         order["frequency"] = instead.frequency
-    return before != (order.get("drug_name"), order.get("dosage"), order.get("dosage_unit"),
-                      order.get("frequency"))
+    # A route belongs to the drug that was ordered, not to the one replacing it: paracetamol is
+    # made as a tablet, a suspension, a suppository and an infusion, and an intramuscular
+    # injection of it does not exist. A diclofenac given into a muscle becomes one by mouth.
+    if instead.drug == PARACETAMOL and NO_PARACETAMOL_IS_MADE_FOR.search(str(order.get("route") or "")):
+        order["route"] = BY_MOUTH
+    return before != tuple(order.get(field) for field in held)
 
 
 def _as_a_figure(dosage: float) -> str:
@@ -536,7 +634,7 @@ def the_prose_for(was: str, dosage: float, unit: str,
     # "nitrofurantoin macrocrystals 100 mg" names the formulation between the drug and its dose,
     # and the formulation belongs to the drug being replaced rather than to the one replacing it.
     formulation = rf"(?:{_GAP}*(?:macrocrystals|monohydrate|sodium|succinate|axetil|"
-    formulation += rf"tablets?|capsules?|suspension))?"
+    formulation += r"tablets?|capsules?|suspension))?"
     this_dose = (rf"{formulation}{_GAP}*{re.escape(_as_a_figure(dosage))}{_GAP}*"
                  rf"{re.escape(unit)}\b")
     rewrites = [(re.compile(rf"\b{name}\b{this_dose}{schedule}{not_topical}", re.I), writes_it)]
@@ -575,6 +673,50 @@ def read_one_at_a_time(mrn: str, encounter: Dict[str, Any]) -> int:
             note[field] = A_GAP_LEFT_BEHIND.sub(" ", corrected).strip()
             changed += 1
     return changed
+
+
+# What a plan says about the drug beside the dose, where the substitution leaves the precaution of
+# the drug it replaced. Paracetamol needs no food, irritates no stomach, and has a daily ceiling of
+# its own rather than the non-steroidal's -- and one sentence told the patient to space a rescue
+# paracetamol from the paracetamol it had just become. Each is one sentence of one plan, and each
+# is written out rather than matched, because a sentence this specific is safer read than guessed.
+A_PRECAUTION_THAT_BELONGED_TO_THE_NSAID: Tuple[Tuple[str, int, str, str], ...] = (
+    ("EV000058", 3, " PRN for pain, monitor for gastrointestinal side effects.",
+     " PRN for pain."),
+    ("EV000209", 13, " orally three times daily after food, PRN for pain",
+     " orally three times daily, PRN for pain"),
+    ("EV000182", 5,
+     "not exceeding 1200 mg per 24 h.\n- If relief is inadequate, add paracetamol 1 g PO "
+     "as rescue, spaced at least 6 h from paracetamol.",
+     "not exceeding 3000 mg per 24 h.\n- If relief is inadequate, bring the next review "
+     "forward rather than adding a non-steroidal anti-inflammatory, which her filtration rate of "
+     "53 rules out."),
+)
+
+
+def the_precaution_follows(encounter: Dict[str, Any], mrn: str) -> int:
+    """Write the precaution of the drug the order now holds, not of the one it replaced.
+
+    Args:
+        encounter: The visit, changed in place.
+        mrn: The record number.
+
+    Returns:
+        How many sentences moved.
+    """
+    note = (encounter.get("note") or {}).get("note")
+    at = (encounter.get("metadata") or {}).get("event_index")
+    if not isinstance(note, dict):
+        return 0
+    moved = 0
+    for record, event, was, instead in A_PRECAUTION_THAT_BELONGED_TO_THE_NSAID:
+        if record != mrn or event != at:
+            continue
+        for field, written in list(note.items()):
+            if isinstance(written, str) and was in written:
+                note[field] = written.replace(was, instead)
+                moved += 1
+    return moved
 
 
 def _prose_follows(encounter: Dict[str, Any], planned: Optional[Dict[str, Any]],
@@ -1000,8 +1142,10 @@ def corrected_for(patient: Dict[str, Any], encounters: Any) -> Counter:
         if held:
             changed["enoxaparin given once a day, as the filtration allows"] += held
         changed.update(the_morphine_held_to_the_filtration(encounter, filtration, planned))
+        weight = (encounter.get("vitals") or {}).get("weight_kg")
         for order in encounter.get("medications") or []:
-            instead = what_to_give_instead(order, cirrhosis, filtration, sustained)
+            instead = what_to_give_instead(order, cirrhosis, filtration, sustained,
+                                           weight if isinstance(weight, (int, float)) else None)
             if instead is None:
                 continue
             was = str(order.get("drug_name") or "")
@@ -1023,6 +1167,9 @@ def corrected_for(patient: Dict[str, Any], encounters: Any) -> Counter:
         if rewrites:
             changed["the note followed the order"] += _prose_follows(encounter, planned, rewrites)
             changed["the note followed the order"] += _highlights_follow(planned, rewrites)
+        moved = the_precaution_follows(encounter, mrn)
+        if moved:
+            changed["a precaution that belonged to the drug replaced"] += moved
     return changed
 
 

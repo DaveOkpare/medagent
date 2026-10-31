@@ -37,8 +37,11 @@ A_CITATION_WORTH_TRUSTING = 3000
 SEGMENTS_WHOSE_FIRST_LINK_IS_OFF_TOPIC = 84
 OF_THOSE_CITING_ONE_VISIT_ONLY = 79
 OF_THOSE_CITING_SEVERAL = 5
-# Citations the corpus writes beside the topic's own visit, which are no longer faulted.
-COMORBIDITY_CITATIONS_ALLOWED = 229
+# Citations the corpus writes beside the topic's own visit, which are no longer faulted. Three came
+# off when `let_a_visit_agree_with_the_record_around_it` dropped the four surplus links that were
+# not comorbidity citations at all: an upper-respiratory segment citing a lower urinary tract
+# infection and the reverse, and an asthma segment citing an intensive-care malaria admission.
+COMORBIDITY_CITATIONS_ALLOWED = 226
 SESSION = {"session_id": "S-001", "date_offset": "-6 months"}
 
 

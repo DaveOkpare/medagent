@@ -107,10 +107,13 @@ Measured and left alone:
   pedestrian-vehicle collision... Emergency four-compartment fasciotomy and reamed intramedullary
   tibial nailing performed" -- and visit 2, four months later, opens "four months after a previous
   pedestrian injury". The dates agree.
-* **PT001146's occupation.** The corpus holds thirteen human-resources patients and writes six of
-  them at secondary education with a low income, including two others with this exact job title;
-  `education_for_occupation` accepts secondary for the role, and 59 of its salaried white-collar
-  patients sit in that income band. One of six is not a contradiction to settle alone.
+* **PT001146's and PT001187's occupation**, as an *education* complaint:
+  `education_for_occupation` accepts secondary schooling for a human-resources officer, and the
+  corpus writes six of its thirteen human-resources patients that way. The *income* half of the
+  complaint was right and was a class rather than a pair:
+  `let_the_label_match_the_life_it_describes` now reads twenty-one salaried posts out of the
+  subsistence bracket, these two among them. PT000942, the third record a review named, already
+  sits at Lower-Middle Income.
 * **PT000031's and PT000200's Down syndrome**, which a reviewer asked to remove as "adult-onset".
   Nothing is adult-onset: the surveillance is. Both carry `has_disability`, low health literacy,
   levothyroxine for the hypothyroidism adult Down syndrome brings, short stature and the facial
@@ -121,6 +124,23 @@ Measured and left alone:
   months allows; nothing in the record claims one continuous gestation, and
   `let_the_pregnancy_reach_its_delivery` writes in no birth for her. What the record lacks is the
   end of the first pregnancy, which is a gap rather than a contradiction.
+* **Six records a review named whose own notes answer the objection.** A nurse aide with silicosis,
+  whose note says he spent "years quarrying and crushing stone without respiratory protection"
+  before the aide job. A left-middle-cerebral-artery infarct read as having a left-sided deficit:
+  the record says right-sided weakness, a right facial droop and a right arm at the stroke visit
+  and a right hemiparesis at the rehabilitation visit sixteen months later, and the left arm
+  belongs to a different visit's acute coronary syndrome. A header said to make her husband speak
+  for her, whose `health_decision_maker` is "Self". A dyslipidaemia on a two-year-old's list,
+  which visit 17 names as familial hypercholesterolaemia -- the one dyslipidaemia that does present
+  in infancy -- and which twelve of his visits follow. A dyslipidaemia segment citing a
+  hypertension visit, where that visit discusses the lipids eight times. And the
+  human-resources-at-a-mining-company occupation, already measured below.
+* **Eighty-nine of the ninety-five segments linking a visit that does not carry their topic.** A
+  chronic-disease segment legitimately cites every visit where the illness was managed, and a visit
+  coded only for the hypertension still measures the lipids. Four are categorically wrong and move:
+  an upper-respiratory segment citing a lower urinary tract infection and the reverse, twice each,
+  and an asthma segment citing an intensive-care admission for falciparum malaria whose only
+  mention of asthma is a discharge line continuing her inhalers.
 * **Eleven of the twelve segments whose topic is absent from the visit they cite.** Reading the
   cited visit's note rather than its codes alone, stemming the words so "tuberculous pleural
   effusion" answers "tuberculosis", and exempting an educational inquiry and an explicitly
@@ -178,6 +198,43 @@ class AsThePassageReads(NamedTuple):
 
 
 AS_THE_PASSAGE_READS: Tuple[AsThePassageReads, ...] = (
+    # Four records assert an illness once and nowhere else, so the sentence is what is wrong
+    # rather than the problem list. The eleven whose records do carry the illness go on their
+    # lists instead, in let_the_problem_list_say_what_they_have.
+    #
+    # A depression review that orders a sertraline and nothing else calls two illnesses
+    # "currently managed". Neither is measured, dosed or mentioned at any other visit.
+    AsThePassageReads(
+        "PT000686", 1, "assessment",
+        "His presentation remains stable in the context of his known type 2 diabetes mellitus "
+        "and atrial fibrillation, both of which are currently managed.",
+        "His presentation remains stable and his mood is the only active problem."),
+    AsThePassageReads(
+        "PT000686", 1, WHERE_THE_PLAN_SUMS_IT_UP,
+        "stable presentation on a background of Type 2 Diabetes Mellitus, Atrial Fibrillation.",
+        "stable presentation."),
+    # An irregularly irregular pulse is what a fibrillation is examined by, and this examination
+    # found a regular one. The rhythm it found stands; the illness it names is in no other line.
+    AsThePassageReads("PT000713", 1, "objective",
+                      "heart rhythm regular with known atrial fibrillation",
+                      "heart rhythm regular"),
+    # A chronic pancreatitis in a record whose only illness is an epilepsy.
+    AsThePassageReads("PT001079", 1, "assessment",
+                      "with known epilepsy and chronic pancreatitis",
+                      "with known epilepsy"),
+    # The same illness in a record that lists nothing, in a sentence that also calls a woman of
+    # eighty-two young. Her age is the one figure the header is sure of, so the sentence takes it.
+    AsThePassageReads("PT001083", 1, "assessment",
+                      "in a young woman with known chronic pancreatitis",
+                      "in a woman of eighty-two"),
+    # His one visit recites another record's problem list: the eighty-nine-year-old retired
+    # teacher two hundred records away carries the vitiligo, the obstruction and the depression,
+    # and shares this man's ethnicity and his church. His own notes examine the first two and
+    # reason from them; of the depression they say nothing else, so it leaves the sentence.
+    AsThePassageReads("EV000385", 1, "subjective",
+                      "His chronic conditions – COPD, major depressive disorder and vitiligo "
+                      "– are unchanged",
+                      "His chronic conditions – COPD and vitiligo – are unchanged"),
     # Her visit 11 calls her suppressed on a result 396 days old, thirty days before the 86,000
     # that found the failure. The clinic could not have known, so the claim keeps its tense.
     AsThePassageReads("PT000223", 11, "assessment",
@@ -667,6 +724,18 @@ class AsACitationPoints(NamedTuple):
 # which is about schistosomiasis in general, cites visit 3 correctly and stays.
 AS_A_CITATION_POINTS: Tuple[AsACitationPoints, ...] = (
     AsACitationPoints("PT000097", "S-011", "SEG-03", (3,), (7,)),
+    # PT000472 holds both infections and two segments cite one visit of each. Visit 5 and visit 14
+    # are her viral upper respiratory infections and visit 7 is a lower urinary tract infection;
+    # neither note says a word about the other's illness. Each segment keeps the visit for the
+    # illness it is about.
+    AsACitationPoints("PT000472", "S-001", "SEG-01", (5, 7), (5,)),
+    AsACitationPoints("PT000472", "S-005", "SEG-01", (5, 7), (5,)),
+    AsACitationPoints("PT000472", "S-014", "SEG-01", (7, 14), (7,)),
+    # Her asthma segment cites visit 1, her one asthma visit, and visit 8, an intensive-care
+    # admission for severe falciparum malaria. Visit 8 names asthma once, in a discharge line
+    # continuing her inhalers, which is a visit mentioning a background illness rather than a
+    # visit about it.
+    AsACitationPoints("PT000070", "S-014", "SEG-04", (1, 8), (1,)),
 )
 
 

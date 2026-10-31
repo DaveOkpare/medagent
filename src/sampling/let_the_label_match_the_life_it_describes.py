@@ -20,6 +20,28 @@ recorded as not sensitive to the cost of data. A thirteenth, a textile businessm
 from the outside and is left alone, because his own notes say he misses insulin doses on cost and is
 anxious about affording his treatment -- which is a life, not a bracket.
 
+Twenty-one are labelled at the bottom of the four bands while holding a post that is paid a salary.
+The band is called "Low Income / Subsistence", and subsistence is not what a lawyer, three
+accountants, three civil engineers, two data analysts or a regional sales manager live at. Two of
+them are the human-resources officers at a mining company that a review has now named in two
+successive rounds, which is a fair reading of the pair and an incomplete one of the class.
+
+Three ways the bottom band is right beside such a post, and each is a life rather than a label, so
+each is left alone: thirteen posts nobody is paid for any more -- a retired bank manager, four
+retired transport-company managers, three retired accountants -- and two whose house went, one to
+the floods and a resettlement camp, one to a camp settlement. A pension that stopped and a
+compound that was lost are both reasons to be living at subsistence with a professional title.
+
+Six are their household's head and have somebody else deciding their care: "Head of household,
+several dependents" beside "Head of Household (not the patient)", which cannot both describe one
+person. Whether anybody actually speaks for them settles it. Five have nobody -- no companion, no
+relative relaying a history, no brief in which anyone but the patient talks -- so the head of that
+household is the patient and the patient decides. The sixth is eighty and widowed, and an adult
+child attends, relays the history, is named the accompanying informant, is drawn into supervising
+the pill-box, and opens a brief "speaking on Yaw's behalf rather than Yaw directly", twenty times
+over in the chart and twenty in the sessions. For him the decision maker is right and the household
+is the label that moves.
+
 Fifty-three are labelled with secondary schooling while their occupation is a trade learned by
 apprenticeship or at a technical college: tailors and seamstresses, hairdressers, mechanics,
 electricians, carpenters, bricklayers. In these countries that training is what the schema calls
@@ -135,6 +157,92 @@ A_HIGH_LITERACY_BRIEF = (
     "not a red flag on its own")
 
 
+# A post that is held for a salary rather than worked for a living: the bottom bracket is named
+# "Low Income / Subsistence", and subsistence is what a lawyer, an accountant or a civil engineer
+# is not living at. Twenty-one patients hold one of these and carry that bracket, among them two a
+# reviewer has now named twice.
+A_SALARIED_POST = re.compile(
+    r"\b(officer|manager|accountant|engineer|lawyer|architect|executive|administrator|banker|"
+    r"auditor|consultant|analyst|pharmacist|lecturer|surveyor)\b", re.I)
+# Three ways the bracket can be right beside such a post, and each is a life rather than a label:
+# a pension that stopped at a post nobody is paid for any more, and a flood or a conflict that
+# took the house the salary paid for.
+A_POST_NOBODY_IS_PAID_FOR = re.compile(r"\bretired\b|\bformer(?:ly)?\b|unemployed", re.I)
+NOT_DISPLACED = "Not displaced"
+A_CAMP = "Camp"
+THE_BRACKET_ABOVE_SUBSISTENCE = SocioeconomicStatus.LOWER_MIDDLE_INCOME.value
+
+
+# Six patients are their household's head and have somebody else deciding their care: the
+# household structure says "Head of household, several dependents" and the decision maker says
+# "Head of Household (not the patient)", which cannot both be true of one person. Which label is
+# wrong is settled by whether anybody actually speaks for them in the record.
+#
+# Five of the six have nobody: no companion, no relative relaying a history, no brief in which
+# anyone but the patient talks. For them the head of the household is the patient, so the patient
+# decides. ("Accompanied by" appears twice in the fisherman's chart and both are the ordinary
+# clinical sense -- "fever accompanied by frontal headache" -- rather than a companion.)
+WHO_ACTUALLY_DECIDES: Dict[str, str] = {
+    "EV000039": "Self",   # civil servant, 57, eleven visits, nobody else in any of them
+    "EV000076": "Self",   # security guard, 29
+    "EV000110": "Self",   # fisherman, 29, twenty-one visits
+    "EV000276": "Self",   # semi-retired subsistence farmer, 63
+    "EV000319": "Self",   # domestic worker, 19
+}
+# The sixth has an adult child who attends, relays the history, is named the accompanying
+# informant, is drawn into supervising the pill-box, and whose brief opens "Yaw's adult child,
+# speaking on Yaw's behalf rather than Yaw directly" -- twenty mentions across the chart and twenty
+# across the sessions. He is eighty and widowed, and the label that is wrong is the other one.
+WHOSE_HOUSEHOLD_SOMEBODY_ELSE_HEADS: Dict[str, str] = {
+    "EV000164": "Lives with adult children who help provide care",
+}
+
+
+def the_decision_maker_their_record_shows(patient: Dict[str, Any]) -> Optional[str]:
+    """Who decides, where the label says somebody who is the patient.
+
+    Args:
+        patient: The patient.
+
+    Returns:
+        The decision maker to write, or `None` to keep the one they have.
+    """
+    return WHO_ACTUALLY_DECIDES.get(str(patient.get("mrn_no")))
+
+
+def the_household_their_record_shows(patient: Dict[str, Any]) -> Optional[str]:
+    """The household a patient's record describes, where the label makes them its head.
+
+    Args:
+        patient: The patient.
+
+    Returns:
+        The household structure to write, or `None` to keep the one they have.
+    """
+    return WHOSE_HOUSEHOLD_SOMEBODY_ELSE_HEADS.get(str(patient.get("mrn_no")))
+
+
+def the_bracket_a_salaried_post_rules_out(patient: Dict[str, Any]) -> Optional[str]:
+    """The bracket a patient's working life rules out, where the label sits below it.
+
+    Args:
+        patient: The patient.
+
+    Returns:
+        The bracket to write, or `None` to keep the one they have.
+    """
+    sociocultural = patient.get("sociocultural") or {}
+    if sociocultural.get("socioeconomic_status") != SocioeconomicStatus.LOW_INCOME.value:
+        return None
+    occupation = str(patient.get("occupation") or "")
+    if not A_SALARIED_POST.search(occupation) or A_POST_NOBODY_IS_PAID_FOR.search(occupation):
+        return None
+    if (sociocultural.get("displacement_status") != NOT_DISPLACED
+            or A_CAMP in str(sociocultural.get("residence_type"))):
+        return None
+    return THE_BRACKET_ABOVE_SUBSISTENCE
+
+
 def the_bracket_their_record_describes(patient: Dict[str, Any]) -> Optional[str]:
     """The income bracket a patient's own record puts them in, where the label understates it.
 
@@ -144,9 +252,9 @@ def the_bracket_their_record_describes(patient: Dict[str, Any]) -> Optional[str]
     Returns:
         The bracket to write, or `None` to keep the one they have.
     """
-    if str(patient.get("mrn_no")) not in THE_UPPER_BRACKET:
-        return None
-    return SocioeconomicStatus.UPPER_INCOME.value
+    if str(patient.get("mrn_no")) in THE_UPPER_BRACKET:
+        return SocioeconomicStatus.UPPER_INCOME.value
+    return the_bracket_a_salaried_post_rules_out(patient)
 
 
 def the_education_their_trade_implies(patient: Dict[str, Any]) -> Optional[str]:
@@ -208,8 +316,11 @@ def relabelled(patient: Dict[str, Any]) -> Counter:
     sociocultural = patient.get("sociocultural") or {}
     bracket = the_bracket_their_record_describes(patient)
     if bracket and sociocultural.get("socioeconomic_status") != bracket:
+        told = ("a senior post read as the top income bracket"
+                if bracket == SocioeconomicStatus.UPPER_INCOME.value
+                else "a salaried post read out of the subsistence bracket")
         sociocultural["socioeconomic_status"] = bracket
-        changed["a senior post read as the top income bracket"] += 1
+        changed[told] += 1
     education = the_education_their_trade_implies(patient)
     if education:
         sociocultural["education_level"] = education
@@ -218,6 +329,14 @@ def relabelled(patient: Dict[str, Any]) -> Counter:
     if literacy:
         patient["health_literacy"] = literacy
         changed["clinical work read as clinical fluency"] += 1
+    decides = the_decision_maker_their_record_shows(patient)
+    if decides and sociocultural.get("health_decision_maker") != decides:
+        sociocultural["health_decision_maker"] = decides
+        changed["the head of the household read as the patient who is it"] += 1
+    household = the_household_their_record_shows(patient)
+    if household and sociocultural.get("household_structure") != household:
+        sociocultural["household_structure"] = household
+        changed["a household read as the one whose head speaks for them"] += 1
     mrn = str(patient.get("mrn_no") or "")
     if mrn in WHAT_THEY_ACTUALLY_CONCEAL:
         conceals = WHAT_THEY_ACTUALLY_CONCEAL[mrn]

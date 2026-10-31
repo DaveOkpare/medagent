@@ -92,7 +92,13 @@ OF_THOSE_A_LIVE_PRESENTATION = 9
 # at once.
 # And one fewer since: rebuilding a brief restores its note to what the generator draws, so the
 # three briefs rebuilt for the literacy they quote put one of their notes back in step.
-NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2900
+# And sixteen more since, from twenty-seven labels corrected against the lives beside them:
+# twenty-one salaried posts read out of the subsistence income bracket, five households whose
+# head is the patient read as the patient deciding, and one household read as the one whose
+# head speaks for them. `authored_history` draws on the income, the household and the decision
+# maker, so a corrected label is a different draw. The stored prose is the prose that was
+# written; the draw is not wrong, it is a draw made under a label that has since moved.
+NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2916
 BRIEFS_A_HAND_WROTE_WITHOUT_ONE = 2
 # Rewritten notes whose weekday had to follow the segment's clock stamp afterwards.
 NOTES_PUT_ONTO_THE_STAMPED_DAY = 7

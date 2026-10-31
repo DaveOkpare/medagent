@@ -210,7 +210,17 @@ def test_a_recited_list_of_one_reads_as_one() -> None:
 # ward documented and the list did not carry. The eighth is PT000684, whose one visit's own
 # numbered assessment carries an epilepsy, an HIV infection on antiretroviral therapy and a stage
 # 2 chronic kidney disease beside the knee osteoarthritis it is for.
-A_FOURTH_SYSTEM_IS_CARRIED_BY = 8
+# Five more carry a fourth once `let_the_problem_list_say_what_they_have` puts on the illness their
+# own notes assert: PT000035's asthma, wheezing at four visits; PT000203's asthma and the
+# nasopharyngeal carcinoma a background paragraph calls prior, both at seven; PT000495's COPD at
+# seven; EV000148's epilepsy, "stable on current antiepileptic regimen" across twelve; and
+# EV000160's COPD and major depressive disorder, twenty-four and eighteen mentions across nine.
+# None of these is the generator stacking an illness -- each is the list catching up with a chart
+# that had been following the illness all along.
+#
+# Two of the thirteen reach four only because a traumatic amputation counts as a system of its own:
+# PT000203 at thirty-four and PT000428 at twenty-nine are each three illnesses and a lost limb.
+A_FOURTH_SYSTEM_IS_CARRIED_BY = 13
 
 
 def test_almost_nobody_carries_more_than_three_independent_illnesses() -> None:

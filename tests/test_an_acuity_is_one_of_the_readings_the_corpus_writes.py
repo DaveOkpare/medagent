@@ -49,8 +49,11 @@ A_SEGMENT_WORTH_TRUSTING = 16000
 # whose condition had no profile was never read against this rule at all.
 LOOK_BACKS = 11389
 READ_AS_A_ROUTINE_LOOK_BACK = 8977
-READ_AS_THE_VISIT_IT_CITES = 1760
-READ_AS_CONVALESCENCE_FROM_A_CRISIS = 652
+# One moved from convalescence to the visit it cites: PT000070's asthma care plan cited an
+# intensive-care malaria admission as well as her one asthma visit, and with the admission
+# dropped there is no crisis to convalesce from and the clinic visit's acuity is the one left.
+READ_AS_THE_VISIT_IT_CITES = 1761
+READ_AS_CONVALESCENCE_FROM_A_CRISIS = 651
 # And what is left for a reading by hand, which is the figure this test exists to hold down.
 # `let_every_chat_read_as_long_as_its_conversation_allows` settled a hundred and fifty-one of the
 # hundred and sixty-nine that were adrift: every look-back, and every presentation but the eighteen

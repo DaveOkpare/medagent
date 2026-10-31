@@ -53,6 +53,18 @@ states is on the problem list and another dates a severe exacerbation of. One sa
 hypertension the visit answers with amlodipine or the dyslipidaemia it answers with a statin, both
 measured that morning. One says nothing about the obesity its own narrative weighs twice.
 
+Fifteen more lists are silent about an illness their own notes assert as the patient's own, and
+in most of them nothing noticed because the family it belongs to -- inflammatory bowel disease,
+atrial fibrillation, chronic pancreatitis, a depression -- is not one the chronic-list check
+follows, and in the rest because the record names the illness only in prose and that check reads
+diagnoses. Eleven carry it too deeply to cut: an ulcerative colitis diagnosed at two admissions, a
+nasopharyngeal carcinoma a background paragraph calls prior, an epilepsy thirty-nine sentences call
+stable on treatment, two infections on antiretroviral therapy. Each goes on its list. The other
+four assert an illness once and nowhere else -- a diabetes and an atrial fibrillation called
+"currently managed" by a depression review that orders neither, an atrial fibrillation in the same
+breath as a regular rhythm, two chronic pancreatitides in records that have no pancreas in them --
+and there the sentence is what is wrong, so the clause comes out.
+
 One list says the opposite thing. Its single entry is "Obesity (BMI = 34 kg/m2)" and the only
 admission it has weighed her at 63.1 kilograms and 173.5 centimetres, which is a body mass index of
 21. The measurement stands and the entry goes.
@@ -208,6 +220,40 @@ A_CHRONIC_ILLNESS_THE_RECORD_CARRIES: Dict[str, Tuple[str, ...]] = {
     # list that holds only the knee osteoarthritis the visit is for.
     "PT000684": ("Osteoarthritis", "Epilepsy", "HIV/AIDS (on Antiretroviral Therapy)",
                  "Chronic Kidney Disease"),
+    # Fifteen more lists are silent about an illness their notes assert as the patient's own.
+    # These eleven carry it too deeply to cut: the illness is examined, reasoned from, or dated,
+    # and in most of them the chronic-list check never saw it because the family it belongs to --
+    # inflammatory bowel disease, atrial fibrillation, chronic pancreatitis, a depression -- is
+    # not one the viewer follows, and in the rest because the record names it only in prose.
+    #
+    # An acute severe ulcerative colitis diagnosed at two admissions, carried as the linked
+    # condition of both, and the subject of ten timeline sentences and twenty in her sessions.
+    "PT000008": ("Inflammatory Bowel Disease",),
+    # A wheeze at four visits that one note calls "consistent with known asthma".
+    "PT000035": ("Asthma",),
+    # A background paragraph repeated at seven visits names both, and the carcinoma is "prior" at
+    # the last of them, which is the record following a cancer rather than mentioning one.
+    "PT000203": ("Asthma", "Nasopharyngeal carcinoma"),
+    # Eleven mentions across seven visits, opening with "known COPD and chronic hepatitis
+    # B-related cirrhosis" -- the cirrhosis is listed and the obstruction beside it is not.
+    "PT000495": ("Chronic Obstructive Pulmonary Disease (COPD)",),
+    # One visit each, both opening on an infection "on antiretroviral therapy", on empty lists.
+    "PT000634": ("HIV/AIDS (on Antiretroviral Therapy)",),
+    "EV000372": ("HIV/AIDS (on Antiretroviral Therapy)",),
+    # An irregularly irregular pulse at two visits, which is the examination finding the rhythm.
+    "PT000706": ("Atrial Fibrillation",),
+    # "Known hypertension, currently untreated" at the first of three visits that each say so.
+    "PT000729": ("Hypertension",),
+    # Thirty-nine mentions across twelve visits: "on treatment", "stable on current antiepileptic
+    # regimen", and a carbamazepine named in a plan, beside a list of four that leaves it off.
+    "EV000148": ("Epilepsy, on treatment",),
+    # Twenty-four mentions of the obstruction and eighteen of the depression across nine visits.
+    "EV000160": ("Chronic Obstructive Pulmonary Disease (COPD)", "Major Depressive Disorder"),
+    # His only visit examines the obstruction, rules a beta-blocker out on it, and examines the
+    # vitiligo patches. The major depressive disorder in the same sentence does not go on: it is
+    # named once, in a list of chronic conditions borrowed whole from another record, and his
+    # own notes say nothing else of it, so the word comes out of that list instead.
+    "EV000385": ("Chronic Obstructive Pulmonary Disease (COPD)", "Vitiligo"),
 }
 
 # An entry the record's own measurements deny, as (record number, the entry to take off). The one
@@ -233,6 +279,12 @@ A_NAME_THE_RECORD_MAKES_PRECISE: Dict[str, Tuple[str, str]] = {
     # is the type 1 code, and the first names the type in as many words.
     "PT000546": ("Diabetes mellitus", "Type 1 Diabetes Mellitus"),
     "EV000366": ("Diabetes mellitus", "Type 1 Diabetes Mellitus"),
+    # A dyslipidaemia on a two-year-old's list reads as an adult condition misfiled, and twice a
+    # reviewer has read it that way. It is not misfiled: twelve of his visits name it, his mother
+    # is counselled on a low-cholesterol diet and a fasting lipid profile is planned, and visit 17
+    # names the form -- "familial hypercholesterolaemia", the one dyslipidaemia that does present
+    # in infancy and is screened for then. The list takes the name his own note gives it.
+    "PT000189": ("Dyslipidemia", "Familial hypercholesterolaemia"),
 }
 
 # --- the two fields that summarise the list
