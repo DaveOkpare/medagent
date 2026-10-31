@@ -198,6 +198,65 @@ WHOSE_HOUSEHOLD_SOMEBODY_ELSE_HEADS: Dict[str, str] = {
 }
 
 
+# Thirty evaluation patients carry the top income bracket and not one of them is a life it
+# describes: an infant of four months, a three-year-old not yet in school, two primary school
+# pupils, a secondary school student, three bricklayers, a boda-boda rider, a long-distance truck
+# driver, three fish traders, a mechanic, a tailor, a seamstress, a nurse aide, and a semi-retired
+# subsistence farmer with no formal education. The guard that holds the training cohort to twelve
+# -- insured, urban, university-educated, in a senior post -- reads `patients.json` alone, so the
+# evaluation side was never asked.
+#
+# Each takes the bracket this corpus itself gives that occupation: the commonest band among every
+# other patient who does the same work, counted across both cohorts with the top bracket left
+# out. Every one of the thirty has peers to read it from, so none of these is invented. The
+# evaluation cohort keeps no upper-income patient, which is the owner's decision, taken because
+# none of the thirty could support the label without rewriting the life underneath it.
+WHOSE_BRACKET_THEIR_WORK_CANNOT_REACH: Dict[str, str] = {
+    'EV000011': 'Low Income / Subsistence',  # subsistence farmer, semi-retired, no formal education
+    'EV000021': 'Lower-Middle Income',  # out-of-school youth at the family stall, 13
+    'EV000028': 'Low Income / Subsistence',  # civil servant in a local government office
+    'EV000041': 'Middle Income',  # fish trader, 21
+    'EV000051': 'Low Income / Subsistence',  # bricklayer
+    'EV000073': 'Low Income / Subsistence',  # primary school pupil, 8
+    'EV000077': 'Middle Income',  # boda-boda rider
+    'EV000079': 'Low Income / Subsistence',  # bricklayer
+    'EV000085': 'Low Income / Subsistence',  # tailor
+    'EV000089': 'Low Income / Subsistence',  # long-distance truck driver
+    'EV000096': 'Low Income / Subsistence',  # infant of four months
+    'EV000118': 'Low Income / Subsistence',  # primary school pupil, 12
+    'EV000122': 'Lower-Middle Income',  # primary school teacher
+    'EV000137': 'Lower-Middle Income',  # primary school teacher
+    'EV000140': 'Lower-Middle Income',  # primary school teacher
+    'EV000148': 'Middle Income',  # fish trader
+    'EV000208': 'Low Income / Subsistence',  # three years old, not yet in school
+    'EV000215': 'Lower-Middle Income',  # retired teacher
+    'EV000220': 'Lower-Middle Income',  # retired teacher
+    'EV000234': 'Lower-Middle Income',  # retired teacher
+    'EV000255': 'Lower-Middle Income',  # retired teacher
+    'EV000302': 'Low Income / Subsistence',  # nurse aide
+    'EV000303': 'Lower-Middle Income',  # retired teacher
+    'EV000316': 'Lower-Middle Income',  # primary school teacher
+    'EV000326': 'Middle Income',  # mechanic
+    'EV000340': 'Low Income / Subsistence',  # bricklayer
+    'EV000363': 'Low Income / Subsistence',  # secondary school student, 12
+    'EV000364': 'Lower-Middle Income',  # bank officer
+    'EV000376': 'Middle Income',  # fish trader
+    'EV000384': 'Lower-Middle Income',  # seamstress
+}
+
+
+def the_bracket_their_work_cannot_reach(patient: Dict[str, Any]) -> Optional[str]:
+    """The bracket a patient's work reaches, where the label sits above it.
+
+    Args:
+        patient: The patient.
+
+    Returns:
+        The bracket to write, or `None` to keep the one they have.
+    """
+    return WHOSE_BRACKET_THEIR_WORK_CANNOT_REACH.get(str(patient.get("mrn_no")))
+
+
 def the_decision_maker_their_record_shows(patient: Dict[str, Any]) -> Optional[str]:
     """Who decides, where the label says somebody who is the patient.
 
@@ -329,6 +388,10 @@ def relabelled(patient: Dict[str, Any]) -> Counter:
     if literacy:
         patient["health_literacy"] = literacy
         changed["clinical work read as clinical fluency"] += 1
+    reached = the_bracket_their_work_cannot_reach(patient)
+    if reached and sociocultural.get("socioeconomic_status") != reached:
+        sociocultural["socioeconomic_status"] = reached
+        changed["the top bracket read back to what the work reaches"] += 1
     decides = the_decision_maker_their_record_shows(patient)
     if decides and sociocultural.get("health_decision_maker") != decides:
         sociocultural["health_decision_maker"] = decides

@@ -105,7 +105,11 @@ OF_THOSE_A_LIVE_PRESENTATION = 9
 # And twenty-five more since, from the twenty re-pointed care plans and the briefs rebuilt
 # around them: a brief whose topic has moved is a brief whose fragments were drawn under the
 # topic it used to have.
-NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2938
+# And five fewer since the thirty evaluation patients left the top income bracket for the one
+# their work reaches. `authored_history` draws on the income band, so a label that moves is
+# a draw that moves -- and in these five it moved back into step with the prose already
+# stored, which is the band the fragments were drawn under in the first place.
+NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2933
 BRIEFS_A_HAND_WROTE_WITHOUT_ONE = 2
 # Rewritten notes whose weekday had to follow the segment's clock stamp afterwards.
 NOTES_PUT_ONTO_THE_STAMPED_DAY = 7

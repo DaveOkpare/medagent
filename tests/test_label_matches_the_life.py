@@ -21,6 +21,7 @@ from sampling.let_the_label_match_the_life_it_describes import (
     A_SALARIED_POST,
     NOT_DISPLACED,
     THE_BRACKET_ABOVE_SUBSISTENCE,
+    WHOSE_BRACKET_THEIR_WORK_CANNOT_REACH,
     the_bracket_a_salaried_post_rules_out,
 )
 
@@ -202,3 +203,57 @@ def test_the_rule_moves_a_lawyer_and_leaves_a_farmer(patients):
                                  "displacement_status": NOT_DISPLACED,
                                  "residence_type": "IDP / Refugee Camp Settlement"}}
     assert the_bracket_a_salaried_post_rules_out(in_camp) is None
+
+
+# --- the top income bracket, on both sides of the corpus
+def _eval_patients():
+    return json.loads((Path(__file__).resolve().parents[1] / "src" / "data"
+                       / "patient_eval.json").read_text(encoding="utf-8"))
+
+
+def test_the_evaluation_cohort_holds_no_upper_income_patient():
+    """The owner's decision: none of its thirty could support the label as its life stood."""
+    held = [one["mrn_no"] for one in _eval_patients()
+            if _social(one).get("socioeconomic_status") == SocioeconomicStatus.UPPER_INCOME.value]
+    assert held == []
+
+
+def test_the_training_cohort_still_holds_the_bracket_it_was_given():
+    """Which is why demoting the evaluation side does not take the bracket out of the corpus."""
+    patients = json.loads((Path(__file__).resolve().parents[1] / "src" / "data"
+                           / "patients.json").read_text(encoding="utf-8"))
+    held = [one["mrn_no"] for one in patients
+            if _social(one).get("socioeconomic_status") == SocioeconomicStatus.UPPER_INCOME.value]
+    assert sorted(held) == sorted(THE_UPPER_BRACKET)
+
+
+@pytest.mark.parametrize(("mrn", "band"), sorted(WHOSE_BRACKET_THEIR_WORK_CANNOT_REACH.items()))
+def test_each_demoted_patient_holds_the_band_its_work_reaches(mrn, band):
+    held = {one["mrn_no"]: _social(one).get("socioeconomic_status") for one in _eval_patients()}
+    assert held[mrn] == band
+
+
+def test_every_band_written_here_is_one_the_corpus_gives_that_work():
+    """No band is invented: each is the commonest among other patients doing the same work."""
+    from collections import Counter
+    everyone = _eval_patients() + json.loads(
+        (Path(__file__).resolve().parents[1] / "src" / "data" / "patients.json").read_text(
+            encoding="utf-8"))
+    by_work = {}
+    for one in everyone:
+        band = _social(one).get("socioeconomic_status")
+        if band == SocioeconomicStatus.UPPER_INCOME.value:
+            continue
+        by_work.setdefault(str(one.get("occupation")), Counter())[band] += 1
+    held = {one["mrn_no"]: one for one in _eval_patients()}
+    for mrn, band in WHOSE_BRACKET_THEIR_WORK_CANNOT_REACH.items():
+        peers = by_work.get(str(held[mrn].get("occupation")))
+        assert peers, f"{mrn} has no peer doing the same work"
+        assert peers.most_common(1)[0][0] == band, f"{mrn}: {peers.most_common(3)}"
+
+
+def test_no_demotion_lands_where_a_salaried_post_lifts_it_back():
+    """The two rules in this pass must not take turns on one patient, for ever."""
+    for one in _eval_patients():
+        if one["mrn_no"] in WHOSE_BRACKET_THEIR_WORK_CANNOT_REACH:
+            assert the_bracket_a_salaried_post_rules_out(one) is None, one["mrn_no"]
