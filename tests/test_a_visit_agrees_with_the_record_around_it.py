@@ -6,8 +6,11 @@ treatment failure, and PT000297's diabetic visit in a record whose neuropathy is
 
 import json
 import pathlib
+import re
 
 import pytest
+
+from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 
 from sampling.let_a_visit_agree_with_the_record_around_it import (
     AN_EVAL_RECORD,
@@ -468,3 +471,106 @@ def test_a_single_visit_record_looks_back_at_nothing(eval_chart):
     for looking_back in ("Repeat presentation", "Impression unchanged",
                          "unchanged since the last visit", "as previously prescribed"):
         assert looking_back not in written, looking_back
+
+
+A_POTASSIUM_FORBIDS_AN_INHIBITOR_ABOVE = 5.5
+A_FAILING_FILTRATION = 30.0
+A_RENIN_BLOCKER = re.compile(r"lisinopril|enalapril|ramipril|captopril|losartan|valsartan|"
+                             r"spironolacton", re.I)
+
+
+def the_last_reading_before(visits, at, wanted):
+    """The last figure of the newest panel at or before one visit that measures `wanted`."""
+    readings = []
+    for visit in visits:
+        when = days_ago(visit["metadata"]["date_offset"])
+        found = [the_figure_in(metric["observed_value"])
+                 for panel in visit.get("lab_results") or []
+                 for metric in panel.get("metrics") or []
+                 if wanted in str(metric.get("name") or "").lower()
+                 and re.match(r"\s*[\d.]", str(metric.get("observed_value") or ""))]
+        if found:
+            readings.append((when, found[-1]))
+    when = days_ago(the_visit_at(visits, at)["metadata"]["date_offset"])
+    after = sorted((one for one in readings if one[0] >= when), key=lambda one: one[0])
+    return after[0][1] if after else None
+
+
+def test_no_failing_kidney_is_given_a_drug_that_raises_its_potassium(chart):
+    """An ACE inhibitor, ARB or aldosterone antagonist needs a kidney that can clear potassium."""
+    left = []
+    for mrn, visits in chart.items():
+        for visit in visits:
+            at = visit["metadata"]["event_index"]
+            blockers = [str(one.get("drug_name")) for one in visit.get("medications") or []
+                        if A_RENIN_BLOCKER.search(str(one.get("drug_name") or ""))]
+            if not blockers:
+                continue
+            potassium = the_last_reading_before(visits, at, "potassium")
+            filtration = the_last_reading_before(visits, at, "glomerular")
+            if potassium is None or filtration is None:
+                continue
+            if potassium > A_POTASSIUM_FORBIDS_AN_INHIBITOR_ABOVE and filtration <= A_FAILING_FILTRATION:
+                left.append((mrn, at, blockers, potassium, filtration))
+    assert left == []
+
+
+def test_the_two_orders_their_own_plans_already_refused_are_gone(chart):
+    """Both plans said the inhibitor was held while the order went on giving it."""
+    for mrn, at, phrase in (("PT000013", 15, "Hold ACE inhibitor (lisinopril) now"),
+                            ("PT000034", 20, "hold ACE inhibitor today")):
+        visit = the_visit_at(chart[mrn], at)
+        assert phrase in json.dumps(visit["note"], ensure_ascii=False), (mrn, at)
+        assert not [one for one in visit["medications"]
+                    if "lisinopril" in str(one.get("drug_name") or "").lower()], (mrn, at)
+
+
+def test_a_replaced_inhibitor_leaves_the_blood_pressure_treated(chart):
+    """Each record that lost its inhibitor keeps a drug its own chart already gives it."""
+    for mrn, at, dose in (("PT000420", 2, 5.0), ("PT000260", 7, 5.0), ("PT000182", 14, 10.0)):
+        visit = the_visit_at(chart[mrn], at)
+        amlodipine = [one for one in visit["medications"]
+                      if str(one.get("drug_name")) == "amlodipine"]
+        assert amlodipine, (mrn, at)
+        assert amlodipine[0]["dosage"] == dose, (mrn, at)
+        written = json.dumps(visit["note"], ensure_ascii=False)
+        assert "lisinopril" not in written, (mrn, at)
+
+
+A_THIRD_AGENT = re.compile(r"efavirenz|dolutegravir", re.I)
+A_FAILING_VIRAL_LOAD = 1000.0
+
+
+def the_viral_load_of(visit):
+    """The viral load one visit measured, or `None`, with "<50" read as suppressed."""
+    for panel in visit.get("lab_results") or []:
+        for metric in panel.get("metrics") or []:
+            if "viral load" not in str(metric.get("name") or "").lower():
+                continue
+            written = str(metric.get("observed_value") or "")
+            found = re.search(r"([\d,]+(?:\.\d+)?)", written)
+            if found:
+                return float(found.group(1).replace(",", ""))
+    return None
+
+
+def test_the_antiretroviral_third_agent_changes_once_and_at_the_failure(chart):
+    """A regimen is replaced when it fails, and nobody is put back on one they failed."""
+    history = []
+    for visit in sorted(chart["PT000223"], key=lambda one: -days_ago(one["metadata"]["date_offset"])):
+        third = {str(one.get("drug_name")).lower() for one in visit.get("medications") or []
+                 if A_THIRD_AGENT.search(str(one.get("drug_name") or ""))}
+        if third:
+            history.append((visit["metadata"]["event_index"], sorted(third)[0],
+                            the_viral_load_of(visit)))
+    assert history, "no third agent found at all"
+    changes = [(at, was, now) for (_, was, _), (at, now, _)
+               in zip(history, history[1:]) if was != now]
+    assert len(changes) == 1, changes
+    at, was, now = changes[0]
+    assert (was, now) == ("efavirenz", "dolutegravir"), changes
+    failed = next(load for index, _, load in history if index == at)
+    assert failed is not None and failed > A_FAILING_VIRAL_LOAD, (at, failed)
+    # and the drug she failed never returns
+    assert all(drug == "dolutegravir" for index, drug, _ in history
+               if index >= at), history

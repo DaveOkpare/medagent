@@ -178,6 +178,49 @@ class AsThePassageReads(NamedTuple):
 
 
 AS_THE_PASSAGE_READS: Tuple[AsThePassageReads, ...] = (
+    # Her visit 11 calls her suppressed on a result 396 days old, thirty days before the 86,000
+    # that found the failure. The clinic could not have known, so the claim keeps its tense.
+    AsThePassageReads("PT000223", 11, "assessment",
+                      "virologically suppressed, no opportunistic infection",
+                      "virologically suppressed at last testing, no opportunistic infection"),
+    # The eight passages that name her third agent, following the regimen her loads decide.
+    AsThePassageReads("PT000223", 6, "assessment",
+                      "lamivudine and dolutegravir", "lamivudine and efavirenz"),
+    AsThePassageReads("PT000223", 6, "plan",
+                      "dolutegravir 50 mg)", "efavirenz 600 mg)"),
+    AsThePassageReads("PT000223", 17, "assessment",
+                      "lamivudine and efavirenz", "lamivudine and dolutegravir"),
+    AsThePassageReads("PT000223", 19, "assessment",
+                      "lamivudine and efavirenz", "lamivudine and dolutegravir"),
+    AsThePassageReads("PT000223", 19, "plan",
+                      "efavirenz 600 mg)", "dolutegravir 50 mg)"),
+    AsThePassageReads("PT000223", 21, "plan",
+                      "lamivudine and efavirenz as previously prescribed",
+                      "lamivudine and dolutegravir as previously prescribed"),
+    AsThePassageReads("PT000223", 23, "plan",
+                      "lamivudine and efavirenz at the current doses",
+                      "lamivudine and dolutegravir at the current doses"),
+    AsThePassageReads("PT000223", 25, "plan",
+                      "efavirenz 600 mg PO daily", "dolutegravir 50 mg PO daily"),
+    # PT000034's visit 12 raises the inhibitor at a potassium of 5.8 and a filtration rate of 7,
+    # with amlodipine already ordered beside it.
+    AsThePassageReads("PT000034", 12, "plan",
+                      "Adjust antihypertensive: increase lisinopril from 5 mg to 10 mg PO daily",
+                      "Adjust antihypertensive: hold lisinopril while the potassium is 5.8 and"
+                      " continue amlodipine 5 mg PO daily"),
+    # PT000260 is stage 4 at a potassium of 5.6, and PT000182 stage 5 with a 6.4 nine days before.
+    AsThePassageReads("PT000260", 7, "assessment",
+                      "currently on lisinopril 10 mg daily",
+                      "currently on amlodipine 5 mg daily"),
+    AsThePassageReads("PT000260", 7, "plan",
+                      "Continue lisinopril 10 mg PO once daily",
+                      "Continue amlodipine 5 mg PO once daily"),
+    AsThePassageReads("PT000182", 14, "assessment",
+                      "well controlled on lisinopril 10 mg daily",
+                      "well controlled on amlodipine 10 mg daily"),
+    AsThePassageReads("PT000182", 14, "plan",
+                      "Continue lisinopril 10 mg oral once daily for hypertension",
+                      "Continue amlodipine 10 mg oral once daily for hypertension"),
     # PT000298's hepatitis C course runs backwards. Her visit 1, three years ago, has her adherent
     # to a twelve-week course of sofosbuvir/daclatasvir -- while ordering no drug at all -- where
     # visit 2 two years ago says she is "not yet on antiviral treatment", visit 7 has her waiting
@@ -472,7 +515,50 @@ AS_THE_REGIMEN_IS_WRITTEN: Tuple[AsTheRegimenIsWritten, ...] = (
     AsTheRegimenIsWritten("PT000223", 14, "Efavirenz", {
         "drug_name": "dolutegravir", "dosage": 50.0, "dosage_unit": "mg", "route": "oral",
         "frequency": "once daily", "duration": "long-term", "adherence_status_verified": True}),
+    # Her third agent changes four times across the record -- efavirenz, dolutegravir, efavirenz,
+    # dolutegravir, efavirenz -- and her own viral loads say it changes once. She suppresses on
+    # efavirenz from visit 2 (200 copies) to visit 11, fails at visit 12 (86,000), which is where
+    # a first line is replaced, and comes back down on the second line to 1,500, then under 50.
+    # So visit 6, suppressed at under 20, keeps the drug that suppressed it, and the five visits
+    # after the failure keep the drug that followed it: nobody is put back on a regimen they
+    # failed. Visit 14 above was settled before the loads were read, and agrees.
+    AsTheRegimenIsWritten("PT000223", 6, "dolutegravir", {
+        "drug_name": "Efavirenz", "dosage": 600.0, "dosage_unit": "mg", "route": "oral",
+        "frequency": "once daily", "duration": "long-term", "adherence_status_verified": True}),
+    AsTheRegimenIsWritten("PT000223", 17, "Efavirenz", {
+        "drug_name": "dolutegravir", "dosage": 50.0, "dosage_unit": "mg", "route": "oral",
+        "frequency": "once daily", "duration": "long-term", "adherence_status_verified": True}),
+    AsTheRegimenIsWritten("PT000223", 19, "Efavirenz", {
+        "drug_name": "dolutegravir", "dosage": 50.0, "dosage_unit": "mg", "route": "oral",
+        "frequency": "once daily", "duration": "long-term", "adherence_status_verified": True}),
+    AsTheRegimenIsWritten("PT000223", 21, "Efavirenz", {
+        "drug_name": "dolutegravir", "dosage": 50.0, "dosage_unit": "mg", "route": "oral",
+        "frequency": "once daily", "duration": "long-term", "adherence_status_verified": True}),
+    AsTheRegimenIsWritten("PT000223", 23, "Efavirenz", {
+        "drug_name": "dolutegravir", "dosage": 50.0, "dosage_unit": "mg", "route": "oral",
+        "frequency": "once daily", "duration": "long-term", "adherence_status_verified": True}),
+    AsTheRegimenIsWritten("PT000223", 25, "Efavirenz", {
+        "drug_name": "dolutegravir", "dosage": 50.0, "dosage_unit": "mg", "route": "oral",
+        "frequency": "once daily", "duration": "long-term", "adherence_status_verified": True}),
     AsTheRegimenIsWritten("PT000297", 12, "metformin", None),
+    # An angiotensin-converting-enzyme inhibitor raises potassium, and a failing kidney cannot
+    # clear what it raises. Six orders keep one where the last potassium recorded at or before
+    # the visit is above 5.5 and the filtration rate is 24 or less. Two of the six are already
+    # refused by the plan beside them, which says the inhibitor is held, so the order is all that
+    # still gives it; the other four are replaced by the calcium-channel blocker each of these
+    # records already uses, at the dose it writes for it.
+    AsTheRegimenIsWritten("PT000013", 15, "lisinopril", None),
+    AsTheRegimenIsWritten("PT000034", 20, "lisinopril", None),
+    AsTheRegimenIsWritten("PT000034", 12, "lisinopril", None),
+    AsTheRegimenIsWritten("PT000420", 2, "lisinopril", {
+        "drug_name": "amlodipine", "dosage": 5.0, "dosage_unit": "mg", "route": "oral",
+        "frequency": "once daily", "duration": "long-term", "adherence_status_verified": True}),
+    AsTheRegimenIsWritten("PT000260", 7, "lisinopril", {
+        "drug_name": "amlodipine", "dosage": 5.0, "dosage_unit": "mg", "route": "oral",
+        "frequency": "once daily", "duration": "long-term", "adherence_status_verified": True}),
+    AsTheRegimenIsWritten("PT000182", 14, "lisinopril", {
+        "drug_name": "amlodipine", "dosage": 10.0, "dosage_unit": "mg", "route": "oral",
+        "frequency": "once daily", "duration": "long-term", "adherence_status_verified": True}),
 )
 
 
