@@ -1,8 +1,8 @@
 """Let a planned visit be dated after the one before it.
 
 `EncounterPlanItem.planned_date_offset` is supposed to run from oldest to most recent across a
-patient's timeline, and `audit_emr_content` checks it. Two records break it, both the same way and
-both by two days: PT000220's visit 24 is dated "-8 weeks" where its visit 23 reads "-54 days", and
+patient's timeline, and `audit_emr_content` checks it. Three records break it. Two do so the same
+way and both by two days: PT000220's visit 24 is dated "-8 weeks" where its visit 23 reads "-54 days", and
 PT000310's visit 13 does the same against its visit 12.
 
 Fifty-six days and fifty-four days are the same fortnight written two ways, so this is the coarse
@@ -21,6 +21,15 @@ The date that moves is the coarse one, forward to the next step the record leave
   15's own admission, so the presentation takes "-7 weeks" and the review moves off it to
   "-45 days". Its summary says "6 months after" and its subjective "7 days ago", neither of which
   a four-day move disturbs.
+
+The third is not a vocabulary collision but an effect dated before its cause, so it moves the
+other way about. PT000440's visit 4 is the chronic osteomyelitis of the tibia that
+`let_the_record_say_what_took_the_limb` names as what took her limb; visit 5 is the prosthetic
+review that follows the amputation, and it is dated four days earlier. Here the fine date is the
+one that moves, and backwards: visit 3 sits at 426 days and visit 5 at 335, so visit 4 takes
+"-13 months" and the sinus discharging "for 6 weeks" leads into an amputation two months later.
+Her visits 8 and 9 are three days out of step the same way, which no check of this corpus reads
+and which carries no causal claim, so they are left.
 
 Both the plan's offset and the record's own are written, because the audit reads the plan as
 authoritative and auto-fixes the record from it.
@@ -63,6 +72,24 @@ AS_THE_VISIT_IS_DATED: Dict[str, Tuple[AsTheVisitIsDated, ...]] = {
         AsTheVisitIsDated("PT000310", 14, "-7 weeks", "-45 days"),
         AsTheVisitIsDated("PT000310", 13, "-8 weeks", "-7 weeks"),
     ),
+    "eval": (),
+}
+# The rows above move a coarse date forward a few days off an exact one it collided with. This one
+# moves an exact date backwards two months, because what is wrong is not the vocabulary but the
+# order: the cause is dated after its effect, and the room to put it right is behind.
+AS_A_CAUSE_IS_DATED_BEFORE_ITS_EFFECT: Dict[str, Tuple[AsTheVisitIsDated, ...]] = {
+    "train": (
+        AsTheVisitIsDated("PT000440", 4, "-331 days", "-13 months"),
+    ),
+    "eval": (),
+}
+# A clinic visit dated inside one of its own record's ward stays would put the patient in two
+# places, and nothing in this corpus does. PT000291 looked like it: her visit 9 is an outpatient
+# impetigo review at 91 days and her visit 10 a five-day admission "-3 months" later. But three
+# coarse months is 90 days here, not 91, so the review is the day before the admission rather than
+# inside it, which is where a review belongs. The roster stays empty until a record earns a row.
+AS_A_CLINIC_VISIT_IS_MOVED_OFF_A_WARD_STAY: Dict[str, Tuple[AsTheVisitIsDated, ...]] = {
+    "train": (),
     "eval": (),
 }
 
@@ -134,7 +161,8 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     records = json.loads(record_path.read_text(encoding="utf-8"))
     by_record = {record["mrn_no"]: record for record in records}
     written = 0
-    for row in AS_THE_VISIT_IS_DATED[cohort]:
+    for row in (AS_THE_VISIT_IS_DATED[cohort] + AS_A_CAUSE_IS_DATED_BEFORE_ITS_EFFECT[cohort]
+                + AS_A_CLINIC_VISIT_IS_MOVED_OFF_A_WARD_STAY[cohort]):
         event = the_visit_at(chart.get(row.mrn) or [], row.at)
         item = the_plan_item_at(by_record.get(row.mrn) or {}, row.at)
         if event is None or item is None:

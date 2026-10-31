@@ -14,7 +14,7 @@ did. Three readings come out of that comparison:
   admission and 192 at discharge, so they rose.
 - The direction is right and a figure was never drawn. PT000426's CRP fell, but from 293 mg/L to
   67 mg/L, not from 40 mg/L to 60 mg/L; the 40 and the 60 are in no panel of that admission.
-- Neither: the analyte did not move at all. PT001375's creatinine is 0.24 mg/dL at every one of
+- Neither: the analyte did not move at all. PT001375's creatinine is 0.60 mg/dL at every one of
   five draws, so it neither fell nor rose, and the clause says so.
 
 Nothing is invented. Every figure written here is read from a panel of the same visit, and where
@@ -185,13 +185,13 @@ AS_THE_TREND_IS_REDRAWN: Dict[str, Tuple[AsTheTrendIsRedrawn, ...]] = {
         AsTheTrendIsRedrawn(
             "PT001298", 1,
             "creatinine fell from 0.24 mg/dL on admission to 0.95 mg/dL",
-            "creatinine rose from 0.24 mg/dL on admission to 1.06 mg/dL by day 4",
-            "the draws run 0.24, 0.24, 1.09, 1.06, 1.03"),
+            "creatinine rose from 0.92 mg/dL on admission to 1.06 mg/dL by day 4",
+            "the draws run 0.92, 0.92, 1.09, 1.06, 1.03"),
         AsTheTrendIsRedrawn(
             "PT001375", 1,
             "creatinine fell from 0.24 mg/dL to 0.55 mg/dL",
-            "creatinine remained at 0.24 mg/dL",
-            "all five draws read 0.24"),
+            "creatinine remained at 0.60 mg/dL",
+            "all five draws read 0.60"),
     ),
     "eval": (
         AsTheTrendIsRedrawn(

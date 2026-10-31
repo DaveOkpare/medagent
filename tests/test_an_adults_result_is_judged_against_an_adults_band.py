@@ -10,6 +10,9 @@ import re
 
 import pytest
 
+from sampling.let_an_adults_kidney_be_measured_as_an_adults import (
+    AN_ADULTS_FLOOR_IS_AT_LEAST as AN_ADULTS_CREATININE_FLOOR,
+)
 from sampling.let_an_adults_result_be_judged_against_an_adults_band import (
     AN_ADULT,
     A_BAND_MUST_BE_USED,
@@ -107,23 +110,32 @@ def test_every_flag_agrees_with_the_band_printed_beside_it(cohorts):
     assert wrong == []
 
 
-def test_each_low_creatinine_the_pass_leaves_is_still_there_and_still_low(cohorts):
-    """Corpus-wide 204 adult creatinines sit under their own floor; these five visits are the ones
-    this pass's band move exposed, and it deliberately moves the band and not the figure."""
+def test_the_pass_leaves_no_low_creatinine_behind(cohorts):
+    """The six this pass once deferred are lifted by the pass that measured the whole class.
+
+    This pass moves a band and not a figure, so when its band move exposed six creatinines no
+    adult band could call normal it left them and said so. `CREATININES_WHOSE_FIGURE_IS_ALSO_A_CHILDS`
+    records that it found six; `let_an_adults_kidney_be_measured_as_an_adults` lifts every adult
+    creatinine under forty micromoles a litre, those six among them.
+    """
+    assert AS_A_LOW_CREATININE_IS_LEFT == ()
+    assert CREATININES_WHOSE_FIGURE_IS_ALSO_A_CHILDS == 6
     charts = {mrn: visits for chart, _ in cohorts for mrn, visits in chart.items()}
-    readings = 0
-    for mrn, at, reading in AS_A_LOW_CREATININE_IS_LEFT:
+    for mrn, at in (("PT000779", 1), ("PT000998", 1), ("PT000998", 2),
+                    ("PT001241", 1), ("PT001443", 1)):
         visit = next(one for one in charts[mrn]
                      if (one.get("metadata") or {}).get("event_index") == at)
-        found = [metric for metric in every_metric_of(visit)
-                 if metric.get("name") == "Creatinine" and metric.get("observed_value") == reading]
-        assert found, (mrn, at, reading)
-        readings += len(found)
-        for metric in found:
+        for metric in every_metric_of(visit):
+            if metric.get("name") != "Creatinine":
+                continue
             band = A_BAND.search(str(metric["reference_range"]))
-            assert float(A_FIGURE.search(reading).group(0)) < float(band.group(1))
+            figure = A_FIGURE.search(str(metric["observed_value"]))
+            if band is None or figure is None:
+                continue
+            # the lifting pass guarantees no adult figure under forty micromoles a litre; a
+            # figure between forty and the band's floor is low-normal and stays
+            assert float(figure.group(0)) >= AN_ADULTS_CREATININE_FLOOR, (mrn, at, metric)
             assert metric["reference_range"] != A_CHILDS_BAND["Creatinine"]
-    assert readings == CREATININES_WHOSE_FIGURE_IS_ALSO_A_CHILDS
 
 
 def test_the_wider_low_creatinine_class_is_the_size_the_docstring_counted(cohorts):

@@ -470,14 +470,14 @@ AS_THE_RECORD_HOLDS_IT: Tuple[AsTheRecordHoldsIt, ...] = (
         15,
         'plan',
         'Continue current DAA regimen (sofosbuvir/velpatasvir 400\u202fmg PO daily).',
-        'No antiviral is given: the twenty-four week course of sofosbuvir/daclatasvir finished five months ago and the virus is undetectable.',
+        'No antiviral is given: the twelve-week course of sofosbuvir/daclatasvir finished five months ago and the virus is undetectable.',
         'the course her cirrhosis was given is over by this visit'),
     AsTheRecordHoldsIt(
         'PT000298',
         18,
         'plan',
         'Direct‑acting antiviral therapy: discuss eligibility for a 12‑week course of sofosbuvir/daclatasvir at next visit;',
-        'Direct-acting antiviral therapy: the twenty-four week course was completed and the virus is undetectable;',
+        'Direct-acting antiviral therapy: the twelve-week course was completed and the virus is undetectable;',
         'she has been treated, so there is no eligibility left to discuss'),
     # A fourteen-year-old Jehovah's Witness whose record says sixteen times that he has never
     # drunk -- "he has never consumed alcohol", "under‑age", his parents confirming complete

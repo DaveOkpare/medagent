@@ -71,20 +71,14 @@ THE_VISITS_THEY_SIT_IN = 34
 OF_THOSE_CALLED_ABNORMAL_ONLY_BY_THAT_BAND = 35
 OF_THOSE_CALLED_NORMAL_BY_A_BAND_THAT_DID_NOT_APPLY = 44
 CREATININES_WHOSE_FIGURE_IS_ALSO_A_CHILDS = 6
-# The six readings sit in five visits, because PT001241's panel records its 37 twice. Each is a
-# creatinine this pass gave an adult's band and whose figure no adult band can call normal, named
-# as the record, the visit and the reading.
-AS_A_LOW_CREATININE_IS_LEFT: Tuple[Tuple[str, int, str], ...] = (
-    ("PT000779", 1, "34 umol/L"),
-    ("PT000998", 1, "40 umol/L"),
-    ("PT000998", 2, "40 umol/L"),
-    ("PT001241", 1, "37 \u00b5mol/L"),
-    ("PT001443", 1, "36 \u00b5mol/L"),
-)
-# Corpus-wide, 204 adult creatinines sit under the floor of whatever band is printed beside them,
-# in both milligrams per decilitre and micromoles; the six above are only the ones this pass's own
-# band move exposed, and the rest are a class of their own.
-ADULT_CREATININES_UNDER_THEIR_OWN_FLOOR = 204
+# This pass once left six readings whose figure no adult band can call normal, the ones its own
+# band move exposed, because the wider class they belong to had not been measured. It has been:
+# `let_an_adults_kidney_be_measured_as_an_adults` lifts every adult creatinine under forty
+# micromoles a litre, series by series, and those six are among them, so nothing is left here.
+AS_A_LOW_CREATININE_IS_LEFT: Tuple[Tuple[str, int, str], ...] = ()
+# What remains under the floor of its own band is low-normal, which is what a small elderly adult
+# measures, and 91 adult readings sit there.
+ADULT_CREATININES_UNDER_THEIR_OWN_FLOOR = 91
 
 
 def the_years_before(offset: Any) -> float:

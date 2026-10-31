@@ -143,6 +143,9 @@ A_CHRONIC_ILLNESS_THE_RECORD_CARRIES: Dict[str, Tuple[str, ...]] = {
     "PT001308": ("Mixed dementia (Alzheimer's and vascular)",),
     # A manic episode admitted and treated, on a chart that never lists the illness.
     "PT000406": ("Bipolar Disorder",),
+    # A schizophrenia diagnosed at the first visit and treated with risperidone at both, on a
+    # problem list that carries nothing at all.
+    "PT001435": ("Schizophrenia",),
     # A ventricular septal defect, reported and measured and treated with furosemide.
     "PT000064": ("Congenital heart disease",),
     "PT000160": ("Congenital heart disease",),

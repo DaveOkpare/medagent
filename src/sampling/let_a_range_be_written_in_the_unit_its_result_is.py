@@ -9,7 +9,7 @@ fifty-one of them carry a flag the band denies: a normal child's creatinine of 2
 raised, a normal haemoglobin of 14 g/dL called abnormal.
 
 The result is the side that stays. Its figure is what the note quotes -- "renal function remained
-stable (creatinine 0.81 mg/dL)", "creatinine fell to 0.24 mg/dL", "electrolytes and creatinine
+stable", "creatinine remained at 0.60 mg/dL", "electrolytes and creatinine
 normalised (creatinine 0.65 mg/dL)" -- while not one note in either cohort quotes a band in grams
 per litre, micromoles per litre or litres per litre. Moving the figure would leave those sentences
 contradicting the panel they read from; moving the band changes nothing anybody wrote down.

@@ -20,6 +20,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from data.corpus_files import DATA_DIR
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_a_planned_visit_be_dated_after_the_one_before_it import (
+    AS_A_CAUSE_IS_DATED_BEFORE_ITS_EFFECT,
+    AS_A_CLINIC_VISIT_IS_MOVED_OFF_A_WARD_STAY,
     AS_THE_VISIT_IS_DATED, CHART_FILES, RECORD_FILES, WHERE_THE_PLAN_DATES_IT,
     WHERE_THE_RECORD_DATES_IT, dated, it_runs_backwards, the_plan_item_at, the_visit_at)
 
@@ -28,7 +30,15 @@ THE_CHARTS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8
 THE_RECORDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
                for cohort, filename in RECORD_FILES.items()}
 A_RECORD_WORTH_TRUSTING = 1900
-EVERY_ROW = [(cohort, row) for cohort, rows in AS_THE_VISIT_IS_DATED.items() for row in rows]
+A_COLLISION_MOVED_FORWARD = [(cohort, row) for cohort, rows in AS_THE_VISIT_IS_DATED.items()
+                             for row in rows]
+AN_ORDER_PUT_RIGHT = [(cohort, row)
+                      for cohort, rows in AS_A_CAUSE_IS_DATED_BEFORE_ITS_EFFECT.items()
+                      for row in rows]
+A_CLINIC_VISIT_MOVED_OFF_A_BED = [(cohort, row)
+                                  for cohort, rows in AS_A_CLINIC_VISIT_IS_MOVED_OFF_A_WARD_STAY.items()
+                                  for row in rows]
+EVERY_ROW = A_COLLISION_MOVED_FORWARD + AN_ORDER_PUT_RIGHT + A_CLINIC_VISIT_MOVED_OFF_A_BED
 
 
 def the_stays_of(cohort, mrn, apart_from):
@@ -82,11 +92,28 @@ def test_every_measured_visit_is_already_dated_the_new_way(cohort, row):
     assert event["metadata"][WHERE_THE_RECORD_DATES_IT] == row.instead
 
 
-@pytest.mark.parametrize("cohort, row", EVERY_ROW, ids=lambda row: getattr(row, "mrn", row))
+@pytest.mark.parametrize("cohort, row", A_COLLISION_MOVED_FORWARD,
+                         ids=lambda row: getattr(row, "mrn", row))
 def test_every_re_dated_visit_moved_forward_and_not_far(cohort, row):
     """A coarse offset colliding with an exact one is days wide, not weeks."""
     assert days_ago(row.instead) < days_ago(row.was)
     assert days_ago(row.was) - days_ago(row.instead) <= 14
+
+
+@pytest.mark.parametrize("cohort, row", AN_ORDER_PUT_RIGHT,
+                         ids=lambda row: getattr(row, "mrn", row))
+def test_every_cause_now_predates_the_visit_it_caused(cohort, row):
+    """A cause dated after its effect moves back behind it, and stays behind the visit before."""
+    assert days_ago(row.instead) > days_ago(row.was)
+    numbered = sorted((event["metadata"]["event_index"],
+                       days_ago(event["metadata"][WHERE_THE_RECORD_DATES_IT]))
+                      for event in THE_CHARTS[cohort][row.mrn])
+    moved = days_ago(row.instead)
+    # the visit it now follows is older than it, and every visit numbered after it is newer
+    before = max((when for at, when in numbered if at < row.at), default=None)
+    after = max((when for at, when in numbered if at > row.at), default=None)
+    assert before is None or before > moved, (row.mrn, before, moved)
+    assert after is None or after < moved, (row.mrn, after, moved)
 
 
 @pytest.mark.parametrize("cohort, row", EVERY_ROW, ids=lambda row: getattr(row, "mrn", row))
@@ -128,3 +155,20 @@ def test_a_visit_dated_neither_way_is_refused():
     with pytest.raises(ValueError, match="neither of them"):
         dated({"metadata": {WHERE_THE_RECORD_DATES_IT: "-3 years"}},
               {WHERE_THE_PLAN_DATES_IT: "-3 years"}, row)
+
+
+def test_no_clinic_visit_sits_inside_a_ward_stay_of_its_own_record():
+    """Nothing is listed to move off a bed, because no outpatient visit sits on one.
+
+    PT000291 read like the exception -- an outpatient review at 91 days against a five-day
+    admission "-3 months" later -- until the offsets were parsed: three coarse months is 90 days
+    here, so the review is the day before the admission and not inside it. A row belongs in this
+    roster when a cohort scan finds a clinic visit whose own record has it in a bed, and the test
+    below is what such a row would have to satisfy.
+    """
+    assert A_CLINIC_VISIT_MOVED_OFF_A_BED == []
+    for cohort, row in A_CLINIC_VISIT_MOVED_OFF_A_BED:
+        was = days_ago(row.was)
+        assert days_ago(row.instead) != was
+        assert any(discharged <= was <= admitted
+                   for admitted, discharged in the_stays_of(cohort, row.mrn, row.at)), row.mrn

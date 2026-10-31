@@ -178,6 +178,121 @@ class AsThePassageReads(NamedTuple):
 
 
 AS_THE_PASSAGE_READS: Tuple[AsThePassageReads, ...] = (
+    # PT000298's hepatitis C course runs backwards. Her visit 1, three years ago, has her adherent
+    # to a twelve-week course of sofosbuvir/daclatasvir -- while ordering no drug at all -- where
+    # visit 2 two years ago says she is "not yet on antiviral treatment", visit 7 has her waiting
+    # for it and visit 9 starts it. One visit against three, and against its own empty order list.
+    AsThePassageReads("PT000298", 1, "subjective",
+                      "She has been taking the prescribed sofosbuvir/daclatasvir once daily and"
+                      " says she tolerates it well with no side‑effects",
+                      "She has not started antiviral treatment and says she has had no new"
+                      " symptoms"),
+    AsThePassageReads("PT000298", 1, "assessment",
+                      "The patient is adherent to a 12‑week course of sofosbuvir/daclatasvir and",
+                      "The patient is not yet on antiviral treatment and"),
+    # The same visit's plan says so itself -- "Antiviral treatment is not started yet" -- and then
+    # asks hepatology about a response to a treatment she has not had.
+    AsThePassageReads("PT000298", 1, "plan",
+                      "Refer to hepatology for assessment of treatment response and consideration"
+                      " of treatment completion testing",
+                      "Refer to hepatology for assessment of treatment eligibility and"
+                      " consideration of when to start"),
+    # Visit 9 started that course 331 days ago and it runs twelve weeks, so visit 11 at 274 days
+    # is inside it and continues it rather than beginning it again.
+    AsThePassageReads("PT000298", 11, "hospital_course_narrative",
+                      "the multidisciplinary team initiated sofosbuvir/daclatasvir",
+                      "the multidisciplinary team continued sofosbuvir/daclatasvir"),
+    # The course visits 9 and 11 both write is twelve weeks long, and two sentences of hers call it
+    # twenty-four. `let_a_note_claim_only_what_its_record_holds` authored both and now writes the
+    # length right, which settles visit 15; visit 18's copy is already in the chart and comes here.
+    # Ending the course 247 days ago does put it five months before visit 15, so the month it
+    # states was right and only the length was not.
+    AsThePassageReads("PT000298", 18, "plan",
+                      "the twenty-four week course was completed",
+                      "the twelve-week course was completed"),
+    # EV000309's two visits score the Edinburgh scale at 14 and at 16 and call the lower one
+    # moderate and the higher one mild. Thirteen to fourteen is the mild band and fifteen to
+    # nineteen the moderate one, so the labels follow their own figures.
+    AsThePassageReads("EV000309", 1, "assessment",
+                      "Post‑partum depression, moderate severity",
+                      "Post‑partum depression, mild severity"),
+    AsThePassageReads("EV000309", 2, "objective",
+                      "score is 16, consistent with mild postpartum depress",
+                      "score is 16, consistent with moderate postpartum depress"),
+    AsThePassageReads("EV000309", 2, "assessment",
+                      "consistent with mild postpartum depression",
+                      "consistent with moderate postpartum depression"),
+    # EV000228 holds one visit, and its own subjective says "This is her first such illness".
+    # Four templated phrases around it look back at a visit the record does not have.
+    AsThePassageReads("EV000228", 1, "assessment",
+                      "Repeat presentation of coryzal symptoms",
+                      "Presentation of coryzal symptoms"),
+    AsThePassageReads("EV000228", 1, "assessment",
+                      "Impression unchanged: Acute viral", "Impression: Acute viral"),
+    AsThePassageReads("EV000228", 1, "objective",
+                      "Weight 2.9 kg (unchanged since the last visit)", "Weight 2.9 kg"),
+    AsThePassageReads("EV000228", 1, "plan",
+                      "1. Continue paracetamol 45 mg orally four times daily for three days"
+                      " (as previously prescribed).",
+                      "1. Give paracetamol 45 mg orally four times daily for three days."),
+    # EV000221 is twelve days old at her only visit with a five-day rash, and its diagnosis reads
+    # "Atopic dermatitis (flare)" where a flare is a return of something that has gone before. The
+    # word has four homes -- the diagnosis, the assessment, the timeline's own highlight and the
+    # summary a chat segment quotes -- and that segment is itself built on "a past visit" this
+    # record does not hold, so the word is the smaller half of the fault and it is left for the
+    # pass that can reach a segment's premise.
+    # EV000380's registered conditions are asthma alone and her header has her pregnant, so the
+    # HIV and the diabetes this assessment lists are the two nothing else in her record holds.
+    AsThePassageReads("EV000380", 1, "assessment",
+                      "chronic asthma, HIV infection, type\u20112 diabetes and pregnancy",
+                      "chronic asthma and pregnancy"),
+    # The two Down syndrome records whose working life is written out in prose as well.
+    AsThePassageReads("PT000200", 1, "subjective",
+                      "a 51‑year‑old retired government worker",
+                      "a 51‑year‑old man retired from a sheltered workshop"),
+    AsThePassageReads("PT000031", 3, WHERE_THE_PLAN_SUMS_IT_UP,
+                      "since retiring from her food stall",
+                      "since retiring from the sheltered workshop"),
+    # Insulin is given in units. Two passages give PT000134's glargine a milligram dose and the
+    # gastrointestinal counselling that belongs to metformin; her own orders read 8 units once
+    # daily at this visit and 10 units once daily at visit 10.
+    AsThePassageReads("PT000134", 4, "assessment",
+                      "(insulin glargine 1 g BID)",
+                      "(insulin glargine 8 units once daily)"),
+    AsThePassageReads("PT000134", 4, "plan",
+                      "Increase insulin glargine to 1000 mg twice daily (max tolerated) with"
+                      " counselling on gastrointestinal side‑effects.",
+                      "Increase insulin glargine to 10 units once daily, with counselling on"
+                      " recognising and treating hypoglycaemia."),
+    # Early-onset schizophrenia begins in childhood or adolescence; PT001435 is thirty-three. And
+    # the risperidone his notes call reduced runs 0.5 mg once daily at visit 1 and 1 mg once daily
+    # at visit 2, which is the increase the side effects beside it follow from.
+    AsThePassageReads("PT001435", 1, "assessment",
+                      "Early‑onset schizophrenia", "Schizophrenia"),
+    AsThePassageReads("PT001435", 2, "subjective",
+                      "the clinician reduced the risperidone dose",
+                      "the clinician raised the risperidone dose"),
+    AsThePassageReads("PT001435", 2, "assessment",
+                      "after the recent reduction in risperidone dose",
+                      "after the recent increase in risperidone dose"),
+    # PT001279 is fifty-eight, and her own discharge advice is on smoking cessation, so the word
+    # that does not fit is the age one.
+    AsThePassageReads("PT001279", 1, "assessment", "in a young smoker", "in a smoker"),
+    # PT001234 was bitten on the lower leg, which is where her note records the lacerations.
+    AsThePassageReads("PT001234", 1, WHERE_THE_PLAN_SUMS_IT_UP,
+                      "lacerations to the face and hands",
+                      "lacerations to the lower leg"),
+    # PT000313's own visit 7 states what suppression is for hepatitis B -- a DNA load under 20 --
+    # and the panel this passage reads from records 1,500. The corpus calls that low-level
+    # viraemia, in those words, for a hepatitis B load of 1,800.
+    AsThePassageReads("PT000313", 20, "assessment",
+                      "is virologically suppressed with a DNA load of 1,500 IU per millilitre",
+                      "shows low‑level viraemia with a DNA load of 1,500 IU per millilitre"),
+    # Three records share one hepatitis C template at 840,000 IU/mL. PT000210 calls that figure
+    # high-level viraemia, which is what it is; this one calls it the opposite.
+    AsThePassageReads("PT000273", 10, "assessment",
+                      "with a low‑level viraemia (HCV RNA 840,000 IU/mL)",
+                      "with a high‑level viraemia (HCV RNA 840,000 IU/mL)"),
     AsThePassageReads(
         "PT000223", 14, "assessment",
         "who remains virologically suppressed (viral load <20 copies/mL) and immunologically "
@@ -382,6 +497,11 @@ AS_THE_HIGHLIGHT_READS: Tuple[AsTheHighlightReads, ...] = (
                         "Blood Glucose and HbA1c: Random glucose 5.6 mmol/L, HbA1c 5.6 %"),
     AsTheHighlightReads("PT000297", 12, "medication_highlights",
                         "metformin 1000 mg twice daily", NOTHING_AT_ALL),
+    AsTheHighlightReads("PT001234", 1, "note_highlights",
+                        "Multiple deep lacerations to the face and hands with tissue loss,"
+                        " active bleeding, no bone exposure",
+                        "Multiple deep lacerations to the lower leg with tissue loss,"
+                        " active bleeding, no bone exposure"),
 )
 
 # The visits whose metadata names a condition the record does not register, and what it becomes.
@@ -404,6 +524,10 @@ AS_THE_QUOTE_IS_CARRIED: Dict[str, Tuple[Tuple[str, str], ...]] = {
         ("SEG-01 (Diabetic Peripheral Neuropathy)",
          f"SEG-01 ({A_NEUROPATHY_THE_RECORD_REGISTERS})"),
     ),
+    # PT001234's first segment quotes her summary, so the leg her note records follows here too.
+    "PT001234": (
+        ("lacerations to the face and hands", "lacerations to the lower leg"),
+    ),
 }
 PAST_SESSIONS_FILE = "past_session_summaries.json"
 
@@ -420,8 +544,25 @@ class AsAHeaderFieldReads(NamedTuple):
 # PT001354's two ward narratives both open "Agnes Chebet, a 45-year-old physiotherapist", and her
 # education is already the tertiary one `education_for_occupation` asks a physiotherapist for, so
 # the header is the one place the other trade is written.
+# Five records carry Down syndrome. Three of them read as one life: PT000236 is an infant,
+# PT000371 "works part-time at a supported employment program (bakery assistant)" and PT000211 is
+# "retired, formerly worked in a sheltered workshop". The other two were given an independent
+# career -- a government post and a food stall of her own -- and both already carry
+# `has_disability`, so the occupation is the one field drawn from the generic adult pool. It comes
+# to the wording the corpus already uses for the two that read.
+AS_A_SHELTERED_WORKING_LIFE = "Retired, formerly worked in a sheltered workshop"
 AS_A_HEADER_FIELD_READS: Tuple[AsAHeaderFieldReads, ...] = (
     AsAHeaderFieldReads("PT001354", "occupation", "Business consultant", "Physiotherapist"),
+)
+# A header the notes contradict is settled by the notes, which is the roster above. These two are
+# the other way about: the header and the notes agree, and what they agree on is a working life
+# the condition on the problem list does not allow, so there is nothing in the record to read the
+# new value off and the corpus's own wording for the records that do read supplies it.
+AS_A_WORKING_LIFE_IS_WRITTEN: Tuple[AsAHeaderFieldReads, ...] = (
+    AsAHeaderFieldReads("PT000200", "occupation", "Retired government worker",
+                        AS_A_SHELTERED_WORKING_LIFE),
+    AsAHeaderFieldReads("PT000031", "occupation", "Retired, previously ran a small food stall",
+                        AS_A_SHELTERED_WORKING_LIFE),
 )
 
 
@@ -620,6 +761,47 @@ def coded_as_the_record_registers(visit: Dict[str, Any], item: Optional[Dict[str
     return changed
 
 
+class AsADiagnosisIsNamed(NamedTuple):
+    """One visit's diagnosis, and the two names for it."""
+
+    mrn: str
+    at: int
+    was: str
+    instead: str
+
+
+# Early-onset schizophrenia begins in childhood or adolescence, and PT001435 is thirty-three, so
+# the qualifier goes and the code it is coded with stays.
+AS_A_DIAGNOSIS_IS_NAMED: Tuple[AsADiagnosisIsNamed, ...] = (
+    AsADiagnosisIsNamed("PT001435", 1, "Schizophrenia, unspecified (early onset)",
+                        "Schizophrenia, unspecified"),
+)
+
+
+def named_as_the_record_registers(visit: Dict[str, Any], row: AsADiagnosisIsNamed) -> bool:
+    """Rename one visit's diagnosis, leaving every other field of it alone, in place.
+
+    Args:
+        visit: The visit whose diagnosis is renamed.
+        row: The record number, the visit, the name held and the name it takes.
+
+    Returns:
+        Whether it was renamed, which is `False` once it already reads the new way.
+
+    Raises:
+        ValueError: Where the visit holds neither name.
+    """
+    held = (visit.get("metadata") or {}).get("diagnoses") or ()
+    for diagnosis in held:
+        if diagnosis.get("name") == row.was:
+            diagnosis["name"] = row.instead
+            return True
+    if any(one.get("name") == row.instead for one in held):
+        return False
+    msg = f"{row.mrn} visit {row.at} holds neither name of {row.was!r}"
+    raise ValueError(msg)
+
+
 def the_highlight_read_as_the_record_does(item: Dict[str, Any], row: AsTheHighlightReads) -> bool:
     """Write one plan item's highlights as the record around them reads, in place.
 
@@ -760,6 +942,50 @@ def pointed_at_the_visit_it_means(held: Dict[str, Any], row: AsACitationPoints) 
     raise ValueError(msg)
 
 
+AN_EVAL_RECORD = "EV"
+EVAL_CHART_FILE = "emr_eval.json"
+
+
+def _eval_passages(dry_run: bool) -> Dict[str, int]:
+    """Read the eval cohort's listed passages as the records around them do.
+
+    The rosters above are keyed by record number and all but one of them name a train record, so
+    the eval cohort needs only the passages: its charts live in their own file.
+
+    Args:
+        dry_run: Report without writing.
+
+    Returns:
+        How many passages were corrected.
+
+    Raises:
+        ValueError: Where a listed visit is no longer in the cohort.
+    """
+    rows = [row for row in AS_THE_PASSAGE_READS if row.mrn.startswith(AN_EVAL_RECORD)]
+    named = [row for row in AS_A_DIAGNOSIS_IS_NAMED if row.mrn.startswith(AN_EVAL_RECORD)]
+    if not rows and not named:
+        return {}
+    chart = json.loads((DATA_DIR / EVAL_CHART_FILE).read_text(encoding="utf-8"))
+
+    def visit_of(mrn: str, at: int) -> Dict[str, Any]:
+        visit = the_visit_at(chart.get(mrn), at)
+        if visit is None:
+            msg = f"No visit {at} of {mrn}"
+            raise ValueError(msg)
+        return visit
+
+    changed = 0
+    for row in rows:
+        holder, key = the_passage_holding(visit_of(row.mrn, row.at), None, row.field)
+        changed += read_as_the_record_does(holder, key, row)
+    renamed = sum(named_as_the_record_registers(visit_of(row.mrn, row.at), row) for row in named)
+    if (changed or renamed) and not dry_run:
+        write(DATA_DIR / EVAL_CHART_FILE, chart)
+    counted = {"an eval passage read as the record around it does": changed,
+               "an eval diagnosis named as the record registers it": renamed}
+    return {reason: count for reason, count in counted.items() if count}
+
+
 def _settle(dry_run: bool) -> Dict[str, int]:
     """Let both visits agree with the records around them.
 
@@ -784,7 +1010,7 @@ def _settle(dry_run: bool) -> Dict[str, int]:
             read_as_the_record_does(*the_passage_holding(
                 visit_of(row.mrn, row.at), the_plan_item_at(by_record[row.mrn], row.at),
                 row.field), row)
-            for row in AS_THE_PASSAGE_READS),
+            for row in AS_THE_PASSAGE_READS if not row.mrn.startswith(AN_EVAL_RECORD)),
         "a result read between the readings that bracket it": sum(
             read_between_its_neighbours(visit_of(row.mrn, row.at), row)
             for row in AS_A_RESULT_IS_READ),
@@ -797,6 +1023,10 @@ def _settle(dry_run: bool) -> Dict[str, int]:
             coded_as_the_record_registers(visit_of(naming[0], naming[1]),
                                           the_plan_item_at(by_record[naming[0]], naming[1]), naming)
             for naming in AS_THE_VISIT_IS_CODED),
+        "a diagnosis named as the record registers it": sum(
+            named_as_the_record_registers(visit_of(row.mrn, row.at), row)
+            for row in AS_A_DIAGNOSIS_IS_NAMED
+            if not row.mrn.startswith(AN_EVAL_RECORD)),
         "a highlight read as the record around it does": sum(
             the_highlight_read_as_the_record_does(
                 the_plan_item_at(by_record[row.mrn], row.at) or {}, row)
@@ -810,6 +1040,9 @@ def _settle(dry_run: bool) -> Dict[str, int]:
             the_topics_carried(past.get(naming[0]), naming) for naming in AS_THE_SEGMENT_NAMES_IT),
         "a header field read as the record's own notes do": sum(
             read_as_its_own_notes_do(by_record[row.mrn], row) for row in AS_A_HEADER_FIELD_READS),
+        "a working life the problem list allows": sum(
+            read_as_its_own_notes_do(by_record[row.mrn], row)
+            for row in AS_A_WORKING_LIFE_IS_WRITTEN),
         "a citation pointed at the visit it means": sum(
             pointed_at_the_visit_it_means(seeds.get(row.mrn) or {}, row)
             for row in AS_A_CITATION_POINTS),
@@ -827,7 +1060,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="report without writing")
     arguments = parser.parse_args()
-    print(json.dumps(_settle(arguments.dry_run), indent=1))
+    counted = dict(_settle(arguments.dry_run))
+    counted.update(_eval_passages(arguments.dry_run))
+    print(json.dumps(counted, indent=1))
 
 
 if __name__ == "__main__":

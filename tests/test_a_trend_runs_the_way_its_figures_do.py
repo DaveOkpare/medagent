@@ -92,7 +92,7 @@ def test_a_platelet_count_that_rose_no_longer_says_it_declined():
 
 def test_a_creatinine_drawn_five_times_at_one_figure_says_it_did_not_move():
     body = the_course_of(the_visit_at(the_chart("train")["PT001375"], 1))
-    assert "creatinine remained at 0.24" in body[THE_COURSE_OF_THE_STAY]
+    assert "creatinine remained at 0.60" in body[THE_COURSE_OF_THE_STAY]
 
 
 def test_a_corrected_clause_is_stated_the_same_way_twice_in_one_record():

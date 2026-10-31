@@ -10,12 +10,13 @@ import pathlib
 import pytest
 
 from sampling.let_a_visit_agree_with_the_record_around_it import (
+    AN_EVAL_RECORD,
+    AS_A_SHELTERED_WORKING_LIFE,
+    AS_A_WORKING_LIFE_IS_WRITTEN,
     AS_A_RESULT_IS_READ,
     AS_THE_HIGHLIGHT_READS,
     AS_THE_PASSAGE_READS,
     AS_THE_PROPHYLAXIS_IS_ORDERED,
-    AS_THE_QUOTE_IS_CARRIED,
-    AS_THE_REGIMEN_IS_WRITTEN,
     AS_A_CITATION_POINTS,
     AS_A_HEADER_FIELD_READS,
     AS_THE_SEGMENT_NAMES_IT,
@@ -65,10 +66,19 @@ def the_figure_in(written):
     return float(str(written).replace(",", "").split()[0])
 
 
-def test_every_passage_row_reads_the_new_way(chart, records):
+@pytest.fixture(scope="module")
+def eval_chart():
+    return json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8"))
+
+
+def test_every_passage_row_reads_the_new_way(chart, records, eval_chart):
     for row in AS_THE_PASSAGE_READS:
-        holder, key = the_passage_holding(the_visit_at(chart[row.mrn], row.at),
-                                          the_plan_item_at(records[row.mrn], row.at), row.field)
+        if row.mrn.startswith(AN_EVAL_RECORD):
+            holder, key = the_passage_holding(the_visit_at(eval_chart[row.mrn], row.at),
+                                              None, row.field)
+        else:
+            holder, key = the_passage_holding(the_visit_at(chart[row.mrn], row.at),
+                                              the_plan_item_at(records[row.mrn], row.at), row.field)
         written = str(holder.get(key) or "")
         assert row.instead in written, f"{row.mrn} E{row.at} {row.field}"
         assert row.was not in written, f"{row.mrn} E{row.at} {row.field}"
@@ -241,7 +251,7 @@ def test_every_header_field_reads_as_its_own_notes_do(records, chart, row):
 
 def test_the_moved_occupation_still_satisfies_the_house_education_rule(records):
     from sampling.patient_biodata_coherence import education_for_occupation
-    for row in AS_A_HEADER_FIELD_READS:
+    for row in AS_A_HEADER_FIELD_READS + AS_A_WORKING_LIFE_IS_WRITTEN:
         if row.field != "occupation":
             continue
         education = (records[row.mrn].get("sociocultural") or {}).get("education_level")
@@ -329,3 +339,132 @@ def test_a_segment_the_seeds_do_not_hold_is_refused():
 def the_note_of_assessment(chart, mrn, at):
     """One visit's assessment."""
     return ((the_visit_at(chart[mrn], at).get("note") or {}).get("note") or {})["assessment"]
+
+
+@pytest.mark.parametrize("row", AS_A_WORKING_LIFE_IS_WRITTEN, ids=lambda row: row.mrn)
+def test_every_working_life_row_reads_the_new_way(records, chart, row):
+    """These rows answer to the problem list, not to the notes, so the notes need not say it."""
+    assert records[row.mrn][row.field] == row.instead
+    assert row.was.lower() not in json.dumps(chart[row.mrn], ensure_ascii=False).lower()
+
+
+def test_the_two_down_syndrome_records_read_as_one_working_life(records, chart):
+    """Five records carry Down syndrome; the occupation is what told two of them apart.
+
+    PT000236 is an infant, PT000371 works at a supported employment program and PT000211 retired
+    from a sheltered workshop. The other two were given an independent career while already
+    carrying `has_disability`, so the career is the field that moved, not the condition.
+    """
+    for mrn in ("PT000200", "PT000031"):
+        assert records[mrn]["occupation"] == AS_A_SHELTERED_WORKING_LIFE
+        assert records[mrn]["has_disability"] is True
+        assert "Down syndrome" in records[mrn]["medical_conditions"]
+    for mrn in ("PT000211", "PT000371", "PT000236"):
+        assert "Down syndrome" in records[mrn]["medical_conditions"]
+    assert "government worker" not in json.dumps(chart["PT000200"], ensure_ascii=False)
+
+
+def test_the_insulin_is_written_in_the_units_its_order_holds(chart):
+    """Insulin is given in units, and the passages now state the ones PT000134's orders hold."""
+    visit = the_visit_at(chart["PT000134"], 4)
+    orders = [one for one in visit["medications"]
+              if "glargine" in str(one.get("drug_name") or "").lower()]
+    assert [(one["dosage"], one["dosage_unit"]) for one in orders] == [(8.0, "units")]
+    written = json.dumps(visit["note"], ensure_ascii=False)
+    assert "units" in written
+    for metformin_text in ("1\u202fg BID", "1000\u202fmg twice daily", "gastrointestinal"):
+        assert metformin_text not in written
+
+
+def test_the_risperidone_change_runs_the_way_the_orders_do(chart):
+    """The notes called an increase a reduction; the orders go 0.5 mg to 1 mg."""
+    doses = []
+    for at in (1, 2):
+        visit = the_visit_at(chart["PT001435"], at)
+        doses += [one["dosage"] for one in visit["medications"]
+                  if "risperi" in str(one.get("drug_name") or "").lower()]
+    assert doses == [0.5, 1.0]
+    written = json.dumps(the_visit_at(chart["PT001435"], 2)["note"], ensure_ascii=False)
+    assert "reduced the risperidone" not in written and "reduction in risperidone" not in written
+    assert "raised the risperidone" in written
+
+
+def test_no_schizophrenia_in_this_record_is_called_early_onset(chart, records):
+    """Early onset means childhood or adolescence, and PT001435 is thirty-three."""
+    assert records["PT001435"]["age"] >= 18
+    written = json.dumps(chart["PT001435"], ensure_ascii=False)
+    assert "early onset" not in written.lower() and "early\u2011onset" not in written.lower()
+
+
+def test_a_viraemia_label_agrees_with_its_own_figure(chart):
+    """840,000 IU/mL is a high-level viraemia, which is what the record that shares it calls."""
+    for mrn, at in (("PT000273", 10), ("PT000210", 24)):
+        written = json.dumps(the_visit_at(chart[mrn], at)["note"], ensure_ascii=False)
+        if "840,000" in written:
+            assert "high\u2011level viraemia" in written, mrn
+            assert "low\u2011level viraemia" not in written, mrn
+
+
+def test_a_hepatitis_b_load_of_fifteen_hundred_is_not_called_suppressed(chart):
+    """PT000313's own visit 7 puts suppression under 20 IU/mL."""
+    written = json.dumps(the_visit_at(chart["PT000313"], 20), ensure_ascii=False)
+    assert "1,500 IU/mL" in written
+    assert "virologically suppressed with a DNA load of 1,500" not in written
+    assert "low\u2011level viraemia" in written
+
+
+def test_the_dog_bite_is_recorded_on_the_part_it_bit(chart, records, seeds):
+    """The chart has her bitten on the lower leg, so nothing else says face and hands."""
+    for blob in (json.dumps(records["PT001234"], ensure_ascii=False),
+                 json.dumps(seeds.get("PT001234") or {}, ensure_ascii=False),
+                 json.dumps(chart["PT001234"], ensure_ascii=False)):
+        assert "face and hands" not in blob
+    assert "lower leg" in json.dumps(records["PT001234"], ensure_ascii=False)
+
+
+def test_the_eval_assessment_lists_only_what_its_record_holds(eval_chart):
+    """EV000380's conditions are asthma alone, and her header has her pregnant."""
+    written = json.dumps(the_visit_at(eval_chart["EV000380"], 1)["note"], ensure_ascii=False)
+    assert "chronic asthma and pregnancy" in written
+    assert "HIV infection, type" not in written
+
+
+def the_notes_of(visit):
+    """One visit's note fields as a single string."""
+    return json.dumps((visit.get("note") or {}).get("note") or {}, ensure_ascii=False)
+
+
+def test_the_hepatitis_c_course_runs_one_way(chart):
+    """No visit has her on antivirals before the visit that starts them."""
+    first = the_notes_of(the_visit_at(chart["PT000298"], 1))
+    assert "not yet on antiviral treatment" in first
+    assert "adherent to a 12" not in first
+    assert "treatment response" not in first
+    started = the_notes_of(the_visit_at(chart["PT000298"], 9))
+    assert "Initiated pangenotypic regimen" in started
+    during = the_notes_of(the_visit_at(chart["PT000298"], 11))
+    assert "continued sofosbuvir/daclatasvir" in during
+    assert "initiated sofosbuvir/daclatasvir" not in during
+    after = the_notes_of(the_visit_at(chart["PT000298"], 15))
+    assert "twelve-week course" in after and "twenty-four week course" not in after
+
+
+def test_every_edinburgh_score_is_called_by_the_band_it_falls_in(eval_chart):
+    """Thirteen to fourteen is mild and fifteen to nineteen moderate, so 14 cannot outrank 16."""
+    bands = {14: "mild", 16: "moderate"}
+    for at, score in ((1, 14), (2, 16)):
+        written = the_notes_of(the_visit_at(eval_chart["EV000309"], at))
+        assert str(score) in written, at
+        assert bands[score] in written, (at, score)
+        wrong = "moderate" if bands[score] == "mild" else "mild"
+        assert f"{wrong} postpartum" not in written and f"{wrong} severity" not in written, at
+
+
+def test_a_single_visit_record_looks_back_at_nothing(eval_chart):
+    """EV000228 holds one visit and its own subjective says it is her first illness."""
+    assert len(eval_chart["EV000228"]) == 1
+    written = the_notes_of(the_visit_at(eval_chart["EV000228"], 1))
+    assert "first such illness" in written
+    for looking_back in ("Repeat presentation", "Impression unchanged",
+                         "unchanged since the last visit", "as previously prescribed"):
+        assert looking_back not in written, looking_back
