@@ -65,7 +65,7 @@ OF_THOSE_ANOTHER_VISIT_IN_THE_SAME_RECORD = 1
 # briefs quotes a summary that states its diagnosis, so the population it is read against grew.
 # Four fewer since `let_a_problem_list_hold_the_lives_one_body_can` thinned PT000220's and
 # PT000428's problem lists, which dropped the briefs quoting the visits that went with them.
-QUOTES_NAMING_A_DIAGNOSIS_ONCE_SETTLED = 3725
+QUOTES_NAMING_A_DIAGNOSIS_ONCE_SETTLED = 3724
 
 # How a brief quotes the visit it looks back at, as `let_the_recap_quote_the_visit_it_cites` reads
 # it. The quote runs to the closing mark.
