@@ -89,7 +89,7 @@ AS_THE_SUMMARY_SHOULD_READ: Dict[str, Tuple[Tuple[str, str], ...]] = {
 }
 THE_DISEASE_BEHIND_IT: Dict[Tuple[str, int], WhatIsCausingIt] = {
     ("PT000054", 19): WhatIsCausingIt(
-        "Decompensating liver cirrhosis with chronic kidney disease, symptom-focused care",
+        "Decompensating liver cirrhosis with chronic kidney disease",
         "K74.6", "", "",
         (("Divine is living with advanced HIV disease receiving palliative care and is experiencing "
           "a moderate symptom burden characterised by ongoing wasting, chronic diarrhoea and pain. "
@@ -109,7 +109,7 @@ THE_DISEASE_BEHIND_IT: Dict[Tuple[str, int], WhatIsCausingIt] = {
           "portal hypertension and early satiety, oral candidiasis, chronic diarrhoea and possible "
           "medication side effects -- and it is the liver that sets the course."),)),
     ("PT000054", 14): WhatIsCausingIt(
-        "Decompensating liver cirrhosis with chronic kidney disease, symptom-focused care",
+        "Decompensating liver cirrhosis with chronic kidney disease",
         "K74.6", "", "",
         (("Advanced HIV disease (B20) receiving palliative care, moderate symptom burden on a "
           "background of chronic kidney disease (stage 4), hypertension. ART remains virologically "
@@ -119,7 +119,7 @@ THE_DISEASE_BEHIND_IT: Dict[Tuple[str, int], WhatIsCausingIt] = {
           "treatment is suppressing the virus, so what she is being cared for is the liver and the "
           "kidney rather than the HIV. Goals of care discussed with patient."),)),
     ("PT000298", 6): WhatIsCausingIt(
-        "Decompensating liver cirrhosis from chronic hepatitis B and C, symptom-focused care",
+        "Decompensating liver cirrhosis from chronic hepatitis B and C",
         "K74.6", "End-stage HIV/AIDS palliative care",
         "HIV infection (on antiretroviral therapy, suppressed)",
         (("Advanced HIV disease (WHO stage 4) receiving palliative care, moderate symptom burden on "
@@ -136,7 +136,7 @@ THE_DISEASE_BEHIND_IT: Dict[Tuple[str, int], WhatIsCausingIt] = {
          ("extreme fatigue despite multiple ART regimens",
           "extreme fatigue, though her antiretroviral treatment is working"))),
     ("PT000718", 3): WhatIsCausingIt(
-        "Uraemic symptom burden in chronic kidney disease, stage 5, symptom-focused care",
+        "Uraemic symptom burden in chronic kidney disease, stage 5",
         "N18.5", "", "",
         (("Advanced HIV disease receiving palliative care (B20) with moderate symptom burden, "
           "chronic kidney disease stage 5, and hypertension, all on stable background therapy. "

@@ -15,8 +15,6 @@ from sampling.let_a_diagnosis_name_what_the_visit_found import (
     AS_THE_CODE_READS,
     AS_THE_PASSAGE_READS,
     A_FRACTURE_OF_THE_FOREARM_SHAFT,
-    CARE_APPROACH_NAMES_LEFT_BY_DESIGN,
-    EXTERNAL_CAUSE_CODES_LEFT_BY_CONVENTION,
     DIAGNOSES_NAMED_FOR_THEIR_CATEGORY,
     THE_INJURY_THAT_CODE_IS,
     it_is_a_category_rather_than_a_diagnosis,
@@ -140,26 +138,6 @@ def test_every_silicosis_record_states_the_dust_it_came_from():
             said = json.dumps(encounters, ensure_ascii=False)
             assert re.search(r"quarr|stone[‐-―\- ]crush|crushing stone|"
                              r"concrete and stone", said, re.IGNORECASE), patient["mrn_no"]
-
-
-def test_the_external_cause_convention_is_left_whole():
-    held = 0
-    for cohort in COHORTS:
-        _, emr = _cohort(cohort)
-        for encounters in emr.values():
-            for encounter in encounters:
-                for diagnosis in (encounter.get("metadata") or {}).get("diagnoses") or ():
-                    if re.match(r"^[VWXY]\d", str(diagnosis.get("icd10_code") or "")):
-                        held += 1
-    assert held == EXTERNAL_CAUSE_CODES_LEFT_BY_CONVENTION
-
-
-def test_the_care_approach_names_are_left_as_the_corpus_writes_them():
-    _, emr = _cohort("main")
-    held = [1 for encounters in emr.values() for encounter in encounters
-            for diagnosis in (encounter.get("metadata") or {}).get("diagnoses") or ()
-            if "symptom-focused care" in str(diagnosis.get("name") or "")]
-    assert len(held) == CARE_APPROACH_NAMES_LEFT_BY_DESIGN
 
 
 def test_a_diagnosis_with_another_code_is_not_the_class():

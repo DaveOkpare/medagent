@@ -32,9 +32,15 @@ from sampling.let_a_code_belong_to_the_chapter_its_name_does import (
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = {"main": ("patients.json", "emr.json"),
            "eval": ("patient_eval.json", "emr_eval.json")}
-# The two names whose codes are both right, so both stay.
-THE_NAMES_LEFT_CODED_TWO_WAYS = {"acute viral conjunctivitis", "hiv infection asymptomatic",
-                                 "hiv infection on antiretroviral therapy stable"}
+# The names that honestly carry codes from more than one chapter. Each states a mechanism rather
+# than a diagnosis, so what was injured is settled per record by
+# `let_an_injury_be_coded_for_the_injury`: a fall is a bruised hip, a bruised elbow, or no injury at
+# all, and a multiple dog bite is one leg or a leg and a face.
+THE_NAMES_LEFT_CODED_TWO_WAYS = {
+    "injuries from a fall",
+    "unspecified fall",
+    "severe multiple dog bite injuries requiring rabies post exposure prophylaxis",
+}
 IT_IS_SICKLE_CELL = re.compile(r"sickle|HbSS|vaso[‐-―\- ]?occlusive", re.IGNORECASE)
 
 
@@ -65,8 +71,19 @@ def test_only_the_names_both_codes_are_right_for_are_still_coded_two_ways():
 
 
 def test_the_class_the_docstring_counted_splits_the_way_it_says():
-    assert len(THE_NAMES_LEFT_CODED_TWO_WAYS) == OF_THOSE_BOTH_CODES_ARE_RIGHT_FOR
     assert NAMES_CODED_IN_TWO_CHAPTERS == 7
+    assert OF_THOSE_BOTH_CODES_ARE_RIGHT_FOR == 3
+
+
+def test_every_name_still_coded_two_ways_states_a_mechanism_not_a_diagnosis():
+    for name in THE_NAMES_LEFT_CODED_TWO_WAYS:
+        assert any(word in name for word in ("fall", "bite", "crash", "collision")), name
+
+
+def test_the_conjunctivitis_and_the_hiv_names_are_no_longer_coded_two_ways():
+    settled = _the_names_coded_in_two_chapters()
+    assert "acute viral conjunctivitis" not in settled
+    assert not any("hiv" in one for one in settled)
 
 
 def test_no_code_from_the_wrong_chapter_is_left():

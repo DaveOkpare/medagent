@@ -2,10 +2,11 @@
 
 Seventy-one coded diagnoses in this corpus carry a V, W, X or Y code -- an external cause -- as
 the diagnosis of a trauma presentation: a road traffic collision coded V89.2, a pedestrian injury V03.1,
-a dog bite W54.0, a fall W19. That is a house convention rather than a drift. It runs through sixty-one
-records consistently, the diagnosis name states the injury beside it, and recoding half of them to
-the S and T codes the injuries belong under would leave the corpus coding trauma two different ways.
-It is left as it is, deliberately.
+a dog bite W54.0, a fall W19. When this pass was written they were left alone, because recoding half
+of them would have left the corpus coding trauma two different ways.
+`let_an_injury_be_coded_for_the_injury` has since read all seventy-one and settled every one whose
+record describes an injury, which is the complete fix that reasoning was waiting for. That census
+lives there now.
 
 One of the seventy-one is not that convention. PT000284's visit 4 names an "Open traumatic amputation of
 left lower limb due to landmine explosion" and codes it W79.0, which is inhalation of food causing
@@ -23,11 +24,12 @@ is the shape the other fourteen should have, so the diagnosis name and the diagn
 the injury while the linked condition keeps the category it is there to hold.
 
 Four diagnoses carry a care approach inside the name -- "Decompensating liver cirrhosis with chronic
-kidney disease, symptom-focused care" and two like it. Those are left. The phrase is not a drift in
-one field: it is the label of a palliative visit type, and each of the four uses it identically in
-the diagnosis, the linked condition and the highlight, with thirty-six further occurrences across the
-seeds and the recaps. Renaming the diagnosis alone would make those four records disagree with
-themselves.
+kidney disease, symptom-focused care" and two like it. They were left here because the phrase sits
+identically in the diagnosis, the linked condition and the highlight, so renaming one field would
+have made those four records disagree with themselves.
+`let_a_diagnosis_label_agree_with_its_code` has since moved all three fields together, using the
+shape this pass established for the forearm fractures: the linked condition keeps the category and
+the diagnosis and its highlight name what was diagnosed.
 
 Finally, fourteen silicoses sit in ten records whose current occupation has no silica in it -- a
 pharmacist, a bank supervisor, a boda-boda rider, a nurse aide. Thirteen of the fourteen are already
@@ -63,9 +65,7 @@ AS_A_CATEGORY_WAS_TAKEN_FOR_A_DIAGNOSIS: Tuple[str, ...] = (
     "Road Traffic Injury, closed limb fracture",
     "Fall-related injury, closed limb fracture",
 )
-EXTERNAL_CAUSE_CODES_LEFT_BY_CONVENTION = 70
 DIAGNOSES_NAMED_FOR_THEIR_CATEGORY = 14
-CARE_APPROACH_NAMES_LEFT_BY_DESIGN = 4
 
 
 class AsTheCodeReads(NamedTuple):

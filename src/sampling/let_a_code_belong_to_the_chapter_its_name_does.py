@@ -43,6 +43,15 @@ The other five are coded from a chapter that has nothing to do with what the nam
 Nothing outside the chart recites any of these: no planned summary and no highlight in either cohort
 contains one of the five codes.
 
+A later note on the detector. `let_an_injury_be_coded_for_the_injury` has since moved sixty-six trauma
+diagnoses off their external-cause codes, and three names now span two chapters where none did before:
+"Injuries from a fall" is coded S70.0 for two bruised hips, S50.0 for three bruised elbows and W19 for
+the one fall whose note records no injury, and "Severe multiple dog bite injuries requiring rabies
+post-exposure prophylaxis" is S81.8 for a leg and T01.8 for a patient bitten on the leg and the face.
+Those are not faults, and they mark the limit of this detector: it works on a name specific enough to
+determine the diagnosis, and a name that states only a mechanism leaves each record to say what was
+injured. Which is why that pass had to read nineteen bite notes and ten fall notes one at a time.
+
 Usage:
     python src/sampling/let_a_code_belong_to_the_chapter_its_name_does.py [--dry-run]
 """
