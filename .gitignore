@@ -227,3 +227,6 @@ src/sandbox/*.db
 
 # generated cohort graph payloads (rebuild with viz/build_graph.py)
 viz/data/
+
+# Per-machine workspace: local settings, generated worktrees, dev-server launch config
+.claude/
