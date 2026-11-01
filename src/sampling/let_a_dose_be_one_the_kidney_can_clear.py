@@ -103,6 +103,33 @@ IT_IS_COTRIMOXAZOLE = (r"(?:trimethoprim[‐-―\-]?sulfamethoxazole"
                        r"|co[‐-―\-]?trimoxazole|cotrimoxazole|TMP[‐-―\-/]?SMX)")
 
 ONCE_DAILY = "once daily"
+TWICE_DAILY = "twice daily"
+EVERY_TWELVE_HOURS = "every 12 hours"
+EVERY_TWENTY_FOUR_HOURS = "every 24 hours"
+
+# A drug whose dose stays and whose interval stretches. Ciprofloxacin is given twelve-hourly to a
+# working kidney and twenty-four-hourly below a clearance of thirty; metoclopramide's dose halves
+# below fifteen rather than its interval stretching, so it is in the dose table above.
+A_SCHEDULE_A_FAILING_KIDNEY_STRETCHES = re.compile(r"^ciprofloxacin$", re.IGNORECASE)
+AS_A_SCHEDULE_IS_STRETCHED: Dict[str, str] = {TWICE_DAILY: ONCE_DAILY,
+                                              EVERY_TWELVE_HOURS: EVERY_TWENTY_FOUR_HOURS}
+A_SCHEDULE_IS_STRETCHED_UNDER = 30.0
+# Below this clearance nitrofurantoin does not reach the urine and colchicine accumulates to a
+# toxic level. Neither has a reduced dose, only a replacement.
+A_DRUG_WITH_NO_REDUCED_DOSE_IS_REPLACED_UNDER = 30.0
+# How the stretched schedule reads in prose and in a highlight, which name the drug and then its
+# interval a few words later. The span may not cross a sentence or the pattern would reach the
+# next drug's schedule.
+AS_A_SCHEDULE_IS_WRITTEN: Tuple[Tuple["re.Pattern[str]", str], ...] = (
+    (re.compile(r"\b(ciprofloxacin)([^.;\n]{0,34}?)twice daily", re.IGNORECASE),
+     r"\g<1>\g<2>once daily"),
+    (re.compile(rf"\b(ciprofloxacin)([^.;\n]{{0,34}}?)every 12({A_GAP}*)h", re.IGNORECASE),
+     r"\g<1>\g<2>every 24\g<3>h"),
+)
+
+A_FULL_METOCLOPRAMIDE = 10.0
+THE_METOCLOPRAMIDE_A_FAILING_KIDNEY_TAKES = 5.0
+METOCLOPRAMIDE_IS_HALVED_UNDER = 15.0
 
 # How the two analogues are written in prose, with the parenthetical abbreviation the notes
 # sometimes put after the name, and the dose a working kidney takes.
@@ -126,6 +153,10 @@ AS_AN_EPISODE_DRUG_IS_DOSED: Tuple[Tuple[str, "re.Pattern[str]", float], ...] = 
      re.compile(rf"\b({IT_IS_COTRIMOXAZOLE})({A_GAP}+)"
                 rf"{A_DOUBLE_STRENGTH_COTRIMOXAZOLE:g}({A_GAP}*)mg\b", re.IGNORECASE),
      A_SINGLE_STRENGTH_TABLET),
+    ("metoclopramide",
+     re.compile(rf"\b(metoclopramide)({A_GAP}+){A_FULL_METOCLOPRAMIDE:g}({A_GAP}*)mg\b",
+                re.IGNORECASE),
+     THE_METOCLOPRAMIDE_A_FAILING_KIDNEY_TAKES),
 )
 AS_COTRIMOXAZOLE_IS_ORDERED = re.compile(rf"^{IT_IS_COTRIMOXAZOLE}\b", re.IGNORECASE)
 # An order the ladder can move names one drug and counts it in milligrams. A combination tablet
@@ -205,6 +236,61 @@ AS_THE_HIGHLIGHTS_READ: Tuple[AsTheHighlightsRead, ...] = (
 )
 
 
+class AnOrderTheKidneyForbids(NamedTuple):
+    """One order a failing kidney does not allow at any dose, and the drug that replaces it."""
+
+    cohort: str
+    mrn: str
+    at: int
+    was: str
+    instead: Dict[str, Any]
+
+
+# Nitrofurantoin needs a working kidney to reach the urine at all, and below a clearance of thirty
+# it neither treats the infection nor stays out of the nerves. Colchicine is cleared by the kidney
+# and accumulates to a toxic level there. Neither has a reduced dose; both have a replacement, and
+# both are taken from the drugs these records already use -- cefixime for a cystitis, prednisolone
+# for a gout flare.
+AS_AN_ORDER_IS_REPLACED: Tuple[AnOrderTheKidneyForbids, ...] = (
+    AnOrderTheKidneyForbids("main", "PT000478", 10, "nitrofurantoin",
+                            {"drug_name": "cefixime", "dosage": 200.0, "dosage_unit": "mg",
+                             "route": "oral", "frequency": ONCE_DAILY, "duration": "5 days",
+                             "adherence_status_verified": True}),
+    AnOrderTheKidneyForbids("main", "PT000500", 11, "nitrofurantoin",
+                            {"drug_name": "cefixime", "dosage": 200.0, "dosage_unit": "mg",
+                             "route": "oral", "frequency": ONCE_DAILY, "duration": "5 days",
+                             "adherence_status_verified": True}),
+    AnOrderTheKidneyForbids("main", "PT000134", 15, "colchicine",
+                            {"drug_name": "prednisolone", "dosage": 30.0, "dosage_unit": "mg",
+                             "route": "oral", "frequency": ONCE_DAILY, "duration": "5 days",
+                             "adherence_status_verified": True}),
+)
+
+
+def the_order_replaced(encounter: Dict[str, Any],
+                       row: AnOrderTheKidneyForbids) -> Optional[bool]:
+    """Put the drug a failing kidney allows where the one it forbids was, in place.
+
+    Args:
+        encounter: The visit, corrected in place.
+        row: The order, and the drug that replaces it.
+
+    Returns:
+        `True` where it was replaced, `None` where it already reads that way, `False` where the
+        visit holds neither drug.
+    """
+    orders = encounter.get("medications") or []
+    named = str(row.instead["drug_name"]).lower()
+    if any(str(one.get("drug_name") or "").lower() == named for one in orders):
+        return None
+    place = next((n for n, one in enumerate(orders)
+                  if row.was in str(one.get("drug_name") or "").lower()), None)
+    if place is None:
+        return False
+    orders[place] = dict(row.instead)
+    return True
+
+
 class AsTheClaimReads(NamedTuple):
     """One sentence claiming the kidney asks nothing of the dose written beside it.
 
@@ -248,6 +334,49 @@ AS_THE_CLAIM_READS: Tuple[AsTheClaimReads, ...] = (
         "once daily;",
         "Continue current ART (tenofovir alafenamide, lamivudine, efavirenz) once daily, the "
         "lamivudine as a separate tablet at the reduced dose;"),
+    # The gout flare whose own assessment calls a clearance of 5 a preserved kidney.
+    AsTheClaimReads(
+        "main", "PT000134", 15, "assessment",
+        "Renal function is preserved, allowing safe use of NSAID and colchicine",
+        "Renal function is severely impaired, which rules out an NSAID and leaves colchicine "
+        "unsafe at any dose"),
+    AsTheClaimReads(
+        "main", "PT000134", 15, "plan",
+        "(to ensure safe NSAID/colchicine use)",
+        "(the clearance already rules out both an NSAID and colchicine)"),
+    AsTheClaimReads(
+        "main", "PT000134", 15, "plan",
+        "Medications: colchicine 500\u202f\u00b5g oral twice daily until symptoms settle, not to "
+        "exceed 6\u202fmg total",
+        "Medications: prednisolone 30\u202fmg orally once daily for 5\u202fdays, since her "
+        "creatinine clearance rules out both an NSAID and colchicine"),
+    # The two cystitis plans whose drug the clearance forbids.
+    AsTheClaimReads(
+        "main", "PT000478", 10, "plan",
+        "Nitrofurantoin 100\u202fmg PO twice daily for 5\u202fdays (as already prescribed)",
+        "Cefixime 200\u202fmg PO once daily for 5\u202fdays, nitrofurantoin being unreliable and "
+        "unsafe at this clearance"),
+    AsTheClaimReads(
+        "main", "PT000500", 11, "plan",
+        "Nitrofurantoin 100\u202fmg PO twice daily for 5\u202fdays \u2013 take with food to "
+        "improve tolerability",
+        "Cefixime 200\u202fmg PO once daily for 5\u202fdays, nitrofurantoin being unreliable and "
+        "unsafe at this clearance"),
+    AsTheClaimReads(
+        "main", "PT000500", 11, "plan",
+        "Counsel on cost\u2011effective options \u2013 nitrofurantoin is low\u2011cost and "
+        "supplied through the clinic\u2019s generic programme",
+        "Counsel on cost\u2011effective options \u2013 cefixime is supplied through the "
+        "clinic\u2019s generic programme"),
+    # A rate-control line written in milligrams of a drug given in micrograms, and as an infusion
+    # it has no preparation for. The sentence after it already orders the dose correctly.
+    AsTheClaimReads(
+        "main", "PT000056", 27, "plan",
+        "1. Rate control: IV digoxin/kg (14 mg) bolus over 2 minutes followed by continuous "
+        "infusion at 5 mg/hour, titrate to achieve HR <100 bpm.",
+        "1. Rate control: IV digoxin 500\u202f\u00b5g as a slow bolus, with a further "
+        "250\u202f\u00b5g at six hours if the rate is still above 110 bpm, titrating to a heart "
+        "rate below 100 bpm."),
     AsTheClaimReads(
         "main", "PT000167", 20, "plan",
         "Tenofovir/Lamivudine 300/200 mg PO daily and Efavirenz",
@@ -436,6 +565,17 @@ def the_orders_settled(encounter: Dict[str, Any], rate: float) -> List[str]:
             order["dosage"] = A_SINGLE_STRENGTH_TABLET
             moved.append("cotrimoxazole")
             continue
+        elif "metoclopramide" in named and dose == A_FULL_METOCLOPRAMIDE \
+                and rate < METOCLOPRAMIDE_IS_HALVED_UNDER:
+            order["dosage"] = THE_METOCLOPRAMIDE_A_FAILING_KIDNEY_TAKES
+            moved.append("metoclopramide")
+            continue
+        elif A_SCHEDULE_A_FAILING_KIDNEY_STRETCHES.match(named) \
+                and str(order.get("frequency")) in AS_A_SCHEDULE_IS_STRETCHED \
+                and rate < A_SCHEDULE_IS_STRETCHED_UNDER:
+            order["frequency"] = AS_A_SCHEDULE_IS_STRETCHED[str(order["frequency"])]
+            moved.append(named)
+            continue
         else:
             continue
         moved.append(THE_ANALOGUE_THE_PROGRAMME_STOCKS.lower() if alone else named)
@@ -492,6 +632,9 @@ def the_passage_redosed(written: str, rate: float, moved: Sequence[str]) -> str:
     for named, pattern, reduced in AS_AN_EPISODE_DRUG_IS_DOSED:
         if named in moved:
             settled = pattern.sub(rf"\g<1>\g<2>{reduced:g}\g<3>mg", settled)
+    if any(A_SCHEDULE_A_FAILING_KIDNEY_STRETCHES.match(one) for one in moved):
+        for pattern, instead in AS_A_SCHEDULE_IS_WRITTEN:
+            settled = pattern.sub(instead, settled)
     return settled
 
 
@@ -735,6 +878,17 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
             counted["a highlight put on the dose its clearance allows"] += \
                 the_highlights_settled(_the_planned_visit(patient, at), rate, moved)
     held = {str(patient["mrn_no"]): patient for patient in patients}
+    for replaced in AS_AN_ORDER_IS_REPLACED:
+        if replaced.cohort != cohort:
+            continue
+        visit = next((one for one in emr.get(replaced.mrn) or []
+                      if (one.get("metadata") or {}).get("event_index") == replaced.at), None)
+        settled = the_order_replaced(visit, replaced) if visit is not None else False
+        if settled is None:
+            continue
+        key = ("an order no dose of it would make safe" if settled
+               else "REPLACEMENTS NOT FOUND")
+        counted[key] = counted.get(key, 0) + 1
     for highlights in AS_THE_HIGHLIGHTS_READ:
         if highlights.cohort != cohort or highlights.mrn not in held:
             continue

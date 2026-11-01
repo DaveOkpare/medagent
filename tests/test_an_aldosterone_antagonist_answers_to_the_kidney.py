@@ -25,6 +25,7 @@ from sampling.let_the_aldosterone_antagonist_answer_to_the_kidney import (
     OF_THOSE_BESIDE_A_RAAS_BLOCKER,
     OF_THOSE_JUDGED_BY_THEIR_OWN_CREATININE,
     OF_THOSE_JUDGED_BY_THEIR_OWN_RATE,
+    OF_THOSE_JUDGED_BY_THE_RATE_THE_RECORD_LAST_MEASURED,
     OF_THOSE_THE_ASCITES_OF_A_CIRRHOSIS,
     ORDERS_A_FAILED_KIDNEY_FORBIDS,
     ORDERS_THE_CREATININE_ACQUITS,
@@ -76,6 +77,7 @@ def test_no_order_gives_the_drug_to_a_kidney_its_own_chart_says_has_failed():
 
 def test_the_census_the_docstring_states_adds_up():
     assert (OF_THOSE_JUDGED_BY_THEIR_OWN_RATE + OF_THOSE_JUDGED_BY_THEIR_OWN_CREATININE
+            + OF_THOSE_JUDGED_BY_THE_RATE_THE_RECORD_LAST_MEASURED
             == ORDERS_A_FAILED_KIDNEY_FORBIDS)
     assert (OF_THOSE_A_HEART_FAILURE_REGIMEN + OF_THOSE_THE_ASCITES_OF_A_CIRRHOSIS
             == ORDERS_A_FAILED_KIDNEY_FORBIDS)
@@ -150,8 +152,8 @@ def test_the_class_level_highlights_are_left_because_their_conditional_covers_it
 
 
 def test_the_three_orders_the_creatinine_acquits_are_still_there():
-    """Both records carry a stage 5 on their list, and neither holds a rate; the creatinine at the
-    visit that orders the drug is normal, rising past 500 only years later."""
+    """Both records carry a stage 5 on their list, and both measure a working kidney at the visit that
+    orders the drug -- a rate of 102 and 106 beside a creatinine of 89 and 69."""
     charts = json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8"))
     kept = 0
     for mrn, indices in (("EV000055", (1, 2)), ("EV000154", (1,))):
@@ -160,7 +162,7 @@ def test_the_three_orders_the_creatinine_acquits_are_still_there():
             assert any(AN_ALDOSTERONE_ANTAGONIST.search(str(one.get("drug_name") or ""))
                        for one in visit.get("medications") or [])
             rate, creatinine = the_kidney_numbers_of(visit)
-            assert rate is None
+            assert rate is not None and rate >= A_FAILING_FILTRATION
             assert creatinine is not None and creatinine < A_FAILING_CREATININE
             kept += 1
     assert kept == ORDERS_THE_CREATININE_ACQUITS

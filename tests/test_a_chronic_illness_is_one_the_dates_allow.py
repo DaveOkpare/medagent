@@ -21,11 +21,13 @@ from sampling.let_a_chronic_illness_be_one_the_dates_allow import (
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORTS = {"main": ("patients.json", "emr.json"),
            "eval": ("patient_eval.json", "emr_eval.json")}
-# What the detector still reports, and why each is right to stay. PT000073's own summary records
+# What the detector still reports, and why it is right to stay. PT000073's own summary records
 # three months of tiredness, poor appetite and ankle swelling, so the symptoms carry the
-# chronicity its figure does not. PT000295's two are a figure fault, not a label one: its
-# creatinine runs 405 for a year with a 96 and a 142 in the middle of it.
-THE_RESIDUE_LEFT_BY_DESIGN = {("PT000073", 7), ("PT000295", 11), ("PT000295", 13)}
+# chronicity its figure does not. PT000295's two visits were here as a figure fault rather than a
+# label one -- a creatinine running 405 for a year with a 96 and a 142 in the middle of it -- and
+# `let_a_count_be_one_its_neighbours_allow` has since lifted both strays to 405, so the dates no
+# longer read against the label.
+THE_RESIDUE_LEFT_BY_DESIGN = {("PT000073", 7)}
 
 
 def _cohort(cohort):

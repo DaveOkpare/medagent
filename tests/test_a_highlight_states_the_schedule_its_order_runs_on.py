@@ -9,7 +9,6 @@ import pathlib
 
 import pytest
 
-from sampling.let_a_visit_agree_with_the_record_around_it import AS_THE_HIGHLIGHT_READS
 from sampling.let_a_highlight_state_the_schedule_its_order_runs_on import (
     HIGHLIGHTS_STATING_A_SCHEDULE_THEIR_ORDER_DENIES,
     MEDICATION_HIGHLIGHTS,
@@ -166,9 +165,14 @@ def test_the_splits_the_docstring_counted_sum_to_the_class():
         OF_THOSE_THE_FULLER_DRUG_NAME_TOO) == HIGHLIGHTS_STATING_A_SCHEDULE_THEIR_ORDER_DENIES
 
 
-# `let_a_visit_agree_with_the_record_around_it` withdrew the metformin highlight of a visit whose
-# record is not diabetic, after this census was taken.
-WITHDRAWN_SINCE_THE_CENSUS = sum(1 for row in AS_THE_HIGHLIGHT_READS if row.instead == "")
+# Three highlights have been withdrawn since this census was taken, each by a pass that found the
+# visit no longer orders what it named: `let_a_visit_agree_with_the_record_around_it` took the
+# metformin of a visit whose record is not diabetic, and
+# `let_the_aldosterone_antagonist_answer_to_the_kidney` took the spironolactone of PT000020's
+# visit 10 and PT000495's visit 26 once it read the filtration rate those two visits spell out in
+# words. Its other withdrawals predate the census and are already counted in it, so this is a
+# figure rather than a sum over that pass's roster.
+WITHDRAWN_SINCE_THE_CENSUS = 3
 
 
 def test_the_corpus_holds_the_highlights_the_docstring_counted():

@@ -11,6 +11,8 @@ import re
 
 from sampling.let_a_visit_have_the_reason_its_record_gives import (
     AS_THE_DIAGNOSIS_READS,
+    AS_THE_HEADER_READS,
+    AS_THE_SPEAKER_READS,
     AS_THE_PASSAGE_READS,
     AS_THE_TOPIC_READS,
     A_HISTORY_THE_RECORD_OWES,
@@ -199,3 +201,42 @@ def test_a_screening_for_an_illness_the_list_names_is_reported():
     emr = {"PT000000": [_a_visit("-10 days", 1, "Screening for diabetes mellitus")]}
     assert the_screenings_for_an_illness_already_held(patients, emr) == [
         ("PT000000", 1, "diabetes mellitus")]
+
+
+def test_every_retyped_header_now_reads_the_way_it_was_asked_to():
+    for row in AS_THE_HEADER_READS:
+        patients, _ = _cohort(row.cohort)
+        patient = next(one for one in patients if str(one["mrn_no"]) == row.mrn)
+        assert str(patient[row.field]) == row.instead
+
+
+def test_no_retyped_header_names_an_illness_the_record_does_not_hold():
+    """The proxy line's illness has to be one the problem list or a visit holds."""
+    for row in AS_THE_HEADER_READS:
+        patients, emr = _cohort(row.cohort)
+        patient = next(one for one in patients if str(one["mrn_no"]) == row.mrn)
+        said = str(patient[row.field]).lower()
+        held = (" ".join(str(one) for one in patient.get("medical_conditions") or ())
+                + json.dumps(emr.get(row.mrn), ensure_ascii=False)).lower()
+        for word in re.findall(r"[a-z]{5,}", said):
+            if word in ("presenting", "behalf", "mother", "father", "daughter", "under",
+                        "treatment", "elderly", "parent", "patient"):
+                continue
+            assert word in held, (row.mrn, word)
+
+
+def test_every_retyped_brief_now_gives_the_speaker_its_header_does():
+    for row in AS_THE_SPEAKER_READS:
+        seeds_file = ("session_seeds.json" if row.cohort == "main"
+                      else "session_seeds_eval.json")
+        seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+        session = next(one for one in seeds[row.mrn]["sessions"]
+                       if str(one["session_id"]) == row.session)
+        segment = next(one for one in session["segments"]
+                       if str(one["segment_id"]) == row.segment)
+        assert row.was not in str(segment["details"])
+        assert row.instead in str(segment["details"])
+        patients, _ = _cohort(row.cohort)
+        patient = next(one for one in patients if str(one["mrn_no"]) == row.mrn)
+        assert patient["consultation_type"] == "Patient querying for self"
+        assert not patient.get("proxy_details")

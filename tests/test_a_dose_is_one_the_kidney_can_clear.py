@@ -11,7 +11,12 @@ import pathlib
 import re
 
 from sampling.let_a_dose_be_one_the_kidney_can_clear import (
+    AS_AN_ORDER_IS_REPLACED,
     AS_A_COMBINATION_IS_SEPARATED,
+    AS_A_SCHEDULE_IS_STRETCHED,
+    A_DRUG_WITH_NO_REDUCED_DOSE_IS_REPLACED_UNDER,
+    A_SCHEDULE_A_FAILING_KIDNEY_STRETCHES,
+    A_SCHEDULE_IS_STRETCHED_UNDER,
     AS_THE_CLAIM_READS,
     AS_THE_HIGHLIGHTS_READ,
     AS_THE_UNRECHECKED_HIGHLIGHT_READS,
@@ -37,8 +42,13 @@ COHORTS = {"main": ("patients.json", "emr.json"),
 # What the corpus held before the repair, which is the population the ladder was measured against:
 # a hundred and twelve orders in nineteen records. What is held after it is the roster below, which
 # fails if a row is dropped rather than going quiet.
-PASSAGES_RETYPED_BY_HAND = 14
+PASSAGES_RETYPED_BY_HAND = 21
 COMBINATION_HIGHLIGHTS_SEPARATED = 5
+# Orders no dose of the drug would make safe, which are replaced rather than reduced: two
+# nitrofurantoins for a cystitis at a clearance the drug cannot reach the urine at, and a
+# colchicine for a gout flare at a clearance of five, in a visit whose own assessment called the
+# kidney preserved.
+ORDERS_REPLACED_RATHER_THAN_REDUCED = 3
 # The dose each rung of the lamivudine ladder gives, read at the clearance that opens it and at the
 # clearance just below the next one.
 THE_LADDER_READ_AT_ITS_EDGES = ((0.0, 25.0), (4.9, 25.0), (5.0, 50.0), (14.9, 50.0),
@@ -201,6 +211,41 @@ def test_the_hand_rosters_still_hold_every_row_they_were_written_with():
     assert len(AS_THE_CLAIM_READS) + len(AS_THE_UNRECHECKED_VISIT_READS) \
         == PASSAGES_RETYPED_BY_HAND
     assert len(AS_THE_HIGHLIGHTS_READ) == COMBINATION_HIGHLIGHTS_SEPARATED
+    assert len(AS_AN_ORDER_IS_REPLACED) == ORDERS_REPLACED_RATHER_THAN_REDUCED
+
+
+def test_no_drug_a_failing_kidney_forbids_outright_is_still_ordered():
+    """Nitrofurantoin and colchicine have no reduced dose, only a replacement."""
+    for cohort in COHORTS:
+        patients, emr = _cohort(cohort)
+        for patient in patients:
+            encounters = emr.get(str(patient["mrn_no"])) or []
+            for encounter in encounters:
+                rate = the_filtration_rate_at(encounters, encounter)
+                if rate is None or rate >= A_DRUG_WITH_NO_REDUCED_DOSE_IS_REPLACED_UNDER:
+                    continue
+                for order in encounter.get("medications") or ():
+                    named = str(order.get("drug_name") or "").lower()
+                    assert "nitrofurantoin" not in named, (patient["mrn_no"], named)
+                    assert "colchicine" not in named, (patient["mrn_no"], named)
+
+
+def test_no_schedule_a_failing_kidney_stretches_is_still_twice_daily():
+    for cohort in COHORTS:
+        patients, emr = _cohort(cohort)
+        for patient in patients:
+            encounters = emr.get(str(patient["mrn_no"])) or []
+            for encounter in encounters:
+                rate = the_filtration_rate_at(encounters, encounter)
+                if rate is None or rate >= A_SCHEDULE_IS_STRETCHED_UNDER:
+                    continue
+                for order in encounter.get("medications") or ():
+                    if not A_SCHEDULE_A_FAILING_KIDNEY_STRETCHES.match(
+                            str(order.get("drug_name") or "").strip()):
+                        continue
+                    assert str(order.get("frequency")) not in AS_A_SCHEDULE_IS_STRETCHED, (
+                        patient["mrn_no"], encounter["metadata"]["event_index"],
+                        order.get("frequency"))
 
 
 def _a_visit(offset, rates):

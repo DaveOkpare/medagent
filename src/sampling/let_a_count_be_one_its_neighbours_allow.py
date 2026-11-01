@@ -1,4 +1,4 @@
-"""Let a CD4 count be one the counts either side of it allow.
+"""Let a count be one the counts either side of it allow.
 
 Three records state a CD4 count that both its neighbours refute, and two more argue from a band
 their own last count denies. A CD4 count moves slowly. An acute illness depresses it, by roughly
@@ -90,11 +90,28 @@ class AResultTheSeriesRefutes(NamedTuple):
     abnormal: bool
 
 
+# A creatinine, like a count, is read against its own series. Two visits report one their
+# neighbours refute: a routine monitoring panel calling a man normal three weeks before and after
+# readings of 227 and 228, and an admission screen calling a woman normal the day after a 405 and
+# a month before the next one, with its own narrative calling the 142 beside it an improvement.
+#
+# Four more records were measured and are right. PT000125 runs normal except for two cholera
+# admissions with severe dehydration; PT000250's three raised runs are a urinary infection and two
+# hypertensive emergencies, one of which codes the acute injury itself; PT000406's are a
+# hyperosmolar state and a urinary infection in an eighty-five-year-old; PT000495's one low reading
+# sits inside the normal range. A kidney that fails and recovers with each acute illness is a chart
+# working properly.
 AS_THE_RESULT_READS: Tuple[AResultTheSeriesRefutes, ...] = (
     AResultTheSeriesRefutes("PT000054", 15, "CD4 Count", "CD4+ T‑cell count",
                             "<50 cells/µL", "250 cells/µL", True),
     AResultTheSeriesRefutes("PT000260", 15, "HIV Monitoring", "CD4 Count",
                             "560 cells/µL", "210 cells/µL", True),
+    AResultTheSeriesRefutes("PT000073", 18, "Routine Monitoring Panel (CBC + CMP + Vitamin D)",
+                            "Serum Creatinine", "1.0 mg/dL", "2.6 mg/dL", True),
+    AResultTheSeriesRefutes("PT000295", 10, "Admission Screen", "Creatinine",
+                            "96 umol/L", "405 umol/L", True),
+    AResultTheSeriesRefutes("PT000295", 10, "Full Blood Count", "Creatinine",
+                            "142 umol/L", "405 umol/L", True),
 )
 
 
@@ -130,6 +147,10 @@ AS_THE_PASSAGE_READS: Tuple[APassageQuotingTheCount, ...] = (
         "PT000167", 15, THE_LAB_HIGHLIGHTS,
         "CD4 count <200 cells/µL",
         "CD4 count pending; last count 550 cells/µL"),
+    APassageQuotingTheCount(
+        "PT000295", 10, "hospital_course_narrative",
+        "Renal function remained impaired but improved modestly (creatinine 142\u202fµmol/L)",
+        "Renal function remained impaired and unchanged (creatinine 405\u202fµmol/L)"),
     APassageQuotingTheCount(
         "PT000167", 20, "objective",
         " CD4 count <150 cells/µL (from point‑of‑care).",

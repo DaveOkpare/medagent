@@ -283,6 +283,98 @@ AS_THE_PASSAGE_READS: Tuple[AsThePassageReads, ...] = (
 )
 
 
+class AsTheHeaderReads(NamedTuple):
+    """One header field naming a reason, or a speaker, the record does not hold."""
+
+    cohort: str
+    mrn: str
+    field: str
+    was: str
+    instead: str
+
+
+AS_THE_HEADER_READS: Tuple[AsTheHeaderReads, ...] = (
+    # A ninety-one-year-old whose only condition is a breast cancer, and whose proxy line gives
+    # her an untreated ear discharge no visit, code, plan or conversation holds.
+    AsTheHeaderReads("main", "PT000687", "proxy_details",
+                     "Daughter presenting on behalf of her 91-year-old mother, who has "
+                     "long-standing untreated ear discharge",
+                     "Daughter presenting on behalf of her 91-year-old mother, who is under "
+                     "treatment for breast cancer"),
+)
+
+
+def the_header_settled(patient: Dict[str, Any], row: AsTheHeaderReads) -> Optional[bool]:
+    """Put one header field on what the record holds, in place.
+
+    Args:
+        patient: The patient, corrected in place.
+        row: The field, and how it should read.
+
+    Returns:
+        `True` where it was settled, `None` where it already reads that way, `False` where the
+        header holds neither reading.
+    """
+    written = str(patient.get(row.field) or "")
+    if written == row.instead:
+        return None
+    if written != row.was:
+        return False
+    patient[row.field] = row.instead
+    return True
+
+
+class AsTheSpeakerReads(NamedTuple):
+    """One conversation whose brief gives a speaker the header does not."""
+
+    cohort: str
+    mrn: str
+    session: str
+    segment: str
+    was: str
+    instead: str
+
+
+# Sixteen records have the header "Patient querying for self" while one conversation has a partner
+# or relative speak for them. In fifteen that one segment sits among eighteen to fifty-one, which
+# is what happens -- a partner makes one call -- and the header names the usual arrangement, so
+# they stay. EV000025 holds three segments in all, so one is a third of the record, and there the
+# brief is the odd one out.
+AS_THE_SPEAKER_READS: Tuple[AsTheSpeakerReads, ...] = (
+    AsTheSpeakerReads("eval", "EV000025", "S-001", "SEG-01",
+                      "Immaculee's partner, speaking on Immaculee's behalf rather than Immaculee "
+                      "directly, opens this segment",
+                      "Immaculee opens this segment"),
+)
+
+
+def the_speaker_settled(record: Dict[str, Any], row: AsTheSpeakerReads) -> Optional[bool]:
+    """Put one conversation's brief on the speaker its header gives, in place.
+
+    Args:
+        record: The patient's conversations, corrected in place.
+        row: The conversation, and how its brief should read.
+
+    Returns:
+        `True` where it was settled, `None` where it already reads that way, `False` where the
+        record holds neither reading.
+    """
+    for session in record.get("sessions") or ():
+        if str(session.get("session_id")) != row.session:
+            continue
+        for segment in session.get("segments") or ():
+            if str(segment.get("segment_id")) != row.segment:
+                continue
+            written = str(segment.get("details") or "")
+            if row.instead in written:
+                return None
+            if written.count(row.was) != 1:
+                return False
+            segment["details"] = written.replace(row.was, row.instead)
+            return True
+    return False
+
+
 class AsTheTopicReads(NamedTuple):
     """One conversation named for the reason its visit no longer has.
 
@@ -565,6 +657,24 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
             continue
         key = ("a coded reason its own record denies" if settled
                else "NOT FOUND: a coded reason its own record denies")
+        counted[key] = counted.get(key, 0) + 1
+    for header in AS_THE_HEADER_READS:
+        if header.cohort != cohort or header.mrn not in held:
+            continue
+        settled = the_header_settled(held[header.mrn], header)
+        if settled is None:
+            continue
+        key = ("a header naming what the record does not hold" if settled
+               else "NOT FOUND: a header")
+        counted[key] = counted.get(key, 0) + 1
+    for speaker in AS_THE_SPEAKER_READS:
+        if speaker.cohort != cohort:
+            continue
+        settled = the_speaker_settled(seeds.get(speaker.mrn) or {}, speaker)
+        if settled is None:
+            continue
+        key = ("a brief giving a speaker the header does not" if settled
+               else "NOT FOUND: a speaker")
         counted[key] = counted.get(key, 0) + 1
     for topic in AS_THE_TOPIC_READS:
         if topic.cohort != cohort:

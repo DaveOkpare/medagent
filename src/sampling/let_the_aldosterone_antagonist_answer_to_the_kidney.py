@@ -3,9 +3,10 @@ Stops an order giving an aldosterone antagonist to a kidney that has failed.
 
 `let_the_drug_be_one_the_patient_can_take` withdraws a non-steroidal anti-inflammatory, a
 nitrofurantoin and a metformin below a filtration rate of thirty, by the number already in the
-chart. Spironolactone belongs on that list and is not on it. Fifty orders across thirteen records
-give one to a kidney the same chart measures as failed -- forty-two judged by the visit's own
-filtration rate, eight by its own creatinine where no rate was run. Forty-five of the fifty sit
+chart. Spironolactone belongs on that list and is not on it. Fifty-four orders across sixteen records
+give one to a kidney the same chart measures as failed -- forty-four judged by the visit's own
+filtration rate, eight by its own creatinine where no rate was run, and two by the rate the record
+last measured. Forty-five of the fifty sit
 beside an angiotensin-converting-enzyme inhibitor or a receptor blocker, which is the combination
 that produces fatal hyperkalaemia at a rate like these: 7, 8, 10, 12 and 3 mL/min/1.73 m2.
 
@@ -16,8 +17,10 @@ excrete potassium, and at a rate of seven the patient is at dialysis. The antago
 rest of the regimen stays, because an inhibitor is continued cautiously in advanced disease and a
 beta-blocker and a loop diuretic are not the question here.
 
-Four are the ascites of a decompensated cirrhosis, where spironolactone with furosemide is the
-right treatment and the creatinine is what forbids it. Chiamaka's tense ascites is to have the
+Eight are the ascites of a decompensated cirrhosis, where spironolactone with furosemide is the
+right treatment and the kidney is what forbids it. The four found later are all of this kind: two
+decompensations with ascites and encephalopathy, and two alcoholic cirrhosis reviews carrying the
+same diuretic pair. Chiamaka's tense ascites is to have the
 spironolactone increased to 150 mg at a creatinine of 5.8 mg/dL; Oluwaseun's is to be started
 on "intravenous spironolactone 100 mg once daily" at 435 µmol/L, by a route the drug has no
 preparation for. In renal failure the diuretics come off and the fluid is drained under albumin
@@ -62,13 +65,21 @@ CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
 PATIENT_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
 
 # What was measured, as the docstring sets it out. A re-run finds nothing.
-ORDERS_A_FAILED_KIDNEY_FORBIDS = 50
-RECORDS_THEY_SIT_IN = 13
-OF_THOSE_JUDGED_BY_THEIR_OWN_RATE = 42
+#
+# Four more came later, when the pattern that reads the filtration rate learned the spelling this
+# corpus mostly uses. It had been "eGFR" or "GFR" as a whole word, which matches nothing in
+# "Estimated Glomerular Filtration Rate", so every visit writing the field out in full read as
+# having measured no rate and fell through to its creatinine or to nothing at all. Two of the four
+# carry a rate of 23 and 26 in that spelling; two carry no numbers of their own and are judged by
+# the rate the record last measured, which was only legible once the pattern was widened.
+ORDERS_A_FAILED_KIDNEY_FORBIDS = 54
+RECORDS_THEY_SIT_IN = 16
+OF_THOSE_JUDGED_BY_THEIR_OWN_RATE = 44
 OF_THOSE_JUDGED_BY_THEIR_OWN_CREATININE = 8
+OF_THOSE_JUDGED_BY_THE_RATE_THE_RECORD_LAST_MEASURED = 2
 OF_THOSE_BESIDE_A_RAAS_BLOCKER = 45
 OF_THOSE_A_HEART_FAILURE_REGIMEN = 46
-OF_THOSE_THE_ASCITES_OF_A_CIRRHOSIS = 4
+OF_THOSE_THE_ASCITES_OF_A_CIRRHOSIS = 8
 # Read and left, with the reason in the docstring.
 ORDERS_THE_CREATININE_ACQUITS = 3
 RECORDS_THE_CREATININE_ACQUITS = 2
@@ -76,15 +87,18 @@ RECORDS_THE_CREATININE_ACQUITS = 2
 COURSES_WRITTEN_ONLY_IN_THE_PROSE = 3
 RECORDS_A_PROSE_COURSE_SITS_IN = 1
 # What a withdrawn order leaves behind.
-PASSAGES_FOLLOWING_AN_ORDER = 56
-HIGHLIGHTS_NAMING_THE_DRUG = 6
+PASSAGES_FOLLOWING_AN_ORDER = 60
+HIGHLIGHTS_NAMING_THE_DRUG = 9
 HIGHLIGHTS_NAMING_ONLY_THE_CLASS = 27
 PLANNED_SUMMARIES_FOLLOWING_AN_ORDER = 4
 
 # The drug class, as the corpus writes it.
 AN_ALDOSTERONE_ANTAGONIST = re.compile(r"spironolactone|eplerenone|amiloride", re.I)
-# What the chart measures a kidney with.
-A_FILTRATION_RATE = re.compile(r"\b(?:eGFR|GFR)\b", re.I)
+# What the chart measures a kidney with. The long spelling has to be here: "Estimated Glomerular
+# Filtration Rate" is how most of this corpus writes the field, and a pattern of "eGFR" or "GFR"
+# as a word matches none of it, so every visit that spells it out read as having measured no rate
+# at all and fell through to the creatinine or to nothing.
+A_FILTRATION_RATE = re.compile(r"glomerular filtration|\b(?:eGFR|GFR)\b", re.I)
 A_CREATININE = re.compile(r"creatinin", re.I)
 # Below this rate the drug is contraindicated, which is the line this corpus already draws for a
 # non-steroidal, a nitrofurantoin and a metformin.
@@ -123,6 +137,36 @@ class AsTheSummaryShouldRead(NamedTuple):
 
 
 AS_THE_PASSAGE_SHOULD_READ: Tuple[AsThePassageShouldRead, ...] = (
+    # Four orders the pattern above could not see until it learned the corpus's own spelling of
+    # the filtration rate. Two carry their own rate -- 23 and 26 -- and two carry none, and are
+    # judged by the rate the record last measured.
+    AsThePassageShouldRead(
+        "PT000020", 10, "plan",
+        '\u2022 Diuretic regimen: furosemide 40\u202fmg IV bolus now, then 20\u202fmg IV q12h; add '
+        'spironolactone 100\u202fmg PO daily.',
+        '\u2022 Diuretic regimen: furosemide 40\u202fmg IV bolus now, then 20\u202fmg IV q12h; an '
+        'aldosterone antagonist is withheld at a filtration rate of 23.'),
+    AsThePassageShouldRead(
+        "PT000495", 26, "plan",
+        '\u2022 Continue home medications: spironolactone 100 mg PO daily, furosemide 40 mg PO '
+        'daily, propranolol 20 mg PO twice daily.',
+        '\u2022 Continue home medications: furosemide 40 mg PO daily and propranolol 20 mg PO '
+        'twice daily; the spironolactone is stopped, which a filtration rate of 26 requires.'),
+    AsThePassageShouldRead(
+        "PT000136", 31, "plan",
+        '1. Diuretics: spironolactone 100 mg PO daily and furosemide 40 mg PO daily \u2013 assess '
+        'weight and ankle oedema at each visit; adjust dose ratio if oedema worsens.',
+        '1. Diuretics: furosemide 40 mg PO daily, the aldosterone antagonist withheld at this '
+        'level of kidney function \u2013 assess weight and ankle oedema at each visit; adjust the '
+        'dose if oedema worsens.'),
+    AsThePassageShouldRead(
+        "PT000136", 32, "plan",
+        '1. Continue current regimen: propranolol 20\u202fmg twice daily, lactulose 15\u202fmL '
+        'three times daily, spironolactone 100\u202fmg once daily, furosemide 40\u202fmg once '
+        'daily, omeprazole 20\u202fmg daily, thiamine 100\u202fmg daily.',
+        '1. Continue current regimen: propranolol 20\u202fmg twice daily, lactulose 15\u202fmL '
+        'three times daily, furosemide 40\u202fmg once daily, omeprazole 20\u202fmg daily, '
+        'thiamine 100\u202fmg daily.'),
     AsThePassageShouldRead(
         "PT000012", 20, "plan",
         'The patient’s chronic medications – insulin glargine, tenofovir, spironolactone and furosemide – were continued as previously prescribed.',
@@ -356,6 +400,10 @@ AS_THE_PASSAGE_SHOULD_READ: Tuple[AsThePassageShouldRead, ...] = (
 )
 
 AS_THE_HIGHLIGHT_SHOULD_READ: Tuple[AsTheHighlightShouldRead, ...] = (
+    AsTheHighlightShouldRead("PT000020", 10, "IV furosemide and spironolactone diuretics",
+                             "IV furosemide"),
+    AsTheHighlightShouldRead("PT000020", 10, "spironolactone 100 mg once daily", ""),
+    AsTheHighlightShouldRead("PT000495", 26, "spironolactone 100 mg once daily", ""),
     AsTheHighlightShouldRead("PT000054", 16, "spironolactone 100 mg once daily", ""),
     AsTheHighlightShouldRead("PT000054", 25, "Spironolactone increased to 150 mg daily", ""),
     AsTheHighlightShouldRead("PT000082", 19, "IV spironolactone", ""),
