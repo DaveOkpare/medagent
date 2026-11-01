@@ -147,6 +147,9 @@ THE_CANCER_WAS_FOUND = ("PT000112",)
 # way -- a reactive serology, a lipid panel, a drug the visit itself orders, or a note that says
 # outright that the problem list holds the illness -- while the list stays silent.
 A_CHRONIC_ILLNESS_THE_RECORD_CARRIES: Dict[str, Tuple[str, ...]] = {
+    # A chronic hepatitis C diagnosed at one visit and treated at the next, on a problem list
+    # that carries only his inflammatory bowel disease.
+    "PT000273": ("Chronic Hepatitis C",),
     # An attention-deficit/hyperactivity disorder assessed, graded for severity and coded at
     # the first visit, on a list that carries only the anxiety diagnosed three years later.
     "EV000095": ("Attention-Deficit/Hyperactivity Disorder",),
