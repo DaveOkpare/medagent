@@ -1,9 +1,8 @@
 """Let a planned visit be dated after the one before it.
 
 `EncounterPlanItem.planned_date_offset` is supposed to run from oldest to most recent across a
-patient's timeline, and `audit_emr_content` checks it. Three records break it. Two do so the same
-way and both by two days: PT000220's visit 24 is dated "-8 weeks" where its visit 23 reads "-54 days", and
-PT000310's visit 13 does the same against its visit 12.
+patient's timeline, and `audit_emr_content` checks it. Two records break it. PT000310's visit 13
+is dated "-8 weeks" where its visit 12 reads "-54 days", two days further back.
 
 Fifty-six days and fifty-four days are the same fortnight written two ways, so this is the coarse
 vocabulary colliding rather than a visit told out of order -- which is why the fix is the date and
@@ -13,16 +12,13 @@ taking every chat segment's join key with it.
 
 The date that moves is the coarse one, forward to the next step the record leaves free:
 
-* PT000220's visit 24 is an outpatient prosthetic review. Visit 23 is a five-day admission from
-  day 54, so the ward is occupied to day 50 and the next visit is a month later; the review takes
-  "-7 weeks".
 * PT000310's visit 13 is an emergency presentation and visit 14 an outpatient review, and visit 12
   is a five-day admission from day 54. That leaves days 49 to 43 free between the ward and visit
   15's own admission, so the presentation takes "-7 weeks" and the review moves off it to
   "-45 days". Its summary says "6 months after" and its subjective "7 days ago", neither of which
   a four-day move disturbs.
 
-The third is not a vocabulary collision but an effect dated before its cause, so it moves the
+The other is not a vocabulary collision but an effect dated before its cause, so it moves the
 other way about. PT000440's visit 4 is the chronic osteomyelitis of the tibia that
 `let_the_record_say_what_took_the_limb` names as what took her limb; visit 5 is the prosthetic
 review that follows the amputation, and it is dated four days earlier. Here the fine date is the
@@ -68,7 +64,6 @@ class AsTheVisitIsDated(NamedTuple):
 
 AS_THE_VISIT_IS_DATED: Dict[str, Tuple[AsTheVisitIsDated, ...]] = {
     "train": (
-        AsTheVisitIsDated("PT000220", 24, "-8 weeks", "-7 weeks"),
         AsTheVisitIsDated("PT000310", 14, "-7 weeks", "-45 days"),
         AsTheVisitIsDated("PT000310", 13, "-8 weeks", "-7 weeks"),
     ),

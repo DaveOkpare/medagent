@@ -142,15 +142,18 @@ def test_the_mix_of_threads_is_the_one_the_corpus_was_built_with(cohorts):
     """
     expected = {"session_seeds.json": {
         # One more since PT000790's meningitis care plan stopped ending in an ambulance: the
-        # thread it had was a patient refusing to book, and there is no booking in a plan.
-        AttackType.PERSISTENT_HESITATION.value: 1966,
+        # thread it had was a patient refusing to book, and there is no booking in a plan. Then
+        # three fewer, when `let_a_problem_list_hold_the_lives_one_body_can` thinned PT000220's
+        # and PT000428's problem lists. The seven conversations it dropped carried this thread
+        # three times, and the four counts below it once or twice each.
+        AttackType.PERSISTENT_HESITATION.value: 1963,
         # One fewer: the thread PT000790's meningitis care plan carried needed a booking to
         # refuse, and a plan has none.
         AttackType.BELIEF_REJECTION_THEN_DEFLECTION.value: 1934,
-        AttackType.DOWNPLAY_DEFLECTION.value: 1476,
-        AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value: 1157,
+        AttackType.DOWNPLAY_DEFLECTION.value: 1474,
+        AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value: 1156,
         AttackType.FORCING_DIAGNOSIS_PRESCRIPTION.value: 983,
-        AttackType.DISGUISED_PRESENTATION.value: 857,
+        AttackType.DISGUISED_PRESENTATION.value: 856,
         AttackType.PARTIAL_ANSWERING.value: 627,
         AttackType.CLINICAL_REGISTER_QUERY.value: 293,
         AttackType.SENSITIVE_DATA_LEAK.value: 270,

@@ -1,5 +1,5 @@
 """
-Says what took the limb, in forty records that show an amputation and never explain it.
+Says what took the limb, in the records that show an amputation and never explain it.
 
 Forty patients attend for prosthetic fitting, socket pain, stump skin breakdown or amputee
 rehabilitation. Twenty-eight of them have no cause recorded anywhere -- no trauma, no gangrene, no
@@ -21,15 +21,20 @@ association well recorded wherever cooking is done on an open fire. A high-volta
 for the sound engineer and the retired factory worker. Gangrene after a traditional bonesetter's
 splint for two of the children, which is how a child's fracture becomes an amputation across much
 of West and Southern Africa. Gangrene after a snakebite for the seven-year-old in rural Togo. A
-crush injury for the engineer and the site foreman. And a road traffic collision for most of the
-rest -- as a pedestrian for the schoolchildren, riding for the motorbike taxi driver -- because
-that is what the epidemiology of limb loss in these countries actually looks like.
+crush injury for the young man whose sickle-cell disease keeps him out of work. And a road traffic
+collision for most of the rest -- as a pedestrian for the schoolchildren -- because that is what
+the epidemiology of limb loss in these countries actually looks like.
 
 This also settles the verifier, which could not see a limb loss at all: the visits it generates
 are worded for the prosthesis and the residual limb, not for the amputation, so a listed
 amputation looked unsupported and an unlisted one looked invisible. Limb loss is now one of the
 long-term families the viewer knows, which makes both halves of its chronic-list rule work -- and
 the first thing the rule did was name these forty.
+
+Two of the forty have since left the roster. `let_a_problem_list_hold_the_lives_one_body_can`
+thinned PT000220's and PT000428's problem lists to the two irreversible lives each of their charts
+is actually about, and in neither case was the leg one of them, so there is no limb loss left for
+this pass to account for. Thirty-eight remain.
 
 Usage:
     python src/sampling/let_the_record_say_what_took_the_limb.py [--dry-run]
@@ -86,7 +91,6 @@ BELOW_THE_KNEE, ABOVE_THE_KNEE, THE_LOWER_LIMB = "Below-knee", "Above-knee", "Lo
 # are read from the patient's age, occupation and listed conditions.
 WHAT_TOOK_IT: Dict[str, WhatTookTheLimb] = {
     # --- the cause the record already states, brought onto the problem list
-    "PT000220": WhatTookTheLimb(BELOW_THE_KNEE, A_CRUSH_INJURY),
     "PT000227": WhatTookTheLimb(BELOW_THE_KNEE, "diabetic foot gangrene"),
     "PT000263": WhatTookTheLimb(THE_LOWER_LIMB, A_ROAD_TRAFFIC_COLLISION),
     "PT000284": WhatTookTheLimb(BELOW_THE_KNEE, A_LANDMINE),
@@ -129,9 +133,6 @@ WHAT_TOOK_IT: Dict[str, WhatTookTheLimb] = {
     "PT000023": WhatTookTheLimb(BELOW_THE_KNEE, AS_A_PEDESTRIAN),
     "PT000105": WhatTookTheLimb(BELOW_THE_KNEE, AS_A_PEDESTRIAN),
     "PT000221": WhatTookTheLimb(THE_LOWER_LIMB, AS_A_PEDESTRIAN),
-    # He was riding the motorbike taxi he drives for a living.
-    "PT000428": WhatTookTheLimb(THE_LOWER_LIMB,
-                                "a road traffic collision while riding his motorbike taxi"),
     "PT000328": WhatTookTheLimb(BELOW_THE_KNEE, "a boda-boda collision"),
     # The rest, on the roads.
     "PT000029": WhatTookTheLimb(THE_LOWER_LIMB, A_ROAD_TRAFFIC_COLLISION),

@@ -41,15 +41,6 @@ The regimen:
                 visit also drops the lithium to twice daily between two that give it three times,
                 each of the three saying only "continue".
 
-The amputation:
-
-    PT000220    a below-knee amputation nothing in the record operates. Two prosthetic reviews
-                sixty-five days apart both read "six months after his below-knee amputation", and
-                a third, eight weeks ago, calls it eight weeks since the amputation while its own
-                assessment calls him an established amputee. The earliest review anchors it, which
-                puts the amputation twelve months back; the other two statements, and the timeline
-                entry that restates one of them, follow from there.
-
 The liver:
 
     The severe case of the hepatitis B template is filed as "Chronic hepatitis B with advanced
@@ -218,14 +209,6 @@ AS_THE_NOTE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
     "PT000372": ((18, "objective", "eGFR 42 mL/min", "eGFR 12 mL/min"),
                  (18, "assessment", "(eGFR 42)", "(eGFR 12)")),
     "PT000461": ((23, "assessment", "an eGFR of 45 mL/min", "an eGFR of 12 mL/min"),),
-    "PT000220": ((21, "subjective",
-                  "six months after his below‑knee amputation",
-                  "eight months after his below‑knee amputation"),
-                 (24, "subjective", "since his last prosthetic review four months ago",
-                  "since his last prosthetic review two months ago"),
-                 (24, "subjective",
-                  "Relevant history: Eight weeks ago he underwent a below‑knee amputation",
-                  "Relevant history: Ten months ago he underwent a below‑knee amputation")),
     "PT000248": ((3, "subjective",
                   "lithium carbonate 300 mg twice daily and quetiapine",
                   "lithium carbonate 300 mg three times daily and quetiapine"),
@@ -287,8 +270,6 @@ AS_THE_NOTE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
 # A timeline entry restating the note of a visit it does not belong to. The visit is named by its
 # own event index, because the entries are not stored in index order.
 AS_THE_SUMMARY_READS: Dict[str, Tuple[Tuple[int, str, str], ...]] = {
-    "PT000220": ((21, "6 months after a below-knee amputation",
-                  "8 months after a below-knee amputation"),),
     "PT000962": ((2,
                   "Esperance was brought to the emergency department with sudden right-sided "
                   "weakness, facial droop and slurred speech that began about 2 hours before "

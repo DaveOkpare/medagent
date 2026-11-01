@@ -146,45 +146,6 @@ def test_the_restaged_visits_carry_the_cirrhosis_in_every_field_that_names_it():
                     assert A_PRE_CIRRHOTIC_STAGE not in held.lower(), f"{mrn} {field}"
 
 
-A_MONTH = 30
-THE_WORDS_FOR_A_COUNT = {"two": 2, "four": 4, "six": 6, "eight": 8, "ten": 10, "twelve": 12}
-# How far apart two statements of one date may read, given the corpus's coarse offsets.
-AS_CLOSE_AS_COARSE_OFFSETS_GET_IT = 31
-
-
-def _the_amputation_dated(said: str, visited: float) -> float:
-    """How many days ago one statement puts the amputation.
-
-    Args:
-        said: The sentence, naming a count of months before or after the visit.
-        visited: How many days ago the visit was.
-
-    Returns:
-        Days before today.
-    """
-    found = re.search(r"\b(two|four|six|eight|ten|twelve) months? (after|ago)\b", said, re.I)
-    months = THE_WORDS_FOR_A_COUNT[found.group(1).lower()]
-    return visited + months * A_MONTH
-
-
-def test_every_visit_dates_the_amputation_to_the_same_day():
-    """Two reviews 65 days apart both read "six months after", and a third said eight weeks."""
-    from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
-
-    dated = {}
-    for encounter in THE_CHARTS["PT000220"]:
-        said = ((encounter.get("note") or {}).get("note") or {}).get("subjective")
-        if not isinstance(said, str) or "amputation" not in said:
-            continue
-        for sentence in said.split("."):
-            if "amputation" not in sentence or not re.search(r"months? (after|ago)", sentence):
-                continue
-            visited = days_ago(str(encounter["metadata"]["date_offset"]))
-            dated[encounter["metadata"]["event_index"]] = _the_amputation_dated(sentence, visited)
-    assert len(dated) >= 3, dated
-    assert max(dated.values()) - min(dated.values()) <= AS_CLOSE_AS_COARSE_OFFSETS_GET_IT, dated
-
-
 def test_no_visit_after_the_switch_orders_the_regimen_before_it():
     """Two visits kept ordering lithium, one of them the day before a visit without it."""
     switched = False

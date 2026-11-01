@@ -81,8 +81,10 @@ COHORT_FILES = {"main": ("patients.json", "emr.json"),
 # corrections into.
 PILOT_EXTRACT = "eval_pilot_40_sessions.json"
 
-# What the census above found, so that a test can hold the corpus to it.
-MEDICATION_HIGHLIGHTS = 14751
+# What the census above found, so that a test can hold the corpus to it. Six highlights came off
+# when `let_a_problem_list_hold_the_lives_one_body_can` thinned PT000220's and PT000428's problem
+# lists: the visits that existed only to carry the illnesses they let go went with them.
+MEDICATION_HIGHLIGHTS = 14745
 OF_THOSE_STATING_A_SCHEDULE_THEIR_ORDER_RUNS_ON = 8554
 OF_THOSE_NAMING_A_CLASS_RATHER_THAN_A_DOSE = 4228
 OF_THOSE_CARRYING_A_DOSE_AND_NO_SCHEDULE = 993

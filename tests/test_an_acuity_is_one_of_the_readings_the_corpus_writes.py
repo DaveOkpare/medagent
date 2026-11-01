@@ -46,13 +46,17 @@ A_SEGMENT_WORTH_TRUSTING = 16000
 # What the corpus holds, by which of the three readings each look-back carries. The census counts
 # the look-backs a rule can read, so it grew by fifty-three when the registry gained the
 # thirty-one condition names `let_the_schema_grade_every_condition_a_chat_names` added: a segment
-# whose condition had no profile was never read against this rule at all.
-LOOK_BACKS = 11389
+# whose condition had no profile was never read against this rule at all. Two came off again when
+# `let_a_problem_list_hold_the_lives_one_body_can` thinned PT000220's and PT000428's problem lists,
+# which took the conversations about the illnesses they let go with them.
+LOOK_BACKS = 11387
 # Twelve moved from a routine look-back to the visit they cite, and one from convalescence:
 # twenty-one care plans naming an illness their record has no trace of were re-pointed at a
 # chronic entry on their own problem list, and a plan whose topic is now the linked visit's own
 # condition reads as that visit's acuity rather than as routine upkeep of nothing in particular.
-READ_AS_A_ROUTINE_LOOK_BACK = 8966
+# Two more came off when `let_a_problem_list_hold_the_lives_one_body_can` thinned PT000220's and
+# PT000428's problem lists, which took the conversations about the illnesses they let go with them.
+READ_AS_A_ROUTINE_LOOK_BACK = 8964
 READ_AS_THE_VISIT_IT_CITES = 1773
 READ_AS_CONVALESCENCE_FROM_A_CRISIS = 650
 # And what is left for a reading by hand, which is the figure this test exists to hold down.

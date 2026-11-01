@@ -45,7 +45,10 @@ OF_THOSE_CITING_SEVERAL = 5
 # off when `let_a_visit_agree_with_the_record_around_it` dropped the four surplus links that were
 # not comorbidity citations at all: an upper-respiratory segment citing a lower urinary tract
 # infection and the reverse, and an asthma segment citing an intensive-care malaria admission.
-COMORBIDITY_CITATIONS_ALLOWED = 226
+# One more came off when `let_a_problem_list_hold_the_lives_one_body_can` thinned PT000220's and
+# PT000428's problem lists: the conversations about the illnesses they let go went with them, and
+# one of them cited a comorbidity beside its topic.
+COMORBIDITY_CITATIONS_ALLOWED = 225
 SESSION = {"session_id": "S-001", "date_offset": "-6 months"}
 
 
