@@ -41,6 +41,11 @@ The notes:
                 up riding, and a plan that still counsels him on removal from further silica
                 exposure and issues an occupational health report for an employer he does not have.
 
+    EV000321    forty-three, and her assessment says the acute decompensation "in an adult over
+                44 years old" mandates excluding delirium, dementia and a cerebrovascular event.
+                Forty-four is her own age rounded and not a threshold at all; the age that defines
+                a late-onset psychosis, which is her diagnosis, is forty.
+
     PT001441    twenty-three, 59.1 kg and 171.6 cm by her own chart, and her note is written for
                 a child: her mother reports the history, she "remains active and playful", her
                 paracetamol is 250 mg at fifteen milligrams a kilogram, and her ceftriaxone
@@ -166,6 +171,8 @@ AS_A_SHARED_TOPIC_IS_LISTED = "{segment_id} ({condition})"
 AS_THE_NOTE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
     "PT000064": ((4, "subjective", "has been well since the last check‑up a year ago",
                   "has been well since the newborn check"),),
+    "EV000321": ((1, "assessment", "in an adult over 44 years old",
+                  "in an adult over 40 years old"),),
     "PT000298": ((5, "assessment", "end‑stage HIV/AIDS",
                   "HIV infection on antiretroviral therapy"),
                  (11, "hospital_course_narrative", "End‑stage HIV/AIDS",

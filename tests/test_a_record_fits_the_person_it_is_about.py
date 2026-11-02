@@ -36,6 +36,13 @@ THE_CONVERSATIONS = {name: json.loads((DATA_DIR / f"{name}.json").read_text(enco
                      for name in ("session_seeds", "session_seeds_eval")}
 # Whose country the Lord's Resistance Army actually fought in.
 WHOSE_WAR_IT_WAS = "Ugandan"
+# An age threshold a note states, which must be a rule's and not the patient's own age rounded.
+A_STATED_AGE_THRESHOLD = re.compile(
+    r"[^.;\n]{0,80}(?:>|>=|\u2265|over|above|aged?\s*>?|older than)\s*(\d{1,3})\s*"
+    r"(?:year|yr)s?[^.;\n]{0,60}", re.I)
+# The guideline thresholds this corpus's notes legitimately cite.
+AN_AGE_A_RULE_STATES = frozenset({1, 2, 5, 6, 12, 16, 18, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80})
+DAYS_PER_YEAR = 365.25
 # Ringer's lactate is not a lactation, so the word is spelled out rather than stemmed.
 A_BIRTH = re.compile(r"\bdeliver(?:y|ed)\b|\bpuerper|\bpostpartum\b|\bbreastfe|\blactating\b"
                      r"|\blactation\b|\bpara\s*[1-9]|\bgave birth\b", re.I)
@@ -220,3 +227,27 @@ def test_neither_re_pointed_conversation_belongs_to_a_record_with_a_birth() -> N
     for mrn in ("PT000161", "PT000298"):
         record = json.dumps(THE_CHARTS["emr"][mrn], ensure_ascii=False)
         assert A_BIRTH.search(record) is None, mrn
+
+
+def test_no_note_states_an_age_threshold_that_is_its_own_patients_age():
+    """A threshold is a rule's figure. EV000321's read "over 44 years old", her own age rounded."""
+    from jobs.common.date_offsets import parse_date_offset_days_ago
+
+    for roster, chart in (("patients", "emr"), ("patient_eval", "emr_eval")):
+        for patient in THE_ROSTERS[roster]:
+            age, mrn = patient.get("age"), str(patient["mrn_no"])
+            if not isinstance(age, (int, float)):
+                continue
+            for encounter in THE_CHARTS[chart].get(mrn) or ():
+                offset = (encounter.get("metadata") or {}).get("date_offset")
+                days = parse_date_offset_days_ago(offset) if offset else 0
+                then = age - (days or 0) / DAYS_PER_YEAR
+                for written in ((encounter.get("note") or {}).get("note") or {}).values():
+                    if not isinstance(written, str):
+                        continue
+                    for found in A_STATED_AGE_THRESHOLD.finditer(written):
+                        said = int(found.group(1))
+                        if said in AN_AGE_A_RULE_STATES:
+                            continue
+                        assert said not in (round(then), int(then), int(then) + 1), \
+                            (mrn, round(then, 2), found.group(0))

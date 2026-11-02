@@ -1,7 +1,7 @@
-"""The caveat on honey keeps the threshold it is a caveat about.
+"""A note's honey is the one it means: the food, or the colour of a crust.
 
-Nine plans stated the patient's own age as the threshold, and two recommended honey to an infant on
-the ground that the infant was over a year old.
+Nine plans stated the patient's own age as the threshold, two recommended honey to an infant on the
+ground that the infant was over a year old, and one narrative called a crust its own crust.
 """
 
 import json
@@ -9,14 +9,18 @@ import pathlib
 import re
 
 from jobs.common.date_offsets import parse_date_offset_days_ago
-from sampling.let_the_honey_caveat_keep_its_own_threshold import (
+from sampling.let_a_notes_honey_be_the_one_it_means import (
     AS_AN_INFANTS_PLAN_READS,
     AS_THE_CAVEAT_READS,
+    AS_THE_CRUST_IS_DESCRIBED,
     CAVEATS_STATING_THE_PATIENTS_OWN_AGE,
+    CRUSTS_DESCRIBED_AS_THEIR_OWN_CRUST,
     PLANS_GIVING_IT_TO_AN_INFANT,
     WHEN_HONEY_BECOMES_SAFE_IN_MONTHS,
+    WHERE_A_COURSE_IS_NARRATED,
     WHERE_THE_PLAN_IS,
     the_caveat_settled,
+    the_crust_settled,
 )
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
@@ -25,6 +29,8 @@ COHORTS = {"main": ("patients.json", "emr.json"),
 IT_MENTIONS_HONEY = re.compile(r"[^.;\n]{0,110}\bhoney\b[^.;\n]{0,110}", re.I)
 A_YEAR_THRESHOLD = re.compile(r"(?:>|over|>=|≥|aged?\s*>?)\s*(\d+)\s*(?:year|yr)", re.I)
 IT_WITHHOLDS_HONEY = re.compile(r"not appropriate|not applicable|under 1 year|avoid", re.I)
+# The colour of an impetigo crust, which is not the food and carries no age restriction.
+IT_DESCRIBES_A_CRUST = re.compile(r"honey[\s\u2011-]*(?:crust|colou?r)", re.I)
 MONTHS_IN_A_YEAR = 12
 DAYS_PER_YEAR = 365.25
 
@@ -53,6 +59,8 @@ def _every_mention():
                     if not isinstance(written, str):
                         continue
                     for found in IT_MENTIONS_HONEY.finditer(written):
+                        if IT_DESCRIBES_A_CRUST.search(found.group(0)):
+                            continue
                         yield mrn, _age_at(age, encounter), found.group(0)
 
 
@@ -109,8 +117,20 @@ def test_the_restriction_stated_and_applied_is_left_alone():
     assert any("not applicable" in clause for clause in held)
 
 
+def test_no_crust_is_described_as_its_own_crust():
+    for row in AS_THE_CRUST_IS_DESCRIBED:
+        _, emr = _cohort(row.cohort)
+        encounter = next(one for one in emr[row.mrn]
+                         if (one.get("metadata") or {}).get("event_index") == row.at)
+        written = ((encounter.get("note") or {}).get("note") or {})[WHERE_A_COURSE_IS_NARRATED]
+        assert row.instead in written, row.mrn
+        assert row.was not in written, row.mrn
+        assert the_crust_settled(emr[row.mrn], row) == 0, row.mrn
+
+
 def test_the_census_counts_every_clause():
     assert len(AS_THE_CAVEAT_READS) == CAVEATS_STATING_THE_PATIENTS_OWN_AGE
     assert len(AS_AN_INFANTS_PLAN_READS) == PLANS_GIVING_IT_TO_AN_INFANT
+    assert len(AS_THE_CRUST_IS_DESCRIBED) == CRUSTS_DESCRIBED_AS_THEIR_OWN_CRUST
     assert len({(row.mrn, row.at) for row in AS_THE_CAVEAT_READS + AS_AN_INFANTS_PLAN_READS}) == \
         CAVEATS_STATING_THE_PATIENTS_OWN_AGE + PLANS_GIVING_IT_TO_AN_INFANT

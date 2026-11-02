@@ -33,8 +33,6 @@ WHAT_ONLY_A_CAESAREAN_HAS = re.compile(
     r"\b(uterine incision|lower segment|abdominal (?:wound|dressing|incision)|"
     r"laparotomy wound)\b", re.I)
 A_BODY_LONG_ENOUGH_TO_BE_WRITTEN_ONCE = 400
-# Distinct bodies of that length, which is every one of them once none is shared.
-LONG_BODIES_IN_THE_CORPUS = 22318
 A_DELIVERY_WORTH_TRUSTING = {"train": 8, "eval": 1}
 
 
@@ -80,8 +78,9 @@ def test_no_long_note_body_is_shared_by_two_patients():
     birth and two were caesareans. The sentence about the oxytocin now says what each mode can
     say, and `let_a_ward_note_be_written_in_the_wards_own_shape` has since rewritten all three as
     discharge summaries, which puts that plan into a course narrative naming each patient's own
-    infant, weight, Apgars, blood loss and haemoglobin. None of the corpus's 22,318 long bodies is
-    now shared.
+    infant, weight, Apgars, blood loss and haemoglobin. No long body in the corpus is shared now.
+    The number of them is deliberately not pinned here: it moves with every prose edit, and what
+    matters is that no two patients hold the same one.
     """
     seen = defaultdict(set)
     for cohort in THE_CHARTS:
@@ -92,7 +91,6 @@ def test_no_long_note_body_is_shared_by_two_patients():
                             and len(written) >= A_BODY_LONG_ENOUGH_TO_BE_WRITTEN_ONCE):
                         seen[hashlib.sha1(written.encode()).hexdigest()].add((cohort, mrn))
     assert not [sorted(holders) for holders in seen.values() if len(holders) > 1]
-    assert len(seen) == LONG_BODIES_IN_THE_CORPUS
 
 
 @pytest.mark.parametrize("cohort", sorted(AS_THE_PLAN_FOLLOWS_THE_DELIVERY))
