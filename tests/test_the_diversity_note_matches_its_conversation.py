@@ -26,6 +26,7 @@ from sampling.let_the_diversity_note_match_its_conversation import (
     BRIEFS_A_HAND_WROTE_WITHOUT_ONE,
     NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE,
     NOTES_PUT_ONTO_THE_STAMPED_DAY,
+    NOTES_WHOSE_SEGMENT_WAS_REPOINTED,
     NOTES_WRITTEN_FOR_THE_WRONG_KIND,
     OF_THOSE_A_CARE_PLAN,
     OF_THOSE_ABOUT_A_PAST_VISIT,
@@ -96,9 +97,12 @@ def test_the_notes_their_own_keys_no_longer_reproduce_are_left_as_they_are():
         said = segment["details"][found[0]:found[1]].strip()
         if said != _diversity_note(segment, patient, session).strip():
             counted += 1
-    # The only notes this pass stopped reproducing are the seven whose weekday the clock stamp
-    # overrode, which is the one thing in the note that does not answer to the draw.
-    assert counted == NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE + NOTES_PUT_ONTO_THE_STAMPED_DAY
+    # The notes this pass stopped reproducing are the seven whose weekday the clock stamp
+    # overrode, which is the one thing in the note that does not answer to the draw, and the five
+    # whose segment was later re-pointed off a malnutrition its patient's body refutes.
+    assert counted == (NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE
+                       + NOTES_PUT_ONTO_THE_STAMPED_DAY
+                       + NOTES_WHOSE_SEGMENT_WAS_REPOINTED)
 
 
 A_DAY_THE_POOL_NAMES = "Monday"

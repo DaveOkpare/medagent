@@ -20,6 +20,27 @@ The headers:
     PT001047    The corpus's own words for these ages are "None (pre-school age)",
     PT001215    "None (toddler)" and "None (infant)".
     EV000361
+    PT000824    a marketing executive at a telecom company with no formal education,
+    PT000985    a financial analyst with primary education, and
+    PT001212    a digital marketing consultant with primary education. Of the forty-six records
+    EV000356    whose occupation needs a university or professional qualification, these four are
+                the only ones whose education cannot supply it. The occupation is the side that
+                moves: it is named nowhere else in any of the four -- not in a note, not in a
+                brief -- while the education sits beside a low health literacy the briefs quote,
+                a rural address, a shared household phone and a lower-middle income, which
+                describe one person consistently. Each takes a trade the corpus already gives to a
+                working-age adult with that schooling on that income.
+
+                The reverse is not a fault. A graduate who farms is ordinary underemployment, and
+                nine retired bank managers on secondary schooling are an era when that was the
+                way up. No tertiary-educated patient in this corpus has a low health literacy, so
+                that pairing never needed correcting.
+
+    EV000356    also lives "with roommates, university students", at thirty-two, widowed, with
+                primary education, rurally, 13.9 km from the nearest facility and a family elder
+                deciding her care. She is the only one of the thirty-two patients in a student
+                household who is not a student. The household follows the occupation.
+
     PT000553    two, two and four years old, whose occupations read "Not applicable (infant)",
     PT000609    "None (infant)" and "Not applicable (infant)". None of the three is an infant,
     PT001301    and each one's own proxy line already states the age.
@@ -37,6 +58,12 @@ The notes:
     PT000298    twenty-two, on antiretroviral therapy and suppressed by her own background, and
                 seven passages across four visits call it "End-stage HIV/AIDS" on a palliative
                 regimen. Her record shows no opportunistic illness and no decompensation.
+    PT000418    thirty-three, and his admission narrative calls him a man "with sickle cell
+                disease (HbSS) and chronic paraplegia". His record's own background is a
+                below-knee amputation after a landmine blast, and the visit that treated the stump
+                records palpable distal pulses and normal sensation proximal to it. A paraplegia
+                is not what he has.
+
     PT000310    a silicosis whose exposure this corpus already dates to the years before he took
                 up riding, and a plan that still counsels him on removal from further silica
                 exposure and issues an occupational health report for an employer he does not have.
@@ -145,7 +172,18 @@ AS_THE_OCCUPATION_READS: Dict[str, Tuple[str, str]] = {
     "PT000553": ("Not applicable (infant)", "None (toddler)"),
     "PT000609": ("None (infant)", "None (toddler)"),
     "PT001301": ("Not applicable (infant)", "None (pre-school age)"),
+    "PT000824": ("Marketing executive at a telecom company", "Small shop owner"),
+    "PT000985": ("Financial analyst", "Long-distance truck driver"),
+    "PT001212": ("Digital marketing consultant", "Petty trader (market stall)"),
+    "EV000356": ("Marketing executive at a telecom company", "Small shop owner"),
 }
+
+# A household naming people the patient does not live among.
+AS_THE_HOUSEHOLD_READS: Dict[str, Tuple[str, str]] = {
+    "EV000356": ("Lives with roommates, university students",
+                 "Lives with family in a shared household"),
+}
+WHERE_THE_HOUSEHOLD_IS = "household_structure"
 
 # A displacement naming a conflict that never reached the patient's country, and what it reads
 # once that conflict comes out of it.
@@ -157,7 +195,35 @@ WHOSE_DISPLACEMENT_NAMES_ANOTHER_COUNTRYS_WAR = ("PT000016", "PT000512", "PT0005
 
 # A conversation presenting an illness its patient has no body for. The session, the segment, the
 # illness it names and the one their own record accounts for.
+#
+# Six of these present a severe acute malnutrition the patient's own weight and height refute: a
+# sixteen-year-old of 60.3 kg triaged as a life-threatening wasting, three more adolescents and
+# children above the median for their age, and a toddler who is stunted at 72.7 cm but carries
+# 10.6 kg on it, which is wasting's opposite. Each takes a name from the registry that its own body
+# and age admit, checked against `condition_fit_issues` before it is written -- and, for the five
+# that are care plans, against the schema's `plan_eligible`, which is what makes a condition one a
+# patient lives with week to week. A growth-monitoring check is not, so the stunted toddler's plan
+# became the complementary feeding her length and weight actually describe.
+#
+# Twelve more segments name a wasting the body refutes and are left, because they are Educational
+# Inquiries: `integrity_rules._general_question_waivers` waives the fit checks for an adult's
+# curiosity question, and an adult may ask about anybody. Three others are about misreading a
+# child's malnutrition as a curse, which is not a claim that the patient has it, and kwashiorkor is
+# excluded from the weight test altogether -- it is oedematous, so a normal or high weight is how
+# it presents.
 AS_THE_CONVERSATION_READS: Dict[str, Tuple[Tuple[str, str, str, str], ...]] = {
+    "PT000129": (("S-002", "SEG-01", "Severe Acute Malnutrition (SAM)",
+                  "Rapid, unintentional weight loss triage"),),
+    "PT000016": (("S-016", "SEG-01", "Severe Acute Malnutrition (SAM)",
+                  "Growth and nutritional needs in adolescence"),),
+    "PT000436": (("S-006", "SEG-01", "Severe Acute Malnutrition (SAM)",
+                  "Growth and nutritional needs in adolescence"),),
+    "PT000219": (("S-008", "SEG-02", "Severe Acute Malnutrition (SAM)",
+                  "Malnutrition risk assessment in a child"),),
+    "PT000400": (("S-004", "SEG-01", "Severe Acute Malnutrition (SAM)",
+                  "Complementary feeding / weaning guidance"),),
+    "PT000403": (("S-005", "SEG-01", "Severe Acute Malnutrition (SAM)",
+                  "Malnutrition risk assessment in a child"),),
     "PT000161": (("S-001", "SEG-01", "Mastitis / breastfeeding complications",
                   "Pelvic inflammatory disease"),),
     "PT000298": (("S-005", "SEG-03", "Mastitis / breastfeeding complications",
@@ -173,6 +239,9 @@ AS_THE_NOTE_READS: Dict[str, Tuple[Tuple[int, str, str, str], ...]] = {
                   "has been well since the newborn check"),),
     "EV000321": ((1, "assessment", "in an adult over 44 years old",
                   "in an adult over 40 years old"),),
+    "PT000418": ((6, "hospital_course_narrative",
+                  "sickle cell disease (HbSS) and chronic paraplegia",
+                  "sickle cell disease (HbSS) and a below‑knee amputation"),),
     "PT000298": ((5, "assessment", "end‑stage HIV/AIDS",
                   "HIV infection on antiretroviral therapy"),
                  (11, "hospital_course_narrative", "End‑stage HIV/AIDS",
@@ -525,6 +594,25 @@ def the_occupation_corrected(patient: Dict[str, Any], tally: Counter) -> int:
     return 1
 
 
+def the_household_corrected(patient: Dict[str, Any], tally: Counter) -> int:
+    """One patient's household, where it names people they do not live among.
+
+    Args:
+        patient: The patient record, corrected in place.
+        tally: What was corrected.
+
+    Returns:
+        1 where the household changed.
+    """
+    written = AS_THE_HOUSEHOLD_READS.get(patient["mrn_no"])
+    block = patient.get("sociocultural") or {}
+    if not written or block.get(WHERE_THE_HOUSEHOLD_IS) != written[0]:
+        return 0
+    block[WHERE_THE_HOUSEHOLD_IS] = written[1]
+    tally["a household naming people the patient does not live among"] += 1
+    return 1
+
+
 def the_passages_corrected(record: Tuple[str, List[Dict[str, Any]]], tally: Counter) -> int:
     """One patient's notes with every passage about somebody else settled, in place.
 
@@ -667,6 +755,7 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     tally: Counter = Counter()
     headers = sum(the_background_corrected(patient, tally)
                   + the_occupation_corrected(patient, tally)
+                  + the_household_corrected(patient, tally)
                   + the_displacement_corrected(patient, tally) for patient in roster)
     passages = sum(the_passages_corrected(record, tally) for record in emr.items())
     conversations = sum(the_conversation_corrected(record, tally) for record in seeds.items())

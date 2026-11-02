@@ -13,6 +13,7 @@ import pytest
 
 from sampling.let_the_order_respect_the_pregnancy_it_is_written_in import (
     AS_THE_ANALGESIC_SHOULD_READ,
+    AS_THE_ANTIHYPERTENSIVE_SHOULD_READ,
     AS_THE_HIGHLIGHT_SHOULD_READ,
     AS_THE_ORDER_IS_HELD,
     AS_THE_PASSAGE_SHOULD_READ,
@@ -21,6 +22,8 @@ from sampling.let_the_order_respect_the_pregnancy_it_is_written_in import (
     BRIEFS_QUOTING_A_SUMMARY,
     HIGHLIGHTS_FOLLOWING_AN_ORDER,
     OF_THOSE_AN_ALDOSTERONE_ANTAGONIST,
+    OF_THOSE_AN_INHIBITOR,
+    OF_THOSE_A_STATIN,
     OF_THOSE_A_NON_STEROIDAL,
     OF_THOSE_A_TERATOGEN,
     OF_THOSE_PAST_TWENTY_WEEKS,
@@ -92,11 +95,16 @@ def test_no_order_at_a_pregnancy_visit_gives_what_a_pregnancy_forbids():
 
 def test_the_census_the_docstring_states_adds_up():
     assert (OF_THOSE_A_NON_STEROIDAL + OF_THOSE_A_TERATOGEN
-            + OF_THOSE_AN_ALDOSTERONE_ANTAGONIST == ORDERS_A_PREGNANCY_FORBIDS)
+            + OF_THOSE_AN_ALDOSTERONE_ANTAGONIST + OF_THOSE_AN_INHIBITOR + OF_THOSE_A_STATIN
+            == ORDERS_A_PREGNANCY_FORBIDS)
     assert OF_THOSE_PAST_TWENTY_WEEKS < OF_THOSE_A_NON_STEROIDAL
     assert len(AS_THE_ANALGESIC_SHOULD_READ) == OF_THOSE_A_NON_STEROIDAL
-    assert len(AS_THE_ORDER_IS_HELD) == OF_THOSE_A_TERATOGEN + OF_THOSE_AN_ALDOSTERONE_ANTAGONIST
+    assert len(AS_THE_ORDER_IS_HELD) == (OF_THOSE_A_TERATOGEN
+                                         + OF_THOSE_AN_ALDOSTERONE_ANTAGONIST
+                                         + OF_THOSE_A_STATIN)
+    assert len(AS_THE_ANTIHYPERTENSIVE_SHOULD_READ) == OF_THOSE_AN_INHIBITOR
     assert len({row.mrn for row in AS_THE_ANALGESIC_SHOULD_READ}
+               | {row.mrn for row in AS_THE_ANTIHYPERTENSIVE_SHOULD_READ}
                | {row.mrn for row in AS_THE_ORDER_IS_HELD}) == RECORDS_THEY_SIT_IN
     assert ORDERS_THE_DOSE_FORM_ANSWERS == 1
 
@@ -126,7 +134,7 @@ def test_every_anti_inflammatory_became_the_analgesic_a_pregnancy_allows():
 
 
 def test_every_held_order_is_off_the_visit_that_wrote_it():
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = _every_chart()
     for row in AS_THE_ORDER_IS_HELD:
         visit = the_visit_at(charts.get(row.mrn), row.index)
         drugs = [str(one.get("drug_name") or "").lower()
@@ -156,8 +164,25 @@ def test_the_heart_failure_record_keeps_the_rest_of_its_regimen():
         assert "lisinopril" not in drugs, "the pregnancy already swapped the ACE inhibitor"
 
 
+def _every_chart():
+    """Both cohorts' charts merged, since a roster row may name either."""
+    held = {}
+    for _, chart_file in COHORT_FILES:
+        held.update(json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8")))
+    return held
+
+
+def _every_patient():
+    """Both cohorts' patients merged, by number."""
+    held = {}
+    for patient_file, _ in COHORT_FILES:
+        held.update({one["mrn_no"]: one for one in
+                     json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))})
+    return held
+
+
 def test_no_passage_the_roster_rewrote_still_reads_the_old_way():
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts = _every_chart()
     for row in AS_THE_PASSAGE_SHOULD_READ:
         visit = the_visit_at(charts.get(row.mrn), row.index)
         written = str(((visit.get("note") or {}).get("note") or {}).get(row.field) or "")
@@ -166,8 +191,7 @@ def test_no_passage_the_roster_rewrote_still_reads_the_old_way():
 
 
 def test_every_highlight_the_roster_names_now_reads_the_new_way():
-    patients = {one["mrn_no"]: one for one in
-                json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+    patients = _every_patient()
     for row in AS_THE_HIGHLIGHT_SHOULD_READ:
         planned = the_planned_visit_of(patients[row.mrn], row.index)
         highlights = (planned.get("key_highlights") or {}).get("medication_highlights") or []

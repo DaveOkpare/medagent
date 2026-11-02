@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from data.corpus_files import DATA_DIR
 from sampling.let_the_record_fit_the_person_it_is_about import (
     AS_THE_ANTIBIOTIC_IS_CHOSEN, AS_THE_CEFTRIAXONE_READS, AS_THE_CONVERSATION_READS,
+    AS_THE_HOUSEHOLD_READS, AS_THE_OCCUPATION_READS, WHERE_THE_HOUSEHOLD_IS,
     A_CONFLICT_THAT_WAS_NOT_THEIRS, NITROFURANTOIN, THE_BLOCKS_THAT_QUOTE_THE_ORDER,
     THE_CEFTRIAXONE_A_CLINIC_GIVES, THE_CEFTRIAXONE_AN_ADMISSION_GIVES, _the_prescriptions_renamed,
     _the_segment, it_treats_more_than_cystitis, the_ceftriaxone_for)
@@ -251,3 +252,116 @@ def test_no_note_states_an_age_threshold_that_is_its_own_patients_age():
                             continue
                         assert said not in (round(then), int(then), int(then) + 1), \
                             (mrn, round(then, 2), found.group(0))
+
+
+# An occupation nobody enters without a university or professional qualification.
+IT_NEEDS_A_DEGREE = re.compile(
+    r"\b(?:accountant|analyst|architect|attorney|auditor|banker|bank (?:executive|manager)|"
+    r"dentist|doctor|economist|engineer|executive|lawyer|lecturer|magistrate|pharmacist|"
+    r"physician|physiotherapist|professor|psychologist|surgeon|surveyor|veterinar|"
+    r"secondary school teacher|principal|consultant)\b", re.I)
+IT_IS_BELOW_A_DEGREE = frozenset({"Primary Education", "No Formal Education",
+                                  "Informal / Quranic / Religious Education Only"})
+# Wasting is being thin. Kwashiorkor is oedematous, so a normal or high weight is how it presents.
+IT_CLAIMS_WASTING = re.compile(r"severe acute malnutrition|\bSAM\b|marasmus|severe wasting", re.I)
+IT_IS_ABOUT_A_MISREADING = re.compile(r"misinterpret|misread|myth", re.I)
+IT_WAIVES_THE_FIT_CHECKS = "Educational Inquiry"
+A_STUDENT_HOUSEHOLD = re.compile(r"university student|roommate", re.I)
+IT_IS_A_STUDENT = re.compile(r"student|pupil", re.I)
+
+
+def _the_body_refutes_wasting(age, weight_kg, height_cm):
+    """Whether a patient's own weight and height rule a severe wasting out."""
+    if not (weight_kg and height_cm):
+        return False
+    bmi = weight_kg / ((height_cm / 100) ** 2)
+    if age >= 18:
+        return bmi >= 18.5
+    return bmi >= 19.0 if age >= 5 else bmi >= 17.0
+
+
+def test_no_occupation_needs_a_degree_its_patient_has_no_schooling_for():
+    for roster in THE_ROSTERS.values():
+        for patient in roster:
+            occupation = str(patient.get("occupation") or "")
+            if not IT_NEEDS_A_DEGREE.search(occupation):
+                continue
+            education = str((patient.get("sociocultural") or {}).get("education_level"))
+            assert education not in IT_IS_BELOW_A_DEGREE, (patient["mrn_no"], occupation,
+                                                           education)
+
+
+def test_every_moved_occupation_is_one_the_corpus_gives_that_schooling():
+    held = {}
+    for roster in THE_ROSTERS.values():
+        for patient in roster:
+            held.setdefault(str(patient.get("occupation")), set()).add(
+                str((patient.get("sociocultural") or {}).get("education_level")))
+    for mrn, (_, instead) in AS_THE_OCCUPATION_READS.items():
+        if not instead:
+            continue
+        assert held.get(instead), (mrn, instead)
+
+
+def test_no_household_names_students_for_somebody_who_is_not_one():
+    for roster in THE_ROSTERS.values():
+        for patient in roster:
+            block = patient.get("sociocultural") or {}
+            if not A_STUDENT_HOUSEHOLD.search(str(block.get(WHERE_THE_HOUSEHOLD_IS) or "")):
+                continue
+            if IT_IS_A_STUDENT.search(str(patient.get("occupation") or "")):
+                continue
+            assert str(block.get("education_level")) not in IT_IS_BELOW_A_DEGREE, patient["mrn_no"]
+
+
+def test_every_moved_household_reads_the_replacement():
+    held = {str(one["mrn_no"]): one for roster in THE_ROSTERS.values() for one in roster}
+    for mrn, (was, instead) in AS_THE_HOUSEHOLD_READS.items():
+        block = held[mrn].get("sociocultural") or {}
+        assert block.get(WHERE_THE_HOUSEHOLD_IS) == instead, mrn
+        assert block.get(WHERE_THE_HOUSEHOLD_IS) != was, mrn
+
+
+def test_no_conversation_presents_a_wasting_its_patients_body_refutes():
+    """An adult's Educational Inquiry is waived by the corpus's own rules, so it is exempt."""
+    for roster_name, seed_name in (("patients", "session_seeds"),
+                                   ("patient_eval", "session_seeds_eval")):
+        held = {str(one["mrn_no"]): one for one in THE_ROSTERS[roster_name]}
+        for mrn, record in THE_CONVERSATIONS[seed_name].items():
+            patient = held.get(mrn) or {}
+            if not _the_body_refutes_wasting(float(patient.get("age") or 0),
+                                             patient.get("weight_kg"), patient.get("height_cm")):
+                continue
+            for session in record.get("sessions") or []:
+                for segment in session.get("segments") or []:
+                    named = str(segment.get("specific_condition_name") or "")
+                    if not IT_CLAIMS_WASTING.search(named):
+                        continue
+                    if IT_IS_ABOUT_A_MISREADING.search(named):
+                        continue
+                    assert IT_WAIVES_THE_FIT_CHECKS in str(segment.get("discussion_type") or ""), \
+                        (mrn, session.get("session_id"), segment.get("segment_id"), named)
+
+
+def test_every_re_pointed_conversation_fits_the_patient_it_belongs_to():
+    """Checked with `condition_fit_issues`, which is what grades a segment's condition."""
+    from data.condition_profiles import CONDITION_PROFILES
+    from sampling.integrity_rules import build_patient_context, condition_fit_issues
+
+    for roster_name, chart_name, seed_name in (("patients", "emr", "session_seeds"),
+                                               ("patient_eval", "emr_eval",
+                                                "session_seeds_eval")):
+        held = {str(one["mrn_no"]): one for one in THE_ROSTERS[roster_name]}
+        for mrn, rows in AS_THE_CONVERSATION_READS.items():
+            patient = held.get(mrn)
+            if patient is None:
+                continue
+            context = build_patient_context(patient, THE_CHARTS[chart_name].get(mrn) or [])
+            for session_id, segment_id, _, wanted in rows:
+                segment = _the_segment(THE_CONVERSATIONS[seed_name][mrn], session_id, segment_id)
+                assert segment is not None, (mrn, session_id, segment_id)
+                assert segment["specific_condition_name"] == wanted, mrn
+                profile = CONDITION_PROFILES.get(wanted)
+                assert profile is not None, wanted
+                assert condition_fit_issues(segment, profile, context,
+                                            float(patient["age"])) == [], (mrn, wanted)

@@ -2,8 +2,34 @@
 Stops an order giving a drug the patient's pregnancy forbids.
 
 A hundred and twenty-seven visits carry an incidental pregnancy as a secondary diagnosis, naming
-the gestation in weeks. Read every order written at those visits against what a pregnancy allows
-and eleven of them, across seven records, give something it does not.
+the gestation in weeks in the diagnosis itself. Read every order written at those visits against
+what a pregnancy allows and eleven of them, across seven records, give something it does not.
+
+Reading only those visits misses most of a pregnancy. Counted more loosely -- a pregnancy anywhere
+in a visit's diagnoses and a gestation anywhere in its note -- there are a hundred and twenty-nine,
+and a gestation stated once dates the whole of the pregnancy it belongs to: a visit at nine weeks puts conception nine weeks earlier and a delivery about thirty-one weeks
+later, and every visit in between is written inside a pregnancy whether or not it says so. Taking
+each stated gestation as a window and closing it at the record's own delivery or postpartum visit
+finds eight more orders, in four more records, at visits that code no pregnancy at all. Two
+pre-conception hits are not among them: PT000069's statin at a stroke two weeks after conception
+and PT000355's hydroxyurea at the week the pregnancy began are both before it could be known, and
+both records drop the drug at their next visit inside it.
+
+    PT000061    lisinopril at thirty-three, thirty-four and thirty-eight weeks of her first
+                pregnancy, in a record that runs on methyldopa through the whole of her second --
+                which is the swap a pregnancy asks for, and the one her own chart already makes.
+    PT000372    lisinopril at twenty-six weeks, two days ago, with chronic kidney disease stage 5.
+                An inhibitor is what a pregnant kidney is least able to take.
+    PT000479    atorvastatin at twenty-one and twenty-nine weeks, in a record whose three antenatal
+                visits at sixteen, twenty-five and thirty-three weeks give no statin.
+    PT000239    ibuprofen at sixteen weeks, four days after the same dental abscess was given
+                paracetamol at twelve -- and the twelve-week order is already corrected above.
+    EV000126    hydroxyurea five days after a viable nine-week pregnancy is confirmed on
+                ultrasound, in a record whose later crisis admission inside a pregnancy gives
+                morphine alone.
+
+The four inhibitors take methyldopa 250 mg three times daily, which is the only dose this corpus
+writes it in across nine orders, three of them PT000061's own.
 
 Six give a non-steroidal anti-inflammatory. Three of the six are past twenty weeks -- an otitis
 externa at twenty-nine weeks on ibuprofen three times a day, a prosthetic socket infection at
@@ -60,16 +86,24 @@ SEED_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
 
 # What was measured, as the docstring sets it out. A re-run finds nothing.
 VISITS_CODING_A_PREGNANCY = 127
-ORDERS_A_PREGNANCY_FORBIDS = 11
-RECORDS_THEY_SIT_IN = 7
-OF_THOSE_A_NON_STEROIDAL = 6
+# Visits naming a pregnancy anywhere in their diagnoses and a gestation anywhere in their note,
+# which is the looser read the window is built from.
+VISITS_STATING_A_GESTATION = 129
+# Orders found only by reading a stated gestation as a window over the visits that follow it.
+ORDERS_INSIDE_A_PREGNANCY_THAT_CODES_NONE = 8
+OF_THOSE_RECORDS_NOT_ALREADY_HERE = 3
+ORDERS_A_PREGNANCY_FORBIDS = 19
+RECORDS_THEY_SIT_IN = 10
+OF_THOSE_A_NON_STEROIDAL = 7
 OF_THOSE_PAST_TWENTY_WEEKS = 3
-OF_THOSE_A_TERATOGEN = 3
+OF_THOSE_A_TERATOGEN = 4
 OF_THOSE_AN_ALDOSTERONE_ANTAGONIST = 2
+OF_THOSE_AN_INHIBITOR = 4
+OF_THOSE_A_STATIN = 2
 # What a held or swapped order leaves behind everywhere else.
-PASSAGES_FOLLOWING_AN_ORDER = 18
-HIGHLIGHTS_FOLLOWING_AN_ORDER = 7
-PLANNED_SUMMARIES_FOLLOWING_AN_ORDER = 1
+PASSAGES_FOLLOWING_AN_ORDER = 29
+HIGHLIGHTS_FOLLOWING_AN_ORDER = 12
+PLANNED_SUMMARIES_FOLLOWING_AN_ORDER = 2
 BRIEFS_QUOTING_A_SUMMARY = 2
 # Left alone, with the reason in the docstring.
 ORDERS_THE_DOSE_FORM_ANSWERS = 1
@@ -80,6 +114,23 @@ THE_ANALGESIC_A_PREGNANCY_ALLOWS = "paracetamol"
 A_GRAM = 1000.0
 A_MILLIGRAM = "mg"
 BY_MOUTH = "oral"
+# The antihypertensive a pregnancy asks for, at the only dose this corpus writes it in: nine
+# orders, three of them PT000061's own visits inside her second pregnancy.
+# What each settler of a chart is counted as in the report. Named rather than zipped to the report's
+# keys by position, because a new settler then misaligns every count after it.
+AS_THE_CHART_IS_COUNTED = {
+    "analgesics": "anti-inflammatories the pregnancy allows an analgesic instead of",
+    "antihypertensives": "inhibitors the pregnancy allows an antihypertensive instead of",
+    "held": "orders held for the pregnancy",
+    "passages": "passages naming the drug the visit gives",
+}
+WHERE_HIGHLIGHTS_ARE_COUNTED = "highlighted drugs the visit still orders"
+WHERE_SUMMARIES_ARE_COUNTED = "planned summaries naming the drug the visit gives"
+WHERE_QUOTATIONS_ARE_COUNTED = "briefs quoting the summary they came from"
+
+THE_ANTIHYPERTENSIVE_A_PREGNANCY_ALLOWS = "methyldopa"
+A_DOSE_OF_METHYLDOPA = 250.0
+ITS_SCHEDULE = "three times daily"
 
 
 class AsTheAnalgesicShouldRead(NamedTuple):
@@ -90,6 +141,16 @@ class AsTheAnalgesicShouldRead(NamedTuple):
     weeks: int
     was: str
     frequency: str
+    duration: str
+
+
+class AsTheAntihypertensiveShouldRead(NamedTuple):
+    """One angiotensin-converting-enzyme inhibitor a pregnancy forbids, and what it allows."""
+
+    mrn: str
+    index: int
+    weeks: int
+    was: str
     duration: str
 
 
@@ -137,7 +198,15 @@ AS_THE_ANALGESIC_SHOULD_READ: Tuple[AsTheAnalgesicShouldRead, ...] = (
     AsTheAnalgesicShouldRead("PT000355", 8, 12, "ibuprofen", "as needed", "as needed"),
     AsTheAnalgesicShouldRead("PT000449", 3, 27, "ibuprofen", "every 6 hours", "5 days"),
     AsTheAnalgesicShouldRead("PT000486", 5, 25, "ibuprofen", "three times daily", "7 days"),
+    AsTheAnalgesicShouldRead("PT000239", 9, 16, "ibuprofen", "three times daily", "5 days"),
     AsTheAnalgesicShouldRead("PT000492", 1, 11, "diclofenac", "every 6 hours", "5 days"),
+)
+
+AS_THE_ANTIHYPERTENSIVE_SHOULD_READ: Tuple[AsTheAntihypertensiveShouldRead, ...] = (
+    AsTheAntihypertensiveShouldRead("PT000061", 16, 33, "lisinopril", "indefinite"),
+    AsTheAntihypertensiveShouldRead("PT000061", 17, 34, "lisinopril", "indefinite"),
+    AsTheAntihypertensiveShouldRead("PT000061", 18, 38, "lisinopril", "indefinite"),
+    AsTheAntihypertensiveShouldRead("PT000372", 18, 26, "lisinopril", "indefinite"),
 )
 
 AS_THE_ORDER_IS_HELD: Tuple[AsTheOrderIsHeld, ...] = (
@@ -150,9 +219,71 @@ AS_THE_ORDER_IS_HELD: Tuple[AsTheOrderIsHeld, ...] = (
                      "the lisinopril was swapped for methyldopa at this visit and the aldosterone "
                      "antagonist was left behind"),
     AsTheOrderIsHeld("PT000061", 22, 30, "spironolactone", "the same, seventeen weeks later"),
+    AsTheOrderIsHeld("PT000479", 8, 21, "atorvastatin",
+                     "a statin is held for a pregnancy, and her own antenatal visits at sixteen, "
+                     "twenty-five and thirty-three weeks give none"),
+    AsTheOrderIsHeld("PT000479", 12, 29, "atorvastatin", "the same, eight weeks later"),
+    AsTheOrderIsHeld("EV000126", 9, 11, "hydroxyurea",
+                     "teratogenic, and the crisis admission inside her next pregnancy gives "
+                     "morphine alone"),
 )
 
 AS_THE_PASSAGE_SHOULD_READ: Tuple[AsThePassageShouldRead, ...] = (
+    AsThePassageShouldRead(
+        "PT000061", 16, "objective",
+        "included lisinopril 10 mg once daily and",
+        "included methyldopa 250 mg three times daily and"),
+    AsThePassageShouldRead(
+        "PT000061", 16, "plan",
+        "medical therapy with lisinopril and metoprolol succinate was continued, with close "
+        "monitoring of renal function and potassium.",
+        "medical therapy with methyldopa and metoprolol succinate was continued, with close "
+        "monitoring of renal function and potassium. An angiotensin‑converting‑enzyme "
+        "inhibitor is not one her pregnancy allows."),
+    AsThePassageShouldRead(
+        "PT000061", 17, "daily_notes",
+        "restart low‑dose lisinopril 5 mg daily with close renal monitoring",
+        "restart methyldopa 250 mg three times daily with close renal monitoring, an "
+        "angiotensin‑converting‑enzyme inhibitor being one her pregnancy forbids"),
+    AsThePassageShouldRead(
+        "PT000061", 18, "assessment",
+        "well controlled on lisinopril, and", "well controlled on methyldopa, and"),
+    AsThePassageShouldRead(
+        "PT000061", 18, "plan",
+        "lisinopril 10 mg once daily, carvedilol",
+        "methyldopa 250 mg three times daily, carvedilol"),
+    AsThePassageShouldRead(
+        "PT000372", 18, "plan",
+        "• Continue lisinopril 10 mg PO once daily – monitor potassium and BP in 2 weeks",
+        "• Continue methyldopa 250 mg PO three times daily – an "
+        "angiotensin‑converting‑enzyme inhibitor is not one a pregnancy allows; monitor "
+        "potassium and BP in 2 weeks"),
+    AsThePassageShouldRead(
+        "PT000479", 8, "plan",
+        "• Atorvastatin 40 mg PO once daily – long‑term lipid lowering",
+        "• Atorvastatin is held while she is pregnant and restarts after delivery and "
+        "breastfeeding"),
+    AsThePassageShouldRead(
+        "PT000479", 12, "plan",
+        "together with atorvastatin 40 mg orally once daily and amlodipine 5 mg orally once "
+        "daily on a long‑term basis",
+        "together with amlodipine 5 mg orally once daily on a long‑term basis, the statin "
+        "being held while she is pregnant"),
+    AsThePassageShouldRead(
+        "PT000239", 9, "plan",
+        "and ibuprofen 400 mg orally three times daily for five days for analgesia",
+        "and paracetamol 1000 mg orally three times daily for five days for analgesia, an "
+        "anti-inflammatory not being one her pregnancy allows"),
+    AsThePassageShouldRead(
+        "EV000126", 9, "plan",
+        "Continue hydroxyurea 1000 mg PO once daily (long‑term) and folic acid 5 mg PO "
+        "once daily (indefinite)",
+        "Hold hydroxyurea while she is pregnant, restarting it after delivery and breastfeeding, "
+        "and continue folic acid 5 mg PO once daily (indefinite)"),
+    AsThePassageShouldRead(
+        "EV000126", 9, "plan",
+        "adherence to hydroxyurea and folic acid, and signs",
+        "adherence to folic acid, and signs"),
     AsThePassageShouldRead(
         "PT000048", 19, "plan",
         "Ibuprofen 400 mg oral, three times daily for 5 days for analgesia.",
@@ -260,10 +391,19 @@ AS_THE_HIGHLIGHT_SHOULD_READ: Tuple[AsTheHighlightShouldRead, ...] = (
         "PT000355", 8, "Continue folic acid supplementation and hydroxyurea if on established "
         "regimen", "Continue folic acid supplementation"),
     AsTheHighlightShouldRead("PT000355", 13, "hydroxyurea 1000 mg once daily", ""),
+    AsTheHighlightShouldRead("PT000372", 18, "lisinopril 10 mg once daily",
+                             "methyldopa 250 mg three times daily"),
+    AsTheHighlightShouldRead("PT000479", 8, "atorvastatin 40 mg once daily", ""),
+    AsTheHighlightShouldRead("PT000479", 12, "atorvastatin 40 mg once daily", ""),
+    AsTheHighlightShouldRead("PT000239", 9, "ibuprofen 400 mg three times daily",
+                             "paracetamol 1000 mg three times daily"),
+    AsTheHighlightShouldRead("EV000126", 9, "hydroxyurea 1000 mg once daily", ""),
 )
 
 AS_THE_SUMMARY_SHOULD_READ: Tuple[AsTheSummaryShouldRead, ...] = (
     AsTheSummaryShouldRead("PT000492", 1, "diclofenac for pain", "paracetamol for pain"),
+    AsTheSummaryShouldRead("EV000126", 9, "folic acid, malaria test, continue hydroxyurea",
+                           "folic acid, malaria test, hydroxyurea held for the pregnancy"),
 )
 
 
@@ -313,6 +453,31 @@ def the_analgesic_of(visit: Dict[str, Any], row: AsTheAnalgesicShouldRead) -> bo
         order["dosage_unit"] = A_MILLIGRAM
         order["route"] = BY_MOUTH
         order["frequency"] = row.frequency
+        order["duration"] = row.duration
+        changed = True
+    return changed
+
+
+def the_antihypertensive_of(visit: Dict[str, Any],
+                            row: AsTheAntihypertensiveShouldRead) -> bool:
+    """Settle one inhibitor to the antihypertensive a pregnancy allows, in place.
+
+    Args:
+        visit: The encounter, corrected in place.
+        row: The reading by hand.
+
+    Returns:
+        Whether an order changed.
+    """
+    changed = False
+    for order in visit.get("medications") or []:
+        if str(order.get("drug_name") or "").lower() != row.was.lower():
+            continue
+        order["drug_name"] = THE_ANTIHYPERTENSIVE_A_PREGNANCY_ALLOWS
+        order["dosage"] = A_DOSE_OF_METHYLDOPA
+        order["dosage_unit"] = A_MILLIGRAM
+        order["route"] = BY_MOUTH
+        order["frequency"] = ITS_SCHEDULE
         order["duration"] = row.duration
         changed = True
     return changed
@@ -441,13 +606,15 @@ def the_chart_settled(mrn: str, events: Any) -> Dict[str, int]:
         events: Their visits, corrected in place.
 
     Returns:
-        How many analgesics, held orders and passages were settled.
+        How many analgesics, antihypertensives, held orders and passages were settled.
 
     Raises:
         ValueError: If a row names a visit the chart no longer holds.
     """
-    counted = {"analgesics": 0, "held": 0, "passages": 0}
+    counted = {"analgesics": 0, "antihypertensives": 0, "held": 0, "passages": 0}
     settlers = ((AS_THE_ANALGESIC_SHOULD_READ, the_analgesic_of, "analgesics"),
+                (AS_THE_ANTIHYPERTENSIVE_SHOULD_READ, the_antihypertensive_of,
+                 "antihypertensives"),
                 (AS_THE_ORDER_IS_HELD, the_order_held, "held"),
                 (AS_THE_PASSAGE_SHOULD_READ, the_passage_of, "passages"))
     for roster, settle, counter in settlers:
@@ -491,24 +658,20 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     chart_file, patient_file = CHART_FILES[cohort], PATIENT_FILES[cohort]
     charts = json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
     patients = json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8"))
-    counted = {"anti-inflammatories the pregnancy allows an analgesic instead of": 0,
-               "orders held for the pregnancy": 0,
-               "passages naming the drug the visit gives": 0,
-               "highlighted drugs the visit still orders": 0,
-               "planned summaries naming the drug the visit gives": 0,
-               "briefs quoting the summary they came from": 0}
-    keys = list(counted)
+    counted = {reason: 0 for reason in
+               (*AS_THE_CHART_IS_COUNTED.values(), WHERE_HIGHLIGHTS_ARE_COUNTED,
+                WHERE_SUMMARIES_ARE_COUNTED, WHERE_QUOTATIONS_ARE_COUNTED)}
     for mrn, events in charts.items():
-        for key, value in zip(keys, the_chart_settled(mrn, events).values()):
-            counted[key] += value
+        for counter, value in the_chart_settled(mrn, events).items():
+            counted[AS_THE_CHART_IS_COUNTED[counter]] += value
     for patient in patients:
         settled = the_timeline_settled(patient)
-        counted[keys[3]] += settled["highlights"]
-        counted[keys[4]] += settled["summaries"]
+        counted[WHERE_HIGHLIGHTS_ARE_COUNTED] += settled["highlights"]
+        counted[WHERE_SUMMARIES_ARE_COUNTED] += settled["summaries"]
     seeds = json.loads((DATA_DIR / SEED_FILES[cohort]).read_text(encoding="utf-8"))
     for row in AS_THE_SUMMARY_SHOULD_READ:
         if row.mrn in seeds:
-            counted[keys[5]] += the_quotation_of(seeds[row.mrn], row)
+            counted[WHERE_QUOTATIONS_ARE_COUNTED] += the_quotation_of(seeds[row.mrn], row)
     if not dry_run:
         write(DATA_DIR / chart_file, charts)
         write(DATA_DIR / patient_file, patients)

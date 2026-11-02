@@ -44,6 +44,10 @@ from sampling.let_the_aldosterone_antagonist_answer_to_the_kidney import (
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 COHORT_FILES = (("patients.json", "emr.json"), ("patient_eval.json", "emr_eval.json"))
 A_CLASS_WITH_A_CONDITIONAL = re.compile(r"mineralocorticoid|aldosterone", re.I)
+# Each row of this pass is anchored on the clause it removes, never on the drug standing beside it,
+# so a later pass may rewrite that drug without stranding the row.
+# `let_the_order_respect_the_pregnancy_it_is_written_in` does exactly that at PT000061's visits 16
+# and 18, swapping her lisinopril for methyldopa inside a pregnancy.
 A_COHORT_WORTH_TRUSTING = 1900
 
 

@@ -113,6 +113,12 @@ NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2933
 BRIEFS_A_HAND_WROTE_WITHOUT_ONE = 2
 # Rewritten notes whose weekday had to follow the segment's clock stamp afterwards.
 NOTES_PUT_ONTO_THE_STAMPED_DAY = 7
+# And five whose segment was re-pointed by `let_the_record_fit_the_person_it_is_about`, which
+# presented a severe acute malnutrition the patient's own weight and height refute. The note is
+# drawn on the condition's name, so a re-pointed segment redraws -- but what these notes hold is
+# how the person talks, not what they have ("they open by apologising for bothering the service
+# with something small"), so each reads as well under the new name as the old. They are left.
+NOTES_WHOSE_SEGMENT_WAS_REPOINTED = 5
 
 
 def the_note_standing(details: str) -> Optional[Tuple[int, int]]:

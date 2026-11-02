@@ -233,12 +233,15 @@ AS_THE_PASSAGE_SHOULD_READ: Tuple[AsThePassageShouldRead, ...] = (
         'Heart failure management – continue lisinopril 10\u202fmg PO daily and metoprolol succinate 50\u202fmg PO daily and furosemide 20\u202fmg PO daily.'),
     AsThePassageShouldRead(
         "PT000061", 16, "objective",
-        'Her home medication list on arrival included lisinopril 10\u202fmg once daily, metoprolol succinate 50\u202fmg once daily and spironolactone 25\u202fmg once daily.',
-        'Her home medication list on arrival included lisinopril 10\u202fmg once daily and metoprolol succinate 50\u202fmg once daily.'),
+        # Anchored on the clause it removes rather than on the whole list, because the drug in
+        # front of it is not this pass's: `let_the_order_respect_the_pregnancy_it_is_written_in`
+        # swaps her lisinopril for methyldopa at this visit, which is inside a pregnancy.
+        ', metoprolol succinate 50\u202fmg once daily and spironolactone 25\u202fmg once daily.',
+        ' and metoprolol succinate 50\u202fmg once daily.'),
     AsThePassageShouldRead(
         "PT000061", 16, "plan",
-        'Home guideline‑directed medical therapy with lisinopril, metoprolol succinate and spironolactone was continued, with close monitoring of renal function and potassium.',
-        'Home guideline‑directed medical therapy with lisinopril and metoprolol succinate was continued, with close monitoring of renal function and potassium.'),
+        ', metoprolol succinate and spironolactone was continued',
+        ' and metoprolol succinate was continued'),
     AsThePassageShouldRead(
         "PT000061", 17, "daily_notes",
         'Added spironolactone 25\u202fmg daily.',
@@ -249,8 +252,8 @@ AS_THE_PASSAGE_SHOULD_READ: Tuple[AsThePassageShouldRead, ...] = (
         'No mineralocorticoid antagonist added, the filtration rate not allowing one.'),
     AsThePassageShouldRead(
         "PT000061", 18, "plan",
-        'I will continue her current heart‑failure regimen of furosemide 40\u202fmg once daily, lisinopril 10\u202fmg once daily, carvedilol 12.5\u202fmg twice daily and spironolactone 25\u202fmg once daily.',
-        'I will continue her current heart‑failure regimen of furosemide 40\u202fmg once daily, lisinopril 10\u202fmg once daily, carvedilol 12.5\u202fmg twice daily.'),
+        ' twice daily and spironolactone 25\u202fmg once daily.',
+        ' twice daily.'),
     AsThePassageShouldRead(
         "PT000061", 26, "plan",
         'Continue lisinopril 10 mg daily, furosemide 40 mg daily, carvedilol 12.5 mg twice daily, spironolactone 25 mg daily.',

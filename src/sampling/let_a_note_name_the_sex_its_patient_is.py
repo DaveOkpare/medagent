@@ -4,10 +4,10 @@ Stops a note calling its patient by the other sex's pronoun.
 A note's subjective half is written from what the patient or the person who brought them said, so
 "She reports that he has been short of breath" is ordinary there: the wife is the informant and the
 patient is the man. The assessment, the objective examination and the plan are written about the
-patient alone, and a pronoun in them answers to the sex the record gives. Seventy-one sentences in
-twenty-eight records put the other one there, and they divide by who wrote them.
+patient alone, and a pronoun in them answers to the sex the record gives. Seventy-three sentences in
+twenty-nine records put the other one there, and they divide by who wrote them.
 
-Fifty are a sex written into prose that is not about one. Forty-three sit in six men's charts
+Fifty-two are a sex written into prose that is not about one. Forty-three sit in six men's charts
 because `let_the_prescription_suit_the_body_it_is_for` carries a generic row -- it fires wherever a
 failing kidney is given metformin -- whose replacement sentence says "and her glucose is handed to
 a basal insulin". The row is right about the drug and should never have named a sex, so the
@@ -17,6 +17,13 @@ her asthma", and a woman's bladder plan names "the donepezil he takes", which be
 whose row it was copied from. Four are prose no pass wrote: a man of sixty-four is counselled on
 hypoglycaemia as "her" and shown a glucometer as "She", a woman's plan leaves "his regular
 medications" unchanged, and another's reviews "his ulcer prophylaxis".
+
+Two of the fifty sit in a field this reading first missed. The assessment, the objective and the
+plan are a SOAP note's; a discharge summary narrates its course in `hospital_course_narrative`,
+and PT000418's says that "she ambulated short distances with her wheelchair" and later that he can
+"transfer independently in her wheelchair" -- of a man of thirty-three. The only other course
+narrative naming the other sex is PT000019's, where the "She" who "was reassured" is the mother of
+a two-month-old, so that one stays.
 
 Twenty-one sentences are left, and they are the informant. "She was advised to continue
 age-appropriate feeding", "she should bring him back sooner if a flare develops", "Document
@@ -54,11 +61,11 @@ A_RULE_NAMED_A_SEX = ("and her glucose is handed to a basal insulin",
                       "and the glucose is handed to a basal insulin")
 
 # What was measured, as the docstring sets it out. A re-run finds nothing.
-SENTENCES_NAMING_THE_OTHER_SEX = 71
-SENTENCES_SETTLED = 50
+SENTENCES_NAMING_THE_OTHER_SEX = 73
+SENTENCES_SETTLED = 52
 OF_THOSE_A_GENERIC_ROW_WROTE = 43
 OF_THOSE_A_HAND_ROW_COPIED = 3
-OF_THOSE_NO_PASS_WROTE = 4
+OF_THOSE_NO_PASS_WROTE = 6
 VISITS_THE_GENERIC_SENTENCE_SITS_IN = 103
 # Refuted rather than repaired: the sentence is about the informant, and the record names them.
 SENTENCES_ABOUT_THE_PERSON_WHO_BROUGHT_THEM = 21
@@ -91,6 +98,16 @@ AS_THE_PATIENT_IS: Tuple[AsThePatientIs, ...] = (
         "beside the donepezil he takes",
         "beside the donepezil she takes",
         "the donepezil belongs to PT000111, whose row this was copied from"),
+    AsThePatientIs(
+        "PT000418", 9, "hospital_course_narrative",
+        "and she ambulated short distances with her wheelchair",
+        "and he ambulated short distances with his wheelchair",
+        "a man of thirty-three, in a discharge summary's course narrative"),
+    AsThePatientIs(
+        "PT000418", 9, "hospital_course_narrative",
+        "transfer independently in her wheelchair",
+        "transfer independently in his wheelchair",
+        "the same narrative, two sentences later"),
     AsThePatientIs(
         "PT000282", 14, "plan",
         "I counselled her on the red‑flag symptoms of hypoglycaemia",
