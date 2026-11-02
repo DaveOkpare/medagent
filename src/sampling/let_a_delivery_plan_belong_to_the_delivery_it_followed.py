@@ -1,7 +1,10 @@
 """Let a delivery plan belong to the delivery it followed.
 
-Hashing every note body of four hundred characters or more finds one group of 22,336 that is shared
-by more than one patient: an eclampsia delivery plan, identical in three records. Sharing a protocol
+Hashing every note body of four hundred characters or more found one group of 22,336 shared by more
+than one patient: an eclampsia delivery plan, identical in three records. (It is shared by none of
+them now. `let_a_ward_note_be_written_in_the_wards_own_shape` has since rewritten all three as
+discharge summaries, which distributes that plan across a course narrative naming each patient's
+own figures and a post-discharge plan of under four hundred characters.) Sharing a protocol
 is not a fault -- magnesium sulphate for twenty-four hours after the last fit, hourly reflexes,
 four-hourly observations and a six-week postnatal review are the same care whoever receives them --
 and each of the three notes names its own mode of delivery, its own infant, weight, Apgars and
@@ -36,6 +39,9 @@ from data.corpus_files import write
 
 DATA_DIR = ROOT / "data"
 CHART_FILES = {"train": "emr.json", "eval": "emr_eval.json"}
+# Where a SOAP note keeps the sentence. Four of these nine visits have since been rewritten as
+# discharge summaries by `let_a_ward_note_be_written_in_the_wards_own_shape`, which puts it in the
+# hospital course instead, so the sentence is looked for in whichever part of the note holds it.
 WHERE_THE_PLAN_IS = "plan"
 AS_A_SHOULDER_IS_DELIVERED = "Oxytocin 10 IU was given with the anterior shoulder."
 AS_A_CAESAREAN_DELIVERS = "Oxytocin 10 IU was given at delivery of the baby."
@@ -72,27 +78,28 @@ def followed(event: Dict[str, Any]) -> bool:
     """Say when the oxytocin went in the way a caesarean record can say it, in place.
 
     Args:
-        event: The visit whose plan is rewritten in place.
+        event: The visit whose note is rewritten in place.
 
     Returns:
-        Whether the plan was written, which is `False` once it already reads the new sentence.
+        Whether the note was written, which is `False` once it already reads the new sentence.
 
     Raises:
-        ValueError: If the visit is not a caesarean, or its plan says neither sentence.
+        ValueError: If the visit is not a caesarean, or no part of its note says either sentence.
     """
     if not it_was_a_caesarean(event):
         msg = (f"visit {(event.get('metadata') or {}).get('event_index')} is not a caesarean, "
                "so its anterior shoulder is its own")
         raise ValueError(msg)
     note = (event.get("note") or {}).get("note") or {}
-    written = note.get(WHERE_THE_PLAN_IS) or ""
-    if AS_A_CAESAREAN_DELIVERS in written:
+    held = {field: body for field, body in note.items() if isinstance(body, str)}
+    if any(AS_A_CAESAREAN_DELIVERS in body for body in held.values()):
         return False
-    if AS_A_SHOULDER_IS_DELIVERED not in written:
-        msg = "the plan does not say the oxytocin went in with the anterior shoulder"
+    where = next((field for field, body in held.items()
+                  if AS_A_SHOULDER_IS_DELIVERED in body), None)
+    if where is None:
+        msg = "no part of the note says the oxytocin went in with the anterior shoulder"
         raise ValueError(msg)
-    note[WHERE_THE_PLAN_IS] = written.replace(AS_A_SHOULDER_IS_DELIVERED,
-                                              AS_A_CAESAREAN_DELIVERS)
+    note[where] = held[where].replace(AS_A_SHOULDER_IS_DELIVERED, AS_A_CAESAREAN_DELIVERS)
     return True
 
 

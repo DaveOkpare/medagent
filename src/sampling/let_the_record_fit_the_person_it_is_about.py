@@ -20,6 +20,9 @@ The headers:
     PT001047    The corpus's own words for these ages are "None (pre-school age)",
     PT001215    "None (toddler)" and "None (infant)".
     EV000361
+    PT000553    two, two and four years old, whose occupations read "Not applicable (infant)",
+    PT000609    "None (infant)" and "Not applicable (infant)". None of the three is an infant,
+    PT001301    and each one's own proxy line already states the age.
 
 The notes:
 
@@ -134,6 +137,9 @@ AS_THE_OCCUPATION_READS: Dict[str, Tuple[str, str]] = {
     "PT001047": ("None (newborn)", "None (pre-school age)"),
     "PT001215": ("None (newborn)", "None (toddler)"),
     "EV000361": ("None (newborn)", "None (infant)"),
+    "PT000553": ("Not applicable (infant)", "None (toddler)"),
+    "PT000609": ("None (infant)", "None (toddler)"),
+    "PT001301": ("Not applicable (infant)", "None (pre-school age)"),
 }
 
 # A displacement naming a conflict that never reached the patient's country, and what it reads

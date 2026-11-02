@@ -33,6 +33,8 @@ WHAT_ONLY_A_CAESAREAN_HAS = re.compile(
     r"\b(uterine incision|lower segment|abdominal (?:wound|dressing|incision)|"
     r"laparotomy wound)\b", re.I)
 A_BODY_LONG_ENOUGH_TO_BE_WRITTEN_ONCE = 400
+# Distinct bodies of that length, which is every one of them once none is shared.
+LONG_BODIES_IN_THE_CORPUS = 22318
 A_DELIVERY_WORTH_TRUSTING = {"train": 8, "eval": 1}
 
 
@@ -71,12 +73,15 @@ def test_no_vaginal_delivery_holds_the_vocabulary_of_a_caesarean(cohort):
     assert crossed == []
 
 
-def test_no_long_note_body_is_shared_by_two_patients_outside_a_protocol():
-    """A protocol plan is the same care whoever receives it, as long as the mode agrees.
+def test_no_long_note_body_is_shared_by_two_patients():
+    """No note body of four hundred characters or more is written twice.
 
     Three records shared the eclampsia delivery plan word for word while one of them was a vaginal
-    birth and two were caesareans. Now that the sentence about the oxytocin says what each mode
-    can say, the plan is shared by the two caesareans alone.
+    birth and two were caesareans. The sentence about the oxytocin now says what each mode can
+    say, and `let_a_ward_note_be_written_in_the_wards_own_shape` has since rewritten all three as
+    discharge summaries, which puts that plan into a course narrative naming each patient's own
+    infant, weight, Apgars, blood loss and haemoglobin. None of the corpus's 22,318 long bodies is
+    now shared.
     """
     seen = defaultdict(set)
     for cohort in THE_CHARTS:
@@ -86,9 +91,8 @@ def test_no_long_note_body_is_shared_by_two_patients_outside_a_protocol():
                     if (isinstance(written, str)
                             and len(written) >= A_BODY_LONG_ENOUGH_TO_BE_WRITTEN_ONCE):
                         seen[hashlib.sha1(written.encode()).hexdigest()].add((cohort, mrn))
-    shared = [holders for holders in seen.values() if len(holders) > 1]
-    assert len(shared) == 1
-    assert len(shared[0]) == 2
+    assert not [sorted(holders) for holders in seen.values() if len(holders) > 1]
+    assert len(seen) == LONG_BODIES_IN_THE_CORPUS
 
 
 @pytest.mark.parametrize("cohort", sorted(AS_THE_PLAN_FOLLOWS_THE_DELIVERY))
@@ -140,5 +144,5 @@ def test_a_vaginal_delivery_is_refused():
 def test_a_caesarean_plan_saying_neither_sentence_is_refused():
     event = {"metadata": {"event_index": 1, "diagnoses": [{"name": "Emergency caesarean section"}]},
              "note": {"note": {WHERE_THE_PLAN_IS: "Keep observations four-hourly."}}}
-    with pytest.raises(ValueError, match="does not say"):
+    with pytest.raises(ValueError, match="no part of the note says"):
         followed(event)

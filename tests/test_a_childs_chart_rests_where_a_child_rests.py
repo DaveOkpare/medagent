@@ -52,9 +52,9 @@ A_WELL_READING_WORTH_A_FLOOR = 5
 # What the corpus holds against the tenth percentile of its own well-child readings, which is
 # stricter than physiology: an ill child rests below where a well one does.
 PULSES_BELOW_THE_FLOOR = 710
-RATES_BELOW_THE_FLOOR = 420
+RATES_BELOW_THE_FLOOR = 409
 # Distinct patients. A child who crosses a band between visits is one patient, not two.
-PATIENTS_WITH_A_READING_BELOW_THE_FLOOR = 121
+PATIENTS_WITH_A_READING_BELOW_THE_FLOOR = 120
 # Readings that breach a physiological limit on purpose, as the diagnosis beside them says.
 AS_A_FINDING_RATHER_THAN_A_DRIFT = {("PT000136", 22), ("PT000362", 15), ("PT000100", 7)}
 # The one paediatric visit allowed under its own floor, and why.

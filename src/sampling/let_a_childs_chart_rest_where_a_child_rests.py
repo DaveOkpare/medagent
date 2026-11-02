@@ -1106,7 +1106,7 @@ AS_THE_TAIL_RESTS: Dict[str, Tuple[AsTheTailRests, ...]] = {
             AtTheRound(13, 72, 116, 16, 28),
             AtTheRound(14, 72, 116, 16, 28),
         )),
-        AsTheTailRests("EV000361", 1, "under 3 months", (
+        AsTheTailRests("EV000361", 1, "1-3 years", (
             AtTheRound(2, 138, 141, 38, 41),
             AtTheRound(3, 130, 138, 35, 39),
             AtTheRound(4, 120, 135, 30, 37),

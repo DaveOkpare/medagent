@@ -46,10 +46,11 @@ two-year-old" fourteen months before a header age of two, which makes him ten; t
 siblings say fourteen, sixteen and twenty months, he weighs 8.7 kg at 73.5 cm, his fontanelle is
 still palpable and his amoxicillin is 23 mg/kg of that weight. Its visit 12 calls him two at twenty
 months. PT000370's visit 2 calls her "a two-year-old" at nine months, in a growth series that runs
-8.6 to 12.3 kg across thirteen visits. And EV000361's planned summary has a one-year-old admitted
+8.6 to 12.3 kg across thirteen visits. And EV000361's planned summary has a toddler admitted
 with "fever and headache" and examined with "expressive dysphasia", where her ward note records
 "high fever, progressive drowsiness, abnormal movements and a witnessed seizure" and a GCS of 12 --
-an infant has neither the words to report a headache nor the speech to lose.
+a child of fifteen months has neither the words to report a headache nor the speech to
+lose.
 
 Finding those needed a tolerance that scales. A flat year and a half around the age passes a
 ten-month-old called two, and the detector that works reads the header age as a floor, allows a
@@ -207,10 +208,10 @@ AS_THE_PASSAGE_READS: Tuple[AsThePassageReads, ...] = (
                       "4. Education:"),
     AsThePassageReads("PT000522", 1, "plan",
                       "\n6. Follow‑up: Review in 72 h", "\n5. Follow‑up: Review in 72 h"),
-    # EV000361 is one year old, 8.7 kg and 79.4 cm, and her ward note records "high fever,
+    # EV000361 is fifteen months old, 8.7 kg and 79.4 cm, and her ward note records "high fever,
     # progressive drowsiness, abnormal movements and a witnessed seizure" with a GCS of 12. Her
-    # planned summary reads a headache and an expressive dysphasia instead, neither of which an
-    # infant has the speech or the words for.
+    # planned summary reads a headache and an expressive dysphasia instead, neither of which a
+    # child of fifteen months has the speech or the words for.
     AsThePassageReads("EV000361", 1, WHERE_THE_PLAN_SUMS_IT_UP,
                       "with fever and headache followed by confusion, strange behaviour and a "
                       "seizure over 2 days. Febrile, disoriented GCS 12, expressive dysphasia, no "
