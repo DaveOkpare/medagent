@@ -20,10 +20,19 @@ The headers:
     PT001047    The corpus's own words for these ages are "None (pre-school age)",
     PT001215    "None (toddler)" and "None (infant)".
     EV000361
+    PT000542    twelve years old, and their headers give each of them a history of prior
+    PT000543    pregnancy. Nothing in either record mentions a pregnancy, an obstetric history, a
+                child, menarche or contraception; both are schoolgirls living with their parents
+                and two siblings, one presenting with a pyelonephritis and one with burns. Seven
+                other girls between ten and fourteen read "No current or prior pregnancy", which
+                is what these two take.
+
     PT000824    a marketing executive at a telecom company with no formal education,
     PT000985    a financial analyst with primary education, and
-    PT001212    a digital marketing consultant with primary education. Of the forty-six records
-    EV000356    whose occupation needs a university or professional qualification, these four are
+    PT001212    a digital marketing consultant with primary education, and
+    PT001040    a graduate trainee at an oil services company with primary education, a low
+                income and a low health literacy. Of the forty-six records
+    EV000356    whose occupation needs a university or professional qualification, these five are
                 the only ones whose education cannot supply it. The occupation is the side that
                 moves: it is named nowhere else in any of the four -- not in a note, not in a
                 brief -- while the education sits beside a low health literacy the briefs quote,
@@ -176,7 +185,18 @@ AS_THE_OCCUPATION_READS: Dict[str, Tuple[str, str]] = {
     "PT000985": ("Financial analyst", "Long-distance truck driver"),
     "PT001212": ("Digital marketing consultant", "Petty trader (market stall)"),
     "EV000356": ("Marketing executive at a telecom company", "Small shop owner"),
+    "PT001040": ("Graduate trainee at an oil services company", "Domestic worker"),
 }
+
+# A pregnancy history the patient's years refuse. The corpus writes a girl of that age's status as
+# "No current or prior pregnancy", which is what seven of her peers between ten and fourteen hold.
+AS_THE_PREGNANCY_STATUS_READS: Dict[str, Tuple[str, str]] = {
+    "PT000542": ("History of prior pregnancy (not currently pregnant or breastfeeding)",
+                 "No current or prior pregnancy"),
+    "PT000543": ("History of prior pregnancy (not currently pregnant or breastfeeding)",
+                 "No current or prior pregnancy"),
+}
+WHERE_THE_PREGNANCY_STATUS_IS = "pregnancy_status"
 
 # A household naming people the patient does not live among.
 AS_THE_HOUSEHOLD_READS: Dict[str, Tuple[str, str]] = {
@@ -594,6 +614,24 @@ def the_occupation_corrected(patient: Dict[str, Any], tally: Counter) -> int:
     return 1
 
 
+def the_pregnancy_status_corrected(patient: Dict[str, Any], tally: Counter) -> int:
+    """One patient's pregnancy history, where their own years refuse it.
+
+    Args:
+        patient: The patient record, corrected in place.
+        tally: What was corrected.
+
+    Returns:
+        1 where the status changed.
+    """
+    written = AS_THE_PREGNANCY_STATUS_READS.get(patient["mrn_no"])
+    if not written or patient.get(WHERE_THE_PREGNANCY_STATUS_IS) != written[0]:
+        return 0
+    patient[WHERE_THE_PREGNANCY_STATUS_IS] = written[1]
+    tally["a pregnancy history the patient's years refuse"] += 1
+    return 1
+
+
 def the_household_corrected(patient: Dict[str, Any], tally: Counter) -> int:
     """One patient's household, where it names people they do not live among.
 
@@ -756,6 +794,7 @@ def correct(cohort: str, dry_run: bool) -> Counter:
     headers = sum(the_background_corrected(patient, tally)
                   + the_occupation_corrected(patient, tally)
                   + the_household_corrected(patient, tally)
+                  + the_pregnancy_status_corrected(patient, tally)
                   + the_displacement_corrected(patient, tally) for patient in roster)
     passages = sum(the_passages_corrected(record, tally) for record in emr.items())
     conversations = sum(the_conversation_corrected(record, tally) for record in seeds.items())

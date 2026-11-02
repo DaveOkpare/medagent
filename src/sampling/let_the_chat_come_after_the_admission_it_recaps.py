@@ -14,6 +14,10 @@ chat lands between three days and three weeks after the patient got home, spread
 own index so that a cohort of post-discharge conversations does not pile onto one day. The move is
 bounded by the sessions either side of it in the record, so the order of a patient's conversations
 is unchanged, and a session with no room between its neighbours is left where it is and reported.
+A move that would still overtake a neighbour -- which happens where that neighbour shares the
+admission's own month-level offset and so reads as being inside the stay -- is undone for the same
+reason: the first session of a record is the one given no tool for recalling past conversations,
+and a booking's diary is seeded from the day its session falls on.
 
 A dispatch or a first presentation in the session only holds it where it is when it cites the
 admission in question. A session of four segments routinely carries a dispatch about something
@@ -253,6 +257,26 @@ def the_room_around(sessions: List[Dict[str, Any]], position: int, discharge: fl
                default=0.0)
 
 
+def it_overtakes_a_neighbour(sessions: List[Dict[str, Any]], position: int) -> bool:
+    """Whether the session at one position now falls outside the order its list describes.
+
+    Args:
+        sessions: The patient's sessions, most distant first.
+        position: Which one has just been given a new day.
+
+    Returns:
+        Whether it now sits before the session listed ahead of it or after the one behind.
+    """
+    held = days_ago(sessions[position].get("date_offset") or "")
+    if held is None:
+        return False
+    before = days_ago(sessions[position - 1].get("date_offset") or "") if position else None
+    after = (days_ago(sessions[position + 1].get("date_offset") or "")
+             if position + 1 < len(sessions) else None)
+    return ((before is not None and held > before)
+            or (after is not None and held < after))
+
+
 def the_session_moved(session: Dict[str, Any], discharge: float, nearest: float) -> Optional[int]:
     """Put one session on a day after the discharge it recaps, in place.
 
@@ -300,14 +324,22 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
             counted["a chat that sent the ambulance, left where it is"] = counted.get(
                 "a chat that sent the ambulance, left where it is", 0) + 1
             continue
+        held = session.get("date_offset")
         moved = the_session_moved(session, landed_on,
                                   the_room_around(sessions, position, landed_on))
+        if moved is not None and it_overtakes_a_neighbour(sessions, position):
+            session["date_offset"] = held
+            counted["a chat that cannot move without reordering the record"] = counted.get(
+                "a chat that cannot move without reordering the record", 0) + 1
+            continue
         counted["a chat moved to after the admission it recaps" if moved is not None
                 else "a chat whose admission ended too recently to move it"] += 1
-    # A moved session can land later than the one listed after it, so the list is put back into
-    # the order its dates describe. The identifiers travel with their sessions, and nothing refers
-    # to a session by its position. Two records were already out of order before anything moved,
-    # which is why this runs whether or not this record changed.
+    # The list is put back into the order its dates describe, for the two records that were
+    # already out of order before anything moved -- which is why this runs whether or not this
+    # record changed. A move that would itself reorder the list is refused above instead, because
+    # something does refer to a session by its position: `rebuild_session_tool_list` gives the
+    # first session of a record no `recall_past_conversations`, having nothing to recall, and a
+    # booking's diary is seeded from the day its own session falls on.
     sessions.sort(key=lambda entry: -(days_ago(entry.get("date_offset") or "") or 0.0))
     return {name: how_many for name, how_many in counted.items() if how_many}
 

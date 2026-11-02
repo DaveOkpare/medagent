@@ -4,11 +4,27 @@ Stops a record claiming something its own facts deny.
 Thirty-eight passages, one coded diagnosis, one visit heading, seven orders, one dose and three
 panel indications across nine records assert something the record behind them refuses.
 
-**A visit the chart has not.** PT001419 has one visit and its note reports her weight "since her
+**A visit the chart has not.** The test is a stated interval, not a bare reference. A hundred and
+sixty-three notes in a hundred and thirty-three records open their earliest visit as a follow-up --
+"no new symptoms since his last visit", "unchanged from prior visits" -- because a chart is a window
+onto care that began before it, and the patient's own past sessions are in the corpus beside it.
+That is the convention and it is left alone. What the record can contradict is a figure: a visit
+named at a distance nothing sits at, or a measurement said to have moved from one the chart never
+took. PT001419 has one visit and its note reports her weight "since her
 last visit 12 months ago"; PT000684 has one and reports the knee pain "largely unchanged since the
 last visit six years ago"; PT000093's visit two says "No new symptoms since her last review 7 years
 ago" when her previous visit is a year before it; PT000064's day-two note reports no change "since
-the previous visit" and continues an ointment nothing earlier prescribed.
+the previous visit" and continues an ointment nothing earlier prescribed. Four more name a
+distance their chart denies: PT000710's "previous visit 44 days ago", PT001446's "(7 weeks ago)
+for primary herpetic gingivostomatitis", EV000161's "last visit three months ago" and EV000316's
+"previous visit ten days ago", each in a record holding one visit.
+
+**A comorbidity the record never gives them.** PT000688's note has him acknowledge "his ongoing
+depression and diabetes"; his record holds an adenocarcinoma of the sigmoid colon and nothing else,
+and neither illness is coded or in his background. PT000730's admission narrative opens on "a
+71-year-old woman with longstanding hypertension, type-2 diabetes, dyslipidaemia, obesity and
+chronic post-stroke care" -- five illnesses that are another record's, where her own background is
+Parkinson's disease, diagnosed at the visit before this one.
 
 **A life stage the patient is not in.** PT001419 is eighty and retired from factory work, and her
 only note blames her tension headache on "prolonged study sessions for her matric examinations",
@@ -98,8 +114,8 @@ PATIENT_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
 SEED_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
 
 # What was measured, as the docstring sets it out. A re-run finds nothing.
-PASSAGES_A_RECORD_DENIES = 49
-RECORDS_THEY_SIT_IN = 14
+PASSAGES_A_RECORD_DENIES = 55
+RECORDS_THEY_SIT_IN = 20
 CODES_A_RECORD_DENIES = 1
 HEADINGS_A_RECORD_DENIES = 1
 ORDERS_THE_YEARS_OR_THE_COURSE_REFUSE = 8
@@ -213,6 +229,46 @@ class AsTheIndicationShouldRead(NamedTuple):
 
 
 AS_THE_RECORD_HOLDS_IT: Tuple[AsTheRecordHoldsIt, ...] = (
+    AsTheRecordHoldsIt(
+        'PT000688', 1, 'subjective',
+        'He acknowledges his ongoing depression and diabetes but feels his symptoms have '
+        'worsened since the last visit.',
+        'He reports that his symptoms have worsened over the past few weeks.',
+        'one visit, and neither the depression nor the diabetes is in his background or coded '
+        'anywhere in it -- his record holds an adenocarcinoma of the sigmoid colon and nothing '
+        'else'),
+    AsTheRecordHoldsIt(
+        'PT000710', 1, 'subjective',
+        "over the past few weeks Innocent's memory lapses have been similar to those described "
+        'at the previous visit 44 days ago',
+        "Innocent's memory lapses have been much the same over the past few weeks",
+        'one visit, so there is none forty-four days before it to have described them at'),
+    AsTheRecordHoldsIt(
+        'PT001446', 1, 'subjective',
+        'Since the previous visit (7 weeks ago) for primary herpetic gingivostomatitis, he has '
+        'been otherwise well',
+        'He had primary herpetic gingivostomatitis some seven weeks ago; since then he has been '
+        'otherwise well',
+        'the illness seven weeks back is history he can give; the visit for it is not in his '
+        'chart, which holds one. The clause keeps the words '
+        '`let_a_history_come_from_someone_the_patient_has` put there, which are its own'),
+    AsTheRecordHoldsIt(
+        'EV000161', 1, 'subjective',
+        'he has taken all doses since the last visit three months ago',
+        'he has taken all doses over the past three months',
+        'one visit, so the three months are a period rather than a gap between two of them'),
+    AsTheRecordHoldsIt(
+        'EV000316', 1, 'subjective',
+        'Since the previous visit ten days ago he has begun a sleep diary',
+        'Over the past ten days he has begun a sleep diary',
+        'one visit'),
+    AsTheRecordHoldsIt(
+        'PT000730', 2, 'hospital_course_narrative',
+        'a 71\u2011year\u2011old woman with longstanding hypertension, type\u20112 diabetes, '
+        'dyslipidaemia, obesity and chronic post\u2011stroke care',
+        "a 71\u2011year\u2011old woman with Parkinson's disease",
+        "her background is Parkinson's disease alone, diagnosed at her own first visit; the five "
+        'illnesses this sentence gives her are another record\u2019s'),
     AsTheRecordHoldsIt(
         'PT001419',
         1,
