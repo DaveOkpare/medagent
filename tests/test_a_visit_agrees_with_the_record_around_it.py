@@ -453,9 +453,13 @@ def test_the_hepatitis_c_course_runs_one_way(chart):
 
 
 def test_every_edinburgh_score_is_called_by_the_band_it_falls_in(eval_chart):
-    """Thirteen to fourteen is mild and fifteen to nineteen moderate, so 14 cannot outrank 16."""
+    """Thirteen to fourteen is mild and fifteen to nineteen moderate, so 14 cannot outrank 16.
+
+    The two consultations were uncrossed after this was measured, so the initial score of 16 now
+    sits on the earlier visit and the follow-up score of 14 on the later one.
+    """
     bands = {14: "mild", 16: "moderate"}
-    for at, score in ((1, 14), (2, 16)):
+    for at, score in ((1, 16), (2, 14)):
         written = the_notes_of(the_visit_at(eval_chart["EV000309"], at))
         assert str(score) in written, at
         assert bands[score] in written, (at, score)

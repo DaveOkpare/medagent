@@ -5,6 +5,7 @@ diagnosis, one visit heading, seven orders, one dose and three panel indications
 the ten records a review named, and the four corpus-wide facts those repairs establish.
 """
 
+import functools
 import json
 import pathlib
 import re
@@ -43,17 +44,23 @@ A_HEPATITIS_C_ANTIVIRAL = re.compile(
 THE_COURSE_PT000298_WAS_GIVEN = (9, 11)
 
 
+@functools.lru_cache(maxsize=None)
+def _read(name):
+    """Read one corpus file once: the charts are tens of megabytes each."""
+    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+
+
 def the_charts():
     """Every chart in either cohort, keyed by patient."""
     for _, chart_file in COHORTS.values():
-        yield json.loads((DATA_DIR / chart_file).read_text(encoding="utf-8"))
+        yield _read(chart_file)
 
 
 def the_people():
     """Every patient in either cohort, by medical record number."""
     people = {}
     for patient_file, _ in COHORTS.values():
-        for patient in json.loads((DATA_DIR / patient_file).read_text(encoding="utf-8")):
+        for patient in _read(patient_file):
             people[patient["mrn_no"]] = patient
     return people
 

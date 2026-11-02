@@ -1,8 +1,8 @@
 """
 Stops a record claiming something its own facts deny.
 
-Thirty-eight passages, one coded diagnosis, one visit heading, seven orders, one dose and three
-panel indications across nine records assert something the record behind them refuses.
+Seventy-nine passages, one coded diagnosis, one visit heading, seven orders, one dose and three
+panel indications across twenty-eight records assert something the record behind them refuses.
 
 **A visit the chart has not.** The test is a stated interval, not a bare reference. A hundred and
 sixty-three notes in a hundred and thirty-three records open their earliest visit as a follow-up --
@@ -114,8 +114,8 @@ PATIENT_FILES = {"train": "patients.json", "eval": "patient_eval.json"}
 SEED_FILES = {"train": "session_seeds.json", "eval": "session_seeds_eval.json"}
 
 # What was measured, as the docstring sets it out. A re-run finds nothing.
-PASSAGES_A_RECORD_DENIES = 55
-RECORDS_THEY_SIT_IN = 20
+PASSAGES_A_RECORD_DENIES = 79
+RECORDS_THEY_SIT_IN = 28
 CODES_A_RECORD_DENIES = 1
 HEADINGS_A_RECORD_DENIES = 1
 ORDERS_THE_YEARS_OR_THE_COURSE_REFUSE = 8
@@ -609,6 +609,167 @@ AS_THE_RECORD_HOLDS_IT: Tuple[AsTheRecordHoldsIt, ...] = (
         "phenytoin 1550 mg IV loading dose administered over 20 min.",
         "phenytoin 1200 mg IV loading dose administered over 20 min.",
         "the same, at the second attendance"),
+    AsTheRecordHoldsIt(
+        'PT000291', 3, 'subjective',
+        'since her last clinic visit 9 months ago',
+        'since her last clinic visit five months ago',
+        'her previous visit is fourteen months back and this one is two hundred and '
+        'seventy-one days back, five months apart; nine months is this visit\'s own offset'),
+    AsTheRecordHoldsIt(
+        'PT000291', 11, 'subjective',
+        'She notes that this is a new problem since her last visit three months ago when she '
+        'was treated for a separate urinary tract infection and a prior skin infection; she '
+        'has not experienced any recurrence of those conditions.',
+        'She notes that this is a recurrence of the skin infection treated a month ago, and '
+        'that the kidney infection admitted in the same week has not returned.',
+        'visit 9, a month earlier, is the same impetigo with localised cellulitis on the same '
+        'cheek, so it is not a new problem, and the visit three months before this one is '
+        'visit 7'),
+    AsTheRecordHoldsIt(
+        'PT000291', 11, 'subjective',
+        'confirms adherence to the flucloxacillin prescribed today',
+        'agrees to take the flucloxacillin prescribed today',
+        'a course prescribed at this visit cannot have been adhered to before it'),
+    AsTheRecordHoldsIt(
+        'PT000291', 12, 'subjective',
+        '(most recent 2\u202fmonths ago) which resolved fully with topical antibiotics',
+        '(most recent one month ago) which resolved fully with oral antibiotics',
+        'visit 11 is a month before this one, and both impetigo visits prescribed oral '
+        'flucloxacillin'),
+    AsTheRecordHoldsIt(
+        'PT000291', 12, 'assessment',
+        '(last episode 2\u202fmonths ago)',
+        '(last episode one month ago)',
+        'visit 11 is a month before this one'),
+    AsTheRecordHoldsIt(
+        'PT000252', 6, 'subjective',
+        'a previous upper respiratory infection she experienced about a year ago',
+        'a previous upper respiratory infection she experienced about six months ago',
+        'her earlier infection is visit 2 at minus twelve months and this is minus six months'),
+    AsTheRecordHoldsIt(
+        'PT000252', 6, 'assessment',
+        'consistent with the prior episode she experienced twelve months ago',
+        'consistent with the prior episode she experienced six months ago',
+        'twelve months is this visit\'s distance from the chart\'s present, not from the '
+        'episode'),
+    AsTheRecordHoldsIt(
+        'PT000210', 23, 'subjective',
+        'he is six weeks post\u2011stroke',
+        'he is fifteen months post\u2011stroke',
+        'his stroke is visit 10 at minus five hundred and eighty-four days and this is minus '
+        'a hundred and twenty, fifteen months apart'),
+    AsTheRecordHoldsIt(
+        'PT000441', 28, 'subjective',
+        'the cholesterol elevation was first identified at a routine screening three months '
+        'ago',
+        'the cholesterol elevation was first identified years ago and that the most recent '
+        'panel showed it had risen again',
+        'his dyslipidaemia is coded from visit 5, fifty-four months back, and he has taken '
+        'atorvastatin since'),
+    AsTheRecordHoldsIt(
+        'PT000456', 9, 'subjective',
+        'presents for follow\u2011up of cholera diagnosed eight months ago. He reports that '
+        'diarrhoea has continued for the past week',
+        'presents with a second episode of cholera a month after the first. He reports that '
+        'the diarrhoea returned over the past week',
+        'his first cholera is visit 8, a month earlier; eight months is that visit\'s own '
+        'offset, and cholera does not run for a month'),
+    AsTheRecordHoldsIt(
+        'PT000456', 9, 'assessment',
+        'Ongoing cholera infection with moderate dehydration',
+        'Second episode of cholera with moderate dehydration',
+        'a fresh positive culture and a week of symptoms a month after the first episode is a '
+        'second episode, not a month-long one'),
+    AsTheRecordHoldsIt(
+        'PT000031', 23, 'subjective',
+        'two months after fixation of her lower\u2011limb fracture',
+        'two months after her lower\u2011limb fracture was fixed at the district hospital',
+        'the fracture is coded as personal history and no visit in nine years of chart holds '
+        'the operation, so the chart has to say where it was done'),
+    AsTheRecordHoldsIt(
+        'EV000148', 2, 'subjective',
+        'since her last review five years ago when she was seen for an upper respiratory '
+        'infection',
+        'since her review the day before, when she was seen for an upper respiratory '
+        'infection',
+        'visit 1 is one day before this one; five years is this visit\'s own offset'),
+    AsTheRecordHoldsIt(
+        'EV000148', 11, 'subjective',
+        'similar to a previous visit three years ago',
+        'similar to a previous visit two years ago',
+        'her earlier osteoarthritis visit is visit 2 at minus 1825 days and this is minus '
+        '1100, two years apart'),
+    AsTheRecordHoldsIt(
+        'EV000148', 16, 'subjective',
+        'her dysmenorrhoea is unchanged since the visit two years ago',
+        'her dysmenorrhoea is unchanged from her previous cycles',
+        'this is the only dysmenorrhoea visit in the record, and two years is its own offset'),
+    AsTheRecordHoldsIt(
+        'EV000148', 18, 'assessment',
+        'established renal failure that has not recovered since the severe falciparum malaria '
+        'two months ago',
+        'established renal failure of long standing on a background of type 2 diabetes',
+        'her severe malaria is visit 23, three hundred and fifteen days after this visit, so '
+        'it cannot be what her kidneys have not recovered from'),
+    AsTheRecordHoldsIt(
+        'EV000148', 21, 'subjective',
+        '18 months ago the patient presented to the clinic reporting a burning epigastric '
+        'pain of 2\u20113 months duration, partially relieved by food and worse at night. She '
+        'denied vomiting, haematemesis, melena, weight loss or dysphagia.',
+        'Three and a half months ago the patient was admitted through the emergency '
+        'department with a bleeding peptic ulcer. Since discharge she has had no further '
+        'melaena, haematemesis, vomiting, weight loss or dysphagia.',
+        'eighteen months is this visit\'s own offset, and the visit it has to account for is '
+        'the upper gastrointestinal bleed a hundred and five days earlier'),
+    AsTheRecordHoldsIt(
+        'EV000148', 21, 'assessment',
+        'No alarm features (haematemesis, melena, significant weight loss, dysphagia) are '
+        'present.',
+        'No alarm features (haematemesis, melena, significant weight loss, dysphagia) have '
+        'recurred since that admission.',
+        'a melaena three and a half months earlier is an alarm feature the record holds'),
+    AsTheRecordHoldsIt(
+        'EV000148', 24, 'subjective',
+        'a two\u2011year history of bilateral knee pain',
+        'a five\u2011year history of bilateral knee pain',
+        'her osteoarthritis is coded from visit 2, five years back'),
+    AsTheRecordHoldsIt(
+        'EV000148', 19, 'subjective',
+        'that has been present for several weeks and is now accompanied by a mild fever',
+        'that has been present for four days and is now accompanied by a mild fever',
+        'a spreading cellulitis is coded mild and treated with a seven-day oral course, which '
+        'weeks of spread would not be'),
+    AsTheRecordHoldsIt(
+        'EV000148', 9, 'subjective',
+        'Kyomuhendo reports a three\u2011week history of burning discomfort in the upper '
+        'abdomen that awakens her at night and eases after a modest meal.',
+        'Kyomuhendo returns five days into her triple therapy and reports that the burning '
+        'discomfort in the upper abdomen has begun to ease.',
+        'visit 7, five days earlier, started a fourteen-day eradication course for the same '
+        'ulcer, so this visit is a review of it and not a second presentation'),
+    AsTheRecordHoldsIt(
+        'EV000148', 9, 'plan',
+        'She will commence a 14\u2011day triple therapy regimen comprising',
+        'She will complete the 14\u2011day triple therapy regimen started five days ago, '
+        'comprising',
+        'the course was started at visit 7 and a second one cannot be commenced five days '
+        'into it'),
+    AsTheRecordHoldsIt(
+        'EV000023', 7, 'subjective',
+        'She mentions a severe asthma attack five days ago that required emergency department '
+        'care; she is now back on her inhaled bronchodilator regimen and feels stable.',
+        'She mentions a mild asthma flare a few days ago that settled with her own inhaler; '
+        'she is now back on her usual inhaled bronchodilator regimen and feels stable.',
+        'the visit five days earlier is a routine antiretroviral review in clinic, and no '
+        'emergency attendance for asthma is anywhere in the record'),
+    AsTheRecordHoldsIt(
+        'PT000210', 15, 'subjective',
+        'He reports his usual angina occurs with exertion, but this episode began at rest.',
+        'He reports his usual angina occurs with exertion, but this episode began at rest, as '
+        'did the one that had him admitted a month ago; he completed that discharge regimen and '
+        'attended the stress test arranged then.',
+        'the ward admission for an acute coronary syndrome thirty-one days earlier, and the stress '
+        'test its discharge plan arranged, are nowhere in this presentation'),
 )
 
 AS_THE_CODE_SHOULD_READ: Tuple[AsTheCodeShouldRead, ...] = (

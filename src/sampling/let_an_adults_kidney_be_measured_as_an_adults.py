@@ -99,8 +99,10 @@ OF_THOSE_FLAGGED_ABNORMAL = 232
 FIGURES_NO_ADULT_BODY_MAKES = 173
 LEFT_AS_LOW_NORMAL = 80
 # Settling the bands puts more figures under a floor than were under one before, because a value
-# an adult's band calls low a child's band called normal. None of them is under forty.
-LOW_NORMAL_ONCE_THE_BANDS_ARE_SETTLED = 111
+# an adult's band calls low a child's band called normal. None of them is under forty. One has
+# since left the class: PT000031's 0.47 mg/dL was flagged abnormal beside a note calling the same
+# result "normal renal function", and the rate that note states is the one 0.65 gives.
+LOW_NORMAL_ONCE_THE_BANDS_ARE_SETTLED = 110
 BANDS_A_CHILD_IS_READ_AGAINST = 227
 RECORDS_THEY_SIT_IN = 116
 SERIES_LIFTED_WHOLE = 43

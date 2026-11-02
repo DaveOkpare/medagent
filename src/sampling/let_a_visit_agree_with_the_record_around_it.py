@@ -310,16 +310,18 @@ AS_THE_PASSAGE_READS: Tuple[AsThePassageReads, ...] = (
     AsThePassageReads("PT000298", 18, "plan",
                       "the twenty-four week course was completed",
                       "the twelve-week course was completed"),
-    # EV000309's two visits score the Edinburgh scale at 14 and at 16 and call the lower one
+    # EV000309's two visits score the Edinburgh scale at 14 and at 16 and called the lower one
     # moderate and the higher one mild. Thirteen to fourteen is the mild band and fifteen to
-    # nineteen the moderate one, so the labels follow their own figures.
-    AsThePassageReads("EV000309", 1, "assessment",
+    # nineteen the moderate one, so the labels follow their own figures. The two consultations
+    # have since been uncrossed -- each was filed under the other's day and severity -- so the
+    # scores, and these labels with them, moved to the other visit.
+    AsThePassageReads("EV000309", 2, "assessment",
                       "Post‑partum depression, moderate severity",
                       "Post‑partum depression, mild severity"),
-    AsThePassageReads("EV000309", 2, "objective",
+    AsThePassageReads("EV000309", 1, "objective",
                       "score is 16, consistent with mild postpartum depress",
                       "score is 16, consistent with moderate postpartum depress"),
-    AsThePassageReads("EV000309", 2, "assessment",
+    AsThePassageReads("EV000309", 1, "assessment",
                       "consistent with mild postpartum depression",
                       "consistent with moderate postpartum depression"),
     # EV000228 holds one visit, and its own subjective says "This is her first such illness".
