@@ -10,6 +10,7 @@ import pathlib
 import re
 
 from sampling.let_the_backbone_be_one_a_failed_kidney_allows import (
+    AS_THE_RECITAL_READS,
     AS_THE_SCREEN_READS,
     A_DOSE_OF_IT,
     IT_IS_THE_ALAFENAMIDE_ALONE,
@@ -139,3 +140,54 @@ def test_a_serology_merely_ordered_is_not_carriage():
     assert not it_carries_hepatitis_b(
         {"medical_conditions": []},
         [{"note": {"note": {"plan": "send hepatitis B and C serology to guide management"}}}])
+
+def test_the_threshold_is_the_drugs_own_licence_not_a_study_figure():
+    # The label withholds the alafenamide form below thirty for anyone not on chronic
+    # haemodialysis. This pass first used fifteen, which left six records on it at rates of
+    # sixteen to twenty-nine.
+    assert THE_ALAFENAMIDE_IS_WITHDRAWN_UNDER == 30.0
+
+
+def test_no_record_without_a_hepatitis_keeps_the_alafenamide_below_the_threshold():
+    from sampling.let_a_dose_be_one_the_kidney_can_clear import the_filtration_rate_at
+    for cohort in COHORTS:
+        patients, emr = _cohort(cohort)
+        for patient in patients:
+            encounters = emr.get(str(patient["mrn_no"])) or []
+            if it_carries_hepatitis_b(patient, encounters):
+                continue
+            for encounter in encounters:
+                rate = the_filtration_rate_at(encounters, encounter)
+                if rate is None or rate >= THE_ALAFENAMIDE_IS_WITHDRAWN_UNDER:
+                    continue
+                for order in encounter.get("medications") or ():
+                    assert not IT_IS_THE_ALAFENAMIDE_ALONE.match(
+                        str(order.get("drug_name") or "")), (
+                        f"{patient['mrn_no']} visit "
+                        f"{(encounter.get('metadata') or {}).get('event_index')} at {rate}")
+
+
+def test_every_switching_record_states_the_hypersensitivity_screen():
+    for row in AS_THE_SCREEN_READS:
+        _, emr = _cohort(row.cohort if hasattr(row, "cohort") else "main")
+        encounter = next(one for one in emr[row.mrn]
+                         if (one.get("metadata") or {}).get("event_index") == row.at)
+        written = ((encounter.get("note") or {}).get("note") or {})[row.field]
+        assert "HLA-B*5701" in written, row.mrn
+
+
+def test_no_screen_clause_renames_itself_on_a_rerun():
+    # The prose rule renames "tenofovir alafenamide"; a clause written with that phrase would be
+    # rewritten to "the abacavir is exchanged for abacavir" on the next run.
+    for row in AS_THE_SCREEN_READS:
+        assert "tenofovir alafenamide" not in row.screen, row.mrn
+
+
+def test_every_recital_the_roster_names_has_followed():
+    for row in AS_THE_RECITAL_READS:
+        _, emr = _cohort(row.cohort)
+        encounter = next(one for one in emr[row.mrn]
+                         if (one.get("metadata") or {}).get("event_index") == row.at)
+        written = ((encounter.get("note") or {}).get("note") or {})[row.field]
+        assert row.instead in written, f"{row.mrn} visit {row.at}"
+        assert row.was not in written, f"{row.mrn} visit {row.at}"

@@ -58,8 +58,11 @@ DATA_DIR = ROOT / "data"
 COHORT_FILES: Dict[str, Tuple[str, str]] = {"main": ("patients.json", "emr.json"),
                                             "eval": ("patient_eval.json", "emr_eval.json")}
 
-# Below this clearance the alafenamide form is no longer recommended.
-THE_ALAFENAMIDE_IS_WITHDRAWN_UNDER = 15.0
+# Below this clearance the alafenamide form is no longer recommended. Its label withholds it from
+# anyone under thirty who is not on chronic haemodialysis; this pass first used fifteen, which is a
+# figure from particular single-tablet studies rather than the drug's own licence, and that left six
+# records on it at rates of sixteen to twenty-nine.
+THE_ALAFENAMIDE_IS_WITHDRAWN_UNDER = 30.0
 THE_DRUG_A_FAILED_KIDNEY_ALLOWS = "abacavir"
 A_DOSE_OF_IT = 600.0
 A_DOSE_OF_THE_ALAFENAMIDE = 25.0
@@ -104,7 +107,119 @@ AS_THE_SCREEN_READS: Tuple[AsTheScreenReads, ...] = (
         "\u2022 Re\u2011evaluate need for antifungal coverage if clinical picture evolves.",
         " HLA-B*5701 was negative, so the tenofovir is exchanged for abacavir 600 mg daily at "
         "this level of kidney function."),
+    # The four records the licence's own threshold of thirty reaches, each at the visit its
+    # filtration rate first falls below it.
+    AsTheScreenReads(
+        "main", "PT000167", 4, "plan",
+        "8. Handover to next shift: patient stable, BP elevated \u2013 ensure BP re\u2011checked "
+        "before discharge; ensure repeat labs ordered and referral placed.",
+        " HLA-B*5701 was negative, so the tenofovir is exchanged for abacavir 600 mg "
+        "daily, which the kidney does not clear."),
+    AsTheScreenReads(
+        "main", "PT000316", 5, "plan",
+        "\u2022 Provide contact number for any concerns between visits.",
+        " HLA-B*5701 was negative, so the tenofovir is exchanged for abacavir 600 mg "
+        "daily at this filtration rate."),
+    AsTheScreenReads(
+        "main", "PT000260", 5, "plan",
+        "Advise patient to return sooner if she develops worsening oedema, new urinary symptoms, "
+        "a marked rise in blood pressure, fever, or any concerning symptoms.",
+        " HLA-B*5701 was negative, so the tenofovir is exchanged for abacavir 600 mg "
+        "daily, which needs no adjustment at this clearance."),
+    AsTheScreenReads(
+        "main", "PT000296", 5, "plan",
+        "Handed over to next shift nurse with summary of vitals, medication administration "
+        "record, and patient education points.",
+        " HLA-B*5701 was negative, so the tenofovir is exchanged for abacavir 600 mg "
+        "daily at this filtration rate."),
 )
+
+
+
+
+class AsTheRecitalReads(NamedTuple):
+    """One passage reciting a backbone the visit it sits in no longer orders."""
+
+    cohort: str
+    mrn: str
+    at: int
+    field: str
+    was: str
+    instead: str
+
+
+# The prose rule above matches "tenofovir alafenamide" as two words, and these fourteen write it
+# as "Tenofovir 300 mg", "Tenofovir 25 mg", "Tenofovir/Lamivudine/Efavirenz" or bare, so each is
+# named. Two counselling clauses name what the drug that replaced it is counselled for instead.
+# PT000316's visit 13 keeps "drug-induced nephrotoxicity (tenofovir)" in its differential, because
+# a kidney still falling eight visits after the drug stopped is a question about the drug it was on.
+AS_THE_RECITAL_READS: Tuple[AsTheRecitalReads, ...] = (
+    AsTheRecitalReads("main", "PT000167", 15, "assessment",
+                      "(Tenofovir/Lamivudine/Efavirenz)",
+                      "(Abacavir/Lamivudine/Efavirenz)"),
+    AsTheRecitalReads("main", "PT000167", 15, "plan",
+                      "Tenofovir 300\u202fmg PO daily, Lamivudine 100\u202fmg PO daily",
+                      "Abacavir 600\u202fmg PO daily, Lamivudine 100\u202fmg PO daily"),
+    AsTheRecitalReads("main", "PT000167", 20, "plan",
+                      "Tenofovir 300 mg and Lamivudine 100 mg PO daily as separate tablets",
+                      "Abacavir 600 mg and Lamivudine 100 mg PO daily as separate tablets"),
+    AsTheRecitalReads("main", "PT000167", 21, "plan",
+                      "(Tenofovir/Lamivudine/Efavirenz)",
+                      "(Abacavir/Lamivudine/Efavirenz)"),
+    AsTheRecitalReads("main", "PT000167", 27, "assessment",
+                      "tenofovir/lamivudine/efavirenz regimen",
+                      "abacavir/lamivudine/efavirenz regimen"),
+    AsTheRecitalReads("main", "PT000167", 30, "plan",
+                      "Tenofovir 300 mg and Lamivudine 100 mg PO daily as separate tablets",
+                      "Abacavir 600 mg and Lamivudine 100 mg PO daily as separate tablets"),
+    AsTheRecitalReads("main", "PT000260", 19, "plan",
+                      "(tenofovir, lamivudine, dolutegravir)",
+                      "(abacavir, lamivudine, dolutegravir)"),
+    AsTheRecitalReads("main", "PT000260", 21, "plan",
+                      "renal toxicity from tenofovir",
+                      "a hypersensitivity reaction to abacavir"),
+    AsTheRecitalReads("main", "PT000316", 12, "plan",
+                      "Tenofovir 25 mg PO daily, Lamivudine 100\u202fmg PO daily",
+                      "Abacavir 600 mg PO daily, Lamivudine 100\u202fmg PO daily"),
+    AsTheRecitalReads("main", "PT000316", 13, "plan",
+                      "consider adjusting tenofovir dose",
+                      "consider a nephrology referral"),
+    AsTheRecitalReads("main", "PT000316", 16, "plan",
+                      "(tenofovir/lamivudine/dolutegravir)",
+                      "(abacavir/lamivudine/dolutegravir)"),
+    AsTheRecitalReads("main", "PT000768", 1, "plan",
+                      "(Tenofovir 25 mg, Lamivudine 50\u202fmg, Efavirenz 600\u202fmg once daily)",
+                      "(Abacavir 600 mg, Lamivudine 50\u202fmg, Efavirenz 600\u202fmg once daily)"),
+    AsTheRecitalReads("eval", "EV000060", 22, "assessment",
+                      "tenofovir/lamivudine/dolutegravir",
+                      "abacavir/lamivudine/dolutegravir"),
+    AsTheRecitalReads("eval", "EV000060", 22, "plan",
+                      "tenofovir/lamivudine/dolutegravir 300\u202fmg orally once daily",
+                      "abacavir/lamivudine/dolutegravir orally once daily"),
+)
+
+
+def the_recital_settled(encounters, row) -> int:
+    """Let one passage name the backbone its visit now orders.
+
+    Args:
+        encounters: The record's whole chart, edited in place.
+        row: The passage as it reads and as it should.
+
+    Returns:
+        1 if it moved, 0 if it already reads that way.
+    """
+    encounter = next((one for one in encounters
+                      if (one.get("metadata") or {}).get("event_index") == row.at), None)
+    body = (encounter.get("note") or {}).get("note") or {} if encounter else {}
+    written = body.get(row.field)
+    if not isinstance(written, str) or row.instead in written:
+        return 0
+    if row.was not in written:
+        msg = f"{row.mrn} visit {row.at} does not hold {row.was[:50]!r}"
+        raise ValueError(msg)
+    body[row.field] = written.replace(row.was, row.instead)
+    return 1
 
 
 def it_carries_hepatitis_b(patient: Dict[str, Any],
@@ -310,6 +425,11 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
             counted["a passage reciting the backbone it replaced"] += the_prose_settled(encounter)
             counted["a highlight reciting the backbone it replaced"] += the_highlights_settled(
                 _the_planned_visit(patient, encounter["metadata"]["event_index"]))
+    for row in AS_THE_RECITAL_READS:
+        if row.cohort == cohort and row.mrn in emr:
+            counted["a passage reciting a backbone the visit no longer orders"] = counted.get(
+                "a passage reciting a backbone the visit no longer orders", 0
+            ) + the_recital_settled(emr[row.mrn], row)
     for row in AS_THE_SCREEN_READS:
         if row.cohort != cohort or row.mrn not in held:
             continue

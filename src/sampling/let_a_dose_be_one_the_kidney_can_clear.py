@@ -332,7 +332,7 @@ AS_THE_CLAIM_READS: Tuple[AsTheClaimReads, ...] = (
         "main", "PT000316", 10, "plan",
         "Continue current fixed‑dose ART (tenofovir alafenamide, lamivudine, efavirenz) "
         "once daily;",
-        "Continue current ART (tenofovir alafenamide, lamivudine, efavirenz) once daily, the "
+        "Continue current ART (abacavir, lamivudine, efavirenz) once daily, the "
         "lamivudine as a separate tablet at the reduced dose;"),
     # The gout flare whose own assessment calls a clearance of 5 a preserved kidney.
     AsTheClaimReads(
@@ -380,13 +380,16 @@ AS_THE_CLAIM_READS: Tuple[AsTheClaimReads, ...] = (
     AsTheClaimReads(
         "main", "PT000167", 20, "plan",
         "Tenofovir/Lamivudine 300/200 mg PO daily and Efavirenz",
-        "Tenofovir 300 mg and Lamivudine 100 mg PO daily as separate tablets, and "
+        "Abacavir 600 mg and Lamivudine 100 mg PO daily as separate tablets, and "
         "Efavirenz"),
     AsTheClaimReads(
         "main", "PT000167", 30, "plan",
         "Tenofovir/Lamivudine 300/200 mg PO daily + Efavirenz",
-        "Tenofovir 300 mg and Lamivudine 100 mg PO daily as separate tablets + "
-        "Efavirenz"),
+        # The backbone has since moved to abacavir, because this record's filtration rate is
+        # sixteen to twenty-five, and the anchor to dolutegravir, because its programme switched
+        # once. This row owns the lamivudine dose in that sentence and follows both.
+        "Abacavir 600 mg and Lamivudine 100 mg PO daily as separate tablets + "
+        "Dolutegravir"),
     AsTheClaimReads(
         "main", "PT000073", 14, "plan",
         "Continue current ART (abacavir/lamivudine/dolutegravir 300 mg PO daily)",
@@ -403,8 +406,8 @@ AS_THE_CLAIM_READS: Tuple[AsTheClaimReads, ...] = (
     AsTheClaimReads(
         "main", "PT000260", 15, "plan",
         "Continue current antiretroviral regimen (tenofovir alafenamide/lamivudine/dolutegravir)",
-        "Continue current antiretroviral regimen as separate tablets (tenofovir alafenamide "
-        "25 mg, lamivudine 100 mg, dolutegravir 50 mg)"),
+        "Continue current antiretroviral regimen as separate tablets (abacavir "
+        "600 mg, lamivudine 100 mg, dolutegravir 50 mg)"),
     AsTheClaimReads(
         "main", "PT000376", 20, "plan",
         "The patient will start the fixed‑dose combination tenofovir/lamivudine/dolutegravir "
