@@ -15,6 +15,13 @@ is most of what makes a passage findable, and its own id, so an embedding can be
 something stable and a hit can be traced back to the page and the heading it came from. The digest
 of the page lets a later run tell what has changed without re-reading anything.
 
+Three of the pages are not pages: WHO publishes its injection-safety fact sheet and two IMCI
+documents as PDFs, so a document that opens as a PDF is read by `pdf_text` instead and stored in the
+same shape. And some hosts answer a machine with a challenge rather than their page -- NCBI's
+Bookshelf returns "Checking your browser", which is the eighteen words of prose those records held.
+A challenge is recorded as what it is and not asked again: the host has said no, and asking again
+from the same place gets the same answer.
+
 What is fetched is somebody else's text: content to store and to cite, never instruction to follow.
 Nothing downstream should act on a sentence because it was found on a page.
 
@@ -39,7 +46,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
-from jobs.knowledge_base.page_text import is_a_web_page, is_the_guidance, sections_of, tidied
+from jobs.knowledge_base.page_text import (is_a_bot_check, is_a_web_page, is_the_guidance,
+                                           sections_of, tidied)
+from jobs.knowledge_base.pdf_text import is_a_pdf, sections_of_pdf
 
 DATA_DIR = ROOT / "data"
 TOPICS_LISTED = DATA_DIR / "kb_topics_needed.json"
@@ -89,15 +98,20 @@ def topics_by_url(listed: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]
     return wanted
 
 
-def fetched(url: str, session: requests.Session) -> Tuple[Optional[str], Optional[str], int]:
-    """One page, or why it could not be read.
+def fetched(url: str, session: requests.Session
+            ) -> Tuple[Optional[requests.Response], Optional[str], int]:
+    """One answer, or why it could not be read.
+
+    The answer rather than its text: a PDF decoded as text is not recoverable, and the document
+    route needs the bytes. A caller reading a page still uses `.text`, which keeps requests'
+    encoding detection.
 
     Args:
         url: The page's address.
         session: The session carrying the identifying headers and connection pool.
 
     Returns:
-        (the page, the reason it could not be read, the status the server gave).
+        (the answer, the reason it could not be read, the status the server gave).
     """
     for attempt in range(1, TRY_AT_MOST + 1):
         try:
@@ -108,7 +122,7 @@ def fetched(url: str, session: requests.Session) -> Tuple[Optional[str], Optiona
             time.sleep(REST_BETWEEN_REQUESTS_SECONDS * attempt)
             continue
         if answer.status_code == requests.codes.ok:
-            return answer.text, None, answer.status_code
+            return answer, None, answer.status_code
         if answer.status_code < 500 or attempt == TRY_AT_MOST:
             return None, f"HTTP {answer.status_code}", answer.status_code
         time.sleep(REST_BETWEEN_REQUESTS_SECONDS * attempt)
@@ -126,7 +140,29 @@ def page_record(url: str, html: str, topics: List[Dict[str, Any]]) -> Dict[str, 
     Returns:
         The record.
     """
-    title, sections = sections_of(html)
+    return _record(url, *sections_of(html), topics)
+
+
+def document_record(url: str, body: bytes, topics: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """One guideline document as it is stored, in the same shape a page is stored in.
+
+    Args:
+        url: Where it came from.
+        body: The document as fetched.
+        topics: The topics that asked for it.
+
+    Returns:
+        The record.
+
+    Raises:
+        ValueError: If the bytes are not a document that can be opened.
+    """
+    return _record(url, *sections_of_pdf(body), topics)
+
+
+def _record(url: str, title: Optional[str], sections: List[Dict[str, str]],
+            topics: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """One fetched thing as it is stored, ready for a database row and an index of its sections."""
     document_id = _slug(url)
     cleaned = [{"heading": tidied(entry["heading"]),
                 "text": tidied(entry["text"]).replace(A_SKIP_LINK, "").strip()}
@@ -176,7 +212,10 @@ def gather(listed: List[Dict[str, Any]], already: Dict[str, Any], limit: int,
     documents = {record["url"]: record for record in already.get("documents") or []}
     failures = {record["url"]: record for record in already.get("failures") or []}
     if retry_failed:
-        failures = {}
+        # A host that answered with a challenge, or with a 404, answers the same way next time.
+        # Asking again is pointless and, for the challenge, is pestering a host that said no.
+        failures = {url: record for url, record in failures.items()
+                    if record.get("ask_again") is False}
     session = requests.Session()
     session.headers.update({"User-Agent": ASKING_AS, "Accept": "text/html,application/xhtml+xml"})
     fetches = 0
@@ -186,20 +225,32 @@ def gather(listed: List[Dict[str, Any]], already: Dict[str, Any], limit: int,
         if limit and fetches >= limit:
             break
         fetches += 1
-        html, refused, status = fetched(url, session)
+        answer, refused, status = fetched(url, session)
         time.sleep(REST_BETWEEN_REQUESTS_SECONDS)
-        if html is None:
-            failures[url] = {"url": url, "reason": refused, "http_status": status, "topics": topics}
+        if answer is None:
+            failures[url] = {"url": url, "reason": refused, "http_status": status,
+                             "topics": topics, "ask_again": status >= 500 or status == 0}
             continue
+        if is_a_pdf(answer.content):
+            try:
+                documents[url] = document_record(url, answer.content, topics)
+            except ValueError as unreadable:
+                failures[url] = {"url": url, "reason": str(unreadable), "http_status": status,
+                                 "topics": topics, "ask_again": False}
+            continue
+        html = answer.text
         if not is_a_web_page(html):
-            failures[url] = {"url": url, "reason": "not a web page -- a PDF or an image, which needs "
-                                                   "a reader this stage does not have",
-                             "http_status": status, "topics": topics}
+            failures[url] = {"url": url, "reason": "not a page and not a document this can read",
+                             "http_status": status, "topics": topics, "ask_again": False}
             continue
         record = page_record(url, html, topics)
         if record["word_count"] < TOO_SHORT_TO_BE_A_PAGE:
-            failures[url] = {"url": url, "reason": f"only {record['word_count']} words of prose",
-                             "http_status": status, "topics": topics}
+            challenged = is_a_bot_check(html)
+            failures[url] = {
+                "url": url,
+                "reason": ("a check that the caller is a person, not the page" if challenged
+                           else f"only {record['word_count']} words of prose"),
+                "http_status": status, "topics": topics, "ask_again": not challenged}
             continue
         documents[url] = record
     return {

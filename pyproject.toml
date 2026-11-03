@@ -15,6 +15,10 @@ dependencies = [
     "openai>=1.50.0",
     "pydantic>=2.0",
     "sqlmodel>=0.0.39",
+    # The knowledge base needs three of its guideline documents read out of PDFs. HTML is read with
+    # `html.parser`; a PDF is a binary format with compressed content streams and there is no
+    # reading it without a reader, so this is the one place a dependency cannot be avoided.
+    "pypdf>=5.1.0",
 ]
 
 [project.scripts]

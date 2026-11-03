@@ -2,9 +2,12 @@
 
 import json
 
-from data.knowledge_base_store import NOT_GUIDANCE, search
-from jobs.knowledge_base.page_text import prose_of, sections_of
-from jobs.knowledge_base.run import _slug, page_record, topics_by_url
+import pytest
+
+from data.knowledge_base_store import KNOWLEDGE_BASE, NOT_GUIDANCE, search
+from jobs.knowledge_base.page_text import is_a_bot_check, prose_of, sections_of
+from jobs.knowledge_base.pdf_text import is_a_pdf, prose_of_pdf, sections_of_pdf
+from jobs.knowledge_base.run import _slug, document_record, page_record, topics_by_url
 
 A_PAGE = """<html><head><title>Cholera</title><script>var tracking=1;</script></head>
 <body><nav>Home Health topics</nav><h1>Cholera</h1>
@@ -181,3 +184,118 @@ def test_a_numeral_is_a_word_worth_matching():
 def test_a_category_alongside_the_condition_does_not_drown_it():
     found = search("Influenza Respiratory Health (Acute & Chronic)", limit=1)
     assert found and "Influenza" in str(found[0]["title"])
+
+
+# ---- reading a document that is not a page -------------------------------------------------------
+# Three of the pages the corpus needs are PDFs. A minimal one is built here rather than fetched, so
+# the test says what the reader does with headings and prose without reaching the network.
+
+A_HEADING_AND_PROSE = (
+    "Misuse and overuse of injections worldwide\n"
+    "There are 16 billion injections administered every year around the world.\n"
+    "Out of these 5% are given for immunisation.\n"
+    "Burden of disease\n"
+    "Unsafe injections have the potential to transmit infections including hepatitis B virus.\n"
+    "7\n"
+    "WHO/HIS/SDS/2016\n"
+)
+
+
+def _a_pdf_holding(text: str) -> bytes:
+    """One single-page PDF carrying the lines given, built by hand so nothing is fetched."""
+    lines = "".join(f"({one.replace('(', '').replace(')', '')}) Tj 0 -14 Td\n"
+                    for one in text.splitlines())
+    stream = f"BT /F1 11 Tf 40 760 Td\n{lines}ET"
+    objects = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R "
+        "/Resources << /Font << /F1 5 0 R >> >> >>",
+        f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    ]
+    out = "%PDF-1.4\n"
+    offsets = []
+    for at, body in enumerate(objects, 1):
+        offsets.append(len(out))
+        out += f"{at} 0 obj\n{body}\nendobj\n"
+    start = len(out)
+    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n"
+    out += "".join(f"{offset:010d} 00000 n \n" for offset in offsets)
+    out += (f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{start}\n%%EOF\n")
+    return out.encode("latin-1")
+
+
+def test_a_pdf_is_recognised_by_how_it_opens():
+    assert is_a_pdf(b"%PDF-1.4\n1 0 obj")
+    assert not is_a_pdf(b"<!DOCTYPE html>")
+
+
+def test_a_documents_prose_is_read_under_its_headings():
+    title, sections = sections_of_pdf(_a_pdf_holding(A_HEADING_AND_PROSE))
+    assert sections, "the reader found no prose in the document"
+    under = {entry["heading"]: entry["text"] for entry in sections}
+    assert "Misuse and overuse of injections worldwide" in under
+    assert "16 billion injections" in under["Misuse and overuse of injections worldwide"]
+    assert title == "Misuse and overuse of injections worldwide"
+
+
+def test_a_running_head_is_not_prose():
+    """A page number and a document reference repeat on every page and are not what it says."""
+    said = prose_of_pdf(_a_pdf_holding(A_HEADING_AND_PROSE))
+    assert "WHO/HIS/SDS/2016" not in said
+    assert "\n7\n" not in said
+
+
+def test_a_document_that_cannot_be_opened_is_refused():
+    with pytest.raises(ValueError, match="could not be read"):
+        sections_of_pdf(b"%PDF-1.4 and then nothing that parses")
+
+
+def test_a_document_is_stored_in_the_shape_a_page_is():
+    page = page_record("https://x/y", A_PAGE, [{"category": "c", "topic": "t",
+                                                "segments_referencing_it": 1}])
+    document = document_record("https://x/y.pdf", _a_pdf_holding(A_HEADING_AND_PROSE),
+                               [{"category": "c", "topic": "t", "segments_referencing_it": 1}])
+    assert set(document) == set(page)
+    assert document["source"] == "x"
+    assert document["sections"] and document["word_count"] > 0
+
+
+# ---- a host that answers a machine with a challenge ----------------------------------------------
+
+
+def test_a_challenge_is_recognised_as_one():
+    assert is_a_bot_check("<title>Checking your browser - reCAPTCHA</title>")
+    assert is_a_bot_check("Please verify you are human before continuing")
+
+
+def test_a_guideline_page_is_not_read_as_a_challenge():
+    assert not is_a_bot_check(A_PAGE)
+
+
+def test_every_recorded_challenge_is_one_the_run_will_not_repeat():
+    """A host that said no is not asked again, so the record has to say so."""
+    held = json.loads(KNOWLEDGE_BASE.read_text(encoding="utf-8"))
+    challenged = [one for one in held["failures"] if "caller is a person" in one["reason"]]
+    assert challenged, "no challenge is recorded, so this no longer pins anything"
+    for one in challenged:
+        assert one["ask_again"] is False, one["url"]
+
+
+def test_a_dead_address_is_not_asked_again_either():
+    held = json.loads(KNOWLEDGE_BASE.read_text(encoding="utf-8"))
+    for one in held["failures"]:
+        if str(one.get("http_status")).startswith("4"):
+            assert one["ask_again"] is False, one["url"]
+
+
+def test_every_topic_the_corpus_needs_has_a_document():
+    """The coverage that matters: a topic with one dead address among three is still served."""
+    held = json.loads(KNOWLEDGE_BASE.read_text(encoding="utf-8"))
+    stored = {one["url"] for one in held["documents"]}
+    listed = json.loads((KNOWLEDGE_BASE.parent / "kb_topics_needed.json")
+                        .read_text(encoding="utf-8"))
+    unserved = [one["topic"] for one in listed
+                if not any(url in stored for url in one.get("url") or [])]
+    assert unserved == []

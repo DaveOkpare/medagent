@@ -143,6 +143,30 @@ def is_a_web_page(text: str) -> bool:
     return not NOT_A_WEB_PAGE.match(text[:64])
 
 
+# What a host serves instead of the page when it has decided the caller is a machine. These are not
+# pages that came back short: they are a refusal, and asking again from the same place gets the same
+# refusal, so a run that reads one records it and does not come back.
+A_BOT_CHECK = re.compile(
+    r"checking your browser|recaptcha|are you a human|enable javascript and cookies to continue"
+    r"|request unsuccessful\. incapsula|attention required!\s*\|\s*cloudflare"
+    r"|access denied|verify you are human|unusual traffic from your", re.I)
+
+
+def is_a_bot_check(html: str) -> bool:
+    """Whether what came back is a challenge to prove the caller is a person.
+
+    Only asked of an answer that held too little prose to be the page, so a guideline page that
+    happens to mention one of these phrases is never read as a refusal.
+
+    Args:
+        html: The answer as fetched.
+
+    Returns:
+        Whether the host answered with a challenge rather than its page.
+    """
+    return bool(A_BOT_CHECK.search(html[:4000]))
+
+
 def tidied(text: str) -> str:
     """One passage with whatever survived the parse taken out of it."""
     for entity, plain in PUNCTUATION_ENTITIES.items():
