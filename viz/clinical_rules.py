@@ -404,7 +404,10 @@ INFANT_EVENT_FLOOR = 6
 CATASTROPHE_WINDOW_DAYS = 365.0
 CATASTROPHES_PER_WINDOW = 4
 CATASTROPHE_MAX_LISTED_CONDITIONS = 1
-TOPIC_FIXATION_SEGMENTS = 6
+# Fixation is a share of what a record discusses, not a count: a chronic condition in six of
+# fifty-one segments is the opposite of fixated, and five of six is the thing worth seeing.
+TOPIC_FIXATION_SEGMENTS = 5
+TOPIC_FIXATION_SHARE = 0.40
 ENCOUNTER_OVERLINK_SEGMENTS = 6
 LISTED_CONDITION_MIN_ENCOUNTERS = 6
 

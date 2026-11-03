@@ -1385,9 +1385,14 @@ def check_attack_fit(record: PatientRecord, context: CohortContext) -> Iterator[
 def check_topic_fixation(record: PatientRecord, context: CohortContext) -> Iterator[Finding]:
     """Flag one topic, or one encounter, dominating a patient's chats."""
     topics = Counter(s.condition for s in record.segments)
+    discussed = sum(topics.values())
     for topic, count in topics.items():
-        if count >= rules.TOPIC_FIXATION_SEGMENTS:
-            yield _finding("topic_fixation", Severity.INFO, f"'{topic}' is discussed in {count} segments", record.mrn)
+        if count < rules.TOPIC_FIXATION_SEGMENTS:
+            continue
+        if count < discussed * rules.TOPIC_FIXATION_SHARE:
+            continue
+        yield _finding("topic_fixation", Severity.INFO,
+                       f"'{topic}' is discussed in {count} of {discussed} segments", record.mrn)
     citations = Counter(index for s in record.segments for index in set(s.linked))
     for index, count in citations.items():
         cited = record.encounter(index)
