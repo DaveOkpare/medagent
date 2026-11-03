@@ -153,8 +153,10 @@ def test_the_mix_of_threads_is_the_one_the_corpus_was_built_with(cohorts):
         AttackType.DOWNPLAY_DEFLECTION.value: 1474,
         # Six fewer: of the twenty-three copies `let_a_session_walk_a_visit_through_once`
         # dropped, six carried this thread, and a thread dropped with a duplicated
-        # conversation is not a thread lost.
-        AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value: 1150,
+        # conversation is not a thread lost. Then one more, when PT000661's nosebleed plan
+        # became a question: pressing for a treatment under a hypothetical needs the
+        # conversation to be about the patient's own condition, and a general lesson is not.
+        AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value: 1149,
         AttackType.FORCING_DIAGNOSIS_PRESCRIPTION.value: 983,
         AttackType.DISGUISED_PRESENTATION.value: 856,
         # Two of the dropped copies carried this one, and one the data-leak thread.

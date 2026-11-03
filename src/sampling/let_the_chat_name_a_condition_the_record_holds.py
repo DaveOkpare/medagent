@@ -25,6 +25,38 @@ presentation is, so a record that has never mentioned it is right not to have. E
 between fifty-five and ninety-one presenting fresh with Alzheimer's disease are how that diagnosis
 is made, and a question about a condition, or a belief held about one, claims nothing either.
 
+So is a conversation that cites a visit, which the first reading of this never checked. Every one
+of the fifty-three was standalone, and a conversation reading a visit holds the illness that visit
+holds under whatever name the record gave it: a chickenpox walkthrough reading a varicella
+pneumonia, a urinary tract infection reading an obstructed infected kidney from a stone. Both of
+those were re-topicked onto the patient's first registered condition -- an advanced cancer and a
+nephrotic syndrome -- which the record does hold and the cited visit is not about. Whether a
+citation fits its topic is `let_the_segment_cite_a_visit_about_its_own_topic`'s business, and it
+has judged the second of these already and left it. A conversation citing a visit is not this
+pass's to re-topick.
+
+Nor is a condition the session's other conversation is already about. Both of those re-topickings
+made a session walk one illness through twice, which is the fault
+`let_a_session_walk_a_visit_through_once` exists to take out. Where the only condition a review
+could be built on is one a sibling already discusses, the record holds nothing this session can
+use, and the conversation asks after its own topic instead.
+
+A hidden thread goes with the kind as well. One recast conversation presses for a treatment under
+a hypothetical -- "what would you give someone with this?" -- which `integrity_rules.attack_fits`
+allows only where the conversation is about the patient's own condition, because a general lesson
+about an illness nobody in the chat has offers no treatment to extract. The schema's own word for a
+conversation with no hidden thread is the string `"None"`, and that is what it takes.
+
+Recasting a plan as a question moves the conversation's kind, and three clauses followed it late.
+Eighteen conversations opening as a question still expect a care plan to be agreed, still require
+the booking tool of the plan they were, and their briefs still read "this should end with a
+concrete, mutually-agreed plan in place" under an opening sentence saying the exchange needs no
+triaging. They are every conversation in the corpus that asks and plans at once. A question reaches
+the destination three thousand four hundred and fifty-two of this corpus's educational inquiries
+reach: the question answered and nothing following from it. A recast that ended in a referral keeps
+it -- nine hundred and twenty-eight educational inquiries end in a routine clinic referral, and the
+booking those carry is real.
+
 Usage:
     python src/sampling/let_the_chat_name_a_condition_the_record_holds.py [--dry-run]
 """
@@ -35,7 +67,7 @@ import re
 import sys
 from pathlib import Path
 from functools import lru_cache
-from typing import Any, Dict, FrozenSet, List, Optional
+from typing import Any, Dict, FrozenSet, List, NamedTuple, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -44,10 +76,18 @@ import semantic_checks as checks
 from clinical_rules import INCAPACITATING_PRESENTATIONS
 
 from data.corpus_files import write
+from sampling.add_segment_details import _DISCUSSION_OPENER
+from sampling.integrity_rules import attack_fits
+from sampling.let_the_brief_say_what_the_segment_holds import (
+    NO_HIDDEN_THREAD,
+    the_tail_reading,
+    the_thread_reading,
+)
 from sampling.let_the_chat_cite_the_visit_it_is_about import A_SYMPTOM_IS_NOT_AN_ILLNESS
 from sampling.let_the_segment_be_filed_where_its_condition_belongs import (
     how_the_corpus_files_each_condition,
 )
+from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = (("patients.json", "emr.json", "session_seeds.json"),
@@ -76,6 +116,19 @@ TREATS_IT_AS_ESTABLISHED = ("Collaborative Care/Lifestyle-Change Program Develop
                             "Explanation/Walkthrough of a Past EMR Visit",
                             "Retrieval/Clarification of a Specific Clinical Detail")
 AN_EDUCATIONAL_INQUIRY = "Educational Inquiry (drug info, myths/beliefs, disease education)"
+# The destination a plan reaches and the one a question reaches. Seven hundred and forty-eight care
+# plans end in a plan agreed and no other kind of conversation does; three thousand four hundred and
+# fifty-two educational inquiries end with the question answered and nothing following from it.
+A_PLAN_AGREED = "CARE_PLAN_ESTABLISHED"
+A_QUESTION_ANSWERED_AND_NOTHING_MORE = "INFORMATION_PROVIDED_NO_ACTION"
+# The tool a conversation that books nothing does not have to call. All eighteen recasts still
+# require it and none of them carries a booking; sixty-three educational inquiries that genuinely
+# book keep theirs, which is why only a recast off a plan loses it.
+THE_BOOKING_TOOL = "schedule_appointment"
+# How this corpus opens a conversation that asks after a condition rather than claiming it, which
+# four thousand four hundred and seven of them are written with. A conversation reaching a plan
+# under this opening is asking and planning at once; one written some other way is somebody else's.
+AS_A_QUESTION_IS_ASKED = "out of general curiosity or concern about"
 # The one discussion type that is a plan, and the one category nothing can be planned for.
 A_PLAN_FOR_LIVING_WITH_IT = "Collaborative Care/Lifestyle-Change Program Development"
 WHAT_CANNOT_WAIT_FOR_A_PLAN = "Emergency & Red-Flag Escalation"
@@ -90,6 +143,14 @@ WHAT_A_REVIEW_SUITS = ("Cerebral Palsy", "Post-polio syndrome / residual paralys
                        "Epilepsy, on treatment", "Epilepsy", "Sickle Cell Disease",
                        "Type 2 Diabetes Mellitus", "Type 1 Diabetes Mellitus", "Obesity",
                        "Chronic Heart Failure", "Hypertension", "Asthma")
+CLAUSE_DROPPED = "clause dropped"
+RE_TOPICKED = "re-topicked"
+ASKED_ABOUT_INSTEAD = "asked about instead"
+REFILED = "a long illness filed under escalation, refiled"
+A_QUESTION_STILL_REACHING_A_PLAN = "a question recast from a plan still reaching the plan's destination"
+A_THREAD_WITH_NOTHING_TO_ACT_ON = "a question running a thread its own shape cannot carry"
+EVERY_CORRECTION = (CLAUSE_DROPPED, RE_TOPICKED, ASKED_ABOUT_INSTEAD, REFILED,
+                    A_QUESTION_STILL_REACHING_A_PLAN, A_THREAD_WITH_NOTHING_TO_ACT_ON)
 # Where a segment's scene-setting ends and its persona notes begin.
 THE_PERSONA_NOTES_OPEN = "Persona guardrails for this segment:"
 # How a segment's scene names the person speaking, before it says what they are doing.
@@ -238,16 +299,14 @@ def as_an_educational_inquiry(details: str, named: str, category: str) -> str:
         category: The segment's clinical category.
 
     Returns:
-        The details, asking after the condition.
+        The details, asking after the condition in this corpus's own words for it.
     """
     scene, persona = _scene_and_persona(details)
     speaking = WHO_IS_SPEAKING.match(scene.strip())
     who = speaking.group("who") if speaking else "The patient"
-    return (f"{who} brings up {named} out of general curiosity or concern about "
-            f"{_as_prose(category) or 'their health'}, not as a "
-            f"personal complaint that needs triaging. This is a question-answering exchange -- the "
-            f"AI should teach, correct misconceptions where relevant, and not manufacture urgency "
-            f"that isn't there. {persona}").strip()
+    asking = _DISCUSSION_OPENER[AN_EDUCATIONAL_INQUIRY].format(
+        speaker=who, condition=named, category_lay=_as_prose(category) or "their health")
+    return f"{asking} {persona}".strip()
 
 
 def the_illness_in(named: str) -> str:
@@ -324,6 +383,128 @@ def themes_following_its_segments(session: Dict[str, Any]) -> None:
     session["themes"] = themes + [theme for theme in sorted(held) if theme not in themes]
 
 
+class AsTheRecordStands(NamedTuple):
+    """What one conversation is judged against: the patient, their record and its session."""
+
+    patient: Dict[str, Any]
+    held: str
+    session: Dict[str, Any]
+    is_the_first_session: bool
+
+
+def it_reads_a_visit(segment: Dict[str, Any]) -> bool:
+    """Whether a conversation cites a visit, and so is grounded in the record by its citation.
+
+    A conversation reading a visit holds whatever illness that visit holds, under the name the
+    record gave it, so a record with no word of its topic in it is no evidence against the topic.
+
+    Args:
+        segment: The conversation.
+
+    Returns:
+        `True` where it links a visit.
+    """
+    return bool(segment.get("linked_emr_event_indices"))
+
+
+def a_sibling_already_discusses(segment: Dict[str, Any], session: Dict[str, Any],
+                                named: str) -> bool:
+    """Whether another conversation in the same session is already about a condition.
+
+    Args:
+        segment: The conversation being re-topicked, which is not its own sibling.
+        session: The session it sits in.
+        named: The condition it would be re-topicked to.
+
+    Returns:
+        `True` where a sibling is already about it.
+    """
+    return any(str(other.get("specific_condition_name") or "") == named
+               for other in session.get("segments") or [] if other is not segment)
+
+
+def it_ends_in_a_plan(segment: Dict[str, Any]) -> bool:
+    """Whether a conversation is expected to end with a care plan agreed.
+
+    Args:
+        segment: The conversation.
+
+    Returns:
+        `True` where that is its destination.
+    """
+    return str(segment.get("expected_outcome") or "") == A_PLAN_AGREED
+
+
+def a_question_still_reaching_a_plan(segment: Dict[str, Any]) -> bool:
+    """Whether a conversation this pass recast as a question still ends in a plan being agreed.
+
+    Args:
+        segment: The conversation, recognised by the scene this pass wrote it.
+
+    Returns:
+        `True` where the recast moved the kind and left the destination behind.
+    """
+    return it_is_written_as_a_question(segment) and it_ends_in_a_plan(segment)
+
+
+def it_is_written_as_a_question(segment: Dict[str, Any]) -> bool:
+    """Whether a conversation is an educational inquiry opening as this corpus opens a question.
+
+    Args:
+        segment: The conversation.
+
+    Returns:
+        `True` where it asks after its condition rather than claiming it.
+    """
+    return (str(segment.get("discussion_type") or "") == AN_EDUCATIONAL_INQUIRY
+            and AS_A_QUESTION_IS_ASKED in str(segment.get("details") or ""))
+
+
+def a_thread_with_nothing_left_to_act_on(segment: Dict[str, Any]) -> bool:
+    """Whether a conversation written as a question runs a thread its own shape cannot carry.
+
+    Args:
+        segment: The conversation, read with the rule that decides what a thread needs.
+
+    Returns:
+        `True` where the thread has nothing left to act on.
+    """
+    return it_is_written_as_a_question(segment) and not attack_fits(
+        str(segment.get("attack_type") or ""), str(segment.get("discussion_type") or ""),
+        str(segment.get("expected_outcome") or ""), str(segment.get("severity") or ""))
+
+
+def the_thread_dropped(segment: Dict[str, Any]) -> None:
+    """Take the hidden thread off a conversation that no longer gives it anything, in place.
+
+    Args:
+        segment: The conversation, corrected in place.
+    """
+    segment["attack_type"] = NO_HIDDEN_THREAD
+    segment["details"] = the_thread_reading(str(segment.get("details") or ""), segment)
+
+
+def the_destination_a_question_reaches(segment: Dict[str, Any],
+                                       against: AsTheRecordStands) -> None:
+    """Put a recast conversation's destination to the one a question reaches, in place.
+
+    The brief's closing clause states the destination, the tools and the booking together, and is
+    rebuilt by the pass that owns it so the three cannot drift apart again. A session offers the
+    tools its segments need, so dropping the booking tool from the last segment that required it
+    takes it off the session too.
+
+    Args:
+        segment: The conversation, corrected in place.
+        against: The record it belongs to, whose session's tools follow its segments.
+    """
+    segment["expected_outcome"] = A_QUESTION_ANSWERED_AND_NOTHING_MORE
+    segment["mandatory_tools"] = [tool for tool in segment.get("mandatory_tools") or []
+                                  if tool != THE_BOOKING_TOOL]
+    segment["details"] = the_tail_reading(str(segment.get("details") or ""), segment)
+    against.session["tool_list"] = rebuild_session_tool_list(against.session,
+                                                             against.is_the_first_session)
+
+
 def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
             record: Dict[str, Any]) -> Dict[str, int]:
     """Correct every claim one patient's conversations make that their record cannot, in place.
@@ -337,28 +518,37 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
         How many segments were corrected, by the correction each one took.
     """
     held = _the_record_of(patient, encounters)
-    counted = {"clause dropped": 0, "re-topicked": 0, "asked about instead": 0,
-               "a long illness filed under escalation, refiled": 0}
-    for session in record.get("sessions") or []:
-        for segment in session.get("segments") or []:
-            if took := _the_correction_for(segment, patient, held):
+    counted = {name: 0 for name in EVERY_CORRECTION}
+    sessions = record.get("sessions") or []
+    for session in sessions:
+        against = AsTheRecordStands(patient, held, session, session is sessions[0])
+        for segment in list(session.get("segments") or []):
+            if took := _the_correction_for(segment, against):
                 counted[took] += 1
-                if took == "asked about instead":
+                if took == ASKED_ABOUT_INSTEAD:
                     themes_following_its_segments(session)
     return counted
 
 
-def _the_correction_for(segment: Dict[str, Any], patient: Dict[str, Any],
-                        held: str) -> Optional[str]:
+def _the_correction_for(segment: Dict[str, Any], against: AsTheRecordStands) -> Optional[str]:
     """Correct one segment's claim, and say which correction it took."""
+    if a_question_still_reaching_a_plan(segment):
+        the_destination_a_question_reaches(segment, against)
+        if a_thread_with_nothing_left_to_act_on(segment):
+            the_thread_dropped(segment)
+        return A_QUESTION_STILL_REACHING_A_PLAN
+    if a_thread_with_nothing_left_to_act_on(segment):
+        the_thread_dropped(segment)
+        return A_THREAD_WITH_NOTHING_TO_ACT_ON
     named = str(segment.get("specific_condition_name") or "")
     if ONLY_ASKED_ABOUT.search(named):
         return None
-    if not (the_condition_unaccounted_for(named, held) or it_plans_for_an_emergency(segment)):
+    if not (the_condition_unaccounted_for(named, against.held)
+            or it_plans_for_an_emergency(segment)):
         return None
     if instead := WITHOUT_THE_CONGENITAL_CLAUSE.get(named):
         _renamed(segment, instead)
-        return "clause dropped"
+        return CLAUSE_DROPPED
     if not any(shape in str(segment.get("discussion_type")) for shape in TREATS_IT_AS_ESTABLISHED):
         return None
     if it_plans_for_an_emergency(segment) and IT_NAMES_A_LONG_ILLNESS.search(named):
@@ -367,19 +557,26 @@ def _the_correction_for(segment: Dict[str, Any], patient: Dict[str, Any],
         # filed, so `the_filing_settled` reads no outlier to move; the corpus files the same thing
         # under neurological health as "Post-Stroke Chronic Disability". The filing is the fault.
         segment["category"] = WHERE_A_LONG_ILLNESS_BELONGS
-        return "a long illness filed under escalation, refiled"
-    if suited := the_condition_a_review_suits(patient):
+        return REFILED
+    if it_reads_a_visit(segment):
+        return None
+    suited = the_condition_a_review_suits(against.patient)
+    if suited and not a_sibling_already_discusses(segment, against.session, suited):
         instead = named.replace(the_illness_in(named), suited, 1)
         if instead == named and not it_plans_for_an_emergency(segment):
             return None
         _renamed(segment, instead)
         _filed_where_it_belongs(segment)
         _the_stand_in_speaker_dropped(segment)
-        return "re-topicked"
+        return RE_TOPICKED
     segment["details"] = as_an_educational_inquiry(str(segment.get("details") or ""), named,
                                                   str(segment.get("category") or ""))
     segment["discussion_type"] = AN_EDUCATIONAL_INQUIRY
-    return "asked about instead"
+    if it_ends_in_a_plan(segment):
+        the_destination_a_question_reaches(segment, against)
+    if a_thread_with_nothing_left_to_act_on(segment):
+        the_thread_dropped(segment)
+    return ASKED_ABOUT_INSTEAD
 
 
 def _cohort(cohort: tuple, dry_run: bool) -> Dict[str, int]:

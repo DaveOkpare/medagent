@@ -11,6 +11,7 @@ import re
 
 import pytest
 
+from data.condition_profiles import ConditionKind, profile_for
 from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from semantic_checks import same_condition
 from sampling.add_segment_details import _destination_note
@@ -18,10 +19,14 @@ from sampling.conversation import derive_expected_outcome
 from sampling.let_a_segment_describe_a_conversation_the_record_allows import (
     A_BRIEF_PHRASE_CORRECTED,
     A_GRADE_CORRECTED,
+    A_REHABILITATION_NEEDS,
+    A_REHABILITATION_REPOINTED,
     A_SEGMENT_REPOINTED,
+    the_rehabilitations_with_nothing_to_rehabilitate,
     the_segment_at,
     the_session_at,
 )
+from sampling.let_the_chat_name_a_condition_the_record_holds import _the_record_of
 from sampling.let_the_brief_say_what_the_segment_holds import (
     THE_DESTINATION_OPENS,
     the_clause_after,
@@ -34,6 +39,14 @@ from schema.base import (
 )
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
+# How many of each rehabilitation the corpus keeps, their charts holding the event they name.
+# Sixteen, not fifteen: PT000449's brain-injury rehabilitation became the physiotherapy her
+# own below-knee amputation is the operation for.
+PHYSIOTHERAPIES_WHOSE_CHART_HOLDS_AN_OPERATION = 16
+BRAIN_INJURY_REHABILITATIONS_WHOSE_CHART_HOLDS_ONE = 8
+A_PATIENT_CALLED_COOPERATIVE = ("Patient alert and cooperative throughout; a cooperative "
+                                "historian, non-operative management discussed and non\u2011"
+                                "operative care continued.")
 # What her header says about a body that could have the illness the segment used to name.
 SHE_IS_NOT_BREASTFEEDING = "History of prior pregnancy (not currently pregnant or breastfeeding)"
 
@@ -210,3 +223,75 @@ def test_every_touched_brief_states_the_destination_its_fields_hold(seeds):
         details = segment["details"]
         opens = details.index(THE_DESTINATION_OPENS)
         assert details[opens:the_clause_after(details, opens)] == _destination_note(segment)
+
+
+# ---- a rehabilitation answers to the chart it rehabilitates -----------------------------------
+
+A_REHABILITATION = pytest.mark.parametrize(
+    "row", A_REHABILITATION_REPOINTED, ids=lambda r: f"{r.mrn}-{r.session}-{r.segment}")
+
+
+@A_REHABILITATION
+def test_every_rehabilitation_now_names_the_concern_its_chart_grounds(seeds, row):
+    segment = the_held_segment(seeds, row)
+    assert segment["specific_condition_name"] == row.instead
+    assert segment["category"] == row.category
+    # A presentation of a concern reads no visit, and none of these gained one.
+    assert segment["linked_emr_event_indices"] == []
+
+
+@A_REHABILITATION
+def test_the_chart_says_what_grounds_each_rehabilitation(records, charts, row):
+    """The roster carries its own evidence, and this reads it back out of the record."""
+    held = _the_record_of(records[row.mrn], charts.get(row.mrn) or [])
+    assert row.because in held, f"{row.mrn} does not say {row.because!r}"
+
+
+@A_REHABILITATION
+def test_a_rehabilitation_takes_a_concern_of_the_same_kind(row):
+    """The kind is what a presenting segment's acuity comes from, so it may not change."""
+    assert profile_for(row.was).kind is ConditionKind.CONCERN
+    assert profile_for(row.instead).kind is ConditionKind.CONCERN
+
+
+@A_REHABILITATION
+def test_no_rehabilitation_repointed_moved_its_destination(seeds, row):
+    """Same kind, same severity, same discussion type: the outcome comes out where it was."""
+    segment = the_held_segment(seeds, row)
+    assert derive_expected_outcome(segment).value == segment["expected_outcome"]
+
+
+@A_REHABILITATION
+def test_no_patient_presents_the_same_rehabilitation_in_two_sessions(row):
+    """One record holds two of these, and a new presentation cannot be the same one twice."""
+    theirs = [one.instead for one in A_REHABILITATION_REPOINTED if one.mrn == row.mrn]
+    assert len(theirs) == len(set(theirs)), row.mrn
+
+
+def test_no_rehabilitation_in_the_corpus_stands_on_nothing(records, charts, seeds):
+    """The class, closed: every remaining one has its operation or its head injury on file."""
+    loose = [(mrn, *found) for mrn, record in seeds.items() if mrn in records
+             for found in the_rehabilitations_with_nothing_to_rehabilitate(
+                 records[mrn], charts.get(mrn) or [], record)]
+    assert loose == []
+
+
+def test_the_rehabilitations_whose_charts_hold_the_event_are_left(seeds):
+    held = {name: 0 for name in A_REHABILITATION_NEEDS}
+    for record in seeds.values():
+        for session in record.get("sessions") or []:
+            for segment in session.get("segments") or []:
+                name = segment.get("specific_condition_name")
+                if name in held:
+                    held[name] += 1
+    assert held == {"Physiotherapy for post-surgical recovery":
+                    PHYSIOTHERAPIES_WHOSE_CHART_HOLDS_AN_OPERATION,
+                    "Traumatic brain injury rehabilitation":
+                    BRAIN_INJURY_REHABILITATIONS_WHOSE_CHART_HOLDS_ONE}
+
+
+def test_a_chart_calling_its_patient_cooperative_is_not_read_as_an_operation():
+    """`cooperative` contains `operative`, and nearly every note calls the patient that."""
+    needs = A_REHABILITATION_NEEDS["Physiotherapy for post-surgical recovery"]
+    assert not needs.search(A_PATIENT_CALLED_COOPERATIVE)
+    assert needs.search("Post\u2011operative day 2, wound clean.")

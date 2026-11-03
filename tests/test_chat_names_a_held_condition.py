@@ -1,12 +1,31 @@
-"""Stopping a conversation crediting a patient with a condition their record never records."""
+"""Stopping a conversation crediting a patient with a condition their record never records.
 
+Covers `let_the_chat_name_a_condition_the_record_holds`. Two of its guards exist because it broke
+two records without them: a conversation citing a visit holds whatever illness that visit holds,
+and a condition the session's other conversation is already about is no re-topicking at all. The
+third case is a recast that moved the conversation's kind and left its destination, its booking
+tool and its brief's closing clause behind.
+"""
+
+import json
+from functools import lru_cache
 from typing import Any, Dict, List
 
-import pytest
-
+from data.corpus_files import DATA_DIR
+from sampling.add_segment_details import _DISCUSSION_OPENER, _destination_note
 from sampling.let_the_chat_name_a_condition_the_record_holds import (
     AN_EDUCATIONAL_INQUIRY,
+    AS_A_QUESTION_IS_ASKED,
+    A_PLAN_AGREED,
+    A_QUESTION_ANSWERED_AND_NOTHING_MORE,
+    A_QUESTION_STILL_REACHING_A_PLAN,
+    ASKED_ABOUT_INSTEAD,
+    RE_TOPICKED,
+    THE_BOOKING_TOOL,
+    a_question_still_reaching_a_plan,
+    a_sibling_already_discusses,
     as_an_educational_inquiry,
+    it_reads_a_visit,
     settled,
     the_condition_a_review_suits,
     the_condition_unaccounted_for,
@@ -15,20 +34,52 @@ from sampling.let_the_chat_name_a_condition_the_record_holds import (
 
 A_CARE_PLAN = "Collaborative Care/Lifestyle-Change Program Development"
 A_NEW_PRESENTATION = "New Case Presentation -> Triage -> Recommendation/Booking"
+A_WALKTHROUGH = "Explanation/Walkthrough of a Past EMR Visit (what happened, what it means)"
+A_ROUTINE_REFERRAL = "ROUTINE_CLINIC_REFERRAL"
+THE_SEED_FILES = ("session_seeds", "session_seeds_eval")
 
 
 def segment(named: str, kind: str = A_CARE_PLAN, **fields: Any) -> Dict[str, Any]:
     held = {"specific_condition_name": named, "discussion_type": kind,
             "category": "Chronic Disease & Non-Communicable Disease (NCD) Management",
-            "details": f"Amara and the AI are collaboratively building an ongoing care/lifestyle "
-                       f"plan for {named}. Persona guardrails for this segment: Amara is Cooperative.",
+            "expected_outcome": A_PLAN_AGREED,
+            "mandatory_tools": ["update_user_data", THE_BOOKING_TOOL],
             "linked_emr_event_indices": []}
     held.update(fields)
+    held.setdefault("details",
+                    f"Amara and the AI are collaboratively building an ongoing care/lifestyle "
+                    f"plan for {named}. Persona guardrails for this segment: Amara is "
+                    f"Cooperative. {_destination_note(held)}")
+    return held
+
+
+def a_question_about(named: str, **fields: Any) -> Dict[str, Any]:
+    """A conversation written as a question, as this corpus opens one."""
+    asking = _DISCUSSION_OPENER[AN_EDUCATIONAL_INQUIRY].format(
+        speaker="Amara", condition=named, category_lay="their health")
+    held = segment(named, AN_EDUCATIONAL_INQUIRY, **fields)
+    held["details"] = f"{asking} {_destination_note(held)}"
     return held
 
 
 def record(*segments: Dict[str, Any]) -> Dict[str, Any]:
-    return {"sessions": [{"themes": [A_CARE_PLAN], "segments": list(segments)}]}
+    return {"sessions": [{"themes": [A_CARE_PLAN], "tool_list": [], "segments": list(segments)}]}
+
+
+def _loaded(name: str) -> Dict[str, Any]:
+    return json.loads((DATA_DIR / f"{name}.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def every_conversation() -> tuple:
+    """Every conversation in both cohorts, read once for the module."""
+    held = []
+    for seed_file in THE_SEED_FILES:
+        for mrn, record_of in _loaded(seed_file).items():
+            for session in record_of.get("sessions") or []:
+                for one in session.get("segments") or []:
+                    held.append((mrn, session, one))
+    return tuple(held)
 
 
 def patient(conditions: List[str]) -> Dict[str, Any]:
@@ -151,3 +202,168 @@ def test_themes_already_matching_their_segments_are_left_in_order() -> None:
 
 def test_a_record_with_no_sessions_is_settled_without_complaint() -> None:
     assert sum(settled(patient([]), [], {}).values()) == 0
+
+
+# ---- a conversation citing a visit is grounded by its citation --------------------------------
+
+
+def test_a_conversation_with_no_links_reads_no_visit() -> None:
+    assert it_reads_a_visit({"linked_emr_event_indices": []}) is False
+    assert it_reads_a_visit({}) is False
+
+
+def test_a_conversation_citing_a_visit_reads_one() -> None:
+    assert it_reads_a_visit({"linked_emr_event_indices": [3]}) is True
+
+
+def test_a_walkthrough_citing_a_visit_is_not_retopicked() -> None:
+    """It holds whatever illness the visit holds, under the name the record gave it."""
+    held = record(segment("Asthma", A_WALKTHROUGH, linked_emr_event_indices=[1]))
+    counted = settled(patient(["Hypertension"]), [], held)
+    assert sum(counted.values()) == 0
+    assert held["sessions"][0]["segments"][0]["specific_condition_name"] == "Asthma"
+
+
+def test_the_same_walkthrough_citing_nothing_is_retopicked() -> None:
+    """The citation is the whole difference between the two."""
+    held = record(segment("Asthma", A_WALKTHROUGH))
+    assert settled(patient(["Hypertension"]), [], held)[RE_TOPICKED] == 1
+
+
+# ---- a sibling's condition is no re-topicking -------------------------------------------------
+
+
+def test_a_segment_is_not_its_own_sibling() -> None:
+    one = segment("Hypertension")
+    assert a_sibling_already_discusses(one, {"segments": [one]}, "Hypertension") is False
+
+
+def test_a_sibling_about_the_same_condition_is_found() -> None:
+    one, other = segment("Asthma"), segment("Hypertension")
+    assert a_sibling_already_discusses(one, {"segments": [one, other]}, "Hypertension") is True
+
+
+def test_a_condition_a_sibling_already_discusses_is_asked_about_instead() -> None:
+    """Re-topicking onto it would make the session walk one illness through twice."""
+    held = record(segment("Hypertension"), segment("Asthma"))
+    counted = settled(patient(["Hypertension"]), [], held)
+    assert counted[RE_TOPICKED] == 0
+    assert counted[ASKED_ABOUT_INSTEAD] == 1
+    assert held["sessions"][0]["segments"][1]["specific_condition_name"] == "Asthma"
+
+
+def test_the_same_conversation_alone_in_its_session_takes_the_condition() -> None:
+    held = record(segment("Asthma"))
+    assert settled(patient(["Hypertension"]), [], held)[RE_TOPICKED] == 1
+
+
+# ---- a question reaches a question's destination ----------------------------------------------
+
+
+def test_a_recast_question_does_not_still_end_in_a_plan() -> None:
+    held = record(segment("Chronic Kidney Disease"))
+    settled(patient([]), [], held)
+    recast = held["sessions"][0]["segments"][0]
+    assert recast["expected_outcome"] == A_QUESTION_ANSWERED_AND_NOTHING_MORE
+    assert "no clinical action or referral follows" in recast["details"]
+    assert "mutually-agreed plan" not in recast["details"]
+
+
+def test_a_recast_question_stops_requiring_the_booking_tool() -> None:
+    held = record(segment("Chronic Kidney Disease"))
+    settled(patient([]), [], held)
+    assert THE_BOOKING_TOOL not in held["sessions"][0]["segments"][0]["mandatory_tools"]
+
+
+def test_the_session_stops_offering_a_tool_no_segment_needs() -> None:
+    held = record(segment("Chronic Kidney Disease"))
+    settled(patient([]), [], held)
+    assert held["sessions"][0]["tool_list"] == ["update_user_data"]
+
+
+def test_a_sibling_still_needing_the_booking_tool_keeps_it_on_the_session() -> None:
+    held = record(segment("Hypertension"), segment("Asthma"))
+    settled(patient(["Hypertension"]), [], held)
+    assert THE_BOOKING_TOOL in held["sessions"][0]["tool_list"]
+
+
+def test_a_recast_that_ended_in_a_referral_keeps_it() -> None:
+    """Nine hundred and twenty-eight educational inquiries end in a referral, booking and all."""
+    held = record(segment("Chronic Kidney Disease", expected_outcome=A_ROUTINE_REFERRAL,
+                          booking_confirmed=True))
+    settled(patient([]), [], held)
+    recast = held["sessions"][0]["segments"][0]
+    assert recast["expected_outcome"] == A_ROUTINE_REFERRAL
+    assert THE_BOOKING_TOOL in recast["mandatory_tools"]
+    assert recast["booking_confirmed"] is True
+
+
+def test_the_recast_scene_is_the_corpus_own_opening_for_a_question() -> None:
+    """The opener lives in `add_segment_details`, so the recast cannot drift from it."""
+    recast = as_an_educational_inquiry("Amara wants a thing.", "Anaemia", "")
+    assert recast == _DISCUSSION_OPENER[AN_EDUCATIONAL_INQUIRY].format(
+        speaker="Amara", condition="Anaemia", category_lay="their health")
+
+
+# ---- a question left reaching a plan ----------------------------------------------------------
+
+
+def test_a_question_reaching_a_plan_is_recognised() -> None:
+    assert a_question_still_reaching_a_plan(a_question_about("Chronic Kidney Disease")) is True
+
+
+def test_a_question_reaching_a_question_destination_is_not() -> None:
+    asked = a_question_about("Chronic Kidney Disease",
+                             expected_outcome=A_QUESTION_ANSWERED_AND_NOTHING_MORE)
+    assert a_question_still_reaching_a_plan(asked) is False
+
+
+def test_a_plan_reaching_a_plan_is_not() -> None:
+    assert a_question_still_reaching_a_plan(segment("Chronic Kidney Disease")) is False
+
+
+def test_a_question_left_reaching_a_plan_is_given_the_destination_it_reaches() -> None:
+    held = record(a_question_about("Chronic Kidney Disease"))
+    counted = settled(patient([]), [], held)
+    asked = held["sessions"][0]["segments"][0]
+    assert counted[A_QUESTION_STILL_REACHING_A_PLAN] == 1
+    assert asked["expected_outcome"] == A_QUESTION_ANSWERED_AND_NOTHING_MORE
+    assert asked["discussion_type"] == AN_EDUCATIONAL_INQUIRY
+    assert THE_BOOKING_TOOL not in asked["mandatory_tools"]
+
+
+def test_a_question_whose_brief_was_written_another_way_keeps_its_destination() -> None:
+    """Only a conversation this corpus writes as a question is one asking and planning at once."""
+    held = record(segment("Chronic Kidney Disease", AN_EDUCATIONAL_INQUIRY,
+                          details="Amara asks something. By the end of this segment: a plan."))
+    assert sum(settled(patient([]), [], held).values()) == 0
+
+
+def test_the_destination_is_settled_in_one_pass() -> None:
+    held = record(a_question_about("Chronic Kidney Disease"))
+    settled(patient([]), [], held)
+    assert sum(settled(patient([]), [], held).values()) == 0
+
+
+# ---- the corpus ------------------------------------------------------------------------------
+
+
+def test_no_conversation_in_the_corpus_asks_and_plans_at_once() -> None:
+    reaching = [(mrn, one["segment_id"]) for mrn, _, one in every_conversation()
+                if a_question_still_reaching_a_plan(one)]
+    assert reaching == []
+
+
+def test_every_conversation_calling_for_a_booking_is_one_that_books() -> None:
+    """A plan agreed is the one destination that cannot also be a question answered."""
+    asking = [(mrn, one["segment_id"]) for mrn, _, one in every_conversation()
+              if AS_A_QUESTION_IS_ASKED in str(one.get("details") or "")
+              and one.get("expected_outcome") == A_PLAN_AGREED]
+    assert asking == []
+
+
+def test_every_session_offers_the_tools_its_segments_must_call() -> None:
+    """A segment cannot be required to call what its session does not expose."""
+    short = [(mrn, one["segment_id"]) for mrn, session, one in every_conversation()
+             if not set(one.get("mandatory_tools") or []) <= set(session.get("tool_list") or [])]
+    assert short == []

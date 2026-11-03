@@ -109,7 +109,10 @@ OF_THOSE_A_LIVE_PRESENTATION = 9
 # their work reaches. `authored_history` draws on the income band, so a label that moves is
 # a draw that moves -- and in these five it moved back into step with the prose already
 # stored, which is the band the fragments were drawn under in the first place.
-NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2933
+# And four fewer when `let_the_chat_name_a_condition_the_record_holds` took the hidden thread off
+# four conversations it had recast as questions: with the thread clause gone, the note that was
+# already stored is the note the draw gives, so those four stopped being exceptions at all.
+NOTES_THEIR_OWN_KEYS_NO_LONGER_REPRODUCE = 2929
 BRIEFS_A_HAND_WROTE_WITHOUT_ONE = 2
 # Rewritten notes whose weekday had to follow the segment's clock stamp afterwards.
 NOTES_PUT_ONTO_THE_STAMPED_DAY = 7
@@ -127,7 +130,10 @@ NOTES_WHOSE_SEGMENT_WAS_REPOINTED = 5
 NOTES_WHOSE_STIGMA_LABEL_WAS_WRITTEN = 11
 # And one more for the same reason as the five above: PT000465's two segments were renamed off the
 # diabetic neuropathy her record does not register, and the name is part of the key.
-NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 1
+# And fourteen more: the rehabilitations whose chart records no operation and no head injury each
+# took a concern their own chart grounds, and all fourteen notes redrew. What they say is how the
+# patient talks, which the name of the conversation does not change, so they stand.
+NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 15
 
 
 def the_note_standing(details: str) -> Optional[Tuple[int, int]]:

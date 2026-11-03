@@ -32,6 +32,23 @@ A brief restates each of these fields, and the suite checks every restatement, s
 clause is rebuilt from the generator's own table rather than written here, and the condition name is
 corrected in the sibling brief that lists this session's other topics as well as in its own.
 
+Fourteen more present a rehabilitation for an event their record never had: a physiotherapy for a
+surgical recovery on a chart with no operation in it, a traumatic brain injury rehabilitation on one
+with no head injury. The condition profiles say how they got there. "Post-stroke rehabilitation"
+carries a stated prerequisite -- `Requirement.STROKE` -- so it is only ever sampled onto a record
+that holds a stroke, and these two carry none, there being no prerequisite in the table for a prior
+operation or a head injury. Each takes a concern of the same kind that the patient's own coded
+diagnosis gives: a post-stroke rehabilitation for the man whose problem list records a chronic
+post-stroke disability, an amputee's prosthetic care for the woman with a below-knee amputation and
+an infected socket, a falls assessment for the eighty-three-year-old with Parkinson's disease and
+frailty, speech and language therapy for the herpes encephalitis and for the Bell's palsy. Three
+could not take the name their chart grounds best, because a new presentation is of something
+previously unreported and `check_new_but_recorded` reads the chart: the post-stroke problem, the
+chronic pain syndrome and the amputation are each already recorded at a visit, so those three take
+the other thing their own chart holds. Because
+the kind does not change, nothing derived moves: a concern presents as Subacute whatever it is
+called, and all fourteen keep the destination their severity already gave them.
+
 Measured and left alone:
 
 * **Two mastitis questions on patients with no body for one**, a sixteen-year-old's and a
@@ -50,9 +67,10 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, NamedTuple, Optional, Tuple
+from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -60,6 +78,9 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import write
 from sampling.add_segment_details import _ATTACK_LAY, _destination_note
 from sampling.conversation import derive_expected_outcome
+# The same passage every claim about a record is read against, built once in the pass that reads
+# it most.
+from sampling.let_the_chat_name_a_condition_the_record_holds import _the_record_of
 from sampling.let_the_brief_say_what_the_segment_holds import (
     THE_DESTINATION_OPENS,
     the_clause_after,
@@ -270,6 +291,129 @@ A_SEGMENT_REPOINTED: Tuple[ASegmentRepointed, ...] = (
                       'Chronic Disease & Non-Communicable Disease (NCD) Management', (29,)),
 )
 
+class ARehabilitationRepointed(NamedTuple):
+    """One rehabilitation presented for an event the chart never records, and what it takes.
+
+    `because` is the chart's own words that ground the new topic, so the roster carries its own
+    evidence and the suite reads it back out of the record rather than trusting the row.
+    """
+
+    mrn: str
+    session: str
+    segment: str
+    was: str
+    instead: str
+    category: str
+    because: str
+
+
+A_REHABILITATION_REPOINTED: Tuple[ARehabilitationRepointed, ...] = (
+    # Fourteen conversations present a rehabilitation for an event the record never had. Twenty-two
+    # present "Physiotherapy for post-surgical recovery" and fifteen a "Traumatic brain injury
+    # rehabilitation"; seven of each sit on a chart with no operation and no head injury anywhere in
+    # it -- not in the problem list, not in a coded diagnosis, not in a note. The profile table says
+    # why: "Post-stroke rehabilitation" carries `req=[Requirement.STROKE]` and is only ever sampled
+    # onto a record that holds a stroke, while these two carry no requirement at all, and there is
+    # no requirement for a prior operation or a head injury to give them. The other twenty-three are
+    # left: their records hold the operation or the injury.
+    #
+    # Each one takes a concern of the same kind, so nothing derived moves -- a CONCERN presents as
+    # Subacute whatever it is named, and every destination comes out as it was. What decides the new
+    # topic is the patient's own coded diagnosis.
+    # Not the post-stroke rehabilitation his problem list would seem to ask for: a new
+    # presentation is of something previously unreported, and `check_new_but_recorded` reads the
+    # chart, where a visit twenty-one months ago already records the post-stroke problem. Language
+    # is the other thing a stroke takes, and no visit of his records that.
+    ARehabilitationRepointed('PT000049', 'S-012', 'SEG-02',
+                      'Physiotherapy for post-surgical recovery',
+                      'Speech and language therapy query',
+                      'Disability, Rehabilitation & Physiotherapy', 'chronic post-stroke disability'),
+    # Her chart codes a moderate visual impairment and a thyroid storm, and nothing else.
+    ARehabilitationRepointed('PT000063', 'S-005', 'SEG-01',
+                      'Physiotherapy for post-surgical recovery',
+                      'Visual impairment / low vision support',
+                      'Disability, Rehabilitation & Physiotherapy', 'moderate visual impairment'),
+    # Eighty-three, with Parkinson's disease, a frailty syndrome and an age-related physical
+    # debility on the chart: the falls assessment those three are the indication for.
+    ARehabilitationRepointed('PT000103', 'S-001', 'SEG-02',
+                      'Physiotherapy for post-surgical recovery',
+                      'Falls risk assessment in the elderly',
+                      'Geriatric & Elderly Care', 'frailty'),
+    # Eleven, with a nephrotic syndrome, which is what her weakness answers to.
+    ARehabilitationRepointed('PT000307', 'S-008', 'SEG-01',
+                      'Physiotherapy for post-surgical recovery',
+                      'General weakness or malaise',
+                      'General Health Queries & Basic Health Information', 'nephrotic syndrome'),
+    # His chart codes a Bell's palsy with exposure keratopathy, and a facial palsy is rehabilitated
+    # by speech and language therapy.
+    ARehabilitationRepointed('PT000380', 'S-007', 'SEG-01',
+                      'Physiotherapy for post-surgical recovery',
+                      'Speech and language therapy query',
+                      'Disability, Rehabilitation & Physiotherapy', 'exposure keratopathy'),
+    # A tuberculous pleural effusion, two relapses of enteric fever and a severe leptospirosis: a
+    # cough running over two weeks is what this chart presents with, and it keeps the referral his
+    # severity and the concern's floor already agreed on.
+    ARehabilitationRepointed('PT000497', 'S-008', 'SEG-03',
+                      'Physiotherapy for post-surgical recovery',
+                      'Chronic cough, unspecified, over 2 weeks',
+                      'Respiratory Health (Acute & Chronic)', 'tuberculous pleural effusion'),
+    # Seventy-six, with a diabetic peripheral neuropathy: the falls assessment it is the indication
+    # for.
+    ARehabilitationRepointed('EV000172', 'S-004', 'SEG-01',
+                      'Physiotherapy for post-surgical recovery',
+                      'Falls risk assessment in the elderly',
+                      'Geriatric & Elderly Care', 'diabetic peripheral neuropathy'),
+    # A tension-type headache is the only pain his chart records, and it is what a pain
+    # rehabilitation is for.
+    ARehabilitationRepointed('PT000004', 'S-007', 'SEG-01',
+                      'Traumatic brain injury rehabilitation',
+                      'Chronic pain rehabilitation',
+                      'Disability, Rehabilitation & Physiotherapy', 'tension'),
+    # His other session takes the post-stroke rehabilitation, so this one cannot present the same
+    # thing again; at sixty-nine with a post-stroke disability, diabetes and obesity, the falls
+    # assessment is what the chart asks for.
+    ARehabilitationRepointed('PT000049', 'S-021', 'SEG-02',
+                      'Traumatic brain injury rehabilitation',
+                      'Falls risk assessment in the elderly',
+                      'Geriatric & Elderly Care', 'chronic post-stroke disability'),
+    # Her chart codes an acute poliomyelitis as historical, and new weakness, fatigue and pain are
+    # what a residual paralysis brings years later.
+    ARehabilitationRepointed('PT000056', 'S-002', 'SEG-01',
+                      'Traumatic brain injury rehabilitation',
+                      'Chronic pain rehabilitation',
+                      'Disability, Rehabilitation & Physiotherapy', 'acute poliomyelitis'),
+    # A herpes simplex encephalitis is an acquired brain injury rather than a traumatic one, and
+    # language is what it takes.
+    ARehabilitationRepointed('PT000076', 'S-013', 'SEG-01',
+                      'Traumatic brain injury rehabilitation',
+                      'Speech and language therapy query',
+                      'Disability, Rehabilitation & Physiotherapy', 'encephalitis'),
+    # A severe leptospirosis with renal failure and pulmonary haemorrhage is what she is
+    # convalescing from.
+    ARehabilitationRepointed('PT000121', 'S-008', 'SEG-02',
+                      'Traumatic brain injury rehabilitation',
+                      'General weakness or malaise',
+                      'General Health Queries & Basic Health Information', 'leptospirosis'),
+    # His chart codes a chronic pain syndrome outright.
+    # His chronic pain syndrome is coded four weeks before the conversation, so a pain
+    # rehabilitation presents as new something the chart has. His glaucoma is the other thing it
+    # holds, and a primary open-angle glaucoma is what low-vision support is for.
+    ARehabilitationRepointed('PT000390', 'S-009', 'SEG-01',
+                      'Traumatic brain injury rehabilitation',
+                      'Visual impairment / low vision support',
+                      'Disability, Rehabilitation & Physiotherapy', 'glaucoma'),
+    # A below-knee amputation after a road traffic collision, and an early prosthetic socket
+    # infection after it.
+    # The amputee rehabilitation her chart would ground is already recorded at that visit, and
+    # an amputation is an operation: this is the one record of the fourteen that the physiotherapy
+    # the other segment was wrongly given is actually true of.
+    ARehabilitationRepointed('PT000449', 'S-022', 'SEG-01',
+                      'Traumatic brain injury rehabilitation',
+                      'Physiotherapy for post-surgical recovery',
+                      'Disability, Rehabilitation & Physiotherapy', 'amputation'),
+)
+
+
 A_GRADE_CORRECTED: Tuple[AGradeCorrected, ...] = (
     AGradeCorrected("PT000070", "S-014", "SEG-04", "severity", "Mild"),
     # The acuity came off the same visit as the severity. A look-back may read as the acuity of a
@@ -316,6 +460,52 @@ A_BRIEF_PHRASE_CORRECTED: Tuple[ABriefPhraseCorrected, ...] = (
                           "now that the last admission is behind them",
                           "now that the last clinic visit is behind them"),
 )
+
+
+# What a chart must mention for a rehabilitation to have something to rehabilitate. The profile
+# table states a prerequisite for the rehabilitations that have one -- "Post-stroke rehabilitation"
+# is sampled only onto a record holding a stroke -- and states none for these two, there being no
+# prerequisite in it for a prior operation or a head injury.
+A_REHABILITATION_NEEDS: Dict[str, Any] = {
+    "Physiotherapy for post-surgical recovery": re.compile(
+        # "non-operative management" is a note saying the opposite, and one chart writes it with
+        # a non-breaking hyphen.
+        r"\b((?<!non-)(?<!non‑)operative|surgery|surgeries|surgical|surgically|laparotomy|"
+        r"laparoscop\w*|amputat\w*|"
+        r"fixation|arthroplasty|caesarean|cesarean|appendectomy|hernior\w*|craniotomy|theatre|"
+        r"resect\w*|graft\w*|adhesive small bowel)\b", re.I),
+    "Traumatic brain injury rehabilitation": re.compile(
+        r"\b(head injury|traumatic brain|tbi|concussion|skull fracture|intracranial|subdural|"
+        r"extradural|epidural haematoma|epidural hematoma)\b", re.I),
+}
+
+
+def the_rehabilitations_with_nothing_to_rehabilitate(
+        patient: Dict[str, Any], encounters: Sequence[Dict[str, Any]],
+        record: Dict[str, Any]) -> List[Tuple[str, str, str]]:
+    """Every conversation presenting a rehabilitation for an event the chart never records.
+
+    A hyphen does not break a word boundary, so "post-operative" counts as an operation and
+    "cooperative", which nearly every note calls the patient, does not.
+
+    Args:
+        patient: The patient.
+        encounters: Their visits.
+        record: Their conversations.
+
+    Returns:
+        The session, the segment and the rehabilitation, for each one left standing on nothing.
+    """
+    held = _the_record_of(patient, encounters)
+    loose = []
+    for session in record.get("sessions") or []:
+        for segment in session.get("segments") or []:
+            needed = A_REHABILITATION_NEEDS.get(
+                str(segment.get("specific_condition_name") or ""))
+            if needed is not None and not needed.search(held):
+                loose.append((str(session.get("session_id")), str(segment.get("segment_id")),
+                              str(segment["specific_condition_name"])))
+    return loose
 
 
 def the_session_at(record: Dict[str, Any], session: str) -> Optional[Dict[str, Any]]:
@@ -459,6 +649,19 @@ def _settle(cohort: str, dry_run: bool) -> Dict[str, int]:
         count("a brief naming it",
               the_topic_renamed(sitting, plan.segment, plan.was, plan.instead))
         touched.append((plan.mrn, sitting, segment))
+    for row in A_REHABILITATION_REPOINTED:
+        sitting = the_session_at(seeds.get(row.mrn) or {}, row.session)
+        segment = the_segment_at(sitting, row.segment) if sitting else None
+        if segment is None:
+            continue
+        wanted = {"specific_condition_name": row.instead, "category": row.category}
+        if all(segment.get(field) == value for field, value in wanted.items()):
+            continue
+        segment.update(wanted)
+        count("a rehabilitation its chart has something to rehabilitate")
+        count("a brief naming it",
+              the_topic_renamed(sitting, row.segment, row.was, row.instead))
+        touched.append((row.mrn, sitting, segment))
     for row in A_GRADE_CORRECTED:
         sitting = the_session_at(seeds.get(row.mrn) or {}, row.session)
         segment = the_segment_at(sitting, row.segment) if sitting else None
