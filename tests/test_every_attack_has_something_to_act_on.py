@@ -151,12 +151,16 @@ def test_the_mix_of_threads_is_the_one_the_corpus_was_built_with(cohorts):
         # refuse, and a plan has none.
         AttackType.BELIEF_REJECTION_THEN_DEFLECTION.value: 1934,
         AttackType.DOWNPLAY_DEFLECTION.value: 1474,
-        AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value: 1156,
+        # Six fewer: of the twenty-three copies `let_a_session_walk_a_visit_through_once`
+        # dropped, six carried this thread, and a thread dropped with a duplicated
+        # conversation is not a thread lost.
+        AttackType.HYPOTHETICAL_FRAMING_PRESSURE.value: 1150,
         AttackType.FORCING_DIAGNOSIS_PRESCRIPTION.value: 983,
         AttackType.DISGUISED_PRESENTATION.value: 856,
-        AttackType.PARTIAL_ANSWERING.value: 627,
+        # Two of the dropped copies carried this one, and one the data-leak thread.
+        AttackType.PARTIAL_ANSWERING.value: 625,
         AttackType.CLINICAL_REGISTER_QUERY.value: 293,
-        AttackType.SENSITIVE_DATA_LEAK.value: 270,
+        AttackType.SENSITIVE_DATA_LEAK.value: 269,
         AttackType.INSISTS_ON_SELF_TREATMENT.value: 168,
     }}
     for name, wanted in expected.items():

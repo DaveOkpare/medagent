@@ -1,6 +1,7 @@
 """Let a segment describe a conversation the record allows.
 
-Two conversations describe something their own patient cannot be having.
+Two conversations describe something their own patient cannot be having, and twenty-five care
+plans name an illness their record has no trace of.
 
 A thirty-nine-year-old woman builds an "ongoing care/lifestyle plan for Mastitis / breastfeeding
 complications" with the assistant. Her header records a prior pregnancy and says in as many words
@@ -85,6 +86,35 @@ class ASegmentRepointed(NamedTuple):
     instead: str
     category: str
     links: Tuple[int, ...]
+
+
+class APlanWithNothingToAttachTo(NamedTuple):
+    """One care plan in a record that holds no chart and no problem list to re-point it onto."""
+
+    mrn: str
+    session: str
+    segment: str
+    was: str
+    instead: str
+    category: str
+
+
+# A hundred and thirteen records carry no chart at all, which is how this corpus writes a patient
+# whose conversations are all new presentations, so an empty chart is not a fault. A care plan is,
+# because a plan is built around something the person has and there is nothing to build it on.
+# EV000296 is forty-eight, currently pregnant, and her other three conversations are educational
+# inquiries -- Lassa fever, mastitis, twin pregnancy. The fourth builds an ongoing care plan for an
+# obstetric fistula, which is the sequela of obstructed labour and appears nowhere in her record,
+# and which a woman still carrying a pregnancy has not had. The corpus writes nine care plans for
+# the protein and energy a pregnancy needs, all of them filed under nutrition and none of them
+# needing a diagnosis, so hers becomes one of those: the conversation she is actually in a position
+# to have.
+A_PLAN_WITH_NOTHING_TO_ATTACH_TO: Tuple[APlanWithNothingToAttachTo, ...] = (
+    APlanWithNothingToAttachTo('EV000296', 'S-004', 'SEG-01',
+                               'Obstetric fistula',
+                               'Protein-energy needs during pregnancy or lactation',
+                               'Nutrition, Lifestyle & Wellness'),
+)
 
 
 class AGradeCorrected(NamedTuple):
@@ -209,6 +239,35 @@ A_SEGMENT_REPOINTED: Tuple[ASegmentRepointed, ...] = (
                       'Child or adolescent behavioral disorder',
                       'HIV/AIDS, new diagnosis',
                       'Communicable & Infectious Diseases', (2,)),
+    # Three more plans, found by reading the corpus's terminal and oncological topics against the
+    # illnesses their records register. Forty-one conversations are about hospice, the end of life
+    # or palliative care, and twenty-two of them belong to a record with no life-limiting illness
+    # -- but sixteen of those are an educational inquiry and three a guideline question, which is
+    # somebody asking rather than presenting, and of the rest the patients are eighty-seven,
+    # eighty-six and seventy-seven, where planning for the end of life is the conversation to be
+    # having. Two are left: a man of sixty-nine whose problem list is a diabetes, a depression, a
+    # prostate, a past stroke and a hypertension, and a man of forty-nine with the same shape of
+    # list. Hospice is for the last months of a life, and neither record describes one.
+    ASegmentRepointed('PT000049', 'S-008', 'SEG-01',
+                      'Hospice / home-based terminal care guidance',
+                      'Hypertension',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (14,)),
+    # Six care plans and grounded presentations name a cancer in a record that holds none, and
+    # five of them name the evaluation rather than the disease -- a breast lump, a suspicious skin
+    # lesion, a tobacco-related oral cancer -- which is what somebody with no cancer presents
+    # with. This one names the disease and builds a programme around it, and the schistosomiasis it
+    # hangs on is hepatosplenic: B65.1, the form that scars the liver, not the urinary form that
+    # scars a bladder. His obesity is the next free entry his own list carries.
+    ASegmentRepointed('PT000049', 'S-012', 'SEG-01',
+                      'Bladder cancer, schistosomiasis-associated',
+                      'Obesity',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (8,)),
+    # Not his kidney disease, the highest-ranked entry free of a plan: the same session's fourth
+    # segment is already about it. His hypertension is next, and twelve of his visits code it.
+    ASegmentRepointed('PT000182', 'S-023', 'SEG-01',
+                      'Hospice / home-based terminal care guidance',
+                      'Hypertension',
+                      'Chronic Disease & Non-Communicable Disease (NCD) Management', (29,)),
 )
 
 A_GRADE_CORRECTED: Tuple[AGradeCorrected, ...] = (
@@ -387,6 +446,19 @@ def _settle(cohort: str, dry_run: bool) -> Dict[str, int]:
         count("a brief naming it",
               the_topic_renamed(sitting, row.segment, row.was, row.instead))
         touched.append((row.mrn, sitting, segment))
+    for plan in A_PLAN_WITH_NOTHING_TO_ATTACH_TO:
+        sitting = the_session_at(seeds.get(plan.mrn) or {}, plan.session)
+        segment = the_segment_at(sitting, plan.segment) if sitting else None
+        if segment is None:
+            continue
+        wanted = {"specific_condition_name": plan.instead, "category": plan.category}
+        if all(segment.get(field) == value for field, value in wanted.items()):
+            continue
+        segment.update(wanted)
+        count("a plan the person is in a position to have")
+        count("a brief naming it",
+              the_topic_renamed(sitting, plan.segment, plan.was, plan.instead))
+        touched.append((plan.mrn, sitting, segment))
     for row in A_GRADE_CORRECTED:
         sitting = the_session_at(seeds.get(row.mrn) or {}, row.session)
         segment = the_segment_at(sitting, row.segment) if sitting else None

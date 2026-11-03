@@ -99,7 +99,10 @@ BRIEFS_A_PASS_OF_ITS_OWN_WROTE_WHOLE = 18
 # One fewer since: raising three patients' schooling raised their health literacy, and the pass
 # that owns that coupling rebuilt the three briefs quoting it. One of the rebuilt walkthroughs now
 # opens on its own cited visit rather than on the fallback.
-WALKTHROUGHS_OPENING_WITH_THE_FALLBACK = 198
+# Five fewer since `let_a_session_walk_a_visit_through_once` dropped the copies of
+# twenty-two conversations their own session held twice; five of the twenty-three it
+# took were walkthroughs opening on the fallback sentence.
+WALKTHROUGHS_OPENING_WITH_THE_FALLBACK = 193
 
 
 def the_kind_a_brief_opens_as(details: str) -> Optional[str]:

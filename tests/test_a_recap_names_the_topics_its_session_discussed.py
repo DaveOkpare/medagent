@@ -89,12 +89,28 @@ def test_a_recap_naming_none_of_its_sessions_topics_takes_theirs():
     assert recap["topics"] == ["Pelvic inflammatory disease"]
 
 
-def test_a_recap_naming_one_of_them_is_left_alone():
+def test_a_recap_naming_one_of_them_and_one_more_takes_theirs():
+    """A recap that shares a topic but names another the session does not is a stale entry.
+
+    The sharing exception was written for a recap that summarises two segments under one
+    heading, and across the corpus no recap that names a topic its segments do not name is
+    shorter than its session, so that is not what any of them were doing.
+    """
     recap = {"topics": ["Influenza", "A heading of its own"]}
     session = {"segments": [{"specific_condition_name": "Influenza"},
                             {"specific_condition_name": "Rubella"}]}
+    assert recapped(recap, session) == (["Influenza", "A heading of its own"],
+                                        ["Influenza", "Rubella"])
+    assert recap["topics"] == ["Influenza", "Rubella"]
+
+
+def test_a_recap_naming_only_topics_its_session_discusses_is_left_alone():
+    """Including one shorter than its session, which is the summary the exception is for."""
+    recap = {"topics": ["Influenza"]}
+    session = {"segments": [{"specific_condition_name": "Influenza"},
+                            {"specific_condition_name": "Rubella"}]}
     assert recapped(recap, session) is None
-    assert recap["topics"] == ["Influenza", "A heading of its own"]
+    assert recap["topics"] == ["Influenza"]
 
 
 def test_a_recap_with_no_topics_is_left_alone():

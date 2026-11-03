@@ -148,7 +148,10 @@ CLAUSES_OF_A_BRIEF_THAT_FOLLOWED = 11
 STALE_CITATIONS_SETTLED_BY_THE_SCHEMA = 12
 STALE_CITATIONS_THE_SCHEMA_REVEALS = 1
 # Left, with the reason in the docstring: the class stands at this after the twelve and the one.
-CITATIONS_REACHING_TOO_FAR_BACK = 109
+# Three fewer since `let_a_session_walk_a_visit_through_once` dropped the copies of
+# twenty-two conversations their own session held twice; three of the twenty-three it
+# took cited a visit further back than their kind allows.
+CITATIONS_REACHING_TOO_FAR_BACK = 106
 
 
 class AsTheTopicIsTheLooseEnd(NamedTuple):

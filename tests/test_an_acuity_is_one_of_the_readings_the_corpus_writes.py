@@ -49,16 +49,23 @@ A_SEGMENT_WORTH_TRUSTING = 16000
 # whose condition had no profile was never read against this rule at all. Two came off again when
 # `let_a_problem_list_hold_the_lives_one_body_can` thinned PT000220's and PT000428's problem lists,
 # which took the conversations about the illnesses they let go with them.
-LOOK_BACKS = 11387
+# Twenty-three fewer: the whole of what `let_a_session_walk_a_visit_through_once` took,
+# which is why the three readings below each drop and still sum to this.
+LOOK_BACKS = 11364
 # Twelve moved from a routine look-back to the visit they cite, and one from convalescence:
 # twenty-one care plans naming an illness their record has no trace of were re-pointed at a
 # chronic entry on their own problem list, and a plan whose topic is now the linked visit's own
 # condition reads as that visit's acuity rather than as routine upkeep of nothing in particular.
 # Two more came off when `let_a_problem_list_hold_the_lives_one_body_can` thinned PT000220's and
 # PT000428's problem lists, which took the conversations about the illnesses they let go with them.
-READ_AS_A_ROUTINE_LOOK_BACK = 8964
-READ_AS_THE_VISIT_IT_CITES = 1773
-READ_AS_CONVALESCENCE_FROM_A_CRISIS = 650
+# Eight fewer since `let_a_session_walk_a_visit_through_once` dropped the copies of
+# twenty-two conversations their own session held twice; eight of the twenty-three it
+# took read as a routine look-back.
+READ_AS_A_ROUTINE_LOOK_BACK = 8956
+# Twelve of the twenty-three dropped copies read as the acuity of the visit they cited.
+READ_AS_THE_VISIT_IT_CITES = 1761
+# Three of the twenty-three dropped copies read as convalescence from a crisis.
+READ_AS_CONVALESCENCE_FROM_A_CRISIS = 647
 # And what is left for a reading by hand, which is the figure this test exists to hold down.
 # `let_every_chat_read_as_long_as_its_conversation_allows` settled a hundred and fifty-one of the
 # hundred and sixty-nine that were adrift: every look-back, and every presentation but the eighteen

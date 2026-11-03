@@ -17,8 +17,24 @@ visit recapped as acute severe asthma in a child.
 The segments are the authority and the recap is the derived line: the conversation is built from
 the segment, and the recap is what a later session is told about it. So where a recap's topics
 share nothing at all with the topics its session's segments name, it takes theirs, in the order
-they are discussed and without repeating one discussed twice. Where they share anything, nothing
-is touched -- a recap may reasonably summarise two segments under one heading.
+they are discussed and without repeating one discussed twice.
+
+That first reading left a recap alone as soon as it shared one topic with its session, on the
+grounds that a recap may reasonably summarise two segments under one heading. Thirty-four recaps
+turn out to be in that position for a different reason: a later pass re-pointed one segment of the
+session and the recap kept the topic it used to name. PT000049's recap of its eighth session still
+says "Hospice / home-based terminal care guidance" where the segment is now his hypertension, and
+its twelfth "Bladder cancer, schistosomiasis-associated" where the segment is now his obesity;
+thirty-two more read the same way, left behind by `let_a_segment_describe_a_conversation_the_record_
+allows`, `let_an_illness_have_a_body_the_record_gives` and the other re-pointing passes.
+
+The summary a recap might make is not what these are. Across the whole corpus no recap that names a
+topic its segments do not name is shorter than its session -- thirty-two of the thirty-four are
+exactly as long and two are longer -- so none of them is one heading standing for two
+conversations. A recap naming a topic no segment of its session names therefore takes the
+session's, which is the same rule as before with the sharing exception narrowed to what it was
+written for. Two hundred and forty-eight recaps that differ only by dropping a repeat or by order
+are left alone.
 
 Usage:
     python src/sampling/let_a_recap_name_the_topics_its_session_discussed.py [--dry-run]
@@ -63,18 +79,18 @@ def the_recap_of(recaps: Any, session_id: str) -> Optional[Dict[str, Any]]:
 
 
 def recapped(recap: Dict[str, Any], session: Dict[str, Any]) -> Optional[Tuple[List[str], List[str]]]:
-    """Name a session's own topics in its recap, in place, where the recap names none of them.
+    """Name a session's own topics in its recap, in place, where the recap names one they do not.
 
     Args:
         recap: The recap, rewritten in place.
         session: The session it is about.
 
     Returns:
-        What it said and what it now says, or `None` when it already names one of them.
+        What it said and what it now says, or `None` where every topic it names is discussed.
     """
     discussed = the_topics_discussed(session)
     was = [str(topic) for topic in recap.get("topics") or []]
-    if not was or not discussed or set(was) & set(discussed):
+    if not was or not discussed or set(was) <= set(discussed):
         return None
     recap["topics"] = discussed
     return was, discussed

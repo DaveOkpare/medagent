@@ -48,7 +48,10 @@ OF_THOSE_CITING_SEVERAL = 5
 # One more came off when `let_a_problem_list_hold_the_lives_one_body_can` thinned PT000220's and
 # PT000428's problem lists: the conversations about the illnesses they let go went with them, and
 # one of them cited a comorbidity beside its topic.
-COMORBIDITY_CITATIONS_ALLOWED = 225
+# Four fewer: `let_a_record_answer_to_what_it_already_holds` gave the four conversations
+# that named an acute kidney injury the kidney disease their citations now carry, and
+# each had cited one comorbidity visit beside the topic's own.
+COMORBIDITY_CITATIONS_ALLOWED = 221
 SESSION = {"session_id": "S-001", "date_offset": "-6 months"}
 
 
