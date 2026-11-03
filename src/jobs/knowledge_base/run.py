@@ -210,7 +210,11 @@ def gather(listed: List[Dict[str, Any]], already: Dict[str, Any], limit: int,
     """
     wanted = topics_by_url(listed)
     documents = {record["url"]: record for record in already.get("documents") or []}
-    failures = {record["url"]: record for record in already.get("failures") or []}
+    # A page the listing no longer names is not this corpus's business, whether it answered or not.
+    # Without this, replacing a dead address left its 404 in the failures beside the working one
+    # that took over, and the count of what is unanswered never came down.
+    failures = {record["url"]: record for record in already.get("failures") or []
+                if record["url"] in wanted}
     if retry_failed:
         # A host that answered with a challenge, or with a 404, answers the same way next time.
         # Asking again is pointless and, for the challenge, is pestering a host that said no.
