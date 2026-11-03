@@ -145,6 +145,15 @@ WHAT_THEY_ACTUALLY_CONCEAL = {
     # is the nocturia and what it has cost them as a husband.
     "PT000735": "Raises the night-time urinating with a clinician and with nobody else, and avoids "
                 "the question of what it has cost him as a husband",
+    # The other way about: a record documenting stigma beside an empty field. Epilepsy and
+    # albinism, aged twelve. Her epilepsy visit records that she "feels embarrassed and has been
+    # excluded from school activities because of her epilepsy" and assesses the presentation as
+    # "driven largely by stigma and discrimination related to her condition"; her skin visit
+    # records her mother's concern about "the cosmetic impact and potential stigma at school"; and
+    # a whole session segment is titled "Epilepsy-related stigma and mental health comorbidity".
+    # School is where both of her conditions are stigmatised, so that is what the field says.
+    "PT000308": "Has been left out of school activities because of her seizures, and her mother "
+                "worries that her skin draws comment there too",
 }
 
 # What a session brief tells a persona about the way they talk. A medium-literacy brief says

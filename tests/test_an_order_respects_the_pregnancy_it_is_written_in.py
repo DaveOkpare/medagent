@@ -122,7 +122,9 @@ def test_the_three_past_twenty_weeks_are_the_ones_the_census_counts():
 
 
 def test_every_anti_inflammatory_became_the_analgesic_a_pregnancy_allows():
-    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    # Both cohorts: the roster held only training records until EV000132 joined it, and reading
+    # emr.json alone made an eval row look like a record with no visits at all.
+    charts = _every_chart()
     for row in AS_THE_ANALGESIC_SHOULD_READ:
         visit = the_visit_at(charts.get(row.mrn), row.index)
         orders = {str(one.get("drug_name") or "").lower(): one

@@ -27,6 +27,12 @@ both records drop the drug at their next visit inside it.
     EV000126    hydroxyurea five days after a viable nine-week pregnancy is confirmed on
                 ultrasound, in a record whose later crisis admission inside a pregnancy gives
                 morphine alone.
+    EV000132    ibuprofen three times a day for a sciatica, in a pregnancy no visit of hers ever
+                dates in weeks. Her record names it by trimester instead -- early at six months
+                back, "currently in the second trimester, exact gestational age not documented"
+                at four -- and this visit is ten weeks after that one, which puts it in the
+                third whichever week the second began. A pregnancy stated as a trimester dates a
+                window exactly as a gestation does; it is only the detector that cannot read it.
 
 The four inhibitors take methyldopa 250 mg three times daily, which is the only dose this corpus
 writes it in across nine orders, three of them PT000061's own.
@@ -92,18 +98,18 @@ VISITS_STATING_A_GESTATION = 129
 # Orders found only by reading a stated gestation as a window over the visits that follow it.
 ORDERS_INSIDE_A_PREGNANCY_THAT_CODES_NONE = 8
 OF_THOSE_RECORDS_NOT_ALREADY_HERE = 3
-ORDERS_A_PREGNANCY_FORBIDS = 19
-RECORDS_THEY_SIT_IN = 10
-OF_THOSE_A_NON_STEROIDAL = 7
-OF_THOSE_PAST_TWENTY_WEEKS = 3
+ORDERS_A_PREGNANCY_FORBIDS = 20
+RECORDS_THEY_SIT_IN = 11
+OF_THOSE_A_NON_STEROIDAL = 8
+OF_THOSE_PAST_TWENTY_WEEKS = 4
 OF_THOSE_A_TERATOGEN = 4
 OF_THOSE_AN_ALDOSTERONE_ANTAGONIST = 2
 OF_THOSE_AN_INHIBITOR = 4
 OF_THOSE_A_STATIN = 2
 # What a held or swapped order leaves behind everywhere else.
-PASSAGES_FOLLOWING_AN_ORDER = 29
-HIGHLIGHTS_FOLLOWING_AN_ORDER = 12
-PLANNED_SUMMARIES_FOLLOWING_AN_ORDER = 2
+PASSAGES_FOLLOWING_AN_ORDER = 30
+HIGHLIGHTS_FOLLOWING_AN_ORDER = 13
+PLANNED_SUMMARIES_FOLLOWING_AN_ORDER = 3
 BRIEFS_QUOTING_A_SUMMARY = 2
 # Left alone, with the reason in the docstring.
 ORDERS_THE_DOSE_FORM_ANSWERS = 1
@@ -200,6 +206,13 @@ AS_THE_ANALGESIC_SHOULD_READ: Tuple[AsTheAnalgesicShouldRead, ...] = (
     AsTheAnalgesicShouldRead("PT000486", 5, 25, "ibuprofen", "three times daily", "7 days"),
     AsTheAnalgesicShouldRead("PT000239", 9, 16, "ibuprofen", "three times daily", "5 days"),
     AsTheAnalgesicShouldRead("PT000492", 1, 11, "diclofenac", "every 6 hours", "5 days"),
+    # The one visit a stated gestation cannot date, because her record never states one. Her
+    # pregnancy is named by its trimester instead: early at six months back, "currently in the
+    # second trimester, exact gestational age not documented" at four, which puts this visit --
+    # ten weeks after that -- in the third. Twenty-eight weeks is the middle of what those two
+    # visits allow, and every week they allow is past the twenty the fetal kidney and the ductus
+    # arteriosus make the bound.
+    AsTheAnalgesicShouldRead("EV000132", 5, 28, "ibuprofen", "three times daily", "5 days"),
 )
 
 AS_THE_ANTIHYPERTENSIVE_SHOULD_READ: Tuple[AsTheAntihypertensiveShouldRead, ...] = (
@@ -320,6 +333,15 @@ AS_THE_PASSAGE_SHOULD_READ: Tuple[AsThePassageShouldRead, ...] = (
         "duration 7 days. An anti‑inflammatory is not one her pregnancy allows at "
         "twenty‑five weeks."),
     AsThePassageShouldRead(
+        "EV000132", 5, "plan",
+        "She will continue ibuprofen 400 mg orally three times daily for five days to control "
+        "inflammation and amitriptyline 10 mg orally once daily for the next four to six weeks "
+        "to address neuropathic pain.",
+        "She will continue paracetamol 1000 mg orally three times daily for five days for the "
+        "pain and amitriptyline 10 mg orally once daily for the next four to six weeks to "
+        "address neuropathic pain. An anti‑inflammatory is not one her pregnancy allows in the "
+        "third trimester."),
+    AsThePassageShouldRead(
         "PT000492", 1, "plan",
         "Analgesia: Diclofenac 75 mg IM now (single dose), then oral 50 mg three times "
         "daily for 5 days.",
@@ -398,12 +420,16 @@ AS_THE_HIGHLIGHT_SHOULD_READ: Tuple[AsTheHighlightShouldRead, ...] = (
     AsTheHighlightShouldRead("PT000239", 9, "ibuprofen 400 mg three times daily",
                              "paracetamol 1000 mg three times daily"),
     AsTheHighlightShouldRead("EV000126", 9, "hydroxyurea 1000 mg once daily", ""),
+    AsTheHighlightShouldRead("EV000132", 5, "ibuprofen 400 mg three times daily",
+                             "paracetamol 1000 mg three times daily"),
 )
 
 AS_THE_SUMMARY_SHOULD_READ: Tuple[AsTheSummaryShouldRead, ...] = (
     AsTheSummaryShouldRead("PT000492", 1, "diclofenac for pain", "paracetamol for pain"),
     AsTheSummaryShouldRead("EV000126", 9, "folic acid, malaria test, continue hydroxyurea",
                            "folic acid, malaria test, hydroxyurea held for the pregnancy"),
+    AsTheSummaryShouldRead("EV000132", 5, "stay active, NSAIDs and short-term amitriptyline",
+                           "stay active, paracetamol and short-term amitriptyline"),
 )
 
 

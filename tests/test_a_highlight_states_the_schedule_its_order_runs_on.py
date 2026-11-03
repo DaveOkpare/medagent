@@ -173,8 +173,11 @@ def test_the_splits_the_docstring_counted_sum_to_the_class():
 # `let_the_order_respect_the_pregnancy_it_is_written_in` took PT000479's atorvastatin at
 # twenty-one and twenty-nine weeks and EV000126's hydroxyurea eleven weeks into a pregnancy. Each
 # pass's earlier withdrawals predate the census and are already counted in it, so this is a figure
-# rather than a sum over any roster.
-WITHDRAWN_SINCE_THE_CENSUS = 6
+# rather than a sum over any roster. Three more went with
+# `let_a_neuropathy_be_the_one_the_record_registers`, which took PT000465's metformin off visits
+# seven, eight and nine once the diabetes those visits treated was read out of a record whose
+# problem list registers the non-diabetic neuropathy and whose other five glucoses are normal.
+WITHDRAWN_SINCE_THE_CENSUS = 9
 
 
 def test_the_corpus_holds_the_highlights_the_docstring_counted():

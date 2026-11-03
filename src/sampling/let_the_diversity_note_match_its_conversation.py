@@ -120,6 +120,15 @@ NOTES_PUT_ONTO_THE_STAMPED_DAY = 7
 # with something small"), so each reads as well under the new name as the old. They are left.
 NOTES_WHOSE_SEGMENT_WAS_REPOINTED = 5
 
+# The draw also reads the patient's stigma label, so filling a field that was empty moves the key
+# for every segment of that record. PT000308's `stigma_sensitivity` was written from the two visits
+# and the segment that document her exclusion from school, and eleven of her notes redrew. What
+# they say is how she talks, which her stigma label does not change, so they are left as they are.
+NOTES_WHOSE_STIGMA_LABEL_WAS_WRITTEN = 11
+# And one more for the same reason as the five above: PT000465's two segments were renamed off the
+# diabetic neuropathy her record does not register, and the name is part of the key.
+NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 1
+
 
 def the_note_standing(details: str) -> Optional[Tuple[int, int]]:
     """Where a brief's diversity note sits.

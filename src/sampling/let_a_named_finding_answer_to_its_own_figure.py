@@ -104,6 +104,11 @@ A_FINDING_SPOKEN_OF_OTHERWISE = re.compile(
     r"normalis\w*|normaliz\w*|no longer|improv\w*|without|absen\w*|denie\w*|free of|cleared|"
     r"recover\w*|avoid\w*|prevent\w*|risk of|watch\w*|monitor\w*|if |should|would|guard\w*)\b",
     re.I)
+# The plainest denial of all is the word "no" immediately in front of the finding -- "No
+# hyperglycaemia to account for it" -- and the list above does not reach it, because a sentence-wide
+# search for a bare "no" would also swallow "no recent weight loss" beside a finding that is being
+# claimed. So this one is read against the words directly before the finding, not the sentence.
+A_FINDING_DENIED_OUTRIGHT = re.compile(r"\b(?:no|not|nil|never)\s+(?:\w+\s+){0,2}$", re.I)
 # A sentence that carries a finding from one state to another states the second figure, not the
 # first, so the word at its start is not being denied by the figure at its end.
 A_PROGRESSION = re.compile(r"\b(?:progress\w*|from\b[^.]{0,80}\bto\b)", re.I)
@@ -298,6 +303,8 @@ def the_findings_a_figure_denies(written: str) -> Iterator[Tuple[str, float, str
                 continue
             figure = float(found.group(2).replace(",", "").replace(BESIDE, ""))
             sentence = the_sentence_around(written, found.start())
+            if A_FINDING_DENIED_OUTRIGHT.search(written[:found.start()][-40:]):
+                continue
             if the_figure_denies(figure, row) and _the_word_is_claimed_in(sentence):
                 yield found.group(1), figure, sentence.strip()
 

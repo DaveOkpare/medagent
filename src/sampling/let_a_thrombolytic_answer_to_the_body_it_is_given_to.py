@@ -78,8 +78,10 @@ A_THROMBOLYTIC_NAMED_WITHOUT_AN_ORDER = 1
 ALTEPLASE_ORDERS_ABOVE_THE_PER_KG_DOSE = 1
 ANTIPLATELETS_RACING_THE_THROMBOLYSIS = 1
 ORDERS_IN_THE_WRONG_SIZE_OR_LENGTH = 4
-# Read and left, with the reasons in the docstring.
-ASPIRIN_LOADING_DOSES_THAT_ARE_CORRECT = 82
+# Read and left, with the reasons in the docstring. Eighty-two when this pass was written;
+# seventeen more arrived when `let_an_antiplatelet_be_the_drug_it_is` gave the arterial events
+# that had been ordering paracetamol on aspirin's own schedule the drug their schedule names.
+ASPIRIN_LOADING_DOSES_THAT_ARE_CORRECT = 99
 HIGHLIGHTS_WHOSE_FREQUENCY_IS_ANOTHER_PASSES = 837
 
 # The STEMI bands, as the label sets them: the heaviest band whose ceiling the weight is under.
