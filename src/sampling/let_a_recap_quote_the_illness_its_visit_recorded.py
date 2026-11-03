@@ -70,7 +70,10 @@ OF_THOSE_ANOTHER_VISIT_IN_THE_SAME_RECORD = 1
 # `let_a_walkthrough_have_the_visit_it_walks_through` moved PT001205's brief off the summary of an
 # admission that says "Diagnosed with Acute pyelonephritis;" and onto a routine review of a
 # diabetes found two years earlier at an outreach, which is not a visit anything was diagnosed at.
-QUOTES_NAMING_A_DIAGNOSIS_ONCE_SETTLED = 3709
+# Twenty-three fewer again: `let_the_chat_stand_clear_of_the_visit` retyped twenty-five
+# presentations as the recovery from the visit they cite, and a recovery opens on the visit rather
+# than quoting its summary, so twenty-three quotes naming a diagnosis went with the old opening.
+QUOTES_NAMING_A_DIAGNOSIS_ONCE_SETTLED = 3686
 
 # How a brief quotes the visit it looks back at, as `let_the_recap_quote_the_visit_it_cites` reads
 # it. The quote runs to the closing mark.

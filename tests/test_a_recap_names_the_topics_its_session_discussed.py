@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from data.corpus_files import DATA_DIR
 from sampling.let_a_recap_name_the_topics_its_session_discussed import (
-    COHORT_SEEDS, THE_RECAPS, recapped, the_recap_of, the_topics_discussed)
+    COHORT_SEEDS, THE_RECAPS, recapped, redated, the_recap_of, the_topics_discussed)
 
 THE_RECAPPED = json.loads((DATA_DIR / THE_RECAPS).read_text(encoding="utf-8"))
 THE_SEEDS = {cohort: json.loads((DATA_DIR / filename).read_text(encoding="utf-8"))
@@ -128,3 +128,30 @@ def test_a_recap_a_record_does_not_hold_is_not_found():
     assert the_recap_of([{"session_id": "S-001"}], "S-001") is not None
     assert the_recap_of([{"session_id": "S-001"}], "S-002") is None
     assert the_recap_of(None, "S-001") is None
+
+
+# ---- a recap is dated as its session is ------------------------------------------------------
+
+
+def test_a_recap_whose_session_has_moved_takes_the_day_it_moved_to():
+    recap = {"date_offset": "-301 days"}
+    assert redated(recap, {"date_offset": "-299 days"}) == ("-301 days", "-299 days")
+    assert recap["date_offset"] == "-299 days"
+
+
+def test_a_recap_already_on_its_session_s_day_is_left_alone():
+    assert redated({"date_offset": "-299 days"}, {"date_offset": "-299 days"}) is None
+
+
+def test_redating_twice_changes_nothing_the_second_time():
+    recap = {"date_offset": "-301 days"}
+    session = {"date_offset": "-299 days"}
+    redated(recap, session)
+    assert redated(recap, session) is None
+
+
+def test_a_session_with_no_day_of_its_own_cannot_date_a_recap():
+    """The session is the authority, so nothing is written from an empty one."""
+    recap = {"date_offset": "-301 days"}
+    assert redated(recap, {}) is None
+    assert recap["date_offset"] == "-301 days"

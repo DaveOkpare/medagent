@@ -51,7 +51,10 @@ A_SEGMENT_WORTH_TRUSTING = 16000
 # which took the conversations about the illnesses they let go with them.
 # Twenty-three fewer: the whole of what `let_a_session_walk_a_visit_through_once` took,
 # which is why the three readings below each drop and still sum to this.
-LOOK_BACKS = 11364
+# Twenty-five more: `let_the_chat_stand_clear_of_the_visit` retyped twenty-five presentations that
+# said an illness was back while the patient was still in hospital with it, and a conversation that
+# is no longer presenting is a look-back, so it enters this population as well as that bucket.
+LOOK_BACKS = 11389
 # Twelve moved from a routine look-back to the visit they cite, and one from convalescence:
 # twenty-one care plans naming an illness their record has no trace of were re-pointed at a
 # chronic entry on their own problem list, and a plan whose topic is now the linked visit's own
@@ -68,8 +71,11 @@ READ_AS_A_ROUTINE_LOOK_BACK = 8955
 # Twelve of the twenty-three dropped copies read as the acuity of the visit they cited, and
 # PT001205's walkthrough joined them with its own visit.
 READ_AS_THE_VISIT_IT_CITES = 1762
-# Three of the twenty-three dropped copies read as convalescence from a crisis.
-READ_AS_CONVALESCENCE_FROM_A_CRISIS = 647
+# Three of the twenty-three dropped copies read as convalescence from a crisis. Twenty-five more
+# since `let_the_chat_stand_clear_of_the_visit` stopped twenty-five conversations saying an illness
+# was back while the patient was still in hospital with it: a conversation days out of an emergency
+# or a ward is convalescent, which is the reading this bucket is for.
+READ_AS_CONVALESCENCE_FROM_A_CRISIS = 672
 # And what is left for a reading by hand, which is the figure this test exists to hold down.
 # `let_every_chat_read_as_long_as_its_conversation_allows` settled a hundred and fifty-one of the
 # hundred and sixty-nine that were adrift: every look-back, and every presentation but the eighteen

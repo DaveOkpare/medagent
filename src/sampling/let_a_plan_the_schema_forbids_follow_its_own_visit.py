@@ -68,8 +68,12 @@ DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json", "session_seeds.json"),
                 "eval": ("patient_eval.json", "emr_eval.json", "session_seeds_eval.json")}
 # What was measured, as the docstring sets it out. A re-run finds nothing.
-PLANS_THE_SCHEMA_FORBIDS = 182
-PLANS_ALREADY_READING_AS_RECOVERY = 113
+# Twenty-five more since `let_the_chat_stand_clear_of_the_visit` retyped the conversations that
+# said an illness was back while the patient was still in hospital with it: each became a care
+# plan on a condition `plan_eligible` is false for, and each was written in the recovery framing
+# this pass settled on, so the whole of the increase lands in the bucket that is not a fault.
+PLANS_THE_SCHEMA_FORBIDS = 207
+PLANS_ALREADY_READING_AS_RECOVERY = 138
 PLANS_ABOUT_AN_OUTBREAK = 8
 PLANS_REFRAMED = 59
 PLANS_WITH_NO_VISIT_TO_FOLLOW = 2

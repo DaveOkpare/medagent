@@ -26,6 +26,7 @@ from sampling.let_a_segment_describe_a_conversation_the_record_allows import (
     the_segment_at,
     the_session_at,
 )
+from sampling.integrity_rules import PATIENT_OWN_CONDITION_TYPES
 from sampling.let_the_chat_name_a_condition_the_record_holds import _the_record_of
 from sampling.let_the_brief_say_what_the_segment_holds import (
     THE_DESTINATION_OPENS,
@@ -44,6 +45,10 @@ DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 # own below-knee amputation is the operation for.
 PHYSIOTHERAPIES_WHOSE_CHART_HOLDS_AN_OPERATION = 16
 BRAIN_INJURY_REHABILITATIONS_WHOSE_CHART_HOLDS_ONE = 8
+# Forty-one, of which thirty-nine sit on a chart recording the amputation and two are questions,
+# which assert nothing and so need no amputation to stand on.
+AMPUTEE_REHABILITATIONS_THE_CORPUS_HOLDS = 41
+A_QUESTION_ABOUT_SOMEBODY_ELSES_AMPUTATION = ("PT000158", "PT000419")
 A_PATIENT_CALLED_COOPERATIVE = ("Patient alert and cooperative throughout; a cooperative "
                                 "historian, non-operative management discussed and non\u2011"
                                 "operative care continued.")
@@ -287,7 +292,40 @@ def test_the_rehabilitations_whose_charts_hold_the_event_are_left(seeds):
     assert held == {"Physiotherapy for post-surgical recovery":
                     PHYSIOTHERAPIES_WHOSE_CHART_HOLDS_AN_OPERATION,
                     "Traumatic brain injury rehabilitation":
-                    BRAIN_INJURY_REHABILITATIONS_WHOSE_CHART_HOLDS_ONE}
+                    BRAIN_INJURY_REHABILITATIONS_WHOSE_CHART_HOLDS_ONE,
+                    "Amputee rehabilitation / prosthetic care":
+                    AMPUTEE_REHABILITATIONS_THE_CORPUS_HOLDS}
+
+
+@pytest.mark.parametrize("mrn", A_QUESTION_ABOUT_SOMEBODY_ELSES_AMPUTATION)
+def test_a_question_about_a_rehabilitation_need_not_stand_on_one(mrn, records, charts, seeds):
+    """An eleven-year-old's parent and a fourteen-year-old asking what prosthetic care involves."""
+    asked = [segment for session in seeds[mrn]["sessions"] for segment in session["segments"]
+             if segment["specific_condition_name"] == "Amputee rehabilitation / prosthetic care"]
+    assert asked, mrn
+    for segment in asked:
+        assert segment["discussion_type"] not in PATIENT_OWN_CONDITION_TYPES
+    needs = A_REHABILITATION_NEEDS["Amputee rehabilitation / prosthetic care"]
+    assert not needs.search(_the_record_of(records[mrn], charts.get(mrn) or []))
+    assert the_rehabilitations_with_nothing_to_rehabilitate(
+        records[mrn], charts.get(mrn) or [], seeds[mrn]) == []
+
+
+def test_an_amputation_is_what_grounds_these_and_not_a_prosthesis_alone(records, charts, seeds):
+    r"""`prosthe\w*` would read a dental plate or a valve as a lost limb, so it carries none of them."""
+    an_amputation = re.compile(r"\b(amputat\w*|stump|below[- ]knee|above[- ]knee|transtibial|"
+                               r"transfemoral|limb loss|disarticulation)\b", re.I)
+    ungrounded = []
+    for mrn, record in seeds.items():
+        if mrn not in records or not any(
+                segment["specific_condition_name"] == "Amputee rehabilitation / prosthetic care"
+                and segment["discussion_type"] in PATIENT_OWN_CONDITION_TYPES
+                for session in record.get("sessions") or []
+                for segment in session.get("segments") or []):
+            continue
+        if not an_amputation.search(_the_record_of(records[mrn], charts.get(mrn) or [])):
+            ungrounded.append(mrn)
+    assert ungrounded == []
 
 
 def test_a_chart_calling_its_patient_cooperative_is_not_read_as_an_operation():

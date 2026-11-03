@@ -1,4 +1,4 @@
-"""Name in every past-session recap the topics that session actually discussed.
+"""Name in every past-session recap the topics that session actually discussed, on its own day.
 
 Each record carries a recap of each of its past sessions: the date, the outcome, how the patient
 behaved, and the topics. Ten thousand four hundred and eighty-one recaps name their session's own
@@ -18,6 +18,10 @@ The segments are the authority and the recap is the derived line: the conversati
 the segment, and the recap is what a later session is told about it. So where a recap's topics
 share nothing at all with the topics its session's segments name, it takes theirs, in the order
 they are discussed and without repeating one discussed twice.
+
+A recap also carries the day its session happened, and nothing owned keeping the two in step. The
+dating is the same claim as the topics -- what a later session is told about an earlier one -- so it
+is settled here, against the session, for the same reason and in the same pass.
 
 That first reading left a recap alone as soon as it shared one topic with its session, on the
 grounds that a recap may reasonably summarise two segments under one heading. Thirty-four recaps
@@ -96,6 +100,28 @@ def recapped(recap: Dict[str, Any], session: Dict[str, Any]) -> Optional[Tuple[L
     return was, discussed
 
 
+def redated(recap: Dict[str, Any], session: Dict[str, Any]) -> Optional[Tuple[str, str]]:
+    """Date a recap as its own session is dated, in place.
+
+    A recap carries the day its session happened, and no pass owned keeping the two in step: when
+    `let_the_chat_follow_the_visit` moved PT000535's walkthrough off the day before the visit it
+    walks through, the recap stayed on the day the session had left.
+
+    Args:
+        recap: The recap, rewritten in place.
+        session: The session it is about.
+
+    Returns:
+        What it said and what it now says, or `None` where it already agrees.
+    """
+    was = str(recap.get("date_offset") or "")
+    asked = str(session.get("date_offset") or "")
+    if not asked or was == asked:
+        return None
+    recap["date_offset"] = asked
+    return was, asked
+
+
 def _cohort(cohort: str, recaps: Dict[str, Any], dry_run: bool) -> Dict[str, int]:
     """Name one cohort's recaps, counting what each had said instead."""
     seeds = json.loads((DATA_DIR / COHORT_SEEDS[cohort]).read_text(encoding="utf-8"))
@@ -109,6 +135,9 @@ def _cohort(cohort: str, recaps: Dict[str, Any], dry_run: bool) -> Dict[str, int
             if renamed:
                 counts[f"a recap still saying {renamed[0][0]!r}"] = counts.get(
                     f"a recap still saying {renamed[0][0]!r}", 0) + 1
+            if redated(recap, session):
+                counts["a recap dated as its session is"] = counts.get(
+                    "a recap dated as its session is", 0) + 1
     return counts
 
 

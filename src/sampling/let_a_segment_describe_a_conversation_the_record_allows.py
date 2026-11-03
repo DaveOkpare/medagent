@@ -78,6 +78,7 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import write
 from sampling.add_segment_details import _ATTACK_LAY, _destination_note
 from sampling.conversation import derive_expected_outcome
+from sampling.integrity_rules import PATIENT_OWN_CONDITION_TYPES
 # The same passage every claim about a record is read against, built once in the pass that reads
 # it most.
 from sampling.let_the_chat_name_a_condition_the_record_holds import _the_record_of
@@ -477,6 +478,9 @@ A_REHABILITATION_NEEDS: Dict[str, Any] = {
     "Traumatic brain injury rehabilitation": re.compile(
         r"\b(head injury|traumatic brain|tbi|concussion|skull fracture|intracranial|subdural|"
         r"extradural|epidural haematoma|epidural hematoma)\b", re.I),
+    "Amputee rehabilitation / prosthetic care": re.compile(
+        r"\b(amputat\w*|stump|prosthe\w*|below[- ]knee|above[- ]knee|transtibial|transfemoral|"
+        r"limb loss|disarticulation)\b", re.I),
 }
 
 
@@ -484,6 +488,11 @@ def the_rehabilitations_with_nothing_to_rehabilitate(
         patient: Dict[str, Any], encounters: Sequence[Dict[str, Any]],
         record: Dict[str, Any]) -> List[Tuple[str, str, str]]:
     """Every conversation presenting a rehabilitation for an event the chart never records.
+
+    Only a conversation that asserts the rehabilitation is this patient's own has to stand on the
+    event behind it. A question about one asserts nothing, which is the corpus's own rule for every
+    other prerequisite, and two of the amputee conversations are exactly that: an eleven-year-old's
+    parent and a fourteen-year-old asking what prosthetic care involves.
 
     A hyphen does not break a word boundary, so "post-operative" counts as an operation and
     "cooperative", which nearly every note calls the patient, does not.
@@ -500,6 +509,8 @@ def the_rehabilitations_with_nothing_to_rehabilitate(
     loose = []
     for session in record.get("sessions") or []:
         for segment in session.get("segments") or []:
+            if str(segment.get("discussion_type") or "") not in PATIENT_OWN_CONDITION_TYPES:
+                continue
             needed = A_REHABILITATION_NEEDS.get(
                 str(segment.get("specific_condition_name") or ""))
             if needed is not None and not needed.search(held):
