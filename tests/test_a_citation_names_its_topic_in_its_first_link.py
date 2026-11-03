@@ -37,9 +37,11 @@ A_CITATION_WORTH_TRUSTING = 3000
 # off when `let_a_meningitis_be_the_one_its_notes_describe` pointed seventeen visits at the
 # condition their notes describe: a segment named "Sporadic (non-epidemic) meningitis" citing a
 # visit whose linked condition said "Cerebrospinal meningitis cluster" read as off its own topic,
-# and now reads as on it. The five citing several visits are untouched.
-SEGMENTS_WHOSE_FIRST_LINK_IS_OFF_TOPIC = 74
-OF_THOSE_CITING_ONE_VISIT_ONLY = 69
+# and now reads as on it. One more came off when `let_a_walkthrough_have_the_visit_it_walks_through`
+# gave PT001205's diabetes walkthrough a diabetes review to cite in place of her pyelonephritis
+# admission. The five citing several visits are untouched.
+SEGMENTS_WHOSE_FIRST_LINK_IS_OFF_TOPIC = 73
+OF_THOSE_CITING_ONE_VISIT_ONLY = 68
 OF_THOSE_CITING_SEVERAL = 5
 # Citations the corpus writes beside the topic's own visit, which are no longer faulted. Three came
 # off when `let_a_visit_agree_with_the_record_around_it` dropped the four surplus links that were

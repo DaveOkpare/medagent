@@ -85,8 +85,10 @@ PILOT_EXTRACT = "eval_pilot_40_sessions.json"
 # when `let_a_problem_list_hold_the_lives_one_body_can` thinned PT000220's and PT000428's problem
 # lists: the visits that existed only to carry the illnesses they let go went with them. Ten more
 # came on when `let_a_dose_be_one_the_kidney_can_clear` separated five combination tablets into
-# the three drugs each holds.
-MEDICATION_HIGHLIGHTS = 14755
+# the three drugs each holds. Two more came on with the metformin and amlodipine of the diabetes
+# review `let_a_walkthrough_have_the_visit_it_walks_through` wrote down for PT001205 -- a visit
+# added, so the census total grows rather than the withdrawal count.
+MEDICATION_HIGHLIGHTS = 14757
 OF_THOSE_STATING_A_SCHEDULE_THEIR_ORDER_RUNS_ON = 8554
 OF_THOSE_NAMING_A_CLASS_RATHER_THAN_A_DOSE = 4228
 OF_THOSE_CARRYING_A_DOSE_AND_NO_SCHEDULE = 993

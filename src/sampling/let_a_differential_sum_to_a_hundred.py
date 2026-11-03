@@ -406,7 +406,10 @@ AS_THE_DIFFERENTIAL_SUMS_TO_A_HUNDRED: Dict[str, Tuple[AsTheDifferentialSumsToAH
             AtTheFraction(9, "91 %", "86 %"),
             AtTheFraction(10, "10 %", "9 %"),
         )),
-        AsTheDifferentialSumsToAHundred("PT001205", 1, 7, (
+        # Her admission was the first event on her chart until
+        # `let_a_walkthrough_have_the_visit_it_walks_through` wrote down the diabetes review in
+        # front of it; `at` is the event index, not the list position, so this row follows it.
+        AsTheDifferentialSumsToAHundred("PT001205", 2, 7, (
             AtTheFraction(9, "5.1 %", "60 %"),
             AtTheFraction(10, "2.6 %", "30 %"),
             AtTheFraction(11, "0.5 %", "6 %"),

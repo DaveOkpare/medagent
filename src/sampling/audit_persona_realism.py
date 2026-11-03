@@ -31,7 +31,14 @@ Checks (each documented at its own function below):
 7. distance_to_nearest_facility_km vs. residence_type -- generous outlier
    bounds only (an Urban patient >50km from any facility, or a Rural/Displaced
    patient <0.2km from one), not a precise geographic claim.
-8. Name script consistency -- per-nationality character-profile self-
+8. Occupation vs. education_level -- flags an occupation that cannot be
+   entered below a level of schooling the record states it below. Only the
+   credentialed posts the corpus actually uses are listed: the 513 records
+   pairing a sub-secondary schooling with farming, trading, tailoring,
+   construction, driving, security or domestic work are what a primary
+   schooling reaches, and a transport business, a mine's induna grade and a
+   Western Cape farm manager promoted out of the vineyard are too.
+9. Name script consistency -- per-nationality character-profile self-
    consistency check (not an external name database): flags a name using a
    script wildly inconsistent with every other patient of the same
    nationality in this corpus (e.g. non-Latin characters where every other
@@ -74,6 +81,11 @@ _CHILD_OCCUPATION_KEYWORDS = ("pupil", "student", "schoolchild", "preschooler", 
 # three three-year-olds recorded as secondary students, and a seven-year-old in secondary school.
 _THE_AGES_A_SCHOOL_BELONGS_TO = {
     "preschooler": (2, 7),
+    # The corpus spells it "None (pre-school age)" and "Not yet in school", which "preschooler"
+    # does not match, so a child of ten and one of eleven were recorded as pre-school and nothing
+    # reported it. Both carried Primary Education beside it, which is what gave them away.
+    "pre-school": (2, 7),
+    "not yet in school": (0, 7),
     "primary school pupil": (5, 19),
     "schoolchild": (5, 19),
     "secondary school student": (10, 25),
@@ -118,6 +130,57 @@ def check_age_marital_status(age: float, marital_status: str) -> Optional[str]:
 def check_age_education(age: float, education_level: str) -> Optional[str]:
     if age < 18 and "tertiary" in education_level.lower():
         return f"age {age} with education_level '{education_level}'"
+    return None
+
+
+# How much schooling each level attests, so that a post wanting post-primary training is
+# satisfied by a secondary certificate or a technical diploma alike.
+_HOW_MUCH_SCHOOLING = (("no formal", 0), ("informal", 0), ("primary", 1), ("secondary", 2),
+                       ("vocational", 2), ("tertiary", 3))
+_POST_PRIMARY_TRAINING = 2
+_A_DEGREE = 3
+# The schooling a post cannot be held below, keyed by the word the corpus's own occupations use
+# for it. Matched on whole words at both ends: "\bair" reads "Hairdresser" as cabin crew and
+# "\bpastor" reads "Retired pastoralist" as a minister.
+_THE_SCHOOLING_A_POST_NEEDS = {
+    "accountant": _POST_PRIMARY_TRAINING, "administrator": _POST_PRIMARY_TRAINING,
+    "analyst": _POST_PRIMARY_TRAINING, "bank manager": _POST_PRIMARY_TRAINING,
+    "civil servant": _POST_PRIMARY_TRAINING, "clerk": _POST_PRIMARY_TRAINING,
+    "coordinator": _POST_PRIMARY_TRAINING, "engineer": _POST_PRIMARY_TRAINING,
+    "graphic designer": _POST_PRIMARY_TRAINING, "human resources": _POST_PRIMARY_TRAINING,
+    "journalist": _POST_PRIMARY_TRAINING, "laboratory": _POST_PRIMARY_TRAINING,
+    "ministry official": _POST_PRIMARY_TRAINING, "nurse": _POST_PRIMARY_TRAINING,
+    "project manager": _POST_PRIMARY_TRAINING, "teacher": _POST_PRIMARY_TRAINING,
+    "technician": _POST_PRIMARY_TRAINING, "technologist": _POST_PRIMARY_TRAINING,
+    "veterinary": _POST_PRIMARY_TRAINING,
+    "architect": _A_DEGREE, "lawyer": _A_DEGREE, "lecturer": _A_DEGREE, "pharmacist": _A_DEGREE,
+}
+
+
+def how_much_schooling(education_level: str) -> Optional[int]:
+    """How much schooling a level attests, or `None` for a level this table does not rank."""
+    stated = education_level.lower()
+    return next((rank for named, rank in _HOW_MUCH_SCHOOLING if named in stated), None)
+
+
+def check_occupation_education(occupation: str, education_level: str) -> Optional[str]:
+    """Whether a persona's schooling reaches the post their occupation names.
+
+    Args:
+        occupation: The post the record states.
+        education_level: The schooling it states beside it.
+
+    Returns:
+        The shortfall, or `None` where the schooling reaches the post or the post is one of the
+        many reached without any.
+    """
+    reached = how_much_schooling(education_level)
+    if reached is None:
+        return None
+    for post, needed in _THE_SCHOOLING_A_POST_NEEDS.items():
+        if reached < needed and re.search(rf"\b{post}\b", occupation, re.I):
+            return (f"occupation '{occupation}' cannot be held with education_level "
+                    f"'{education_level}'")
     return None
 
 
@@ -191,6 +254,7 @@ def audit(patients: List[Dict[str, Any]]) -> Dict[str, Any]:
             ("age_occupation", check_age_occupation(age, p["occupation"])),
             ("age_marital_status", check_age_marital_status(age, p["marital_status"])),
             ("age_education", check_age_education(age, sc["education_level"])),
+            ("occupation_education", check_occupation_education(p["occupation"], sc["education_level"])),
             ("consultation_proxy", check_consultation_proxy(p["consultation_type"], p.get("proxy_details"), age)),
             ("household_age", check_household_age(age, sc["household_structure"])),
             ("displacement", check_displacement(sc["residence_type"], sc.get("displacement_status"))),

@@ -88,14 +88,16 @@ A_PLAN_GIVEN_BACK_ITS_LACK_OF_A_VISIT = ("a care plan for a background condition
 A_CONVERSATION_LEFT_FOR_JUDGMENT = "a conversation left for judgment, reading a visit of its own"
 A_CONVERSATION_NOT_SEEN_BEFORE = "a conversation reading the wrong visit that this pass has not seen"
 
-# The eight renaming cannot settle, pinned so that a ninth is reported rather than left quietly.
+# The seven renaming cannot settle, pinned so that an eighth is reported rather than left quietly.
 # Four are a chronic non-healing wound reading its own chronic leg ulcer, two a medication
-# side-effect report reading its own polypharmacy review, and two read a visit for something else
-# that the patient has no visit of their own for.
+# side-effect report reading its own polypharmacy review, and one reads a visit for something else
+# that the patient has no visit of their own for. PT001205's diabetes walkthrough was the eighth
+# and came off when `let_a_walkthrough_have_the_visit_it_walks_through` wrote down the diabetes
+# review her admission's own discharge plan already prescribed a regimen at.
 WHAT_IS_LEFT_FOR_JUDGMENT = frozenset({
     ("PT000741", "S-001/SEG-02"), ("PT000750", "S-001/SEG-01"), ("PT000756", "S-001/SEG-01"),
     ("PT000776", "S-001/SEG-01"), ("PT000824", "S-001/SEG-01"), ("PT000824", "S-001/SEG-02"),
-    ("PT001000", "S-001/SEG-01"), ("PT001205", "S-001/SEG-02"),
+    ("PT001000", "S-001/SEG-01"),
 })
 
 

@@ -66,8 +66,11 @@ OF_THOSE_ANOTHER_VISIT_IN_THE_SAME_RECORD = 1
 # Four fewer since `let_a_problem_list_hold_the_lives_one_body_can` thinned PT000220's and
 # PT000428's problem lists, which dropped the briefs quoting the visits that went with them.
 # Fourteen fewer since `let_a_session_walk_a_visit_through_once` dropped the copies of
-# twenty-two conversations their own session held twice.
-QUOTES_NAMING_A_DIAGNOSIS_ONCE_SETTLED = 3710
+# twenty-two conversations their own session held twice. One fewer again since
+# `let_a_walkthrough_have_the_visit_it_walks_through` moved PT001205's brief off the summary of an
+# admission that says "Diagnosed with Acute pyelonephritis;" and onto a routine review of a
+# diabetes found two years earlier at an outreach, which is not a visit anything was diagnosed at.
+QUOTES_NAMING_A_DIAGNOSIS_ONCE_SETTLED = 3709
 
 # How a brief quotes the visit it looks back at, as `let_the_recap_quote_the_visit_it_cites` reads
 # it. The quote runs to the closing mark.

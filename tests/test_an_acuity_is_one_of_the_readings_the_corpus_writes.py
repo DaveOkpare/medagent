@@ -61,9 +61,13 @@ LOOK_BACKS = 11364
 # Eight fewer since `let_a_session_walk_a_visit_through_once` dropped the copies of
 # twenty-two conversations their own session held twice; eight of the twenty-three it
 # took read as a routine look-back.
-READ_AS_A_ROUTINE_LOOK_BACK = 8956
-# Twelve of the twenty-three dropped copies read as the acuity of the visit they cited.
-READ_AS_THE_VISIT_IT_CITES = 1761
+# One fewer again: PT001205's diabetes walkthrough cited a pyelonephritis admission, so nothing
+# graded it but the routine reading, and it now takes the acuity of the diabetes review
+# `let_a_walkthrough_have_the_visit_it_walks_through` wrote down for it.
+READ_AS_A_ROUTINE_LOOK_BACK = 8955
+# Twelve of the twenty-three dropped copies read as the acuity of the visit they cited, and
+# PT001205's walkthrough joined them with its own visit.
+READ_AS_THE_VISIT_IT_CITES = 1762
 # Three of the twenty-three dropped copies read as convalescence from a crisis.
 READ_AS_CONVALESCENCE_FROM_A_CRISIS = 647
 # And what is left for a reading by hand, which is the figure this test exists to hold down.
