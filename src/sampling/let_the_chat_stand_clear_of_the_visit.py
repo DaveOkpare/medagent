@@ -43,6 +43,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from jobs.common.date_offsets import parse_date_offset_days_ago
+from sampling.let_a_plan_set_out_to_manage_an_illness import the_illness_in
 from sampling.let_the_link_point_at_the_right_visit import (
     THE_PERSONA_NOTES_OPEN,
     WHO_IS_SPEAKING,
@@ -110,10 +112,9 @@ WHAT_THEY_WRITE_INSTEAD = (
 A_SCENE_RUNS_UNTIL = THE_PERSONA_NOTES_OPEN
 
 
-def _when(holder: Dict[str, Any], field: str = "date_offset") -> Optional[float]:
+def _when(holder: Dict[str, Any]) -> Optional[float]:
     """How many days before today something happened."""
-    from jobs.common.date_offsets import parse_date_offset_days_ago
-    return parse_date_offset_days_ago(str(holder.get(field) or ""))
+    return parse_date_offset_days_ago(str(holder.get("date_offset") or ""))
 
 
 def the_summaries_of(patient: Dict[str, Any]) -> Dict[int, str]:
@@ -208,7 +209,7 @@ def as_they_would_write_it(details: str, writes: JustOutOfHospital, about: Tuple
     scene, _, persona = details.partition(A_SCENE_RUNS_UNTIL)
     speaking = WHO_IS_SPEAKING.match(scene.strip())
     opened = writes.scene.format(who=speaking.group("who") if speaking else "The patient",
-                                 named=named or "their condition", summary=summary)
+                                 named=the_illness_in(named) or "their condition", summary=summary)
     return f"{opened} {A_SCENE_RUNS_UNTIL}{persona}".strip() if persona else opened
 
 
