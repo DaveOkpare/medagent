@@ -1,0 +1,160 @@
+"""A pregnancy history answers to the note that reports it.
+
+Covers `let_a_pregnancy_history_answer_to_the_note_that_reports_it`. The corpus checks read each
+persona's field against its own notes; the rest pin the negation guard, because the denial of a
+prior pregnancy is written with the same words as the claim.
+"""
+
+import json
+import pathlib
+
+import pytest
+
+from sampling.let_a_pregnancy_history_answer_to_the_note_that_reports_it import (
+    A_PREGNANCY_THE_NOTE_REPORTS,
+    DENIES_A_PRIOR_PREGNANCY,
+    REPORTS_ONE,
+    reports_a_pregnancy_already_had,
+    settled,
+    the_note_of,
+)
+
+DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
+# Her note reads "No prior pregnancies", so her field and her note agree.
+THE_RECORD_WHOSE_NOTE_DENIES_ONE = "PT000067"
+
+
+@pytest.fixture(scope="module")
+def charts():
+    both = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    both.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    return both
+
+
+@pytest.fixture(scope="module")
+def records():
+    both = {one["mrn_no"]: one
+            for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+    both.update({one["mrn_no"]: one for one in
+                 json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
+    return both
+
+
+def a_note(text):
+    """One synthetic visit holding a single free-text field."""
+    return {"note": {"note": {"subjective": text}}}
+
+
+# ---- the corpus ---------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("row", A_PREGNANCY_THE_NOTE_REPORTS, ids=lambda row: row.mrn)
+def test_the_persona_carries_the_history_its_notes_report(records, row):
+    assert records[row.mrn]["pregnancy_status"] == REPORTS_ONE
+
+
+@pytest.mark.parametrize("row", A_PREGNANCY_THE_NOTE_REPORTS, ids=lambda row: row.mrn)
+def test_the_note_the_row_names_really_reports_it(charts, row):
+    visit = next(one for one in charts[row.mrn]
+                 if one["metadata"]["event_index"] == row.event_index)
+    assert row.because.lower() in the_note_of(visit).lower()
+
+
+@pytest.mark.parametrize("row", A_PREGNANCY_THE_NOTE_REPORTS, ids=lambda row: row.mrn)
+def test_neither_woman_is_recorded_as_pregnant_now(charts, row):
+    """The field moved to a history, not to a pregnancy; the visits were written to that."""
+    assert "not currently pregnant" in REPORTS_ONE
+    visit = next(one for one in charts[row.mrn]
+                 if one["metadata"]["event_index"] == row.event_index)
+    assert "pregnan" in the_note_of(visit).lower()
+
+
+def test_no_record_denies_a_prior_pregnancy_its_own_notes_report(charts, records):
+    """The invariant the pass closes."""
+    off = [mrn for mrn, patient in records.items()
+           if patient.get("pregnancy_status") == DENIES_A_PRIOR_PREGNANCY
+           and reports_a_pregnancy_already_had(charts.get(mrn) or [])]
+    assert off == [], off[:10]
+
+
+def test_the_record_whose_note_denies_a_prior_pregnancy_is_left_alone(records):
+    assert records[THE_RECORD_WHOSE_NOTE_DENIES_ONE]["pregnancy_status"] == (
+        DENIES_A_PRIOR_PREGNANCY)
+
+
+def test_the_value_the_pass_writes_is_one_the_corpus_already_carries(records):
+    carrying = [one for one in records.values() if one.get("pregnancy_status") == REPORTS_ONE]
+    assert len(carrying) > 100
+
+
+def test_the_pass_reports_nothing_against_the_corpus_as_it_stands(charts, records):
+    for row in A_PREGNANCY_THE_NOTE_REPORTS:
+        assert settled(records[row.mrn], charts[row.mrn]) is False
+
+
+# ---- the negation guard -------------------------------------------------------------------------
+
+def test_a_dated_prior_pregnancy_is_read_as_one():
+    assert reports_a_pregnancy_already_had(
+        [a_note("She reports her last pregnancy was approximately one year ago.")]) is True
+
+
+def test_a_denial_written_with_the_same_words_is_not():
+    assert reports_a_pregnancy_already_had([a_note("No prior pregnancies.")]) is False
+
+
+def test_a_lower_case_denial_is_not_read_as_a_claim():
+    assert reports_a_pregnancy_already_had([a_note("There were no previous pregnancies.")]) is False
+
+
+def test_a_previous_pregnancy_dated_in_years_is_read_as_one():
+    assert reports_a_pregnancy_already_had([a_note("Last pregnancy was 2 years ago.")]) is True
+
+
+def test_a_pregnancy_mentioned_without_being_dated_is_not_read_as_a_history():
+    """"Discussed pregnancy" says nothing about whether she has had one."""
+    assert reports_a_pregnancy_already_had([a_note("We discussed pregnancy and contraception.")]) \
+        is False
+
+
+def test_a_patient_with_no_visits_reports_nothing():
+    assert reports_a_pregnancy_already_had([]) is False
+
+
+def test_a_visit_carrying_no_note_reports_nothing():
+    assert the_note_of({}) == ""
+
+
+# ---- what the pass declines ---------------------------------------------------------------------
+
+def test_a_persona_already_carrying_the_history_is_left_alone():
+    patient = {"mrn_no": "PT000000", "pregnancy_status": REPORTS_ONE}
+    assert settled(patient, [a_note("Last pregnancy was 2 years ago.")]) is False
+
+
+def test_a_persona_recorded_as_pregnant_now_is_left_alone():
+    patient = {"mrn_no": "PT000000", "pregnancy_status": "Currently pregnant"}
+    assert settled(patient, [a_note("Last pregnancy was 2 years ago.")]) is False
+    assert patient["pregnancy_status"] == "Currently pregnant"
+
+
+def test_a_persona_for_whom_pregnancy_does_not_apply_is_left_alone():
+    patient = {"mrn_no": "PT000000", "pregnancy_status": "Not applicable"}
+    assert settled(patient, [a_note("Last pregnancy was 2 years ago.")]) is False
+
+
+def test_a_denial_with_no_note_reporting_one_is_left_alone():
+    patient = {"mrn_no": "PT000000", "pregnancy_status": DENIES_A_PRIOR_PREGNANCY}
+    assert settled(patient, [a_note("She has never been pregnant.")]) is False
+    assert patient["pregnancy_status"] == DENIES_A_PRIOR_PREGNANCY
+
+
+def test_the_note_is_not_rewritten():
+    patient = {"mrn_no": "PT000000", "pregnancy_status": DENIES_A_PRIOR_PREGNANCY}
+    visit = a_note("Last pregnancy was 2 years ago.")
+    assert settled(patient, [visit]) is True
+    assert visit["note"]["note"]["subjective"] == "Last pregnancy was 2 years ago."
+
+
+def test_the_roster_names_each_record_once():
+    named = [row.mrn for row in A_PREGNANCY_THE_NOTE_REPORTS]
+    assert len(named) == len(set(named)) == 2

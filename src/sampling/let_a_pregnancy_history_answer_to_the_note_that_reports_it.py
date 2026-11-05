@@ -1,0 +1,148 @@
+"""
+Gives the two personas that deny a prior pregnancy the history their own notes report.
+
+A record states its obstetric history twice: once as `pregnancy_status` and once in whatever its
+notes say. Across 1,951 records the two agree all but twice, and both exceptions are the same
+contraceptive-counselling visit, written from the same template: "presents requesting contraceptive
+advice to space or limit future births", followed by "She reports her last pregnancy was
+approximately one year ago" for PT000291 and "Last pregnancy was 2 years ago" for EV000178. Each
+persona nonetheless reads "No current or prior pregnancy".
+
+The note is the side that stays. It asserts the history twice over -- once by dating the pregnancy
+and once by asking for a method that spaces further births -- where the field asserts its absence
+once, and the field has a value for exactly this: "History of prior pregnancy (not currently
+pregnant or breastfeeding)", which 393 other records carry. Neither woman is pregnant now, which is
+what the visits were written to: PT000291's beta-hCG comes back negative in the same note, under the
+indication "Rule out pregnancy prior to initiation of hormonal contraceptive method".
+
+Measured and left alone:
+
+* **PT000067, whose note reads "No prior pregnancies".** A search for the words finds the denial as
+  readily as the claim, and her note and her field agree.
+
+* **Eight records carrying a pregnancy more than ten months old with no delivery written.** A
+  pregnancy mentioned once at nine or seventeen weeks and again a year later is two pregnancies,
+  and the first needs no birth recorded because an early one can end without one -- EV000101 and
+  EV000132 record a threatened miscarriage at nine weeks in as many words, and PT000082's earlier
+  pregnancy is itself the threatened miscarriage that explains why her later dates, seventeen weeks
+  at two months and twenty-four at a fortnight, carry on alone. `let_the_pregnancy_reach_its_delivery`
+  owns the pregnancies that do reach term and carry on, and these are not those.
+
+* **The twelve records the review named for an occupation its schooling or income does not fit.**
+  Seventy-one of the 444 records holding an occupation reached without a certificate carry a degree
+  beside it, across truck drivers, security guards, hairdressers, apprentices and fishermen, and 45
+  subsistence farmers live in towns. That is the sampler drawing a schooling independently of a
+  life, not a fault in any one record, and graduate under-employment and urban agriculture are both
+  real. `let_an_occupation_answer_to_the_schooling_it_needs` already names PT001038's transport
+  business among the 513 it leaves standing, and PT001190's secondary schooling was written
+  deliberately by `let_the_header_be_written_for_this_record`.
+
+Usage:
+    python src/sampling/let_a_pregnancy_history_answer_to_the_note_that_reports_it.py [--dry-run]
+"""
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, NamedTuple, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+
+DATA_DIR = ROOT / "data"
+COHORT_FILES = {"train": ("patients.json", "emr.json"),
+                "eval": ("patient_eval.json", "emr_eval.json")}
+
+DENIES_A_PRIOR_PREGNANCY = "No current or prior pregnancy"
+REPORTS_ONE = "History of prior pregnancy (not currently pregnant or breastfeeding)"
+# How a note dates a pregnancy already had. The denial is written with the same words -- PT000067's
+# note reads "No prior pregnancies" -- so a negation in front of the phrase disqualifies it.
+A_PREGNANCY_ALREADY_HAD = re.compile(
+    r"(?<!no )(?<!No )(?:last|previous|prior)\s+pregnanc(?:y|ies)\s+(?:was|were|approximately|\d)",
+    re.I)
+
+
+class APregnancyTheNoteReports(NamedTuple):
+    """One persona whose notes report a pregnancy its own field denies.
+
+    Attributes:
+        mrn: Whose record.
+        event_index: The visit whose note reports it.
+        because: What that note says, for a reader and for the test to read back.
+    """
+
+    mrn: str
+    event_index: int
+    because: str
+
+
+A_PREGNANCY_THE_NOTE_REPORTS = (
+    APregnancyTheNoteReports("PT000291", 1,
+                             "her last pregnancy was approximately one year ago"),
+    APregnancyTheNoteReports("EV000178", 11, "last pregnancy was 2 years ago"),
+)
+
+
+def the_note_of(encounter: Dict[str, Any]) -> str:
+    """Every free-text field of one visit's note, run together."""
+    note = (encounter.get("note") or {}).get("note") or {}
+    return " ".join(str(value) for value in note.values() if isinstance(value, str))
+
+
+def reports_a_pregnancy_already_had(encounters: List[Dict[str, Any]]) -> bool:
+    """Whether any of a patient's notes dates a pregnancy they have already had.
+
+    Args:
+        encounters: The patient's visits.
+
+    Returns:
+        Whether one of them reports an earlier pregnancy.
+    """
+    return any(A_PREGNANCY_ALREADY_HAD.search(the_note_of(encounter))
+               for encounter in encounters)
+
+
+def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> bool:
+    """Give a persona the obstetric history its own notes report, in place.
+
+    Args:
+        patient: The patient, corrected in place.
+        encounters: Their visits, read but not changed.
+
+    Returns:
+        Whether the field had to move.
+    """
+    if patient.get("pregnancy_status") != DENIES_A_PRIOR_PREGNANCY:
+        return False
+    if not reports_a_pregnancy_already_had(encounters):
+        return False
+    patient["pregnancy_status"] = REPORTS_ONE
+    return True
+
+
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Settle one cohort's obstetric histories against the notes that report them."""
+    patients_file, emr_file = COHORT_FILES[cohort]
+    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    moved = sum(settled(patient, emr.get(patient["mrn_no"]) or []) for patient in patients)
+    if moved and not dry_run:
+        write(DATA_DIR / patients_file, patients)
+    return {"a history the notes report": moved} if moved else {}
+
+
+def main() -> None:
+    """Let every persona's obstetric history answer to the notes that report it."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(cohort, arguments.dry_run) for cohort in COHORT_FILES},
+                     indent=1))
+
+
+if __name__ == "__main__":
+    main()
