@@ -39,9 +39,9 @@ THE_EVENT_EACH_REHABILITATION_NEEDS = {
     "Traumatic brain injury rehabilitation": Requirement.HEAD_INJURY,
 }
 AN_EVENT_PREREQUISITE = (Requirement.AMPUTATION, Requirement.OPERATION, Requirement.HEAD_INJURY)
-# Seventy of the seventy-five the four topics held, every one standing on a coded event. The
-# other five took the concern their own chart grounds instead.
-REHABILITATIONS_THE_TABLE_GOVERNS = 70
+# Sixty-nine of the seventy-five the four topics held, every one standing on a coded event. The
+# other six took the concern their own chart grounds instead.
+REHABILITATIONS_THE_TABLE_GOVERNS = 69
 # The operation PT000074's own note reports and no code of hers named.
 HER_OPERATION_IS_CODED_AT = ("PT000074", 10)
 HER_OPERATION_READS = "Acquired absence of both cervix and uterus, status post radical hysterectomy"

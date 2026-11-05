@@ -41,10 +41,11 @@ from schema.base import (
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 # How many of each rehabilitation the corpus keeps, their charts holding the event they name.
-# Fifteen, not fourteen: PT000449's brain-injury rehabilitation became the physiotherapy her own
-# below-knee amputation is the operation for. The sixteenth left when the profile table began to
-# state the prerequisite, which reads codes where the regex here reads notes as well.
-PHYSIOTHERAPIES_WHOSE_CHART_HOLDS_AN_OPERATION = 15
+# Fourteen, not thirteen: PT000449's brain-injury rehabilitation became the physiotherapy her own
+# below-knee amputation is the operation for. The other two left when the profile table began to
+# state the prerequisite, which reads codes where the regex here reads notes as well, and reads
+# their dates: PT000115's only operation is eleven months after she presents its recovery.
+PHYSIOTHERAPIES_WHOSE_CHART_HOLDS_AN_OPERATION = 14
 BRAIN_INJURY_REHABILITATIONS_WHOSE_CHART_HOLDS_ONE = 5
 # Forty, of which thirty-eight sit on a chart recording the amputation and two are questions,
 # which assert nothing and so need no amputation to stand on.

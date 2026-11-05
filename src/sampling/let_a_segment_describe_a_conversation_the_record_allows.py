@@ -32,7 +32,8 @@ A brief restates each of these fields, and the suite checks every restatement, s
 clause is rebuilt from the generator's own table rather than written here, and the condition name is
 corrected in the sibling brief that lists this session's other topics as well as in its own.
 
-Nineteen more present a rehabilitation for an event their record never had: a physiotherapy for a
+Twenty more present a rehabilitation for an event their record never had, or not yet: a
+physiotherapy for a
 surgical recovery on a chart with no operation in it, a traumatic brain injury rehabilitation on one
 with no head injury. The condition profiles said how they got there. "Post-stroke rehabilitation"
 carries a stated prerequisite -- `Requirement.STROKE` -- so it is only ever sampled onto a record
@@ -50,17 +51,23 @@ chart grounds best, because a new presentation is of something previously unrepo
 `check_new_but_recorded` reads the chart: the post-stroke problem, the chronic pain syndrome, the
 amputation and a post-polio syndrome are each already recorded at a visit, so those four take the
 other thing their own chart holds. Because the kind does not change, neither does the acuity: a
-concern presents as Subacute whatever it is called. Sixteen keep the destination they had. The
+concern presents as Subacute whatever it is called. Seventeen keep the destination they had. The
 three that take a chronic pain rehabilitation lose the routine floor the rehabilitation topics
 carry, so at Stable and at Mild they end in the self-care advice the corpus gives its other seven,
 and the two-step booking flow goes with the referral.
 
-The last five were found by the table rather than by the regex below, which reads notes as well as
-codes and so reads a denial as a mention. Four of the five say the event only in a sentence
+The last six were found by the table rather than by the regex below, which reads notes as well as
+codes and so reads a denial as a mention. Four of the six say the event only in a sentence
 refusing it -- "no antecedent head injury", "no fever, recent head injury, seizures", "no acute
-intracranial hemorrhage", "if surgery was required" -- and the fifth, PT000417, has his amputation
-five months after the conversation that presents its rehabilitation, which no record-wide reading
-can see. A code cannot deny itself and carries its own date, which is why the table decides now.
+intracranial hemorrhage", "if surgery was required". The other two have the event, later than the
+conversation that presents its rehabilitation: PT000417's amputation is five months after he
+speaks and PT000115's first operation eleven months after, which no record-wide reading can see,
+`satisfies` having no date dimension. A code cannot deny itself and carries its own date, which is
+why the table decides now.
+
+PT000428 is the third of that kind and is left. A note dates her fixation six weeks before the
+visit that records it, which puts it eighteen days after the conversation -- a margin inside the
+precision of a sentence counting weeks, and the only thing dating it is that sentence.
 
 Measured and left alone:
 
@@ -477,6 +484,16 @@ A_REHABILITATION_REPOINTED: Tuple[ARehabilitationRepointed, ...] = (
                       'Falls risk assessment in the elderly',
                       'Geriatric & Elderly Care',
                       'orthostatic hypotension in an older adult'),
+    # And one more whose chart holds an operation this conversation could not have known about.
+    # Thirty-four, with an albinism, a type 1 diabetes and a cervical cancer: her only two theatre
+    # admissions are for an osteomyelitis eleven months after she spoke, so on the day of the
+    # conversation nothing operative had happened to recover from. A record-wide reading cannot see
+    # that either. Low-vision support is what her albinism asks for -- her chart codes the skin
+    # cancer "in albinism" -- and she is an architect, whose work is done by eye.
+    ARehabilitationRepointed('PT000115', 'S-007', 'SEG-02',
+                      'Physiotherapy for post-surgical recovery',
+                      'Visual impairment / low vision support',
+                      'Disability, Rehabilitation & Physiotherapy', 'albinism'),
 )
 
 
