@@ -26,7 +26,11 @@ Two records assert something else they do not show. PT000074's lupus follow-up o
 radical hysterectomy her cervical cancer visit referred her for "has since been carried out", and
 no code of hers names it -- so the physiotherapy for a surgical recovery she presents a week later
 stands on that one sentence. The visit that reports the operation gains the history it is
-reporting; her chart holds no admission for the operation, and nothing here invents one.
+reporting; her chart holds no admission for the operation, and nothing here invents one, because
+the corpus carries an operation as history reported at the next visit and writes no theatre
+encounter for an elective resection. That sentence is the generator's, written into ten records;
+`let_a_reported_operation_follow_the_visit_that_arranged_it` takes it off the four whose visit
+before arranged nothing. Hers is one of the six it earns.
 
 PT000681's middle asthma review classifies her
 control as "partly controlled", which is a judgement about lung function, and records none -- the
