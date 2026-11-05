@@ -683,9 +683,10 @@ AS_THE_RECORD_HOLDS_IT: Tuple[AsTheRecordHoldsIt, ...] = (
     AsTheRecordHoldsIt(
         'PT000031', 23, 'subjective',
         'two months after fixation of her lower\u2011limb fracture',
-        'two months after her lower\u2011limb fracture was fixed at the district hospital',
+        'since her lower\u2011limb fracture was fixed at the district hospital',
         'the fracture is coded as personal history and no visit in nine years of chart holds '
-        'the operation, so the chart has to say where it was done'),
+        'the operation, so the chart has to say where it was done -- and, for the same '
+        'reason, cannot date it, which is why the interval is not restated here'),
     AsTheRecordHoldsIt(
         'EV000148', 2, 'subjective',
         'since her last review five years ago when she was seen for an upper respiratory '

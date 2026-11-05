@@ -187,6 +187,53 @@ def test_the_retired_farmers_household_is_the_one_her_persona_records(records, c
     assert "her husband" not in all_of(the_visit_at(charts["PT000977"], 1))
 
 
+# ---- an interval counted from an event the record dates -----------------------------------------
+
+# Each visit, the admission it is an interval from, and the months the record puts between them.
+AN_INTERVAL_THE_RECORD_DATES = (("PT000190", 13, 12, "one month"),
+                                ("PT001080", 2, 1, "nine months"),
+                                ("EV000251", 2, 1, "five months"),
+                                ("PT000223", 13, 12, "one month"))
+
+
+@pytest.mark.parametrize("mrn,index,admission,reads", AN_INTERVAL_THE_RECORD_DATES)
+def test_the_interval_is_the_distance_the_record_puts_between_them(charts, mrn, index, admission,
+                                                                   reads):
+    from jobs.common.date_offsets import parse_date_offset_days_ago
+    here = parse_date_offset_days_ago(the_visit_at(charts[mrn], index)["metadata"]["date_offset"])
+    was = parse_date_offset_days_ago(
+        the_visit_at(charts[mrn], admission)["metadata"]["date_offset"])
+    months = (was - here) / 30.4
+    said = {"one month": 1, "five months": 5, "nine months": 9}[reads]
+    assert abs(months - said) < 1.2, (mrn, months, reads)
+    assert reads in all_of(the_visit_at(charts[mrn], index))
+
+
+@pytest.mark.parametrize("mrn,index,admission,reads", AN_INTERVAL_THE_RECORD_DATES)
+def test_the_visit_it_counts_from_is_an_admission_or_an_attendance(charts, mrn, index, admission,
+                                                                   reads):
+    setting = the_visit_at(charts[mrn], admission)["metadata"]["setting"]
+    assert setting.startswith(("Inpatient", "Emergency", "ICU", "Surgical")), setting
+
+
+# The amputations and the fixation that carry no date anywhere, where the interval came out rather
+# than being recomputed.
+AN_EVENT_THE_RECORD_NEVER_DATES = (("PT000023", 11), ("PT000031", 23), ("PT000105", 7),
+                                   ("PT000321", 17), ("PT000387", 20), ("EV000114", 18))
+
+
+@pytest.mark.parametrize("mrn,index", AN_EVENT_THE_RECORD_NEVER_DATES)
+def test_no_interval_is_claimed_for_an_event_the_record_never_dates(charts, mrn, index):
+    """The event is coded only as the rehabilitation being attended, so it has no date to count
+    from, and the note now says "after" or "since" rather than naming a distance."""
+    import re
+    written = the_visit_at(charts[mrn], index)["note"]["note"]["subjective"]
+    said = re.search(r"(?:\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)"
+                     r"[\s\u202f]*(?:month|year)s?\s+after\s+(?:his|her)\s+"
+                     r"(?:[a-z\u2011-]+\s+){0,3}?(?:amputation|fracture)", written, re.I)
+    assert said is None, said.group(0) if said else None
+
+
 # ---- the class left for its own pass ------------------------------------------------------------
 
 TRADES = frozenset((

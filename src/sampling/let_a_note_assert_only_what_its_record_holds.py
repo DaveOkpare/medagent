@@ -162,6 +162,43 @@ A_PASSAGE_THE_RECORD_REFUTES: Tuple[APassageTheRecordRefutes, ...] = (
         "She lives with her husband and one child and works as a hairdresser",
         "She lives with family in a shared household and has retired from farming",
         "her persona is a retired farmer in a shared household"),
+    # An interval counted from an event the record dates elsewhere, or nowhere at all.
+    APassageTheRecordRefutes(
+        "PT000190", 13, '31 months after his admission for hyperosmolar hyperglycaemic state',
+        'one month after his admission for hyperosmolar hyperglycaemic state',
+        "the admission is event 12, thirty days before this visit, and 31 months is this visit's own offset"),
+    APassageTheRecordRefutes(
+        "PT001080", 2, 'four months after his admission for severe falciparum malaria',
+        'nine months after his admission for severe falciparum malaria',
+        'the admission is event 1, two hundred and seventy-five days before this visit'),
+    APassageTheRecordRefutes(
+        "EV000251", 2, '49 months after his admission with a hyperosmolar hyperglycaemic state',
+        'five months after his admission with a hyperosmolar hyperglycaemic state',
+        "the admission is event 1, a hundred and fifty days before this visit, and 49 months is this visit's own offset"),
+    APassageTheRecordRefutes(
+        "PT000223", 16, 'recognises this pattern from a similar admission three months ago when he also had an undifferentiated fever and was managed for sepsis without a clear focus.',
+        'recognises the fever but not the pattern: his attendance three months ago was for suspected antiretroviral treatment failure, and this is his first undifferentiated fever.',
+        'the only sepsis admission in his record is this one, so the recall was of itself'),
+    APassageTheRecordRefutes(
+        "PT000023", 11, 'six months after her below‑knee amputation the prosthetic socket has become',
+        'since her below‑knee amputation the prosthetic socket has become',
+        'her amputation is coded only as the rehabilitation she is attending, so it carries no date'),
+    APassageTheRecordRefutes(
+        "PT000105", 7, 'a prosthetic review six months after his below‑knee amputation',
+        'a prosthetic review after his below‑knee amputation',
+        'his amputation is coded only as the rehabilitation he is attending'),
+    APassageTheRecordRefutes(
+        "PT000321", 17, 'approximately two years after her below‑knee amputation',
+        'after her below‑knee amputation',
+        'her last visit before this is a ketoacidosis four months earlier, so two years is not available'),
+    APassageTheRecordRefutes(
+        "PT000387", 20, 'a prosthetic review six months after her below‑knee amputation',
+        'a prosthetic review after her below‑knee amputation',
+        'the non-healing leg ulcer that took the leg is the visit the day before this one'),
+    APassageTheRecordRefutes(
+        "EV000114", 18, 'presents six months after her below‑knee amputation',
+        'presents after her below‑knee amputation',
+        'her amputation is coded only as the rehabilitation she is attending'),
 )
 
 
