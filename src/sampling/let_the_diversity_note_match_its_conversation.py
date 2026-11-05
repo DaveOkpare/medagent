@@ -133,7 +133,11 @@ NOTES_WHOSE_STIGMA_LABEL_WAS_WRITTEN = 11
 # And fourteen more: the rehabilitations whose chart records no operation and no head injury each
 # took a concern their own chart grounds, and all fourteen notes redrew. What they say is how the
 # patient talks, which the name of the conversation does not change, so they stand.
-NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 15
+# And three more when the profile table began to state those prerequisites and five further
+# rehabilitations were re-pointed. All five notes redraw; two of the five -- PT000060's and
+# PT000417's -- were not reproducing before the re-point either, and stay counted where they
+# already were, so the census rises by three and not by five.
+NOTES_WHOSE_SEGMENT_TOPIC_WAS_RENAMED = 18
 
 
 def the_note_standing(details: str) -> Optional[Tuple[int, int]]:

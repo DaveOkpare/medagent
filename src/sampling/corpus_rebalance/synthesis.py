@@ -71,6 +71,8 @@ CURRENT_SESSION_OFFSET = "-0 days"
 TURNS_PER_SESSION = 48
 
 # A background diagnosis that makes each prerequisite true, phrased as the corpus records it.
+# A prerequisite naming an event is carried the way a stroke is: by the state the event
+# left, which is the only part of it a problem list holds.
 _BACKGROUND_FOR_REQUIREMENT: Dict[Requirement, str] = {
     Requirement.DIABETES: "Type 2 Diabetes Mellitus",
     Requirement.HYPOGLYCEMIA_RISK: "Type 2 Diabetes Mellitus",
@@ -83,6 +85,9 @@ _BACKGROUND_FOR_REQUIREMENT: Dict[Requirement, str] = {
     Requirement.DIALYSIS: "Chronic Kidney Disease on Dialysis",
     Requirement.LIVER_DISEASE: "Chronic Hepatitis B",
     Requirement.STROKE: "Post-Stroke Chronic Disability",
+    Requirement.AMPUTATION: "Lower-limb amputation after a road traffic collision",
+    Requirement.OPERATION: "Personal history of a lower-limb fracture, internally fixed",
+    Requirement.HEAD_INJURY: "Late effects of traumatic brain injury",
     Requirement.PARKINSON: "Parkinson's disease",
     Requirement.DOWN_SYNDROME: "Down Syndrome",
     Requirement.CEREBRAL_PALSY: "Cerebral Palsy",

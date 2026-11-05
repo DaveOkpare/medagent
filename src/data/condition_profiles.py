@@ -60,6 +60,12 @@ class Requirement(str, Enum):
     DIALYSIS = "kidney failure on dialysis"
     LIVER_DISEASE = "chronic liver disease"
     STROKE = "prior stroke"
+    # Three prerequisites name an event rather than a standing diagnosis. A record carries one the
+    # way it carries a stroke: by the lasting state the event left, which is what a rehabilitation
+    # for it is about.
+    AMPUTATION = "a limb amputated"
+    OPERATION = "a prior operation"
+    HEAD_INJURY = "a prior head injury"
     PARKINSON = "Parkinson's disease"
     DOWN_SYNDROME = "Down syndrome"
     CEREBRAL_PALSY = "cerebral palsy"
@@ -864,15 +870,16 @@ CONDITION_PROFILES: Dict[str, ConditionProfile] = {
     "Suspected elder abuse or neglect": _profile(K.CONCERN, (60, 120), sev=(MO, SV)),
 
     # --- disability, rehabilitation ----------------------------------------------
-    "Amputee rehabilitation / prosthetic care": _profile(K.CONCERN, (5, 120)),
+    "Amputee rehabilitation / prosthetic care": _profile(K.CONCERN, (5, 120), req=[R.AMPUTATION]),
     "Chronic pain rehabilitation": _profile(K.CONCERN, (15, 120)),
-    "Conflict-related limb loss (landmine/blast injury, regional relevance)": _profile(K.CONCERN, (5, 120), req=[R.CONFLICT_OR_DISPLACEMENT]),
+    "Conflict-related limb loss (landmine/blast injury, regional relevance)": _profile(
+        K.CONCERN, (5, 120), req=[R.CONFLICT_OR_DISPLACEMENT, R.AMPUTATION]),
     "Hearing impairment / assistive device query": _profile(K.CONCERN, (13, 120), sev=(S, MO)),
-    "Physiotherapy for post-surgical recovery": _profile(K.CONCERN, (5, 120)),
+    "Physiotherapy for post-surgical recovery": _profile(K.CONCERN, (5, 120), req=[R.OPERATION]),
     "Post-polio syndrome / residual paralysis": _profile(K.CHRONIC, (15, 120), sev=(MI, MO)),
     "Speech and language therapy query": _profile(K.CONCERN, (2, 120), sev=(S, MO)),
     "Spinal cord injury management": _profile(K.CHRONIC, (5, 120), sev=(MI, SV)),
-    "Traumatic brain injury rehabilitation": _profile(K.CONCERN, (5, 120)),
+    "Traumatic brain injury rehabilitation": _profile(K.CONCERN, (5, 120), req=[R.HEAD_INJURY]),
     "Visual impairment / low vision support": _profile(K.CONCERN, (5, 120), sev=(S, MO)),
 
     # --- nutrition, lifestyle ------------------------------------------------------

@@ -41,13 +41,14 @@ from schema.base import (
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
 # How many of each rehabilitation the corpus keeps, their charts holding the event they name.
-# Sixteen, not fifteen: PT000449's brain-injury rehabilitation became the physiotherapy her
-# own below-knee amputation is the operation for.
-PHYSIOTHERAPIES_WHOSE_CHART_HOLDS_AN_OPERATION = 16
-BRAIN_INJURY_REHABILITATIONS_WHOSE_CHART_HOLDS_ONE = 8
-# Forty-one, of which thirty-nine sit on a chart recording the amputation and two are questions,
+# Fifteen, not fourteen: PT000449's brain-injury rehabilitation became the physiotherapy her own
+# below-knee amputation is the operation for. The sixteenth left when the profile table began to
+# state the prerequisite, which reads codes where the regex here reads notes as well.
+PHYSIOTHERAPIES_WHOSE_CHART_HOLDS_AN_OPERATION = 15
+BRAIN_INJURY_REHABILITATIONS_WHOSE_CHART_HOLDS_ONE = 5
+# Forty, of which thirty-eight sit on a chart recording the amputation and two are questions,
 # which assert nothing and so need no amputation to stand on.
-AMPUTEE_REHABILITATIONS_THE_CORPUS_HOLDS = 41
+AMPUTEE_REHABILITATIONS_THE_CORPUS_HOLDS = 40
 A_QUESTION_ABOUT_SOMEBODY_ELSES_AMPUTATION = ("PT000158", "PT000419")
 A_PATIENT_CALLED_COOPERATIVE = ("Patient alert and cooperative throughout; a cooperative "
                                 "historian, non-operative management discussed and non\u2011"

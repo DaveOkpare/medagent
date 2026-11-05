@@ -22,7 +22,13 @@ what it treats. The conditions stay on the lists they were always on, which is w
 cohort's condition distribution where it was; what changes is that the record now shows them. Levetiracetam rather than carbamazepine for a ninety-two-year-old,
 because carbamazepine causes hyponatraemia in the very old and this corpus already stocks the other.
 
-One record asserts something else it does not show. PT000681's middle asthma review classifies her
+Two records assert something else they do not show. PT000074's lupus follow-up opens by saying the
+radical hysterectomy her cervical cancer visit referred her for "has since been carried out", and
+no code of hers names it -- so the physiotherapy for a surgical recovery she presents a week later
+stands on that one sentence. The visit that reports the operation gains the history it is
+reporting; her chart holds no admission for the operation, and nothing here invents one.
+
+PT000681's middle asthma review classifies her
 control as "partly controlled", which is a judgement about lung function, and records none -- the
 only asthma review in either cohort that does not, against twenty-eight that do. Her visit before
 it and her visit after it both measure a peak expiratory flow of 78 per cent of predicted, so the
@@ -92,6 +98,32 @@ THE_MEASUREMENT_THE_NOTE_RESTS_ON = {
                       f"{AFTER_THE_EXAMINATION} Peak expiratory flow 76 % of predicted."),
 }
 BY_MOUTH = "oral"
+
+
+class AnOperationTheNoteRecords(NamedTuple):
+    """One operation a note reports as done, as the visit's problem list should name it.
+
+    Attributes:
+        diagnosis: The standing state the operation left, as the list should name it.
+        icd10_code: Its code.
+    """
+
+    diagnosis: str
+    icd10_code: str
+
+
+# What a note reports as done and no code of the visit names. PT000074's cervical cancer visit
+# refers her for "radical hysterectomy or chemoradiation depending on final staging", and the lupus
+# follow-up a fortnight later says the hysterectomy "has since been carried out". That sentence is
+# the only place in her record the operation appears, so nothing reading codes can see it, and the
+# physiotherapy for a surgical recovery she presents a week afterwards stands on prose alone. Her
+# chart holds no admission for the operation and this does not invent one: it names on the visit
+# that reports the operation the history that visit is reporting, in the corpus's own words for a
+# body part an operation has taken.
+THE_OPERATION_THE_NOTE_RECORDS = {
+    ("PT000074", 10): AnOperationTheNoteRecords(
+        "Acquired absence of both cervix and uterus, status post radical hysterectomy", "Z90.710"),
+}
 
 
 def as_an_order(prescription: AsItShouldRead) -> Dict[str, Any]:
@@ -181,54 +213,90 @@ def said_on(listed: List[str], entry: str) -> bool:
     return True
 
 
+def coded_on(encounter: Dict[str, Any], diagnosis: str, icd10_code: str) -> bool:
+    """Name a diagnosis on one visit's problem list unless it is already there.
+
+    Args:
+        encounter: The visit, corrected in place.
+        diagnosis: The diagnosis, as the list should name it.
+        icd10_code: Its code.
+
+    Returns:
+        Whether it had to be added.
+    """
+    diagnoses = the_diagnoses_of(encounter)
+    if any(entry.get("name") == diagnosis for entry in diagnoses):
+        return False
+    diagnoses.append({"name": diagnosis, "icd10_code": icd10_code})
+    return True
+
+
+def the_treatment_written_down(patient: Dict[str, Any], encounter: Dict[str, Any]) -> bool:
+    """Write on one visit the treatment the patient's list implies, in place."""
+    index = the_event_index_of(encounter)
+    prescription = THE_TREATMENT_THE_LABEL_IMPLIES.get((patient["mrn_no"], index))
+    if not prescription:
+        return False
+    written = False
+    if not already_ordered(encounter, prescription.drug_name):
+        encounter.setdefault("medications", []).append(as_an_order(prescription))
+        written = True
+    written = coded_on(encounter, prescription.diagnosis, prescription.icd10_code) or written
+    for kind, entry in (("medication_highlights", prescription.highlight),
+                        ("diagnosis_highlights", prescription.diagnosis)):
+        written = said_on(the_highlights_of(patient, index, kind), entry) or written
+    return written
+
+
+def the_operation_written_down(patient: Dict[str, Any], encounter: Dict[str, Any]) -> bool:
+    """Name on one visit the operation its own note reports, in place."""
+    index = the_event_index_of(encounter)
+    carried_out = THE_OPERATION_THE_NOTE_RECORDS.get((patient["mrn_no"], index))
+    if not carried_out:
+        return False
+    written = coded_on(encounter, carried_out.diagnosis, carried_out.icd10_code)
+    return said_on(the_highlights_of(patient, index, "diagnosis_highlights"),
+                   carried_out.diagnosis) or written
+
+
+def the_measurement_written_down(patient: Dict[str, Any], encounter: Dict[str, Any]) -> bool:
+    """Write into one visit's note the measurement its own classification rests on, in place."""
+    reads = THE_MEASUREMENT_THE_NOTE_RESTS_ON.get(
+        (patient["mrn_no"], the_event_index_of(encounter)))
+    note = (encounter.get("note") or {}).get("note")
+    if not reads or not isinstance(note, dict):
+        return False
+    was, instead = reads
+    objective = str(note.get("objective") or "")
+    # The replacement keeps the words it replaces, so it matches itself: without this guard the
+    # measurement is appended again on every run.
+    if instead in objective or was not in objective:
+        return False
+    note["objective"] = objective.replace(was, instead)
+    return True
+
+
+# What each repair is counted under, and the function that makes it.
+THE_REPAIRS = {"the treatment the list implies, written down": the_treatment_written_down,
+               "the operation its own note reports": the_operation_written_down,
+               "the measurement its own classification rests on": the_measurement_written_down}
+
+
 def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[str, int]:
-    """Document the condition one patient's list claims and their record does not show, in place.
+    """Document what one patient's record asserts and does not show, in place.
 
     Args:
         patient: The patient, whose timeline is corrected in place.
         encounters: Their visits, corrected in place.
 
     Returns:
-        How many prescriptions were written.
+        How many of each repair was made.
     """
     counted: Dict[str, int] = {}
-    for encounter in encounters:
-        prescription = THE_TREATMENT_THE_LABEL_IMPLIES.get(
-            (patient["mrn_no"], the_event_index_of(encounter)))
-        if not prescription:
-            continue
-        written = False
-        if not already_ordered(encounter, prescription.drug_name):
-            encounter.setdefault("medications", []).append(as_an_order(prescription))
-            written = True
-        diagnoses = the_diagnoses_of(encounter)
-        if not any(entry.get("name") == prescription.diagnosis for entry in diagnoses):
-            diagnoses.append({"name": prescription.diagnosis,
-                              "icd10_code": prescription.icd10_code})
-            written = True
-        index = the_event_index_of(encounter)
-        for kind, entry in (("medication_highlights", prescription.highlight),
-                            ("diagnosis_highlights", prescription.diagnosis)):
-            listed = the_highlights_of(patient, index, kind)
-            written = said_on(listed, entry) or written
-        if written:
-            counted["the treatment the list implies, written down"] = counted.get(
-                "the treatment the list implies, written down", 0) + 1
-    for encounter in encounters:
-        reads = THE_MEASUREMENT_THE_NOTE_RESTS_ON.get(
-            (patient["mrn_no"], the_event_index_of(encounter)))
-        if not reads:
-            continue
-        note = (encounter.get("note") or {}).get("note")
-        was, instead = reads
-        # The replacement keeps the words it replaces, so it matches itself: without this guard
-        # the measurement is appended again on every run.
-        if isinstance(note, dict) and instead in str(note.get("objective") or ""):
-            continue
-        if isinstance(note, dict) and was in str(note.get("objective") or ""):
-            note["objective"] = str(note["objective"]).replace(was, instead)
-            counted["the measurement its own classification rests on"] = counted.get(
-                "the measurement its own classification rests on", 0) + 1
+    for correction, repair in THE_REPAIRS.items():
+        for encounter in encounters:
+            if repair(patient, encounter):
+                counted[correction] = counted.get(correction, 0) + 1
     return counted
 
 

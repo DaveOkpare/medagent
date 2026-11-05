@@ -32,22 +32,35 @@ A brief restates each of these fields, and the suite checks every restatement, s
 clause is rebuilt from the generator's own table rather than written here, and the condition name is
 corrected in the sibling brief that lists this session's other topics as well as in its own.
 
-Fourteen more present a rehabilitation for an event their record never had: a physiotherapy for a
+Nineteen more present a rehabilitation for an event their record never had: a physiotherapy for a
 surgical recovery on a chart with no operation in it, a traumatic brain injury rehabilitation on one
-with no head injury. The condition profiles say how they got there. "Post-stroke rehabilitation"
+with no head injury. The condition profiles said how they got there. "Post-stroke rehabilitation"
 carries a stated prerequisite -- `Requirement.STROKE` -- so it is only ever sampled onto a record
-that holds a stroke, and these two carry none, there being no prerequisite in the table for a prior
-operation or a head injury. Each takes a concern of the same kind that the patient's own coded
-diagnosis gives: a post-stroke rehabilitation for the man whose problem list records a chronic
-post-stroke disability, an amputee's prosthetic care for the woman with a below-knee amputation and
-an infected socket, a falls assessment for the eighty-three-year-old with Parkinson's disease and
-frailty, speech and language therapy for the herpes encephalitis and for the Bell's palsy. Three
-could not take the name their chart grounds best, because a new presentation is of something
-previously unreported and `check_new_but_recorded` reads the chart: the post-stroke problem, the
-chronic pain syndrome and the amputation are each already recorded at a visit, so those three take
-the other thing their own chart holds. Because
-the kind does not change, nothing derived moves: a concern presents as Subacute whatever it is
-called, and all fourteen keep the destination their severity already gave them.
+that holds a stroke, and these three carried none, there being no prerequisite in the table for a
+prior operation, an amputation or a head injury. There is now: `Requirement.OPERATION`,
+`Requirement.AMPUTATION` and `Requirement.HEAD_INJURY` state what the four rehabilitation topics
+need, and `satisfies` decides each from the record's own codes.
+
+Each takes a concern of the same kind that the patient's own coded diagnosis gives: a post-stroke
+rehabilitation for the man whose problem list records a chronic post-stroke disability, an amputee's
+prosthetic care for the woman with a below-knee amputation and an infected socket, a falls
+assessment for the eighty-three-year-old with Parkinson's disease and frailty, speech and language
+therapy for the herpes encephalitis and for the Bell's palsy. Four could not take the name their
+chart grounds best, because a new presentation is of something previously unreported and
+`check_new_but_recorded` reads the chart: the post-stroke problem, the chronic pain syndrome, the
+amputation and a post-polio syndrome are each already recorded at a visit, so those four take the
+other thing their own chart holds. Because the kind does not change, neither does the acuity: a
+concern presents as Subacute whatever it is called. Sixteen keep the destination they had. The
+three that take a chronic pain rehabilitation lose the routine floor the rehabilitation topics
+carry, so at Stable and at Mild they end in the self-care advice the corpus gives its other seven,
+and the two-step booking flow goes with the referral.
+
+The last five were found by the table rather than by the regex below, which reads notes as well as
+codes and so reads a denial as a mention. Four of the five say the event only in a sentence
+refusing it -- "no antecedent head injury", "no fever, recent head injury, seizures", "no acute
+intracranial hemorrhage", "if surgery was required" -- and the fifth, PT000417, has his amputation
+five months after the conversation that presents its rehabilitation, which no record-wide reading
+can see. A code cannot deny itself and carries its own date, which is why the table decides now.
 
 Measured and left alone:
 
@@ -82,6 +95,7 @@ from sampling.integrity_rules import PATIENT_OWN_CONDITION_TYPES
 # The same passage every claim about a record is read against, built once in the pass that reads
 # it most.
 from sampling.let_the_chat_name_a_condition_the_record_holds import _the_record_of
+from sampling.resample_inconsistent_segments import rebuild_session_tool_list
 from sampling.let_the_brief_say_what_the_segment_holds import (
     THE_DESTINATION_OPENS,
     the_clause_after,
@@ -89,6 +103,7 @@ from sampling.let_the_brief_say_what_the_segment_holds import (
 from schema.base import (
     AcuityLevel,
     ComorbidityBurden,
+    TriageOutcome,
     derive_complexity_tier,
     derive_triage_category,
 )
@@ -412,6 +427,56 @@ A_REHABILITATION_REPOINTED: Tuple[ARehabilitationRepointed, ...] = (
                       'Traumatic brain injury rehabilitation',
                       'Physiotherapy for post-surgical recovery',
                       'Disability, Rehabilitation & Physiotherapy', 'amputation'),
+    # Five more, found by asking the profile table instead of the chart's prose. The table now
+    # states what each rehabilitation needs, and `satisfies` reads a record's codes where the
+    # regex below reads its notes as well. Four of these five hold their event only in a sentence
+    # that denies it -- "no antecedent head injury", "no fever, recent head injury, seizures",
+    # "no acute intracranial hemorrhage", "if surgery was required" -- and a code cannot deny
+    # itself, which is why the table decides and the regex is only how the class was first found.
+    #
+    # Forty, with a post-polio residual paralysis and a chronic non-healing leg ulcer: her note
+    # raises physiotherapy only as what would follow an operation she never had. Her post-polio
+    # syndrome is coded at three visits, so a new presentation cannot be that; the pain a residual
+    # paralysis brings years later is what her chart grounds, which is the reading PT000056 took.
+    ARehabilitationRepointed('PT000060', 'S-002', 'SEG-01',
+                      'Physiotherapy for post-surgical recovery',
+                      'Chronic pain rehabilitation',
+                      'Disability, Rehabilitation & Physiotherapy', 'post-polio syndrome'),
+    # Forty, a boda-boda rider with a spastic diplegic cerebral palsy, whose two head scans were
+    # ordered to rule a bleed out and did. The palsy is coded three years before this session, so
+    # a new presentation cannot be that either, and spasticity is painful.
+    ARehabilitationRepointed('PT000117', 'S-006', 'SEG-03',
+                      'Traumatic brain injury rehabilitation',
+                      'Chronic pain rehabilitation',
+                      'Disability, Rehabilitation & Physiotherapy',
+                      'spastic diplegic cerebral palsy'),
+    # Fifteen, paraplegic from a traumatic spinal cord injury that her problem list and two of her
+    # visits record, so a new presentation cannot be the cord injury; the one visit of hers that
+    # mentions a head injury records its absence.
+    ARehabilitationRepointed('PT000224', 'S-013', 'SEG-01',
+                      'Traumatic brain injury rehabilitation',
+                      'Chronic pain rehabilitation',
+                      'Disability, Rehabilitation & Physiotherapy',
+                      'paraplegia from traumatic spinal cord injury'),
+    # Seventy-three, with a chronic post-stroke disability on his list and its hemiparesis coded
+    # five months after this session: the rehabilitation his own record asks for, and unreported
+    # at any visit this conversation could have seen.
+    ARehabilitationRepointed('PT000354', 'S-010', 'SEG-03',
+                      'Traumatic brain injury rehabilitation',
+                      'Post-stroke rehabilitation',
+                      'Disability, Rehabilitation & Physiotherapy',
+                      'chronic post-stroke disability'),
+    # Sixty-seven, and his amputation is real: a note five months after this conversation asks
+    # about a prosthesis for the leg he has lost. A record-wide reading grounds him and a dated
+    # one cannot, because the leg was still on the day he spoke. His orthostatic hypotension is
+    # coded four times from twenty months before it and a fall took him to clinic three weeks
+    # after, so the falls assessment those are the indication for is what his chart holds on the
+    # day. This is the one of the nineteen that a dating, rather than an absence, decides.
+    ARehabilitationRepointed('PT000417', 'S-001', 'SEG-01',
+                      'Amputee rehabilitation / prosthetic care',
+                      'Falls risk assessment in the elderly',
+                      'Geriatric & Elderly Care',
+                      'orthostatic hypotension in an older adult'),
 )
 
 
@@ -464,9 +529,11 @@ A_BRIEF_PHRASE_CORRECTED: Tuple[ABriefPhraseCorrected, ...] = (
 
 
 # What a chart must mention for a rehabilitation to have something to rehabilitate. The profile
-# table states a prerequisite for the rehabilitations that have one -- "Post-stroke rehabilitation"
-# is sampled only onto a record holding a stroke -- and states none for these two, there being no
-# prerequisite in it for a prior operation or a head injury.
+# table is the predicate now -- `Requirement.OPERATION`, `Requirement.AMPUTATION` and
+# `Requirement.HEAD_INJURY` say what these three need and `satisfies` reads a record's codes for
+# them. This reads the whole record, notes included, which is how the class was first found and
+# why it is kept: it says which charts mention the event at all. It cannot stand in for the table,
+# because a note mentions an event in order to rule it out just as readily as to record it.
 A_REHABILITATION_NEEDS: Dict[str, Any] = {
     "Physiotherapy for post-surgical recovery": re.compile(
         # "non-operative management" is a note saying the opposite, and one chart writes it with
@@ -586,6 +653,63 @@ def the_derived_fields_settled(segment: Dict[str, Any], burden: str) -> bool:
     return moved
 
 
+# `derive_mandatory_tools` gives the two-step booking flow to a referral and to nothing else, so a
+# segment whose outcome is no longer one of those drops it, and its session's list is rebuilt from
+# what its segments now ask for. Three of the nineteen rehabilitations move this way: a chronic
+# pain rehabilitation carries no routine floor, so at Stable and at Mild it ends in the self-care
+# advice the corpus gives its other seven. None of the three sessions holds a booking block or a
+# confirmed booking, so there is no booking itself to rebuild.
+THE_BOOKING_FLOW = ("check_appointment_availability", "schedule_appointment")
+THE_OUTCOMES_THAT_BOOK = frozenset({TriageOutcome.ROUTINE_CLINIC_REFERRAL.value,
+                                    TriageOutcome.URGENT_PHYSICIAN_REFERRAL.value})
+
+
+def the_booking_flow_dropped(segment: Dict[str, Any]) -> bool:
+    """Take the booking flow off a segment whose outcome no longer refers.
+
+    `booking_confirmed` goes with it: whether a slot was confirmed is a question about a referral,
+    and the corpus leaves it unanswered on all but one of its six hundred and ninety self-care
+    segments. The brief's closing clause is restated from these three fields, so it is rebuilt
+    after this and not before.
+
+    Args:
+        segment: The segment, whose mandatory tools and booking are corrected in place.
+
+    Returns:
+        `True` where anything was dropped.
+    """
+    if segment.get("expected_outcome") in THE_OUTCOMES_THAT_BOOK:
+        return False
+    held = list(segment.get("mandatory_tools") or [])
+    kept = [tool for tool in held if tool not in THE_BOOKING_FLOW]
+    if kept == held and segment.get("booking_confirmed") is None:
+        return False
+    segment["mandatory_tools"] = kept
+    segment["booking_confirmed"] = None
+    return True
+
+
+def the_tool_list_rebuilt(record: Dict[str, Any], sitting: Dict[str, Any]) -> bool:
+    """Bring a session's tool list to the union its own segments ask for, in place.
+
+    Filtering the list the session held is not enough: the union is in first-use order, so a tool
+    the first segment stops asking for does not keep the place that segment gave it.
+
+    Args:
+        record: The patient's conversations, which say which session is their first.
+        sitting: The session, whose tool list is corrected in place.
+
+    Returns:
+        `True` where the list moved.
+    """
+    sessions = record.get("sessions") or []
+    wanted = rebuild_session_tool_list(sitting, bool(sessions) and sitting is sessions[0])
+    if sitting.get("tool_list") == wanted:
+        return False
+    sitting["tool_list"] = wanted
+    return True
+
+
 def the_destination_restated(segment: Dict[str, Any]) -> bool:
     """Write the brief's closing clause as the segment's own outcome and tools have it.
 
@@ -665,6 +789,10 @@ def _settle(cohort: str, dry_run: bool) -> Dict[str, int]:
         segment = the_segment_at(sitting, row.segment) if sitting else None
         if segment is None:
             continue
+        # The follow-through below runs on every pass and not only on the one that moves the name:
+        # a re-point's booking and its closing clause are claims about the segment's own fields,
+        # and each of the three settles to nothing once they hold.
+        touched.append((row.mrn, sitting, segment))
         wanted = {"specific_condition_name": row.instead, "category": row.category}
         if all(segment.get(field) == value for field, value in wanted.items()):
             continue
@@ -672,7 +800,6 @@ def _settle(cohort: str, dry_run: bool) -> Dict[str, int]:
         count("a rehabilitation its chart has something to rehabilitate")
         count("a brief naming it",
               the_topic_renamed(sitting, row.segment, row.was, row.instead))
-        touched.append((row.mrn, sitting, segment))
     for row in A_GRADE_CORRECTED:
         sitting = the_session_at(seeds.get(row.mrn) or {}, row.session)
         segment = the_segment_at(sitting, row.segment) if sitting else None
@@ -702,9 +829,13 @@ def _settle(cohort: str, dry_run: bool) -> Dict[str, int]:
             continue
         segment["details"] = details.replace(row.was, row.instead)
         count("a brief describing a visit it no longer cites")
-    for mrn, _, segment in touched:
+    for mrn, sitting, segment in touched:
         if the_derived_fields_settled(segment, burdens[mrn]):
             count("a derived field brought with it")
+        if the_booking_flow_dropped(segment):
+            count("a booking flow its outcome no longer makes")
+        if the_tool_list_rebuilt(seeds.get(mrn) or {}, sitting):
+            count("a session tool list its segments ask for")
         if the_destination_restated(segment):
             count("a destination clause rebuilt")
     if counted and not dry_run:

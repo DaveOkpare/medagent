@@ -149,6 +149,11 @@ _REQUIREMENT_KEYWORDS: Dict[Requirement, Tuple[str, ...]] = {
     Requirement.IBD: ("inflammatory bowel", "crohn", "ulcerative colitis"),
     Requirement.MOOD_STABILIZER: ("bipolar",),
     Requirement.HYPOGLYCEMIA_RISK: ("diabet", "alcohol use"),
+    # Two of the three prerequisites that name an event. A record carries one as the state it
+    # left, so these are the words for that state and not for the event. The third, an operation,
+    # can be recorded by the bed alone and has a predicate of its own.
+    Requirement.AMPUTATION: ("amput", "limb loss", "absence of lower limb", "absence of upper limb"),
+    Requirement.HEAD_INJURY: ("head injury", "brain injury", "concussion", "skull fracture"),
 }
 _SERIOUS_ILLNESS_KEYWORDS = ("cancer", "carcinoma", "tumor", "leukemia", "lymphoma", "heart failure", "cardiomyopathy",
                              "kidney disease", "dialysis", "hiv", "cirrhosis", "obstructive pulmonary", "stroke", "dementia",
@@ -163,6 +168,13 @@ _NON_URBAN_RESIDENCE_PREFIXES = ("Rural", "Peri-Urban", "Urban Slum", "IDP")
 _PREGNANCY_EXPOSED_STATUSES = frozenset({"Currently pregnant", "Currently breastfeeding (post-delivery)",
                                          "History of prior pregnancy (not currently pregnant or breastfeeding)"})
 _INFANT_FEEDING_MAX_AGE = 2
+# An operation is coded two ways. Most charts name it -- "Rehabilitation after orthopaedic
+# surgery", "Personal history of a lower-limb fracture, internally fixed" -- and some record only
+# the bed it was done in. "operative" is not among the words: every note calls its patient
+# cooperative, and the charts that chose against an operation say so as "non-operative".
+_OPERATION_KEYWORDS = ("surger", "surgical", "internally fixed", "amput", "ectomy", "laparotom",
+                       "arthroplasty", "caesarean", "cesarean")
+_OPERATING_BED = "Surgical"
 
 
 def build_patient_context(patient: Dict[str, Any], emr_events: Sequence[Dict[str, Any]]) -> PatientContext:
@@ -198,6 +210,13 @@ def _is_conflict_or_displaced(patient: Dict[str, Any]) -> bool:
             and sociocultural["residence_type"].startswith(_NON_URBAN_RESIDENCE_PREFIXES))
 
 
+def _was_operated_on(context: PatientContext) -> bool:
+    """Whether the record holds an operation: one its codes name, or an admission to a theatre."""
+    return _mentions(context, _OPERATION_KEYWORDS) or any(
+        event["metadata"]["setting"].startswith(_OPERATING_BED)
+        for event in context.events_by_index.values())
+
+
 def satisfies(context: PatientContext, requirement: Requirement) -> bool:
     """Whether the patient's biodata or EMR supports a condition's stated prerequisite.
 
@@ -220,6 +239,7 @@ def satisfies(context: PatientContext, requirement: Requirement) -> bool:
         or _mentions(context, _IMMOBILITY_KEYWORDS),
         Requirement.PROXY: lambda: context.is_proxy,
         Requirement.CONFLICT_OR_DISPLACEMENT: lambda: _is_conflict_or_displaced(patient),
+        Requirement.OPERATION: lambda: _was_operated_on(context),
         Requirement.EXCESS_WEIGHT: lambda: is_overweight(patient),
         Requirement.OBESE: lambda: is_obese(patient),
     }
@@ -327,24 +347,28 @@ def _general_question_waivers(segment: Dict[str, Any], profile: ConditionProfile
                               age: float) -> FrozenSet[str]:
     """Which fit checks a curiosity question is exempt from.
 
-    An adult's question can concern anyone (a child's illness, a partner's pregnancy, a
-    neighbour's diagnosis), so no patient-fit check applies. A parent asking a general
-    health question on a child's account may raise an adult topic (a vaccine myth), so age
-    and sex are waived, but a premise about the patient themselves (a chronic illness, a
-    pregnancy) must still hold for the child.
+    A question asserts nothing about the asker, so a topic's prerequisite never applies to one:
+    anybody may ask what mastitis is, or what prosthetic care involves, and an eleven-year-old's
+    parent asking the second has not had a limb amputated. That is the line
+    `PATIENT_OWN_CONDITION_TYPES` draws everywhere else, and it holds at every age.
 
-    That waiver stops at topics that are themselves about a young person. A parent on a
-    child's account asking about contraception for minors, or about adolescent growth, is
-    asking about this child, so the child has to be near that age: the mother of a
-    seven-year-old is not asking either question.
+    An adult's question can concern anyone (a child's illness, a partner's pregnancy, a
+    neighbour's diagnosis), so no patient-fit check applies at all. On a child's account a parent
+    may likewise raise an adult topic -- a vaccine myth, a drug they have been offered -- so age
+    and sex are waived for them too.
+
+    That much stops at topics which are themselves about a young person. A parent on a child's
+    account asking about contraception for minors, or about adolescent growth, is asking about this
+    child, so the child has to be near that age: the mother of a seven-year-old is not asking
+    either question.
     """
     if segment["discussion_type"] != DT.EDUCATIONAL_INQUIRY.value:
         return frozenset()
-    if age >= ADULT_ASKER_MIN_AGE:
+    asked_about_anyone = age >= ADULT_ASKER_MIN_AGE or (
+        profile.kind in _QUESTION_KINDS and context.is_proxy and not _is_youth_topic(profile))
+    if asked_about_anyone:
         return frozenset({"age", "sex", "requirements", "region"})
-    if profile.kind in _QUESTION_KINDS and context.is_proxy and not _is_youth_topic(profile):
-        return frozenset({"age", "sex", "region"})
-    return frozenset({"region"})
+    return frozenset({"requirements", "region"})
 
 
 YOUTH_TOPIC_MAX_AGE = 24
