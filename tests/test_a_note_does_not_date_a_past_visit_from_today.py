@@ -21,7 +21,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from sampling.let_a_note_not_date_a_past_visit_from_today import (
     A_VISIT_RECALLED, COHORT_FILES, DATA_DIR, DAYS_IN, OLD_ENOUGH_TO_TELL, _when,
-    it_restates_the_notes_own_offset, the_gaps_behind, the_interval_dropped, the_note_settled)
+    it_restates_the_notes_own_offset, the_gaps_behind, the_interval_dropped, the_note_settled,
+    the_recap_of)
 
 THE_CHARTS = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
               for cohort, files in COHORT_FILES.items()}
@@ -115,12 +116,12 @@ def test_a_note_too_young_to_tell_is_left_alone() -> None:
     """Under a month the note's own age and the gap behind it cannot be told apart."""
     encounter = a_visit(2, "-10 days")
     encounter["note"]["note"]["subjective"] = "Well since the last visit 10 days ago."
-    assert the_note_settled(encounter, [encounter]) == 0
+    assert the_note_settled(encounter, [encounter], {}) == 0
 
 
 def test_a_note_with_no_date_is_passed_over() -> None:
     encounter = {"metadata": {"event_index": 2}, "note": {"note": {"subjective": "x"}}}
-    assert the_note_settled(encounter, [encounter]) == 0
+    assert the_note_settled(encounter, [encounter], {}) == 0
 
 
 def test_the_gaps_behind_a_visit_are_the_earlier_ones_only() -> None:
@@ -135,5 +136,44 @@ def test_a_visit_with_nothing_before_it_has_no_gaps() -> None:
 def test_a_note_is_settled_in_place_and_counted() -> None:
     encounters = [a_visit(1, "-500 days"), a_visit(2, "-450 days")]
     encounters[1]["note"]["note"]["subjective"] = "Well since her last review 15 months ago."
-    assert the_note_settled(encounters[1], encounters) == 1
+    assert the_note_settled(encounters[1], encounters, {}) == 1
     assert encounters[1]["note"]["note"]["subjective"] == "Well since her last review."
+
+
+def test_a_recap_carries_the_same_claim_and_is_settled_too() -> None:
+    """Two recaps said a visit a month old was "last seen 1 month ago"."""
+    encounters = [a_visit(1, "-36 days"), a_visit(20, "-30 days")]
+    patient = {"expected_event_timeline": [
+        {"event_index": 20,
+         "encounter_summary": "Seen with rheumatoid arthritis, last seen 1 month ago. No ulcers."}]}
+    assert the_note_settled(encounters[1], encounters, patient) == 1
+    assert patient["expected_event_timeline"][0]["encounter_summary"] == (
+        "Seen with rheumatoid arthritis. No ulcers.")
+
+
+def test_a_clause_that_is_only_a_verb_goes_with_its_interval() -> None:
+    """"last seen" has no subject once the figure goes, so the comma and the clause go too."""
+    passage = "On methotrexate, last seen 1 month ago. No mouth ulcers."
+    assert the_interval_dropped(passage, 30.0, []) == ("On methotrexate. No mouth ulcers.", 1)
+
+
+def test_a_clause_with_a_noun_in_it_keeps_its_words() -> None:
+    passage = "On presentation (approximately 8 months ago), the patient reported fever."
+    assert the_interval_dropped(passage, 241.0, []) == (
+        "On presentation, the patient reported fever.", 1)
+
+
+def test_a_presentation_is_as_much_a_visit_as_a_review_is() -> None:
+    """PT000311's fault hid behind a noun the first reading did not ask for."""
+    passage = "Identical to the presentation 10 months ago. She applied the cream."
+    assert the_interval_dropped(passage, 300.0, []) == (
+        "Identical to the presentation. She applied the cream.", 1)
+
+
+def test_the_recap_of_a_visit_is_found_by_its_index() -> None:
+    patient = {"expected_event_timeline": [{"event_index": 4, "encounter_summary": "A summary."}]}
+    assert the_recap_of(patient, 4) == patient["expected_event_timeline"][0]
+
+
+def test_a_visit_the_timeline_does_not_summarise_has_no_recap() -> None:
+    assert the_recap_of({"expected_event_timeline": [{"event_index": 4}]}, 9) is None
