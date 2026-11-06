@@ -15,12 +15,15 @@ from sampling.let_a_severe_dehydration_be_resuscitated import (
     AN_ADULT_DOSE_FROM,
     A_CRYSTALLOID,
     A_SINGLE_ADULT_DOSE,
+    THE_ADULT_SINGLE_DOSE,
     THE_FIRST_HALF_HOUR,
     THE_FLUID_PHRASE_RESTATED,
     THE_NEXT_TWO_AND_A_HALF,
     severely_dehydrated_cholera,
     settled,
+    the_adult_dose_for,
     the_antibiotic_set,
+    the_dose_restated,
     the_resuscitation_set,
 )
 
@@ -165,28 +168,45 @@ def test_no_replacement_contains_the_phrase_it_replaces():
 
 # ---- the antibiotic -----------------------------------------------------------------------------
 
-def test_every_adults_doxycycline_is_the_single_adult_dose(corpus):
+def test_every_adults_single_dose_antibiotic_is_the_adult_dose(corpus):
+    """Doxycycline at three hundred milligrams and azithromycin at a gram, from twelve years up."""
     patients, _ = corpus
     off = []
     for mrn, visit in the_severe_visits(corpus):
         age = patients[mrn].get("age")
+        if not isinstance(age, (int, float)) or age < AN_ADULT_DOSE_FROM:
+            continue
         for one in visit.get("medications") or ():
-            if "doxycyc" in str(one.get("drug_name", "")).lower() \
-                    and isinstance(age, (int, float)) and age >= AN_ADULT_DOSE_FROM \
-                    and one["dosage"] != A_SINGLE_ADULT_DOSE:
-                off.append(f"{mrn} ev{visit['metadata']['event_index']} {one['dosage']}")
+            wanted = the_adult_dose_for(one)
+            if wanted is not None and one["dosage"] != wanted:
+                off.append(f"{mrn} ev{visit['metadata']['event_index']} "
+                           f"{one['drug_name']} {one['dosage']}")
     assert off == [], off
 
 
-def test_a_childs_doxycycline_is_left_to_its_own_weight(corpus):
+def test_a_childs_single_dose_antibiotic_is_left_to_its_own_weight(corpus):
     """Below twelve the dose is milligrams per kilogram, and the pass does not touch it."""
     patients, _ = corpus
     for mrn, visit in the_severe_visits(corpus):
         age = patients[mrn].get("age")
         if isinstance(age, (int, float)) and age < AN_ADULT_DOSE_FROM:
             for one in visit.get("medications") or ():
-                if "doxycyc" in str(one.get("drug_name", "")).lower():
-                    assert one["dosage"] <= A_SINGLE_ADULT_DOSE
+                wanted = the_adult_dose_for(one)
+                if wanted is not None:
+                    assert one["dosage"] <= wanted, (mrn, one["drug_name"], one["dosage"])
+
+
+def test_no_prose_in_the_cohort_states_an_antibiotic_per_kilogram(corpus):
+    """An adult's dose is flat, so a per-kilogram statement beside it is the rule that was wrong."""
+    said = []
+    for mrn, visit in the_severe_visits(corpus):
+        for field, value in ((visit.get("note") or {}).get("note") or {}).items():
+            if not isinstance(value, str):
+                continue
+            for stem in THE_ADULT_SINGLE_DOSE:
+                if re.search(rf"{stem}\w*\s+\d+(?:\.\d+)?\s*mg\s*/\s*kg", value, re.I):
+                    said.append(f"{mrn} ev{visit['metadata']['event_index']} {field}")
+    assert said == [], said
 
 
 # ---- the timeline -------------------------------------------------------------------------------
@@ -277,24 +297,76 @@ def test_the_two_orders_the_pass_writes_are_the_guideline():
 
 def test_a_childs_antibiotic_is_not_raised():
     visit = a_severe_visit([{"drug_name": "doxycycline", "dosage": 60.0, "dosage_unit": "mg"}])
-    assert the_antibiotic_set(visit, 4) is False
+    assert the_antibiotic_set(visit, 4) == ()
     assert visit["medications"][0]["dosage"] == 60.0
 
 
 def test_an_adults_antibiotic_is_raised_once():
     visit = a_severe_visit([{"drug_name": "doxycycline", "dosage": 125.0, "dosage_unit": "mg"}])
-    assert the_antibiotic_set(visit, 31) is True
-    assert the_antibiotic_set(visit, 31) is False
+    assert the_antibiotic_set(visit, 31) == (("doxycycline", 125.0, 300.0),)
+    assert the_antibiotic_set(visit, 31) == ()
+
+
+def test_an_adults_azithromycin_is_raised_to_the_gram():
+    visit = a_severe_visit([{"drug_name": "azithromycin", "dosage": 450.0, "dosage_unit": "mg"}])
+    assert the_antibiotic_set(visit, 62) == (("azithromycin", 450.0, 1000.0),)
+    assert visit["medications"][0]["dosage"] == 1000.0
 
 
 def test_an_antibiotic_already_at_the_adult_dose_is_left_alone():
     visit = a_severe_visit([{"drug_name": "doxycycline", "dosage": 300.0, "dosage_unit": "mg"}])
-    assert the_antibiotic_set(visit, 31) is False
+    assert the_antibiotic_set(visit, 31) == ()
+
+
+def test_an_antibiotic_above_the_adult_dose_is_not_lowered():
+    visit = a_severe_visit([{"drug_name": "azithromycin", "dosage": 1500.0, "dosage_unit": "mg"}])
+    assert the_antibiotic_set(visit, 31) == ()
+
+
+def test_a_dose_written_per_kilogram_is_not_read_as_milligrams():
+    """Raising 2 mg/kg to 300 would leave the unit saying something the figure no longer means."""
+    order = {"drug_name": "doxycycline", "dosage": 2.0, "dosage_unit": "mg/kg"}
+    assert the_adult_dose_for(order) is None
+    assert the_antibiotic_set(a_severe_visit([order]), 31) == ()
+
+
+def test_another_drug_entirely_has_no_adult_single_dose():
+    assert the_adult_dose_for({"drug_name": "paracetamol", "dosage": 500.0,
+                               "dosage_unit": "mg"}) is None
 
 
 def test_an_age_the_record_does_not_give_raises_nothing():
     visit = a_severe_visit([{"drug_name": "doxycycline", "dosage": 125.0, "dosage_unit": "mg"}])
-    assert the_antibiotic_set(visit, None) is False
+    assert the_antibiotic_set(visit, None) == ()
+
+
+def test_the_prose_follows_the_dose_that_moved():
+    visit = a_severe_visit([{"drug_name": "azithromycin", "dosage": 450.0, "dosage_unit": "mg"}])
+    visit["note"] = {"note": {"daily_notes": "Azithromycin 450 mg given orally once, then fluids."}}
+    moved = the_antibiotic_set(visit, 62)
+    assert the_dose_restated(visit, moved) == 1
+    assert visit["note"]["note"]["daily_notes"].startswith("Azithromycin 1000 mg given orally once")
+
+
+def test_the_prose_follows_a_dose_stated_per_kilogram():
+    """PT000030's note states the paediatric rule itself, which an adult's flat dose replaces."""
+    visit = a_severe_visit([{"drug_name": "azithromycin", "dosage": 900.0, "dosage_unit": "mg"}])
+    visit["note"] = {"note": {"reason": "azithromycin 20 mg/kg given on arrival"}}
+    moved = the_antibiotic_set(visit, 13)
+    assert the_dose_restated(visit, moved) == 1
+    assert visit["note"]["note"]["reason"] == "azithromycin 1000 mg given on arrival"
+
+
+def test_prose_naming_the_drug_without_a_dose_is_left_alone():
+    visit = a_severe_visit([{"drug_name": "azithromycin", "dosage": 450.0, "dosage_unit": "mg"}])
+    visit["note"] = {"note": {"reason": "azithromycin given, and potassium chloride 600 mg PO"}}
+    assert the_dose_restated(visit, the_antibiotic_set(visit, 62)) == 0
+
+
+def test_a_dose_that_did_not_move_restates_nothing():
+    visit = a_severe_visit([{"drug_name": "azithromycin", "dosage": 1000.0, "dosage_unit": "mg"}])
+    visit["note"] = {"note": {"daily_notes": "azithromycin 1000 mg once"}}
+    assert the_dose_restated(visit, the_antibiotic_set(visit, 62)) == 0
 
 
 def test_a_patient_with_no_cholera_is_left_alone():

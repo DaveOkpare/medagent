@@ -22,19 +22,28 @@ milligrams per kilogram of PT000985's 62.7 kg is the hundred and twenty-five mil
 carries, and EV000485's and PT001135's are the same arithmetic. The other three, at twelve, thirteen
 and sixteen, are old enough and heavy enough for the adult dose.
 
+Seven single-dose azithromycins fall below the adult gram in the same way, in patients of thirteen
+to eighty-seven: PT000788's four hundred and fifty milligrams is six and a half per kilogram of a
+67.6 kg man, and three others are twenty milligrams per kilogram of a thirteen- or fourteen-year-old
+who is old enough for the flat dose. PT000030's note states the per-kilogram rule outright. Each
+dose is quoted again in the visit's own prose and in its timeline highlight, so both follow the
+order.
+
 What this leaves: the twenty-nine visits coding some or moderate dehydration, which are oral
-rehydration cases and take no intravenous bolus, and every doxycycline at three hundred milligrams,
-which is right.
+rehydration cases and take no intravenous bolus, every doxycycline at three hundred milligrams and
+every azithromycin at a gram, which are right, and the twenty-two azithromycins at five hundred
+milligrams once daily for enteric fever, which are a different regimen in a different illness.
 
 Usage:
-    python src/sampling/let_a_cholera_admission_be_resuscitated.py [--dry-run]
+    python src/sampling/let_a_severe_dehydration_be_resuscitated.py [--dry-run]
 """
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, NamedTuple, Tuple
+from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -76,6 +85,14 @@ THE_HIGHLIGHTS = ("Ringer's lactate 30 mL/kg once only",
 # The adult single dose, and the age from which a patient takes it.
 A_SINGLE_ADULT_DOSE = 300.0
 AN_ADULT_DOSE_FROM = 12
+# The single-dose antibiotics a severe dehydration takes, and the flat dose each is given at from
+# twelve years old. GTFCC's 2024 flowchart puts doxycycline at 300 mg and azithromycin at 1 g from
+# twelve up, and both per kilogram below it, which is what the corpus's own orders already say:
+# eleven adult azithromycins carry a gram and three children's sit within a milligram of 20 mg/kg.
+THE_ADULT_SINGLE_DOSE = {"doxycyc": A_SINGLE_ADULT_DOSE, "azithro": 1000.0}
+# A dose stated per kilogram is not a dose in milligrams, and raising one would leave its unit
+# saying something else. Every one of the corpus's 238 such orders is written in milligrams.
+AS_A_DOSE_IS_WRITTEN = "mg"
 
 # How each note words the flat order, and the schedule in its place. Generated from the corpus's
 # own spans so that no narrow no-break space is retyped, then read back one by one.
@@ -222,13 +239,18 @@ THE_FLUID_PHRASE_RESTATED: Tuple[Tuple[str, int, str, str], ...] = (
 )
 
 
-class AnUnderdosedAntibiotic(NamedTuple):
-    """One doxycycline below the adult single dose, with the age that settles it."""
+class ADoseMoved(NamedTuple):
+    """One antibiotic dose brought up to the adult single dose.
 
-    mrn: str
-    event_index: int
+    Attributes:
+        drug: The name the order carries, which is how the dose is found in the prose.
+        was: The dose the order held.
+        now: The dose it holds.
+    """
+
+    drug: str
     was: float
-    age: int
+    now: float
 
 
 def severely_dehydrated_cholera(encounter: Dict[str, Any]) -> bool:
@@ -296,25 +318,69 @@ def the_phrase_restated(encounter: Dict[str, Any], mrn: str) -> int:
     return moved
 
 
-def the_antibiotic_set(encounter: Dict[str, Any], age: Any) -> bool:
-    """Bring a doxycycline up to the adult single dose where the patient takes one.
+def the_adult_dose_for(order: Dict[str, Any]) -> Optional[float]:
+    """The flat adult dose an order's drug is given at, where it is one of the single-dose two.
+
+    Args:
+        order: The medication order.
+
+    Returns:
+        That dose, or `None` where the drug is another one or the order is not in milligrams.
+    """
+    if str(order.get("dosage_unit")) != AS_A_DOSE_IS_WRITTEN:
+        return None
+    named = str(order.get("drug_name", "")).lower()
+    return next((dose for stem, dose in THE_ADULT_SINGLE_DOSE.items() if stem in named), None)
+
+
+def the_antibiotic_set(encounter: Dict[str, Any], age: Any) -> Tuple[ADoseMoved, ...]:
+    """Bring each single-dose antibiotic up to the adult dose where the patient takes one.
 
     Args:
         encounter: The visit, corrected in place.
         age: The patient's age.
 
     Returns:
-        Whether a dose had to move.
+        The doses that moved, so that the prose quoting them can follow.
     """
     if not isinstance(age, (int, float)) or age < AN_ADULT_DOSE_FROM:
-        return False
-    moved = False
+        return ()
+    moved = []
     for order in encounter.get("medications") or ():
-        if "doxycyc" in str(order.get("drug_name", "")).lower() \
-                and (order.get("dosage") or 0) < A_SINGLE_ADULT_DOSE:
-            order["dosage"] = A_SINGLE_ADULT_DOSE
-            moved = True
-    return moved
+        wanted = the_adult_dose_for(order)
+        if wanted is None or (order.get("dosage") or 0) >= wanted:
+            continue
+        moved.append(ADoseMoved(str(order.get("drug_name")), float(order["dosage"]), wanted))
+        order["dosage"] = wanted
+    return tuple(moved)
+
+
+def the_dose_restated(encounter: Dict[str, Any], moved: Sequence[ADoseMoved]) -> int:
+    """Rewrite each dose a visit's own prose quotes for an order that has moved, in place.
+
+    The span is built from the order rather than written by hand, because the prose names the drug
+    capitalised or not and states the dose it is replacing either in milligrams or per kilogram.
+
+    Args:
+        encounter: The visit, whose note is corrected in place.
+        moved: The doses that moved.
+
+    Returns:
+        How many passages were rewritten.
+    """
+    note = (encounter.get("note") or {}).get("note") or {}
+    changed = 0
+    for row in moved:
+        quoted = re.compile(rf"({re.escape(row.drug)}\s+)"
+                            rf"(?:{row.was:g}\s*mg|\d+(?:\.\d+)?\s*mg\s*/\s*kg)", re.I)
+        for field, value in note.items():
+            if not isinstance(value, str):
+                continue
+            written, took = quoted.subn(rf"\g<1>{row.now:g} mg", value)
+            if took:
+                note[field] = written
+                changed += took
+    return changed
 
 
 def the_highlights_rebuilt(patient: Dict[str, Any], encounter: Dict[str, Any]) -> bool:
@@ -334,14 +400,16 @@ def the_highlights_rebuilt(patient: Dict[str, Any], encounter: Dict[str, Any]) -
         said = entry.setdefault("key_highlights", {}).setdefault("medication_highlights", [])
         kept = [one for one in said
                 if not any(word in one.lower() for word in A_CRYSTALLOID)
-                and "doxycycline" not in one.lower()]
+                and not any(stem in one.lower() for stem in THE_ADULT_SINGLE_DOSE)]
         # Read the antibiotic's highlight off the order rather than assuming it: two of the
         # fifty-five run once daily rather than once only, and the name is capitalised either way.
-        doxy = [f"{one['drug_name']} {int(one['dosage'])} {one['dosage_unit']}"
-                f" {one['frequency']}"
-                for one in encounter.get("medications") or ()
-                if "doxycyc" in str(one.get("drug_name", "")).lower()]
-        wanted = kept + list(THE_HIGHLIGHTS) + doxy
+        # It lands after the two crystalloids, which is where the doxycycline visits already carry
+        # theirs, so every resuscitated visit ends up reading in the one order.
+        antibiotics = [f"{one['drug_name']} {int(one['dosage'])} {one['dosage_unit']}"
+                       f" {one['frequency']}"
+                       for one in encounter.get("medications") or ()
+                       if the_adult_dose_for(one) is not None]
+        wanted = kept + list(THE_HIGHLIGHTS) + antibiotics
         if said == wanted:
             return False
         said[:] = wanted
@@ -371,8 +439,9 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
         count("a resuscitation the dehydration asks for", the_resuscitation_set(encounter))
         count("a plan worded as the schedule it orders",
               the_phrase_restated(encounter, patient["mrn_no"]))
-        count("a doxycycline at the adult single dose",
-              the_antibiotic_set(encounter, patient.get("age")))
+        dosed = the_antibiotic_set(encounter, patient.get("age"))
+        count("an antibiotic at the adult single dose", len(dosed))
+        count("a passage restating a dose that moved", the_dose_restated(encounter, dosed))
         count("a timeline highlight reading the orders back",
               the_highlights_rebuilt(patient, encounter))
     return counted
