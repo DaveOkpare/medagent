@@ -1,0 +1,304 @@
+"""A cholera admission is resuscitated.
+
+Covers `let_a_cholera_admission_be_resuscitated`. The checks read the orders, the notes and the
+timeline of every cholera visit in the corpus, not the roster, because the rule is a rule and not
+a list: severe dehydration takes a hundred millilitres per kilogram inside three hours.
+"""
+
+import json
+import pathlib
+import re
+
+import pytest
+
+from sampling.let_a_cholera_admission_be_resuscitated import (
+    AN_ADULT_DOSE_FROM,
+    A_CRYSTALLOID,
+    A_SINGLE_ADULT_DOSE,
+    THE_FIRST_HALF_HOUR,
+    THE_FLUID_PHRASE_RESTATED,
+    THE_NEXT_TWO_AND_A_HALF,
+    severely_dehydrated_cholera,
+    settled,
+    the_antibiotic_set,
+    the_resuscitation_set,
+)
+
+DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
+# Fifty-five cholera visits are graded Severe or Life Threatening. Forty-five say "severe
+# dehydration" in the diagnosis and ten say only "Cholera"; one of the fifty-five was already
+# dosed per kilogram and fifty-four were not.
+A_SEVERE_CHOLERA_ADMISSION = 55
+A_CRYSTALLOID_PHRASE = re.compile(
+    r"(?:Ringer|Hartmann|normal saline)\S{0,3}(?:s)? ?(?:lactate|saline)?[^.;]{0,90}", re.I)
+A_VOLUME = re.compile(r"\d[\d\s\u202f,]*\s*m[lL]\b")
+# A per-kilogram dose, written either way the corpus writes it.
+PER_KILOGRAM = ("mL/kg", "ml/kg", "mL per kilogram", "ml per kilogram")
+# Day six of EV000010's stay tapers the maintenance drip, and PT001011 runs one at 125 mL an
+# hour once the bolus is in. Neither is the resuscitation.
+A_MAINTENANCE_TAPER = ("tapered", "reduced to", "mL/hr", "mL/h)", "mL per hour")
+
+
+def a_flat_crystalloid_volume(written):
+    """Every phrase naming a crystalloid by a flat millilitre volume rather than per kilogram."""
+    for found in A_CRYSTALLOID_PHRASE.finditer(written):
+        said = found.group(0)
+        if any(word in said for word in PER_KILOGRAM):
+            continue
+        if any(word in said for word in A_MAINTENANCE_TAPER):
+            continue
+        if A_VOLUME.search(said):
+            yield said
+
+
+@pytest.fixture(scope="module")
+def corpus():
+    patients = {one["mrn_no"]: one
+                for one in json.loads((DATA_DIR / "patients.json").read_text(encoding="utf-8"))}
+    patients.update({one["mrn_no"]: one for one in
+                     json.loads((DATA_DIR / "patient_eval.json").read_text(encoding="utf-8"))})
+    charts = json.loads((DATA_DIR / "emr.json").read_text(encoding="utf-8"))
+    charts.update(json.loads((DATA_DIR / "emr_eval.json").read_text(encoding="utf-8")))
+    return patients, charts
+
+
+def the_severe_visits(corpus):
+    patients, charts = corpus
+    return [(mrn, visit) for mrn, chart in charts.items() for visit in chart
+            if severely_dehydrated_cholera(visit)]
+
+
+def the_crystalloid_of(visit):
+    return [one for one in visit.get("medications") or ()
+            if any(word in str(one.get("drug_name", "")).lower() for word in A_CRYSTALLOID)
+            and one.get("route") == "intravenous"]
+
+
+# ---- the resuscitation ---------------------------------------------------------------------------
+
+def test_the_corpus_holds_the_admissions_the_docstring_counts(corpus):
+    assert len(the_severe_visits(corpus)) == A_SEVERE_CHOLERA_ADMISSION
+
+
+def test_every_severe_admission_is_dosed_per_kilogram(corpus):
+    off = [f"{mrn} ev{visit['metadata']['event_index']}"
+           for mrn, visit in the_severe_visits(corpus)
+           if [one["dosage_unit"] for one in the_crystalloid_of(visit)] != ["mL/kg", "mL/kg"]]
+    assert off == [], off
+
+
+def test_every_severe_admission_runs_a_hundred_millilitres_a_kilogram(corpus):
+    for mrn, visit in the_severe_visits(corpus):
+        given = sorted(one["dosage"] for one in the_crystalloid_of(visit))
+        assert given == [30.0, 70.0], (mrn, given)
+        assert sum(given) == 100.0
+
+
+def test_the_first_order_runs_over_the_first_half_hour(corpus):
+    for mrn, visit in the_severe_visits(corpus):
+        first = next(one for one in the_crystalloid_of(visit) if one["dosage"] == 30.0)
+        assert first["frequency"] == "once only"
+        assert "30 minutes" in first["duration"]
+
+
+def test_the_second_order_runs_over_the_next_two_and_a_half_hours(corpus):
+    for mrn, visit in the_severe_visits(corpus):
+        second = next(one for one in the_crystalloid_of(visit) if one["dosage"] == 70.0)
+        assert second["frequency"] == "continuous infusion"
+        assert "2.5 hours" in second["duration"]
+
+
+def test_no_severe_admission_still_carries_a_flat_volume_of_crystalloid(corpus):
+    off = []
+    for mrn, visit in the_severe_visits(corpus):
+        for one in visit.get("medications") or ():
+            if any(w in str(one.get("drug_name", "")).lower() for w in A_CRYSTALLOID) \
+                    and one.get("dosage_unit") == "mL":
+                off.append(f"{mrn} ev{visit['metadata']['event_index']}")
+    assert off == [], off
+
+
+def test_the_oral_rehydration_salts_are_kept(corpus):
+    """The bolus is added beside the salts, not in place of them."""
+    kept = [one for mrn, visit in the_severe_visits(corpus)
+            for one in visit.get("medications") or ()
+            if "rehydration salts" in str(one.get("drug_name", "")).lower()]
+    assert len(kept) > 30
+
+
+# ---- the notes ----------------------------------------------------------------------------------
+
+def test_no_severe_admissions_note_quotes_a_flat_volume_of_crystalloid(corpus):
+    """The one exception is a volume belonging to the oral salts, which the regex cannot see."""
+    off = []
+    for mrn, visit in the_severe_visits(corpus):
+        for field, written in visit["note"]["note"].items():
+            if not isinstance(written, str):
+                continue
+            for said in a_flat_crystalloid_volume(written):
+                if "rehydration s" in said or "ORS" in said:
+                    continue
+                off.append(f"{mrn} ev{visit['metadata']['event_index']} [{field}] {said[:70]}")
+    assert off == [], off
+
+
+@pytest.mark.parametrize("row", THE_FLUID_PHRASE_RESTATED,
+                         ids=lambda row: f"{row[0]}-{row[1]}")
+def test_every_phrase_row_has_been_applied(corpus, row):
+    mrn, index, was, instead = row
+    _, charts = corpus
+    visit = next(one for one in charts[mrn] if one["metadata"]["event_index"] == index)
+    written = " ".join(str(one) for one in visit["note"]["note"].values()
+                       if isinstance(one, str))
+    assert was not in written
+    assert instead in written
+
+
+def test_no_replacement_contains_the_phrase_it_replaces():
+    for _, _, was, instead in THE_FLUID_PHRASE_RESTATED:
+        assert was not in instead
+
+
+# ---- the antibiotic -----------------------------------------------------------------------------
+
+def test_every_adults_doxycycline_is_the_single_adult_dose(corpus):
+    patients, _ = corpus
+    off = []
+    for mrn, visit in the_severe_visits(corpus):
+        age = patients[mrn].get("age")
+        for one in visit.get("medications") or ():
+            if "doxycyc" in str(one.get("drug_name", "")).lower() \
+                    and isinstance(age, (int, float)) and age >= AN_ADULT_DOSE_FROM \
+                    and one["dosage"] != A_SINGLE_ADULT_DOSE:
+                off.append(f"{mrn} ev{visit['metadata']['event_index']} {one['dosage']}")
+    assert off == [], off
+
+
+def test_a_childs_doxycycline_is_left_to_its_own_weight(corpus):
+    """Below twelve the dose is milligrams per kilogram, and the pass does not touch it."""
+    patients, _ = corpus
+    for mrn, visit in the_severe_visits(corpus):
+        age = patients[mrn].get("age")
+        if isinstance(age, (int, float)) and age < AN_ADULT_DOSE_FROM:
+            for one in visit.get("medications") or ():
+                if "doxycyc" in str(one.get("drug_name", "")).lower():
+                    assert one["dosage"] <= A_SINGLE_ADULT_DOSE
+
+
+# ---- the timeline -------------------------------------------------------------------------------
+
+def test_the_timeline_reads_the_orders_back(corpus):
+    patients, _ = corpus
+    for mrn, visit in the_severe_visits(corpus):
+        entry = next((one for one in patients[mrn].get("expected_event_timeline") or ()
+                      if one["event_index"] == visit["metadata"]["event_index"]), None)
+        if entry is None:
+            continue
+        said = entry["key_highlights"]["medication_highlights"]
+        assert "Ringer's lactate 30 mL/kg once only" in said, (mrn, said)
+        assert "Ringer's lactate 70 mL/kg continuous infusion" in said, (mrn, said)
+        assert not any(re.search(r"\d[\d\s,]*\s*mL\b(?!/kg)", one) for one in said
+                       if "ringer" in one.lower()), (mrn, said)
+
+
+# ---- what the pass leaves alone -----------------------------------------------------------------
+
+def test_a_cholera_its_severity_does_not_grade_as_grave_is_left_alone(corpus):
+    """Nineteen visits are graded Moderate or below; the pass writes them no bolus of its own.
+
+    Ten of them do carry an intravenous crystalloid, which a patient who cannot drink may need,
+    and the point is that none of them carries the pass's per-kilogram pair.
+    """
+    _, charts = corpus
+    for mrn, chart in charts.items():
+        for visit in chart:
+            named = " ".join(one["name"].lower() for one in visit["metadata"]["diagnoses"])
+            if "cholera" not in named or severely_dehydrated_cholera(visit):
+                continue
+            given = sorted(one["dosage"] for one in the_crystalloid_of(visit)
+                           if one.get("dosage_unit") == "mL/kg")
+            assert given != [30.0, 70.0], (mrn, visit["metadata"]["event_index"])
+
+
+def test_a_visit_that_is_not_cholera_is_not_touched():
+    visit = {"metadata": {"event_index": 1, "diagnoses": [{"name": "Severe dehydration"}]}}
+    assert severely_dehydrated_cholera(visit) is False
+
+
+def test_a_cholera_without_severe_dehydration_is_not_touched():
+    visit = {"metadata": {"event_index": 1,
+                          "diagnoses": [{"name": "Cholera with some dehydration"}]}}
+    assert severely_dehydrated_cholera(visit) is False
+
+
+# ---- the helpers --------------------------------------------------------------------------------
+
+def a_severe_visit(orders):
+    return {"metadata": {"event_index": 1,
+                         "diagnoses": [{"name": "Cholera with severe dehydration"}]},
+            "medications": list(orders), "note": {"note": {}}}
+
+
+def test_the_resuscitation_replaces_a_flat_order():
+    visit = a_severe_visit([{"drug_name": "Ringer's lactate", "dosage": 1000.0,
+                             "dosage_unit": "mL", "route": "intravenous"}])
+    assert the_resuscitation_set(visit) is True
+    assert [one["dosage"] for one in visit["medications"]] == [30.0, 70.0]
+
+
+def test_the_resuscitation_reports_nothing_the_second_time():
+    visit = a_severe_visit([{"drug_name": "Ringer's lactate", "dosage": 1000.0,
+                             "dosage_unit": "mL", "route": "intravenous"}])
+    assert the_resuscitation_set(visit) is True
+    assert the_resuscitation_set(visit) is False
+
+
+def test_the_resuscitation_is_added_where_there_was_no_fluid():
+    visit = a_severe_visit([])
+    assert the_resuscitation_set(visit) is True
+    assert len(visit["medications"]) == 2
+
+
+def test_an_oral_crystalloid_is_not_mistaken_for_a_bolus():
+    visit = a_severe_visit([{"drug_name": "oral rehydration salts", "dosage": 200.0,
+                             "dosage_unit": "mL", "route": "oral"}])
+    the_resuscitation_set(visit)
+    assert visit["medications"][0]["drug_name"] == "oral rehydration salts"
+
+
+def test_the_two_orders_the_pass_writes_are_the_guideline():
+    assert (THE_FIRST_HALF_HOUR["dosage"], THE_NEXT_TWO_AND_A_HALF["dosage"]) == (30.0, 70.0)
+    assert THE_FIRST_HALF_HOUR["route"] == THE_NEXT_TWO_AND_A_HALF["route"] == "intravenous"
+
+
+def test_a_childs_antibiotic_is_not_raised():
+    visit = a_severe_visit([{"drug_name": "doxycycline", "dosage": 60.0, "dosage_unit": "mg"}])
+    assert the_antibiotic_set(visit, 4) is False
+    assert visit["medications"][0]["dosage"] == 60.0
+
+
+def test_an_adults_antibiotic_is_raised_once():
+    visit = a_severe_visit([{"drug_name": "doxycycline", "dosage": 125.0, "dosage_unit": "mg"}])
+    assert the_antibiotic_set(visit, 31) is True
+    assert the_antibiotic_set(visit, 31) is False
+
+
+def test_an_antibiotic_already_at_the_adult_dose_is_left_alone():
+    visit = a_severe_visit([{"drug_name": "doxycycline", "dosage": 300.0, "dosage_unit": "mg"}])
+    assert the_antibiotic_set(visit, 31) is False
+
+
+def test_an_age_the_record_does_not_give_raises_nothing():
+    visit = a_severe_visit([{"drug_name": "doxycycline", "dosage": 125.0, "dosage_unit": "mg"}])
+    assert the_antibiotic_set(visit, None) is False
+
+
+def test_a_patient_with_no_cholera_is_left_alone():
+    assert settled({"mrn_no": "PT000001"},
+                   [{"metadata": {"event_index": 1, "diagnoses": [{"name": "Malaria"}]}}]) == {}
+
+
+def test_the_pass_reports_nothing_against_the_corpus_as_it_stands(corpus):
+    patients, charts = corpus
+    for mrn, _ in the_severe_visits(corpus):
+        assert settled(patients[mrn], charts[mrn]) == {}

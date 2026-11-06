@@ -178,13 +178,18 @@ def test_the_splits_the_docstring_counted_sum_to_the_class():
 # seven, eight and nine once the diabetes those visits treated was read out of a record whose
 # problem list registers the non-diabetic neuropathy and whose other five glucoses are normal.
 WITHDRAWN_SINCE_THE_CENSUS = 9
+# And sixty-two arrived with `let_a_cholera_admission_be_resuscitated`, which gave each of the
+# fifty-five cholera admissions its severity grades as grave two orders where it had one flat
+# volume or none: a hundred and ten highlights in, forty-eight flat ones out.
+ADDED_BY_THE_CHOLERA_RESUSCITATION = 62
 
 
 def test_the_corpus_holds_the_highlights_the_docstring_counted():
     counted = sum(len((entry.get("key_highlights") or {}).get("medication_highlights") or ())
                   for cohort, patient, _ in the_timelines() if cohort != "pilot"
                   for entry in patient.get("expected_event_timeline") or ())
-    assert counted == MEDICATION_HIGHLIGHTS - WITHDRAWN_SINCE_THE_CENSUS
+    assert counted == (MEDICATION_HIGHLIGHTS - WITHDRAWN_SINCE_THE_CENSUS
+                       + ADDED_BY_THE_CHOLERA_RESUSCITATION)
 
 
 def test_no_medication_highlight_denies_the_order_it_quotes():

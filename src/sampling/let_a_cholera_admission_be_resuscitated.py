@@ -1,0 +1,326 @@
+"""
+Resuscitates the fifty-four cholera admissions the corpus under-resuscitates.
+
+Forty-five visits code cholera with severe dehydration. One is dosed per kilogram. The other
+forty-four carry a flat crystalloid order -- "Ringer's lactate 1000 mL every 8 hours until
+rehydrated" in thirty-four of them -- which at the weights recorded beside it comes to between ten
+and twenty-two millilitres per kilogram, and two carry no intravenous fluid at all. The standard
+for severe dehydration is a hundred millilitres per kilogram inside three hours: thirty over the
+first thirty minutes, then seventy over the next two and a half. A litre every eight hours is not
+a slower version of that; it is a fifth of it.
+
+The corpus settles the target itself. Twenty-one of the forty-five already state the schedule in
+their own plan -- "Ringer's lactate 100 mL/kg (approximately 4,500 mL) given as 30 mL/kg over the
+first 30 minutes", "30 mL/kg over the first 30 minutes followed by..." -- while ordering a litre
+every eight hours beside it, so for those the order is the only thing out of step. PT000136's
+twelfth visit is the one dosed per kilogram, and even its second order reads a hundred millilitres
+per kilogram where the guideline's remainder is seventy.
+
+Seven doxycycline orders fall below the adult single dose of three hundred milligrams, in patients
+of twelve to eighty-eight. Four are a child's milligrams per kilogram handed to an adult: two
+milligrams per kilogram of PT000985's 62.7 kg is the hundred and twenty-five milligrams his record
+carries, and EV000485's and PT001135's are the same arithmetic. The other three, at twelve, thirteen
+and sixteen, are old enough and heavy enough for the adult dose.
+
+What this leaves: the twenty-nine visits coding some or moderate dehydration, which are oral
+rehydration cases and take no intravenous bolus, and every doxycycline at three hundred milligrams,
+which is right.
+
+Usage:
+    python src/sampling/let_a_cholera_admission_be_resuscitated.py [--dry-run]
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, NamedTuple, Tuple
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.corpus_files import write
+
+DATA_DIR = ROOT / "data"
+COHORT_FILES = {"train": ("patients.json", "emr.json"),
+                "eval": ("patient_eval.json", "emr_eval.json")}
+
+A_CHOLERA = "cholera"
+# The grade is read from the severity rather than from the diagnosis's wording. Forty-five visits
+# say "severe dehydration" and all forty-five are graded here too, but ten more are graded Severe
+# or Life Threatening while their diagnosis reads only "Cholera" -- and nine of those carry a
+# hundred-millilitre bolus "as needed", which is a millilitre and a half per kilogram.
+GRAVELY_ILL = ("Severe", "Life Threatening")
+A_CRYSTALLOID = ("ringer", "hartmann", "lactate", "normal saline", "sodium chloride")
+BY_VEIN = "intravenous"
+# The two orders a hundred millilitres per kilogram inside three hours comes to.
+THE_FIRST_HALF_HOUR = {"drug_name": "Ringer's lactate", "dosage": 30.0, "dosage_unit": "mL/kg",
+                       "route": BY_VEIN, "frequency": "once only",
+                       "duration": "over the first 30 minutes",
+                       "adherence_status_verified": True}
+THE_NEXT_TWO_AND_A_HALF = {"drug_name": "Ringer's lactate", "dosage": 70.0,
+                           "dosage_unit": "mL/kg", "route": BY_VEIN,
+                           "frequency": "continuous infusion",
+                           "duration": "over the next 2.5 hours",
+                           "adherence_status_verified": True}
+THE_HIGHLIGHTS = ("Ringer's lactate 30 mL/kg once only",
+                  "Ringer's lactate 70 mL/kg continuous infusion")
+# The adult single dose, and the age from which a patient takes it.
+A_SINGLE_ADULT_DOSE = 300.0
+AN_ADULT_DOSE_FROM = 12
+
+# How each note words the flat order, and the schedule in its place. Generated from the corpus's
+# own spans so that no narrow no-break space is retyped, then read back one by one.
+THE_FLUID_PHRASE_RESTATED: Tuple[Tuple[str, int, str, str], ...] = (
+    ("PT000085", 22, '1000\u202fmL every eight hours',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000125", 18, '1000\u202fmL every 8\u202fh',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000125", 20, '1000\u202fmL every 8 hours',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000149", 9, '1000\u202fmL IV every 8\u202fh',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000381", 10, '1000\u202fmL every 8\u202fh',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000156", 2, '1000\u202fmL IV every 8\u202fh',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000267", 6, '1000\u202fmL IV every 8\u202fhours',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000498", 3, '1000\u202fmL bolus was given, followed by 1000\u202fmL every 8\u202fh',
+     '30\u202fmL/kg over the first 30\u202fminutes was given, followed by 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000509", 1, '1000\u202fmL every 8\u202fhours',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000551", 1, '1000\u202fmL IV every 8\u202fh',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000583", 1, '1\u202f000\u202fmL every 8\u202fhours',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000761", 1, '1000\u202fmL IV every 8\u202fh',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000812", 1, '1000\u202fmL IV every 8\u202fh',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000865", 1, '1000 mL every 8 h',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000891", 1, '1000\u202fmL every 8\u202fh (30\u202fmL/kg in first 30\u202fmin, then 100\u202fmL/kg over 3\u202fh)',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000909", 1, '1000\u202fmL every 8\u202fh',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000985", 1, '820\u202fmL every 8\u202fhours',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT001120", 1, '1000\u202fmL IV every 8\u202fh',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT001352", 1, '1000\u202fmL q8h',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("EV000393", 2, '1000\u202fmL every 8\u202fhours',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("EV000394", 1, '1000\u202fmL IV every 8\u202fh',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    # And the narratives, which word the volume without naming an interval, so the
+    # schedule reads as the three hours it runs over rather than as two orders.
+    ("PT000359", 7, '490\u202fmL',
+     '100\u202fmL/kg over three hours'),
+    ("PT000299", 5, '1000\u202fmL and oral',
+     '100\u202fmL/kg over three hours and oral'),
+    ("PT000817", 1, '1000 mL, oral',
+     '100 mL/kg over three hours, oral'),
+    ("PT000985", 1, '820\u202fmL IV (≈54\u202fmL/kg) administered over 3\u202fhours (54\u202fmL/kg in the first 54\u202fminutes)',
+     '100\u202fmL/kg IV administered over 3\u202fhours (30\u202fmL/kg in the first 30\u202fminutes)'),
+    ("PT001088", 1, '1000\u202fmL was commenced',
+     '100\u202fmL/kg over three hours was commenced'),
+    ("PT001190", 1, '1000\u202fmL\u202f×\u202f3 (8‑hourly)',
+     '100\u202fmL/kg over three hours'),
+    ("PT001244", 1, '1000\u202fmL IV was started',
+     '100\u202fmL/kg IV over three hours was started'),
+    ("PT001414", 1, '1000\u202fmL IV was commenced',
+     '100\u202fmL/kg IV over three hours was commenced'),
+    ("EV000212", 21, '1000\u202fmL eight‑hourly was started with three litres given that day',
+     '100\u202fmL/kg over three hours was started'),
+    ("EV000485", 1, '880\u202fmL was started',
+     '100\u202fmL/kg over three hours was started'),
+    ("PT000136", 12, '(1000\u202fmL bolus then 200\u202fmL\u202fh⁻¹)',
+     '(30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours)'),
+    # The gravely ill ones whose diagnosis never said 'severe dehydration', nine of
+    # which were on hundred-millilitre boluses as needed.
+    ("PT001011", 1, "Ringer's lactate 1000 mL bolus over 30 minutes",
+     "Ringer's lactate 30 mL/kg bolus over the first 30 minutes, then 70 mL/kg over the next 2.5 hours"),
+    ("EV000117", 1, 'normal saline 1000 mL over 1 hour',
+     'normal saline 30 mL/kg over the first 30 minutes then 70 mL/kg over the next 2.5 hours'),
+    ("EV000487", 2, "Ringer's lactate 100\u202fmL iv bolus given, continued as needed",
+     "Ringer's lactate 30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours iv given"),
+    ("EV000487", 2, "Ringer's lactate 100\u202fmL iv administered as needed",
+     "Ringer's lactate 30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours iv administered"),
+    ("EV000493", 1, "Ringer's lactate 100\u202fmL\u202fIV boluses as needed",
+     "Ringer's lactate 30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours IV"),
+    ("EV000401", 1, "100\u202fmL Ringer's lactate boluses given every 30\u202fmin",
+     "Ringer's lactate 30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours was given"),
+)
+
+
+class AnUnderdosedAntibiotic(NamedTuple):
+    """One doxycycline below the adult single dose, with the age that settles it."""
+
+    mrn: str
+    event_index: int
+    was: float
+    age: int
+
+
+def severely_dehydrated_cholera(encounter: Dict[str, Any]) -> bool:
+    """Whether a visit is a cholera its own severity grades as grave."""
+    metadata = encounter.get("metadata") or {}
+    named = " ".join(one["name"].lower() for one in metadata.get("diagnoses") or ())
+    return A_CHOLERA in named and metadata.get("severity") in GRAVELY_ILL
+
+
+def the_resuscitation_set(encounter: Dict[str, Any]) -> bool:
+    """Give one visit the hundred millilitres per kilogram its dehydration takes, in place.
+
+    Args:
+        encounter: The visit, corrected in place.
+
+    Returns:
+        Whether the orders had to move.
+    """
+    orders = encounter.setdefault("medications", [])
+    kept = [one for one in orders
+            if not (any(word in str(one.get("drug_name", "")).lower() for word in A_CRYSTALLOID)
+                    and one.get("route") == BY_VEIN)]
+    wanted = kept + [dict(THE_FIRST_HALF_HOUR), dict(THE_NEXT_TWO_AND_A_HALF)]
+    if orders == wanted:
+        return False
+    orders[:] = wanted
+    return True
+
+
+def the_phrase_restated(encounter: Dict[str, Any], mrn: str) -> int:
+    """Word the plan as the schedule it now orders, in place.
+
+    Args:
+        encounter: The visit, corrected in place.
+        mrn: Whose record.
+
+    Returns:
+        How many fields were reworded.
+    """
+    note = (encounter.get("note") or {}).get("note")
+    index = (encounter.get("metadata") or {}).get("event_index")
+    if not isinstance(note, dict):
+        return 0
+    moved = 0
+    for owner, event_index, was, instead in THE_FLUID_PHRASE_RESTATED:
+        if (owner, event_index) != (mrn, index):
+            continue
+        for field, written in note.items():
+            if isinstance(written, str) and was in written:
+                note[field] = written.replace(was, instead)
+                moved += 1
+    return moved
+
+
+def the_antibiotic_set(encounter: Dict[str, Any], age: Any) -> bool:
+    """Bring a doxycycline up to the adult single dose where the patient takes one.
+
+    Args:
+        encounter: The visit, corrected in place.
+        age: The patient's age.
+
+    Returns:
+        Whether a dose had to move.
+    """
+    if not isinstance(age, (int, float)) or age < AN_ADULT_DOSE_FROM:
+        return False
+    moved = False
+    for order in encounter.get("medications") or ():
+        if "doxycyc" in str(order.get("drug_name", "")).lower() \
+                and (order.get("dosage") or 0) < A_SINGLE_ADULT_DOSE:
+            order["dosage"] = A_SINGLE_ADULT_DOSE
+            moved = True
+    return moved
+
+
+def the_highlights_rebuilt(patient: Dict[str, Any], encounter: Dict[str, Any]) -> bool:
+    """Read the visit's own orders back into the timeline's medication highlights, in place.
+
+    Args:
+        patient: The patient, whose timeline is corrected in place.
+        encounter: The visit, read but not changed.
+
+    Returns:
+        Whether the highlights had to move.
+    """
+    index = (encounter.get("metadata") or {}).get("event_index")
+    for entry in patient.get("expected_event_timeline") or ():
+        if entry.get("event_index") != index:
+            continue
+        said = entry.setdefault("key_highlights", {}).setdefault("medication_highlights", [])
+        kept = [one for one in said
+                if not any(word in one.lower() for word in A_CRYSTALLOID)
+                and "doxycycline" not in one.lower()]
+        # Read the antibiotic's highlight off the order rather than assuming it: two of the
+        # fifty-five run once daily rather than once only, and the name is capitalised either way.
+        doxy = [f"{one['drug_name']} {int(one['dosage'])} {one['dosage_unit']}"
+                f" {one['frequency']}"
+                for one in encounter.get("medications") or ()
+                if "doxycyc" in str(one.get("drug_name", "")).lower()]
+        wanted = kept + list(THE_HIGHLIGHTS) + doxy
+        if said == wanted:
+            return False
+        said[:] = wanted
+        return True
+    return False
+
+
+def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[str, int]:
+    """Resuscitate every cholera admission of one record that its dehydration asks for.
+
+    Args:
+        patient: The patient, whose timeline is corrected in place.
+        encounters: Their visits, corrected in place.
+
+    Returns:
+        How many of each repair was made.
+    """
+    counted: Dict[str, int] = {}
+
+    def count(name: str, by: int) -> None:
+        if by:
+            counted[name] = counted.get(name, 0) + by
+
+    for encounter in encounters:
+        if not severely_dehydrated_cholera(encounter):
+            continue
+        count("a resuscitation the dehydration asks for", the_resuscitation_set(encounter))
+        count("a plan worded as the schedule it orders",
+              the_phrase_restated(encounter, patient["mrn_no"]))
+        count("a doxycycline at the adult single dose",
+              the_antibiotic_set(encounter, patient.get("age")))
+        count("a timeline highlight reading the orders back",
+              the_highlights_rebuilt(patient, encounter))
+    return counted
+
+
+def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
+    """Resuscitate one cohort's cholera admissions."""
+    patients_file, emr_file = COHORT_FILES[cohort]
+    patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
+    emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
+    counted: Dict[str, int] = {}
+    for patient in patients:
+        for name, how_many in settled(patient, emr.get(patient["mrn_no"]) or []).items():
+            counted[name] = counted.get(name, 0) + how_many
+    if counted and not dry_run:
+        write(DATA_DIR / patients_file, patients)
+        write(DATA_DIR / emr_file, emr)
+    return counted
+
+
+def main() -> None:
+    """Resuscitate every cholera admission the corpus under-resuscitates."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="report without writing")
+    arguments = parser.parse_args()
+    print(json.dumps({cohort: _cohort(cohort, arguments.dry_run) for cohort in COHORT_FILES},
+                     indent=1))
+
+
+if __name__ == "__main__":
+    main()
