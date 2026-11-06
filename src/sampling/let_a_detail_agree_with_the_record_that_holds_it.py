@@ -205,6 +205,59 @@ AS_A_PASSAGE_IS_SETTLED: Dict[str, Tuple[AsAPassageIsSettled, ...]] = {
         # PT000122's lumbar strain was dated inside his intensive care admission for Guillain-Barre
         # syndrome. It now falls three weeks after that discharge, which its assessment has to know:
         # a background of epilepsy alone denies the admission the record holds three weeks earlier.
+        # Four notes deny the whole of a history the problem list holds. A denial with an object
+        # ("no prior history of seizures") is ordinary and left alone; these four deny everything.
+        AsAPassageIsSettled("PT000067", 16, "subjective",
+                            "She has no known past medical history and takes no regular medication",
+                            "Her only background condition is hypertension, and she takes no "
+                            "regular medication"),
+        AsAPassageIsSettled("PT000205", 4, "plan",
+                            "BMI <\u202f40\u202fkg/m2 and no comorbidities",
+                            "BMI <\u202f40\u202fkg/m2"),
+        AsAPassageIsSettled("PT000435", 15, "subjective",
+                            "No past medical problems. No medications currently",
+                            "Known type 2 diabetes mellitus and a previous lower\u2011limb "
+                            "amputation. No medications currently"),
+        AsAPassageIsSettled("PT000580", 1, "subjective",
+                            "No prior medical problems.",
+                            "Known chronic hepatitis B and chronic kidney disease."),
+        # PT000687 is 91 with breast cancer alone on her problem list. Her hypertension is carried
+        # by the amlodipine and hydrochlorothiazide she takes, but nothing in her chart holds a
+        # renal diagnosis, and a stage 5 kidney disease would change the whole of her management.
+        AsAPassageIsSettled("PT000687", 2, "assessment",
+                            "3. Chronic kidney disease stage 5, stable. 4. Obesity",
+                            "3. Obesity"),
+        # Her admission arranged an ultrasound and a biopsy for afterwards and operated on nothing,
+        # so there is no wound to describe; and a mammogram conditional on being over 35 is a
+        # template's, not a plan for a woman of 91.
+        AsAPassageIsSettled("PT000687", 1, "discharge_condition",
+                            "breast wound clean, pain free",
+                            "breast examination unchanged, pain free"),
+        AsAPassageIsSettled("PT000687", 1, "post_discharge_plan",
+                            "Breast ultrasound (with mammogram if over 35) and core needle biopsy",
+                            "Breast ultrasound with mammogram and core needle biopsy"),
+        # PT000911's note reports a pulse of 52.2, which is her weight in kilograms. The visit's
+        # own structured vitals hold PR 85, so the record settles it without anything invented.
+        AsAPassageIsSettled("PT000911", 1, "daily_notes",
+                            "PR\u202f52.2\u202fbpm", "PR\u202f85\u202fbpm"),
+        AsAPassageIsSettled("PT000911", 1, "observations",
+                            "PR\u202f52.2\u202fbpm", "PR\u202f85\u202fbpm"),
+        # PT001393 is a 64-year-old woman attended by her adult child, which is what her
+        # consultation type records. The note makes her a father and the son's pronoun hers.
+        AsAPassageIsSettled("PT001393", 1, "subjective",
+                            "The son brought her 64-year-old father to the emergency department",
+                            "The son brought his 64-year-old mother to the emergency department"),
+        # PT000776 is 22 and attended by a friend or neighbour acting as proxy, which is what his
+        # consultation type records. A man of 22 has no eldest son to carry him to the ward.
+        AsAPassageIsSettled("PT000776", 2, "hospital_course_narrative",
+                            "brought to the ward by his eldest son",
+                            "brought to the ward by a neighbour"),
+        AsAPassageIsSettled("PT000776", 2, "hospital_course_narrative",
+                            "hesitant but his son insisted on seeking care",
+                            "hesitant but the neighbour insisted on seeking care"),
+        AsAPassageIsSettled("PT000776", 2, "post_discharge_plan",
+                            "the son was encouraged to seek community support",
+                            "the neighbour was encouraged to seek community support"),
         # PT000148 is 81 with a problem list of hypothyroidism, type 2 diabetes, asthma and
         # chronic post-stroke disability, and nothing in his chart mentions a cognitive diagnosis.
         # The other three names in this background are his; the Alzheimer's disease is not.

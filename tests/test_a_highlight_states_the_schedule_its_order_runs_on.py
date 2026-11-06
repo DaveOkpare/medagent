@@ -182,6 +182,10 @@ WITHDRAWN_SINCE_THE_CENSUS = 9
 # each of the hundred and five diarrhoeal admissions its severity grades as grave two orders where
 # it had one flat volume or none.
 ADDED_BY_THE_CHOLERA_RESUSCITATION = 113
+# And twenty-one more with `let_a_burn_be_resuscitated_by_its_own_formula`, which gave each of the
+# twenty-one major burns the formula's two phases where it had one flat volume, so each of them
+# carries one highlight more than it did.
+ADDED_BY_THE_BURN_RESUSCITATION = 21
 
 
 def test_the_corpus_holds_the_highlights_the_docstring_counted():
@@ -189,7 +193,8 @@ def test_the_corpus_holds_the_highlights_the_docstring_counted():
                   for cohort, patient, _ in the_timelines() if cohort != "pilot"
                   for entry in patient.get("expected_event_timeline") or ())
     assert counted == (MEDICATION_HIGHLIGHTS - WITHDRAWN_SINCE_THE_CENSUS
-                       + ADDED_BY_THE_CHOLERA_RESUSCITATION)
+                       + ADDED_BY_THE_CHOLERA_RESUSCITATION
+                       + ADDED_BY_THE_BURN_RESUSCITATION)
 
 
 def test_no_medication_highlight_denies_the_order_it_quotes():

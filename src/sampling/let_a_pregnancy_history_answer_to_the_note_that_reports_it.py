@@ -54,8 +54,9 @@ sys.path.insert(0, str(ROOT))
 from data.corpus_files import write
 
 DATA_DIR = ROOT / "data"
-COHORT_FILES = {"train": ("patients.json", "emr.json"),
-                "eval": ("patient_eval.json", "emr_eval.json")}
+COHORT_FILES = {"train": ("patients.json", "emr.json", "session_seeds.json"),
+                "eval": ("patient_eval.json", "emr_eval.json",
+                         "session_seeds_eval.json")}
 
 DENIES_A_PRIOR_PREGNANCY = "No current or prior pregnancy"
 REPORTS_ONE = "History of prior pregnancy (not currently pregnant or breastfeeding)"
@@ -64,6 +65,19 @@ REPORTS_ONE = "History of prior pregnancy (not currently pregnant or breastfeedi
 A_PREGNANCY_ALREADY_HAD = re.compile(
     r"(?<!no )(?<!No )(?:last|previous|prior)\s+pregnanc(?:y|ies)\s+(?:was|were|approximately|\d)",
     re.I)
+
+
+# A conversation topic that cannot have happened without a pregnancy. The corpus settles its own
+# convention here: forty-four such topics sit on "History of prior pregnancy" and six on a field
+# denying any pregnancy at all, so it is the six that are out of step and the field that moves.
+A_TOPIC_NEEDING_A_PREGNANCY = ("postpartum", "antepartum", "eclampsia", "placenta", "gestational",
+                               "antenatal", "puerperal", "obstructed labour", "miscarriage")
+# And one that cannot have happened with one: primary infertility means never having conceived.
+A_TOPIC_DENYING_A_PREGNANCY = ("primary infertility",)
+# A note denying an earlier pregnancy outright, which the field must not be moved against.
+# "She is not pregnant" denies only a current one and says nothing about a history.
+A_PREGNANCY_NEVER_HAD = re.compile(
+    r"\bno (?:prior|previous|past) pregnanc|never been pregnant|nulligravid", re.I)
 
 
 class APregnancyTheNoteReports(NamedTuple):
@@ -106,30 +120,98 @@ def reports_a_pregnancy_already_had(encounters: List[Dict[str, Any]]) -> bool:
                for encounter in encounters)
 
 
-def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> bool:
-    """Give a persona the obstetric history its own notes report, in place.
+def never_had_one(encounters: List[Dict[str, Any]]) -> bool:
+    """Whether any of a patient's notes denies an earlier pregnancy outright.
+
+    Args:
+        encounters: The patient's visits.
+
+    Returns:
+        Whether one does, in which case the field is not moved against it.
+    """
+    return any(A_PREGNANCY_NEVER_HAD.search(the_note_of(encounter)) for encounter in encounters)
+
+
+def the_topics_discussed(record: Dict[str, Any]) -> str:
+    """Every condition a patient's conversations are about, lowercased.
+
+    Args:
+        record: The patient's conversations.
+
+    Returns:
+        Those topics, run together.
+    """
+    return " | ".join(str(segment.get("specific_condition_name") or "").lower()
+                      for session in record.get("sessions") or ()
+                      for segment in session.get("segments") or ())
+
+
+def a_topic_needs_a_pregnancy(record: Dict[str, Any]) -> bool:
+    """Whether a conversation is about something that cannot happen without a pregnancy.
+
+    Args:
+        record: The patient's conversations.
+
+    Returns:
+        Whether one is.
+    """
+    return any(word in the_topics_discussed(record) for word in A_TOPIC_NEEDING_A_PREGNANCY)
+
+
+def a_topic_denies_a_pregnancy(record: Dict[str, Any]) -> bool:
+    """Whether a conversation is about something that cannot happen with one.
+
+    Args:
+        record: The patient's conversations.
+
+    Returns:
+        Whether one is.
+    """
+    return any(word in the_topics_discussed(record) for word in A_TOPIC_DENYING_A_PREGNANCY)
+
+
+def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]],
+            record: Dict[str, Any]) -> bool:
+    """Give a persona the obstetric history its own record reports, in place.
+
+    The record reports it three ways: a note dating an earlier pregnancy, a conversation about
+    something only a pregnancy allows, and a conversation about something only its absence allows.
+    A note denying an earlier pregnancy outranks a topic, which is why PT000067 keeps her field --
+    three of her notes say she is not pregnant and has had none, and it is her postpartum
+    haemorrhage topic that is the odd one there.
 
     Args:
         patient: The patient, corrected in place.
         encounters: Their visits, read but not changed.
+        record: Their conversations, read but not changed.
 
     Returns:
         Whether the field had to move.
     """
-    if patient.get("pregnancy_status") != DENIES_A_PRIOR_PREGNANCY:
-        return False
-    if not reports_a_pregnancy_already_had(encounters):
-        return False
-    patient["pregnancy_status"] = REPORTS_ONE
-    return True
+    held = patient.get("pregnancy_status")
+    a_woman = str(patient.get("sex") or "").lower().startswith("f")
+    if held == DENIES_A_PRIOR_PREGNANCY and reports_a_pregnancy_already_had(encounters):
+        patient["pregnancy_status"] = REPORTS_ONE
+        return True
+    if (held == DENIES_A_PRIOR_PREGNANCY and a_woman and a_topic_needs_a_pregnancy(record)
+            and not never_had_one(encounters)):
+        patient["pregnancy_status"] = REPORTS_ONE
+        return True
+    if (held == REPORTS_ONE and a_woman and a_topic_denies_a_pregnancy(record)
+            and not reports_a_pregnancy_already_had(encounters)):
+        patient["pregnancy_status"] = DENIES_A_PRIOR_PREGNANCY
+        return True
+    return False
 
 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, int]:
     """Settle one cohort's obstetric histories against the notes that report them."""
-    patients_file, emr_file = COHORT_FILES[cohort]
+    patients_file, emr_file, seeds_file = COHORT_FILES[cohort]
     patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
-    moved = sum(settled(patient, emr.get(patient["mrn_no"]) or []) for patient in patients)
+    seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
+    moved = sum(settled(patient, emr.get(patient["mrn_no"]) or [],
+                        seeds.get(patient["mrn_no"]) or {}) for patient in patients)
     if moved and not dry_run:
         write(DATA_DIR / patients_file, patients)
     return {"a history the notes report": moved} if moved else {}
