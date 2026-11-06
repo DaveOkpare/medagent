@@ -205,6 +205,12 @@ AS_A_PASSAGE_IS_SETTLED: Dict[str, Tuple[AsAPassageIsSettled, ...]] = {
         # PT000122's lumbar strain was dated inside his intensive care admission for Guillain-Barre
         # syndrome. It now falls three weeks after that discharge, which its assessment has to know:
         # a background of epilepsy alone denies the admission the record holds three weeks earlier.
+        # PT000148 is 81 with a problem list of hypothyroidism, type 2 diabetes, asthma and
+        # chronic post-stroke disability, and nothing in his chart mentions a cognitive diagnosis.
+        # The other three names in this background are his; the Alzheimer's disease is not.
+        AsAPassageIsSettled("PT000148", 3, "assessment",
+                            "known hypothyroidism, Alzheimer\u2019s disease, asthma",
+                            "known hypothyroidism, asthma"),
         AsAPassageIsSettled("PT000122", 5, "assessment",
                             "2. Background stable epilepsy (no impact on current presentation).",
                             "2. Background stable epilepsy and a recent Guillain-Barre syndrome, "

@@ -73,7 +73,10 @@ OF_THOSE_ANOTHER_VISIT_IN_THE_SAME_RECORD = 1
 # Twenty-three fewer again: `let_the_chat_stand_clear_of_the_visit` retyped twenty-five
 # presentations as the recovery from the visit they cite, and a recovery opens on the visit rather
 # than quoting its summary, so twenty-three quotes naming a diagnosis went with the old opening.
-QUOTES_NAMING_A_DIAGNOSIS_ONCE_SETTLED = 3686
+# Four fewer again: `let_a_brief_quote_the_visit_it_cites` swept the ninety-three briefs whose
+# quote had drifted from the recap it copied, and four of them now quote a summary naming a
+# different diagnosis -- the one belonging to the visit the segment actually cites.
+QUOTES_NAMING_A_DIAGNOSIS_ONCE_SETTLED = 3682
 
 # How a brief quotes the visit it looks back at, as `let_the_recap_quote_the_visit_it_cites` reads
 # it. The quote runs to the closing mark.

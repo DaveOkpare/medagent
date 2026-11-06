@@ -48,7 +48,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
+from typing import Any, Dict, FrozenSet, List, NamedTuple, Optional, Sequence, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -73,13 +73,24 @@ DAYS_IN = {"day": 1.0, "week": 7.0, "month": 30.0, "year": 365.0}
 A_RECALLED_ADMISSION = re.compile(
     r"(\d+(?:\.\d+)?)\s*(day|week|month|year)s?\s+ago\s+\S+\s+(?:was|were)\s+"
     r"(?:brought\s+in\s+as\s+an\s+emergency|in\s+intensive\s+care|in\s+theatre|in\s+hospital)"
-    r"\s+with\s+([^,.]+)", re.I)
+    r"\s+with\s+([^,.;\u2013\u2014]+)", re.I)
 # How far ahead of a conversation the visit it cites may be dated. The graph reads a citation as
 # looking forward only once the visit is more than a day after the chat, so a day is the grace.
 A_CHAT_MAY_LEAD_BY = 1
 # How near the named visit must be to what an interval points at to be the one meant. Half of the
 # interval's own unit, because a claim in months cannot resolve to the day.
 WITHIN_HALF_A_UNIT = 0.5
+# Words that name no illness, so a shared "acute" is not a shared diagnosis. Severity and episode
+# words go too: a note recalling "cholera with severe dehydration" and a visit coded "cholera with
+# some dehydration" are the same admission, and the wording they disagree on is another pass's.
+A_WORD_THAT_NAMES_NO_ILLNESS = frozenset({
+    "with", "and", "the", "for", "of", "a", "an", "in", "on", "to", "that", "acute", "chronic",
+    "severe", "suspected", "first", "second", "episode", "recurrent", "recurrence", "unspecified",
+    "probable", "likely", "confirmed", "moderate", "mild", "some", "due", "secondary"})
+# How much of a recalled diagnosis's own vocabulary a visit has to share to be that admission. A
+# note abbreviates where the record spells out -- "Acute COPD exacerbation" against "Acute
+# Exacerbation of Chronic Obstructive Pulmonary Disease" -- so a substring test is no use here.
+ENOUGH_OF_A_DIAGNOSIS = 0.5
 
 
 class AVisitAlready(NamedTuple):
@@ -187,6 +198,35 @@ def the_clearance(visit: Dict[str, Any]) -> int:
     return next((row.days for row in THE_ONSET_A_NOTE_DATES
                  if row.mrn == metadata.get("mrn_no")
                  and row.index == metadata.get("event_index")), 0)
+
+
+def the_illness_words_in(named: str) -> FrozenSet[str]:
+    """The words of a diagnosis that actually name an illness.
+
+    Args:
+        named: A diagnosis, as a note or a visit writes it.
+
+    Returns:
+        Its lowercased words, without the ones every diagnosis shares.
+    """
+    return frozenset(word for word in re.findall(r"[a-z]+", named.lower())
+                     if word not in A_WORD_THAT_NAMES_NO_ILLNESS and len(word) > 3)
+
+
+def it_is_the_same_admission(named: str, diagnoses: str) -> bool:
+    """Whether a recalled diagnosis and a visit's own diagnoses name the same admission.
+
+    Args:
+        named: The diagnosis the note recalls.
+        diagnoses: Every diagnosis the visit carries.
+
+    Returns:
+        Whether enough of the recalled diagnosis's own vocabulary appears among them.
+    """
+    wanted = the_illness_words_in(named)
+    if not wanted:
+        return False
+    return len(wanted & the_illness_words_in(diagnoses)) / len(wanted) >= ENOUGH_OF_A_DIAGNOSIS
 
 
 def the_diagnoses_of(encounter: Dict[str, Any]) -> str:
@@ -372,7 +412,8 @@ def the_visit_counted_from(recalled: ARecalledAdmission, move: AMove) -> Optiona
         That visit's day, or `None` where the record names no such admission near enough.
     """
     pointed_at = move.at + recalled.claimed * recalled.unit
-    named = [one.day for one in move.visits if recalled.diagnosis in one.diagnoses]
+    named = [one.day for one in move.visits
+             if it_is_the_same_admission(recalled.diagnosis, one.diagnoses)]
     near = min(named, key=lambda day: abs(day - pointed_at), default=None)
     if near is None or abs(near - pointed_at) > recalled.unit * WITHIN_HALF_A_UNIT:
         return None
