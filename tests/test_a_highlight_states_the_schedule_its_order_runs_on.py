@@ -181,7 +181,9 @@ WITHDRAWN_SINCE_THE_CENSUS = 9
 # And a hundred and thirteen arrived with `let_a_severe_dehydration_be_resuscitated`, which gave
 # each of the hundred and five diarrhoeal admissions its severity grades as grave two orders where
 # it had one flat volume or none.
-ADDED_BY_THE_CHOLERA_RESUSCITATION = 113
+# Two more again: the same pass later gave the two cholera visits ordering no antibiotic at all
+# the single dose cholera takes, so each of them carries one highlight more.
+ADDED_BY_THE_CHOLERA_RESUSCITATION = 115
 # And twenty-one more with `let_a_burn_be_resuscitated_by_its_own_formula`, which gave each of the
 # twenty-one major burns the formula's two phases where it had one flat volume, so each of them
 # carries one highlight more than it did.

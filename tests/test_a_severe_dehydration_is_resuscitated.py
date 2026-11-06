@@ -21,8 +21,11 @@ from sampling.let_a_severe_dehydration_be_resuscitated import (
     THE_NEXT_TWO_AND_A_HALF,
     severely_dehydrated_cholera,
     settled,
+    A_CHOLERA_ONLY_WONDERED_AT,
     the_adult_dose_for,
+    the_antibiotic_added,
     the_antibiotic_set,
+    the_single_dose_a_cholera_takes,
     the_dose_restated,
     the_resuscitation_set,
 )
@@ -378,3 +381,75 @@ def test_the_pass_reports_nothing_against_the_corpus_as_it_stands(corpus):
     patients, charts = corpus
     for mrn, _ in the_severe_visits(corpus):
         assert settled(patients[mrn], charts[mrn]) == {}
+
+
+# ---- a cholera ordering no antibiotic at all ----------------------------------------------------
+
+def a_cholera(diagnosis: str = "Cholera with severe dehydration", meds=None) -> dict:
+    """One cholera graded gravely enough for the pass to read it, with the orders given."""
+    visit = a_severe_visit(meds if meds is not None else [])
+    visit["metadata"]["diagnoses"] = [{"name": diagnosis}]
+    visit["metadata"]["severity"] = "Severe"
+    return visit
+
+
+def test_an_adult_cholera_takes_the_single_adult_doxycycline() -> None:
+    order = the_single_dose_a_cholera_takes(73, 52.7)
+    assert (order["drug_name"], order["dosage"], order["frequency"]) == (
+        "doxycycline", A_SINGLE_ADULT_DOSE, "once only")
+
+
+def test_a_childs_cholera_takes_azithromycin_by_weight() -> None:
+    """GTFCC puts a child under twelve at 20 mg/kg: PT000740 is seven and 21.4 kg."""
+    order = the_single_dose_a_cholera_takes(7, 21.4)
+    assert (order["drug_name"], order["dosage"]) == ("azithromycin", 428.0)
+
+
+def test_a_child_with_no_weight_recorded_is_given_no_per_kilogram_dose() -> None:
+    assert the_single_dose_a_cholera_takes(7, None) is None
+
+
+def test_an_age_the_record_does_not_give_settles_no_dose() -> None:
+    assert the_single_dose_a_cholera_takes(None, 52.7) is None
+
+
+def test_a_cholera_ordering_nothing_is_given_its_dose() -> None:
+    visit = a_cholera()
+    assert the_antibiotic_added(visit, 73, 52.7) is True
+    assert visit["medications"][-1]["drug_name"] == "doxycycline"
+
+
+def test_a_cholera_already_carrying_an_antibiotic_is_left_alone() -> None:
+    visit = a_cholera(meds=[{"drug_name": "doxycycline", "dosage": 300.0, "dosage_unit": "mg"}])
+    assert the_antibiotic_added(visit, 73, 52.7) is False
+
+
+def test_a_cholera_carrying_another_antibiotic_entirely_is_left_alone() -> None:
+    """Ciprofloxacin is a cholera antibiotic too, so a visit on one is already treated."""
+    visit = a_cholera(meds=[{"drug_name": "ciprofloxacin", "dosage": 1000.0, "dosage_unit": "mg"}])
+    assert the_antibiotic_added(visit, 73, 52.7) is False
+
+
+def test_a_gastroenteritis_is_rehydrated_and_not_treated() -> None:
+    """Thirty-two antibiotic-free severe diarrhoeas are gastroenteritis, and they stay that way."""
+    visit = a_cholera(diagnosis="Acute gastroenteritis with severe dehydration")
+    assert the_antibiotic_added(visit, 73, 52.7) is False
+
+
+def test_a_cholera_the_diagnosis_only_wonders_about_earns_no_antibiotic() -> None:
+    """EV000456 is coded gastroenteritis with "(possible cholera)" beside it and no outbreak."""
+    visit = a_cholera(diagnosis="Acute gastroenteritis, unspecified (possible cholera)")
+    assert the_antibiotic_added(visit, 81, 63.2) is False
+    assert any(word in A_CHOLERA_ONLY_WONDERED_AT for word in ("possible cholera",))
+
+
+def test_the_antibiotic_goes_in_before_the_crystalloids_so_the_pass_settles() -> None:
+    """The resuscitation keeps its two phases last, so an order appended after them never rests."""
+    patient = {"mrn_no": "PT000740", "age": 7,
+               "expected_event_timeline": [{"event_index": 1, "key_highlights": {}}]}
+    visit = a_cholera()
+    visit["vitals"] = {"weight_kg": 21.4}
+    assert settled(patient, [visit])
+    assert settled(patient, [visit]) == {}
+    names = [one["drug_name"] for one in visit["medications"]]
+    assert names.index("azithromycin") < names.index(THE_FIRST_HALF_HOUR["drug_name"])

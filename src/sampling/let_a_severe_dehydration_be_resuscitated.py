@@ -90,6 +90,20 @@ AN_ADULT_DOSE_FROM = 12
 # twelve up, and both per kilogram below it, which is what the corpus's own orders already say:
 # eleven adult azithromycins carry a gram and three children's sit within a milligram of 20 mg/kg.
 THE_ADULT_SINGLE_DOSE = {"doxycyc": A_SINGLE_ADULT_DOSE, "azithro": 1000.0}
+# Cholera is treated as well as rehydrated: a single dose shortens the illness and the shedding.
+# Two visits coded cholera with a severe deficit order no antibiotic at all -- PT000740, seven
+# years old, and PT000817 at seventy-three. The other thirty-two antibiotic-free severe diarrhoeas
+# are acute gastroenteritis, which is rehydrated and not treated, so this is keyed on cholera being
+# named rather than on the deficit. GTFCC puts the dose at 20 mg/kg of azithromycin below twelve.
+A_CHOLERA_NAMED = "cholera"
+# A cholera the diagnosis only wonders about is not one. EV000456 is coded "Acute gastroenteritis,
+# unspecified" with "(possible cholera)" beside it and no outbreak in the note, and a gastroenteritis
+# is rehydrated rather than treated, so a speculative naming does not earn an antibiotic.
+A_CHOLERA_ONLY_WONDERED_AT = ("possible cholera", "suspected cholera", "query cholera",
+                              "cholera suspected", "?cholera")
+A_CHILDS_AZITHROMYCIN_PER_KG = 20.0
+AN_ANTIBIOTIC = ("doxycyc", "azithro", "ciprofl", "erythromy", "tetracyc", "cotrimox", "ceftriax",
+                 "chloramph", "norflox", "ofloxac", "furazolid", "amoxic", "metronid")
 # A dose stated per kilogram is not a dose in milligrams, and raising one would leave its unit
 # saying something else. Every one of the corpus's 238 such orders is written in milligrams.
 AS_A_DOSE_IS_WRITTEN = "mg"
@@ -355,6 +369,58 @@ def the_antibiotic_set(encounter: Dict[str, Any], age: Any) -> Tuple[ADoseMoved,
     return tuple(moved)
 
 
+def the_single_dose_a_cholera_takes(age: Any, weight_kg: Any) -> Optional[Dict[str, Any]]:
+    """The antibiotic order a cholera takes, by the age that decides which one.
+
+    Args:
+        age: The patient's age.
+        weight_kg: Their weight, which sets a child's dose.
+
+    Returns:
+        The order, or `None` where the record gives no age or no weight to set it from.
+    """
+    if not isinstance(age, (int, float)):
+        return None
+    if age >= AN_ADULT_DOSE_FROM:
+        return {"drug_name": "doxycycline", "dosage": A_SINGLE_ADULT_DOSE,
+                "dosage_unit": AS_A_DOSE_IS_WRITTEN, "route": "oral", "frequency": "once only",
+                "duration": "single dose", "adherence_status_verified": True}
+    if not isinstance(weight_kg, (int, float)) or not weight_kg:
+        return None
+    return {"drug_name": "azithromycin",
+            "dosage": float(round(A_CHILDS_AZITHROMYCIN_PER_KG * weight_kg)),
+            "dosage_unit": AS_A_DOSE_IS_WRITTEN, "route": "oral", "frequency": "once only",
+            "duration": "single dose", "adherence_status_verified": True}
+
+
+def the_antibiotic_added(encounter: Dict[str, Any], age: Any, weight_kg: Any) -> bool:
+    """Write the single dose a cholera takes where the visit orders none at all, in place.
+
+    Args:
+        encounter: The visit, corrected in place.
+        age: The patient's age.
+        weight_kg: Their weight at this visit.
+
+    Returns:
+        Whether an order was written.
+    """
+    named = " | ".join(str(one.get("name"))
+                       for one in encounter["metadata"].get("diagnoses") or ()).lower()
+    if A_CHOLERA_NAMED not in named:
+        return False
+    if any(word in named for word in A_CHOLERA_ONLY_WONDERED_AT):
+        return False
+    standing = " ".join(str(one.get("drug_name", "")).lower()
+                        for one in encounter.get("medications") or ())
+    if any(word in standing for word in AN_ANTIBIOTIC):
+        return False
+    wanted = the_single_dose_a_cholera_takes(age, weight_kg)
+    if wanted is None:
+        return False
+    encounter.setdefault("medications", []).append(wanted)
+    return True
+
+
 def the_dose_restated(encounter: Dict[str, Any], moved: Sequence[ADoseMoved]) -> int:
     """Rewrite each dose a visit's own prose quotes for an order that has moved, in place.
 
@@ -436,6 +502,11 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
     for encounter in encounters:
         if not severely_dehydrated_cholera(encounter):
             continue
+        # Before the resuscitation, which puts the two crystalloid phases last and would otherwise
+        # reorder the list on every run to get an appended antibiotic behind them.
+        count("a cholera given the single dose it takes",
+              int(the_antibiotic_added(encounter, patient.get("age"),
+                                       (encounter.get("vitals") or {}).get("weight_kg"))))
         count("a resuscitation the dehydration asks for", the_resuscitation_set(encounter))
         count("a plan worded as the schedule it orders",
               the_phrase_restated(encounter, patient["mrn_no"]))
