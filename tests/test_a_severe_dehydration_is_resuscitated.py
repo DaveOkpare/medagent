@@ -1,6 +1,6 @@
-"""A cholera admission is resuscitated.
+"""A severe dehydration is resuscitated.
 
-Covers `let_a_cholera_admission_be_resuscitated`. The checks read the orders, the notes and the
+Covers `let_a_severe_dehydration_be_resuscitated`. The checks read the orders, the notes and the
 timeline of every cholera visit in the corpus, not the roster, because the rule is a rule and not
 a list: severe dehydration takes a hundred millilitres per kilogram inside three hours.
 """
@@ -11,7 +11,7 @@ import re
 
 import pytest
 
-from sampling.let_a_cholera_admission_be_resuscitated import (
+from sampling.let_a_severe_dehydration_be_resuscitated import (
     AN_ADULT_DOSE_FROM,
     A_CRYSTALLOID,
     A_SINGLE_ADULT_DOSE,
@@ -25,18 +25,22 @@ from sampling.let_a_cholera_admission_be_resuscitated import (
 )
 
 DATA_DIR = pathlib.Path(__file__).resolve().parents[1] / "src" / "data"
-# Fifty-five cholera visits are graded Severe or Life Threatening. Forty-five say "severe
-# dehydration" in the diagnosis and ten say only "Cholera"; one of the fifty-five was already
-# dosed per kilogram and fifty-four were not.
-A_SEVERE_CHOLERA_ADMISSION = 55
+# A hundred and five visits pair a diarrhoeal cause with a grave severity: 55 cholera and 50
+# whose diarrhoea the corpus never called that. One of the hundred and five was already dosed per
+# kilogram and a hundred and four were not. Six further visits carry a "severe dehydration" phrase
+# beside a ketoacidosis, a burn, a perforation or a polytrauma, and are deliberately out: a
+# hundred millilitres per kilogram of crystalloid is the wrong treatment for every one of them.
+A_SEVERE_CHOLERA_ADMISSION = 105
 A_CRYSTALLOID_PHRASE = re.compile(
     r"(?:Ringer|Hartmann|normal saline)\S{0,3}(?:s)? ?(?:lactate|saline)?[^.;]{0,90}", re.I)
 A_VOLUME = re.compile(r"\d[\d\s\u202f,]*\s*m[lL]\b")
 # A per-kilogram dose, written either way the corpus writes it.
-PER_KILOGRAM = ("mL/kg", "ml/kg", "mL per kilogram", "ml per kilogram")
+PER_KILOGRAM = ("mL/kg", "ml/kg", "mL per kilogram", "ml per kilogram",
+                "mL kg", "mL kg")
 # Day six of EV000010's stay tapers the maintenance drip, and PT001011 runs one at 125 mL an
 # hour once the bolus is in. Neither is the resuscitation.
-A_MAINTENANCE_TAPER = ("tapered", "reduced to", "mL/hr", "mL/h)", "mL per hour")
+A_MAINTENANCE_TAPER = ("tapered", "reduced to", "mL/hr", "mL/h)",
+                       "mL per hour", "oral fluids", "urine output")
 
 
 def a_flat_crystalloid_volume(written):

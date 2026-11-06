@@ -178,10 +178,10 @@ def test_the_splits_the_docstring_counted_sum_to_the_class():
 # seven, eight and nine once the diabetes those visits treated was read out of a record whose
 # problem list registers the non-diabetic neuropathy and whose other five glucoses are normal.
 WITHDRAWN_SINCE_THE_CENSUS = 9
-# And sixty-two arrived with `let_a_cholera_admission_be_resuscitated`, which gave each of the
-# fifty-five cholera admissions its severity grades as grave two orders where it had one flat
-# volume or none: a hundred and ten highlights in, forty-eight flat ones out.
-ADDED_BY_THE_CHOLERA_RESUSCITATION = 62
+# And a hundred and thirteen arrived with `let_a_severe_dehydration_be_resuscitated`, which gave
+# each of the hundred and five diarrhoeal admissions its severity grades as grave two orders where
+# it had one flat volume or none.
+ADDED_BY_THE_CHOLERA_RESUSCITATION = 113
 
 
 def test_the_corpus_holds_the_highlights_the_docstring_counted():

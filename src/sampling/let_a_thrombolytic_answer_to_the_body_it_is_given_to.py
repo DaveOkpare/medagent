@@ -81,7 +81,11 @@ ORDERS_IN_THE_WRONG_SIZE_OR_LENGTH = 4
 # Read and left, with the reasons in the docstring. Eighty-two when this pass was written;
 # seventeen more arrived when `let_an_antiplatelet_be_the_drug_it_is` gave the arterial events
 # that had been ordering paracetamol on aspirin's own schedule the drug their schedule names.
-ASPIRIN_LOADING_DOSES_THAT_ARE_CORRECT = 99
+# One more arrived with `let_a_note_assert_only_what_its_record_holds`: PT000955's inferior
+# infarct ordered no antiplatelet at all, and its plan called the tablet chewable, which in those
+# first minutes names aspirin. Its schedule read "once only, single dose", so the schedule rule
+# above could not see it.
+ASPIRIN_LOADING_DOSES_THAT_ARE_CORRECT = 100
 HIGHLIGHTS_WHOSE_FREQUENCY_IS_ANOTHER_PASSES = 837
 
 # The STEMI bands, as the label sets them: the heaviest band whose ceiling the weight is under.

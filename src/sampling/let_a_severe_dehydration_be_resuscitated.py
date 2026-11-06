@@ -1,5 +1,5 @@
 """
-Resuscitates the fifty-four cholera admissions the corpus under-resuscitates.
+Resuscitates the hundred and four diarrhoeal admissions the corpus under-resuscitates.
 
 Forty-five visits code cholera with severe dehydration. One is dosed per kilogram. The other
 forty-four carry a flat crystalloid order -- "Ringer's lactate 1000 mL every 8 hours until
@@ -45,7 +45,15 @@ DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"),
                 "eval": ("patient_eval.json", "emr_eval.json")}
 
-A_CHOLERA = "cholera"
+# Both halves have to be present. A diarrhoeal cause on its own may be mild; a fluid deficit on
+# its own may be a ketoacidosis, a burn or a haemorrhage, and those take a different fluid
+# altogether -- six such visits carry a "severe dehydration" phrase beside their real cause, and
+# a hundred millilitres per kilogram of crystalloid would be the wrong treatment for every one.
+A_DIARRHOEAL_CAUSE = ("cholera", "diarrhoea", "diarrhea", "gastroenteritis")
+A_FLUID_DEFICIT = ("severe dehydration", "hypovolaemic shock", "hypovolemic shock",
+                   "dehydration with hypovol", "severe acute watery")
+ANOTHER_CAUSE_SETS_THE_FLUID = ("ketoacidosis", "hyperosmolar", "burn", "perforation",
+                                "polytrauma", "haemorrhag", "hemorrhag", "trauma")
 # The grade is read from the severity rather than from the diagnosis's wording. Forty-five visits
 # say "severe dehydration" and all forty-five are graded here too, but ten more are graded Severe
 # or Life Threatening while their diagnosis reads only "Cholera" -- and nine of those carry a
@@ -152,6 +160,65 @@ THE_FLUID_PHRASE_RESTATED: Tuple[Tuple[str, int, str, str], ...] = (
      "Ringer's lactate 30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours IV"),
     ("EV000401", 1, "100\u202fmL Ringer's lactate boluses given every 30\u202fmin",
      "Ringer's lactate 30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours was given"),
+    # And the fifty whose diarrhoea the corpus never called cholera, each worded
+    # against its own sentence so that the interval it carried comes out with the
+    # volume.
+    ("PT000021", 16, '360\u202fmL was commenced immediately and continued every eight hours',
+     '30\u202fmL/kg was commenced immediately over the first 30\u202fminutes, then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000021", 16, '360\u202fmL IV every 8\u202fhours, until rehydrated',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000025", 5, '1000\u202fmL q8\u202fh',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000113", 6, '1000\u202fmL to be given every eight hours',
+     '30\u202fmL/kg to be given over the first 30\u202fminutes, then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000246", 13, '1000\u202fmL was started q8h',
+     '30\u202fmL/kg was started over the first 30\u202fminutes, then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000320", 7, '(≈200 mL) given intravenously',
+     '(30\u202fmL/kg then 70\u202fmL/kg) given intravenously over three hours'),
+    ("PT000337", 7, '340\u202fmL IV every 8\u202fh',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000340", 6, '370\u202fmL administered over the first 8\u202fh',
+     '30\u202fmL/kg administered over the first 30\u202fminutes, then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000341", 14, '380\u202fmL IV',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000388", 2, '40\u202fmL IV bolus was started',
+     '30\u202fmL/kg IV bolus was started over the first 30\u202fminutes, then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000396", 9, '1000\u202fmL was started',
+     '30\u202fmL/kg was started over the first 30\u202fminutes, then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000440", 14, '1000\u202fmL IV every 8\u202fh',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000466", 20, '1000\u202fmL IV bolus, repeat every 8\u202fh as needed',
+     '30\u202fmL/kg IV bolus over the first 30\u202fminutes, then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000038", 6, '1000\u202fmL was given intravenously every 8\u202fhours',
+     '30\u202fmL/kg was given intravenously over the first 30\u202fminutes, then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000038", 6, '1000\u202fmL IV q8h until rehydrated',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000491", 4, '580\u202fmL over the next 6\u202fhours',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000493", 2, '1000\u202fmL commenced',
+     '100\u202fmL/kg over three hours commenced'),
+    ("PT000610", 1, '370\u202fmL IV every 8\u202fh',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT000780", 1, '1000\u202fmL intravenously over two hours',
+     '100\u202fmL/kg intravenously over three hours'),
+    ("PT001286", 1, '1000\u202fmL was started and continued every 8\u202fh',
+     '30\u202fmL/kg was started over the first 30\u202fminutes and continued at 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("PT001208", 1, '700\u202fmL IV now, then 500\u202fmL boluses q8h',
+     '30\u202fmL/kg IV now over the first 30\u202fminutes, then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("EV000058", 1, '1000\u202fmL every 8\u202fh',
+     '30\u202fmL/kg over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("EV000096", 1, '140\u202fmL was started',
+     '30\u202fmL/kg was started over the first 30\u202fminutes, then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("EV000187", 1, '42\u202fmL IV',
+     '30\u202fmL/kg then 70\u202fmL/kg IV over three hours'),
+    ("EV000202", 13, '1000\u202fmL IV q8h',
+     '30\u202fmL/kg IV over the first 30\u202fminutes then 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("EV000325", 1, 'given as rapid bolus then a further 1000\u202fmL over the next 2\u202fh',
+     'given as 30\u202fmL/kg over the first 30\u202fminutes then a further 70\u202fmL/kg over the next 2.5\u202fhours'),
+    ("EV000325", 1, '1500\u202fmL IV, oral rehydration introduced',
+     '100\u202fmL/kg over three hours IV, oral rehydration introduced'),
+    ("EV000325", 2, '1000\u202fmL started',
+     '30\u202fmL/kg then 70\u202fmL/kg started over three hours'),
 )
 
 
@@ -165,10 +232,23 @@ class AnUnderdosedAntibiotic(NamedTuple):
 
 
 def severely_dehydrated_cholera(encounter: Dict[str, Any]) -> bool:
-    """Whether a visit is a cholera its own severity grades as grave."""
+    """Whether a visit is a diarrhoeal fluid loss its own severity grades as grave.
+
+    Args:
+        encounter: The visit.
+
+    Returns:
+        Whether it takes the resuscitation severe dehydration takes.
+    """
     metadata = encounter.get("metadata") or {}
     named = " ".join(one["name"].lower() for one in metadata.get("diagnoses") or ())
-    return A_CHOLERA in named and metadata.get("severity") in GRAVELY_ILL
+    if metadata.get("severity") not in GRAVELY_ILL:
+        return False
+    if any(word in named for word in ANOTHER_CAUSE_SETS_THE_FLUID):
+        return False
+    if not any(word in named for word in A_DIARRHOEAL_CAUSE):
+        return False
+    return "cholera" in named or any(word in named for word in A_FLUID_DEFICIT)
 
 
 def the_resuscitation_set(encounter: Dict[str, Any]) -> bool:

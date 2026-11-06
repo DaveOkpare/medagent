@@ -54,6 +54,7 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, NamedTuple, Tuple
@@ -62,6 +63,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.corpus_files import write
+from data.paediatric_reference import filtration_rate
 
 DATA_DIR = ROOT / "data"
 COHORT_FILES = {"train": ("patients.json", "emr.json"),
@@ -199,6 +201,41 @@ A_PASSAGE_THE_RECORD_REFUTES: Tuple[APassageTheRecordRefutes, ...] = (
         "EV000114", 18, 'presents six months after her below‑knee amputation',
         'presents after her below‑knee amputation',
         'her amputation is coded only as the rehabilitation she is attending'),
+    # Round 29's fresh majors: a drug, a template line, a growth measurement, a
+    # medication list, a place of worship, an obstetric history and two recalled
+    # admissions no visit of theirs holds.
+    APassageTheRecordRefutes(
+        "PT000955", 1, 'chewable paracetamol 1000\u202fmg PO once',
+        'chewable aspirin 300\u202fmg PO once',
+        'a chewable tablet in the first minutes of an infarct is aspirin, and paracetamol treats none of it'),
+    APassageTheRecordRefutes(
+        "PT000955", 1, 'this visit adds four-hourly glucose and a review of the home regimen before discharge',
+        'this visit adds capillary glucose monitoring while the infarct is treated',
+        'a review before discharge is a ward line, and this is a life-threatening attendance'),
+    APassageTheRecordRefutes(
+        "PT000553", 1, 'Weight 4.9\u202fkg, height 60.2',
+        'Weight 8.6\u202fkg, height 72.0',
+        'his own record measures 12.3 kg and 88 cm at two, which no child reaches from 4.9 kg at ten months'),
+    APassageTheRecordRefutes(
+        "PT000409", 6, 'no current medications',
+        'his donepezil and amlodipine taken as prescribed',
+        'both were written long-term at his second visit and neither was stopped'),
+    APassageTheRecordRefutes(
+        "PT000073", 14, 'unable to walk to the mosque',
+        'unable to walk to church',
+        'her record gives her religion as Presbyterian Christianity'),
+    APassageTheRecordRefutes(
+        "PT000072", 12, 'She denies current or prior pregnancy',
+        'She has five children and is not pregnant now',
+        'her household is recorded as her husband and five children'),
+    APassageTheRecordRefutes(
+        "PT000385", 9, 'He was discharged from the district hospital four days ago',
+        'He was discharged from the district hospital eight months ago',
+        'the admission for uncontrolled hyperglycaemia is event 5, two hundred and forty days before this visit'),
+    APassageTheRecordRefutes(
+        "PT000339", 2, 'Since the cardiac arrest admission nine months ago she has recovered fully and has otherwise been well',
+        'She has otherwise been well',
+        'no visit of hers records a cardiac arrest, and her chart opens eight months ago'),
 )
 
 
@@ -225,6 +262,37 @@ class AnOrderTheIndicationRefutes(NamedTuple):
 AN_ORDER_THE_INDICATION_REFUTES = (
     AnOrderTheIndicationRefutes("PT000383", 18, "levetiracetam", "carbamazepine", 100.0,
                                 "carbamazepine 100 mg twice daily"),
+    # An inferior infarct given a chewable tablet, which in those first minutes is aspirin.
+    AnOrderTheIndicationRefutes("PT000955", 1, "paracetamol", "aspirin", 300.0,
+                                "aspirin 300 mg once only"),
+)
+
+
+class AMeasurementItsOwnGrowthRefutes(NamedTuple):
+    """One anthropometry no growth from it reaches the record's later measurement.
+
+    Attributes:
+        mrn: Whose record.
+        event_index: Which visit.
+        weight_kg: The weight the age allows.
+        height_cm: The height it allows.
+        because: What the record measures later.
+    """
+
+    mrn: str
+    event_index: int
+    weight_kg: float
+    height_cm: float
+    because: str
+
+
+# PT000553 is measured at 4.9 kg and 60.2 cm fourteen months before a record that gives him
+# 12.3 kg and 88 cm at two years old. No child grows from the first to the second, and the
+# ceftriaxone written beside it -- 600 mg, called weight-adjusted -- is 122 mg/kg of 4.9 kg and
+# 70 mg/kg of a ten-month-old's eight and a half, which is the dose severe pneumonia takes.
+A_MEASUREMENT_ITS_OWN_GROWTH_REFUTES = (
+    AMeasurementItsOwnGrowthRefutes("PT000553", 1, 8.6, 72.0,
+                                    "his record measures 12.3 kg and 88 cm at two years old"),
 )
 
 # An illness already recorded as decompensated does not present again as a new one.
@@ -333,6 +401,53 @@ def the_acuity_settled(patient: Dict[str, Any], encounter: Dict[str, Any]) -> in
     return moved
 
 
+def the_measurement_settled(encounter: Dict[str, Any],
+                            row: AMeasurementItsOwnGrowthRefutes) -> bool:
+    """Put the size the age allows in the place of one no growth reaches, in place.
+
+    Args:
+        encounter: The visit, corrected in place.
+        row: The measurement to move.
+
+    Returns:
+        Whether the vitals had to move.
+    """
+    vitals = encounter.get("vitals")
+    if not isinstance(vitals, dict):
+        return False
+    if (vitals.get("weight_kg"), vitals.get("height_cm")) == (row.weight_kg, row.height_cm):
+        return False
+    vitals["weight_kg"] = row.weight_kg
+    vitals["height_cm"] = row.height_cm
+    _the_rate_recomputed(encounter, row.height_cm)
+    return True
+
+
+def _the_rate_recomputed(encounter: Dict[str, Any], height_cm: float) -> None:
+    """Recompute a child's filtration rate from the height it is derived from.
+
+    Schwartz reads a child's rate off the height, so moving the height without the rate trades one
+    contradiction for another. The arithmetic is `data.paediatric_reference`'s own, so the two
+    agree by construction rather than by my rounding.
+    """
+    for panel in encounter.get("lab_results") or ():
+        creatinine = next((metric for metric in panel.get("metrics") or ()
+                           if "reatinine" in str(metric.get("name"))), None)
+        if creatinine is None:
+            continue
+        figure = re.match(r"\s*([\d.]+)", str(creatinine.get("observed_value", "")))
+        if not figure:
+            continue
+        wanted = filtration_rate(float(figure.group(1)), height_cm)
+        if wanted is None:
+            continue
+        for metric in panel.get("metrics") or ():
+            if "iltration" in str(metric.get("name")) or "eGFR" in str(metric.get("name")):
+                unit = str(metric.get("observed_value", "")).split(" ", 1)
+                metric["observed_value"] = (f"{round(wanted)} {unit[1]}" if len(unit) > 1
+                                            else str(round(wanted)))
+
+
 def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[str, int]:
     """Let one patient's notes assert only what the rest of the record holds, in place.
 
@@ -362,6 +477,10 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
                 count("a timeline highlight naming it", the_highlight_settled(patient, order))
         count("an acuity a second episode takes",
               the_acuity_settled(patient, encounter))
+        for measured in A_MEASUREMENT_ITS_OWN_GROWTH_REFUTES:
+            if (measured.mrn, measured.event_index) == (mrn, index):
+                count("a measurement its own growth refutes",
+                      the_measurement_settled(encounter, measured))
     return counted
 
 
