@@ -2,11 +2,17 @@
 
 Covers `let_a_day_visit_wait_until_the_patient_is_discharged`. Ninety-two outpatient and emergency
 visits were dated inside an overnight stay; eighty-one moved to the morning after the discharge and
-thirty-three are left where they are. Twenty-two of those are cited by a conversation that is
-itself dated inside the stay, so moving the visit past the discharge would move it past the chat
-that reads it, and re-dating conversations belongs to the chat passes. The other eleven have no gap
-between the discharge and the next visit. One test proves that of each of the thirty-three rather
-than taking it on trust.
+sixty-eight are settled and twenty-four are left where they are. One test proves that of each of
+the twenty-four rather than taking it on trust.
+
+Twenty-two were cited by a conversation dated on the visit's own day, which no day could both
+follow and be clear of the bed. Such a conversation was placed by the visit, so the visit carries
+it -- but only where it is the sole conversation on that day. In thirteen records another
+conversation shares the day and cites nothing of the visit (PT000418's is a gout triage beside a
+malaria admission), and carrying the visit's own past it would step the record's session dates
+backwards, which the graph warns about. Those thirteen stay, and the tests hold both halves: the
+carried conversation lands on the visit's new day, and an uncarried one anywhere in the span the
+move crosses -- the visit's own day included -- stops it.
 
 The intervals are checked by re-derivation, not by pinning words: each of the nine notes that opens
 on a recalled admission names that admission's own diagnosis, so the figure can be recomputed from
@@ -24,10 +30,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from data.corpus_files import DATA_DIR
+from jobs.common.date_offsets import parse_date_offset_days_ago as days_ago
 from sampling.let_a_day_visit_wait_until_the_patient_is_discharged import (
     AMove, A_BED, A_RECALLED_ADMISSION, COHORT_FILES, DAYS_IN, THE_ONSET_A_NOTE_DATES,
     AVisitAlready, ARecalledAdmission, _when, the_clearance, the_day_after, the_day_visits_inside,
-    the_chat_that_cites, the_day_a_visit_may_take, the_diagnoses_of, the_other_visits_in,
+    AGap, a_conversation_the_move_would_pass, the_chat_that_cites, the_chats_carried, the_chats_citing,
+    the_chats_on_the_day, the_day_a_visit_may_take, the_diagnoses_of, the_other_visits_in,
     the_recalls_re_derived, the_room_before, the_stays_in, the_visit_counted_from, why_it_stays)
 
 THE_CHARTS = {cohort: json.loads((DATA_DIR / files[1]).read_text(encoding="utf-8"))
@@ -37,16 +45,16 @@ THE_RECORDS = {cohort: json.loads((DATA_DIR / files[0]).read_text(encoding="utf-
 THE_CONVERSATIONS = {cohort: json.loads((DATA_DIR / files[2]).read_text(encoding="utf-8"))
                      for cohort, files in COHORT_FILES.items()}
 A_VISIT_THE_RECORD_CANNOT_MOVE = {
-    ("EV000060", 19), ("EV000095", 4), ("EV000128", 13), ("EV000173", 16), ("EV000223", 17),
-    ("PT000009", 22), ("PT000040", 7), ("PT000065", 5), ("PT000096", 11), ("PT000163", 22),
-    ("PT000184", 17), ("PT000185", 12), ("PT000209", 19), ("PT000226", 12), ("PT000251", 17),
-    ("PT000268", 14), ("PT000292", 3), ("PT000315", 4), ("PT000318", 11), ("PT000345", 9),
-    ("PT000361", 8), ("PT000361", 10), ("PT000380", 11), ("PT000407", 22), ("PT000411", 14),
-    ("PT000412", 11), ("PT000416", 12), ("PT000418", 7), ("PT000440", 14), ("PT000440", 15),
-    ("PT000481", 2), ("PT000481", 3), ("PT000489", 8)}
+    ("EV000060", 19), ("EV000095", 4), ("EV000128", 13), ("EV000173", 16), ("PT000009", 22),
+    ("PT000040", 7), ("PT000096", 11), ("PT000163", 22), ("PT000184", 17), ("PT000185", 12),
+    ("PT000226", 12), ("PT000251", 17), ("PT000292", 3), ("PT000315", 4), ("PT000345", 9),
+    ("PT000361", 8), ("PT000361", 10), ("PT000380", 11), ("PT000407", 22), ("PT000412", 11),
+    ("PT000418", 7), ("PT000440", 14), ("PT000481", 2), ("PT000481", 3)}
 A_CHART_WORTH_TRUSTING = 1900
 AN_INTERVAL_IN_THE_CORPUS = 9
-A_RECORD_THAT_CANNOT_MOVE = 33
+A_RECORD_THAT_CANNOT_MOVE = 24
+# The graph's own slack on session ordering, which absorbs "-2 years" against "-24 months".
+A_SPELLING_IS_WORTH = 3.0
 
 
 def bed(index: int, offset: str, nights: int = 5, diagnosis: str = "Cellulitis") -> dict:
@@ -95,10 +103,14 @@ def test_every_visit_left_inside_a_stay_has_nowhere_to_go(cohort: str) -> None:
     """The eleven are proved crowded rather than excused, so one freeing up would fail here."""
     for mrn, visit, stay, encounters in every_day_visit_inside_a_stay(cohort):
         index = visit["metadata"]["event_index"]
-        cited_from = the_chat_that_cites(THE_CONVERSATIONS[cohort].get(mrn) or {}, index)
-        assert the_day_a_visit_may_take(the_day_after(stay, visit),
-                                        the_room_before(encounters, visit),
-                                        cited_from) is None, (mrn, index)
+        record = THE_CONVERSATIONS[cohort].get(mrn) or {}
+        was = _when(visit)
+        wanted = the_day_after(stay, visit)
+        day = the_day_a_visit_may_take(wanted, the_room_before(encounters, visit),
+                                       the_chat_that_cites(record, index, was))
+        carried = the_chats_on_the_day(record, index, was)
+        assert day is None or a_conversation_the_move_would_pass(record, carried, AGap(was, day)), (
+            mrn, index)
 
 
 @pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
@@ -184,13 +196,94 @@ def test_a_visit_a_conversation_cites_is_not_moved_past_that_conversation() -> N
     assert the_day_a_visit_may_take(4.0, 0.0, 8.0) is None
 
 
+def a_chat(offset: str, cites: list) -> dict:
+    """One conversation citing some visits."""
+    return {"session_id": "S-01", "date_offset": offset,
+            "segments": [{"segment_id": "G-1", "linked_emr_event_indices": cites}]}
+
+
+def test_a_conversation_on_the_visits_own_day_is_one_the_visit_carries() -> None:
+    record = {"sessions": [a_chat("-9 days", [2])]}
+    assert the_chats_on_the_day(record, 2, 9.0) == (record["sessions"][0],)
+
+
+def test_a_conversation_dated_elsewhere_is_not_carried() -> None:
+    record = {"sessions": [a_chat("-30 days", [2])]}
+    assert the_chats_on_the_day(record, 2, 9.0) == ()
+
+
+def test_a_conversation_citing_another_visit_is_not_carried() -> None:
+    record = {"sessions": [a_chat("-9 days", [7])]}
+    assert the_chats_on_the_day(record, 2, 9.0) == ()
+
+
+def test_a_conversation_the_visit_carries_bounds_nothing() -> None:
+    """It moves with the visit, so it cannot be the reason the visit may not move."""
+    record = {"sessions": [a_chat("-9 days", [2])]}
+    assert the_chat_that_cites(record, 2, 9.0) == 0.0
+
+
+def test_a_conversation_dated_elsewhere_still_bounds_the_move() -> None:
+    record = {"sessions": [a_chat("-9 days", [2]), a_chat("-30 days", [2])]}
+    assert the_chat_that_cites(record, 2, 9.0) == 29.0
+
+
+def test_a_carried_conversation_lands_on_the_day_its_visit_moved_to() -> None:
+    record = {"sessions": [a_chat("-9 days", [2])]}
+    carried = the_chats_on_the_day(record, 2, 9.0)
+    assert the_chats_carried(carried, 4.0) == 1
+    assert record["sessions"][0]["date_offset"] == "-4 days"
+
+
+def test_a_conversation_already_on_the_day_is_not_moved_again() -> None:
+    record = {"sessions": [a_chat("-4 days", [2])]}
+    assert the_chats_carried(the_chats_on_the_day(record, 2, 4.0), 4.0) == 0
+
+
+def test_a_conversation_the_move_would_pass_stops_the_visit_moving() -> None:
+    """Carrying a visit's conversation across another one would reorder the record's chats."""
+    record = {"sessions": [a_chat("-9 days", [2]), a_chat("-6 days", [])]}
+    carried = the_chats_on_the_day(record, 2, 9.0)
+    assert a_conversation_the_move_would_pass(record, carried, AGap(9.0, 4.0)) is True
+
+
+def test_a_gap_with_no_other_conversation_in_it_stops_nothing() -> None:
+    record = {"sessions": [a_chat("-9 days", [2]), a_chat("-2 days", [])]}
+    carried = the_chats_on_the_day(record, 2, 9.0)
+    assert a_conversation_the_move_would_pass(record, carried, AGap(9.0, 4.0)) is False
+
+
+def test_the_chats_citing_a_visit_are_found_by_the_visit_they_name() -> None:
+    record = {"sessions": [a_chat("-9 days", [2, 5]), a_chat("-3 days", [7])]}
+    assert the_chats_citing(record, 5) == (record["sessions"][0],)
+
+
+@pytest.mark.parametrize("cohort", sorted(THE_CHARTS))
+def test_no_conversation_cites_a_visit_dated_after_it(cohort: str) -> None:
+    """The rule the graph enforces as future_emr_ref, with the day of grace it allows."""
+    adrift = []
+    for mrn, record in THE_CONVERSATIONS[cohort].items():
+        dated = {visit["metadata"]["event_index"]: _when(visit)
+                 for visit in THE_CHARTS[cohort].get(mrn) or []}
+        for session in record.get("sessions") or ():
+            on = days_ago(str(session.get("date_offset") or ""))
+            if on is None:
+                continue
+            for segment in session.get("segments") or ():
+                for index in segment.get("linked_emr_event_indices") or ():
+                    if index in dated and dated[index] < abs(on) - 1:
+                        adrift.append((mrn, session.get("session_id"), index))
+    assert adrift == [], adrift
+
+
 def test_a_visit_may_be_dated_one_day_after_the_chat_that_cites_it() -> None:
     """The graph allows a day of grace before it calls a citation forward-looking."""
     assert the_day_a_visit_may_take(7.0, 0.0, 7.0) == 7.0
 
 
 def test_a_conversation_citing_nothing_bounds_no_move() -> None:
-    assert the_chat_that_cites({"sessions": [{"date_offset": "-3 days", "segments": []}]}, 2) == 0.0
+    record = {"sessions": [{"date_offset": "-3 days", "segments": []}]}
+    assert the_chat_that_cites(record, 2, 9.0) == 0.0
 
 
 def test_the_latest_conversation_citing_a_visit_is_the_one_that_bounds_it() -> None:
@@ -198,15 +291,22 @@ def test_the_latest_conversation_citing_a_visit_is_the_one_that_bounds_it() -> N
                             "segments": [{"linked_emr_event_indices": [2]}]},
                            {"date_offset": "-30 days",
                             "segments": [{"linked_emr_event_indices": [2]}]}]}
-    assert the_chat_that_cites(record, 2) == 89.0
+    assert the_chat_that_cites(record, 2, 9.0) == 89.0
 
 
-def test_a_visit_held_by_its_conversation_says_so() -> None:
-    assert why_it_stays(4.0, 8.0) == "a conversation dated inside the stay already cites it"
+def test_a_visit_held_by_a_conversation_elsewhere_says_so() -> None:
+    assert why_it_stays(4.0, 8.0, False) == (
+        "a conversation dated away from the visit already cites it")
+
+
+def test_a_visit_held_by_a_conversation_in_its_span_says_so() -> None:
+    assert why_it_stays(4.0, 0.0, True) == (
+        "a conversation it is not carrying lies in the span the move would cross")
 
 
 def test_a_visit_held_by_the_next_visit_says_so() -> None:
-    assert why_it_stays(4.0, 0.0) == "the next visit already holds the day after the discharge"
+    assert why_it_stays(4.0, 0.0, False) == (
+        "the next visit already holds the day after the discharge")
 
 
 def test_an_interval_counts_from_the_admission_its_sentence_names() -> None:

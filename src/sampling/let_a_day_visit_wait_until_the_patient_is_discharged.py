@@ -18,6 +18,24 @@ against the visit it counts from, which rewrites five of the nine and leaves fou
 other interval in these notes is touched: a last HbA1c, a previous seizure and a similar episode
 years back are anchored on no visit, so nothing mechanical can re-derive them.
 
+Twenty-two of these visits are cited by a conversation dated on the visit's own day, and no day
+satisfies both leaving the bed and following that chat. The conversation was placed there by the
+visit rather than independently -- all twenty-two are dated to the day, and in every one of them the
+gap the visit moves into holds no other conversation -- so the pair moves together and the record's
+conversations keep their order.
+
+A conversation's day is read by two other passes, and both have to run after this one:
+`let_a_recap_name_the_topics_its_session_discussed` dates each recap as its session is dated, and
+`let_each_booking_belong_to_its_own_conversation` rebuilds any booking keyed to the day the
+conversation used to be held on, because a booking's reference, slot ids and window are all derived
+from that day. Two of the nine carried conversations carry a booking.
+
+Only nine of the twenty-two move. In the other thirteen a second conversation shares the visit's day
+without citing it -- PT000418's is a gout triage beside a malaria admission -- and carrying the
+visit's own past it would step the record's session dates backwards through the session list, which
+the graph warns about as `session_dates_unordered`. Re-dating an unrelated conversation, or
+reordering a session list whose positions are load-bearing, is a worse record than a shared day.
+
 Where the gap between the discharge and the next visit cannot hold the move, nothing is forced and
 the visit is reported instead.
 
@@ -85,6 +103,13 @@ class ARecalledAdmission(NamedTuple):
     claimed: float
     unit: float
     diagnosis: str
+
+
+class AGap(NamedTuple):
+    """The days a visit moves across: where it is dated now, and where it is going."""
+
+    was: float
+    now: float
 
 
 class AnOnsetTheNoteDates(NamedTuple):
@@ -192,21 +217,97 @@ def the_other_visits_in(encounters: Sequence[Dict[str, Any]],
                  for one in encounters if one is not moving)
 
 
-def the_chat_that_cites(record: Dict[str, Any], index: Any) -> float:
-    """The earliest day a visit may be dated for every conversation citing it to still follow it.
+def the_chats_citing(record: Dict[str, Any], index: Any) -> Tuple[Dict[str, Any], ...]:
+    """Every conversation of a record that cites one visit.
+
+    Args:
+        record: The patient's conversations.
+        index: The event index of the visit.
+
+    Returns:
+        Those conversations.
+    """
+    return tuple(session for session in record.get("sessions") or ()
+                 if any(index in (segment.get("linked_emr_event_indices") or ())
+                        for segment in session.get("segments") or ()))
+
+
+def the_chats_on_the_day(record: Dict[str, Any], index: Any,
+                         day: float) -> Tuple[Dict[str, Any], ...]:
+    """Every conversation dated on a visit's own day that cites that visit.
+
+    Such a conversation was placed by the visit rather than independently, so it travels with it.
 
     Args:
         record: The patient's conversations.
         index: The event index of the visit being moved.
+        day: How many days ago the visit is dated now.
 
     Returns:
-        How many days ago that is, or nought where no conversation cites the visit.
+        Those conversations.
     """
-    citing = [abs(days_ago(str(session.get("date_offset") or "")) or 0.0)
-              for session in record.get("sessions") or ()
-              for segment in session.get("segments") or ()
-              if index in (segment.get("linked_emr_event_indices") or ())]
-    return max(citing) - A_CHAT_MAY_LEAD_BY if citing else 0.0
+    return tuple(session for session in the_chats_citing(record, index)
+                 if abs(days_ago(str(session.get("date_offset") or "")) or 0.0) == day)
+
+
+def the_chat_that_cites(record: Dict[str, Any], index: Any, day: float) -> float:
+    """The earliest day a visit may take for every conversation staying put to still follow it.
+
+    A conversation on the visit's own day is left out of the bound, because it moves with the visit.
+
+    Args:
+        record: The patient's conversations.
+        index: The event index of the visit being moved.
+        day: How many days ago the visit is dated now.
+
+    Returns:
+        How many days ago that is, or nought where no conversation stays behind to cite it.
+    """
+    staying = [abs(days_ago(str(session.get("date_offset") or "")) or 0.0)
+               for session in the_chats_citing(record, index)
+               if abs(days_ago(str(session.get("date_offset") or "")) or 0.0) != day]
+    return max(staying) - A_CHAT_MAY_LEAD_BY if staying else 0.0
+
+
+def a_conversation_the_move_would_pass(record: Dict[str, Any],
+                                      carried: Sequence[Dict[str, Any]], gap: AGap) -> bool:
+    """Whether a conversation the visit is not carrying lies in the span the carried ones cross.
+
+    The graph warns when a record's `date_offset`s step backwards through the session list, so a
+    carried conversation may not overtake one that stays. The visit's own day counts as part of
+    that span: a conversation sharing the day without citing the visit stays where it is, and five
+    records broke this way when only the days strictly between were checked.
+
+    Args:
+        record: The patient's conversations.
+        carried: The ones moving with the visit, which cannot block it.
+        gap: Where the visit is dated now and where it is going.
+
+    Returns:
+        Whether one does.
+    """
+    staying = [session for session in record.get("sessions") or () if session not in carried]
+    return any(gap.now <= abs(days_ago(str(session.get("date_offset") or "")) or 0.0) <= gap.was
+               for session in staying)
+
+
+def the_chats_carried(carried: Sequence[Dict[str, Any]], day: float) -> int:
+    """Date each conversation a visit carries as the visit is now dated, in place.
+
+    Args:
+        carried: The conversations dated on the visit's own day that cite it.
+        day: How many days ago the visit now is.
+
+    Returns:
+        How many conversations moved.
+    """
+    written = AS_A_DATE_IS_WRITTEN.format(days=day)
+    moved = 0
+    for session in carried:
+        if session.get("date_offset") != written:
+            session["date_offset"] = written
+            moved += 1
+    return moved
 
 
 def the_room_before(encounters: Sequence[Dict[str, Any]], moving: Dict[str, Any]) -> float:
@@ -334,23 +435,26 @@ def _dated(visit: Dict[str, Any], day: float, planned: Dict[Any, Dict[str, Any]]
         entry["planned_date_offset"] = written
 
 
-def why_it_stays(wanted: float, cited_from: float) -> str:
+def why_it_stays(wanted: float, cited_from: float, in_the_gap: bool) -> str:
     """Why a day visit inside a stay has to be left where it is.
 
     Args:
         wanted: The day the visit would have moved to.
-        cited_from: The earliest day its conversations leave it.
+        cited_from: The earliest day the conversations staying behind leave it.
+        in_the_gap: Whether a conversation it is not carrying falls in the gap.
 
     Returns:
         The reason, for the report.
     """
+    if in_the_gap:
+        return "a conversation it is not carrying lies in the span the move would cross"
     if wanted < cited_from:
-        return "a conversation dated inside the stay already cites it"
+        return "a conversation dated away from the visit already cites it"
     return "the next visit already holds the day after the discharge"
 
 
 def the_day_visits_settled(encounters: List[Dict[str, Any]], patient: Dict[str, Any],
-                           record: Dict[str, Any]) -> Tuple[int, int, List[str]]:
+                           record: Dict[str, Any]) -> Tuple[int, int, int, List[str]]:
     """Move every day visit out of the stay it falls inside, in place.
 
     Args:
@@ -359,26 +463,32 @@ def the_day_visits_settled(encounters: List[Dict[str, Any]], patient: Dict[str, 
         record: Their conversations, read for which of them already cite the visit.
 
     Returns:
-        How many visits moved, how many intervals were re-derived, and the visits left alone.
+        How many visits moved, how many intervals were re-derived, how many conversations were
+        carried with them, and the visits left alone.
     """
     planned = {entry.get("event_index"): entry
                for entry in patient.get("expected_event_timeline") or ()}
-    moved = re_derived = 0
+    moved = re_derived = carried_chats = 0
     crowded: List[str] = []
     for stay in the_stays_in(encounters):
         for visit in the_day_visits_inside(stay, encounters):
             index = visit["metadata"].get("event_index")
+            was = _when(visit)
             wanted = the_day_after(stay, visit)
-            cited_from = the_chat_that_cites(record, index)
+            cited_from = the_chat_that_cites(record, index, was)
+            carried = the_chats_on_the_day(record, index, was)
             day = the_day_a_visit_may_take(wanted, the_room_before(encounters, visit), cited_from)
-            if day is None:
-                crowded.append(f"E{index} ({why_it_stays(wanted, cited_from)})")
+            crowded_gap = day is not None and a_conversation_the_move_would_pass(
+                record, carried, AGap(was, day))
+            if day is None or crowded_gap:
+                crowded.append(f"E{index} ({why_it_stays(wanted, cited_from, crowded_gap)})")
                 continue
-            move = AMove(_when(visit), day, the_other_visits_in(encounters, visit))
-            re_derived += the_note_re_derived(visit, move)
+            re_derived += the_note_re_derived(
+                visit, AMove(was, day, the_other_visits_in(encounters, visit)))
             _dated(visit, day, planned)
+            carried_chats += the_chats_carried(carried, day)
             moved += 1
-    return moved, re_derived, crowded
+    return moved, re_derived, carried_chats, crowded
 
 
 def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
@@ -387,24 +497,28 @@ def _cohort(cohort: str, dry_run: bool) -> Dict[str, Any]:
     patients = json.loads((DATA_DIR / patients_file).read_text(encoding="utf-8"))
     emr = json.loads((DATA_DIR / emr_file).read_text(encoding="utf-8"))
     seeds = json.loads((DATA_DIR / seeds_file).read_text(encoding="utf-8"))
-    moved = re_derived = 0
+    moved = re_derived = carried = 0
     crowded: Dict[str, List[str]] = {}
     for patient in patients:
         mrn = patient["mrn_no"]
-        took, settled, tight = the_day_visits_settled(emr.get(mrn) or [], patient,
-                                                      seeds.get(mrn) or {})
+        took, settled, chats, tight = the_day_visits_settled(emr.get(mrn) or [], patient,
+                                                             seeds.get(mrn) or {})
         moved += took
         re_derived += settled
+        carried += chats
         if tight:
             crowded[mrn] = tight
     if moved and not dry_run:
         write(DATA_DIR / emr_file, emr)
         write(DATA_DIR / patients_file, patients)
+        write(DATA_DIR / seeds_file, seeds)
     counted: Dict[str, Any] = {}
     if moved:
         counted["a day visit moved to the morning after the discharge"] = moved
     if re_derived:
         counted["an interval re-derived from the moved date"] = re_derived
+    if carried:
+        counted["a conversation carried to the day its visit moved to"] = carried
     if crowded:
         counted["a visit with no room between the discharge and the next visit"] = crowded
     return counted
