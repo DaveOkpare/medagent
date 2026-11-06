@@ -180,6 +180,35 @@ AS_A_PASSAGE_IS_SETTLED: Dict[str, Tuple[AsAPassageIsSettled, ...]] = {
         AsAPassageIsSettled("PT000487", 9, "subjective",
                             "an infertility evaluation seven months ago",
                             "an infertility evaluation earlier this week"),
+        # PT001439's notes are a child's wrapped around a woman of sixty-seven. She is a retired
+        # farmer living with her family, called a child at her first visit and sent to preschool at
+        # her second, and her own first note already calls her "a woman of sixty-six".
+        AsAPassageIsSettled("PT001439", 1, "objective",
+                            "Child is now alert and oriented",
+                            "She is now alert and oriented"),
+        AsAPassageIsSettled("PT001439", 2, "subjective",
+                            "ago Rukayat has had no further seizures",
+                            "ago she has had no further seizures"),
+        AsAPassageIsSettled("PT001439", 2, "subjective",
+                            "She states that Rukayat attends preschool daily, plays normally",
+                            "She states that she keeps to her usual routine at home"),
+        AsAPassageIsSettled("PT001439", 2, "plan",
+                            "School guidance: inform preschool staff of the seizure history",
+                            "Household guidance: inform the family she lives with of the seizure "
+                            "history"),
+        # PT000322 is a thirteen-year-old schoolgirl, so her ward recap's precipitant is not one her
+        # life holds, and the fortnight it claims is contradicted by the note it sums up: that
+        # records a marked increase in passive death wishes over three days.
+        AsAPassageIsSettled("PT000322", 6, WHERE_THE_PLAN_SUMS_IT_UP,
+                            "for 2 weeks, with low mood after job loss.",
+                            "for three days, with low mood."),
+        # PT000122's lumbar strain was dated inside his intensive care admission for Guillain-Barre
+        # syndrome. It now falls three weeks after that discharge, which its assessment has to know:
+        # a background of epilepsy alone denies the admission the record holds three weeks earlier.
+        AsAPassageIsSettled("PT000122", 5, "assessment",
+                            "2. Background stable epilepsy (no impact on current presentation).",
+                            "2. Background stable epilepsy and a recent Guillain-Barre syndrome, "
+                            "now recovering (neither bearing on this presentation)."),
     ),
     "eval": (),
 }

@@ -295,6 +295,34 @@ A_MEASUREMENT_ITS_OWN_GROWTH_REFUTES = (
                                     "his record measures 12.3 kg and 88 cm at two years old"),
 )
 
+class ADateTheNoteRefutes(NamedTuple):
+    """One visit dated by an interval from the visit before it rather than from today.
+
+    Attributes:
+        mrn: Whose record.
+        event_index: Which visit.
+        date_offset: The offset the note's own intervals put it at.
+        because: What in the note settles it.
+    """
+
+    mrn: str
+    event_index: int
+    date_offset: str
+    because: str
+
+
+# PT001439's second visit is the eleven-month review of her first, and "-11 months" dates it from
+# today rather than from the visit it reviews, which lands it within a day of that visit: the chart
+# holds two first unprovoked seizures on one day. Its note counts the eleven months three times
+# over -- "since the emergency department visit 11 months ago", "No recurrence over 11 months" --
+# and the visit reviewed is at -335 days, so the review falls five days ago. Nothing cites it, and
+# eleven months then re-derives exactly: 335 less 5 is 330 days.
+A_DATE_THE_NOTE_REFUTES = (
+    ADateTheNoteRefutes("PT001439", 2, "-5 days",
+                        "its note counts eleven months from the visit at -335 days three times"),
+)
+
+
 # An illness already recorded as decompensated does not present again as a new one.
 AN_ACUITY_A_SECOND_EPISODE_TAKES = {
     ("PT000053", 15): ("Acute / New Presentation",
@@ -448,6 +476,30 @@ def _the_rate_recomputed(encounter: Dict[str, Any], height_cm: float) -> None:
                                             else str(round(wanted)))
 
 
+def the_date_settled(patient: Dict[str, Any], encounter: Dict[str, Any],
+                     row: ADateTheNoteRefutes) -> int:
+    """Date one visit where its own note's intervals put it, in place.
+
+    Args:
+        patient: The patient, whose planned timeline carries the same offset.
+        encounter: The visit, dated in place.
+        row: The offset the note's own claims settle on.
+
+    Returns:
+        How many offsets moved, counting the planned timeline's as its own.
+    """
+    moved = 0
+    if encounter["metadata"].get("date_offset") != row.date_offset:
+        encounter["metadata"]["date_offset"] = row.date_offset
+        moved += 1
+    for entry in patient.get("expected_event_timeline") or ():
+        if (entry.get("event_index") == row.event_index
+                and entry.get("planned_date_offset") != row.date_offset):
+            entry["planned_date_offset"] = row.date_offset
+            moved += 1
+    return moved
+
+
 def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[str, int]:
     """Let one patient's notes assert only what the rest of the record holds, in place.
 
@@ -477,6 +529,10 @@ def settled(patient: Dict[str, Any], encounters: List[Dict[str, Any]]) -> Dict[s
                 count("a timeline highlight naming it", the_highlight_settled(patient, order))
         count("an acuity a second episode takes",
               the_acuity_settled(patient, encounter))
+        for dated in A_DATE_THE_NOTE_REFUTES:
+            if (dated.mrn, dated.event_index) == (mrn, index):
+                count("a date the note's own intervals refute",
+                      the_date_settled(patient, encounter, dated))
         for measured in A_MEASUREMENT_ITS_OWN_GROWTH_REFUTES:
             if (measured.mrn, measured.event_index) == (mrn, index):
                 count("a measurement its own growth refutes",
